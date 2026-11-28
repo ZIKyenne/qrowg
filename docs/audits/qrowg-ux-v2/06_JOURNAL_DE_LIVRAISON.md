@@ -2103,3 +2103,21 @@ Les deux suites annoncées en v384.
 - **Vérifié :**
   - Typage : 0 erreur.
   - Suite complète : 8 245 tests, tous verts.
+
+## v415 — Tests de comportement, lot 29 : le nom d'utilisateur et le sous-domaine joués (28/11/2026)
+
+- **Relevé en production** (lecture seule) : la migration des domaines (20261128120000) est bien appliquée ; 1 profil porte un nom, aucun hors règle ; `profiles.username` a un index unique et une contrainte `^[a-z0-9_-]{3,30}$`.
+- **Constat d'infrastructure, non corrigé ici :** `*.qrowg.com` n'a AUCUN enregistrement DNS (NXDOMAIN au résolveur public). Tout sous-domaine réservé est aujourd'hui une adresse morte, et l'écran Profil annonce `qrowg.com/@nom`, qui répond 404. Décision à prendre (voir le bilan).
+- **Défauts trouvés en le jouant, corrigés :**
+  - **L'écran Profil écrivait le nom sans la liste des noms réservés** : « admin », « support », « billing »… passaient, et `admin.qrowg.com` aurait servi la page du compte. La règle vit maintenant dans `lib/sousDomaine.ts`, partagée par la route, la vérification du Profil et la résolution ; la base reçoit la même (migration `20261128130000_nom_utilisateur_reserve.sql`, À APPLIQUER, 0 ligne en infraction).
+  - « -abc » ou « abc_ » étaient acceptés par le Profil et la base, refusés par la page Sous-domaine : une seule forme désormais.
+  - Réserver : corps illisible ou nom non textuel → 500 ; une vérification refusée par la base laissait écrire à l'aveugle.
+  - Libérer répondait « ok » sans confirmer l'écriture.
+  - Résolution : un nom en majuscules ne trouvait rien ; une base en panne affichait « associé à aucun compte » (503 désormais) ; à vues égales, la page servie changeait au hasard (second ordre `created_at`) ; un nom réservé pris avant la règle n'est plus servi.
+  - Profil : un nom pris ou refusé par la base disait « Erreur de sauvegarde » ; il dit lequel.
+- **Nouveau : `app/api/subdomain/bancSousDomaine.test.ts`** (19 tests) — les quatre vraies routes contre une fausse base avec RLS, index unique, pannes et course ; **`lib/sousDomaine.test.ts`** (7 tests) — la règle, et la preuve que la liste et la forme de la migration sont celles de l'appli.
+- **Contrôlé par mutation :** 16 défauts réintroduits ; 16 détectés (2 survivants au premier passage : réenregistrer son propre nom, nom réservé déjà en base — cas ajoutés).
+- **Citations retirées (2) :** `limiteQuiSeVoit` (plafond écrit dans la route), `lecturesProfils` (unicité et 409 du POST).
+- **Vérifié :**
+  - Typage : 0 erreur.
+  - Suite complète : 8 270 tests, tous verts.

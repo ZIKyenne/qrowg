@@ -5,21 +5,26 @@ import { createAdminClient } from "@/lib/supabase/server"
 import { entetesDeRedirection } from "@/lib/enteteDeRedirection"
 import { NextRequest, NextResponse } from "next/server"
 import { escapeHtml } from "@/lib/escapeHtml"
+import { verifierNom } from "@/lib/sousDomaine"
 
 export async function GET(req: NextRequest) {
-  const username = req.nextUrl.searchParams.get("username")
-  if (!username) return NextResponse.json({ error: "username requis" }, { status: 400 })
+  const demande = req.nextUrl.searchParams.get("username")
+  if (!demande) return NextResponse.json({ error: "username requis" }, { status: 400 })
+  // Même règle qu'à la réservation : un nom réservé ou mal formé ne sert aucune
+  // page, et `Chez-Paul` trouve `chez-paul` (v415).
+  const verdict = verifierNom(demande)
+  const username = verdict.ok ? verdict.nom : demande
 
   try {
     const supabase = createAdminClient()
     const appUrl   = process.env.NEXT_PUBLIC_APP_URL ?? "https://qrowg.com"
 
-    // Trouver l'utilisateur par username
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("id")
-      .eq("username", username)
-      .single()
+    // Trouver l'utilisateur par username. Une lecture qui échoue n'est pas un
+    // nom libre : la page « associé à aucun compte » le disait au visiteur (v415).
+    const { data: profile, error: lectureErr } = verdict.ok
+      ? await supabase.from("profiles").select("id").eq("username", username).maybeSingle()
+      : { data: null, error: null }
+    if (lectureErr) return NextResponse.json({ error: "Service momentanément indisponible" }, { status: 503 })
 
     if (!profile) {
       return new NextResponse(
@@ -37,14 +42,18 @@ export async function GET(req: NextRequest) {
     }
 
     // Trouver la page principale publiée de cet utilisateur
-    const { data: page } = await supabase
+    // À vues égales (une page neuve en a 0), la plus ancienne : sans second
+    // critère, la page servie changeait d'une visite à l'autre (v415).
+    const { data: page, error: pageErr } = await supabase
       .from("pages")
       .select("slug")
       .eq("user_id", profile.id)
       .eq("status", "published")
       .order("total_views", { ascending: false })
+      .order("created_at", { ascending: true })
       .limit(1)
-      .single()
+      .maybeSingle()
+    if (pageErr) return NextResponse.json({ error: "Service momentanément indisponible" }, { status: 503 })
 
     if (!page) {
       return new NextResponse(

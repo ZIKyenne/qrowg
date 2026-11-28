@@ -1,39 +1,25 @@
 // app/api/subdomain/route.ts
 // Gestion des sous-domaines personnalisés: vérification + réservation + modification
+//
+// La règle du nom (forme, longueur, noms réservés) vit dans lib/sousDomaine.ts,
+// partagée avec l'écran Profil qui écrit la même colonne (v415).
 
 import { createServerSupabaseClient, createAdminClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 import { serverError } from "@/lib/apiError"
 import { rateLimit, ipOf } from "@/lib/rateLimit"
-
-const RESERVED = new Set([
-  "www","app","api","admin","dashboard","auth","login","signup","register",
-  "support","help","blog","docs","status","mail","smtp","ftp","dev","staging",
-  "production","beta","test","demo","static","assets","cdn","media","images",
-  "qrfolio","qrowg","team","account","profile","settings","billing","pricing","legal",
-  "terms","privacy","contact","about","careers","press","partners",
-])
-
-function validateUsername(s: string): string | null {
-  if (!s) return "Le sous-domaine est requis"
-  if (s.length < 3) return "Minimum 3 caractères"
-  if (s.length > 30) return "Maximum 30 caractères"
-  if (!/^[a-z0-9][a-z0-9_-]*[a-z0-9]$/.test(s) && !/^[a-z0-9]{3}$/.test(s)) {
-    return "Uniquement lettres minuscules, chiffres, - et _ (commence et finit par un alphanumérique)"
-  }
-  if (RESERVED.has(s)) return "Ce sous-domaine est réservé"
-  return null
-}
+import { verifierNom } from "@/lib/sousDomaine"
 
 // GET ?username=xxx — vérifier disponibilité
 export async function GET(req: NextRequest) {
-  const username = req.nextUrl.searchParams.get("username")?.toLowerCase().trim()
-  if (!username) return NextResponse.json({ error: "username requis" }, { status: 400 })
+  const demande = req.nextUrl.searchParams.get("username")
+  if (!demande?.trim()) return NextResponse.json({ error: "username requis" }, { status: 400 })
 
-  const validationError = validateUsername(username)
-  if (validationError) {
-    return NextResponse.json({ available: false, reason: validationError })
+  const verdict = verifierNom(demande)
+  if (!verdict.ok) {
+    return NextResponse.json({ available: false, reason: verdict.raison })
   }
+  const username = verdict.nom
 
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -57,7 +43,7 @@ export async function GET(req: NextRequest) {
 
   if (existing) {
     // Si c'est le même utilisateur → "c'est le vôtre"
-    if (user && existing.id === user.id) {
+    if (existing.id === user.id) {
       return NextResponse.json({ available: false, reason: "C'est déjà votre sous-domaine actuel", isOwn: true })
     }
     return NextResponse.json({ available: false, reason: "Ce sous-domaine est déjà pris" })
@@ -72,19 +58,21 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
 
-  const { username } = await req.json()
-  const clean = username?.toLowerCase().trim()
+  // Un corps illisible, ou un nom qui n'est pas du texte, répondait 500 (v415).
+  const corps = await req.json().catch(() => null)
+  const verdict = verifierNom(corps?.username)
+  if (!verdict.ok) return NextResponse.json({ error: verdict.raison }, { status: 400 })
+  const clean = verdict.nom
 
-  const validationError = validateUsername(clean)
-  if (validationError) return NextResponse.json({ error: validationError }, { status: 400 })
-
-  // Vérifier disponibilité (clé de service : le client de session ne voit que sa ligne)
-  const { data: existing } = await createAdminClient()
+  // Vérifier disponibilité (clé de service : le client de session ne voit que sa ligne).
+  // Une lecture refusée n'est pas « libre » : on le dit au lieu d'écrire à l'aveugle.
+  const { data: existing, error: lectureErr } = await createAdminClient()
     .from("profiles")
     .select("id")
     .eq("username", clean)
     .neq("id", user.id)
     .maybeSingle()
+  if (lectureErr) return serverError("subdomain", lectureErr)
 
   if (existing) return NextResponse.json({ error: "Ce sous-domaine est déjà pris" }, { status: 409 })
 
@@ -113,11 +101,15 @@ export async function DELETE() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
 
-  const { error } = await supabase
+  // Confirmé par la ligne relue : sans elle, une écriture qui ne touche rien
+  // (RLS, profil absent) répondait « libéré » alors que le nom restait pris.
+  const { data, error } = await supabase
     .from("profiles")
     .update({ username: null })
     .eq("id", user.id)
+    .select("id")
 
   if (error) return serverError("subdomain", error)
+  if (!data?.length) return NextResponse.json({ error: "Profil introuvable" }, { status: 404 })
   return NextResponse.json({ ok: true })
 }

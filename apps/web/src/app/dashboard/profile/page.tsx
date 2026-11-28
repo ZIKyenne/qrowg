@@ -46,6 +46,7 @@ import { lireDe, listeDe } from "@/lib/lectureQuiSeSait"
 import { LectureRatee } from "@/components/ui/LectureRatee"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { useFermetureModale } from "@/lib/useFermetureModale"
+import { verifierNom } from "@/lib/sousDomaine"
 
 // -- Constantes ---------------------------------------------------------------
 const G = "var(--accent)"
@@ -451,19 +452,12 @@ export default function ProfilePage() {
     setForm(f => ({ ...f, username: clean2 }))
     if (usernameTimer.current) clearTimeout(usernameTimer.current)
     if (!clean2) { setUsernameStatus("idle"); setUsernameMsg(""); return }
-    if (clean2.length < 3) {
-      setUsernameStatus("invalid")
-      setUsernameMsg("Minimum 3 caracteres")
-      return
-    }
-    if (clean2.length > 30) {
-      setUsernameStatus("invalid")
-      setUsernameMsg("Maximum 30 caracteres")
-      return
-    }
     if (clean2 === formOriginal.username) {
       setUsernameStatus("ok"); setUsernameMsg("Username actuel"); return
     }
+    // La règle du sous-domaine, noms réservés compris (le même nom sert nom.qrowg.com, v415).
+    const verdict = verifierNom(clean2)
+    if (!verdict.ok) { setUsernameStatus("invalid"); setUsernameMsg(verdict.raison); return }
     setUsernameStatus("checking"); setUsernameMsg("Verification...")
     usernameTimer.current = setTimeout(async () => {
       // Passe par le serveur : la version d'avant lisait la table `profiles`
@@ -492,7 +486,12 @@ export default function ProfilePage() {
       bio:       form.bio || null,
       website:   form.website || null,
     }).eq("id", profile.id)
-    if (error) { showToast("Erreur de sauvegarde", "err"); setSaving(false); return }
+    // L'index unique et la règle en base tranchent en dernier : on dit lequel.
+    if (error) {
+      showToast(error.code === "23505" ? "Ce nom d'utilisateur vient d'être pris"
+        : error.code === "23514" ? "Ce nom d'utilisateur n'est pas accepté" : "Erreur de sauvegarde", "err")
+      setSaving(false); return
+    }
     const updated = { ...form }
     setProfile(p => p ? { ...p, ...updated } : p)
     setFormOriginal(updated)

@@ -140,10 +140,7 @@ describe("les endroits du relevé lisent maintenant la table", () => {
   })
 
   it("le sous-domaine, qui avait déjà raison, ne l'écrit plus deux fois", () => {
-    const route = lire("app/api/subdomain/route.ts")
-    const m = /Maximum (\d+) caractères/.exec(route)
-    expect(m, "la route dit toujours son plafond").toBeTruthy()
-    expect(Number(m![1]), "et c'est celui de la table").toBe(LIMITES.sousDomaine)
+    // La route lit son plafond dans la table : JOUÉ depuis v415 (lib/sousDomaine.test.ts).
     expect(lire("app/dashboard/subdomain/SubdomainPanel.tsx")).toContain('maxLength={limite("sousDomaine")}')
   })
 })

@@ -17,8 +17,10 @@ import { rateLimit, ipOf } from "@/lib/rateLimit"
 
 export const runtime = "nodejs"
 
-// Même forme que celle acceptée par l'écran Profil.
-const USERNAME = /^[a-z0-9_-]{3,30}$/
+// La règle est celle du sous-domaine (le même nom sert `nom.qrowg.com`) : la
+// version d'avant acceptait « admin » ou « -abc », que la page Sous-domaine
+// refusait (v415).
+import { verifierNom } from "@/lib/sousDomaine"
 
 export async function GET(req: NextRequest) {
   // Session obligatoire : cet endpoint dit si un nom est pris, il n'a rien à faire
@@ -31,8 +33,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Trop de vérifications" }, { status: 429 })
   }
 
-  const demande = (req.nextUrl.searchParams.get("u") || "").trim().toLowerCase()
-  if (!USERNAME.test(demande)) return NextResponse.json({ error: "Nom invalide" }, { status: 400 })
+  const verdict = verifierNom(req.nextUrl.searchParams.get("u"))
+  if (!verdict.ok) return NextResponse.json({ error: verdict.raison }, { status: 400 })
+  const demande = verdict.nom
 
   const { data, error } = await createAdminClient()
     .from("profiles").select("id").eq("username", demande).maybeSingle()

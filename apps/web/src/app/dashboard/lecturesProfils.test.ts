@@ -97,10 +97,8 @@ describe("la disponibilité d'un sous-domaine est testée avec la clé de servic
     expect(get).not.toContain('.select("id, username")')
   })
 
-  it("POST : unicité par la clé de service, écriture par la session, 23505 → 409", () => {
-    expect(post).toContain("createAdminClient()")
-    expect(post).toContain('error?.code === "23505"')
-    expect(post).toContain("status: 409")
+  it("POST : écriture par la session, jamais par la clé de service", () => {
+    // Unicité vue par la clé de service et 409 : JOUÉS depuis v415 (api/subdomain/bancSousDomaine.test.ts).
     // L'écriture reste sous RLS : jamais l'admin pour l'update de profiles.
     const update = post.slice(post.indexOf('.update({ username: clean })') - 120, post.indexOf('.update({ username: clean })'))
     expect(update).toContain("await supabase")
