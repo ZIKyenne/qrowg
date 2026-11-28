@@ -120,8 +120,11 @@ export async function POST(req: NextRequest) {
     if (!apiKey) return NextResponse.json({ error: "Service email non configuré" }, { status: 503 })
     const resend = new Resend(apiKey)
 
-    const { email, name } = await req.json()
-    if (!email) return NextResponse.json({ error: "Email requis" }, { status: 400 })
+    // Corps illisible ou adresse qui n'est pas du texte : 400, pas 500 (v416).
+    const corps = await req.json().catch(() => null)
+    const email = typeof corps?.email === "string" ? corps.email.trim() : ""
+    const name = typeof corps?.name === "string" ? corps.name : ""
+    if (!email.includes("@")) return NextResponse.json({ error: "Email requis" }, { status: 400 })
 
     // "Bonjour Prenom," si prenom fourni, sinon "Bonjour," (espace insecable inclus dans le strong)
     const clean = name && String(name).trim() ? escapeHtml(String(name).trim()) : ""
@@ -133,9 +136,11 @@ export async function POST(req: NextRequest) {
       subject: "Bienvenue sur QRowg !",
       html,
       text: texteDeLEmail(html),
-    })
+    // Deux chemins l'envoient (l'action d'inscription, le retour de lien ou de
+    // Google) ; un retour rechargé ne doit pas la doubler (v416).
+    }, { idempotencyKey: `bienvenue/${email.toLowerCase()}` })
 
-    if (error) return NextResponse.json({ error }, { status: 500 })
+    if (error) return NextResponse.json({ error: "Envoi refusé" }, { status: 502 })
     return NextResponse.json({ success: true, id: data?.id })
   } catch (e) {
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 })

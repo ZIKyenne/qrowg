@@ -127,20 +127,13 @@ describe("câblage du retour d'authentification", () => {
     expect(read("callback/route.ts")).toContain('res.cookies.set(REF_COOKIE, "", { maxAge: 0, path: "/" })')
   })
 
-  it("le parrainage différé est idempotent", () => {
-    // Un rechargement du retour ne doit pas créer un second parrainage.
-    const src = read("callback/route.ts")
-    expect(src).toContain('select("referred_by")')
-    expect(src).toContain("if (!me || (me as any).referred_by) return")
-    expect(src).toContain("(referrer as any).id === userId")   // pas d'auto-parrainage
-  })
+  // « le parrainage différé est idempotent » (ni deux fois, ni soi-même) : JOUÉ
+  // depuis v416 (app/auth/bancBienvenue.test.ts).
 
   it("un à-côté qui échoue n'empêche jamais d'entrer", () => {
     expect(read("callback/route.ts")).toMatch(/\} catch \{ \/\* la session est ouverte/)
   })
 
-  it("l'email de bienvenue part aussi pour les comptes Google", () => {
-    expect(read("callback/route.ts")).toContain("/api/emails/welcome")
-    expect(read("callback/route.ts")).toContain("isBrandNew(user)")
-  })
+  // « l'email de bienvenue part aussi pour les comptes Google » : JOUÉ depuis
+  // v416 (app/auth/bancBienvenue.test.ts), confirmation tardive comprise.
 })

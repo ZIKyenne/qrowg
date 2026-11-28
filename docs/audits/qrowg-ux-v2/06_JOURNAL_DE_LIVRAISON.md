@@ -2121,3 +2121,18 @@ Les deux suites annoncées en v384.
 - **Vérifié :**
   - Typage : 0 erreur.
   - Suite complète : 8 270 tests, tous verts.
+
+## v416 — Tests de comportement, lot 30 : la bienvenue et le parrainage par Google joués (28/11/2026)
+
+- **Relevé en production** (comptages, lecture seule) : 6 comptes (4 par e-mail, 2 Google), tous confirmés à l'inscription — la confirmation d'adresse est donc désactivée aujourd'hui ; 1 parrainage ; `referrals` sans contrainte d'unicité sur le filleul.
+- **Défauts trouvés en le jouant, corrigés :**
+  - **Une inscription à confirmer ne recevait jamais la bienvenue.** L'action la retient sans session (pour ne pas doubler), et le retour du lien la refusait : la confirmation arrive des minutes après l'inscription, le compte n'était plus « neuf ». Latent aujourd'hui (confirmation désactivée), certain le jour où on l'active. `isBrandNew` reconnaît maintenant le clic de confirmation ; une connexion ultérieure par lien ne compte pas.
+  - **Aucune clé anti-doublon** sur la bienvenue : un retour rechargé, ou les deux chemins, doublaient l'e-mail. Clé `bienvenue/<adresse en minuscules>`.
+  - Route de bienvenue (et d'abonnement manuel) : corps illisible ou adresse non textuelle → 500 ; l'erreur Resend brute était renvoyée. 400 et 502 désormais.
+  - **Parrainage par Google :** `referred_by` était posé AVANT l'insertion, sans lire aucune erreur — une insertion refusée laissait un filleul « parrainé » sans parrainage, et le parrain ne recevait jamais rien. Insertion d'abord, erreurs lues ; et un parrainage qui échoue n'empêche plus la bienvenue (chacun son filet, échec journalisé).
+- **Nouveau : `app/auth/bancBienvenue.test.ts`** (14 tests). La vraie action d'inscription, le vrai retour /auth/callback et la vraie route de bienvenue, enchaînés (les appels internes vont à la route) ; Resend simulé avec sa règle d'idempotence.
+- **Contrôlé par mutation :** 15 défauts réintroduits ; 15 détectés (clé sensible à la casse : survivant au premier passage, cas ajouté).
+- **Citations retirées (2) :** `callbackLogic` (parrainage idempotent, bienvenue Google).
+- **Vérifié :**
+  - Typage : 0 erreur.
+  - Suite complète : 8 282 tests, tous verts.

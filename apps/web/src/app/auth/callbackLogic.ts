@@ -34,13 +34,20 @@ export function errorRedirect(flow: "oauth" | "email", next: string | null | und
  * s'éloigne définitivement de `created_at`. Sert à n'envoyer l'email de bienvenue
  * qu'une fois, sans ajouter de colonne en base.
  */
-export function isBrandNew(user: { created_at?: string | null; last_sign_in_at?: string | null } | null): boolean {
+export function isBrandNew(user: { created_at?: string | null; last_sign_in_at?: string | null; email_confirmed_at?: string | null } | null): boolean {
   if (!user?.created_at) return false
   const created = Date.parse(user.created_at)
   if (Number.isNaN(created)) return false
   const signed = user.last_sign_in_at ? Date.parse(user.last_sign_in_at) : created
   if (Number.isNaN(signed)) return false
-  return Math.abs(signed - created) < 10_000
+  if (Math.abs(signed - created) < 10_000) return true
+  // Le clic sur le lien de CONFIRMATION, des minutes ou des jours après
+  // l'inscription : c'est la première connexion, et la confirmation date de cet
+  // instant. Sans ce cas, une inscription à confirmer ne recevait jamais la
+  // bienvenue — l'action d'inscription la retient (pas de session), et ce test
+  // la refusait ici (v416). Une connexion plus tardive s'éloigne de la confirmation.
+  const confirmed = user.email_confirmed_at ? Date.parse(user.email_confirmed_at) : NaN
+  return !Number.isNaN(confirmed) && confirmed - created >= 10_000 && Math.abs(signed - confirmed) < 10_000
 }
 
 /** Nom affichable d'un compte Google, quel que soit le champ renseigné. */

@@ -35,12 +35,14 @@ export async function GET(req: NextRequest) {
 
   // ── Suites propres au premier passage ──────────────────────────────────────
   // Aucune ne doit pouvoir empêcher la connexion : tout est enveloppé.
+  // Chacune dans son propre filet : un parrainage refusé n'empêche pas la
+  // bienvenue (v416), et l'échec se lit dans les journaux au lieu de disparaître.
   try {
     const { data: { user } } = await supabase.auth.getUser()
     if (user && isBrandNew(user)) {
       const ref = cleanRefCode(req.cookies.get(REF_COOKIE)?.value)
-      if (ref) await applyReferral(user.id, ref)
-      await sendWelcome(user.email || "", displayName(user))
+      if (ref) await applyReferral(user.id, ref).catch(e => console.error("[auth/callback] parrainage", e))
+      await sendWelcome(user.email || "", displayName(user)).catch(e => console.error("[auth/callback] bienvenue", e))
     }
   } catch { /* la session est ouverte : on ne bloque pas l'entrée pour un à-côté */ }
 
@@ -65,14 +67,19 @@ async function applyReferral(userId: string, refCode: string): Promise<void> {
   const { data: me } = await admin.from("profiles").select("referred_by").eq("id", userId).maybeSingle()
   if (!me || (me as any).referred_by) return
 
-  await admin.from("profiles").update({ referred_by: (referrer as any).id }).eq("id", userId)
-  await admin.from("referrals").insert({
+  // Le parrainage d'abord, la marque ensuite. Dans l'ordre inverse, et sans
+  // lire les erreurs, une insertion refusée laissait `referred_by` posé : le
+  // filleul passait pour parrainé, et le parrain ne recevait jamais rien (v416).
+  const { error: insErr } = await admin.from("referrals").insert({
     referrer_id: (referrer as any).id,
     referred_id: userId,
     ref_code: refCode,
     status: "pending",
     reward_months: 1,
   })
+  if (insErr) throw new Error("parrainage non enregistré : " + insErr.message)
+  const { error: marqueErr } = await admin.from("profiles").update({ referred_by: (referrer as any).id }).eq("id", userId)
+  if (marqueErr) throw new Error("parrain non noté : " + marqueErr.message)
 }
 
 /** Email de bienvenue — l'inscription par email l'envoie déjà, pas OAuth. */
