@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { adresseReservee } from "@/lib/adressesReservees"
+import { nomDansLeChemin, type FormeDAdresse } from "@/lib/adressesDuNom"
 
 const APP_DOMAIN     = process.env.NEXT_PUBLIC_APP_URL?.replace(/^https?:\/\//, "") ?? "qrowg.com"
 const QROWG_HOSTS  = new Set(["qrowg.com", "www.qrowg.com", "localhost"])
@@ -58,11 +59,7 @@ export async function middleware(req: NextRequest) {
     const subdomain = hostname.replace(`.${APP_DOMAIN}`, "")
     if (!subdomain || subdomain === "www") return NextResponse.next()
 
-    const url      = req.nextUrl.clone()
-    url.pathname   = "/api/subdomain/resolve"
-    url.searchParams.set("username", subdomain)
-    url.searchParams.set("path",     pathname)
-    return NextResponse.rewrite(url)
+    return versLeMoteurDesNoms(req, subdomain, "sousDomaine", pathname)
   }
 
   // ── Cas 2 : domaine racine QRowg ────────────────────────────────────────
@@ -76,6 +73,16 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url, 308)
   }
   if (QROWG_HOSTS.has(hostname) || hostname.endsWith(".vercel.app")) {
+    // ── La porte qui ne demande pas de DNS ────────────────────────────────
+    //
+    // `qrowg.com/@nom` passe par le MÊME moteur que `nom.qrowg.com`. Avant ce
+    // lot, `@nom` était un segment comme un autre : `estUnePagePubliee` le
+    // prenait pour une page de commerçant, `/[slug]` ne trouvait aucun slug
+    // `@nom` (un slug n'a jamais d'arobase) et rendait 404 — alors que l'écran
+    // Profil affichait cette adresse, la rendait cliquable et copiable.
+    const nom = nomDansLeChemin(pathname)
+    if (nom) return versLeMoteurDesNoms(req, nom, "chemin", pathname)
+
     const res = suite(req, pathname)
     // ── Les miroirs *.vercel.app (SEO-09) ───────────────────────────────────
     //
@@ -103,6 +110,23 @@ export async function middleware(req: NextRequest) {
   url.pathname   = "/api/domains/resolve"
   url.searchParams.set("domain", hostname)
   url.searchParams.set("path",   pathname)
+  return NextResponse.rewrite(url)
+}
+
+/**
+ * Vers le moteur unique qui résout un nom d'utilisateur.
+ *
+ * Les deux portes — le sous-domaine et le chemin — y mènent, et lui disent par
+ * LAQUELLE on est entré : c'est ce qui permet à sa page « introuvable » de
+ * nommer l'adresse que le visiteur a réellement tapée, au lieu d'en inventer
+ * une qu'il n'a jamais vue.
+ */
+function versLeMoteurDesNoms(req: NextRequest, nom: string, forme: FormeDAdresse, pathname: string): NextResponse {
+  const url    = req.nextUrl.clone()
+  url.pathname = "/api/subdomain/resolve"
+  url.searchParams.set("username", nom)
+  url.searchParams.set("forme",    forme)
+  url.searchParams.set("path",     pathname)
   return NextResponse.rewrite(url)
 }
 

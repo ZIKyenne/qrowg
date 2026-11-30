@@ -17,6 +17,10 @@ import { NextRequest } from "next/server"
 //  - la résolution d'un nom en majuscules ne trouvait rien, une base en panne
 //    affichait « associé à aucun compte », et à vues égales la page servie
 //    changeait au hasard.
+//
+// Depuis v417, le VRAI middleware est joué avec, parce que le moteur n'avait
+// aucune porte d'entrée : `nom.qrowg.com` était en NXDOMAIN et `qrowg.com/@nom`
+// en 404, alors que deux écrans affichaient ces adresses comme cliquables.
 
 const banc = vi.hoisted(() => ({
   session: null as null | { id: string },
@@ -79,6 +83,7 @@ vi.mock("@/lib/supabase/server", () => ({
 import { GET as disponible, POST as reserver, DELETE as liberer } from "./route"
 import { GET as resoudre } from "./resolve/route"
 import { GET as nomLibre } from "../account/username-libre/route"
+import { middleware } from "@/middleware"
 
 const MOI = "u_moi", AUTRE = "u_autre"
 const demander = async (nom: string) => (await disponible(new NextRequest(`https://qrowg.com/api/subdomain?username=${encodeURIComponent(nom)}`))).json()
@@ -241,5 +246,80 @@ describe("ce que voit le visiteur de nom.qrowg.com", () => {
     const v = await visiter("chez-autre")
     expect(v.statut).toBe(404)
     expect(v.texte).toContain("Aucune page publiée")
+  })
+})
+
+// ── Les deux portes du moteur (v417) ──────────────────────────────────────
+//
+// Jouées à travers le VRAI middleware : on lui donne un hôte et un chemin, on
+// regarde vers quoi il réécrit, puis on sert cette cible avec la vraie route.
+// C'est le seul moyen de prouver qu'une adresse répond — le moteur, lui,
+// répondait déjà très bien à personne.
+describe("les deux portes mènent au même moteur", () => {
+  const reecriture = async (hote: string, chemin: string) => {
+    const r = await middleware(new NextRequest(`https://${hote}${chemin}`, { headers: { host: hote } }))
+    const cible = r.headers.get("x-middleware-rewrite")
+    return cible ? new URL(cible) : null
+  }
+
+  const servir = async (cible: URL) => {
+    const r = await resoudre(new NextRequest(cible.toString()))
+    return { statut: r.status, vers: r.headers.get("location"), texte: r.status === 404 ? await r.text() : "" }
+  }
+
+  beforeEach(() => {
+    banc.base.pages.push(
+      { id: "p1", user_id: AUTRE, slug: "la-carte", status: "published", total_views: 7, created_at: "2026-11-01" },
+    )
+  })
+
+  it("qrowg.com/@nom arrive au moteur et sert la page — c'était un 404", async () => {
+    const cible = await reecriture("qrowg.com", "/@chez-autre")
+    expect(cible).toBeTruthy()
+    expect(cible!.pathname).toBe("/api/subdomain/resolve")
+    expect(cible!.searchParams.get("username")).toBe("chez-autre")
+    expect(cible!.searchParams.get("forme")).toBe("chemin")
+    expect(await servir(cible!)).toMatchObject({ vers: "https://qrowg.com/la-carte" })
+  })
+
+  it("le sous-domaine, le jour où le DNS existera, sert exactement la même page", async () => {
+    const parSousDomaine = await reecriture("chez-autre.qrowg.com", "/")
+    const parChemin      = await reecriture("qrowg.com", "/@chez-autre")
+    expect(parSousDomaine!.searchParams.get("forme")).toBe("sousDomaine")
+    expect((await servir(parSousDomaine!)).vers).toBe((await servir(parChemin!)).vers)
+  })
+
+  it("introuvable : la page nomme l'adresse réellement tapée, pas l'autre", async () => {
+    const parChemin = await servir((await reecriture("qrowg.com", "/@inconnu"))!)
+    expect(parChemin.statut).toBe(404)
+    expect(parChemin.texte).toContain("qrowg.com/@inconnu")
+    expect(parChemin.texte).not.toContain("inconnu.qrowg.com")
+
+    const parSousDomaine = await servir((await reecriture("inconnu.qrowg.com", "/"))!)
+    expect(parSousDomaine.texte).toContain("inconnu.qrowg.com")
+    expect(parSousDomaine.texte).not.toContain("qrowg.com/@inconnu")
+  })
+
+  it("le nom reste échappé dans la page introuvable, par les deux portes", async () => {
+    const v = await servir((await reecriture("qrowg.com", "/@%3Cb%3E"))!)
+    expect(v.statut).toBe(404)
+    expect(v.texte).toContain("&lt;b&gt;")
+    expect(v.texte).not.toContain("<b>x")
+  })
+
+  it("la porte n'avale pas le site : un chemin ordinaire ne va PAS au moteur", async () => {
+    // Le contre-exemple du lot. Sans lui, une porte trop large servirait la
+    // page principale d'un compte à qui demandait `/guides`.
+    for (const c of ["/", "/la-carte", "/guides", "/examples", "/q/abc", "/a@b", "/@", "/@chez-autre/carte"]) {
+      expect(await reecriture("qrowg.com", c), c).toBeFalsy()
+    }
+  })
+
+  it("sur le domaine d'un client, /@nom ne résout aucun nom QRowg", async () => {
+    // `@nom` est l'espace de noms de QRowg. Sur `carte-du-chef.fr`, c'est au
+    // résolveur de domaines de répondre — sinon le nom d'un compte QRowg
+    // s'afficherait sous l'enseigne de quelqu'un d'autre.
+    const cible = await reecriture("carte-du-chef.fr", "/@chez-autre")
+    expect(cible!.pathname).toBe("/api/domains/resolve")
   })
 })

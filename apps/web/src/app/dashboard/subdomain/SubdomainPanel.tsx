@@ -11,6 +11,7 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { limite } from "@/lib/limitesDeSaisie"
 import { lireDe } from "@/lib/lectureQuiSeSait"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
+import { adressesDuNom, adresseAffichee, hoteDeLApp, SOUS_DOMAINES_ACTIFS } from "@/lib/adressesDuNom"
 
 interface Props {
   currentUsername: string | null
@@ -21,7 +22,12 @@ type AvailStatus = "idle" | "checking" | "available" | "taken" | "invalid" | "ow
 
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
-const APP   = "qrowg.com"
+const APP   = hoteDeLApp()
+
+// La forme que le produit met en avant. Tant que le joker DNS *.qrowg.com
+// n'existe pas, c'est le chemin : `qrowg.com/@nom`. Un seul interrupteur,
+// dans lib/adressesDuNom.
+const FORME = SOUS_DOMAINES_ACTIFS ? "sousDomaine" : "chemin"
 
 // Suggestions basées sur le nom saisi
 function getSuggestions(base: string): string[] {
@@ -48,7 +54,12 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
   const [error,     setError]     = useState("")
   const debounceRef = useRef<NodeJS.Timeout | null>(null)
 
-  const subdomain = `${input}.${APP}`
+  // Ce que ce nom ouvre VRAIMENT. Avant ce lot, l'ecran fabriquait
+  // `${input}.qrowg.com` lui-meme, l'affichait, le rendait cliquable et
+  // copiable — et cette adresse n'a jamais repondu (NXDOMAIN, releve du
+  // 30 novembre). Ici, un nom sans adresse vivante ne donne aucun lien.
+  const adresses   = adressesDuNom(currentUsername)
+  const principale = adresses[0] ?? null
 
   // Vérification disponibilité avec debounce 500ms
   const checkAvailability = useCallback(async (value: string) => {
@@ -71,7 +82,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
 
     if (d.available) {
       setStatus("available")
-      setMessage(`${clean}.${APP} est disponible !`)
+      setMessage(`${adresseAffichee(FORME, clean)} est disponible !`)
     } else if (d.isOwn) {
       setStatus("own")
       setMessage("C'est votre sous-domaine actuel")
@@ -109,7 +120,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
   }
 
   async function release() {
-    if (!(await confirm({ title: "Libérer le sous-domaine ?", message: "Il deviendra disponible pour d'autres utilisateurs.", confirmLabel: "Libérer", danger: true }))) return
+    if (!(await confirm({ title: "Libérer cette adresse ?", message: "Elle deviendra disponible pour d'autres utilisateurs.", confirmLabel: "Libérer", danger: true }))) return
     setDeleting(true)
     try {
       const res = await fetch("/api/subdomain", { method: "DELETE" })
@@ -124,7 +135,8 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
   }
 
   function copySubdomain() {
-    navigator.clipboard.writeText(`https://${subdomain}`).catch(() => {})
+    if (!principale) return
+    navigator.clipboard.writeText(principale.url).catch(() => {})
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -155,16 +167,16 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
         <Globe size={16} color={G} style={{ marginTop:2, flexShrink:0 }}/>
         <div>
           <h3 style={{ color:"var(--ink)", fontSize:15, fontWeight:700, margin:"0 0 3px" }}>
-            Sous-domaine personnalisé
+            {SOUS_DOMAINES_ACTIFS ? "Sous-domaine personnalisé" : "Votre adresse publique"}
           </h3>
           <p style={{ color:MUTED, fontSize:12, margin:0 }}>
-            Votre adresse unique sur QRowg — <strong style={{ color:"var(--ink)" }}>vous.{APP}</strong>
+            Votre adresse unique sur QRowg — <strong style={{ color:"var(--ink)" }}>{adresseAffichee(FORME, "vous")}</strong>
           </p>
         </div>
       </div>
 
       {/* Domaine actuel (si configuré + pas en édition) */}
-      {currentUsername && !editing ? (
+      {currentUsername && principale && !editing ? (
         <div>
           {/* Carte sous-domaine actif */}
           <div style={{ background:"rgba(57,255,143,0.06)", border:"1px solid rgba(57,255,143,0.2)", borderRadius:12, padding:"16px 18px", marginBottom:16 }}>
@@ -175,13 +187,13 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
                 </div>
                 <div>
                   <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:"0 0 2px" }}>
-                    {currentUsername}.{APP}
+                    {principale.affichee}
                   </p>
-                  <p style={{ color:MUTED, fontSize:11, margin:0 }}>Sous-domaine actif</p>
+                  <p style={{ color:MUTED, fontSize:11, margin:0 }}>Adresse active</p>
                 </div>
               </div>
               <div style={{ display:"flex", gap:6, alignItems:"center" }}>
-                <a href={`https://${currentUsername}.${APP}`} target="_blank" rel="noopener noreferrer"
+                <a href={principale.url} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir votre adresse"
                   style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                   <ExternalLink size={13}/>
                 </a>
@@ -204,12 +216,20 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* URL complète copiable */}
           <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:9 }}>
             <span style={{ color:MUTED, fontSize:11 }}>URL :</span>
-            <code style={{ color:G, fontSize:12, flex:1 }}>https://{currentUsername}.{APP}</code>
+            <code style={{ color:G, fontSize:12, flex:1 }}>{principale.url}</code>
             <button type="button" onClick={copySubdomain}
               style={{ background:"none", border:"none", color:copied?"var(--success)":MUTED, cursor:"pointer", display:"flex" }}>
               {copied ? <Check size={12}/> : <Copy size={12}/>}
             </button>
           </div>
+
+          {/* Les autres formes qui répondent. Il n'y en a qu'une aujourd'hui :
+              cette liste n'apparaît que le jour où le joker DNS existe. */}
+          {adresses.slice(1).map(a => (
+            <p key={a.forme} style={{ color:MUTED, fontSize:11, margin:"8px 0 0" }}>
+              Aussi joignable à <code style={{ color:G }}>{a.url}</code>
+            </p>
+          ))}
         </div>
 
       ) : (
@@ -218,13 +238,13 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* Champ de saisie */}
           <div style={{ marginBottom:12 }}>
             <label style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>
-              Choisissez votre sous-domaine
+              Choisissez votre adresse
             </label>
             <div style={{ display:"flex", alignItems:"center", gap:0, background:"var(--surface)", border:`1px solid ${status==="available"?"rgba(57,255,143,0.4)":status==="taken"||status==="invalid"?"rgba(255,107,107,0.3)":"color-mix(in srgb, var(--accent) 20%, transparent)"}`, borderRadius:10, overflow:"hidden", transition:"border-color 0.15s" }}>
               {/* Préfixe */}
               <div style={{ display:"flex", alignItems:"center", padding:"10px 12px", borderRight:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
                 <Globe size={13} color={MUTED} style={{ marginRight:4 }}/>
-                <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>https://</span>
+                <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>https://{SOUS_DOMAINES_ACTIFS ? "" : `${APP}/@`}</span>
               </div>
               {/* Input */}
               <input
@@ -235,10 +255,12 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
                 autoFocus
                 style={{ flex:1, background:"transparent", border:"none", color:"var(--ink)", padding:"10px 10px", fontSize:13, fontWeight:600, outline:"none", minWidth:0 }}
               />
-              {/* Suffixe */}
-              <div style={{ padding:"10px 12px", borderLeft:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
-                <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>.{APP}</span>
-              </div>
+              {/* Suffixe — seulement quand l'adresse en a un */}
+              {SOUS_DOMAINES_ACTIFS && (
+                <div style={{ padding:"10px 12px", borderLeft:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
+                  <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>.{APP}</span>
+                </div>
+              )}
               {/* Indicateur */}
               <div style={{ padding:"10px 12px", flexShrink:0 }}>
                 {statusIndicator()}
@@ -260,7 +282,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               <p style={{ color:MUTED, fontSize:11, fontWeight:600, margin:"0 0 6px" }}>💡 Suggestions disponibles :</p>
               <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                 {suggestions.map(s => (
-                  <Button key={s} type="button" onClick={() => setInput(s)} size="sm">{s}.{APP}</Button>
+                  <Button key={s} type="button" onClick={() => setInput(s)} size="sm">{adresseAffichee(FORME, s)}</Button>
                 ))}
               </div>
             </div>
@@ -302,14 +324,18 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               className="da-btn-primary da-btn-primary--sm" style={{ flex:1 }}>
               {saving
                 ? <><Loader size={13} style={{ animation:"mo-spin 0.7s linear infinite" }}/> Réservation…</>
-                : <><Check size={13}/> {currentUsername ? "Modifier le sous-domaine" : "Réserver ce sous-domaine"}</>
+                : <><Check size={13}/> {currentUsername ? "Modifier mon adresse" : "Réserver cette adresse"}</>
               }
             </button>
           </div>
 
           {/* Info SEO */}
+          {/* « Indexable par Google » était faux deux fois : l'adresse ne
+              répondait pas, et une redirection n'est de toute façon pas
+              indexée — c'est la page d'arrivée qui l'est. On ne garde que ce
+              qui se vérifie. */}
           <p style={{ color:MUTED, fontSize:11, margin:"12px 0 0", lineHeight:1.5 }}>
-            🔍 Votre sous-domaine est <strong style={{ color:"var(--ink)" }}>indexable par Google</strong> et partageable. Il pointe automatiquement vers votre page la plus visitée.
+            🔗 Une adresse courte à partager, qui mène toujours à votre page la plus visitée.
           </p>
         </div>
       )}
