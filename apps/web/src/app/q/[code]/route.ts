@@ -520,13 +520,38 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       return redirectNoStore(url)
     }
 
+    // ── Vers une page QRowg : UN SEUL juge ────────────────────────────────
+    //
+    // Une page non publiée n'est pas une destination. Ce chemin existait en
+    // trois exemplaires — la destination renvoyée par le commerçant
+    // (`dest_override` de type page), la page du QR par la jointure, et le
+    // repli qui relit le slug — et un seul des trois regardait la publication.
+    // Les deux autres redirigeaient quand même : le client devant la vitrine
+    // recevait le 404 générique de qrowg.com, et pas le mur qui porte le nom du
+    // commerce et un moyen de le joindre (./joindreLeCommerce, relevé du
+    // 13 septembre). Le cas arrive dès que le commerçant renvoie son QR vers une
+    // carte encore en brouillon, ou dépublie celle vers laquelle il l'avait
+    // renvoyé — joué dans ./bancDuScan.test.ts.
+    //
+    // `?preview` reste la porte du propriétaire : il doit voir sa page avant
+    // tout le monde, et ce scan-là ne compte pas.
+    const versLaPage = async (pg: { slug?: string | null; status?: string | null } | null | undefined) => {
+      if (!pg?.slug) return null
+      if (pg.status !== "published" && !apercu) {
+        after(() => oublierDestination(code))
+        return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
+      }
+      return reussir(`${appUrl}/${pg.slug}?s=${encodeURIComponent(code)}`)
+    }
+
     // ── Résolution destination (override ou page) ─────────────────────────
     const override = qr.dest_override as OverrideDest
     if (override) {
       if (override.type === "page") {
         // Type "page" : resolution du slug via la DB (hors helper pur).
-        const { data: pg } = await supabase.from("pages").select("slug").eq("id", override.value ?? "").maybeSingle()
-        if (pg?.slug) return reussir(`${appUrl}/${pg.slug}?s=${encodeURIComponent(code)}`)
+        const { data: pg } = await supabase.from("pages").select("slug, status").eq("id", override.value ?? "").maybeSingle()
+        const rep = await versLaPage(pg as any)
+        if (rep) return rep
       } else {
         const dest = resolveOverrideDest(override)
         if (dest) return reussir(dest)
@@ -534,16 +559,15 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
     }
 
     if (qr.page_id) {
-      if ((qr as any).pages?.status && (qr as any).pages.status !== "published" && !apercu) {
-        after(() => oublierDestination(code))
-        return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
-      }
-      // Slug déjà joint au lookup initial (pages(slug)) -> pas de 2ᵉ aller-retour DB
-      // sur le chemin le plus fréquent. Repli sur une requête si l'embed manque.
-      const joinedSlug = (qr as any).pages?.slug as string | undefined
-      if (joinedSlug) return reussir(`${appUrl}/${joinedSlug}?s=${encodeURIComponent(code)}`)
-      const { data: pg } = await supabase.from("pages").select("slug").eq("id", qr.page_id).maybeSingle()
-      if (pg?.slug) return reussir(`${appUrl}/${pg.slug}?s=${encodeURIComponent(code)}`)
+      // Slug déjà joint au lookup initial (pages(slug, status)) -> pas de 2ᵉ
+      // aller-retour DB sur le chemin le plus fréquent. Repli sur une requête si
+      // l'embed manque — et ce repli passe par le même juge, ce qui n'était pas
+      // le cas : il relisait le slug sans jamais regarder le statut.
+      const rep = await versLaPage((qr as any).pages)
+      if (rep) return rep
+      const { data: pg } = await supabase.from("pages").select("slug, status").eq("id", qr.page_id).maybeSingle()
+      const rep2 = await versLaPage(pg as any)
+      if (rep2) return rep2
     }
 
     return murResponse({ raison: "erreur", appUrl }, 500)
