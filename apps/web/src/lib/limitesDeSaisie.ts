@@ -59,8 +59,10 @@ export const LIMITES = {
   leadTelephone: 60,   // leads.phone        │ ce que le CLIENT du commerçant
   leadMessage: 3000,   // leads.message     ─┘ tape sur son téléphone
   champDeFormulaire: 500, // les autres champs du formulaire, rangés dans leads.data
+  // Le code du support (leads.qr_source) a quitté cette table : ce n'est plus
+  // un texte reçu mais un code PROUVÉ, et son format le borne déjà lui-même
+  // (1 à 40 caractères — voir lib/sourceVue et lib/supportProuve).
   leadType: 40,        // leads.type — posé par le produit, jamais tapé
-  leadSource: 40,      // leads.qr_source — idem
   leadBloc: 200,       // leads.block_id — idem
   nomDeProduit: 120,   // « Ma carte » : un produit ajouté au comptoir ─┐ appliqués par
   prixDeProduit: 24,   //   son prix                                   │ ajoutDeProduit et

@@ -10,6 +10,7 @@ import { envoyerAccuseReception } from "@/lib/accuseReceptionLead"
 import { after } from "next/server"
 import { objetBorne } from "@/lib/bornes"
 import { champBorne } from "@/lib/limitesDeSaisie"
+import { supportDeLaVisite } from "@/lib/supportProuve"
 
 export async function POST(req: NextRequest) {
   if (!(await rateLimit("lead:" + ipOf(req), 15, 600_000))) {
@@ -51,7 +52,13 @@ export async function POST(req: NextRequest) {
   // Attribution par support (qr_source) — insert résilient : si la colonne n'existe pas
   // encore (migration non appliquée), on réessaie SANS -> la soumission ne casse jamais.
   // `qr_source` pas encore dans les types Supabase générés (migration récente) -> cast any.
-  const qs = champBorne(body.qrSource, "leadSource")
+  //
+  // Le code est PROUVÉ, comme pour une vue ou un clic : il vient de l'URL de la
+  // page appelante et il doit mener à cette page. C'était le texte du corps,
+  // borné à 40 caractères et cru sur parole — un message pouvait donc être rangé
+  // sous un support qui n'existe pas, et l'écran « Par support » affichait une
+  // ligne nommée d'après un code que le commerçant n'a jamais imprimé.
+  const qs = await supportDeLaVisite(admin, req.headers.get("referer"), pageId)
   let { error } = await admin.from("leads").insert((qs ? { ...base, qr_source: qs } : base) as any)
   if (error && qs) ({ error } = await admin.from("leads").insert(base))
   if (error) return NextResponse.json({ error: "Enregistrement impossible" }, { status: 500 })

@@ -9,7 +9,8 @@ import { rateLimit, ipOf } from "@/lib/rateLimit"
 const LIGNES_EVENEMENTS_MAX = 80
 import { estUnScan } from "@/lib/premierScan"
 import { previenirPremierScan } from "@/lib/premierScanEnvoi"
-import { codeDansUrl, estUnCode, sourceRetenue, appareilRetenu } from "@/lib/sourceVue"
+import { sourceRetenue, appareilRetenu } from "@/lib/sourceVue"
+import { supportDeLaVisite } from "@/lib/supportProuve"
 import { estUnRobot } from "@/lib/robots"
 import { vueACompterEnBase } from "@/lib/compteursDePage"
 
@@ -47,26 +48,6 @@ async function insertTracked(admin: any, table: string, row: Record<string, unkn
   return (data as { id?: string } | null)?.id ?? null
 }
 
-/**
- * Ce code de support mène-t-il à CETTE page ?
- *
- * Le code voyage dans l'URL (`?s=`) depuis la redirection /q/[code]. Il mène à la
- * page du QR, ou à celle que pointe une destination modifiée (« override » de type
- * page) — les deux comptent. Sans cette vérification, n'importe qui pouvait
- * attribuer des scans au support de son choix, y compris inexistant.
- */
-async function codeMeneALaPage(admin: any, code: string, pageId: string): Promise<boolean> {
-  try {
-    const { data } = await admin
-      .from("qr_codes").select("page_id, dest_override")
-      .eq("short_code", code).maybeSingle()
-    if (!data) return false
-    if (data.page_id === pageId) return true
-    const o = data.dest_override as { type?: string; value?: string } | null
-    return o?.type === "page" && o.value === pageId
-  } catch { return false }
-}
-
 export async function POST(req: NextRequest) {
   try {
     if (!(await rateLimit("track:" + ipOf(req), 60, 60_000))) return NextResponse.json({ ok: false }, { status: 429 })
@@ -90,13 +71,16 @@ export async function POST(req: NextRequest) {
     // s'écrit — ni vue, ni clic, ni défilement (voir lib/visiteurDeLaMaison).
     if (await estDeLaMaison(admin, await utilisateurDesCookies(req.cookies.getAll()), page as any)) return NextResponse.json({ ok: true, skipped: true })
 
-    // Le code de support : d'abord celui que porte l'URL de la page appelante
-    // (en-tête Referer, posé par le navigateur sur une requête de même origine),
-    // sinon celui annoncé par le client. Dans les deux cas il doit MENER à cette
-    // page — sans quoi il n'est ni retenu, ni compté comme un scan.
-    const codeAnnonce = codeDansUrl(req.headers.get("referer")) ?? (estUnCode(body.qrSource) ? body.qrSource : null)
-    const scanProuve = codeAnnonce ? await codeMeneALaPage(admin, codeAnnonce, pageId) : false
-    const qs = scanProuve ? codeAnnonce : null
+    // Le support de cette visite, prouvé : le code vient de l'URL de la page
+    // appelante (en-tête Referer, posé par le navigateur sur une requête de même
+    // origine), et il doit MENER à cette page. Il était AUSSI accepté depuis le
+    // corps de la requête — or le code d'un support est imprimé sur l'affiche et
+    // l'identifiant de la page est dans le HTML public : n'importe qui pouvait
+    // s'inscrire autant de scans qu'il voulait sous le support de son choix, et
+    // le premier envoyait « Votre premier scan » au commerçant. Voir
+    // lib/supportProuve, qui tient la même règle pour /api/leads.
+    const qs = await supportDeLaVisite(admin, req.headers.get("referer"), pageId)
+    const scanProuve = qs !== null
 
     if (type === "view") {
       // Une deuxième limite, par page : la première est globale par IP (60/min) et

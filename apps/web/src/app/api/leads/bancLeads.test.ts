@@ -12,6 +12,14 @@ import { NextRequest } from "next/server"
 //    message était en base, le commerçant jamais prévenu ;
 //  - des réponses de formulaire de plus de 8 Ko étaient remplacées par {} EN
 //    SILENCE : « envoyé » pour le visiteur, un message vide pour le commerçant.
+//
+// En le jouant (v418) :
+//  - le support d'origine (`qr_source`) était le TEXTE DU CORPS, borné à 40
+//    caractères et cru sur parole : un message pouvait être rangé sous un
+//    support qui n'existe pas, et l'écran « Par support » affichait une ligne
+//    nommée d'après un code que le commerçant n'a jamais imprimé. Il se lit
+//    désormais dans l'URL de la page appelante, et doit mener à cette page
+//    (lib/supportProuve, la même règle que /api/track).
 
 const banc = vi.hoisted(() => {
   vi.stubEnv("RESEND_API_KEY", "re_banc")
@@ -51,7 +59,7 @@ function requete(table: string) {
       if (banc.sansColonneSource && "qr_source" in charge) return { data: null, error: { code: "PGRST204", message: "Could not find the 'qr_source' column" } }
       // trg_leads_set_user_id : le propriétaire de la PAGE, jamais le visiteur.
       const page = (banc.base.pages ?? []).find(p => p.id === charge.page_id)
-      t().push({ id: `lead_${++seq}`, status: "new", ...charge, user_id: page?.user_id ?? null })
+      t().push({ id: `lead_${++seq}`, status: "new", qr_source: null, ...charge, user_id: page?.user_id ?? null })
       return { data: null, error: null }
     }
     return { data: t().filter(l => filtres.every(f => f(l))).map(l => ({ ...l })), error: null }
@@ -72,9 +80,13 @@ import { POST } from "./route"
 
 const PAGE = "11111111-1111-4111-8111-111111111111"
 const PROPRIO = "u_proprio"
-const envoyer = async (corps: unknown) => {
+// `depuis` : l'URL de la page publique qui appelle. Le navigateur la pose sur
+// une requête de même origine, paramètres compris — c'est là, et nulle part
+// ailleurs, que se lit le support d'origine.
+const envoyer = async (corps: unknown, depuis?: string) => {
   const r = await POST(new NextRequest("https://qrowg.com/api/leads", {
-    method: "POST", headers: { "content-type": "application/json" },
+    method: "POST",
+    headers: depuis ? { "content-type": "application/json", referer: depuis } : { "content-type": "application/json" },
     body: typeof corps === "string" ? corps : JSON.stringify(corps),
   }))
   for (const f of banc.apres.splice(0)) await f()       // les e-mails partent après la réponse
@@ -93,6 +105,7 @@ beforeEach(() => {
   banc.envoyes = []
   banc.base = {
     pages: [{ id: PAGE, user_id: PROPRIO, title: "Le Comptoir" }],
+    qr_codes: [{ id: "qr1", short_code: "table-4", page_id: PAGE, dest_override: null }],
     blocks: [{ id: "b_form", page_id: PAGE, content: { email_dest: "devis@lecomptoir.fr" } }, { id: "b_autre", page_id: PAGE, content: {} }],
     profiles: [{ id: PROPRIO, email: "patron@lecomptoir.fr", full_name: "Paul", preferences: {} }],
     leads: [],
@@ -102,7 +115,8 @@ beforeEach(() => {
 
 describe("ce qui entre", () => {
   it("le message est rangé chez le propriétaire de la page, champs bornés, support d'origine compris", async () => {
-    const r = await envoyer(lead({ name: "J".repeat(500), message: "m".repeat(5000), qrSource: "table-4", data: { couverts: "40" } }))
+    const r = await envoyer(lead({ name: "J".repeat(500), message: "m".repeat(5000), data: { couverts: "40" } }),
+      "https://qrowg.com/le-comptoir?s=table-4")
     expect(r.status).toBe(200)
     expect(leads()).toHaveLength(1)
     const l = leads()[0]
@@ -139,9 +153,28 @@ describe("ce qui entre", () => {
 
   it("base sans la colonne du support : le message passe quand même", async () => {
     banc.sansColonneSource = true
-    expect((await envoyer(lead({ qrSource: "vitrine" }))).status).toBe(200)
+    expect((await envoyer(lead(), "https://qrowg.com/le-comptoir?s=table-4")).status).toBe(200)
     expect(leads()).toHaveLength(1)
-    expect(leads()[0].qr_source).toBeUndefined()
+    expect(leads()[0].qr_source).toBeNull()
+  })
+
+  it("un support annoncé dans le corps n'est pas une preuve — il l'était (défaut v418)", async () => {
+    // « table-4 » existe pourtant. Ce qui manque, c'est d'être arrivé par lui :
+    // sinon n'importe qui rangeait des messages sous le support de son choix.
+    await envoyer(lead({ qrSource: "table-4" }))
+    expect(leads()[0].qr_source).toBeNull()
+  })
+
+  it("un support qui n'existe pas, ou qui mène ailleurs, ne nomme aucune ligne", async () => {
+    for (const url of [
+      "https://qrowg.com/le-comptoir?s=jamais-imprime",
+      "https://qrowg.com/le-comptoir",
+      "pas-une-url",
+    ]) {
+      banc.base.leads = []
+      await envoyer(lead(), url)
+      expect(leads()[0].qr_source, url).toBeNull()
+    }
   })
 
   it("une base qui refuse : 500, et personne n'est prévenu d'un message qui n'existe pas", async () => {

@@ -73,10 +73,12 @@ describe("la route applique bien ces règles", () => {
     expect(route, "l'ancienne lecture brute est encore là").not.toContain('const source = str(body.source, 40)')
   })
 
-  it("vérifie que le code de support mène bien à cette page", () => {
-    expect(route).toContain("codeMeneALaPage")
-    expect(route, "le code doit être cherché en base").toMatch(/from\("qr_codes"\)[\s\S]{0,120}short_code/)
-    expect(route, "une destination modifiée vers une page compte aussi").toContain("dest_override")
+  it("ne lit le support QUE dans l'URL de la page appelante", () => {
+    // La vérification « ce code mène-t-il à cette page » a quitté cette route
+    // pour lib/supportProuve, qui la tient aussi pour /api/leads — et où le
+    // corps de la requête n’est plus écouté (il l'était encore ici).
+    expect(route).toContain('supportDeLaVisite(admin, req.headers.get("referer"), pageId)')
+    expect(route, 'la parole du client est encore écoutée').not.toContain('body.qrSource')
   })
 
   it("l'email « premier scan » exige la preuve", () => {
