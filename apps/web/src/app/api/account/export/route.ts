@@ -13,7 +13,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { aujourdHuiDuCommerce } from "@/lib/jourDuCommerce"
 import {
   tablesAExporter, tablesEcartees, sansLesSecrets, phraseExportCoupe,
-  PLAFOND_PAR_TABLE, type TableDuCompte,
+  filtreDuRattachement, PLAFOND_PAR_TABLE, type TableDuCompte, type Perimetre,
 } from "@/lib/donneesDuCompte"
 
 export async function GET() {
@@ -29,20 +29,35 @@ export async function GET() {
   const pages = pagesData ?? []
   const pageIds = pages.map((p: { id: string }) => p.id)
 
+  // Le périmètre du compte : ce à quoi une table peut se rattacher. Les QR ne
+  // sont relevés que si une table exportée s'y rattache — aujourd'hui aucune, et
+  // c'est donc zéro lecture de plus.
+  const formes = new Set(tablesAExporter().map(t => t.rattachement.par))
+  const idsDe = async (table: string): Promise<string[]> => {
+    const { data } = await (supabase as unknown as SupabaseClient)
+      .from(table).select("id").eq("user_id", uid)
+    return ((data ?? []) as { id: string }[]).map(l => l.id)
+  }
+  const perimetre: Perimetre = {
+    uid,
+    pageIds,
+    qrIds: formes.has("qr_code_id") ? await idsDe("qr_codes") : [],
+    instantIds: formes.has("instant_qr_id") ? await idsDe("instant_qrs") : [],
+  }
+
   const donnees: Record<string, unknown> = {}
   const coupees: string[] = []
 
   async function lire(t: TableDuCompte): Promise<void> {
     if (t.table === "pages") { donnees.pages = pages; return }
+    // Un seul juge borne la lecture au compte (lib/donneesDuCompte). Rien ne se
+    // lit sans filtre : `rien` veut dire périmètre vide, donc table vide.
+    const f = filtreDuRattachement(t.rattachement, perimetre)
+    if ("rien" in f) { donnees[t.table] = []; return }
     // Table choisie à l'exécution (liste de lib/donneesDuCompte) : le client typé ne peut pas
     // la connaître à la compilation. Client non typé, pour ce seul parcours générique.
-    let q = (supabase as unknown as SupabaseClient).from(t.table).select("*").limit(PLAFOND_PAR_TABLE)
-    if (t.rattachement.par === "id") q = q.eq("id", uid)
-    else if (t.rattachement.par === "user_id") q = q.eq("user_id", uid)
-    else if (t.rattachement.par === "page_id") {
-      if (!pageIds.length) { donnees[t.table] = []; return }
-      q = q.in("page_id", pageIds)
-    }
+    const base = (supabase as unknown as SupabaseClient).from(t.table).select("*").limit(PLAFOND_PAR_TABLE)
+    const q = "valeurs" in f ? base.in(f.colonne, f.valeurs) : base.eq(f.colonne, f.valeur)
     const { data } = await q
     const lignes = sansLesSecrets((data ?? []) as Record<string, unknown>[], t.colonnesRetirees)
     if (lignes.length >= PLAFOND_PAR_TABLE) coupees.push(t.quoi)

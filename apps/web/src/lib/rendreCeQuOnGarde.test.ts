@@ -33,6 +33,7 @@ import path from "node:path"
 import {
   DONNEES_DU_COMPTE, tablesAExporter, tablesEcartees, sansLesSecrets,
   phraseExportCoupe, phraseDeLExport, FAMILLES, PLAFOND_PAR_TABLE,
+  FORMES_DE_RATTACHEMENT, filtreDuRattachement, type Rattachement,
 } from "./donneesDuCompte"
 
 const SRC = path.join(__dirname, "..")
@@ -139,14 +140,40 @@ describe("garde de classe : l'export rend ce qu'il garde", () => {
   })
 
   it("chaque table rendue sait comment elle se rattache au compte", () => {
-    const rattachements = new Set(["id", "user_id", "page_id", "qr_code_id", "instant_qr_id"])
     for (const t of tablesAExporter()) {
-      expect(rattachements.has(t.rattachement.par), `${t.table}`).toBe(true)
+      expect(FORMES_DE_RATTACHEMENT, `${t.table}`).toContain(t.rattachement.par)
       expect(t.quoi.length, `${t.table} : dire au propriétaire ce que c'est`).toBeGreaterThan(5)
     }
-    // Et la route sait traiter chaque forme qu'elle déclare.
-    for (const p of new Set([...tablesAExporter()].map(t => t.rattachement.par))) {
-      expect(ROUTE, `la route ne sait pas lire « ${p} »`).toContain(`t.rattachement.par === "${p}"`)
+    // La route tenait une chaîne de `if` sur trois formes ; les trois autres
+    // tombaient hors de la chaîne et partaient SANS filtre, c'est-à-dire la
+    // table entière (v420). Un seul juge, et la route n'en tient plus la liste.
+    expect(ROUTE).toContain("filtreDuRattachement(t.rattachement, perimetre)")
+    expect(ROUTE, "une chaîne de `if` qui oublie une forme rend la table entière").not.toMatch(/t\.rattachement\.par === /)
+    const JUGE = lire("lib/donneesDuCompte.ts")
+    for (const f of FORMES_DE_RATTACHEMENT) {
+      expect(JUGE, `le juge ne sait pas lire « ${f} »`).toContain(`case "${f}":`)
+    }
+  })
+
+  it("et aucune forme de rattachement ne sort du juge sans filtre", () => {
+    const plein = { uid: "u-nina", pageIds: ["p1"], qrIds: ["q1"], instantIds: ["i1"] }
+    for (const f of FORMES_DE_RATTACHEMENT) {
+      const filtre = filtreDuRattachement({ par: f } as Rattachement, plein)
+      expect("rien" in filtre, `« ${f} » ne rend aucun filtre : la table partirait entière`).toBe(false)
+      expect((filtre as { colonne: string }).colonne.length).toBeGreaterThan(1)
+    }
+    // Périmètre vide : la table repart vide — sans être interrogée du tout.
+    const vide = { uid: "u-nina", pageIds: [], qrIds: [], instantIds: [] }
+    for (const f of ["page_id", "qr_code_id", "instant_qr_id"] as const) {
+      expect(filtreDuRattachement({ par: f }, vide), f).toEqual({ rien: true })
+    }
+    // Et une forme que personne ne connaît — inatteignable par le type, forcée
+    // ici — ne rend aucun filtre, donc aucune ligne. Jamais la table entière.
+    expect(filtreDuRattachement({ par: "colonne_inconnue" } as unknown as Rattachement, plein)).toEqual({ rien: true })
+
+    // Ce qui est rattaché au compte lui-même ne dépend d'aucun périmètre.
+    for (const f of ["id", "user_id", "revendique_par"] as const) {
+      expect(filtreDuRattachement({ par: f }, vide), f).toEqual({ colonne: f === "id" ? "id" : f, valeur: "u-nina" })
     }
   })
 
@@ -167,6 +194,38 @@ describe("garde de classe : l'export rend ce qu'il garde", () => {
     expect(nommees.filter(t => !rendues.includes(t)), "une famille promet une table que l'export ne rend pas").toEqual([])
     expect(rendues.filter(t => !nommees.includes(t)), "une table rendue qu'aucune famille ne nomme : le fichier en dirait plus que l'écran").toEqual([])
     expect(new Set(nommees).size, "une table nommée deux fois").toBe(nommees.length)
+  })
+
+  it("garde de classe : aucun moyen d'accès ne part dans le fichier", () => {
+    // Deux familles, et la différence compte.
+    //
+    //   un MOYEN D'ACCÈS — l'empreinte d'une clé d'API, celle du mot de passe
+    //   qui protège un QR de lien, un jeton — ne se rend JAMAIS. Rendu, il
+    //   s'utilise tel quel, ou se casse hors ligne : un mot de passe de QR fait
+    //   huit caractères, et le fichier d'export dort dans un Drive.
+    //
+    //   un PSEUDONYME DE MESURE — `ip_hash` — n'ouvre rien. C'est une donnée que
+    //   le service a observée, et elle se rend avec le reste de la mesure.
+    //
+    // La règle était écrite pour `api_keys` seule ; `instant_qrs.password_hash`
+    // partait dans le fichier (v420). Ce balayage la rend générale : la prochaine
+    // colonne d'accès devra être retirée, ou nommée ici.
+    const PSEUDONYMES_DE_MESURE = ["ip_hash"]
+    const moyensDAcces = (table: string) => colonnesDe(table).filter(c =>
+      (/password|secret|token/.test(c) || c.endsWith("_hash")) && !PSEUDONYMES_DE_MESURE.includes(c))
+
+    const fautes: string[] = []
+    for (const t of tablesAExporter()) {
+      for (const c of moyensDAcces(t.table)) {
+        if (!(t.colonnesRetirees ?? []).includes(c)) fautes.push(`${t.table}.${c}`)
+      }
+    }
+    expect(fautes, "un moyen d'accès rendu dans l'export").toEqual([])
+
+    // Et le balayage voit vraiment les deux cas connus — sinon il ne garde rien.
+    expect(moyensDAcces("api_keys")).toContain("key_hash")
+    expect(moyensDAcces("instant_qrs")).toContain("password_hash")
+    expect(moyensDAcces("scans"), "une empreinte d'IP n'ouvre aucune porte").toEqual([])
   })
 
   it("le balayage voit bien le schéma — sinon il ne prouve rien", () => {

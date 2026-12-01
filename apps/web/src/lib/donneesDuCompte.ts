@@ -65,11 +65,20 @@ export type TableDuCompte = {
 export const PLAFOND_PAR_TABLE = 50_000
 
 export const DONNEES_DU_COMPTE: TableDuCompte[] = [
-  { table: "profiles",             quoi: "Votre profil",                          rattachement: { par: "id" } },
+  { table: "profiles",             quoi: "Votre profil",                          rattachement: { par: "id" },
+    // Le profil porte le MÊME identifiant client Stripe que `subscriptions`, qui
+    // le retire : le masquer d’un seul côté ne masquait rien (v420).
+    colonnesRetirees: ["stripe_customer_id"] },
   { table: "pages",                quoi: "Vos pages",                             rattachement: { par: "user_id" } },
   { table: "blocks",               quoi: "Le contenu de vos pages",               rattachement: { par: "page_id" } },
   { table: "qr_codes",             quoi: "Vos QR de page et leurs supports",      rattachement: { par: "user_id" } },
-  { table: "instant_qrs",          quoi: "Vos QR directs",                        rattachement: { par: "user_id" } },
+  { table: "instant_qrs",          quoi: "Vos QR directs",                        rattachement: { par: "user_id" },
+    // `password_hash` est l’empreinte scrypt (« sel:hash », cf lib/linkPassword) du
+    // mot de passe qui protège le scan d’un lien. Un fichier d’export se télécharge,
+    // s’envoie, se dépose dans un Drive : l’empreinte d’un mot de passe court se casse
+    // hors ligne. La règle écrite plus haut pour les clés valait pour une table sur
+    // vingt-trois (v420).
+    colonnesRetirees: ["password_hash"] },
   { table: "leads",                quoi: "Les messages reçus sur vos pages",      rattachement: { par: "page_id" } },
   { table: "scans",                quoi: "Les scans de vos QR",                   rattachement: { par: "page_id" } },
   { table: "instant_scan_events",  quoi: "Les scans de vos QR directs",           rattachement: { par: "user_id" } },
@@ -110,6 +119,64 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
   { table: "cron_runs",          quoi: "Le journal des tâches planifiées",       rattachement: { par: "user_id" },
     raisonDAbsence: "Journal technique du service (une ligne par passage d'une tâche), gardé trente jours : ce ne sont pas vos données." },
 ]
+
+/**
+ * Toutes les formes de rattachement que le type déclare. Le `Record` les fait
+ * vérifier par le compilateur : en ajouter une au type sans la nommer ici ne
+ * compile pas.
+ */
+const FORMES: Record<Rattachement["par"], true> = {
+  id: true, user_id: true, page_id: true, qr_code_id: true, instant_qr_id: true, revendique_par: true,
+}
+export const FORMES_DE_RATTACHEMENT = Object.keys(FORMES) as Rattachement["par"][]
+
+/** Ce que le compte possède, au moment de l'export : de quoi borner chaque lecture. */
+export type Perimetre = {
+  uid: string
+  pageIds: string[]
+  qrIds: string[]
+  instantIds: string[]
+}
+
+/**
+ * Le filtre d'une lecture. `rien` dit que le périmètre est vide — pas de page,
+ * donc pas un seul bloc à lire : la table repart vide SANS être interrogée.
+ */
+export type Filtre =
+  | { colonne: string; valeur: string }
+  | { colonne: string; valeurs: string[] }
+  | { rien: true }
+
+/**
+ * Comment borner la lecture d'une table au seul compte qui demande.
+ *
+ * La route en tenait une chaîne de `if` qui traitait TROIS formes sur les six du
+ * type (`id`, `user_id`, `page_id`). Une table rattachée autrement tombait hors
+ * de la chaîne et partait en `select("*")` **sans filtre** : la table entière,
+ * les lignes des autres comptes comprises, la RLS seule entre elle et le
+ * fichier. Aucune table exportée n'était dans ce cas — le piège attendait la
+ * prochaine (v420).
+ *
+ * Le `never` du dernier cas fait échouer la compilation si une forme s'ajoute au
+ * type sans être traitée ici : il n'y a plus de sortie silencieuse.
+ */
+export function filtreDuRattachement(r: Rattachement, p: Perimetre): Filtre {
+  switch (r.par) {
+    case "id":             return { colonne: "id", valeur: p.uid }
+    case "user_id":        return { colonne: "user_id", valeur: p.uid }
+    case "revendique_par": return { colonne: "revendique_par", valeur: p.uid }
+    case "page_id":        return p.pageIds.length ? { colonne: "page_id", valeurs: p.pageIds } : { rien: true }
+    case "qr_code_id":     return p.qrIds.length ? { colonne: "qr_code_id", valeurs: p.qrIds } : { rien: true }
+    case "instant_qr_id":  return p.instantIds.length ? { colonne: "instant_qr_id", valeurs: p.instantIds } : { rien: true }
+    default: {
+      const inconnu: never = r
+      void inconnu
+      // Inatteignable par le type. Si on y arrive quand même (types forcés), on
+      // ne rend RIEN : jamais une table entière.
+      return { rien: true }
+    }
+  }
+}
 
 /** Les tables que l'export doit rendre. */
 export function tablesAExporter(): TableDuCompte[] {
