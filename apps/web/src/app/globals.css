@@ -981,6 +981,9 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 }
 .ui-input, .ui-select { height: 46px; padding: 0 14px; }
 .ui-textarea { min-height: 84px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+/* La liste collée des QR en lot : une adresse par ligne, donc une largeur fixe
+   et de la place (PlancheDeQr, v424). */
+.qz-liste { min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .ui-select { cursor: pointer; appearance: none; -webkit-appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 18px) center, calc(100% - 13px) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }

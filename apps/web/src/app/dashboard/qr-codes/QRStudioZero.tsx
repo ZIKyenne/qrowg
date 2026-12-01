@@ -21,13 +21,15 @@ import { modulesPourCharge } from "./margeQr"
 import { Modal } from "@/components/ui/Modal"
 import { useFermetureEchap } from "@/components/ui/useDialogue"
 import DestinationQr from "./DestinationQr"
+import PlancheDeQr, { BoutonPlanche } from "./PlancheDeQr"
+import FenetreDesStyles from "./FenetreDesStyles"
 import { gestesDuMenu, confirmationDe, phraseApres, changerStatut, supprimerQr, dupliquerQr, type Geste, type GesteDeStatut, type DestEntry } from "./gestesQr"
 import QRCanvas from "./QRCanvas"
 import { getQRBlob, downloadBlob, buildAndDownloadPdf } from "./qrRender"
 import { styleComplet, eccEffectif, useStyleDeRendu } from "./styleDuQr"
 import { qrScannability, scanLevelColor } from "./qrScannability"
 import { DOT_STYLES, CORNER_STYLE_LIST, DEFAULT_STYLE, type QRStyleConfig, type QRCode } from "./styleQr"
-import { PRESETS, PRESET_CATS, canUsePreset, presetUpsellPlan, type Preset } from "./presetsQr"
+import { PRESETS, canUsePreset, presetUpsellPlan, type Preset } from "./presetsQr"
 import { getPlan, pageLimit, type PlanId } from "@/lib/plans"
 import { TAILLES_PROPOSEES, phraseTaille } from "./taillePourImpression"
 import { ajouterUnSupport, messageDeSupport } from "./ajoutDeSupport"
@@ -127,6 +129,8 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
   const [etats, setEtats] = useState<Record<string, EtatDeQr>>({})
   // Fenêtre « inclus dès la formule X » : un réglage fermé le dit au lieu de rediriger d'office.
   const [upsell, setUpsell] = useState<Verrou | null>(null)
+  const [plancheOuverte, setPlancheOuverte] = useState(false)
+  const verrouDeLaPlanche = verrouDe(userPlan, { type: "lot" })
   const [advOpen, setAdvOpen] = useState(false)
   const [dlOpen, setDlOpen] = useState(false)
   const [dlBusy, setDlBusy] = useState<string | null>(null)
@@ -812,46 +816,19 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             )}
             {/* Vague 3 : la phrase dit ce qui se passe VRAIMENT — avant, rien n'était relu. */}
             <p data-relecture={reluOk ? "ok" : ""} style={{ margin: "6px 0 0", fontSize: 11, color: "var(--success)", display: "flex", alignItems: "center", gap: 6 }}><Check size={13} /> {reluOk ? "Dernier fichier relu par un décodeur : il mène bien à votre QR." : "Chaque fichier est relu par un décodeur avant de partir."}</p>
+            <BoutonPlanche verrou={verrouDeLaPlanche} onOuvrir={() => { setDlOpen(false); setPlancheOuverte(true) }} />
           </div>
         </div>
       )}
 
-      {/* ── BIBLIOTHÈQUE COMPLÈTE DE STYLES (§P1.1 « Voir tout ») ─────── */}
-      {allPresets && (
-        <div onClick={() => setAllPresets(false)} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-          <div onClick={e => e.stopPropagation()} className="mo-pop-in qz-col" style={{ width: "100%", maxWidth: 560, maxHeight: "80vh", overflowY: "auto", background: SHELL_BG, border: `1px solid ${LINE}`, borderRadius: 18, padding: 20, boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
-            <div data-barre-collante="" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, position: "sticky", top: 0, background: SHELL_BG }}>
-              <h3 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Tous les styles</h3>
-              <button aria-label="Fermer" type="button" onClick={() => setAllPresets(false)} style={{ background: "none", border: "none", color: MUTED, cursor: "pointer" }}><X size={18} /></button>
-            </div>
-            {PRESET_CATS.map(cat => {
-              const inCat = PRESETS.filter(p => p.cat === cat.id)
-              if (!inCat.length) return null
-              return (
-                <div key={cat.id} style={{ marginBottom: 16 }}>
-                  <p style={{ ...miniLabel, marginBottom: 8 }}>{cat.emoji} {cat.label}</p>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8 }}>
-                    {inCat.map(p => {
-                      const locked = !canUsePreset(userPlan, p)
-                      const on = presetActive(p)
-                      const dotR = p.dotStyle === "dot" ? "50%" : p.dotStyle === "rounded" ? "34%" : "2px"
-                      return (
-                        <button key={p.id} type="button" onClick={() => { applyPreset(p); if (canUsePreset(userPlan, p)) setAllPresets(false) }} className="qz-preset" title={p.label} style={{ position: "relative", padding: 8, borderRadius: 11, cursor: "pointer", background: p.bg, border: `2px solid ${on ? G : "transparent"}`, opacity: locked ? 0.55 : 1 }}>
-                          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 2, width: 28, height: 28, margin: "0 auto" }}>
-                            {Array.from({ length: 9 }).map((_, i) => <span key={i} style={{ background: [0, 2, 4, 6, 8, 3, 5].includes(i) ? p.fg : "transparent", borderRadius: dotR }} />)}
-                          </div>
-                          <span style={{ display: "block", marginTop: 5, fontSize: 11.5, fontWeight: 700, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{p.label}</span>
-                          {locked && <span style={{ position: "absolute", top: 4, right: 4, fontSize: 11.5, fontWeight: 700, color: G, background: "rgba(0,0,0,0.6)", borderRadius: 5, padding: "1px 4px" }}>{verrouDuPreset(p)?.nomDuPlan}</span>}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
+      <PlancheDeQr open={plancheOuverte} onClose={() => setPlancheOuverte(false)} verrou={verrouDeLaPlanche}
+        surVerrou={v => { setPlancheOuverte(false); setUpsell(v) }}
+        genererQr={(valeur, px) => getQRBlob({ data: valeur, fg, bg, ecc: effectiveEcc, style: { ...renderStyle, transparent: false }, size: px }, "png")} />
+
+      {/* La bibliothèque complète des styles vit dans son fichier (v424) : le
+          cliquet de taille ne laisse pas monter le plafond du Studio. */}
+      <FenetreDesStyles open={allPresets} onClose={() => setAllPresets(false)} userPlan={userPlan}
+        presetActif={presetActive} appliquer={applyPreset} verrouDuPreset={verrouDuPreset} />
 
       {/* Téléphone : le menu « ⋯ » est LA feuille d'actions du produit. */}
       {auDoigt && (() => {

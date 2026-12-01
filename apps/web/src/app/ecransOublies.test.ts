@@ -81,9 +81,14 @@ describe("les miniatures ne trichent plus avec du texte minuscule", () => {
     expect(p).toContain('<svg viewBox="0 0 10 10" width="8" height="8" aria-hidden')
   })
   it("« PRO » sur un motif verrouillé se lit dans les deux grilles", () => {
-    const z = lire("dashboard/qr-codes/QRStudioZero.tsx")
-    expect(z).not.toContain("fontSize: 7.5")
-    expect((z.match(/fontSize: 11\.5, fontWeight: 700, color: G, background: "rgba\(0,0,0,0\.6\)"/g) ?? []).length).toBe(2)
+    // Les deux grilles sont dans deux fichiers depuis v424 : la grille courte
+    // reste au Studio, la bibliothèque complète a son écran (cliquet de taille).
+    const pastille = /fontSize: 11\.5, fontWeight: 700, color: G, background: "rgba\(0,0,0,0\.6\)"/g
+    for (const f of ["dashboard/qr-codes/QRStudioZero.tsx", "dashboard/qr-codes/FenetreDesStyles.tsx"]) {
+      const src = lire(f)
+      expect(src, `${f} : 7,5 px ne se lit pas`).not.toContain("fontSize: 7.5")
+      expect((src.match(pastille) ?? []).length, `${f} : la pastille de formule`).toBe(1)
+    }
   })
 })
 

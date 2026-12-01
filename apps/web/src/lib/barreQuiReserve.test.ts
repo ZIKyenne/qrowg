@@ -126,16 +126,21 @@ describe("garde de classe : chaque barre déclare qu'elle surplombe", () => {
     const { toutes } = barresCollantes()
     expect(toutes.length).toBeGreaterThanOrEqual(11)
     expect(toutes.every(b => b.declaree)).toBe(true)
-    const ecrans = [
-      "app/dashboard/builder/BuilderV4.tsx",
-      "app/dashboard/print-studio/PrintStudioClient.tsx",
-      "app/dashboard/qr-codes/QRStudioZero.tsx",
-      "app/dashboard/analytics/AnalyticsClient.tsx",
-      "components/templates/TemplateComposer.tsx",
+    // Une barre peut vivre dans un fichier et être réservée par l'écran qui la
+    // monte : `useHauteurReservee` balaie tout le document (MutationObserver sur
+    // `body`), et voit donc une barre apparue plus tard. C'est le cas depuis
+    // v424 de la bibliothèque de styles, sortie de QRStudioZero pour tenir le
+    // cliquet de taille.
+    const ecrans: [string, string][] = [
+      ["app/dashboard/builder/BuilderV4.tsx", "app/dashboard/builder/BuilderV4.tsx"],
+      ["app/dashboard/print-studio/PrintStudioClient.tsx", "app/dashboard/print-studio/PrintStudioClient.tsx"],
+      ["app/dashboard/qr-codes/FenetreDesStyles.tsx", "app/dashboard/qr-codes/QRStudioZero.tsx"],
+      ["app/dashboard/analytics/AnalyticsClient.tsx", "app/dashboard/analytics/AnalyticsClient.tsx"],
+      ["components/templates/TemplateComposer.tsx", "components/templates/TemplateComposer.tsx"],
     ]
-    for (const e of ecrans) {
-      expect(lire(e), `${e} : la barre se déclare`).toContain(MARQUEUR_BARRE)
-      expect(lire(e), `${e} : et l'écran réserve`).toContain("useHauteurReservee()")
+    for (const [ouEstLaBarre, quiReserve] of ecrans) {
+      expect(lire(ouEstLaBarre), `${ouEstLaBarre} : la barre se déclare`).toContain(MARQUEUR_BARRE)
+      expect(lire(quiReserve), `${quiReserve} : et l'écran réserve`).toContain("useHauteurReservee()")
     }
   })
 

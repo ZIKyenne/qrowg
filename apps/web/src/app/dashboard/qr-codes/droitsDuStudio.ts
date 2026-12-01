@@ -7,7 +7,7 @@
 // est lue dans lib/plans (source unique des formules) ; l'écran ne fait que
 // demander « est-ce ouvert ? » et « dès quelle formule ? ».
 
-import { canQrAdvanced, canExport, minPlanFor, minPlanForFormat, getPlan, type ExportFormat, type PlanId } from "@/lib/plans"
+import { canQrAdvanced, canDynMasse, canExport, minPlanFor, minPlanForFormat, getPlan, type ExportFormat, type PlanId } from "@/lib/plans"
 
 export const MODULES_AVANCES: readonly string[] = ["pixel", "neon", "luxury"]
 export const COINS_AVANCES: readonly string[] = ["diamond", "luxury"]
@@ -16,6 +16,13 @@ export const CORRECTIONS_AVANCEES: readonly string[] = ["Q", "H"]
 export type Reglage =
   | { type: "module" | "coin" | "correction"; id: string }
   | { type: "format"; id: ExportFormat }
+  /**
+   * La planche de plusieurs QR (`PlancheDeQr`). La grille publique la promet
+   * sous « Création en masse par import CSV » au palier le plus haut — et cette
+   * promesse était VIDE depuis v276 : l'écran avait disparu avec l'ancien
+   * Studio, la capacité restait vendue (v424).
+   */
+  | { type: "lot" }
 
 export type Verrou = { plan: PlanId; nomDuPlan: string; phrase: string }
 
@@ -26,6 +33,10 @@ function verrouVers(plan: PlanId, quoi: string): Verrou {
 
 /** `null` si la formule ouvre ce réglage ; sinon, la formule minimale et la phrase à dire. */
 export function verrouDe(planDuCompte: string | null | undefined, r: Reglage): Verrou | null {
+  if (r.type === "lot") {
+    if (canDynMasse(planDuCompte)) return null
+    return verrouVers(minPlanFor("dynEnMasse"), "La planche de plusieurs QR")
+  }
   if (r.type === "format") {
     if (canExport(planDuCompte, r.id)) return null
     return verrouVers(minPlanForFormat(r.id), `L'export ${NOMS_DE_FORMAT[r.id]}`)
