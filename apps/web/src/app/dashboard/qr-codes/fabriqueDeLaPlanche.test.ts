@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
 import { sansCommentaires } from "@/lib/codeSeul"
-import { fabriquerLaPlanche, nomDeLaPlanche, phraseDeLaPlanche, pxPourImpression, type Feuille } from "./fabriqueDeLaPlanche"
+import { fabriquerLaPlanche, fabriquerLeLot, nomDeLaPlanche, nomDuLot, phraseDeLaPlanche, phraseDuLot, pxPourImpression, type Archive, type Feuille } from "./fabriqueDeLaPlanche"
+import { batchFilenames } from "./batchQr"
 import { parseBatchInput } from "./batchQr"
 import { verrouDe } from "./droitsDuStudio"
 import { minPlanFor } from "@/lib/plans"
@@ -150,6 +151,58 @@ describe("ce que l'écran annonce avant de lancer", () => {
   })
 })
 
+describe("l'autre sortie : des fichiers séparés", () => {
+  /** Une fausse archive : elle note ce qu'on y met. */
+  function archiveDEssai() {
+    const dedans: { nom: string; taille: number }[] = []
+    const archive: Archive = { file: (nom, contenu) => dedans.push({ nom, taille: (contenu as Blob).size ?? 0 }) }
+    return { archive, dedans }
+  }
+  const unFichier = async () => new Blob(["<svg/>"], { type: "image/svg+xml" })
+
+  it("un fichier par ligne, nommé d'après l'étiquette du support", async () => {
+    const l = lignes(3)
+    const a = archiveDEssai()
+    const r = await fabriquerLeLot(a.archive, l, batchFilenames(l, "png"), unFichier)
+    expect(r).toEqual({ ok: true, posees: 3, pages: 0 })
+    expect(a.dedans.map(f => f.nom)).toEqual(["table-1.png", "table-2.png", "table-3.png"])
+  })
+
+  it("un seul fichier manquant : l'archive ne part pas", async () => {
+    // Une archive à trous se découvre à l'ouverture, souvent chez l'imprimeur.
+    const l = lignes(4)
+    const a = archiveDEssai()
+    const r = await fabriquerLeLot(a.archive, l, batchFilenames(l, "svg"), async v => (v.endsWith("t2") ? null : await unFichier()))
+    expect(r.ok).toBe(false)
+    expect((r as { refus: string }).refus).toContain("1 QR sur 4")
+    expect((r as { refus: string }).refus).toContain("archive")
+  })
+
+  it("aucun fichier, ou une liste vide : on le dit sans fabriquer", async () => {
+    const l = lignes(2)
+    const vide = archiveDEssai()
+    expect((await fabriquerLeLot(vide.archive, l, batchFilenames(l, "png"), async () => null)).ok).toBe(false)
+    expect((await fabriquerLeLot(vide.archive, [], [], unFichier)).ok).toBe(false)
+    expect(vide.dedans).toEqual([])
+  })
+
+  it("autant de noms que de lignes, sinon rien", async () => {
+    // Un décalage entre les noms et les lignes mettrait le QR de la table 3 dans
+    // le fichier de la table 2 : le commerçant collerait le mauvais QR.
+    const a = archiveDEssai()
+    const r = await fabriquerLeLot(a.archive, lignes(3), ["un.png"], unFichier)
+    expect(r.ok).toBe(false)
+    expect(a.dedans).toEqual([])
+  })
+
+  it("le nom de l'archive et sa phrase disent le compte", () => {
+    expect(nomDuLot(12)).toBe("qrowg-lot-12.zip")
+    expect(phraseDuLot(0, "png")).toContain("Collez votre liste")
+    expect(phraseDuLot(1, "png")).toContain("1 fichier PNG")
+    expect(phraseDuLot(12, "svg")).toContain("12 fichiers SVG (vectoriel)")
+  })
+})
+
 describe("qui a droit à la planche", () => {
   it("la capacité vendue décide, pas un rang écrit à la main", () => {
     // La grille publique promet « Création en masse par import CSV » au palier le
@@ -186,6 +239,18 @@ describe("garde : la planche reste branchée", () => {
     for (const moteur of ["./batchQr", "./impositionLayout", "./printSupports", "./fabriqueDeLaPlanche"]) {
       expect(ecran, `${moteur} n'est plus appelé`).toContain(moteur)
     }
+  })
+
+  it("les deux sorties sont offertes, et leurs bibliothèques chargées au clic", () => {
+    const ecran = ici("PlancheDeQr.tsx")
+    expect(ecran, "la feuille à découper").toContain("fabriquerLaPlanche(")
+    expect(ecran, "les fichiers séparés").toContain("fabriquerLeLot(")
+    // jspdf et jszip pèsent lourd : ils n'entrent dans aucun paquet avant le
+    // clic. Un import statique les mettrait dans le bundle du Studio, chargé à
+    // chaque ouverture de l'écran.
+    expect(ecran).toContain('await import("jspdf")')
+    expect(ecran).toContain('await import("jszip")')
+    expect(ecran).not.toMatch(/^import .*from "js(pdf|zip)"/m)
   })
 
   it("et la fabrication reste hors du composant, donc jouable", () => {

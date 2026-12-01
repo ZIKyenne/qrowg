@@ -823,7 +823,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
 
       <PlancheDeQr open={plancheOuverte} onClose={() => setPlancheOuverte(false)} verrou={verrouDeLaPlanche}
         surVerrou={v => { setPlancheOuverte(false); setUpsell(v) }}
-        genererQr={(valeur, px) => getQRBlob({ data: valeur, fg, bg, ecc: effectiveEcc, style: { ...renderStyle, transparent: false }, size: px }, "png")} />
+        genererQr={(valeur, px, ext) => getQRBlob({ data: valeur, fg, bg, ecc: effectiveEcc, style: { ...renderStyle, transparent: false }, size: px }, ext)} />
 
       {/* La bibliothèque complète des styles vit dans son fichier (v424) : le
           cliquet de taille ne laisse pas monter le plafond du Studio. */}

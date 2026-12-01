@@ -97,6 +97,60 @@ export async function fabriquerLaPlanche(
   return { ok: true, posees, pages: grille.pages }
 }
 
+/** Ce que le moteur demande à une archive ZIP — un seul geste. */
+export type Archive = {
+  file: (nom: string, contenu: Blob) => void
+}
+
+/**
+ * L’autre sortie du lot : un fichier par ligne, dans une archive. Le
+ * commerçant qui confie ses QR à un imprimeur lui envoie des fichiers, pas une
+ * planche déjà composée.
+ *
+ * Même règle que la planche : un seul QR manquant et RIEN ne part. Une archive
+ * à trous se découvre à l’ouverture, souvent chez l’imprimeur.
+ */
+export async function fabriquerLeLot(
+  archive: Archive,
+  lignes: readonly Ligne[],
+  noms: readonly string[],
+  dessiner: (valeur: string) => Promise<Blob | null>,
+): Promise<Resultat> {
+  const demandes = lignes.length
+  if (!demandes) return { ok: false, refus: "Collez d’abord votre liste.", posees: 0, demandes: 0 }
+  if (noms.length !== demandes) return { ok: false, refus: "Un nom de fichier manque. Réessayez.", posees: 0, demandes }
+
+  let posees = 0
+  for (let n = 0; n < demandes; n++) {
+    const blob = await dessiner(lignes[n].value)
+    if (!blob) continue
+    archive.file(noms[n], blob)
+    posees++
+  }
+  if (posees < demandes) {
+    return {
+      ok: false,
+      refus: posees === 0
+        ? "Aucun QR n’a pu être dessiné. Réessayez dans un instant."
+        : `${demandes - posees} QR sur ${demandes} n’ont pas pu être dessinés : l’archive n’a pas été téléchargée.`,
+      posees, demandes,
+    }
+  }
+  return { ok: true, posees, pages: 0 }
+}
+
+/** Le nom de l’archive : le nombre de QR. */
+export function nomDuLot(combien: number): string {
+  return `qrowg-lot-${combien}.zip`
+}
+
+/** Ce que l'écran annonce pour l'archive : combien de fichiers, et lesquels. */
+export function phraseDuLot(combien: number, ext: "png" | "svg"): string {
+  if (combien <= 0) return "Collez votre liste pour voir combien de fichiers cela fait."
+  const nom = ext === "svg" ? "SVG (vectoriel)" : "PNG"
+  return `${combien} fichier${combien > 1 ? "s" : ""} ${nom} dans une archive, nommés d'après vos étiquettes.`
+}
+
 /** Le nom du fichier : le format de la feuille et le nombre de QR. */
 export function nomDeLaPlanche(plancheId: string, combien: number): string {
   return `qrowg-planche-${plancheId}-${combien}.pdf`

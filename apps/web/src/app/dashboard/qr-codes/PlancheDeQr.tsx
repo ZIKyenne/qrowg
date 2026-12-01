@@ -30,11 +30,11 @@ import { Modal } from "@/components/ui/Modal"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { Printer } from "lucide-react"
 import { Button } from "@/components/ui/Button"
-import { parseBatchInput } from "./batchQr"
+import { parseBatchInput, batchFilenames } from "./batchQr"
 import { impositionLayout } from "./impositionLayout"
 import { supportById, pageMmOf } from "./printSupports"
 import { blobToDataUrl, downloadBlob } from "./qrRender"
-import { fabriquerLaPlanche, nomDeLaPlanche, phraseDeLaPlanche } from "./fabriqueDeLaPlanche"
+import { fabriquerLaPlanche, fabriquerLeLot, nomDeLaPlanche, nomDuLot, phraseDeLaPlanche, phraseDuLot } from "./fabriqueDeLaPlanche"
 import type { Verrou } from "./droitsDuStudio"
 
 /** Les planches proposées, prises au catalogue des supports imprimables. */
@@ -44,12 +44,18 @@ export const TAILLES_MM = [30, 40, 50] as const
 /** Marge de la page et gouttière entre deux QR (mm) — de quoi passer le massicot. */
 const MARGE_MM = 10
 const GOUTTIERE_MM = 5
+/**
+ * La taille d'un QR livré en fichier : 1024 px, de quoi tenir une affiche. Ce
+ * n'est pas la planche, où la taille se déduit des millimètres imprimés — ici
+ * c'est l'imprimeur qui décide de la taille finale.
+ */
+const pxPourFichier = 1024
 
 type Props = {
   open: boolean
   onClose: () => void
-  /** Génère le QR d'une valeur, dans le style courant, à cette taille en pixels. */
-  genererQr: (valeur: string, taillePx: number) => Promise<Blob | null>
+  /** Génère le QR d'une valeur, dans le style courant, à cette taille et dans ce format. */
+  genererQr: (valeur: string, taillePx: number, ext: "png" | "svg") => Promise<Blob | null>
   /** `null` quand la formule ouvre la fonction ; sinon la formule qui l'ouvre. */
   verrou: Verrou | null
   surVerrou: (v: Verrou) => void
@@ -80,6 +86,8 @@ export function BoutonPlanche({ verrou, onOuvrir }: { verrou: Verrou | null; onO
 
 export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerrou, max = 500 }: Props) {
   const [texte, setTexte] = useState("")
+  const [sortie, setSortie] = useState<"planche" | "fichiers">("planche")
+  const [ext, setExt] = useState<"png" | "svg">("png")
   const [tailleMm, setTailleMm] = useState<number>(40)
   const [plancheId, setPlancheId] = useState<string>("a4")
   const [traitsDeCoupe, setTraitsDeCoupe] = useState(true)
@@ -105,28 +113,58 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
     color: actif ? "var(--accent)" : "var(--ink)",
   })
 
+  /** La planche composée : un PDF à imprimer et à massicoter. */
+  async function fabriquerUnePlanche() {
+    const { jsPDF } = await import("jspdf")
+    const pdf = new jsPDF({ unit: "mm", orientation: pageMm.w > pageMm.h ? "l" : "p", format: [pageMm.w, pageMm.h] })
+    let n = 0
+    const r = await fabriquerLaPlanche(
+      pdf,
+      { lignes: lu.rows, pageMm, tailleMm, traitsDeCoupe, margeMm: MARGE_MM, gouttiereMm: GOUTTIERE_MM },
+      async (valeur, px) => {
+        const blob = await genererQr(valeur, px, "png")
+        setFait(++n)
+        return blob ? await blobToDataUrl(blob) : null
+      },
+    )
+    if (!r.ok) return r.refus
+    downloadBlob(pdf.output("blob"), nomDeLaPlanche(plancheId, combien))
+    return null
+  }
+
+  /** Les fichiers séparés : ce qu'un imprimeur demande, un QR par fichier. */
+  async function fabriquerDesFichiers() {
+    const JSZip = (await import("jszip")).default
+    const zip = new JSZip()
+    let n = 0
+    const r = await fabriquerLeLot(
+      zip,
+      lu.rows,
+      batchFilenames(lu.rows, ext),
+      async valeur => {
+        // Un SVG n'a pas de résolution : sa taille n'est qu'une boîte de départ.
+        const blob = await genererQr(valeur, pxPourFichier, ext)
+        setFait(++n)
+        return blob
+      },
+    )
+    if (!r.ok) return r.refus
+    downloadBlob(await zip.generateAsync({ type: "blob" }), nomDuLot(combien))
+    return null
+  }
+
   async function generer() {
     if (verrou) { surVerrou(verrou); return }
     if (combien === 0 || occupe) return
     setOccupe(true); setFait(0); setRefus("")
     try {
-      const { jsPDF } = await import("jspdf")
-      const pdf = new jsPDF({ unit: "mm", orientation: pageMm.w > pageMm.h ? "l" : "p", format: [pageMm.w, pageMm.h] })
-      let n = 0
-      const r = await fabriquerLaPlanche(
-        pdf,
-        { lignes: lu.rows, pageMm, tailleMm, traitsDeCoupe, margeMm: MARGE_MM, gouttiereMm: GOUTTIERE_MM },
-        async (valeur, px) => {
-          const blob = await genererQr(valeur, px)
-          setFait(++n)
-          return blob ? await blobToDataUrl(blob) : null
-        },
-      )
-      if (!r.ok) { setRefus(r.refus); return }
-      downloadBlob(pdf.output("blob"), nomDeLaPlanche(plancheId, combien))
+      const refusDit = sortie === "planche" ? await fabriquerUnePlanche() : await fabriquerDesFichiers()
+      if (refusDit) { setRefus(refusDit); return }
       onClose()
     } catch {
-      setRefus("La planche n'a pas pu être fabriquée. Réessayez dans un instant.")
+      setRefus(sortie === "planche"
+        ? "La planche n'a pas pu être fabriquée. Réessayez dans un instant."
+        : "L'archive n'a pas pu être fabriquée. Réessayez dans un instant.")
     } finally { setOccupe(false) }
   }
 
@@ -135,7 +173,9 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
       footer={<>
         <Button variant="ghost" onClick={onClose} disabled={occupe}>Annuler</Button>
         <Button variant="primary" onClick={generer} loading={occupe} disabled={combien === 0}>
-          {occupe ? `Dessin ${fait}/${combien}…` : `Télécharger la planche (${combien})`}
+          {occupe
+            ? `Dessin ${fait}/${combien}…`
+            : sortie === "planche" ? `Télécharger la feuille (${combien})` : `Télécharger les fichiers (${combien})`}
         </Button>
       </>}>
       <p style={{ margin: "0 0 10px", lineHeight: 1.6, fontSize: 13.5 }}>
@@ -162,29 +202,48 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
         className="ui-textarea qz-liste"
       />
 
+      {/* Deux sorties, deux besoins : imprimer soi-même, ou confier à un imprimeur. */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12 }}>
-        <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Feuille</span>
-        {PLANCHES.map(id => (
-          <button key={id} type="button" aria-pressed={plancheId === id} onClick={() => setPlancheId(id)} style={bouton(plancheId === id)}>
-            {supportById(id)?.label ?? id}
-          </button>
-        ))}
+        <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Sortie</span>
+        <button type="button" aria-pressed={sortie === "planche"} onClick={() => setSortie("planche")} style={bouton(sortie === "planche")}>Une feuille à découper</button>
+        <button type="button" aria-pressed={sortie === "fichiers"} onClick={() => setSortie("fichiers")} style={bouton(sortie === "fichiers")}>Des fichiers (ZIP)</button>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
-        <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Taille</span>
-        {TAILLES_MM.map(s => (
-          <button key={s} type="button" aria-pressed={tailleMm === s} onClick={() => setTailleMm(s)} style={bouton(tailleMm === s)}>{s} mm</button>
-        ))}
-      </div>
+      {sortie === "planche" ? (
+        <>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
+            <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Feuille</span>
+            {PLANCHES.map(id => (
+              <button key={id} type="button" aria-pressed={plancheId === id} onClick={() => setPlancheId(id)} style={bouton(plancheId === id)}>
+                {supportById(id)?.label ?? id}
+              </button>
+            ))}
+          </div>
 
-      <label className="cible-doigt" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, minHeight: 44, cursor: "pointer", color: "var(--ink)", fontSize: 13 }}>
-        <input type="checkbox" checked={traitsDeCoupe} onChange={e => setTraitsDeCoupe(e.target.checked)} style={{ accentColor: "var(--accent)", width: 18, height: 18 }} />
-        Traits de coupe autour de chaque QR
-      </label>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
+            <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Taille</span>
+            {TAILLES_MM.map(s => (
+              <button key={s} type="button" aria-pressed={tailleMm === s} onClick={() => setTailleMm(s)} style={bouton(tailleMm === s)}>{s} mm</button>
+            ))}
+          </div>
+
+          <label className="cible-doigt" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, minHeight: 44, cursor: "pointer", color: "var(--ink)", fontSize: 13 }}>
+            <input type="checkbox" checked={traitsDeCoupe} onChange={e => setTraitsDeCoupe(e.target.checked)} style={{ accentColor: "var(--accent)", width: 18, height: 18 }} />
+            Traits de coupe autour de chaque QR
+          </label>
+        </>
+      ) : (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
+          <span style={{ color: MUTED, fontSize: 12.5, minWidth: 58 }}>Format</span>
+          <button type="button" aria-pressed={ext === "png"} onClick={() => setExt("png")} style={bouton(ext === "png")}>PNG</button>
+          <button type="button" aria-pressed={ext === "svg"} onClick={() => setExt("svg")} style={bouton(ext === "svg")}>SVG (vectoriel)</button>
+        </div>
+      )}
 
       <p style={{ color: MUTED, fontSize: 12, margin: "10px 0 0", lineHeight: 1.5 }}>
-        {phraseDeLaPlanche(combien, grille.perPage, grille.pages, planche.label)}
+        {sortie === "planche"
+          ? phraseDeLaPlanche(combien, grille.perPage, grille.pages, planche.label)
+          : phraseDuLot(combien, ext)}
         {lu.truncated && ` Limité à ${max} : le reste de la liste est ignoré.`}
         {verrou && ` ${verrou.phrase}`}
       </p>
