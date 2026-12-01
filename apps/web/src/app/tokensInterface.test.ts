@@ -96,11 +96,22 @@ describe("palette « Calme » — contraste", () => {
 describe("couche « Calme » — plus d'effets perpétuels", () => {
   const calme = CSS.slice(CSS.indexOf("COUCHE « CALME »"))
 
-  it("existe et neutralise halos, gloss, sheen et particules décoratives", () => {
-    expect(calme.length).toBeGreaterThan(100)
-    for (const sel of [".qb-halo", ".dam-gloss", ".qb-sheen", ".da-btn-primary::after"]) {
-      expect(calme).toContain(sel)
+  it("le décor perpétuel n'est plus neutralisé : il n'est plus déclaré", () => {
+    // Cette garde exigeait que la couche NOMME `.qb-halo`, `.dam-gloss` et
+    // `.qb-sheen` pour les éteindre. Elle était verte, et elle ne prouvait rien :
+    // mesuré le 1er décembre, aucun fichier du dépôt n'écrivait plus ces classes.
+    // La couche éteignait un décor que personne ne portait, et ce test certifiait
+    // l'extinction d'un fantôme (voir `lib/styleQuiVise.test.ts`).
+    //
+    // La règle est maintenant plus forte, et vérifiable : ces classes ne sont
+    // plus DÉCLARÉES. Un sélecteur absent n'a pas besoin d'être éteint.
+    for (const mort of [".qb-halo", ".qb-gloss", ".qb-sheen", ".dam-halo", ".dam-gloss", ".dam-sheen"]) {
+      expect(CSS, `${mort} est revenu dans la feuille`).not.toContain(mort + " ")
+      expect(CSS, `${mort} est revenu dans une liste de sélecteurs`).not.toContain(mort + ",")
     }
+    // Ce qui reste a un porteur : les pseudo-éléments de la famille DA.
+    expect(calme.length).toBeGreaterThan(100)
+    expect(calme).toContain(".da-btn-primary::after")
     expect(calme).toMatch(/display:\s*none\s*!important/)
   })
 

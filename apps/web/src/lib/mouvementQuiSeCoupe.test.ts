@@ -161,8 +161,16 @@ describe("garde de classe : les deux moitiés du système disent la même chose"
   })
 
   it("le balayage voit bien la feuille — sinon il ne prouve rien", () => {
-    expect(blocsReduits().length, "des blocs reduced-motion dans la feuille").toBeGreaterThan(10)
-    expect([...CSS.matchAll(/@keyframes\s+[\w-]+/g)].length, "et des images-clés").toBeGreaterThan(20)
+    // Ce plancher était à onze blocs. Il est descendu à huit le 1er décembre, et
+    // c'est une bonne nouvelle : les huit blocs retirés protégeaient des classes
+    // que PERSONNE ne portait plus — `.qb-halo`, `.kpi-dotring`, `.qlogo-gold` et
+    // leurs familles. Une protection sans protégé n'est pas une protection ;
+    // `lib/styleQuiVise.test.ts` interdit qu'elles reviennent.
+    expect(blocsReduits().length, "des blocs reduced-motion dans la feuille").toBeGreaterThan(6)
+    // Vingt-huit images-clés déclarées, sept jouées. Les vingt-et-une autres
+    // n'étaient appelées que par les classes mortes ci-dessus ; elles partent
+    // avec elles, et `styleQuiVise` refuse qu'une image-clé reste sans joueur.
+    expect([...CSS.matchAll(/@keyframes\s+[\w-]+/g)].length, "et des images-clés").toBeGreaterThan(4)
     expect(variable("base"), "et les variables se lisent").toBeTruthy()
     // Et le lecteur de blocs sait dire non : une feuille sans règle n'en rend aucune.
     expect(CSS.includes("prefers-reduced-motion"), "sans quoi tout le reste est vide").toBe(true)

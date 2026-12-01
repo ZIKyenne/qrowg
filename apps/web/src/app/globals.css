@@ -269,8 +269,6 @@ body::before {
   background: var(--bg);
 }
 
-.bg-canvas { background: var(--bg); }
-
 /* Scène de travail (aperçu de page, QR, support d'impression) : trame 24 px et
    halo d'accent DERRIÈRE l'objet — c'est le seul endroit où la trame subsiste. */
 .stage-grid {
@@ -526,12 +524,10 @@ summary {
 
 /* Keyframes canoniques (remplaceront progressivement spin ×28, fadeUp ×8, …). */
 @keyframes mo-spin    { to { transform: rotate(360deg) } }
-@keyframes mo-fade-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes mo-fade-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
 @keyframes mo-pop-in  { from { opacity: 0; transform: scale(.94) } to { opacity: 1; transform: scale(1) } }
 @keyframes mo-slide-up{ from { opacity: 0; transform: translateY(100%) } to { opacity: 1; transform: translateY(0) } }
 @keyframes mo-pulse   { 0%, 100% { opacity: 1 } 50% { opacity: .5 } }
-@keyframes mo-ring    { 0% { box-shadow: 0 0 0 0 rgba(57,255,143,.5) } 70% { box-shadow: 0 0 0 8px rgba(57,255,143,0) } 100% { box-shadow: 0 0 0 0 rgba(57,255,143,0) } }
 
 /* Page QR Dynamique : 2 colonnes sur desktop (saisie à gauche · panneau résultat collant à droite).
    Pas de row-gap : on conserve les marges internes existantes des blocs. */
@@ -544,16 +540,14 @@ summary {
 
 /* Classes utilitaires — la façon recommandée d'animer (composent le système). */
 .mo-spin     { animation: mo-spin 700ms linear infinite; }
-.mo-fade-in  { animation: mo-fade-in var(--mo-base) var(--mo-ease-standard) backwards; }
 .mo-fade-up  { animation: mo-fade-up var(--mo-base) var(--mo-ease-entrance) backwards; }
 .mo-pop-in   { animation: mo-pop-in var(--mo-base) var(--mo-ease-spring) backwards; }
 .mo-pulse    { animation: mo-pulse 1.8s ease-in-out infinite; }
-.mo-ring     { animation: mo-ring 2s ease-out infinite; }
 
 /* Accessibilité : le Motion System respecte reduced-motion par construction. */
 @media (prefers-reduced-motion: reduce) {
-  .mo-spin, .mo-fade-in, .mo-fade-up, .mo-pop-in, .mo-pulse, .mo-ring { animation: none !important; }
-  .mo-fade-in, .mo-fade-up, .mo-pop-in { opacity: 1 !important; transform: none !important; }
+  .mo-spin, .mo-fade-up, .mo-pop-in, .mo-pulse { animation: none !important; }
+  .mo-fade-up, .mo-pop-in { opacity: 1 !important; transform: none !important; }
 
   /* …mais « par construction » voulait dire « par CLASSE ». Une feuille de style
      ne peut viser que ce qu'elle connaît, et le produit pose 117 animations en
@@ -566,7 +560,6 @@ summary {
      `backwards` ne s'applique plus quand l'animation est coupée, l'élément
      revient donc à son état naturel, qui est visible (lot v133). */
   [style*="animation"] { animation: none !important; }
-  [style*="animation"].mo-fade-in,
   [style*="animation"].mo-fade-up,
   [style*="animation"].mo-pop-in { opacity: 1 !important; transform: none !important; }
 
@@ -575,136 +568,8 @@ summary {
   .skeleton { animation: none !important; }
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   QR Codes Studio — boutons dorés (handoff « Boutons QROWG »). Or e8c877→c9a24d,
-   micro-interactions 160–420 ms, halo respirant derrière les primaires. Classes
-   (hover/press/focus impossibles en inline). aria-hidden sur halo/gloss/sheen.
-   ════════════════════════════════════════════════════════════════════════════ */
-@keyframes qbGlow  { 0%{opacity:.45;transform:scale(.97)} 50%{opacity:.9;transform:scale(1.03)} 100%{opacity:.45;transform:scale(.97)} }
-@keyframes qbSheen { 0%{transform:translateX(-150%) skewX(-18deg);opacity:0} 14%{opacity:.75} 100%{transform:translateX(320%) skewX(-18deg);opacity:0} }
-.qb-halo { position:absolute; inset:-8px; border-radius:14px; background:radial-gradient(60% 120% at 50% 50%, rgba(201,162,77,.18), rgba(201,162,77,0) 70%); filter:blur(16px); animation:qbGlow 6s ease-in-out infinite; pointer-events:none; will-change:transform,opacity; }
-/* Primaire or (Télécharger, Enregistrer le style) */
-.qb-gold { position:relative; overflow:hidden; cursor:pointer; width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:15px 24px; border:none; border-radius:12px; background:var(--accent); color:var(--ink-on-accent); font-family:inherit; font-size:15px; font-weight:600; box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 6px 16px -10px rgba(0,0,0,.8); transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.qb-gold:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 12px 26px -10px rgba(201,162,77,.55); }
-.qb-gold:active:not(:disabled) { transform:translateY(0) scale(.975); }
-.qb-gold:disabled { opacity:.55; cursor:not-allowed; }
-.qb-gloss { position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 52%); pointer-events:none; }
-.qb-sheen { position:absolute; top:-20%; bottom:-20%; left:0; width:22%; opacity:0; transform:translateX(-150%) skewX(-18deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6) 50%, rgba(255,255,255,0)); pointer-events:none; }
-.qb-gold:hover:not(:disabled) .qb-sheen { animation:qbSheen .85s cubic-bezier(.3,.7,.3,1) both; }
-.qb-ico { position:relative; z-index:1; display:inline-flex; transition:transform .22s cubic-bezier(.2,.8,.2,1); }
-.qb-gold.qb-dl:hover:not(:disabled) .qb-ico { transform:translateY(2px); }
-.qb-gold.qb-save:hover:not(:disabled) .qb-ico { transform:scale(1.3); }
-/* Pilule contour (Publier & CTA d'assistant) */
-.qb-pill { position:relative; overflow:hidden; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(232,200,119,.35); border-radius:999px; padding:8px 18px; background:linear-gradient(135deg, rgba(232,200,119,.16), rgba(201,162,77,.1)); color:var(--gold-light); font-family:inherit; font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none; transition:background .22s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.qb-pill:hover:not(:disabled) { background:var(--accent); border-color:rgba(232,200,119,.9); color:var(--ink-on-accent); transform:translateY(-1px); box-shadow:0 6px 16px -8px rgba(201,162,77,.6); }
-.qb-pill:active:not(:disabled) { transform:scale(.96); }
-/* Trio secondaire (Tester / Copier / Ouvrir) */
-.qb-ghost { position:relative; overflow:hidden; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; padding:11px 14px; border:1px solid var(--surface-2); border-radius:12px; background:rgba(255,255,255,.025); color:var(--muted); font-family:inherit; font-size:13px; font-weight:500; text-decoration:none; transition:background .22s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.qb-ghost:hover:not(:disabled) { background:rgba(232,200,119,.07); border-color:rgba(232,200,119,.45); color:var(--gold-light); }
-.qb-ghost:active:not(:disabled) { transform:scale(.97); }
-.qb-ghost .qb-ico { transition:transform .24s cubic-bezier(.2,.8,.2,1); }
-.qb-ghost:hover:not(:disabled) .qb-ico { transform:scale(1.18); }
-/* Fantôme (Appliquer à tous) */
-.qb-phantom { position:relative; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; border:1px solid transparent; border-radius:12px; background:transparent; color:var(--muted); font-family:inherit; font-size:13px; font-weight:500; transition:background .22s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.qb-phantom:hover:not(:disabled) { background:rgba(255,255,255,.05); border-color:var(--line-strong); color:var(--ink); }
-.qb-phantom:active:not(:disabled) { transform:scale(.98); }
-.qb-gold:focus-visible, .qb-pill:focus-visible, .qb-ghost:focus-visible, .qb-phantom:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.35); }
-@media (prefers-reduced-motion: reduce) {
-  .qb-halo { animation:none; }
-  .qb-gold:hover .qb-sheen { animation:none; }
-  .qb-gold, .qb-pill, .qb-ghost, .qb-phantom, .qb-ico { transition:background .22s ease, color .2s ease, border-color .22s ease; }
-}
-
-/* En-tête QR Codes Studio — QR Dynamique (secondaire) + Nouvelle page + QR (primaire or, halo) */
-.qb-hsec { position:relative; overflow:hidden; cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border:1px solid rgba(232,200,119,.28); border-radius:9px; background-color:var(--surface); background-image:linear-gradient(135deg, rgba(232,200,119,.1), rgba(201,162,77,.05)); color:var(--gold-light); font-family:inherit; font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.qb-hsec:hover { background-image:linear-gradient(135deg, rgba(232,200,119,.22), rgba(201,162,77,.12)); border-color:rgba(232,200,119,.7); color:var(--gold-light); transform:translateY(-2px); box-shadow:0 10px 22px -12px rgba(201,162,77,.6); }
-.qb-hsec:active { transform:scale(.97); }
-.qb-hsec .qb-ico { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
-.qb-hsec:hover .qb-ico { transform:rotate(-20deg) scale(1.1); }
-.qb-hpri { position:relative; overflow:hidden; cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:9px 17px; border:none; border-radius:9px; background:var(--accent); color:var(--ink-on-accent); font-family:inherit; font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap; box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 6px 16px -10px rgba(0,0,0,.8); transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.qb-hpri:hover { transform:translateY(-2px); box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 12px 26px -10px rgba(201,162,77,.55); }
-.qb-hpri:active { transform:translateY(0) scale(.975); }
-.qb-hpri:hover .qb-sheen { animation:qbSheen .85s cubic-bezier(.3,.7,.3,1) both; }
-.qb-hpri .qb-ico { position:relative; z-index:1; transition:transform .26s cubic-bezier(.2,.8,.2,1); }
-.qb-hpri:hover .qb-ico { transform:rotate(90deg) scale(1.1); }
-.qb-hsec:focus-visible, .qb-hpri:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.35); }
-@media (prefers-reduced-motion: reduce) {
-  .qb-hpri:hover .qb-sheen { animation:none; }
-  .qb-hsec, .qb-hpri, .qb-hsec .qb-ico, .qb-hpri .qb-ico { transition:background .24s ease, color .2s ease, border-color .22s ease; }
-}
-
 /* Compteurs d'en-tête QR Codes Studio — indicateurs animés (boucles désynchronisées, décoratives) */
-@keyframes kpiPulseDot { 0%{transform:scale(1);opacity:.55} 50%{transform:scale(1.35);opacity:1} 100%{transform:scale(1);opacity:.55} }
-@keyframes kpiDotRing  { 0%{transform:scale(.85);opacity:.55} 70%{transform:scale(1.9);opacity:0} 100%{transform:scale(1.9);opacity:0} }
-@keyframes kpiBarShine { 0%{transform:translateX(-120%)} 60%{transform:translateX(360%)} 100%{transform:translateX(360%)} }
-@keyframes kpiScanLine { 0%{transform:translateY(0);opacity:0} 12%{opacity:1} 50%{transform:translateY(14px);opacity:1} 62%{opacity:0} 100%{transform:translateY(0);opacity:0} }
-@keyframes kpiScanRing { 0%{transform:scale(.9);opacity:0} 35%{opacity:.45} 100%{transform:scale(1.45);opacity:0} }
 .kpi-chip { position:relative; overflow:hidden; display:flex; align-items:center; gap:8px; padding:7px 11px; border-radius:9px; background:linear-gradient(180deg,var(--surface-2) 0%,#121009 100%); border:1px solid var(--line-strong); }
-.kpi-dotring  { animation:kpiDotRing 3.2s ease-out infinite; }
-.kpi-dotcore  { animation:kpiPulseDot 3.2s ease-in-out infinite; }
-.kpi-barshine { animation:kpiBarShine 5s ease-in-out infinite; }
-.kpi-scanline { animation:kpiScanLine 3.6s ease-in-out infinite; }
-.kpi-scanring { animation:kpiScanRing 3.6s ease-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .kpi-dotring, .kpi-dotcore, .kpi-barshine, .kpi-scanline, .kpi-scanring { animation:none !important; }
-  .kpi-scanline { opacity:.8 !important; }
-}
-
-/* Sélecteurs segmentés dorés (aperçu QR/Carte/Affiche + onglets Personnaliser) : focus + reduced-motion */
-.qv-tab:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.3); border-radius:9px; }
-@media (prefers-reduced-motion: reduce) { .qv-ind { transition-duration:.01ms !important; } }
-
-/* Contrôles panneau Style — « Générer une palette » (secondaire or + étincelles animées) */
-.qb-gen { position:relative; overflow:hidden; cursor:pointer; width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 18px; border:1px solid rgba(232,200,119,.26); border-radius:12px; background-color:var(--surface-2); background-image:linear-gradient(135deg, rgba(232,200,119,.09), rgba(201,162,77,.04)); color:var(--gold-light); font-family:inherit; font-size:14px; font-weight:600; white-space:nowrap; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.qb-gen:hover:not(:disabled) { background-image:linear-gradient(135deg, rgba(232,200,119,.22), rgba(201,162,77,.1)); border-color:rgba(232,200,119,.65); color:var(--gold-light); transform:translateY(-1px); box-shadow:0 8px 20px -12px rgba(201,162,77,.6); }
-.qb-gen:active:not(:disabled) { transform:scale(.97); }
-.qb-gen:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.3); }
-@keyframes qbTwinkleA { 0%{transform:scale(1) rotate(0);opacity:.8} 45%{transform:scale(1.18) rotate(18deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:.8} }
-@keyframes qbTwinkleB { 0%{transform:scale(.7);opacity:.35} 35%{transform:scale(1.1);opacity:1} 70%{transform:scale(.7);opacity:.35} 100%{transform:scale(.7);opacity:.35} }
-.qb-star-a { animation:qbTwinkleA 3.4s ease-in-out infinite; }
-.qb-star-b { animation:qbTwinkleB 3.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .qb-star-a, .qb-star-b { animation:none; } .qb-gen { transition:background .24s ease, color .2s ease, border-color .22s ease; } }
-
-/* Corrections DA (page QR Codes Studio) — respirations dorées décoratives (halo état actif + passage lumineux du bandeau) */
-@keyframes omBreath { 0%,100% { opacity:.35; transform:scale(.9); } 50% { opacity:.9; transform:scale(1.35); } }
-@keyframes omBar    { 0% { transform:translateY(-120%); } 100% { transform:translateY(320%); } }
-.om-breath { animation:omBreath 3.2s ease-in-out infinite; }
-.om-bar    { animation:omBar 2.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .om-breath, .om-bar { animation:none !important; } }
-
-/* Corrections DA §10 — marque QR du header : tuile animée (voile lumineux 5s + halo qui respire + un module qui s'allume) */
-@keyframes omSweep { 0% { transform:translateX(-140%) skewX(-18deg); opacity:0; } 12% { opacity:.9; } 40%,100% { transform:translateX(240%) skewX(-18deg); opacity:0; } }
-@keyframes omHalo  { 0%,100% { opacity:.3; transform:scale(.94); } 50% { opacity:.75; transform:scale(1.06); } }
-@keyframes omBlink { 0%,62%,100% { opacity:.35; } 72%,88% { opacity:1; } }
-.om-sweep { animation:omSweep 5s cubic-bezier(.4,0,.2,1) infinite; }
-.om-halo  { animation:omHalo 6s ease-in-out infinite; }
-.om-blink { animation:omBlink 5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .om-sweep, .om-halo, .om-blink { animation:none !important; } .om-sweep { opacity:0 !important; } }
-
-/* Logotype QROWG de la sidebar (handoff « Logo QROWG » — traitement 1b : mot ivoire, or sur le Q,
-   repère à contour transparent, lueur diagonale confinée au repère). Joue au montage de la sidebar. */
-@keyframes omPop        { 0% { transform:scale(.3); opacity:0; } 62% { transform:scale(1.14); opacity:1; } 100% { transform:scale(1); opacity:1; } }
-@keyframes omRise       { from { transform:translateY(112%) skewY(3deg); opacity:0; } to { transform:translateY(0) skewY(0); opacity:1; } }
-@keyframes omGoldSettle { 0% { clip-path:inset(0 100% 0 0); } 46% { clip-path:inset(0 -4% 0 0); } 64% { clip-path:inset(0 -4% 0 0); } 100% { clip-path:inset(0 79% 0 0); } }
-@keyframes omShift      { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
-@keyframes omDiag       { 0% { transform:translateX(-170%) rotate(18deg); } 24% { transform:translateX(360%) rotate(18deg); } 100% { transform:translateX(360%) rotate(18deg); } }
-.qlogo-frame { animation:omPop .52s cubic-bezier(.34,1.4,.5,1) both; }
-.qlogo-pop   { animation:omPop .46s cubic-bezier(.34,1.4,.5,1) both; }
-.qlogo-rise  { animation:omRise .58s cubic-bezier(.2,.85,.2,1) both; }
-.qlogo-gold  { animation:omGoldSettle 2.1s cubic-bezier(.3,.85,.2,1) both, omShift 9s linear infinite; animation-delay:.34s, 2.6s; }
-.qlogo-blink { animation:omBlink 5s ease-in-out infinite; animation-delay:.6s; }
-.qlogo-glow  { animation:omDiag 6.5s cubic-bezier(.42,0,.3,1) infinite both; animation-delay:2.2s; }
-@media (prefers-reduced-motion: reduce) {
-  .qlogo-frame, .qlogo-pop, .qlogo-rise, .qlogo-gold, .qlogo-blink, .qlogo-glow { animation:none !important; }
-}
-
-/* Corrections DA §04 — Recherche & filtres (page QR Codes Studio) : champs charbon chaud, rayon 11, focus doré */
-.da-field { background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; color:var(--ink); caret-color:var(--gold-light); outline:none; transition:border-color .2s ease, box-shadow .2s ease; }
-.da-field::placeholder { color:#7d766c; }
-.da-field:focus { border-color:rgba(232,200,119,.42); box-shadow:0 0 0 3px rgba(232,200,119,.1); }
-.da-select { background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; color:var(--muted); outline:none; cursor:pointer; transition:border-color .2s ease, box-shadow .2s ease, color .2s ease; }
-.da-select:hover { border-color:rgba(232,200,119,.4); color:var(--ink); }
-.da-select:focus { border-color:rgba(232,200,119,.42); box-shadow:0 0 0 3px rgba(232,200,119,.1); }
 
 /* Corrections DA §07 — famille de pills unique (compteur liste + bascule Archives) */
 .da-pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; min-height:32px; padding:4px 12px; font-size:11px; font-weight:600; letter-spacing:.02em; border:1px solid var(--line-strong); background:transparent; color:var(--muted); cursor:pointer; transition:border-color .2s ease, color .2s ease, background .2s ease; white-space:nowrap; }
@@ -814,16 +679,6 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 @media (prefers-reduced-motion: reduce) { .da-halo-wrap::before { animation:none !important; } .da-btn-primary::after { display:none; } .da-btn-primary:hover, .da-btn-ghost:hover, .da-btn-neutral:hover { transform:none; } }
 
 /* ── Page Médias (DA dorée) — boutons & contrôles (handoff « Boutons Médias ») ── */
-@keyframes damSheen { 0% { transform:translateX(-150%) skewX(-18deg); opacity:0; } 14% { opacity:.75; } 100% { transform:translateX(320%) skewX(-18deg); opacity:0; } }
-.dam-halo { position:absolute; inset:-8px; border-radius:14px; background:radial-gradient(60% 120% at 50% 50%, rgba(201,162,77,.18), rgba(201,162,77,0) 70%); filter:blur(16px); animation:omHalo 6s ease-in-out infinite; pointer-events:none; }
-/* Primaire or (Importer / Utiliser) */
-.dam-primary { position:relative; display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:12px; overflow:hidden; cursor:pointer; border:none; background:var(--accent); color:var(--ink-on-accent); font-size:15px; font-weight:600; font-family:inherit; box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 6px 16px -10px rgba(0,0,0,.8); transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.dam-primary:hover { transform:translateY(-2px); box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 12px 26px -10px rgba(201,162,77,.55); }
-.dam-primary:active { transform:translateY(0) scale(.975); }
-.dam-primary[aria-disabled="true"] { opacity:.55; cursor:default; transform:none; box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -2px 6px rgba(90,62,20,.4) inset, 0 6px 16px -10px rgba(0,0,0,.8); }
-.dam-gloss { position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 52%); pointer-events:none; }
-.dam-sheen { position:absolute; top:-20%; bottom:-20%; left:0; width:22%; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6) 50%, rgba(255,255,255,0)); opacity:0; transform:translateX(-150%) skewX(-18deg); pointer-events:none; }
-.dam-primary:hover .dam-sheen { animation:damSheen .85s cubic-bezier(.3,.7,.3,1) both; }
 /* Onglets segmentés */
 .dam-tabs { display:flex; gap:6px; padding:5px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); }
 .dam-tab { display:flex; align-items:center; gap:9px; padding:9px 17px; border-radius:9px; border:none; cursor:pointer; font-size:14px; font-weight:500; background:transparent; color:var(--muted); font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
@@ -858,9 +713,7 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .dam-selbar-del:active { transform:scale(.97); }
 .dam-selbar-del[aria-disabled="true"] { opacity:.5; cursor:default; transform:none; box-shadow:none; }
 @media (prefers-reduced-motion: reduce) {
-  .dam-halo { animation:none !important; }
-  .dam-primary:hover .dam-sheen { animation:none !important; }
-  .dam-primary:hover, .dam-selbar-sec:hover, .dam-selbar-del:hover, .dam-sel:active, .dam-menu:active, .dam-primary:active { transform:none; }
+  .dam-selbar-sec:hover, .dam-selbar-del:hover, .dam-sel:active, .dam-menu:active { transform:none; }
 }
 
 /* ── Page Templates (DA dorée) — recherche, chips, rail de plans, favori (handoff « Boutons Templates ») ── */
@@ -900,16 +753,6 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 /* Vignette de modèle = bouton « Aperçu » (revue du 9 septembre) : focus dessiné à l'intérieur, la carte coupe ce qui dépasse. */
 .tpl-vignette:focus-visible { outline:none; box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--accent) 70%, transparent); }
 .tpl-vignette:hover { filter:brightness(1.06); }
-
-/* Corrections DA §09 — onglet Supports : CTA Print Studio en carte bronze (plus d'aplat plein) + vignettes de format */
-.da-suppcta { position:relative; overflow:hidden; cursor:pointer; width:100%; display:flex; align-items:center; gap:13px; padding:15px 17px; border-radius:12px; background:linear-gradient(135deg, rgba(232,200,119,.07), rgba(201,162,77,.02)); border:1px solid rgba(232,200,119,.3); transition:background .3s ease, border-color .3s ease; text-align:left; }
-.da-suppcta:hover { background:linear-gradient(135deg, rgba(232,200,119,.12), rgba(201,162,77,.05)); border-color:rgba(232,200,119,.55); }
-.da-suppcta:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.3); }
-.da-suppchev { margin-left:auto; width:8px; height:8px; flex:none; border-right:1.7px solid var(--accent); border-top:1.7px solid var(--accent); transform:rotate(45deg); transition:transform .3s cubic-bezier(.2,.85,.3,1), border-color .24s ease; }
-.da-suppcta:hover .da-suppchev { transform:rotate(45deg) translate(2px,-2px); border-color:var(--gold-light); }
-.da-fmt { cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px; padding:11px 6px; border-radius:12px; background:rgba(255,255,255,.025); border:1px solid var(--line-strong); transition:background .24s ease, border-color .24s ease; }
-.da-fmt:hover { background:rgba(232,200,119,.07); border-color:rgba(232,200,119,.45); }
-.da-fmt:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.3); }
 
 /* ════════════════════════════════════════════════════════════════════════════
    UI PRIMITIVES — Button (components/ui/Button.tsx). Styles en classes pour de
@@ -1443,9 +1286,9 @@ img, video, canvas { max-width: 100%; }
    survol n'existe pas : un bouton qui reste « soulevé » après un toucher est le
    signe d'un site de bureau. On retire le soulèvement, et on enfonce à l'appui. */
 @media (hover: none) {
-  .da-btn-primary:hover, .da-btn-neutral:hover, .da-btn-ghost:hover, .da-btn-secondary:hover,
+  .da-btn-primary:hover, .da-btn-neutral:hover, .da-btn-ghost:hover,
   .ui-btn:hover, .qd-btn:hover { transform: none; }
-  .da-btn-primary:active, .da-btn-neutral:active, .da-btn-ghost:active, .da-btn-secondary:active,
+  .da-btn-primary:active, .da-btn-neutral:active, .da-btn-ghost:active,
   .ui-btn:active, .qd-btn:active, .qd-menu-ligne:active, .qd-nav-link:active, .qd-menu-btn:active {
     transform: scale(.97);
     transition: transform var(--mo-fast) var(--mo-ease-standard);
@@ -1624,7 +1467,7 @@ img, video, canvas { max-width: 100%; }
 .feuille-action:hover, .feuille-action:active { background: var(--qd-hover, rgba(255,255,255,0.06)); }
 .feuille-action:focus-visible { outline: 2px solid var(--qd-gold, var(--accent)); outline-offset: -2px; }
 @media (hover: none) and (prefers-reduced-motion: reduce) {
-  .da-btn-primary:active, .da-btn-neutral:active, .da-btn-ghost:active, .da-btn-secondary:active,
+  .da-btn-primary:active, .da-btn-neutral:active, .da-btn-ghost:active,
   .ui-btn:active, .qd-btn:active, .qd-menu-ligne:active, .qd-nav-link:active, .qd-menu-btn:active {
     transform: none; opacity: .75;
   }
@@ -1859,24 +1702,26 @@ a:focus-visible,
    fins, un or qui ne sert qu'à la sélection et à l'action primaire, des
    animations courtes (150–220 ms), utiles et réversibles.
 
-   Cette couche neutralise ces décors PAR-DESSUS les classes existantes, sans
-   toucher aux composants qui les posent : les vingt fichiers qui écrivent
-   className="qb-halo" restent valides. La retirer rend l'ancien aspect.
+   Cette couche neutralisait ces décors PAR-DESSUS les classes existantes, sans
+   toucher aux composants qui les posaient : « les vingt fichiers qui écrivent
+   className="qb-halo" restent valides », disait cette ligne.
+
+   ── Ce qu'il en reste, et pourquoi (1er décembre) ──────────────────────────
+   Ils ne sont plus valides : ils n'existent plus. Mesuré — zéro fichier du
+   dépôt n'écrit `qb-halo`, ni `qb-sheen`, ni `dam-gloss`, ni aucune des
+   quarante-six classes que cette feuille déclarait encore. Les composants ont
+   été réécrits ; les décors sont partis avec eux ; la feuille, elle, a tout
+   gardé — vingt kilo-octets de sélecteurs qui ne visaient personne, et que deux
+   fichiers de test certifiaient consciencieusement « neutralisés ».
+
+   Alors la couche a changé de nature. Elle ne neutralise plus un décor vivant :
+   le décor est supprimé, et `styleQuiVise.test.ts` interdit qu'il revienne par
+   la feuille sans porteur. Ce qui reste ici est ce qui a encore un porteur :
+   les pseudo-éléments de la famille DA.
    ════════════════════════════════════════════════════════════════════════════ */
 
 /* Halos et reflets : n'existent plus. */
-.qb-halo, .dam-halo, .qb-gloss, .dam-gloss, .qb-sheen, .dam-sheen,
 .da-halo-wrap::before, .da-btn-primary::before, .da-btn-primary::after { display: none !important; }
-
-/* Compteurs, étoiles, respirations : figés. Les éléments restent, immobiles. */
-.kpi-dotring, .kpi-dotcore, .kpi-barshine, .kpi-scanline, .kpi-scanring,
-.qb-star-a, .qb-star-b, .om-breath, .om-sweep, .om-halo, .om-blink { animation: none !important; }
-.kpi-dotring, .kpi-scanline, .kpi-scanring, .om-halo, .om-sweep, .qb-star-a, .qb-star-b { opacity: 0 !important; }
-
-/* Logo : une seule apparition à l'ouverture (pop + montée, moins de 0,6 s),
-   plus de scintillement, plus de balayage, plus d'or qui se déplace. */
-.qlogo-blink, .qlogo-glow { animation: none !important; opacity: 0 !important; }
-.qlogo-gold { animation: omGoldSettle 1.2s cubic-bezier(.3,.85,.2,1) both !important; animation-delay: .3s !important; }
 
 /* ── Le relief des boutons, rendu (lot v184) ────────────────────────────────
    Un bloc posé ici éteignait la famille DA à coups de `!important` :
@@ -1898,20 +1743,17 @@ a:focus-visible,
 
    La pilule et le fantôme gardent leur aplat : leur bloc ci-dessous ne touchait
    ni au relief ni au mouvement, seulement aux couleurs. */
-.qb-pill { background: var(--surface-2) !important; border-color: var(--line-strong) !important; color: var(--ink) !important; }
-.qb-pill:hover:not(:disabled) { background: var(--accent) !important; border-color: var(--accent) !important; color: #15150F !important; }
-.qb-ghost, .da-btn-neutral { background: var(--surface-2) !important; border-color: var(--line-strong) !important; color: var(--ink) !important; }
-.qb-ghost:hover:not(:disabled), .da-btn-neutral:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; background: var(--surface-2) !important; color: var(--ink) !important; }
+.da-btn-neutral { background: var(--surface-2) !important; border-color: var(--line-strong) !important; color: var(--ink) !important; }
+.da-btn-neutral:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; background: var(--surface-2) !important; color: var(--ink) !important; }
 
 /* Champs : fond de champ, contour fin, focus à l'accent. */
-.da-field, .da-select, .ui-input, .ui-textarea, .ui-select {
+.ui-input, .ui-textarea, .ui-select {
   background: var(--field) !important;
   border: 1px solid var(--line) !important;
   border-radius: 9px !important;
   color: var(--ink) !important;
   caret-color: var(--accent) !important;
 }
-.da-field:focus, .da-select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent) !important; }
 
 /* Compteurs d'en-tête : aplat sur surface, contour fin. */
 .kpi-chip { background: var(--surface) !important; border: 1px solid var(--line) !important; }
