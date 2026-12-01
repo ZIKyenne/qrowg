@@ -40,6 +40,22 @@ export function choixNettoye(brut: unknown, places: number): string[] {
   return [...new Set(ids)].slice(0, Math.max(0, places))
 }
 
+/**
+ * Ce QR peut-il être gardé actif ? Seul ce qui tourne AUJOURD'HUI et ne s'arrête
+ * pas de lui-même : un essai expire seul, une pause choisie reste une pause. Un
+ * QR de page sans statut est un QR actif (les plus anciens du produit).
+ *
+ * La liste proposée appliquait cette règle, l'enregistrement ne vérifiait que la
+ * propriété : marquer un lien en essai consommait la seule place du plan
+ * gratuit, et le QR de la vitrine passait en pause (v421). Les deux portes
+ * lisent désormais la même règle.
+ */
+export type AGarder = { status?: string | null; expires_at?: string | null }
+export function estGardable(quoi: "lien" | "page", l: AGarder): boolean {
+  if (quoi === "lien") return l.status === "active" && !l.expires_at
+  return l.status === "active" || l.status == null
+}
+
 /** La colonne manque-t-elle encore ? (migration 20261123120000 non appliquée) */
 export function colonneGardeAbsente(err: { code?: string; message?: string } | null | undefined): boolean {
   if (!err) return false

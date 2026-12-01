@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
-import { gardesDAbord, choixNettoye, colonneGardeAbsente, placesAuRetour } from "./gardeAuRetour"
+import { gardesDAbord, choixNettoye, colonneGardeAbsente, estGardable, placesAuRetour } from "./gardeAuRetour"
 import { planDynamicReconcile } from "./dynamicReconcile"
 import { planPagesReconcile } from "./pauseDesPages"
 
@@ -69,6 +69,43 @@ describe("le choix envoyé par le navigateur est borné", () => {
     expect(colonneGardeAbsente({ code: "PGRST204", message: "Could not find the 'keep_on_downgrade' column" })).toBe(true)
     expect(colonneGardeAbsente({ code: "23505", message: "duplicate key" })).toBe(false)
     expect(colonneGardeAbsente(null)).toBe(false)
+  })
+})
+
+describe("ce qui peut être gardé, et les deux portes qui le lisent", () => {
+  it("un lien : actif et permanent, rien d'autre", () => {
+    expect(estGardable("lien", { status: "active", expires_at: null })).toBe(true)
+    expect(estGardable("lien", { status: "active", expires_at: "2027-01-01T00:00:00Z" }), "un essai expire de lui-même").toBe(false)
+    expect(estGardable("lien", { status: "paused", expires_at: null }), "une pause choisie reste une pause").toBe(false)
+    expect(estGardable("lien", {})).toBe(false)
+  })
+
+  it("un QR de page : actif, ou sans statut — les plus anciens du produit", () => {
+    expect(estGardable("page", { status: "active" })).toBe(true)
+    expect(estGardable("page", { status: null })).toBe(true)
+    expect(estGardable("page", {})).toBe(true)
+    expect(estGardable("page", { status: "paused" })).toBe(false)
+    expect(estGardable("page", { status: "draft" })).toBe(false)
+  })
+
+  it("la liste et l'enregistrement lisent la MÊME règle", () => {
+    // La liste ne proposait que l'actif et le permanent ; l'enregistrement
+    // n'exigeait que la propriété. Marquer un lien en essai consommait la seule
+    // place du plan gratuit, et le QR de la vitrine passait en pause (v421).
+    const route = readFileSync(join(__dirname, "../app/api/abonnement/garde/route.ts"), "utf8")
+    expect(route.match(/estGardable\(/g), "la liste (x2) et la vérification (x1)").toHaveLength(3)
+    expect(route, "la règle est réécrite à la main quelque part").not.toMatch(/status === "active"/)
+  })
+
+  it("et rien n'est écrit avant que TOUT soit vérifié", () => {
+    // Un refus qui a déjà effacé l'ancien choix laisse le compte sans choix du
+    // tout : à l'échéance, le webhook éteint les plus récents sans préavis.
+    const route = readFileSync(join(__dirname, "../app/api/abonnement/garde/route.ts"), "utf8")
+    const verifie = route.indexOf('.select("id, status"')
+    const efface = route.indexOf("keep_on_downgrade: false")
+    expect(verifie, "la vérification a disparu").toBeGreaterThan(0)
+    expect(efface, "l'effacement a disparu").toBeGreaterThan(0)
+    expect(verifie, "la route écrit avant d'avoir tout vérifié").toBeLessThan(efface)
   })
 })
 
