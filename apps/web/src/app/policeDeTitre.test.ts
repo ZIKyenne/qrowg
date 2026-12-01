@@ -135,10 +135,10 @@ export function famillesDeTitrage(): string[] {
  * le droit de porter son propre nom de police. Le test « aucun emploi n'est
  * devenu faux » vérifie la raison, pas seulement le nom du fichier.
  */
-const EMPLOIS: Record<string, string> = {
-  "components/IntroOverlay.tsx":
-    "animation d'intro entièrement auto-contenue (CSS scopé sous #qw-intro, @font-face inclus) et qu'AUCUNE page ne rend — vitrineCalme l'interdit sur l'accueil",
-}
+// Vide depuis v426 : le seul emploi inscrit était ,
+// un composant qu’aucune page ne rendait — retiré avec les autres morts. Plus
+// aucune police de titrage n’est nommée à la main dans le produit.
+const EMPLOIS: Record<string, string> = {}
 
 /** Toute déclaration de police, dans le produit, qui nomme une famille de titrage. */
 export function policesNommeesALaMain() {

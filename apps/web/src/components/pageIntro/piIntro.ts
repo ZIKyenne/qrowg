@@ -50,6 +50,13 @@ export function introCSS(): string { return `
  -webkit-tap-highlight-color:transparent;cursor:pointer;opacity:1}
 #pi-intro.pi-scoped{position:absolute}
 #pi-intro.pi-out{opacity:0;transition:opacity 260ms cubic-bezier(.33,0,.2,1)}
+/* La sortie visible. 44 px de haut : la règle tactile du produit. Elle est
+   nécessaire — un visiteur ne devine pas qu'un geste termine l'animation. */
+.pi-skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+ min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--pi-dim);
+ background:transparent;color:var(--pi-text);font:inherit;font-size:13px;font-weight:600;
+ cursor:pointer;opacity:.85;z-index:2}
+.pi-skip:hover,.pi-skip:focus-visible{opacity:1}
 #pi-intro *{box-sizing:border-box;margin:0;padding:0}
 .pi-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;text-align:center}
 .pi-tilewrap{position:relative;display:grid;place-items:center}
@@ -301,7 +308,11 @@ export function initIntro(config: Partial<IntroConfig>, mountEl?: HTMLElement): 
   root.id = "pi-intro"
   root.className = "pi-" + cfg.style + (scoped ? " pi-scoped" : "")
   root.setAttribute("role", "presentation")
-  root.setAttribute("aria-hidden", "true")
+  // Pas d'`aria-hidden` sur la racine : le bouton « Passer l'animation » vit
+  // dedans, et un élément focusable dans un sous-arbre masqué aux technologies
+  // d'assistance est une impasse (la touche Tab y entre, le lecteur d'écran
+  // n'annonce rien). Seul le décor le porte — voir `.pi-stage` plus bas.
+  root.setAttribute("aria-label", "Animation d'introduction")
 
   const vars: Record<string, string> = {
     "--pi-accent": cfg.accent,
@@ -325,25 +336,25 @@ export function initIntro(config: Partial<IntroConfig>, mountEl?: HTMLElement): 
 
   let html: string
   if (cfg.style === "reveal") {
-    html = '<div class="pi-stage"><div class="pi-tilewrap"><div class="pi-tile">' +
+    html = '<div class="pi-stage" aria-hidden="true"><div class="pi-tilewrap"><div class="pi-tile">' +
       '<div class="pi-clip">' + faceHTML + '<div class="pi-scan"></div></div>' +
       '<svg class="pi-stroke" viewBox="0 0 108 108"><rect pathLength="1" x="1.5" y="1.5" width="105" height="105" rx="29" ry="29"/></svg>' +
       '</div></div>' + metaHTML + '</div>'
   } else if (cfg.style === "fade" || cfg.style === "zoom" || cfg.style === "flip" || cfg.style === "slide") {
-    html = '<div class="pi-stage"><div class="pi-tilewrap">' +
+    html = '<div class="pi-stage" aria-hidden="true"><div class="pi-tilewrap">' +
       (cfg.style === "fade" ? '<div class="pi-halo"></div>' : '') +
       '<div class="pi-tile">' + faceHTML + '</div></div>' + metaHTML + '</div>'
   } else if (cfg.style === "corners") {
-    html = '<div class="pi-stage"><div class="pi-tilewrap"><div class="pi-tile">' + faceHTML + '</div>' +
+    html = '<div class="pi-stage" aria-hidden="true"><div class="pi-tilewrap"><div class="pi-tile">' + faceHTML + '</div>' +
       '<svg class="pi-cnr" viewBox="0 0 100 100">' +
       '<path pathLength="1" d="M8 30 V8 H30"/><path pathLength="1" d="M70 8 H92 V30"/>' +
       '<path pathLength="1" d="M92 70 V92 H70"/><path pathLength="1" d="M30 92 H8 V70"/>' +
       '</svg></div>' + metaHTML + '</div>'
   } else if (cfg.style === "curtain") {
-    html = '<div class="pi-veil"></div><div class="pi-panel"><div class="pi-stage">' +
+    html = '<div class="pi-veil"></div><div class="pi-panel"><div class="pi-stage" aria-hidden="true">' +
       '<div class="pi-tilewrap"><div class="pi-tile">' + faceHTML + '</div></div>' + metaHTML + '</div></div>'
   } else if (cfg.style === "ring") {
-    html = '<div class="pi-stage"><div class="pi-ringwrap">' +
+    html = '<div class="pi-stage" aria-hidden="true"><div class="pi-ringwrap">' +
       '<svg viewBox="0 0 168 168">' +
       '<rect class="pi-track" pathLength="1" x="6" y="6" width="156" height="156" rx="46" ry="46"/>' +
       '<rect class="pi-prog" pathLength="1" x="6" y="6" width="156" height="156" rx="46" ry="46" transform="rotate(-90 84 84)"/>' +
@@ -419,14 +430,43 @@ export function initIntro(config: Partial<IntroConfig>, mountEl?: HTMLElement): 
   }
 
   const timer = window.setTimeout(finish, visible)
+
+  // ── Le premier geste termine l'intro. TOUJOURS. ────────────────────────────
+  //
+  // Relevé de septembre, sur l'ancienne intro de l'accueil : pendant les 3 900 ms
+  // d'animation, le défilement était bloqué et aucun geste n'y mettait fin. Un
+  // visiteur venu d'une publicité tapait sur le bouton principal et il ne se
+  // passait rien pendant quatre secondes. La garde posée alors veillait sur
+  // `components/IntroOverlay.tsx` — un composant que plus personne ne monte
+  // depuis que l'intro des pages publiques est ici. Le défaut était donc revenu
+  // intact sur l'écran qui compte : celui que voit le client qui vient de
+  // scanner (v426).
+  //
+  // Deux manques et une prise en otage :
+  //   · seuls `click` et `touchstart` SUR L'OVERLAY étaient écoutés — ni une
+  //     touche, ni la molette, c'est-à-dire ni le clavier ni « je défile » ;
+  //   · aucune sortie visible ne disait qu'on pouvait passer ;
+  //   · avec `skippable: false`, `overflow: hidden` tenait la page pendant toute
+  //     la durée réglée, sans aucune issue.
+  //
+  // `skippable` ne décide donc plus si l'on PEUT sortir — on peut toujours. Il
+  // décide si on le DIT, par un bouton visible.
+  const gestes = ["pointerdown", "keydown", "wheel", "touchstart"] as const
+  for (const g of gestes) window.addEventListener(g, finish, { once: true, passive: true })
+
   if (cfg.skippable) {
-    root.addEventListener("click", finish, { passive: true })
-    root.addEventListener("touchstart", finish, { passive: true })
+    const passer = document.createElement("button")
+    passer.type = "button"
+    passer.className = "pi-skip"
+    passer.textContent = "Passer l'animation"
+    passer.addEventListener("click", finish, { passive: true })
+    root.appendChild(passer)
   }
 
   return function teardown() {
     done = true
     clearTimeout(timer); clearTimeout(removeTimer)
+    for (const g of gestes) window.removeEventListener(g, finish)
     if (raf) cancelAnimationFrame(raf)
     if (ro) ro.disconnect()
     if (root.parentNode) root.parentNode.removeChild(root)

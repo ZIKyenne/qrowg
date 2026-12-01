@@ -111,7 +111,10 @@ const PLANCHER = 11
 // valeurs qui n'étaient pas des tailles de police (les bornes de `clamp` posés
 // sur un rembourrage). Le cliquet se resserre, il ne se desserre jamais.
 const PLAFOND_TAILLES = 24
-const PLAFOND_RAYONS = 15
+// 14 depuis v426 : le retrait de composants morts (IntroOverlay, Particles,
+// PostCheckoutBanner) a emporte un rayon avec eux. Un plafond ne reste jamais
+// au-dessus du reel — la garde juste en dessous l’exige.
+const PLAFOND_RAYONS = 14
 
 describe("les tailles et les rayons suivent une échelle", () => {
   it("le relevé lit bien le code (sinon il est aveugle)", () => {
