@@ -204,15 +204,20 @@ describe("garde de classe : l'export rend ce qu'il garde", () => {
     //   s'utilise tel quel, ou se casse hors ligne : un mot de passe de QR fait
     //   huit caractères, et le fichier d'export dort dans un Drive.
     //
-    //   un PSEUDONYME DE MESURE — `ip_hash` — n'ouvre rien. C'est une donnée que
-    //   le service a observée, et elle se rend avec le reste de la mesure.
+    //   un PSEUDONYME DE VISITEUR — `scans.ip_hash` — n'ouvre aucune porte, mais
+    //   ce n'est pas une donnée du commerçant : c'est un identifiant stable de
+    //   SES CLIENTS, qui permet de recouper leurs passages d'une page à l'autre.
+    //   Il a d'abord été rendu avec la mesure, puis retiré — décision du
+    //   propriétaire, v429. Le commerçant garde tout le reste : date, appareil,
+    //   pays, ville, support.
     //
     // La règle était écrite pour `api_keys` seule ; `instant_qrs.password_hash`
-    // partait dans le fichier (v420). Ce balayage la rend générale : la prochaine
-    // colonne d'accès devra être retirée, ou nommée ici.
-    const PSEUDONYMES_DE_MESURE = ["ip_hash"]
+    // partait dans le fichier (v420). Ce balayage la rend générale, et la liste
+    // d'exceptions est désormais VIDE : toute empreinte doit être retirée de sa
+    // table, qu'elle ouvre une porte ou qu'elle désigne quelqu'un.
+    const RENDUES_MALGRE_TOUT: string[] = []
     const moyensDAcces = (table: string) => colonnesDe(table).filter(c =>
-      (/password|secret|token/.test(c) || c.endsWith("_hash")) && !PSEUDONYMES_DE_MESURE.includes(c))
+      (/password|secret|token/.test(c) || c.endsWith("_hash")) && !RENDUES_MALGRE_TOUT.includes(c))
 
     const fautes: string[] = []
     for (const t of tablesAExporter()) {
@@ -225,7 +230,7 @@ describe("garde de classe : l'export rend ce qu'il garde", () => {
     // Et le balayage voit vraiment les deux cas connus — sinon il ne garde rien.
     expect(moyensDAcces("api_keys")).toContain("key_hash")
     expect(moyensDAcces("instant_qrs")).toContain("password_hash")
-    expect(moyensDAcces("scans"), "une empreinte d'IP n'ouvre aucune porte").toEqual([])
+    expect(moyensDAcces("scans"), "l'empreinte d'IP du visiteur").toContain("ip_hash")
   })
 
   it("le balayage voit bien le schéma — sinon il ne prouve rien", () => {

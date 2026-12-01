@@ -283,6 +283,16 @@ describe("l'export de ses données — ce qui ne se rend pas", () => {
     expect(txt).not.toContain("3f9c0e")
   })
 
+  it("ni l'empreinte de l'adresse IP de ses visiteurs", async () => {
+    // Elle n'ouvre aucune porte, mais ce n'est pas une donnée du commerçant :
+    // c'est un identifiant stable de ses clients, qui permet de recouper leurs
+    // passages d'une page à l'autre. Tout le reste de la mesure reste là.
+    const { json, txt } = await telecharger()
+    expect(json.scans[0], "le scan lui-même est bien rendu").toMatchObject({ id: "scan-moi", page_id: CARTE })
+    expect(json.scans[0]).not.toHaveProperty("ip_hash")
+    expect(txt).not.toContain("a".repeat(64))
+  })
+
   it("ni les identifiants Stripe — ni dans l'abonnement, ni dans le profil", async () => {
     const { json, txt } = await telecharger()
     expect(json.subscriptions[0]).not.toHaveProperty("stripe_subscription_id")

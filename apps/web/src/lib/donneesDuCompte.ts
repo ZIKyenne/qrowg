@@ -80,7 +80,15 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
     // vingt-trois (v420).
     colonnesRetirees: ["password_hash"] },
   { table: "leads",                quoi: "Les messages reçus sur vos pages",      rattachement: { par: "page_id" } },
-  { table: "scans",                quoi: "Les scans de vos QR",                   rattachement: { par: "page_id" } },
+  { table: "scans",                quoi: "Les scans de vos QR",                   rattachement: { par: "page_id" },
+    // `ip_hash` est l’empreinte de l’adresse IP du VISITEUR — pas une donnée du
+    // commerçant. Elle n’ouvre aucune porte (ce n’est pas un moyen d’accès), mais
+    // c’est un pseudonyme stable de ses clients : rendue dans un fichier, elle
+    // permet de recouper les passages d’une même personne d’une page à l’autre. Le
+    // commerçant garde toute sa mesure — date, appareil, pays, ville, support —
+    // sans l’identifiant qui relie les visites entre elles (décision du
+    // propriétaire, 1er décembre).
+    colonnesRetirees: ["ip_hash"] },
   { table: "instant_scan_events",  quoi: "Les scans de vos QR directs",           rattachement: { par: "user_id" } },
   { table: "page_views",           quoi: "Les visites de vos pages",              rattachement: { par: "page_id" } },
   { table: "block_clicks",         quoi: "Les clics sur vos blocs",               rattachement: { par: "page_id" } },
