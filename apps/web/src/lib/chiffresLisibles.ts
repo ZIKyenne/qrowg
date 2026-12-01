@@ -27,7 +27,8 @@
 //
 //    « Stable » alors que ça a bougé.
 //
-// 4) Évolution d'un QR — `api/qr-stats/[id]:99`
+// 4) Évolution d'un QR — `api/qr-stats/[id]:99` (route retirée en v423 : plus
+//    personne ne l'appelait depuis v276 — voir ./portesDuProduit)
 //
 //      2000 → 7 scans                     « -100 % »
 //

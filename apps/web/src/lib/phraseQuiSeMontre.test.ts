@@ -137,7 +137,7 @@ describe("garde de classe : une phrase sans écran n'existe pas", () => {
    *
    * `phraseEvolution` écrit une PHRASE (« 312 scans (+12 % par rapport à la
    * semaine dernière) »). Les deux endroits qui comparent deux périodes —
-   * `api/reports/send` et `api/qr-stats/[id]` — affichent une PASTILLE : une
+   * `api/reports/send` et `api/qr-stats/[id]` (retirée en v423) — affichent une PASTILLE : une
    * flèche et un pourcentage. Y coller la phrase ferait dire deux fois la même
    * chose. Sa place est l'e-mail hebdomadaire, qui écrit en toutes lettres,
    * mais celui-ci ne lit pas encore les chiffres de la semaine précédente.

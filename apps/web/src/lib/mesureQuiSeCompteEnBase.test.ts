@@ -29,7 +29,7 @@
 import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
-import { SCANS_MESURES, phraseScansPartiels } from "./perimetreDeMesure"
+import { LIGNES_AGREGEES } from "./perimetreDeMesure"
 
 const SRC = path.join(__dirname, "..")
 const lire = (p: string) => fs.readFileSync(path.join(SRC, p), "utf8")
@@ -83,34 +83,22 @@ function lectures(): Lecture[] {
 }
 
 describe("ce qu'une mesure doit dire d'elle-même", () => {
-  it("le plafond de lecture d'une fiche de QR est écrit, pas deviné", () => {
-    expect(SCANS_MESURES).toBeGreaterThan(1000)
-    expect(Number.isInteger(SCANS_MESURES)).toBe(true)
-  })
-
-  it("et la phrase ne se montre que si la mesure s'est vraiment arrêtée", () => {
-    expect(phraseScansPartiels(0), "rien lu, rien à dire").toBeNull()
-    expect(phraseScansPartiels(SCANS_MESURES - 1), "sous le plafond : la mesure est complète").toBeNull()
-    const p = phraseScansPartiels(SCANS_MESURES)
-    expect(p).toContain(SCANS_MESURES.toLocaleString("fr-FR"))
-    expect(p, "et elle dit ce qui reste juste").toMatch(/total/i)
-    expect(phraseScansPartiels("beaucoup"), "une valeur molle ne déclenche rien").toBeNull()
+  it("le plafond d'une agrégation est écrit, pas deviné", () => {
+    // `SCANS_MESURES` et `phraseScansPartiels` étaient éprouvés ici. Ils ne
+    // servaient qu'à la fiche d'un QR (`api/qr-stats/[id]`), retirée en v423 —
+    // plus aucun écran ne l'appelait depuis v276 (lib/portesDuProduit). Le
+    // plafond des agrégations, lui, est toujours là, et toujours tenu.
+    expect(LIGNES_AGREGEES).toBeGreaterThan(1000)
+    expect(Number.isInteger(LIGNES_AGREGEES)).toBe(true)
   })
 })
 
-describe("garde de classe : la fiche d'un QR se mesure comme le reste du produit", () => {
-  const ROUTE = lire("app/api/qr-stats/[id]/route.ts")
-
-  it("l'appareil le plus fréquent se compte dans la base", () => {
-    expect(ROUTE, "quatre comptages exacts, zéro ligne transportée").toContain('const APPAREILS = ["mobile", "tablet", "desktop", "unknown"] as const')
-    expect(ROUTE).toContain('.select("id", { count: "exact", head: true })')
-    expect(ROUTE, "plus de regroupement en JavaScript").not.toContain("deviceMap")
-  })
-
-  it("et les deux lectures qui restent portent un plafond écrit", () => {
-    expect((ROUTE.match(/\.limit\(SCANS_MESURES\)/g) ?? []).length, "le pays et la courbe").toBe(2)
-    expect(ROUTE, "les plus récents : c'est ce que la phrase promet").toContain('.order("scanned_at", { ascending: false })')
-  })
+describe("garde de classe : ce qui se mesure se compte dans la base", () => {
+  // Deux épreuves lisaient ici le texte de `api/qr-stats/[id]` — quatre
+  // comptages exacts, deux plafonds écrits. Cette route a été retirée en v423 :
+  // plus aucun écran ne l'appelait depuis v276 (lib/portesDuProduit). Leur cible
+  // n'existe plus, et le balayage ci-dessous garde la même règle sur TOUT le
+  // source, cette route comprise quand elle existait.
 
   it("aucune lecture d'une table qui grossit n'est sans plafond ni comptage", () => {
     const fautes = lectures()

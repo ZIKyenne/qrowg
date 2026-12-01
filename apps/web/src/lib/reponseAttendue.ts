@@ -8,7 +8,7 @@
 // Le plus coûteux :
 //
 //   QRStudio.tsx:385   deps = [activeId, statsPeriod]
-//     fetch(`/api/qr-stats/${activeId}?period=${statsPeriod}`)
+//     fetch(`/api/qr-stats/${activeId}?period=${statsPeriod}`)   (route retirée en v423)
 //       .then(d => setStats(d))
 //       .finally(() => setStatsLoading(false))
 //

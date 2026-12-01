@@ -113,8 +113,9 @@ describe("à la lecture : aucun chiffre sans ce filtre", () => {
       const filtres = f.code.match(/\.in\("device", APPAREILS_HUMAINS\)/g)?.length ?? 0
       // Un filtre POSITIF écarte aussi les robots : `.eq("device", d)` où `d`
       // parcourt une liste de valeurs qui ne contient pas « bot » ne peut pas
-      // en ramener une. C'est ce que fait la fiche d'un QR depuis le lot v128,
-      // qui compte par appareil DANS la base au lieu de rapatrier les lignes.
+      // en ramener une. C'était le geste de la fiche d'un QR depuis le lot v128
+      // (compter par appareil DANS la base) ; cette route est partie en v423, et
+      // ce compte reste ouvert pour la prochaine mesure qui s'y prendra ainsi.
       // La garde s'ancre sur l'intention — « aucun robot dans un chiffre » —
       // pas sur la forme `.neq`. Le test suivant vérifie que ces listes
       // n'admettent jamais le robot : sans lui, ce compte rendrait aveugle.
@@ -124,15 +125,22 @@ describe("à la lecture : aucun chiffre sans ce filtre", () => {
     expect(fautifs, `Ces fichiers comptent des lignes « ${table} » sans écarter les robots — il manque .in("device", APPAREILS_HUMAINS) : ${fautifs.join(", ")}`).toEqual([])
   })
 
-  it("et une liste d'appareils autorisés ne laisse jamais entrer le robot", () => {
+  it("et la liste des appareils autorisés ne laisse jamais entrer le robot", () => {
     // Le filtre positif ne protège que si la liste exclut « bot ». S'il suffisait
     // d'écrire `.eq("device", …)` pour satisfaire la garde, elle ne prouverait
     // plus rien : ce test est la contrepartie.
+    //
+    // Elle s'ancrait sur une liste écrite en clair (`const APPAREILS = […]`),
+    // qui n'existait que dans la fiche d'un QR — route retirée en v423. Elle
+    // porte désormais sur la SOURCE unique, celle que toutes les lectures
+    // nomment, et continue de surveiller toute liste locale qui réapparaîtrait.
+    expect(APPAREILS_HUMAINS.length, "des appareils humains, et nommés").toBeGreaterThan(2)
+    expect(APPAREILS_HUMAINS, "le robot n'est pas un client").not.toContain(APPAREIL_ROBOT)
+
     const listes: string[] = []
     for (const f of FICHIERS) {
       for (const m of f.code.matchAll(/const APPAREILS = (\[[^\]]*\])/g)) listes.push(`${f.chemin} → ${m[1]}`)
     }
-    expect(listes.length, "au moins une liste d'appareils dans le produit").toBeGreaterThan(0)
     for (const l of listes) expect(l, l).not.toContain(`"${APPAREIL_ROBOT}"`)
   })
 
