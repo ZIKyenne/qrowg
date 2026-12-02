@@ -6,7 +6,8 @@ import { estUnRobot } from "@/lib/robots"
 import { NextRequest, NextResponse, after } from "next/server"
 import { createHash } from "node:crypto"
 import { empreinteAppareil, selDeHachage } from "@/lib/empreinteDeScan"
-import { resolveOverrideDest, detectDevice, escapeHtml, type OverrideDest } from "./qrResolve"
+import { detectDevice, escapeHtml, type OverrideDest } from "./qrResolve"
+import { ouMeneLeScan, type PageDuQr, type QrScanne } from "@/lib/ouMeneLeScan"
 import { moyensDeJoindre, phraseDuMur, titreDuMur, type MoyenDeJoindre, type RaisonDuMur } from "./joindreLeCommerce"
 import { harnessAutorise } from "@/app/e2e-harness/gate"
 import { rateLimit, ipOf } from "@/lib/rateLimit"
@@ -433,30 +434,11 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       } catch { return { nom, moyens: [] } }
     }
 
-    // ── Vérifier expiration automatique ───────────────────────────────────
-    if (qr.expires_at && new Date(qr.expires_at) < new Date() && qrStatus === "active") {
-      // Auto-expirer
-      supabase.from("qr_codes").update({ status: "expired" }).eq("id", qr.id).then(() => {}, () => {})
-      after(() => oublierDestination(code))
-      return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
-    }
-
-    // ── Bloquer selon statut ───────────────────────────────────────────────
-    // Un QR qui n'est plus actif n'a plus de secours : une panne ne doit pas le rouvrir.
-    if (qrStatus !== "active") after(() => oublierDestination(code))
-    switch (qrStatus) {
-      case "paused":
-        return murResponse({ raison: "en_pause", message: qr.pause_message ?? null, ...(await commerceDuQr()), appUrl }, 503)
-      case "archived":
-      case "expired":
-        return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
-      case "draft":
-        // Draft accessible uniquement si paramètre preview (pour le dashboard)
-        if (!req.nextUrl.searchParams.has("preview")) {
-          return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
-        }
-        break
-    }
+    // ── Date de fin, statut, destination : tout se décide plus bas ────────
+    // Ces trois contrôles étaient ici, en cascade, avant le comptage du scan.
+    // Ils vivent maintenant dans `lib/ouMeneLeScan` avec la résolution de la
+    // destination, parce que c'est la MÊME décision — et parce que le tableau
+    // de bord doit pouvoir la poser sans rejouer un scan (v431).
 
     // ── Enregistrer le scan (fire-and-forget) ─────────────────────────────
     const ua     = req.headers.get("user-agent") ?? ""
@@ -520,57 +502,77 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       return redirectNoStore(url)
     }
 
-    // ── Vers une page QRowg : UN SEUL juge ────────────────────────────────
+    // ── Où mène ce scan : UN SEUL juge, et il est pur ─────────────────────
     //
-    // Une page non publiée n'est pas une destination. Ce chemin existait en
+    // Une page non publiée n'est pas une destination. Ce chemin a existé en
     // trois exemplaires — la destination renvoyée par le commerçant
     // (`dest_override` de type page), la page du QR par la jointure, et le
     // repli qui relit le slug — et un seul des trois regardait la publication.
     // Les deux autres redirigeaient quand même : le client devant la vitrine
     // recevait le 404 générique de qrowg.com, et pas le mur qui porte le nom du
     // commerce et un moyen de le joindre (./joindreLeCommerce, relevé du
-    // 13 septembre). Le cas arrive dès que le commerçant renvoie son QR vers une
-    // carte encore en brouillon, ou dépublie celle vers laquelle il l'avait
-    // renvoyé — joué dans ./bancDuScan.test.ts.
+    // 13 septembre).
+    //
+    // v419 avait réuni les trois ici, dans la route. v431 les sort de la route :
+    // la décision est dans `lib/ouMeneLeScan`, et le tableau de bord la pose
+    // sans rejouer un scan — c'est ainsi qu'un commerçant peut enfin apprendre
+    // qu'un code déjà imprimé ne mène à rien. La route garde ses effets
+    // (expirer en base, oublier la destination, composer le mur) ; elle ne
+    // garde plus le jugement. Joué dans ./bancDuScan.test.ts et
+    // lib/ouMeneLeScan.test.ts.
     //
     // `?preview` reste la porte du propriétaire : il doit voir sa page avant
     // tout le monde, et ce scan-là ne compte pas.
-    const versLaPage = async (pg: { slug?: string | null; status?: string | null } | null | undefined) => {
-      if (!pg?.slug) return null
-      if (pg.status !== "published" && !apercu) {
-        after(() => oublierDestination(code))
-        return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
-      }
-      return reussir(`${appUrl}/${pg.slug}?s=${encodeURIComponent(code)}`)
+    let etat: QrScanne = {
+      statut: qr.status,
+      expireLe: qr.expires_at as string | null,
+      override: qr.dest_override as OverrideDest,
+      pageId: qr.page_id as string | null,
+      page: (qr as any).pages as PageDuQr,
+    }
+    let verdict = ouMeneLeScan(etat, { apercu })
+    // Le juge peut réclamer une lecture — la page d'une destination renvoyée,
+    // ou la page du QR quand la jointure n'est pas revenue. On la fait, et
+    // c'est encore lui qui tranche. Deux lectures au plus : une par page.
+    for (let tours = 0; verdict.porte === "relire" && tours < 2; tours++) {
+      const { data: pg } = await supabase.from("pages").select("slug, status").eq("id", verdict.pageId).maybeSingle()
+      etat = verdict.quelle === "override"
+        ? { ...etat, pageDeLOverride: (pg ?? null) as PageDuQr }
+        : { ...etat, page: (pg ?? null) as PageDuQr, pageRelue: true }
+      verdict = ouMeneLeScan(etat, { apercu })
     }
 
-    // ── Résolution destination (override ou page) ─────────────────────────
-    const override = qr.dest_override as OverrideDest
-    if (override) {
-      if (override.type === "page") {
-        // Type "page" : resolution du slug via la DB (hors helper pur).
-        const { data: pg } = await supabase.from("pages").select("slug, status").eq("id", override.value ?? "").maybeSingle()
-        const rep = await versLaPage(pg as any)
-        if (rep) return rep
-      } else {
-        const dest = resolveOverrideDest(override)
-        if (dest) return reussir(dest)
-      }
+    // Un QR qui ne mène nulle part n'a plus de secours : une panne ne doit pas
+    // le rouvrir. Seule exception, inchangée : le QR sans aucune destination
+    // (« erreur »), qui est une anomalie de données et non une fermeture.
+    if (verdict.porte === "expirer" || (verdict.porte === "mur" && verdict.raison !== "erreur")) {
+      after(() => oublierDestination(code))
     }
 
-    if (qr.page_id) {
-      // Slug déjà joint au lookup initial (pages(slug, status)) -> pas de 2ᵉ
-      // aller-retour DB sur le chemin le plus fréquent. Repli sur une requête si
-      // l'embed manque — et ce repli passe par le même juge, ce qui n'était pas
-      // le cas : il relisait le slug sans jamais regarder le statut.
-      const rep = await versLaPage((qr as any).pages)
-      if (rep) return rep
-      const { data: pg } = await supabase.from("pages").select("slug, status").eq("id", qr.page_id).maybeSingle()
-      const rep2 = await versLaPage(pg as any)
-      if (rep2) return rep2
+    switch (verdict.porte) {
+      case "page":
+        return reussir(`${appUrl}/${verdict.slug}?s=${encodeURIComponent(code)}`)
+      case "lien":
+        return reussir(verdict.url)
+      case "expirer":
+        // La date de fin est passée : on l'inscrit, une fois, sans attendre.
+        supabase.from("qr_codes").update({ status: "expired" }).eq("id", qr.id).then(() => {}, () => {})
+        return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
+      case "mur":
+        switch (verdict.raison) {
+          case "en_pause":
+            return murResponse({ raison: "en_pause", message: qr.pause_message ?? null, ...(await commerceDuQr()), appUrl }, 503)
+          case "expire":
+            return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
+          case "brouillon":
+            return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
+          default:
+            return murResponse({ raison: "erreur", appUrl }, 500)
+        }
+      default:
+        // `relire` deux fois de suite : la base répond mais ne rend rien d'utilisable.
+        return murResponse({ raison: "erreur", appUrl }, 500)
     }
-
-    return murResponse({ raison: "erreur", appUrl }, 500)
   } catch (e) {
     // Une exception (réseau, base) est une panne, pas un code inconnu.
     return await panne(`exception : ${e instanceof Error ? e.message : String(e)}`)

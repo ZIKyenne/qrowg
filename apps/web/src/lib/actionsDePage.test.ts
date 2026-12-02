@@ -129,6 +129,10 @@ describe("pause et réactivation depuis Mes pages", () => {
     const client = lire("app/dashboard/pages/PagesClient.tsx")
     expect(client, "réactiver doit passer par changerStatut (quota vérifié serveur)").toContain('changerStatut(p.qrId, geste === "pause" ? "pause" : "activate")')
     expect(client, "l'écran ne doit changer qu'après accord du serveur").toMatch(/if \(!r\.ok\) \{ toast\.error\(r\.refus\); return \}/)
-    expect(lire("app/dashboard/pages/page.tsx")).toContain("qr_codes(id, short_code, status, created_at)")
+    // v431 : la même jointure, plus ce qu'il faut pour dire où mène le QR
+    // imprimé (compteur de scans, date de fin, destination renvoyée).
+    const ecran = lire("app/dashboard/pages/page.tsx")
+    expect(ecran, "l'état du QR doit être lu pour la pause").toContain("qr_codes(id, short_code, status, created_at, total_scans, expires_at, dest_override)")
+    expect(ecran, "et le verdict vient du juge du scan, pas de règles réécrites ici").toContain('avisDeDestination')
   })
 })

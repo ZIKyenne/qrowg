@@ -401,13 +401,13 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       // `label` — le nom du support — n'était pas même demandé : la liste
       // affichait « Le Comptoir » autant de fois qu'il y a de supports, sans
       // qu'on puisse dire lequel est la vitrine (lot v86).
-      sb.from("qr_codes").select(`short_code, label, status, expires_at, pages(title, slug, status), ${COLONNES_DU_STYLE}`).order("created_at", { ascending: false }).limit(60),
+      sb.from("qr_codes").select(`short_code, label, status, expires_at, dest_override, pages(title, slug, status), ${COLONNES_DU_STYLE}`).order("created_at", { ascending: false }).limit(60),
       sb.from("instant_qrs").select("id, label, kind, payload, dynamic, short_code, status, expires_at").order("created_at", { ascending: false }).limit(60),
       // Le QR demandé par `?qr=` est lu À PART : au-delà des 60 plus récents, il
       // manquait à la liste et l'atelier retombait en silence sur un AUTRE QR
       // (audit du 14 novembre, C : « Ma page → son QR → son support »).
       codeDemande
-        ? sb.from("qr_codes").select(`short_code, label, status, expires_at, pages(title, slug, status), ${COLONNES_DU_STYLE}`).eq("short_code", codeDemande) // short_code est unique : une ligne au plus
+        ? sb.from("qr_codes").select(`short_code, label, status, expires_at, dest_override, pages(title, slug, status), ${COLONNES_DU_STYLE}`).eq("short_code", codeDemande) // short_code est unique : une ligne au plus
         : Promise.resolve({ data: [] as any[] }),
     ]).then(([a, b, c]) => {
       if (!att.encoreAttendue()) return
@@ -417,7 +417,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       for (const r of lignesQr) {
         if (!r.short_code) continue
         const pg = Array.isArray(r.pages) ? r.pages[0] : r.pages
-        list.push({ id: `q_${r.short_code}`, label: nomDuQrSitue({ label: r.label, pageTitre: pg?.title || pg?.slug, short_code: r.short_code }), url: `${appUrl}/q/${r.short_code}`, alerte: alerteAvantImpression({ statut: r.status, expireLe: r.expires_at, statutPage: pg?.status }, true),
+        list.push({ id: `q_${r.short_code}`, label: nomDuQrSitue({ label: r.label, pageTitre: pg?.title || pg?.slug, short_code: r.short_code }), url: `${appUrl}/q/${r.short_code}`, alerte: alerteAvantImpression({ statut: r.status, expireLe: r.expires_at, statutPage: pg?.status, override: r.dest_override }, true),
           // Vague 3 : le QR se dessine avec SON style (QR Studio), pas avec l'ambiance du support.
           rendu: renduDuQr(r) })
       }

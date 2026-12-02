@@ -10,7 +10,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play } from "lucide-react"
+import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play, AlertTriangle, Info } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -21,7 +21,10 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { phraseVues } from "@/lib/comptesDuTableauDeBord"
 import { useIsMobile } from "@/lib/useIsMobile"
 
-type Page = { id: string; title: string | null; slug: string; status: string | null; total_views: number | null; updated_at: string | null; qr: string | null; carte?: boolean; qrId?: string | null; qrStatut?: string | null }
+/** Ce qu'un client voit en scannant le QR de cette page (lib/destinationDuQr). */
+type AvisDeLaLigne = { urgence: "aucune" | "a_savoir" | "urgent"; titre: string; detail: string }
+
+type Page = { id: string; title: string | null; slug: string; status: string | null; total_views: number | null; updated_at: string | null; qr: string | null; carte?: boolean; qrId?: string | null; qrStatut?: string | null; avis?: AvisDeLaLigne | null }
 
 const MUTED = "var(--qd-muted, var(--muted))"
 const ICONES: Record<ActionDePage["cle"], typeof Pencil> = { modifier: Pencil, ouvrir: ExternalLink, partager: Share2, qr: QrCode, stats: BarChart2, imprimer: Printer, carte: UtensilsCrossed, pause: Pause, reactiver: Play }
@@ -139,6 +142,24 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                         {pub && <><span aria-hidden="true" className="qd-sep">·</span><span>{phraseVues(p.total_views ?? 0)}</span></>}
                         {modifieeIlYA(p.updated_at) && <><span aria-hidden="true" className="qd-sep">·</span><span>{modifieeIlYA(p.updated_at)}</span></>}
                       </div>
+                      {/* Ce qu'un client voit en scannant le QR de cette page, quand ce
+                          n'est pas la page. Le verdict vient du juge du scan
+                          (lib/ouMeneLeScan) ; l'état déjà affiché n'est pas redit. */}
+                      {p.avis && (() => {
+                        const urgent = p.avis.urgence === "urgent"
+                        const Icone = urgent ? AlertTriangle : Info
+                        return (
+                          <p style={{ display: "flex", gap: 6, alignItems: "flex-start", margin: "7px 0 0", fontSize: 12.5, lineHeight: 1.45,
+                            color: urgent ? "var(--danger)" : "var(--warning)" }}>
+                            <Icone size={14} strokeWidth={1.9} aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 2 }} />
+                            <span>
+                              <strong style={{ fontWeight: 600 }}>{p.avis.titre}</strong>
+                              {" — "}
+                              <span style={{ color: MUTED }}>{p.avis.detail}</span>
+                            </span>
+                          </p>
+                        )
+                      })()}
                     </div>
                     {/* Mobile : une rangée de trois — deux gestes et « Plus » (relevé du
                         16 nov. : six boutons faisaient deux rangées pleines par page). */}
