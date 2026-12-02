@@ -1,4 +1,4 @@
-import { rapportOuPire, niveauContraste } from "@/lib/contrasteQr"
+import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"
 import { SCHEMA_ECRIT, SCHEMAS_ADMIS, schemaAdmis } from "@/lib/schemaDeLien"
 import { EMBED_HOTES } from "@/lib/hotesDeCadre.mjs"
 import { construireVCard, echapperVCard, separerNom } from "@/lib/vcard"
@@ -240,8 +240,8 @@ export function contrastRatio(hex1: string, hex2: string): number {
 }
 
 export function wcagLevel(ratio: number): "AAA" | "AA" | "fail" {
-  if (ratio >= 7) return "AAA"
-  if (ratio >= 4.5) return "AA"
+  if (ratio >= CONTRASTE_FRANC) return "AAA"   // seuils PARTAGÉS (lib/contrasteQr) :
+  if (ratio >= CONTRASTE_JUSTE) return "AA"    // 7 et 4,5 vivaient ici en dur
   return "fail"
 }
 

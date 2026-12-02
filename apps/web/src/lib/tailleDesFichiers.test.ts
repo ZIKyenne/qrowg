@@ -34,7 +34,7 @@ const PLAFONDS: Record<string, number> = {
   "app/qr-code/verticals.ts": 1007,
   "app/dashboard/qr-link/page.tsx": 995,
   "app/dashboard/templates/page.tsx": 950,
-  "app/dashboard/qr-codes/QRStudioZero.tsx": 942,
+  "app/dashboard/qr-codes/QRStudioZero.tsx": 925, // v432 : la jauge de lisibilité sort (JaugeDeLisibilite)
   "app/dashboard/builder/templatesStudio.ts": 894,
   "app/homeSectionsRetirees.tsx": 887,
   "app/dashboard/builder/templateStructures.extra.ts": 861,

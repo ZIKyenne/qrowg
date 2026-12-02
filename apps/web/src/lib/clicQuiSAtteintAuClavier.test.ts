@@ -94,8 +94,19 @@ const TRANSMET: Record<string, string> = {
  * carte (`carteCliquable`), l'action un vrai `<button>` à côté.
  */
 const DANS_UN_BOUTON: Record<string, string> = {
-  "app/dashboard/qr-codes/QRStudioZero.tsx": "« Corriger » dans l'indicateur de lisibilité",
   "app/dashboard/templates/page.tsx": "la croix qui vide les filtres, dans le bouton « Filtrer »",
+}
+
+/**
+ * Une dette PAYÉE, et la garde qui l'empêche de revenir.
+ *
+ * « Corriger » était un `<span onClick>` dans le `<button>` qui déplie la jauge
+ * de lisibilité du studio de QR. v432 a fait ce que ce fichier demandait : la
+ * rangée est devenue un conteneur, et les deux actions deux vrais boutons
+ * côte à côte (`JaugeDeLisibilite.tsx`).
+ */
+const PAYEES: Record<string, string> = {
+  "app/dashboard/qr-codes/JaugeDeLisibilite.tsx": "« Corriger » est sorti du bouton (v432)",
 }
 
 const NON_COMMANDE = /<(div|span|p|li|section|article|img|h[1-6]|td|tr|label|a)\b/g
@@ -216,15 +227,30 @@ describe("garde de classe : plus rien ne se clique sans s'atteindre", () => {
     expect(lire("components/SmartImage.tsx")).toContain("onClick={onClick}")
   })
 
-  it("les deux actions coincées dans un bouton sont nommées, et restent deux", () => {
+  it("l'action encore coincée dans un bouton est nommée, et il n'en reste qu'une", () => {
     expect(Object.keys(DANS_UN_BOUTON).sort()).toEqual([
-      "app/dashboard/qr-codes/QRStudioZero.tsx",
       "app/dashboard/templates/page.tsx",
     ])
     for (const f of Object.keys(DANS_UN_BOUTON)) {
       expect(lire(f), `${f} : l'action est toujours là, et toujours dans le bouton`)
         .toMatch(/<span onClick=\{\(?e\)? => \{ ?e\.stopPropagation\(\)/)
     }
+  })
+
+  it("et celle qui en est sortie n'y retourne pas", () => {
+    for (const [f, quoi] of Object.entries(PAYEES)) {
+      const src = lire(f)
+      // Deux vrais boutons, et plus aucun `stopPropagation` : le signe qu'une
+      // action était imbriquée dans une autre.
+      expect(src, `${f} : ${quoi}`).not.toContain("stopPropagation")
+      expect((src.match(/<button type="button"/g) ?? []).length, `${f} : deux boutons distincts`).toBe(2)
+    }
+    // Et le studio ne la reprend pas : il passe le geste au composant. (Il garde
+    // `scanLevelColor` pour la légende du plein écran — ça, c'est légitime.)
+    const studio = lire("app/dashboard/qr-codes/QRStudioZero.tsx")
+    expect(studio).toContain("<JaugeDeLisibilite scan={scan}")
+    expect(studio, "le panneau de lisibilité ne doit pas revenir en ligne").not.toContain("VALIDER_PAR_UN_SCAN")
+    expect(studio, "ni la liste des problèmes").not.toMatch(/scan\.problemes\.map/)
   })
 
   it("le balayage voit bien les clics — sinon il ne prouve rien", () => {

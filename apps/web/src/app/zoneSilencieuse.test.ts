@@ -77,12 +77,16 @@ describe("la marge ne se règle plus en pixels", () => {
     expect(q).toContain('[["Normale", 4], ["Large", 6]]')
     expect(q).not.toMatch(/styleConf.margin|margin: *Number/)
   })
-  it("le contrôle interne ne dit plus « 4 modules (10px) »", () => {
-    // hors commentaire : le code ne l'affirme plus nulle part
-    const d = lire("dashboard/qr-codes/diagnosticQr.ts")
-    const code = d.split("\n").filter(l => !l.trim().startsWith("//")).join("\n")
+  it("le contrôle interne compte en modules, et nomme la norme", () => {
+    // Ce contrôle vivait dans `diagnosticQr.ts`, supprimé en v432 : il y avait
+    // deux juges de lisibilité, et c'est le branché qui fait foi. La règle de
+    // la marge a suivi — en MIEUX, puisque le branché ne voyait que l'absence
+    // totale de marge là où la norme en demande quatre modules.
+    const j = lire("dashboard/qr-codes/qrScannability.ts")
+    const code = j.split("\n").filter(l => !l.trim().startsWith("//")).join("\n")
     expect(code).not.toContain("minimum 4 modules (10px)")
-    expect(d).toContain("la norme en demande ${MODULES_SILENCE}")
+    expect(code, "la marge se compare à la norme, pas à zéro").toContain("margin < MODULES_SILENCE")
+    expect(code, "et la norme vient de margeQr").toContain('from "./margeQr"')
   })
   it("un réglage sous la norme est ramené à la norme", () => {
     const sous = buildOptions(base(CHARGES[0], 400, { silence: 1 }) as any)

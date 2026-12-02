@@ -14,14 +14,21 @@
 //
 // L'outil calcule les deux et dit laquelle des deux commande.
 
+import { RAPPORT_DISTANCE, distanceMaximaleCm } from "@/lib/lectureDuQr"
+
 /** Côté d'un module en dessous duquel l'impression devient hasardeuse (mm). */
 export const MODULE_MINIMUM_MM = 0.4
 
 /** Aucun QR code imprimé en dessous de ce côté, même pour une lecture de près. */
 export const COTE_PLANCHER_MM = 20
 
-/** Rapport côté / distance de lecture. Un code lu à 30 cm fait ~3 cm. */
-export const RAPPORT_DISTANCE = 10
+/**
+ * Rapport côté / distance de lecture. Un code lu à 30 cm fait ~3 cm.
+ *
+ * Il était déclaré DEUX fois dans le dépôt, même valeur et même sens (ici et
+ * dans l'ancien `diagnosticQr.ts`). Source unique : `lib/lectureDuQr`.
+ */
+export { RAPPORT_DISTANCE }
 
 /** Nombre de modules d'un QR code selon sa version (1 à 40). */
 export function modulesDeLaVersion(version: number): number {
@@ -94,10 +101,8 @@ export function calculerTaille(distanceCm: number, modules: number): Calcul {
   }
 }
 
-/** Jusqu'à quelle distance un code de ce côté se lit-il ? */
-export function distanceMaximaleCm(coteMm: number): number {
-  return Math.max(0, Math.round((Math.max(0, coteMm) * RAPPORT_DISTANCE) / 10))
-}
+/** Jusqu'à quelle distance un code de ce côté se lit-il ? (source unique) */
+export { distanceMaximaleCm }
 
 export type Support = {
   cle: string

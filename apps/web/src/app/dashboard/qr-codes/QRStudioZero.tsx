@@ -27,7 +27,9 @@ import { gestesDuMenu, confirmationDe, phraseApres, changerStatut, supprimerQr, 
 import QRCanvas from "./QRCanvas"
 import { getQRBlob, downloadBlob, buildAndDownloadPdf } from "./qrRender"
 import { styleComplet, eccEffectif, useStyleDeRendu } from "./styleDuQr"
-import { qrScannability, scanLevelColor } from "./qrScannability"
+import { scanLevelColor } from "./qrScannability"
+import JaugeDeLisibilite from "./JaugeDeLisibilite"
+import { lisibiliteDuStyle, reglagesRepares, type ReglagesDuQr } from "./lisibiliteDuStyle"
 import { DOT_STYLES, CORNER_STYLE_LIST, DEFAULT_STYLE, type QRStyleConfig, type QRCode } from "./styleQr"
 import { PRESETS, canUsePreset, presetUpsellPlan, type Preset } from "./presetsQr"
 import { getPlan, pageLimit, type PlanId } from "@/lib/plans"
@@ -233,13 +235,15 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
   const renderStyle: QRStyleConfig = useStyleDeRendu(styleConf)
 
   // Lisibilité AUTOMATIQUE — un seul moteur, un seul indicateur (§16).
-  const scan = useMemo(() => qrScannability({
-    fg: fg || "#080808", bg: bg || "#FFFFFF", transparent: styleConf.transparent,
-    ecc: effectiveEcc, dotStyle: styleConf.dotStyle, hasLogo: !!styleConf.logoUrl,
-    gradient: styleConf.gradient, fg2: styleConf.fg2, eyeColor: styleConf.eyeColor, cornerColor: styleConf.cornerColor, logoSize: styleConf.logoSize,
-  }), [fg, bg, styleConf.transparent, effectiveEcc, styleConf.dotStyle, styleConf.logoUrl, styleConf.gradient, styleConf.fg2, styleConf.eyeColor, styleConf.cornerColor, styleConf.logoSize])
+  const reglagesLus: ReglagesDuQr = { fg, bg, ecc: effectiveEcc, style: styleConf }
+  const scan = useMemo(() => lisibiliteDuStyle(reglagesLus),
+    [fg, bg, effectiveEcc, styleConf])   // eslint-disable-line react-hooks/exhaustive-deps
   const scanColor = scanLevelColor(scan.level)
   const risky = scan.level === "risque"
+  // Un bouton n'apparaît que s'il a quelque chose à faire — et il apparaît dès
+  // qu'il a quelque chose à faire, pas seulement au niveau « risqué ».
+  const reparable = useMemo(() => reglagesRepares(reglagesLus, scan),
+    [reglagesLus, scan])   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Un réglage fermé par la formule ouvre la fenêtre « inclus dès… » ; ouvert, il s'applique.
   function siOuvert(v: Verrou | null, appliquer: () => void) { if (v) setUpsell(v); else appliquer() }
@@ -269,8 +273,14 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
   }
   const presetActive = (p: Preset) => fg.toLowerCase() === p.fg.toLowerCase() && bg.toLowerCase() === p.bg.toLowerCase()
 
-  // Prévention (§14/15 #8) : corriger une combinaison illisible en un clic (noir sur blanc).
-  function fixContrast() { setFg("#0A0A0A"); setBg("#FFFFFF"); setStyleConf(s => ({ ...s, transparent: false })) }
+  // Réparer ce qui est cassé, et non « poser du noir sur du blanc » : le bouton
+  // ne savait faire que ça, et ne changeait donc RIEN sur un QR déjà noir sur
+  // blanc dont le problème était ailleurs (./lisibiliteDuStyle).
+  function reparerLisibilite() {
+    if (!reparable) return
+    const r = reparable.reglages
+    setFg(r.fg); setBg(r.bg); setEcc(r.ecc); setStyleConf(r.style)
+  }
   function invert() { setFg(bg || "#FFFFFF"); setBg(fg || "#0A0A0A") }
 
   function onLogoFile(e: React.ChangeEvent<HTMLInputElement>) {
@@ -605,21 +615,11 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                 <p style={{ fontSize: 18, fontWeight: 700, color: INK, margin: "0 0 2px" }}>{active.pages?.title || active.short_code}</p>
                 <button type="button" onClick={copyUrl} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", fontFamily: "ui-monospace, monospace" }}>{qrUrl.replace(/^https?:\/\//, "")} {copied ? <Check size={12} color="var(--success)" /> : <Copy size={12} />}</button>
               </div>
-              {/* Indicateur UNIQUE de lisibilité (§16) — détails au clic. */}
-              <div style={{ flexShrink: 0, width: "100%", maxWidth: 460 }}>
-                <button type="button" onClick={() => setScanOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "9px 13px", borderRadius: 11, background: `color-mix(in srgb, ${scanColor} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${scanColor} 30%, transparent)`, color: INK, cursor: "pointer", textAlign: "left" }}>
-                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: scanColor, flexShrink: 0, boxShadow: `0 0 8px ${scanColor}` }} />
-                  <span style={{ flex: 1, fontSize: 12.5, fontWeight: 700, color: scanColor }}>{scan.label}</span>
-                  {risky && <span onClick={e => { e.stopPropagation(); fixContrast() }} style={{ fontSize: 11, fontWeight: 700, color: "var(--ink-on-accent)", background: scanColor, borderRadius: 7, padding: "4px 9px" }}>Corriger</span>}
-                  <ChevronDown size={15} color={MUTED} style={{ transform: scanOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
-                </button>
-                {scanOpen && (
-                  <div className="mo-fade-up" style={{ marginTop: 8, padding: "10px 13px", background: SURF, border: `1px solid ${LINE}`, borderRadius: 11, fontSize: 11.5, color: MUTED, lineHeight: 1.5 }}>
-                    <p style={{ margin: "0 0 6px", color: INK, fontWeight: 700 }}>Diagnostic {scan.contrast != null ? `· contraste ${scan.contrast.toFixed(1)}:1` : ""} · correction {effectiveEcc}{styleConf.logoUrl ? " (auto pour logo)" : ""}</p>
-                    {scan.advices.length ? <ul style={{ margin: 0, paddingLeft: 16 }}>{scan.advices.map((a, i) => <li key={i} style={{ marginBottom: 3 }}>{a}</li>)}</ul> : <p style={{ margin: 0 }}>Contraste, structure et marges conformes : ce QR devrait se lire sans difficulté.</p>}
-                  </div>
-                )}
-              </div>
+              {/* Indicateur UNIQUE de lisibilité (§16) — détails au clic (./JaugeDeLisibilite). */}
+              <JaugeDeLisibilite scan={scan} ouvert={scanOpen} onBasculer={() => setScanOpen(o => !o)}
+                gestes={reparable?.gestes ?? null} onReparer={reparerLisibilite}
+                correction={effectiveEcc} logo={!!styleConf.logoUrl}
+                couleurs={{ ink: INK, muted: MUTED, surface: SURF, line: LINE }} />
             </div>
           ) : (
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: MUTED, padding: 24, textAlign: "center" }}>
@@ -781,7 +781,12 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             {risky ? (
               <div style={{ margin: "10px 0", padding: "12px 14px", borderRadius: 12, background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", fontSize: 12.5, display: "flex", gap: 8, alignItems: "flex-start" }}>
                 <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
-                <span>Ce QR risque de ne pas être lu. <button type="button" onClick={() => { fixContrast(); }} style={{ background: "none", border: "none", color: "var(--danger)", textDecoration: "underline", cursor: "pointer", fontWeight: 700, padding: 0 }}>Corriger automatiquement</button> avant de télécharger.</span>
+                <span>
+                  Ce QR risque de ne pas être lu — {scan.problemes[0]?.message ?? "vérifiez contraste, logo et marge"}
+                  {reparable
+                    ? <> <button type="button" onClick={() => { reparerLisibilite() }} style={{ background: "none", border: "none", color: "var(--danger)", textDecoration: "underline", cursor: "pointer", fontWeight: 700, padding: 0 }}>Corriger automatiquement</button> avant de télécharger.</>
+                    : null}
+                </span>
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8, margin: "12px 0" }}>

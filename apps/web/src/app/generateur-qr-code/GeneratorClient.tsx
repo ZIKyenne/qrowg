@@ -18,7 +18,7 @@ import QRCanvas from "../dashboard/qr-codes/QRCanvas"
 import QrWatermark from "@/components/QrWatermark"
 import { getQRBlob, type QROptions, type QRStyleConfig } from "../dashboard/qr-codes/qrRender"
 import { normalizeUrl, buildWifi, buildTel, buildEmail, buildSms, buildVCard } from "../dashboard/qr-link/qrLinkUtils"
-import { rapportContraste, estInverse } from "@/lib/contrasteQr"
+import { rapportContraste, estInverse, verdictContraste } from "@/lib/contrasteQr"
 import { STYLES_QR, ENCRES_QR, FONDS_QR, NIVEAUX_ECC, TYPES_QR, presetQr, nommerCouleur, STYLE_QR_DEFAUT, ENCRE_QR_DEFAUT, FOND_QR_DEFAUT, ECC_DEFAUT, type TypeQr, type NiveauEcc } from "@/lib/stylesQr"
 import { creerUrl } from "../creer/entry"
 import { qrLimit, dynLimit } from "@/lib/plans"
@@ -207,11 +207,11 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
     ? <p style={{ color: MUT, fontSize: 13, margin: 0, textAlign: "center" }}>Renseignez le contenu pour voir votre QR code.</p>
     : blocked
       ? <ButtonLink href="/upgrade" variant="secondary" size="sm"><Lock size={13} /> Limite atteinte — voir les offres</ButtonLink>
-      : ratio < 3
+      : verdictContraste(ratio) === "fail"
         ? pastille("#FF6B6B", "rgba(255,107,107,0.1)", "rgba(255,107,107,0.3)", <><AlertTriangle size={14} /> Contraste insuffisant — corriger</>, () => { setFg("#080808"); setBg("#FFFFFF") })
         : inverted
           ? pastille("#FBBF24", "rgba(251,191,36,0.1)", "rgba(251,191,36,0.3)", <><AlertTriangle size={14} /> Clair sur fond sombre — inverser</>, () => { const f = fg; setFg(bg); setBg(f) })
-          : ratio < 4.5
+          : verdictContraste(ratio) === "warn"
             ? pastille("#FBBF24", "rgba(251,191,36,0.1)", "rgba(251,191,36,0.3)", <><AlertTriangle size={14} /> Contraste limite — testez avant d'imprimer</>)
             : pastille("var(--success,#39FF8F)", "rgba(57,255,143,0.09)", "rgba(57,255,143,0.28)", <><ShieldCheck size={14} /> Excellente lisibilité</>)
 

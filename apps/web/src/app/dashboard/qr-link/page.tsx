@@ -26,7 +26,7 @@ import QRCanvas from "../qr-codes/QRCanvas"
 import QrWatermark from "@/components/QrWatermark"
 import { getQRBlob, type QROptions, type QRStyleConfig } from "../qr-codes/qrRender"
 import { normalizeUrl, buildWifi, buildVCard, buildTel, buildEmail, buildSms, payload, etiquetteDuQr, nomDeLaFiche, lienDeConnexionPourTelecharger, reprendApresConnexion, type VCardFields, type QrSource, type WifiEnc, type EmailFields, type SmsFields } from "./qrLinkUtils"
-import { rapportContraste, estInverse, CONTRASTE_INSUFFISANT } from "@/lib/contrasteQr"
+import { rapportContraste, estInverse, verdictContraste, CONTRASTE_INSUFFISANT } from "@/lib/contrasteQr"
 import { STYLES_QR, formeQr, ENCRES_QR, FONDS_QR, NIVEAUX_ECC, typesQr, presetQr, nommerCouleur, estTypeDynamique, libelleTypeQr, STYLE_QR_DEFAUT, ENCRE_QR_DEFAUT, FOND_QR_DEFAUT, ECC_DEFAUT, type TypeQr, type NiveauEcc } from "@/lib/stylesQr"
 import AbonnementActive from "@/components/AbonnementActive"
 import Dialogue from "@/components/Dialogue"
@@ -661,7 +661,7 @@ export default function QrLinkPage() {
 
         {!ready
           ? <p style={{ color: MUTED, fontSize: 12.5, margin: 0, textAlign: "center" }}>{qrType === "wifi" ? "Entrez le nom du réseau pour générer le QR." : qrType === "contact" ? "Entrez au moins un nom pour générer la carte." : qrType === "phone" ? "Entrez un numéro pour générer le QR." : qrType === "email" ? "Entrez une adresse email pour générer le QR." : qrType === "sms" ? "Entrez un numéro pour générer le QR." : "Renseignez le contenu ci-dessus pour générer votre QR code."}</p>
-          : ratio < 3
+          : verdictContraste(ratio) === "fail"
             ? <button onClick={() => { setFg("#080808"); setBg("#FFFFFF") }} title="Rétablir noir sur blanc"
                 style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--danger)", fontSize: 12, fontWeight: 600, background: "rgba(255,107,107,0.1)", border: "1px solid rgba(255,107,107,0.3)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
                 <AlertTriangle size={14} /> Contraste insuffisant — <span style={{ textDecoration: "underline" }}>corriger</span>
@@ -671,7 +671,7 @@ export default function QrLinkPage() {
                   style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
                   <AlertTriangle size={14} /> Clair sur fond sombre — <span style={{ textDecoration: "underline" }}>inverser</span>
                 </button>
-            : ratio < 4.5
+            : verdictContraste(ratio) === "warn"
               ? <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 999, padding: "6px 14px" }}>
                   <AlertTriangle size={14} /> Contraste limite — testez avant d&apos;imprimer
                 </div>
