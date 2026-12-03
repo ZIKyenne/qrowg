@@ -1,6 +1,12 @@
+// Le catalogue de styles de QR : qui existe, et qui y a droit.
+//
+// Ce banc couvrait aussi les libellés d'état et la date relative de
+// `etatsQr.ts`. Ce module est retiré en v433 : plus aucun écran ne le lisait
+// (le studio qu'il servait a été supprimé en v276), et ce banc gardait
+// consciencieusement les libellés d'un fichier mort — la leçon de
+// `lib/styleQuiVise`, appliquée aux modules par `lib/moduleQuiSert`.
 import { describe, it, expect } from "vitest"
 import { PRESETS, PRESET_CATS, CORNER_STYLES, EC_LEVELS, canUsePreset, presetMinRank, presetUpsellPlan } from "./presetsQr"
-import { formatDate, STATUS_CFG, QR_STATUS_CFG, PLAN_BADGE } from "./etatsQr"
 
 // Le catalogue de styles et les libellés d'état vivaient en tête d'un composant de
 // 4 268 lignes. La règle de plan y était même écrite DEUX fois — une copie dans
@@ -72,35 +78,5 @@ describe("qui a droit à quel style", () => {
 
   it("un plan inconnu ne donne accès à rien de payant", () => {
     expect(canUsePreset("plan-inexistant", style("pro"))).toBe(false)
-  })
-})
-
-describe("les libellés d'état", () => {
-  it("chaque état de page et de QR a un libellé et une couleur", () => {
-    for (const [k, v] of Object.entries(STATUS_CFG)) {
-      expect(v.label, k).toBeTruthy(); expect(v.dot, k).toBeTruthy()
-    }
-    for (const [k, v] of Object.entries(QR_STATUS_CFG)) {
-      expect(v.label, k).toBeTruthy(); expect(v.desc, k).toBeTruthy()
-    }
-  })
-  it("le plan gratuit ne porte pas de badge", () => {
-    expect(PLAN_BADGE.free).toBeNull()
-    expect(PLAN_BADGE.pro?.label).toBe("PRO")
-  })
-})
-
-describe("la date relative affichée sur chaque ligne de la liste", () => {
-  const ilYA = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
-
-  it("sans date, deux tirets — jamais « Invalid Date »", () => {
-    expect(formatDate(null)).toBe("--")
-    expect(formatDate("")).toBe("--")
-  })
-  it("moins d'une heure : en minutes", () => { expect(formatDate(ilYA(5))).toBe("il y a 5min") })
-  it("moins d'un jour : en heures", () => { expect(formatDate(ilYA(3 * 60))).toBe("il y a 3h") })
-  it("moins d'une semaine : en jours", () => { expect(formatDate(ilYA(3 * 1440))).toBe("il y a 3j") })
-  it("au-delà : la date en toutes lettres, en français", () => {
-    expect(formatDate("2026-03-14T12:00:00.000Z")).toMatch(/14 mars/)
   })
 })
