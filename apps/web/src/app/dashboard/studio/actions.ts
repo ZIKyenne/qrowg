@@ -369,11 +369,12 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   const { data: page } = await e.supabase.from("pages").select("id, user_id").eq("id", pageId).maybeSingle()
   const { data: bloc } = await e.supabase.from("blocks").select("id").eq("page_id", pageId).limit(1).maybeSingle()
   if (!page || !bloc) return REFUS_ACCES
-  if (quoi !== "fermeture" && quoi !== "soirees") return REFUS_ACCES
+  if (quoi !== "fermeture" && quoi !== "soirees" && quoi !== "horaires") return REFUS_ACCES
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande)
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
   if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la (date comprise) dans une timeline ou un bloc « Infos événement », publiez, puis revenez ici." }
+  if (r.raison === "aucun_horaire") return { ok: false, phrase: "Votre page n'affiche pas d'horaires. Ajoutez un bloc « Horaires », publiez, puis revenez ici." }
   if (r.raison === "page") return { ok: false, phrase: "Publiez d'abord la page : le Studio part de ce que vos clients voient." }
   revalidatePath("/dashboard/studio")
   return { ok: true, projets: r.projets }

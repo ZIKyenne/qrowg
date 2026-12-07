@@ -455,9 +455,9 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
  * Le projet reçoit la clé stable de la fermeture : les publications suivantes
  * l'actualisent au lieu d'en créer un second.
  */
-export type ALaDemande = "fermeture" | "soirees"
+export type ALaDemande = "fermeture" | "soirees" | "horaires"
 
-export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture"): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "formule" }> {
+export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture"): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
   const o = await observerPublication(admin, pageId, "demande", now, env)
   if (o.statut === "ignore") return { projets: [], raison: o.raison === "formule" ? "formule" : "page" }
   if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true })
@@ -473,6 +473,10 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
     const f = faits?.fermeture
     if (!f?.cle) return { projets: [], raison: "aucune_fermeture" }
     changements = [{ usage: "fermeture", cle: f.cle, genre: "ajout", avant: null, apres: f, champs: [] }]
+  } else if (quoi === "horaires") {
+    const h = faits?.horaires
+    if (!h || !h.jours.some(j => j.texte)) return { projets: [], raison: "aucun_horaire" }
+    changements = [{ usage: "horaires", cle: "horaires", genre: "ajout", avant: null, apres: h, champs: [] }]
   } else {
     // Les soirées à venir que la page annonce, chacune avec SA clé stable, et
     // le programme de chaque période qui en compte plusieurs.

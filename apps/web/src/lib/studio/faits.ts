@@ -16,7 +16,8 @@
 
 import { periodeDeConges } from "@/lib/congesDates"
 import { dateChezLeCommerce, fuseauDuBloc, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
-import { dayField, parseHourRanges } from "@/app/dashboard/builder/types"
+import { DAY_KEYS, dayField, parseHourRanges } from "@/app/dashboard/builder/types"
+import { FERME, modeJourParJour } from "@/app/dashboard/builder/shared-renderer/models/horairesGalerieReseaux"
 import { soireesDeLaPage, type Soiree } from "./soirees"
 
 export const TYPE_HORAIRES = "opening_hours"
@@ -69,12 +70,18 @@ export function blocHoraires(blocs: readonly BlocLu[]): BlocLu | null {
 /** Les horaires jour par jour (0 = dimanche), ou null si la page n'en dit rien. */
 export function horairesDuBloc(c: Record<string, any> | null | undefined): FaitsHoraires | null {
   if (!c) return null
+  // Ce que la page AFFICHE : en mode jour par jour, un jour vide s'y lit
+  // « Fermé » (le seul mot que le bloc ajoute) ; l'affiche dit la même chose.
+  const parJour = modeJourParJour(c)
   const jours: JourHoraire[] = []
+  let saisi = false
   for (let j = 0; j < 7; j++) {
-    const texte = String(dayField(c, j) ?? "").trim()
+    const brut = String((parJour ? c[DAY_KEYS[j]] : dayField(c, j)) ?? "").trim()
+    if (brut) saisi = true
+    const texte = brut || (parJour ? FERME : "")
     jours.push({ jour: j, texte, ouvert: parseHourRanges(texte).length > 0 })
   }
-  if (!jours.some(j => j.texte)) return null
+  if (!saisi) return null
   return { jours, note: String(c.note ?? "").trim() }
 }
 

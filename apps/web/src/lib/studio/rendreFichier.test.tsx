@@ -27,6 +27,7 @@ const FAITS: Record<string, Record<string, string>> = {
   fermeture: { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Belles fêtes à tous !" },
   soiree: { surtitre: "Soirée", titre: "Années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines, déguisement conseillé.", prix: "Entrée libre", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL },
   programme: PROGRAMME,
+  horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "", quand: "Ce midi", message: "", mention: "" },
   cocktail: { surtitre: "Nouveauté", titre: "Spritz rouge", description: "Bitter, prosecco, orange sanguine.", prix: "9 €", message: "", mention: MENTION_ALCOOL },
   recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse", contrat: "CDI · 35 h", debut: "", description: "Service du soir du mercredi au samedi.", contact: "CV au comptoir" },

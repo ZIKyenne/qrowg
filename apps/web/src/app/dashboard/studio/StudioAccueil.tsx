@@ -52,6 +52,7 @@ const FAITS_DEMO: Record<string, Record<string, string>> = {
   },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau, riz pilaf", description: "Mijotée depuis ce matin.", prix: "14,50 €", quand: "Ce midi", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
   cocktail: { surtitre: "Nouveauté", titre: "Le cocktail de la maison", description: "Sa composition en une ligne.", prix: "9 €", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
+  horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "", note: "Cuisine jusqu'à 22h.", message: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "12h - 14h, 19h - 23h", h3_jours: "Samedi", h3_heures: "19h - 1h", h4_jours: "Dimanche", h4_heures: "12h - 15h" },
   recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse", contrat: "CDI · 35 h", debut: "Dès janvier", description: "Service du soir, du mercredi au samedi.", contact: "CV au comptoir", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
 }
 
@@ -212,14 +213,14 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       const nom = s?.titre || "Soirée"
       return ({ ajout: `Soirée ajoutée : ${nom}`, modification: `Soirée modifiée : ${nom}`, annulation: `Soirée annulée : ${nom}`, report: `Soirée reportée : ${nom}`, suppression: `Soirée retirée de la page : ${nom}` } as Record<string, string>)[c.genre] ?? nom
     }
-    if (c.usage === "programme") return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
-    return LIBELLE_USAGE[c.usage]
+    if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
+    return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
   }
   return (
     <section aria-label="Préparations" className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, fontSize: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          Publication prise en compte. Si elle change une fermeture ou une soirée, la préparation apparaît ici dans quelques secondes.
+          Publication prise en compte. Si elle change une fermeture, vos horaires ou une soirée, la préparation apparaît ici dans quelques secondes.
           <Button size="sm" variant="ghost" onClick={() => router.refresh()}>Actualiser</Button>
         </p>
       )}
@@ -246,7 +247,7 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   const router = useRouter()
   const toast = useToast()
   const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
-  const [quoi, setQuoi] = useState<"fermeture" | "soirees">("fermeture")
+  const [quoi, setQuoi] = useState<"fermeture" | "soirees" | "horaires">("fermeture")
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
   const [usage, setUsage] = useState<Usage>("fermeture")
@@ -284,8 +285,9 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
         {pages.length ? (
           <>
             <Select label="Page" value={page} onChange={e => setPage(e.target.value)}>{pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}</Select>
-            <Select label="Préparer" value={quoi} onChange={e => setQuoi(e.target.value as "fermeture" | "soirees")}>
+            <Select label="Préparer" value={quoi} onChange={e => setQuoi(e.target.value as "fermeture" | "soirees" | "horaires")}>
               <option value="fermeture">La fermeture annoncée</option>
+              <option value="horaires">Les horaires (visuel et affiche de porte)</option>
               <option value="soirees">Les soirées à venir (et leur programme)</option>
             </Select>
             <div><Button size="sm" onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer</Button></div>

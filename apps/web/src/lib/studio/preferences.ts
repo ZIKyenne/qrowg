@@ -22,7 +22,7 @@ export const MODES: readonly Mode[] = ["auto", "proposer", "demande"]
 export const LIBELLE_MODE: Record<Mode, string> = { auto: "Automatique", proposer: "Me proposer", demande: "À la demande" }
 
 /** Usages qu'une PUBLICATION peut déclencher (une source structurée existe sur la page). */
-export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "soiree", "programme"]
+export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "horaires", "soiree", "programme"]
 /** Usages créés à la demande seulement : la page n'en donne aucune source structurée. */
 export const USAGES_A_LA_MAIN: readonly Usage[] = ["plat", "cocktail", "recrutement"]
 /** Tout ce que le Studio sait composer. */
@@ -34,7 +34,7 @@ export const LIBELLE_USAGE: Record<Usage, string> = {
 
 export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = {
   fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"],
-  plat: ["post", "story"], cocktail: ["post", "story"], recrutement: ["post", "story", "a4"],
+  plat: ["post", "story"], cocktail: ["post", "story"], recrutement: ["post", "story", "a4"], horaires: ["post", "story", "a4"],
 }
 
 export type Preferences = {

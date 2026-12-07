@@ -26,10 +26,10 @@ const DENSE: Record<string, Record<string, string>> = {
   recrutement: { surtitre: "On recrute", titre: "Chef de rang ou serveuse expérimentée", contrat: "CDI · 39 h · deux jours de repos consécutifs", debut: "Dès janvier", description: "Service du midi et du soir, du mercredi au dimanche. Vous aimez le contact, vous connaissez les vins de la région, vous êtes à l'aise avec une salle de soixante couverts.", contact: "CV au comptoir ou à recrutement@lecomptoir.fr", nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamis" },
 }
 
-describe("galerie : douze modèles, six familles", () => {
-  it("six familles × deux modèles, un graphique et un photo ou message", () => {
-    expect(MODELES).toHaveLength(12)
-    expect(new Set(MODELES.map(m => m.id)).size).toBe(12)
+describe("galerie : quatorze modèles, sept familles", () => {
+  it("sept familles × deux modèles, un graphique et un photo ou message", () => {
+    expect(MODELES).toHaveLength(14)
+    expect(new Set(MODELES.map(m => m.id)).size).toBe(14)
     for (const u of USAGES_STUDIO) {
       const ms = MODELES.filter(m => m.usage === u)
       expect(ms.map(m => m.famille).sort(), u).toEqual(ms.some(m => m.famille === "photo") ? ["graphique", "photo"] : ["graphique", "message"])

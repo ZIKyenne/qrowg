@@ -446,3 +446,50 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     expect(base.studio_projets).toHaveLength(3)
   })
 })
+
+// ── Horaires permanents ──────────────────────────────────────────────────────
+
+describe("Studio — horaires permanents", () => {
+  const horaires = () => base.blocks.find(b => b.id === "b-h")!
+  beforeEach(() => {
+    base.studio_preferences[0].modes = { fermeture: "auto", horaires: "auto" }
+    base.studio_preferences[0].formats = { fermeture: ["story", "post", "a4"], horaires: ["post", "story", "a4"] }
+  })
+
+  it("horaires changés → un visuel et l'affiche de porte, clé de la page ; corrigés → le MÊME projet suit", async () => {
+    await publier()
+    horaires().content = { ...HORAIRES, sun: "Fermé" }
+    expect(await publier()).toMatchObject({ statut: "tache", etat: "en_file" })
+    expect(base.studio_projets).toHaveLength(1)
+    const p = base.studio_projets[0]
+    expect(p.usage).toBe("horaires")
+    expect(String(p.source_cle)).toContain(PAGE)
+    expect(p.faits).toMatchObject({ h1_jours: "Lundi", h1_heures: "❌", h2_jours: "Du mardi au jeudi", h5_jours: "Dimanche", h5_heures: "Fermé", date_effet: "", nom: "The Red Fish" })
+    expect([...fichiers.keys()].map(k => k.split("/").pop()).sort()).toEqual(["horaires-affiche-a4-v1.pdf", "horaires-post-v1.png", "horaires-story-v1.png"])
+    // La date d'effet donnée dans le Studio survit à la correction suivante (elle n'est pas un fait du site).
+    p.faits = { ...p.faits, date_effet: "2027-01-05" }
+    horaires().content = { ...HORAIRES, sun: "Fermé", sat: "10h - 1h00" }
+    await publier()
+    expect(base.studio_projets).toHaveLength(1)
+    expect(base.studio_projets[0]).toMatchObject({ version: 2 })
+    expect(base.studio_projets[0].faits).toMatchObject({ date_effet: "2027-01-05" })
+  })
+
+  it("ponctuation seule (tirets, casse) : la photo suit, aucun pack", async () => {
+    await publier()
+    horaires().content = { ...HORAIRES, tue: "11h – 00h00", wed: "11h-00h00", sun: "11h - 22h" }
+    expect(await publier()).not.toMatchObject({ statut: "tache" })
+    expect(base.studio_projets ?? []).toEqual([])
+    expect(rendus).toEqual([])
+  })
+
+  it("à la demande : les horaires déjà en ligne se préparent sans attendre un changement", async () => {
+    base.studio_preferences[0].modes = { horaires: "demande" }
+    await publier()
+    const r = await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")
+    expect(r.projets).toHaveLength(1)
+    expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).projets).toEqual(r.projets)
+    base.blocks = base.blocks.filter(b => b.id !== "b-h")
+    expect(await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).toMatchObject({ projets: [], raison: "aucun_horaire" })
+  })
+})

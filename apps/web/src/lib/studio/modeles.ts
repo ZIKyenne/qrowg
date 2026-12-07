@@ -107,6 +107,7 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
       t[`l${i}_info`] = k > n ? "" : statut === "annulee" ? "Annulée" : statut === "reportee" ? "Reportée" : f[`e${k}_heure`] ?? ""
     }
   }
+  if (usage === "horaires") t.effet = f.date_effet ? `À partir du ${jourEcrit(f.date_effet, false)}` : ""
   if (usage === "plat") t.details = joindre(f.quand, f.prix)
   if (usage === "cocktail") t.details = f.prix ?? ""
   if (usage === "recrutement") t.details = joindre(f.contrat, f.debut)
@@ -143,6 +144,11 @@ export function legende(usage: Usage, f: FaitsProjet, aConfirmer: readonly strin
       return `${jourCourt(f[`e${k}_date`] ?? "")} · ${f[`e${k}_titre`] ?? ""}${info ? ` · ${info}` : ""}`
     })
     return [f.titre, "", ...lignes, f.message ? `\n${f.message}` : "", ...pied].filter((l, i) => l || i === 1).join("\n").trim()
+  }
+  if (usage === "horaires") {
+    const n = Math.min(+f.nombre || 0, 7)
+    const lignes = Array.from({ length: n }, (_, i) => `${f[`h${i + 1}_jours`]} : ${f[`h${i + 1}_heures`]}`)
+    return [f.surtitre || "Nos horaires", t.effet, "", ...lignes, f.note ? `\n${f.note}` : "", f.message ? `\n${f.message}` : "", ...pied].filter((l, i) => l || i === 2).join("\n").replace(/\n{3,}/g, "\n\n").trim()
   }
   if (usage === "plat" || usage === "cocktail") {
     return [joindre(f.surtitre, f.titre).replace("  ·  ", " — "), f.description, t.details, f.message ? `\n${f.message}` : "", ...pied].filter(Boolean).join("\n").trim()
@@ -370,7 +376,7 @@ export const MODELES: readonly Modele[] = [fermetureAffiche, fermetureMessage, s
 /** Le modèle de repli d'un usage : lisible avec n'importe quelle identité. */
 export const MODELE_PAR_DEFAUT: Partial<Record<Usage, string>> = {
   fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste",
-  plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche",
+  plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche", horaires: "horaires-tableau",
 }
 
 /**
@@ -384,11 +390,11 @@ export type Collection = { id: string; nom: string; description: string; modeles
 export const COLLECTIONS: readonly Collection[] = [
   {
     id: "encadree", nom: "Encadrée", description: "Un cadre aux couleurs du commerce, les titres centrés en grand. Le ton d'une affiche de bar.",
-    modeles: { fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste", plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche" },
+    modeles: { fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste", plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche", horaires: "horaires-tableau" },
   },
   {
     id: "directe", nom: "Directe", description: "Alignée à gauche, une étiquette de couleur, la photo du commerce quand elle existe. Le ton d'un message aux habitués.",
-    modeles: { fermeture: "fermeture-message", soiree: "soiree-message", programme: "programme-agenda", plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message" },
+    modeles: { fermeture: "fermeture-message", soiree: "soiree-message", programme: "programme-agenda", plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message", horaires: "horaires-porte" },
   },
 ]
 

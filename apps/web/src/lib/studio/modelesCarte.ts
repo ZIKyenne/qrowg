@@ -265,4 +265,82 @@ const programmeAgenda: Modele = {
   },
 }
 
-export const MODELES_CARTE: readonly Modele[] = [plateArdoise, platPhoto, cocktailCarte, cocktailPhoto, recrutementAffiche, recrutementMessage, programmeAgenda]
+// ── Horaires permanents ─────────────────────────────────────────────────────
+
+const CHAMPS_HORAIRES: Champ[] = [
+  { id: "surtitre", libelle: "Titre", type: "texte", max: limite("studioTitre") },
+  { id: "date_effet", libelle: "À partir du", type: "date", facultatif: true, aide: "Votre page ne dit pas quand ces horaires commencent : laissé vide, rien n'est affiché.", max: 10 },
+  { id: "note", libelle: "Note", type: "long", facultatif: true, aide: "Reprise de votre bloc Horaires.", max: limite("studioMessage") },
+  MESSAGE, ...IDENTITE,
+]
+
+/** Sept lignes au plus (une par jour) : chaque ligne garde sa place, les lignes vides disparaissent. */
+function lignesDHoraires(format: FormatId, y0: number, y1: number, align: "center" | "left", grand: boolean): Element[] {
+  const pas = (y1 - y0) / 7
+  const els: Element[] = []
+  for (let i = 1; i <= 7; i++) {
+    const y = y0 + (i - 1) * pas
+    const gauche = align === "left" ? 0.09 : 0.1
+    els.push(
+      { id: `h${i}_jours`, libelle: `Ligne ${i} — jours`, genre: "texte", champ: `h${i}_jours`, siVide: "masquer", x: gauche, y, w: 0.4, h: pas * 0.85, taille: grand ? 0.042 : 0.036, lignes: 2, poids: 600, couleur: "primaire", align: "left" },
+      { id: `h${i}_heures`, libelle: `Ligne ${i} — heures`, genre: "texte", champ: `h${i}_heures`, siVide: "masquer", x: gauche + 0.41, y, w: 0.91 - gauche - 0.41, h: pas * 0.85, taille: grand ? 0.046 : 0.038, lignes: 2, police: grand ? "corps" : "titre", poids: 600, couleur: "texte", align: "right" },
+    )
+  }
+  return els
+}
+
+const horairesTableau: Modele = {
+  id: "horaires-tableau",
+  version: 1,
+  nom: "Tableau des horaires",
+  usage: "horaires",
+  famille: "graphique",
+  description: "Les jours à gauche, les heures à droite, les jours identiques regroupés. Cadre aux couleurs du commerce.",
+  formats: ["post", "story", "a4"],
+  champs: CHAMPS_HORAIRES,
+  disposition(format) {
+    const { haut, bas } = utile(format)
+    const h = bas - haut
+    const y = (f: number) => haut + h * f
+    return [
+      { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "surtitre", libelle: "Titre", genre: "texte", champ: "surtitre", x: 0.1, y: y(0.05), w: 0.8, h: h * 0.11, taille: 0.08, lignes: 1, police: "titre", poids: 600, couleur: "texte" },
+      { id: "effet", libelle: "À partir du", genre: "texte", champ: "effet", siVide: "masquer", x: 0.12, y: y(0.165), w: 0.76, h: h * 0.05, taille: 0.034, lignes: 1, poids: 600, couleur: "accent" },
+      { id: "trait", libelle: "Filet", genre: "trait", x: 0.42, y: y(0.225), w: 0.16, h: 0.003, fond: "primaire", verrouille: true },
+      ...lignesDHoraires(format, y(0.26), y(0.74), "center", false),
+      { id: "note", libelle: "Note", genre: "texte", champ: "note", siVide: "masquer", x: 0.12, y: y(0.755), w: 0.76, h: h * 0.07, taille: 0.03, lignes: 2, couleur: "discret" },
+      { id: "message", libelle: "Message", genre: "texte", champ: "message", siVide: "masquer", x: 0.12, y: y(0.83), w: 0.76, h: h * 0.04, taille: 0.03, lignes: 1, couleur: "texte" },
+      { id: "nom", libelle: "Nom du commerce", genre: "texte", champ: signature(format), x: 0.12, y: y(0.88), w: 0.76, h: h * 0.05, taille: format === "a4" ? 0.045 : 0.036, lignes: 1, police: "titre", poids: 600, couleur: "texte" },
+      { id: "adresse", libelle: "Adresse", genre: "texte", champ: "adresse", siVide: "masquer", x: 0.12, y: y(0.935), w: 0.76, h: h * 0.045, taille: 0.026, lignes: 1, couleur: "discret" },
+    ]
+  },
+}
+
+const horairesPorte: Modele = {
+  id: "horaires-porte",
+  version: 1,
+  nom: "Affiche de porte",
+  usage: "horaires",
+  famille: "message",
+  description: "Les horaires en gros caractères, alignés comme sur une vitrine : lisibles depuis le trottoir.",
+  formats: ["a4", "post", "story"],
+  champs: CHAMPS_HORAIRES,
+  disposition(format) {
+    const { haut, bas } = utile(format)
+    const h = bas - haut
+    const y = (f: number) => haut + h * f
+    return [
+      { id: "nom", libelle: "Nom du commerce", genre: "texte", champ: "nom", x: 0.09, y: y(0.03), w: 0.82, h: h * 0.09, taille: 0.075, lignes: 1, police: "titre", poids: 600, couleur: "texte", align: "left" },
+      { id: "pastille", libelle: "Fond du titre", genre: "pastille", x: 0.09, y: y(0.14), w: 0.5, h: h * 0.055, fond: "primaire", rayon: 0.03, verrouille: true },
+      { id: "surtitre", libelle: "Titre", genre: "texte", champ: "surtitre", x: 0.11, y: y(0.14), w: 0.46, h: h * 0.055, taille: 0.034, lignes: 1, majuscules: true, espacement: 0.08, poids: 600, couleur: "fond", align: "left" },
+      { id: "effet", libelle: "À partir du", genre: "texte", champ: "effet", siVide: "masquer", x: 0.62, y: y(0.14), w: 0.29, h: h * 0.055, taille: 0.03, lignes: 2, poids: 600, couleur: "accent", align: "right" },
+      ...lignesDHoraires(format, y(0.24), y(0.8), "left", true),
+      { id: "note", libelle: "Note", genre: "texte", champ: "note", siVide: "masquer", x: 0.09, y: y(0.815), w: 0.82, h: h * 0.06, taille: 0.03, lignes: 2, couleur: "discret", align: "left" },
+      { id: "trait", libelle: "Filet", genre: "trait", x: 0.09, y: y(0.885), w: 0.82, h: 0.002, fond: "discret", verrouille: true },
+      { id: "adresse", libelle: "Adresse", genre: "texte", champ: "adresse", siVide: "masquer", x: 0.09, y: y(0.9), w: 0.82, h: h * 0.045, taille: 0.03, lignes: 1, couleur: "texte", align: "left" },
+      { id: "instagram", libelle: "Compte", genre: "texte", champ: "instagram", siVide: "masquer", x: 0.09, y: y(0.945), w: 0.82, h: h * 0.045, taille: 0.028, lignes: 1, couleur: "discret", align: "left" },
+    ]
+  },
+}
+
+export const MODELES_CARTE: readonly Modele[] = [plateArdoise, platPhoto, cocktailCarte, cocktailPhoto, recrutementAffiche, recrutementMessage, programmeAgenda, horairesTableau, horairesPorte]

@@ -30,7 +30,8 @@
 // Module PUR.
 
 import type { Changement, FaitsProgramme, Usage } from "./changements"
-import type { FaitsFermeture } from "./faits"
+import type { FaitsFermeture, FaitsHoraires } from "./faits"
+import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
 import type { FormatId, Retouches } from "./scene"
@@ -77,6 +78,7 @@ export function champsDuSite(usage: Usage): string[] {
     const entrees = Array.from({ length: ENTREES_MAX }, (_, i) => CHAMPS_ENTREE.map(c => `e${i + 1}_${c}`)).flat()
     return ["periode_type", "periode_debut", "periode_fin", "nombre", ...entrees, ...CHAMPS_IDENTITE]
   }
+  if (usage === "horaires") return ["nombre", ...Array.from({ length: 7 }, (_, i) => [`h${i + 1}_jours`, `h${i + 1}_heures`]).flat(), "note", ...CHAMPS_IDENTITE]
   return CHAMPS_IDENTITE
 }
 /** Compatibilité : la liste fixe de l'étape 1. */
@@ -160,6 +162,18 @@ export function faitsDeProgramme(p: FaitsProgramme, identite: Identite): FaitsPr
   return f
 }
 
+/**
+ * Les horaires permanents de la page, en lignes d'affiche. La date d'effet
+ * n'existe pas sur la page : elle reste vide (et invisible) tant que le
+ * gérant ne la donne pas dans le Studio.
+ */
+export function faitsDeHoraires(h: FaitsHoraires, identite: Identite): FaitsProjet {
+  const lignes = lignesHoraires(h)
+  const f: FaitsProjet = { surtitre: "Nos horaires", nombre: String(lignes.length), note: h.note ?? "", date_effet: "", message: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram }
+  for (let i = 0; i < 7; i++) { f[`h${i + 1}_jours`] = lignes[i]?.jours ?? ""; f[`h${i + 1}_heures`] = lignes[i]?.heures ?? "" }
+  return f
+}
+
 /** Les textes qui décident du repérage « alcool » pour un jeu de faits. */
 export function textesALire(usage: Usage, f: FaitsProjet): string[] {
   if (usage === "soiree") return [f.titre, f.description, f.prix, f.message].map(x => x ?? "")
@@ -173,6 +187,7 @@ export function faitsDuChangement(ch: Changement, identite: Identite): FaitsProj
   if (ch.usage === "fermeture" && ch.apres) return faitsDeFermeture(ch.apres, identite)
   if (ch.usage === "soiree" && ch.apres) return faitsDeSoiree(ch.apres, identite, ch.avant)
   if (ch.usage === "programme" && ch.apres) return faitsDeProgramme(ch.apres, identite)
+  if (ch.usage === "horaires" && ch.apres) return lignesHoraires(ch.apres).length ? faitsDeHoraires(ch.apres, identite) : null
   return null
 }
 
@@ -429,5 +444,9 @@ export function baseDuNom(p: Pick<Projet, "usage" | "faits">): string {
     return p.faits.periode_type === "semaine" ? `programme-semaine-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : `programme-${MOIS_FICHIER[+d[2] - 1]}`
   }
   if (p.usage === "recrutement") return `recrutement-${p.faits.titre || ""}`
+  if (p.usage === "horaires") {
+    const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.faits.date_effet ?? "")
+    return d ? `horaires-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : "horaires"
+  }
   return p.faits.titre || p.usage
 }

@@ -23,6 +23,7 @@
 
 import { isoDuJour, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
 import { apparier, type Soiree } from "./soirees"
+import { empreinteDesHoraires, empreinteDuJour } from "./horaires"
 
 /** `plat`, `cocktail`, `recrutement` : créations à la demande (aucune source structurée sur la page). */
 export type Usage = "fermeture" | "horaires" | "soiree" | "programme" | "plat" | "cocktail" | "recrutement"
@@ -69,12 +70,12 @@ function comparerFermeture(avant: FaitsFermeture | null, apres: FaitsFermeture |
   return { fermeture: nouvelle, changements }
 }
 
-function comparerHoraires(avant: FaitsHoraires | null, apres: FaitsHoraires | null): Changement[] {
+/** Des horaires dont les PLAGES changent (« 18h-23h » → « 18h – 23h » n'est pas un changement). */
+export function comparerHoraires(avant: FaitsHoraires | null, apres: FaitsHoraires | null): Changement[] {
   const cle = "horaires"
-  const sig = (h: FaitsHoraires | null) => (h ? h.jours.map(j => `${j.jour}:${j.texte.replace(/\s+/g, "").toLowerCase()}`).join("|") : "")
-  if (sig(avant) === sig(apres)) return []
+  if (empreinteDesHoraires(avant) === empreinteDesHoraires(apres)) return []
   if (!apres) return [{ usage: "horaires", cle, genre: "suppression", avant, apres: null, champs: [] }]
-  const champs = apres.jours.filter((j, i) => (avant?.jours[i]?.texte ?? "") !== j.texte).map(j => `jour${j.jour}`)
+  const champs = apres.jours.filter((j, i) => empreinteDuJour(avant?.jours[i]?.texte ?? "") !== empreinteDuJour(j.texte)).map(j => `jour${j.jour}`)
   return [{ usage: "horaires", cle, genre: avant ? "modification" : "ajout", avant, apres, champs }]
 }
 
