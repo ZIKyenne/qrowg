@@ -1,0 +1,199 @@
+import { describe, it, expect, beforeEach, vi } from "vitest"
+
+// Cloisonnement du Studio, joué sur les VRAIES actions et la VRAIE route de
+// téléchargement, contre une fausse base qui applique la RLS de la migration
+// (`can_read_owner` / `can_write_owner`) :
+//   · un compte d'un autre espace n'ouvre, ne télécharge, ne génère ni ne
+//     modifie rien ;
+//   · un membre d'équipe (editor) travaille dans le Studio du propriétaire ;
+//   · une formule sans Studio garde la consultation et le téléchargement,
+//     mais ne génère plus rien ;
+//   · deux onglets : le second reçoit la version distante, pas d'écrasement.
+
+const banc = vi.hoisted(() => ({
+  session: null as null | { id: string; email: string },
+  base: {} as Record<string, Record<string, any>[]>,
+  fichiers: new Map<string, Buffer>(),
+  rendus: 0,
+}))
+
+vi.mock("server-only", () => ({}))
+vi.mock("next/cache", () => ({ revalidatePath: () => {} }))
+vi.mock("next/server", async (orig) => ({ ...(await orig<any>()), after: () => {} }))
+vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "test" }))
+vi.mock("@/lib/studio/rendreFichier", () => ({
+  rendreFichier: async (scene: any) => { banc.rendus++; return { octets: Buffer.from(`png-${scene.format}`), type: "image/png", extension: scene.format === "a4" ? "pdf" : "png" } },
+}))
+
+const TABLES_STUDIO = ["studio_preferences", "studio_sources", "studio_jobs", "studio_projets", "studio_versions", "studio_exports", "studio_supports", "studio_envois"]
+const ECRITURE_SESSION = ["studio_preferences", "studio_projets", "studio_supports"]
+
+function proprietairesDe(moi: string, minimumEditor: boolean): Set<string> {
+  const ids = new Set([moi])
+  for (const m of banc.base.team_members ?? []) {
+    if (m.user_id !== moi) continue
+    if (minimumEditor && m.role === "viewer") continue
+    const t = (banc.base.teams ?? []).find(x => x.id === m.team_id)
+    if (t) ids.add(t.owner_id)
+  }
+  return ids
+}
+
+function requete(table: string, moi: string | null) {
+  const filtres: ((l: Record<string, any>) => boolean)[] = []
+  let op: "select" | "update" | "insert" = "select", patch: any = null, retour = false, tri: string | null = null, limite: number | null = null
+  const t = () => (banc.base[table] ??= [])
+  const lisible = (l: any) => {
+    if (moi === null) return true // clé de service
+    if (TABLES_STUDIO.includes(table)) return proprietairesDe(moi, false).has(l.user_id)
+    if (table === "pages") return proprietairesDe(moi, false).has(l.user_id) || l.status === "published"
+    if (table === "blocks") return proprietairesDe(moi, false).has((banc.base.pages ?? []).find(p => p.id === l.page_id)?.user_id)
+    if (table === "profiles") return l.id === moi
+    return true
+  }
+  const ecrivable = (l: any) => moi === null || (ECRITURE_SESSION.includes(table) && proprietairesDe(moi, true).has(l.user_id))
+  const executer = () => {
+    if (op === "insert") {
+      const l = { id: crypto.randomUUID(), ...patch }
+      if (!ecrivable(l)) return { data: null, error: { code: "42501", message: "rls" } }
+      t().push(l)
+      return { data: retour ? [{ ...l }] : null, error: null }
+    }
+    if (op === "update") {
+      const ls = t().filter(l => lisible(l) && ecrivable(l) && filtres.every(f => f(l)))
+      ls.forEach(l => Object.assign(l, JSON.parse(JSON.stringify(patch))))
+      return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
+    }
+    let ls = t().filter(l => lisible(l) && filtres.every(f => f(l)))
+    if (tri) ls = [...ls].sort((a, b) => (a[tri!] > b[tri!] ? -1 : 1))
+    if (limite !== null) ls = ls.slice(0, limite)
+    return { data: JSON.parse(JSON.stringify(ls)), error: null }
+  }
+  const q: any = {
+    select() { if (op !== "select") retour = true; return q },
+    insert(p: any) { op = "insert"; patch = p; return q },
+    update(p: any) { op = "update"; patch = p; return q },
+    eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
+    neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
+    in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
+    order(c: string) { tri = c; return q },
+    limit(n: number) { limite = n; return q },
+    maybeSingle: async () => { const r = executer(); return { ...r, data: Array.isArray(r.data) ? r.data[0] ?? null : r.data } },
+    then(ok: any, ko: any) { return Promise.resolve(executer()).then(ok, ko) },
+  }
+  return q
+}
+
+const stockage = {
+  from: () => ({
+    upload: async (c: string, o: Buffer) => { banc.fichiers.set(c, o); return { error: null } },
+    download: async (c: string) => (banc.fichiers.has(c) ? { data: new Blob([new Uint8Array(banc.fichiers.get(c)!)]), error: null } : { data: null, error: { message: "absent" } }),
+  }),
+}
+
+vi.mock("@/lib/supabase/server", () => ({
+  createServerSupabaseClient: async () => ({
+    auth: { getUser: async () => ({ data: { user: banc.session } }) },
+    from: (t: string) => requete(t, banc.session?.id ?? "anon"),
+  }),
+  createAdminClient: () => ({ from: (t: string) => requete(t, null), storage: stockage }),
+}))
+
+import { GET as telecharger } from "@/app/api/studio/fichier/route"
+import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences } from "./actions"
+
+const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
+const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
+const EVE = { id: "eve", email: "eve@resto.test" }       // membre editor de l'équipe d'Alice
+const P = "11111111-1111-4111-8111-111111111111"
+const FAITS = { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "", nom: "The Red Fish", adresse: "", instagram: "" }
+const ID = { nom: "The Red Fish", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#0B0B0B", surface: "#0B0B0B", texte: "#F2E8D5", primaire: "#C8102E", accent: "#C8102E", discret: "#BDB4A4" } }
+
+const url = (q: string) => new Request(`https://qrowg.test/api/studio/fichier?${q}`) as any
+
+beforeEach(() => {
+  banc.session = null
+  banc.rendus = 0
+  banc.fichiers = new Map([[`alice/${P}/v1/fermeture-24-decembre-story-v1.png`, Buffer.from("PNG-ALICE")]])
+  banc.base = {
+    profiles: [{ id: "alice", plan: "business" }, { id: "bob", plan: "business" }, { id: "eve", plan: "free" }],
+    teams: [{ id: "t1", owner_id: "alice" }],
+    team_members: [{ team_id: "t1", user_id: "eve", role: "editor" }],
+    studio_projets: [{ id: P, user_id: "alice", page_id: null, usage: "fermeture", source_type: "page", source_cle: "fermeture-x", revision_source: 2, modele_id: "fermeture-affiche", modele_version: 1, identite: ID, faits_origine: { ...FAITS }, faits: { ...FAITS }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret" }],
+    studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
+    studio_supports: [{ projet_id: P, support: "story", user_id: "alice", statut: "a_faire", historique: [] }],
+  }
+})
+
+describe("Studio — cloisonnement", () => {
+  it("sans session : 401 au téléchargement, refus aux actions", async () => {
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(401)
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false })
+  })
+
+  it("le propriétaire télécharge son fichier privé, avec un nom lisible", async () => {
+    banc.session = ALICE
+    const r = await telecharger(url(`projet=${P}&format=story`))
+    expect(r.status).toBe(200)
+    expect(r.headers.get("content-disposition")).toContain("fermeture-24-decembre-story-v1.png")
+    expect(r.headers.get("cache-control")).toContain("private")
+    expect(Buffer.from(await r.arrayBuffer()).toString()).toBe("PNG-ALICE")
+  })
+
+  it("un autre espace : 404 au téléchargement, et aucune action ne lit, rend ou écrit", async () => {
+    banc.session = BOB
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false })
+    expect(await enregistrerProjet(P, 1, { faits: { message: "piraté" } })).toMatchObject({ ok: false })
+    expect(await marquerSupport(P, "story", "publie")).toMatchObject({ ok: false })
+    expect(await dupliquerProjet(P)).toMatchObject({ ok: false })
+    expect(banc.rendus).toBe(0)
+    expect(banc.base.studio_projets[0].faits.message).toBe("")
+    expect(banc.base.studio_projets).toHaveLength(1)
+    expect(banc.base.studio_supports[0].statut).toBe("a_faire")
+  })
+
+  it("un membre editor de l'équipe travaille dans le Studio du propriétaire", async () => {
+    banc.session = EVE
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    const r = await genererExport(P, "post")
+    expect(r).toMatchObject({ ok: true, export: { statut: "pret" } })
+    expect(await marquerSupport(P, "story", "publie")).toEqual({ ok: true })
+    expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 1 })
+  })
+
+  it("formule passée sous Multi-sites : consultation et téléchargement gardés, plus aucune génération", async () => {
+    banc.base.profiles[0].plan = "pro"
+    banc.session = ALICE
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
+    expect(await enregistrerPreferences({ envoiAuto: true })).toMatchObject({ ok: false })
+    expect(banc.rendus).toBe(0)
+  })
+
+  it("deux onglets : le second reçoit la version distante, rien n'est écrasé", async () => {
+    banc.session = ALICE
+    const a = await enregistrerProjet(P, 1, { faits: { message: "Onglet A" } })
+    expect(a).toMatchObject({ ok: true, projet: { version: 2 } })
+    const b = await enregistrerProjet(P, 1, { faits: { message: "Onglet B" } })
+    expect(b).toMatchObject({ ok: false, conflit: { version: 2, faits: { message: "Onglet A" } } })
+    expect(banc.base.studio_projets[0].faits.message).toBe("Onglet A")
+  })
+
+  it("entrées refusées : champ inconnu, date invalide, retouche hors modèle, format inconnu", async () => {
+    banc.session = ALICE
+    expect(await enregistrerProjet(P, 1, { faits: { inconnu: "x" } })).toMatchObject({ ok: false })
+    expect(await enregistrerProjet(P, 1, { faits: { debut: "24/12" } })).toMatchObject({ ok: false })
+    expect(await enregistrerProjet(P, 1, { retouches: { story: { element_fantome: { dx: 0.1 } } } })).toMatchObject({ ok: false })
+    expect(await genererExport(P, "reel")).toMatchObject({ ok: false })
+    expect((await telecharger(url(`projet=${P}&format=../../etc`))).status).toBe(400)
+    expect(banc.base.studio_projets[0].version).toBe(1)
+  })
+
+  it("préférences : seule l'adresse de connexion est confirmée d'office", async () => {
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ destinataire: "alice@resto.test" })).toEqual({ ok: true, destinataireConfirme: true })
+    expect(await enregistrerPreferences({ destinataire: "quelquun@ailleurs.test" })).toEqual({ ok: true, destinataireConfirme: false })
+    expect(await enregistrerPreferences({ destinataire: "pas-une-adresse" })).toMatchObject({ ok: false })
+  })
+})

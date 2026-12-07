@@ -87,6 +87,7 @@ export const MORE_GROUPS: { label: string; items: { href: string; label: string;
   ] },
   { label: 'Impression', items: [
     { href: '/dashboard/print-studio', label: "Atelier d'impression", sub: 'Supports à imprimer' },
+    { href: '/dashboard/studio', label: 'Studio', sub: 'Stories et affiches qui suivent votre page' },
   ] },
   { label: 'Messages', items: [
     { href: '/dashboard/leads', label: 'Messages', sub: 'Demandes reçues depuis vos pages' },

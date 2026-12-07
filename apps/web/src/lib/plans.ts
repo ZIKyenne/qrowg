@@ -344,6 +344,10 @@ export const canDynSecurite = (id?: string | null): boolean => getPlan(id).caps.
 export const canDynMasse = (id?: string | null): boolean => getPlan(id).caps.dynEnMasse
 // Accès à l'API publique (clés qrk_ + endpoints /v1) : réservé Pro et Business.
 export const canApi = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.pro
+// Studio QRowg (projets persistants, préparation après publication, packs,
+// récapitulatif) : réservé au palier le plus haut, « Multi-sites » (`business`).
+// La galerie et l'aperçu de démonstration restent visibles de tous.
+export const canStudio = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.business
 // Plafond mensuel d'appels API du plan (null = pas d'accès API).
 export const apiQuotaMensuel = (id?: string | null): number | null => getPlan(id).caps.apiAppelsMois
 export const canExport = (id: string | null | undefined, fmt: ExportFormat): boolean => getPlan(id).caps.exportFormats.includes(fmt)

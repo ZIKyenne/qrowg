@@ -1,0 +1,392 @@
+"use client"
+
+// L'éditeur d'une création du Studio.
+//
+//  · Ordinateur : formats à gauche, aperçu au centre, réglages à droite.
+//  · Téléphone : l'aperçu d'abord, les réglages dessous en onglets, une barre
+//    d'actions collée en bas (zone sûre comprise). Toute retouche se fait par
+//    boutons — déplacer, agrandir, aligner, masquer — sans glisser-déposer.
+//
+// Deux portées, jamais mélangées :
+//  · « Infos de l'annonce » : les faits communs (dates, message, nom) — ils
+//    changent TOUS les formats et la légende ;
+//  · « Ce format » : la disposition du seul format ouvert.
+// L'aperçu est calculé par `composer` (lib/studio/scene), comme les fichiers :
+// ce qu'on voit ici est ce que le serveur produira.
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { Button, ButtonLink } from "@/components/ui/Button"
+import { Badge } from "@/components/ui/Badge"
+import { Input, Textarea, Select } from "@/components/ui/Input"
+import { Tabs } from "@/components/ui/Tabs"
+import { useToast } from "@/components/Toast"
+import { useIsMobile } from "@/lib/useIsMobile"
+import { carteCliquable } from "@/lib/useFermetureModale"
+import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
+import { RenduScene } from "@/lib/studio/RenduScene"
+import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
+import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, periodeEcrite } from "@/lib/studio/modeles"
+import { LIBELLE_SUPPORT } from "@/lib/studio/projets"
+import { LIBELLE_USAGE } from "@/lib/studio/preferences"
+import type { Identite } from "@/lib/studio/identite"
+import type { Usage } from "@/lib/studio/changements"
+import { POLICES_APERCU } from "../polices"
+import { enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, type EtatProjetVu } from "../actions"
+
+export type ProjetInitial = {
+  id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
+  conflits: { champ: string; studio: string; site: string }[]; alertes: string[]; retouches: Retouches
+  version: number; etat: string; source_type: string; actif: boolean
+}
+export type ExportVu = { format: FormatId; version: number; statut: string; fichier: string | null; erreur: string | null }
+export type SupportVu = { support: string; statut: string; version_publiee: number | null; a_relire: boolean }
+
+type Etat = { faits: Record<string, string>; retouches: Retouches }
+const PAS = 0.01
+
+const MUTED = "var(--muted)"
+const etiquetteEtat: Record<string, { ton: "success" | "warning" | "danger" | "neutral"; texte: string }> = {
+  pret: { ton: "success", texte: "Prêt" },
+  conflit: { ton: "warning", texte: "À trancher" },
+  a_relire: { ton: "warning", texte: "À relire" },
+  source_annulee: { ton: "danger", texte: "Retiré de la page" },
+}
+
+export function EditeurStudio({ projet: depart, exports: exportsDepart, supports }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[] }) {
+  const toast = useToast()
+  const router = useRouter()
+  const mobile = useIsMobile(860)
+  const m = modele(depart.modele_id, depart.usage)!
+  const [serveur, setServeur] = useState<EtatProjetVu>({ version: depart.version, faits: depart.faits, retouches: depart.retouches, etat: depart.etat, conflits: depart.conflits, modele_id: depart.modele_id })
+  const [local, setLocal] = useState<Etat>({ faits: depart.faits, retouches: depart.retouches })
+  const [passe, setPasse] = useState<Etat[]>([])
+  const [futur, setFutur] = useState<Etat[]>([])
+  const [format, setFormat] = useState<FormatId>(m.formats.includes("story") ? "story" : m.formats[0])
+  const [vueLegende, setVueLegende] = useState(false)
+  const [panneau, setPanneau] = useState<"infos" | "format" | "fichiers">("infos")
+  const [selection, setSelection] = useState<string | null>(null)
+  const [enCours, setEnCours] = useState<string | null>(null)
+  const [refus, setRefus] = useState("")
+  const [brouillon, setBrouillon] = useState<Etat | null>(null)
+  const [exports, setExports] = useState(exportsDepart)
+  const [versModele, setVersModele] = useState<string | null>(null)
+  const cleBrouillon = `qrowg-studio-brouillon-${depart.id}`
+  // Largeur d'écran mesurée après montage (jamais pendant le rendu : l'hydratation divergerait).
+  const [ecran, setEcran] = useState(390)
+  useEffect(() => { const lire = () => setEcran(window.innerWidth); lire(); window.addEventListener("resize", lire); return () => window.removeEventListener("resize", lire) }, [])
+
+  const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
+  const modifie = JSON.stringify(local) !== JSON.stringify({ faits: serveur.faits, retouches: serveur.retouches })
+  const scene = useMemo(() => sceneDuProjet(modeleCourant, format, local.faits, depart.identite, local.retouches), [modeleCourant, format, local, depart.identite])
+  const alertes = useMemo(() => controlesDeScene(scene), [scene])
+  const texteLegende = legende(depart.usage, local.faits)
+
+  // Brouillon local récupérable (onglet fermé, conflit d'édition).
+  useEffect(() => {
+    if (modifie) ecrireJson(cleBrouillon, local); else oublier(cleBrouillon)
+  }, [local, modifie, cleBrouillon])
+  useEffect(() => {
+    const b = lireJson<Etat | null>(cleBrouillon, null)
+    if (b && typeof b === "object" && b.faits) setBrouillon(b)
+  }, [cleBrouillon])
+  useEffect(() => {
+    const avant = (e: BeforeUnloadEvent) => { if (modifie) { e.preventDefault(); e.returnValue = "" } }
+    window.addEventListener("beforeunload", avant)
+    return () => window.removeEventListener("beforeunload", avant)
+  }, [modifie])
+
+  function changer(suivant: Etat) {
+    setPasse(p => [...p.slice(-49), local])
+    setFutur([])
+    setLocal(suivant)
+  }
+  const annuler = () => { const p = passe[passe.length - 1]; if (!p) return; setFutur(f => [local, ...f]); setPasse(passe.slice(0, -1)); setLocal(p) }
+  const retablir = () => { const f = futur[0]; if (!f) return; setPasse(p => [...p, local]); setFutur(futur.slice(1)); setLocal(f) }
+
+  const retoucheCourante: Retouche = (selection && local.retouches[format]?.[selection]) || {}
+  function retoucher(r: Partial<Retouche> | null) {
+    if (!selection) return
+    const parFormat = { ...(local.retouches[format] ?? {}) }
+    if (r === null) delete parFormat[selection]
+    else parFormat[selection] = { ...retoucheCourante, ...r }
+    changer({ ...local, retouches: { ...local.retouches, [format]: parFormat } })
+  }
+
+  async function enregistrer() {
+    setEnCours("enregistrer"); setRefus("")
+    const r = await enregistrerProjet(depart.id, serveur.version, { faits: local.faits, retouches: local.retouches })
+      .catch(() => ({ ok: false as const, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }))
+    setEnCours(null)
+    if (!r.ok) {
+      setRefus(r.phrase)
+      if ("conflit" in r && r.conflit) {
+        // Version distante restituée ; le travail local reste récupérable.
+        setBrouillon(local)
+        setServeur(r.conflit)
+        setLocal({ faits: r.conflit.faits, retouches: r.conflit.retouches })
+      }
+      return
+    }
+    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches }); setBrouillon(null)
+    toast.success(`Version ${r.projet.version} enregistrée`)
+    router.refresh()
+  }
+
+  async function produire(f: FormatId, relancer: boolean) {
+    setEnCours(`export-${f}`)
+    const r = await genererExport(depart.id, f, relancer).catch(() => ({ ok: false as const, phrase: "Le fichier n'a pas pu être produit. Réessayez." }))
+    setEnCours(null)
+    if (!r.ok) { toast.error(r.phrase); return }
+    setExports(xs => [...xs.filter(x => !(x.format === f && x.version === serveur.version)), { format: f, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
+    if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
+  }
+
+  async function trancher(champ: string, choix: "studio" | "site") {
+    const r = await trancherConflit(depart.id, serveur.version, champ, choix).catch(() => null)
+    if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
+    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches })
+  }
+
+  async function support(s: string, statut: "publie" | "ecarte" | "a_faire") {
+    const r = await marquerSupport(depart.id, s, statut).catch(() => null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    router.refresh()
+  }
+
+  async function confirmerModele() {
+    if (!versModele) return
+    const r = await changerModeleDuProjet(depart.id, serveur.version, versModele).catch(() => null)
+    setVersModele(null)
+    if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
+    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches })
+  }
+
+  async function dupliquer() {
+    const r = await dupliquerProjet(depart.id).catch(() => null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    router.push(`/dashboard/studio/${r.id}`)
+  }
+
+  const exportDe = (f: FormatId) => exports.find(x => x.format === f && x.version === serveur.version)
+  const titre = depart.usage === "fermeture" ? `${LIBELLE_USAGE.fermeture} · ${periodeEcrite(local.faits.debut ?? "", local.faits.fin ?? "")}` : LIBELLE_USAGE[depart.usage]
+  const etat = etiquetteEtat[serveur.etat] ?? etiquetteEtat.pret
+  const largeurApercu = mobile ? Math.min(360, ecran - 32) : format === "post" || format === "a4" ? 380 : 330
+  const elementsEditables = modeleCourant.disposition(format).filter(e => e.genre === "texte")
+
+  // ── Panneaux ───────────────────────────────────────────────────────────────
+  const infos = (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Ces informations changent tous les formats et la légende. Votre page publique, elle, ne change pas.</p>
+      {modeleCourant.champs.map(c => {
+        const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }) }
+        return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
+      })}
+    </div>
+  )
+
+  const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
+  const ceFormat = (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Retouches du format « {FORMATS[format].libelle} » seulement. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
+      <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {elementsEditables.map(e => (
+          <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => setSelection(e.id)} aria-pressed={selection === e.id}>
+            {e.libelle}{local.retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}
+          </Button>
+        ))}
+      </div>
+      {selection && (
+        <>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
+            {fleche("Monter", { dy: (retoucheCourante.dy ?? 0) - PAS })}
+            {fleche("Descendre", { dy: (retoucheCourante.dy ?? 0) + PAS })}
+            {fleche("Gauche", { dx: (retoucheCourante.dx ?? 0) - PAS })}
+            {fleche("Droite", { dx: (retoucheCourante.dx ?? 0) + PAS })}
+            {fleche("Plus petit", { echelle: Math.max(0.5, (retoucheCourante.echelle ?? 1) - 0.05) })}
+            {fleche("Plus grand", { echelle: Math.min(1.8, (retoucheCourante.echelle ?? 1) + 0.05) })}
+            {fleche(retoucheCourante.masque ? "Afficher" : "Masquer", { masque: !retoucheCourante.masque })}
+            <Button size="sm" variant="ghost" onClick={() => retoucher(null)}>Rétablir</Button>
+          </div>
+          <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 6 }}>
+            {(["left", "center", "right"] as const).map(a => (
+              <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
+            ))}
+          </div>
+        </>
+      )}
+      <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Le cadre et les filets décoratifs sont verrouillés pour éviter un déplacement par erreur.</p>
+      {modelesDeLUsage(depart.usage).length > 1 && (
+        <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+          <Select label="Modèle" value={versModele ?? serveur.modele_id} onChange={e => setVersModele(e.target.value === serveur.modele_id ? null : e.target.value)} disabled={modifie}>
+            {modelesDeLUsage(depart.usage).map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
+          </Select>
+          {modifie && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
+          {versModele && (() => {
+            const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues
+            return (
+              <div role="status" style={{ fontSize: 13 }}>
+                <p style={{ margin: "0 0 8px" }}>Les informations de l&apos;annonce sont reprises telles quelles. {perdues.length ? `${perdues.length} retouche(s) de composition seront à refaire (${perdues.map(p => `${FORMATS[p.format].libelle} : ${p.element}`).join(", ")}).` : "Aucune retouche ne sera perdue."}</p>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <Button size="sm" onClick={confirmerModele}>Changer de modèle</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setVersModele(null)}>Garder l&apos;actuel</Button>
+                </div>
+              </div>
+            )
+          })()}
+        </div>
+      )}
+    </div>
+  )
+
+  const fichiers = (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {modifie && <p role="status" style={{ margin: 0, fontSize: 12.5, color: "var(--warning)" }}>Enregistrez vos changements pour produire les fichiers de cette version.</p>}
+      {modeleCourant.formats.map(f => {
+        const ex = exportDe(f)
+        return (
+          <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
+            <span style={{ fontSize: 14 }}>{FORMATS[f].libelle} <span style={{ color: MUTED, fontSize: 12 }}>{FORMATS[f].sortie.toUpperCase()} · v{serveur.version}</span></span>
+            {ex?.statut === "pret" ? (
+              <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}`}>Télécharger</ButtonLink>
+            ) : ex?.statut === "echec" ? (
+              <Button size="sm" variant="secondary" loading={enCours === `export-${f}`} disabled={modifie || !depart.actif} onClick={() => produire(f, true)}>Relancer</Button>
+            ) : ex?.statut === "en_cours" ? (
+              <Badge tone="neutral">Rendu en cours…</Badge>
+            ) : (
+              <Button size="sm" variant="secondary" loading={enCours === `export-${f}`} disabled={modifie || !depart.actif} onClick={() => produire(f, false)}>Produire</Button>
+            )}
+          </div>
+        )
+      })}
+      {exports.some(x => x.statut === "echec" && x.version === serveur.version) && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Un format en échec ne bloque pas les autres : ceux qui sont prêts se téléchargent déjà.</p>}
+      <div style={{ borderTop: "1px solid var(--line)", paddingTop: 10 }}>
+        <h3 style={{ margin: "0 0 6px", fontSize: 14 }}>À publier vous-même</h3>
+        {supports.map(s => (
+          <div key={s.support} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between", padding: "6px 0" }}>
+            <span style={{ fontSize: 14 }}>
+              {LIBELLE_SUPPORT[s.support] ?? s.support}{" "}
+              {s.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? `Publié en v${s.version_publiee} · à relire` : `Publié · v${s.version_publiee}`}</Badge>}
+              {s.statut === "ecarte" && <Badge tone="neutral">Écarté</Badge>}
+            </span>
+            <span style={{ display: "flex", gap: 6 }}>
+              {(s.statut !== "publie" || s.a_relire) && <Button size="sm" variant="secondary" onClick={() => support(s.support, "publie")}>{s.a_relire ? `Publié en v${serveur.version}` : "C'est publié"}</Button>}
+              {s.statut === "a_faire" && <Button size="sm" variant="ghost" onClick={() => support(s.support, "ecarte")}>Pas ce support</Button>}
+              {s.statut !== "a_faire" && !s.a_relire && <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Remettre à faire</Button>}
+            </span>
+          </div>
+        ))}
+        <p style={{ margin: "6px 0 0", fontSize: 12, color: MUTED }}>QRowg ne publie rien à votre place. Un fichier déjà diffusé n&apos;est jamais modifié : une nouvelle version le marque « à relire ».</p>
+      </div>
+      <Button size="sm" variant="ghost" onClick={dupliquer} disabled={!depart.actif}>Dupliquer cette création</Button>
+    </div>
+  )
+
+  const apercu = (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      {vueLegende ? (
+        <div style={{ width: largeurApercu, display: "flex", flexDirection: "column", gap: 8 }}>
+          <Textarea label="Légende Instagram" value={texteLegende} readOnly rows={10} />
+          <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(texteLegende).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier la légende</Button>
+        </div>
+      ) : (
+        <div
+          {...carteCliquable(() => setPanneau("format"))}
+          aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
+          onClick={e => { setPanneau("format"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); if (mobile) setPanneau("format") } }}
+          style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", maxHeight: mobile ? "58dvh" : undefined }}
+        >
+          <RenduScene scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} />
+        </div>
+      )}
+      {!vueLegende && alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 12.5, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
+    </div>
+  )
+
+  const choixFormat = (
+    <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 6, flexWrap: mobile ? "nowrap" : "wrap", flexDirection: mobile ? "row" : "column", overflowX: mobile ? "auto" : undefined }}>
+      {modeleCourant.formats.map(f => (
+        <Button key={f} role="tab" aria-selected={!vueLegende && format === f} size="sm" variant={!vueLegende && format === f ? "primary" : "ghost"} onClick={() => { setVueLegende(false); setFormat(f); setSelection(null) }}>{FORMATS[f].libelle}</Button>
+      ))}
+      <Button role="tab" aria-selected={vueLegende} size="sm" variant={vueLegende ? "primary" : "ghost"} onClick={() => setVueLegende(true)}>Légende</Button>
+    </div>
+  )
+
+  const actions = (
+    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+      <Button size="sm" variant="ghost" onClick={annuler} disabled={!passe.length} aria-label="Annuler la dernière modification">Annuler</Button>
+      <Button size="sm" variant="ghost" onClick={retablir} disabled={!futur.length} aria-label="Rétablir">Rétablir</Button>
+      <Button size="sm" onClick={enregistrer} loading={enCours === "enregistrer"} disabled={!modifie || !depart.actif}>{modifie ? "Enregistrer" : "Enregistré"}</Button>
+    </div>
+  )
+
+  const bandeaux = (
+    <>
+      {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit.</p>}
+      {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
+      {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (
+        <p role="status" style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
+          Un brouillon non enregistré existe pour cette création.
+          <Button size="sm" variant="secondary" onClick={() => { changer(brouillon); setBrouillon(null) }}>Reprendre mon brouillon</Button>
+          <Button size="sm" variant="ghost" onClick={() => { setBrouillon(null); oublier(cleBrouillon) }}>L&apos;oublier</Button>
+        </p>
+      )}
+      {serveur.conflits.map(c => {
+        const champ = modeleCourant.champs.find(x => x.id === c.champ)
+        return (
+          <div key={c.champ} role="alert" className="qd-carte" style={{ padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column", gap: 8 }}>
+            <span><strong>{champ?.libelle ?? c.champ}</strong> : votre page dit « {c.site || "vide"} », votre retouche dit « {c.studio || "vide"} ». Laquelle garder ?</span>
+            <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <Button size="sm" variant="secondary" onClick={() => trancher(c.champ, "site")}>Celle de la page</Button>
+              <Button size="sm" variant="ghost" onClick={() => trancher(c.champ, "studio")}>Ma retouche</Button>
+            </span>
+          </div>
+        )
+      })}
+      {depart.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
+    </>
+  )
+
+  const entete = (
+    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+      <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED }}>← Mes créations</Link>
+      <h1 style={{ margin: 0, fontSize: mobile ? 19 : 22, lineHeight: 1.25 }}>{titre}</h1>
+      <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 12.5, color: MUTED }}>
+        <Badge tone={etat.ton}>{etat.texte}</Badge> Version {serveur.version} · {modeleCourant.nom}{depart.source_type === "manuel" ? " · créée à la main" : ""}
+      </span>
+    </div>
+  )
+
+  if (mobile) {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingBottom: "calc(76px + env(safe-area-inset-bottom))" }}>
+        {entete}
+        {bandeaux}
+        {choixFormat}
+        {apercu}
+        <Tabs items={[{ id: "infos", label: "Infos de l'annonce" }, { id: "format", label: "Ce format" }, { id: "fichiers", label: "Fichiers" }]} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
+        <div>{panneau === "infos" ? infos : panneau === "format" ? ceFormat : fichiers}</div>
+        <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "var(--surface-2, #121110)", borderTop: "1px solid var(--line)", display: "flex", justifyContent: "flex-end" }}>
+          {actions}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>{entete}{actions}</div>
+      {bandeaux}
+      <div style={{ display: "grid", gridTemplateColumns: "150px minmax(0, 1fr) 340px", gap: 20, alignItems: "start" }}>
+        {choixFormat}
+        {apercu}
+        <div className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
+          <Tabs items={[{ id: "infos", label: "Infos de l'annonce" }, { id: "format", label: "Ce format" }, { id: "fichiers", label: "Fichiers" }]} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
+          {panneau === "infos" ? infos : panneau === "format" ? ceFormat : fichiers}
+        </div>
+      </div>
+    </div>
+  )
+}
+

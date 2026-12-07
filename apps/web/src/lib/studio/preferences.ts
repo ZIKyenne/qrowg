@@ -1,0 +1,87 @@
+// preferences.ts — quand le Studio agit, et jusqu'où.
+//
+// Trois modes par usage :
+//   · « auto »     : une publication pertinente PRÉPARE les créations ;
+//   · « proposer » : elle affiche l'action, le gérant confirme ;
+//   · « demande »  : rien ne se passe tant que le gérant ne lance pas le Studio.
+//
+// Pendant le pilote, l'automatique n'existe que pour les comptes nommés dans
+// `STUDIO_PILOTE` (identifiants de comptes séparés par des virgules) : un
+// compte hors pilote réglé sur « auto » est traité comme « proposer ».
+// L'ENVOI du récapitulatif est un réglage distinct de la génération, et il
+// exige en plus un destinataire confirmé et `STUDIO_ENVOI=1` côté serveur
+// (sans quoi le récapitulatif est préparé, visible, mais ne part pas).
+// Module PUR.
+
+import type { Usage } from "./changements"
+import { FORMAT_IDS, type FormatId } from "./scene"
+import { MODELE_PAR_DEFAUT, modele } from "./modeles"
+
+export type Mode = "auto" | "proposer" | "demande"
+export const MODES: readonly Mode[] = ["auto", "proposer", "demande"]
+export const LIBELLE_MODE: Record<Mode, string> = { auto: "Automatique", proposer: "Me proposer", demande: "À la demande" }
+
+/** Usages pris en charge par le Studio à ce stade. */
+export const USAGES_ACTIFS: readonly Usage[] = ["fermeture"]
+export const LIBELLE_USAGE: Record<Usage, string> = { fermeture: "Fermeture exceptionnelle", horaires: "Horaires", soiree: "Soirée", programme: "Programme" }
+
+export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = { fermeture: ["story", "post", "a4"] }
+
+export type Preferences = {
+  modes: Partial<Record<Usage, Mode>>
+  formats: Partial<Record<Usage, FormatId[]>>
+  modeles: Partial<Record<Usage, string>>
+  destinataire: string
+  destinataireConfirme: boolean
+  envoiAuto: boolean
+  instagram: string
+}
+
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i
+export const emailValide = (v: unknown): v is string => typeof v === "string" && v.length <= 254 && EMAIL.test(v.trim())
+
+export function preferencesLues(row: Record<string, any> | null | undefined): Preferences {
+  const r = row ?? {}
+  const modes: Preferences["modes"] = {}
+  const formats: Preferences["formats"] = {}
+  const modeles: Preferences["modeles"] = {}
+  for (const u of USAGES_ACTIFS) {
+    const m = r.modes?.[u]
+    modes[u] = MODES.includes(m) ? m : "proposer"
+    const f = Array.isArray(r.formats?.[u]) ? (r.formats[u] as unknown[]).filter((x): x is FormatId => FORMAT_IDS.includes(x as FormatId)) : null
+    formats[u] = f && f.length ? f : FORMATS_PAR_DEFAUT[u] ?? []
+    modeles[u] = modele(r.modeles?.[u], u)?.id ?? MODELE_PAR_DEFAUT[u]
+  }
+  return {
+    modes, formats, modeles,
+    destinataire: emailValide(r.destinataire) ? r.destinataire.trim() : "",
+    destinataireConfirme: emailValide(r.destinataire) && !!r.destinataire_confirme_le,
+    envoiAuto: r.envoi_auto === true,
+    instagram: typeof r.instagram === "string" ? r.instagram.slice(0, 31) : "",
+  }
+}
+
+export function estPilote(userId: string, envPilote: string | undefined): boolean {
+  return (envPilote ?? "").split(",").map(s => s.trim()).filter(Boolean).includes(userId)
+}
+
+export type Declenchement = "preparer" | "proposer" | "rien"
+
+export function declenchement(p: Preferences, usage: Usage, pilote: boolean): Declenchement {
+  if (!USAGES_ACTIFS.includes(usage)) return "rien"
+  const m = p.modes[usage] ?? "proposer"
+  if (m === "demande") return "rien"
+  if (m === "auto") return pilote ? "preparer" : "proposer"
+  return "proposer"
+}
+
+export type DecisionEnvoi = { envoyer: true } | { envoyer: false; raison: "pas_de_destinataire" | "non_confirme" | "envoi_manuel" | "envoi_desactive" }
+
+/** Le récapitulatif part-il tout seul ? (Un envoi demandé par le gérant ne passe que les deux premiers contrôles.) */
+export function decisionEnvoi(p: Preferences, demandeExplicite: boolean, envEnvoi: string | undefined): DecisionEnvoi {
+  if (!p.destinataire) return { envoyer: false, raison: "pas_de_destinataire" }
+  if (!p.destinataireConfirme) return { envoyer: false, raison: "non_confirme" }
+  if (envEnvoi !== "1") return { envoyer: false, raison: "envoi_desactive" }
+  if (!demandeExplicite && !p.envoiAuto) return { envoyer: false, raison: "envoi_manuel" }
+  return { envoyer: true }
+}

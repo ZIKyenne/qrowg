@@ -1,0 +1,49 @@
+// GET /api/studio/fichier?projet=<uuid>&format=<story|post|rappel|a4>[&version=<n>]
+//
+// Le téléchargement d'un fichier du Studio. Les fichiers vivent dans un bucket
+// PRIVÉ : aucune URL publique, aucun lien qui circule. La route vérifie la
+// session, puis lit l'export SOUS RLS (propriétaire ou membre d'équipe) — un
+// compte d'un autre espace ne lit aucune ligne et reçoit 404. Seulement alors
+// la clé de service lit le fichier. Le lien du mail mène au projet, derrière la
+// connexion : il ne périme pas, et ne donne rien à qui le trouverait.
+
+import { NextRequest, NextResponse } from "next/server"
+import { espaceStudio } from "@/lib/studio/espace"
+import { BUCKET } from "@/lib/studio/moteur"
+import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export async function GET(req: NextRequest) {
+  const u = new URL(req.url)
+  const projet = u.searchParams.get("projet") ?? ""
+  const format = u.searchParams.get("format") ?? ""
+  const versionBrute = u.searchParams.get("version")
+  const version = versionBrute === null ? null : Number(versionBrute)
+  if (!UUID.test(projet) || !FORMAT_IDS.includes(format as FormatId) || (version !== null && !Number.isInteger(version))) {
+    return NextResponse.json({ error: "Demande invalide." }, { status: 400 })
+  }
+  const e = await espaceStudio()
+  if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ce fichier." }, { status: 401 })
+
+  let q = e.supabase.from("studio_exports").select("id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("statut", "pret")
+  if (version !== null) q = q.eq("version", version)
+  const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
+  const ex = lignes?.[0]
+  if (!ex?.chemin) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
+
+  const { data: blob, error } = await e.admin.storage.from(BUCKET).download(ex.chemin)
+  if (error || !blob) return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Relancez l'export depuis le Studio." }, { status: 502 })
+  await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).eq("id", ex.id)
+
+  const type = ex.fichier?.endsWith(".pdf") ? "application/pdf" : "image/png"
+  const nom = String(ex.fichier ?? `creation.${type === "application/pdf" ? "pdf" : "png"}`).replace(/[^a-z0-9.-]/gi, "-")
+  return new NextResponse(blob, {
+    headers: {
+      "content-type": type,
+      "content-disposition": `${u.searchParams.get("voir") === "1" ? "inline" : "attachment"}; filename="${nom}"`,
+      "cache-control": "private, no-store",
+      "x-content-type-options": "nosniff",
+    },
+  })
+}

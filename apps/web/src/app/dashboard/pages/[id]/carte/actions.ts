@@ -10,6 +10,7 @@
 import type { Json } from "@/lib/supabase/database.generated"
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
+import { signalerPublication } from "@/lib/studio/declencheur"
 import { accessibleOwnerIds } from "@/lib/team"
 import { avecEpuise, toutEnVente, BLOCS_DE_CARTE, CLE_EPUISES, estEditable, carteDeLaPage, cleDuPlat } from "@/app/dashboard/builder/shared-renderer/models/epuises"
 import { avecAllergenes, ALLERGENES } from "@/app/dashboard/builder/shared-renderer/models/allergenes"
@@ -293,7 +294,8 @@ export async function changerAllergenes(blocId: string, identite: string, codes:
 // Écrites dans le champ « Exception / congés » des horaires de la page, sous une
 // forme que lib/congesDates relit à l'identique (fermetureDuCommerce, testé
 // aller-retour) : le badge dit « Fermé · réouverture le … », puis s'éteint seul.
-type ReponseFermeture = { ok: true; fermeture: FermetureVue } | { ok: false; phrase: string }
+// `studio` : lien de suivi quand le compte a le Studio QRowg (la page a changé publiquement).
+type ReponseFermeture = { ok: true; fermeture: FermetureVue; studio?: string | null } | { ok: false; phrase: string }
 
 async function horairesDeLaPage(pageId: string): Promise<{ refus: string } | { supabase: any; slug: string; bloc: { id: string; type: string; content: any; position: number } }> {
   const supabase = await createServerSupabaseClient()
@@ -308,11 +310,13 @@ async function horairesDeLaPage(pageId: string): Promise<{ refus: string } | { s
   return { supabase, slug: page.slug, bloc }
 }
 
-async function ecrireHoraires(l: { supabase: any; slug: string; bloc: any }, content: Record<string, any>): Promise<ReponseFermeture> {
+async function ecrireHoraires(l: { supabase: any; slug: string; bloc: any }, content: Record<string, any>, pageId: string): Promise<ReponseFermeture> {
   const { data: fait, error } = await l.supabase.from("blocks").update({ content }).eq("id", l.bloc.id).select("id")
   if (error || !fait?.length) return { ok: false, phrase: REFUS }
   revalider(l.slug)
-  return { ok: true, fermeture: fermetureDeLaPage([{ ...l.bloc, content }], new Date())! }
+  // Geste qui met la page en ligne tout de suite : le Studio en est averti (après la réponse).
+  const studio = await signalerPublication(pageId, "ma-carte")
+  return { ok: true, fermeture: fermetureDeLaPage([{ ...l.bloc, content }], new Date())!, studio }
 }
 
 /** `debut`, `fin` : « AAAA-MM-JJ » ; `fin` null = un seul jour. */
@@ -322,14 +326,14 @@ export async function annoncerFermeture(pageId: string, debut: string, fin: stri
   if ("refus" in l) return { ok: false, phrase: l.refus }
   const r = avecFermeture(l.bloc.content, debut, fin, new Date())
   if (!r.ok) return r
-  return ecrireHoraires(l, r.content)
+  return ecrireHoraires(l, r.content, pageId)
 }
 
 export async function rouvrir(pageId: string): Promise<ReponseFermeture> {
   if (!UUID_RE.test(pageId)) return { ok: false, phrase: "Page introuvable." }
   const l = await horairesDeLaPage(pageId)
   if ("refus" in l) return { ok: false, phrase: l.refus }
-  return ecrireHoraires(l, sansFermeture(l.bloc.content))
+  return ecrireHoraires(l, sansFermeture(l.bloc.content), pageId)
 }
 
 // ── Corriger, retirer, remettre (« Annuler ») ────────────────────────────────

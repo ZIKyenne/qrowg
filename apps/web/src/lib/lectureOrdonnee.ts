@@ -76,6 +76,12 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   // dépasser par des plus récentes. Les plus anciennement expirées d'abord,
   // donc : un retard se résorbe dans l'ordre où il s'est formé.
   growth_previews: { colonne: "expire_le", ascendant: true },
+  // Studio QRowg : les préparations et récapitulatifs se montrent du plus récent
+  // au plus ancien ; un export se lit par version, la plus récente d'abord.
+  studio_jobs: { colonne: "maj_le", ascendant: false },
+  studio_projets: { colonne: "maj_le", ascendant: false },
+  studio_envois: { colonne: "cree_le", ascendant: false },
+  studio_exports: { colonne: "version", ascendant: false },
 }
 
 /** L'ordre à poser sur une lecture de cette table. `null` si on ne la connaît pas. */

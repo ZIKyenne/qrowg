@@ -29,7 +29,7 @@
 //   -- ce journal qu'à travers /api/cron/etat, qui masque la colonne `detail`
 //   -- (elle cite les adresses email des destinataires en cas d'erreur).
 
-export const TACHES = ["emails/weekly", "reports/send", "cron/quota-alerts", "cron/dynamic-expiry", "cron/relance", "cron/prune-events", "cron/purge-apercus", "cron/essai", "cron/installation"] as const
+export const TACHES = ["emails/weekly", "reports/send", "cron/quota-alerts", "cron/dynamic-expiry", "cron/relance", "cron/prune-events", "cron/purge-apercus", "cron/essai", "cron/installation", "cron/studio-reprise"] as const
 export type Tache = (typeof TACHES)[number]
 
 /**
@@ -48,6 +48,7 @@ export const TACHES_SANS_AFFICHAGE: Record<string, string> = {
   "reports/send": "envoi à la demande d'un abonné, déjà visible dans l'écran Analytics",
   "cron/prune-events": "entretien de la base : n'écrit à personne",
   "cron/purge-apercus": "entretien de la base : n'écrit à personne",
+  "cron/studio-reprise": "filet du Studio : ses récapitulatifs se suivent dans le Studio lui-même",
 }
 
 export type Statut = "ok" | "rien" | "erreur" | "refuse"
@@ -106,6 +107,7 @@ export const INTERVALLE_H: Record<string, number> = {
   "cron/relance": 24,
   "cron/essai": 24,
   "cron/installation": 24,
+  "cron/studio-reprise": 24,
   // Hebdomadaire quand elle est planifiée ; elle ne l'est pas par défaut (v131).
   "cron/prune-events": 24 * 7,
   // Purge des propositions du moteur de croissance : QUOTIDIENNE, là où la

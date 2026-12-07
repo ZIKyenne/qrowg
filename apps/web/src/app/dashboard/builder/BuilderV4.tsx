@@ -57,7 +57,7 @@ import { tientLaPage } from "@/lib/team"
   import { useSauvegardeAuto } from "./useSauvegardeAuto"
   import { persistSnapshot, repereDe, type PageSnapshot } from "./savePage"
   import { createPublishController } from "./publish"
-  import { publishPage } from "./publishActions"
+  import { publierEtSuivre, StudioApresPublication } from "./StudioApresPublication"
   import { safeErrorMessage, loadStateFromError, type LoadState } from "./builderErrors"
   import { printHandoff, printStudioUrl } from "../print-studio/handoff"
   import PublishedScreen from "./PublishedScreen"
@@ -709,7 +709,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     if (!publishCtrlRef.current) {
       publishCtrlRef.current = createPublishController({
         flush: () => sauvegarde.flush(),
-        publish: () => publishPage(liveIdRef.current!),
+        publish: () => publierEtSuivre(liveIdRef.current!), // publishPage + suivi Studio QRowg
         onChange: (s) => {
           if (!mountedRef.current) return // aucun setState après démontage
           setPublishing(s.phase === "publishing")
@@ -1234,7 +1234,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             mobile={isMobile}
           />
         )}
-
+        <StudioApresPublication />
         {claimed && (
           <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
             <Check size={14} color="var(--success)" />

@@ -68,6 +68,13 @@ export const LIMITES = {
   prixDeProduit: 24,   //   son prix                                   │ ajoutDeProduit et
   descriptionDeProduit: 300, // sa description                         ─┘ prixDeLaCarte
   titreDeCarte: 80,    // « Coller ma carte » : le nom de la carte et de ses sections
+  // Studio QRowg : les faits d'une annonce (lib/studio/modeles), bornés pour tenir
+  // sur une story ET une affiche lue de loin.
+  studioTitre: 40,
+  studioNom: 60,
+  studioMessage: 160,
+  studioAdresse: 120,
+  studioInstagram: 31,
   precisionsDeCommande: 300, // « Commander à retirer » : la précision du client (heure, nom) —
                        // jamais en base, mais un message WhatsApp ou SMS reste court
 } as const

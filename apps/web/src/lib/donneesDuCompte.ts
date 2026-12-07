@@ -107,6 +107,15 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
   { table: "subscriptions",        quoi: "Votre abonnement",                      rattachement: { par: "user_id" },
     colonnesRetirees: ["stripe_customer_id", "stripe_subscription_id"] },
   { table: "team_members",         quoi: "Votre équipe",                          rattachement: { par: "user_id" } },
+  // Studio QRowg (7 déc.) : vos créations, leurs versions, fichiers et suivi.
+  { table: "studio_preferences",   quoi: "Vos réglages du Studio",                rattachement: { par: "user_id" } },
+  { table: "studio_projets",       quoi: "Vos créations du Studio",               rattachement: { par: "user_id" } },
+  { table: "studio_versions",      quoi: "Les versions de vos créations",         rattachement: { par: "user_id" } },
+  { table: "studio_exports",       quoi: "Les fichiers produits par le Studio",   rattachement: { par: "user_id" } },
+  { table: "studio_supports",      quoi: "Ce que vous avez publié",               rattachement: { par: "user_id" } },
+  { table: "studio_envois",        quoi: "Les récapitulatifs envoyés",            rattachement: { par: "user_id" } },
+  { table: "studio_jobs",          quoi: "Les préparations du Studio",            rattachement: { par: "user_id" } },
+  { table: "studio_sources",       quoi: "Ce que le Studio a lu de vos pages",    rattachement: { par: "user_id" } },
 
   // ── Ce qui n'est PAS exporté, et pourquoi ─────────────────────────────────
   { table: "teams",             quoi: "Les équipes",             rattachement: { par: "user_id" },
@@ -208,6 +217,7 @@ export const FAMILLES: { nom: string; tables: string[] }[] = [
   { nom: "impressions",        tables: ["print_presets", "print_brand_kit"] },
   { nom: "rapports et API",    tables: ["report_subscriptions", "api_keys", "api_usage", "activity_logs"] },
   { nom: "abonnement et équipe", tables: ["subscriptions", "team_members"] },
+  { nom: "Studio",             tables: ["studio_preferences", "studio_projets", "studio_versions", "studio_exports", "studio_supports", "studio_envois", "studio_jobs", "studio_sources"] },
 ]
 
 /** La phrase de l'écran : ce que le fichier contient, sans rien promettre de plus. */

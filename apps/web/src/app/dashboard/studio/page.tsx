@@ -1,0 +1,60 @@
+// Studio QRowg — « Mettez votre site à jour. QRowg prépare ce qu'il faut
+// publier, envoyer et imprimer. »
+//
+// Page serveur : session, espace (le propriétaire, comme pour les pages), puis
+// tout est lu SOUS RLS. Sans la formule Multi-sites : galerie et aperçu de
+// démonstration seulement — rien n'est enregistré.
+// À l'ouverture, le filet reprend en arrière-plan les préparations de CET
+// espace restées en file (instance arrêtée pendant une publication).
+
+import { after } from "next/server"
+import { redirect } from "next/navigation"
+import { espaceStudio } from "@/lib/studio/espace"
+import { envDuServeur, reprendre } from "@/lib/studio/moteur"
+import { preferencesLues } from "@/lib/studio/preferences"
+import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
+
+export const metadata = { title: "Studio" }
+
+export default async function PageStudio({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const { page: pageSuivie } = await searchParams
+  const e = await espaceStudio()
+  if (!e) redirect("/auth/login?redirect=/dashboard/studio")
+
+  if (!e.acces) return <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}><StudioAccueil demo /></div>
+
+  const proprio = e.proprietaire
+  after(async () => { try { await reprendre(e.admin, new Date(), envDuServeur(), { userId: proprio, max: 3 }) } catch { /* le cron rattrapera */ } })
+
+  const [projets, supports, taches, prefs, pages, envois] = await Promise.all([
+    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
+    e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire").eq("user_id", proprio),
+    e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
+    e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
+    e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
+    e.supabase.from("studio_envois").select("id, revision, page_id, statut, destinataire, cree_le").eq("user_id", proprio).order("cree_le", { ascending: false }).limit(5),
+  ])
+
+  const sup = (supports.data ?? []) as { projet_id: string; support: string; statut: string; a_relire: boolean }[]
+  const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
+    id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
+    modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
+    aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
+  }))
+  const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
+
+  return (
+    <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
+      <StudioAccueil
+        creations={creations}
+        taches={tachesVues}
+        preferences={preferencesLues(prefs.data)}
+        destinataireBrut={prefs.data?.destinataire ?? ""}
+        emailDuCompte={e.email}
+        pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
+        envois={(envois.data ?? []) as any[]}
+        pageSuivie={pageSuivie ?? null}
+      />
+    </div>
+  )
+}

@@ -14,7 +14,7 @@ import { useToast } from "@/components/Toast"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import type { FermetureVue } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
 
-type Reponse = { ok: true; fermeture: FermetureVue } | { ok: false; phrase: string }
+type Reponse = { ok: true; fermeture: FermetureVue; studio?: string | null } | { ok: false; phrase: string }
 export type ActionsFermeture = {
   annoncer: (debut: string, fin: string | null) => Promise<Reponse>
   rouvrir: () => Promise<Reponse>
@@ -30,6 +30,8 @@ export function FermetureDuCommerce({ fermeture: depart, actions, lienEditeur }:
   const [fin, setFin] = useState(depart?.aujourdhui ?? "")
   const [envoi, setEnvoi] = useState<null | "jour" | "conges" | "rouvrir">(null)
   const [refus, setRefus] = useState("")
+  // Studio QRowg : lien vers les visuels préparés après ce geste (compte Multi-sites).
+  const [studio, setStudio] = useState<string | null>(null)
 
   // Sans horaires, rien à fermer : on dit où les ajouter, en une ligne.
   if (!f) return (
@@ -46,7 +48,7 @@ export function FermetureDuCommerce({ fermeture: depart, actions, lienEditeur }:
       .catch(() => ({ ok: false as const, phrase: "La fermeture n'a pas pu être enregistrée. Réessayez." }))
     setEnvoi(null)
     if (!issue.ok) { setRefus(issue.phrase); if (quoi !== "conges") toast.error(issue.phrase); return }
-    setF(issue.fermeture); setOuvert(false)
+    setF(issue.fermeture); setOuvert(false); setStudio(quoi === "rouvrir" ? null : issue.studio ?? null)
     toast.success(quoi === "rouvrir" ? "Annonce de fermeture retirée" : issue.fermeture.etat === "pendant" ? "Votre page indique que vous êtes fermé" : "Fermeture annoncée sur votre page")
   }
 
@@ -58,6 +60,12 @@ export function FermetureDuCommerce({ fermeture: depart, actions, lienEditeur }:
           <h2 id="fermeture-titre" style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--ink)" }}>Fermetures</h2>
           <p role="status" style={{ margin: "3px 0 0", fontSize: 13, lineHeight: 1.45, fontWeight: 600, color: f.etat === "pendant" ? "var(--warning)" : annonce ? "var(--ink)" : MUTED }}>{f.phrase}</p>
         </div>
+        {studio && !ouvert && (
+          <p role="status" style={{ margin: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 13, color: "var(--ink)" }}>
+            Le Studio prépare la story et l&apos;affiche de cette fermeture.
+            <ButtonLink href={studio} size="sm" variant="secondary">Voir les visuels</ButtonLink>
+          </p>
+        )}
         {!ouvert && (
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {f.etat !== "pendant" && <Button size="sm" variant="secondary" loading={envoi === "jour"} onClick={() => agir("jour")}>Fermé aujourd&apos;hui</Button>}

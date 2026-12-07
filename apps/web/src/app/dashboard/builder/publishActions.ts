@@ -8,10 +8,11 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 import { persistPublishedStatus } from "./publish"
+import { signalerPublication } from "@/lib/studio/declencheur"
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-export async function publishPage(pageId: string): Promise<{ ok: boolean; publishedAt?: string; alreadyPublished?: boolean; message?: string }> {
+export async function publishPage(pageId: string): Promise<{ ok: boolean; publishedAt?: string; alreadyPublished?: boolean; message?: string; studio?: string | null }> {
   if (!UUID_RE.test(pageId)) return { ok: false, message: "Page invalide." }
 
   const supabase = await createServerSupabaseClient()
@@ -25,5 +26,9 @@ export async function publishPage(pageId: string): Promise<{ ok: boolean; publis
   // (jamais du client) → aucun chemin arbitraire, aucune injection de path.
   try { revalidatePath(`/${res.slug}`) } catch {}
 
-  return { ok: true, publishedAt: res.publishedAt, alreadyPublished: res.alreadyPublished }
+  // Studio QRowg : la publication a RÉUSSI, le Studio regarde ce qui a changé —
+  // après la réponse (after), sans jamais pouvoir la faire échouer.
+  const studio = await signalerPublication(pageId, "publication")
+
+  return { ok: true, publishedAt: res.publishedAt, alreadyPublished: res.alreadyPublished, ...(studio ? { studio } : {}) }
 }

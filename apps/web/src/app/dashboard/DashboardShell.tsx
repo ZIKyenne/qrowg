@@ -99,6 +99,8 @@ const NAV_GROUPS: NavGroup[] = [
   ] },
   { key: "print", label: "Impression", kicker: "Imprimer", glyph: "print", items: [
     { href: "/dashboard/print-studio", glyph: "print", label: "Atelier d'impression" },
+    // Studio QRowg : les visuels qui suivent la page (story, post, affiche A4).
+    { href: "/dashboard/studio", glyph: "print", label: "Studio" },
   ] },
   { key: "stats", label: "Statistiques", kicker: "Mesurer", glyph: "analytics", items: [
     { href: "/dashboard/analytics", glyph: "analytics", label: "Statistiques" },

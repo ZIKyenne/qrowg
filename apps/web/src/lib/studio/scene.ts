@@ -1,0 +1,210 @@
+// scene.ts — LA définition de rendu du Studio, commune à l'aperçu, aux PNG,
+// au PDF et aux pièces jointes.
+//
+// Une création = un modèle × un format × des faits × une identité × des
+// retouches. `composer` en tire une scène entièrement résolue : positions en
+// pixels du format, couleurs hexadécimales, et surtout LIGNES DE TEXTE DÉJÀ
+// COUPÉES. Le navigateur (aperçu) et le moteur serveur (next/og) n'ont plus
+// rien à décider : ils posent les mêmes lignes aux mêmes endroits. C'est ce
+// qui empêche l'aperçu de promettre une mise en page que le fichier ne tient
+// pas.
+//
+// La mesure du texte est une estimation prudente (largeur moyenne d'un signe
+// par famille de police) : elle se trompe vers le « trop large », donc vers
+// une police un peu plus petite — jamais vers un texte qui déborde du cadre.
+// Module PUR.
+
+import type { Identite } from "./identite"
+
+export type FormatId = "story" | "post" | "rappel" | "a4"
+
+export type DefFormat = {
+  id: FormatId
+  libelle: string
+  /** Taille de travail de la scène, en px. */
+  w: number
+  h: number
+  sortie: "png" | "pdf"
+  /** Taille du fichier produit (le PDF A4 est rendu plus fin que sa scène). */
+  rendu: { w: number; h: number }
+  /** Bandeaux masqués par l'interface d'Instagram (fraction de la hauteur). */
+  zoneHaut: number
+  zoneBas: number
+}
+
+export const FORMATS: Record<FormatId, DefFormat> = {
+  story: { id: "story", libelle: "Story", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
+  rappel: { id: "rappel", libelle: "Story rappel", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
+  post: { id: "post", libelle: "Post", w: 1080, h: 1350, sortie: "png", rendu: { w: 1080, h: 1350 }, zoneHaut: 0, zoneBas: 0 },
+  a4: { id: "a4", libelle: "Affiche A4", w: 1240, h: 1754, sortie: "pdf", rendu: { w: 1654, h: 2339 }, zoneHaut: 0, zoneBas: 0 },
+}
+export const FORMAT_IDS = Object.keys(FORMATS) as FormatId[]
+
+export type Role = "fond" | "surface" | "texte" | "primaire" | "accent" | "discret"
+
+/** Un élément tel que le modèle le dessine (coordonnées en fractions du format). */
+export type Element = {
+  id: string
+  libelle: string
+  genre: "texte" | "cadre" | "trait" | "pastille"
+  /** Texte lié à un fait (`periode`, `nom`…) ou texte fixe. */
+  champ?: string
+  texte?: string
+  x: number
+  y: number
+  w: number
+  h: number
+  /** Corps du texte en fraction de la largeur du format. */
+  taille?: number
+  lignes?: number
+  police?: "titre" | "corps"
+  poids?: 400 | 600
+  couleur?: Role
+  fond?: Role
+  bordure?: Role
+  epaisseur?: number
+  rayon?: number
+  align?: "left" | "center" | "right"
+  majuscules?: boolean
+  espacement?: number
+  /** Élément décoratif : verrouillé par défaut, ne se déplace pas par erreur. */
+  verrouille?: boolean
+  /** Masqué tant que son champ est vide (ex. réouverture inconnue). */
+  siVide?: "masquer"
+}
+
+/** Ce que le gérant a changé sur UN format : jamais les faits, seulement la disposition. */
+export type Retouche = { dx?: number; dy?: number; echelle?: number; masque?: boolean; align?: "left" | "center" | "right" }
+export type Retouches = Partial<Record<FormatId, Record<string, Retouche>>>
+
+export type ElementPose = {
+  id: string
+  libelle: string
+  genre: Element["genre"]
+  x: number
+  y: number
+  w: number
+  h: number
+  lignes: string[]
+  taille: number
+  interligne: number
+  couleur: string
+  fond: string | null
+  bordure: string | null
+  epaisseur: number
+  rayon: number
+  align: "left" | "center" | "right"
+  police: "titre" | "corps"
+  poids: 400 | 600
+  espacement: number
+  verrouille: boolean
+  /** Le texte n'a pas tenu, même réduit : il a été coupé. */
+  deborde: boolean
+}
+
+export type Scene = { format: FormatId; w: number; h: number; fond: string; police: Identite["police"]; elements: ElementPose[] }
+
+const LARGEUR_SIGNE: Record<string, number> = { serif: 0.5, sans: 0.55 }
+const MAJ = 1.22
+const INTERLIGNE = 1.14
+const REDUCTION_MIN = 0.42
+
+/** Coupe `texte` en lignes de `max` signes au plus, mot à mot. */
+export function couper(texte: string, max: number): string[] {
+  const lignes: string[] = []
+  for (const para of texte.split(/\n/)) {
+    let l = ""
+    for (const mot of para.split(/\s+/).filter(Boolean)) {
+      if (!l) { l = mot; continue }
+      if ((l + " " + mot).length <= max) l += " " + mot
+      else { lignes.push(l); l = mot }
+    }
+    lignes.push(l)
+  }
+  return lignes.filter((l, i, t) => l || (i > 0 && i < t.length - 1))
+}
+
+/**
+ * Ajuste un texte à sa boîte : réduit le corps jusqu'à ce qu'il tienne en
+ * `lignesMax` lignes et dans la hauteur. Au plancher, coupe proprement.
+ */
+export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0): { lignes: string[]; taille: number; deborde: boolean } {
+  const t = majuscules ? texte.toLocaleUpperCase("fr-FR") : texte
+  if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
+  const facteur = (LARGEUR_SIGNE[famille] ?? 0.55) * (majuscules ? MAJ : 1)
+  let taille = taillePx
+  const plancher = taillePx * REDUCTION_MIN
+  for (;;) {
+    const max = Math.max(1, Math.floor(wPx / (taille * facteur + espacement)))
+    const lignes = couper(t, max)
+    const tientEnLargeur = lignes.every(l => l.length <= max)
+    if (tientEnLargeur && lignes.length <= lignesMax && lignes.length * taille * INTERLIGNE <= hPx + 0.5) return { lignes, taille, deborde: false }
+    if (taille * 0.92 < plancher) {
+      const garde = lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * INTERLIGNE)))))
+      const der = garde.length - 1
+      garde[der] = garde[der].slice(0, Math.max(1, max - 1)).trimEnd() + "…"
+      return { lignes: garde, taille, deborde: true }
+    }
+    taille *= 0.92
+  }
+}
+
+const borne = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
+
+export function composer(
+  formatId: FormatId,
+  elements: readonly Element[],
+  textes: Record<string, string>,
+  identite: Identite,
+  retouches: Record<string, Retouche> = {},
+): Scene {
+  const f = FORMATS[formatId]
+  const c = identite.couleurs
+  const couleur = (r: Role | undefined, repli: string) => (r ? c[r] : repli)
+  const poses: ElementPose[] = []
+  for (const e of elements) {
+    const r = retouches[e.id] ?? {}
+    if (r.masque) continue
+    const brut = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
+    if (e.genre === "texte" && e.siVide === "masquer" && !brut.trim()) continue
+    const echelle = borne(r.echelle ?? 1, 0.5, 1.8)
+    const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), 0.02, 1) * f.w
+    const h = e.h * echelle * f.h
+    const x = borne(e.x + (r.dx ?? 0), -0.2, 1) * f.w
+    const y = borne(e.y + (r.dy ?? 0), -0.2, 1) * f.h
+    const police = e.police ?? "corps"
+    const famille = police === "titre" ? identite.police : "sans"
+    const taille0 = (e.taille ?? 0.04) * f.w * echelle
+    const fit = e.genre === "texte"
+      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, famille, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0)
+      : { lignes: [], taille: taille0, deborde: false }
+    poses.push({
+      id: e.id, libelle: e.libelle, genre: e.genre, x, y, w, h,
+      lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne: INTERLIGNE,
+      couleur: couleur(e.couleur, c.texte), fond: e.fond ? c[e.fond] : null, bordure: e.bordure ? c[e.bordure] : null,
+      epaisseur: (e.epaisseur ?? 0) * f.w, rayon: (e.rayon ?? 0) * f.w,
+      align: r.align ?? e.align ?? "center", police, poids: e.poids ?? 400,
+      espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
+      verrouille: !!e.verrouille, deborde: fit.deborde,
+    })
+  }
+  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, elements: poses }
+}
+
+export type Alerte = { element: string; niveau: "bloquant" | "attention"; phrase: string }
+
+/** Ce qu'il faut regarder avant de publier : texte coupé, texte sous l'interface d'Instagram, hors cadre. */
+export function controlesDeScene(s: Scene): Alerte[] {
+  const f = FORMATS[s.format]
+  const alertes: Alerte[] = []
+  for (const e of s.elements) {
+    if (e.genre !== "texte" || !e.lignes.length) continue
+    const hTexte = e.lignes.length * e.taille * e.interligne
+    // Le texte est centré verticalement dans sa boîte (convention du rendu).
+    const haut = e.y + Math.max(0, (e.h - hTexte) / 2)
+    if (e.deborde) alertes.push({ element: e.id, niveau: "bloquant", phrase: `« ${e.libelle} » est trop long pour ce format : il a été coupé. Raccourcissez-le ou agrandissez l'élément.` })
+    if (e.x < 0 || e.y < 0 || e.x + e.w > s.w + 1 || haut + hTexte > s.h + 1) alertes.push({ element: e.id, niveau: "bloquant", phrase: `« ${e.libelle} » sort du cadre.` })
+    else if (f.zoneHaut && (haut < f.zoneHaut * s.h || haut + hTexte > (1 - f.zoneBas) * s.h)) alertes.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » passe sous l'interface d'Instagram (haut ou bas de la story).` })
+  }
+  return alertes
+}
