@@ -100,7 +100,7 @@ vi.mock("@/lib/supabase/server", () => ({
 }))
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
-import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences } from "./actions"
+import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, confirmerLaDate, trancherLeRetrait, marquerRelu } from "./actions"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
 const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
@@ -120,7 +120,7 @@ beforeEach(() => {
     teams: [{ id: "t1", owner_id: "alice" }],
     team_members: [{ team_id: "t1", user_id: "eve", role: "editor" }],
     studio_projets: [{ id: P, user_id: "alice", page_id: null, usage: "fermeture", source_type: "page", source_cle: "fermeture-x", revision_source: 2, modele_id: "fermeture-affiche", modele_version: 1, identite: ID, faits_origine: { ...FAITS }, faits: { ...FAITS }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret" }],
-    studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
+    studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
     studio_supports: [{ projet_id: P, support: "story", user_id: "alice", statut: "a_faire", historique: [] }],
   }
 })
@@ -195,5 +195,68 @@ describe("Studio — cloisonnement", () => {
     expect(await enregistrerPreferences({ destinataire: "alice@resto.test" })).toEqual({ ok: true, destinataireConfirme: true })
     expect(await enregistrerPreferences({ destinataire: "quelquun@ailleurs.test" })).toEqual({ ok: true, destinataireConfirme: false })
     expect(await enregistrerPreferences({ destinataire: "pas-une-adresse" })).toMatchObject({ ok: false })
+  })
+})
+
+describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
+  const S = "22222222-2222-4222-8222-222222222222"
+  const SOIREE = { surtitre: "Soirée", titre: "Happy hour cocktails", date: "2026-12-27", heure: "21h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "" }
+  const soiree = (o: Record<string, any> = {}) => ({ id: S, user_id: "alice", page_id: null, usage: "soiree", source_type: "page", source_cle: "p:soiree-x", revision_source: 2, modele_id: "soiree-affiche", modele_version: 1, identite: ID, faits_origine: { ...SOIREE }, faits: { ...SOIREE }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", a_confirmer: [], alcool: false, relu_version: null, ...o })
+  const ligne = () => banc.base.studio_projets.find(p => p.id === S)!
+  const rappel = () => banc.base.studio_supports.find(x => x.projet_id === S && x.support === "rappel")!
+  beforeEach(() => {
+    banc.base.studio_supports.push(
+      { projet_id: S, support: "post", user_id: "alice", statut: "a_faire", historique: [] },
+      { projet_id: S, support: "rappel", user_id: "alice", statut: "a_faire", historique: [], echeance: null },
+    )
+  })
+
+  it("date à confirmer : impossible de déclarer publié ; confirmée, le rappel prend son échéance", async () => {
+    banc.base.studio_projets.push(soiree({ a_confirmer: ["date"], etat: "a_confirmer" }))
+    banc.session = ALICE
+    expect(await marquerSupport(S, "post", "publie")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Confirmez/) })
+    const r = await confirmerLaDate(S, 1)
+    expect(r).toMatchObject({ ok: true, projet: { a_confirmer: [], etat: "pret", version: 2 } })
+    expect(rappel().echeance).toBe("2026-12-27")
+    expect(await marquerSupport(S, "post", "publie")).toEqual({ ok: true })
+  })
+
+  it("alcool : relecture de LA version exigée ; une version périmée ne se confirme pas", async () => {
+    banc.base.studio_projets.push(soiree({ alcool: true, etat: "a_relire", version: 3 }))
+    banc.session = ALICE
+    expect(await marquerSupport(S, "post", "publie")).toMatchObject({ ok: false, phrase: expect.stringMatching(/alcool/) })
+    expect(await marquerRelu(S, 2)).toMatchObject({ ok: false })
+    expect(await marquerRelu(S, 3)).toMatchObject({ ok: true, projet: { relu_version: 3, etat: "pret", version: 3 } })
+    expect(await marquerSupport(S, "post", "publie")).toEqual({ ok: true })
+  })
+
+  it("soirée retirée : annoncer l'annulation sort le rappel de la file ; « ne rien annoncer » écarte tout", async () => {
+    banc.base.studio_projets.push(soiree({ etat: "source_annulee", alertes: ["Cette annonce a été retirée de votre page. Rien n'a été envoyé."] }))
+    banc.session = ALICE
+    const r = await trancherLeRetrait(S, 1, { choix: "annuler" })
+    expect(r).toMatchObject({ ok: true, projet: { faits: { statut: "annulee" }, version: 2, alertes: [] } })
+    expect(rappel().statut).toBe("ecarte")
+    expect(banc.base.studio_supports.find(x => x.projet_id === S && x.support === "post")!.statut).toBe("a_faire")
+    ligne().etat = "source_annulee"
+    expect(await trancherLeRetrait(S, 2, { choix: "ecarter" })).toMatchObject({ ok: true, projet: { etat: "ecarte" } })
+    expect(banc.base.studio_supports.filter(x => x.projet_id === S).every(x => x.statut === "ecarte")).toBe(true)
+  })
+
+  it("report : la date vient du gérant, elle est validée ; une date absente est refusée", async () => {
+    banc.base.studio_projets.push(soiree({ etat: "source_annulee" }))
+    banc.session = ALICE
+    expect(await trancherLeRetrait(S, 1, { choix: "reporter", date: "" })).toMatchObject({ ok: false })
+    expect(await trancherLeRetrait(S, 1, { choix: "reporter", date: "<script>" })).toMatchObject({ ok: false })
+    expect(await trancherLeRetrait(S, 1, { choix: "reporter", date: "2027-01-09" })).toMatchObject({ ok: true, projet: { faits: { statut: "reportee", date: "2027-01-09", date_initiale: "2026-12-27" } } })
+    expect(rappel().echeance).toBe("2027-01-09")
+  })
+
+  it("un autre espace ne confirme, ne tranche ni ne relit rien", async () => {
+    banc.base.studio_projets.push(soiree({ etat: "source_annulee", a_confirmer: ["date"], alcool: true }))
+    banc.session = BOB
+    expect(await confirmerLaDate(S, 1)).toMatchObject({ ok: false })
+    expect(await trancherLeRetrait(S, 1, { choix: "annuler" })).toMatchObject({ ok: false })
+    expect(await marquerRelu(S, 1)).toMatchObject({ ok: false })
+    expect(ligne()).toMatchObject({ version: 1, etat: "source_annulee", relu_version: null })
   })
 })

@@ -12,6 +12,9 @@ import { redirect } from "next/navigation"
 import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { preferencesLues } from "@/lib/studio/preferences"
+import { fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
+import { isoDuJour } from "@/lib/studio/faits"
+import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
 
 export const metadata = { title: "Studio" }
@@ -27,20 +30,23 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   after(async () => { try { await reprendre(e.admin, new Date(), envDuServeur(), { userId: proprio, max: 3 }) } catch { /* le cron rattrapera */ } })
 
   const [projets, supports, taches, prefs, pages, envois] = await Promise.all([
-    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
-    e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire").eq("user_id", proprio),
+    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
+    e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
     e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
     e.supabase.from("studio_envois").select("id, revision, page_id, statut, destinataire, cree_le").eq("user_id", proprio).order("cree_le", { ascending: false }).limit(5),
   ])
 
-  const sup = (supports.data ?? []) as { projet_id: string; support: string; statut: string; a_relire: boolean }[]
+  const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean })[]
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
     modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
   }))
+  // La file active des rappels du jour J : datés, à venir, soirée toujours prévue.
+  const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
+  const rappels = fileDesRappels(sup, parId, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)))
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
 
   return (
@@ -54,6 +60,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}
+        rappels={rappels}
       />
     </div>
   )

@@ -27,10 +27,10 @@ import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { texteDeLEmail } from "@/lib/emailLayout"
 import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
-import { comparer, soireesPendant, type Changement } from "./changements"
+import { comparer, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
-import { modele, sceneDuProjet, jourEcrit } from "./modeles"
-import { appliquerChangement, baseDuNom, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
+import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
+import { appliquerChangement, baseDuNom, echeanceDuRappel, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
 import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
 import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
 import { FORMATS, type FormatId } from "./scene"
@@ -130,6 +130,12 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
     }
     if (!avance) continue
     if (cmp.premiere) return { statut: "premiere", revision }
+    // Programmes : ceux de la période d'une soirée touchée sont actualisés,
+    // un nouveau naît quand plusieurs soirées d'un même mois bougent ensemble.
+    if (cmp.changements.some(c => c.usage === "soiree")) {
+      const existants = await programmesExistants(admin, lu.page.user_id, pageId)
+      cmp.changements.push(...programmesDeLaRevision(existants, cmp.faits.soirees, cmp.changements, aujourdhui))
+    }
     if (!cmp.changements.length) return { statut: "sans_changement", revision }
 
     const { prefs } = await preferencesDe(admin, lu.page.user_id)
@@ -146,36 +152,76 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
 
 // ── 2. Les projets ───────────────────────────────────────────────────────────
 
-const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat"
+const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat, a_confirmer, alcool, relu_version"
+
+const ISO_JOUR = /^\d{4}-\d{2}-\d{2}$/
+
+/** Les programmes déjà créés pour cette page, avec leur période (fixée à leur création). */
+async function programmesExistants(admin: Base, userId: string, pageId: string): Promise<{ cle: string; periode: Periode }[]> {
+  const { data } = await admin.from("studio_projets").select("source_cle, faits, etat").eq("user_id", userId).eq("page_id", pageId).eq("usage", "programme")
+  return (data ?? [])
+    .filter((p: any) => p.etat !== "ecarte" && ISO_JOUR.test(p.faits?.periode_debut ?? "") && ISO_JOUR.test(p.faits?.periode_fin ?? ""))
+    .map((p: any) => ({ cle: String(p.source_cle).replace(`${pageId}:`, ""), periode: { type: p.faits.periode_type === "semaine" ? "semaine" : "mois", debut: p.faits.periode_debut, fin: p.faits.periode_fin } }))
+}
 
 export function versLigne(p: Projet) {
   return {
     usage: p.usage, source_type: p.source_type, source_cle: p.source_cle, revision_source: p.revision_source,
     modele_id: p.modele_id, modele_version: p.modele_version, identite: p.identite, faits_origine: p.faits_origine,
     faits: p.faits, conflits: p.conflits, alertes: p.alertes, retouches: p.retouches, version: p.version, etat: p.etat,
+    a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null,
   }
 }
 
-export async function assurerSupports(admin: Base, projetId: string, userId: string, formats: readonly FormatId[], version: number) {
+type ProjetPourSupports = Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">
+
+/**
+ * Les supports suivis d'un projet : créés une fois, jamais réécrits quand ils
+ * sont publiés (ils passent « à relire »). Le rappel suit la soirée : son
+ * échéance est sa date sûre ; une soirée annulée (ou une création écartée)
+ * sort son rappel de la file active — avec une trace dans l'historique.
+ */
+export async function assurerSupports(admin: Base, projetId: string, userId: string, formats: readonly FormatId[], version: number, projet?: ProjetPourSupports) {
   const attendus = supportsAttendus(formats)
-  const { data: existants } = await admin.from("studio_supports").select("support, statut, version_publiee, a_relire").eq("projet_id", projetId)
-  const lus: Support[] = existants ?? []
+  const { data: existants } = await admin.from("studio_supports").select("support, statut, version_publiee, a_relire, echeance, historique").eq("projet_id", projetId)
+  const lus: (Support & { historique?: unknown[] })[] = existants ?? []
+  const echeance = projet ? echeanceDuRappel(projet) : null
   for (const s of attendus.filter(s => !lus.some(l => l.support === s))) {
-    await admin.from("studio_supports").insert({ projet_id: projetId, support: s, user_id: userId, statut: "a_faire" })
+    await admin.from("studio_supports").insert({ projet_id: projetId, support: s, user_id: userId, statut: "a_faire", ...(s === "rappel" ? { echeance } : {}) })
   }
   for (const s of supportsApresVersion(lus, version)) {
     const avant = lus.find(l => l.support === s.support)
     if (avant && s.a_relire && !avant.a_relire) await admin.from("studio_supports").update({ a_relire: true }).eq("projet_id", projetId).eq("support", s.support)
   }
+  if (!projet) return
+  const quand = new Date().toISOString()
+  const annulee = projet.usage === "soiree" && projet.faits.statut === "annulee"
+  for (const l of lus) {
+    if (l.support === "rappel" && (l.echeance ?? null) !== echeance) await admin.from("studio_supports").update({ echeance }).eq("projet_id", projetId).eq("support", "rappel")
+    const retirer = l.statut === "a_faire" && (projet.etat === "ecarte" || (annulee && l.support === "rappel"))
+    if (retirer) {
+      const raison = projet.etat === "ecarte" ? "creation_ecartee" : "soiree_annulee"
+      await admin.from("studio_supports").update({ statut: "ecarte", historique: [...(l.historique ?? []), { statut: "ecarte", raison, version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", l.support)
+    }
+  }
 }
 
 /** Applique UN changement : renvoie l'identifiant du projet touché (ou null). */
-async function materialiser(admin: Base, userId: string, pageId: string, ch: Changement, revision: number, identite: Identite, prefs: Preferences, faits: FaitsPublies | null): Promise<string | null> {
+/**
+ * La clé d'un projet né d'une page : la clé métier (fermeture, soirée,
+ * programme) PRÉFIXÉE par la page. Deux pages d'un même compte numérotent
+ * leurs révisions chacune de leur côté : sans préfixe, la soirée « Années 80 »
+ * de l'une écraserait celle de l'autre.
+ */
+export const cleDansLaPage = (pageId: string, cle: string) => (cle.startsWith(`${pageId}:`) ? cle : `${pageId}:${cle}`)
+
+async function materialiser(admin: Base, userId: string, pageId: string, chPage: Changement, revision: number, identite: Identite, prefs: Preferences, faits: FaitsPublies | null): Promise<string | null> {
+  const ch = { ...chPage, cle: cleDansLaPage(pageId, chPage.cle) } as Changement
   const m = modele(prefs.modeles[ch.usage], ch.usage)
   if (!m) return null
   for (let essai = 0; essai < 3; essai++) {
     const { data: ligne } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("user_id", userId).eq("source_cle", ch.cle).eq("usage", ch.usage).maybeSingle()
-    const d = appliquerChangement(ligne ? (ligne as Projet) : null, ch, revision, identite, { id: m.id, version: m.version })
+    const d = appliquerChangement(ligne ? (ligne as Projet) : null, ch, revision, identite, { id: m.id, version: m.version }, { mentionAlcool: prefs.mentionAlcool })
     if (d.action === "ignorer") return ligne?.id ?? null
     const projet = d.projet
     // Une soirée qui tombe pendant la fermeture : le gérant tranche.
@@ -185,17 +231,28 @@ async function materialiser(admin: Base, userId: string, pageId: string, ch: Cha
         if (!projet.alertes.includes(a)) projet.alertes = [...projet.alertes, a]
       }
     }
-    const formats = prefs.formats[ch.usage] ?? []
+    // Une soirée DÉJÀ annoncée dont la date change : correction ou report ?
+    // L'ancienne annonce n'est pas touchée ; la nouvelle date attend l'accord du gérant.
+    if (d.action === "maj" && ch.usage === "soiree" && ch.genre === "modification" && d.faitsChanges.includes("date")) {
+      const { data: publies } = await admin.from("studio_supports").select("support").eq("projet_id", ligne.id).eq("statut", "publie")
+      if (publies?.length) {
+        const a = "Cette soirée était déjà annoncée et sa date a changé. S'il s'agit d'un report, écrivez « Reporté » sur votre page ; confirmez la nouvelle date avant de republier."
+        if (!projet.alertes.includes(a)) projet.alertes = [...projet.alertes, a]
+        if (!(projet.a_confirmer ?? []).includes("date")) projet.a_confirmer = [...(projet.a_confirmer ?? []), "date"]
+        projet.etat = etatDuProjet(projet)
+      }
+    }
+    const formats = (prefs.formats[ch.usage] ?? []).filter(f => m.formats.includes(f))
     if (d.action === "creer") {
       const { data: cree, error } = await admin.from("studio_projets").insert({ ...versLigne(projet), user_id: userId, page_id: pageId }).select("id").maybeSingle()
       if (error || !cree) continue // créé entre-temps par un autre traitement : on relit
-      await assurerSupports(admin, cree.id, userId, formats.filter(f => m.formats.includes(f)), projet.version)
+      await assurerSupports(admin, cree.id, userId, formats, projet.version, projet)
       return cree.id
     }
     const { data: maj } = await admin.from("studio_projets").update({ ...versLigne(projet), maj_le: new Date().toISOString() })
       .eq("id", ligne.id).eq("version", ligne.version).select("id")
     if (!maj?.length) continue // modifié entre-temps (Studio ou autre tâche) : on relit
-    await assurerSupports(admin, ligne.id, userId, formats.filter(f => m.formats.includes(f)), projet.version)
+    await assurerSupports(admin, ligne.id, userId, formats, projet.version, projet)
     return ligne.id
   }
   return null
@@ -203,7 +260,7 @@ async function materialiser(admin: Base, userId: string, pageId: string, ch: Cha
 
 // ── 3. Les exports ───────────────────────────────────────────────────────────
 
-export type EtatExport = { format: FormatId; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
+export type EtatExport = { format: FormatId; ecran?: number; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
 
 /** Fige la version courante du projet (immuable : un second appel ne la réécrit pas). */
 async function figerVersion(admin: Base, p: any) {
@@ -212,40 +269,55 @@ async function figerVersion(admin: Base, p: any) {
   await admin.from("studio_versions").insert({ projet_id: p.id, version: p.version, user_id: p.user_id, modele_id: p.modele_id, modele_version: p.modele_version, faits: p.faits, retouches: p.retouches, identite: p.identite })
 }
 
-export async function assurerExport(admin: Base, projetId: string, format: FormatId, deps: Dependances = {}, relancer = false): Promise<EtatExport> {
+export async function assurerExport(admin: Base, projetId: string, format: FormatId, deps: Dependances = {}, relancer = false, ecran = 1): Promise<EtatExport> {
   const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
-  if (!p) return { format, statut: "echec", fichier: null, erreur: "Projet introuvable." }
+  if (!p) return { format, ecran, statut: "echec", fichier: null, erreur: "Projet introuvable." }
   const m = modele(p.modele_id, p.usage)
-  if (!m || !m.formats.includes(format)) return { format, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
+  if (!m || !m.formats.includes(format)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
+  const ecrans = ecransDu(m, format, p.faits)
+  if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecrans) return { format, ecran, statut: "echec", fichier: null, erreur: "Cet écran n'existe pas pour cette version." }
   await figerVersion(admin, p)
 
-  const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).maybeSingle()
-  if (ex?.statut === "pret") return { format, statut: "pret", fichier: ex.fichier }
+  const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).eq("ecran", ecran).maybeSingle()
+  if (ex?.statut === "pret") return { format, ecran, statut: "pret", fichier: ex.fichier }
   // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement.
-  if (ex?.statut === "en_cours" && !relancer && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, statut: "en_cours", fichier: null }
+  if (ex?.statut === "en_cours" && !relancer && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
 
   let id = ex?.id as string | undefined
   if (!id) {
-    const { data: cree, error } = await admin.from("studio_exports").insert({ projet_id: projetId, user_id: p.user_id, version: p.version, format, statut: "en_cours", tentatives: 1 }).select("id").maybeSingle()
-    if (error || !cree) return { format, statut: "en_cours", fichier: null }
+    const { data: cree, error } = await admin.from("studio_exports").insert({ projet_id: projetId, user_id: p.user_id, version: p.version, format, ecran, statut: "en_cours", tentatives: 1 }).select("id").maybeSingle()
+    if (error || !cree) return { format, ecran, statut: "en_cours", fichier: null }
     id = cree.id
   } else {
     await admin.from("studio_exports").update({ statut: "en_cours", tentatives: (ex.tentatives ?? 0) + 1, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
   }
 
   try {
-    const scene = sceneDuProjet(m, format, p.faits, p.identite, p.retouches)
+    const scene = sceneDuProjet(m, format, p.faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
     const f = await (deps.rendre ?? rendreParDefaut)(scene)
-    const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension)
+    const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)
     const chemin = `${p.user_id}/${p.id}/v${p.version}/${fichier}`
     const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
     if (error) throw new Error(error.message)
     await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
-    return { format, statut: "pret", fichier }
+    return { format, ecran, statut: "pret", fichier }
   } catch (e) {
     await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
-    return { format, statut: "echec", fichier: null, erreur: court(e) }
+    return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
   }
+}
+
+/** Tous les fichiers d'une version : chaque format retenu, chaque écran. Un échec n'arrête pas les autres. */
+export async function assurerExportsDuProjet(admin: Base, projetId: string, formats: readonly FormatId[], deps: Dependances = {}): Promise<EtatExport[]> {
+  const { data: p } = await admin.from("studio_projets").select("usage, etat, modele_id, faits").eq("id", projetId).maybeSingle()
+  if (!p || p.etat === "source_annulee" || p.etat === "ecarte") return []
+  const m = modele(p.modele_id, p.usage)
+  if (!m) return []
+  const etats: EtatExport[] = []
+  for (const f of formats.filter(x => m.formats.includes(x))) {
+    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) etats.push(await assurerExport(admin, projetId, f, deps, false, e))
+  }
+  return etats
 }
 
 // ── 4. La tâche ──────────────────────────────────────────────────────────────
@@ -280,10 +352,9 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     }
     const etats: EtatExport[] = []
     for (const id of projets) {
-      const { data: p } = await admin.from("studio_projets").select("usage, etat, modele_id").eq("id", id).maybeSingle()
-      if (!p || p.etat === "source_annulee") continue
-      const m = modele(p.modele_id, p.usage)
-      for (const f of (prefs.formats[p.usage as keyof Preferences["formats"]] ?? []).filter(f => m?.formats.includes(f))) etats.push(await assurerExport(admin, id, f, deps))
+      const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
+      if (!p) continue
+      etats.push(...await assurerExportsDuProjet(admin, id, prefs.formats[p.usage as keyof Preferences["formats"]] ?? [], deps))
     }
     const ko = etats.filter(e => e.statut === "echec")
     const statut = !etats.length || !ko.length ? "termine" : ko.length === etats.length ? "echec" : "partiel"
@@ -306,13 +377,21 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   const { prefs } = await preferencesDe(admin, t.user_id)
   if (!prefs.destinataire) return { statut: "aucun", raison: "pas_de_destinataire" }
 
-  const cles = ((t.changements ?? []) as Changement[]).map(c => c.cle)
-  const { data: lignes } = await admin.from("studio_projets").select("id, usage, version, faits, etat, source_cle, identite").eq("user_id", t.user_id).in("source_cle", cles.length ? cles : ["-"])
-  const projetsLus = (lignes ?? []).filter((p: any) => p.etat !== "source_annulee")
+  const cles = ((t.changements ?? []) as Changement[]).map(c => cleDansLaPage(t.page_id, c.cle))
+  const { data: lignes } = await admin.from("studio_projets").select("id, usage, version, faits, etat, source_cle, identite, a_confirmer, alcool, relu_version").eq("user_id", t.user_id).in("source_cle", cles.length ? cles : ["-"])
+  const projetsLus = (lignes ?? []).filter((p: any) => p.etat !== "source_annulee" && p.etat !== "ecarte")
   const projets: ProjetDuRecap[] = []
+  // Pendant le pilote, une annonce liée à l'alcool non relue ne part pas en pièce jointe.
+  const enAttente = (p: any) => !!p.alcool && p.relu_version !== p.version
   for (const p of projetsLus) {
     const { data: ex } = await admin.from("studio_exports").select("format, statut, fichier, chemin, octets").eq("projet_id", p.id).eq("version", p.version)
-    projets.push({ id: p.id, usage: p.usage, version: p.version, faits: p.faits, etat: p.etat, formats: (ex ?? []).map((e: any) => ({ format: e.format, statut: e.statut, fichier: e.fichier })) })
+    const { data: rappel } = await admin.from("studio_supports").select("statut, echeance").eq("projet_id", p.id).eq("support", "rappel").maybeSingle()
+    projets.push({
+      id: p.id, usage: p.usage, version: p.version, faits: p.faits, etat: p.etat,
+      formats: (ex ?? []).map((e: any) => ({ format: e.format, statut: e.statut, fichier: e.fichier })),
+      enAttenteDeRelecture: enAttente(p), aConfirmer: p.a_confirmer ?? [],
+      rappelLe: rappel?.statut === "a_faire" ? rappel.echeance ?? null : null,
+    })
   }
   const cle = `${t.page_id}:${t.revision}:${prefs.destinataire.toLowerCase()}`
   const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives").eq("cle", cle).maybeSingle()
@@ -344,7 +423,7 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   // Pièces jointes : seulement les fichiers prêts, et sous la limite.
   const joints: { filename: string; content: Buffer }[] = []
   let total = 0
-  for (const p of projetsLus) {
+  for (const p of projetsLus.filter((x: any) => !enAttente(x))) {
     const { data: ex } = await admin.from("studio_exports").select("fichier, chemin, octets, statut").eq("projet_id", p.id).eq("version", p.version).eq("statut", "pret")
     for (const e of ex ?? []) {
       if (!e.chemin || total + (e.octets ?? 0) > PIECES_JOINTES_MAX_OCTETS) continue
@@ -376,24 +455,42 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
  * Le projet reçoit la clé stable de la fermeture : les publications suivantes
  * l'actualisent au lieu d'en créer un second.
  */
-export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "formule" }> {
+export type ALaDemande = "fermeture" | "soirees"
+
+export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture"): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "formule" }> {
   const o = await observerPublication(admin, pageId, "demande", now, env)
   if (o.statut === "ignore") return { projets: [], raison: o.raison === "formule" ? "formule" : "page" }
   if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true })
   const { data: src } = await admin.from("studio_sources").select("revision, faits").eq("page_id", pageId).maybeSingle()
-  const f = src?.faits?.fermeture
-  if (!f?.cle) return { projets: [], raison: "aucune_fermeture" }
   const lu = await lirePage(admin, pageId)
-  if (!lu) return { projets: [], raison: "page" }
+  if (!lu || !src) return { projets: [], raison: "page" }
   const { prefs } = await preferencesDe(admin, lu.page.user_id)
   const identite = identiteDuCompte(lu.page, lu.blocs, prefs)
-  const ch: Changement = { usage: "fermeture", cle: f.cle, genre: "ajout", avant: null, apres: f, champs: [] }
-  const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, src.faits)
-  if (!id) return { projets: [] }
-  const { data: p } = await admin.from("studio_projets").select("usage, modele_id").eq("id", id).maybeSingle()
-  const m = modele(p?.modele_id, "fermeture")
-  for (const fmt of (prefs.formats.fermeture ?? []).filter(x => m?.formats.includes(x))) await assurerExport(admin, id, fmt, deps)
-  return { projets: [id] }
+  const faits = src.faits as FaitsPublies
+
+  let changements: Changement[]
+  if (quoi === "fermeture") {
+    const f = faits?.fermeture
+    if (!f?.cle) return { projets: [], raison: "aucune_fermeture" }
+    changements = [{ usage: "fermeture", cle: f.cle, genre: "ajout", avant: null, apres: f, champs: [] }]
+  } else {
+    // Les soirées à venir que la page annonce, chacune avec SA clé stable, et
+    // le programme de chaque période qui en compte plusieurs.
+    const aujourdhui = isoDuJour(dateChezLeCommerce(now, faits?.fuseau ?? "Europe/Paris"))
+    const soirees = (faits?.soirees ?? []).filter(s => s.cle && s.statut !== "annulee" && (!s.date || s.date >= aujourdhui))
+    if (!soirees.length) return { projets: [], raison: "aucune_soiree" }
+    const parSoiree: Changement[] = soirees.map(s => ({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [] }))
+    changements = [...parSoiree, ...programmesDeLaRevision(await programmesExistants(admin, lu.page.user_id, pageId), faits.soirees, parSoiree, aujourdhui)]
+  }
+  const projets: string[] = []
+  for (const ch of changements) {
+    const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits)
+    if (!id || projets.includes(id)) continue
+    projets.push(id)
+    const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
+    await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps)
+  }
+  return { projets }
 }
 
 // ── 6. Le filet ──────────────────────────────────────────────────────────────

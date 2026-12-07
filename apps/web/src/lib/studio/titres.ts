@@ -1,0 +1,18 @@
+// titres.ts — le titre d'une création, le même partout : liste du Studio,
+// éditeur, récapitulatif par e-mail. Module PUR (sans dépendance au mail : il
+// est importé côté navigateur).
+
+import type { Usage } from "./changements"
+import { jourEcrit, periodeEcrite, type FaitsProjet } from "./modeles"
+import { LIBELLE_USAGE } from "./preferences"
+
+export function titreDuProjet(p: { usage: Usage; faits: FaitsProjet }): string {
+  const f = p.faits ?? {}
+  if (p.usage === "fermeture") return `${LIBELLE_USAGE.fermeture} · ${periodeEcrite(f.debut ?? "", f.fin ?? "")}`
+  if (p.usage === "soiree") {
+    const sort = f.statut === "annulee" ? "Annulation · " : f.statut === "reportee" ? "Report · " : ""
+    return `${sort}${f.titre || LIBELLE_USAGE.soiree}${f.date && f.statut !== "reportee" ? ` · ${jourEcrit(f.date)}` : ""}`
+  }
+  if (p.usage === "programme") return f.titre || LIBELLE_USAGE.programme
+  return LIBELLE_USAGE[p.usage]
+}

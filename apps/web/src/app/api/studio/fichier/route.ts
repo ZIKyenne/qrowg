@@ -1,4 +1,4 @@
-// GET /api/studio/fichier?projet=<uuid>&format=<story|post|rappel|a4>[&version=<n>]
+// GET /api/studio/fichier?projet=<uuid>&format=<story|post|rappel|a4>[&version=<n>][&ecran=<n>]
 //
 // Le téléchargement d'un fichier du Studio. Les fichiers vivent dans un bucket
 // PRIVÉ : aucune URL publique, aucun lien qui circule. La route vérifie la
@@ -20,13 +20,15 @@ export async function GET(req: NextRequest) {
   const format = u.searchParams.get("format") ?? ""
   const versionBrute = u.searchParams.get("version")
   const version = versionBrute === null ? null : Number(versionBrute)
-  if (!UUID.test(projet) || !FORMAT_IDS.includes(format as FormatId) || (version !== null && !Number.isInteger(version))) {
+  // Un programme dense a plusieurs écrans (story 1/2, 2/2) ; 1 par défaut.
+  const ecran = Number(u.searchParams.get("ecran") ?? "1")
+  if (!UUID.test(projet) || !FORMAT_IDS.includes(format as FormatId) || (version !== null && !Number.isInteger(version)) || !Number.isInteger(ecran) || ecran < 1 || ecran > 99) {
     return NextResponse.json({ error: "Demande invalide." }, { status: 400 })
   }
   const e = await espaceStudio()
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ce fichier." }, { status: 401 })
 
-  let q = e.supabase.from("studio_exports").select("id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("statut", "pret")
+  let q = e.supabase.from("studio_exports").select("id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("ecran", ecran).eq("statut", "pret")
   if (version !== null) q = q.eq("version", version)
   const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
   const ex = lignes?.[0]

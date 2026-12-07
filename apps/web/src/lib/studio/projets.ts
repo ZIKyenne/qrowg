@@ -4,8 +4,9 @@
 // ensuite au rythme de deux sources qui ne se marchent pas dessus :
 //
 //   · le SITE : chaque nouvelle révision publiée actualise les faits repris
-//     de la page (dates, nom, adresse…) ;
-//   · le GÉRANT : il corrige un fait dans le Studio, retouche une composition.
+//     de la page (dates, titre de la soirée, nom, adresse…) ;
+//   · le GÉRANT : il corrige un fait dans le Studio, retouche une composition,
+//     confirme une date lue dans un texte libre, tranche un retrait.
 //
 // Règles tenues ici :
 //   1. une révision plus ancienne que celle qui a produit l'état courant ne
@@ -17,19 +18,26 @@
 //   3. les retouches de composition (position, taille) survivent à un
 //      changement de faits ;
 //   4. une source retirée de la page ne produit aucune annonce d'annulation
-//      d'elle-même : le projet est marqué, le gérant décide ;
+//      d'elle-même : le projet est marqué, le gérant décide (`deciderRetrait`) ;
 //   5. un support déjà publié n'est jamais modifié : il est marqué « à
-//      relire » quand une version plus récente existe.
+//      relire » quand une version plus récente existe ;
+//   6. une date LUE dans du texte libre, ou la nouvelle date d'un report, est
+//      « à confirmer » : la création n'est pas prête, le rappel n'entre pas
+//      dans la file, tant que le gérant ne l'a pas confirmée ;
+//   7. une annonce liée à l'alcool est repérée et attend la relecture de SA
+//      version avant d'être déclarée publiée. L'outil ne la dit jamais
+//      « conforme » : il la signale.
 // Module PUR.
 
-import type { Changement, Usage } from "./changements"
+import type { Changement, FaitsProgramme, Usage } from "./changements"
 import type { FaitsFermeture } from "./faits"
 import type { Identite } from "./identite"
-import type { FaitsProjet } from "./modeles"
+import type { Soiree } from "./soirees"
 import type { FormatId, Retouches } from "./scene"
 
+export type FaitsProjet = Record<string, string>
 export type Conflit = { champ: string; studio: string; site: string }
-export type EtatProjet = "pret" | "a_relire" | "conflit" | "source_annulee"
+export type EtatProjet = "pret" | "a_relire" | "conflit" | "source_annulee" | "a_confirmer" | "ecarte"
 
 export type Projet = {
   usage: Usage
@@ -46,15 +54,47 @@ export type Projet = {
   retouches: Retouches
   version: number
   etat: EtatProjet
+  /** Faits à confirmer par le gérant avant que la création soit prête. */
+  a_confirmer?: string[]
+  /** Annonce liée à l'alcool : relecture requise. */
+  alcool?: boolean
+  /** La version relue par le gérant (annonce liée à l'alcool). */
+  relu_version?: number | null
 }
 
-/** Les faits que le SITE fournit, par usage. Les autres (titre, message) appartiennent au Studio. */
-export const CHAMPS_DU_SITE: Partial<Record<Usage, string[]>> = {
-  fermeture: ["debut", "fin", "reouverture", "nom", "adresse", "instagram"],
+// ── Faits repris du site ─────────────────────────────────────────────────────
+
+/** Nombre maximal de soirées d'un programme (au-delà, la page publie un agenda, pas un programme). */
+export const ENTREES_MAX = 16
+const CHAMPS_ENTREE = ["cle", "date", "titre", "heure", "statut"] as const
+const CHAMPS_IDENTITE = ["nom", "adresse", "instagram"]
+
+/** Les faits que le SITE fournit, par usage. Les autres (titre d'affiche, message) appartiennent au Studio. */
+export function champsDuSite(usage: Usage): string[] {
+  if (usage === "fermeture") return ["debut", "fin", "reouverture", ...CHAMPS_IDENTITE]
+  if (usage === "soiree") return ["titre", "date", "heure", "description", "prix", "lieu", "statut", "date_initiale", ...CHAMPS_IDENTITE]
+  if (usage === "programme") {
+    const entrees = Array.from({ length: ENTREES_MAX }, (_, i) => CHAMPS_ENTREE.map(c => `e${i + 1}_${c}`)).flat()
+    return ["periode_type", "periode_debut", "periode_fin", "nombre", ...entrees, ...CHAMPS_IDENTITE]
+  }
+  return CHAMPS_IDENTITE
 }
+/** Compatibilité : la liste fixe de l'étape 1. */
+export const CHAMPS_DU_SITE: Partial<Record<Usage, string[]>> = { fermeture: champsDuSite("fermeture"), soiree: champsDuSite("soiree") }
 
 export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche" }
-export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story Instagram", rappel: "Story rappel", post: "Post Instagram", affiche: "Affiche imprimée", legende: "Légende" }
+export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", legende: "Légende" }
+
+export const MENTION_ALCOOL = "L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
+
+// Un mocktail est sans alcool : il n'est pas dans la liste.
+const ALCOOL = /\b(cocktails?|bieres?|vins?|beaujolais|champagnes?|whiskys?|whiskies|rhums?|vodkas?|gin|tequilas?|spritz|mojitos?|aperos?|aperitifs?|happy ?hours?|open ?bars?|shots?|pintes?|cidres?|punchs?|sangrias?|proseccos?|liqueurs?|pastis|mezcal|ipa)\b/
+
+/** L'annonce parle-t-elle d'alcool ? (Repérage pour RELECTURE, pas un jugement juridique.) */
+export function concerneLAlcool(...textes: string[]): boolean {
+  const t = textes.join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  return ALCOOL.test(t)
+}
 
 export function faitsDeFermeture(f: FaitsFermeture, identite: Identite): FaitsProjet {
   return {
@@ -69,10 +109,94 @@ export function faitsDeFermeture(f: FaitsFermeture, identite: Identite): FaitsPr
   }
 }
 
+export function faitsDeSoiree(s: Soiree, identite: Identite, avant: Soiree | null = null): FaitsProjet {
+  return {
+    surtitre: "Soirée",
+    titre: s.titre,
+    date: s.date ?? "",
+    heure: s.heure,
+    description: s.description,
+    prix: s.prix,
+    lieu: s.lieu,
+    statut: s.statut,
+    // L'ancienne date d'un report n'est connue que si la page l'a changée.
+    date_initiale: s.statut === "reportee" && avant?.date && avant.date !== s.date ? avant.date : "",
+    message: "",
+    mention: "",
+    nom: identite.nom,
+    adresse: identite.adresse,
+    instagram: identite.instagram,
+  }
+}
+
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+export function libelleDePeriode(type: string, debut: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(debut)
+  if (!m) return "Programme"
+  return type === "semaine" ? `Semaine du ${+m[3] === 1 ? "1er" : +m[3]} ${MOIS[+m[2] - 1]}` : `Programme de ${MOIS[+m[2] - 1]}`
+}
+
+export function faitsDeProgramme(p: FaitsProgramme, identite: Identite): FaitsProjet {
+  const f: FaitsProjet = {
+    titre: libelleDePeriode(p.periode.type, p.periode.debut),
+    periode_type: p.periode.type,
+    periode_debut: p.periode.debut,
+    periode_fin: p.periode.fin,
+    nombre: String(Math.min(ENTREES_MAX, p.soirees.length)),
+    message: "",
+    mention: "",
+    nom: identite.nom,
+    adresse: identite.adresse,
+    instagram: identite.instagram,
+  }
+  for (let i = 0; i < ENTREES_MAX; i++) {
+    const s = p.soirees[i]
+    f[`e${i + 1}_cle`] = s?.cle ?? ""
+    f[`e${i + 1}_date`] = s?.date ?? ""
+    f[`e${i + 1}_titre`] = s?.titre ?? ""
+    f[`e${i + 1}_heure`] = s?.heure ?? ""
+    f[`e${i + 1}_statut`] = s ? s.statut : ""
+  }
+  return f
+}
+
+/** Les textes qui décident du repérage « alcool » pour un jeu de faits. */
+export function textesALire(usage: Usage, f: FaitsProjet): string[] {
+  if (usage === "soiree") return [f.titre, f.description, f.prix, f.message].map(x => x ?? "")
+  if (usage === "programme") return [f.titre, f.message, ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
+  return [f.message ?? ""]
+}
+
 /** Les faits repris du site pour un changement (ce que la page dit maintenant). */
 export function faitsDuChangement(ch: Changement, identite: Identite): FaitsProjet | null {
   if (ch.usage === "fermeture" && ch.apres) return faitsDeFermeture(ch.apres, identite)
+  if (ch.usage === "soiree" && ch.apres) return faitsDeSoiree(ch.apres, identite, ch.avant)
+  if (ch.usage === "programme" && ch.apres) return faitsDeProgramme(ch.apres, identite)
   return null
+}
+
+// ── État ─────────────────────────────────────────────────────────────────────
+
+/**
+ * L'état affiché d'un projet, calculé — jamais saisi : un conflit d'abord, puis
+ * un retrait à trancher, puis un fait à confirmer, puis une relecture.
+ */
+export function etatDuProjet(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version">): EtatProjet {
+  if (p.etat === "ecarte") return "ecarte"
+  if (p.conflits.length) return "conflit"
+  if (p.etat === "source_annulee") return "source_annulee"
+  if ((p.a_confirmer ?? []).length) return "a_confirmer"
+  if (p.alcool && p.relu_version !== p.version) return "a_relire"
+  return "pret"
+}
+
+/** Peut-on déclarer un support publié dans cette version ? Sinon : la phrase à montrer. */
+export function publicationPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version">): { ok: true } | { ok: false; phrase: string } {
+  const e = etatDuProjet(p)
+  if (e === "conflit") return { ok: false, phrase: "Choisissez d'abord entre l'information de votre page et votre retouche." }
+  if (e === "a_confirmer") return { ok: false, phrase: "Confirmez d'abord la date : elle a été lue dans le texte de votre page." }
+  if (e === "a_relire") return { ok: false, phrase: "Cette annonce parle d'alcool : relisez cette version et confirmez-le avant de la déclarer publiée." }
+  return { ok: true }
 }
 
 export type Decision =
@@ -80,8 +204,12 @@ export type Decision =
   | { action: "maj"; projet: Projet; faitsChanges: string[]; nouveauxConflits: Conflit[] }
   | { action: "ignorer"; raison: "obsolete" | "sans_effet" | "usage_non_gere" | "suppression_sans_projet" }
 
-export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet }): Projet {
-  return {
+export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet; mentionAlcool?: boolean }): Projet {
+  const faits = { ...args.faits }
+  const alcool = concerneLAlcool(...textesALire(args.ch.usage, faits))
+  if (alcool && args.mentionAlcool !== false && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
+  const aConfirmer = args.ch.usage === "soiree" && args.ch.apres && args.ch.apres.certitude !== "structuree" ? ["date"] : []
+  const p: Projet = {
     usage: args.ch.usage,
     source_type: "page",
     source_cle: args.ch.cle,
@@ -90,14 +218,21 @@ export function projetNeuf(args: { ch: Changement; revision: number; identite: I
     modele_version: args.modeleVersion,
     identite: args.identite,
     faits_origine: { ...args.faits },
-    faits: { ...args.faits },
+    faits,
     conflits: [],
     alertes: [],
     retouches: {},
     version: 1,
     etat: "pret",
+    a_confirmer: aConfirmer,
+    alcool,
+    relu_version: null,
   }
+  return { ...p, etat: etatDuProjet(p) }
 }
+
+const RETIREE = "Cette annonce a été retirée de votre page."
+const sans = (alertes: readonly string[], debut: string) => alertes.filter(a => !a.startsWith(debut))
 
 /**
  * Ce que fait un changement publié à un projet (existant ou non).
@@ -110,23 +245,28 @@ export function appliquerChangement(
   revision: number,
   identite: Identite,
   modele: { id: string; version: number },
+  opts: { mentionAlcool?: boolean } = {},
 ): Decision {
   if (existant && existant.revision_source >= revision) return { action: "ignorer", raison: "obsolete" }
 
   if (ch.genre === "suppression") {
     if (!existant) return { action: "ignorer", raison: "suppression_sans_projet" }
+    if (existant.etat === "ecarte") return { action: "ignorer", raison: "sans_effet" }
+    const phrase = ch.usage === "programme"
+      ? `${RETIREE} Plus aucune soirée de cette période n'y figure : rien n'a été envoyé.`
+      : `${RETIREE} Rien n'a été envoyé : choisissez s'il faut prévenir vos clients (annulation, report) ou ne rien annoncer.`
     return {
       action: "maj", faitsChanges: [], nouveauxConflits: [],
-      projet: { ...existant, revision_source: revision, etat: "source_annulee", alertes: [...new Set([...existant.alertes, "Cette annonce a été retirée de votre page. Rien n'a été envoyé : choisissez s'il faut prévenir vos clients."])] },
+      projet: { ...existant, revision_source: revision, etat: "source_annulee", alertes: [...new Set([...sans(existant.alertes, RETIREE), phrase])] },
     }
   }
 
   const nouveaux = faitsDuChangement(ch, identite)
   if (!nouveaux) return { action: "ignorer", raison: "usage_non_gere" }
 
-  if (!existant) return { action: "creer", projet: projetNeuf({ ch, revision, identite, modeleId: modele.id, modeleVersion: modele.version, faits: nouveaux }) }
+  if (!existant) return { action: "creer", projet: projetNeuf({ ch, revision, identite, modeleId: modele.id, modeleVersion: modele.version, faits: nouveaux, mentionAlcool: opts.mentionAlcool }) }
 
-  const champs = CHAMPS_DU_SITE[ch.usage] ?? []
+  const champs = champsDuSite(ch.usage)
   const faits = { ...existant.faits }
   const conflits = existant.conflits.filter(c => !champs.includes(c.champ) || nouveaux[c.champ] === existant.faits_origine[c.champ])
   const nouveauxConflits: Conflit[] = []
@@ -150,20 +290,32 @@ export function appliquerChangement(
   if (!faitsChanges.length && !nouveauxConflits.length && existant.etat !== "source_annulee") {
     return { action: "ignorer", raison: "sans_effet" }
   }
-  return {
-    action: "maj", faitsChanges, nouveauxConflits,
-    projet: {
-      ...existant,
-      revision_source: revision,
-      identite,
-      faits_origine: { ...existant.faits_origine, ...Object.fromEntries(champs.map(c => [c, nouveaux[c] ?? ""])) },
-      faits,
-      conflits,
-      alertes: existant.alertes.filter(a => !a.startsWith("Cette annonce a été retirée")),
-      version: existant.version + 1,
-      etat: conflits.length ? "conflit" : "pret",
-    },
+
+  // Une date de soirée qui change : lue dans un texte, ou nouvelle date d'un
+  // report — elle est à confirmer avant de s'afficher comme sûre.
+  let aConfirmer = [...(existant.a_confirmer ?? [])]
+  if (ch.usage === "soiree" && faitsChanges.includes("date") && (ch.genre === "report" || ch.apres?.certitude !== "structuree") && !aConfirmer.includes("date")) aConfirmer.push("date")
+  let alertes = sans(existant.alertes, RETIREE)
+  if (ch.usage === "soiree" && ch.genre === "annulation") alertes = [...new Set([...alertes, "Votre page indique que cette soirée est annulée : l'annonce d'annulation est prête à relire. Le rappel du jour J a été retiré."])]
+  if (ch.usage === "soiree" && ch.genre === "report") alertes = [...new Set([...alertes, "Votre page indique que cette soirée est reportée. Confirmez la nouvelle date avant qu'elle s'affiche."])]
+
+  const alcool = existant.alcool || concerneLAlcool(...textesALire(ch.usage, faits))
+  if (alcool && !existant.alcool && opts.mentionAlcool !== false && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
+
+  const projet: Projet = {
+    ...existant,
+    revision_source: revision,
+    identite,
+    faits_origine: { ...existant.faits_origine, ...Object.fromEntries(champs.map(c => [c, nouveaux[c] ?? ""])) },
+    faits,
+    conflits,
+    alertes,
+    version: existant.version + 1,
+    a_confirmer: aConfirmer,
+    alcool,
+    etat: "pret",
   }
+  return { action: "maj", faitsChanges, nouveauxConflits, projet: { ...projet, etat: etatDuProjet(projet) } }
 }
 
 /** Trancher un conflit : garder la valeur du Studio ou reprendre celle du site. */
@@ -172,12 +324,41 @@ export function resoudreConflit(p: Projet, champ: string, choix: "studio" | "sit
   if (!c) return p
   const faits = { ...p.faits, [champ]: choix === "site" ? c.site : c.studio }
   const conflits = p.conflits.filter(x => x.champ !== champ)
-  return { ...p, faits, conflits, version: p.version + 1, etat: conflits.length ? "conflit" : "pret" }
+  const suivant = { ...p, faits, conflits, version: p.version + 1, etat: (p.etat === "conflit" ? "pret" : p.etat) as EtatProjet }
+  return { ...suivant, etat: etatDuProjet(suivant) }
 }
 
-export type Support = { support: string; statut: "a_faire" | "publie" | "ecarte"; version_publiee: number | null; a_relire: boolean }
+/** Le gérant confirme un fait lu par le Studio (la date d'une soirée). */
+export function confirmerFait(p: Projet, champ: string): Projet {
+  const reste = (p.a_confirmer ?? []).filter(c => c !== champ)
+  const suivant = { ...p, a_confirmer: reste, alertes: champ === "date" ? sans(p.alertes, "Votre page indique que cette soirée est reportée") : p.alertes }
+  return { ...suivant, etat: etatDuProjet(suivant) }
+}
 
-/** Les supports suivis d'un projet, d'après ses formats activés (+ la légende). */
+export type DecisionRetrait = { choix: "annuler" } | { choix: "reporter"; date: string } | { choix: "ecarter" }
+
+/**
+ * Une soirée retirée de la page : le gérant dit ce qu'il en est. Annoncer une
+ * annulation, annoncer un report (avec une date qu'IL donne — donc confirmée),
+ * ou ne rien annoncer. Rien de tout cela ne touche la page publique.
+ */
+export function deciderRetrait(p: Projet, d: DecisionRetrait): Projet | null {
+  if (p.usage !== "soiree" || p.etat !== "source_annulee") return null
+  const alertes = sans(p.alertes, RETIREE)
+  if (d.choix === "ecarter") return { ...p, alertes, etat: "ecarte" }
+  if (d.choix === "reporter" && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null
+  const faits = d.choix === "annuler"
+    ? { ...p.faits, statut: "annulee" }
+    : { ...p.faits, statut: "reportee", date_initiale: p.faits.date_initiale || p.faits.date || "", date: d.date }
+  const suivant: Projet = { ...p, faits, alertes, version: p.version + 1, etat: "pret", a_confirmer: (p.a_confirmer ?? []).filter(c => c !== "date") }
+  return { ...suivant, etat: etatDuProjet(suivant) }
+}
+
+// ── Supports et rappels ─────────────────────────────────────────────────────
+
+export type Support = { support: string; statut: "a_faire" | "publie" | "ecarte"; version_publiee: number | null; a_relire: boolean; echeance?: string | null }
+
+/** Les supports suivis d'un projet, d'après ses formats activés. */
 export function supportsAttendus(formats: readonly FormatId[]): string[] {
   return [...new Set(formats.map(f => SUPPORTS_PAR_FORMAT[f]))]
 }
@@ -192,19 +373,59 @@ export function projetTermine(supports: readonly Support[]): boolean {
   return supports.length > 0 && supports.every(s => s.statut !== "a_faire")
 }
 
-/** Nom de fichier lisible : `fermeture-24-decembre-story-v2.png`. */
-export function nomDeFichier(base: string, format: FormatId, version: number, extension: "png" | "pdf"): string {
-  const propre = base.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "creation"
-  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4" }[format]
-  return `${propre}-${suffixe}-v${version}.${extension}`
+/**
+ * L'échéance du rappel jour J : la date de la soirée, si elle est sûre et que
+ * la soirée a lieu. null = le rappel n'a rien à faire dans la file active.
+ */
+export function echeanceDuRappel(p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">): string | null {
+  if (p.usage !== "soiree" || p.etat === "ecarte" || p.etat === "source_annulee") return null
+  if (p.faits.statut === "annulee" || (p.a_confirmer ?? []).includes("date")) return null
+  return /^\d{4}-\d{2}-\d{2}$/.test(p.faits.date ?? "") ? p.faits.date : null
 }
+
+export type LigneRappel = { projet_id: string; support: string; statut: string; echeance: string | null }
+export type RappelActif = { projetId: string; echeance: string; aujourdhui: boolean }
+
+/**
+ * La file active des rappels : à faire, datés, pas passés, et dont la soirée a
+ * toujours lieu. Une soirée annulée (ou dont la date attend confirmation) en
+ * sort d'elle-même.
+ */
+export function fileDesRappels(lignes: readonly LigneRappel[], projets: ReadonlyMap<string, Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">>, aujourdhui: string): RappelActif[] {
+  return lignes
+    .filter(l => l.support === "rappel" && l.statut === "a_faire" && l.echeance && l.echeance >= aujourdhui)
+    .filter(l => { const p = projets.get(l.projet_id); return !!p && echeanceDuRappel(p) === l.echeance })
+    .map(l => ({ projetId: l.projet_id, echeance: l.echeance!, aujourdhui: l.echeance === aujourdhui }))
+    .sort((a, b) => (a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : 0))
+}
+
+// ── Fichiers ─────────────────────────────────────────────────────────────────
+
+const propre = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+/** Nom de fichier lisible : `annees-80-90-story-rappel-v2.png`, `programme-decembre-story-2sur3-v1.png`. */
+export function nomDeFichier(base: string, format: FormatId, version: number, extension: "png" | "pdf", ecran = 1, ecrans = 1): string {
+  const b = propre(base).slice(0, 50).replace(/-$/, "") || "creation"
+  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4" }[format]
+  return `${b}-${suffixe}${ecrans > 1 ? `-${ecran}sur${ecrans}` : ""}-v${version}.${extension}`
+}
+
+const MOIS_FICHIER = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"]
 
 /** La base du nom de fichier d'un projet (titre court tiré des faits). */
 export function baseDuNom(p: Pick<Projet, "usage" | "faits">): string {
   if (p.usage === "fermeture") {
     const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.faits.debut ?? "")
-    const mois = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"]
-    return d ? `fermeture-${+d[3]}-${mois[+d[2] - 1]}` : "fermeture"
+    return d ? `fermeture-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : "fermeture"
+  }
+  if (p.usage === "soiree") {
+    const statut = p.faits.statut === "annulee" ? "annulation-" : p.faits.statut === "reportee" ? "report-" : ""
+    return `${statut}${p.faits.titre || "soiree"}`
+  }
+  if (p.usage === "programme") {
+    const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.faits.periode_debut ?? "")
+    if (!d) return "programme"
+    return p.faits.periode_type === "semaine" ? `programme-semaine-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : `programme-${MOIS_FICHIER[+d[2] - 1]}`
   }
   return p.faits.titre || p.usage
 }

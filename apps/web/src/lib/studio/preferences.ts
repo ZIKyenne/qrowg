@@ -22,10 +22,10 @@ export const MODES: readonly Mode[] = ["auto", "proposer", "demande"]
 export const LIBELLE_MODE: Record<Mode, string> = { auto: "Automatique", proposer: "Me proposer", demande: "À la demande" }
 
 /** Usages pris en charge par le Studio à ce stade. */
-export const USAGES_ACTIFS: readonly Usage[] = ["fermeture"]
+export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "soiree", "programme"]
 export const LIBELLE_USAGE: Record<Usage, string> = { fermeture: "Fermeture exceptionnelle", horaires: "Horaires", soiree: "Soirée", programme: "Programme" }
 
-export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = { fermeture: ["story", "post", "a4"] }
+export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = { fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"] }
 
 export type Preferences = {
   modes: Partial<Record<Usage, Mode>>
@@ -35,6 +35,8 @@ export type Preferences = {
   destinataireConfirme: boolean
   envoiAuto: boolean
   instagram: string
+  /** Mention sanitaire ajoutée d'office aux annonces liées à l'alcool. */
+  mentionAlcool: boolean
 }
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i
@@ -58,6 +60,7 @@ export function preferencesLues(row: Record<string, any> | null | undefined): Pr
     destinataireConfirme: emailValide(r.destinataire) && !!r.destinataire_confirme_le,
     envoiAuto: r.envoi_auto === true,
     instagram: typeof r.instagram === "string" ? r.instagram.slice(0, 31) : "",
+    mentionAlcool: r.mention_alcool !== false,
   }
 }
 

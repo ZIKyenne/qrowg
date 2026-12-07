@@ -11,11 +11,20 @@
 import { emailShell, emailH1, emailP, emailButton } from "@/lib/emailLayout"
 import { escapeHtml } from "@/lib/escapeHtml"
 import { LIBELLE_USAGE } from "./preferences"
-import { legende, periodeEcrite, type FaitsProjet } from "./modeles"
+import { legende, jourEcrit, type FaitsProjet } from "./modeles"
+import { titreDuProjet } from "./titres"
 import { FORMATS, type FormatId } from "./scene"
 import type { Usage } from "./changements"
 
-export type ProjetDuRecap = { id: string; usage: Usage; version: number; faits: FaitsProjet; etat: string; formats: { format: FormatId; statut: string; fichier: string | null }[] }
+export type ProjetDuRecap = {
+  id: string; usage: Usage; version: number; faits: FaitsProjet; etat: string
+  formats: { format: FormatId; statut: string; fichier: string | null }[]
+  /** Annonce liée à l'alcool pas encore relue : fichiers NON joints, relecture demandée. */
+  enAttenteDeRelecture?: boolean
+  aConfirmer?: string[]
+  /** Le rappel du jour J, s'il est dans la file active. */
+  rappelLe?: string | null
+}
 
 /** Au-delà, les fichiers ne sont pas joints : le lien suffit (limite prudente sous celle du fournisseur). */
 export const PIECES_JOINTES_MAX_OCTETS = 8 * 1024 * 1024
@@ -26,10 +35,7 @@ export function sujetDuRecap(nom: string, projets: readonly ProjetDuRecap[]): st
   return `${nom ? nom + " — " : ""}Vos visuels sont prêts : ${quoi}`
 }
 
-function titreDuProjet(p: ProjetDuRecap): string {
-  if (p.usage === "fermeture") return `${LIBELLE_USAGE.fermeture} · ${periodeEcrite(p.faits.debut ?? "", p.faits.fin ?? "")}`
-  return LIBELLE_USAGE[p.usage]
-}
+export { titreDuProjet }
 
 export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]; appUrl: string; joints: boolean }): { sujet: string; html: string } {
   const sujet = sujetDuRecap(args.nom, args.projets)
@@ -37,10 +43,13 @@ export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]
     const prets = p.formats.filter(f => f.statut === "pret").map(f => FORMATS[f.format].libelle)
     const ko = p.formats.filter(f => f.statut !== "pret").map(f => FORMATS[f.format].libelle)
     const lien = `${args.appUrl}/dashboard/studio/${encodeURIComponent(p.id)}`
-    const l = legende(p.usage, p.faits)
+    const l = legende(p.usage, p.faits, p.aConfirmer ?? [])
     return [
       `<h2 style="margin:24px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#F5F0E6;">${escapeHtml(titreDuProjet(p))} <span style="color:#8A8478;font-weight:400;">· version ${p.version}</span></h2>`,
-      prets.length ? emailP(`Prêts : ${escapeHtml(prets.join(", "))}${args.joints ? " (en pièces jointes)" : ""}.`) : "",
+      prets.length ? emailP(`Prêts : ${escapeHtml(prets.join(", "))}${args.joints && !p.enAttenteDeRelecture ? " (en pièces jointes)" : ""}.`) : "",
+      p.enAttenteDeRelecture ? emailP("Cette annonce parle d'alcool : relisez-la dans le Studio avant de la diffuser. QRowg la signale, il ne vérifie pas sa conformité à la loi.") : "",
+      (p.aConfirmer ?? []).includes("date") ? emailP("La date a été lue dans le texte de votre page : confirmez-la dans le Studio avant de publier.") : "",
+      p.rappelLe ? emailP(`Rappel à publier le jour J : ${escapeHtml(jourEcrit(p.rappelLe))}. Il reste dans votre Studio tant qu'il n'est pas publié.`) : "",
       ko.length ? emailP(`Pas encore prêts : ${escapeHtml(ko.join(", "))}. Vous pouvez les relancer depuis le Studio.`) : "",
       p.etat === "conflit" ? emailP("Une information diffère entre votre page et votre retouche : choisissez la bonne avant de publier.") : "",
       l ? `<pre style="white-space:pre-wrap;margin:12px 0;padding:14px 16px;border-radius:10px;background:#15130F;color:#E8E2D4;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;">${escapeHtml(l)}</pre>` : "",

@@ -15,13 +15,14 @@ vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
 import { observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
+import { fileDesRappels, MENTION_ALCOOL } from "./projets"
 
 const UNIQUES: Record<string, string[][]> = {
   studio_sources: [["page_id"]],
   studio_jobs: [["page_id", "revision"]],
   studio_projets: [["user_id", "source_cle", "usage"]],
   studio_versions: [["projet_id", "version"]],
-  studio_exports: [["projet_id", "version", "format"]],
+  studio_exports: [["projet_id", "version", "format", "ecran"]],
   studio_supports: [["projet_id", "support"]],
   studio_envois: [["cle"]],
   studio_preferences: [["user_id"]],
@@ -293,5 +294,155 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
   it("une panne de base pendant le traitement n'atteint jamais la publication", async () => {
     const casse = { ...admin, from: () => { throw new Error("base injoignable") } }
     await expect(apresPublication(casse, PAGE, "publication", env, deps)).resolves.toBeNull()
+  })
+})
+
+// ── Étape 2 : soirées, programmes, rappels, annulations, reports ────────────
+
+describe("Studio — soirées et programme, de la publication au rappel", () => {
+  const evenement = (id: string, position: number, content: Record<string, string>, page = PAGE) => ({ id, page_id: page, type: "event_info", position, is_visible: true, content })
+  const bloc = (id: string) => base.blocks.find(b => b.id === id)!
+  const projet = (usage: string, titre?: string) => base.studio_projets.find(p => p.usage === usage && (!titre || String(p.faits.titre ?? "").includes(titre)))!
+  const support = (p: any, s: string) => base.studio_supports.find(x => x.projet_id === p.id && x.support === s)!
+  const file = () => fileDesRappels(base.studio_supports as any[], new Map(base.studio_projets.map(p => [p.id, p as any])), "2026-12-01")
+  const prodEnv = { ...env, envoi: "1", resendKey: "re_test" }
+
+  async function deuxSoirees(e: Env = env) {
+    base.studio_preferences[0].modes = { fermeture: "auto", soiree: "auto", programme: "auto" }
+    base.studio_preferences[0].formats = { fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"] }
+    await apresPublication(admin, PAGE, "publication", e, deps) // première observation : rien
+    base.blocks.push(
+      evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12", time: "21h", price: "" }),
+      evenement("b-s2", 3, { name: "Années 80-90", date: "2026-12-19", time: "21h", price: "5 €" }),
+    )
+    return apresPublication(admin, PAGE, "publication", e, deps)
+  }
+
+  it("deux soirées publiées ensemble → un pack par soirée + le programme du mois, un seul récapitulatif", async () => {
+    expect(await deuxSoirees()).toMatchObject({ statut: "tache", etat: "en_file" })
+    expect(base.studio_projets.map(p => p.usage).sort()).toEqual(["programme", "soiree", "soiree"])
+    expect(projet("programme").faits).toMatchObject({ titre: "Programme de décembre", nombre: "2", e1_titre: "Soirée quiz", e2_titre: "Années 80-90" })
+    expect(base.studio_exports.filter(e => e.statut === "pret")).toHaveLength(3 + 3 + 2)
+    expect(support(projet("soiree", "Années"), "rappel")).toMatchObject({ statut: "a_faire", echeance: "2026-12-19" })
+    expect(file().map(r => r.echeance)).toEqual(["2026-12-12", "2026-12-19"])
+    expect(base.studio_envois).toHaveLength(1)
+    expect([...fichiers.keys()].some(k => k.endsWith("annees-80-90-story-rappel-v1.png"))).toBe(true)
+  })
+
+  it("corriger la 2e soirée : SON pack et le programme suivent, sans doublon ; la 1re n'est pas touchée", async () => {
+    await deuxSoirees()
+    const s1 = projet("soiree", "quiz"), s2 = projet("soiree", "Années"), prog = projet("programme")
+    s1.retouches = { post: { titre: { dy: 0.02 } } }
+    const avantS1 = JSON.stringify(s1)
+    const exportsS1 = base.studio_exports.filter(e => e.projet_id === s1.id).length
+    rendus = []
+    bloc("b-s2").content.time = "22h"
+    await publier()
+    expect(base.studio_projets).toHaveLength(3)
+    expect(s2).toMatchObject({ version: 2, faits: { heure: "22h" } })
+    expect(prog).toMatchObject({ version: 2, faits: { e2_heure: "22h", e1_heure: "21h" } })
+    expect(JSON.stringify(s1)).toBe(avantS1) // ni version, ni retouches, ni faits
+    expect(base.studio_exports.filter(e => e.projet_id === s1.id)).toHaveLength(exportsS1)
+    expect(rendus.sort()).toEqual(["post", "post", "rappel", "story", "story"]) // pack de la 2e + programme, rien d'autre
+  })
+
+  it("« ANNULÉ » écrit sur la page : annonce d'annulation prête, rappel sorti de la file, programme qui le dit", async () => {
+    await deuxSoirees()
+    const s2 = projet("soiree", "Années")
+    bloc("b-s2").content.name = "ANNULÉ — Années 80-90"
+    await publier()
+    expect(base.studio_projets).toHaveLength(3) // la même soirée, pas une nouvelle
+    expect(s2.faits).toMatchObject({ statut: "annulee", titre: "Années 80-90" })
+    expect(s2.alertes.join(" ")).toMatch(/annulée/)
+    expect(support(s2, "rappel")).toMatchObject({ statut: "ecarte" })
+    expect(support(s2, "rappel").historique.at(-1)).toMatchObject({ raison: "soiree_annulee" })
+    expect(support(s2, "post")).toMatchObject({ statut: "a_faire" }) // l'annonce d'annulation reste à publier
+    expect(file().map(r => r.projetId)).toEqual([projet("soiree", "quiz").id])
+    expect(projet("programme").faits.e2_statut).toBe("annulee")
+    expect(base.studio_exports.some(e => e.projet_id === s2.id && e.version === 2 && e.statut === "pret")).toBe(true)
+  })
+
+  it("soirée RETIRÉE de la page : rien n'est annoncé ni rendu, le rappel quitte la file, le gérant tranchera", async () => {
+    await deuxSoirees()
+    const s2 = projet("soiree", "Années")
+    rendus = []
+    base.blocks = base.blocks.filter(b => b.id !== "b-s2")
+    await publier()
+    expect(s2.etat).toBe("source_annulee")
+    expect(base.studio_exports.filter(e => e.projet_id === s2.id && e.version > 1)).toEqual([])
+    expect(support(s2, "rappel").echeance).toBeNull()
+    expect(file().map(r => r.projetId)).toEqual([projet("soiree", "quiz").id])
+    expect(projet("programme").faits).toMatchObject({ nombre: "1", e1_titre: "Soirée quiz", e2_titre: "" })
+    expect(rendus.sort()).toEqual(["post", "story"]) // seul le programme est refait
+  })
+
+  it("date changée APRÈS une publication déclarée : à relire, nouvelle date à confirmer, rien de diffusé n'est modifié", async () => {
+    await deuxSoirees()
+    const s1 = projet("soiree", "quiz")
+    Object.assign(support(s1, "post"), { statut: "publie", version_publiee: 1 })
+    const fichierV1 = base.studio_exports.find(e => e.projet_id === s1.id && e.format === "post")!.chemin
+    bloc("b-s1").content.date = "2026-12-13"
+    await publier()
+    expect(s1).toMatchObject({ version: 2, etat: "a_confirmer", a_confirmer: ["date"], faits: { date: "2026-12-13" } })
+    expect(s1.alertes.join(" ")).toMatch(/déjà annoncée/)
+    expect(support(s1, "post")).toMatchObject({ statut: "publie", version_publiee: 1, a_relire: true })
+    expect(support(s1, "rappel").echeance).toBeNull() // pas de rappel sur une date non confirmée
+    expect(fichiers.has(fichierV1)).toBe(true) // le fichier diffusé existe toujours, intact
+  })
+
+  it("annonce liée à l'alcool : mention sanitaire, et aucun fichier joint au mail avant relecture", async () => {
+    base.studio_preferences[0].modes = { soiree: "auto" }
+    base.studio_preferences[0].formats = { soiree: ["post", "story"] }
+    await apresPublication(admin, PAGE, "publication", prodEnv, deps)
+    base.blocks.push(evenement("b-v", 2, { name: "Dégustation de vins nature", date: "2026-12-10", time: "19h" }))
+    await apresPublication(admin, PAGE, "publication", prodEnv, deps)
+    const p = projet("soiree")
+    expect(p).toMatchObject({ alcool: true, etat: "a_relire", faits: { mention: MENTION_ALCOOL } })
+    expect(envois).toHaveLength(1)
+    expect(envois[0].payload.attachments).toEqual([])
+    expect(envois[0].payload.html).toMatch(/parle d&#39;alcool|parle d'alcool/)
+  })
+
+  it("deux pages du même compte annoncent la même soirée : deux projets, jamais l'un écrasant l'autre", async () => {
+    base.studio_preferences[0].modes = { soiree: "auto" }
+    base.pages.push({ ...base.pages[0], id: "page-2", slug: "the-red-fish-2" })
+    base.blocks.push({ ...base.blocks[1], id: "b-h2", page_id: "page-2" })
+    await publier()
+    await apresPublication(admin, "page-2", "publication", env, deps)
+    base.blocks.push(evenement("b-a", 2, { name: "Quiz", date: "2026-12-12" }), evenement("b-b", 2, { name: "Quiz", date: "2026-12-12" }, "page-2"))
+    await publier()
+    await apresPublication(admin, "page-2", "publication", env, deps)
+    const soirees = base.studio_projets.filter(p => p.usage === "soiree")
+    expect(soirees).toHaveLength(2)
+    expect(soirees.map(p => p.page_id).sort()).toEqual([PAGE, "page-2"])
+    expect(new Set(soirees.map(p => p.source_cle)).size).toBe(2)
+  })
+
+  it("programme dense (six soirées) : story et post en deux écrans, nommés 1sur2 / 2sur2", async () => {
+    base.studio_preferences[0].modes = { soiree: "auto", programme: "auto" }
+    base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story", "post"] }
+    await publier()
+    for (let i = 1; i <= 6; i++) base.blocks.push(evenement(`b-d${i}`, 1 + i, { name: `Soirée ${i}`, date: `2026-12-${String(2 + i * 4).padStart(2, "0")}` }))
+    await publier()
+    const prog = projet("programme")
+    expect(prog.faits.nombre).toBe("6")
+    const ex = base.studio_exports.filter(e => e.projet_id === prog.id)
+    expect(ex.map(e => `${e.format}-${e.ecran}`).sort()).toEqual(["post-1", "post-2", "story-1", "story-2"])
+    expect(ex.every(e => e.statut === "pret")).toBe(true)
+    expect(ex.map(e => e.fichier).sort()).toContain("programme-decembre-story-2sur2-v1.png")
+  })
+
+  it("à la demande : les soirées à venir de la page et leur programme, sans attendre une publication", async () => {
+    base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
+    base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }
+    base.blocks.push(evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12" }), evenement("b-s2", 3, { name: "Années 80-90", date: "2026-12-19" }))
+    await publier() // première observation : la page annonçait déjà ses soirées
+    expect(base.studio_projets ?? []).toEqual([])
+    const r = await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees")
+    expect(r.projets).toHaveLength(3)
+    expect(base.studio_projets.map(p => p.usage).sort()).toEqual(["programme", "soiree", "soiree"])
+    // Relancer ne duplique rien.
+    expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees")).projets.sort()).toEqual([...r.projets].sort())
+    expect(base.studio_projets).toHaveLength(3)
   })
 })

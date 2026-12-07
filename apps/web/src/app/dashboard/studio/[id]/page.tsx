@@ -15,16 +15,20 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
   const p = await projetAccessible(e, id)
   if (!p || !modele(p.modele_id, p.usage)) notFound()
   const [{ data: exports }, { data: supports }] = await Promise.all([
-    e.supabase.from("studio_exports").select("format, version, statut, fichier, erreur").eq("projet_id", id),
-    e.supabase.from("studio_supports").select("support, statut, version_publiee, a_relire").eq("projet_id", id),
+    e.supabase.from("studio_exports").select("format, ecran, version, statut, fichier, erreur").eq("projet_id", id),
+    e.supabase.from("studio_supports").select("support, statut, version_publiee, a_relire, echeance").eq("projet_id", id),
   ])
   const m = modele(p.modele_id, p.usage)!
   const lus = (supports ?? []) as SupportVu[]
-  const tous = supportsAttendus(m.formats).map(s => lus.find(x => x.support === s) ?? { support: s, statut: "a_faire", version_publiee: null, a_relire: false })
+  // Les supports suivis sont ceux des formats retenus à la création ; à défaut, ceux du modèle.
+  const ordre = supportsAttendus(m.formats)
+  const tous = lus.length
+    ? [...lus].sort((a, b) => ordre.indexOf(a.support) - ordre.indexOf(b.support))
+    : ordre.map(s => ({ support: s, statut: "a_faire", version_publiee: null, a_relire: false, echeance: null }))
   return (
     <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
       <EditeurStudio
-        projet={{ id: p.id, usage: p.usage, modele_id: p.modele_id, identite: p.identite, faits: p.faits, conflits: p.conflits ?? [], alertes: p.alertes ?? [], retouches: p.retouches ?? {}, version: p.version, etat: p.etat, source_type: p.source_type, actif: p.actif }}
+        projet={{ id: p.id, usage: p.usage, modele_id: p.modele_id, identite: p.identite, faits: p.faits, conflits: p.conflits ?? [], alertes: p.alertes ?? [], retouches: p.retouches ?? {}, version: p.version, etat: p.etat, source_type: p.source_type, actif: p.actif, a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null }}
         exports={(exports ?? []) as ExportVu[]}
         supports={tous}
       />

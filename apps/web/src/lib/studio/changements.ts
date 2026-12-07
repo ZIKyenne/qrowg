@@ -12,25 +12,37 @@
 //  · même dates, texte retouché (ponctuation, majuscule) : rien ;
 //  · une fermeture dont les dates changent reste LA MÊME fermeture (la
 //    correction actualise le pack au lieu d'en créer un second) ;
-//  · une suppression est un changement à part entière, jamais une annonce
-//    d'annulation automatique (elle peut être ambiguë : voir `ambigu`).
+//  · une soirée que la page dit « annulée » ou « reportée » (convention texte
+//    des blocs d'événements) change de GENRE : annulation, report ;
+//  · une soirée qui DISPARAÎT de la page n'est jamais une annulation : elle
+//    peut avoir été déplacée, ou retirée par erreur (`ambigu`) — le gérant
+//    tranche avant toute annonce ;
+//  · plusieurs soirées touchées dans une même période → un PROGRAMME de la
+//    période (semaine ou mois selon l'étalement), en plus des packs par soirée.
 // Module PUR.
 
-import type { FaitsFermeture, FaitsHoraires, FaitsPublies } from "./faits"
+import { isoDuJour, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
 import { apparier, type Soiree } from "./soirees"
 
 export type Usage = "fermeture" | "horaires" | "soiree" | "programme"
-export type Genre = "ajout" | "modification" | "suppression"
+export type Genre = "ajout" | "modification" | "suppression" | "annulation" | "report"
+
+/** La période couverte par un programme : FIXÉE à sa création (sa clé n'en change plus). */
+export type Periode = { type: "semaine" | "mois"; debut: string; fin: string }
+export type FaitsProgramme = { periode: Periode; soirees: Soiree[] }
 
 export type Changement =
   | { usage: "fermeture"; cle: string; genre: Genre; avant: FaitsFermeture | null; apres: FaitsFermeture | null; champs: string[] }
   | { usage: "horaires"; cle: string; genre: Genre; avant: FaitsHoraires | null; apres: FaitsHoraires | null; champs: string[] }
   | { usage: "soiree"; cle: string; genre: Genre; avant: Soiree | null; apres: Soiree | null; champs: string[]; ambigu?: boolean }
+  | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] }
 
 export type Comparaison = { faits: FaitsPublies; changements: Changement[]; premiere: boolean }
 
 const JOUR_MS = 86_400_000
 const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`)
+// Calcul de CALENDRIER (minuit UTC du jour local), jamais un instant découpé.
+const iso = (t: number) => isoDuJour(new Date(t))
 
 /** Deux fermetures sont-elles la même ? Oui si leurs périodes se touchent ou se suivent de près. */
 function memeFermeture(a: FaitsFermeture, b: FaitsFermeture): boolean {
@@ -65,16 +77,27 @@ function comparerHoraires(avant: FaitsHoraires | null, apres: FaitsHoraires | nu
   return [{ usage: "horaires", cle, genre: avant ? "modification" : "ajout", avant, apres, champs }]
 }
 
+/** Les champs d'une soirée qui comptent pour les clients (l'icône, l'ordre ne comptent pas). */
+export const CHAMPS_SOIREE = ["titre", "date", "heure", "description", "prix", "lieu", "statut"] as const
+
+/** Deux textes qui ne diffèrent que par la ponctuation, la casse ou les espaces disent la même chose. */
+const signature = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9€]+/g, "")
+
 function comparerSoirees(avant: readonly Soiree[], apres: readonly Soiree[], revision: number): { soirees: Soiree[]; changements: Changement[] } {
   const soirees = apparier(avant, apres, revision)
   const changements: Changement[] = []
   const parCle = new Map(avant.map(s => [s.cle, s]))
   for (const s of soirees) {
     const a = parCle.get(s.cle)
-    if (!a) { changements.push({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: ["titre", "date", "heure", "description", "prix"] }); continue }
+    // Une soirée qui apparaît déjà annulée n'a jamais été annoncée : rien à dire.
+    if (!a) { if (s.statut !== "annulee") changements.push({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [...CHAMPS_SOIREE] }); continue }
     parCle.delete(s.cle)
-    const champs = champsModifies(a, s, ["titre", "date", "heure", "description", "prix", "lieu"])
-    if (champs.length) changements.push({ usage: "soiree", cle: s.cle!, genre: "modification", avant: a, apres: s, champs })
+    const champs = CHAMPS_SOIREE.filter(k => (k === "date" || k === "statut" ? (a[k] ?? null) !== (s[k] ?? null) : signature(a[k]) !== signature(s[k])))
+    if (!champs.length) continue
+    const genre: Genre = champs.includes("statut") && s.statut === "annulee" ? "annulation"
+      : champs.includes("statut") && s.statut === "reportee" ? "report"
+      : "modification"
+    changements.push({ usage: "soiree", cle: s.cle!, genre, avant: a, apres: s, champs: [...champs] })
   }
   // Une soirée disparue : passée (fin de vie normale) ou retirée. Seule la
   // seconde est un changement, et elle reste AMBIGUË (annulée ? déplacée hors
@@ -83,9 +106,85 @@ function comparerSoirees(avant: readonly Soiree[], apres: readonly Soiree[], rev
   return { soirees, changements }
 }
 
+// ── Programmes ──────────────────────────────────────────────────────────────
+
+const lundi = (d: string) => { const t = ms(d); const j = new Date(t).getUTCDay(); return iso(t - ((j + 6) % 7) * JOUR_MS) }
+const finDuMois = (d: string) => { const x = new Date(ms(d)); return iso(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)) }
+
+/** Les soirées d'une période, dans l'ordre du calendrier (annulées comprises : le programme les montre barrées). */
+export function soireesDeLaPeriode(p: Periode, soirees: readonly Soiree[]): Soiree[] {
+  return soirees.filter(s => s.date && s.date >= p.debut && s.date <= p.fin)
+    .sort((a, b) => (a.date! < b.date! ? -1 : a.date! > b.date! ? 1 : a.rang - b.rang))
+}
+
+/** La période d'un programme : la semaine quand tout tient en sept jours, sinon le mois. */
+export function periodePour(dates: readonly string[]): Periode {
+  const tri = [...dates].sort()
+  const premier = tri[0], dernier = tri[tri.length - 1]
+  if (ms(dernier) - ms(premier) <= 6 * JOUR_MS && lundi(premier) === lundi(dernier)) {
+    const debut = lundi(premier)
+    return { type: "semaine", debut, fin: iso(ms(debut) + 6 * JOUR_MS) }
+  }
+  const debut = `${premier.slice(0, 7)}-01`
+  return { type: "mois", debut, fin: finDuMois(debut) }
+}
+
+export const cleDeProgramme = (p: Periode) => `programme-${p.type}-${p.debut}`
+
+const datesTouchees = (chs: readonly Changement[]) =>
+  chs.flatMap(c => (c.usage === "soiree" ? [c.avant?.date, c.apres?.date] : [])).filter((d): d is string => !!d)
+
+/**
+ * Un NOUVEAU programme : quand une publication touche au moins deux soirées à
+ * venir d'un même mois, et que ce mois en compte au moins deux.
+ */
+function nouveauxProgrammes(soirees: readonly Soiree[], chs: readonly Changement[], aujourdhui: string): Changement[] {
+  const parMois = new Map<string, number>()
+  for (const c of chs) {
+    if (c.usage !== "soiree" || c.genre === "suppression") continue
+    const d = c.apres?.date
+    if (d && d >= aujourdhui) parMois.set(d.slice(0, 7), (parMois.get(d.slice(0, 7)) ?? 0) + 1)
+  }
+  const sorties: Changement[] = []
+  for (const [mois, n] of parMois) {
+    if (n < 2) continue
+    const duMois = soirees.filter(s => s.date && s.date.slice(0, 7) === mois && s.date >= aujourdhui && s.statut !== "annulee")
+    if (duMois.length < 2) continue
+    const periode = periodePour(duMois.map(s => s.date!))
+    sorties.push({ usage: "programme", cle: cleDeProgramme(periode), genre: "ajout", avant: null, apres: { periode, soirees: soireesDeLaPeriode(periode, soirees) }, champs: [] })
+  }
+  return sorties
+}
+
+/**
+ * Les programmes DÉJÀ CRÉÉS que cette publication concerne : une soirée de
+ * leur période a été ajoutée, corrigée, annulée, reportée ou retirée. Leur
+ * période ne bouge pas ; leur liste est recalculée depuis la page. Un
+ * programme vidé de ses soirées est marqué retiré (jamais supprimé).
+ */
+export function programmesAActualiser(existants: readonly { cle: string; periode: Periode }[], soirees: readonly Soiree[], chs: readonly Changement[]): Changement[] {
+  const dates = datesTouchees(chs)
+  return existants
+    .filter(p => dates.some(d => d >= p.periode.debut && d <= p.periode.fin))
+    .map(p => {
+      const liste = soireesDeLaPeriode(p.periode, soirees)
+      return liste.length
+        ? { usage: "programme" as const, cle: p.cle, genre: "modification" as const, avant: null, apres: { periode: p.periode, soirees: liste }, champs: [] }
+        : { usage: "programme" as const, cle: p.cle, genre: "suppression" as const, avant: null, apres: null, champs: [] }
+    })
+}
+
+/** Réunit nouveaux programmes et programmes existants, sans doublon de clé (l'existant l'emporte). */
+export function programmesDeLaRevision(existants: readonly { cle: string; periode: Periode }[], soirees: readonly Soiree[], chs: readonly Changement[], aujourdhui: string): Changement[] {
+  const actualises = programmesAActualiser(existants, soirees, chs)
+  const cles = new Set([...existants.map(p => p.cle), ...actualises.map(p => p.cle)])
+  return [...actualises, ...nouveauxProgrammes(soirees, chs, aujourdhui).filter(p => !cles.has(p.cle))]
+}
+
 /**
  * Compare la révision traitée précédemment (`precedents`, null à la première
- * observation) à la page publiée maintenant.
+ * observation) à la page publiée maintenant. Les programmes ne sont PAS ici :
+ * ils dépendent des programmes déjà créés (voir `programmesDeLaRevision`).
  */
 export function comparer(precedents: FaitsPublies | null, actuels: FaitsPublies, revision: number, aujourdhui: string): Comparaison {
   if (!precedents) {
@@ -104,5 +203,5 @@ export function comparer(precedents: FaitsPublies | null, actuels: FaitsPublies,
 
 /** Les soirées dont la date tombe pendant une fermeture : le gérant doit trancher. */
 export function soireesPendant(fermeture: FaitsFermeture, soirees: readonly Soiree[]): Soiree[] {
-  return soirees.filter(s => s.date && s.date >= fermeture.debut && s.date <= fermeture.fin)
+  return soirees.filter(s => s.date && s.statut !== "annulee" && s.date >= fermeture.debut && s.date <= fermeture.fin)
 }

@@ -16,8 +16,9 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
-import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet } from "@/lib/studio/modeles"
-import { LIBELLE_SUPPORT } from "@/lib/studio/projets"
+import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit } from "@/lib/studio/modeles"
+import { LIBELLE_SUPPORT, type RappelActif } from "@/lib/studio/projets"
+import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Changement, Usage } from "@/lib/studio/changements"
@@ -39,7 +40,17 @@ const IDENTITE_DEMO: Identite = {
   nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte", logo: "", photo: "", police: "serif",
   couleurs: { fond: "#14110E", surface: "#1E1A16", texte: "#F4ECDD", primaire: "#C9A84C", accent: "#C9A84C", discret: "#B8AE9C" },
 }
-const FAITS_DEMO = { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Toute l'équipe vous souhaite de belles fêtes.", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" }
+/** Faits FICTIFS de la démonstration, un jeu par usage. */
+const FAITS_DEMO: Record<string, Record<string, string>> = {
+  fermeture: { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Toute l'équipe vous souhaite de belles fêtes.", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
+  soiree: { surtitre: "Soirée", titre: "Soirée années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines.", prix: "Entrée libre", lieu: "", statut: "prevue", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
+  programme: {
+    titre: "Programme de décembre", nombre: "3", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte",
+    e1_date: "2026-12-05", e1_titre: "Concert acoustique", e1_heure: "20h", e1_statut: "prevue",
+    e2_date: "2026-12-12", e2_titre: "Quiz musical", e2_heure: "21h", e2_statut: "prevue",
+    e3_date: "2026-12-19", e3_titre: "Soirée années 80-90", e3_heure: "21h", e3_statut: "prevue",
+  },
+}
 
 function Vignette({ modeleId, usage, faits, identite, retouches, format = "story", largeur = 150 }: { modeleId: string; usage: Usage; faits: Record<string, string>; identite: Identite; retouches?: Retouches; format?: FormatId; largeur?: number }) {
   const m = modele(modeleId, usage)
@@ -51,12 +62,12 @@ function Vignette({ modeleId, usage, faits, identite, retouches, format = "story
   )
 }
 
-const titreCreation = (c: { usage: Usage; faits: Record<string, string> }) =>
-  c.usage === "fermeture" ? `Fermeture · ${periodeEcrite(c.faits.debut ?? "", c.faits.fin ?? "")}` : LIBELLE_USAGE[c.usage]
+const titreCreation = (c: { usage: Usage; faits: Record<string, string> }) => titreDuProjet(c)
 
 const ETAT: Record<string, { ton: "success" | "warning" | "danger" | "neutral"; texte: string }> = {
   pret: { ton: "success", texte: "Prêt" }, conflit: { ton: "warning", texte: "À trancher" },
   a_relire: { ton: "warning", texte: "À relire" }, source_annulee: { ton: "danger", texte: "Retiré de la page" },
+  a_confirmer: { ton: "warning", texte: "Date à confirmer" }, ecarte: { ton: "neutral", texte: "Mise de côté" },
 }
 
 export function StudioAccueil(props: {
@@ -69,6 +80,7 @@ export function StudioAccueil(props: {
   pages?: { id: string; titre: string }[]
   envois?: { id: string; statut: string; destinataire: string; cree_le: string }[]
   pageSuivie?: string | null
+  rappels?: RappelActif[]
 }) {
   const [onglet, setOnglet] = useState(props.demo ? "modeles" : "creations")
   const entete = (
@@ -92,7 +104,8 @@ export function StudioAccueil(props: {
   }
 
   const creations = props.creations ?? []
-  const aPublier = creations.filter(c => c.aFaire.length && c.etat !== "source_annulee")
+  const aPublier = creations.filter(c => c.aFaire.length && c.etat !== "source_annulee" && c.etat !== "ecarte")
+  const rappels = (props.rappels ?? []).map(r => ({ ...r, creation: creations.find(c => c.id === r.projetId) })).filter(r => r.creation)
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {entete}
@@ -100,6 +113,19 @@ export function StudioAccueil(props: {
       <Tabs fill={false} items={[{ id: "creations", label: "Mes créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Identité du commerce" }]} value={onglet} onChange={setOnglet} />
       {onglet === "creations" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          {rappels.length > 0 && (
+            <section aria-labelledby="rappels" className="qd-carte" style={{ padding: 14 }}>
+              <h2 id="rappels" style={{ margin: "0 0 8px", fontSize: 16 }}>Rappels du jour J</h2>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
+                {rappels.map(r => (
+                  <li key={r.projetId} style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                    <span style={{ fontSize: 14 }}>{r.aujourdhui ? <Badge tone="accent">Aujourd&apos;hui</Badge> : <span style={{ color: MUTED }}>Le {jourEcrit(r.echeance)}</span>} {r.creation!.faits.titre || "Soirée"}</span>
+                    <ButtonLink href={`/dashboard/studio/${r.projetId}`} size="sm" variant="secondary">Ouvrir</ButtonLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {aPublier.length > 0 && (
             <section aria-labelledby="a-publier" className="qd-carte" style={{ padding: 14 }}>
               <h2 id="a-publier" style={{ margin: "0 0 8px", fontSize: 16 }}>À publier</h2>
@@ -116,7 +142,7 @@ export function StudioAccueil(props: {
           {creations.length === 0 ? (
             <div className="qd-carte" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 10 }}>
               <h2 style={{ margin: 0, fontSize: 16 }}>Aucune création pour l&apos;instant</h2>
-              <p style={{ margin: 0, fontSize: 14, color: MUTED }}>Annoncez une fermeture depuis Ma carte ou l&apos;éditeur, puis publiez : la story et l&apos;affiche arrivent ici. Vous pouvez aussi en créer une à la main.</p>
+              <p style={{ margin: 0, fontSize: 14, color: MUTED }}>Annoncez une fermeture ou une soirée depuis Ma carte ou l&apos;éditeur, puis publiez : les visuels arrivent ici. Vous pouvez aussi en créer à la main.</p>
               <div><Button size="sm" variant="secondary" onClick={() => setOnglet("creer")}>Créer une annonce</Button></div>
             </div>
           ) : (
@@ -172,13 +198,19 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       const p = f ? periodeEcrite(f.debut, f.fin) : ""
       return c.genre === "ajout" ? `Fermeture ajoutée : ${p}` : c.genre === "modification" ? `Fermeture corrigée : ${p}` : `Fermeture retirée : ${p}`
     }
+    if (c.usage === "soiree") {
+      const s = c.apres ?? c.avant
+      const nom = s?.titre || "Soirée"
+      return ({ ajout: `Soirée ajoutée : ${nom}`, modification: `Soirée modifiée : ${nom}`, annulation: `Soirée annulée : ${nom}`, report: `Soirée reportée : ${nom}`, suppression: `Soirée retirée de la page : ${nom}` } as Record<string, string>)[c.genre] ?? nom
+    }
+    if (c.usage === "programme") return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
     return LIBELLE_USAGE[c.usage]
   }
   return (
     <section aria-label="Préparations" className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, fontSize: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          Publication prise en compte. Si elle change une fermeture, la préparation apparaît ici dans quelques secondes.
+          Publication prise en compte. Si elle change une fermeture ou une soirée, la préparation apparaît ici dans quelques secondes.
           <Button size="sm" variant="ghost" onClick={() => router.refresh()}>Actualiser</Button>
         </p>
       )}
@@ -205,49 +237,79 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   const router = useRouter()
   const toast = useToast()
   const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
+  const [quoi, setQuoi] = useState<"fermeture" | "soirees">("fermeture")
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
+  const [usage, setUsage] = useState<"fermeture" | "soiree">("fermeture")
   const [modeleId, setModeleId] = useState(modelesDeLUsage("fermeture")[0].id)
-  const [faits, setFaits] = useState<Record<string, string>>({ surtitre: "Fermeture exceptionnelle", debut: "", fin: "", reouverture: "", message: "", nom: "", adresse: "", instagram: "" })
+  const vides: Record<"fermeture" | "soiree", Record<string, string>> = {
+    fermeture: { surtitre: "Fermeture exceptionnelle", debut: "", fin: "", reouverture: "", message: "", nom: "", adresse: "", instagram: "" },
+    soiree: { surtitre: "Soirée", titre: "", date: "", heure: "", description: "", prix: "", lieu: "", message: "", mention: "", nom: "", adresse: "", instagram: "" },
+  }
+  const [faits, setFaits] = useState<Record<string, string>>(vides.fermeture)
+  const changerUsage = (u: "fermeture" | "soiree") => { setUsage(u); setModeleId(modelesDeLUsage(u)[0].id); setFaits(vides[u]) }
   async function depuisLaPage() {
     setEnCours("page"); setRefus("")
-    const r = await preparerDepuisLaPage(page).catch(() => null)
+    const r = await preparerDepuisLaPage(page, quoi).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
-    if (r.projets[0]) router.push(`/dashboard/studio/${r.projets[0]}`)
-    else toast.success("Préparation lancée")
+    if (r.projets.length === 1) router.push(`/dashboard/studio/${r.projets[0]}`)
+    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées` : "Préparation lancée"); router.refresh() }
   }
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
     setEnCours("main"); setRefus("")
-    const r = await creerManuellement("fermeture", modeleId, { ...faits, fin: faits.fin || faits.debut }).catch(() => null)
+    const r = await creerManuellement(usage, modeleId, usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     router.push(`/dashboard/studio/${r.id}`)
   }
+  const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
       <section className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="depuis-page">
         <h2 id="depuis-page" style={{ margin: 0, fontSize: 16 }}>Depuis ma page</h2>
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le Studio reprend la fermeture que votre page publiée annonce, avec ses vraies dates.</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le Studio reprend ce que votre page publiée annonce, avec ses vraies dates. Une date lue dans un texte libre vous sera demandée en confirmation.</p>
         {pages.length ? (
           <>
             <Select label="Page" value={page} onChange={e => setPage(e.target.value)}>{pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}</Select>
-            <div><Button size="sm" onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer la fermeture</Button></div>
+            <Select label="Préparer" value={quoi} onChange={e => setQuoi(e.target.value as "fermeture" | "soirees")}>
+              <option value="fermeture">La fermeture annoncée</option>
+              <option value="soirees">Les soirées à venir (et leur programme)</option>
+            </Select>
+            <div><Button size="sm" onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer</Button></div>
           </>
         ) : <p style={{ margin: 0, fontSize: 13 }}>Aucune page publiée pour l&apos;instant.</p>}
       </section>
       <form className="qd-carte" onSubmit={aLaMain} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="a-la-main">
         <h2 id="a-la-main" style={{ margin: 0, fontSize: 16 }}>À la main</h2>
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Une annonce sans toucher à votre page. Elle ne sera pas actualisée par vos publications.</p>
-        <Select label="Modèle" value={modeleId} onChange={e => setModeleId(e.target.value)}>{modelesDeLUsage("fermeture").map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}</Select>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
-          <Input type="date" label="Premier jour fermé" value={faits.debut} onChange={e => setFaits({ ...faits, debut: e.target.value })} required />
-          <Input type="date" label="Dernier jour fermé" value={faits.fin} min={faits.debut} onChange={e => setFaits({ ...faits, fin: e.target.value })} />
-        </div>
-        <Input type="date" label="Réouverture (facultatif)" value={faits.reouverture} onChange={e => setFaits({ ...faits, reouverture: e.target.value })} />
-        <Input label="Nom du commerce" value={faits.nom} maxLength={limite("studioNom")} onChange={e => setFaits({ ...faits, nom: e.target.value })} required />
-        <Textarea label="Message (facultatif)" value={faits.message} maxLength={limite("studioMessage")} rows={2} onChange={e => setFaits({ ...faits, message: e.target.value })} />
+        <Select label="Annonce" value={usage} onChange={e => changerUsage(e.target.value as "fermeture" | "soiree")}>
+          <option value="fermeture">{LIBELLE_USAGE.fermeture}</option>
+          <option value="soiree">{LIBELLE_USAGE.soiree}</option>
+        </Select>
+        <Select label="Modèle" value={modeleId} onChange={e => setModeleId(e.target.value)}>{modelesDeLUsage(usage).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}</Select>
+        {usage === "fermeture" ? (
+          <>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
+              <Input type="date" label="Premier jour fermé" {...champ("debut")} required />
+              <Input type="date" label="Dernier jour fermé" min={faits.debut} {...champ("fin")} />
+            </div>
+            <Input type="date" label="Réouverture (facultatif)" {...champ("reouverture")} />
+          </>
+        ) : (
+          <>
+            <Input label="Nom de la soirée" maxLength={limite("studioNom")} {...champ("titre")} required />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
+              <Input type="date" label="Date" {...champ("date")} required />
+              <Input label="Heure (facultatif)" placeholder="21h" maxLength={limite("studioTitre")} {...champ("heure")} />
+            </div>
+            <Input label="Tarif (facultatif)" maxLength={limite("studioTitre")} {...champ("prix")} hint="Laissé vide, il n'apparaît pas." />
+            <Textarea label="Description (facultatif)" rows={2} maxLength={limite("studioMessage")} {...champ("description")} />
+          </>
+        )}
+        <Input label="Nom du commerce" maxLength={limite("studioNom")} {...champ("nom")} required />
+        {usage === "fermeture" && <Textarea label="Message (facultatif)" maxLength={limite("studioMessage")} rows={2} {...champ("message")} />}
         {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
         <div><Button type="submit" size="sm" loading={enCours === "main"}>Créer</Button></div>
       </form>
@@ -258,13 +320,13 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
 function Galerie({ identite, preferences }: { identite: Identite; preferences?: Preferences }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Les autres familles (soirée, programme, horaires, plat du jour, cocktail, recrutement) arrivent par petites séries vérifiées.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Les autres familles (horaires, plat du jour, cocktail, recrutement) arrivent par petites séries vérifiées.</p>
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
         {MODELES.map(m => (
           <li key={m.id} className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
-              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO, nom: identite.nom || FAITS_DEMO.nom, instagram: identite.instagram }} identite={identite} format="story" largeur={120} />
-              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO, nom: identite.nom || FAITS_DEMO.nom, instagram: identite.instagram }} identite={identite} format="post" largeur={120} />
+              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="story" largeur={120} />
+              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="post" largeur={120} />
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: 15 }}>{m.nom} {preferences?.modeles[m.usage] === m.id && <Badge tone="accent">Par défaut</Badge>}</h3>
@@ -288,7 +350,7 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
     setEnCours(true); setRefus("")
-    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram }).catch(() => null)
+    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, mentionAlcool: p.mentionAlcool }).catch(() => null)
     setEnCours(false)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     toast.success(r.destinataireConfirme || !destinataire ? "Réglages enregistrés" : "Réglages enregistrés. Cette adresse n'est pas encore confirmée : aucun récapitulatif n'y partira.")
@@ -321,12 +383,14 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
             </Select>
             <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés</legend>
-              {(["story", "post", "a4"] as FormatId[]).map(f => (
+              {[...new Set(modelesDeLUsage(u).flatMap(m => m.formats))].map(f => (
                 <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
               ))}
             </fieldset>
           </div>
         ))}
+        <Switch label="Mention sanitaire sur les annonces liées à l'alcool" checked={p.mentionAlcool} onChange={v => setP({ ...p, mentionAlcool: v })} />
+        <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Une annonce qui parle d&apos;alcool est signalée et attend votre relecture avant d&apos;être déclarée publiée. QRowg ne vérifie pas sa conformité à la loi.</p>
         <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>« Automatique » prépare dès la publication (activé établissement par établissement pendant le pilote ; sinon le Studio vous propose). « Me proposer » attend votre accord. « À la demande » ne fait rien seul.</p>
         <Input type="email" label="Récapitulatif envoyé à" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Pendant le pilote, seule votre adresse de connexion est confirmée d'office." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
         <Switch label="Envoyer le récapitulatif automatiquement" checked={p.envoiAuto} onChange={v => setP({ ...p, envoiAuto: v })} />

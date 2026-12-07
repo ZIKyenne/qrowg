@@ -27,9 +27,10 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, periodeEcrite } from "@/lib/studio/modeles"
+import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit } from "@/lib/studio/modeles"
 import { LIBELLE_SUPPORT } from "@/lib/studio/projets"
-import { LIBELLE_USAGE } from "@/lib/studio/preferences"
+import { titreDuProjet } from "@/lib/studio/titres"
+import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
@@ -39,9 +40,10 @@ export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
   conflits: { champ: string; studio: string; site: string }[]; alertes: string[]; retouches: Retouches
   version: number; etat: string; source_type: string; actif: boolean
+  a_confirmer: string[]; alcool: boolean; relu_version: number | null
 }
-export type ExportVu = { format: FormatId; version: number; statut: string; fichier: string | null; erreur: string | null }
-export type SupportVu = { support: string; statut: string; version_publiee: number | null; a_relire: boolean }
+export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null }
+export type SupportVu = { support: string; statut: string; version_publiee: number | null; a_relire: boolean; echeance: string | null }
 
 type Etat = { faits: Record<string, string>; retouches: Retouches }
 const PAS = 0.01
@@ -52,6 +54,8 @@ const etiquetteEtat: Record<string, { ton: "success" | "warning" | "danger" | "n
   conflit: { ton: "warning", texte: "À trancher" },
   a_relire: { ton: "warning", texte: "À relire" },
   source_annulee: { ton: "danger", texte: "Retiré de la page" },
+  a_confirmer: { ton: "warning", texte: "Date à confirmer" },
+  ecarte: { ton: "neutral", texte: "Mise de côté" },
 }
 
 export function EditeurStudio({ projet: depart, exports: exportsDepart, supports }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[] }) {
@@ -59,11 +63,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const router = useRouter()
   const mobile = useIsMobile(860)
   const m = modele(depart.modele_id, depart.usage)!
-  const [serveur, setServeur] = useState<EtatProjetVu>({ version: depart.version, faits: depart.faits, retouches: depart.retouches, etat: depart.etat, conflits: depart.conflits, modele_id: depart.modele_id })
+  const [serveur, setServeur] = useState<EtatProjetVu>({ version: depart.version, faits: depart.faits, retouches: depart.retouches, etat: depart.etat, conflits: depart.conflits, modele_id: depart.modele_id, a_confirmer: depart.a_confirmer, alcool: depart.alcool, relu_version: depart.relu_version, alertes: depart.alertes })
   const [local, setLocal] = useState<Etat>({ faits: depart.faits, retouches: depart.retouches })
   const [passe, setPasse] = useState<Etat[]>([])
   const [futur, setFutur] = useState<Etat[]>([])
   const [format, setFormat] = useState<FormatId>(m.formats.includes("story") ? "story" : m.formats[0])
+  const [ecranVu, setEcranVu] = useState(1)
   const [vueLegende, setVueLegende] = useState(false)
   const [panneau, setPanneau] = useState<"infos" | "format" | "fichiers">("infos")
   const [selection, setSelection] = useState<string | null>(null)
@@ -79,9 +84,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
   const modifie = JSON.stringify(local) !== JSON.stringify({ faits: serveur.faits, retouches: serveur.retouches })
-  const scene = useMemo(() => sceneDuProjet(modeleCourant, format, local.faits, depart.identite, local.retouches), [modeleCourant, format, local, depart.identite])
+  const ecrans = ecransDu(modeleCourant, format, local.faits)
+  const ecranCourant = Math.min(ecranVu, ecrans)
+  const scene = useMemo(() => sceneDuProjet(modeleCourant, format, local.faits, depart.identite, local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleCourant, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
   const alertes = useMemo(() => controlesDeScene(scene), [scene])
-  const texteLegende = legende(depart.usage, local.faits)
+  const texteLegende = legende(depart.usage, local.faits, serveur.a_confirmer)
 
   // Brouillon local récupérable (onglet fermé, conflit d'édition).
   useEffect(() => {
@@ -134,12 +141,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     router.refresh()
   }
 
-  async function produire(f: FormatId, relancer: boolean) {
-    setEnCours(`export-${f}`)
-    const r = await genererExport(depart.id, f, relancer).catch(() => ({ ok: false as const, phrase: "Le fichier n'a pas pu être produit. Réessayez." }))
+  async function produire(f: FormatId, relancer: boolean, n = 1) {
+    setEnCours(`export-${f}-${n}`)
+    const r = await genererExport(depart.id, f, relancer, n).catch(() => ({ ok: false as const, phrase: "Le fichier n'a pas pu être produit. Réessayez." }))
     setEnCours(null)
     if (!r.ok) { toast.error(r.phrase); return }
-    setExports(xs => [...xs.filter(x => !(x.format === f && x.version === serveur.version)), { format: f, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
+    setExports(xs => [...xs.filter(x => !(x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)), { format: f, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
     if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
   }
 
@@ -169,8 +176,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     router.push(`/dashboard/studio/${r.id}`)
   }
 
-  const exportDe = (f: FormatId) => exports.find(x => x.format === f && x.version === serveur.version)
-  const titre = depart.usage === "fermeture" ? `${LIBELLE_USAGE.fermeture} · ${periodeEcrite(local.faits.debut ?? "", local.faits.fin ?? "")}` : LIBELLE_USAGE[depart.usage]
+  const exportDe = (f: FormatId, n = 1) => exports.find(x => x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)
+  const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
+  const maj = (p: EtatProjetVu) => { setServeur(p); setLocal({ faits: p.faits, retouches: p.retouches }); router.refresh() }
   const etat = etiquetteEtat[serveur.etat] ?? etiquetteEtat.pret
   const largeurApercu = mobile ? Math.min(360, ecran - 32) : format === "post" || format === "a4" ? 380 : 330
   const elementsEditables = modeleCourant.disposition(format).filter(e => e.genre === "texte")
@@ -243,19 +251,20 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const fichiers = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 12.5, color: "var(--warning)" }}>Enregistrez vos changements pour produire les fichiers de cette version.</p>}
-      {modeleCourant.formats.map(f => {
-        const ex = exportDe(f)
+      {modeleCourant.formats.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, i) => ({ f, n: i + 1, sur: ecransDu(modeleCourant, f, serveur.faits) }))).map(({ f, n, sur }) => {
+        const ex = exportDe(f, n)
+        const cle = `export-${f}-${n}`
         return (
-          <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
-            <span style={{ fontSize: 14 }}>{FORMATS[f].libelle} <span style={{ color: MUTED, fontSize: 12 }}>{FORMATS[f].sortie.toUpperCase()} · v{serveur.version}</span></span>
+          <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
+            <span style={{ fontSize: 14 }}>{FORMATS[f].libelle}{sur > 1 ? ` ${n}/${sur}` : ""} <span style={{ color: MUTED, fontSize: 12 }}>{FORMATS[f].sortie.toUpperCase()} · v{serveur.version}</span></span>
             {ex?.statut === "pret" ? (
-              <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}`}>Télécharger</ButtonLink>
+              <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>
             ) : ex?.statut === "echec" ? (
-              <Button size="sm" variant="secondary" loading={enCours === `export-${f}`} disabled={modifie || !depart.actif} onClick={() => produire(f, true)}>Relancer</Button>
+              <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Relancer</Button>
             ) : ex?.statut === "en_cours" ? (
               <Badge tone="neutral">Rendu en cours…</Badge>
             ) : (
-              <Button size="sm" variant="secondary" loading={enCours === `export-${f}`} disabled={modifie || !depart.actif} onClick={() => produire(f, false)}>Produire</Button>
+              <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, false, n)}>Produire</Button>
             )}
           </div>
         )
@@ -267,6 +276,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <div key={s.support} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between", padding: "6px 0" }}>
             <span style={{ fontSize: 14 }}>
               {LIBELLE_SUPPORT[s.support] ?? s.support}{" "}
+              {s.support === "rappel" && s.statut === "a_faire" && s.echeance && <span style={{ color: MUTED, fontSize: 12 }}>à publier le {jourEcrit(s.echeance)} </span>}
               {s.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? `Publié en v${s.version_publiee} · à relire` : `Publié · v${s.version_publiee}`}</Badge>}
               {s.statut === "ecarte" && <Badge tone="neutral">Écarté</Badge>}
             </span>
@@ -310,6 +320,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <Button key={f} role="tab" aria-selected={!vueLegende && format === f} size="sm" variant={!vueLegende && format === f ? "primary" : "ghost"} onClick={() => { setVueLegende(false); setFormat(f); setSelection(null) }}>{FORMATS[f].libelle}</Button>
       ))}
       <Button role="tab" aria-selected={vueLegende} size="sm" variant={vueLegende ? "primary" : "ghost"} onClick={() => setVueLegende(true)}>Légende</Button>
+      {!vueLegende && ecrans > 1 && (
+        <span role="group" aria-label="Écran" style={{ display: "flex", gap: 4 }}>
+          {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
+        </span>
+      )}
     </div>
   )
 
@@ -344,7 +359,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </div>
         )
       })}
-      {depart.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
+      <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} />
+      {serveur.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
     </>
   )
 

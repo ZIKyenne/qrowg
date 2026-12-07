@@ -194,7 +194,7 @@ describe("modèles et scène — une seule définition de rendu", () => {
     expect(periodeEcrite("2026-12-24", "2026-12-24")).toBe("Jeudi 24 décembre")
     expect(periodeEcrite("2026-12-24", "2026-12-26")).toBe("Du jeudi 24 au samedi 26 décembre")
     expect(periodeEcrite("2026-12-24", "2027-01-02")).toBe("Du jeudi 24 décembre au samedi 2 janvier")
-    for (const m of MODELES) for (const f of m.formats) {
+    for (const m of MODELES.filter(x => x.usage === "fermeture")) for (const f of m.formats) {
       const s = sceneDuProjet(m, f, faits, ID)
       expect(s.elements.find(e => e.id === "reouverture"), `${m.id}/${f}`).toBeUndefined()
     }
@@ -204,7 +204,7 @@ describe("modèles et scène — une seule définition de rendu", () => {
 
   it("titre long, densité maximale : tout tient sans sortir du cadre ni passer sous l'interface Instagram", () => {
     const dense = { ...faits, reouverture: "2027-01-05", surtitre: "Fermeture exceptionnelle pour travaux", message: "Toute l'équipe vous souhaite de très belles fêtes de fin d'année et vous retrouve avec une nouvelle carte !", nom: "Le Comptoir des Amis de la Place du Marché" }
-    for (const m of MODELES) for (const f of m.formats) {
+    for (const m of MODELES.filter(x => x.usage === "fermeture")) for (const f of m.formats) {
       const s = sceneDuProjet(m, f, dense, ID)
       const bloquants = controlesDeScene(s).filter(a => a.niveau === "bloquant" || f === "story")
       expect(bloquants, `${m.id}/${f}`).toEqual([])

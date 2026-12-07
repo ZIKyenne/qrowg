@@ -13,6 +13,8 @@
 import { dateChezLeCommerce, fuseauDuBloc } from "@/lib/heureDuCommerce"
 
 export type Certitude = "structuree" | "lue" | "illisible"
+/** Ce que la PAGE dit du sort de la soirée (convention texte : « Annulé », « Reporté »). */
+export type StatutSoiree = "prevue" | "annulee" | "reportee"
 
 export type Soiree = {
   /** Identité stable, posée à la première apparition et reportée par `apparier`. */
@@ -29,6 +31,7 @@ export type Soiree = {
   lieu: string
   icone: string
   certitude: Certitude
+  statut: StatutSoiree
 }
 
 const MOIS: Record<string, number> = {
@@ -81,6 +84,48 @@ export function dateDeSoiree(texte: string, aujourdhui: Date): { date: string; c
   return null
 }
 
+const HEURE = /\b([01]?\d|2[0-3])\s?(?:h|:)\s?([0-5]\d)?\b(?:\s*[-–à]+\s*([01]?\d|2[0-3])\s?(?:h|:)\s?([0-5]\d)?)?/i
+
+/** L'heure écrite dans un texte (« 21h », « 21h30 - 2h ») → « 21h », « 21h30 – 2h », ou "". */
+export function heureDe(texte: string): string {
+  const m = HEURE.exec(texte || "")
+  if (!m) return ""
+  const h = (a: string, b?: string) => `${+a}h${b && b !== "00" ? b : ""}`
+  return m[3] ? `${h(m[1], m[2])} – ${h(m[3], m[4])}` : h(m[1], m[2])
+}
+
+const sansAccents = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+
+/**
+ * La convention d'annulation des blocs d'événements de QRowg : il n'y a pas de
+ * champ « statut », le commerçant l'ÉCRIT (« ANNULÉ », « Reporté au 12 »). On
+ * ne lit que ces deux mots, entiers — « annulation gratuite » ou « reportage »
+ * ne comptent pas.
+ */
+export function statutDe(...textes: string[]): StatutSoiree {
+  const t = sansAccents(textes.join(" "))
+  if (/\bannule(e|es|s)?\b/.test(t)) return "annulee"
+  if (/\breporte(e|es|s)?\b/.test(t)) return "reportee"
+  return "prevue"
+}
+
+/**
+ * Le nom de la soirée sans la mention de son sort : « ANNULÉ — Années 80 »
+ * → « Années 80 ». L'affiche porte déjà l'étiquette « Annulée » ; le nom,
+ * lui, reste celui que les clients connaissent (et l'identité de la soirée
+ * ne change pas d'une révision à l'autre).
+ */
+export function titreSansStatut(titre: string): string {
+  // `\b` ignore les lettres accentuées (« ANNULÉ » n'aurait pas de fin de mot) :
+  // limites Unicode explicites.
+  const mot = String.raw`(?<!\p{L})(?:annul|report)[ée]e?s?(?!\p{L})`
+  const propre = titre
+    .replace(new RegExp(String.raw`^\s*${mot}\s*[-—–:·!]*\s*`, "iu"), "")
+    .replace(new RegExp(String.raw`\s*[-—–:·(]*\s*${mot}\s*\)?\s*!?\s*$`, "iu"), "")
+    .trim()
+  return propre || titre.trim()
+}
+
 type BlocLu = { id?: string; type: string; content: Record<string, any> | null; is_visible?: boolean | null; visible?: boolean | null; position?: number | null }
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
@@ -97,9 +142,14 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
         const titre = s(c[`e${n}_title`]), dateTexte = s(c[`e${n}_date`])
         if (!titre && !dateTexte) continue
         const d = dateDeSoiree(dateTexte, auj)
+        // Une timeline raconte souvent une HISTOIRE (« 2020 · Création ») ou le
+        // déroulé d'une seule soirée (« 18h · Happy hour ») : seule une entrée
+        // datée d'un jour est une soirée.
+        if (!d) continue
+        const description = s(c[`e${n}_desc`])
         sorties.push({
-          blocId, rang: n, titre, dateTexte, date: d?.date ?? null, heure: "", description: s(c[`e${n}_desc`]),
-          prix: "", lieu: "", icone: s(c[`e${n}_icon`]), certitude: d ? "lue" : "illisible",
+          blocId, rang: n, titre: titreSansStatut(titre), dateTexte, date: d.date, heure: heureDe(dateTexte) || heureDe(description), description,
+          prix: "", lieu: "", icone: s(c[`e${n}_icon`]), certitude: "lue", statut: statutDe(titre, dateTexte, description),
         })
       }
     } else if (b.type === "event_info") {
@@ -107,8 +157,9 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
       if (!titre && !dateTexte) continue
       const d = dateDeSoiree(dateTexte, auj)
       sorties.push({
-        blocId, rang: 1, titre, dateTexte, date: d?.date ?? null, heure: s(c.time), description: "",
+        blocId, rang: 1, titre: titreSansStatut(titre), dateTexte, date: d?.date ?? null, heure: heureDe(s(c.time)) || s(c.time).slice(0, 20), description: "",
         prix: s(c.price), lieu: s(c.location), icone: "", certitude: d ? d.certitude : "illisible",
+        statut: statutDe(titre, dateTexte, s(c.time)),
       })
     }
   }
@@ -116,7 +167,10 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
   return sorties.filter(x => !x.date || x.date >= limite)
 }
 
-const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  // « ANNULÉ — Soirée Années 80 » reste la soirée « Années 80 ».
+  .replace(/\b(annulee?s?|reportee?s?)\b/g, " ")
+  .replace(/[^a-z0-9]+/g, " ").trim()
 
 /**
  * Reporte l'identité des soirées d'une révision à la suivante. Une soirée

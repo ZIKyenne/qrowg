@@ -14,9 +14,9 @@
 
 import { revalidatePath } from "next/cache"
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
-import { assurerExport, assurerSupports, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type EtatExport } from "@/lib/studio/moteur"
+import { assurerExport, assurerSupports, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
 import { modele, faitValide, changerDeModele } from "@/lib/studio/modeles"
-import { resoudreConflit, projetNeuf, supportsAttendus, type Projet } from "@/lib/studio/projets"
+import { confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, type Mode } from "@/lib/studio/preferences"
 import type { Usage } from "@/lib/studio/changements"
@@ -65,12 +65,30 @@ async function retouchesValides(brut: unknown, modeleId: string, usage: Usage): 
 
 // ── Enregistrer un projet (faits communs et/ou retouches d'un format) ────────
 
-export type EtatProjetVu = { version: number; faits: Record<string, string>; retouches: Retouches; etat: string; conflits: { champ: string; studio: string; site: string }[]; modele_id: string }
+export type EtatProjetVu = {
+  version: number; faits: Record<string, string>; retouches: Retouches; etat: string; conflits: { champ: string; studio: string; site: string }[]; modele_id: string
+  a_confirmer: string[]; alcool: boolean; relu_version: number | null; alertes: string[]
+}
 type ReponseProjet = { ok: true; projet: EtatProjetVu } | { ok: false; phrase: string; conflit?: EtatProjetVu }
 
-const vue = (p: Record<string, any>): EtatProjetVu => ({ version: p.version, faits: p.faits, retouches: p.retouches ?? {}, etat: p.etat, conflits: p.conflits ?? [], modele_id: p.modele_id })
+/** Les formats dont le projet suit déjà les supports (ceux réglés à sa création), sinon ceux du modèle. */
+async function formatsSuivis(e: Espace, projetId: string, formatsDuModele: readonly FormatId[]): Promise<FormatId[]> {
+  const { data } = await e.admin.from("studio_supports").select("support").eq("projet_id", projetId)
+  const suivis = new Set((data ?? []).map((s: any) => s.support))
+  const parFormat: Record<string, FormatId> = { story: "story", rappel: "rappel", post: "post", affiche: "a4" }
+  const f = [...suivis].map(s => parFormat[s as string]).filter((x): x is FormatId => !!x && formatsDuModele.includes(x))
+  return f.length ? f : [...formatsDuModele]
+}
+
+const vue = (p: Record<string, any>): EtatProjetVu => ({
+  version: p.version, faits: p.faits, retouches: p.retouches ?? {}, etat: p.etat, conflits: p.conflits ?? [], modele_id: p.modele_id,
+  a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null, alertes: p.alertes ?? [],
+})
 
 async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: number, patch: Record<string, unknown>): Promise<ReponseProjet> {
+  // L'état n'est jamais saisi : il se calcule (conflit, retrait, date à confirmer, relecture).
+  const fusion = { conflits: [], a_confirmer: [], ...p, ...patch, version: versionAttendue + 1 } as unknown as Projet
+  patch = { ...patch, etat: etatDuProjet(fusion) }
   const { data, error } = await e.supabase.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() })
     .eq("id", p.id).eq("version", versionAttendue).select("*")
   if (error) return REFUS_RESEAU
@@ -81,7 +99,7 @@ async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: 
   const neuf = data[0]
   // Les supports déjà publiés passent « à relire » : le fichier diffusé n'est pas touché.
   const m = modele(neuf.modele_id, neuf.usage)
-  if (m) await assurerSupports(e.admin, neuf.id, neuf.user_id, m.formats, neuf.version)
+  if (m) await assurerSupports(e.admin, neuf.id, neuf.user_id, await formatsSuivis(e, neuf.id, m.formats), neuf.version, neuf)
   return { ok: true, projet: vue(neuf) }
 }
 
@@ -103,11 +121,12 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
       if (ok === null) return { ok: false, phrase: `« ${champ.libelle} » : ${champ.type === "date" ? "choisissez une date valide." : champ.facultatif ? `${champ.max} signes au plus.` : `obligatoire, ${champ.max} signes au plus.`}` }
       faits[k] = ok
     }
-    if (faits.debut && faits.fin && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
+    if (p.usage === "fermeture" && faits.debut && faits.fin && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
     patch.faits = faits
     // Un fait corrigé qui tranche un conflit le fait disparaître.
     patch.conflits = (p.conflits ?? []).filter((c: any) => !(c.champ in (changements.faits ?? {})))
-    patch.etat = (patch.conflits as unknown[]).length ? "conflit" : p.etat === "source_annulee" ? "source_annulee" : "pret"
+    // Une date que le gérant TAPE lui-même est confirmée par lui.
+    if (faits.date !== p.faits.date && (p.a_confirmer ?? []).includes("date")) patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => c !== "date")
   }
   if (changements.retouches !== undefined) {
     const r = await retouchesValides(changements.retouches, p.modele_id, p.usage)
@@ -126,6 +145,62 @@ export async function trancherConflit(projetId: string, versionAttendue: number,
   return ecrireProjet(e, p, versionAttendue, { faits: r.faits, conflits: r.conflits, etat: r.etat })
 }
 
+/** Le gérant confirme la date lue dans le texte de sa page (ou la nouvelle date d'un report). */
+export async function confirmerLaDate(projetId: string, versionAttendue: number): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
+  if (!(p.a_confirmer ?? []).includes("date")) return { ok: true, projet: vue(p) }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans « Infos de l'annonce »." }
+  const r = confirmerFait(p as unknown as Projet, "date")
+  return ecrireProjet(e, p, versionAttendue, { a_confirmer: r.a_confirmer, alertes: r.alertes })
+}
+
+/**
+ * Une soirée retirée de la page : annoncer l'annulation, annoncer un report
+ * (à la date que donne le gérant), ou ne rien annoncer. La page publique
+ * n'est pas modifiée.
+ */
+export async function trancherLeRetrait(projetId: string, versionAttendue: number, decision: { choix: string; date?: string }): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
+  if (!Number.isInteger(versionAttendue) || !["annuler", "reporter", "ecarter"].includes(decision?.choix)) return REFUS_ACCES
+  const d = (decision.choix === "reporter" ? { choix: "reporter", date: String(decision.date ?? "") } : { choix: decision.choix }) as DecisionRetrait
+  const r = deciderRetrait(p as unknown as Projet, d)
+  if (!r) return { ok: false, phrase: decision.choix === "reporter" ? "Choisissez la nouvelle date." : "Cette création n'attend pas de décision." }
+  if (r.etat === "ecarte") {
+    // Rien n'est annoncé : la création est mise de côté, sans nouvelle version.
+    const { data, error } = await e.supabase.from("studio_projets").update({ etat: "ecarte", alertes: r.alertes, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
+    if (error || !data?.length) return REFUS_RESEAU
+    const m = modele(p.modele_id, p.usage)
+    if (m) await assurerSupports(e.admin, p.id, p.user_id, await formatsSuivis(e, p.id, m.formats), p.version, data[0])
+    revalidatePath("/dashboard/studio")
+    return { ok: true, projet: vue(data[0]) }
+  }
+  return ecrireProjet(e, { ...p, etat: "pret" }, versionAttendue, { faits: r.faits, alertes: r.alertes, a_confirmer: r.a_confirmer })
+}
+
+/**
+ * Le gérant a relu CETTE version d'une annonce liée à l'alcool. Ce n'est pas
+ * une validation juridique : seulement la trace que quelqu'un l'a relue.
+ */
+export async function marquerRelu(projetId: string, versionAttendue: number): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!Number.isInteger(versionAttendue) || p.version !== versionAttendue) return { ok: false, phrase: "Une version plus récente existe : relisez-la avant de la confirmer." }
+  const suivant = { ...p, relu_version: versionAttendue } as unknown as Projet
+  const { data, error } = await e.supabase.from("studio_projets").update({ relu_version: versionAttendue, etat: etatDuProjet(suivant), maj_le: new Date().toISOString() })
+    .eq("id", p.id).eq("version", versionAttendue).select("*")
+  if (error) return REFUS_RESEAU
+  if (!data?.length) return { ok: false, phrase: "Une version plus récente existe : relisez-la avant de la confirmer." }
+  revalidatePath(`/dashboard/studio/${projetId}`)
+  return { ok: true, projet: vue(data[0]) }
+}
+
 export async function changerModeleDuProjet(projetId: string, versionAttendue: number, modeleId: string): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
@@ -139,12 +214,13 @@ export async function changerModeleDuProjet(projetId: string, versionAttendue: n
 
 // ── Exports ──────────────────────────────────────────────────────────────────
 
-export async function genererExport(projetId: string, format: string, relancer = false): Promise<{ ok: true; export: EtatExport } | Refus> {
+export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1): Promise<{ ok: true; export: EtatExport } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   if (!o.p.actif) return REFUS_FORMULE
   if (!FORMAT_IDS.includes(format as FormatId)) return { ok: false, phrase: "Format inconnu." }
-  const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer)
+  if (!Number.isInteger(ecran) || ecran < 1 || ecran > 99) return { ok: false, phrase: "Écran inconnu." }
+  const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer, ecran)
   revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
 }
@@ -158,6 +234,10 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   if (!["publie", "ecarte", "a_faire"].includes(statut)) return REFUS_ACCES
   const m = modele(p.modele_id, p.usage)
   if (!m || !supportsAttendus(m.formats).includes(support)) return { ok: false, phrase: "Support inconnu pour cette création." }
+  if (statut === "publie") {
+    const possible = publicationPossible(p as unknown as Projet)
+    if (!possible.ok) return { ok: false, phrase: possible.phrase }
+  }
   const { data: s } = await e.supabase.from("studio_supports").select("historique").eq("projet_id", p.id).eq("support", support).maybeSingle()
   const quand = new Date().toISOString()
   const historique = [...((s?.historique as unknown[]) ?? []), { statut, version: p.version, le: quand, par: e.userId }].slice(-50)
@@ -185,13 +265,13 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
   const copie: Projet = {
     ...(p as unknown as Projet),
     source_type: "manuel", source_cle: `manuel-${crypto.randomUUID()}`, revision_source: 0,
-    faits_origine: { ...p.faits }, conflits: [], alertes: [], version: 1, etat: "pret",
+    faits_origine: { ...p.faits }, conflits: [], alertes: [], version: 1, etat: "pret", relu_version: null,
   }
   const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne(copie), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
   const m = modele(p.modele_id, p.usage)
   // Les statuts de publication et d'envoi repartent de zéro.
-  if (m) await assurerSupports(e.admin, data.id, p.user_id, m.formats, 1)
+  if (m) await assurerSupports(e.admin, data.id, p.user_id, await formatsSuivis(e, p.id, m.formats), 1, copie)
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
 }
@@ -201,6 +281,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
   if (!USAGES_ACTIFS.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
+  if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)
   if (!m) return { ok: false, phrase: "Modèle introuvable." }
   const faits: Record<string, string> = {}
@@ -209,13 +290,16 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
     if (v === null) return { ok: false, phrase: `« ${c.libelle} » : ${c.type === "date" ? "choisissez une date valide." : `obligatoire, ${c.max} signes au plus.`}` }
     faits[c.id] = v
   }
-  if (faits.fin && faits.debut && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
+  if (usage === "fermeture" && faits.fin && faits.debut && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
+  if (usage === "soiree") faits.statut = "prevue"
   const { data: brut } = await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
-  const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits })
+  const { data: prefs } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
+  const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
   const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: null }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
-  await assurerSupports(e.admin, data.id, e.proprietaire, m.formats, 1)
+  const formats = (preferencesLues(prefs).formats[usage as Usage] ?? []).filter(f => m.formats.includes(f))
+  await assurerSupports(e.admin, data.id, e.proprietaire, formats.length ? formats : m.formats, 1, p)
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
 }
@@ -236,7 +320,7 @@ export async function confirmerProposition(tacheId: string): Promise<{ ok: true;
   return { ok: true, statut: r.statut }
 }
 
-export async function preparerDepuisLaPage(pageId: string): Promise<{ ok: true; projets: string[] } | Refus> {
+export async function preparerDepuisLaPage(pageId: string, quoi: string = "fermeture"): Promise<{ ok: true; projets: string[] } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!UUID.test(pageId)) return REFUS_ACCES
@@ -244,9 +328,11 @@ export async function preparerDepuisLaPage(pageId: string): Promise<{ ok: true; 
   const { data: page } = await e.supabase.from("pages").select("id, user_id").eq("id", pageId).maybeSingle()
   const { data: bloc } = await e.supabase.from("blocks").select("id").eq("page_id", pageId).limit(1).maybeSingle()
   if (!page || !bloc) return REFUS_ACCES
-  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur())
+  if (quoi !== "fermeture" && quoi !== "soirees") return REFUS_ACCES
+  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande)
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
+  if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la (date comprise) dans une timeline ou un bloc « Infos événement », publiez, puis revenez ici." }
   if (r.raison === "page") return { ok: false, phrase: "Publiez d'abord la page : le Studio part de ce que vos clients voient." }
   revalidatePath("/dashboard/studio")
   return { ok: true, projets: r.projets }
@@ -265,7 +351,7 @@ export async function envoyerLeRecap(tacheId: string): Promise<{ ok: true; statu
 
 // ── Préférences ──────────────────────────────────────────────────────────────
 
-export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string }): Promise<{ ok: true; destinataireConfirme: boolean } | Refus> {
+export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; mentionAlcool?: boolean }): Promise<{ ok: true; destinataireConfirme: boolean } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
@@ -301,6 +387,7 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const ligne = {
     user_id: e.proprietaire, modes, formats, modeles, destinataire, destinataire_confirme_le: confirme,
     envoi_auto: entree.envoiAuto ?? actuel?.envoi_auto ?? false, instagram: insta || null, updated_at: new Date().toISOString(),
+    mention_alcool: typeof entree.mentionAlcool === "boolean" ? entree.mentionAlcool : actuel?.mention_alcool ?? true,
   }
   const { error } = actuel
     ? await e.supabase.from("studio_preferences").update(ligne).eq("user_id", e.proprietaire)
