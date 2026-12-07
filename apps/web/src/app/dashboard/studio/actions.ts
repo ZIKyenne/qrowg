@@ -15,10 +15,11 @@
 import { revalidatePath } from "next/cache"
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
 import { assurerExport, assurerSupports, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
-import { modele, faitValide, changerDeModele } from "@/lib/studio/modeles"
+import { modele, faitValide, changerDeModele, idsDesElements } from "@/lib/studio/modeles"
 import { confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, type Mode } from "@/lib/studio/preferences"
+import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
+import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import type { Usage } from "@/lib/studio/changements"
 
 type Refus = { ok: false; phrase: string }
@@ -47,7 +48,7 @@ async function retouchesValides(brut: unknown, modeleId: string, usage: Usage): 
   const sortie: Retouches = {}
   for (const [format, parEl] of Object.entries(brut as Record<string, unknown>)) {
     if (!FORMAT_IDS.includes(format as FormatId) || !m.formats.includes(format as FormatId) || !parEl || typeof parEl !== "object") return null
-    const ids = new Set(m.disposition(format as FormatId).map(e => e.id))
+    const ids = new Set(idsDesElements(m, format as FormatId))
     for (const [id, r] of Object.entries(parEl as Record<string, any>)) {
       if (!ids.has(id) || !r || typeof r !== "object") return null
       const propre: Retouche = {}
@@ -57,6 +58,10 @@ async function retouchesValides(brut: unknown, modeleId: string, usage: Usage): 
       if (ech !== undefined) propre.echelle = ech
       if (r.masque === true) propre.masque = true
       if (r.align === "left" || r.align === "center" || r.align === "right") propre.align = r.align
+      if (r.cadrage && typeof r.cadrage === "object") {
+        const x = nombre(r.cadrage.x, 0, 1), y = nombre(r.cadrage.y, 0, 1)
+        if (x !== undefined && y !== undefined) propre.cadrage = { x, y }
+      }
       ;((sortie[format as FormatId] ??= {}) as Record<string, Retouche>)[id] = propre
     }
   }
@@ -201,6 +206,31 @@ export async function marquerRelu(projetId: string, versionAttendue: number): Pr
   return { ok: true, projet: vue(data[0]) }
 }
 
+/**
+ * La photo et le QR d'une création : choisis PARMI ce que le serveur calcule
+ * de la page du projet (photos publiées, destination du QR). Rien d'autre
+ * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
+ */
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean }): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
+  if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
+  const ctx = await contexteDeLaPage(e, p.page_id)
+  if (!ctx) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : la photo et le QR viennent de la page." }
+  const faits = { ...p.faits }
+  if (choix.photo !== undefined) {
+    if (choix.photo && !ctx.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
+    faits.photo = choix.photo
+  }
+  if (choix.qr !== undefined) {
+    if (choix.qr && !ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
+    faits.qr = choix.qr ? ctx.destination!.qr : ""
+  }
+  return ecrireProjet(e, p, versionAttendue, { faits })
+}
+
 export async function changerModeleDuProjet(projetId: string, versionAttendue: number, modeleId: string): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
@@ -276,27 +306,38 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
   return { ok: true, id: data.id }
 }
 
-export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>): Promise<{ ok: true; id: string } | Refus> {
+export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>, opts: { pageId?: string | null; qr?: boolean; photo?: string } = {}): Promise<{ ok: true; id: string } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
-  if (!USAGES_ACTIFS.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
+  if (!USAGES_STUDIO.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
   if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)
   if (!m) return { ok: false, phrase: "Modèle introuvable." }
+  const { data: prefs } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
+  // L'identité vient de la PAGE choisie (chaque établissement garde la sienne) ;
+  // à défaut, de la dernière création, puis d'une identité neutre lisible.
+  const ctx = opts.pageId ? await contexteDeLaPage(e, opts.pageId, preferencesLues(prefs).instagram) : null
+  if (opts.pageId && !ctx) return REFUS_ACCES
   const faits: Record<string, string> = {}
   for (const c of m.champs) {
-    const v = faitValide(c, faitsBruts[c.id] ?? "")
+    // Nom, adresse, compte : repris de la page quand le gérant les laisse vides.
+    const brutDuChamp = faitsBruts[c.id] ?? ""
+    const repris = ctx && (c.id === "nom" || c.id === "adresse" || c.id === "instagram") && !String(brutDuChamp).trim() ? ctx.identite[c.id] : brutDuChamp
+    const v = faitValide(c, repris)
     if (v === null) return { ok: false, phrase: `« ${c.libelle} » : ${c.type === "date" ? "choisissez une date valide." : `obligatoire, ${c.max} signes au plus.`}` }
     faits[c.id] = v
   }
   if (usage === "fermeture" && faits.fin && faits.debut && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
   if (usage === "soiree") faits.statut = "prevue"
-  const { data: brut } = await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
-  const identite = brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
-  const { data: prefs } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
+  const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
+  const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
+  if (ctx) {
+    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; faits.photo = opts.photo }
+    if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
+  } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
-  const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: null }).select("id").maybeSingle()
+  const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
   const formats = (preferencesLues(prefs).formats[usage as Usage] ?? []).filter(f => m.formats.includes(f))
   await assurerSupports(e.admin, data.id, e.proprietaire, formats.length ? formats : m.formats, 1, p)
@@ -360,9 +401,9 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const modes: Record<string, Mode> = { ...base.modes } as Record<string, Mode>
   const formats: Record<string, FormatId[]> = { ...base.formats } as Record<string, FormatId[]>
   const modeles: Record<string, string> = { ...base.modeles } as Record<string, string>
-  for (const u of USAGES_ACTIFS) {
+  for (const u of USAGES_STUDIO) {
     const m = entree.modes?.[u]
-    if (m !== undefined) { if (!MODES.includes(m as Mode)) return { ok: false, phrase: "Mode inconnu." }; modes[u] = m as Mode }
+    if (m !== undefined) { if (!USAGES_ACTIFS.includes(u) || !MODES.includes(m as Mode)) return { ok: false, phrase: "Mode inconnu." }; modes[u] = m as Mode }
     const f = entree.formats?.[u]
     if (f !== undefined) {
       if (!Array.isArray(f) || !f.every(x => FORMAT_IDS.includes(x as FormatId))) return { ok: false, phrase: "Format inconnu." }

@@ -24,7 +24,8 @@
 import { isoDuJour, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
 import { apparier, type Soiree } from "./soirees"
 
-export type Usage = "fermeture" | "horaires" | "soiree" | "programme"
+/** `plat`, `cocktail`, `recrutement` : créations à la demande (aucune source structurée sur la page). */
+export type Usage = "fermeture" | "horaires" | "soiree" | "programme" | "plat" | "cocktail" | "recrutement"
 export type Genre = "ajout" | "modification" | "suppression" | "annulation" | "report"
 
 /** La période couverte par un programme : FIXÉE à sa création (sa clé n'en change plus). */

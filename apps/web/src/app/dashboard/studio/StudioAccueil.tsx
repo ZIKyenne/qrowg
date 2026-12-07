@@ -16,10 +16,10 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
-import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit } from "@/lib/studio/modeles"
+import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, COLLECTIONS, collectionDes, collectionConseillee } from "@/lib/studio/modeles"
 import { LIBELLE_SUPPORT, type RappelActif } from "@/lib/studio/projets"
 import { titreDuProjet } from "@/lib/studio/titres"
-import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, type Mode, type Preferences } from "@/lib/studio/preferences"
+import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, USAGES_STUDIO, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Changement, Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
@@ -50,7 +50,16 @@ const FAITS_DEMO: Record<string, Record<string, string>> = {
     e2_date: "2026-12-12", e2_titre: "Quiz musical", e2_heure: "21h", e2_statut: "prevue",
     e3_date: "2026-12-19", e3_titre: "Soirée années 80-90", e3_heure: "21h", e3_statut: "prevue",
   },
+  plat: { surtitre: "Plat du jour", titre: "Blanquette de veau, riz pilaf", description: "Mijotée depuis ce matin.", prix: "14,50 €", quand: "Ce midi", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
+  cocktail: { surtitre: "Nouveauté", titre: "Le cocktail de la maison", description: "Sa composition en une ligne.", prix: "9 €", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
+  recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse", contrat: "CDI · 35 h", debut: "Dès janvier", description: "Service du soir, du mercredi au samedi.", contact: "CV au comptoir", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
 }
+
+/** Ce qu'on peut créer à la main, et l'étiquette proposée d'office. */
+const A_LA_MAIN: { usage: Usage; surtitre: string }[] = [
+  { usage: "fermeture", surtitre: "Fermeture exceptionnelle" }, { usage: "soiree", surtitre: "Soirée" },
+  { usage: "plat", surtitre: "Plat du jour" }, { usage: "cocktail", surtitre: "Nouveauté" }, { usage: "recrutement", surtitre: "On recrute" },
+]
 
 function Vignette({ modeleId, usage, faits, identite, retouches, format = "story", largeur = 150 }: { modeleId: string; usage: Usage; faits: Record<string, string>; identite: Identite; retouches?: Retouches; format?: FormatId; largeur?: number }) {
   const m = modele(modeleId, usage)
@@ -240,14 +249,14 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   const [quoi, setQuoi] = useState<"fermeture" | "soirees">("fermeture")
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
-  const [usage, setUsage] = useState<"fermeture" | "soiree">("fermeture")
+  const [usage, setUsage] = useState<Usage>("fermeture")
   const [modeleId, setModeleId] = useState(modelesDeLUsage("fermeture")[0].id)
-  const vides: Record<"fermeture" | "soiree", Record<string, string>> = {
-    fermeture: { surtitre: "Fermeture exceptionnelle", debut: "", fin: "", reouverture: "", message: "", nom: "", adresse: "", instagram: "" },
-    soiree: { surtitre: "Soirée", titre: "", date: "", heure: "", description: "", prix: "", lieu: "", message: "", mention: "", nom: "", adresse: "", instagram: "" },
-  }
-  const [faits, setFaits] = useState<Record<string, string>>(vides.fermeture)
-  const changerUsage = (u: "fermeture" | "soiree") => { setUsage(u); setModeleId(modelesDeLUsage(u)[0].id); setFaits(vides[u]) }
+  const [pageMain, setPageMain] = useState(page)
+  const [avecQr, setAvecQr] = useState(false)
+  const depart = (u: Usage): Record<string, string> => ({ surtitre: A_LA_MAIN.find(x => x.usage === u)?.surtitre ?? "" })
+  const [faits, setFaits] = useState<Record<string, string>>(depart("fermeture"))
+  const changerUsage = (u: Usage) => { setUsage(u); setModeleId(modelesDeLUsage(u)[0].id); setFaits(depart(u)) }
+  const m = modele(modeleId, usage)
   async function depuisLaPage() {
     setEnCours("page"); setRefus("")
     const r = await preparerDepuisLaPage(page, quoi).catch(() => null)
@@ -259,12 +268,14 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
     setEnCours("main"); setRefus("")
-    const r = await creerManuellement(usage, modeleId, usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits).catch(() => null)
+    const envoi = usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits
+    const r = await creerManuellement(usage, modeleId, envoi, { pageId: pageMain || null, qr: avecQr && !!pageMain }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     router.push(`/dashboard/studio/${r.id}`)
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
+  const repris = (id: string) => !!pageMain && (id === "nom" || id === "adresse" || id === "instagram")
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
       <section className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="depuis-page">
@@ -284,32 +295,23 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
       <form className="qd-carte" onSubmit={aLaMain} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="a-la-main">
         <h2 id="a-la-main" style={{ margin: 0, fontSize: 16 }}>À la main</h2>
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Une annonce sans toucher à votre page. Elle ne sera pas actualisée par vos publications.</p>
-        <Select label="Annonce" value={usage} onChange={e => changerUsage(e.target.value as "fermeture" | "soiree")}>
-          <option value="fermeture">{LIBELLE_USAGE.fermeture}</option>
-          <option value="soiree">{LIBELLE_USAGE.soiree}</option>
+        <Select label="Annonce" value={usage} onChange={e => changerUsage(e.target.value as Usage)}>
+          {A_LA_MAIN.map(x => <option key={x.usage} value={x.usage}>{LIBELLE_USAGE[x.usage]}</option>)}
         </Select>
-        <Select label="Modèle" value={modeleId} onChange={e => setModeleId(e.target.value)}>{modelesDeLUsage(usage).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}</Select>
-        {usage === "fermeture" ? (
-          <>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
-              <Input type="date" label="Premier jour fermé" {...champ("debut")} required />
-              <Input type="date" label="Dernier jour fermé" min={faits.debut} {...champ("fin")} />
-            </div>
-            <Input type="date" label="Réouverture (facultatif)" {...champ("reouverture")} />
-          </>
-        ) : (
-          <>
-            <Input label="Nom de la soirée" maxLength={limite("studioNom")} {...champ("titre")} required />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
-              <Input type="date" label="Date" {...champ("date")} required />
-              <Input label="Heure (facultatif)" placeholder="21h" maxLength={limite("studioTitre")} {...champ("heure")} />
-            </div>
-            <Input label="Tarif (facultatif)" maxLength={limite("studioTitre")} {...champ("prix")} hint="Laissé vide, il n'apparaît pas." />
-            <Textarea label="Description (facultatif)" rows={2} maxLength={limite("studioMessage")} {...champ("description")} />
-          </>
+        <Select label="Modèle" value={modeleId} onChange={e => setModeleId(e.target.value)}>{modelesDeLUsage(usage).map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}</Select>
+        {pages.length > 0 && (
+          <Select label="Aux couleurs de" value={pageMain} onChange={e => setPageMain(e.target.value)} hint="Couleurs, police, nom et adresse viennent de cette page.">
+            {pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
+            <option value="">Aucune page</option>
+          </Select>
         )}
-        <Input label="Nom du commerce" maxLength={limite("studioNom")} {...champ("nom")} required />
-        {usage === "fermeture" && <Textarea label="Message (facultatif)" maxLength={limite("studioMessage")} rows={2} {...champ("message")} />}
+        {m?.champs.filter(c => c.id !== "mention" && c.id !== "surtitre").map(c => {
+          const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : c.aide, required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
+          if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
+          if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
+          return <Input key={c.id} {...commun} />
+        })}
+        {pageMain && m?.formats.includes("a4") && <Switch label="QR de la page sur l'affiche A4" checked={avecQr} onChange={setAvecQr} />}
         {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
         <div><Button type="submit" size="sm" loading={enCours === "main"}>Créer</Button></div>
       </form>
@@ -320,22 +322,27 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
 function Galerie({ identite, preferences }: { identite: Identite; preferences?: Preferences }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Les autres familles (horaires, plat du jour, cocktail, recrutement) arrivent par petites séries vérifiées.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Douze modèles, deux par famille : un graphique, un orienté photo ou message.</p>
+      {USAGES_STUDIO.map(u => (
+      <section key={u} aria-labelledby={`famille-${u}`} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <h3 id={`famille-${u}`} style={{ margin: 0, fontSize: 15 }}>{LIBELLE_USAGE[u]}{USAGES_A_LA_MAIN.includes(u) ? <span style={{ fontWeight: 400, color: MUTED, fontSize: 13 }}> · à la demande</span> : null}</h3>
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
-        {MODELES.map(m => (
+        {MODELES.filter(m => m.usage === u).map(m => (
           <li key={m.id} className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
               <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="story" largeur={120} />
               <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="post" largeur={120} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 15 }}>{m.nom} {preferences?.modeles[m.usage] === m.id && <Badge tone="accent">Par défaut</Badge>}</h3>
-              <p style={{ margin: "4px 0 0", fontSize: 13, color: MUTED }}>{LIBELLE_USAGE[m.usage]} · {m.formats.map(f => FORMATS[f].libelle).join(", ")}</p>
+              <h4 style={{ margin: 0, fontSize: 15 }}>{m.nom} {preferences?.modeles[m.usage] === m.id && <Badge tone="accent">Par défaut</Badge>}</h4>
+              <p style={{ margin: "4px 0 0", fontSize: 13, color: MUTED }}>{({ graphique: "Graphique", message: "Message", photo: "Photo" } as const)[m.famille]} · {m.formats.map(f => FORMATS[f].libelle).join(", ")}</p>
               <p style={{ margin: "4px 0 0", fontSize: 13 }}>{m.description}</p>
             </div>
           </li>
         ))}
       </ul>
+      </section>
+      ))}
     </div>
   )
 }
@@ -372,13 +379,40 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
         <Input label="Compte Instagram" value={p.instagram} maxLength={limite("studioInstagram")} placeholder="@votrecompte" onChange={e => setP({ ...p, instagram: e.target.value })} hint="Affiché sur les stories et les posts. Le logo reste facultatif." />
       </section>
       <section className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }} aria-labelledby="reglages-titre">
-        <h2 id="reglages-titre" style={{ margin: 0, fontSize: 16 }}>Quand le Studio agit</h2>
+        <h2 id="reglages-titre" style={{ margin: 0, fontSize: 16 }}>Collection et modèles</h2>
+        <div role="radiogroup" aria-label="Collection" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {COLLECTIONS.map(c => {
+            const active = collectionDes(p.modeles)?.id === c.id
+            return (
+              <div key={c.id} style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                <span style={{ fontSize: 13.5 }}><strong>{c.nom}</strong>{identite && collectionConseillee(identite).id === c.id ? <Badge tone="neutral">Conseillée pour votre thème</Badge> : null} <span style={{ color: MUTED }}>{c.description}</span></span>
+                <Button size="sm" variant={active ? "primary" : "secondary"} aria-pressed={active} onClick={() => setP({ ...p, modeles: { ...p.modeles, ...c.modeles } })}>{active ? "Choisie" : "Choisir"}</Button>
+              </div>
+            )
+          })}
+          {!collectionDes(p.modeles) && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Vos modèles par défaut mélangent les deux collections.</p>}
+        </div>
+        <h2 style={{ margin: "8px 0 0", fontSize: 16 }}>Quand le Studio agit</h2>
         {USAGES_ACTIFS.map(u => (
           <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <Select label={LIBELLE_USAGE[u]} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })}>
               {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
             </Select>
             <Select label="Modèle par défaut" value={p.modeles[u]} onChange={e => setP({ ...p, modeles: { ...p.modeles, [u]: e.target.value } })}>
+              {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+            </Select>
+            <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés</legend>
+              {[...new Set(modelesDeLUsage(u).flatMap(m => m.formats))].map(f => (
+                <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
+              ))}
+            </fieldset>
+          </div>
+        ))}
+        <h3 style={{ margin: "4px 0 0", fontSize: 14 }}>Créations à la demande</h3>
+        {USAGES_A_LA_MAIN.map(u => (
+          <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <Select label={`${LIBELLE_USAGE[u]} — modèle par défaut`} value={p.modeles[u]} onChange={e => setP({ ...p, modeles: { ...p.modeles, [u]: e.target.value } })}>
               {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
             </Select>
             <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 12, flexWrap: "wrap" }}>

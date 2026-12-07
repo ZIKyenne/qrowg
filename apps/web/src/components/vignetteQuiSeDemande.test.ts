@@ -68,6 +68,8 @@ const RIEN_A_RETELECHARGER: { fichier: string; source: string; raison: string }[
     raison: "Le recadrage travaille sur l'original en blob: URL : une version réduite dégraderait le résultat découpé." },
   { fichier: "app/[slug]/og/route.tsx", source: "avatarData",
     raison: "L'image Open Graph est dessinée par satori, qui ne rend aucun composant React et ne connaît que <img>." },
+  { fichier: "lib/studio/RenduScene.tsx", source: "e",
+    raison: "La photo d'une création du Studio : le même composant est dessiné par satori (PNG, PDF), qui ne connaît que <img>, et sert d'aperçu à l'identique." },
 ]
 
 /** Les `<img>` bruts du produit, hors commentaires. */
@@ -127,7 +129,7 @@ describe("garde de classe : un aperçu ne retélécharge pas l'original", () => 
   })
 
   it("et la liste des exceptions ne grandit pas en silence", () => {
-    expect(RIEN_A_RETELECHARGER.length, "six exceptions (l'ancien studio QR emportait la septième), pas une de plus sans relevé").toBe(6)
+    expect(RIEN_A_RETELECHARGER.length, "sept exceptions (la septième : la photo du Studio, dessinée par satori comme l'image Open Graph), pas une de plus sans relevé").toBe(7)
     for (const e of RIEN_A_RETELECHARGER) {
       expect(e.raison.length, `${e.fichier} : une raison trop courte n'en est pas une`).toBeGreaterThan(60)
       // Chaque exception doit exister : une ligne morte donnerait un permis à un

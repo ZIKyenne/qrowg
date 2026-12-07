@@ -21,11 +21,21 @@ export type Mode = "auto" | "proposer" | "demande"
 export const MODES: readonly Mode[] = ["auto", "proposer", "demande"]
 export const LIBELLE_MODE: Record<Mode, string> = { auto: "Automatique", proposer: "Me proposer", demande: "À la demande" }
 
-/** Usages pris en charge par le Studio à ce stade. */
+/** Usages qu'une PUBLICATION peut déclencher (une source structurée existe sur la page). */
 export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "soiree", "programme"]
-export const LIBELLE_USAGE: Record<Usage, string> = { fermeture: "Fermeture exceptionnelle", horaires: "Horaires", soiree: "Soirée", programme: "Programme" }
+/** Usages créés à la demande seulement : la page n'en donne aucune source structurée. */
+export const USAGES_A_LA_MAIN: readonly Usage[] = ["plat", "cocktail", "recrutement"]
+/** Tout ce que le Studio sait composer. */
+export const USAGES_STUDIO: readonly Usage[] = [...USAGES_ACTIFS, ...USAGES_A_LA_MAIN]
+export const LIBELLE_USAGE: Record<Usage, string> = {
+  fermeture: "Fermeture exceptionnelle", horaires: "Horaires", soiree: "Soirée", programme: "Programme",
+  plat: "Plat du jour ou formule", cocktail: "Cocktail ou nouveauté", recrutement: "Recrutement",
+}
 
-export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = { fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"] }
+export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = {
+  fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"],
+  plat: ["post", "story"], cocktail: ["post", "story"], recrutement: ["post", "story", "a4"],
+}
 
 export type Preferences = {
   modes: Partial<Record<Usage, Mode>>
@@ -47,9 +57,9 @@ export function preferencesLues(row: Record<string, any> | null | undefined): Pr
   const modes: Preferences["modes"] = {}
   const formats: Preferences["formats"] = {}
   const modeles: Preferences["modeles"] = {}
-  for (const u of USAGES_ACTIFS) {
-    const m = r.modes?.[u]
-    modes[u] = MODES.includes(m) ? m : "proposer"
+  for (const u of USAGES_STUDIO) {
+    // Le mode n'a de sens que pour un usage qu'une publication déclenche.
+    if (USAGES_ACTIFS.includes(u)) { const m = r.modes?.[u]; modes[u] = MODES.includes(m) ? m : "proposer" }
     const f = Array.isArray(r.formats?.[u]) ? (r.formats[u] as unknown[]).filter((x): x is FormatId => FORMAT_IDS.includes(x as FormatId)) : null
     formats[u] = f && f.length ? f : FORMATS_PAR_DEFAUT[u] ?? []
     modeles[u] = modele(r.modeles?.[u], u)?.id ?? MODELE_PAR_DEFAUT[u]

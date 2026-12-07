@@ -49,6 +49,7 @@ function requete(table: string, moi: string | null) {
     if (table === "pages") return proprietairesDe(moi, false).has(l.user_id) || l.status === "published"
     if (table === "blocks") return proprietairesDe(moi, false).has((banc.base.pages ?? []).find(p => p.id === l.page_id)?.user_id)
     if (table === "profiles") return l.id === moi
+    if (table === "qr_codes") return proprietairesDe(moi, false).has(l.user_id)
     return true
   }
   const ecrivable = (l: any) => moi === null || (ECRITURE_SESSION.includes(table) && proprietairesDe(moi, true).has(l.user_id))
@@ -100,7 +101,7 @@ vi.mock("@/lib/supabase/server", () => ({
 }))
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
-import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, confirmerLaDate, trancherLeRetrait, marquerRelu } from "./actions"
+import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement } from "./actions"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
 const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
@@ -258,5 +259,92 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
     expect(await trancherLeRetrait(S, 1, { choix: "annuler" })).toMatchObject({ ok: false })
     expect(await marquerRelu(S, 1)).toMatchObject({ ok: false })
     expect(ligne()).toMatchObject({ version: 1, etat: "source_annulee", relu_version: null })
+  })
+})
+
+describe("Studio — bêta : page, photo et QR (étape 3)", () => {
+  const PAGE = "22222222-2222-4222-8222-222222222222"
+  const PAGE_BOB = "33333333-3333-4333-8333-333333333333"
+  const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
+  const PHOTO = `${STOCK}alice/burger.jpg`
+  const projet = () => banc.base.studio_projets.find(x => x.id === P)!
+
+  beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://base.supabase.test")
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://qrowg.test")
+    banc.base.pages = [
+      { id: PAGE, user_id: "alice", slug: "the-red-fish", title: "The Red Fish", status: "published", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", fontDisplay: "Playfair Display" } },
+      { id: PAGE_BOB, user_id: "bob", slug: "fournil", title: "Fournil", status: "published", theme: { bg: "#F7F1E6", text: "#3B2A1E", primary: "#9C4A1A", fontDisplay: "DM Sans" } },
+    ]
+    banc.base.blocks = [
+      { id: "b1", page_id: PAGE, type: "profile", content: { name: "The Red Fish", avatar: `${STOCK}alice/logo.png` }, is_visible: true, position: 0 },
+      { id: "b2", page_id: PAGE, type: "gallery", content: { images: [{ src: PHOTO }, { src: "https://ailleurs.test/x.jpg" }] }, is_visible: true, position: 1 },
+      { id: "b3", page_id: PAGE_BOB, type: "profile", content: { name: "Fournil des Halles", avatar: `${STOCK}bob/pain.jpg` }, is_visible: true, position: 0 },
+    ]
+    banc.base.qr_codes = [
+      { short_code: "pause1", status: "paused", page_id: PAGE, user_id: "alice", created_at: "1" },
+      { short_code: "tableRF", status: "active", page_id: PAGE, user_id: "alice", created_at: "2" },
+    ]
+    projet().page_id = PAGE
+  })
+
+  it("photo : seulement une photo PUBLIÉE sur la page du projet, sur le stockage QRowg", async () => {
+    banc.session = ALICE
+    projet().modele_id = "fermeture-affiche"
+    expect(await choisirPhotoEtQr(P, 1, { photo: "https://ailleurs.test/x.jpg" })).toMatchObject({ ok: false })
+    expect(await choisirPhotoEtQr(P, 1, { photo: `${STOCK}bob/pain.jpg` })).toMatchObject({ ok: false })
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: PHOTO } } })
+  })
+
+  it("QR : le serveur pose le QR actif de la page (scans comptés), jamais une adresse du navigateur", async () => {
+    banc.session = ALICE
+    const r = await choisirPhotoEtQr(P, 1, { qr: true })
+    expect(r).toMatchObject({ ok: true, projet: { faits: { qr: "https://qrowg.test/q/tableRF" } } })
+    // Le QR actif mis en pause : la page elle-même devient la destination.
+    banc.base.qr_codes[1].status = "paused"
+    expect(await choisirPhotoEtQr(P, 2, { qr: true })).toMatchObject({ ok: true, projet: { faits: { qr: "https://qrowg.test/the-red-fish" } } })
+    expect(await choisirPhotoEtQr(P, 3, { qr: false })).toMatchObject({ ok: true, projet: { faits: { qr: "" } } })
+    // Une retouche ne peut pas glisser une adresse : « qr » n'est pas un champ éditable.
+    expect(await enregistrerProjet(P, 4, { faits: { qr: "https://piege.test" } })).toMatchObject({ ok: false })
+  })
+
+  it("page non publiée : pas de QR (il mènerait à un mur)", async () => {
+    banc.base.pages[0].status = "draft"
+    banc.session = ALICE
+    expect(await choisirPhotoEtQr(P, 1, { qr: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/Publiez/) })
+  })
+
+  it("création à la main : identité de LA page choisie ; une page d'un autre espace est refusée", async () => {
+    banc.session = ALICE
+    const r = await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO })
+    expect(r).toMatchObject({ ok: true })
+    const cree = banc.base.studio_projets.find(x => x.id === (r as any).id)!
+    expect(cree).toMatchObject({ page_id: PAGE, usage: "cocktail", alcool: true, faits: { nom: "The Red Fish", photo: PHOTO, qr: "https://qrowg.test/q/tableRF", mention: expect.stringMatching(/modération/) } })
+    expect(cree.identite.couleurs.fond).toBe("#0B0B0B")
+    expect(cree.etat).toBe("a_relire")
+    expect(await creerManuellement("plat", "plat-ardoise", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { pageId: PAGE_BOB })).toMatchObject({ ok: false })
+    expect(await creerManuellement("plat", "plat-ardoise", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { photo: PHOTO })).toMatchObject({ ok: false })
+  })
+
+  it("recrutement sans alcool, sans page : prêt, nom obligatoire", async () => {
+    banc.session = ALICE
+    expect(await creerManuellement("recrutement", "recrutement-affiche", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "" })).toMatchObject({ ok: false })
+    const r = await creerManuellement("recrutement", "recrutement-affiche", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "The Red Fish" })
+    expect(r).toMatchObject({ ok: true })
+    expect(banc.base.studio_projets.find(x => x.id === (r as any).id)).toMatchObject({ etat: "pret", alcool: false, page_id: null })
+  })
+
+  it("un autre espace ne pose ni photo ni QR sur la création d'Alice", async () => {
+    banc.session = BOB
+    expect(await choisirPhotoEtQr(P, 1, { qr: true })).toMatchObject({ ok: false })
+    expect(projet().faits.qr).toBeUndefined()
+  })
+
+  it("préférences : une collection règle tous les usages ; un mode sur un usage à la demande est refusé", async () => {
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ modeles: { plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message", programme: "programme-agenda" } })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].modeles).toMatchObject({ plat: "plat-photo", programme: "programme-agenda" })
+    expect(await enregistrerPreferences({ modeles: { plat: "cocktail-photo" } })).toMatchObject({ ok: false })
+    expect(await enregistrerPreferences({ modes: { plat: "auto" } })).toMatchObject({ ok: false })
   })
 })

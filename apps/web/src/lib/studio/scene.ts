@@ -15,6 +15,7 @@
 // Module PUR.
 
 import type { Identite } from "./identite"
+import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
 
 export type FormatId = "story" | "post" | "rappel" | "a4"
 
@@ -46,7 +47,7 @@ export type Role = "fond" | "surface" | "texte" | "primaire" | "accent" | "discr
 export type Element = {
   id: string
   libelle: string
-  genre: "texte" | "cadre" | "trait" | "pastille"
+  genre: "texte" | "cadre" | "trait" | "pastille" | "photo" | "qr"
   /** Texte lié à un fait (`periode`, `nom`…) ou texte fixe. */
   champ?: string
   texte?: string
@@ -74,7 +75,8 @@ export type Element = {
 }
 
 /** Ce que le gérant a changé sur UN format : jamais les faits, seulement la disposition. */
-export type Retouche = { dx?: number; dy?: number; echelle?: number; masque?: boolean; align?: "left" | "center" | "right" }
+/** `cadrage` : le point de la photo gardé visible (0 à 1 sur chaque axe). */
+export type Retouche = { dx?: number; dy?: number; echelle?: number; masque?: boolean; align?: "left" | "center" | "right"; cadrage?: { x: number; y: number } }
 export type Retouches = Partial<Record<FormatId, Record<string, Retouche>>>
 
 export type ElementPose = {
@@ -100,6 +102,10 @@ export type ElementPose = {
   verrouille: boolean
   /** Le texte n'a pas tenu, même réduit : il a été coupé. */
   deborde: boolean
+  /** Photo : son adresse et le point gardé visible. */
+  photo?: { src: string; x: number; y: number }
+  /** QR : matrice vectorielle et couleurs (foncé sur clair). */
+  qr?: { modules: number; chemin: string; sombre: string; clair: string }
 }
 
 export type Scene = { format: FormatId; w: number; h: number; fond: string; police: Identite["police"]; elements: ElementPose[] }
@@ -166,7 +172,21 @@ export function composer(
     const r = retouches[e.id] ?? {}
     if (r.masque) continue
     const brut = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
-    if (e.genre === "texte" && e.siVide === "masquer" && !brut.trim()) continue
+    if ((e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && e.siVide === "masquer" && !brut.trim()) continue
+    if (e.genre === "qr") {
+      const m = qrVectoriel(brut)
+      if (!m) continue
+      // Un carré, jamais sous le côté minimal du format : le QR reste lisible même si on le réduit.
+      const cote = Math.max(QR_COTE_MIN[formatId] ?? 0.15, Math.min(e.w * f.w, e.h * f.h) / f.w * borne(r.echelle ?? 1, 0.5, 1.8)) * f.w
+      const x = borne(e.x + (r.dx ?? 0), 0, 1) * f.w, y = borne(e.y + (r.dy ?? 0), 0, 1) * f.h
+      poses.push({
+        id: e.id, libelle: e.libelle, genre: "qr", x: Math.min(x, f.w - cote), y: Math.min(y, f.h - cote), w: cote, h: cote,
+        lignes: [], taille: 0, interligne: INTERLIGNE, couleur: c.texte, fond: null, bordure: null, epaisseur: 0, rayon: (e.rayon ?? 0) * f.w,
+        align: "center", police: "corps", poids: 400, espacement: 0, verrouille: !!e.verrouille, deborde: false,
+        qr: { ...m, ...couleursDuQr(c) },
+      })
+      continue
+    }
     const echelle = borne(r.echelle ?? 1, 0.5, 1.8)
     const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), 0.02, 1) * f.w
     const h = e.h * echelle * f.h
@@ -186,6 +206,7 @@ export function composer(
       align: r.align ?? e.align ?? "center", police, poids: e.poids ?? 400,
       espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
       verrouille: !!e.verrouille, deborde: fit.deborde,
+      ...(e.genre === "photo" ? { photo: { src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1) }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }
   return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, elements: poses }
@@ -198,6 +219,11 @@ export function controlesDeScene(s: Scene): Alerte[] {
   const f = FORMATS[s.format]
   const alertes: Alerte[] = []
   for (const e of s.elements) {
+    if (e.genre === "qr") {
+      if (e.x < 0 || e.y < 0 || e.x + e.w > s.w + 1 || e.y + e.h > s.h + 1) alertes.push({ element: e.id, niveau: "bloquant", phrase: "Le QR sort du cadre : il ne serait pas lisible en entier." })
+      else if (f.zoneHaut && (e.y < f.zoneHaut * s.h || e.y + e.h > (1 - f.zoneBas) * s.h)) alertes.push({ element: e.id, niveau: "attention", phrase: "Le QR passe sous l'interface d'Instagram." })
+      continue
+    }
     if (e.genre !== "texte" || !e.lignes.length) continue
     const hTexte = e.lignes.length * e.taille * e.interligne
     // Le texte est centré verticalement dans sa boîte (convention du rendu).

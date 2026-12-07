@@ -20,6 +20,8 @@ import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea, Select } from "@/components/ui/Input"
+import { Switch } from "@/components/ui/Switch"
+import Vignette from "@/components/Vignette"
 import { Tabs } from "@/components/ui/Tabs"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
@@ -27,14 +29,14 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit } from "@/lib/studio/modeles"
+import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { LIBELLE_SUPPORT } from "@/lib/studio/projets"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
-import { enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, type EtatProjetVu } from "../actions"
+import { enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -44,6 +46,8 @@ export type ProjetInitial = {
 }
 export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null }
 export type SupportVu = { support: string; statut: string; version_publiee: number | null; a_relire: boolean; echeance: string | null }
+/** Ce que la page du projet offre : ses photos publiées, son adresse, l'état de son QR. */
+export type PageVue = { titre: string; photos: string[]; lien: string | null; publiee: boolean; suivi: boolean; qrAJour: boolean }
 
 type Etat = { faits: Record<string, string>; retouches: Retouches }
 const PAS = 0.01
@@ -58,7 +62,7 @@ const etiquetteEtat: Record<string, { ton: "success" | "warning" | "danger" | "n
   ecarte: { ton: "neutral", texte: "Mise de côté" },
 }
 
-export function EditeurStudio({ projet: depart, exports: exportsDepart, supports }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[] }) {
+export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null }) {
   const toast = useToast()
   const router = useRouter()
   const mobile = useIsMobile(860)
@@ -181,7 +185,17 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const maj = (p: EtatProjetVu) => { setServeur(p); setLocal({ faits: p.faits, retouches: p.retouches }); router.refresh() }
   const etat = etiquetteEtat[serveur.etat] ?? etiquetteEtat.pret
   const largeurApercu = mobile ? Math.min(360, ecran - 32) : format === "post" || format === "a4" ? 380 : 330
-  const elementsEditables = modeleCourant.disposition(format).filter(e => e.genre === "texte")
+  const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
+  const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
+
+  async function photoEtQr(choix: { photo?: string; qr?: boolean }) {
+    setEnCours("photo-qr")
+    const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    maj(r.projet)
+  }
+  const copierLien = () => page?.lien && navigator.clipboard?.writeText(page.lien).then(() => toast.success("Lien copié"), () => toast.error("Copie impossible : sélectionnez le lien."))
 
   // ── Panneaux ───────────────────────────────────────────────────────────────
   const infos = (
@@ -191,6 +205,41 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }) }
         return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
       })}
+      <section aria-labelledby="photo-qr" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
+        <h3 id="photo-qr" style={{ margin: 0, fontSize: 14 }}>Photo et QR</h3>
+        {!page ? (
+          <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Cette création n&apos;est rattachée à aucune page : la photo et le QR viennent de votre page publiée.</p>
+        ) : (
+          <>
+            {modifie && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Enregistrez d&apos;abord vos changements.</p>}
+            {accepteUnePhoto && (
+              page.photos.length ? (
+                <div role="radiogroup" aria-label="Photo" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <Button size="sm" variant={!serveur.faits.photo ? "primary" : "ghost"} aria-pressed={!serveur.faits.photo} disabled={modifie || !depart.actif} onClick={() => photoEtQr({ photo: "" })}>Sans photo</Button>
+                  {page.photos.map((src, i) => (
+                    <button key={src} type="button" aria-label={`Photo ${i + 1} de votre page`} aria-pressed={serveur.faits.photo === src} disabled={modifie || !depart.actif || enCours === "photo-qr"} onClick={() => photoEtQr({ photo: src })}
+                      style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: serveur.faits.photo === src ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", background: "none" }}>
+                      <Vignette src={src} alt="" style={{ width: 56, height: 56, objectFit: "cover" }} />
+                    </button>
+                  ))}
+                </div>
+              ) : <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>
+            )}
+            {modeleCourant.formats.includes("a4") && (
+              <Switch label="QR de votre page sur l'affiche A4" checked={!!serveur.faits.qr} disabled={modifie || !depart.actif || enCours === "photo-qr" || (!serveur.faits.qr && !page.publiee)} onChange={v => photoEtQr({ qr: v })} />
+            )}
+            {serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 12.5, color: "var(--warning)" }}>Le QR de cette création ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
+            {serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
+            {!page.publiee && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
+            {page.lien && (
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <code style={{ fontSize: 12.5, wordBreak: "break-all" }}>{page.lien}</code>
+                <Button size="sm" variant="secondary" onClick={copierLien}>Copier le lien</Button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
     </div>
   )
 
@@ -217,6 +266,18 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
             {fleche(retoucheCourante.masque ? "Afficher" : "Masquer", { masque: !retoucheCourante.masque })}
             <Button size="sm" variant="ghost" onClick={() => retoucher(null)}>Rétablir</Button>
           </div>
+          {elementsEditables.find(x => x.id === selection)?.genre === "photo" && (() => {
+            const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
+            const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
+            return (
+              <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
+                <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
+                <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
+                <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
+                <Button size="sm" variant="secondary" onClick={() => cadrer(0.1, 0)}>Voir à droite</Button>
+              </div>
+            )
+          })()}
           <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 6 }}>
             {(["left", "center", "right"] as const).map(a => (
               <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>

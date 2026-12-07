@@ -14,5 +14,7 @@ export function titreDuProjet(p: { usage: Usage; faits: FaitsProjet }): string {
     return `${sort}${f.titre || LIBELLE_USAGE.soiree}${f.date && f.statut !== "reportee" ? ` · ${jourEcrit(f.date)}` : ""}`
   }
   if (p.usage === "programme") return f.titre || LIBELLE_USAGE.programme
+  if (p.usage === "recrutement") return `Recrutement${f.titre ? ` · ${f.titre}` : ""}`
+  if (p.usage === "plat" || p.usage === "cocktail") return f.titre ? `${f.surtitre || LIBELLE_USAGE[p.usage]} · ${f.titre}` : LIBELLE_USAGE[p.usage]
   return LIBELLE_USAGE[p.usage]
 }

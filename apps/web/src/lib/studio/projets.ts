@@ -164,6 +164,7 @@ export function faitsDeProgramme(p: FaitsProgramme, identite: Identite): FaitsPr
 export function textesALire(usage: Usage, f: FaitsProjet): string[] {
   if (usage === "soiree") return [f.titre, f.description, f.prix, f.message].map(x => x ?? "")
   if (usage === "programme") return [f.titre, f.message, ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
+  if (usage === "plat" || usage === "cocktail") return [f.surtitre, f.titre, f.description, f.message].map(x => x ?? "")
   return [f.message ?? ""]
 }
 
@@ -427,5 +428,6 @@ export function baseDuNom(p: Pick<Projet, "usage" | "faits">): string {
     if (!d) return "programme"
     return p.faits.periode_type === "semaine" ? `programme-semaine-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : `programme-${MOIS_FICHIER[+d[2] - 1]}`
   }
+  if (p.usage === "recrutement") return `recrutement-${p.faits.titre || ""}`
   return p.faits.titre || p.usage
 }

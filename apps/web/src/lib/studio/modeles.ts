@@ -13,27 +13,14 @@
 //     découpe en plusieurs écrans (« 1/2 », « 2/2 ») plutôt que de rapetisser.
 // Les éléments décoratifs complexes sont verrouillés par défaut. Module PUR.
 
-import { FORMATS, composer, type Element, type FormatId, type Retouches, type Scene } from "./scene"
+import { composer, type Element, type FormatId, type Retouches, type Scene } from "./scene"
 import type { Identite } from "./identite"
 import type { Usage } from "./changements"
 import { limite } from "@/lib/limitesDeSaisie"
+import { avecPiedQr, joindre, utile, type Champ, type Modele } from "./gabarit"
+import { MODELES_CARTE } from "./modelesCarte"
 
-export type Champ = { id: string; libelle: string; type: "texte" | "long" | "date"; facultatif?: boolean; aide?: string; max: number }
-
-export type Modele = {
-  id: string
-  version: number
-  nom: string
-  usage: Usage
-  famille: "graphique" | "message"
-  description: string
-  formats: FormatId[]
-  champs: Champ[]
-  /** `lignes` : pour un programme, le nombre de soirées sur l'écran composé. */
-  disposition: (format: FormatId, lignes?: number) => Element[]
-  /** Soirées par écran (programme seulement). */
-  parEcran?: Partial<Record<FormatId, number>>
-}
+export type { Champ, Modele } from "./gabarit"
 
 // ── Dates en français, lues dans le jour du commerce (minuit UTC du jour local) ──
 
@@ -75,8 +62,6 @@ export type FaitsProjet = Record<string, string>
 
 /** Ce que le rendu doit savoir en plus des faits. */
 export type Contexte = { ecran?: number; parEcran?: number; aConfirmer?: readonly string[] }
-
-const joindre = (...t: (string | undefined)[]) => t.map(x => (x ?? "").trim()).filter(Boolean).join("  ·  ")
 
 /** La phrase de date d'une soirée, selon son sort. Une nouvelle date non confirmée ne s'affiche pas. */
 export function dateDeLaSoiree(f: FaitsProjet, aConfirmer: readonly string[] = []): string {
@@ -122,6 +107,11 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
       t[`l${i}_info`] = k > n ? "" : statut === "annulee" ? "Annulée" : statut === "reportee" ? "Reportée" : f[`e${k}_heure`] ?? ""
     }
   }
+  if (usage === "plat") t.details = joindre(f.quand, f.prix)
+  if (usage === "cocktail") t.details = f.prix ?? ""
+  if (usage === "recrutement") t.details = joindre(f.contrat, f.debut)
+  // La phrase du QR : ce que le client trouvera en scannant (jamais une promesse).
+  t.qr_phrase = f.qr ? `Scannez pour retrouver ${(f.nom ?? "").trim() || "notre page"}` : ""
   return t
 }
 
@@ -154,13 +144,14 @@ export function legende(usage: Usage, f: FaitsProjet, aConfirmer: readonly strin
     })
     return [f.titre, "", ...lignes, f.message ? `\n${f.message}` : "", ...pied].filter((l, i) => l || i === 1).join("\n").trim()
   }
+  if (usage === "plat" || usage === "cocktail") {
+    return [joindre(f.surtitre, f.titre).replace("  ·  ", " — "), f.description, t.details, f.message ? `\n${f.message}` : "", ...pied].filter(Boolean).join("\n").trim()
+  }
+  if (usage === "recrutement") {
+    return [joindre(f.surtitre, f.titre).replace("  ·  ", " : "), t.details, f.description ? `\n${f.description}` : "", f.contact ? `\n${f.contact}` : "", f.message ? `\n${f.message}` : "", ...pied].filter(Boolean).join("\n").trim()
+  }
   return ""
 }
-
-// ── Mise en page commune ─────────────────────────────────────────────────────
-
-/** Bornes verticales utiles d'un format (hors zones masquées par Instagram). */
-const utile = (f: FormatId) => ({ haut: FORMATS[f].zoneHaut + 0.03, bas: 1 - FORMATS[f].zoneBas - 0.03 })
 
 // ── Fermeture exceptionnelle ─────────────────────────────────────────────────
 
@@ -374,10 +365,40 @@ const programmeListe: Modele = {
   },
 }
 
-export const MODELES: readonly Modele[] = [fermetureAffiche, fermetureMessage, soireeAffiche, soireeMessage, programmeListe]
+export const MODELES: readonly Modele[] = [fermetureAffiche, fermetureMessage, soireeAffiche, soireeMessage, programmeListe, ...MODELES_CARTE]
 
 /** Le modèle de repli d'un usage : lisible avec n'importe quelle identité. */
-export const MODELE_PAR_DEFAUT: Partial<Record<Usage, string>> = { fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste" }
+export const MODELE_PAR_DEFAUT: Partial<Record<Usage, string>> = {
+  fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste",
+  plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche",
+}
+
+/**
+ * Les collections : un modèle par usage, d'une même famille de style. Choisir
+ * une collection règle d'un geste le modèle par défaut de chaque usage ; le
+ * gérant peut ensuite en changer un seul. « Encadrée » va aux thèmes à
+ * empattements (bistrot, bar à cocktails), « Directe » aux thèmes sans
+ * empattements (café, comptoir, fast-food).
+ */
+export type Collection = { id: string; nom: string; description: string; modeles: Partial<Record<Usage, string>> }
+export const COLLECTIONS: readonly Collection[] = [
+  {
+    id: "encadree", nom: "Encadrée", description: "Un cadre aux couleurs du commerce, les titres centrés en grand. Le ton d'une affiche de bar.",
+    modeles: { fermeture: "fermeture-affiche", soiree: "soiree-affiche", programme: "programme-liste", plat: "plat-ardoise", cocktail: "cocktail-carte", recrutement: "recrutement-affiche" },
+  },
+  {
+    id: "directe", nom: "Directe", description: "Alignée à gauche, une étiquette de couleur, la photo du commerce quand elle existe. Le ton d'un message aux habitués.",
+    modeles: { fermeture: "fermeture-message", soiree: "soiree-message", programme: "programme-agenda", plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message" },
+  },
+]
+
+/** La collection conseillée pour une identité (police des titres de la page). */
+export const collectionConseillee = (identite: Pick<Identite, "police">): Collection => COLLECTIONS[identite.police === "serif" ? 0 : 1]
+
+/** La collection dont relèvent les modèles par défaut choisis — null s'ils sont panachés. */
+export function collectionDes(modeles: Partial<Record<Usage, string>>): Collection | null {
+  return COLLECTIONS.find(c => Object.entries(modeles).every(([u, id]) => !id || c.modeles[u as Usage] === id)) ?? null
+}
 
 export function modele(id: string | null | undefined, usage?: Usage): Modele | null {
   const m = MODELES.find(x => x.id === id) ?? null
@@ -402,7 +423,14 @@ export function sceneDuProjet(m: Modele, format: FormatId, faits: FaitsProjet, i
   const ecran = Math.min(Math.max(1, ctx.ecran ?? 1), ecrans)
   const n = par ? Math.max(1, Math.min(par, (+faits.nombre || 0) - (ecran - 1) * par)) : undefined
   const textes = textesDesFaits(m.usage, faits, { ...ctx, ecran, parEcran: par })
-  return composer(format, m.disposition(format, n), textes, identite, retouches[format] ?? {})
+  return composer(format, elementsDuFormat(m, format, faits, n), textes, identite, retouches[format] ?? {})
+}
+
+/** Les éléments que le modèle pose sur ce format pour ces faits (photo choisie, QR de la page). */
+export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet, lignes?: number): Element[] {
+  const base = m.disposition(format, lignes, { photo: !!faits.photo })
+  // Le QR de la page : sur l'affiche imprimée seulement, quand le gérant l'a choisi.
+  return format === "a4" && faits.qr ? avecPiedQr(base, format) : base
 }
 
 /**
@@ -415,13 +443,21 @@ export function changerDeModele(retouches: Retouches, vers: Modele): { retouches
   const perdues: { format: FormatId; element: string }[] = []
   for (const [format, parEl] of Object.entries(retouches) as [FormatId, Record<string, any>][]) {
     if (!vers.formats.includes(format)) { Object.keys(parEl ?? {}).forEach(element => perdues.push({ format, element })); continue }
-    const ids = new Set(vers.disposition(format).map(e => e.id))
+    const ids = new Set(idsDesElements(vers, format))
     for (const [id, r] of Object.entries(parEl ?? {})) {
       if (ids.has(id)) (garde[format] ??= {})[id] = r
       else perdues.push({ format, element: id })
     }
   }
   return { retouches: garde, perdues }
+}
+
+/** Tous les éléments qu'un modèle peut poser sur un format (avec ou sans photo, avec le pied QR). */
+export function idsDesElements(m: Modele, format: FormatId): string[] {
+  const ids = new Set<string>()
+  for (const photo of [false, true]) for (const e of m.disposition(format, undefined, { photo })) ids.add(e.id)
+  if (format === "a4") { ids.add("qr"); ids.add("qr_phrase") }
+  return [...ids]
 }
 
 /** Valide un fait saisi au Studio : longueur bornée, date au bon format. null = refus. */

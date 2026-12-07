@@ -3,44 +3,123 @@ import { describe, it, expect, vi } from "vitest"
 // Le VRAI moteur de rendu (next/og + jsPDF), pas un double : un PNG aux
 // dimensions exactes du format, un PDF A4 qui s'ouvre et reste léger (il part
 // en pièce jointe). Tous les modèles, tous leurs formats, avec des faits de
-// LEUR usage (une soirée n'est pas rendue avec les dates d'une fermeture).
+// LEUR usage, sur DEUX identités (bar sombre à empattements, boulangerie
+// claire sans empattements). Le QR de l'affiche est relu par un décodeur
+// (jsQR) dans le fichier produit, à sa taille d'impression : il doit rendre
+// exactement l'adresse posée par le serveur.
 
 vi.mock("server-only", () => ({}))
 
-import { rendrePng, rendrePdfA4 } from "./rendreFichier"
+import { inflateSync, deflateSync } from "node:zlib"
+import { rendrePng, rendrePdfA4, avecPhotosInline } from "./rendreFichier"
 import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
-import { identiteDeLaPage } from "./identite"
+import { identiteDeLaPage, type Identite } from "./identite"
 import { MENTION_ALCOOL } from "./projets"
 
-const ID = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
-const PROGRAMME: Record<string, string> = { titre: "Programme de décembre", nombre: "6", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: MENTION_ALCOOL, nom: "The Red Fish", adresse: "Reims", instagram: "@theredfish" }
+const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
+const BOUL = identiteDeLaPage({ title: "Fournil des Halles", theme: { bg: "#F7F1E6", text: "#3B2A1E", primary: "#9C4A1A", accent: "#7A5A1E", muted: "#6E5B4A", fontDisplay: "DM Sans" } }, [])
+const QR = "https://qrowg.com/q/tableRF"
+const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
+
+const PROGRAMME: Record<string, string> = { titre: "Programme de décembre", nombre: "6", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: MENTION_ALCOOL }
 for (let i = 1; i <= 6; i++) Object.assign(PROGRAMME, { [`e${i}_date`]: `2026-12-${String(i * 4).padStart(2, "0")}`, [`e${i}_titre`]: ["Beaujolais nouveau", "Quiz musical", "Karaoké", "Années 80-90", "Réveillon", "Concert acoustique"][i - 1], [`e${i}_heure`]: "21h", [`e${i}_statut`]: i === 3 ? "annulee" : "prevue" })
 const FAITS: Record<string, Record<string, string>> = {
-  fermeture: { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Belles fêtes à tous !", nom: "The Red Fish", adresse: "Reims", instagram: "@theredfish" },
-  soiree: { surtitre: "Soirée", titre: "Années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines, déguisement conseillé.", prix: "Entrée libre", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL, nom: "The Red Fish", adresse: "Reims", instagram: "@theredfish" },
+  fermeture: { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Belles fêtes à tous !" },
+  soiree: { surtitre: "Soirée", titre: "Années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines, déguisement conseillé.", prix: "Entrée libre", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL },
   programme: PROGRAMME,
+  plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "", quand: "Ce midi", message: "", mention: "" },
+  cocktail: { surtitre: "Nouveauté", titre: "Spritz rouge", description: "Bitter, prosecco, orange sanguine.", prix: "9 €", message: "", mention: MENTION_ALCOOL },
+  recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse", contrat: "CDI · 35 h", debut: "", description: "Service du soir du mercredi au samedi.", contact: "CV au comptoir" },
+}
+const faitsDe = (usage: string, id: Identite, f: string) => ({ ...FAITS[usage], nom: id.nom, adresse: "Reims", instagram: "@theredfish", photo: `${STOCK}a/photo.png`, qr: f === "a4" ? QR : "" })
+
+// ── Un PNG de test (photo du commerce) et un lecteur PNG minimal ───────────
+const crc = (b: Buffer) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)) } return ~c >>> 0 }
+const morceau = (t: string, d: Buffer) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]) }
+function pngDegrade(w: number, h: number): Buffer {
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2
+  const brut = Buffer.alloc((w * 3 + 1) * h)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) brut.set([120 + (x * 100) / w, 70 + (y * 80) / h, 40], y * (w * 3 + 1) + 1 + x * 3)
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), morceau("IHDR", ih), morceau("IDAT", deflateSync(brut)), morceau("IEND", Buffer.alloc(0))])
+}
+const PHOTO = `data:image/png;base64,${pngDegrade(160, 120).toString("base64")}`
+const chargeur = async (url: string) => (url.startsWith(STOCK) ? PHOTO : null)
+
+/** PNG 8 bits RVB/RVBA non entrelacé → pixels RVBA (ce que produit le moteur). */
+function lirePng(png: Buffer): { w: number; h: number; rgba: Uint8ClampedArray } {
+  let o = 8, w = 0, h = 0, type = 0
+  const idat: Buffer[] = []
+  while (o < png.length) {
+    const n = png.readUInt32BE(o), t = png.toString("latin1", o + 4, o + 8), d = png.subarray(o + 8, o + 8 + n)
+    if (t === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); type = d[9]; expect(d[8]).toBe(8); expect(d[12]).toBe(0) }
+    if (t === "IDAT") idat.push(d)
+    o += 12 + n
+  }
+  const bpp = type === 6 ? 4 : type === 2 ? 3 : 0
+  expect(bpp).toBeGreaterThan(0)
+  const brut = inflateSync(Buffer.concat(idat)), ligne = w * bpp
+  const pix = Buffer.alloc(ligne * h)
+  for (let y = 0; y < h; y++) {
+    const f = brut[y * (ligne + 1)]
+    for (let x = 0; x < ligne; x++) {
+      const v = brut[y * (ligne + 1) + 1 + x]
+      const a = x >= bpp ? pix[y * ligne + x - bpp] : 0, b = y ? pix[(y - 1) * ligne + x] : 0, c = x >= bpp && y ? pix[(y - 1) * ligne + x - bpp] : 0
+      const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c)
+      const pred = f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : pa <= pb && pa <= pc ? a : pb <= pc ? b : c
+      pix[y * ligne + x] = (v + pred) & 255
+    }
+  }
+  const rgba = new Uint8ClampedArray(w * h * 4)
+  for (let i = 0; i < w * h; i++) { rgba[i * 4] = pix[i * bpp]; rgba[i * 4 + 1] = pix[i * bpp + 1]; rgba[i * 4 + 2] = pix[i * bpp + 2]; rgba[i * 4 + 3] = bpp === 4 ? pix[i * bpp + 3] : 255 }
+  return { w, h, rgba }
 }
 
 const dims = (png: Buffer) => ({ w: png.readUInt32BE(16), h: png.readUInt32BE(20) })
 
 describe("rendu serveur", () => {
-  for (const m of MODELES) {
-    const faits = FAITS[m.usage]
-    it(`${m.id} : chaque format PNG aux dimensions exactes, chaque écran`, async () => {
+  for (const id of [RF, BOUL]) for (const m of MODELES) {
+    it(`${id.nom} · ${m.id} : chaque format PNG aux dimensions exactes, chaque écran`, async () => {
       for (const f of m.formats.filter(x => x !== "a4")) {
+        const faits = faitsDe(m.usage, id, f)
         for (let e = 1; e <= ecransDu(m, f, faits); e++) {
-          const png = await rendrePng(sceneDuProjet(m, f, faits, ID, {}, { ecran: e }))
+          const png = await rendrePng(sceneDuProjet(m, f, faits, id, {}, { ecran: e }), undefined, chargeur)
           expect(png.subarray(1, 4).toString()).toBe("PNG")
           expect(dims(png), `${f}/${e}`).toEqual(f === "post" ? { w: 1080, h: 1350 } : { w: 1080, h: 1920 })
         }
       }
     }, 60_000)
 
-    if (m.formats.includes("a4")) it(`${m.id} : affiche A4 en PDF, sous 4 Mo`, async () => {
-      const pdf = await rendrePdfA4(sceneDuProjet(m, "a4", faits, ID))
+    if (m.formats.includes("a4")) it(`${id.nom} · ${m.id} : affiche A4 en PDF sous 4 Mo, QR relu à l'adresse exacte`, async () => {
+      const scene = sceneDuProjet(m, "a4", faitsDe(m.usage, id, "a4"), id)
+      const pdf = await rendrePdfA4(scene, chargeur)
       expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
       expect(pdf.toString("latin1")).toMatch(/\/MediaBox \[0 0 595\.2\d* 841\.8\d*\]/)
       expect(pdf.length).toBeLessThan(4 * 1024 * 1024)
+      // Le QR dans le fichier, tel qu'il sera imprimé (zone du QR à 200 ppp).
+      const qr = scene.elements.find(e => e.genre === "qr")!
+      const k = 1654 / scene.w
+      const { w, rgba } = lirePng(await rendrePng(scene, 1654, chargeur))
+      const x0 = Math.floor(qr.x * k) - 4, y0 = Math.floor(qr.y * k) - 4, c = Math.ceil(qr.w * k) + 8
+      const zone = new Uint8ClampedArray(c * c * 4)
+      for (let y = 0; y < c; y++) zone.set(rgba.subarray(((y0 + y) * w + x0) * 4, ((y0 + y) * w + x0 + c) * 4), y * c * 4)
+      const { default: jsQR } = await import("jsqr")
+      expect(jsQR(zone, c, c)?.data).toBe(QR)
     }, 30_000)
   }
+
+  it("photo : chargée en données inline si autorisée, retirée sinon — jamais d'adresse distante au moteur", async () => {
+    const m = MODELES.find(x => x.id === "plat-photo")!
+    const s = sceneDuProjet(m, "post", faitsDe("plat", RF, "post"), RF)
+    expect((await avecPhotosInline(s, chargeur)).elements.find(e => e.genre === "photo")?.photo?.src).toMatch(/^data:image\/png;base64,/)
+    expect((await avecPhotosInline(s, async () => null)).elements.some(e => e.genre === "photo")).toBe(false)
+    expect((await avecPhotosInline(s, async () => "https://ailleurs.test/x.png")).elements.some(e => e.genre === "photo")).toBe(false)
+    // Le chargeur par défaut refuse toute adresse hors du stockage QRowg, sans appel réseau.
+    const appels = vi.spyOn(globalThis, "fetch")
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://base.supabase.test")
+    const sAilleurs = { ...s, elements: s.elements.map(e => (e.photo ? { ...e, photo: { ...e.photo, src: "https://ailleurs.test/x.png" } } : e)) }
+    expect((await avecPhotosInline(sAilleurs)).elements.some(e => e.genre === "photo")).toBe(false)
+    expect(appels).not.toHaveBeenCalled()
+    appels.mockRestore()
+    vi.unstubAllEnvs()
+  })
 })

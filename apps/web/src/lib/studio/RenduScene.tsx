@@ -3,7 +3,9 @@
 // UN SEUL composant pour l'aperçu du navigateur ET pour le moteur serveur
 // (next/og) qui produit les PNG et le PDF. Il n'emploie donc que ce que ce
 // moteur sait dessiner : boîtes `display:flex`, positions absolues, couleurs
-// pleines, bordures, rayons, lignes de texte déjà coupées par `composer`.
+// pleines, bordures, rayons, lignes de texte déjà coupées par `composer`, une
+// photo en <img> (côté serveur : données inline, voir rendreFichier) et le QR
+// en <svg> vectoriel.
 // Aucun hook, aucune mesure : il pose ce que la scène a décidé.
 
 import type { Scene } from "./scene"
@@ -19,6 +21,24 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
       {scene.elements.map(e => {
         const base = { position: "absolute" as const, left: e.x * k, top: e.y * k, width: e.w * k, height: e.h * k, display: "flex" }
         const contour = selection === e.id ? { outline: `${Math.max(1, 2 * k * 2)}px dashed #C9A84C`, outlineOffset: 2 } : {}
+        if (e.genre === "photo" && e.photo) {
+          return (
+            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, background: e.fond ?? "transparent", borderRadius: e.rayon * k, overflow: "hidden" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- le moteur serveur ne connaît que <img> */}
+              <img src={e.photo.src} alt="" width={Math.round(e.w * k)} height={Math.round(e.h * k)}
+                style={{ width: e.w * k, height: e.h * k, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%` }} />
+            </div>
+          )
+        }
+        if (e.genre === "qr" && e.qr) {
+          return (
+            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, background: e.qr.clair, borderRadius: e.rayon * k }}>
+              <svg width={e.w * k} height={e.h * k} viewBox={`0 0 ${e.qr.modules} ${e.qr.modules}`} shapeRendering="crispEdges">
+                <path d={e.qr.chemin} fill={e.qr.sombre} />
+              </svg>
+            </div>
+          )
+        }
         if (e.genre !== "texte") {
           return (
             <div key={e.id} data-element={e.id} style={{
