@@ -21,6 +21,9 @@ import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import type { Usage } from "@/lib/studio/changements"
+import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
+import { envoyerParDefaut } from "@/lib/studio/moteur"
+import { rateLimit } from "@/lib/rateLimit"
 
 type Refus = { ok: false; phrase: string }
 const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
@@ -393,7 +396,39 @@ export async function envoyerLeRecap(tacheId: string): Promise<{ ok: true; statu
 
 // ── Préférences ──────────────────────────────────────────────────────────────
 
-export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; mentionAlcool?: boolean }): Promise<{ ok: true; destinataireConfirme: boolean } | Refus> {
+// ── Confirmer une autre adresse que celle de connexion ──────────────────────
+
+export type ConfirmationDemandee = "envoyee" | "coupee" | "limite" | "sans_secret" | "echec"
+
+/** Le lien part vers l'adresse à confirmer — seulement si les envois sont ouverts (`STUDIO_ENVOI=1`). */
+async function demanderConfirmation(e: Espace, adresse: string): Promise<ConfirmationDemandee> {
+  const env = envDuServeur()
+  const secret = secretDuStudio()
+  const lien = lienDeConfirmation(env.appUrl, e.proprietaire, adresse, new Date(), secret)
+  if (!lien) return "sans_secret"
+  if (env.envoi !== "1" || !env.resendKey) return "coupee"
+  if (!(await rateLimit(`studio-destinataire:${e.proprietaire}`, 5, 3600_000))) return "limite"
+  const { data: page } = await e.admin.from("pages").select("title").eq("user_id", e.proprietaire).eq("status", "published").order("created_at", { ascending: true }).limit(1).maybeSingle()
+  const m = emailDeConfirmation({ commerce: page?.title ?? "", lien })
+  const heure = Math.floor(Date.now() / 3600_000) // une clé par heure : un renvoi volontaire plus tard repart
+  try {
+    const r = await envoyerParDefaut(env, { from: env.from, to: adresse, subject: m.sujet, html: m.html }, { idempotencyKey: `studio-dest-${empreinteDuLien(e.proprietaire, adresse, 0, secret).slice(0, 24)}-${heure}` })
+    return r.erreur ? "echec" : "envoyee"
+  } catch { return "echec" }
+}
+
+/** Renvoyer le lien de confirmation à l'adresse enregistrée (si elle n'est pas confirmée). */
+export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: ConfirmationDemandee } | Refus> {
+  const e = await espaceStudio()
+  if (!e) return REFUS_SESSION
+  if (!e.acces) return REFUS_FORMULE
+  const { data } = await e.supabase.from("studio_preferences").select("destinataire, destinataire_confirme_le").eq("user_id", e.proprietaire).maybeSingle()
+  if (!data?.destinataire || !emailValide(data.destinataire)) return { ok: false, phrase: "Aucune adresse à confirmer." }
+  if (data.destinataire_confirme_le) return { ok: false, phrase: "Cette adresse est déjà confirmée." }
+  return { ok: true, confirmation: await demanderConfirmation(e, data.destinataire) }
+}
+
+export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; mentionAlcool?: boolean }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
@@ -415,13 +450,16 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   }
   let destinataire = actuel?.destinataire ?? null
   let confirme = actuel?.destinataire_confirme_le ?? null
+  let aConfirmer = false
   if (entree.destinataire !== undefined) {
     const d = entree.destinataire.trim()
     if (d && !emailValide(d)) return { ok: false, phrase: "Cette adresse e-mail n'est pas valide." }
     if ((d || null) !== destinataire) {
       destinataire = d || null
       // Pendant le pilote, seule l'adresse de connexion (déjà vérifiée) est confirmée d'office.
+      // Toute autre adresse attend le clic de sa destinataire (lien signé).
       confirme = d && d.toLowerCase() === e.email.toLowerCase() ? new Date().toISOString() : null
+      aConfirmer = !!d && !confirme
     }
   }
   const insta = entree.instagram !== undefined ? entree.instagram.trim().replace(/^@/, "").slice(0, 30) : actuel?.instagram ?? null
@@ -435,6 +473,7 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
     ? await e.supabase.from("studio_preferences").update(ligne).eq("user_id", e.proprietaire)
     : await e.supabase.from("studio_preferences").insert(ligne)
   if (error) return REFUS_RESEAU
+  const confirmation = aConfirmer && destinataire ? await demanderConfirmation(e, destinataire) : undefined
   revalidatePath("/dashboard/studio")
-  return { ok: true, destinataireConfirme: !!confirme }
+  return { ok: true, destinataireConfirme: !!confirme, ...(confirmation ? { confirmation } : {}) }
 }

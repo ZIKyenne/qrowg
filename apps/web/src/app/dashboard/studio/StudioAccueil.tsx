@@ -25,7 +25,16 @@ import type { Changement, Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { limite } from "@/lib/limitesDeSaisie"
-import { confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage } from "./actions"
+import { confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, type ConfirmationDemandee } from "./actions"
+
+/** Ce que devient la demande de confirmation d'une autre adresse, dit au gérant. */
+const PHRASE_CONFIRMATION: Record<ConfirmationDemandee, string> = {
+  envoyee: "Un lien de confirmation vient de partir vers cette adresse. Rien n'y sera envoyé avant le clic.",
+  coupee: "Les envois sont coupés pendant le pilote : le lien de confirmation partira quand ils seront ouverts. D'ici là, rien n'est envoyé à cette adresse.",
+  limite: "Trop de demandes en une heure. Réessayez plus tard.",
+  sans_secret: "La confirmation d'adresse n'est pas disponible pour le moment. Rien n'est envoyé à cette adresse.",
+  echec: "Le lien de confirmation n'a pas pu partir. Réessayez dans quelques minutes.",
+}
 
 export type CreationVue = {
   id: string; usage: Usage; faits: Record<string, string>; version: number; etat: string; majLe: string; identite: Identite
@@ -356,15 +365,26 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
   const [destinataire, setDestinataire] = useState(destinataireBrut)
   const [enCours, setEnCours] = useState(false)
   const [refus, setRefus] = useState("")
+  const [etatConfirmation, setEtatConfirmation] = useState("")
+  const [renvoi, setRenvoi] = useState(false)
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
     setEnCours(true); setRefus("")
     const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, mentionAlcool: p.mentionAlcool }).catch(() => null)
     setEnCours(false)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
-    toast.success(r.destinataireConfirme || !destinataire ? "Réglages enregistrés" : "Réglages enregistrés. Cette adresse n'est pas encore confirmée : aucun récapitulatif n'y partira.")
+    if (r.confirmation) { setEtatConfirmation(PHRASE_CONFIRMATION[r.confirmation]); toast.success("Réglages enregistrés") }
+    else toast.success(r.destinataireConfirme || !destinataire ? "Réglages enregistrés" : "Réglages enregistrés. Cette adresse n'est pas encore confirmée : aucun récapitulatif n'y partira.")
     router.refresh()
   }
+  async function renvoyer() {
+    setRenvoi(true)
+    const r = await renvoyerConfirmation().catch(() => null)
+    setRenvoi(false)
+    setEtatConfirmation(!r ? "Réessayez." : r.ok ? PHRASE_CONFIRMATION[r.confirmation] : r.phrase)
+  }
+  const enregistree = destinataireBrut.trim() !== "" && destinataire.trim().toLowerCase() === destinataireBrut.trim().toLowerCase()
+  const enAttente = enregistree && !preferences.destinataireConfirme
   return (
     <form onSubmit={enregistrer} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, alignItems: "start" }}>
       <section className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="identite-titre">
@@ -428,7 +448,14 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
         <Switch label="Mention sanitaire sur les annonces liées à l'alcool" checked={p.mentionAlcool} onChange={v => setP({ ...p, mentionAlcool: v })} />
         <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Une annonce qui parle d&apos;alcool est signalée et attend votre relecture avant d&apos;être déclarée publiée. QRowg ne vérifie pas sa conformité à la loi.</p>
         <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>« Automatique » prépare dès la publication (activé établissement par établissement pendant le pilote ; sinon le Studio vous propose). « Me proposer » attend votre accord. « À la demande » ne fait rien seul.</p>
-        <Input type="email" label="Récapitulatif envoyé à" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Pendant le pilote, seule votre adresse de connexion est confirmée d'office." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
+        <Input type="email" label="Récapitulatif envoyé à" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Une autre adresse que la vôtre reçoit d'abord un lien à confirmer : rien n'y part avant." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
+        {enregistree && (
+          <p role="status" style={{ margin: 0, fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            {enAttente ? <Badge tone="warning">En attente de confirmation</Badge> : <Badge tone="success">Adresse confirmée</Badge>}
+            {enAttente && <Button type="button" size="sm" variant="ghost" loading={renvoi} onClick={renvoyer}>Renvoyer le lien</Button>}
+          </p>
+        )}
+        {etatConfirmation && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{etatConfirmation}</p>}
         <Switch label="Envoyer le récapitulatif automatiquement" checked={p.envoiAuto} onChange={v => setP({ ...p, envoiAuto: v })} />
         {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
         <div><Button type="submit" size="sm" loading={enCours}>Enregistrer</Button></div>

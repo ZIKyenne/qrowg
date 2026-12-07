@@ -101,7 +101,7 @@ vi.mock("@/lib/supabase/server", () => ({
 }))
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
-import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement } from "./actions"
+import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement } from "./actions"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
 const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
@@ -194,7 +194,13 @@ describe("Studio — cloisonnement", () => {
   it("préférences : seule l'adresse de connexion est confirmée d'office", async () => {
     banc.session = ALICE
     expect(await enregistrerPreferences({ destinataire: "alice@resto.test" })).toEqual({ ok: true, destinataireConfirme: true })
-    expect(await enregistrerPreferences({ destinataire: "quelquun@ailleurs.test" })).toEqual({ ok: true, destinataireConfirme: false })
+    // Une autre adresse attend son lien signé ; envois coupés (pas de STUDIO_ENVOI) : le lien ne part pas.
+    vi.stubEnv("STUDIO_SECRET", "secret-du-banc"); vi.stubEnv("STUDIO_ENVOI", "")
+    expect(await enregistrerPreferences({ destinataire: "quelquun@ailleurs.test" })).toEqual({ ok: true, destinataireConfirme: false, confirmation: "coupee" })
+    expect(await renvoyerConfirmation()).toEqual({ ok: true, confirmation: "coupee" })
+    vi.stubEnv("STUDIO_SECRET", ""); vi.stubEnv("CRON_SECRET", "")
+    expect(await renvoyerConfirmation(), "sans secret serveur, aucun lien n'est signé").toEqual({ ok: true, confirmation: "sans_secret" })
+    vi.unstubAllEnvs()
     expect(await enregistrerPreferences({ destinataire: "pas-une-adresse" })).toMatchObject({ ok: false })
   })
 })

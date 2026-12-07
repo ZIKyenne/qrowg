@@ -58,7 +58,7 @@ async function rendreParDefaut(scene: ReturnType<typeof sceneDuProjet>): Promise
   return rendreFichier(scene)
 }
 
-async function envoyerParDefaut(env: Env, payload: Record<string, unknown>, opts: { idempotencyKey: string }) {
+export async function envoyerParDefaut(env: Env, payload: Record<string, unknown>, opts: { idempotencyKey: string }) {
   const { Resend } = await import("resend")
   const html = String(payload.html ?? "")
   const r = await new Resend(env.resendKey).emails.send({ ...(payload as any), html, text: texteDeLEmail(html) }, opts)

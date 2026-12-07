@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from "vitest"
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 
 // Banc du moteur Studio : le parcours « fermeture exceptionnelle » joué de bout
 // en bout contre une fausse base qui tient les CONTRAINTES D'UNICITÉ de la
@@ -105,6 +105,12 @@ function ecrireFermeture(debut: string, fin: string | null) {
   b.content = r.content
 }
 const publier = () => apresPublication(admin, PAGE, "publication", env, deps)
+
+// Le moteur lit l'horloge (« soirées à venir ») : le banc la fige à NOW. Sans
+// ça, une soirée du 6 décembre devenait « passée » le 8 et le banc virait au
+// rouge un matin, sans qu'une ligne ait changé.
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW) })
+afterEach(() => { vi.useRealTimers() })
 
 beforeEach(() => {
   seq = 0; rendus = []; envois = []; panneA4 = false
