@@ -14,7 +14,7 @@ import "server-only"
 // disparaître la photo : une scène ne peut pas faire appeler un serveur tiers.
 
 import { ImageResponse } from "next/og"
-import { readFileSync } from "node:fs"
+import { POLICES_EMBARQUEES } from "./policesEmbarquees"
 import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
 import { FORMATS, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
@@ -24,7 +24,8 @@ type Police = { name: string; data: Buffer; style: "normal"; weight: 400 | 600 }
 let polices: Police[] | null = null
 function chargerPolices(): Police[] {
   if (!polices) {
-    const lire = (f: string) => readFileSync(new URL(`./polices/${f}`, import.meta.url))
+    // Embarquées dans le code, jamais lues sur disque (voir policesEmbarquees.ts).
+    const lire = (f: keyof typeof POLICES_EMBARQUEES) => Buffer.from(POLICES_EMBARQUEES[f], "base64")
     polices = [
       { name: "DMSans", data: lire("DMSans-400.woff"), style: "normal", weight: 400 },
       { name: "DMSans", data: lire("DMSans-600.woff"), style: "normal", weight: 600 },
