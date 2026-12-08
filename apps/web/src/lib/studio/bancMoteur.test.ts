@@ -249,6 +249,45 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(rendus).toEqual(["a4"])
   })
 
+  it("le filet relance un fichier en échec SANS tâche derrière (création à la demande), et lui seul", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    base.studio_jobs = [] // comme une création faite à la demande : aucune tâche
+    const a4 = base.studio_exports.find(e => e.format === "a4")!
+    expect(a4.statut).toBe("echec")
+    panneA4 = false
+    rendus = []
+    // Trop tôt : l'utilisateur vient peut-être de cliquer « Relancer ».
+    await reprendre(admin, new Date(Date.parse(a4.maj_le) + 60_000), env, {}, deps)
+    expect(rendus).toEqual([])
+    await reprendre(admin, new Date(Date.parse(a4.maj_le) + 3600_000), env, {}, deps)
+    expect(rendus).toEqual(["a4"])
+    expect(a4.statut).toBe("pret")
+    // Plus rien à reprendre ensuite.
+    await reprendre(admin, new Date(Date.parse(a4.maj_le) + 7200_000), env, {}, deps)
+    expect(rendus).toEqual(["a4"])
+  })
+
+  it("le filet ne relance ni un fichier d'une ancienne version, ni au-delà des tentatives", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    base.studio_jobs = []
+    const a4 = base.studio_exports.find(e => e.format === "a4")!
+    const plusTard = new Date(Date.parse(a4.maj_le) + 3600_000)
+    rendus = []
+    base.studio_projets[0].version = 2
+    await reprendre(admin, plusTard, env, {}, deps)
+    expect(rendus).toEqual([])
+    base.studio_projets[0].version = 1
+    a4.tentatives = 4
+    await reprendre(admin, plusTard, env, {}, deps)
+    expect(rendus).toEqual([])
+  })
+
   it("le récapitulatif ne part qu'une fois, même relancé, et la clé d'idempotence est transmise", async () => {
     const prodEnv = { ...env, envoi: "1", resendKey: "re_test" }
     await apresPublication(admin, PAGE, "publication", prodEnv, deps)

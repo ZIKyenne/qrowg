@@ -594,6 +594,39 @@ export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId
     await executerTache(admin, t.id, now, env, deps)
     n++
   }
+  return n + await reprendreExports(admin, now, { userId: opts.userId, max: opts.max ?? 10 }, deps)
+}
+
+/** Délai avant qu'un fichier en échec soit relancé par le filet : laisse à
+ *  l'utilisateur qui vient de cliquer « Relancer » le temps de voir le résultat. */
+export const EXPORT_REPRISE_APRES_MS = 5 * 60_000
+
+/**
+ * Reprend les FICHIERS en échec ou abandonnés en cours de rendu, de la version
+ * courante de leur création. Sans ça, une création faite à la demande (aucune
+ * tâche de préparation derrière) gardait ses fichiers en échec pour toujours :
+ * le filet ne connaissait que les tâches. Borné par `TENTATIVES_MAX`.
+ */
+export async function reprendreExports(admin: Base, now: Date, opts: { userId?: string; max?: number } = {}, deps: Dependances = {}): Promise<number> {
+  let q = admin.from("studio_exports").select("id, projet_id, version, format, ecran, statut, tentatives, maj_le").in("statut", ["echec", "en_cours"])
+  if (opts.userId) q = q.eq("user_id", opts.userId)
+  const { data } = await q.order("maj_le", { ascending: true }).limit(50)
+  const max = opts.max ?? 10
+  const versions = new Map<string, number | null>()
+  let n = 0
+  for (const x of data ?? []) {
+    if (n >= max) break
+    if ((x.tentatives ?? 0) >= TENTATIVES_MAX) continue
+    const age = now.getTime() - Date.parse(x.maj_le ?? 0)
+    if (age < (x.statut === "en_cours" ? 600_000 : EXPORT_REPRISE_APRES_MS)) continue
+    if (!versions.has(x.projet_id)) {
+      const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
+      versions.set(x.projet_id, p?.version ?? null)
+    }
+    if (versions.get(x.projet_id) !== x.version) continue // une ancienne version ne se refait pas
+    await assurerExport(admin, x.projet_id, x.format as FormatId, deps, true, x.ecran ?? 1)
+    n++
+  }
   return n
 }
 
