@@ -333,8 +333,9 @@ const horairesPorte: Modele = {
       { id: "nom", libelle: "Nom du commerce", genre: "texte", champ: "nom", x: 0.09, y: y(0.03), w: 0.82, h: h * 0.09, taille: 0.075, lignes: 1, police: "titre", poids: 600, couleur: "texte", align: "left" },
       { id: "pastille", libelle: "Fond du titre", genre: "pastille", x: 0.09, y: y(0.14), w: 0.5, h: h * 0.055, fond: "primaire", rayon: 0.03, verrouille: true },
       { id: "surtitre", libelle: "Titre", genre: "texte", champ: "surtitre", x: 0.11, y: y(0.14), w: 0.46, h: h * 0.055, taille: 0.034, lignes: 1, majuscules: true, espacement: 0.08, poids: 600, couleur: "fond", align: "left" },
-      { id: "effet", libelle: "À partir du", genre: "texte", champ: "effet", siVide: "masquer", x: 0.62, y: y(0.14), w: 0.29, h: h * 0.055, taille: 0.03, lignes: 2, poids: 600, couleur: "accent", align: "right" },
-      ...lignesDHoraires(format, y(0.24), y(0.8), "left", true),
+      // La date d'effet sur SA ligne, sous le titre : à droite de la pastille, « À partir du 5 janvier » se coupait en deux.
+      { id: "effet", libelle: "À partir du", genre: "texte", champ: "effet", siVide: "masquer", x: 0.09, y: y(0.205), w: 0.82, h: h * 0.045, taille: 0.03, lignes: 1, poids: 600, couleur: "accent", align: "left" },
+      ...lignesDHoraires(format, y(0.27), y(0.8), "left", true),
       { id: "note", libelle: "Note", genre: "texte", champ: "note", siVide: "masquer", x: 0.09, y: y(0.815), w: 0.82, h: h * 0.06, taille: 0.03, lignes: 2, couleur: "discret", align: "left" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.09, y: y(0.885), w: 0.82, h: 0.002, fond: "discret", verrouille: true },
       { id: "adresse", libelle: "Adresse", genre: "texte", champ: "adresse", siVide: "masquer", x: 0.09, y: y(0.9), w: 0.82, h: h * 0.045, taille: 0.03, lignes: 1, couleur: "texte", align: "left" },

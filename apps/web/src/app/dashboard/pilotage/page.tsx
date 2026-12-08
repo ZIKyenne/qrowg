@@ -37,7 +37,9 @@ export default async function PilotagePage() {
   // Le Studio se lit à part : sa table peut ne pas exister encore (migration
   // à appliquer). Son absence ne cache pas le reste du pilotage.
   const evts = await (admin as any).from("studio_evenements").select("nom, user_id, duree_ms, octets, usage").gte("cree_le", new Date(Date.now() - 30 * 864e5).toISOString()).order("cree_le", { ascending: false }).limit(PLAFOND)
-  const studio: MesuresStudio | null = evts.error ? null : mesuresDuStudio(evts.data ?? [])
+  // Table absente (migration pas appliquée) ≠ base qui ne répond pas : deux phrases différentes.
+  const tableAbsente = !!evts.error && (evts.error.code === "42P01" || evts.error.code === "PGRST205" || /does not exist|could not find the table/i.test(String(evts.error.message ?? "")))
+  const studio: (MesuresStudio & { tronque: boolean }) | "absente" | "erreur" = evts.error ? (tableAbsente ? "absente" : "erreur") : { ...mesuresDuStudio(evts.data ?? []), tronque: (evts.data ?? []).length >= PLAFOND }
   const erreur = [comptes, pages, scans, abonnements].find(r => r.error)?.error
   if (erreur) return <PilotageVue pilotage={null} erreur="La base n'a pas répondu : les chiffres ne sont pas affichés plutôt que faux." />
 

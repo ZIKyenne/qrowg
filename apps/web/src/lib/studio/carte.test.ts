@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest"
 // dans rendreFichier.test.tsx, les droits dans bancAccesStudio.test.ts.
 
 import { MODELES, COLLECTIONS, MODELE_PAR_DEFAUT, collectionConseillee, collectionDes, sceneDuProjet, legende, modele, idsDesElements, changerDeModele, ecransDu } from "./modeles"
-import { controlesDeScene, FORMATS } from "./scene"
+import { controlesDeScene, FORMATS, sansPictogrammes } from "./scene"
 import { qrVectoriel, couleursDuQr, SILENCE, QR_COTE_MIN } from "./qr"
 import { destinationDuStudio, qrAutorise } from "./destination"
 import { photoAutorisee, photosDeLaPage, prefixeDesImages, typeDePhotoAccepte } from "./photo"
@@ -228,5 +228,39 @@ describe("le rendu ne fait appeler aucune adresse", () => {
     expect(qrDeConfiance("https://qrowg.com/q/abc", "https://qrowg.com")).toBe(true)
     expect(qrDeConfiance("https://qrowg.com/the-red-fish", "https://qrowg.com/")).toBe(true)
     for (const v of ["https://qrowg.com.evil.test/q/a", "http://qrowg.com/q/a", "https://user:pw@qrowg.com/q", "javascript:alert(1)", "", null, 42]) expect(qrDeConfiance(v, "https://qrowg.com"), String(v)).toBe(false)
+  })
+})
+
+describe("aucun pictogramme ne part au rendu (le moteur irait le chercher sur un CDN)", () => {
+  it("emojis, drapeaux, teintes et liants retirés ; ©, ® et ™ gardés ; le texte reste propre", () => {
+    expect(sansPictogrammes("🎉 Soirée années 80 🕺🏽")).toBe("Soirée années 80")
+    expect(sansPictogrammes("Match 🇫🇷 ce soir")).toBe("Match ce soir")
+    expect(sansPictogrammes("👨‍👩‍👧 Menu famille")).toBe("Menu famille")
+    expect(sansPictogrammes("Spritz® ✨ 8 €")).toBe("Spritz® 8 €")
+    expect(sansPictogrammes("Ligne 1 🍕\nLigne 2")).toBe("Ligne 1\nLigne 2")
+    expect(sansPictogrammes("12h - 14h → 19h")).toBe("12h - 14h → 19h")
+  })
+  it("toutes les scènes : aucun texte posé ne contient de pictogramme", () => {
+    const faits = { titre: "🍻 Happy hour 🍻", surtitre: "🔥 Ce soir", message: "On vous attend 😉", description: "🎶 DJ", nom: "Le Bar 🍸" }
+    for (const m of MODELES) for (const f of m.formats) {
+      const s = sceneDuProjet(m, f, { ...faits }, { nom: "Le Bar 🍸", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#111111", texte: "#FFFFFF", primaire: "#C9A84C", accent: "#C9A84C", attenue: "#999999" } } as any)
+      for (const e of s.elements) for (const l of e.lignes) expect(l, `${m.id}/${f}/${e.id}`).not.toMatch(/\p{Extended_Pictographic}/u)
+    }
+  })
+})
+
+describe("affiche de porte : la date d'effet tient sur sa ligne", () => {
+  it("« À partir du … » sur une ligne, sans débord ni alerte bloquante, dans chaque format", () => {
+    const m = modele("horaires-porte", "horaires")!
+    const faits = { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "", message: "", nom: "The Red Fish", adresse: "", instagram: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "12h - 14h, 19h - 23h", h3_jours: "Samedi", h3_heures: "19h - 1h", h4_jours: "Dimanche", h4_heures: "12h - 15h" }
+    const id = { nom: "The Red Fish", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#111111", texte: "#FFFFFF", primaire: "#C9A84C", accent: "#C9A84C", attenue: "#999999" } } as any
+    for (const f of m.formats) {
+      const s = sceneDuProjet(m, f, { ...faits }, id)
+      const effet = s.elements.find(e => e.id === "effet")
+      expect(effet, f).toBeTruthy()
+      expect(effet!.lignes, f).toHaveLength(1)
+      expect(effet!.deborde, f).toBe(false)
+      expect(controlesDeScene(s).filter(a => a.niveau === "bloquant"), f).toEqual([])
+    }
   })
 })

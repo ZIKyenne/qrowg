@@ -172,6 +172,20 @@ export function couleursSures(c: Partial<Record<keyof Identite["couleurs"], unkn
   return { fond, surface: hex(c?.surface, fond), texte, primaire: hex(c?.primaire, texte), accent: hex(c?.accent, texte), discret: hex(c?.discret, texte) }
 }
 
+/**
+ * Le texte d'une affiche, sans pictogrammes (emojis, drapeaux, leurs
+ * modificateurs). Le moteur de rendu irait chercher chacun sur un CDN au moment
+ * du rendu : une adresse externe dans une chaîne qui ne doit en joindre aucune,
+ * et un fichier qui dépend de la disponibilité d'un tiers. ©, ® et ™ restent.
+ */
+export function sansPictogrammes(t: string): string {
+  return t
+    .replace(/[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200D\uFE0E\uFE0F\u20E3]/gu, "")
+    .replace(/\p{Extended_Pictographic}/gu, m => ("©®™‼⁉".includes(m) ? m : ""))
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/^[ \t]+|[ \t]+$/gm, "")
+}
+
 export function composer(
   formatId: FormatId,
   elements: readonly Element[],
@@ -186,7 +200,8 @@ export function composer(
   for (const e of elements) {
     const r = retouches[e.id] ?? {}
     if (r.masque) continue
-    const brut = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
+    const source = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
+    const brut = e.genre === "texte" ? sansPictogrammes(source) : source
     if ((e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && e.siVide === "masquer" && !brut.trim()) continue
     if (e.genre === "qr") {
       const m = qrVectoriel(brut)

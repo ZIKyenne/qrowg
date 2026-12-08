@@ -8,7 +8,8 @@ import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 const MUTED = "var(--muted)"
 const cellule = { padding: "10px 12px", borderBottom: "1px solid var(--line)", fontSize: 14, textAlign: "left" as const }
 
-export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: MesuresStudio | null }) {
+export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean }) | "absente" | "erreur" | null }) {
+  const virgule = (n: number) => String(n).replace(".", ",")
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
       <PageHeader kicker="Interne" title="Pilotage"
@@ -67,14 +68,17 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
 
           <section className="qd-carte" aria-labelledby="t-studio" style={{ padding: 16 }}>
             <h2 id="t-studio" style={{ fontSize: 16, margin: "0 0 6px", color: "var(--ink)" }}>Studio · 30 derniers jours</h2>
-            {!studio ? (
+            {!studio || studio === "absente" ? (
               <p style={{ margin: 0, fontSize: 14, color: MUTED }}>Pas encore mesuré : la table <code>studio_evenements</code> n&apos;existe pas (migration du 9 décembre à appliquer).</p>
+            ) : studio === "erreur" ? (
+              <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--warning)" }}>La lecture des mesures du Studio a échoué : les chiffres ne sont pas affichés plutôt que faux.</p>
             ) : (
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, color: "var(--ink)", lineHeight: 1.8 }}>
                 <li>{studio.comptesActifs} compte{studio.comptesActifs > 1 ? "s" : ""} actif{studio.comptesActifs > 1 ? "s" : ""} · {studio.preparations} préparation{studio.preparations > 1 ? "s" : ""} démarrée{studio.preparations > 1 ? "s" : ""}</li>
-                <li>{studio.exportsReussis} fichier{studio.exportsReussis > 1 ? "s" : ""} rendu{studio.exportsReussis > 1 ? "s" : ""}, {studio.exportsEchoues} en échec{studio.tauxDEchec !== null && ` (${studio.tauxDEchec} %)`}{studio.dureeMedianeMs !== null && ` · rendu médian ${(studio.dureeMedianeMs / 1000).toFixed(1).replace(".", ",")} s`}</li>
-                <li>{studio.packsRecuperes} pack{studio.packsRecuperes > 1 ? "s" : ""} récupéré{studio.packsRecuperes > 1 ? "s" : ""}{studio.parPack && ` · par pack : ${String(studio.parPack.secondesDeRendu).replace(".", ",")} s de rendu, ${String(studio.parPack.mo).replace(".", ",")} Mo stockés`}</li>
-                <li>{studio.comptesRevenus} compte{studio.comptesRevenus > 1 ? "s" : ""} revenu{studio.comptesRevenus > 1 ? "s" : ""} un autre jour pour une deuxième création{studio.tauxDeRetour !== null && ` (${studio.tauxDeRetour} % de ceux qui ont exporté)`}</li>
+                <li>{studio.exportsReussis} fichier{studio.exportsReussis > 1 ? "s" : ""} rendu{studio.exportsReussis > 1 ? "s" : ""}, {studio.exportsEchoues} en échec{studio.tauxDEchec !== null && ` (${virgule(studio.tauxDEchec)} %)`}{studio.dureeMedianeMs !== null && ` · rendu médian ${(studio.dureeMedianeMs / 1000).toFixed(1).replace(".", ",")} s`}</li>
+                <li>{studio.packsRecuperes} pack{studio.packsRecuperes > 1 ? "s" : ""} récupéré{studio.packsRecuperes > 1 ? "s" : ""}{studio.parPack && ` · par pack : ${virgule(studio.parPack.secondesDeRendu)} s de rendu, ${virgule(studio.parPack.mo)} Mo stockés`}</li>
+                <li>{studio.comptesRevenus} compte{studio.comptesRevenus > 1 ? "s" : ""} revenu{studio.comptesRevenus > 1 ? "s" : ""} un autre jour pour une deuxième création{studio.tauxDeRetour !== null && ` (${virgule(studio.tauxDeRetour)} % de ceux qui ont exporté)`}</li>
+                {studio.tronque && <li style={{ color: MUTED }}>Plafond de lecture atteint : seuls les événements les plus récents sont comptés.</li>}
                 {studio.parUsage.length > 0 && <li>Par usage : {studio.parUsage.map(u => `${(LIBELLE_USAGE as Record<string, string>)[u.usage] ?? u.usage} ${u.exports}`).join(", ")}</li>}
               </ul>
             )}

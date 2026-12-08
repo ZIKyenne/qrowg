@@ -549,7 +549,7 @@ describe("Studio — horaires permanents", () => {
     const p = base.studio_projets[0]
     expect(p.usage).toBe("horaires")
     expect(String(p.source_cle)).toContain(PAGE)
-    expect(p.faits).toMatchObject({ h1_jours: "Lundi", h1_heures: "❌", h2_jours: "Du mardi au jeudi", h5_jours: "Dimanche", h5_heures: "Fermé", date_effet: "", nom: "The Red Fish" })
+    expect(p.faits).toMatchObject({ h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h5_jours: "Dimanche", h5_heures: "Fermé", date_effet: "", nom: "The Red Fish" })
     expect([...fichiers.keys()].map(k => k.split("/").pop()).sort()).toEqual(["horaires-affiche-a4-v1.pdf", "horaires-post-v1.png", "horaires-story-v1.png"])
     // La date d'effet donnée dans le Studio survit à la correction suivante (elle n'est pas un fait du site).
     p.faits = { ...p.faits, date_effet: "2027-01-05" }

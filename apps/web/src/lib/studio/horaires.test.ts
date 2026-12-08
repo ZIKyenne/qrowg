@@ -40,8 +40,8 @@ describe("horaires : les lignes de l'affiche", () => {
     expect(lignesHoraires(null)).toEqual([])
   })
 
-  it("« ❌ » reste écrit tel quel, mais vaut « fermé » : le remplacer par « Fermé » ne produit rien", () => {
-    expect(lignesHoraires(h({ ...BLOC, mon: "❌" }))[0]).toEqual({ jours: "Lundi", heures: "❌" })
+  it("« ❌ » s'écrit « Fermé » sur l'affiche et vaut « fermé » : le remplacer par « Fermé » ne produit rien", () => {
+    expect(lignesHoraires(h({ ...BLOC, mon: "❌" }))[0]).toEqual({ jours: "Lundi", heures: "Fermé" })
     expect(comparerHoraires(h({ ...BLOC, mon: "❌" }), h(BLOC))).toEqual([])
     expect(empreinteDuJour("Sur réservation")).toBe("surreservation")
     expect(empreinteDuJour("☎")).toBe("☎")

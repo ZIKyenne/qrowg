@@ -81,7 +81,7 @@ export function emailDeConfirmation(args: { commerce: string; lien: string }): {
     preheader: `Confirmez cette adresse pour recevoir les visuels de ${commerce}.`,
     content: [
       emailH1("Confirmer votre adresse"),
-      emailP(`<strong>${escapeHtml(commerce)}</strong> a choisi cette adresse pour recevoir les visuels préparés par QRowg Studio après chaque publication : fichiers, légende et échéances.`),
+      emailP(`<strong>${escapeHtml(commerce)}</strong> a choisi cette adresse pour recevoir les visuels que QRowg Studio prépare pour ses annonces (fermetures, horaires, soirées) : fichiers, légende et échéances.`),
       emailP("Rien ne vous sera envoyé tant que vous n'aurez pas confirmé. Le lien est valable sept jours."),
       emailButton("Confirmer mon adresse", args.lien),
       emailP("Vous ne connaissez pas ce commerce ? Ignorez ce message : sans confirmation, vous ne recevrez rien.", 0),

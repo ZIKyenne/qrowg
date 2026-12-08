@@ -221,6 +221,17 @@ describe("Studio — cloisonnement", () => {
     vi.unstubAllEnvs()
     expect(await enregistrerPreferences({ destinataire: "pas-une-adresse" })).toMatchObject({ ok: false })
   })
+
+  it("préférences : la casse ne change pas le destinataire ; un compte Instagram trop long est refusé, jamais tronqué", async () => {
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ destinataire: "alice@resto.test" })).toEqual({ ok: true, destinataireConfirme: true })
+    // Une adresse TIERCE, déjà confirmée par son lien : changer sa casse ne la remet pas en attente.
+    Object.assign(banc.base.studio_preferences[0], { destinataire: "gerant@ailleurs.test", destinataire_confirme_le: "2026-12-01T00:00:00Z" })
+    expect(await enregistrerPreferences({ destinataire: "Gerant@Ailleurs.test" }), "même adresse : la confirmation reste").toEqual({ ok: true, destinataireConfirme: true })
+    expect(banc.base.studio_preferences[0].destinataire_confirme_le).toBe("2026-12-01T00:00:00Z")
+    expect(await enregistrerPreferences({ instagram: "@" + "a".repeat(35) })).toMatchObject({ ok: false })
+    expect(await enregistrerPreferences({ instagram: "@the.red.fish" })).toMatchObject({ ok: true })
+  })
 })
 
 describe("Studio — rôles d'équipe (relecture sécurité du 8 décembre)", () => {

@@ -6,8 +6,9 @@
 //   · on n'invente rien : l'affiche dit ce que la PAGE affiche. Saisi jour par
 //     jour, un jour vide s'y lit « Fermé » (`horairesDuBloc` le reprend) ; en
 //     mode « semaine / samedi / dimanche », un jour absent n'est pas affiché.
-//     Le texte est gardé tel quel (« ❌ » reste « ❌ ») ; seule la comparaison
-//     le lit comme « fermé ».
+//     Le texte est gardé tel quel, sauf un jour fait de SYMBOLES de fermeture
+//     (« ❌ », « ⛔ ») : l'affiche l'écrit « Fermé » — les pictogrammes ne
+//     passent pas au rendu (voir `sansPictogrammes`), la ligne serait vide.
 // Les jours identiques qui se suivent sont regroupés (« Du mardi au
 // vendredi »), dans l'ordre d'une semaine française : lundi d'abord.
 // Module PUR.
@@ -17,6 +18,7 @@ import type { FaitsHoraires } from "./faits"
 
 const NOMS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
 const SEMAINE = [1, 2, 3, 4, 5, 6, 0]
+const SYMBOLES_FERME = /^[❌✖✗✕⛔🚫\s-]+$/u
 const maj = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 /** Ce qu'un jour dit à un client : ses plages, « fermé », ou le texte normalisé s'il n'est pas lisible. */
@@ -25,7 +27,7 @@ export function empreinteDuJour(texte: string): string {
   if (!t) return ""
   const plages = parseHourRanges(t)
   if (plages.length) return plages.map(p => `${p.start}-${p.end}`).join(",")
-  if (/(ferm|closed|repos)/i.test(t) || /^[❌✖✗✕⛔🚫\s-]+$/u.test(t)) return "ferme"
+  if (/(ferm|closed|repos)/i.test(t) || SYMBOLES_FERME.test(t)) return "ferme"
   return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "") || t.replace(/\s+/g, "")
 }
 
@@ -53,7 +55,7 @@ export function lignesHoraires(h: FaitsHoraires | null): LigneHoraire[] {
     const s = empreinteDuJour(t)
     if (s && s === sig && groupe.length) { groupe.push(j); continue }
     clore()
-    sig = s; texte = t
+    sig = s; texte = s === "ferme" && SYMBOLES_FERME.test(t) ? "Fermé" : t
     if (s) groupe = [j]
   }
   clore()

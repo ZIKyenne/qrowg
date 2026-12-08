@@ -508,7 +508,8 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   if (entree.destinataire !== undefined) {
     const d = entree.destinataire.trim()
     if (d && !emailValide(d)) return { ok: false, phrase: "Cette adresse e-mail n'est pas valide." }
-    if ((d || null) !== destinataire) {
+    // La casse d'une adresse ne change pas son destinataire : pas de nouvelle confirmation pour « Gerant@ » → « gerant@ ».
+    if (d.toLowerCase() !== (destinataire ?? "").toLowerCase()) {
       destinataire = d || null
       // Seule l'adresse de connexion du PROPRIÉTAIRE (vérifiée à l'inscription) est confirmée
       // d'office. Toute autre adresse — celle d'un membre comprise — attend le clic de sa
@@ -517,7 +518,8 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
       aConfirmer = !!d && !confirme
     }
   }
-  const insta = entree.instagram !== undefined ? entree.instagram.trim().replace(/^@/, "").slice(0, 30) : actuel?.instagram ?? null
+  // Validé tel quel : un compte trop long est refusé, jamais tronqué en un AUTRE compte.
+  const insta = entree.instagram !== undefined ? entree.instagram.trim().replace(/^@/, "") : actuel?.instagram ?? null
   if (insta && !/^[A-Za-z0-9._]{1,30}$/.test(insta)) return { ok: false, phrase: "Ce compte Instagram n'est pas valide." }
   const ligne = {
     user_id: e.proprietaire, modes, formats, modeles, destinataire, destinataire_confirme_le: confirme,

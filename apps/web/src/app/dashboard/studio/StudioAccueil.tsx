@@ -333,7 +333,7 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
 function Galerie({ identite, preferences }: { identite: Identite; preferences?: Preferences }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Douze modèles, deux par famille : un graphique, un orienté photo ou message.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Deux modèles par famille : un graphique, un orienté photo ou message.</p>
       {USAGES_STUDIO.map(u => (
       <section key={u} aria-labelledby={`famille-${u}`} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <h3 id={`famille-${u}`} style={{ margin: 0, fontSize: 15 }}>{LIBELLE_USAGE[u]}{USAGES_A_LA_MAIN.includes(u) ? <span style={{ fontWeight: 400, color: MUTED, fontSize: 13 }}> · à la demande</span> : null}</h3>
@@ -407,12 +407,12 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
             const active = collectionDes(p.modeles)?.id === c.id
             return (
               <div key={c.id} style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-                <span style={{ fontSize: 13.5 }}><strong>{c.nom}</strong>{identite && collectionConseillee(identite).id === c.id ? <Badge tone="neutral">Conseillée pour votre thème</Badge> : null} <span style={{ color: MUTED }}>{c.description}</span></span>
-                <Button size="sm" variant={active ? "primary" : "secondary"} aria-pressed={active} onClick={() => setP({ ...p, modeles: { ...p.modeles, ...c.modeles } })}>{active ? "Choisie" : "Choisir"}</Button>
+                <span style={{ fontSize: 14 }}><strong>{c.nom}</strong>{identite && collectionConseillee(identite).id === c.id ? <Badge tone="neutral">Conseillée pour votre thème</Badge> : null} <span style={{ color: MUTED }}>{c.description}</span></span>
+                <Button type="button" size="sm" variant={active ? "primary" : "secondary"} aria-pressed={active} onClick={() => setP({ ...p, modeles: { ...p.modeles, ...c.modeles } })}>{active ? "Choisie" : "Choisir"}</Button>
               </div>
             )
           })}
-          {!collectionDes(p.modeles) && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Vos modèles par défaut mélangent les deux collections.</p>}
+          {!collectionDes(p.modeles) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Vos modèles par défaut mélangent les deux collections.</p>}
         </div>
         <h2 style={{ margin: "8px 0 0", fontSize: 16 }}>Quand le Studio agit</h2>
         {USAGES_ACTIFS.map(u => (
@@ -424,9 +424,9 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
               {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
             </Select>
             <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés</legend>
+              <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés (au moins un)</legend>
               {[...new Set(modelesDeLUsage(u).flatMap(m => m.formats))].map(f => (
-                <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
+                <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} disabled={(p.formats[u] ?? []).length === 1 && (p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
               ))}
             </fieldset>
           </div>
@@ -438,16 +438,16 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
               {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
             </Select>
             <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés</legend>
+              <legend style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>Formats préparés (au moins un)</legend>
               {[...new Set(modelesDeLUsage(u).flatMap(m => m.formats))].map(f => (
-                <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
+                <Switch key={f} label={FORMATS[f].libelle} checked={(p.formats[u] ?? []).includes(f)} disabled={(p.formats[u] ?? []).length === 1 && (p.formats[u] ?? []).includes(f)} onChange={v => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })} />
               ))}
             </fieldset>
           </div>
         ))}
         <Switch label="Mention sanitaire sur les annonces liées à l'alcool" checked={p.mentionAlcool} onChange={v => setP({ ...p, mentionAlcool: v })} />
-        <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Une annonce qui parle d&apos;alcool est signalée et attend votre relecture avant d&apos;être déclarée publiée. QRowg ne vérifie pas sa conformité à la loi.</p>
-        <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>« Automatique » prépare dès la publication (activé établissement par établissement pendant le pilote ; sinon le Studio vous propose). « Me proposer » attend votre accord. « À la demande » ne fait rien seul.</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Une annonce qui parle d&apos;alcool est signalée et attend votre relecture avant d&apos;être déclarée publiée. QRowg ne vérifie pas sa conformité à la loi.</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>« Automatique » prépare dès la publication (activé établissement par établissement pendant le pilote ; sinon le Studio vous propose). « Me proposer » attend votre accord. « À la demande » ne fait rien seul.</p>
         <Input type="email" label="Récapitulatif envoyé à" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Une autre adresse que la vôtre reçoit d'abord un lien à confirmer : rien n'y part avant." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
         {enregistree && (
           <p role="status" style={{ margin: 0, fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>

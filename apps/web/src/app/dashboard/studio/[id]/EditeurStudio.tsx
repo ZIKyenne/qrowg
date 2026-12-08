@@ -84,7 +84,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const cleBrouillon = `qrowg-studio-brouillon-${depart.id}`
   // Largeur d'écran mesurée après montage (jamais pendant le rendu : l'hydratation divergerait).
   const [ecran, setEcran] = useState(390)
-  useEffect(() => { const lire = () => setEcran(window.innerWidth); lire(); window.addEventListener("resize", lire); return () => window.removeEventListener("resize", lire) }, [])
+  const [hauteur, setHauteur] = useState(760)
+  useEffect(() => { const lire = () => { setEcran(window.innerWidth); setHauteur(window.innerHeight) }; lire(); window.addEventListener("resize", lire); return () => window.removeEventListener("resize", lire) }, [])
+  // Les fichiers produits ailleurs (publication, autre onglet) arrivent par un rafraîchissement.
+  useEffect(() => { setExports(exportsDepart) }, [exportsDepart])
 
   const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
   const modifie = JSON.stringify(local) !== JSON.stringify({ faits: serveur.faits, retouches: serveur.retouches })
@@ -94,14 +97,20 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const alertes = useMemo(() => controlesDeScene(scene), [scene])
   const texteLegende = legende(depart.usage, local.faits, serveur.a_confirmer)
 
-  // Brouillon local récupérable (onglet fermé, conflit d'édition).
-  useEffect(() => {
-    if (modifie) ecrireJson(cleBrouillon, local); else oublier(cleBrouillon)
-  }, [local, modifie, cleBrouillon])
+  // Brouillon local récupérable (onglet fermé, conflit d'édition). Il est LU
+  // avant que l'écriture ne s'arme : au montage, rien n'est encore modifié, et
+  // l'écriture l'effaçait avant qu'on ait pu le proposer.
+  const brouillonLu = useRef(false)
   useEffect(() => {
     const b = lireJson<Etat | null>(cleBrouillon, null)
-    if (b && typeof b === "object" && b.faits) setBrouillon(b)
+    if (b && typeof b === "object" && b.faits && b.retouches) setBrouillon(b)
+    brouillonLu.current = true
   }, [cleBrouillon])
+  useEffect(() => {
+    if (!brouillonLu.current) return
+    if (modifie) ecrireJson(cleBrouillon, local)
+    else if (!brouillon) oublier(cleBrouillon)
+  }, [local, modifie, cleBrouillon, brouillon])
   useEffect(() => {
     const avant = (e: BeforeUnloadEvent) => { if (modifie) { e.preventDefault(); e.returnValue = "" } }
     window.addEventListener("beforeunload", avant)
@@ -184,7 +193,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
   const maj = (p: EtatProjetVu) => { setServeur(p); setLocal({ faits: p.faits, retouches: p.retouches }); router.refresh() }
   const etat = etiquetteEtat[serveur.etat] ?? etiquetteEtat.pret
-  const largeurApercu = mobile ? Math.min(360, ecran - 32) : format === "post" || format === "a4" ? 380 : 330
+  // Sur téléphone, l'aperçu tient EN ENTIER dans ~58 % de la hauteur (une story n'est plus coupée en bas).
+  const largeurApercu = mobile
+    ? Math.max(200, Math.floor(Math.min(360, ecran - 32, (hauteur * 0.58 * FORMATS[format].w) / FORMATS[format].h)))
+    : format === "post" || format === "a4" ? 380 : 330
+  const bloquantsDe = (f: FormatId, n: number) => modifie ? [] : controlesDeScene(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: n, aConfirmer: serveur.a_confirmer }))
+    .filter(a => a.niveau === "bloquant").map(a => a.phrase)
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
@@ -200,7 +214,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // ── Panneaux ───────────────────────────────────────────────────────────────
   const infos = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Ces informations changent tous les formats et la légende. Votre page publique, elle, ne change pas.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ces informations changent tous les formats et la légende. Votre page publique, elle, ne change pas.</p>
       {modeleCourant.champs.map(c => {
         const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }) }
         return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
@@ -208,7 +222,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <section aria-labelledby="photo-qr" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
         <h3 id="photo-qr" style={{ margin: 0, fontSize: 14 }}>Photo et QR</h3>
         {!page ? (
-          <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Cette création n&apos;est rattachée à aucune page : la photo et le QR viennent de votre page publiée.</p>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Cette création n&apos;est rattachée à aucune page : la photo et le QR viennent de votre page publiée.</p>
         ) : (
           <>
             {modifie && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Enregistrez d&apos;abord vos changements.</p>}
@@ -223,17 +237,17 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                     </button>
                   ))}
                 </div>
-              ) : <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>
+              ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>
             )}
             {modeleCourant.formats.includes("a4") && (
               <Switch label="QR de votre page sur l'affiche A4" checked={!!serveur.faits.qr} disabled={modifie || !depart.actif || enCours === "photo-qr" || (!serveur.faits.qr && !page.publiee)} onChange={v => photoEtQr({ qr: v })} />
             )}
-            {serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 12.5, color: "var(--warning)" }}>Le QR de cette création ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
+            {serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Le QR de cette création ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
             {serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
-            {!page.publiee && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
+            {!page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
             {page.lien && (
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                <code style={{ fontSize: 12.5, wordBreak: "break-all" }}>{page.lien}</code>
+                <code style={{ fontSize: 13, wordBreak: "break-all" }}>{page.lien}</code>
                 <Button size="sm" variant="secondary" onClick={copierLien}>Copier le lien</Button>
               </div>
             )}
@@ -246,7 +260,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   const ceFormat = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Retouches du format « {FORMATS[format].libelle} » seulement. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Retouches du format « {FORMATS[format].libelle} » seulement. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
       <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {elementsEditables.map(e => (
           <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => setSelection(e.id)} aria-pressed={selection === e.id}>
@@ -256,7 +270,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       </div>
       {selection && (
         <>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 6 }}>
             {fleche("Monter", { dy: (retoucheCourante.dy ?? 0) - PAS })}
             {fleche("Descendre", { dy: (retoucheCourante.dy ?? 0) + PAS })}
             {fleche("Gauche", { dx: (retoucheCourante.dx ?? 0) - PAS })}
@@ -270,7 +284,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
             const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
             const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
             return (
-              <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
+              <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 6 }}>
                 <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
                 <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
                 <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
@@ -278,7 +292,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               </div>
             )
           })()}
-          <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 6 }}>
+          <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             {(["left", "center", "right"] as const).map(a => (
               <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
             ))}
@@ -311,10 +325,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const fichiers = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {modifie && <p role="status" style={{ margin: 0, fontSize: 12.5, color: "var(--warning)" }}>Enregistrez vos changements pour produire les fichiers de cette version.</p>}
+      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements pour produire les fichiers de cette version.</p>}
       {modeleCourant.formats.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, i) => ({ f, n: i + 1, sur: ecransDu(modeleCourant, f, serveur.faits) }))).map(({ f, n, sur }) => {
         const ex = exportDe(f, n)
         const cle = `export-${f}-${n}`
+        const bloquants = bloquantsDe(f, n)
         return (
           <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
             <span style={{ fontSize: 14 }}>{FORMATS[f].libelle}{sur > 1 ? ` ${n}/${sur}` : ""} <span style={{ color: MUTED, fontSize: 12 }}>{FORMATS[f].sortie.toUpperCase()} · v{serveur.version}</span></span>
@@ -323,14 +338,19 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
             ) : ex?.statut === "echec" ? (
               <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Relancer</Button>
             ) : ex?.statut === "en_cours" ? (
-              <Badge tone="neutral">Rendu en cours…</Badge>
+              <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                <Badge tone="neutral">Rendu en cours…</Badge>
+                {/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}
+                <Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Vérifier</Button>
+              </span>
             ) : (
-              <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, false, n)}>Produire</Button>
+              <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>Produire</Button>
             )}
+            {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 12, color: "var(--danger)" }}>À corriger avant de produire : {bloquants.join(" ")}</p>}
           </div>
         )
       })}
-      {exports.some(x => x.statut === "echec" && x.version === serveur.version) && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Un format en échec ne bloque pas les autres : ceux qui sont prêts se téléchargent déjà.</p>}
+      {exports.some(x => x.statut === "echec" && x.version === serveur.version) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un format en échec ne bloque pas les autres : ceux qui sont prêts se téléchargent déjà.</p>}
       <div style={{ borderTop: "1px solid var(--line)", paddingTop: 10 }}>
         <h3 style={{ margin: "0 0 6px", fontSize: 14 }}>À publier vous-même</h3>
         {supports.map(s => (
@@ -366,25 +386,29 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           {...carteCliquable(() => setPanneau("format"))}
           aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
           onClick={e => { setPanneau("format"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); if (mobile) setPanneau("format") } }}
-          style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", maxHeight: mobile ? "58dvh" : undefined }}
+          style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer" }}
         >
           <RenduScene scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} />
         </div>
       )}
-      {!vueLegende && alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 12.5, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
+      {!vueLegende && alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
   )
 
+  const enColonne = !mobile && ecran >= 1180
   const choixFormat = (
-    <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 6, flexWrap: mobile ? "nowrap" : "wrap", flexDirection: mobile ? "row" : "column", overflowX: mobile ? "auto" : undefined }}>
-      {modeleCourant.formats.map(f => (
-        <Button key={f} role="tab" aria-selected={!vueLegende && format === f} size="sm" variant={!vueLegende && format === f ? "primary" : "ghost"} onClick={() => { setVueLegende(false); setFormat(f); setSelection(null) }}>{FORMATS[f].libelle}</Button>
-      ))}
-      <Button role="tab" aria-selected={vueLegende} size="sm" variant={vueLegende ? "primary" : "ghost"} onClick={() => setVueLegende(true)}>Légende</Button>
+    <div style={{ display: "flex", gap: 6, flexWrap: enColonne ? "wrap" : "nowrap", flexDirection: enColonne ? "column" : "row", overflowX: enColonne ? undefined : "auto" }}>
+      <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 6, flexDirection: enColonne ? "column" : "row" }}>
+        {modeleCourant.formats.map(f => (
+          <Button key={f} role="tab" aria-selected={!vueLegende && format === f} size="sm" variant={!vueLegende && format === f ? "primary" : "ghost"} onClick={() => { setVueLegende(false); setFormat(f); setSelection(null) }}>{FORMATS[f].libelle}</Button>
+        ))}
+        <Button role="tab" aria-selected={vueLegende} size="sm" variant={vueLegende ? "primary" : "ghost"} onClick={() => setVueLegende(true)}>Légende</Button>
+      </div>
+      {/* Les écrans d'un format : un groupe À CÔTÉ de la liste d'onglets, pas dedans. */}
       {!vueLegende && ecrans > 1 && (
-        <span role="group" aria-label="Écran" style={{ display: "flex", gap: 4 }}>
+        <div role="group" aria-label="Écran" style={{ display: "flex", gap: 4 }}>
           {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
-        </span>
+        </div>
       )}
     </div>
   )
@@ -414,9 +438,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <div key={c.champ} role="alert" className="qd-carte" style={{ padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column", gap: 8 }}>
             <span><strong>{champ?.libelle ?? c.champ}</strong> : votre page dit « {c.site || "vide"} », votre retouche dit « {c.studio || "vide"} ». Laquelle garder ?</span>
             <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <Button size="sm" variant="secondary" onClick={() => trancher(c.champ, "site")}>Celle de la page</Button>
-              <Button size="sm" variant="ghost" onClick={() => trancher(c.champ, "studio")}>Ma retouche</Button>
+              <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "site")}>Celle de la page</Button>
+              <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "studio")}>Ma retouche</Button>
             </span>
+            {modifie && <span style={{ color: MUTED, fontSize: 12 }}>Enregistrez d&apos;abord vos changements.</span>}
           </div>
         )
       })}
@@ -429,7 +454,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED }}>← Mes créations</Link>
       <h1 style={{ margin: 0, fontSize: mobile ? 19 : 22, lineHeight: 1.25 }}>{titre}</h1>
-      <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 12.5, color: MUTED }}>
+      <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge> Version {serveur.version} · {modeleCourant.nom}{depart.source_type === "manuel" ? " · créée à la main" : ""}
       </span>
     </div>
@@ -455,8 +480,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>{entete}{actions}</div>
       {bandeaux}
-      <div style={{ display: "grid", gridTemplateColumns: "150px minmax(0, 1fr) 340px", gap: 20, alignItems: "start" }}>
-        {choixFormat}
+      {/* Trois colonnes seulement quand elles tiennent : entre 861 et ~1180 px, l'aperçu
+          (330-380 px) recouvrait le panneau. En dessous, les formats passent en ligne,
+          puis le panneau passe sous l'aperçu. */}
+      <div style={{ display: "grid", gridTemplateColumns: ecran >= 1180 ? "150px minmax(0, 1fr) 340px" : ecran >= 1040 ? "minmax(0, 1fr) 340px" : "minmax(0, 1fr)", gap: 20, alignItems: "start" }}>
+        {ecran >= 1180 ? choixFormat : <div style={{ gridColumn: "1 / -1" }}>{choixFormat}</div>}
         {apercu}
         <div className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
           <Tabs items={[{ id: "infos", label: "Infos de l'annonce" }, { id: "format", label: "Ce format" }, { id: "fichiers", label: "Fichiers" }]} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />

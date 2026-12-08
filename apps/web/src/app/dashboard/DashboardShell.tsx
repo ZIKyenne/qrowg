@@ -242,6 +242,9 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
   // Masquer la barre mobile dans les editeurs plein ecran (l'atelier d'impression se porte deja au-dessus).
   // Studios immersifs (Mode Focus) : la barre de nav globale ne doit jamais recouvrir un réglage.
   const hideMobileNav = pathname.startsWith("/dashboard/builder") || pathname.startsWith("/dashboard/print-studio")
+  // L'éditeur d'une création du Studio garde l'en-tête, mais porte sa propre
+  // barre d'actions collée en bas (Enregistrer) : la barre de nav la recouvrirait.
+  const barreMobileMasquee = hideMobileNav || /^\/dashboard\/studio\/[^/]+/.test(pathname)
 
   useEffect(() => {
     setMounted(true)
@@ -619,7 +622,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
 
       {/* BARRE DE NAVIGATION MOBILE (components/MobileNav).
           Le bouton central « Créer » ouvre le même sheet qu'avant (onCreate). */}
-      {!hideMobileNav && (
+      {!barreMobileMasquee && (
         <div className="qf-mobile-nav">
           <MobileNav onCreate={() => setCreateOpen(true)} unread={unreadLeads} guest={guest} />
         </div>

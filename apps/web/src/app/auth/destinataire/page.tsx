@@ -12,8 +12,8 @@ export const metadata: Metadata = { title: "Confirmer votre adresse", robots: { 
 export const dynamic = "force-dynamic"
 
 const ISSUES: Record<string, { titre: string; texte: string }> = {
-  ok: { titre: "Adresse confirmée", texte: "Vous recevrez les visuels préparés par QRowg Studio après chaque publication de ce commerce. Pour ne plus les recevoir, demandez-lui de changer l'adresse dans ses réglages." },
-  deja: { titre: "Adresse déjà confirmée", texte: "Il n'y a rien d'autre à faire : les visuels vous parviendront après chaque publication." },
+  ok: { titre: "Adresse confirmée", texte: "Vous recevrez les visuels préparés par QRowg Studio quand ce commerce publiera une fermeture, des horaires ou une soirée (s'il a choisi l'envoi automatique). Pour ne plus les recevoir, demandez-lui de changer l'adresse dans ses réglages." },
+  deja: { titre: "Adresse déjà confirmée", texte: "Il n'y a rien d'autre à faire : les prochains visuels vous parviendront à cette adresse." },
   expire: { titre: "Lien expiré", texte: "Ce lien était valable sept jours. Demandez au commerce de renvoyer le lien depuis les réglages de son Studio." },
   invalide: { titre: "Lien invalide", texte: "Ce lien ne correspond plus à l'adresse enregistrée (elle a peut-être changé depuis). Demandez au commerce de renvoyer le lien." },
   panne: { titre: "La confirmation n'a pas abouti", texte: "Une erreur de notre côté. Rouvrez le lien reçu par e-mail dans quelques minutes." },
@@ -40,7 +40,7 @@ export default async function PageDestinataire({ searchParams }: { searchParams:
       corps = (
         <>
           <h1 style={TITRE}>Confirmer votre adresse</h1>
-          <p style={TEXTE}><strong style={{ color: "#F8F4EC" }}>{commerce}</strong> souhaite envoyer à <strong style={{ color: "#F8F4EC" }}>{adresseMasquee(d.adresse ?? "")}</strong> les visuels préparés par QRowg Studio après chaque publication.</p>
+          <p style={TEXTE}><strong style={{ color: "var(--ink, #F8F4EC)" }}>{commerce}</strong> souhaite envoyer à <strong style={{ color: "var(--ink, #F8F4EC)" }}>{adresseMasquee(d.adresse ?? "")}</strong> les visuels que QRowg Studio prépare pour ses annonces (fermetures, horaires, soirées).</p>
           <form action={confirmerDestinataire} style={{ marginTop: 22 }}>
             <input type="hidden" name="u" value={lien.compte} />
             <input type="hidden" name="x" value={String(lien.echeance)} />
@@ -63,8 +63,8 @@ export default async function PageDestinataire({ searchParams }: { searchParams:
   )
 }
 
-const TITRE: React.CSSProperties = { color: "#F8F4EC", fontSize: 24, fontWeight: 700, margin: "0 0 10px", fontFamily: "var(--police-titre)" }
-const TEXTE: React.CSSProperties = { color: "#C9C3B6", fontSize: 15, lineHeight: 1.55, margin: 0 }
+const TITRE: React.CSSProperties = { color: "var(--ink, #F8F4EC)", fontSize: 24, fontWeight: 700, margin: "0 0 10px", fontFamily: "var(--police-titre)" }
+const TEXTE: React.CSSProperties = { color: "var(--muted, #C9C3B6)", fontSize: 15, lineHeight: 1.55, margin: 0 }
 
 function Message({ titre, texte }: { titre: string; texte: string }) {
   return (<><h1 style={TITRE}>{titre}</h1><p style={TEXTE}>{texte}</p></>)
