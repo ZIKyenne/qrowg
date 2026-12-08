@@ -30,7 +30,7 @@ import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
 import { comparer, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
 import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
-import { appliquerChangement, baseDuNom, echeanceDuRappel, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
+import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
 import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
 import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
 import { FORMATS, type FormatId } from "./scene"
@@ -108,16 +108,20 @@ export type Observation =
  * mérite. Les brouillons et sauvegardes automatiques n'appellent jamais ceci.
  */
 export async function observerPublication(admin: Base, pageId: string, origine: string, now: Date, env: Env): Promise<Observation> {
-  const lu = await lirePage(admin, pageId)
-  if (!lu) return { statut: "ignore", raison: "page_absente" }
-  if (lu.page.status !== "published") return { statut: "ignore", raison: "non_publiee" }
-  if (!canStudio(await planDe(admin, lu.page.user_id))) return { statut: "ignore", raison: "formule" }
-
-  const actuels = faitsDeLaPage(lu.blocs, now)
-  const aujourdhui = isoDuJour(dateChezLeCommerce(now, actuels.fuseau))
-
   for (let essai = 0; essai < 3; essai++) {
+    // La photo d'abord, la page ensuite, à CHAQUE essai : une publication qui
+    // s'intercale après la lecture de la photo la fait avancer, l'échange
+    // ci-dessous échoue et l'essai suivant relit tout. (Dans l'autre ordre,
+    // des blocs lus avant une publication plus récente pouvaient réécrire la
+    // photo à l'envers.)
     const { data: src } = await admin.from("studio_sources").select("page_id, revision, faits").eq("page_id", pageId).maybeSingle()
+    const lu = await lirePage(admin, pageId)
+    if (!lu) return { statut: "ignore", raison: "page_absente" }
+    if (lu.page.status !== "published") return { statut: "ignore", raison: "non_publiee" }
+    if (!canStudio(await planDe(admin, lu.page.user_id))) return { statut: "ignore", raison: "formule" }
+    const actuels = faitsDeLaPage(lu.blocs, now)
+    const aujourdhui = isoDuJour(dateChezLeCommerce(now, actuels.fuseau))
+
     const precedente = src?.revision ?? 0
     const revision = precedente + 1
     const cmp = comparer((src?.faits as FaitsPublies | null) ?? null, actuels, revision, aujourdhui)
@@ -142,12 +146,24 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
 
     const { prefs } = await preferencesDe(admin, lu.page.user_id)
     const pilote = estPilote(lu.page.user_id, env.pilote)
-    const decisions = cmp.changements.map(c => declenchement(prefs, c.usage, pilote))
-    const etat = decisions.includes("preparer") ? "en_file" : decisions.includes("proposer") ? "a_confirmer" : "ignore"
-    const { data: tache } = await admin.from("studio_jobs")
-      .insert({ user_id: lu.page.user_id, page_id: pageId, revision, origine, changements: cmp.changements, statut: etat })
-      .select("id").maybeSingle()
-    return { statut: "tache", revision, tacheId: tache?.id ?? null, etat, changements: cmp.changements }
+    // Chaque changement garde la décision prise à la publication : « préparer »
+    // (mode automatique) ou « proposer » (le gérant confirme). Un usage réglé
+    // « À la demande » ne laisse rien dans la tâche.
+    const retenus: Changement[] = cmp.changements.flatMap(c => {
+      const d = declenchement(prefs, c.usage, pilote)
+      return d === "rien" ? [] : [{ ...c, declenche: d }]
+    })
+    const etat = retenus.some(c => c.declenche === "preparer") ? "en_file" : retenus.length ? "a_confirmer" : "ignore"
+    const ligneTache = { user_id: lu.page.user_id, page_id: pageId, revision, origine, changements: retenus, statut: etat }
+    let { data: tache, error } = await admin.from("studio_jobs").insert(ligneTache).select("id").maybeSingle()
+    if (error) ({ data: tache, error } = await admin.from("studio_jobs").insert(ligneTache).select("id").maybeSingle())
+    if (error && error.code !== "23505") {
+      // Tâche impossible à inscrire : la photo recule, la prochaine publication
+      // reverra le changement au lieu de le perdre.
+      await admin.from("studio_sources").update({ revision: precedente, faits: src?.faits ?? null }).eq("page_id", pageId).eq("revision", revision)
+      return { statut: "ignore", raison: "concurrence" }
+    }
+    return { statut: "tache", revision, tacheId: tache?.id ?? null, etat, changements: retenus }
   }
   return { statut: "ignore", raison: "concurrence" }
 }
@@ -200,6 +216,12 @@ export async function assurerSupports(admin: Base, projetId: string, userId: str
   const annulee = projet.usage === "soiree" && projet.faits.statut === "annulee"
   for (const l of lus) {
     if (l.support === "rappel" && (l.echeance ?? null) !== echeance) await admin.from("studio_supports").update({ echeance }).eq("projet_id", projetId).eq("support", "rappel")
+    // Une annulation levée (« ANNULÉ » retiré de la page) : le rappel retiré pour elle revient.
+    const derniere = (l.historique ?? []).at(-1) as { raison?: string } | undefined
+    if (l.support === "rappel" && l.statut === "ecarte" && derniere?.raison === "soiree_annulee" && !annulee && projet.etat !== "ecarte") {
+      await admin.from("studio_supports").update({ statut: "a_faire", historique: [...(l.historique ?? []), { statut: "a_faire", raison: "soiree_maintenue", version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", "rappel")
+      continue
+    }
     const retirer = l.statut === "a_faire" && (projet.etat === "ecarte" || (annulee && l.support === "rappel"))
     if (retirer) {
       const raison = projet.etat === "ecarte" ? "creation_ecartee" : "soiree_annulee"
@@ -232,6 +254,13 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
         const a = `La soirée « ${s.titre || s.dateTexte} » (${jourEcrit(s.date!)}) tombe pendant cette fermeture. Retirez-la de votre page, ou gardez-la si elle est maintenue.`
         if (!projet.alertes.includes(a)) projet.alertes = [...projet.alertes, a]
       }
+    }
+    // Un programme plus long que l'affiche : on le dit, au lieu de couper en silence.
+    if (ch.usage === "programme" && ch.apres) {
+      const n = ch.apres.soirees.length
+      const debut = "Ce programme compte "
+      projet.alertes = projet.alertes.filter(x => !x.startsWith(debut))
+      if (n > ENTREES_MAX) projet.alertes = [...projet.alertes, `${debut}${n} soirées : l'affiche en montre ${ENTREES_MAX}, les premières du calendrier. Les autres restent annoncées sur votre page.`]
     }
     // Une soirée DÉJÀ annoncée dont la date change : correction ou report ?
     // L'ancienne annonce n'est pas touchée ; la nouvelle date attend l'accord du gérant.
@@ -336,16 +365,37 @@ export async function assurerExportsDuProjet(admin: Base, projetId: string, form
 const REPRENABLES = ["en_file", "partiel", "echec", "a_confirmer"]
 export const TENTATIVES_MAX = 4
 
-export async function executerTache(admin: Base, tacheId: string, now: Date, env: Env, deps: Dependances = {}, opts: { confirmee?: boolean } = {}): Promise<{ statut: string; projets: string[] }> {
+/**
+ * Un changement d'une tâche est-il toujours vrai sur la page ? Une proposition
+ * confirmée tard (ou une tâche reprise tard) ne doit pas ressusciter une
+ * fermeture, des horaires ou une soirée que la page a retirés depuis — ni
+ * retirer ce que la page a remis. Les programmes se recalculent ailleurs.
+ */
+export function toujoursVrai(ch: Changement, faits: FaitsPublies | null): boolean {
+  if (!faits || ch.usage === "programme") return true
+  const present = ch.usage === "fermeture" ? faits.fermeture?.cle === ch.cle
+    : ch.usage === "horaires" ? !!faits.horaires
+    : (faits.soirees ?? []).some(s => s.cle === ch.cle)
+  return ch.genre === "suppression" ? !present : present
+}
+
+export async function executerTache(admin: Base, tacheId: string, now: Date, env: Env, deps: Dependances = {}, opts: { confirmee?: boolean; sansMesure?: boolean } = {}): Promise<{ statut: string; projets: string[] }> {
   const { data: t } = await admin.from("studio_jobs").select("*").eq("id", tacheId).maybeSingle()
   if (!t) return { statut: "absente", projets: [] }
   if (t.statut === "a_confirmer" && !opts.confirmee) return { statut: t.statut, projets: [] }
   if (!REPRENABLES.includes(t.statut) && !(t.statut === "en_cours" && Date.now() - Date.parse(t.maj_le) > 600_000)) return { statut: t.statut, projets: [] }
-  // Réclamation : un seul traitement à la fois.
-  const { data: pris } = await admin.from("studio_jobs").update({ statut: "en_cours", tentatives: (t.tentatives ?? 0) + 1, maj_le: now.toISOString() })
-    .eq("id", tacheId).eq("statut", t.statut).select("id")
+  // Le gérant confirme une proposition : ses changements passent « à préparer »,
+  // et le restent si la tâche doit être reprise.
+  let changements = (t.changements ?? []) as Changement[]
+  if (t.statut === "a_confirmer" && opts.confirmee) changements = changements.map(c => ({ ...c, declenche: "preparer" as const }))
+  // Réclamation : un seul traitement à la fois (le même horodatage, pour une
+  // tâche « en cours » abandonnée que deux reprises verraient en même temps).
+  let reclamation = admin.from("studio_jobs").update({ statut: "en_cours", tentatives: (t.tentatives ?? 0) + 1, maj_le: now.toISOString(), changements })
+    .eq("id", tacheId).eq("statut", t.statut)
+  if (t.maj_le) reclamation = reclamation.eq("maj_le", t.maj_le)
+  const { data: pris } = await reclamation.select("id")
   if (!pris?.length) return { statut: "deja_pris", projets: [] }
-  await noterEvenement(admin, evenement("preparation_demarree", `prep:tache:${tacheId}`, t.user_id, { origine: t.origine }))
+  if (!opts.sansMesure) await noterEvenement(admin, evenement("preparation_demarree", `prep:tache:${tacheId}`, t.user_id, { origine: t.origine }))
 
   try {
     const lu = await lirePage(admin, t.page_id)
@@ -357,8 +407,11 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const identite = identiteDuCompte(lu.page, lu.blocs, prefs)
     const { data: src } = await admin.from("studio_sources").select("faits").eq("page_id", t.page_id).maybeSingle()
     const projets: string[] = []
-    for (const ch of (t.changements ?? []) as Changement[]) {
-      if (!USAGES_ACTIFS.includes(ch.usage)) continue
+    // Ce qui attend encore l'accord du gérant reste une proposition.
+    const enAttente = changements.filter(c => c.declenche === "proposer")
+    for (const ch of changements) {
+      if (!USAGES_ACTIFS.includes(ch.usage) || ch.declenche === "proposer") continue
+      if (!toujoursVrai(ch, (src?.faits as FaitsPublies | null) ?? null)) continue
       const id = await materialiser(admin, t.user_id, t.page_id, ch, t.revision, identite, prefs, src?.faits ?? null)
       if (id && !projets.includes(id)) projets.push(id)
     }
@@ -372,6 +425,11 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const statut = !etats.length || !ko.length ? "termine" : ko.length === etats.length ? "echec" : "partiel"
     await admin.from("studio_jobs").update({ statut, erreur: ko[0]?.erreur ?? null, maj_le: new Date().toISOString() }).eq("id", tacheId)
     if (projets.length) await preparerRecap(admin, tacheId, env, deps, false)
+    // Le reste de la tâche redevient une proposition, une fois sa part automatique réussie.
+    if (statut === "termine" && enAttente.length) {
+      await admin.from("studio_jobs").update({ statut: "a_confirmer", changements: enAttente, maj_le: new Date().toISOString() }).eq("id", tacheId)
+      return { statut: "a_confirmer", projets }
+    }
     return { statut, projets }
   } catch (e) {
     await admin.from("studio_jobs").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", tacheId)
@@ -406,7 +464,7 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
     })
   }
   const cle = `${t.page_id}:${t.revision}:${prefs.destinataire.toLowerCase()}`
-  const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives").eq("cle", cle).maybeSingle()
+  const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives, cree_le").eq("cle", cle).maybeSingle()
   if (existant?.statut === "envoye") return { statut: "envoye" }
   const nom = (projetsLus[0]?.identite?.nom as string) ?? ""
   const { sujet, html } = recapHtml({ nom, projets, appUrl: env.appUrl, joints: false })
@@ -417,9 +475,16 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
     envoiId = cree.id
   }
 
-  // Une révision plus récente de la même page a déjà sa tâche : ce pack est remplacé.
-  const { data: suivantes } = await admin.from("studio_jobs").select("revision, statut").eq("page_id", t.page_id).neq("statut", "ignore")
-  if ((suivantes ?? []).some((j: any) => j.revision > t.revision)) {
+  // Ce pack est remplacé quand des révisions plus récentes, qui seront
+  // préparées (pas une simple proposition, pas un échec), couvrent TOUTES ses
+  // créations : leur récapitulatif dira la même chose, en plus à jour.
+  const { data: suivantes } = await admin.from("studio_jobs").select("revision, statut, changements").eq("page_id", t.page_id).neq("statut", "ignore")
+  const couvertes = new Set<string>()
+  for (const j of suivantes ?? []) {
+    if (j.revision <= t.revision || j.statut === "a_confirmer" || j.statut === "echec") continue
+    for (const c of (j.changements ?? []) as Changement[]) if (c.declenche !== "proposer") couvertes.add(cleDansLaPage(t.page_id, c.cle))
+  }
+  if (cles.length && cles.every(k => couvertes.has(k))) {
     await admin.from("studio_envois").update({ statut: "remplace" }).eq("id", envoiId).neq("statut", "envoye")
     return { statut: "remplace" }
   }
@@ -427,9 +492,13 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   if (!d.envoyer) return { statut: "prepare", raison: d.raison }
   if (!env.resendKey) return { statut: "prepare", raison: "envoi_desactive" }
 
-  // Réclamation de l'envoi : un seul envoi à la fois.
+  // Réclamation de l'envoi : un seul envoi à la fois. Un envoi resté « en
+  // cours » (instance arrêtée en plein envoi) ne se débloque que sur demande
+  // du gérant, après 10 minutes ; la clé d'idempotence du fournisseur garde
+  // de tout doublon si le premier était parti.
+  const bloque = demande && existant?.statut === "envoi_en_cours" && Date.now() - Date.parse(existant.cree_le ?? "") > 600_000
   const { data: pris } = await admin.from("studio_envois").update({ statut: "envoi_en_cours", tentatives: (existant?.tentatives ?? 0) + 1 })
-    .eq("id", envoiId).in("statut", ["prepare", "echec"]).select("id")
+    .eq("id", envoiId).in("statut", bloque ? ["prepare", "echec", "envoi_en_cours"] : ["prepare", "echec"]).select("id")
   if (!pris?.length) return { statut: "prepare", raison: "deja_en_cours" }
 
   // Pièces jointes : seulement les fichiers prêts, et sous la limite.
@@ -472,7 +541,7 @@ export type ALaDemande = "fermeture" | "soirees" | "horaires"
 export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture"): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
   const o = await observerPublication(admin, pageId, "demande", now, env)
   if (o.statut === "ignore") return { projets: [], raison: o.raison === "formule" ? "formule" : "page" }
-  if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true })
+  if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true, sansMesure: true })
   const { data: src } = await admin.from("studio_sources").select("revision, faits").eq("page_id", pageId).maybeSingle()
   const lu = await lirePage(admin, pageId)
   if (!lu || !src) return { projets: [], raison: "page" }

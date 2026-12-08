@@ -17,8 +17,10 @@ describe("revenu un autre jour", () => {
   it("une autre création, un autre jour civil : oui ; même création ou même jour : non", () => {
     expect(estSecondeCreationAutreJour(premier, "p2", new Date("2026-12-03T10:00:00Z"))).toBe(true)
     expect(estSecondeCreationAutreJour(premier, "p1", new Date("2026-12-03T10:00:00Z"))).toBe(false)
-    expect(estSecondeCreationAutreJour(premier, "p2", new Date("2026-12-01T23:30:00Z"))).toBe(false)
+    expect(estSecondeCreationAutreJour(premier, "p2", new Date("2026-12-01T22:30:00Z"))).toBe(false)
     expect(estSecondeCreationAutreJour(null, "p2", new Date())).toBe(false)
+    // Au calendrier français : 23h30 UTC le 1er = 00h30 le 2 à Paris, un autre jour que 22h le 1er.
+    expect(estSecondeCreationAutreJour(premier, "p2", new Date("2026-12-01T23:30:00Z"))).toBe(true)
   })
 })
 

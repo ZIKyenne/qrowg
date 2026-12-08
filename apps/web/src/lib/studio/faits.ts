@@ -55,6 +55,8 @@ export type FaitsPublies = {
   fermeture: FaitsFermeture | null
   horaires: FaitsHoraires | null
   soirees: Soiree[]
+  /** Soirées à venir retirées de la page récemment : reconnues si elles reviennent (voir `apparier`). */
+  retirees?: Soiree[]
 }
 
 type BlocLu = { id?: string; type: string; content: Record<string, any> | null; is_visible?: boolean | null; visible?: boolean | null; position?: number | null }

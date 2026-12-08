@@ -33,11 +33,16 @@ export type Genre = "ajout" | "modification" | "suppression" | "annulation" | "r
 export type Periode = { type: "semaine" | "mois"; debut: string; fin: string }
 export type FaitsProgramme = { periode: Periode; soirees: Soiree[] }
 
-export type Changement =
+/**
+ * `declenche` : la décision prise à la publication, inscrite dans la tâche —
+ * « preparer » (automatique) ou « proposer » (attend le gérant). Absente des
+ * tâches antérieures : elles valent « preparer », comme avant.
+ */
+export type Changement = { declenche?: "preparer" | "proposer" } & (
   | { usage: "fermeture"; cle: string; genre: Genre; avant: FaitsFermeture | null; apres: FaitsFermeture | null; champs: string[] }
   | { usage: "horaires"; cle: string; genre: Genre; avant: FaitsHoraires | null; apres: FaitsHoraires | null; champs: string[] }
   | { usage: "soiree"; cle: string; genre: Genre; avant: Soiree | null; apres: Soiree | null; champs: string[]; ambigu?: boolean }
-  | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] }
+  | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] })
 
 export type Comparaison = { faits: FaitsPublies; changements: Changement[]; premiere: boolean }
 
@@ -47,7 +52,9 @@ const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`)
 const iso = (t: number) => isoDuJour(new Date(t))
 
 /** Deux fermetures sont-elles la même ? Oui si leurs périodes se touchent ou se suivent de près. */
-function memeFermeture(a: FaitsFermeture, b: FaitsFermeture): boolean {
+function memeFermeture(a: FaitsFermeture, b: FaitsFermeture, aujourdhui: string): boolean {
+  // Une fermeture TERMINÉE n'est plus corrigée : la suivante (Noël puis Nouvel An) est une autre annonce.
+  if (a.fin < aujourdhui) return false
   return ms(b.debut) <= ms(a.fin) + 7 * JOUR_MS && ms(a.debut) <= ms(b.fin) + 7 * JOUR_MS
 }
 
@@ -55,11 +62,11 @@ function champsModifies<T extends Record<string, any>>(a: T, b: T, champs: (keyo
   return champs.filter(k => JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null)) as string[]
 }
 
-function comparerFermeture(avant: FaitsFermeture | null, apres: FaitsFermeture | null, revision: number): { fermeture: FaitsFermeture | null; changements: Changement[] } {
+function comparerFermeture(avant: FaitsFermeture | null, apres: FaitsFermeture | null, revision: number, aujourdhui: string): { fermeture: FaitsFermeture | null; changements: Changement[] } {
   if (!avant && !apres) return { fermeture: null, changements: [] }
   if (avant && !apres) return { fermeture: null, changements: [{ usage: "fermeture", cle: avant.cle!, genre: "suppression", avant, apres: null, champs: [] }] }
   const nouvelle = { ...apres! }
-  if (avant && memeFermeture(avant, nouvelle)) {
+  if (avant && memeFermeture(avant, nouvelle, aujourdhui)) {
     nouvelle.cle = avant.cle
     const champs = champsModifies(avant, nouvelle, ["debut", "fin", "reouverture"])
     return { fermeture: nouvelle, changements: champs.length ? [{ usage: "fermeture", cle: nouvelle.cle!, genre: "modification", avant, apres: nouvelle, champs }] : [] }
@@ -85,11 +92,21 @@ export const CHAMPS_SOIREE = ["titre", "date", "heure", "description", "prix", "
 /** Deux textes qui ne diffèrent que par la ponctuation, la casse ou les espaces disent la même chose. */
 const signature = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9€]+/g, "")
 
-function comparerSoirees(avant: readonly Soiree[], apres: readonly Soiree[], revision: number): { soirees: Soiree[]; changements: Changement[] } {
-  const soirees = apparier(avant, apres, revision)
+/** Combien de soirées retirées le Studio garde en mémoire (pour les reconnaître si elles reviennent). */
+export const RETIREES_MAX = 20
+
+function comparerSoirees(avant: readonly Soiree[], apres: readonly Soiree[], revision: number, aujourdhui: string, retireesAvant: readonly Soiree[]): { soirees: Soiree[]; changements: Changement[]; retirees: Soiree[] } {
+  const soirees = apparier(avant, apres, revision, { aujourdhui, retirees: retireesAvant })
   const changements: Changement[] = []
   const parCle = new Map(avant.map(s => [s.cle, s]))
+  const retireesParCle = new Map(retireesAvant.map(s => [s.cle, s]))
   for (const s of soirees) {
+    // Une soirée retirée qui revient : son pack (« retiré de la page ») est repris.
+    if (!parCle.has(s.cle) && retireesParCle.has(s.cle)) {
+      retireesParCle.delete(s.cle)
+      if (s.statut !== "annulee") changements.push({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [...CHAMPS_SOIREE] })
+      continue
+    }
     const a = parCle.get(s.cle)
     // Une soirée qui apparaît déjà annulée n'a jamais été annoncée : rien à dire.
     if (!a) { if (s.statut !== "annulee") changements.push({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [...CHAMPS_SOIREE] }); continue }
@@ -105,7 +122,9 @@ function comparerSoirees(avant: readonly Soiree[], apres: readonly Soiree[], rev
   // seconde est un changement, et elle reste AMBIGUË (annulée ? déplacée hors
   // de la page ? erreur ?) : le gérant tranche avant toute annonce.
   for (const a of parCle.values()) changements.push({ usage: "soiree", cle: a.cle!, genre: "suppression", avant: a, apres: null, champs: [], ambigu: true })
-  return { soirees, changements }
+  // Mémoire des retirées : celles d'aujourd'hui, plus les anciennes pas revenues, tant qu'elles sont à venir.
+  const retirees = [...parCle.values(), ...retireesParCle.values()].filter(s => s.date && s.date >= aujourdhui).slice(0, RETIREES_MAX)
+  return { soirees, changements, retirees }
 }
 
 // ── Programmes ──────────────────────────────────────────────────────────────
@@ -194,13 +213,13 @@ export function comparer(precedents: FaitsPublies | null, actuels: FaitsPublies,
     const fermeture = actuels.fermeture ? { ...actuels.fermeture, cle: `fermeture-${actuels.fermeture.debut}-r${revision}` } : null
     return { faits: { ...actuels, fermeture, soirees }, changements: [], premiere: true }
   }
-  const f = comparerFermeture(precedents.fermeture, actuels.fermeture, revision)
-  const s = comparerSoirees(precedents.soirees ?? [], actuels.soirees, revision)
+  const f = comparerFermeture(precedents.fermeture, actuels.fermeture, revision, aujourdhui)
+  const s = comparerSoirees(precedents.soirees ?? [], actuels.soirees, revision, aujourdhui, precedents.retirees ?? [])
   const changements = [...f.changements, ...comparerHoraires(precedents.horaires, actuels.horaires), ...s.changements]
     // Une fermeture « supprimée » parce qu'elle est terminée n'est pas un changement.
     .filter(c => !(c.usage === "fermeture" && c.genre === "suppression" && c.avant && c.avant.fin < aujourdhui))
     .filter(c => !(c.usage === "soiree" && c.genre === "suppression" && c.avant?.date && c.avant.date < aujourdhui))
-  return { faits: { ...actuels, fermeture: f.fermeture, soirees: s.soirees }, changements, premiere: false }
+  return { faits: { ...actuels, fermeture: f.fermeture, soirees: s.soirees, ...(s.retirees.length ? { retirees: s.retirees } : {}) }, changements, premiere: false }
 }
 
 /** Les soirées dont la date tombe pendant une fermeture : le gérant doit trancher. */

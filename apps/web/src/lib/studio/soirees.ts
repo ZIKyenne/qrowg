@@ -11,6 +11,7 @@
 // Module PUR.
 
 import { dateChezLeCommerce, fuseauDuBloc } from "@/lib/heureDuCommerce"
+import { plafondDesLignes } from "@/app/dashboard/builder/shared-renderer/models/plafondDesLignes"
 
 export type Certitude = "structuree" | "lue" | "illisible"
 /** Ce que la PAGE dit du sort de la soirée (convention texte : « Annulé », « Reporté »). */
@@ -136,16 +137,20 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
   for (const b of tries) {
     const c = b.content ?? {}
     const auj = dateChezLeCommerce(now, fuseauDuBloc(c))
+    // Passées de plus d'un jour, au calendrier DU COMMERCE (pas de Paris en dur).
+    const limite = iso(new Date(auj.getTime() - JOUR_MS))
+    const garder = (date: string | null) => !date || date >= limite
     const blocId = String(b.id ?? "")
     if (b.type === "timeline") {
-      for (let n = 1; n <= 12; n++) {
+      // Autant de lignes que la page en RENDA (pas un 12 recopié à la main).
+      for (let n = 1; n <= plafondDesLignes("timeline"); n++) {
         const titre = s(c[`e${n}_title`]), dateTexte = s(c[`e${n}_date`])
         if (!titre && !dateTexte) continue
         const d = dateDeSoiree(dateTexte, auj)
         // Une timeline raconte souvent une HISTOIRE (« 2020 · Création ») ou le
         // déroulé d'une seule soirée (« 18h · Happy hour ») : seule une entrée
         // datée d'un jour est une soirée.
-        if (!d) continue
+        if (!d || !garder(d.date)) continue
         const description = s(c[`e${n}_desc`])
         sorties.push({
           blocId, rang: n, titre: titreSansStatut(titre), dateTexte, date: d.date, heure: heureDe(dateTexte) || heureDe(description), description,
@@ -156,6 +161,7 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
       const titre = s(c.name), dateTexte = s(c.date)
       if (!titre && !dateTexte) continue
       const d = dateDeSoiree(dateTexte, auj)
+      if (!garder(d?.date ?? null)) continue
       sorties.push({
         blocId, rang: 1, titre: titreSansStatut(titre), dateTexte, date: d?.date ?? null, heure: heureDe(s(c.time)) || s(c.time).slice(0, 20), description: "",
         prix: s(c.price), lieu: s(c.location), icone: "", certitude: d ? d.certitude : "illisible",
@@ -163,8 +169,7 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
       })
     }
   }
-  const limite = iso(new Date(dateChezLeCommerce(now, "Europe/Paris").getTime() - JOUR_MS))
-  return sorties.filter(x => !x.date || x.date >= limite)
+  return sorties
 }
 
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -178,23 +183,34 @@ const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
  * d'en créer un second. Appariement, dans l'ordre : même titre dans le même
  * bloc, puis même date dans le même bloc, puis même rang dans le même bloc
  * quand titre ET date ont changé. Une nouvelle soirée reçoit une clé neuve.
+ *
+ * Deux garde-fous :
+ *  · une soirée PASSÉE ne prête sa clé qu'à la même date — le « Quiz » de la
+ *    semaine prochaine, ou une ligne de timeline réécrite, est une NOUVELLE
+ *    soirée : l'annonce déjà publiée de l'ancienne n'est jamais réécrite ;
+ *  · une soirée RETIRÉE récemment (`retirees`) retrouve sa clé si elle revient
+ *    (même titre ou même date) : remise après une erreur, elle reprend son
+ *    pack au lieu d'en créer un second. Jamais au seul rang : une autre
+ *    soirée posée à la même ligne n'hérite pas de l'ancienne.
  */
-export function apparier(avant: readonly Soiree[], apres: readonly Soiree[], revision: number): Soiree[] {
-  const libres = new Set(avant.map((_, i) => i))
-  const prendre = (pred: (a: Soiree) => boolean): Soiree | null => {
-    for (const i of libres) if (pred(avant[i])) { libres.delete(i); return avant[i] }
+export function apparier(avant: readonly Soiree[], apres: readonly Soiree[], revision: number, o: { aujourdhui?: string; retirees?: readonly Soiree[] } = {}): Soiree[] {
+  const candidats = [...avant.map(a => ({ a, retiree: false })), ...(o.retirees ?? []).map(a => ({ a, retiree: true }))]
+  const libres = new Set(candidats.map((_, i) => i))
+  const prendre = (pred: (a: Soiree, retiree: boolean) => boolean): Soiree | null => {
+    for (const i of libres) if (pred(candidats[i].a, candidats[i].retiree)) { libres.delete(i); return candidats[i].a }
     return null
   }
+  const passee = (a: Soiree) => !!o.aujourdhui && !!a.date && a.date < o.aujourdhui
   const res = apres.map(x => ({ ...x }))
-  const passes: ((a: Soiree, x: Soiree) => boolean)[] = [
-    (a, x) => a.blocId === x.blocId && !!x.titre && norm(a.titre) === norm(x.titre),
+  const passes: ((a: Soiree, x: Soiree, retiree: boolean) => boolean)[] = [
+    (a, x) => a.blocId === x.blocId && !!x.titre && norm(a.titre) === norm(x.titre) && (!passee(a) || a.date === x.date),
     (a, x) => a.blocId === x.blocId && !!x.date && a.date === x.date,
-    (a, x) => a.blocId === x.blocId && a.rang === x.rang,
+    (a, x, retiree) => !retiree && a.blocId === x.blocId && a.rang === x.rang && !passee(a),
   ]
   for (const p of passes) {
     for (const x of res) {
       if (x.cle) continue
-      const a = prendre(a => p(a, x))
+      const a = prendre((a, retiree) => p(a, x, retiree))
       if (a?.cle) x.cle = a.cle
     }
   }

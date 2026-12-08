@@ -255,6 +255,27 @@ const sans = (alertes: readonly string[], debut: string) => alertes.filter(a => 
  * `modeleId`/`modeleVersion` ne servent qu'à la création : un projet existant
  * garde la version de modèle qui l'a produit.
  */
+/**
+ * Un programme dont la liste bouge (une soirée insérée, une autre retirée) :
+ * chaque entrée — faits du site ET corrections faites au Studio — suit SA
+ * soirée (par sa clé) jusqu'à sa nouvelle ligne. Sans ça, une insertion en
+ * tête décalait les corrections sur la soirée voisine.
+ */
+export function programmeRealigne(p: Projet, cles: readonly string[]): Projet {
+  const lignes = Array.from({ length: ENTREES_MAX }, (_, i) => i + 1)
+  const ancienne = new Map(lignes.map(j => [p.faits_origine[`e${j}_cle`] ?? "", j]).filter(([c]) => c) as [string, number][])
+  if (!ancienne.size) return p
+  const deplacer = (src: FaitsProjet) => {
+    const out: FaitsProjet = Object.fromEntries(Object.entries(src).filter(([k]) => !/^e\d+_/.test(k)))
+    lignes.forEach(i => {
+      const j = ancienne.get(cles[i - 1] ?? "")
+      for (const c of CHAMPS_ENTREE) out[`e${i}_${c}`] = j ? src[`e${j}_${c}`] ?? "" : ""
+    })
+    return out
+  }
+  return { ...p, faits: deplacer(p.faits), faits_origine: deplacer(p.faits_origine) }
+}
+
 export function appliquerChangement(
   existant: Projet | null,
   ch: Changement,
@@ -264,6 +285,7 @@ export function appliquerChangement(
   opts: { mentionAlcool?: boolean } = {},
 ): Decision {
   if (existant && existant.revision_source >= revision) return { action: "ignorer", raison: "obsolete" }
+  if (existant && ch.usage === "programme" && ch.apres) existant = programmeRealigne(existant, ch.apres.soirees.map(x => x.cle ?? ""))
 
   if (ch.genre === "suppression") {
     if (!existant) return { action: "ignorer", raison: "suppression_sans_projet" }
@@ -359,9 +381,12 @@ export type DecisionRetrait = { choix: "annuler" } | { choix: "reporter"; date: 
  * ou ne rien annoncer. Rien de tout cela ne touche la page publique.
  */
 export function deciderRetrait(p: Projet, d: DecisionRetrait): Projet | null {
-  if (p.usage !== "soiree" || p.etat !== "source_annulee") return null
+  if (p.etat !== "source_annulee") return null
   const alertes = sans(p.alertes, RETIREE)
+  // Ne rien annoncer vaut pour toute création retirée (fermeture, horaires, programme) ;
+  // annoncer une annulation ou un report n'a de sens que pour une soirée.
   if (d.choix === "ecarter") return { ...p, alertes, etat: "ecarte" }
+  if (p.usage !== "soiree") return null
   if (d.choix === "reporter" && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null
   const faits = d.choix === "annuler"
     ? { ...p.faits, statut: "annulee" }
@@ -396,6 +421,8 @@ export function projetTermine(supports: readonly Support[]): boolean {
 export function echeanceDuRappel(p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">): string | null {
   if (p.usage !== "soiree" || p.etat === "ecarte" || p.etat === "source_annulee") return null
   if (p.faits.statut === "annulee" || (p.a_confirmer ?? []).includes("date")) return null
+  // Reportée sans nouvelle date : l'ancienne n'a plus lieu, il n'y a rien à rappeler.
+  if (p.faits.statut === "reportee" && (!p.faits.date_initiale || p.faits.date_initiale === p.faits.date)) return null
   return /^\d{4}-\d{2}-\d{2}$/.test(p.faits.date ?? "") ? p.faits.date : null
 }
 

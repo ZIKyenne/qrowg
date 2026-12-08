@@ -15,7 +15,9 @@ vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
 import { observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
-import { fileDesRappels, MENTION_ALCOOL } from "./projets"
+import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
+import { comparer } from "./changements"
+import { soireesDeLaPage } from "./soirees"
 
 const UNIQUES: Record<string, string[][]> = {
   studio_sources: [["page_id"]],
@@ -574,5 +576,209 @@ describe("Studio — horaires permanents", () => {
     expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).projets).toEqual(r.projets)
     base.blocks = base.blocks.filter(b => b.id !== "b-h")
     expect(await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).toMatchObject({ projets: [], raison: "aucun_horaire" })
+  })
+})
+
+// Relecture du moteur (8 décembre) : chaque scénario ci-dessous reproduisait un
+// défaut, constaté sur ce même banc avant correction.
+describe("Studio — relecture du moteur", () => {
+  const ev = (id: string, position: number, content: Record<string, string>) => ({ id, page_id: PAGE, type: "event_info", position, is_visible: true, content })
+  const tl = (content: Record<string, string>) => ({ id: "b-tl", page_id: PAGE, type: "timeline", position: 2, is_visible: true, content })
+  const regler = (modes: any, formats: any) => { base.studio_preferences[0].modes = modes; base.studio_preferences[0].formats = formats }
+  const projets = (usage?: string) => (base.studio_projets ?? []).filter(p => !usage || p.usage === usage)
+  const file = () => fileDesRappels(base.studio_supports as any[], new Map(projets().map(p => [p.id, p as any])), "2026-12-01")
+
+  it("une soirée « reportée » sans nouvelle date n'a plus de rappel à l'ancienne date", async () => {
+    regler({ soiree: "auto" }, { soiree: ["post", "rappel"] })
+    await publier()
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    await publier()
+    expect(file()).toHaveLength(1)
+    base.blocks.find(b => b.id === "b-s1")!.content.name = "REPORTÉ — Années 80"
+    await publier()
+    expect(projets("soiree")[0].faits.statut).toBe("reportee")
+    expect(file()).toHaveLength(0)
+  })
+
+  it("une annulation levée (« ANNULÉ » retiré) rend son rappel à la soirée", async () => {
+    regler({ soiree: "auto" }, { soiree: ["post", "rappel"] })
+    await publier()
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    await publier()
+    base.blocks.find(b => b.id === "b-s1")!.content.name = "ANNULÉ Années 80"; await publier()
+    expect(file()).toHaveLength(0)
+    base.blocks.find(b => b.id === "b-s1")!.content.name = "Années 80"; await publier()
+    expect(base.studio_supports.find(s => s.support === "rappel")!.statut).toBe("a_faire")
+    expect(file()).toHaveLength(1)
+  })
+
+  it("une fermeture TERMINÉE n'absorbe pas la suivante : Noël puis Nouvel An = deux annonces", () => {
+    const avant: any = { v: 1, fuseau: "Europe/Paris", horaires: null, soirees: [], fermeture: { cle: "fermeture-2026-12-24-r2", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", texte: "x" } }
+    const apres: any = { ...avant, fermeture: { debut: "2026-12-31", fin: "2027-01-02", reouverture: null, texte: "y" } }
+    const c = comparer(avant, apres, 5, "2026-12-27")
+    expect(c.changements.map(x => x.genre)).toEqual(["ajout"])
+    expect(c.faits.fermeture!.cle).toBe("fermeture-2026-12-31-r5")
+    // Avant la fin de la première, c'est toujours une correction de la même.
+    expect(comparer(avant, apres, 5, "2026-12-20").changements.map(x => x.genre)).toEqual(["modification"])
+  })
+
+  it("timeline : toutes les lignes que la page rend sont lues (plus de plafond à 12)", () => {
+    const c: Record<string, string> = {}
+    for (let n = 1; n <= 14; n++) { c[`e${n}_date`] = `${n + 5} décembre`; c[`e${n}_title`] = `Soirée ${n}` }
+    const s = soireesDeLaPage([{ id: "t", type: "timeline", content: c, is_visible: true, position: 0 }], NOW)
+    expect(s.map(x => x.titre).slice(-2)).toEqual(["Soirée 13", "Soirée 14"])
+  })
+
+  it("un usage réglé « À la demande » n'est pas préparé parce qu'une fermeture automatique l'accompagne", async () => {
+    regler({ fermeture: "auto", soiree: "demande" }, { fermeture: ["story"], soiree: ["post"] })
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    await publier()
+    expect(projets().map(p => p.usage)).toEqual(["fermeture"])
+  })
+
+  it("dans une même publication, la part « proposée » attend le gérant pendant que la part automatique est prête", async () => {
+    regler({ fermeture: "auto", soiree: "proposer" }, { fermeture: ["story"], soiree: ["post"] })
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    const o: any = await publier()
+    expect(projets().map(p => p.usage)).toEqual(["fermeture"])
+    const t = base.studio_jobs.find(j => j.id === o.tacheId)!
+    expect(t.statut).toBe("a_confirmer")
+    expect(t.changements.map((c: any) => c.usage)).toEqual(["soiree"])
+    // Une reprise automatique ne la prépare pas ; la confirmation, si.
+    expect((await executerTache(admin, o.tacheId, new Date(), env, deps)).statut).toBe("a_confirmer")
+    await executerTache(admin, o.tacheId, new Date(), env, deps, { confirmee: true })
+    expect(projets().map(p => p.usage).sort()).toEqual(["fermeture", "soiree"])
+  })
+
+  it("une proposition confirmée APRÈS que la page a retiré la fermeture ne la ressuscite pas", async () => {
+    regler({ fermeture: "proposer" }, { fermeture: ["story"] })
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const o1: any = await publier()
+    base.blocks.find(b => b.type === "opening_hours")!.content.exception = ""
+    await publier()
+    await executerTache(admin, o1.tacheId, new Date(), env, deps, { confirmee: true })
+    expect(projets()).toHaveLength(0)
+    expect(base.studio_exports ?? []).toHaveLength(0)
+  })
+
+  it("le récapitulatif n'est pas « remplacé » par une révision plus récente qui ne fait que proposer autre chose", async () => {
+    regler({ soiree: "auto", horaires: "proposer" }, { soiree: ["post"] })
+    const e2 = { ...env, envoi: "1", resendKey: "k" }
+    await apresPublication(admin, PAGE, "publication", e2, deps)
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    const o1: any = await observerPublication(admin, PAGE, "publication", NOW, e2)
+    base.blocks.find(b => b.type === "opening_hours")!.content.sun = "12h - 20h"
+    expect(await observerPublication(admin, PAGE, "publication", NOW, e2)).toMatchObject({ etat: "a_confirmer" })
+    await executerTache(admin, o1.tacheId, NOW, e2, deps)
+    expect(base.studio_envois.map(x => x.statut)).toEqual(["envoye"])
+    expect(envois).toHaveLength(1)
+  })
+
+  it("deux publications qui se croisent : la photo garde la plus récente (la page est relue à chaque essai)", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    let fait = false
+    const lent = { ...admin, from: (t: string) => {
+      const q = admin.from(t)
+      // Les blocs sont lus (fermeture du 24)… puis une autre publication (le 23)
+      // passe entière avant que cette observation n'écrive sa photo.
+      if (t === "blocks" && !fait) {
+        fait = true
+        const lire = q.then.bind(q)
+        q.then = (ok: any, ko: any) => lire(async (r: any) => { ecrireFermeture("2026-12-23", "2026-12-26"); await publier(); return r }).then(ok, ko)
+      }
+      return q
+    } }
+    await apresPublication(lent as any, PAGE, "publication", env, deps)
+    expect(base.studio_sources[0].faits.fermeture.debut).toBe("2026-12-23")
+  })
+
+  it("une tâche impossible à inscrire fait reculer la photo : le changement n'est pas perdu", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const panne = { ...admin, from: (t: string) => {
+      const q = admin.from(t)
+      if (t === "studio_jobs") q.insert = () => ({ select: () => ({ maybeSingle: async () => ({ data: null, error: { code: "08006", message: "connexion perdue" } }) }) })
+      return q
+    } }
+    expect(await apresPublication(panne as any, PAGE, "publication", env, deps)).toMatchObject({ statut: "ignore" })
+    expect(base.studio_sources[0].revision).toBe(1)
+    expect(await publier()).toMatchObject({ statut: "tache", etat: "en_file" })
+    expect(projets("fermeture")).toHaveLength(1)
+  })
+
+  it("une soirée retirée par erreur puis remise reprend SON projet (pas de second)", async () => {
+    regler({ soiree: "auto" }, { soiree: ["post"] })
+    await publier()
+    base.blocks.push(ev("b-s1", 2, { name: "Années 80", date: "2026-12-19", time: "21h" }))
+    await publier()
+    const b = base.blocks.pop()!
+    await publier()
+    expect(projets("soiree")[0].etat).toBe("source_annulee")
+    base.blocks.push(b)
+    await publier()
+    expect(projets("soiree")).toHaveLength(1)
+    expect(projets("soiree")[0].etat).not.toBe("source_annulee")
+  })
+
+  it("une ligne de timeline PASSÉE réécrite est une nouvelle soirée : l'annonce publiée n'est pas réécrite", async () => {
+    regler({ soiree: "auto" }, { soiree: ["post"] })
+    await publier()
+    base.blocks.push(tl({ e1_date: "5 décembre", e1_title: "Quiz" }))
+    await publier()
+    base.studio_supports.forEach(s => { s.statut = "publie"; s.version_publiee = 1 })
+    vi.setSystemTime(new Date("2026-12-08T09:00:00Z"))
+    base.blocks.find(b => b.id === "b-tl")!.content = { e1_date: "19 décembre", e1_title: "Karaoké" }
+    await publier()
+    const quiz = projets("soiree").find(p => p.faits.titre === "Quiz")!
+    expect(quiz.version).toBe(1)
+    expect(quiz.faits.date).toBe("2026-12-05")
+    expect(projets("soiree").map(p => p.faits.titre).sort()).toEqual(["Karaoké", "Quiz"])
+    expect(base.studio_supports.filter(s => s.projet_id === quiz.id).every(s => !s.a_relire)).toBe(true)
+  })
+
+  it("programme : une soirée insérée en tête ne déplace pas les corrections faites au Studio", () => {
+    const S = (cle: string, date: string, titre: string) => ({ cle, blocId: cle, rang: 1, titre, date, dateTexte: date, heure: "21h", description: "", prix: "", lieu: "", icone: "", certitude: "structuree", statut: "prevue" }) as any
+    const id: any = { nom: "N", adresse: "", instagram: "" }
+    const per = { type: "mois", debut: "2026-12-01", fin: "2026-12-31" } as const
+    const ch1: any = { usage: "programme", cle: "p", genre: "ajout", avant: null, apres: { periode: per, soirees: [S("a", "2026-12-05", "Quiz"), S("b", "2026-12-12", "Blind test"), S("c", "2026-12-19", "Années 80")] }, champs: [] }
+    const p = (appliquerChangement(null, ch1, 2, id, { id: "programme-liste", version: 1 }) as any).projet
+    p.faits.e2_titre = "Blind test géant" // correction Studio de la soirée b
+    const ch2: any = { ...ch1, genre: "modification", apres: { periode: per, soirees: [S("a", "2026-12-05", "Quiz"), S("n", "2026-12-08", "Karaoké"), S("b", "2026-12-12", "Blind test"), S("c", "2026-12-19", "Années 80")] } }
+    const d: any = appliquerChangement(p, ch2, 3, id, { id: "programme-liste", version: 1 })
+    expect(d.projet.conflits).toEqual([])
+    expect([d.projet.faits.e2_titre, d.projet.faits.e3_titre, d.projet.faits.e4_titre]).toEqual(["Karaoké", "Blind test géant", "Années 80"])
+    expect(programmeRealigne(p, ["z"]).faits.e1_titre).toBe("")
+  })
+
+  it(`un programme de plus de ${ENTREES_MAX} soirées le dit au lieu de couper en silence`, async () => {
+    regler({ soiree: "auto", programme: "auto" }, { soiree: [], programme: ["post"] })
+    await publier()
+    const c: Record<string, string> = {}
+    for (let n = 1; n <= 18; n++) { c[`e${n}_date`] = `${n + 1} décembre`; c[`e${n}_title`] = `Soirée ${n}` }
+    base.blocks.push(tl(c))
+    await publier()
+    expect(projets("programme")[0].alertes.some((a: string) => a.startsWith("Ce programme compte 18 soirées"))).toBe(true)
+  })
+
+  it("une fermeture retirée de la page peut être mise de côté (pas seulement une soirée)", () => {
+    const p: any = { usage: "fermeture", etat: "source_annulee", alertes: [], faits: {}, version: 2, a_confirmer: [] }
+    expect(deciderRetrait(p, { choix: "ecarter" })).toMatchObject({ etat: "ecarte" })
+    expect(deciderRetrait(p, { choix: "annuler" })).toBeNull()
+  })
+
+  it("une tâche « en cours » abandonnée n'est reprise qu'UNE fois, même par deux reprises simultanées", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const o: any = await observerPublication(admin, PAGE, "publication", NOW, env)
+    Object.assign(base.studio_jobs.find(j => j.id === o.tacheId)!, { statut: "en_cours", maj_le: "2026-11-30T08:00:00Z" })
+    const r = await Promise.all([executerTache(admin, o.tacheId, NOW, env, deps), executerTache(admin, o.tacheId, NOW, env, deps)])
+    expect(r.map(x => x.statut).sort()).toEqual(["deja_pris", "termine"])
   })
 })

@@ -20,7 +20,10 @@
 // ne connaît pas. Multiplier par le tarif du moment reste un calcul de tableur.
 // Module PUR, sauf `noterEvenement` (base injectée).
 
-import { memeJourCivil } from "@/lib/jourCivil"
+import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
+
+/** Le jour du calendrier français (pas le jour UTC : 00h30 à Paris est encore « hier » en UTC). */
+const jourFrancais = (d: Date) => dateChezLeCommerce(d, FUSEAU_DEFAUT).getTime()
 
 export const NOMS_EVENEMENTS = ["preparation_demarree", "export_reussi", "export_echoue", "pack_recupere", "seconde_creation_autre_jour"] as const
 export type NomEvenement = (typeof NOMS_EVENEMENTS)[number]
@@ -49,7 +52,7 @@ export async function noterEvenement(admin: any, e: Evenement): Promise<void> {
 /** La deuxième création, un autre jour : à noter si la PREMIÈRE création exportée de ce compte date d'un autre jour civil. */
 export function estSecondeCreationAutreJour(premier: { projet_id?: string | null; cree_le: string } | null, projetId: string, maintenant: Date): boolean {
   if (!premier || !premier.projet_id || premier.projet_id === projetId) return false
-  return !memeJourCivil(new Date(premier.cree_le), maintenant)
+  return jourFrancais(new Date(premier.cree_le)) !== jourFrancais(maintenant)
 }
 
 export async function noterExportReussi(admin: any, e: Evenement, maintenant: Date): Promise<void> {

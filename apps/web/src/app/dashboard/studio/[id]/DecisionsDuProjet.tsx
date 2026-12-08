@@ -59,6 +59,16 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
         </div>
       )}
 
+      {serveur.etat === "source_annulee" && usage !== "soiree" && (
+        <div role="alert" className="qd-carte" style={carte}>
+          <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
+          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
+          </span>
+          {attendre}
+        </div>
+      )}
+
       {dateAConfirmer && serveur.etat !== "source_annulee" && (
         <div role="alert" className="qd-carte" style={carte}>
           <span>
