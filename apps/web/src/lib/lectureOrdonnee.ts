@@ -81,6 +81,7 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   studio_jobs: { colonne: "maj_le", ascendant: false },
   studio_projets: { colonne: "maj_le", ascendant: false },
   studio_envois: { colonne: "cree_le", ascendant: false },
+  studio_evenements: { colonne: "cree_le", ascendant: false },
   studio_exports: { colonne: "version", ascendant: false },
 }
 

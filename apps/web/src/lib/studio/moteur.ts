@@ -34,6 +34,7 @@ import { appliquerChangement, baseDuNom, echeanceDuRappel, etatDuProjet, nomDeFi
 import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
 import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
 import { FORMATS, type FormatId } from "./scene"
+import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 
 type Base = any
 export const BUCKET = "studio-exports"
@@ -284,6 +285,7 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
   if (ex?.statut === "en_cours" && !relancer && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
 
   let id = ex?.id as string | undefined
+  const tentative = (ex?.tentatives ?? 0) + 1
   if (!id) {
     const { data: cree, error } = await admin.from("studio_exports").insert({ projet_id: projetId, user_id: p.user_id, version: p.version, format, ecran, statut: "en_cours", tentatives: 1 }).select("id").maybeSingle()
     if (error || !cree) return { format, ecran, statut: "en_cours", fichier: null }
@@ -292,6 +294,9 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
     await admin.from("studio_exports").update({ statut: "en_cours", tentatives: (ex.tentatives ?? 0) + 1, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
   }
 
+  const debut = Date.now()
+  const mesure = (nom: "export_reussi" | "export_echoue", octets?: number) =>
+    evenement(nom, `export:${id}:${tentative}`, p.user_id, { projet_id: p.id, usage: p.usage, format, duree_ms: Date.now() - debut, octets })
   try {
     const scene = sceneDuProjet(m, format, p.faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
     const f = await (deps.rendre ?? rendreParDefaut)(scene)
@@ -300,9 +305,11 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
     const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
     if (error) throw new Error(error.message)
     await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
+    await noterExportReussi(admin, mesure("export_reussi", f.octets.length), new Date())
     return { format, ecran, statut: "pret", fichier }
   } catch (e) {
     await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
+    await noterEvenement(admin, mesure("export_echoue"))
     return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
   }
 }
@@ -334,6 +341,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
   const { data: pris } = await admin.from("studio_jobs").update({ statut: "en_cours", tentatives: (t.tentatives ?? 0) + 1, maj_le: now.toISOString() })
     .eq("id", tacheId).eq("statut", t.statut).select("id")
   if (!pris?.length) return { statut: "deja_pris", projets: [] }
+  await noterEvenement(admin, evenement("preparation_demarree", `prep:tache:${tacheId}`, t.user_id, { origine: t.origine }))
 
   try {
     const lu = await lirePage(admin, t.page_id)
@@ -467,6 +475,7 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
   const { prefs } = await preferencesDe(admin, lu.page.user_id)
   const identite = identiteDuCompte(lu.page, lu.blocs, prefs)
   const faits = src.faits as FaitsPublies
+  await noterEvenement(admin, evenement("preparation_demarree", `prep:demande:${pageId}:${src.revision}:${quoi}`, lu.page.user_id, { origine: "demande" }))
 
   let changements: Changement[]
   if (quoi === "fermeture") {

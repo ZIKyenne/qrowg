@@ -26,6 +26,7 @@ const UNIQUES: Record<string, string[][]> = {
   studio_supports: [["projet_id", "support"]],
   studio_envois: [["cle"]],
   studio_preferences: [["user_id"]],
+  studio_evenements: [["cle"]],
 }
 
 let base: Record<string, Record<string, any>[]>
@@ -450,6 +451,63 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     // Relancer ne duplique rien.
     expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees")).projets.sort()).toEqual([...r.projets].sort())
     expect(base.studio_projets).toHaveLength(3)
+  })
+})
+
+// ── Mesure de l'usage ────────────────────────────────────────────────────────
+
+describe("Studio — mesure de l'usage (événements invariants)", () => {
+  const evts = (nom?: string) => (base.studio_evenements ?? []).filter(e => !nom || e.nom === nom)
+
+  it("une publication : une préparation, un rendu réussi par fichier (durée, poids), aucun contenu ; un retry ne recompte rien", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    expect(evts("preparation_demarree")).toEqual([expect.objectContaining({ user_id: PROPRIO, origine: "publication" })])
+    expect(evts("export_reussi").map(e => e.format).sort()).toEqual(["a4", "post", "story"])
+    for (const e of evts("export_reussi")) { expect(e.octets).toBeGreaterThan(0); expect(e.duree_ms).toBeGreaterThanOrEqual(0); expect(e.usage).toBe("fermeture") }
+    expect(JSON.stringify(base.studio_evenements)).not.toMatch(/Red Fish|Fermeture exceptionnelle|2026-12-2|Reims|gerant@/)
+    const n = evts().length
+    await apresPublication(admin, PAGE, "publication", env, deps) // même révision : rien de neuf
+    await executerTache(admin, base.studio_jobs[0].id, NOW, env, deps)
+    expect(evts()).toHaveLength(n)
+  })
+
+  it("rendu A4 en échec puis relancé : un échec et un succès, chacun compté une fois", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    expect(evts("export_echoue")).toEqual([expect.objectContaining({ format: "a4" })])
+    panneA4 = false
+    await assurerExport(admin, base.studio_projets[0].id, "a4", deps, true)
+    expect(evts("export_reussi").filter(e => e.format === "a4")).toHaveLength(1)
+  })
+
+  it("deuxième création exportée un AUTRE jour : notée une fois par compte ; même jour : non", async () => {
+    base.studio_preferences[0].modes = { fermeture: "auto", horaires: "auto" }
+    base.studio_preferences[0].formats = { fermeture: ["post"], horaires: ["post"] }
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    // Même jour, une autre création : pas encore « revenu ».
+    base.blocks.find(b => b.id === "b-h")!.content.sun = "Fermé"
+    await publier()
+    expect(evts("seconde_creation_autre_jour")).toEqual([])
+    // Trois jours plus tard, une nouvelle création.
+    vi.setSystemTime(new Date(NOW.getTime() + 3 * 864e5))
+    base.blocks.find(b => b.id === "b-h")!.content.sat = "10h - 1h00"
+    ecrireFermeture("2026-12-30", "2026-12-31")
+    await publier()
+    expect(evts("seconde_creation_autre_jour")).toEqual([expect.objectContaining({ cle: `seconde:${PROPRIO}`, user_id: PROPRIO })])
+  })
+
+  it("table absente ou base en panne : la mesure se tait, la préparation continue", async () => {
+    const sansTable = { ...admin, from: (t: string) => (t === "studio_evenements" ? (() => { throw new Error("relation does not exist") })() : admin.from(t)) }
+    await apresPublication(sansTable, PAGE, "publication", env, deps)
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    expect(await apresPublication(sansTable, PAGE, "publication", env, deps)).toMatchObject({ statut: "tache" })
+    expect(base.studio_exports.filter(e => e.statut === "pret")).toHaveLength(3)
   })
 })
 

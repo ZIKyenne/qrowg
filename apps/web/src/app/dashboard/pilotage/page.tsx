@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation"
 import { estAdministrateur } from "@/lib/admin"
 import { APPAREILS_HUMAINS } from "@/lib/robots"
 import { calculerPilotage } from "@/lib/pilotage"
+import { mesuresDuStudio, type MesuresStudio } from "@/lib/studio/mesures"
 import PilotageVue from "./PilotageVue"
 
 export const metadata = { title: "Pilotage — QRowg" }
@@ -33,6 +34,10 @@ export default async function PilotagePage() {
     admin.from("scans").select("page_id, scanned_at").gte("scanned_at", depuis).in("device", APPAREILS_HUMAINS).order("scanned_at", { ascending: true }).limit(PLAFOND),
     admin.from("subscriptions").select("user_id, status, plan, cancel_at_period_end").order("created_at", { ascending: true }).limit(PLAFOND),
   ])
+  // Le Studio se lit à part : sa table peut ne pas exister encore (migration
+  // à appliquer). Son absence ne cache pas le reste du pilotage.
+  const evts = await (admin as any).from("studio_evenements").select("nom, user_id, duree_ms, octets, usage").gte("cree_le", new Date(Date.now() - 30 * 864e5).toISOString()).order("cree_le", { ascending: false }).limit(PLAFOND)
+  const studio: MesuresStudio | null = evts.error ? null : mesuresDuStudio(evts.data ?? [])
   const erreur = [comptes, pages, scans, abonnements].find(r => r.error)?.error
   if (erreur) return <PilotageVue pilotage={null} erreur="La base n'a pas répondu : les chiffres ne sont pas affichés plutôt que faux." />
 
@@ -42,5 +47,5 @@ export default async function PilotagePage() {
     scans: (scans.data ?? []) as any,
     abonnements: (abonnements.data ?? []) as any,
   }, Date.now(), FENETRE_JOURS, user.id)
-  return <PilotageVue pilotage={pilotage} />
+  return <PilotageVue pilotage={pilotage} studio={studio} />
 }

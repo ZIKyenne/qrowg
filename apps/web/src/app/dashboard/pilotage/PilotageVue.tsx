@@ -2,11 +2,13 @@
 import { PageHeader } from "@/components/ui/PageHeader"
 import { PLANS } from "@/lib/plans"
 import type { Pilotage } from "@/lib/pilotage"
+import type { MesuresStudio } from "@/lib/studio/mesures"
+import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 
 const MUTED = "var(--muted)"
 const cellule = { padding: "10px 12px", borderBottom: "1px solid var(--line)", fontSize: 14, textAlign: "left" as const }
 
-export default function PilotageVue({ pilotage, erreur }: { pilotage: Pilotage | null; erreur?: string }) {
+export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: MesuresStudio | null }) {
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
       <PageHeader kicker="Interne" title="Pilotage"
@@ -61,6 +63,22 @@ export default function PilotageVue({ pilotage, erreur }: { pilotage: Pilotage |
               <li>{pilotage.revenu.resiliationsProgrammees} résiliation{pilotage.revenu.resiliationsProgrammees > 1 ? "s" : ""} programmée{pilotage.revenu.resiliationsProgrammees > 1 ? "s" : ""}</li>
               <li>{pilotage.revenu.impayes} paiement{pilotage.revenu.impayes > 1 ? "s" : ""} refusé{pilotage.revenu.impayes > 1 ? "s" : ""}</li>
             </ul>
+          </section>
+
+          <section className="qd-carte" aria-labelledby="t-studio" style={{ padding: 16 }}>
+            <h2 id="t-studio" style={{ fontSize: 16, margin: "0 0 6px", color: "var(--ink)" }}>Studio · 30 derniers jours</h2>
+            {!studio ? (
+              <p style={{ margin: 0, fontSize: 14, color: MUTED }}>Pas encore mesuré : la table <code>studio_evenements</code> n&apos;existe pas (migration du 9 décembre à appliquer).</p>
+            ) : (
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, color: "var(--ink)", lineHeight: 1.8 }}>
+                <li>{studio.comptesActifs} compte{studio.comptesActifs > 1 ? "s" : ""} actif{studio.comptesActifs > 1 ? "s" : ""} · {studio.preparations} préparation{studio.preparations > 1 ? "s" : ""} démarrée{studio.preparations > 1 ? "s" : ""}</li>
+                <li>{studio.exportsReussis} fichier{studio.exportsReussis > 1 ? "s" : ""} rendu{studio.exportsReussis > 1 ? "s" : ""}, {studio.exportsEchoues} en échec{studio.tauxDEchec !== null && ` (${studio.tauxDEchec} %)`}{studio.dureeMedianeMs !== null && ` · rendu médian ${(studio.dureeMedianeMs / 1000).toFixed(1).replace(".", ",")} s`}</li>
+                <li>{studio.packsRecuperes} pack{studio.packsRecuperes > 1 ? "s" : ""} récupéré{studio.packsRecuperes > 1 ? "s" : ""}{studio.parPack && ` · par pack : ${String(studio.parPack.secondesDeRendu).replace(".", ",")} s de rendu, ${String(studio.parPack.mo).replace(".", ",")} Mo stockés`}</li>
+                <li>{studio.comptesRevenus} compte{studio.comptesRevenus > 1 ? "s" : ""} revenu{studio.comptesRevenus > 1 ? "s" : ""} un autre jour pour une deuxième création{studio.tauxDeRetour !== null && ` (${studio.tauxDeRetour} % de ceux qui ont exporté)`}</li>
+                {studio.parUsage.length > 0 && <li>Par usage : {studio.parUsage.map(u => `${(LIBELLE_USAGE as Record<string, string>)[u.usage] ?? u.usage} ${u.exports}`).join(", ")}</li>}
+              </ul>
+            )}
+            <p style={{ margin: "8px 0 0", fontSize: 12.5, color: MUTED }}>Le coût est donné en ressources, pas en euros : multipliez par le tarif d&apos;hébergement du moment. Aucun contenu d&apos;annonce n&apos;est enregistré.</p>
           </section>
 
           <section className="qd-carte" aria-labelledby="t-non" style={{ padding: 16 }}>

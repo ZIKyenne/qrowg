@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio } from "@/lib/studio/espace"
 import { BUCKET } from "@/lib/studio/moteur"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
+import { evenement, noterEvenement } from "@/lib/studio/mesures"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest) {
   const e = await espaceStudio()
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ce fichier." }, { status: 401 })
 
-  let q = e.supabase.from("studio_exports").select("id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("ecran", ecran).eq("statut", "pret")
+  let q = e.supabase.from("studio_exports").select("id, user_id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("ecran", ecran).eq("statut", "pret")
   if (version !== null) q = q.eq("version", version)
   const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
   const ex = lignes?.[0]
@@ -37,6 +38,8 @@ export async function GET(req: NextRequest) {
   const { data: blob, error } = await e.admin.storage.from(BUCKET).download(ex.chemin)
   if (error || !blob) return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Relancez l'export depuis le Studio." }, { status: 502 })
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).eq("id", ex.id)
+  // Le premier téléchargement d'une version = un pack récupéré (la clé l'empêche de compter deux fois).
+  await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${ex.version}`, ex.user_id, { projet_id: projet, format }))
 
   const type = ex.fichier?.endsWith(".pdf") ? "application/pdf" : "image/png"
   const nom = String(ex.fichier ?? `creation.${type === "application/pdf" ? "pdf" : "png"}`).replace(/[^a-z0-9.-]/gi, "-")

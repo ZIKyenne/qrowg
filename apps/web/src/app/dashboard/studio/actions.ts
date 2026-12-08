@@ -24,6 +24,7 @@ import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
 import { envoyerParDefaut } from "@/lib/studio/moteur"
 import { rateLimit } from "@/lib/rateLimit"
+import { evenement, noterEvenement } from "@/lib/studio/mesures"
 
 type Refus = { ok: false; phrase: string }
 const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
@@ -344,6 +345,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   if (error || !data) return REFUS_RESEAU
   const formats = (preferencesLues(prefs).formats[usage as Usage] ?? []).filter(f => m.formats.includes(f))
   await assurerSupports(e.admin, data.id, e.proprietaire, formats.length ? formats : m.formats, 1, p)
+  await noterEvenement(e.admin, evenement("preparation_demarree", `prep:manuel:${data.id}`, e.proprietaire, { origine: "manuel", usage }))
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
 }

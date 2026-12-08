@@ -45,6 +45,7 @@ function requete(table: string, moi: string | null) {
   const t = () => (banc.base[table] ??= [])
   const lisible = (l: any) => {
     if (moi === null) return true // clé de service
+    if (table === "studio_evenements") return false // RLS sans politique : serveur seul
     if (TABLES_STUDIO.includes(table)) return proprietairesDe(moi, false).has(l.user_id)
     if (table === "pages") return proprietairesDe(moi, false).has(l.user_id) || l.status === "published"
     if (table === "blocks") return proprietairesDe(moi, false).has((banc.base.pages ?? []).find(p => p.id === l.page_id)?.user_id)
@@ -57,6 +58,7 @@ function requete(table: string, moi: string | null) {
     if (op === "insert") {
       const l = { id: crypto.randomUUID(), ...patch }
       if (!ecrivable(l)) return { data: null, error: { code: "42501", message: "rls" } }
+      if (table === "studio_evenements" && t().some(x => x.cle === l.cle)) return { data: null, error: { code: "23505", message: "duplicate key" } }
       t().push(l)
       return { data: retour ? [{ ...l }] : null, error: null }
     }
@@ -152,6 +154,18 @@ describe("Studio — cloisonnement", () => {
     expect(banc.base.studio_projets[0].faits.message).toBe("")
     expect(banc.base.studio_projets).toHaveLength(1)
     expect(banc.base.studio_supports[0].statut).toBe("a_faire")
+  })
+
+  it("mesure : le premier téléchargement d'une version compte UN pack récupéré, au compte propriétaire, sans contenu", async () => {
+    banc.session = EVE
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    banc.session = ALICE
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    expect(banc.base.studio_evenements).toEqual([expect.objectContaining({ nom: "pack_recupere", cle: `recup:${P}:1`, user_id: "alice", projet_id: P, format: "story" })])
+    expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/Red Fish|Fermeture|2026-12-24/)
+    banc.session = BOB
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
+    expect(banc.base.studio_evenements).toHaveLength(1)
   })
 
   it("un membre editor de l'équipe travaille dans le Studio du propriétaire", async () => {
