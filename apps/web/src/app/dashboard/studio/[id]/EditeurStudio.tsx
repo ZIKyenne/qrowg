@@ -163,6 +163,24 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
   }
 
+  // Tous les fichiers en échec de cette version, l'un après l'autre (le serveur borne les rendus).
+  async function relancerTout() {
+    const enEchec = exports.filter(x => x.statut === "echec" && x.version === serveur.version)
+    if (!enEchec.length) return
+    setEnCours("tout")
+    let ko = 0
+    for (const x of enEchec) {
+      const n = x.ecran ?? 1
+      const r = await genererExport(depart.id, x.format, true, n).catch(() => null)
+      if (!r || !r.ok) { ko++; if (r && !r.ok) { toast.error(r.phrase); break } continue }
+      if (r.export.statut !== "pret") ko++
+      setExports(xs => [...xs.filter(y => !(y.format === x.format && y.version === serveur.version && (y.ecran ?? 1) === n)), { format: x.format, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
+    }
+    setEnCours(null)
+    if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être produits. Réessayez dans un instant.`)
+    else toast.success("Tous les fichiers sont prêts")
+  }
+
   async function trancher(champ: string, choix: "studio" | "site") {
     const r = await trancherConflit(depart.id, serveur.version, champ, choix).catch(() => null)
     if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
@@ -350,6 +368,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </div>
         )
       })}
+      {exports.filter(x => x.statut === "echec" && x.version === serveur.version).length > 1 && (
+        <Button size="sm" variant="secondary" loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Relancer tous les fichiers en échec</Button>
+      )}
       {exports.some(x => x.statut === "echec" && x.version === serveur.version) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un format en échec ne bloque pas les autres : ceux qui sont prêts se téléchargent déjà.</p>}
       <div style={{ borderTop: "1px solid var(--line)", paddingTop: 10 }}>
         <h3 style={{ margin: "0 0 6px", fontSize: 14 }}>À publier vous-même</h3>
