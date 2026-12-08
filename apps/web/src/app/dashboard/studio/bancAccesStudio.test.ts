@@ -383,6 +383,15 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await enregistrerProjet(P, 4, { faits: { qr: "https://piege.test" } })).toMatchObject({ ok: false })
   })
 
+  it("fond blanc de l'A4 : deux valeurs seulement, permis sans page rattachée, jamais par une retouche", async () => {
+    banc.session = ALICE
+    expect(await choisirPhotoEtQr(P, 1, { papier: "rose" as any })).toMatchObject({ ok: false })
+    projet().page_id = null
+    expect(await choisirPhotoEtQr(P, 1, { papier: "clair" })).toMatchObject({ ok: true, projet: { version: 2, faits: { papier: "clair" } } })
+    expect(await choisirPhotoEtQr(P, 2, { papier: "" })).toMatchObject({ ok: true, projet: { faits: { papier: "" } } })
+    expect(await enregistrerProjet(P, 3, { faits: { papier: "clair" } })).toMatchObject({ ok: false })
+  })
+
   it("page non publiée : pas de QR (il mènerait à un mur)", async () => {
     banc.base.pages[0].status = "draft"
     banc.session = ALICE

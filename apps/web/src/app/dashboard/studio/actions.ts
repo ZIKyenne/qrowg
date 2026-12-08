@@ -240,15 +240,21 @@ export async function marquerRelu(projetId: string, versionAttendue: number): Pr
  * de la page du projet (photos publiées, destination du QR). Rien d'autre
  * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
  */
-export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean }): Promise<ReponseProjet> {
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | "" }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
   if (!p.actif) return REFUS_FORMULE
   if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
+  const faits = { ...p.faits }
+  // Le fond de l'affiche ne dépend pas de la page : permis aussi sans page rattachée.
+  if (choix.papier !== undefined) {
+    if (choix.papier !== "clair" && choix.papier !== "") return { ok: false, phrase: "Fond d'affiche inconnu." }
+    faits.papier = choix.papier
+  }
+  if (choix.photo === undefined && choix.qr === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
   const ctx = await contexteDeLaPage(e, p.page_id)
   if (!ctx) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : la photo et le QR viennent de la page." }
-  const faits = { ...p.faits }
   if (choix.photo !== undefined) {
     if (choix.photo && !ctx.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
     faits.photo = choix.photo

@@ -220,7 +220,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
-  async function photoEtQr(choix: { photo?: string; qr?: boolean }) {
+  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | "" }) {
     setEnCours("photo-qr")
     const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
     setEnCours(null)
@@ -237,6 +237,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }) }
         return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
       })}
+      {modeleCourant.formats.includes("a4") && (
+        <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+          <Switch label="Affiche A4 sur fond blanc" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ papier: v ? "clair" : "" })} />
+          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Pour une imprimante de bureau : presque pas d&apos;encre, aucun aplat strié. Vos couleurs sont gardées, assombries juste ce qu&apos;il faut pour se lire sur blanc. Les stories et posts ne changent pas.</p>
+        </div>
+      )}
       <section aria-labelledby="photo-qr" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
         <h3 id="photo-qr" style={{ margin: 0, fontSize: 14 }}>Photo et QR</h3>
         {!page ? (

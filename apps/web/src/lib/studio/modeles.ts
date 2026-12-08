@@ -13,8 +13,9 @@
 //     découpe en plusieurs écrans (« 1/2 », « 2/2 ») plutôt que de rapetisser.
 // Les éléments décoratifs complexes sont verrouillés par défaut. Module PUR.
 
-import { composer, type Element, type FormatId, type Retouches, type Scene } from "./scene"
+import { composer, couleursSures, type Element, type FormatId, type Retouches, type Scene } from "./scene"
 import type { Identite } from "./identite"
+import { couleursPapier } from "./papier"
 import type { Usage } from "./changements"
 import { limite } from "@/lib/limitesDeSaisie"
 import { avecPiedQr, joindre, utile, type Champ, type Modele } from "./gabarit"
@@ -429,7 +430,8 @@ export function sceneDuProjet(m: Modele, format: FormatId, faits: FaitsProjet, i
   const ecran = Math.min(Math.max(1, ctx.ecran ?? 1), ecrans)
   const n = par ? Math.max(1, Math.min(par, (+faits.nombre || 0) - (ecran - 1) * par)) : undefined
   const textes = textesDesFaits(m.usage, faits, { ...ctx, ecran, parEcran: par })
-  return composer(format, elementsDuFormat(m, format, faits, n), textes, identite, retouches[format] ?? {})
+  const encre = format === "a4" && faits.papier === "clair" ? { ...identite, couleurs: couleursPapier(couleursSures(identite.couleurs)) } : identite
+  return composer(format, elementsDuFormat(m, format, faits, n), textes, encre, retouches[format] ?? {})
 }
 
 /** Les éléments que le modèle pose sur ce format pour ces faits (photo choisie, QR de la page). */

@@ -105,8 +105,22 @@ describe("rendu serveur", () => {
       for (let y = 0; y < c; y++) zone.set(rgba.subarray(((y0 + y) * w + x0) * 4, ((y0 + y) * w + x0 + c) * 4), y * c * 4)
       const { default: jsQR } = await import("jsqr")
       expect(jsQR(zone, c, c)?.data).toBe(QR)
-    }, 30_000)
+    }, 90_000) // deux rendus pleine définition : 11-13 s seul, plus de 30 s quand toute la suite tourne
   }
+
+  it("A4 sur fond blanc : le papier reste blanc et le QR imprimé se relit", async () => {
+    const m = MODELES.find(x => x.id === "fermeture-affiche")!
+    const scene = sceneDuProjet(m, "a4", { ...faitsDe(m.usage, RF, "a4"), papier: "clair" }, RF)
+    const qr = scene.elements.find(e => e.genre === "qr")!
+    const k = 1654 / scene.w
+    const { w, rgba } = lirePng(await rendrePng(scene, 1654, chargeur))
+    expect([...rgba.subarray((10 * w + 10) * 4, (10 * w + 10) * 4 + 3)]).toEqual([255, 255, 255]) // coin : aucune encre
+    const x0 = Math.floor(qr.x * k) - 4, y0 = Math.floor(qr.y * k) - 4, c = Math.ceil(qr.w * k) + 8
+    const zone = new Uint8ClampedArray(c * c * 4)
+    for (let y = 0; y < c; y++) zone.set(rgba.subarray(((y0 + y) * w + x0) * 4, ((y0 + y) * w + x0 + c) * 4), y * c * 4)
+    const { default: jsQR } = await import("jsqr")
+    expect(jsQR(zone, c, c)?.data).toBe(QR)
+  }, 90_000)
 
   it("photo : chargée en données inline si autorisée, retirée sinon — jamais d'adresse distante au moteur", async () => {
     const m = MODELES.find(x => x.id === "plat-photo")!
