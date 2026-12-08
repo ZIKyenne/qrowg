@@ -31,8 +31,11 @@ create table if not exists public.studio_preferences (
   updated_at timestamptz not null default now()
 );
 alter table public.studio_preferences enable row level security;
+drop policy if exists "studio_preferences lecture" on public.studio_preferences;
 create policy "studio_preferences lecture" on public.studio_preferences for select using (public.can_read_owner(user_id));
+drop policy if exists "studio_preferences ecriture" on public.studio_preferences;
 create policy "studio_preferences ecriture" on public.studio_preferences for insert with check (public.can_write_owner(user_id));
+drop policy if exists "studio_preferences maj" on public.studio_preferences;
 create policy "studio_preferences maj" on public.studio_preferences for update using (public.can_write_owner(user_id)) with check (public.can_write_owner(user_id));
 
 -- 2) La photo des faits publiés, par page (révision traitée + faits normalisés).
@@ -44,6 +47,7 @@ create table if not exists public.studio_sources (
   publie_le timestamptz not null default now()
 );
 alter table public.studio_sources enable row level security;
+drop policy if exists "studio_sources lecture" on public.studio_sources;
 create policy "studio_sources lecture" on public.studio_sources for select using (public.can_read_owner(user_id));
 
 -- 3) Le travail de fond : une ligne par (page, révision) — clé d'idempotence.
@@ -64,6 +68,7 @@ create table if not exists public.studio_jobs (
 );
 create index if not exists studio_jobs_reprise on public.studio_jobs (statut, maj_le);
 alter table public.studio_jobs enable row level security;
+drop policy if exists "studio_jobs lecture" on public.studio_jobs;
 create policy "studio_jobs lecture" on public.studio_jobs for select using (public.can_read_owner(user_id));
 
 -- 4) Les projets : un par (page, source métier stable, usage).
@@ -93,9 +98,13 @@ create table if not exists public.studio_projets (
 );
 create index if not exists studio_projets_compte on public.studio_projets (user_id, maj_le desc);
 alter table public.studio_projets enable row level security;
+drop policy if exists "studio_projets lecture" on public.studio_projets;
 create policy "studio_projets lecture" on public.studio_projets for select using (public.can_read_owner(user_id));
+drop policy if exists "studio_projets creation" on public.studio_projets;
 create policy "studio_projets creation" on public.studio_projets for insert with check (public.can_write_owner(user_id));
+drop policy if exists "studio_projets maj" on public.studio_projets;
 create policy "studio_projets maj" on public.studio_projets for update using (public.can_write_owner(user_id)) with check (public.can_write_owner(user_id));
+drop policy if exists "studio_projets suppression" on public.studio_projets;
 create policy "studio_projets suppression" on public.studio_projets for delete using (public.can_write_owner(user_id));
 
 -- 5) Versions immuables : ce qui a servi à produire un fichier.
@@ -112,6 +121,7 @@ create table if not exists public.studio_versions (
   primary key (projet_id, version)
 );
 alter table public.studio_versions enable row level security;
+drop policy if exists "studio_versions lecture" on public.studio_versions;
 create policy "studio_versions lecture" on public.studio_versions for select using (public.can_read_owner(user_id));
 
 -- 6) Exports : un par (projet, version, format). Fichier dans le bucket PRIVÉ.
@@ -133,6 +143,7 @@ create table if not exists public.studio_exports (
   unique (projet_id, version, format)
 );
 alter table public.studio_exports enable row level security;
+drop policy if exists "studio_exports lecture" on public.studio_exports;
 create policy "studio_exports lecture" on public.studio_exports for select using (public.can_read_owner(user_id));
 
 -- 7) Suivi par support : publié par le gérant, avec la version diffusée.
@@ -149,8 +160,11 @@ create table if not exists public.studio_supports (
   primary key (projet_id, support)
 );
 alter table public.studio_supports enable row level security;
+drop policy if exists "studio_supports lecture" on public.studio_supports;
 create policy "studio_supports lecture" on public.studio_supports for select using (public.can_read_owner(user_id));
+drop policy if exists "studio_supports maj" on public.studio_supports;
 create policy "studio_supports maj" on public.studio_supports for update using (public.can_write_owner(user_id)) with check (public.can_write_owner(user_id));
+drop policy if exists "studio_supports creation" on public.studio_supports;
 create policy "studio_supports creation" on public.studio_supports for insert with check (public.can_write_owner(user_id));
 
 -- 8) Récapitulatifs : un par (page, révision, destinataire) — jamais deux fois.
@@ -172,6 +186,7 @@ create table if not exists public.studio_envois (
   cree_le timestamptz not null default now()
 );
 alter table public.studio_envois enable row level security;
+drop policy if exists "studio_envois lecture" on public.studio_envois;
 create policy "studio_envois lecture" on public.studio_envois for select using (public.can_read_owner(user_id));
 
 -- 9) Fichiers produits : bucket PRIVÉ, aucune policy utilisateur. Le

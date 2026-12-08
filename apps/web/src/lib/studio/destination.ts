@@ -45,4 +45,17 @@ export function destinationDuStudio(appUrl: string, page: { id: string; slug: st
 }
 
 /** Le QR posé sur une création est-il bien celui que le serveur a calculé ? */
+/**
+ * Au RENDU : un QR ne s'imprime que s'il mène chez QRowg (même origine que
+ * l'application). Quelle que soit la ligne en base, une affiche ne porte jamais
+ * le QR d'un site tiers.
+ */
+export function qrDeConfiance(valeur: unknown, appUrl: string): boolean {
+  if (typeof valeur !== "string" || !valeur) return false
+  try {
+    const u = new URL(valeur), app = new URL(appUrl)
+    return u.origin === app.origin && !u.username && !u.password
+  } catch { return false }
+}
+
 export const qrAutorise = (valeur: unknown, d: Destination | null): boolean => typeof valeur === "string" && !!d && (valeur === d.qr || valeur === d.lien)

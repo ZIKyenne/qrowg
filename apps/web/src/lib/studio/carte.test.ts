@@ -197,3 +197,36 @@ describe("usages à la demande", () => {
     expect(nomDeFichier(baseDuNom({ usage: "cocktail", faits: { titre: "Spritz rouge" } }), "story", 1, "png")).toBe("spritz-rouge-story-v1.png")
   })
 })
+
+// ── Relecture sécurité du 8 décembre : le rendu ne va chercher aucune adresse ──
+
+import { renderToStaticMarkup } from "react-dom/server"
+import { createElement } from "react"
+import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
+import { couleursSures } from "./scene"
+import { qrDeConfiance } from "./destination"
+
+describe("le rendu ne fait appeler aucune adresse", () => {
+  const PIEGE = { ...RF, couleurs: { fond: "url(http://interne.test/a.png)", surface: "#111", texte: "red; background:url(x)", primaire: "url(x)", accent: "#C8102E", discret: "#BDB4A4" } }
+
+  it("couleurs : seul l'hexadécimal passe ; le reste retombe sur des couleurs sûres", () => {
+    expect(couleursSures(PIEGE.couleurs)).toEqual({ fond: "#FFFFFF", surface: "#111", texte: "#111111", primaire: "#111111", accent: "#C8102E", discret: "#BDB4A4" })
+    for (const m of MODELES) for (const f of m.formats) {
+      const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "x" }, PIEGE as Identite)
+      expect(JSON.stringify(s), `${m.id}/${f}`).not.toMatch(/url\(/)
+    }
+  })
+
+  it("aperçu : ni url() dans les styles, ni photo hors du stockage de QRowg", () => {
+    const m = modele("plat-photo", "plat")!
+    const s = sceneDuProjet(m, "post", { ...DENSE.plat, photo: "https://pisteur.test/pixel.png" }, PIEGE as Identite)
+    const html = renderToStaticMarkup(createElement(RenduScene, { scene: s, largeur: 300, polices: POLICES_SERVEUR }))
+    expect(html).not.toMatch(/url\(|pisteur\.test/)
+  })
+
+  it("QR : seulement vers l'origine de l'application", () => {
+    expect(qrDeConfiance("https://qrowg.com/q/abc", "https://qrowg.com")).toBe(true)
+    expect(qrDeConfiance("https://qrowg.com/the-red-fish", "https://qrowg.com/")).toBe(true)
+    for (const v of ["https://qrowg.com.evil.test/q/a", "http://qrowg.com/q/a", "https://user:pw@qrowg.com/q", "javascript:alert(1)", "", null, 42]) expect(qrDeConfiance(v, "https://qrowg.com"), String(v)).toBe(false)
+  })
+})

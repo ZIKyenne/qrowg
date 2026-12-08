@@ -70,6 +70,8 @@ function requete(table: string, moi: string | null) {
     let ls = t().filter(l => lisible(l) && filtres.every(f => f(l)))
     if (tri) ls = [...ls].sort((a, b) => (a[tri!] > b[tri!] ? -1 : 1))
     if (limite !== null) ls = ls.slice(0, limite)
+    // La jointure que fait PostgREST pour `team_members.select("teams(owner_id)")`.
+    if (table === "team_members") ls = ls.map(l => ({ ...l, teams: (banc.base.teams ?? []).find(x => x.id === l.team_id) ?? null }))
     return { data: JSON.parse(JSON.stringify(ls)), error: null }
   }
   const q: any = {
@@ -108,6 +110,8 @@ import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enre
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
 const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
 const EVE = { id: "eve", email: "eve@resto.test" }       // membre editor de l'équipe d'Alice
+const VIC = { id: "vic", email: "vic@resto.test" }       // membre LECTEUR (viewer) de l'équipe d'Alice
+const ADA = { id: "ada", email: "ada@resto.test" }       // membre admin de l'équipe d'Alice
 const P = "11111111-1111-4111-8111-111111111111"
 const FAITS = { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "", nom: "The Red Fish", adresse: "", instagram: "" }
 const ID = { nom: "The Red Fish", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#0B0B0B", surface: "#0B0B0B", texte: "#F2E8D5", primaire: "#C8102E", accent: "#C8102E", discret: "#BDB4A4" } }
@@ -121,7 +125,7 @@ beforeEach(() => {
   banc.base = {
     profiles: [{ id: "alice", plan: "business" }, { id: "bob", plan: "business" }, { id: "eve", plan: "free" }],
     teams: [{ id: "t1", owner_id: "alice" }],
-    team_members: [{ team_id: "t1", user_id: "eve", role: "editor" }],
+    team_members: [{ team_id: "t1", user_id: "eve", role: "editor" }, { team_id: "t1", user_id: "vic", role: "viewer" }, { team_id: "t1", user_id: "ada", role: "admin" }],
     studio_projets: [{ id: P, user_id: "alice", page_id: null, usage: "fermeture", source_type: "page", source_cle: "fermeture-x", revision_source: 2, modele_id: "fermeture-affiche", modele_version: 1, identite: ID, faits_origine: { ...FAITS }, faits: { ...FAITS }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret" }],
     studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
     studio_supports: [{ projet_id: P, support: "story", user_id: "alice", statut: "a_faire", historique: [] }],
@@ -216,6 +220,46 @@ describe("Studio — cloisonnement", () => {
     expect(await renvoyerConfirmation(), "sans secret serveur, aucun lien n'est signé").toEqual({ ok: true, confirmation: "sans_secret" })
     vi.unstubAllEnvs()
     expect(await enregistrerPreferences({ destinataire: "pas-une-adresse" })).toMatchObject({ ok: false })
+  })
+})
+
+describe("Studio — rôles d'équipe (relecture sécurité du 8 décembre)", () => {
+  it("un LECTEUR voit, mais n'écrit, ne rend, ne prépare et n'envoie rien", async () => {
+    banc.session = VIC
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    const role = { ok: false, phrase: expect.stringMatching(/consulter le Studio, pas de le modifier/) }
+    expect(await genererExport(P, "post")).toEqual(role)
+    expect(await enregistrerProjet(P, 1, { faits: { message: "lecteur" } })).toEqual(role)
+    expect(await marquerSupport(P, "story", "publie")).toEqual(role)
+    expect(await dupliquerProjet(P)).toEqual(role)
+    expect(await enregistrerPreferences({ modes: { fermeture: "auto" } })).toEqual(role)
+    expect(await creerManuellement("plat", "plat-ardoise", { titre: "x" })).toEqual(role)
+    expect(banc.rendus).toBe(0)
+    expect(banc.base.studio_projets).toHaveLength(1)
+    expect(banc.base.studio_projets[0].faits.message).toBe("")
+  })
+
+  it("un ÉDITEUR règle les modes, pas l'envoi (destinataire, envoi automatique, mention sanitaire)", async () => {
+    banc.session = EVE
+    expect(await enregistrerPreferences({ modes: { fermeture: "auto" } })).toMatchObject({ ok: true })
+    const reglages = { ok: false, phrase: expect.stringMatching(/propriétaire du compte ou un administrateur/) }
+    expect(await enregistrerPreferences({ destinataire: "eve@resto.test" }), "se désigner destinataire des récaps").toEqual(reglages)
+    expect(await enregistrerPreferences({ envoiAuto: true })).toEqual(reglages)
+    expect(await enregistrerPreferences({ mentionAlcool: false })).toEqual(reglages)
+    expect(banc.base.studio_preferences[0].destinataire ?? null).toBeNull()
+    expect(await renvoyerConfirmation()).toEqual(reglages)
+  })
+
+  it("un ADMIN règle l'envoi, mais sa propre adresse n'est pas confirmée d'office (seule celle du propriétaire l'est)", async () => {
+    banc.session = ADA
+    expect(await enregistrerPreferences({ destinataire: "ada@resto.test" })).toMatchObject({ ok: true, destinataireConfirme: false })
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ destinataire: "alice@resto.test" })).toMatchObject({ ok: true, destinataireConfirme: true })
+  })
+
+  it("toute écriture passe par le serveur, après le contrôle du rôle (aucune par le client du navigateur)", async () => {
+    const src = (await import("node:fs")).readFileSync(new URL("./actions.ts", import.meta.url), "utf8")
+    expect(src.match(/e\.supabase\.from\("studio_[a-z]+"\)\.(update|insert|upsert|delete)/g) ?? []).toEqual([])
   })
 })
 

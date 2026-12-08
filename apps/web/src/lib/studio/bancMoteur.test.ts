@@ -454,6 +454,25 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
   })
 })
 
+// ── Relecture sécurité : le QR imprimé ne mène que chez QRowg ───────────────
+
+describe("Studio — QR imprimé", () => {
+  it("une ligne qui porterait le QR d'un site tiers : l'affiche sort SANS QR ; celui de QRowg passe", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const p = base.studio_projets[0]
+    const scenes: any[] = []
+    const espion = { ...deps, rendre: async (s: any) => { scenes.push(s); return deps.rendre(s) } }
+    p.faits = { ...p.faits, qr: "https://hameconnage.test/q" }; p.version = 2
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(scenes.at(-1).elements.some((e: any) => e.genre === "qr")).toBe(false)
+    p.faits = { ...p.faits, qr: "https://qrowg.com/q/tableRF" }; p.version = 3
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(scenes.at(-1).elements.some((e: any) => e.genre === "qr")).toBe(true)
+  })
+})
+
 // ── Mesure de l'usage ────────────────────────────────────────────────────────
 
 describe("Studio — mesure de l'usage (événements invariants)", () => {

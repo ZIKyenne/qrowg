@@ -157,6 +157,21 @@ export function ajuster(texte: string, wPx: number, hPx: number, taillePx: numbe
 
 const borne = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 
+const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i
+const hex = (v: unknown, repli: string) => (typeof v === "string" && HEX.test(v.trim()) ? v.trim() : repli)
+
+/**
+ * Les couleurs telles que le moteur de rendu les reçoit : hexadécimales, rien
+ * d'autre. Une valeur comme `url(https://…)` ferait TÉLÉCHARGER cette adresse
+ * par le moteur (satori traite `background: url()` comme une image) et par le
+ * navigateur de l'aperçu. Revalidées ici, au rendu, quelle que soit leur
+ * provenance (page, réglages, ligne en base).
+ */
+export function couleursSures(c: Partial<Record<keyof Identite["couleurs"], unknown>> | null | undefined): Identite["couleurs"] {
+  const fond = hex(c?.fond, "#FFFFFF"), texte = hex(c?.texte, "#111111")
+  return { fond, surface: hex(c?.surface, fond), texte, primaire: hex(c?.primaire, texte), accent: hex(c?.accent, texte), discret: hex(c?.discret, texte) }
+}
+
 export function composer(
   formatId: FormatId,
   elements: readonly Element[],
@@ -165,7 +180,7 @@ export function composer(
   retouches: Record<string, Retouche> = {},
 ): Scene {
   const f = FORMATS[formatId]
-  const c = identite.couleurs
+  const c = couleursSures(identite.couleurs)
   const couleur = (r: Role | undefined, repli: string) => (r ? c[r] : repli)
   const poses: ElementPose[] = []
   for (const e of elements) {

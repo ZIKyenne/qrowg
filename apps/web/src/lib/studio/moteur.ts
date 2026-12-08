@@ -35,6 +35,7 @@ import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS
 import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
 import { FORMATS, type FormatId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
+import { qrDeConfiance } from "./destination"
 
 type Base = any
 export const BUCKET = "studio-exports"
@@ -270,7 +271,7 @@ async function figerVersion(admin: Base, p: any) {
   await admin.from("studio_versions").insert({ projet_id: p.id, version: p.version, user_id: p.user_id, modele_id: p.modele_id, modele_version: p.modele_version, faits: p.faits, retouches: p.retouches, identite: p.identite })
 }
 
-export async function assurerExport(admin: Base, projetId: string, format: FormatId, deps: Dependances = {}, relancer = false, ecran = 1): Promise<EtatExport> {
+export async function assurerExport(admin: Base, projetId: string, format: FormatId, deps: Dependances = {}, _relancer = false, ecran = 1): Promise<EtatExport> {
   const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
   if (!p) return { format, ecran, statut: "echec", fichier: null, erreur: "Projet introuvable." }
   const m = modele(p.modele_id, p.usage)
@@ -281,8 +282,9 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
 
   const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).eq("ecran", ecran).maybeSingle()
   if (ex?.statut === "pret") return { format, ecran, statut: "pret", fichier: ex.fichier }
-  // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement.
-  if (ex?.statut === "en_cours" && !relancer && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
+  // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement —
+  // « relancer » compris : relancer reprend un échec, il ne double pas un rendu en cours.
+  if (ex?.statut === "en_cours" && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
 
   let id = ex?.id as string | undefined
   const tentative = (ex?.tentatives ?? 0) + 1
@@ -298,7 +300,9 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
   const mesure = (nom: "export_reussi" | "export_echoue", octets?: number) =>
     evenement(nom, `export:${id}:${tentative}`, p.user_id, { projet_id: p.id, usage: p.usage, format, duree_ms: Date.now() - debut, octets })
   try {
-    const scene = sceneDuProjet(m, format, p.faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
+    // Le QR imprimé ne mène que chez QRowg, quoi que contienne la ligne.
+    const faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, envDuServeur().appUrl) ? { ...p.faits, qr: "" } : p.faits
+    const scene = sceneDuProjet(m, format, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
     const f = await (deps.rendre ?? rendreParDefaut)(scene)
     const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)
     const chemin = `${p.user_id}/${p.id}/v${p.version}/${fichier}`

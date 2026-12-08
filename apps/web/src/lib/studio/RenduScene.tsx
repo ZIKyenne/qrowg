@@ -9,6 +9,14 @@
 // Aucun hook, aucune mesure : il pose ce que la scène a décidé.
 
 import type { Scene } from "./scene"
+import { photoAutorisee, prefixeDesImages } from "./photo"
+
+/**
+ * Une photo ne se charge que si elle est déjà en données (rendu serveur) ou
+ * hébergée dans le stockage des images de page de QRowg : l'aperçu ne va
+ * chercher aucune adresse tierce, même si une ligne en base en contenait une.
+ */
+const photoAffichable = (src: string) => /^data:image\/(png|jpeg);base64,/.test(src) || photoAutorisee(src, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL))
 
 export type PolicesDuRendu = { titreSerif: string; titreSans: string; corps: string }
 export const POLICES_SERVEUR: PolicesDuRendu = { titreSerif: "Cormorant", titreSans: "DMSans", corps: "DMSans" }
@@ -17,22 +25,22 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
   const k = largeur / scene.w
   const hauteur = Math.round(scene.h * k)
   return (
-    <div style={{ width: largeur, height: hauteur, display: "flex", position: "relative", background: scene.fond, overflow: "hidden" }}>
+    <div style={{ width: largeur, height: hauteur, display: "flex", position: "relative", backgroundColor: scene.fond, overflow: "hidden" }}>
       {scene.elements.map(e => {
         const base = { position: "absolute" as const, left: e.x * k, top: e.y * k, width: e.w * k, height: e.h * k, display: "flex" }
         const contour = selection === e.id ? { outline: `${Math.max(1, 2 * k * 2)}px dashed #C9A84C`, outlineOffset: 2 } : {}
         if (e.genre === "photo" && e.photo) {
           return (
-            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, background: e.fond ?? "transparent", borderRadius: e.rayon * k, overflow: "hidden" }}>
+            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, backgroundColor: e.fond ?? "transparent", borderRadius: e.rayon * k, overflow: "hidden" }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- le moteur serveur ne connaît que <img> */}
-              <img src={e.photo.src} alt="" width={Math.round(e.w * k)} height={Math.round(e.h * k)}
-                style={{ width: e.w * k, height: e.h * k, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%` }} />
+              {photoAffichable(e.photo.src) && <img src={e.photo.src} alt="" width={Math.round(e.w * k)} height={Math.round(e.h * k)}
+                style={{ width: e.w * k, height: e.h * k, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%` }} />}
             </div>
           )
         }
         if (e.genre === "qr" && e.qr) {
           return (
-            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, background: e.qr.clair, borderRadius: e.rayon * k }}>
+            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, backgroundColor: e.qr.clair, borderRadius: e.rayon * k }}>
               <svg width={e.w * k} height={e.h * k} viewBox={`0 0 ${e.qr.modules} ${e.qr.modules}`} shapeRendering="crispEdges">
                 <path d={e.qr.chemin} fill={e.qr.sombre} />
               </svg>
@@ -43,7 +51,7 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
           return (
             <div key={e.id} data-element={e.id} style={{
               ...base, ...contour,
-              background: e.fond ?? "transparent",
+              backgroundColor: e.fond ?? "transparent",
               // Le moteur serveur refuse une propriété présente mais `undefined` : on ne la pose que si elle existe.
               ...(e.bordure ? { border: `${Math.max(1, e.epaisseur * k)}px solid ${e.bordure}` } : {}),
               borderRadius: e.rayon * k,

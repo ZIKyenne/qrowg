@@ -4,11 +4,15 @@
 //   1. session obligatoire ;
 //   2. la ressource est lue SOUS RLS (propriétaire ou membre d'équipe) — un
 //      identifiant d'un autre espace ne lit rien et n'écrit rien ;
-//   3. les mutations de projet passent par le client de session (RLS
-//      `can_write_owner`) et sont conditionnées à la version lue : deux onglets
-//      ne s'écrasent pas, le second reçoit la version distante ;
-//   4. la clé de service ne sert qu'APRÈS cette vérification : rendre un
-//      fichier, lire le stockage privé, exécuter une tâche.
+//   3. toute action qui écrit, rend ou envoie exige un RÔLE d'écriture sur le
+//      compte (`roleSur` : propriétaire, admin ou éditeur — jamais « lecteur »),
+//      et les réglages d'envoi (destinataire, envoi automatique, mention
+//      sanitaire) le rôle admin ou propriétaire ;
+//   4. SEUL LE SERVEUR ÉCRIT (clé de service, après 1-3) : la base n'ouvre
+//      aucune écriture directe au navigateur sur les tables du Studio
+//      (migration du 10 décembre). Les mutations de projet restent
+//      conditionnées à la version lue : deux onglets ne s'écrasent pas ;
+//   5. les opérations coûteuses (rendu, préparation, envoi) sont plafonnées.
 // Les entrées sont validées ici (faits bornés par le modèle, retouches bornées,
 // formats et supports connus). Les phrases rendues sont écrites pour le gérant.
 
@@ -25,19 +29,40 @@ import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudi
 import { envoyerParDefaut } from "@/lib/studio/moteur"
 import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
+import { roleAtLeast, ROLE_RANK, type TeamRole } from "@/lib/team"
+import { createHash } from "node:crypto"
 
 type Refus = { ok: false; phrase: string }
 const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 const REFUS_ACCES: Refus = { ok: false, phrase: "Cette création est introuvable, ou votre compte n'y a pas accès." }
 const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos créations restent consultables, mais aucune nouvelle n'est générée." }
 const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
+const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
+const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs, l'envoi automatique et la mention sanitaire se règlent par le propriétaire du compte ou un administrateur de l'équipe." }
+const REFUS_DEBIT: Refus = { ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes." }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** Le rôle de la personne connectée sur ce compte : « owner », son rôle d'équipe, ou null. */
+async function roleSur(e: Espace, proprietaire: string): Promise<TeamRole | null> {
+  if (proprietaire === e.userId) return "owner"
+  const { data: equipes } = await e.admin.from("teams").select("id").eq("owner_id", proprietaire)
+  const ids = (equipes ?? []).map((x: any) => x.id as string)
+  if (!ids.length) return null
+  const { data: membres } = await e.admin.from("team_members").select("role").eq("user_id", e.userId).in("team_id", ids)
+  const roles: TeamRole[] = (membres ?? []).map((x: any) => x.role as TeamRole).filter((r: TeamRole) => r in ROLE_RANK)
+  return roles.sort((a: TeamRole, b: TeamRole) => ROLE_RANK[b] - ROLE_RANK[a])[0] ?? null
+}
+const peutEcrire = async (e: Espace, proprietaire: string) => roleAtLeast(await roleSur(e, proprietaire), "editor")
+/** Plafond par compte : vrai si l'opération peut partir. */
+const dansLeDebit = (quoi: string, proprietaire: string, max: number) => rateLimit(`studio-${quoi}:${proprietaire}`, max, 3600_000)
 
 async function ouvrir(projetId: string): Promise<{ e: Espace; p: Record<string, any> & { actif: boolean } } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   const p = await projetAccessible(e, projetId)
   if (!p) return REFUS_ACCES
+  // Toutes les actions sur un projet écrivent, rendent ou décident : un lecteur s'arrête ici.
+  if (!(await peutEcrire(e, p.user_id))) return REFUS_ROLE
   return { e, p }
 }
 
@@ -98,7 +123,7 @@ async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: 
   // L'état n'est jamais saisi : il se calcule (conflit, retrait, date à confirmer, relecture).
   const fusion = { conflits: [], a_confirmer: [], ...p, ...patch, version: versionAttendue + 1 } as unknown as Projet
   patch = { ...patch, etat: etatDuProjet(fusion) }
-  const { data, error } = await e.supabase.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() })
+  const { data, error } = await e.admin.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() })
     .eq("id", p.id).eq("version", versionAttendue).select("*")
   if (error) return REFUS_RESEAU
   if (!data?.length) {
@@ -182,7 +207,7 @@ export async function trancherLeRetrait(projetId: string, versionAttendue: numbe
   if (!r) return { ok: false, phrase: decision.choix === "reporter" ? "Choisissez la nouvelle date." : "Cette création n'attend pas de décision." }
   if (r.etat === "ecarte") {
     // Rien n'est annoncé : la création est mise de côté, sans nouvelle version.
-    const { data, error } = await e.supabase.from("studio_projets").update({ etat: "ecarte", alertes: r.alertes, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
+    const { data, error } = await e.admin.from("studio_projets").update({ etat: "ecarte", alertes: r.alertes, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
     if (error || !data?.length) return REFUS_RESEAU
     const m = modele(p.modele_id, p.usage)
     if (m) await assurerSupports(e.admin, p.id, p.user_id, await formatsSuivis(e, p.id, m.formats), p.version, data[0])
@@ -202,7 +227,7 @@ export async function marquerRelu(projetId: string, versionAttendue: number): Pr
   const { e, p } = o
   if (!Number.isInteger(versionAttendue) || p.version !== versionAttendue) return { ok: false, phrase: "Une version plus récente existe : relisez-la avant de la confirmer." }
   const suivant = { ...p, relu_version: versionAttendue } as unknown as Projet
-  const { data, error } = await e.supabase.from("studio_projets").update({ relu_version: versionAttendue, etat: etatDuProjet(suivant), maj_le: new Date().toISOString() })
+  const { data, error } = await e.admin.from("studio_projets").update({ relu_version: versionAttendue, etat: etatDuProjet(suivant), maj_le: new Date().toISOString() })
     .eq("id", p.id).eq("version", versionAttendue).select("*")
   if (error) return REFUS_RESEAU
   if (!data?.length) return { ok: false, phrase: "Une version plus récente existe : relisez-la avant de la confirmer." }
@@ -254,6 +279,7 @@ export async function genererExport(projetId: string, format: string, relancer =
   if (!o.p.actif) return REFUS_FORMULE
   if (!FORMAT_IDS.includes(format as FormatId)) return { ok: false, phrase: "Format inconnu." }
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > 99) return { ok: false, phrase: "Écran inconnu." }
+  if (!(await dansLeDebit("rendu", o.p.user_id, 60))) return REFUS_DEBIT
   const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer, ecran)
   revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
@@ -278,10 +304,10 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   const patch = statut === "publie"
     ? { statut, version_publiee: p.version, publie_le: quand, a_relire: false, historique }
     : { statut, a_relire: false, historique }
-  const { data, error } = await e.supabase.from("studio_supports").update(patch).eq("projet_id", p.id).eq("support", support).select("support")
+  const { data, error } = await e.admin.from("studio_supports").update(patch).eq("projet_id", p.id).eq("support", support).select("support")
   if (error) return REFUS_RESEAU
   if (!data?.length) {
-    const { error: e2 } = await e.supabase.from("studio_supports").insert({ projet_id: p.id, support, user_id: p.user_id, ...patch })
+    const { error: e2 } = await e.admin.from("studio_supports").insert({ projet_id: p.id, support, user_id: p.user_id, ...patch })
     if (e2) return REFUS_RESEAU
   }
   revalidatePath(`/dashboard/studio/${projetId}`)
@@ -301,7 +327,7 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
     source_type: "manuel", source_cle: `manuel-${crypto.randomUUID()}`, revision_source: 0,
     faits_origine: { ...p.faits }, conflits: [], alertes: [], version: 1, etat: "pret", relu_version: null,
   }
-  const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne(copie), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
+  const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne(copie), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
   const m = modele(p.modele_id, p.usage)
   // Les statuts de publication et d'envoi repartent de zéro.
@@ -314,6 +340,8 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
+  if (!(await peutEcrire(e, e.proprietaire))) return REFUS_ROLE
+  if (!(await dansLeDebit("creation", e.proprietaire, 30))) return REFUS_DEBIT
   if (!USAGES_STUDIO.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
   if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)
@@ -341,7 +369,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
     if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
-  const { data, error } = await e.supabase.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()
+  const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
   const formats = (preferencesLues(prefs).formats[usage as Usage] ?? []).filter(f => m.formats.includes(f))
   await assurerSupports(e.admin, data.id, e.proprietaire, formats.length ? formats : m.formats, 1, p)
@@ -358,6 +386,8 @@ export async function confirmerProposition(tacheId: string): Promise<{ ok: true;
   if (!UUID.test(tacheId)) return REFUS_ACCES
   const { data: t } = await e.supabase.from("studio_jobs").select("id, user_id, statut").eq("id", tacheId).maybeSingle()
   if (!t) return REFUS_ACCES
+  if (!(await peutEcrire(e, t.user_id))) return REFUS_ROLE
+  if (!(await dansLeDebit("preparation", t.user_id, 20))) return REFUS_DEBIT
   const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", t.user_id).maybeSingle()
   const { canStudio } = await import("@/lib/plans")
   if (!canStudio(prof?.plan)) return REFUS_FORMULE
@@ -374,7 +404,10 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   const { data: page } = await e.supabase.from("pages").select("id, user_id").eq("id", pageId).maybeSingle()
   const { data: bloc } = await e.supabase.from("blocks").select("id").eq("page_id", pageId).limit(1).maybeSingle()
   if (!page || !bloc) return REFUS_ACCES
+  // La lecture sous RLS ne suffit pas : la page doit être celle d'un compte où l'on peut ÉCRIRE.
+  if (!(await peutEcrire(e, page.user_id))) return REFUS_ROLE
   if (quoi !== "fermeture" && quoi !== "soirees" && quoi !== "horaires") return REFUS_ACCES
+  if (!(await dansLeDebit("preparation", page.user_id, 20))) return REFUS_DEBIT
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande)
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
@@ -389,8 +422,13 @@ export async function envoyerLeRecap(tacheId: string): Promise<{ ok: true; statu
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!UUID.test(tacheId)) return REFUS_ACCES
-  const { data: t } = await e.supabase.from("studio_jobs").select("id").eq("id", tacheId).maybeSingle()
+  const { data: t } = await e.supabase.from("studio_jobs").select("id, user_id").eq("id", tacheId).maybeSingle()
   if (!t) return REFUS_ACCES
+  if (!(await peutEcrire(e, t.user_id))) return REFUS_ROLE
+  const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", t.user_id).maybeSingle()
+  const { canStudio } = await import("@/lib/plans")
+  if (!canStudio(prof?.plan)) return REFUS_FORMULE
+  if (!(await dansLeDebit("envoi", t.user_id, 10))) return REFUS_DEBIT
   const r = await preparerRecap(e.admin, tacheId, envDuServeur(), {}, true)
   revalidatePath("/dashboard/studio")
   return { ok: true, statut: r.statut, raison: r.raison }
@@ -410,6 +448,9 @@ async function demanderConfirmation(e: Espace, adresse: string): Promise<Confirm
   if (!lien) return "sans_secret"
   if (env.envoi !== "1" || !env.resendKey) return "coupee"
   if (!(await rateLimit(`studio-destinataire:${e.proprietaire}`, 5, 3600_000))) return "limite"
+  // Et par adresse visée, tous comptes confondus : une boîte ne reçoit pas plus de 3 demandes par jour.
+  const cible = createHash("sha256").update(adresse.trim().toLowerCase()).digest("hex").slice(0, 32)
+  if (!(await rateLimit(`studio-destinataire-cible:${cible}`, 3, 86_400_000))) return "limite"
   const { data: page } = await e.admin.from("pages").select("title").eq("user_id", e.proprietaire).eq("status", "published").order("created_at", { ascending: true }).limit(1).maybeSingle()
   const m = emailDeConfirmation({ commerce: page?.title ?? "", lien })
   const heure = Math.floor(Date.now() / 3600_000) // une clé par heure : un renvoi volontaire plus tard repart
@@ -424,6 +465,7 @@ export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: 
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
+  if (!roleAtLeast(await roleSur(e, e.proprietaire), "admin")) return REFUS_REGLAGES
   const { data } = await e.supabase.from("studio_preferences").select("destinataire, destinataire_confirme_le").eq("user_id", e.proprietaire).maybeSingle()
   if (!data?.destinataire || !emailValide(data.destinataire)) return { ok: false, phrase: "Aucune adresse à confirmer." }
   if (data.destinataire_confirme_le) return { ok: false, phrase: "Cette adresse est déjà confirmée." }
@@ -434,7 +476,17 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
+  const role = await roleSur(e, e.proprietaire)
+  if (!roleAtLeast(role, "editor")) return REFUS_ROLE
   const { data: actuel } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
+  // Les réglages d'ENVOI (à qui, quand, avec quelle mention) : admin ou propriétaire seulement.
+  const change = (a: unknown, b: unknown) => a !== undefined && a !== b
+  const actuelDest = String(actuel?.destinataire ?? "").trim().toLowerCase()
+  if ((entree.destinataire !== undefined && entree.destinataire.trim().toLowerCase() !== actuelDest)
+    || change(entree.envoiAuto, actuel?.envoi_auto ?? false)
+    || change(entree.mentionAlcool, actuel?.mention_alcool ?? true)) {
+    if (!roleAtLeast(role, "admin")) return REFUS_REGLAGES
+  }
   const base = preferencesLues(actuel)
   const modes: Record<string, Mode> = { ...base.modes } as Record<string, Mode>
   const formats: Record<string, FormatId[]> = { ...base.formats } as Record<string, FormatId[]>
@@ -458,9 +510,10 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
     if (d && !emailValide(d)) return { ok: false, phrase: "Cette adresse e-mail n'est pas valide." }
     if ((d || null) !== destinataire) {
       destinataire = d || null
-      // Pendant le pilote, seule l'adresse de connexion (déjà vérifiée) est confirmée d'office.
-      // Toute autre adresse attend le clic de sa destinataire (lien signé).
-      confirme = d && d.toLowerCase() === e.email.toLowerCase() ? new Date().toISOString() : null
+      // Seule l'adresse de connexion du PROPRIÉTAIRE (vérifiée à l'inscription) est confirmée
+      // d'office. Toute autre adresse — celle d'un membre comprise — attend le clic de sa
+      // destinataire (lien signé).
+      confirme = d && role === "owner" && d.toLowerCase() === e.email.toLowerCase() ? new Date().toISOString() : null
       aConfirmer = !!d && !confirme
     }
   }
@@ -472,8 +525,8 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
     mention_alcool: typeof entree.mentionAlcool === "boolean" ? entree.mentionAlcool : actuel?.mention_alcool ?? true,
   }
   const { error } = actuel
-    ? await e.supabase.from("studio_preferences").update(ligne).eq("user_id", e.proprietaire)
-    : await e.supabase.from("studio_preferences").insert(ligne)
+    ? await e.admin.from("studio_preferences").update(ligne).eq("user_id", e.proprietaire)
+    : await e.admin.from("studio_preferences").insert(ligne)
   if (error) return REFUS_RESEAU
   const confirmation = aConfirmer && destinataire ? await demanderConfirmation(e, destinataire) : undefined
   revalidatePath("/dashboard/studio")

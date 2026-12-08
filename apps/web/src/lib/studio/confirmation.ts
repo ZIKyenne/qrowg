@@ -27,7 +27,8 @@ import { escapeHtml } from "@/lib/escapeHtml"
 export const DUREE_DU_LIEN_MS = 7 * 24 * 3600 * 1000
 const ID = /^[A-Za-z0-9-]{1,64}$/ // un identifiant de compte (UUID en base) ; la sécurité tient à l'empreinte, pas au format
 
-export const secretDuStudio = (): string => process.env.STUDIO_SECRET || process.env.CRON_SECRET || ""
+/** Un secret DÉDIÉ : faire tourner le secret des crons ne doit pas invalider les liens partis. */
+export const secretDuStudio = (): string => process.env.STUDIO_SECRET || ""
 
 export function empreinteDuLien(compte: string, adresse: string, echeance: number, secret: string): string {
   return createHmac("sha256", secret).update(`studio-destinataire:${compte}:${adresse.trim().toLowerCase()}:${echeance}`).digest("base64url")

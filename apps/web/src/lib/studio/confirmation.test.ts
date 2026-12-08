@@ -128,6 +128,18 @@ describe("confirmer : le geste écrit, et seulement pour l'adresse signée", () 
   })
 })
 
+describe("secret", () => {
+  it("un secret DÉDIÉ : le secret des crons ne signe pas les liens", async () => {
+    const { secretDuStudio } = await import("./confirmation")
+    const avant = { s: process.env.STUDIO_SECRET, c: process.env.CRON_SECRET }
+    process.env.STUDIO_SECRET = ""; process.env.CRON_SECRET = "cron"
+    expect(secretDuStudio()).toBe("")
+    process.env.STUDIO_SECRET = "dedie"
+    expect(secretDuStudio()).toBe("dedie")
+    process.env.STUDIO_SECRET = avant.s; process.env.CRON_SECRET = avant.c
+  })
+})
+
 describe("garde : ouvrir le lien ne confirme rien", () => {
   const lire = (p: string) => fs.readFileSync(path.join(__dirname, "../..", p), "utf8")
   it("la page ne fait que LIRE ; seule l'action postée par le bouton écrit", () => {
