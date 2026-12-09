@@ -11,7 +11,7 @@ import { useTravailNonEnregistre } from "@/lib/useTravailNonEnregistre"
 import { ButtonLink } from "@/components/ui/Button"
 import Vignette from "@/components/Vignette"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { margeReelleMm } from "./ajustement"
+import { margeReelleMm, partQrMax, type Pastille } from "./ajustement"
 import { modulesPourCharge } from "../qr-codes/margeQr"
 import { relireUnFichier, phraseDeRelecture } from "@/lib/relectureQr"
 import { pdfDuQrVectoriel } from "@/lib/pdfVectoriel"
@@ -35,7 +35,7 @@ import { sceneLayers, paletteFromStyle } from "./mockup"
 import type { PrintTemplate, TemplateVariant } from "./templates"
 import { printPreflight, hexContrastRatio } from "../qr-codes/printPreflight"
 import { color as C, radius as R } from "./tokens"
-import { partQrMax, type Pastille } from "./ajustement"
+import { lienDeCredit } from "@/lib/unsplash"
 import { bandeApercuMobile, dimensionsApercuMobile, legendeVisible, vhFeuilleMax, estPaysage, largeurTiroirPaysage, largeurApercuMobile, HAUT_BARRE_PAYSAGE } from "./apercuMobile"
 import { nomDuQrSitue } from "@/lib/nomDuQr"
 import { effetDe, serveurAFait, refusDuServeur, refusDeLaBase } from "@/lib/effetConfirme"
@@ -234,11 +234,11 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   const [qrDy, setQrDy] = useState(0)                  // décalage fin du QR en Y (-1..1)
   const [bgImage, setBgImage] = useState<string | null>(null)  // photo de fond optionnelle (data URL ou URL Unsplash)
   const [bgSearch, setBgSearch] = useState("")                 // recherche de photos (Unsplash via /api/unsplash)
-  const [bgPhotos, setBgPhotos] = useState<{ id: string; thumb: string; regular: string; author: string }[]>([])
+  const [bgPhotos, setBgPhotos] = useState<{ id: string; thumb: string; regular: string; author: string; authorUrl?: string }[]>([])
   const [bgLoading, setBgLoading] = useState(false)
   const [bgMsg, setBgMsg] = useState("")
   const [refusDesign, setRefusDesign] = useState<string | null>(null)
-  const [bgCredit, setBgCredit] = useState("")
+  const [bgCredit, setBgCredit] = useState(""), [bgCreditUrl, setBgCreditUrl] = useState("")   // crédit Unsplash : nom + profil
   const [titleColor, setTitleColor] = useState("")     // couleurs par élément ("" = auto/thème)
   const [subColor, setSubColor] = useState("")
   const [ctaColor, setCtaColor] = useState("")
@@ -596,7 +596,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     return ""
   })()
   function captureDesign(): Record<string, any> {
-    return { v: 2, itemId, styleId, fond, masques, layoutId, sizeId, accent, bgFinish, frame, titleCase, titleWeight, qrBadge, qrPos, qrScale, blockY, qrDx, qrDy, qrFree, qrFx, qrFy, contentFree, eCorner, eAccent, eTypo, eAlign, eTitle, ePad, titleColor, subColor, ctaColor, logo, logoUrl, bgImage, bgCredit, brandText, subtitle, message, ctaText, qrSource, qrPickId, qrPng, freeEls }
+    return { v: 2, itemId, styleId, fond, masques, layoutId, sizeId, accent, bgFinish, frame, titleCase, titleWeight, qrBadge, qrPos, qrScale, blockY, qrDx, qrDy, qrFree, qrFx, qrFy, contentFree, eCorner, eAccent, eTypo, eAlign, eTitle, ePad, titleColor, subColor, ctaColor, logo, logoUrl, bgImage, bgCredit, bgCreditUrl, brandText, subtitle, message, ctaText, qrSource, qrPickId, qrPng, freeEls }
   }
   function restoreDesign(c: Record<string, any>) {
     if (!c || typeof c !== "object") return
@@ -612,7 +612,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     if (typeof c.qrDx === "number") setQrDx(c.qrDx); if (typeof c.qrDy === "number") setQrDy(c.qrDy)
     if (typeof c.eTitle === "number") setETitle(c.eTitle); if (typeof c.ePad === "number") setEPad(c.ePad)
     setTitleColor(c.titleColor || ""); setSubColor(c.subColor || ""); setCtaColor(c.ctaColor || "")
-    if (c.logo) setLogo(c.logo); setLogoUrl(c.logoUrl ?? null); setBgImage(c.bgImage ?? null); setBgCredit(c.bgCredit || "")
+    if (c.logo) setLogo(c.logo); setLogoUrl(c.logoUrl ?? null); setBgImage(c.bgImage ?? null); setBgCredit(c.bgCredit || ""); setBgCreditUrl(c.bgCreditUrl || "")
     setBrandText(c.brandText || BRANDNAMES[0]); setSubtitle(c.subtitle || ""); setMessage(c.message || ""); setCtaText(c.ctaText || "")
     if (c.qrSource) setQrSource(c.qrSource); if (c.qrPickId) setQrPickId(c.qrPickId); setQrPng(c.qrPng ?? null)
     setFreeEls(Array.isArray(c.freeEls) ? c.freeEls : [])
@@ -634,7 +634,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   // ── Annuler / Rétablir (historique du design complet) ───────────────────────────
   // Snapshot sérialisé du design courant (mêmes champs que captureDesign) — clé de l'historique.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const snap = useMemo(() => JSON.stringify(captureDesign()), [itemId, styleId, layoutId, sizeId, accent, bgFinish, frame, titleCase, titleWeight, qrBadge, qrPos, qrScale, blockY, qrDx, qrDy, qrFree, qrFx, qrFy, contentFree, eCorner, eAccent, eTypo, eAlign, eTitle, ePad, titleColor, subColor, ctaColor, logo, logoUrl, bgImage, bgCredit, brandText, subtitle, message, ctaText, qrSource, qrPickId, qrPng, freeEls])
+  const snap = useMemo(() => JSON.stringify(captureDesign()), [itemId, styleId, layoutId, sizeId, accent, bgFinish, frame, titleCase, titleWeight, qrBadge, qrPos, qrScale, blockY, qrDx, qrDy, qrFree, qrFx, qrFy, contentFree, eCorner, eAccent, eTypo, eAlign, eTitle, ePad, titleColor, subColor, ctaColor, logo, logoUrl, bgImage, bgCredit, bgCreditUrl, brandText, subtitle, message, ctaText, qrSource, qrPickId, qrPng, freeEls])
   // Empile (débounce 350 ms) : une salve de réglages = une seule entrée d'historique.
   useEffect(() => {
     if (phase !== "studio") return
@@ -1551,11 +1551,11 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {bgImage
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}`, backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond — voile de lisibilité auto.{bgCredit ? ` Photo : ${bgCredit} (Unsplash).` : ""}</span>
-                    <button onClick={() => { setBgImage(null); setBgCredit("") }} aria-label="Retirer la photo" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
+                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond — voile de lisibilité auto.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
+                    <button onClick={() => { setBgImage(null); setBgCredit(""); setBgCreditUrl("") }} aria-label="Retirer la photo" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
                 : <button onClick={() => bgInput.current?.click()} style={{ width: "100%", minHeight: 42, borderRadius: 11, border: `1.5px dashed ${C.goldA55}`, background: C.goldSoft, color: C.gold, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer une photo</button>}
-              <input ref={bgInput} type="file" aria-label="Importer une image de fond" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => { setBgImage(String(r.result)); setBgCredit("") }; r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
+              <input ref={bgInput} type="file" aria-label="Importer une image de fond" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => { setBgImage(String(r.result)); setBgCredit(""); setBgCreditUrl("") }; r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
               {/* Recherche de photos (Unsplash) — orientation calée sur le support */}
               <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
                 <input value={bgSearch} onChange={e => setBgSearch(e.target.value)} onKeyDown={e => { if (e.key === "Enter") searchPhotos() }} placeholder="Chercher une photo (café, nature…)" style={{ ...inputStyle, height: 42 }} />
@@ -1565,7 +1565,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {bgPhotos.length > 0 && (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, marginTop: 8 }}>
                   {bgPhotos.map(p => (
-                    <button key={p.id} className="ps-chip" onClick={() => { setBgImage(p.regular); setBgCredit(p.author || "") }} title={`Photo : ${p.author} · Unsplash`} style={{ aspectRatio: "1", borderRadius: 8, overflow: "hidden", border: `1px solid ${bgImage === p.regular ? C.gold : C.hairline}`, cursor: "pointer", backgroundImage: `url(${p.thumb})`, backgroundSize: "cover", backgroundPosition: "center", padding: 0 }} />
+                    <button key={p.id} className="ps-chip" onClick={() => { setBgImage(p.regular); setBgCredit(p.author || ""); setBgCreditUrl(p.authorUrl || ""); void fetch("/api/unsplash", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id }) }).catch(() => {}) }} aria-label={`Photo de ${p.author || "Unsplash"}`} aria-pressed={bgImage === p.regular} title={`Photo : ${p.author} · Unsplash`} style={{ aspectRatio: "1", borderRadius: 8, overflow: "hidden", border: `1px solid ${bgImage === p.regular ? C.gold : C.hairline}`, cursor: "pointer", backgroundImage: `url(${p.thumb})`, backgroundSize: "cover", backgroundPosition: "center", padding: 0 }} />
                   ))}
                 </div>
               )}

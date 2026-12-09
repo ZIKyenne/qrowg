@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { rateLimit } from "@/lib/rateLimit"
+import { adresseDeTelechargement, idPhotoValide } from "@/lib/unsplash"
 
 export async function GET(req: NextRequest) {
   const key = process.env.UNSPLASH_ACCESS_KEY
@@ -61,5 +62,33 @@ export async function GET(req: NextRequest) {
   } catch (e: any) {
     console.error("[unsplash]", e?.message ?? e)
     return NextResponse.json({ error: "Erreur serveur", photos: [] }, { status: 500 })
+  }
+}
+
+// POST { id } — la photo vient d'être CHOISIE : on le signale à Unsplash, comme
+// ses conditions l'exigent (lib/unsplash.ts). Seul un identifiant de photo est
+// accepté, jamais une adresse : le relais ne peut appeler que ce point d'accès.
+export async function POST(req: NextRequest) {
+  const key = process.env.UNSPLASH_ACCESS_KEY
+  if (!key) return NextResponse.json({ error: "Recherche d'images non configurée" }, { status: 503 })
+
+  const supabase = await createServerSupabaseClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  if (!(await rateLimit(`unsplash-dl:${user.id}`, 30, 60_000))) {
+    return NextResponse.json({ error: "Trop de demandes" }, { status: 429 })
+  }
+
+  const { id } = ((await req.json().catch(() => null)) ?? {}) as { id?: unknown }
+  if (!idPhotoValide(id)) return NextResponse.json({ error: "Photo inconnue" }, { status: 400 })
+
+  try {
+    const r = await fetchBorne(adresseDeTelechargement(id), {
+      headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" },
+      cache: "no-store",
+    }, "ecran")
+    return r.ok ? new NextResponse(null, { status: 204 }) : NextResponse.json({ error: `Unsplash ${r.status}` }, { status: 502 })
+  } catch {
+    return NextResponse.json({ error: "Unsplash injoignable" }, { status: 502 })
   }
 }
