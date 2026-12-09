@@ -5,6 +5,7 @@
 import { LIGNES_AGREGEES } from "@/lib/perimetreDeMesure"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 import { jetonDeDesabonnement } from "@/lib/secretQuiSeCompare"
+import { lienDeLaPage, lienUnClic, type Frequence } from "@/lib/desabonnementDuRapport"
 import { createAdminClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 import { serverError } from "@/lib/apiError"
@@ -252,7 +253,11 @@ export async function GET(req: NextRequest) {
           ? `Semaine du ${jour(since)}`
           : `Du ${jour(since)} au ${jour(now)}`
 
-        const unsubUrl = `${appUrl}/api/reports/unsubscribe?user=${sub.user_id}&freq=${sub.frequency}&token=${jetonDeDesabonnement(sub.id)}`
+        // Le lien visible mène à une page qui CONFIRME (un antivirus de messagerie
+        // ouvre les liens) ; l'en-tête « un clic » poste directement (RFC 8058).
+        const jeton = jetonDeDesabonnement(sub.id)
+        const unsubUrl = lienDeLaPage(appUrl, sub.user_id, sub.frequency as Frequence, jeton)
+        const unClic = lienUnClic(appUrl, sub.user_id, sub.frequency as Frequence, jeton)
 
         const html = buildEmailHtml({
           userName:   profile?.full_name ?? "là",
@@ -287,6 +292,7 @@ export async function GET(req: NextRequest) {
             subject: `📊 Votre rapport ${sub.frequency === "weekly" ? "hebdomadaire" : "mensuel"} QRowg`,
             html,
             text: texteDeLEmail(html),
+            headers: { "List-Unsubscribe": `<${unClic}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
           }),
         }, "tache")
 
