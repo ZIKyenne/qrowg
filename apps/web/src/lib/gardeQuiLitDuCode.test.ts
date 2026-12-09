@@ -64,6 +64,7 @@ const DEROGATIONS: Record<string, string> = {
   // JavaScript effacerait du code valide — l'inverse du but.
   "apps/web/src/app/ciblesPouce.test.ts": "feuille de style : seul /* … */ existe en CSS",
   "apps/web/src/components/ui/champQuiNeZoomePas.test.ts": "feuille de style : seul /* … */ existe en CSS",
+  "apps/web/src/lib/regleDeSectionBornee.test.ts": "feuille de style : seul /* … */ existe en CSS",
   // Script de build lancé par Node avant toute compilation : il ne peut pas
   // importer un module TypeScript. Sa propre version est gardée par
   // `garde-fous-du-build`.

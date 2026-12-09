@@ -515,12 +515,14 @@ export default function DashboardClient({
                     </div>
                     {/* Téléphone : « Ma carte » en toutes lettres sous le nom. Une
                         icône de plus dans la rangée tronquait le nom, et des
-                        couverts croisés seuls se lisent « fermé ». */}
+                        couverts croisés seuls se lisent « fermé ». Sans flèche :
+                        à 320 px la colonne du nom fait 78 px, le lien fléché 84 —
+                        il débordait jusqu'à 6 px de « Modifier » (relevé mobile). */}
                     {isMobile && page.carte && page.status === "published" && (
                       <Link href={lienMaCarte(page.id)} className="da-btn-link"
                         aria-label={`Ma carte — ${page.title || page.slug}`}
                         style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, fontSize: 14, fontWeight: 600 }}>
-                        <UtensilsCrossed size={15} strokeWidth={1.8} aria-hidden="true" /> Ma carte <ArrowRight size={14} aria-hidden="true" />
+                        <UtensilsCrossed size={15} strokeWidth={1.8} aria-hidden="true" /> Ma carte
                       </Link>
                     )}
                   </div>

@@ -1,17 +1,17 @@
 # Relevé mobile instrumenté
 
-Mesuré le 2026-11-20 · Chromium tactile · 105 vues
+Mesuré le 2026-12-09 · Chromium tactile · 105 vues
 
 | Vue | Largeur | Débordement | Cibles < 44 | Texte < 11px | Corps < 13px | Scroll imbriqué | Safe-area | Voisins < 8px |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/e2e-harness/primitives-ui` | 320 | — | 3 | — | — | — | — | — |
 | `/e2e-harness/primitives-ui` | 390 | — | 3 | — | — | — | — | — |
 | `/e2e-harness/primitives-ui` | 430 | — | 3 | — | — | — | — | — |
-| `/creer` | 320 | — | 2 | 2 | — | — | — | — |
+| `/creer` | 320 | — | 2 | — | — | — | — | — |
 | `/e2e-harness/equipe` | 320 | — | 2 | — | — | — | — | — |
-| `/creer` | 390 | — | 2 | 2 | — | — | — | — |
+| `/creer` | 390 | — | 2 | — | — | — | — | — |
 | `/e2e-harness/equipe` | 390 | — | 2 | — | — | — | — | — |
-| `/creer` | 430 | — | 2 | 2 | — | — | — | — |
+| `/creer` | 430 | — | 2 | — | — | — | — | — |
 | `/e2e-harness/equipe` | 430 | — | 2 | — | — | — | — | — |
 | `/` | 320 | — | 1 | — | — | — | — | 14 |
 | `/contact` | 320 | — | 1 | — | 1 | — | — | 2 |
@@ -56,7 +56,7 @@ Mesuré le 2026-11-20 · Chromium tactile · 105 vues
 | `/e2e-harness/builder-mobile` | 320 | — | — | — | — | — | — | 4 |
 | `/e2e-harness/block-library` | 320 | — | — | — | 1 | — | — | 11 |
 | `/e2e-harness/block-settings` | 320 | — | — | — | — | — | — | 3 |
-| `/e2e-harness/messages` | 320 | — | — | — | — | — | — | 13 |
+| `/e2e-harness/messages` | 320 | — | — | — | — | — | — | 6 |
 | `/e2e-harness/reglages` | 320 | — | — | — | — | — | — | — |
 | `/e2e-harness/domaines` | 320 | — | — | — | 1 | — | — | 4 |
 | `/e2e-harness/redirections` | 320 | — | — | — | 2 | — | — | 6 |
@@ -80,7 +80,7 @@ Mesuré le 2026-11-20 · Chromium tactile · 105 vues
 | `/e2e-harness/builder-mobile` | 390 | — | — | — | — | — | — | 4 |
 | `/e2e-harness/block-library` | 390 | — | — | — | 1 | — | — | 11 |
 | `/e2e-harness/block-settings` | 390 | — | — | — | — | — | — | 3 |
-| `/e2e-harness/messages` | 390 | — | — | — | — | — | — | 13 |
+| `/e2e-harness/messages` | 390 | — | — | — | — | — | — | 6 |
 | `/e2e-harness/reglages` | 390 | — | — | — | — | — | — | — |
 | `/e2e-harness/domaines` | 390 | — | — | — | 1 | — | — | 4 |
 | `/e2e-harness/redirections` | 390 | — | — | — | 2 | — | — | 6 |
@@ -104,7 +104,7 @@ Mesuré le 2026-11-20 · Chromium tactile · 105 vues
 | `/e2e-harness/builder-mobile` | 430 | — | — | — | — | — | — | 4 |
 | `/e2e-harness/block-library` | 430 | — | — | — | 1 | — | — | 11 |
 | `/e2e-harness/block-settings` | 430 | — | — | — | — | — | — | 3 |
-| `/e2e-harness/messages` | 430 | — | — | — | — | — | — | 13 |
+| `/e2e-harness/messages` | 430 | — | — | — | — | — | — | 6 |
 | `/e2e-harness/reglages` | 430 | — | — | — | — | — | — | — |
 | `/e2e-harness/domaines` | 430 | — | — | — | 1 | — | — | 4 |
 | `/e2e-harness/redirections` | 430 | — | — | — | 2 | — | — | 6 |

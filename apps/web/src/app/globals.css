@@ -896,14 +896,18 @@ html, body { overflow-x: hidden; overflow-x: clip; }
    reste évité) sans créer de zone de défilement. `hidden` reste en repli pour
    les navigateurs d'avant 2022, qui ignorent `clip`. Garde : lib/stickyQuiColle.test.ts. */
 
-/* ── Mobile-first landing : padding horizontal des sections resserré ─────────
-   Les sections desktop ont 48px de marge latérale -> trop sur petit écran.
-   On force 20px (22px ≥ 480px) sans toucher au padding vertical. */
+/* ── Accueil mobile : marge latérale des sections resserrée ────────────────────
+   Les sections de l'accueil ont une gouttière desktop large -> trop sur petit
+   écran. Bornée à `.accueil` (HomeClient) : écrite `section { … !important }`,
+   elle visait TOUTES les sections du site — les blocs publics (16 px demandés,
+   18 rendus : bords décalés d'un bloc à l'autre), les cartes du tableau de bord
+   (0 demandé, 18 rendus) et les pages éditoriales, dont le <main> a déjà 22 px
+   (44 px de chaque côté sur 390 px). Garde : lib/regleDeSectionBornee.test.ts. */
 @media (max-width: 760px) {
-  section { padding-left: 22px !important; padding-right: 22px !important; }
+  .accueil section { padding-left: 22px !important; padding-right: 22px !important; }
 }
 @media (max-width: 400px) {
-  section { padding-left: 18px !important; padding-right: 18px !important; }
+  .accueil section { padding-left: 18px !important; padding-right: 18px !important; }
 }
 
 /* ── Barre CTA mobile collante (apparaît au scroll, masquée sur desktop) ───── */

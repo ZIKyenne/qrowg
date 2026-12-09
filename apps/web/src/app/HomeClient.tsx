@@ -256,7 +256,7 @@ export default function HomeClient() {
 
 
   return (
-    <div style={{ background: "transparent", minHeight: "100vh", fontFamily: "DM Sans, sans-serif" }}>
+    <div className="accueil" style={{ background: "transparent", minHeight: "100vh", fontFamily: "DM Sans, sans-serif" }}>
       {/* Données structurées (SEO) — Organization/WebSite/SoftwareApplication+offres/
           HowTo/FAQPage/BreadcrumbList, construites depuis le vrai contenu. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingJsonLd(FAQ_ITEMS)) }} />

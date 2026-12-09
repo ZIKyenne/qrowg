@@ -89,7 +89,7 @@ export default function ExamplesPage() {
         .filter-btn:focus-visible { outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; }
         .ex-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto; }
         @media(max-width:900px){ .ex-grid { grid-template-columns:repeat(2,1fr); } }
-        @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } }
+        @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
         .ex-card { display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:14px;
           background:var(--surface); border:1px solid var(--line); transition:border-color .2s, background .2s; }
         .ex-card:hover { border-color:var(--line-strong); background:var(--surface-2); }
@@ -180,7 +180,7 @@ export default function ExamplesPage() {
         </section>
 
         {/* Fin */}
-        <section style={{ padding: "0 48px 88px", textAlign: "center" }}>
+        <section className="ex-fin" style={{ padding: "0 48px 88px", textAlign: "center" }}>
           <div style={{
             maxWidth: 620, margin: "0 auto", background: "var(--surface)",
             border: "1px solid var(--line-strong)", borderRadius: 18, padding: "36px 32px",
