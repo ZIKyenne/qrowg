@@ -38,7 +38,7 @@ export function PiedDeSiteCourt({ liens }: { liens: LienDePied[] }) {
       <nav
         aria-label="Liens de bas de page"
         style={{
-          marginTop: 2, display: "flex", flexWrap: "wrap",
+          marginTop: 2, display: "flex", flexWrap: "wrap", rowGap: 8,
           justifyContent: "center", alignItems: "center",
         }}
       >
@@ -58,7 +58,9 @@ export function PiedDeSiteCourt({ liens }: { liens: LienDePied[] }) {
               {l.libelle}
             </Link>
             {i < liens.length - 1 && (
-              <span aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
+              // Le point médian ne fait que 4 px : seul, il collait deux cibles
+              // à 4 px l'une de l'autre (relevé mobile). Avec ses marges, 12.
+              <span aria-hidden="true" style={{ opacity: 0.4, margin: "0 4px" }}>·</span>
             )}
           </span>
         ))}

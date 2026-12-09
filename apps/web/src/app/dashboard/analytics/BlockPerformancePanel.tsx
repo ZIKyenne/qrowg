@@ -183,7 +183,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
               Performance des blocs
             </h3>
           </div>
-          <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             {interactCount} blocs interactifs
             {best && <span> · Top : <span style={{ color: best.cfg.color, fontWeight: 600 }}>{best.cfg.icon} {best.cfg.label}</span>{best.realCtr != null && <span> ({best.realCtr}% de CTR réel)</span>}</span>}
             {mostRead?.dwellAvg != null && <span> · Le plus lu : <span style={{ color: mostRead.cfg.color, fontWeight: 600 }}>{mostRead.cfg.icon} {mostRead.cfg.label}</span> ({mostRead.dwellAvg}s)</span>}
@@ -243,7 +243,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
         <div style={{ textAlign: "center", padding: "48px 20px", color: MUTED }}>
           <div style={{ marginBottom: 10, color: "var(--faint)" }}><Layers size={34} /></div>
           <p style={{ margin: "0 0 6px", fontSize: 14 }}>Aucune interaction enregistrée</p>
-          <p style={{ margin: 0, fontSize: 12 }}>Les données apparaissent après les premiers clics</p>
+          <p style={{ margin: 0, fontSize: 13 }}>Les données apparaissent après les premiers clics</p>
         </div>
       ) : mode === "ranking" ? (
         <div>

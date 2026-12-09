@@ -205,7 +205,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
             <Smartphone size={16} color={G} />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Appareils</h3>
           </div>
-          <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             {total.toLocaleString()} visites
             {topDevice && (
               <span> · <span style={{ color: topDevice.color, fontWeight: 600 }}>{topDevice.name}</span> {topDevice.pct}%</span>
@@ -308,7 +308,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
 
             {/* Note OS/browser */}
             {tab !== "device" && (
-              <p style={{ color: MUTED, fontSize: 11.5, margin: "12px 0 0", textAlign: "center", fontStyle: "italic" }}>
+              <p style={{ color: MUTED, fontSize: 13, margin: "12px 0 0", textAlign: "center", fontStyle: "italic" }}>
                 Basé sur les scans QR · {compte(fScans.length, "événement")}
               </p>
             )}

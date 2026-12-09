@@ -93,13 +93,13 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
           <span aria-hidden style={{ flex: "none", width: 15, height: 15, background: GOLD_DEEP, clipPath: "path(evenodd, 'M1 11.2 L4.6 6.4 L7.4 8.6 L12.4 1.8 L13.4 2.8 L7.6 10.8 L4.8 8.6 L2 12.6 Z M0.6 0.8 L2 0.8 L2 13.2 L0.6 13.2 Z')" }} />
           Scans &amp; vues <span style={{ color: T3, fontWeight: 500 }}>— {rangeLabel}</span>
         </span>
-        <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-          <button type="button" className="stat-cible" onClick={() => setShowScans(v => !v)}
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button type="button" className="stat-cible" aria-pressed={showScans} onClick={() => setShowScans(v => !v)}
             style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 12px", borderRadius: 999, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showScans) }}>
             <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: showScans ? GOLD : "#3a332a" }} />
             Scans QR <span style={{ color: T3 }}>{nombreFr(totalScans)}</span>
           </button>
-          <button type="button" className="stat-cible" onClick={() => setShowViews(v => !v)}
+          <button type="button" className="stat-cible" aria-pressed={showViews} onClick={() => setShowViews(v => !v)}
             style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 12px", borderRadius: 999, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", transition: "background .2s ease, border-color .2s ease, color .2s ease", ...chip(showViews) }}>
             <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: showViews ? GREEN : "#3a332a" }} />
             Vues <span style={{ color: T3 }}>{nombreFr(totalViews)}</span>
@@ -229,7 +229,7 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
           })}
         </div>
       )}
-      <span style={{ fontSize: 11.5, color: T4, lineHeight: 1.5 }}>Vues cumulées depuis la publication de chaque page — indépendantes du filtre de période.</span>
+      <span style={{ fontSize: 13, color: T4, lineHeight: 1.5 }}>Vues cumulées depuis la publication de chaque page — indépendantes du filtre de période.</span>
     </div>
   )
 }

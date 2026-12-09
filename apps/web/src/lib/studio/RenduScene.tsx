@@ -25,7 +25,10 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
   const k = largeur / scene.w
   const hauteur = Math.round(scene.h * k)
   return (
-    <div style={{ width: largeur, height: hauteur, display: "flex", position: "relative", backgroundColor: scene.fond, overflow: "hidden" }}>
+    // Une IMAGE de l'annonce : décorative pour les technologies d'assistance —
+    // son conteneur la nomme (« Aperçu Story : … »), sinon le texte de l'affiche
+    // serait lu en double. Le moteur serveur (satori) ignore l'attribut.
+    <div aria-hidden="true" style={{ width: largeur, height: hauteur, display: "flex", position: "relative", backgroundColor: scene.fond, overflow: "hidden" }}>
       {scene.elements.map(e => {
         const base = { position: "absolute" as const, left: e.x * k, top: e.y * k, width: e.w * k, height: e.h * k, display: "flex" }
         const contour = selection === e.id ? { outline: `${Math.max(1, 2 * k * 2)}px dashed #C9A84C`, outlineOffset: 2 } : {}

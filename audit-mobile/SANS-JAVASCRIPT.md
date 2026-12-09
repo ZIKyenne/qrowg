@@ -1,13 +1,13 @@
 # Ce que le HTML affiche avant le JavaScript — 390 px
 
-Mesuré le 2026-11-20
+Mesuré le 2026-12-09
 
 | Vue | Sans JS | Texte visible | Débordement | Coupables |
 | --- | --- | --- | --- | --- |
-| `/` | **page servie** | 7208 car. | — | — |
-| `/creer` | **page servie** | 1095 car. | — | — |
+| `/` | **page servie** | 7309 car. | — | — |
+| `/creer` | **page servie** | 1097 car. | — | — |
 | `/qr-code/restaurant` | **page servie** | 2166 car. | — | — |
-| `/e2e-harness/accueil` | **page servie** | 599 car. | — | — |
+| `/e2e-harness/accueil` | **page servie** | 610 car. | — | — |
 | `/e2e-harness/statistiques` | coquille d'attente | 45 car. | — | — |
 | `/e2e-harness/templates` | **page servie** | 2312 car. | — | — |
 | `/e2e-harness/qr-studio` | coquille d'attente | 92 car. | — | — |

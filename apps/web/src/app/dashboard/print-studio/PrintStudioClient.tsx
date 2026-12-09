@@ -967,7 +967,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 220px", minWidth: 180, display: "flex", alignItems: "center", gap: 9, padding: "4px 13px", borderRadius: 11, background: "var(--surface)", border: "1px solid #26211a" }}>
                 <span aria-hidden style={{ position: "relative", width: 11, height: 11, flex: "none", border: "1.5px solid var(--accent)", borderRadius: "50%" }}><span style={{ position: "absolute", right: -4, bottom: -3, width: 5, height: 1.5, background: "var(--accent)", transform: "rotate(45deg)" }} /></span>
-                <input className="ps2-search" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: 36, background: "transparent", border: "none", color: "var(--ink)", fontSize: 12.5, caretColor: "var(--gold-light)" }} />
+                <input className="ps2-search" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)", background: "transparent", border: "none", color: "var(--ink)", fontSize: 12.5, caretColor: "var(--gold-light)" }} />
                 {suppSearch && <button type="button" aria-label="Effacer" onClick={() => setSuppSearch("")} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0, minWidth: 36, minHeight: 36, margin: "0 -10px 0 0", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>×</button>}
               </div>
               {petitEcran && (
@@ -1045,7 +1045,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <span aria-hidden style={{ width: 2, alignSelf: "stretch", minHeight: 34, borderRadius: 2, background: "linear-gradient(180deg, var(--gold-light), var(--accent))" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>Vous ne trouvez pas votre support ?</span>
-              <span style={{ fontSize: 11.5, color: "var(--muted)" }}>L'éditeur libre part d'un format A4 : vous posez le QR où vous voulez.</span>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>L'éditeur libre part d'un format A4 : vous posez le QR où vous voulez.</span>
             </div>
             <Button type="button" onClick={() => { setMode("studio"); ecrire("qrowg-print-mode", "studio"); openItem("i11") }} size="sm">Éditeur libre</Button>
           </div>

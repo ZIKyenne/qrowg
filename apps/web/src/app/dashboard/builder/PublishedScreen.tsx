@@ -66,7 +66,7 @@ export default function PublishedScreen({
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--field)", border: `1px solid ${G}33`, borderRadius: 11, padding: "10px 12px", marginBottom: 20 }}>
           <span style={{ flex: 1, minWidth: 0, color: G, fontSize: 12.5, fontFamily: "JetBrains Mono, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{adresseLisible(pageUrl)}</span>
           <button type="button" onClick={copier} aria-label="Copier l'adresse"
-            style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: `${G}1A`, border: `1px solid ${G}40`, borderRadius: 8, minHeight: 32, padding: "0 10px", color: G, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>
+            style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: `${G}1A`, border: `1px solid ${G}40`, borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
             {copie ? <Check size={12} /> : <Copy size={12} />} {copie ? "Copié" : "Copier"}
           </button>
         </div>
@@ -136,7 +136,7 @@ function Etape({ e, dernier = false, children }: { e: { n: number; titre: string
         <span aria-hidden style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: `${G}1F`, border: `1px solid ${G}45`, color: G, fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{e.n}</span>
         <h3 style={{ color: INK, fontSize: 14, fontWeight: 700, margin: 0 }}>{e.titre}</h3>
       </div>
-      <p style={{ color: MUT, fontSize: 12, lineHeight: 1.5, margin: "0 0 10px", paddingLeft: 29 }}>{e.pourquoi}</p>
+      <p style={{ color: MUT, fontSize: 13, lineHeight: 1.5, margin: "0 0 10px", paddingLeft: 29 }}>{e.pourquoi}</p>
       {children && <div style={{ paddingLeft: 29 }}>{children}</div>}
     </div>
   )

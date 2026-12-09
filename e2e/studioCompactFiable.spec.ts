@@ -76,7 +76,10 @@ test("formule Établissement : SVG s'ouvre sans fenêtre de formule", async ({ p
   test.skip(info.project.name !== "desktop", "ordinateur")
   await page.goto("/e2e-harness/qr-studio?zero=1&plan=pro", { waitUntil: "networkidle" })
   await page.getByRole("button", { name: "Télécharger" }).click()
-  await expect(page.getByText(/^Dès /)).toHaveCount(0)
+  // Rien de ce que sa formule inclut n'est verrouillé. « Dès Multi-sites » (planche
+  // de QR, v424) reste affiché, à juste titre : c'est au-dessus de sa formule.
+  await expect(page.getByText(/^Dès (Starter|Établissement)$/)).toHaveCount(0)
+  await expect(page.getByText("Dès Multi-sites")).toBeVisible()
   const dl = page.waitForEvent("download")
   await page.getByRole("button", { name: /^SVG/ }).click()
   expect((await dl).suggestedFilename()).toMatch(/\.svg$/)

@@ -156,7 +156,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
 
       {/* ONGLETS D'ACCÈS RAPIDE + CATÉGORIES (scroll horizontal) */}
       <div role="tablist" aria-label="Filtrer les blocs"
-        style={{ flexShrink: 0, display: "flex", gap: 6, overflowX: "auto", padding: "0 12px 10px", scrollbarWidth: "none" as const }}>
+        style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "0 12px 10px", scrollbarWidth: "none" as const }}>
         {quickTabs.filter(t => t.show).map(t => tabBtn(t.id, t.label))}
         <span aria-hidden="true" style={{ width: 1, background: "rgba(255,255,255,0.1)", flexShrink: 0, margin: "2px 2px" }} />
         {cats.map(c => tabBtn(c.id, `${c.icon} ${c.label}`, c.count))}
@@ -177,7 +177,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
             style={{ gridColumn: "1 / -1", textAlign: "center", padding: "28px 16px", color: MUTED }}>
             <p style={{ margin: "0 0 6px", fontSize: 14, fontWeight: 700, color: "var(--ink, var(--ink))" }}>Aucun bloc trouvé</p>
             <p style={{ margin: "0 0 14px", fontSize: 12 }}>Essayez un autre mot, ou parcourez une catégorie proche.</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center", marginBottom: 14 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginBottom: 14 }}>
               {nearbyCategories(items, query || "blocs").map(c => (
                 <Button key={c.id} type="button" onClick={() => { setQuery(""); setTab(c.id) }} variant="ghost" size="sm">{c.icon} {c.label}</Button>
               ))}

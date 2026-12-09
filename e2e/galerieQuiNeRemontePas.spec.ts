@@ -77,17 +77,18 @@ test("la galerie dépliée se fait défiler jusqu'en bas sans jamais remonter", 
     const tick = () => { const h = m.scrollHeight; W.__chute = Math.max(W.__chute, avant - h); avant = h; requestAnimationFrame(tick) }
     requestAnimationFrame(tick)
   })
+  // Jusqu'en bas, quelle que soit la taille du catalogue (127 modèles le 9 déc.,
+  // ~8 800 px) : on s'arrête au fond, pas après un nombre de pas figé.
+  const fond = () => page.evaluate(() => { const m = document.querySelector(".qd-main") as HTMLElement; return m.scrollHeight - m.clientHeight })
   let prec = 0
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 60 && prec < (await fond()) - 2; i++) {
     await page.mouse.wheel(0, 500)
     await page.waitForTimeout(250)
     const y = await page.evaluate(() => (document.querySelector(".qd-main") as HTMLElement).scrollTop)
     expect(y, `pas ${i} : le défilement est revenu en arrière`).toBeGreaterThanOrEqual(prec - 2)
     prec = y
   }
-  // « Jusqu'en bas » : la galerie compacte (3 colonnes, 19 nov.) tient en
-  // ~4 000 px, que 16 × 500 px suffisent à parcourir.
-  const bas = await page.evaluate(() => { const m = document.querySelector(".qd-main") as HTMLElement; return m.scrollHeight - m.clientHeight })
+  const bas = await fond()
   expect(bas, "la galerie dépliée est bien longue").toBeGreaterThan(2000)
   expect(prec, "on est bien descendu jusqu'en bas de la galerie").toBeGreaterThanOrEqual(bas - 2)
   expect(await page.evaluate(() => (window as any).__chute), "la hauteur de la galerie s'est effondrée").toBeLessThan(200)

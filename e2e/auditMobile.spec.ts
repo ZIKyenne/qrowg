@@ -83,6 +83,7 @@ const VUES_CONNECTEES = [
   "/e2e-harness/domaines", "/e2e-harness/redirections", "/e2e-harness/equipe",
   "/e2e-harness/onboarding", "/e2e-harness/publication", "/e2e-harness/wizard",
   "/e2e-harness/primitives-ui",
+  "/e2e-harness/studio", "/e2e-harness/studio/creation?cas=confirmer", "/e2e-harness/studio/creation?cas=programme",
 ]
 
 // 320 = le plus petit encore en circulation (iPhone SE 1re gén., et le pire cas
@@ -153,7 +154,15 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
       return autour.length > 12
     }
     const SELECTEUR = 'a[href], button, [role="button"], input:not([type="hidden"]), select, textarea, summary, [role="tab"], [role="switch"], [role="menuitem"], [tabindex]:not([tabindex="-1"])'
-    const commandes = Array.from(document.querySelectorAll(SELECTEUR)).filter(visible)
+    // Une commande qu'on ne peut pas toucher n'est pas une cible : dans un
+    // sous-arbre `inert` (vignette d'aperçu) ou entièrement hors de l'écran
+    // (champ piège anti-robots placé à left: -9999px).
+    const touchable = (el: Element): boolean => {
+      if (el.closest("[inert]")) return false
+      const r = el.getBoundingClientRect()
+      return r.right > 0 && r.left < document.documentElement.clientWidth
+    }
+    const commandes = Array.from(document.querySelectorAll(SELECTEUR)).filter(visible).filter(touchable)
     let ciblesBasses = 0
     let pire = { nom: "—", h: 999 }
     const boites: { nom: string; r: DOMRect }[] = []
@@ -191,6 +200,10 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
     let corpsTropPetit = 0
     for (const el of Array.from(document.querySelectorAll("p, span, a, li, td, th, label, div, small, button, h1, h2, h3, h4, h5, h6"))) {
       if (!visible(el)) continue
+      // Le texte d'une image (aperçu d'affiche réduit, vignette) n'est pas du
+      // texte d'interface : déclaré décoratif (`aria-hidden`), il ne compte
+      // pas ici. Les COMMANDES qu'il contiendrait, elles, comptent toujours.
+      if (el.closest('[aria-hidden="true"]')) continue
       // Seulement les éléments qui portent EUX-MÊMES du texte, pas les conteneurs.
       const propre = Array.from(el.childNodes).some(n => n.nodeType === 3 && (n.textContent || "").trim().length > 1)
       if (!propre) continue
@@ -259,6 +272,11 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
         const dx = Math.max(0, Math.max(a.left - b.right, b.left - a.right))
         const dy = Math.max(0, Math.max(a.top - b.bottom, b.top - a.bottom))
         if (dx === 0 && dy === 0) continue          // imbriqués, pas voisins
+        // Des LIGNES de liste empilées (FAQ, réglages) : chacune fait au moins
+        // 44 × 44, séparées d'un filet. C'est la liste d'un téléphone, pas un
+        // risque de toucher la mauvaise : la règle des 8 px vise les petites
+        // cibles et les cibles côte à côte, qui restent comptées.
+        if (dx === 0 && a.height >= 44 && b.height >= 44 && a.width >= 44 && b.width >= 44) continue
         if (dx < 8 && dy < 8 && (dx > 0 || dy > 0)) {
           voisinsTropProches++
           if (voisinsTropProches <= 3) soucis.push({ quoi: "voisinage", ou: boites[i].nom, detail: `à ${Math.round(Math.max(dx, dy))}px de ${boites[j].nom}` })

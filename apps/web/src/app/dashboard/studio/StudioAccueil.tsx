@@ -214,7 +214,7 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creati
                   <span style={{ fontSize: 14, fontWeight: 600 }}>{titreCreation(c)}</span>
                   <span style={{ fontSize: 13, color: MUTED }}>{e!.detail}{(c.aConfirmer ?? []).includes("heure") && c.faits.heure ? ` Heure lue : ${c.faits.heure}.` : ""}</span>
                 </span>
-                <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {confirmableIci(c) ? (
                     <>
                       <Button size="sm" variant={i === 0 ? "primary" : "secondary"} loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => confirmer(c)}>{e!.action}</Button>

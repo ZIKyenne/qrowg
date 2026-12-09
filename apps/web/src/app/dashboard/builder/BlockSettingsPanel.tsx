@@ -154,7 +154,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
               <span key={b.id} style={{ fontSize: 11.5, fontWeight: 700, padding: "2px 7px", borderRadius: 6, color: TONE[b.tone], background: `color-mix(in srgb, ${TONE[b.tone]} 12%, transparent)` }}>{b.label}</span>
             ))}
           </div>
-          <div role="group" aria-label="Niveau de réglages" style={{ display: "flex", gap: 2, background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: 2, flexShrink: 0 }}>
+          <div role="group" aria-label="Niveau de réglages" style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: 2, flexShrink: 0 }}>
             {(["simple", "advanced"] as const).map(m => (
               <button key={m} type="button" data-mode-btn={m} aria-pressed={mode === m}
                 onClick={() => setModePersist(m)}
@@ -169,7 +169,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
 
       {/* NAVIGATION SECTIONS (§12) */}
       <div role="tablist" aria-label="Sections de réglages"
-        style={{ flexShrink: 0, display: "flex", gap: 6, overflowX: "auto", padding: "10px 12px", scrollbarWidth: "none" as const }}>
+        style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "10px 12px", scrollbarWidth: "none" as const }}>
         {sections.map(s => {
           const on = s.id === activeSection
           return (

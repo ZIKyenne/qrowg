@@ -680,7 +680,7 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 
 /* ── Page Médias (DA dorée) — boutons & contrôles (handoff « Boutons Médias ») ── */
 /* Onglets segmentés */
-.dam-tabs { display:flex; gap:6px; padding:5px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); }
+.dam-tabs { display:flex; gap:8px; padding:5px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); }
 .dam-tab { display:flex; align-items:center; gap:9px; padding:9px 17px; border-radius:9px; border:none; cursor:pointer; font-size:14px; font-weight:500; background:transparent; color:var(--muted); font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
 .dam-tab:hover { color:var(--gold-light); }
 .dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }
@@ -689,7 +689,7 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 /* Recherche */
 .dam-search { flex:1; min-width:240px; display:flex; align-items:center; gap:10px; padding:0 15px; height:46px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); transition:border-color .22s ease; box-sizing:border-box; }
 .dam-search:focus-within { border-color:rgba(232,200,119,.5); }
-.dam-search input { flex:1; min-width:0; background:transparent; border:none; color:var(--ink); font-size:14px; font-family:inherit; outline:none; }
+.dam-search input { flex:1; min-width:0; align-self:stretch; height:100%; background:transparent; border:none; color:var(--ink); font-size:14px; font-family:inherit; outline:none; }
 .dam-search input::placeholder { color:var(--faint); }
 .dam-clear { display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1px solid #2a251d; background:transparent; color:var(--muted); cursor:pointer; transition:border-color .2s ease, color .2s ease; flex:none; }
 .dam-clear:hover { border-color:rgba(232,200,119,.6); color:var(--gold-light); }
@@ -724,7 +724,7 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 /* `type="search"` amène la croix native de WebKit par-dessus la nôtre. */
 .dat-search input::-webkit-search-cancel-button { display:none; -webkit-appearance:none; appearance:none; }
 .dat-search:focus-within { border-color:rgba(232,200,119,.5); }
-.dat-search input { flex:1; min-width:0; background:transparent; border:none; color:var(--ink); font-size:14px; font-family:inherit; outline:none; }
+.dat-search input { flex:1; min-width:0; align-self:stretch; height:100%; background:transparent; border:none; color:var(--ink); font-size:14px; font-family:inherit; outline:none; }
 .dat-search input::placeholder { color:var(--faint); }
 .dat-searchicon { color:var(--muted); transition:color .2s ease; flex:none; }
 .dat-search:focus-within .dat-searchicon { color:var(--gold-light); }
@@ -814,8 +814,10 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
    font-size 16px = pas de zoom auto iOS au focus (corrige un point a11y).
    Le focus visible est fourni par les règles input:focus-visible globales. */
 .ui-field-label { color: var(--muted); font-size: 13px; font-weight: 600; }
-.ui-field-hint  { color: var(--muted); font-size: 12px; line-height: 1.45; }
-.ui-field-error { color: var(--danger); font-size: 12px; line-height: 1.45; }
+/* 13 px : une aide ou une erreur de champ est une PHRASE (« Laissez vide si
+   vous ne la connaissez pas »), pas une étiquette — plancher du corps de texte. */
+.ui-field-hint  { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.ui-field-error { color: var(--danger); font-size: 13px; line-height: 1.45; }
 .ui-input, .ui-textarea, .ui-select {
   width: 100%; box-sizing: border-box; background: #0A0A0A;
   border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
@@ -840,14 +842,20 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .ui-actionrow--clickable:disabled { cursor: not-allowed; opacity: .6; }
 
 /* ── UI PRIMITIVES — Switch (accessible : role=switch + aria-checked) ────────── */
-.ui-switch { position: relative; width: 44px; height: 26px; flex-shrink: 0; border-radius: 999px;
-  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.10); cursor: pointer; padding: 0;
+/* La CIBLE fait 44 × 44 (plancher tactile) ; la PISTE dessinée garde 44 × 26,
+   centrée dedans (::before). Avant, le bouton était la piste : 26 px de haut,
+   sur chaque réglage du produit. */
+.ui-switch { position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px;
+  background: transparent; border: none; cursor: pointer; padding: 0; }
+.ui-switch::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 26px; box-sizing: border-box; border-radius: 999px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.10);
   transition: background var(--mo-base) var(--mo-ease-standard), border-color var(--mo-base) var(--mo-ease-standard); }
 .ui-switch:disabled { opacity: .5; cursor: not-allowed; }
-.ui-switch--on { background: var(--accent); border-color: var(--accent); }
-.ui-switch__knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+.ui-switch--on::before { background: var(--accent); border-color: var(--accent); }
+.ui-switch__knob { position: absolute; top: 12px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
   background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: transform var(--mo-base) var(--mo-ease-spring); }
 .ui-switch--on .ui-switch__knob { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .ui-switch::before { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .ui-switch__knob { transition: none; } }
 
 /* ── Responsive mobile : grilles 2 colonnes qui s'empilent ─────────────────── */
@@ -1450,7 +1458,7 @@ img, video, canvas { max-width: 100%; }
 @media (max-width: 620px) {
   .ligne-actions { flex-wrap: wrap !important; }
   .ligne-actions__texte { flex: 1 1 calc(100% - 80px) !important; }
-  .ligne-actions__actions { margin-left: auto; }
+  .ligne-actions__actions { margin-left: auto; gap: 8px !important; }
 }
 /* Statistiques au doigt (lot 7 « appli », 18 nov.) : période, onglets et
    bascules Scans/Vues à 44 px ; les cinq onglets défilent sur UNE ligne au lieu

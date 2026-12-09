@@ -56,7 +56,7 @@ export function BuilderMobileHarness() {
   return (
     <div style={{ height: "100dvh", display: "flex", flexDirection: "column", background: "#080808", color: "#F5F0E8", fontFamily: "DM Sans, sans-serif" }}>
       <div data-testid="harness-bar" data-count={blocks.length} data-selected={selectedId ?? ""} data-published={published ? "1" : "0"}
-        style={{ flexShrink: 0, padding: "6px 10px", borderBottom: "1px solid rgba(201,168,76,0.2)", display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", fontSize: 11 }}>
+        style={{ flexShrink: 0, padding: "6px 10px", borderBottom: "1px solid rgba(201,168,76,0.2)", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 11 }}>
         <button data-testid="toggle-save-error" onClick={() => setSaveError(v => !v)} style={ctl(saveError)}>err save</button>
         <button data-testid="toggle-keyboard" onClick={() => setKb(v => !v)} style={ctl(kb)}>clavier</button>
         <button data-testid="bulk-50" onClick={() => bulk(50)} style={ctl(false)}>50</button>

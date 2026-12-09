@@ -266,14 +266,14 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             onChange={e => setSelectedPage(e.target.value)}
             style={{
               background: "var(--field)", border: "1px solid var(--line-strong)",
-              borderRadius: 10, color: "var(--ink)", padding: "9px 14px", fontSize: 13.5, cursor: "pointer"
+              borderRadius: 10, color: "var(--ink)", padding: "9px 14px", fontSize: 13.5, cursor: "pointer", minHeight: "var(--cible-pouce)"
             }}
           >
             <option value="all">Toutes les pages</option>
             {pages.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
           {/* Période unique : pilote tous les panneaux (dedup #2) */}
-          <div role="group" aria-label="Période" style={{ display: "flex", gap: 3, background: "var(--field)", border: "1px solid var(--line)", borderRadius: 10, padding: 3 }}>
+          <div role="group" aria-label="Période" style={{ display: "flex", gap: 8, background: "var(--field)", border: "1px solid var(--line)", borderRadius: 10, padding: 3 }}>
             {PERIODES_JOURS.map(d => (
               <button key={d} type="button" className="stat-cible" aria-pressed={period === d} onClick={() => setPeriod(d)}
                 style={{ minHeight: 32, padding: "0 13px", borderRadius: 7, border: `1px solid ${period === d ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", fontSize: 12.5, fontWeight: period === d ? 600 : 500, background: period === d ? "var(--surface-2)" : "transparent", color: period === d ? "var(--ink)" : MUTED, boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none" }}>{d}j</button>
@@ -283,7 +283,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
 
         {/* ── Onglets (handoff #1) : Vue d'ensemble · Contenu · Audience · Supports · Rapports ── */}
         {!noData && (
-          <div data-barre-collante="" role="tablist" aria-label="Sections des statistiques" className="stat-onglets" style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", borderBottom: "1px solid #1c1917", marginBottom: 16, background: "color-mix(in srgb, #0d0b09 92%, transparent)", backdropFilter: "blur(10px)", paddingTop: 6, marginTop: -6 }}>
+          <div data-barre-collante="" role="tablist" aria-label="Sections des statistiques" className="stat-onglets" style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", borderBottom: "1px solid #1c1917", marginBottom: 16, background: "color-mix(in srgb, #0d0b09 92%, transparent)", backdropFilter: "blur(10px)", paddingTop: 6, marginTop: -6 }}>
             {[
               { id: "overview" as const, label: "Vue d'ensemble", icon: <BarChart2 size={14} /> },
               { id: "content" as const, label: "Contenu", icon: <Layers size={14} /> },
@@ -354,7 +354,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                 {(() => {
                   const advice = conseilLecture(story.evenements, { heurePic: story.peakHour, sourcePrincipale: story.topSource })
                   return advice ? (
-                    <p style={{ display: "flex", alignItems: "baseline", gap: 7, color: "var(--accent)", fontSize: 12.5, fontWeight: 600, margin: "9px 0 0", lineHeight: 1.5 }}>
+                    <p style={{ display: "flex", alignItems: "baseline", gap: 7, color: "var(--accent)", fontSize: 13, fontWeight: 600, margin: "9px 0 0", lineHeight: 1.5 }}>
                       <Lightbulb size={13} style={{ flexShrink: 0 }} /> {advice}
                     </p>
                   ) : null
@@ -390,7 +390,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                 </span>
               )}
             </div>
-            <p style={{ color: MUTED, fontSize: 11.5, margin: "2px 0 0" }}>
+            <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>
               {live.evo != null ? `contre hier (${nombreFr(live.ydayN)}) · un client par QR compte une fois` : "hier : rien · un client par QR compte une fois"}
             </p>
           </div>
@@ -450,7 +450,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
 
         {/* Ce qui a été retiré du compte est dit, pas caché. */}
         {tab === "overview" && robotsEcartes > 0 && (
-          <p style={{ color: "var(--muted)", fontSize: 12, margin: "-10px 0 22px" }}>
+          <p style={{ color: "var(--muted)", fontSize: 13, margin: "-10px 0 22px" }}>
             {pluriel(robotsEcartes, "aperçu")} de lien {robotsEcartes > 1 ? "écartés" : "écarté"} du compte : un programme qui ouvre votre lien (WhatsApp, Slack, un antivirus de messagerie) n&apos;est pas un visiteur.
           </p>
         )}

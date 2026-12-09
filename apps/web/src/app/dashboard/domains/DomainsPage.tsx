@@ -385,7 +385,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:G, fontSize:12, fontWeight:700 }}>TXT</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>@</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
-                                    <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+                                    <div style={{ display:"flex", alignItems:"center", gap:8 }}>
                                       <code style={{ color:"var(--success)", fontSize:11, background:"rgba(57,255,143,0.08)", padding:"3px 7px", borderRadius:5, wordBreak:"break-all" }}>
                                         qrowg-verify={rec.txt_record}
                                       </code>
@@ -413,7 +413,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:G, fontSize:12, fontWeight:700 }}>CNAME</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>www</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
-                                    <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+                                    <div style={{ display:"flex", alignItems:"center", gap:8 }}>
                                       <code style={{ color:G, fontSize:11, background:"color-mix(in srgb, var(--accent) 8%, transparent)", padding:"3px 7px", borderRadius:5 }}>
                                         {VERCEL_CNAME}
                                       </code>
@@ -480,7 +480,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 ].map(([step, text]) => (
                   <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
                     <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", color:G, fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{step}</span>
-                    <span style={{ color:MUTED, fontSize:12, lineHeight:1.5 }}>{text}</span>
+                    <span style={{ color:MUTED, fontSize:13, lineHeight:1.5 }}>{text}</span>
                   </div>
                 ))}
               </div>

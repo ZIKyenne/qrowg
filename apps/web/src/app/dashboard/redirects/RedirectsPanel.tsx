@@ -336,7 +336,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                     </div>
 
                     {/* Stats */}
-                    <div style={{ display:"flex", alignItems:"center", gap:5, flexShrink:0 }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
                       <MousePointerClick size={11} color={MUTED}/>
                       <span style={{ color:MUTED, fontSize:11 }}>{r.hit_count}</span>
                     </div>
@@ -388,12 +388,12 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
           <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
             <Info size={14} color={G} style={{ flexShrink:0, marginTop:1 }}/>
             <div>
-              <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 6px" }}>301 vs 302 — Lequel choisir ?</p>
+              <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>301 vs 302 — Lequel choisir ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
-                <p style={{ color:MUTED, fontSize:11, margin:0 }}>
+                <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
                   <strong style={{ color:"var(--accent)" }}>301 Permanent</strong> — Le domaine/page a définitivement changé. Google transfère le PageRank vers la nouvelle URL. À utiliser pour les migrations définitives. {phraseCacheNavigateur(301)}
                 </p>
-                <p style={{ color:MUTED, fontSize:11, margin:0 }}>
+                <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
                   <strong style={{ color:"rgba(239,233,223,0.85)" }}>302 Temporaire</strong> — La redirection est temporaire. Google garde le SEO sur l'URL source. À utiliser pour des tests ou des promotions limitées.
                 </p>
               </div>

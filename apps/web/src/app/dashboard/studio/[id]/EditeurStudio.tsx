@@ -256,11 +256,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
           <Switch label="Fond blanc (imprimante de bureau)" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ papier: v ? "clair" : "" })} />
-          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Presque pas d&apos;encre, aucun aplat strié. Vos couleurs sont gardées, assombries juste assez pour se lire sur blanc.</p>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Presque pas d&apos;encre, aucun aplat strié. Vos couleurs sont gardées, assombries juste assez pour se lire sur blanc.</p>
           {page && <Switch label="QR de votre page en bas de l'affiche" checked={!!serveur.faits.qr} disabled={modifie || !depart.actif || enCours === "photo-qr" || (!serveur.faits.qr && !page.publiee)} onChange={v => photoEtQr({ qr: v })} />}
           {page && serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Ce QR ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
-          {page && serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
-          {page && !page.publiee && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
+          {page && serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
+          {page && !page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
         </div>
       )}
       {accepteUnePhoto && (
@@ -280,11 +280,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
             ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>}
         </div>
       )}
-      {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
+      {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
       <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <h3 id="mp-element" style={{ margin: 0, fontSize: 14 }}>Retoucher « {FORMATS[format].libelle} »</h3>
-        <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Seulement ce format. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
-        <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Seulement ce format. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
+        <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {elementsEditables.map(e => (
             <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => setSelection(e.id)} aria-pressed={selection === e.id}>
               {e.libelle}{local.retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}
@@ -293,7 +293,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
         {selection && (
           <>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 6 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
               {fleche("Monter", { dy: (retoucheCourante.dy ?? 0) - PAS })}
               {fleche("Descendre", { dy: (retoucheCourante.dy ?? 0) + PAS })}
               {fleche("Gauche", { dx: (retoucheCourante.dx ?? 0) - PAS })}
@@ -307,7 +307,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
               const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
               return (
-                <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 6 }}>
+                <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
@@ -315,7 +315,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                 </div>
               )
             })()}
-            <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {(["left", "center", "right"] as const).map(a => (
                 <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
               ))}
@@ -329,13 +329,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <Select label="Modèle de cette création" value={versModele ?? serveur.modele_id} onChange={e => setVersModele(e.target.value === serveur.modele_id ? null : e.target.value)} disabled={modifie}>
             {modelesDeLUsage(depart.usage).map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
           </Select>
-          {modifie && <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
+          {modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
           {versModele && (() => {
             const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues
             return (
               <div role="status" style={{ fontSize: 13 }}>
                 <p style={{ margin: "0 0 8px" }}>Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
-                <div style={{ display: "flex", gap: 6 }}>
+                <div style={{ display: "flex", gap: 8 }}>
                   <Button size="sm" onClick={confirmerModele}>Changer de modèle</Button>
                   <Button size="sm" variant="ghost" onClick={() => setVersModele(null)}>Garder l&apos;actuel</Button>
                 </div>
@@ -388,12 +388,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                     ) : (
                       <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>Préparer le fichier</Button>
                     )}
-                    {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 12, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
+                    {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 13, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
                   </div>
                 )
               })}
               {s && !passee && (
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {(s.statut !== "publie" || s.a_relire) && <Button size="sm" variant={s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : "C'est publié"}</Button>}
                   {s.statut === "a_faire" && <Button size="sm" variant="ghost" onClick={() => support(s.support, "ecarte")}>Je ne le publie pas</Button>}
                   {s.statut !== "a_faire" && !s.a_relire && <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>}
@@ -413,20 +413,20 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
         <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={6} />
       </div>
-      <p style={{ margin: 0, fontSize: 12, color: MUTED }}>QRowg ne publie rien à votre place. Un fichier déjà diffusé n&apos;est jamais modifié : une nouvelle version le signale comme ancienne.</p>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>QRowg ne publie rien à votre place. Un fichier déjà diffusé n&apos;est jamais modifié : une nouvelle version le signale comme ancienne.</p>
     </div>
   )
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center", maxWidth: "100%" }}>
-      <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 4, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
+      <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
         {formatsVus.map(f => (
           <Button key={f} role="tab" aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
       </div>
       {ecrans > 1 && (
-        <div role="group" aria-label="Écran" style={{ display: "flex", gap: 4 }}>
+        <div role="group" aria-label="Écran" style={{ display: "flex", gap: 8 }}>
           {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
         </div>
       )}
@@ -476,11 +476,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         return (
           <div key={c.champ} role="alert" className="qd-carte" style={{ padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column", gap: 8 }}>
             <span><strong>{ch?.libelle ?? c.champ}</strong> : votre page dit « {c.site || "vide"} », votre retouche dit « {c.studio || "vide"} ». Laquelle garder ?</span>
-            <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "site")}>Celle de la page</Button>
               <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "studio")}>Ma retouche</Button>
             </span>
-            {modifie && <span style={{ color: MUTED, fontSize: 12 }}>Enregistrez d&apos;abord vos changements.</span>}
+            {modifie && <span style={{ color: MUTED, fontSize: 13 }}>Enregistrez d&apos;abord vos changements.</span>}
           </div>
         )
       })}

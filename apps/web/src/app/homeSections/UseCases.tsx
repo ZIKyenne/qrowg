@@ -146,8 +146,8 @@ export function UseCasesSection() {
         .uc-blocks{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
         @media(max-width:640px){
           .uc-blocks{ grid-template-columns:repeat(2,1fr)!important; }
-          .uc-tabs { gap:6px!important; }
-          .uc-tab  { padding:0 12px!important; font-size:12px!important; }
+          .uc-tabs { gap:8px!important; }
+          .uc-tab  { padding:0 14px!important; font-size:13px!important; }
           
         }
         @media(max-width:400px){

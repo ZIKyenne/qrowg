@@ -194,7 +194,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
   const section = (titre: string, sous: string, contenu: React.ReactNode) => (
     <section className="gen-sec" aria-label={titre} style={{ padding: "14px 18px 16px" }}>
       <p style={{ ...secTitle, margin: "0 0 2px" }}>{titre}</p>
-      <p style={{ color: "var(--texte-discret)", fontSize: 12, margin: "0 0 10px", lineHeight: 1.4 }}>{sous}</p>
+      <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: "0 0 10px", lineHeight: 1.4 }}>{sous}</p>
       {contenu}
     </section>
   )
@@ -247,13 +247,13 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
               <button key={String(o.k)} type="button" role="radio" aria-checked={on} onClick={() => { setDyn(o.k); setErr(null) }}
                 style={{ ...card, padding: "12px 14px", textAlign: "left", cursor: "pointer", borderColor: on ? G + "66" : BOR, background: on ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.025)", display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 6, color: on ? G : INK, fontSize: 14, fontWeight: 700 }}>{o.k ? <Zap size={14} /> : <Download size={14} />} {o.titre}</span>
-                <span style={{ color: MUT, fontSize: 12, lineHeight: 1.4 }}>{o.sous}</span>
+                <span style={{ color: MUT, fontSize: 13, lineHeight: 1.4 }}>{o.sous}</span>
               </button>
             )
           })}
         </div>
         {dyn && qrType !== "link" && (
-          <p role="note" style={{ color: MUT, fontSize: 12, margin: "-4px 2px 0", lineHeight: 1.45 }}>Un QR dynamique redirige vers une adresse : il ne concerne que les <strong style={{ color: INK }}>liens</strong>. Ce type reste figé et fonctionne hors ligne.</p>
+          <p role="note" style={{ color: MUT, fontSize: 13, margin: "-4px 2px 0", lineHeight: 1.45 }}>Un QR dynamique redirige vers une adresse : il ne concerne que les <strong style={{ color: INK }}>liens</strong>. Ce type reste figé et fonctionne hors ligne.</p>
         )}
 
         {/* 2 · Type de contenu */}
@@ -278,7 +278,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           {qrType === "wifi" && (<>
             <input value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Nom du réseau (SSID)" aria-label="Nom du réseau Wi-Fi" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
             {wifiEnc !== "nopass" && <input value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" aria-label="Mot de passe Wi-Fi" style={{ ...field, marginBottom: 10 }} />}
-            <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
+            <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {([["WPA", "WPA/WPA2"], ["WEP", "WEP"], ["nopass", "Ouvert"]] as [WifiEnc, string][]).map(([k, l]) => (
                 <button key={k} type="button" onClick={() => setWifiEnc(k)} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "#080808" : MUT, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
               ))}
@@ -313,7 +313,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {/* 3 · Réglages — Style · Couleurs · Logo · Avancé (mêmes réglages qu'avant, rangés) */}
         <div className="gen-reglages" style={{ ...card, padding: 0, overflow: "hidden" }}>
           {section("Style", "La forme des modules.", (
-            <div style={{ display: "flex", gap: 7 }}>
+            <div style={{ display: "flex", gap: 8 }}>
               {STYLES_QR.map(p => { const on = styleKey === p.k; return (
                 <button key={p.k} type="button" onClick={() => setStyleKey(p.k)} aria-pressed={on} style={{ flex: 1, minHeight: 44, borderRadius: 9, cursor: "pointer", background: on ? "rgba(201,168,76,0.14)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? G + "66" : BOR}`, color: on ? G : MUT, fontSize: 12, fontWeight: on ? 800 : 600 }}>{p.label}</button>
               ) })}
@@ -348,7 +348,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           ))}
           <input ref={logoInput} type="file" aria-label="Importer un logo" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) onLogoFile(f); e.target.value = "" }} />
           {section("Avancé", "Correction d'erreur : plus elle est élevée, plus le QR reste lisible abîmé ou partiellement couvert.", (
-            <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
+            <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {NIVEAUX_ECC.map(o => (
                 <button key={o.k} type="button" onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k} disabled={!!logo} title={logo ? "Avec un logo, la correction est au maximum" : undefined} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: logo ? "default" : "pointer", background: effectiveEcc === o.k ? G : "transparent", color: effectiveEcc === o.k ? "#080808" : MUT, fontSize: 12, fontWeight: effectiveEcc === o.k ? 800 : 600, opacity: logo && effectiveEcc !== o.k ? 0.5 : 1 }}>{o.label}</button>
               ))}
@@ -411,7 +411,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           <div style={{ ...card, borderColor: "rgba(57,255,143,0.28)", background: "rgba(57,255,143,0.06)" }}>
             <p style={{ color: "var(--success,#39FF8F)", fontSize: 12, fontWeight: 800, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Ce QR est figé pour toujours.</p>
-            <p style={{ color: MUT, fontSize: 12, margin: "0 0 12px", lineHeight: 1.5 }}>
+            <p style={{ color: MUT, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>
               Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer — un menu, des horaires, une promo — donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
             </p>
             <ButtonLink href={creerUrl(null, null, qrType === "link" ? data : null)} variant="secondary" size="sm">Composer ma page →</ButtonLink>

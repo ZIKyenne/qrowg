@@ -32,7 +32,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
     onMaj(r.projet)
   }
 
-  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 12 }}>Enregistrez d&apos;abord vos changements.</span> : null
+  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13 }}>Enregistrez d&apos;abord vos changements.</span> : null
   const dateAConfirmer = serveur.a_confirmer.includes("date")
   const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version
@@ -50,7 +50,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       {serveur.etat === "source_annulee" && usage === "soiree" && (
         <div role="alert" style={carte}>
           <span><strong>Cette soirée n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé. Que s&apos;est-il passé ?</span>
-          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "annuler"} onClick={() => agir("annuler", () => trancherLeRetrait(projetId, serveur.version, { choix: "annuler" }))}>Annoncer l&apos;annulation</Button>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} onClick={() => setReport(true)} aria-expanded={report}>Annoncer un report</Button>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Ne rien annoncer</Button>
@@ -68,7 +68,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       {serveur.etat === "source_annulee" && usage !== "soiree" && (
         <div role="alert" style={carte}>
           <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
-          <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
           </span>
           {attendre}
@@ -87,9 +87,9 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
             {dateAConfirmer && !heureAConfirmer && serveur.faits.heure && (<>Heure : <strong>{serveur.faits.heure}</strong>.{" "}</>)}
             {dateAConfirmer && serveur.faits.statut === "reportee" ? "Elle ne s'affiche qu'une fois confirmée." : dateAConfirmer ? "Vérifiez : le rappel du jour J n'est programmé qu'une fois la date confirmée." : "Vérifiez-la : le Studio l'a devinée, rien ne part avant votre accord."}
           </span>
-          <span style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+          <span style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{dateAConfirmer && heureAConfirmer ? "Confirmer la date et l'heure" : heureAConfirmer ? "Confirmer cette heure" : "Confirmer cette date"}</Button>
-            <span style={{ color: "var(--muted)", fontSize: 12 }}>Sinon, corrigez-la dans l&apos;onglet « Texte ».</span>
+            <span style={{ color: "var(--muted)", fontSize: 13 }}>Sinon, corrigez-la dans l&apos;onglet « Texte ».</span>
           </span>
           {attendre}
         </div>

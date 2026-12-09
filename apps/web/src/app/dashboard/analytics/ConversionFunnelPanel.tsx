@@ -29,10 +29,10 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
           </div>
         )}
       </div>
-      <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>De la vue à l&apos;action : où vos visiteurs décrochent.</p>
+      <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px" }}>De la vue à l&apos;action : où vos visiteurs décrochent.</p>
 
       {views === 0 ? (
-        <p style={{ color: MUTED, fontSize: 12.5, textAlign: "center", padding: "18px 0" }}>Pas encore assez de trafic pour dessiner le tunnel.</p>
+        <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>Pas encore assez de trafic pour dessiner le tunnel.</p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {steps.map((s, i) => (

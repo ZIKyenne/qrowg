@@ -160,7 +160,10 @@ describe("aucune cible sous le plancher de sa zone", () => {
     expect(css.slice(i, css.indexOf("}", i) + 1)).toContain("min-height: var(--cible-pouce)")
   })
   it("tarifs : bascule annuelle et lien de contact", () => {
-    expect(lire("homeSections/Pricing.tsx")).toContain("style={{ width:54, height:32, borderRadius:16,")
+    // La CIBLE fait 44 px ; la piste dessinée garde ses 32 px, à l'intérieur.
+    const t = lire("homeSections/Pricing.tsx")
+    expect(t).toContain("style={{ width:54, height:44, padding:0, background:\"transparent\",")
+    expect(t).toContain("width:54, height:32, borderRadius:16,")
     expect(lire("upgrade/page.tsx")).toMatch(/Contactez-nous/)
   })
   it("la pastille partagée (.da-pill)", () => {

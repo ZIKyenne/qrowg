@@ -424,7 +424,7 @@ export default function UpgradePage() {
                   </div>
                 ))}
               </div>
-              <p style={{ color: "var(--texte-discret)", fontSize: 12, margin: "20px auto 0", lineHeight: 1.5, maxWidth: "var(--mesure-texte)" }}>
+              <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: "20px auto 0", lineHeight: 1.5, maxWidth: "var(--mesure-texte)" }}>
                 Statistiques détaillées, domaine de marque et sécurité du lien à partir du plan {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
               </p>
             </div>
@@ -472,7 +472,7 @@ export default function UpgradePage() {
                 l'obtenir. Les trois arguments restants sont, eux, tenus par le code :
                 Stripe encaisse, la résiliation est en un clic dans Paramètres, et
                 l'abonnement n'a pas de durée minimale. */}
-            <p style={{ color: "var(--muted)", fontSize: 12, margin: 0 }}>
+            <p style={{ color: "var(--muted)", fontSize: 13, margin: 0 }}>
               Paiement sécurisé par Stripe · Annulation à tout moment · Sans engagement
             </p>
           </div>

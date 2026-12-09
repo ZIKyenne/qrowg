@@ -169,10 +169,14 @@ export function PricingSection() {
           <span style={{ color: !annual ? "#F5F0E8" : "var(--texte-discret)", fontSize:14, fontWeight: !annual ? 600 : 400, transition:"color 0.2s" }}>Mensuel</span>
           <button type="button" onClick={() => setAnnual(a => !a)} role="switch" aria-checked={annual}
             aria-label="Basculer facturation annuelle"
-            style={{ width:54, height:32, borderRadius:16, background: annual ? "var(--accent)" : "rgba(255,255,255,0.12)",
-              border:"none", cursor:"pointer", position:"relative", transition:"background 0.25s", flexShrink:0 }}>
-            <span style={{ position:"absolute", top:4, left: annual ? 30 : 4, width:24, height:24, borderRadius:"50%",
-              background:"#fff", transition:"left 0.25s var(--mo-ease-spring)", boxShadow:"0 1px 4px rgba(0,0,0,0.3)" }}/>
+            // La cible fait 44 px de haut (plancher tactile) ; la piste dessinée
+            // garde ses 32 px, centrée dedans.
+            style={{ width:54, height:44, padding:0, background:"transparent",
+              border:"none", cursor:"pointer", position:"relative", flexShrink:0, display:"flex", alignItems:"center" }}>
+            <span aria-hidden="true" style={{ position:"relative", display:"block", width:54, height:32, borderRadius:16, background: annual ? "var(--accent)" : "rgba(255,255,255,0.12)", transition:"background 0.25s" }}>
+              <span style={{ position:"absolute", top:4, left: annual ? 30 : 4, width:24, height:24, borderRadius:"50%",
+                background:"#fff", transition:"left 0.25s var(--mo-ease-spring)", boxShadow:"0 1px 4px rgba(0,0,0,0.3)" }}/>
+            </span>
           </button>
           <span style={{ color: annual ? "#F5F0E8" : "var(--texte-discret)", fontSize:14, fontWeight: annual ? 600 : 400, transition:"color 0.2s" }}>Annuel</span>
           <span style={{ display:"inline-flex", alignItems:"center", gap:5, background:"rgba(57,255,143,0.12)", border:"1px solid rgba(57,255,143,0.3)",

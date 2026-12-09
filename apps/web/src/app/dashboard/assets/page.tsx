@@ -160,7 +160,7 @@ export default function AssetsPage() {
         </div>
         <label className="dam-search">
           <Search size={14} style={{ color: "var(--muted)", flex: "none" }} />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher un média…" />
+          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher un média…" aria-label="Rechercher un média" />
           {query && <button className="dam-clear" aria-label="Effacer la recherche" onClick={() => setQuery("")}><X size={13} /></button>}
         </label>
       </div>
@@ -176,7 +176,7 @@ export default function AssetsPage() {
         <div style={{ textAlign: "center", padding: "56px 0", border: "1px dashed var(--line-strong)", borderRadius: 14 }}>
           <p style={{ fontSize: 34, margin: "0 0 8px" }}>{q ? "🔍" : tab === "image" ? "🖼️" : "📄"}</p>
           <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 4px" }}>{q ? "Aucun média ne correspond" : `Aucun ${tab === "image" ? "média image" : "fichier"} pour l'instant`}</p>
-          <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{q ? phraseAucunResultat(query, tab === "image" ? "Aucun média" : "Aucun fichier") : "Cliquez sur « Importer » ou glissez-déposez vos fichiers ici."}</p>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>{q ? phraseAucunResultat(query, tab === "image" ? "Aucun média" : "Aucun fichier") : "Cliquez sur « Importer » ou glissez-déposez vos fichiers ici."}</p>
         </div>
       ) : tab === "image" ? (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>

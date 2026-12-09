@@ -412,7 +412,10 @@ export function MiniSupport({ item, style, cadre }: { item: Item; style: Style; 
   const baseH = item.shape === "round" ? 220 : Math.round(baseW / item.ratio)
   const scale = Math.min((BW - 16) / baseW, (BH - 14) / baseH)
   return (
-    <div style={{ width: BW, height: BH, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+    // Vignette DÉCORATIVE : le nom du support est écrit sous elle, sur la
+    // carte. Sans `aria-hidden`, son texte réduit (« Scannez-moi » à 7 px)
+    // était lu comme du texte d'interface.
+    <div aria-hidden="true" style={{ width: BW, height: BH, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
       <div style={{ width: baseW, height: baseH, transform: `scale(${scale})`, transformOrigin: "center", filter: "drop-shadow(0 10px 22px rgba(0,0,0,.55))" }}>
         <SupportVisual item={item} style={style} pal={pal} layout={layout} brand={BRANDNAMES[0]} subtitle="" title={MESSAGES[item.id]?.[0] || item.title} cta={item.cta} size={{ factor: 1 }} qrValue="https://qrowg.com" qrImg={null} qrBadge="carre" qrPos="centre" qrStatic physW={trimWidthMm(item)} qrDx={0} qrDy={0} logo="aucun" logoUrl={null} bgFinish="uni" bgImage={null} frame="aucun" accent="auto" titleCase="normal" titleWeight="normal" titleColor="" subColor="" ctaColor="" blockY={0} eCorner="adouci" eAccent="plein" eTypo="auto" eAlign="center" eTitle={1} ePad={1} w={baseW} h={baseH} />
       </div>

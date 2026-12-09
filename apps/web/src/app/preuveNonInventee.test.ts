@@ -192,7 +192,7 @@ describe("l'écran de première mise en ligne", () => {
   })
   it("respecte les deux règles de la maison", () => {
     expect(p).not.toMatch(/fontSize: (7|8|9|10)(\.\d+)?\b/)
-    expect(p).toContain('borderRadius: 8, minHeight: 32, padding: "0 10px"')
+    expect(p).toContain('borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px"')
   })
   it("a son banc d'essai, donc il se mesure", () => {
     const h = lire("e2e-harness/publication/PublicationHarness.tsx")

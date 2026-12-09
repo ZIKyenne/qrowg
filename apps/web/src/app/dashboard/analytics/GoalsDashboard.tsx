@@ -509,7 +509,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             </span>
             <div>
               <p style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 2px" }}>Suivez ce qui compte vraiment</p>
-              <p style={{ color: MUTED, fontSize: 12.5, margin: 0 }}>Choisissez une conversion à mesurer — vous verrez son taux et votre allure.</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>Choisissez une conversion à mesurer — vous verrez son taux et votre allure.</p>
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginTop: 16 }}>

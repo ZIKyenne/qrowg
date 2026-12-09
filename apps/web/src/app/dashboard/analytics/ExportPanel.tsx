@@ -242,7 +242,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
               </span>
             )}
           </div>
-          <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             {isPaid ? "Téléchargez vos données au format CSV" : `Disponible à partir du plan ${PLANS[PALIER_EXPORT].label}`}
           </p>
         </div>
@@ -261,7 +261,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
           <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600, margin: "0 0 6px" }}>
             Export disponible dès le plan {PLANS[PALIER_EXPORT].label}
           </p>
-          <p style={{ color: MUTED, fontSize: 12, margin: "0 0 20px" }}>
+          <p style={{ color: MUTED, fontSize: 13, margin: "0 0 20px" }}>
             Exportez visites, scans, liens, blocs et géographie en CSV
           </p>
           <a href={urlDOffre(PALIER_EXPORT, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer au plan {PLANS[PALIER_EXPORT].label}</span></a>

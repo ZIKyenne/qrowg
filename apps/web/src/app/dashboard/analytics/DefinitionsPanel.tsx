@@ -36,7 +36,7 @@ export default function DefinitionsPanel() {
         </h2>
         <span aria-hidden="true" className="definitions-chevron" style={{ color: MUTED, fontSize: 18, lineHeight: 1 }}>›</span>
       </summary>
-      <p style={{ color: MUTED, fontSize: 12.5, margin: "10px 0 18px", lineHeight: 1.5 }}>
+      <p style={{ color: MUTED, fontSize: 13, margin: "10px 0 18px", lineHeight: 1.5 }}>
         {limiteMesure()}
       </p>
 
@@ -44,7 +44,7 @@ export default function DefinitionsPanel() {
         {COMPTEURS_ORDONNES.map(c => (
           <div key={c.nom}>
             <dt style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{c.nom}</dt>
-            <dd style={{ color: MUTED, fontSize: 12.5, margin: "3px 0 0", lineHeight: 1.55 }}>
+            <dd style={{ color: MUTED, fontSize: 13, margin: "3px 0 0", lineHeight: 1.55 }}>
               {c.definition}{" "}
               <span style={{ color: "var(--faint)" }}>{c.limite}</span>
             </dd>
@@ -55,7 +55,7 @@ export default function DefinitionsPanel() {
       <h3 style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "22px 0 6px" }}>
         Ce qui est enregistré
       </h3>
-      <ul style={{ color: MUTED, fontSize: 12.5, lineHeight: 1.6, margin: 0, paddingLeft: 18 }}>
+      <ul style={{ color: MUTED, fontSize: 13, lineHeight: 1.6, margin: 0, paddingLeft: 18 }}>
         {DIMENSIONS_MESUREES.map(d => (
           <li key={d.cle}>
             <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{d.nom}</strong> — {d.desc}
@@ -69,7 +69,7 @@ export default function DefinitionsPanel() {
       <h3 style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "18px 0 6px" }}>
         Ce qui ne l’est pas
       </h3>
-      <ul style={{ color: MUTED, fontSize: 12.5, lineHeight: 1.6, margin: 0, paddingLeft: 18 }}>
+      <ul style={{ color: MUTED, fontSize: 13, lineHeight: 1.6, margin: 0, paddingLeft: 18 }}>
         {NON_MESURE.map(n => <li key={n}>{n}</li>)}
       </ul>
     </details>

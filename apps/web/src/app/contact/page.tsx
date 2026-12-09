@@ -64,7 +64,7 @@ function InputField({
           autoComplete={type === "email" ? "email" : type === "text" && id === "name" ? "name" : "off"}
         />
       )}
-      {error && <span style={{ color: ERR, fontSize: 12 }}>{error}</span>}
+      {error && <span style={{ color: ERR, fontSize: 13 }}>{error}</span>}
     </div>
   )
 }
@@ -231,7 +231,7 @@ export default function ContactPage() {
                         <option value="" disabled>Choisir un sujet...</option>
                         {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
-                      {errors.subject && <span style={{color:ERR,fontSize:12}}>{errors.subject}</span>}
+                      {errors.subject && <span style={{color:ERR,fontSize:13}}>{errors.subject}</span>}
                     </div>
 
                     <InputField id="message" label="Votre message" type="textarea" value={form.message} onChange={set("message")} error={errors.message} placeholder="Décrivez votre question ou votre besoin…" />
@@ -250,7 +250,7 @@ export default function ContactPage() {
                     )}
 
                     <Button type="submit" disabled={status==="loading"}>{status==="loading" ? "Envoi en cours..." : "Envoyer le message →"}</Button>
-                    <p style={{ color:MUT.replace("0.8","0.45"),fontSize:12,textAlign:"center" }}>
+                    <p style={{ color:MUT.replace("0.8","0.45"),fontSize:13,textAlign:"center" }}>
                       En envoyant ce message, vous acceptez notre{" "}
                       <Link href="/privacy" style={{color:G,textDecoration:"none"}}>politique de confidentialité</Link>.
                     </p>

@@ -59,7 +59,7 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
       <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>Où vos visiteurs cliquent vraiment sur la page.</p>
 
       {total === 0 ? (
-        <p style={{ color: MUTED, fontSize: 12.5, textAlign: "center", padding: "18px 0" }}>
+        <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>
           Pas encore de clics enregistrés. La carte se remplira dès vos prochaines visites.
         </p>
       ) : (

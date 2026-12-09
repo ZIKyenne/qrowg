@@ -1,6 +1,6 @@
 # Cibles tactiles de la zone connectée
 
-Mesuré le 2026-11-26 · 390 px · plancher 44 px de haut, 24 px de large
+Mesuré le 2026-12-09 · 390 px · plancher 44 px de haut, 24 px de large
 
 **Total : 83 commandes sous le plancher.**
 
@@ -39,6 +39,7 @@ Mesuré le 2026-11-26 · 390 px · plancher 44 px de haut, 24 px de large
 | `redirections` | — | 0 |
 | `reglages` | — | 0 |
 | `statistiques` | — | 0 |
+| `studio` | — | 0 |
 | `template-preview` | — | 0 |
 | `templates` | — | 0 |
 | `wizard` | — | 0 |

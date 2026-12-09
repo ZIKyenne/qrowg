@@ -162,7 +162,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
           {/* Téléphone (lot 4 « appli ») : chaque rangée de filtres défile de côté
               au lieu de s'empiler, et tout passe à 44 px — classes .msg-* de globals.css. */}
           <div className="msg-filtres" style={{ display: "flex", gap: 8, alignItems: "center", margin: "20px 0 16px", flexWrap: "wrap" }}>
-            <div className="msg-rangee" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <div className="msg-rangee" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {types.map(t => (
                 <button key={t} className="msg-puce" onClick={() => setFilter(t)} style={{
                   background: filter === t ? `color-mix(in srgb, ${G} 16%, transparent)` : "rgba(255,255,255,0.04)",
@@ -193,7 +193,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
           </div>
 
           {/* Filtre par statut (pipeline) — au téléphone, il a rejoint la rangée du dessus. */}
-          {!auTelephone && <div className="msg-rangee" style={{ display: "flex", gap: 6, marginBottom: 16, flexWrap: "wrap" }}>
+          {!auTelephone && <div className="msg-rangee" style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
             {[{ key: "all", label: "Tous les statuts", color: MUTED }, ...STATUSES].map(s => {
               const n = s.key === "all" ? leads.length : leads.filter(l => (l.status || "new") === s.key).length
               return (
@@ -239,7 +239,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
 
                   {/* Pipeline : statut du lead */}
                   <div role="radiogroup" aria-label="Statut de ce message"
-                    style={{ display: "inline-flex", gap: 3, marginBottom: (l.name || l.message) ? 10 : 0, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
+                    style={{ display: "inline-flex", gap: 8, marginBottom: (l.name || l.message) ? 10 : 0, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
                     {STATUSES.map(s => {
                       const on = (l.status || "new") === s.key
                       return (
@@ -323,7 +323,7 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
       <p style={{ margin: "2px 0 0", color: MUTED, fontSize: 12.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{TYPE_LABELS[l.type] || l.type} · {page}</p>
       {l.message && <p style={{ margin: "8px 0 0", color: TEXT, fontSize: 14, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{l.message}</p>}
       {extra.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {extra.map(([k, v]) => (
             <span key={k} style={{ background: "var(--surface-2)", borderRadius: 8, padding: "3px 9px", fontSize: 12.5, color: TEXT }}>
               <span style={{ color: MUTED }}>{k} </span>{String(v)}

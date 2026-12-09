@@ -6,37 +6,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button — 54×32",
-    "textesPetits": 89,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 83,
     "textesMinuscules": 0,
-    "textesCourts": 89,
+    "textesCourts": 83,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 14,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button",
-        "detail": "54×32px"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Freelance»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Créateur»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Immobilier»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/creer",
@@ -45,27 +24,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "summary «Fermé · ouvre à 11h30Horaire» — 67×13",
-    "textesPetits": 47,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 21,
     "textesMinuscules": 0,
-    "textesCourts": 47,
+    "textesCourts": 21,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input#tpl-recherche",
-        "detail": "218×20px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "summary «Fermé · ouvre à 11h30Horaire»",
-        "detail": "67×13px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/qr-code",
@@ -82,24 +50,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Guides»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Exemples»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/restaurant",
@@ -116,19 +68,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/avis-google",
@@ -145,19 +86,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides",
@@ -174,19 +104,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «QR codes par usage»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Générateur gratuit»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides/qr-code-dynamique-vs-statique",
@@ -203,14 +122,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 1,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Guides»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/examples",
@@ -257,25 +170,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 34,
+    "textesPetits": 32,
     "textesMinuscules": 0,
-    "textesCourts": 34,
-    "corpsTropPetit": 2,
+    "textesCourts": 32,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Statistiques détaillées, dom»",
-        "detail": "12.0px sur 129 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Paiement sécurisé par Stripe»",
-        "detail": "12.0px sur 73 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/generateur-qr-code",
@@ -286,50 +188,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 31,
+    "textesPetits": 25,
     "textesMinuscules": 0,
-    "textesCourts": 31,
-    "corpsTropPetit": 4,
+    "textesCourts": 25,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 10,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Illimité, téléchargement imm»",
-        "detail": "12.0px sur 80 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le QR d'abord, le fond ensui»",
-        "detail": "12.0px sur 74 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Optionnel. Au centre, sur fo»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Correction d'erreur : plus e»",
-        "detail": "12.0px sur 100 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Carré»",
-        "detail": "à 7px de button «Arrondi»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Arrondi»",
-        "detail": "à 7px de button «Points»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Points»",
-        "detail": "à 7px de button «Doux»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/outils/taille-qr-code",
@@ -374,37 +240,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 219×24",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 10,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 10,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "219×24px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «En envoyant ce message, vous»",
-        "detail": "12.0px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je utiliser QRowg gratu»",
-        "detail": "à 1px de button «Puis-je connecter mon propre»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je connecter mon propre»",
-        "detail": "à 1px de button «Comment fonctionne le QR dyn»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/auth/login",
@@ -467,62 +312,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesCarte restau» — 232×42",
-    "textesPetits": 56,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 29,
     "textesMinuscules": 0,
-    "textesCourts": 56,
-    "corpsTropPetit": 16,
+    "textesCourts": 29,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesCarte restau»",
-        "detail": "232×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un clic dit qu’on est parti »",
-        "detail": "12.5px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/statistiques?debut=1",
@@ -531,62 +330,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesMa carte (dé» — 179×42",
-    "textesPetits": 52,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 25,
     "textesMinuscules": 0,
-    "textesCourts": 52,
-    "corpsTropPetit": 17,
+    "textesCourts": 25,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesMa carte (dé»",
-        "detail": "179×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Partagez votre QR sur vos ré»",
-        "detail": "12.5px sur 94 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/qr-studio",
@@ -613,52 +366,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input.ps2-search — 202×36",
-    "textesPetits": 47,
-    "textesMinuscules": 24,
-    "textesCourts": 23,
-    "corpsTropPetit": 1,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 19,
+    "textesMinuscules": 0,
+    "textesCourts": 19,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input.ps2-search",
-        "detail": "202×36px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Voir le menu»",
-        "detail": "7.7px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "9.1px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Scannez-moi»",
-        "detail": "7.8px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "6.4px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Profitez-en»",
-        "detail": "7.1px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «L'éditeur libre part d'un fo»",
-        "detail": "11.5px sur 70 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/templates",
@@ -669,25 +386,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 51,
+    "textesPetits": 0,
     "textesMinuscules": 0,
-    "textesCourts": 51,
-    "corpsTropPetit": 2,
+    "textesCourts": 0,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 67 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 65 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/builder-mobile",
@@ -704,24 +410,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «err save»",
-        "detail": "à 6px de button «clavier»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «clavier»",
-        "detail": "à 6px de button «50»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «50»",
-        "detail": "à 6px de button «100»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-library",
@@ -735,32 +425,11 @@
     "textesPetits": 30,
     "textesMinuscules": 0,
     "textesCourts": 30,
-    "corpsTropPetit": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 11,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Décompte live jusqu'à une éc»",
-        "detail": "12.0px sur 64 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Essentiels»",
-        "detail": "à 6px de button «Tout»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «👤 Identité11»",
-        "detail": "à 6px de button «⚡ Actions21»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «⚡ Actions21»",
-        "detail": "à 6px de button «📲 Réseaux10»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-settings",
@@ -777,24 +446,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «Simple»",
-        "detail": "à 2px de button «Avancé»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Contenu»",
-        "detail": "à 6px de button «Design»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Design»",
-        "detail": "à 6px de button «Disposition»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/medias",
@@ -803,32 +456,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 232×20",
-    "textesPetits": 2,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 1,
     "textesMinuscules": 0,
-    "textesCourts": 2,
-    "corpsTropPetit": 1,
+    "textesCourts": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 1,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "232×20px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Cliquez sur « Importer » ou »",
-        "detail": "12.0px sur 61 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.dam-tab.on «Images0»",
-        "detail": "à 6px de button.dam-tab «Fichiers0»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/messages",
@@ -845,24 +482,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Tous»",
-        "detail": "à 6px de button.msg-puce «Non lus (1)»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Non lus (1)»",
-        "detail": "à 6px de button.msg-puce «Réservation»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Réservation»",
-        "detail": "à 6px de button.msg-puce «Devis»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/reglages",
@@ -891,35 +512,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 17,
+    "textesPetits": 13,
     "textesMinuscules": 0,
-    "textesCourts": 17,
-    "corpsTropPetit": 1,
+    "textesCourts": 13,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Copiez les enregistrements D»",
-        "detail": "12.0px sur 87 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt «Vérifier DNS»",
-        "detail": "à 6px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/redirections",
@@ -930,40 +530,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 18,
+    "textesPetits": 15,
     "textesMinuscules": 0,
-    "textesCourts": 18,
-    "corpsTropPetit": 2,
+    "textesCourts": 15,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «301 Permanent — Le domaine/p»",
-        "detail": "11.0px sur 313 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «302 Temporaire — La redirect»",
-        "detail": "11.0px sur 139 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de a.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/equipe",
@@ -972,8 +546,8 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "select «ÉditeurAdministrateur» — 153×32",
+    "ciblesBasses": 0,
+    "pireCible": "—",
     "textesPetits": 7,
     "textesMinuscules": 0,
     "textesCourts": 7,
@@ -981,18 +555,7 @@
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/onboarding",
@@ -1019,37 +582,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Copier» — 76×32",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 8,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 8,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Copier»",
-        "detail": "76×32px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Scannez-le avec votre téléph»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Chevalet de table A5Sur chaq»",
-        "detail": "à 6px de a «Sticker rond 50 mmÀ coller s»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Sticker rond 50 mmÀ coller s»",
-        "detail": "à 6px de a «Carte de visiteÀ glisser ave»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/wizard",
@@ -1058,32 +600,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Voir toute la page» — 104×40",
-    "textesPetits": 7,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
     "textesMinuscules": 0,
-    "textesCourts": 7,
-    "corpsTropPetit": 1,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
-    "fixesSansSafeArea": 1,
+    "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Voir toute la page»",
-        "detail": "104×40px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le modèle affiche « Le Bistr»",
-        "detail": "11.5px sur 115 caractères"
-      },
-      {
-        "quoi": "safe-area",
-        "ou": "div «Personnaliser « Bistrot fran»",
-        "detail": "collé en bas, rembourrage 0px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/primitives-ui",
@@ -1092,32 +618,70 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 3,
-    "pireCible": "button.ui-switch.ui-switch--on — 44×26",
-    "textesPetits": 21,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 18,
     "textesMinuscules": 0,
-    "textesCourts": 21,
+    "textesCourts": 18,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch.ui-switch--on",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      }
-    ]
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio",
+    "largeur": 320,
+    "hauteur": 568,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 9,
+    "textesMinuscules": 0,
+    "textesCourts": 9,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=confirmer",
+    "largeur": 320,
+    "hauteur": 568,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
+    "textesMinuscules": 0,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=programme",
+    "largeur": 320,
+    "hauteur": 568,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 6,
+    "textesMinuscules": 0,
+    "textesCourts": 6,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/",
@@ -1126,37 +690,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button — 54×32",
-    "textesPetits": 89,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 83,
     "textesMinuscules": 0,
-    "textesCourts": 89,
+    "textesCourts": 83,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 14,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button",
-        "detail": "54×32px"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Freelance»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Immobilier»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Freelance»",
-        "detail": "à 6px de button.uc-tab «Créateur»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/creer",
@@ -1165,27 +708,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "summary «Fermé · ouvre à 11h30Horaire» — 67×13",
-    "textesPetits": 47,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 21,
     "textesMinuscules": 0,
-    "textesCourts": 47,
+    "textesCourts": 21,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input#tpl-recherche",
-        "detail": "288×20px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "summary «Fermé · ouvre à 11h30Horaire»",
-        "detail": "67×13px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/qr-code",
@@ -1202,24 +734,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Guides»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Guides»",
-        "detail": "à 4px de a «Exemples»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/restaurant",
@@ -1236,24 +752,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Exemples»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/avis-google",
@@ -1270,24 +770,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Exemples»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides",
@@ -1304,19 +788,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «QR codes par usage»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Générateur gratuit»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides/qr-code-dynamique-vs-statique",
@@ -1333,19 +806,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Guides»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Guides»",
-        "detail": "à 4px de a «QR codes par usage»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/examples",
@@ -1392,25 +854,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 34,
+    "textesPetits": 32,
     "textesMinuscules": 0,
-    "textesCourts": 34,
-    "corpsTropPetit": 2,
+    "textesCourts": 32,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Statistiques détaillées, dom»",
-        "detail": "12.0px sur 129 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Paiement sécurisé par Stripe»",
-        "detail": "12.0px sur 73 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/generateur-qr-code",
@@ -1421,50 +872,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 31,
+    "textesPetits": 25,
     "textesMinuscules": 0,
-    "textesCourts": 31,
-    "corpsTropPetit": 4,
+    "textesCourts": 25,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 11,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Illimité, téléchargement imm»",
-        "detail": "12.0px sur 80 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le QR d'abord, le fond ensui»",
-        "detail": "12.0px sur 74 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Optionnel. Au centre, sur fo»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Correction d'erreur : plus e»",
-        "detail": "12.0px sur 100 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Carré»",
-        "detail": "à 7px de button «Arrondi»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Arrondi»",
-        "detail": "à 7px de button «Points»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Points»",
-        "detail": "à 7px de button «Doux»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/outils/taille-qr-code",
@@ -1509,37 +924,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 219×24",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 10,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 10,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "219×24px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «En envoyant ce message, vous»",
-        "detail": "12.0px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je utiliser QRowg gratu»",
-        "detail": "à 1px de button «Puis-je connecter mon propre»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je connecter mon propre»",
-        "detail": "à 1px de button «Comment fonctionne le QR dyn»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/auth/login",
@@ -1602,62 +996,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesCarte restau» — 232×42",
-    "textesPetits": 56,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 29,
     "textesMinuscules": 0,
-    "textesCourts": 56,
-    "corpsTropPetit": 16,
+    "textesCourts": 29,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesCarte restau»",
-        "detail": "232×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un clic dit qu’on est parti »",
-        "detail": "12.5px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/statistiques?debut=1",
@@ -1666,62 +1014,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesMa carte (dé» — 179×42",
-    "textesPetits": 52,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 25,
     "textesMinuscules": 0,
-    "textesCourts": 52,
-    "corpsTropPetit": 17,
+    "textesCourts": 25,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesMa carte (dé»",
-        "detail": "179×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Partagez votre QR sur vos ré»",
-        "detail": "12.5px sur 94 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/qr-studio",
@@ -1748,52 +1050,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input.ps2-search — 192×36",
-    "textesPetits": 47,
-    "textesMinuscules": 24,
-    "textesCourts": 23,
-    "corpsTropPetit": 1,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 19,
+    "textesMinuscules": 0,
+    "textesCourts": 19,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input.ps2-search",
-        "detail": "192×36px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Voir le menu»",
-        "detail": "7.7px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "9.1px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Scannez-moi»",
-        "detail": "7.8px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "6.4px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Profitez-en»",
-        "detail": "7.1px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «L'éditeur libre part d'un fo»",
-        "detail": "11.5px sur 70 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/templates",
@@ -1804,25 +1070,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 51,
+    "textesPetits": 0,
     "textesMinuscules": 0,
-    "textesCourts": 51,
-    "corpsTropPetit": 2,
+    "textesCourts": 0,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 67 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 65 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/builder-mobile",
@@ -1839,24 +1094,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «err save»",
-        "detail": "à 6px de button «clavier»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «clavier»",
-        "detail": "à 6px de button «50»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «50»",
-        "detail": "à 6px de button «100»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-library",
@@ -1870,32 +1109,11 @@
     "textesPetits": 30,
     "textesMinuscules": 0,
     "textesCourts": 30,
-    "corpsTropPetit": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 11,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Décompte live jusqu'à une éc»",
-        "detail": "12.0px sur 64 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Essentiels»",
-        "detail": "à 6px de button «Tout»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «👤 Identité11»",
-        "detail": "à 6px de button «⚡ Actions21»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «⚡ Actions21»",
-        "detail": "à 6px de button «📲 Réseaux10»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-settings",
@@ -1912,24 +1130,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «Simple»",
-        "detail": "à 2px de button «Avancé»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Contenu»",
-        "detail": "à 6px de button «Design»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Design»",
-        "detail": "à 6px de button «Disposition»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/medias",
@@ -1938,32 +1140,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 302×20",
-    "textesPetits": 2,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 1,
     "textesMinuscules": 0,
-    "textesCourts": 2,
-    "corpsTropPetit": 1,
+    "textesCourts": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 1,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "302×20px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Cliquez sur « Importer » ou »",
-        "detail": "12.0px sur 61 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.dam-tab.on «Images0»",
-        "detail": "à 6px de button.dam-tab «Fichiers0»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/messages",
@@ -1980,24 +1166,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Tous»",
-        "detail": "à 6px de button.msg-puce «Non lus (1)»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Non lus (1)»",
-        "detail": "à 6px de button.msg-puce «Réservation»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Réservation»",
-        "detail": "à 6px de button.msg-puce «Devis»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/reglages",
@@ -2026,35 +1196,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 17,
+    "textesPetits": 13,
     "textesMinuscules": 0,
-    "textesCourts": 17,
-    "corpsTropPetit": 1,
+    "textesCourts": 13,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Copiez les enregistrements D»",
-        "detail": "12.0px sur 87 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt «Vérifier DNS»",
-        "detail": "à 6px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/redirections",
@@ -2065,40 +1214,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 18,
+    "textesPetits": 15,
     "textesMinuscules": 0,
-    "textesCourts": 18,
-    "corpsTropPetit": 2,
+    "textesCourts": 15,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «301 Permanent — Le domaine/p»",
-        "detail": "11.0px sur 313 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «302 Temporaire — La redirect»",
-        "detail": "11.0px sur 139 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de a.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/equipe",
@@ -2107,8 +1230,8 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "select «ÉditeurAdministrateur» — 153×32",
+    "ciblesBasses": 0,
+    "pireCible": "—",
     "textesPetits": 7,
     "textesMinuscules": 0,
     "textesCourts": 7,
@@ -2116,18 +1239,7 @@
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/onboarding",
@@ -2154,37 +1266,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Copier» — 76×32",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 8,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 8,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Copier»",
-        "detail": "76×32px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Scannez-le avec votre téléph»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Chevalet de table A5Sur chaq»",
-        "detail": "à 6px de a «Sticker rond 50 mmÀ coller s»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Sticker rond 50 mmÀ coller s»",
-        "detail": "à 6px de a «Carte de visiteÀ glisser ave»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/wizard",
@@ -2193,32 +1284,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Voir toute la page» — 104×40",
-    "textesPetits": 7,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
     "textesMinuscules": 0,
-    "textesCourts": 7,
-    "corpsTropPetit": 1,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
-    "fixesSansSafeArea": 1,
+    "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Voir toute la page»",
-        "detail": "104×40px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le modèle affiche « Le Bistr»",
-        "detail": "11.5px sur 115 caractères"
-      },
-      {
-        "quoi": "safe-area",
-        "ou": "div «Personnaliser « Bistrot fran»",
-        "detail": "collé en bas, rembourrage 0px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/primitives-ui",
@@ -2227,32 +1302,70 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 3,
-    "pireCible": "button.ui-switch.ui-switch--on — 44×26",
-    "textesPetits": 21,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 18,
     "textesMinuscules": 0,
-    "textesCourts": 21,
+    "textesCourts": 18,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch.ui-switch--on",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      }
-    ]
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio",
+    "largeur": 390,
+    "hauteur": 844,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 9,
+    "textesMinuscules": 0,
+    "textesCourts": 9,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=confirmer",
+    "largeur": 390,
+    "hauteur": 844,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
+    "textesMinuscules": 0,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=programme",
+    "largeur": 390,
+    "hauteur": 844,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 6,
+    "textesMinuscules": 0,
+    "textesCourts": 6,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/",
@@ -2261,37 +1374,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button — 54×32",
-    "textesPetits": 89,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 83,
     "textesMinuscules": 0,
-    "textesCourts": 89,
+    "textesCourts": 83,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 14,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button",
-        "detail": "54×32px"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Freelance»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Immobilier»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.uc-tab «Restaurant»",
-        "detail": "à 6px de button.uc-tab «Événement»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/creer",
@@ -2300,27 +1392,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "summary «Fermé · ouvre à 11h30Horaire» — 67×13",
-    "textesPetits": 47,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 21,
     "textesMinuscules": 0,
-    "textesCourts": 47,
+    "textesCourts": 21,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input#tpl-recherche",
-        "detail": "328×20px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "summary «Fermé · ouvre à 11h30Horaire»",
-        "detail": "67×13px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/qr-code",
@@ -2337,24 +1418,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Guides»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Guides»",
-        "detail": "à 4px de a «Exemples»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/restaurant",
@@ -2371,24 +1436,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Exemples»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/qr-code/avis-google",
@@ -2405,24 +1454,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Fonctionnalités»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Fonctionnalités»",
-        "detail": "à 4px de a «Exemples»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Exemples»",
-        "detail": "à 4px de a «Tarifs»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides",
@@ -2439,19 +1472,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «QR codes par usage»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «QR codes par usage»",
-        "detail": "à 4px de a «Générateur gratuit»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/guides/qr-code-dynamique-vs-statique",
@@ -2468,19 +1490,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "a «Accueil»",
-        "detail": "à 4px de a «Guides»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Guides»",
-        "detail": "à 4px de a «QR codes par usage»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/examples",
@@ -2527,25 +1538,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 34,
+    "textesPetits": 32,
     "textesMinuscules": 0,
-    "textesCourts": 34,
-    "corpsTropPetit": 2,
+    "textesCourts": 32,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Statistiques détaillées, dom»",
-        "detail": "12.0px sur 129 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Paiement sécurisé par Stripe»",
-        "detail": "12.0px sur 73 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/generateur-qr-code",
@@ -2556,50 +1556,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 30,
+    "textesPetits": 24,
     "textesMinuscules": 0,
-    "textesCourts": 30,
-    "corpsTropPetit": 4,
+    "textesCourts": 24,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 11,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Illimité, téléchargement imm»",
-        "detail": "12.0px sur 80 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le QR d'abord, le fond ensui»",
-        "detail": "12.0px sur 74 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Optionnel. Au centre, sur fo»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Correction d'erreur : plus e»",
-        "detail": "12.0px sur 100 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Carré»",
-        "detail": "à 7px de button «Arrondi»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Arrondi»",
-        "detail": "à 7px de button «Points»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Points»",
-        "detail": "à 7px de button «Doux»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/outils/taille-qr-code",
@@ -2644,37 +1608,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 219×24",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 10,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 10,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "219×24px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «En envoyant ce message, vous»",
-        "detail": "12.0px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je utiliser QRowg gratu»",
-        "detail": "à 1px de button «Puis-je connecter mon propre»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Puis-je connecter mon propre»",
-        "detail": "à 1px de button «Comment fonctionne le QR dyn»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/auth/login",
@@ -2737,62 +1680,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesCarte restau» — 232×42",
-    "textesPetits": 56,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 29,
     "textesMinuscules": 0,
-    "textesCourts": 56,
-    "corpsTropPetit": 16,
+    "textesCourts": 29,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesCarte restau»",
-        "detail": "232×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un clic dit qu’on est parti »",
-        "detail": "12.5px sur 73 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/statistiques?debut=1",
@@ -2801,62 +1698,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "select «Toutes les pagesMa carte (dé» — 179×42",
-    "textesPetits": 52,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 25,
     "textesMinuscules": 0,
-    "textesCourts": 52,
-    "corpsTropPetit": 17,
+    "textesCourts": 25,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 7,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «Toutes les pagesMa carte (dé»",
-        "detail": "179×42px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Partagez votre QR sur vos ré»",
-        "detail": "12.5px sur 94 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Vues cumulées depuis la publ»",
-        "detail": "11.5px sur 88 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Des statistiques agrégées : »",
-        "detail": "12.5px sur 86 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Nous comptons une requête, p»",
-        "detail": "12.5px sur 152 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Un rechargement compte pour »",
-        "detail": "12.5px sur 91 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «7j»",
-        "detail": "à 3px de button.stat-cible «30j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «30j»",
-        "detail": "à 3px de button.stat-cible «90j»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.stat-cible «Vue d'ensemble»",
-        "detail": "à 6px de button.stat-cible «Contenu»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/qr-studio",
@@ -2883,52 +1734,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input.ps2-search — 232×36",
-    "textesPetits": 47,
-    "textesMinuscules": 24,
-    "textesCourts": 23,
-    "corpsTropPetit": 1,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 19,
+    "textesMinuscules": 0,
+    "textesCourts": 19,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input.ps2-search",
-        "detail": "232×36px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Voir le menu»",
-        "detail": "7.7px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "9.1px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Scannez-moi»",
-        "detail": "7.8px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Café Lune»",
-        "detail": "6.4px"
-      },
-      {
-        "quoi": "texte-minuscule",
-        "ou": "div «Profitez-en»",
-        "detail": "7.1px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «L'éditeur libre part d'un fo»",
-        "detail": "11.5px sur 70 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/templates",
@@ -2939,25 +1754,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 51,
+    "textesPetits": 0,
     "textesMinuscules": 0,
-    "textesCourts": 51,
-    "corpsTropPetit": 2,
+    "textesCourts": 0,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 67 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "a «commerce Commerce de proximi»",
-        "detail": "12.0px sur 65 caractères"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/builder-mobile",
@@ -2974,24 +1778,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «err save»",
-        "detail": "à 6px de button «clavier»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «clavier»",
-        "detail": "à 6px de button «50»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «50»",
-        "detail": "à 6px de button «100»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-library",
@@ -3005,32 +1793,11 @@
     "textesPetits": 30,
     "textesMinuscules": 0,
     "textesCourts": 30,
-    "corpsTropPetit": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 11,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Décompte live jusqu'à une éc»",
-        "detail": "12.0px sur 64 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Essentiels»",
-        "detail": "à 6px de button «Tout»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «👤 Identité11»",
-        "detail": "à 6px de button «⚡ Actions21»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «⚡ Actions21»",
-        "detail": "à 6px de button «📲 Réseaux10»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/block-settings",
@@ -3047,24 +1814,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 3,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button «Simple»",
-        "detail": "à 2px de button «Avancé»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Contenu»",
-        "detail": "à 6px de button «Design»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button «Design»",
-        "detail": "à 6px de button «Disposition»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/medias",
@@ -3073,32 +1824,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "input — 340×20",
-    "textesPetits": 2,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 1,
     "textesMinuscules": 0,
-    "textesCourts": 2,
-    "corpsTropPetit": 1,
+    "textesCourts": 1,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 1,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "input",
-        "detail": "340×20px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Cliquez sur « Importer » ou »",
-        "detail": "12.0px sur 61 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.dam-tab.on «Images0»",
-        "detail": "à 6px de button.dam-tab «Fichiers0»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/messages",
@@ -3115,24 +1850,8 @@
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Tous»",
-        "detail": "à 6px de button.msg-puce «Non lus (1)»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Non lus (1)»",
-        "detail": "à 6px de button.msg-puce «Réservation»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.msg-puce «Réservation»",
-        "detail": "à 6px de button.msg-puce «Devis»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/reglages",
@@ -3161,35 +1880,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 17,
+    "textesPetits": 13,
     "textesMinuscules": 0,
-    "textesCourts": 17,
-    "corpsTropPetit": 1,
+    "textesCourts": 13,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 4,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "span «Copiez les enregistrements D»",
-        "detail": "12.0px sur 87 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 6px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt «Vérifier DNS»",
-        "detail": "à 6px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/redirections",
@@ -3200,40 +1898,14 @@
     "coupables": [],
     "ciblesBasses": 0,
     "pireCible": "—",
-    "textesPetits": 18,
+    "textesPetits": 15,
     "textesMinuscules": 0,
-    "textesCourts": 18,
-    "corpsTropPetit": 2,
+    "textesCourts": 15,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 6,
-    "soucis": [
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «301 Permanent — Le domaine/p»",
-        "detail": "11.0px sur 313 caractères"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «302 Temporaire — La redirect»",
-        "detail": "11.0px sur 139 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "button.cible-doigt-carre",
-        "detail": "à 5px de a.cible-doigt-carre"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a.cible-doigt-carre",
-        "detail": "à 5px de button.cible-doigt-carre"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/equipe",
@@ -3242,8 +1914,8 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 2,
-    "pireCible": "select «ÉditeurAdministrateur» — 153×32",
+    "ciblesBasses": 0,
+    "pireCible": "—",
     "textesPetits": 7,
     "textesMinuscules": 0,
     "textesCourts": 7,
@@ -3251,18 +1923,7 @@
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "select «ÉditeurAdministrateur»",
-        "detail": "153×32px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/onboarding",
@@ -3289,37 +1950,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Copier» — 76×32",
-    "textesPetits": 12,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 8,
     "textesMinuscules": 0,
-    "textesCourts": 12,
-    "corpsTropPetit": 1,
+    "textesCourts": 8,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
-    "voisinsTropProches": 2,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Copier»",
-        "detail": "76×32px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Scannez-le avec votre téléph»",
-        "detail": "12.0px sur 79 caractères"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Chevalet de table A5Sur chaq»",
-        "detail": "à 6px de a «Sticker rond 50 mmÀ coller s»"
-      },
-      {
-        "quoi": "voisinage",
-        "ou": "a «Sticker rond 50 mmÀ coller s»",
-        "detail": "à 6px de a «Carte de visiteÀ glisser ave»"
-      }
-    ]
+    "voisinsTropProches": 0,
+    "soucis": []
   },
   {
     "route": "/e2e-harness/wizard",
@@ -3328,32 +1968,16 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 1,
-    "pireCible": "button «Voir toute la page» — 104×40",
-    "textesPetits": 7,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
     "textesMinuscules": 0,
-    "textesCourts": 7,
-    "corpsTropPetit": 1,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
     "defilementsImbriques": 0,
-    "fixesSansSafeArea": 1,
+    "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button «Voir toute la page»",
-        "detail": "104×40px"
-      },
-      {
-        "quoi": "corps-trop-petit",
-        "ou": "p «Le modèle affiche « Le Bistr»",
-        "detail": "11.5px sur 115 caractères"
-      },
-      {
-        "quoi": "safe-area",
-        "ou": "div «Personnaliser « Bistrot fran»",
-        "detail": "collé en bas, rembourrage 0px"
-      }
-    ]
+    "soucis": []
   },
   {
     "route": "/e2e-harness/primitives-ui",
@@ -3362,31 +1986,69 @@
     "statut": 200,
     "debordement": 0,
     "coupables": [],
-    "ciblesBasses": 3,
-    "pireCible": "button.ui-switch.ui-switch--on — 44×26",
-    "textesPetits": 21,
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 18,
     "textesMinuscules": 0,
-    "textesCourts": 21,
+    "textesCourts": 18,
     "corpsTropPetit": 0,
     "defilementsImbriques": 0,
     "fixesSansSafeArea": 0,
     "voisinsTropProches": 0,
-    "soucis": [
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch.ui-switch--on",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      },
-      {
-        "quoi": "cible",
-        "ou": "button.ui-switch",
-        "detail": "44×26px"
-      }
-    ]
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio",
+    "largeur": 430,
+    "hauteur": 932,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 9,
+    "textesMinuscules": 0,
+    "textesCourts": 9,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=confirmer",
+    "largeur": 430,
+    "hauteur": 932,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 5,
+    "textesMinuscules": 0,
+    "textesCourts": 5,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
+  },
+  {
+    "route": "/e2e-harness/studio/creation?cas=programme",
+    "largeur": 430,
+    "hauteur": 932,
+    "statut": 200,
+    "debordement": 0,
+    "coupables": [],
+    "ciblesBasses": 0,
+    "pireCible": "—",
+    "textesPetits": 6,
+    "textesMinuscules": 0,
+    "textesCourts": 6,
+    "corpsTropPetit": 0,
+    "defilementsImbriques": 0,
+    "fixesSansSafeArea": 0,
+    "voisinsTropProches": 0,
+    "soucis": []
   }
 ]

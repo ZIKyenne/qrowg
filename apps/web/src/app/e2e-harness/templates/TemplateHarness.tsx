@@ -20,7 +20,7 @@ export function TemplateHarness({ templateKey }: { templateKey?: string }) {
             <li key={t.key} data-template-key={t.key}>
               {/* 44 px : l'index du banc était mesuré par la garde tactile (19 nov. :
                   un lien de 16 px par modèle, le compte montait avec le catalogue). */}
-              <a href={`?t=${t.key}`} style={{ color: "#C9A84C", display: "flex", alignItems: "center", minHeight: 44 }}>{t.emoji} {t.group} — {t.label}</a>
+              <a href={`?t=${t.key}`} style={{ color: "#C9A84C", display: "flex", alignItems: "center", minHeight: 44, fontSize: 13 }}>{t.emoji} {t.group} — {t.label}</a>
             </li>
           ))}
         </ul>

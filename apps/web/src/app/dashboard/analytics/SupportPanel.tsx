@@ -66,7 +66,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
             <Store size={17} color={GOLD} /> Performance par support
           </p>
-          <p style={{ color: MUTED, fontSize: 12.5, margin: "4px 0 0", lineHeight: 1.5 }}>
+          <p style={{ color: MUTED, fontSize: 13, margin: "4px 0 0", lineHeight: 1.5 }}>
             Le ROI de chaque support physique : scan → vue → clic → conversion. Cliquez un nom pour le renommer (« Vitrine », « Table 4 »…).
           </p>
         </div>

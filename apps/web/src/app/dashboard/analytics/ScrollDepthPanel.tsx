@@ -21,7 +21,7 @@ export default function ScrollDepthPanel({ funnel }: Props) {
       <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>Jusqu&apos;où vos visiteurs font défiler la page.</p>
 
       {base === 0 ? (
-        <p style={{ color: MUTED, fontSize: 12.5, textAlign: "center", padding: "18px 0" }}>
+        <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>
           Pas encore de données de défilement. Elles apparaîtront dès vos prochaines visites.
         </p>
       ) : (

@@ -35,8 +35,10 @@ describe("les trois écrans que la règle n'avait jamais visités", () => {
     expect(r).not.toContain("width:28, height:28,")
     expect((r.match(/width:32, height:32,/g) ?? []).length).toBe(3)
   })
-  it("Équipe : le menu de rôle d'un membre fait 32 px", () => {
-    expect(lire("dashboard/team/page.tsx")).toContain('minHeight: 32, padding: "0 10px"')
+  it("Équipe : le menu de rôle d'un membre se touche au doigt (plancher du jeton, plus 32 px)", () => {
+    const t = lire("dashboard/team/page.tsx")
+    expect(t).toContain('minHeight: "var(--cible-pouce)", padding: "0 10px"')
+    expect(t).not.toContain('minHeight: 32, padding: "0 10px"')
   })
 })
 
@@ -109,7 +111,8 @@ describe("l'atelier d'impression : la dispense couvrait tout le fichier", () => 
     expect(g).toContain("if (scene > -1 && debutLigne > scene && debutLigne < finScene) return")
   })
   it("le champ de recherche des supports se touche", () => {
-    expect(ps).toContain('placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: 36') // 34 → 36 en v396 (mesuré au doigt : e2e/atelierMobile)
+    // 34 → 36 en v396, puis le plancher du jeton (44) : relevé mobile du 9 déc.
+    expect(ps).toContain('placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)"')
     expect(ps).not.toContain('gap: 9, padding: "10px 13px", borderRadius: 11, background: "var(--surface)"')
   })
   it("les puces de métier et « + N métiers » font 32 px", () => {

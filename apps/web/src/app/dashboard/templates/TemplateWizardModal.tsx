@@ -180,7 +180,11 @@ export default function TemplateWizardModal({
 
   return (
     <div ref={refFenetre} {...propsFenetre}
-      style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(4,4,4,0.88)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: isMobile ? 0 : 20 }}>
+      style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(4,4,4,0.88)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center",
+        // Téléphone : plein écran, mais le pied (Précédent / Suivant) ne se
+        // pose jamais sur la barre de gestes iOS — au moins 8 px, plus si
+        // l'appareil en réclame davantage.
+        padding: isMobile ? "0 0 max(8px, env(safe-area-inset-bottom))" : 20 }}>
       <div style={{
         width: "100%", maxWidth: 1080, height: isMobile ? "100%" : "min(92vh, 860px)",
         background: "#0B0B0A", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: isMobile ? 0 : 20,
@@ -246,7 +250,7 @@ export default function TemplateWizardModal({
                   {pageEntiere ? "Votre page" : blocsQuestion.length ? "Ce que cette question modifie" : "Votre page"}
                 </p>
                 <button type="button" onClick={() => setPageEntiere(v => !v)}
-                  style={{ background: "transparent", border: "none", color: "var(--accent)", fontSize: 11.5, fontWeight: 700, cursor: "pointer", minHeight: 40, padding: "0 4px", display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
+                  style={{ background: "transparent", border: "none", color: "var(--accent)", fontSize: 13, fontWeight: 700, cursor: "pointer", minHeight: "var(--cible-pouce)", padding: "0 4px", display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
                   {pageEntiere ? "Voir seulement ce bloc" : "Voir toute la page"}
                 </button>
               </div>
@@ -424,7 +428,7 @@ function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, i
       )}
 
       {placeholder && !value && (
-        <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 0 0", lineHeight: 1.5 }}>
+        <p style={{ color: MUTED, fontSize: 13, margin: "9px 0 0", lineHeight: 1.5 }}>
           Le modèle affiche « {placeholder} ». Si vous passez, ce champ restera vide plutôt que d'afficher cet exemple.
         </p>
       )}

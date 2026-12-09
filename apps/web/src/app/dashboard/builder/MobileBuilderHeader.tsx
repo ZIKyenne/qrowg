@@ -34,7 +34,7 @@ const iconBtn = (disabled?: boolean): React.CSSProperties => ({
 export function MobileBuilderHeader(p: MobileBuilderHeaderProps) {
   return (
     <header data-testid="mobile-header"
-      style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 7, padding: "calc(env(safe-area-inset-top) + 8px) 10px 8px", background: "#0D0D0D", borderBottom: "1px solid rgba(201,168,76,0.12)" }}>
+      style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "calc(env(safe-area-inset-top) + 8px) 10px 8px", background: "#0D0D0D", borderBottom: "1px solid rgba(201,168,76,0.12)" }}>
       <button type="button" onClick={p.onBack} aria-label="Retour au tableau de bord" style={iconBtn()}>←</button>
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         {p.onRename
