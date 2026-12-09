@@ -16,6 +16,7 @@
 
 import type { Identite } from "./identite"
 import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
+import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "./typo"
 
 export type FormatId = "story" | "post" | "rappel" | "a4"
 
@@ -58,7 +59,8 @@ export type Element = {
   /** Corps du texte en fraction de la largeur du format. */
   taille?: number
   lignes?: number
-  police?: "titre" | "corps"
+  /** Rôle typographique : la police vient du jeu de la scène (modèle ou page). */
+  police?: "titre" | "corps" | "accent"
   poids?: 400 | 600
   couleur?: Role
   fond?: Role
@@ -72,6 +74,21 @@ export type Element = {
   verrouille?: boolean
   /** Masqué tant que son champ est vide (ex. réouverture inconnue). */
   siVide?: "masquer"
+  // ── Banque de thèmes (v457) : tous facultatifs, absents = rendu d'avant ──
+  /** Fond en dégradé : de `fond` (ou `de`) vers `vers`, opacités facultatives. */
+  degrade?: { de?: Role; vers: Role; angle?: number; deOpacite?: number; versOpacite?: number; radial?: boolean }
+  /** Opacité de l'élément entier (0 à 1). */
+  opacite?: number
+  /** Rotation en degrés (décor). */
+  rotation?: number
+  /** Halo lumineux (texte : enseigne néon ; cadre : lueur autour). */
+  lueur?: Role
+  /** Ombre portée nette décalée (texte, style affiche pop). */
+  ombre?: Role
+  /** Interligne propre (sinon celui de la police). */
+  interligne?: number
+  /** Décor de fond : ne bouge jamais avec la composition (pied QR compris). */
+  decor?: boolean
 }
 
 /** Ce que le gérant a changé sur UN format : jamais les faits, seulement la disposition. */
@@ -96,7 +113,9 @@ export type ElementPose = {
   epaisseur: number
   rayon: number
   align: "left" | "center" | "right"
-  police: "titre" | "corps"
+  police: "titre" | "corps" | "accent"
+  /** La police effectivement posée (rôle résolu dans le jeu de la scène). */
+  policeId: PoliceId
   poids: 400 | 600
   espacement: number
   verrouille: boolean
@@ -106,14 +125,20 @@ export type ElementPose = {
   photo?: { src: string; x: number; y: number }
   /** QR : matrice vectorielle et couleurs (foncé sur clair). */
   qr?: { modules: number; chemin: string; sombre: string; clair: string }
+  /** Dégradé CSS déjà résolu (couleurs rgba issues d'hexadécimaux validés : jamais d'url()). */
+  degrade?: string
+  opacite?: number
+  rotation?: number
+  lueur?: string
+  ombre?: string
 }
 
-export type Scene = { format: FormatId; w: number; h: number; fond: string; police: Identite["police"]; elements: ElementPose[] }
+export type Scene = { format: FormatId; w: number; h: number; fond: string; police: Identite["police"]; polices: JeuDePolices; elements: ElementPose[] }
 
-const LARGEUR_SIGNE: Record<string, number> = { serif: 0.5, sans: 0.55 }
-const MAJ = 1.22
 const INTERLIGNE = 1.14
-const REDUCTION_MIN = 0.42
+/** Les anciennes familles (« serif », « sans ») désignent Cormorant et DM Sans. */
+const policeDe = (famille: string): PoliceId => (famille === "serif" ? "cormorant" : famille === "sans" ? "dmsans" : (famille in POLICES ? famille as PoliceId : "dmsans"))
+export const REDUCTION_MIN = 0.42
 
 /** Coupe `texte` en lignes de `max` signes au plus, mot à mot. */
 export function couper(texte: string, max: number): string[] {
@@ -134,19 +159,20 @@ export function couper(texte: string, max: number): string[] {
  * Ajuste un texte à sa boîte : réduit le corps jusqu'à ce qu'il tienne en
  * `lignesMax` lignes et dans la hauteur. Au plancher, coupe proprement.
  */
-export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0): { lignes: string[]; taille: number; deborde: boolean } {
+export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE): { lignes: string[]; taille: number; deborde: boolean } {
   const t = majuscules ? texte.toLocaleUpperCase("fr-FR") : texte
   if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
-  const facteur = (LARGEUR_SIGNE[famille] ?? 0.55) * (majuscules ? MAJ : 1)
+  const p = POLICES[policeDe(famille)]
+  const facteur = p.signe * (majuscules ? p.maj : 1)
   let taille = taillePx
   const plancher = taillePx * REDUCTION_MIN
   for (;;) {
     const max = Math.max(1, Math.floor(wPx / (taille * facteur + espacement)))
     const lignes = couper(t, max)
     const tientEnLargeur = lignes.every(l => l.length <= max)
-    if (tientEnLargeur && lignes.length <= lignesMax && lignes.length * taille * INTERLIGNE <= hPx + 0.5) return { lignes, taille, deborde: false }
+    if (tientEnLargeur && lignes.length <= lignesMax && lignes.length * taille * interligne <= hPx + 0.5) return { lignes, taille, deborde: false }
     if (taille * 0.92 < plancher) {
-      const garde = lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * INTERLIGNE)))))
+      const garde = lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * interligne)))))
       const der = garde.length - 1
       garde[der] = garde[der].slice(0, Math.max(1, max - 1)).trimEnd() + "…"
       return { lignes: garde, taille, deborde: true }
@@ -186,16 +212,34 @@ export function sansPictogrammes(t: string): string {
     .replace(/^[ \t]+|[ \t]+$/gm, "")
 }
 
+/** « #RRGGBB » (ou « #RGB ») et une opacité → « rgba(r, g, b, a) ». */
+export function rgba(hexa: string, a = 1): string {
+  let h = hexa.replace("#", "")
+  if (h.length === 3) h = h.split("").map(x => x + x).join("")
+  const n = parseInt(h, 16)
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.round(borne(a, 0, 1) * 1000) / 1000})`
+}
+
 export function composer(
   formatId: FormatId,
   elements: readonly Element[],
   textes: Record<string, string>,
   identite: Identite,
   retouches: Record<string, Retouche> = {},
+  polices: JeuDePolices = jeuDeLaPage(identite.police),
 ): Scene {
   const f = FORMATS[formatId]
   const c = couleursSures(identite.couleurs)
   const couleur = (r: Role | undefined, repli: string) => (r ? c[r] : repli)
+  const effets = (e: Element) => ({
+    ...(e.degrade ? { degrade: e.degrade.radial
+      ? `radial-gradient(circle at center, ${rgba(c[e.degrade.de ?? e.fond ?? "fond"], e.degrade.deOpacite ?? 1)} 0%, ${rgba(c[e.degrade.vers], e.degrade.versOpacite ?? 1)} 70%)`
+      : `linear-gradient(${Math.round(e.degrade.angle ?? 180)}deg, ${rgba(c[e.degrade.de ?? e.fond ?? "fond"], e.degrade.deOpacite ?? 1)} 0%, ${rgba(c[e.degrade.vers], e.degrade.versOpacite ?? 1)} 100%)` } : {}),
+    ...(e.opacite !== undefined && e.opacite < 1 ? { opacite: borne(e.opacite, 0, 1) } : {}),
+    ...(e.rotation ? { rotation: borne(e.rotation, -180, 180) } : {}),
+    ...(e.lueur ? { lueur: c[e.lueur] } : {}),
+    ...(e.ombre ? { ombre: c[e.ombre] } : {}),
+  })
   const poses: ElementPose[] = []
   for (const e of elements) {
     const r = retouches[e.id] ?? {}
@@ -212,7 +256,7 @@ export function composer(
       poses.push({
         id: e.id, libelle: e.libelle, genre: "qr", x: Math.min(x, f.w - cote), y: Math.min(y, f.h - cote), w: cote, h: cote,
         lignes: [], taille: 0, interligne: INTERLIGNE, couleur: c.texte, fond: null, bordure: null, epaisseur: 0, rayon: (e.rayon ?? 0) * f.w,
-        align: "center", police: "corps", poids: 400, espacement: 0, verrouille: !!e.verrouille, deborde: false,
+        align: "center", police: "corps", policeId: polices.corps, poids: 400, espacement: 0, verrouille: !!e.verrouille, deborde: false,
         qr: { ...m, ...couleursDuQr(c) },
       })
       continue
@@ -223,23 +267,24 @@ export function composer(
     const x = borne(e.x + (r.dx ?? 0), -0.2, 1) * f.w
     const y = borne(e.y + (r.dy ?? 0), -0.2, 1) * f.h
     const police = e.police ?? "corps"
-    const famille = police === "titre" ? identite.police : "sans"
+    const policeId = polices[police]
+    const interligne = e.interligne ?? POLICES[policeId].interligne
     const taille0 = (e.taille ?? 0.04) * f.w * echelle
     const fit = e.genre === "texte"
-      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, famille, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0)
+      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne)
       : { lignes: [], taille: taille0, deborde: false }
     poses.push({
       id: e.id, libelle: e.libelle, genre: e.genre, x, y, w, h,
-      lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne: INTERLIGNE,
+      lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne,
       couleur: couleur(e.couleur, c.texte), fond: e.fond ? c[e.fond] : null, bordure: e.bordure ? c[e.bordure] : null,
       epaisseur: (e.epaisseur ?? 0) * f.w, rayon: (e.rayon ?? 0) * f.w,
-      align: r.align ?? e.align ?? "center", police, poids: e.poids ?? 400,
+      align: r.align ?? e.align ?? "center", police, policeId, poids: e.poids ?? 400, ...effets(e),
       espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
       verrouille: !!e.verrouille, deborde: fit.deborde,
       ...(e.genre === "photo" ? { photo: { src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1) }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }
-  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, elements: poses }
+  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: poses }
 }
 
 export type Alerte = { element: string; niveau: "bloquant" | "attention"; phrase: string }

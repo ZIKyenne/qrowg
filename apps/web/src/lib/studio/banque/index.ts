@@ -1,0 +1,46 @@
+// La banque de modèles du Studio (v457) : chaque thème décliné sur chaque
+// annonce. Identifiant d'un modèle : « <thème>-<annonce> » (« neon-soiree »).
+// Les champs saisis restent ceux de l'annonce (communs à tous les modèles de
+// l'usage) : changer de style ne fait rien retaper. Module PUR.
+
+import type { FormatId } from "../scene"
+import type { Champ, Modele } from "../gabarit"
+import type { Usage } from "../changements"
+import { composerTheme, PAR_ECRAN, type Theme } from "./composition"
+import { THEMES } from "./themes"
+
+export { THEMES } from "./themes"
+export type { Theme, Ambiance } from "./composition"
+
+const FORMATS_DE: Record<Usage, FormatId[]> = {
+  fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel", "a4"], programme: ["story", "post", "a4"],
+  horaires: ["post", "story", "a4"], plat: ["post", "story", "a4"], cocktail: ["post", "story", "a4"], recrutement: ["post", "story", "a4"],
+}
+
+/** Les modèles de la banque, à partir des champs de chaque usage (repris des modèles d'origine). */
+export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
+  const sortie: Modele[] = []
+  for (const t of THEMES) {
+    for (const usage of Object.keys(FORMATS_DE) as Usage[]) {
+      sortie.push({
+        id: `${t.id}-${usage}`,
+        version: 1,
+        nom: t.nom,
+        usage,
+        famille: t.photo === "plein" ? "photo" : "graphique",
+        description: t.description,
+        formats: FORMATS_DE[usage],
+        champs: champs[usage],
+        theme: t.id,
+        palette: t.palette,
+        polices: t.polices,
+        qrInterne: true,
+        ...(usage === "programme" ? { parEcran: PAR_ECRAN } : {}),
+        disposition: (format, lignes, opts) => composerTheme(t, usage, format, lignes, opts),
+      })
+    }
+  }
+  return sortie
+}
+
+export const themeDe = (id: string | null | undefined): Theme | null => THEMES.find(t => t.id === id) ?? null

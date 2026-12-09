@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { assombrirJusqua, couleursPapier, PAPIER } from "./papier"
 import { rapportContraste } from "@/lib/contrasteQr"
-import { MODELES, sceneDuProjet } from "./modeles"
+import { MODELES, sceneDuProjet, couleursDuModele } from "./modeles"
 import type { Identite } from "./identite"
 
 const NOIR_OR = { fond: "#0B0B0B", surface: "#151515", texte: "#F2E8D5", primaire: "#C9A84C", accent: "#C9A84C", discret: "#BDB4A4" }
@@ -48,8 +48,14 @@ describe("l'A4 « papier » dans la scène", () => {
     expect(a4.fond).toBe(PAPIER)
     const qr = a4.elements.find(e => e.genre === "qr")
     if (qr) expect(c(qr.qr!.sombre, qr.qr!.clair)).toBeGreaterThanOrEqual(7)
-    for (const e of a4.elements) if (e.genre === "texte" && !e.fond) expect(e.couleur, e.id).not.toBe(NOIR_OR.texte) // aucun texte ivoire sur blanc
-    for (const f of m.formats.filter(f => f !== "a4")) expect(sceneDuProjet(m, f, { ...faits, papier: "clair" }, identite).fond).toBe(NOIR_OR.fond)
-    expect(sceneDuProjet(m, "a4", faits, identite).fond).toBe(NOIR_OR.fond)
+    // Aucun texte dans la couleur de texte d'écran (l'ivoire du noir et or, ou celle d'un style) quand elle est claire.
+    const base = couleursDuModele(m, faits, identite).couleurs
+    const claire = c(base.texte, PAPIER) < 3
+    // (un texte posé sur une forme pleine — la pastille d'une étiquette — n'est pas sur le papier)
+    const surUneForme = (e: (typeof a4.elements)[number]) => a4.elements.some(f => f !== e && f.genre !== "texte" && !!f.fond && !f.degrade && f.x <= e.x + e.w / 2 && e.x + e.w / 2 <= f.x + f.w && f.y <= e.y + e.h / 2 && e.y + e.h / 2 <= f.y + f.h && f.w < a4.w * 0.9)
+    for (const e of a4.elements) if (e.genre === "texte" && !e.fond && claire && !surUneForme(e)) expect(e.couleur, e.id).not.toBe(base.texte)
+    const fond = base.fond // la page, ou la palette du style
+    for (const f of m.formats.filter(f => f !== "a4")) expect(sceneDuProjet(m, f, { ...faits, papier: "clair" }, identite).fond).toBe(fond)
+    expect(sceneDuProjet(m, "a4", faits, identite).fond).toBe(fond)
   })
 })

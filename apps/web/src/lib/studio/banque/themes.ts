@@ -1,0 +1,470 @@
+// themes.ts — la banque de styles du Studio (v457).
+//
+// Quatorze directions franches, chacune avec SA palette (contrastes vérifiés
+// par le banc), SES polices et SON décor. Un thème se décline seul sur les
+// sept annonces et les quatre formats (composition.ts) : pour en ajouter un,
+// il suffit d'une entrée ici. Les décors n'emploient que des rôles de couleur
+// (jamais une valeur libre) et restent dans le cadre. Module PUR.
+
+import { FORMATS, type Element, type FormatId, type Role } from "../scene"
+import type { CtxDecor, StyleTexte, Theme, RoleTexte } from "./composition"
+
+const A = (f: FormatId) => FORMATS[f].w / FORMATS[f].h
+type Deco = Omit<Element, "libelle" | "decor" | "verrouille"> & { libelle?: string }
+const D = (e: Deco): Element => ({ libelle: "Décor", ...e, decor: true, verrouille: true })
+/** Un disque : centre (cx, cy) et rayon en fraction de la LARGEUR. */
+const rond = (id: string, f: FormatId, cx: number, cy: number, r: number, o: Partial<Element>): Element =>
+  D({ id, genre: "cadre", x: cx - r, y: cy - r * A(f), w: 2 * r, h: 2 * r * A(f), rayon: r, ...o })
+/** Un losange (carré tourné), côté en fraction de la largeur. */
+const losange = (id: string, f: FormatId, cx: number, cy: number, c: number, fond: Role): Element =>
+  D({ id, genre: "pastille", x: cx - c / 2, y: cy - (c / 2) * A(f), w: c, h: c * A(f), fond, rotation: 45 })
+/** Un cadre rectangulaire entre les bornes verticales données. */
+const cadre = (id: string, x: number, y0: number, y1: number, o: Partial<Element>): Element =>
+  D({ id, genre: "cadre", x, y: y0, w: 1 - 2 * x, h: y1 - y0, ...o })
+
+const ST = (police: StyleTexte["police"], taille: number, couleur: Role, o: Partial<StyleTexte> = {}): StyleTexte => ({ police, taille, couleur, ...o })
+type Textes = Record<RoleTexte, StyleTexte>
+
+/** Les bornes d'un cadre plein format : la story garde ses bandeaux, l'A4 et le post leurs marges. */
+const bornes = (c: CtxDecor, marge: number) => ({ y0: Math.max(0.025, c.haut - marge), y1: Math.min(0.975, c.bas + marge) })
+
+// ── 1. Néon ──────────────────────────────────────────────────────────────────
+const neon: Theme = {
+  id: "neon", nom: "Néon", ambiance: "Festif",
+  description: "Une enseigne lumineuse dans la nuit : titres manuscrits qui brillent, halos rose et cyan.",
+  pourQui: "Bars de nuit, clubs, karaokés, soirées",
+  palette: { fond: "#0B0717", surface: "#171030", texte: "#FBF7FF", primaire: "#FF3FA4", accent: "#3EF0FF", discret: "#BBAEE0" },
+  polices: { titre: "pacifico", corps: "dmsans", accent: "unbounded" },
+  textes: {
+    etiquette: ST("accent", 0.024, "accent", { majuscules: true, espacement: 0.16, lueur: "accent" }),
+    hero: ST("titre", 0.095, "texte", { lueur: "primaire" }),
+    titre: ST("titre", 0.058, "texte", { lueur: "primaire" }),
+    cle: ST("accent", 0.034, "accent", { majuscules: true, espacement: 0.04, lueur: "accent" }),
+    sous: ST("corps", 0.036, "discret"),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("accent", 0.024, "primaire", { majuscules: true, espacement: 0.12, lueur: "primaire" }),
+  } satisfies Textes,
+  etiquette: { forme: "contour", trait: "accent" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  marge: { x: 0.14, y: 0.03 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      rond("d_halo1", f, 0.15, y0 + 0.08, 0.42, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.38, versOpacite: 0 } }),
+      rond("d_halo2", f, 0.88, y1 - 0.1, 0.45, { fond: "accent", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.26, versOpacite: 0 } }),
+      cadre("d_tube", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.005, rayon: 0.04, lueur: "primaire" }),
+      cadre("d_tube2", 0.085, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "accent", epaisseur: 0.0018, rayon: 0.03, opacite: 0.7 }),
+    ]
+  },
+}
+
+// ── 2. Affiche brute ─────────────────────────────────────────────────────────
+const affiche: Theme = {
+  id: "affiche", nom: "Affiche brute", ambiance: "Brut",
+  description: "Le ton d'une affiche collée sur un mur : capitales condensées énormes, rouge franc, machine à écrire.",
+  pourQui: "Burgers, street-food, concerts, bars de quartier",
+  palette: { fond: "#F1ECE2", surface: "#E4DCCB", texte: "#121212", primaire: "#E2361C", accent: "#121212", discret: "#55504A" },
+  polices: { titre: "anton", corps: "dmsans", accent: "spacemono" },
+  textes: {
+    etiquette: ST("accent", 0.026, "fond", { majuscules: true, espacement: 0.06 }),
+    hero: ST("titre", 0.15, "texte", { majuscules: true, interligne: 0.98 }),
+    titre: ST("titre", 0.068, "texte", { majuscules: true }),
+    cle: ST("accent", 0.036, "primaire", { majuscules: true }),
+    sous: ST("corps", 0.036, "texte", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("accent", 0.023, "discret"),
+    signature: ST("titre", 0.042, "texte", { majuscules: true, espacement: 0.03 }),
+  },
+  etiquette: { forme: "pastille", fond: "accent" },
+  align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.3, epaisseur: 0.008 },
+  marge: { x: 0.08, y: 0.05 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.01)
+    return [
+      rond("d_soleil", f, 0.9, y0 + 0.1, 0.24, { fond: "primaire" }),
+      D({ id: "d_barre_h", genre: "trait", x: 0.08, y: y0, w: 0.84, h: 0.01, fond: "texte" }),
+      D({ id: "d_barre_b", genre: "trait", x: 0.08, y: y1 - 0.004, w: 0.84, h: 0.004, fond: "texte" }),
+    ]
+  },
+}
+
+// ── 3. Palace (Art déco) ─────────────────────────────────────────────────────
+const palace: Theme = {
+  id: "palace", nom: "Palace", ambiance: "Élégant",
+  description: "Art déco vert bouteille et or : double filet doré, losanges aux angles, capitales très espacées.",
+  pourQui: "Bars à cocktails, hôtels, caves, tables gastronomiques",
+  palette: { fond: "#0F1E1A", surface: "#16291F", texte: "#F3EBD8", primaire: "#CDAA63", accent: "#CDAA63", discret: "#A9B8AE" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "cormorant" },
+  textes: {
+    etiquette: ST("corps", 0.024, "accent", { majuscules: true, espacement: 0.32, poids: 600 }),
+    hero: ST("titre", 0.092, "texte"),
+    titre: ST("titre", 0.054, "texte"),
+    cle: ST("accent", 0.05, "primaire", { poids: 600 }),
+    sous: ST("accent", 0.042, "discret", { poids: 600 }),
+    texte: ST("corps", 0.031, "texte"),
+    discret: ST("corps", 0.025, "discret"),
+    signature: ST("corps", 0.024, "primaire", { majuscules: true, espacement: 0.3, poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.14, epaisseur: 0.002 },
+  marge: { x: 0.15, y: 0.045 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    const i = 0.014 * A(f)
+    return [
+      cadre("d_or1", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.003 }),
+      cadre("d_or2", 0.068, y0 + i, y1 - i, { bordure: "primaire", epaisseur: 0.0012 }),
+      losange("d_l1", f, 0.05, y0, 0.026, "primaire"), losange("d_l2", f, 0.95, y0, 0.026, "primaire"),
+      losange("d_l3", f, 0.05, y1, 0.026, "primaire"), losange("d_l4", f, 0.95, y1, 0.026, "primaire"),
+      losange("d_c1", f, 0.5, y0, 0.03, "fond"), losange("d_c2", f, 0.5, y0, 0.018, "primaire"),
+      losange("d_c3", f, 0.5, y1, 0.03, "fond"), losange("d_c4", f, 0.5, y1, 0.018, "primaire"),
+    ]
+  },
+}
+
+// ── 4. Ardoise ───────────────────────────────────────────────────────────────
+const ardoise: Theme = {
+  id: "ardoise", nom: "Ardoise", ambiance: "Chaleureux",
+  description: "L'ardoise du bistrot écrite à la craie : écriture manuscrite, jaune craie, double trait dessiné.",
+  pourQui: "Bistrots, brasseries, plat du jour, caves à manger",
+  palette: { fond: "#23292A", surface: "#2E3537", texte: "#F3F0E8", primaire: "#F4C95D", accent: "#F3F0E8", discret: "#B4BAB6" },
+  polices: { titre: "caveat", corps: "dmsans", accent: "caveat" },
+  textes: {
+    etiquette: ST("accent", 0.052, "primaire"),
+    hero: ST("titre", 0.125, "texte", { interligne: 1.0 }),
+    titre: ST("titre", 0.068, "texte"),
+    cle: ST("accent", 0.072, "primaire"),
+    sous: ST("accent", 0.05, "discret"),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("titre", 0.052, "texte"),
+  },
+  etiquette: { forme: "filet", trait: "primaire" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.2, epaisseur: 0.004 },
+  marge: { x: 0.13, y: 0.04 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      rond("d_poussiere1", f, 0.25, (y0 + y1) / 2 - 0.1, 0.5, { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.07, versOpacite: 0 } }),
+      rond("d_poussiere2", f, 0.8, y1 - 0.12, 0.4, { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.05, versOpacite: 0 } }),
+      cadre("d_craie1", 0.05, y0, y1, { bordure: "texte", epaisseur: 0.004, rayon: 0.012, opacite: 0.55 }),
+      cadre("d_craie2", 0.068, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "texte", epaisseur: 0.0016, rayon: 0.01, opacite: 0.35 }),
+    ]
+  },
+}
+
+// ── 5. Éditorial ─────────────────────────────────────────────────────────────
+const editorial: Theme = {
+  id: "editorial", nom: "Éditorial", ambiance: "Minimal",
+  description: "Une page de magazine : grand titre à empattements, italique terracotta, filets fins, beaucoup d'air.",
+  pourQui: "Cafés, concept-stores, salons, boutiques, librairies",
+  palette: { fond: "#F7F3EC", surface: "#EDE6DA", texte: "#171614", primaire: "#B4492B", accent: "#171614", discret: "#6A655D" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "dmserif-i" },
+  textes: {
+    etiquette: ST("corps", 0.023, "primaire", { majuscules: true, espacement: 0.22, poids: 600 }),
+    hero: ST("titre", 0.112, "texte", { interligne: 1.02 }),
+    titre: ST("titre", 0.056, "texte"),
+    cle: ST("accent", 0.05, "primaire"),
+    sous: ST("accent", 0.042, "discret"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.025, "discret"),
+    signature: ST("corps", 0.023, "texte", { majuscules: true, espacement: 0.22, poids: 600 }),
+  },
+  etiquette: { forme: "filet", trait: "primaire" },
+  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
+  marge: { x: 0.09, y: 0.06 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0)
+    return [
+      D({ id: "d_regle_h", genre: "trait", x: 0.09, y: y0 + 0.015, w: 0.82, h: 0.0016, fond: "texte" }),
+      D({ id: "d_bloc", genre: "pastille", x: 0.09, y: y0 + 0.024, w: 0.07, h: 0.007, fond: "primaire" }),
+    ]
+  },
+}
+
+// ── 6. Pop ───────────────────────────────────────────────────────────────────
+const pop: Theme = {
+  id: "pop", nom: "Pop", ambiance: "Festif",
+  description: "Jaune soleil, rose bonbon et bleu nuit : titres ronds en relief, pastilles et confettis.",
+  pourQui: "Glaciers, brunchs, bubble tea, crêperies, familles",
+  palette: { fond: "#FFE14D", surface: "#FFF3B0", texte: "#1E1A5F", primaire: "#D81B72", accent: "#1E1A5F", discret: "#3F3A86" },
+  polices: { titre: "unbounded", corps: "dmsans", accent: "unbounded" },
+  textes: {
+    etiquette: ST("accent", 0.022, "fond", { majuscules: true, espacement: 0.06 }),
+    hero: ST("titre", 0.082, "texte", { ombre: "primaire" }),
+    titre: ST("titre", 0.044, "texte"),
+    cle: ST("accent", 0.038, "primaire"),
+    sous: ST("corps", 0.038, "texte", { poids: 600 }),
+    texte: ST("corps", 0.034, "texte"),
+    discret: ST("corps", 0.028, "discret", { poids: 600 }),
+    signature: ST("accent", 0.026, "texte"),
+  },
+  etiquette: { forme: "pastille", fond: "accent" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "accent", photo: "haut",
+  marge: { x: 0.12, y: 0.04 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    const points: Element[] = []
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) points.push(rond(`d_pt${i}${j}`, f, 0.07 + i * 0.045, y0 + 0.02 + j * 0.045 * A(f), 0.008, { fond: "accent", opacite: 0.35 }))
+    return [
+      rond("d_rose", f, 0.98, y0 + 0.02, 0.3, { fond: "primaire" }),
+      rond("d_bleu", f, 0.02, y1 - 0.02, 0.18, { fond: "accent" }),
+      D({ id: "d_bande", genre: "pastille", x: 0.62, y: y1 - 0.05, w: 0.5, h: 0.04, fond: "surface", rayon: 0.02, rotation: -14 }),
+      ...points,
+    ]
+  },
+}
+
+// ── 7. Suisse ────────────────────────────────────────────────────────────────
+const suisse: Theme = {
+  id: "suisse", nom: "Suisse", ambiance: "Minimal",
+  description: "La grille du design suisse : blanc, noir, un carré rouge, une linéale grasse alignée à gauche.",
+  pourQui: "Boutiques, cafés de spécialité, ateliers, salons de coiffure",
+  palette: { fond: "#FFFFFF", surface: "#F2F2F2", texte: "#0E0E0E", primaire: "#E8341C", accent: "#0E0E0E", discret: "#5E5E5E" },
+  polices: { titre: "dmsans-titre", corps: "dmsans", accent: "spacemono" },
+  textes: {
+    etiquette: ST("accent", 0.024, "primaire", { majuscules: true }),
+    hero: ST("titre", 0.118, "texte", { poids: 600, interligne: 1.0 }),
+    titre: ST("titre", 0.058, "texte", { poids: 600 }),
+    cle: ST("titre", 0.046, "primaire", { poids: 600 }),
+    sous: ST("corps", 0.04, "texte"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("accent", 0.022, "discret"),
+    signature: ST("corps", 0.028, "texte", { poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "left", vertical: "bas", liste: "colonnes", separateur: "texte", photo: "haut",
+  marge: { x: 0.08, y: 0.03 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0)
+    return [
+      D({ id: "d_carre", genre: "pastille", x: 0.08, y: y0, w: 0.16, h: 0.16 * A(f), fond: "primaire" }),
+      D({ id: "d_lig", genre: "trait", x: 0.08, y: y0 + 0.16 * A(f) + 0.02, w: 0.84, h: 0.0012, fond: "discret", opacite: 0.25 }),
+    ]
+  },
+}
+
+// ── 8. Terroir ───────────────────────────────────────────────────────────────
+const terroir: Theme = {
+  id: "terroir", nom: "Terroir", ambiance: "Chaleureux",
+  description: "Papier kraft, tampon et écriture à la main : l'étiquette d'un bon produit.",
+  pourQui: "Boulangeries, épiceries fines, fromagers, primeurs, caves",
+  palette: { fond: "#EADDC4", surface: "#F4EBDA", texte: "#3B2B1C", primaire: "#8E3B1E", accent: "#4A6532", discret: "#6B5641" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "caveat" },
+  textes: {
+    etiquette: ST("accent", 0.056, "accent"),
+    hero: ST("titre", 0.098, "texte"),
+    titre: ST("titre", 0.054, "texte"),
+    cle: ST("accent", 0.066, "primaire"),
+    sous: ST("accent", 0.05, "discret"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.042, "texte"),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "accent", largeur: 0.16, epaisseur: 0.003 },
+  marge: { x: 0.13, y: 0.045 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      cadre("d_k1", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.003, rayon: 0.025 }),
+      cadre("d_k2", 0.064, y0 + 0.011 * A(f), y1 - 0.011 * A(f), { bordure: "primaire", epaisseur: 0.0012, rayon: 0.02, opacite: 0.7 }),
+      rond("d_tampon", f, 0.84, y0 + 0.07, 0.085, { bordure: "primaire", epaisseur: 0.003, opacite: 0.35, rotation: -12 }),
+      rond("d_tampon2", f, 0.84, y0 + 0.07, 0.068, { bordure: "primaire", epaisseur: 0.0012, opacite: 0.35 }),
+    ]
+  },
+}
+
+// ── 9. Coucher de soleil ─────────────────────────────────────────────────────
+const soleil: Theme = {
+  id: "soleil", nom: "Coucher de soleil", ambiance: "Festif",
+  description: "Un dégradé corail-violet, un grand soleil et une italique solaire : l'heure de l'apéritif.",
+  pourQui: "Rooftops, plages, bars d'été, guinguettes",
+  palette: { fond: "#D9533A", surface: "#4E2378", texte: "#FFFFFF", primaire: "#FFE39A", accent: "#FFFFFF", discret: "#FFE4EE" },
+  polices: { titre: "dmserif-i", corps: "dmsans", accent: "unbounded" },
+  textes: {
+    etiquette: ST("accent", 0.021, "texte", { majuscules: true, espacement: 0.14 }),
+    hero: ST("titre", 0.118, "texte"),
+    titre: ST("titre", 0.06, "texte"),
+    cle: ST("accent", 0.032, "primaire", { majuscules: true, espacement: 0.03 }),
+    sous: ST("corps", 0.036, "texte", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("accent", 0.022, "texte", { majuscules: true, espacement: 0.1 }),
+  },
+  etiquette: { forme: "contour", trait: "texte" },
+  align: "center", vertical: "bas", liste: "colonnes", separateur: "discret", photo: "plein",
+  marge: { x: 0.11, y: 0.03 },
+  decor: (f, c) => [
+    D({ id: "d_ciel", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { de: "fond", vers: "surface", angle: 180 } }),
+    ...(c.photo ? [] : [
+      rond("d_halo", f, 0.5, c.haut + 0.02, 0.46, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.3, versOpacite: 0 } }),
+      rond("d_soleil", f, 0.5, c.haut + 0.02, 0.24, { fond: "primaire", degrade: { de: "primaire", vers: "fond", angle: 180, deOpacite: 0.95, versOpacite: 0.1 } }),
+    ]),
+  ],
+}
+
+// ── 10. Rétro 70 ─────────────────────────────────────────────────────────────
+const retro: Theme = {
+  id: "retro", nom: "Rétro 70", ambiance: "Rétro",
+  description: "Crème, orange et brun : bandes seventies, grosses lettres en relief et signature cursive.",
+  pourQui: "Bars à vinyles, brunchs, disquaires, cafés vintage",
+  palette: { fond: "#F5E6C8", surface: "#EBD4A8", texte: "#3D1F10", primaire: "#E2671E", accent: "#B8331B", discret: "#6E4A2E" },
+  polices: { titre: "archivo", corps: "dmsans", accent: "pacifico" },
+  textes: {
+    etiquette: ST("accent", 0.042, "accent"),
+    hero: ST("titre", 0.088, "texte", { ombre: "primaire" }),
+    titre: ST("titre", 0.048, "texte"),
+    cle: ST("accent", 0.05, "primaire"),
+    sous: ST("corps", 0.036, "texte", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("accent", 0.042, "accent"),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }),
+  decor: f => {
+    const y = f === "story" || f === "rappel" ? 0.86 : 0.915
+    const e = f === "story" || f === "rappel" ? 0.022 : 0.016
+    return [
+      D({ id: "d_r1", genre: "pastille", x: 0, y, w: 1, h: e, fond: "primaire" }),
+      D({ id: "d_r2", genre: "pastille", x: 0, y: y + e * 1.3, w: 1, h: e, fond: "accent" }),
+      D({ id: "d_r3", genre: "pastille", x: 0, y: y + e * 2.6, w: 1, h: e, fond: "texte" }),
+      rond("d_disque", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.2, { fond: "primaire", opacite: 0.18 }),
+    ]
+  },
+}
+
+// ── 11. Galerie (noir et blanc) ──────────────────────────────────────────────
+const galerie: Theme = {
+  id: "galerie", nom: "Galerie", ambiance: "Élégant",
+  description: "Noir profond, italique majestueuse, filets d'un cheveu : le chic d'un vernissage.",
+  pourQui: "Tables gastronomiques, coiffeurs, galeries, mode, vins",
+  palette: { fond: "#0C0C0C", surface: "#1A1A1A", texte: "#F5F5F2", primaire: "#F5F5F2", accent: "#D2D2CD", discret: "#A0A09B" },
+  polices: { titre: "dmserif-i", corps: "dmsans", accent: "dmserif" },
+  textes: {
+    etiquette: ST("corps", 0.021, "discret", { majuscules: true, espacement: 0.38, poids: 600 }),
+    hero: ST("titre", 0.122, "texte", { interligne: 1.0 }),
+    titre: ST("titre", 0.06, "texte"),
+    cle: ST("accent", 0.045, "texte"),
+    sous: ST("titre", 0.042, "accent"),
+    texte: ST("corps", 0.031, "accent"),
+    discret: ST("corps", 0.025, "discret"),
+    signature: ST("corps", 0.021, "texte", { majuscules: true, espacement: 0.38, poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "texte", largeur: 0.08, epaisseur: 0.0015 },
+  marge: { x: 0.13, y: 0.05 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0)
+    return [
+      D({ id: "d_h", genre: "trait", x: 0.08, y: y0 + 0.01, w: 0.84, h: 0.0012, fond: "texte", opacite: 0.6 }),
+      D({ id: "d_b", genre: "trait", x: 0.08, y: y1 - 0.01, w: 0.84, h: 0.0012, fond: "texte", opacite: 0.6 }),
+      D({ id: "d_v", genre: "trait", x: 0.4994, y: y0 + 0.01, w: 0.0012, h: 0.035, fond: "texte", opacite: 0.6 }),
+    ]
+  },
+}
+
+// ── 12. Plein cadre ──────────────────────────────────────────────────────────
+const pleinCadre: Theme = {
+  id: "plein-cadre", nom: "Plein cadre", ambiance: "Photo",
+  description: "Votre photo bord à bord, un voile sombre et le texte posé dessus. Sans photo : un fond profond dégradé.",
+  pourQui: "Restaurants, cafés, tout commerce qui a une belle photo",
+  palette: { fond: "#101010", surface: "#2A2622", texte: "#FFFFFF", primaire: "#F2C14E", accent: "#FFFFFF", discret: "#D9D9D9" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "dmsans" },
+  textes: {
+    etiquette: ST("accent", 0.023, "fond", { majuscules: true, espacement: 0.1, poids: 600 }),
+    hero: ST("titre", 0.108, "texte", { interligne: 1.02 }),
+    titre: ST("titre", 0.056, "texte"),
+    cle: ST("accent", 0.044, "primaire", { poids: 600 }),
+    sous: ST("corps", 0.038, "texte", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("accent", 0.026, "texte", { poids: 600 }),
+  },
+  etiquette: { forme: "pastille", fond: "primaire" },
+  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "plein",
+  marge: { x: 0.09, y: 0.03 },
+  decor: (f, c) => c.photo ? [] : [
+    D({ id: "d_fond", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "surface", degrade: { de: "surface", vers: "fond", angle: 160 } }),
+    rond("d_lumiere", f, 0.8, c.haut + 0.05, 0.5, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
+  ],
+}
+
+// ── 13. Billet ───────────────────────────────────────────────────────────────
+const billet: Theme = {
+  id: "billet", nom: "Billet", ambiance: "Festif",
+  description: "Un billet de spectacle sur fond indigo : capitales condensées, perforation et talon numéroté.",
+  pourQui: "Concerts, soirées à thème, spectacles, matchs, quiz",
+  palette: { fond: "#2B2D7C", surface: "#F7F1E3", texte: "#1C1C3A", primaire: "#D8402A", accent: "#2B2D7C", discret: "#5A586F" },
+  polices: { titre: "anton", corps: "dmsans", accent: "spacemono" },
+  textes: {
+    etiquette: ST("accent", 0.023, "primaire", { majuscules: true, espacement: 0.08 }),
+    hero: ST("titre", 0.115, "texte", { majuscules: true, interligne: 1.0 }),
+    titre: ST("titre", 0.058, "texte", { majuscules: true }),
+    cle: ST("accent", 0.032, "primaire", { majuscules: true }),
+    sous: ST("corps", 0.034, "texte", { poids: 600 }),
+    texte: ST("corps", 0.031, "texte"),
+    discret: ST("accent", 0.021, "discret"),
+    signature: ST("titre", 0.036, "accent", { majuscules: true, espacement: 0.04 }),
+  },
+  etiquette: { forme: "contour", trait: "primaire" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  marge: { x: 0.15, y: 0.04 },
+  reserve: { haut: 0.08 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    const yP = y0 + 0.08
+    const tirets: Element[] = []
+    for (let i = 0; i < 16; i++) tirets.push(D({ id: `d_t${i}`, genre: "trait", x: 0.1 + i * 0.05, y: yP, w: 0.025, h: 0.0025, fond: "discret", opacite: 0.5 }))
+    return [
+      D({ id: "d_billet", genre: "pastille", x: 0.07, y: y0, w: 0.86, h: y1 - y0, fond: "surface", rayon: 0.03 }),
+      rond("d_encoche1", f, 0.07, yP, 0.035, { fond: "fond" }),
+      rond("d_encoche2", f, 0.93, yP, 0.035, { fond: "fond" }),
+      ...tirets,
+      D({ id: "d_liseré", genre: "cadre", x: 0.095, y: y0 + 0.012 * A(f), w: 0.81, h: y1 - y0 - 0.024 * A(f), bordure: "primaire", epaisseur: 0.0015, rayon: 0.02, opacite: 0.6 }),
+    ]
+  },
+}
+
+// ── 14. Riviera ──────────────────────────────────────────────────────────────
+const riviera: Theme = {
+  id: "riviera", nom: "Riviera", ambiance: "Chaleureux",
+  description: "Le store rayé d'une terrasse au soleil : bleu méditerranée, safran et une main d'écriture.",
+  pourQui: "Restaurants italiens, pizzerias, terrasses, cuisine méditerranéenne",
+  palette: { fond: "#FBF5EA", surface: "#F1E6D2", texte: "#1D2A44", primaire: "#1F4E9C", accent: "#B86E12", discret: "#56627A" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "caveat" },
+  textes: {
+    etiquette: ST("accent", 0.052, "accent"),
+    hero: ST("titre", 0.098, "primaire"),
+    titre: ST("titre", 0.054, "texte"),
+    cle: ST("titre", 0.05, "accent"),
+    sous: ST("accent", 0.048, "discret"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.04, "primaire"),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "accent", largeur: 0.14, epaisseur: 0.003 },
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.1 }),
+  decor: f => {
+    const store = f === "story" || f === "rappel" ? 0.07 : 0.045
+    const els: Element[] = [D({ id: "d_store", genre: "pastille", x: 0, y: 0, w: 1, h: store, fond: "primaire" })]
+    for (let i = 0; i < 10; i++) {
+      els.push(rond(`d_feston${i}`, f, 0.05 + i * 0.1, store, 0.05, { fond: i % 2 ? "primaire" : "surface" }))
+      if (i % 2 === 0) els.push(D({ id: `d_raie${i}`, genre: "pastille", x: i * 0.1, y: 0, w: 0.1, h: store, fond: "surface" }))
+    }
+    els.push(D({ id: "d_pied", genre: "pastille", x: 0, y: 1 - store * 0.4, w: 1, h: store * 0.4, fond: "primaire" }))
+    return els
+  },
+}
+
+export const THEMES: readonly Theme[] = [neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera]

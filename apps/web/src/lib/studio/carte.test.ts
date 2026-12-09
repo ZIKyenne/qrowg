@@ -4,7 +4,7 @@ import { describe, it, expect } from "vitest"
 // QR de la page. Tout est pur ici — le rendu réel et la relecture du QR sont
 // dans rendreFichier.test.tsx, les droits dans bancAccesStudio.test.ts.
 
-import { MODELES, COLLECTIONS, MODELE_PAR_DEFAUT, collectionConseillee, collectionDes, sceneDuProjet, legende, modele, idsDesElements, changerDeModele, ecransDu } from "./modeles"
+import { MODELES, MODELES_CLASSIQUES, COLLECTIONS, MODELE_PAR_DEFAUT, collectionConseillee, collectionDes, sceneDuProjet, legende, modele, idsDesElements, changerDeModele, ecransDu } from "./modeles"
 import { controlesDeScene, FORMATS, sansPictogrammes } from "./scene"
 import { qrVectoriel, couleursDuQr, SILENCE, QR_COTE_MIN } from "./qr"
 import { destinationDuStudio, qrAutorise } from "./destination"
@@ -28,10 +28,10 @@ const DENSE: Record<string, Record<string, string>> = {
 
 describe("galerie : quatorze modèles, sept familles", () => {
   it("sept familles × deux modèles, un graphique et un photo ou message", () => {
-    expect(MODELES).toHaveLength(14)
-    expect(new Set(MODELES.map(m => m.id)).size).toBe(14)
+    expect(MODELES_CLASSIQUES).toHaveLength(14)
+    expect(new Set(MODELES.map(m => m.id)).size).toBe(MODELES.length)
     for (const u of USAGES_STUDIO) {
-      const ms = MODELES.filter(m => m.usage === u)
+      const ms = MODELES_CLASSIQUES.filter(m => m.usage === u)
       expect(ms.map(m => m.famille).sort(), u).toEqual(ms.some(m => m.famille === "photo") ? ["graphique", "photo"] : ["graphique", "message"])
       expect(MODELE_PAR_DEFAUT[u] && modele(MODELE_PAR_DEFAUT[u], u)?.usage, u).toBe(u)
     }
@@ -59,7 +59,8 @@ describe("galerie : quatorze modèles, sept familles", () => {
 
   it("un fait absent n'apparaît pas : pas de prix inventé, pas de contrat, pas d'horaire", () => {
     for (const m of MODELES.filter(x => USAGES_A_LA_MAIN.includes(x.usage))) for (const f of m.formats) {
-      const s = sceneDuProjet(m, f, { ...DENSE[m.usage], prix: "", contrat: "", debut: "", quand: "", description: "" }, RF)
+      // Le surtitre est un fait SAISI (« Formule du midi ») : les styles de la banque l'affichent ; on le neutralise ici.
+      const s = sceneDuProjet(m, f, { ...DENSE[m.usage], surtitre: "À la carte", prix: "", contrat: "", debut: "", quand: "", description: "" }, RF)
       const textes = s.elements.flatMap(e => e.lignes).join(" ")
       expect(textes, `${m.id}/${f}`).not.toMatch(/€|CDI|midi|undefined|null/)
     }

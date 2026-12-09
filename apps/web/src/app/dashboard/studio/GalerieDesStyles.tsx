@@ -1,0 +1,181 @@
+"use client"
+
+// La banque de styles du Studio (v457), regroupée PAR STYLE.
+//
+// Retour du 9 déc. : « les modèles actuels trop grands, on comprend rien, il
+// faudrait qu'ils soient regroupés : les différents formats possibles pour un
+// seul thème ». La galerie montrait chaque modèle, usage par usage, en deux
+// grandes vignettes. Ici : une carte par style, ses trois formats côte à côte
+// en petit ; « Voir » ouvre le style sur chacune des sept annonces ; « Choisir »
+// règle d'un geste le modèle de toutes les annonces.
+
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/Button"
+import { Badge } from "@/components/ui/Badge"
+import { Modal } from "@/components/ui/Modal"
+import { useToast } from "@/components/Toast"
+import { RenduScene } from "@/lib/studio/RenduScene"
+import { FORMATS, type FormatId } from "@/lib/studio/scene"
+import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, type Collection } from "@/lib/studio/modeles"
+import { formatsDansLOrdre } from "@/lib/studio/parcours"
+import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
+import type { Identite } from "@/lib/studio/identite"
+import type { Usage } from "@/lib/studio/changements"
+import { POLICES_APERCU } from "./polices"
+import { FAITS_DEMO } from "./demo"
+import { enregistrerPreferences } from "./actions"
+
+const MUTED = "var(--muted)"
+const VOS_COULEURS = "Vos couleurs"
+const ambianceDe = (c: Collection) => c.ambiance ?? VOS_COULEURS
+
+/** Les faits d'exemple d'une annonce, signés du nom du commerce quand on le connaît. */
+export const faitsDExemple = (usage: Usage, identite: Identite): Record<string, string> => ({
+  ...FAITS_DEMO[usage],
+  nom: identite.nom || FAITS_DEMO[usage].nom,
+  instagram: identite.instagram || FAITS_DEMO[usage].instagram,
+  adresse: identite.adresse || FAITS_DEMO[usage].adresse,
+})
+
+/** Un aperçu exact (même scène que le fichier), à la largeur donnée. */
+export function Apercu({ modeleId, usage, format, identite, faits, largeur }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; largeur: number }) {
+  const m = modele(modeleId, usage)
+  if (!m) return null
+  const f = m.formats.includes(format) ? format : m.formats[0]
+  return (
+    <div aria-hidden style={{ borderRadius: 4, overflow: "hidden", boxShadow: "0 4px 18px rgba(0,0,0,0.35)", width: largeur, flexShrink: 0 }}>
+      <RenduScene scene={sceneDuProjet(m, f, faits ?? faitsDExemple(usage, identite), identite)} largeur={largeur} polices={POLICES_APERCU} />
+    </div>
+  )
+}
+
+/** Les trois formats d'un style, côte à côte, sur l'annonce de soirée. */
+function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identite: Identite; echelle?: number }) {
+  const id = c.modeles.soiree ?? ""
+  return (
+    <div style={{ display: "flex", gap: 8 * echelle, alignItems: "flex-end", justifyContent: "center", padding: `${14 * echelle}px ${10 * echelle}px`, background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
+      <Apercu modeleId={id} usage="soiree" format="story" identite={identite} largeur={Math.round(62 * echelle)} />
+      <Apercu modeleId={id} usage="soiree" format="post" identite={identite} largeur={Math.round(88 * echelle)} />
+      <Apercu modeleId={id} usage="soiree" format="a4" identite={identite} largeur={Math.round(76 * echelle)} />
+    </div>
+  )
+}
+
+export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean }) {
+  const router = useRouter()
+  const toast = useToast()
+  const [filtre, setFiltre] = useState<string>("Tous")
+  const [ouvert, setOuvert] = useState<Collection | null>(null)
+  const [enCours, setEnCours] = useState<string | null>(null)
+  const actuel = modelesActuels ? collectionDes(modelesActuels) : null
+  const ambiances = ["Tous", ...new Set(COLLECTIONS.map(ambianceDe))]
+  const visibles = COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
+
+  async function choisir(c: Collection) {
+    setEnCours(c.id)
+    const r = await enregistrerPreferences({ modeles: c.modeles }).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces`)
+    setOuvert(null)
+    router.refresh()
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <p style={{ margin: 0, fontSize: 14, color: MUTED }}>
+        {COLLECTIONS.length} styles. Chacun se décline sur toutes vos annonces (soirée, fermeture, programme, horaires, plat, cocktail, recrutement), en story, en post et en affiche A4.
+        {peutChoisir ? " Le style choisi s'applique à vos prochaines créations ; chaque création peut en changer." : ""}
+      </p>
+      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        {ambiances.map(a => (
+          <Button key={a} size="sm" variant={filtre === a ? "primary" : "ghost"} aria-pressed={filtre === a} onClick={() => setFiltre(a)}>{a}</Button>
+        ))}
+      </div>
+      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 268px), 1fr))", gap: 14 }}>
+        {visibles.map(c => {
+          const estActuel = actuel?.id === c.id
+          return (
+            <li key={c.id} className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} style={{ all: "unset", cursor: "pointer", display: "block", borderRadius: 10 }}>
+                <Triptyque c={c} identite={identite} />
+              </button>
+              <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+                <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                  <strong style={{ fontSize: 15 }}>{c.nom}</strong>
+                  <Badge tone="neutral">{ambianceDe(c)}</Badge>
+                  {estActuel && <Badge tone="accent">Votre style</Badge>}
+                </span>
+                <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.4 }}>{c.pourQui ?? c.description}</span>
+              </div>
+              <div style={{ display: "flex", gap: 8, marginTop: "auto", flexWrap: "wrap" }}>
+                <Button size="sm" variant="secondary" onClick={() => setOuvert(c)}>Voir les annonces</Button>
+                {peutChoisir && !estActuel && <Button size="sm" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)}>Choisir</Button>}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      {ouvert && (
+        <DetailDuStyle c={ouvert} identite={identite} onClose={() => setOuvert(null)}
+          action={peutChoisir && actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : actuel?.id === ouvert.id ? <Badge tone="accent">Votre style actuel</Badge> : undefined} />
+      )}
+    </div>
+  )
+}
+
+/** Un style sur chacune des annonces, tous ses formats côte à côte. */
+function DetailDuStyle({ c, identite, onClose, action }: { c: Collection; identite: Identite; onClose: () => void; action?: React.ReactNode }) {
+  const [usage, setUsage] = useState<Usage>("soiree")
+  const id = c.modeles[usage] ?? ""
+  const m = modele(id, usage)
+  const formats = m ? formatsDansLOrdre(m.formats) : []
+  const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : 200)
+  return (
+    <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <p style={{ margin: 0, fontSize: 14 }}>{c.description}</p>
+        {c.pourQui && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pensé pour : {c.pourQui}</p>}
+        <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "primary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)}>{LIBELLE_USAGE[u]}</Button>)}
+        </div>
+        <div style={{ display: "flex", gap: 16, overflowX: "auto", paddingBottom: 8, alignItems: "flex-end" }}>
+          {formats.map(f => (
+            <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
+              <Apercu modeleId={id} usage={usage} format={f} identite={identite} largeur={largeur(f)} />
+              <figcaption style={{ fontSize: 12, color: MUTED }}>{FORMATS[f].libelle}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {!c.ambiance && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ce style reprend les couleurs et la police de votre page.</p>}
+        {c.ambiance && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ses couleurs sont celles du style. Dans chaque création, vous pouvez prendre celles de votre page.</p>}
+      </div>
+    </Modal>
+  )
+}
+
+/**
+ * Choisir le style d'UNE annonce, en voyant chaque style avec ce contenu-là :
+ * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
+ */
+export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style" }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string }) {
+  const modeles = modelesDeLUsage(usage)
+  return (
+    <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+      <legend style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>
+      <div role="radiogroup" aria-label={libelle} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
+        {modeles.map(m => {
+          const actif = m.id === valeur
+          return (
+            <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} onClick={() => onChange(m.id)}
+              style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
+              <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} largeur={60} />
+              <span style={{ fontSize: 12, maxWidth: 76, textAlign: "center", lineHeight: 1.25 }}>{m.theme ? m.nom : `${m.nom} · vos couleurs`}</span>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}

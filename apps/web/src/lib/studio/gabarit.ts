@@ -6,10 +6,22 @@ import type { Usage } from "./changements"
 
 export type Champ = { id: string; libelle: string; type: "texte" | "long" | "date"; facultatif?: boolean; aide?: string; max: number }
 
-/** Ce que la composition doit savoir des faits (une photo choisie change la mise en page). */
-export type OptionsDeDisposition = { photo?: boolean }
+/**
+ * Ce que la composition doit savoir des faits (une photo choisie change la mise
+ * en page). Les modèles de la banque (v457) reçoivent aussi les TEXTES : ils
+ * mesurent ce qui sera écrit et resserrent la composition autour, au lieu de
+ * réserver une case vide pour chaque fait absent. Sans textes (liste des
+ * éléments d'un modèle), ils posent tout.
+ */
+export type OptionsDeDisposition = { photo?: boolean; textes?: Record<string, string>; qr?: boolean }
 
 export type Modele = {
+  /** Banque de thèmes : le thème d'origine, sa palette et ses polices (absents = couleurs et police de la page). */
+  theme?: string
+  palette?: import("./identite").Couleurs
+  polices?: import("./typo").JeuDePolices
+  /** Le modèle pose lui-même le QR de l'affiche (sinon : pied QR commun, `avecPiedQr`). */
+  qrInterne?: boolean
   id: string
   version: number
   nom: string
@@ -38,7 +50,7 @@ export const joindre = (...t: (string | undefined)[]) => t.map(x => (x ?? "").tr
 export function avecPiedQr(elements: readonly Element[], format: FormatId): Element[] {
   const { haut } = utile(format)
   const k = 0.8
-  const ramene = elements.map(e => ({ ...e, y: haut + (e.y - haut) * k, h: e.h * k }))
+  const ramene = elements.map(e => (e.decor ? e : { ...e, y: haut + (e.y - haut) * k, h: e.h * k }))
   return [
     ...ramene,
     { id: "qr", libelle: "QR de votre page", genre: "qr", champ: "qr", siVide: "masquer", x: 0.1, y: 0.8, w: 0.16, h: 0.16 },

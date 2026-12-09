@@ -12,9 +12,10 @@ vi.mock("server-only", () => ({}))
 
 import { inflateSync, deflateSync } from "node:zlib"
 import { rendrePng, rendrePdfA4, avecPhotosInline } from "./rendreFichier"
-import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
+import { MODELES, MODELES_CLASSIQUES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
 import { MENTION_ALCOOL } from "./projets"
+import { THEMES } from "./banque"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
 const BOUL = identiteDeLaPage({ title: "Fournil des Halles", theme: { bg: "#F7F1E6", text: "#3B2A1E", primary: "#9C4A1A", accent: "#7A5A1E", muted: "#6E5B4A", fontDisplay: "DM Sans" } }, [])
@@ -78,7 +79,9 @@ function lirePng(png: Buffer): { w: number; h: number; rgba: Uint8ClampedArray }
 const dims = (png: Buffer) => ({ w: png.readUInt32BE(16), h: png.readUInt32BE(20) })
 
 describe("rendu serveur", () => {
-  for (const id of [RF, BOUL]) for (const m of MODELES) {
+  // Les 14 modèles classiques sur deux identités ; la banque de styles est rendue
+  // en entier (chaque style × chaque annonce) par banque/banque.test.tsx.
+  for (const id of [RF, BOUL]) for (const m of MODELES_CLASSIQUES) {
     it(`${id.nom} · ${m.id} : chaque format PNG aux dimensions exactes, chaque écran`, async () => {
       for (const f of m.formats.filter(x => x !== "a4")) {
         const faits = faitsDe(m.usage, id, f)
@@ -137,4 +140,30 @@ describe("rendu serveur", () => {
     appels.mockRestore()
     vi.unstubAllEnvs()
   })
+})
+
+// La banque de styles (v457) : pour CHAQUE style, un vrai fichier — la story
+// de soirée sur photo, chaque écran, et l'affiche A4 du programme, QR relu.
+describe("banque de styles : un vrai fichier par style", () => {
+  for (const t of THEMES) {
+    it(`${t.nom} : story de soirée en PNG exact, affiche A4 du programme en PDF, QR relu`, async () => {
+      const soiree = MODELES.find(x => x.id === `${t.id}-soiree`)!
+      const png = await rendrePng(sceneDuProjet(soiree, "story", faitsDe("soiree", RF, "story"), RF), undefined, chargeur)
+      expect(dims(png)).toEqual({ w: 1080, h: 1920 })
+
+      const prog = MODELES.find(x => x.id === `${t.id}-programme`)!
+      const scene = sceneDuProjet(prog, "a4", faitsDe("programme", RF, "a4"), RF)
+      const pdf = await rendrePdfA4(scene, chargeur)
+      expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
+      expect(pdf.length).toBeLessThan(4 * 1024 * 1024)
+      const qr = scene.elements.find(e => e.genre === "qr")!
+      const k = 1654 / scene.w
+      const { w, rgba } = lirePng(await rendrePng(scene, 1654, chargeur))
+      const x0 = Math.floor(qr.x * k) - 4, y0 = Math.floor(qr.y * k) - 4, c = Math.ceil(qr.w * k) + 8
+      const zone = new Uint8ClampedArray(c * c * 4)
+      for (let y = 0; y < c; y++) zone.set(rgba.subarray(((y0 + y) * w + x0) * 4, ((y0 + y) * w + x0 + c) * 4), y * c * 4)
+      const { default: jsQR } = await import("jsqr")
+      expect(jsQR(zone, c, c)?.data, t.id).toBe(QR)
+    }, 120_000)
+  }
 })

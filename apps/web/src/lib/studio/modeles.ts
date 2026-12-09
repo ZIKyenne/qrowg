@@ -20,6 +20,7 @@ import type { Usage } from "./changements"
 import { limite } from "@/lib/limitesDeSaisie"
 import { avecPiedQr, joindre, utile, type Champ, type Modele } from "./gabarit"
 import { MODELES_CARTE } from "./modelesCarte"
+import { modelesDesThemes, THEMES } from "./banque"
 
 export type { Champ, Modele } from "./gabarit"
 
@@ -372,7 +373,15 @@ const programmeListe: Modele = {
   },
 }
 
-export const MODELES: readonly Modele[] = [fermetureAffiche, fermetureMessage, soireeAffiche, soireeMessage, programmeListe, ...MODELES_CARTE]
+/** Les modèles d'origine, aux couleurs et à la police de la page (collections Encadrée et Directe). */
+export const MODELES_CLASSIQUES: readonly Modele[] = [fermetureAffiche, fermetureMessage, soireeAffiche, soireeMessage, programmeListe, ...MODELES_CARTE]
+const champsDe = (u: Usage) => MODELES_CLASSIQUES.find(m => m.usage === u)!.champs
+/** La banque de thèmes (v457) : chaque style décliné sur chaque annonce. */
+export const MODELES_THEMES: readonly Modele[] = modelesDesThemes({
+  fermeture: champsDe("fermeture"), soiree: champsDe("soiree"), programme: champsDe("programme"), horaires: champsDe("horaires"),
+  plat: champsDe("plat"), cocktail: champsDe("cocktail"), recrutement: champsDe("recrutement"),
+})
+export const MODELES: readonly Modele[] = [...MODELES_CLASSIQUES, ...MODELES_THEMES]
 
 /** Le modèle de repli d'un usage : lisible avec n'importe quelle identité. */
 export const MODELE_PAR_DEFAUT: Partial<Record<Usage, string>> = {
@@ -387,7 +396,12 @@ export const MODELE_PAR_DEFAUT: Partial<Record<Usage, string>> = {
  * empattements (bistrot, bar à cocktails), « Directe » aux thèmes sans
  * empattements (café, comptoir, fast-food).
  */
-export type Collection = { id: string; nom: string; description: string; modeles: Partial<Record<Usage, string>> }
+export type Collection = {
+  id: string; nom: string; description: string; modeles: Partial<Record<Usage, string>>
+  /** Banque de thèmes : ambiance et commerces visés (absents pour les deux collections aux couleurs de la page). */
+  ambiance?: string; pourQui?: string
+}
+const USAGES_DES_COLLECTIONS: Usage[] = ["fermeture", "soiree", "programme", "plat", "cocktail", "recrutement", "horaires"]
 export const COLLECTIONS: readonly Collection[] = [
   {
     id: "encadree", nom: "Encadrée", description: "Un cadre aux couleurs du commerce, les titres centrés en grand. Le ton d'une affiche de bar.",
@@ -397,6 +411,10 @@ export const COLLECTIONS: readonly Collection[] = [
     id: "directe", nom: "Directe", description: "Alignée à gauche, une étiquette de couleur, la photo du commerce quand elle existe. Le ton d'un message aux habitués.",
     modeles: { fermeture: "fermeture-message", soiree: "soiree-message", programme: "programme-agenda", plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message", horaires: "horaires-porte" },
   },
+  ...THEMES.map(t => ({
+    id: t.id, nom: t.nom, description: t.description, ambiance: t.ambiance, pourQui: t.pourQui,
+    modeles: Object.fromEntries(USAGES_DES_COLLECTIONS.map(u => [u, `${t.id}-${u}`])) as Partial<Record<Usage, string>>,
+  })),
 ]
 
 /** La collection conseillée pour une identité (police des titres de la page). */
@@ -430,15 +448,23 @@ export function sceneDuProjet(m: Modele, format: FormatId, faits: FaitsProjet, i
   const ecran = Math.min(Math.max(1, ctx.ecran ?? 1), ecrans)
   const n = par ? Math.max(1, Math.min(par, (+faits.nombre || 0) - (ecran - 1) * par)) : undefined
   const textes = textesDesFaits(m.usage, faits, { ...ctx, ecran, parEcran: par })
-  const encre = format === "a4" && faits.papier === "clair" ? { ...identite, couleurs: couleursPapier(couleursSures(identite.couleurs)) } : identite
-  return composer(format, elementsDuFormat(m, format, faits, n), textes, encre, retouches[format] ?? {})
+  // Un modèle de la banque a sa palette ; « couleurs de ma page » la remplace par celles de la page.
+  const base = couleursDuModele(m, faits, identite)
+  const encre = format === "a4" && faits.papier === "clair" ? { ...base, couleurs: couleursPapier(couleursSures(base.couleurs)) } : base
+  return composer(format, elementsDuFormat(m, format, faits, n, textes), textes, encre, retouches[format] ?? {}, m.polices)
+}
+
+/** L'identité telle que le modèle la peint : sa palette (banque de thèmes), sauf choix des couleurs de la page. */
+export function couleursDuModele(m: Modele, faits: FaitsProjet, identite: Identite): Identite {
+  return m.palette && faits.couleurs !== "page" ? { ...identite, couleurs: m.palette } : identite
 }
 
 /** Les éléments que le modèle pose sur ce format pour ces faits (photo choisie, QR de la page). */
-export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet, lignes?: number): Element[] {
-  const base = m.disposition(format, lignes, { photo: !!faits.photo })
+export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet, lignes?: number, textes: Record<string, string> = textesDesFaits(m.usage, faits)): Element[] {
+  const qr = format === "a4" && !!faits.qr
+  const base = m.disposition(format, lignes, { photo: !!faits.photo, textes, qr })
   // Le QR de la page : sur l'affiche imprimée seulement, quand le gérant l'a choisi.
-  return format === "a4" && faits.qr ? avecPiedQr(base, format) : base
+  return qr && !m.qrInterne ? avecPiedQr(base, format) : base
 }
 
 /**

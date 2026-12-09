@@ -39,6 +39,7 @@ import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
+import { ChoixDuStyle } from "../GalerieDesStyles"
 import { enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 
 export type ProjetInitial = {
@@ -217,7 +218,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
-  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | "" }) {
+  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | "" }) {
     setEnCours("photo-qr")
     const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
     setEnCours(null)
@@ -252,6 +253,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   const miseEnPage = (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {modeleCourant.palette && (
+        <div role="region" aria-labelledby="mp-couleurs" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs</h3>
+          <Switch label="Prendre les couleurs de ma page" checked={serveur.faits.couleurs === "page"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ couleurs: v ? "page" : "" })} />
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
+        </div>
+      )}
       {modeleCourant.formats.includes("a4") && (
         <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
@@ -326,9 +334,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       {modelesDeLUsage(depart.usage).length > 1 && (
         <div role="region" aria-labelledby="mp-modele" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="mp-modele" style={{ margin: 0, fontSize: 14 }}>Modèle</h3>
-          <Select label="Modèle de cette création" value={versModele ?? serveur.modele_id} onChange={e => setVersModele(e.target.value === serveur.modele_id ? null : e.target.value)} disabled={modifie}>
-            {modelesDeLUsage(depart.usage).map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}
-          </Select>
+          <ChoixDuStyle libelle="Style de cette création" usage={depart.usage} valeur={versModele ?? serveur.modele_id} onChange={id => setVersModele(id === serveur.modele_id ? null : id)} identite={depart.identite} faits={serveur.faits} desactive={modifie} />
           {modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
           {versModele && (() => {
             const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues

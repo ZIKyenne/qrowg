@@ -8,8 +8,9 @@
 // en <svg> vectoriel.
 // Aucun hook, aucune mesure : il pose ce que la scène a décidé.
 
-import type { Scene } from "./scene"
+import type { ElementPose, Scene } from "./scene"
 import { photoAutorisee, prefixeDesImages } from "./photo"
+import { POLICES, POLICE_IDS, graisse, type PoliceId } from "./typo"
 
 /**
  * Une photo ne se charge que si elle est déjà en données (rendu serveur) ou
@@ -18,8 +19,19 @@ import { photoAutorisee, prefixeDesImages } from "./photo"
  */
 const photoAffichable = (src: string) => /^data:image\/(png|jpeg);base64,/.test(src) || photoAutorisee(src, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL))
 
-export type PolicesDuRendu = { titreSerif: string; titreSans: string; corps: string }
-export const POLICES_SERVEUR: PolicesDuRendu = { titreSerif: "Cormorant", titreSans: "DMSans", corps: "DMSans" }
+/** La famille CSS de chaque police : le nom enregistré côté serveur, la classe next/font côté aperçu. */
+export type PolicesDuRendu = Record<PoliceId, string>
+export const POLICES_SERVEUR: PolicesDuRendu = Object.fromEntries(POLICE_IDS.map(id => [id, POLICES[id].famille])) as PolicesDuRendu
+
+/** Les effets de la banque de thèmes, posés seulement s'ils existent (le moteur serveur refuse une propriété `undefined`). */
+function effets(e: ElementPose, k: number, w: number): React.CSSProperties {
+  return {
+    ...(e.degrade ? { backgroundImage: e.degrade } : {}),
+    ...(e.opacite !== undefined ? { opacity: e.opacite } : {}),
+    ...(e.rotation ? { transform: `rotate(${e.rotation}deg)` } : {}),
+    ...(e.lueur && e.genre !== "texte" ? { boxShadow: `0 0 ${Math.round(w * 0.018 * k)}px ${e.lueur}` } : {}),
+  }
+}
 
 export function RenduScene({ scene, largeur, polices, selection }: { scene: Scene; largeur: number; polices: PolicesDuRendu; selection?: string | null }) {
   const k = largeur / scene.w
@@ -54,21 +66,25 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
           return (
             <div key={e.id} data-element={e.id} style={{
               ...base, ...contour,
-              backgroundColor: e.fond ?? "transparent",
+              // Un dégradé porte ses propres couleurs (transparence comprise) : pas de fond plein dessous.
+              backgroundColor: e.degrade ? "transparent" : e.fond ?? "transparent",
+              ...effets(e, k, scene.w),
               // Le moteur serveur refuse une propriété présente mais `undefined` : on ne la pose que si elle existe.
               ...(e.bordure ? { border: `${Math.max(1, e.epaisseur * k)}px solid ${e.bordure}` } : {}),
               borderRadius: e.rayon * k,
             }} />
           )
         }
-        const famille = e.police === "titre" ? (scene.police === "serif" ? polices.titreSerif : polices.titreSans) : polices.corps
+        const g = graisse(e.policeId, e.poids)
         const justify = e.align === "left" ? "flex-start" : e.align === "right" ? "flex-end" : "center"
+        const halo = e.lueur ? `0 0 ${Math.round(e.taille * 0.35 * k)}px ${e.lueur}` : e.ombre ? `${Math.round(e.taille * 0.06 * k)}px ${Math.round(e.taille * 0.06 * k)}px 0 ${e.ombre}` : null
         return (
-          <div key={e.id} data-element={e.id} style={{ ...base, ...contour, flexDirection: "column", justifyContent: "center", alignItems: justify }}>
+          <div key={e.id} data-element={e.id} style={{ ...base, ...contour, flexDirection: "column", justifyContent: "center", alignItems: justify, ...(e.opacite !== undefined ? { opacity: e.opacite } : {}), ...(e.rotation ? { transform: `rotate(${e.rotation}deg)` } : {}) }}>
             {e.lignes.map((l, i) => (
               <div key={i} style={{
-                display: "flex", whiteSpace: "pre", color: e.couleur, fontFamily: famille, fontWeight: e.poids,
+                display: "flex", whiteSpace: "pre", color: e.couleur, fontFamily: polices[e.policeId] ?? polices.dmsans, fontWeight: g.poids, ...(g.style === "italic" ? { fontStyle: "italic" } : {}),
                 fontSize: e.taille * k, lineHeight: `${e.taille * e.interligne * k}px`, letterSpacing: e.espacement * k,
+                ...(halo ? { textShadow: halo } : {}),
               }}>{l}</div>
             ))}
           </div>

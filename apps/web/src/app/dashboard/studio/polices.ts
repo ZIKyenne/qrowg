@@ -1,6 +1,7 @@
 // Les polices de l'aperçu du Studio : les MÊMES fichiers que le moteur serveur
 // (lib/studio/polices), pour que l'aperçu et le PNG dessinent les mêmes lettres.
-// Chargées seulement par les écrans du Studio.
+// Chargées seulement par les écrans du Studio, à la demande (preload: false).
+// Une police par fichier, à SA graisse (lib/studio/typo.ts) : jamais de faux gras.
 
 import localFont from "next/font/local"
 import type { PolicesDuRendu } from "@/lib/studio/RenduScene"
@@ -14,9 +15,25 @@ const dmSans = localFont({
   display: "swap",
   preload: false,
 })
+const dmSerif = localFont({ src: "../../../lib/studio/polices/DMSerifDisplay-400.woff", weight: "400", display: "swap", preload: false })
+const dmSerifItalique = localFont({ src: "../../../lib/studio/polices/DMSerifDisplay-400i.woff", weight: "400", style: "italic", display: "swap", preload: false })
+const anton = localFont({ src: "../../../lib/studio/polices/Anton-400.woff", weight: "400", display: "swap", preload: false })
+const archivo = localFont({ src: "../../../lib/studio/polices/ArchivoBlack-400.woff", weight: "400", display: "swap", preload: false })
+const caveat = localFont({ src: "../../../lib/studio/polices/Caveat-700.woff", weight: "700", display: "swap", preload: false })
+const pacifico = localFont({ src: "../../../lib/studio/polices/Pacifico-400.woff", weight: "400", display: "swap", preload: false })
+const spaceMono = localFont({ src: "../../../lib/studio/polices/SpaceMono-700.woff", weight: "700", display: "swap", preload: false })
+const unbounded = localFont({ src: "../../../lib/studio/polices/Unbounded-700.woff", weight: "700", display: "swap", preload: false })
 
 export const POLICES_APERCU: PolicesDuRendu = {
-  titreSerif: cormorant.style.fontFamily,
-  titreSans: dmSans.style.fontFamily,
-  corps: dmSans.style.fontFamily,
+  cormorant: cormorant.style.fontFamily,
+  dmsans: dmSans.style.fontFamily,
+  "dmsans-titre": dmSans.style.fontFamily,
+  dmserif: dmSerif.style.fontFamily,
+  "dmserif-i": dmSerifItalique.style.fontFamily,
+  anton: anton.style.fontFamily,
+  archivo: archivo.style.fontFamily,
+  caveat: caveat.style.fontFamily,
+  pacifico: pacifico.style.fontFamily,
+  spacemono: spaceMono.style.fontFamily,
+  unbounded: unbounded.style.fontFamily,
 }

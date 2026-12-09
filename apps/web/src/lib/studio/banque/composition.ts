@@ -1,0 +1,382 @@
+// composition.ts — le moteur de la banque de thèmes (v457).
+//
+// Un THÈME décrit un style (palette, polices, traitement de chaque rôle de
+// texte, décor, alignement). Une ANNONCE décrit son contenu (étiquette, titre,
+// date, prix…, rangés par rôle). Ce moteur les croise pour n'importe quel
+// format : il MESURE chaque texte avec le même estimateur que le rendu
+// (`ajuster`), empile les lignes réellement remplies, réduit l'ensemble s'il
+// ne tient pas, puis le place (centré, en haut ou en bas) dans la zone du
+// thème — hors des bandeaux d'Instagram pour une story.
+//
+// Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
+// et un thème nouveau n'est que des données et un décor. Module PUR.
+
+import { FORMATS, REDUCTION_MIN, couper, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { utile, type OptionsDeDisposition } from "../gabarit"
+import { QR_COTE_MIN } from "../qr"
+import { POLICES, type JeuDePolices } from "../typo"
+import type { Couleurs } from "../identite"
+import type { Usage } from "../changements"
+
+export type RoleTexte = "etiquette" | "hero" | "titre" | "cle" | "sous" | "texte" | "discret" | "signature"
+
+export type StyleTexte = {
+  police: "titre" | "corps" | "accent"
+  /** Corps en fraction de la largeur du format. */
+  taille: number
+  poids?: 400 | 600
+  couleur: Role
+  majuscules?: boolean
+  espacement?: number
+  interligne?: number
+  lueur?: Role
+  ombre?: Role
+}
+
+/** Une zone en fractions du format. */
+export type Boite = { x: number; y: number; w: number; h: number }
+
+export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number }
+
+export type Ambiance = "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo"
+
+export type Theme = {
+  id: string
+  nom: string
+  ambiance: Ambiance
+  /** Une phrase : le ton du style. */
+  description: string
+  /** Pour quels commerces il est pensé (affiché dans la galerie). */
+  pourQui: string
+  palette: Couleurs
+  polices: JeuDePolices
+  textes: Record<RoleTexte, StyleTexte>
+  /** Traitement de l'étiquette (« Soirée », « Plat du jour »…). */
+  etiquette: { forme: "texte" | "pastille" | "contour" | "filet"; fond?: Role; trait?: Role }
+  align: "center" | "left"
+  vertical: "centre" | "haut" | "bas"
+  /** Filet sous le titre principal. */
+  filet?: { couleur: Role; largeur: number; epaisseur?: number }
+  /** Lignes de programme et d'horaires : en deux colonnes, ou la date au-dessus. */
+  liste: "colonnes" | "empile"
+  /** Séparateur entre les lignes d'une liste. */
+  separateur?: Role
+  /** Ce que devient la photo du commerce : en grand derrière le texte, ou en bandeau haut. */
+  photo: "plein" | "haut"
+  /** Marges intérieures (fractions de la largeur et de la hauteur), éventuellement par format. */
+  marge?: { x: number; y: number } | ((f: FormatId) => { x: number; y: number })
+  /** Le fond et les ornements. Toujours `decor: true` et verrouillés. */
+  decor: (f: FormatId, c: CtxDecor) => Element[]
+  /** Échelle générale des corps (thèmes à police très large ou très étroite). */
+  echelle?: number
+  /** Part de la hauteur libre que la composition cherche à remplir (0,8 par défaut). */
+  remplissage?: number
+  /** Marge supplémentaire en haut et en bas de la zone de texte (talon d'un billet…). */
+  reserve?: { haut?: number; bas?: number }
+}
+
+/** Agrandissement maximal d'une composition courte. */
+const ECHELLE_MAX = 1.55
+
+type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lignes: number; echelle?: number; etiquette?: boolean }
+
+const L = (id: string, role: RoleTexte, lignes: number, o: Partial<Ligne> = {}): Ligne => ({ id, champ: id, role, lignes, ...o })
+
+/** Ce que dit chaque annonce, dans l'ordre de lecture. Les identifiants sont ceux des faits (retouches portables). */
+export const CONTENU: Record<Usage, Ligne[]> = {
+  fermeture: [L("surtitre", "etiquette", 1, { etiquette: true }), L("fermes", "sous", 1, { champ: undefined, texte: "Nous serons fermés" }), L("periode", "hero", 3, { echelle: 0.82 }), L("reouverture", "cle", 2, { champ: "reouverture_phrase" }), L("message", "texte", 3)],
+  soiree: [L("etiquette", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("date_phrase", "cle", 2), L("initialement", "discret", 1), L("description", "texte", 3), L("infos", "discret", 2), L("message", "texte", 2)],
+  plat: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.9 }), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("quand", "discret", 1), L("message", "texte", 2)],
+  cocktail: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("message", "texte", 2)],
+  recrutement: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.85 }), L("details", "cle", 2), L("description", "texte", 5, { echelle: 0.95 }), L("contact", "titre", 2, { echelle: 0.75 })],
+  programme: [L("titre", "hero", 2, { echelle: 0.72 }), L("pagination", "discret", 1)],
+  horaires: [L("surtitre", "hero", 1, { echelle: 0.72 }), L("effet", "cle", 1, { echelle: 0.8 })],
+}
+const APRES_LISTE: Partial<Record<Usage, Ligne[]>> = {
+  programme: [L("message", "texte", 2)],
+  horaires: [L("note", "discret", 2), L("message", "texte", 1)],
+}
+const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titre", "titre", 3, { echelle: 1.25 }), L("rappel_heure", "cle", 1, { echelle: 1.2 }), L("infos", "discret", 2)]
+const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement"]
+export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8 }
+
+// ── Mesure : le même calcul que `ajuster` (scene.ts) ────────────────────────
+
+type Mesure = { taille: number; lignes: number; h: number }
+
+/** Les textes qu'`ajuster` devrait couper à l'échelle en cours (remis à zéro par `construire`). */
+let coupes = 0
+
+/**
+ * Réduit le corps comme `ajuster` le fera (même pas de 0,92, même plancher) :
+ * la boîte est taillée pour le corps RÉEL. Un texte qui ne tient pas même au
+ * plancher est compté dans `coupes` : la composition entière se réduit alors.
+ */
+function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, taillePx: number, lignesMax: number): Mesure {
+  const p = POLICES[jeu[st.police]]
+  const t = sansPictogrammes(st.majuscules ? texte.toLocaleUpperCase("fr-FR") : texte)
+  const facteur = p.signe * (st.majuscules ? p.maj : 1)
+  const interligne = st.interligne ?? p.interligne
+  let taille = taillePx
+  for (;;) {
+    // L'espacement reste celui du corps demandé, comme dans `ajuster`.
+    const max = Math.max(1, Math.floor(wPx / (taille * facteur + (st.espacement ?? 0) * taillePx)))
+    const ls = couper(t, max)
+    if ((ls.length <= lignesMax && ls.every(l => l.length <= max)) || taille * 0.92 < taillePx * REDUCTION_MIN) {
+      if (ls.length > lignesMax || !ls.every(l => l.length <= max)) coupes++
+      const n = Math.max(1, Math.min(lignesMax, ls.length))
+      // La boîte garde la hauteur du corps demandé quand le texte tient d'emblée ;
+      // sinon, celle du corps réduit.
+      return { taille, lignes: n, h: n * taille * interligne }
+    }
+    taille *= 0.92
+  }
+}
+
+// ── Composition ──────────────────────────────────────────────────────────────
+
+type Bloc = { h: number; poser: (y: number) => Element[] }
+
+export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
+  const F = FORMATS[format]
+  const W = F.w, H = F.h
+  const { haut, bas } = utile(format)
+  const rappel = format === "rappel"
+  const marge = (typeof t.marge === "function" ? t.marge(format) : t.marge) ?? { x: 0.1, y: 0.02 }
+  const photo = !!opts.photo && !rappel && AVEC_PHOTO.includes(usage)
+  const textes = opts.textes
+  const rempli = (l: Ligne) => !textes || !l.champ || !!(textes[l.champ] ?? "").trim()
+  const texteDe = (l: Ligne) => (l.champ ? textes?.[l.champ] ?? "Texte d'exemple" : l.texte ?? "")
+
+  // La zone de contenu : marges du thème, bandeaux Instagram exclus.
+  const reserve = { haut: t.reserve?.haut ?? 0, bas: t.reserve?.bas ?? 0 }
+  let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
+  const decor = t.decor(format, { photo, zone, haut, bas })
+  let vertical = t.vertical
+  if (photo && t.photo === "haut") {
+    const ph = zone.h * (format === "post" ? 0.4 : 0.38)
+    decor.push({ id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: zone.x, y: zone.y, w: zone.w, h: ph, rayon: 0.012 })
+    zone = { ...zone, y: zone.y + ph + 0.025, h: zone.h - ph - 0.025 }
+    vertical = "haut"
+  }
+  if (photo && t.photo === "plein") {
+    decor.unshift(
+      { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: 1, h: 1 },
+      { id: "d_voile", libelle: "Voile", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { vers: "fond", angle: 180, deOpacite: 0.05, versOpacite: 0.94 }, decor: true, verrouille: true },
+    )
+    zone = { ...zone, y: zone.y + zone.h * 0.4, h: zone.h * 0.6 }
+    vertical = "bas"
+  }
+
+  const echelleTheme = t.echelle ?? 1
+  const align = t.align
+  const x = zone.x, w = zone.w
+
+  // Le pied : QR de l'affiche (si demandé) ou signature et adresse.
+  const qr = format === "a4" && !!opts.qr
+  const fabriquerPied = (s: number): Bloc => {
+    const els: ((y: number) => Element)[] = []
+    let h = 0
+    const sig = t.textes.signature
+    const nomChamp = format === "a4" ? "nom" : "signature"
+    if (qr) {
+      const cote = Math.max(QR_COTE_MIN.a4, 0.16)
+      const coteH = (cote * W) / H
+      const xT = x + cote + 0.04, wT = w - cote - 0.04
+      const phrase = mesurer(textes?.qr_phrase ?? "Scannez pour retrouver notre page", t.textes.texte, t.polices, wT * W, t.textes.texte.taille * W * s, 3)
+      const nom = mesurer(textes?.nom ?? "Nom", sig, t.polices, wT * W, sig.taille * W * s, 2)
+      const blocH = Math.max(coteH, (phrase.h + nom.h) / H + 0.012)
+      els.push(
+        y => ({ id: "qr", libelle: "QR de votre page", genre: "qr", champ: "qr", siVide: "masquer", x, y: y + (blocH - coteH) / 2, w: cote, h: coteH, rayon: 0.006 }),
+        y => ({ id: "qr_phrase", libelle: "Phrase du QR", genre: "texte", champ: "qr_phrase", siVide: "masquer", x: xT, y: y + (blocH - (phrase.h + nom.h) / H - 0.012) / 2, w: wT, h: (phrase.h / H) * 1.04, ...style(t.textes.texte, s), lignes: 3, align: "left" }),
+        y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x: xT, y: y + (blocH + (phrase.h - nom.h) / H + 0.012) / 2, w: wT, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align: "left" }),
+      )
+      h = blocH
+    } else {
+      // Deux lignes au plus : un nom long (« Le Comptoir des Amis de la Place… ») n'est plus coupé.
+      const nom = mesurer(textes?.[nomChamp] ?? "Nom", sig, t.polices, w * W, sig.taille * W * s, 2)
+      els.push(y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x, y, w, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align }))
+      h = (nom.h / H) * 1.04
+      if (format === "a4" && (!textes || (textes.adresse ?? "").trim())) {
+        const adr = mesurer(textes?.adresse ?? "Adresse", t.textes.discret, t.polices, w * W, t.textes.discret.taille * W * s * 0.9, 1)
+        const y0 = h + 0.006
+        els.push(y => ({ id: "adresse", libelle: "Adresse", genre: "texte", champ: "adresse", siVide: "masquer", x, y: y + y0, w, h: (adr.h / H) * 1.04, ...style(t.textes.discret, s * 0.9), lignes: 1, align }))
+        h = y0 + (adr.h / H) * 1.04
+      }
+    }
+    if (!textes || (textes.mention ?? "").trim()) {
+      const st = { ...t.textes.discret, taille: 0.022, majuscules: false, espacement: 0 }
+      const m = mesurer(textes?.mention ?? "Mention", st, t.polices, w * W, st.taille * W, 2)
+      const y0 = h + 0.008
+      els.push(y => ({ id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x, y: y + y0, w, h: (m.h / H) * 1.04, ...style(st, 1), lignes: 2, align }))
+      h = y0 + (m.h / H) * 1.04
+    }
+    return { h, poser: y => els.map(f => f(y)) }
+  }
+
+  // Les lignes de texte du contenu (et la liste, pour un programme ou des horaires).
+  const lignes = (rappel ? RAPPEL : CONTENU[usage]).filter(rempli)
+  const apres = (rappel ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
+
+  function blocDeTexte(l: Ligne, s: number): Bloc {
+    const st = t.textes[l.role]
+    const k = s * echelleTheme * (l.echelle ?? 1)
+    const taille = st.taille * W * k
+    if (l.etiquette && t.etiquette.forme !== "texte") {
+      const m = mesurer(texteDe(l), st, t.polices, w * W * 0.8, taille, 1)
+      const p = POLICES[t.polices[st.police]]
+      const largeur = Math.min(w, (sansPictogrammes(texteDe(l)).length * taille * (p.signe * (st.majuscules ? p.maj : 1) + (st.espacement ?? 0)) + taille * 1.6) / W)
+      const hBoite = (m.h + taille * 0.9) / H
+      const gauche = align === "left" ? x : x + (w - largeur) / 2
+      return {
+        h: hBoite + (t.etiquette.forme === "filet" ? 0.012 : 0),
+        poser: y => {
+          const fondEtiquette: Element[] = t.etiquette.forme === "pastille"
+            ? [{ id: "pastille", libelle: "Fond d'étiquette", genre: "pastille", x: gauche, y, w: largeur, h: hBoite, fond: t.etiquette.fond ?? "primaire", rayon: hBoite * (H / W) * 0.5, verrouille: true }]
+            : t.etiquette.forme === "contour"
+              ? [{ id: "pastille", libelle: "Contour d'étiquette", genre: "cadre", x: gauche, y, w: largeur, h: hBoite, bordure: t.etiquette.trait ?? "primaire", epaisseur: 0.003, rayon: hBoite * (H / W) * 0.5, verrouille: true }]
+              : [{ id: "pastille", libelle: "Filet d'étiquette", genre: "trait", x: align === "left" ? x : x + (w - 0.12) / 2, y: y + hBoite + 0.004, w: 0.12, h: 0.003, fond: t.etiquette.trait ?? "primaire", verrouille: true }]
+          return [...fondEtiquette, { id: l.id, libelle: "Étiquette", genre: "texte", champ: l.champ, siVide: "masquer", x: gauche, y, w: largeur, h: hBoite, ...style(st, k), lignes: 1, align: "center" }]
+        },
+      }
+    }
+    const m = mesurer(texteDe(l), st, t.polices, w * W, taille, l.lignes)
+    const h = (m.h / H) * 1.04 + 0.5 / H
+    return { h, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...(l.champ ? { champ: l.champ, siVide: "masquer" as const } : { texte: l.texte }), x, y, w, h, ...style(st, k), lignes: l.lignes, align }] }
+  }
+
+  function blocDeListe(s: number): Bloc | null {
+    if (rappel || (usage !== "programme" && usage !== "horaires")) return null
+    const prog = usage === "programme"
+    const max = prog ? PAR_ECRAN[format] ?? 4 : 7
+    const n = prog ? Math.max(1, Math.min(lignesListe ?? max, max)) : Math.max(1, textes ? Array.from({ length: 7 }, (_, i) => i + 1).filter(i => (textes[`h${i}_jours`] ?? "").trim()).length : 7)
+    const ids = Array.from({ length: n }, (_, i) => i + 1).map(i => prog ? { a: `l${i}_date`, b: `l${i}_titre`, c: `l${i}_info`, i } : { a: `h${i}_jours`, b: `h${i}_heures`, c: "", i })
+    const stA = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
+    const stB = prog ? t.textes.titre : { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
+    const stC = t.textes.discret
+    const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : 0.78)
+    const kB = s * echelleTheme * (prog ? 0.7 : 0.72)
+    const kC = s * echelleTheme * 0.8
+    const gapLigne = (prog ? 0.016 : 0.01) * s
+    // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
+    const colA = !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
+      const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
+      const libA = prog ? `Soirée ${i} — date` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : `Ligne ${i} — heures`
+      if (t.liste === "colonnes" || !prog) {
+        const wA = w * colA - 0.02, wB = w - w * colA
+        const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, 2)
+        const mB = mesurer(tB, stB, t.polices, wB * W, stB.taille * W * kB, 2)
+        const mC = c && (!textes || tC.trim()) ? mesurer(tC || "21h", stC, t.polices, wB * W, stC.taille * W * kC, 1) : null
+        const hB = (mB.h + (mC?.h ?? 0)) / H
+        const h = Math.max(mA.h / H, hB) * 1.04
+        return {
+          h, poser: y => [
+            { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: 2, align: "left" },
+            { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: x + w * colA, y, w: wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: prog ? "left" : "right" },
+            ...(c ? [{ id: c, libelle: `Soirée ${i} — heure`, genre: "texte" as const, champ: c, siVide: "masquer" as const, x: x + w * colA, y: y + (mB.h / H) * 1.04, w: wB, h: ((mC?.h ?? stC.taille * W * kC) / H) * 1.04, ...style(stC, kC), lignes: 1, align: "left" as const }] : []),
+          ],
+        }
+      }
+      // Empilé : la date en petites capitales au-dessus, le nom dessous, l'heure à droite.
+      const wB = w * 0.72, wC = w * 0.26
+      const mA = mesurer(tA, stA, t.polices, w * W, stA.taille * W * kA, 1)
+      const mB = mesurer(tB, stB, t.polices, wB * W, stB.taille * W * kB, 2)
+      const h = (mA.h + mB.h) / H * 1.04 + 0.004
+      const yB = (mA.h / H) * 1.04 + 0.004
+      return {
+        h, poser: y => [
+          { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: 1, align: "left" },
+          { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x, y: y + yB, w: wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: "left" },
+          { id: c, libelle: `Soirée ${i} — heure`, genre: "texte", champ: c, siVide: "masquer", x: x + w - wC, y: y + yB, w: wC, h: (mB.h / H) * 1.04, ...style({ ...stC, couleur: t.textes.cle.couleur, poids: 600 }, kC), lignes: 2, align: "right" },
+        ],
+      }
+    })
+    const total = lignesPosees.reduce((a, l) => a + l.h, 0) + gapLigne * (n - 1)
+    return {
+      h: total,
+      poser: y0 => {
+        const els: Element[] = []
+        let y = y0
+        lignesPosees.forEach((l, i) => {
+          els.push(...l.poser(y))
+          y += l.h
+          if (i < n - 1) {
+            if (t.separateur) els.push({ id: `sep${i + 1}`, libelle: "Séparateur", genre: "trait", x, y: y + gapLigne / 2, w, h: 0.0015, fond: t.separateur, opacite: 0.5, verrouille: true })
+            y += gapLigne
+          }
+        })
+        return els
+      },
+    }
+  }
+
+  // Taille : la composition s'AJUSTE à la zone. Trop longue, elle se réduit ;
+  // trop courte, elle s'agrandit (jusqu'à remplir `remplissage` de la hauteur
+  // libre) : une affiche ne flotte pas au milieu du vide.
+  const construire = (s: number) => {
+    coupes = 0
+    const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
+    const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
+    for (const l of lignes) b.push({ b: blocDeTexte(l, s), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
+    const liste = blocDeListe(s)
+    if (liste) b.push({ b: liste, gap: g * 1.2, apresHero: false })
+    for (const l of apres) b.push({ b: blocDeTexte(l, s), gap: g, apresHero: false })
+    const p = fabriquerPied(Math.max(0.7, Math.min(1.2, s)))
+    const besoin = b.reduce((a, x, i) => a + x.b.h + (i < b.length - 1 ? x.gap : 0), 0) + (t.filet ? 0.012 : 0)
+    return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0 }
+  }
+  const cible = t.remplissage ?? 0.8
+  let s = 1
+  let c = construire(1)
+  if (c.besoin > c.dispo || c.coupe) {
+    for (let tour = 0; tour < 8 && (c.besoin > c.dispo || c.coupe) && s >= 0.45; tour++) {
+      s *= c.besoin > c.dispo ? Math.max(0.7, Math.min(0.96, (c.dispo / c.besoin) ** 0.9)) : 0.9
+      c = construire(s)
+    }
+  } else {
+    // Recherche de l'échelle la plus grande qui tient dans la part visée.
+    let bas = 1, haut = ECHELLE_MAX
+    for (let tour = 0; tour < 7; tour++) {
+      const m = (bas + haut) / 2
+      const e = construire(m)
+      if (e.besoin <= e.dispo * cible && !e.coupe) bas = m
+      else haut = m
+    }
+    s = bas
+    c = construire(s)
+  }
+  const { blocs, pied, dispo } = c
+
+  const filetH = t.filet ? 0.012 : 0
+  const contenuH = blocs.reduce((a, x, i) => a + x.b.h + (i < blocs.length - 1 ? x.gap : 0), 0) + filetH
+  let y = vertical === "haut" ? zone.y : vertical === "bas" ? zone.y + Math.max(0, dispo - contenuH) : zone.y + Math.max(0, (dispo - contenuH) / 2)
+  const sortie: Element[] = [...decor]
+  for (const [i, x0] of blocs.entries()) {
+    sortie.push(...x0.b.poser(y))
+    y += x0.b.h
+    if (x0.apresHero && t.filet) {
+      const fw = t.filet.largeur
+      sortie.push({ id: "trait", libelle: "Filet", genre: "trait", x: align === "left" ? x : x + (w - fw) / 2, y: y + x0.gap * 0.45, w: fw, h: t.filet.epaisseur ?? 0.003, fond: t.filet.couleur, verrouille: true })
+      y += filetH
+    }
+    if (i < blocs.length - 1) y += x0.gap
+  }
+  sortie.push(...pied.poser(zone.y + zone.h - pied.h))
+  return sortie
+}
+
+function style(st: StyleTexte, k: number): Partial<Element> {
+  return {
+    taille: st.taille * k, police: st.police, poids: st.poids ?? 400, couleur: st.couleur,
+    ...(st.majuscules ? { majuscules: true } : {}), ...(st.espacement ? { espacement: st.espacement } : {}),
+    ...(st.interligne ? { interligne: st.interligne } : {}), ...(st.lueur ? { lueur: st.lueur } : {}), ...(st.ombre ? { ombre: st.ombre } : {}),
+  }
+}
+
+const LIBELLES: Record<string, string> = {
+  surtitre: "Titre", etiquette: "Étiquette", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
+  titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
+  prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
+  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure",
+}

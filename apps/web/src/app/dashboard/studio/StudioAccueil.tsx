@@ -16,14 +16,16 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
-import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, COLLECTIONS, collectionDes, collectionConseillee } from "@/lib/studio/modeles"
+import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, COLLECTIONS, collectionDes, collectionConseillee } from "@/lib/studio/modeles"
 import type { RappelActif } from "@/lib/studio/projets"
 import { dernierJour, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
-import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, USAGES_STUDIO, type Mode, type Preferences } from "@/lib/studio/preferences"
+import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Changement, Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
+import { IDENTITE_DEMO } from "./demo"
+import { GalerieDesStyles, ChoixDuStyle, faitsDExemple } from "./GalerieDesStyles"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { limite } from "@/lib/limitesDeSaisie"
 import { confirmerLaDate, confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, type ConfirmationDemandee } from "./actions"
@@ -48,27 +50,6 @@ export type CreationVue = {
 export type TacheVue = { id: string; pageId: string; statut: string; changements: Changement[]; majLe: string; erreur: string | null }
 
 const MUTED = "var(--muted)"
-
-/** Commerce FICTIF de la démonstration — jamais présenté comme un vrai client. */
-const IDENTITE_DEMO: Identite = {
-  nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte", logo: "", photo: "", police: "serif",
-  couleurs: { fond: "#14110E", surface: "#1E1A16", texte: "#F4ECDD", primaire: "#C9A84C", accent: "#C9A84C", discret: "#B8AE9C" },
-}
-/** Faits FICTIFS de la démonstration, un jeu par usage. */
-const FAITS_DEMO: Record<string, Record<string, string>> = {
-  fermeture: { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "Toute l'équipe vous souhaite de belles fêtes.", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
-  soiree: { surtitre: "Soirée", titre: "Soirée années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines.", prix: "Entrée libre", lieu: "", statut: "prevue", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
-  programme: {
-    titre: "Programme de décembre", nombre: "3", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte",
-    e1_date: "2026-12-05", e1_titre: "Concert acoustique", e1_heure: "20h", e1_statut: "prevue",
-    e2_date: "2026-12-12", e2_titre: "Quiz musical", e2_heure: "21h", e2_statut: "prevue",
-    e3_date: "2026-12-19", e3_titre: "Soirée années 80-90", e3_heure: "21h", e3_statut: "prevue",
-  },
-  plat: { surtitre: "Plat du jour", titre: "Blanquette de veau, riz pilaf", description: "Mijotée depuis ce matin.", prix: "14,50 €", quand: "Ce midi", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
-  cocktail: { surtitre: "Nouveauté", titre: "Le cocktail de la maison", description: "Sa composition en une ligne.", prix: "9 €", message: "", mention: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
-  horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "", note: "Cuisine jusqu'à 22h.", message: "", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "12h - 14h, 19h - 23h", h3_jours: "Samedi", h3_heures: "19h - 1h", h4_jours: "Dimanche", h4_heures: "12h - 15h" },
-  recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse", contrat: "CDI · 35 h", debut: "Dès janvier", description: "Service du soir, du mercredi au samedi.", contact: "CV au comptoir", nom: "Votre commerce", adresse: "Votre adresse", instagram: "@votrecompte" },
-}
 
 /** Ce qu'on peut créer à la main, et l'étiquette proposée d'office. */
 const A_LA_MAIN: { usage: Usage; surtitre: string }[] = [
@@ -118,7 +99,7 @@ export function StudioAccueil(props: {
           <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les créations enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Multi-sites.</p>
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
-        <Galerie identite={IDENTITE_DEMO} />
+        <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />
       </div>
     )
   }
@@ -130,8 +111,8 @@ export function StudioAccueil(props: {
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
       {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} />}
-      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} />}
-      {onglet === "modeles" && <Galerie identite={creations[0]?.identite ?? IDENTITE_DEMO} preferences={props.preferences} />}
+      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={creations[0]?.identite ?? IDENTITE_DEMO} />}
+      {onglet === "modeles" && <GalerieDesStyles identite={creations[0]?.identite ?? IDENTITE_DEMO} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={creations[0]?.identite ?? null} />}
     </div>
   )
@@ -313,7 +294,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   )
 }
 
-function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; pageSuivie: string | null }) {
+function Creer({ pages, pageSuivie, identite }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite }) {
   const router = useRouter()
   const toast = useToast()
   const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
@@ -375,7 +356,7 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
         <Select label="Annonce" value={usage} onChange={e => changerUsage(e.target.value as Usage)}>
           {A_LA_MAIN.map(x => <option key={x.usage} value={x.usage}>{LIBELLE_USAGE[x.usage]}</option>)}
         </Select>
-        <Select label="Modèle" value={modeleId} onChange={e => setModeleId(e.target.value)}>{modelesDeLUsage(usage).map(x => <option key={x.id} value={x.id}>{x.nom}</option>)}</Select>
+        <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={{ ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }} />
         {pages.length > 0 && (
           <Select label="Aux couleurs de" value={pageMain} onChange={e => setPageMain(e.target.value)} hint="Couleurs, police, nom et adresse viennent de cette page.">
             {pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
@@ -393,34 +374,6 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
         {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
         <div><Button type="submit" size="sm" loading={enCours === "main"}>Créer</Button></div>
       </form>
-    </div>
-  )
-}
-
-function Galerie({ identite, preferences }: { identite: Identite; preferences?: Preferences }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Chaque modèle reprend les couleurs et la police de votre page. Deux modèles par famille : un graphique, un orienté photo ou message.</p>
-      {USAGES_STUDIO.map(u => (
-      <div role="region" key={u} aria-labelledby={`famille-${u}`} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <h3 id={`famille-${u}`} style={{ margin: 0, fontSize: 15 }}>{LIBELLE_USAGE[u]}{USAGES_A_LA_MAIN.includes(u) ? <span style={{ fontWeight: 400, color: MUTED, fontSize: 13 }}> · à la demande</span> : null}</h3>
-      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
-        {MODELES.filter(m => m.usage === u).map(m => (
-          <li key={m.id} className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
-              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="story" largeur={120} />
-              <Vignette modeleId={m.id} usage={m.usage} faits={{ ...FAITS_DEMO[m.usage], nom: identite.nom || FAITS_DEMO[m.usage].nom, instagram: identite.instagram }} identite={identite} format="post" largeur={120} />
-            </div>
-            <div>
-              <h4 style={{ margin: 0, fontSize: 15 }}>{m.nom} {preferences?.modeles[m.usage] === m.id && <Badge tone="accent">Par défaut</Badge>}</h4>
-              <p style={{ margin: "4px 0 0", fontSize: 13, color: MUTED }}>{({ graphique: "Graphique", message: "Message", photo: "Photo" } as const)[m.famille]} · {m.formats.map(f => FORMATS[f].libelle).join(", ")}</p>
-              <p style={{ margin: "4px 0 0", fontSize: 13 }}>{m.description}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      </div>
-      ))}
     </div>
   )
 }
@@ -492,23 +445,24 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-style">
         <h2 id="r-style" style={titre}>Style des annonces</h2>
-        <div role="radiogroup" aria-label="Collection" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 10 }}>
+        <p style={aide}>Le style de toutes vos annonces, d&apos;un geste. Pour les voir en grand, ouvrez l&apos;onglet Modèles.</p>
+        <div role="radiogroup" aria-label="Style" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 150px), 1fr))", gap: 8 }}>
           {COLLECTIONS.map(c => {
             const active = collectionDes(p.modeles)?.id === c.id
             return (
               <button key={c.id} type="button" role="radio" aria-checked={active} onClick={() => setP({ ...p, modeles: { ...p.modeles, ...c.modeles } })}
-                style={{ textAlign: "left", padding: 12, borderRadius: 10, cursor: "pointer", background: "transparent", color: "var(--ink)", border: active ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 6 }}>
+                style={{ textAlign: "left", padding: "8px 10px", minHeight: 44, borderRadius: 10, cursor: "pointer", background: "transparent", color: "var(--ink)", border: active ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 4 }}>
                 <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                   <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                   {identite && collectionConseillee(identite).id === c.id && <Badge tone="neutral">Conseillée</Badge>}
                   {active && <Badge tone="accent">Choisie</Badge>}
                 </span>
-                <span style={{ fontSize: 13, color: MUTED }}>{c.description}</span>
+                <span style={{ fontSize: 12, color: MUTED }}>{c.ambiance ?? "Vos couleurs"}</span>
               </button>
             )
           })}
         </div>
-        {!collectionDes(p.modeles) && <p style={aide}>Vos modèles mélangent les deux styles (choisis un par un ci-dessous).</p>}
+        {!collectionDes(p.modeles) && <p style={aide}>Vos annonces mélangent plusieurs styles (choisis un par un ci-dessous).</p>}
       </div>
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-quand">

@@ -243,7 +243,7 @@ export async function marquerRelu(projetId: string, versionAttendue: number): Pr
  * de la page du projet (photos publiées, destination du QR). Rien d'autre
  * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
  */
-export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | "" }): Promise<ReponseProjet> {
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | "" }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
@@ -254,6 +254,11 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   if (choix.papier !== undefined) {
     if (choix.papier !== "clair" && choix.papier !== "") return { ok: false, phrase: "Fond d'affiche inconnu." }
     faits.papier = choix.papier
+  }
+  // Un style de la banque garde sa palette, sauf « couleurs de ma page » (v457).
+  if (choix.couleurs !== undefined) {
+    if (choix.couleurs !== "page" && choix.couleurs !== "") return { ok: false, phrase: "Choix de couleurs inconnu." }
+    faits.couleurs = choix.couleurs
   }
   if (choix.photo === undefined && choix.qr === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
   const ctx = await contexteDeLaPage(e, p.page_id)

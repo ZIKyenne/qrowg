@@ -102,7 +102,7 @@ describe("horaires : ce qui produit un pack", () => {
     for (const id of [RF, BOUL]) for (const m of MODELES.filter(x => x.usage === "horaires")) for (const fo of m.formats) {
       const s = sceneDuProjet(m, fo, { ...f, nom: "Le Comptoir des Amis de la Place du Marché", qr: fo === "a4" ? "https://qrowg.com/q/abc" : "" }, id)
       expect(controlesDeScene(s).filter(a => a.niveau === "bloquant" || fo === "story"), `${id.nom}/${m.id}/${fo}`).toEqual([])
-      expect(s.elements.flatMap(e => e.lignes).join(" "), `${m.id}/${fo}`).toContain("Lundi")
+      expect(s.elements.flatMap(e => e.lignes).join(" ").toLowerCase(), `${m.id}/${fo}`).toContain("lundi") // certains styles écrivent les jours en capitales
     }
   })
 })

@@ -15,21 +15,23 @@ import "server-only"
 
 import { ImageResponse } from "next/og"
 import { POLICES_EMBARQUEES } from "./policesEmbarquees"
+import { POLICES } from "./typo"
 import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
 import { FORMATS, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 
-type Police = { name: string; data: Buffer; style: "normal"; weight: 400 | 600 }
+type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 400 | 600 | 700 }
 let polices: Police[] | null = null
 function chargerPolices(): Police[] {
   if (!polices) {
     // Embarquées dans le code, jamais lues sur disque (voir policesEmbarquees.ts).
     const lire = (f: keyof typeof POLICES_EMBARQUEES) => Buffer.from(POLICES_EMBARQUEES[f], "base64")
+    // DM Sans en 400 (corps courant) ; chaque police du registre à SA graisse (typo.ts).
     polices = [
       { name: "DMSans", data: lire("DMSans-400.woff"), style: "normal", weight: 400 },
-      { name: "DMSans", data: lire("DMSans-600.woff"), style: "normal", weight: 600 },
-      { name: "Cormorant", data: lire("Cormorant-600.woff"), style: "normal", weight: 600 },
+      ...Object.values(POLICES).filter((p, i, t) => t.findIndex(q => q.fichier === p.fichier) === i)
+        .map(p => ({ name: p.famille, data: lire(p.fichier as keyof typeof POLICES_EMBARQUEES), style: p.style, weight: p.poids })),
     ]
   }
   return polices
