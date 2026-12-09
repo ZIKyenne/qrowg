@@ -160,7 +160,9 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     // Un fait corrigé qui tranche un conflit le fait disparaître.
     patch.conflits = (p.conflits ?? []).filter((c: any) => !(c.champ in (changements.faits ?? {})))
     // Une date que le gérant TAPE lui-même est confirmée par lui.
-    if (faits.date !== p.faits.date && (p.a_confirmer ?? []).includes("date")) patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => c !== "date")
+    // Une date ou une heure que le gérant TAPE lui-même est confirmée par lui.
+    const tapes = ["date", "heure"].filter(c => faits[c] !== p.faits[c])
+    if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c))
   }
   if (changements.retouches !== undefined) {
     const r = await retouchesValides(changements.retouches, p.modele_id, p.usage)
@@ -179,15 +181,16 @@ export async function trancherConflit(projetId: string, versionAttendue: number,
   return ecrireProjet(e, p, versionAttendue, { faits: r.faits, conflits: r.conflits, etat: r.etat })
 }
 
-/** Le gérant confirme la date lue dans le texte de sa page (ou la nouvelle date d'un report). */
+/** Le gérant confirme ce que le Studio a lu dans le texte de sa page (date, heure) ou la nouvelle date d'un report. */
 export async function confirmerLaDate(projetId: string, versionAttendue: number): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
   if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
-  if (!(p.a_confirmer ?? []).includes("date")) return { ok: true, projet: vue(p) }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans « Infos de l'annonce »." }
-  const r = confirmerFait(p as unknown as Projet, "date")
+  const lus = (p.a_confirmer ?? []) as string[]
+  if (!lus.includes("date") && !lus.includes("heure")) return { ok: true, projet: vue(p) }
+  if (lus.includes("date") && !/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans « Infos de l'annonce »." }
+  const r = confirmerFait(confirmerFait(p as unknown as Projet, "date"), "heure")
   return ecrireProjet(e, p, versionAttendue, { a_confirmer: r.a_confirmer, alertes: r.alertes })
 }
 

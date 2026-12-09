@@ -297,6 +297,15 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
     expect(await marquerSupport(S, "post", "publie")).toEqual({ ok: true })
   })
 
+  it("date et heure lues : un geste confirme les deux ; une heure TAPÉE par le gérant est confirmée par lui", async () => {
+    banc.base.studio_projets.push(soiree({ a_confirmer: ["date", "heure"], etat: "a_confirmer" }))
+    banc.session = ALICE
+    expect(await marquerSupport(S, "post", "publie")).toMatchObject({ ok: false, phrase: expect.stringMatching(/la date et l'heure/) })
+    expect(await confirmerLaDate(S, 1)).toMatchObject({ ok: true, projet: { a_confirmer: [], etat: "pret", version: 2 } })
+    ligne().a_confirmer = ["heure"]; ligne().etat = "a_confirmer"
+    expect(await enregistrerProjet(S, 2, { faits: { heure: "22h30" } })).toMatchObject({ ok: true, projet: { a_confirmer: [], faits: { heure: "22h30" } } })
+  })
+
   it("alcool : relecture de LA version exigée ; une version périmée ne se confirme pas", async () => {
     banc.base.studio_projets.push(soiree({ alcool: true, etat: "a_relire", version: 3 }))
     banc.session = ALICE

@@ -103,6 +103,24 @@ describe("changements de soirées", () => {
 describe("projets de soirée", () => {
   const ajout = (s: Soiree): Changement => ({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [] })
 
+  it("heure devinée dans le texte → confirmée avec la date, d'un seul geste ; structurée → rien à confirmer", () => {
+    const lue = (appliquerChangement(null, ajout(soiree({ cle: "s", titre: "Quiz", date: "2026-12-27", heure: "21h", certitude: "lue" })), 2, ID, MOD) as { projet: Projet }).projet
+    expect(lue.a_confirmer).toEqual(["date", "heure"])
+    expect(publicationPossible(lue)).toEqual({ ok: false, phrase: "Confirmez d'abord la date et l'heure, lues dans le texte de votre page." })
+    const sansHeure = (appliquerChangement(null, ajout(soiree({ cle: "s", titre: "Quiz", date: "2026-12-27", certitude: "lue" })), 2, ID, MOD) as { projet: Projet }).projet
+    expect(sansHeure.a_confirmer).toEqual(["date"]) // une heure absente reste absente : rien à confirmer
+    const structuree = (appliquerChangement(null, ajout(soiree({ cle: "s", titre: "Quiz", date: "2026-12-27", heure: "21h" })), 2, ID, MOD) as { projet: Projet }).projet
+    expect(structuree.a_confirmer).toEqual([])
+    // Date confirmée, puis l'heure change dans le texte : seule l'heure revient à confirmer.
+    const confirmee = confirmerFait(confirmerFait(lue, "date"), "heure")
+    expect(confirmee.a_confirmer).toEqual([])
+    const s = soiree({ cle: "s", titre: "Quiz", date: "2026-12-27", heure: "21h", certitude: "lue" })
+    const modif: Changement = { usage: "soiree", cle: "s", genre: "modification", avant: s, apres: { ...s, heure: "22h" }, champs: ["heure"] }
+    const p = (appliquerChangement(confirmee, modif, 3, ID, MOD) as { projet: Projet }).projet
+    expect(p.a_confirmer).toEqual(["heure"])
+    expect(publicationPossible(p)).toEqual({ ok: false, phrase: "Confirmez d'abord l'heure, lue dans le texte de votre page." })
+  })
+
   it("date lue dans un texte libre → à confirmer : pas prête, pas de rappel, pas déclarable publiée", () => {
     const d = appliquerChangement(null, ajout(soiree({ cle: "s", titre: "Années 80", date: "2026-12-27", certitude: "lue" })), 2, ID, MOD)
     const p = (d as { projet: Projet }).projet

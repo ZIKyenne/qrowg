@@ -206,11 +206,18 @@ export function etatDuProjet(p: Pick<Projet, "etat" | "conflits" | "a_confirmer"
   return "pret"
 }
 
+/** Les faits lus à confirmer, dits en français : « la date », « l'heure », « la date et l'heure ». */
+export function ceQuIlFautConfirmer(aConfirmer: readonly string[] | null | undefined): { objet: string; lue: "lue" | "lues" } {
+  const d = (aConfirmer ?? []).includes("date"), h = (aConfirmer ?? []).includes("heure")
+  if (d && h) return { objet: "la date et l'heure", lue: "lues" }
+  return { objet: h ? "l'heure" : "la date", lue: "lue" }
+}
+
 /** Peut-on déclarer un support publié dans cette version ? Sinon : la phrase à montrer. */
 export function publicationPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version">): { ok: true } | { ok: false; phrase: string } {
   const e = etatDuProjet(p)
   if (e === "conflit") return { ok: false, phrase: "Choisissez d'abord entre l'information de votre page et votre retouche." }
-  if (e === "a_confirmer") return { ok: false, phrase: "Confirmez d'abord la date : elle a été lue dans le texte de votre page." }
+  if (e === "a_confirmer") { const q = ceQuIlFautConfirmer(p.a_confirmer); return { ok: false, phrase: `Confirmez d'abord ${q.objet}, ${q.lue} dans le texte de votre page.` } }
   if (e === "a_relire") return { ok: false, phrase: "Cette annonce parle d'alcool : relisez cette version et confirmez-le avant de la déclarer publiée." }
   return { ok: true }
 }
@@ -224,7 +231,9 @@ export function projetNeuf(args: { ch: Changement; revision: number; identite: I
   const faits = { ...args.faits }
   const alcool = concerneLAlcool(...textesALire(args.ch.usage, faits))
   if (alcool && args.mentionAlcool !== false && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
-  const aConfirmer = args.ch.usage === "soiree" && args.ch.apres && args.ch.apres.certitude !== "structuree" ? ["date"] : []
+  // Tout ce qui est LU dans le texte d'une soirée se confirme : la date, et l'heure
+  // devinée dans la même ligne ou dans la description.
+  const aConfirmer = args.ch.usage === "soiree" && args.ch.apres && args.ch.apres.certitude !== "structuree" ? ["date", ...(faits.heure ? ["heure"] : [])] : []
   const p: Projet = {
     usage: args.ch.usage,
     source_type: "page",
@@ -333,6 +342,7 @@ export function appliquerChangement(
   // report — elle est à confirmer avant de s'afficher comme sûre.
   let aConfirmer = [...(existant.a_confirmer ?? [])]
   if (ch.usage === "soiree" && faitsChanges.includes("date") && (ch.genre === "report" || ch.apres?.certitude !== "structuree") && !aConfirmer.includes("date")) aConfirmer.push("date")
+  if (ch.usage === "soiree" && faitsChanges.includes("heure") && ch.apres?.certitude !== "structuree" && faits.heure && !aConfirmer.includes("heure")) aConfirmer.push("heure")
   let alertes = sans(existant.alertes, RETIREE)
   if (ch.usage === "soiree" && ch.genre === "annulation") alertes = [...new Set([...alertes, "Votre page indique que cette soirée est annulée : l'annonce d'annulation est prête à relire. Le rappel du jour J a été retiré."])]
   if (ch.usage === "soiree" && ch.genre === "report") alertes = [...new Set([...alertes, "Votre page indique que cette soirée est reportée. Confirmez la nouvelle date avant qu'elle s'affiche."])]

@@ -13,6 +13,7 @@ import { escapeHtml } from "@/lib/escapeHtml"
 import { LIBELLE_USAGE } from "./preferences"
 import { legende, jourEcrit, type FaitsProjet } from "./modeles"
 import { titreDuProjet } from "./titres"
+import { ceQuIlFautConfirmer } from "./projets"
 import { FORMATS, type FormatId } from "./scene"
 import type { Usage } from "./changements"
 
@@ -48,7 +49,7 @@ export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]
       `<h2 style="margin:24px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#F5F0E6;">${escapeHtml(titreDuProjet(p))} <span style="color:#8A8478;font-weight:400;">· version ${p.version}</span></h2>`,
       prets.length ? emailP(`Prêts : ${escapeHtml(prets.join(", "))}${args.joints && !p.enAttenteDeRelecture ? " (en pièces jointes)" : ""}.`) : "",
       p.enAttenteDeRelecture ? emailP("Cette annonce parle d'alcool : relisez-la dans le Studio avant de la diffuser. QRowg la signale, il ne vérifie pas sa conformité à la loi.") : "",
-      (p.aConfirmer ?? []).includes("date") ? emailP("La date a été lue dans le texte de votre page : confirmez-la dans le Studio avant de publier.") : "",
+      (p.aConfirmer ?? []).length ? emailP(`À confirmer dans le Studio avant de publier : ${ceQuIlFautConfirmer(p.aConfirmer).objet}, ${ceQuIlFautConfirmer(p.aConfirmer).lue} dans le texte de votre page.`) : "",
       p.rappelLe ? emailP(`Rappel à publier le jour J : ${escapeHtml(jourEcrit(p.rappelLe))}. Il reste dans votre Studio tant qu'il n'est pas publié.`) : "",
       ko.length ? emailP(`Pas encore prêts : ${escapeHtml(ko.join(", "))}. Vous pouvez les relancer depuis le Studio.`) : "",
       p.etat === "conflit" ? emailP("Une information diffère entre votre page et votre retouche : choisissez la bonne avant de publier.") : "",

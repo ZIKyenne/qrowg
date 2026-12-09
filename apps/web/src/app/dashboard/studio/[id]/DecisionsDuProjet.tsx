@@ -33,6 +33,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
 
   const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 12 }}>Enregistrez d&apos;abord vos changements.</span> : null
   const dateAConfirmer = serveur.a_confirmer.includes("date")
+  const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version
 
   return (
@@ -69,16 +70,21 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
         </div>
       )}
 
-      {dateAConfirmer && serveur.etat !== "source_annulee" && (
+      {(dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee" && (
         <div role="alert" className="qd-carte" style={carte}>
           <span>
-            {serveur.faits.statut === "reportee" ? "Nouvelle date du report" : "Date lue dans le texte de votre page"} :{" "}
-            <strong>{serveur.faits.date ? jourEcrit(serveur.faits.date) : "aucune"}</strong>.{" "}
-            {serveur.faits.statut === "reportee" ? "Elle ne s'affiche qu'une fois confirmée." : "Vérifiez-la : le rappel du jour J n'est programmé qu'une fois la date confirmée."}
+            {dateAConfirmer && (<>
+              {serveur.faits.statut === "reportee" ? "Nouvelle date du report" : "Date lue dans le texte de votre page"} :{" "}
+              <strong>{serveur.faits.date ? jourEcrit(serveur.faits.date) : "aucune"}</strong>.{" "}
+            </>)}
+            {heureAConfirmer && (<>Heure lue dans le texte de votre page : <strong>{serveur.faits.heure || "aucune"}</strong>.{" "}</>)}
+            {/* Créations antérieures à la confirmation de l'heure : l'heure se voit quand même au moment de confirmer. */}
+            {dateAConfirmer && !heureAConfirmer && serveur.faits.heure && (<>Heure : <strong>{serveur.faits.heure}</strong>.{" "}</>)}
+            {dateAConfirmer && serveur.faits.statut === "reportee" ? "Elle ne s'affiche qu'une fois confirmée." : dateAConfirmer ? "Vérifiez : le rappel du jour J n'est programmé qu'une fois la date confirmée." : "Vérifiez-la : le Studio l'a devinée, rien ne part avant votre accord."}
           </span>
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-            <Button size="sm" variant="secondary" disabled={modifie || !serveur.faits.date} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>Confirmer cette date</Button>
-            <span style={{ color: "var(--muted)", fontSize: 12 }}>Sinon, corrigez-la dans « Infos de l&apos;annonce ».</span>
+            <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{dateAConfirmer && heureAConfirmer ? "Confirmer la date et l'heure" : heureAConfirmer ? "Confirmer cette heure" : "Confirmer cette date"}</Button>
+            <span style={{ color: "var(--muted)", fontSize: 12 }}>Sinon, corrigez dans « Infos de l&apos;annonce ».</span>
           </span>
           {attendre}
         </div>
