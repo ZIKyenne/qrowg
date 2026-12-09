@@ -1,0 +1,79 @@
+// parcours.ts — ce que le gérant voit et doit faire, décidé à UN endroit.
+//
+// Le gérant vient au Studio pour trois choses, dans cet ordre : lever ce qui
+// bloque (une date lue à confirmer, une annonce liée à l'alcool à relire, une
+// soirée retirée de sa page), récupérer ses fichiers, publier puis le dire.
+// Ce module tire de l'état d'une création sa prochaine étape — un verbe, pas
+// un statut — et l'ordre dans lequel les montrer. L'accueil et l'éditeur
+// lisent les mêmes mots : ils ne peuvent plus se contredire.
+// Module PUR.
+
+import { ceQuIlFautConfirmer, LIBELLE_SUPPORT, SUPPORTS_PAR_FORMAT } from "./projets"
+import type { FormatId } from "./scene"
+
+export type Ton = "success" | "warning" | "danger" | "neutral"
+
+/** L'étiquette d'état d'une création, la même partout. */
+export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = []): { ton: Ton; texte: string } {
+  switch (etat) {
+    case "a_confirmer": {
+      const d = aConfirmer.includes("date"), h = aConfirmer.includes("heure")
+      return { ton: "warning", texte: d && h ? "Date et heure à confirmer" : h ? "Heure à confirmer" : "Date à confirmer" }
+    }
+    case "a_relire": return { ton: "warning", texte: "À relire" }
+    case "conflit": return { ton: "warning", texte: "À trancher" }
+    case "source_annulee": return { ton: "danger", texte: "Retirée de la page" }
+    case "ecarte": return { ton: "neutral", texte: "Mise de côté" }
+    default: return { ton: "success", texte: "Prête" }
+  }
+}
+
+/** L'ordre de lecture des formats : ce qu'on publie d'abord, l'imprimé en dernier. */
+const ORDRE: FormatId[] = ["story", "post", "rappel", "a4"]
+export const formatsDansLOrdre = (formats: readonly FormatId[]): FormatId[] => ORDRE.filter(f => formats.includes(f))
+
+/** Le nom d'un format pour le gérant : celui du support qu'il publie. */
+export const nomDuFormat = (f: FormatId): string => LIBELLE_SUPPORT[SUPPORTS_PAR_FORMAT[f]] ?? f
+
+export type Etape = {
+  /** Le verbe du bouton. */
+  action: string
+  /** Ce qu'il y a derrière, en une phrase courte. */
+  detail: string
+  ton: Ton
+  /** Plus petit = plus urgent. */
+  rang: number
+}
+
+export type CreationPourEtape = {
+  etat: string
+  aConfirmer?: readonly string[]
+  /** Supports encore à publier (ou à relire après une nouvelle version). */
+  aFaire: readonly string[]
+  /** Fichiers de la version courante en échec. */
+  echecs?: number
+  /** Le rappel du jour J est à publier aujourd'hui. */
+  rappelAujourdhui?: boolean
+}
+
+const liste = (s: readonly string[]) => s.map(x => LIBELLE_SUPPORT[x] ?? x).join(", ")
+
+/**
+ * La prochaine chose à faire sur une création, ou null s'il n'y a rien.
+ * Ce qui BLOQUE passe avant ce qui reste à publier : on ne propose jamais de
+ * publier une annonce dont la date n'est pas confirmée.
+ */
+export function prochaineEtape(c: CreationPourEtape): Etape | null {
+  if (c.etat === "ecarte") return null
+  if (c.etat === "source_annulee") return { action: "Décider", detail: "Retirée de votre page : annoncer l'annulation, un report, ou rien.", ton: "danger", rang: 0 }
+  if (c.etat === "conflit") return { action: "Trancher", detail: "Votre page et votre retouche ne disent pas la même chose.", ton: "warning", rang: 1 }
+  if (c.etat === "a_confirmer") {
+    const q = ceQuIlFautConfirmer(c.aConfirmer)
+    return { action: `Confirmer ${q.objet}`, detail: `${q.lue.charAt(0).toUpperCase()}${q.lue.slice(1)} dans le texte de votre page.`, ton: "warning", rang: 2 }
+  }
+  if (c.etat === "a_relire") return { action: "Relire", detail: "Annonce liée à l'alcool : à relire avant de la diffuser.", ton: "warning", rang: 3 }
+  if (c.echecs) return { action: c.echecs > 1 ? `Relancer ${c.echecs} fichiers` : "Relancer le fichier", detail: "Le rendu a échoué : les autres fichiers restent disponibles.", ton: "warning", rang: 4 }
+  if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: "Publier le rappel", detail: "C'est aujourd'hui.", ton: "success", rang: 5 }
+  if (c.aFaire.length) return { action: "Publier", detail: liste(c.aFaire), ton: "neutral", rang: 6 }
+  return null
+}

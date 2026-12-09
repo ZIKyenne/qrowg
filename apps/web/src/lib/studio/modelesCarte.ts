@@ -18,7 +18,7 @@ const IDENTITE: Champ[] = [
   { id: "adresse", libelle: "Adresse", type: "texte", facultatif: true, max: limite("studioAdresse") },
   { id: "instagram", libelle: "Compte Instagram", type: "texte", facultatif: true, max: limite("studioInstagram") },
 ]
-const MENTION: Champ = { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool (réglable dans Identité du commerce). QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") }
+const MENTION: Champ = { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool (réglable dans les Réglages du Studio). QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") }
 const PRIX: Champ = { id: "prix", libelle: "Prix", type: "texte", facultatif: true, aide: "Laissé vide, il n'apparaît pas.", max: limite("studioTitre") }
 const MESSAGE: Champ = { id: "message", libelle: "Message", type: "long", facultatif: true, max: limite("studioMessage") }
 

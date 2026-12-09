@@ -1,0 +1,69 @@
+// Données du banc d'essai du Studio : un bar fictif dans l'état exact où se
+// trouve un compte pilote après sa première publication — trois soirées dont
+// la date a été lue dans un texte, un programme lié à l'alcool à relire, des
+// fichiers prêts, d'autres en échec. Rien ne vient d'une base.
+
+import { identiteDeLaPage } from "@/lib/studio/identite"
+import { preferencesLues } from "@/lib/studio/preferences"
+import type { CreationVue, TacheVue } from "@/app/dashboard/studio/StudioAccueil"
+import type { ProjetInitial, ExportVu, SupportVu, PageVue } from "@/app/dashboard/studio/[id]/EditeurStudio"
+import { MENTION_ALCOOL, type RappelActif } from "@/lib/studio/projets"
+
+export const IDENTITE = identiteDeLaPage(
+  { title: "Le Comptoir d'essai", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } },
+  [{ type: "profile", content: { name: "Le Comptoir d'essai" } }, { type: "social_links", content: { instagram: "lecomptoirdessai" } }],
+)
+
+const commun = { nom: IDENTITE.nom, adresse: "12 rue d'Essai, Reims", instagram: IDENTITE.instagram }
+const soiree = (titre: string, date: string, description: string) => ({ surtitre: "Soirée", titre, date, heure: "", description, prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL, ...commun })
+
+export const FAITS = {
+  s1: soiree("Cocktails hivernaux", "2026-12-11", "Trois créations au vin chaud et aux épices."),
+  s2: soiree("Soirée années 80 / 90", "2026-12-12", "Le DJ de la maison aux platines, déguisement conseillé."),
+  s3: soiree("Trilogie de whisky", "2026-12-19", "Dégustation commentée de trois whiskys tourbés."),
+  programme: {
+    titre: "Programme de décembre", nombre: "3", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: MENTION_ALCOOL, ...commun,
+    e1_date: "2026-12-11", e1_titre: "Cocktails hivernaux", e1_heure: "", e1_statut: "prevue",
+    e2_date: "2026-12-12", e2_titre: "Soirée années 80 / 90", e2_heure: "", e2_statut: "prevue",
+    e3_date: "2026-12-19", e3_titre: "Trilogie de whisky", e3_heure: "", e3_statut: "prevue",
+  },
+}
+
+const cree = (id: string, usage: CreationVue["usage"], modeleId: string, faits: Record<string, string>, etat: string, aFaire: string[], o: Partial<CreationVue> = {}): CreationVue => ({
+  id, usage, faits, version: 1, etat, majLe: "2026-12-07T22:57:52Z", identite: IDENTITE, modeleId, retouches: {}, sourceType: "page", pageId: "page-essai", aFaire,
+  aConfirmer: etat === "a_confirmer" ? ["date"] : [], echecs: 0, ...o,
+})
+
+export const CREATIONS: CreationVue[] = [
+  cree("s1", "soiree", "soiree-affiche", FAITS.s1, "a_confirmer", ["story", "post", "rappel"]),
+  cree("s2", "soiree", "soiree-affiche", FAITS.s2, "a_confirmer", ["story", "post", "rappel"]),
+  cree("s3", "soiree", "soiree-affiche", FAITS.s3, "a_confirmer", ["story", "post", "rappel"], { echecs: 3 }),
+  cree("prog", "programme", "programme-liste", FAITS.programme, "a_relire", ["story", "post"], { echecs: 2 }),
+]
+
+export const TACHES: TacheVue[] = []
+export const RAPPELS: RappelActif[] = []
+export const PREFERENCES = preferencesLues(null)
+export const PAGES = [{ id: "page-essai", titre: "Le Comptoir d'essai" }]
+
+/** Une création ouverte dans l'éditeur, selon le cas demandé. */
+export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page: PageVue } {
+  const page: PageVue = { titre: "Le Comptoir d'essai", photos: [], lien: "https://qrowg.com/le-comptoir-dessai", publiee: true, suivi: true, qrAJour: true }
+  const supports = (s: string[]): SupportVu[] => s.map(support => ({ support, statut: "a_faire", version_publiee: null, a_relire: false, echeance: null }))
+  const ex = (format: ExportVu["format"], statut: string): ExportVu => ({ format, ecran: 1, version: 1, statut, fichier: statut === "pret" ? `x-${format}.png` : null, erreur: statut === "echec" ? "Rendu interrompu" : null })
+  const base = (id: string, usage: ProjetInitial["usage"], modele_id: string, faits: Record<string, string>, o: Partial<ProjetInitial> = {}): ProjetInitial => ({
+    id, usage, modele_id, identite: IDENTITE, faits, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", source_type: "page", actif: true, a_confirmer: [], alcool: false, relu_version: null, ...o,
+  })
+  if (cas === "programme") return {
+    projet: base("prog", "programme", "programme-liste", FAITS.programme, { etat: "a_relire", alcool: true }),
+    exports: [ex("story", "echec"), ex("post", "echec")], supports: supports(["story", "post"]), page,
+  }
+  if (cas === "pret") return {
+    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
+  }
+  return {
+    projet: base("s1", "soiree", "soiree-affiche", FAITS.s1, { etat: "a_confirmer", a_confirmer: ["date"], alcool: true }),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
+  }
+}

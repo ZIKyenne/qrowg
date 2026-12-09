@@ -15,7 +15,8 @@ import { confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } fr
 
 type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void }
 
-const carte = { padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column" as const, gap: 8 }
+// Chaque décision est une rangée d'une même carte « Avant de publier ».
+const carte = { padding: "12px 14px", fontSize: 13, display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)" }
 
 export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj }: Props) {
   const toast = useToast()
@@ -36,14 +37,18 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
   const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version
 
+  const aDecider = serveur.etat === "source_annulee" || ((dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee") || (relecture && serveur.etat !== "ecarte")
   return (
     <>
       {serveur.etat === "ecarte" && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Création mise de côté : rien n&apos;a été annoncé. Elle reste consultable ici.</p>
       )}
+      {aDecider && <div className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
+        <h2 style={{ margin: 0, padding: "12px 14px 0", fontSize: 15 }}>Avant de publier</h2>
+        <div style={{ marginTop: 10 }}>
 
       {serveur.etat === "source_annulee" && usage === "soiree" && (
-        <div role="alert" className="qd-carte" style={carte}>
+        <div role="alert" style={carte}>
           <span><strong>Cette soirée n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé. Que s&apos;est-il passé ?</span>
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "annuler"} onClick={() => agir("annuler", () => trancherLeRetrait(projetId, serveur.version, { choix: "annuler" }))}>Annoncer l&apos;annulation</Button>
@@ -61,7 +66,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       )}
 
       {serveur.etat === "source_annulee" && usage !== "soiree" && (
-        <div role="alert" className="qd-carte" style={carte}>
+        <div role="alert" style={carte}>
           <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
@@ -71,7 +76,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       )}
 
       {(dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee" && (
-        <div role="alert" className="qd-carte" style={carte}>
+        <div role="alert" style={carte}>
           <span>
             {dateAConfirmer && (<>
               {serveur.faits.statut === "reportee" ? "Nouvelle date du report" : "Date lue dans le texte de votre page"} :{" "}
@@ -84,19 +89,21 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
           </span>
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{dateAConfirmer && heureAConfirmer ? "Confirmer la date et l'heure" : heureAConfirmer ? "Confirmer cette heure" : "Confirmer cette date"}</Button>
-            <span style={{ color: "var(--muted)", fontSize: 12 }}>Sinon, corrigez dans « Infos de l&apos;annonce ».</span>
+            <span style={{ color: "var(--muted)", fontSize: 12 }}>Sinon, corrigez-la dans l&apos;onglet « Texte ».</span>
           </span>
           {attendre}
         </div>
       )}
 
       {relecture && serveur.etat !== "source_annulee" && serveur.etat !== "ecarte" && (
-        <div role="alert" className="qd-carte" style={carte}>
+        <div role="alert" style={carte}>
           <span><strong>Annonce liée à l&apos;alcool.</strong> Relisez cette version (texte, mention sanitaire, visuel) avant de la diffuser. QRowg la signale ; il ne vérifie pas sa conformité à la loi.</span>
           <span><Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button></span>
           {attendre}
         </div>
       )}
+        </div>
+      </div>}
     </>
   )
 }

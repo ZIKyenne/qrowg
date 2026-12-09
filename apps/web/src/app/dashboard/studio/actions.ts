@@ -189,7 +189,7 @@ export async function confirmerLaDate(projetId: string, versionAttendue: number)
   if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
   const lus = (p.a_confirmer ?? []) as string[]
   if (!lus.includes("date") && !lus.includes("heure")) return { ok: true, projet: vue(p) }
-  if (lus.includes("date") && !/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans « Infos de l'annonce »." }
+  if (lus.includes("date") && !/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans l'onglet « Texte »." }
   const r = confirmerFait(confirmerFait(p as unknown as Projet, "date"), "heure")
   return ecrireProjet(e, p, versionAttendue, { a_confirmer: r.a_confirmer, alertes: r.alertes })
 }

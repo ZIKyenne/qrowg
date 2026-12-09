@@ -1,0 +1,58 @@
+import { test, expect } from "@playwright/test"
+
+// Studio QRowg au navigateur (banc à données fictives : e2e-harness/studio).
+// On ne clique aucune action serveur : on vérifie ce que le gérant LIT et l'ordre
+// dans lequel on le lui propose.
+const sansDefilementHorizontal = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+
+test.describe("Studio", () => {
+  test("l'accueil propose d'abord ce qui bloque, dans l'ordre des dates", async ({ page }, info) => {
+    await page.goto("/e2e-harness/studio")
+    await expect(page.getByRole("heading", { level: 1, name: "Vos visuels, prêts à publier" })).toBeVisible()
+    await expect(page.getByText("À faire · 4")).toBeVisible()
+    // Les trois dates à confirmer passent avant le programme à relire ; jamais « Publier » sur une date non confirmée.
+    const boutons = page.getByRole("button", { name: /^(Confirmer la date|Relire|Publier)/ })
+    await expect(boutons.first()).toHaveText(/Confirmer la date/)
+    await expect(page.getByRole("button", { name: /^Publier$/ })).toHaveCount(0)
+    await expect(page.getByText("Date à confirmer").first()).toBeVisible()
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+    await page.screenshot({ path: `test-results/studio-accueil-${info.project.name}.png`, fullPage: true })
+  })
+
+  test("sans création : rien d'inventé, on propose de créer", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?vide=1")
+    await expect(page.getByText("À faire ·")).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Créer" })).toBeVisible()
+  })
+
+  test("les onglets s'ouvrent sans défilement horizontal", async ({ page }) => {
+    await page.goto("/e2e-harness/studio")
+    for (const nom of ["Créer", "Modèles", "Réglages"]) {
+      await page.getByRole("tab", { name: nom }).click()
+      await expect(page.getByRole("tab", { name: nom })).toHaveAttribute("aria-selected", "true")
+      expect(await sansDefilementHorizontal(page), nom).toBe(false)
+    }
+  })
+
+  test("éditeur : une date lue bloque la publication, pas le téléchargement", async ({ page }, info) => {
+    await page.goto("/e2e-harness/studio/creation?cas=confirmer")
+    await expect(page.getByRole("heading", { name: "Avant de publier" })).toBeVisible()
+    const publie = page.getByRole("button", { name: "C'est publié" }).first()
+    await expect(publie).toBeDisabled()
+    await expect(page.getByRole("link", { name: /Télécharger/ }).first()).toBeVisible()
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+    await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
+  })
+
+  test("éditeur : les fichiers en échec se relancent d'un geste", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=programme")
+    await expect(page.getByRole("button", { name: /Relancer les 2 fichiers en échec/ })).toBeVisible()
+  })
+
+  test("éditeur : une création prête se publie", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    await expect(page.getByRole("button", { name: "C'est publié" }).first()).toBeEnabled()
+    await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
+  })
+})

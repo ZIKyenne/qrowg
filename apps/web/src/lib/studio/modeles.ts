@@ -6,7 +6,7 @@
 //
 // Chaque modèle déclare :
 //   · ses usages et ses formats ;
-//   · ses champs éditables (« Infos de l'annonce ») — communs à tous les formats ;
+//   · ses champs éditables (onglet « Texte ») — communs à tous les formats ;
 //   · une composition PROPRE à chaque format (une story n'est pas une affiche
 //     étirée : zones masquées par Instagram, lecture à distance pour l'A4) ;
 //   · pour un programme, le nombre de soirées par écran : au-delà, la liste se
@@ -237,7 +237,7 @@ const CHAMPS_SOIREE: Champ[] = [
   { id: "prix", libelle: "Tarif", type: "texte", facultatif: true, aide: "Absent de la page ? Il reste absent de l'affiche.", max: limite("studioTitre") },
   { id: "lieu", libelle: "Lieu", type: "texte", facultatif: true, max: limite("studioAdresse") },
   { id: "message", libelle: "Message", type: "long", facultatif: true, max: limite("studioMessage") },
-  { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool (réglable dans Identité du commerce). QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") },
+  { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool (réglable dans les Réglages du Studio). QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") },
   { id: "nom", libelle: "Nom du commerce", type: "texte", max: limite("studioNom") },
   { id: "adresse", libelle: "Adresse", type: "texte", facultatif: true, max: limite("studioAdresse") },
   { id: "instagram", libelle: "Compte Instagram", type: "texte", facultatif: true, max: limite("studioInstagram") },

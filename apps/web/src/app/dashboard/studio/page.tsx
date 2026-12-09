@@ -29,20 +29,23 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const proprio = e.proprietaire
   after(async () => { try { await reprendre(e.admin, new Date(), envDuServeur(), { userId: proprio, max: 3 }) } catch { /* le cron rattrapera */ } })
 
-  const [projets, supports, taches, prefs, pages, envois] = await Promise.all([
+  const [projets, supports, taches, prefs, pages, envois, echecs] = await Promise.all([
     e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
     e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
     e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
     e.supabase.from("studio_envois").select("id, revision, page_id, statut, destinataire, cree_le").eq("user_id", proprio).order("cree_le", { ascending: false }).limit(5),
+    e.supabase.from("studio_exports").select("projet_id, version").eq("user_id", proprio).eq("statut", "echec").order("maj_le", { ascending: false }).limit(500),
   ])
 
   const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean })[]
+  const echecsDe = (id: string, version: number) => ((echecs.data ?? []) as { projet_id: string; version: number }[]).filter(x => x.projet_id === id && x.version === version).length
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
     modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
+    aConfirmer: p.a_confirmer ?? [], echecs: echecsDe(p.id, p.version),
   }))
   // La file active des rappels du jour J : datés, à venir, soirée toujours prévue.
   const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
