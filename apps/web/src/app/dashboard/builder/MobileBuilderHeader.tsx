@@ -38,8 +38,11 @@ export function MobileBuilderHeader(p: MobileBuilderHeaderProps) {
       <button type="button" onClick={p.onBack} aria-label="Retour au tableau de bord" style={iconBtn()}>←</button>
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         {p.onRename
+          // 28 px de haut (au-delà des 24 px du WCAG 2.5.8) : à 22 px, le doigt tombait
+          // sur le statut de sauvegarde. « Ok » du clavier = terminé (ferme le clavier).
           ? <input value={p.pageName} onChange={e => p.onRename!(e.target.value)} aria-label="Nom de la page"
-              style={{ fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", background: "transparent", border: "none", outline: "none", padding: 0, width: "100%", minWidth: 0, minHeight: 22, textOverflow: "ellipsis", fontFamily: "inherit" }} />
+              placeholder="Ma page" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur() }}
+              style={{ fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", background: "transparent", border: "none", outline: "none", padding: 0, width: "100%", minWidth: 0, minHeight: 28, textOverflow: "ellipsis", fontFamily: "inherit" }} />
           : <span style={{ fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.pageName || "Ma page"}</span>}
         <BuilderStatus mobile saving={p.saving} saved={p.saved} saveError={p.saveError} saveErrorMsg={p.saveErrorMsg} hasUnsaved={p.hasUnsaved} onSave={p.onSave} onRetry={p.onRetry} />
       </div>

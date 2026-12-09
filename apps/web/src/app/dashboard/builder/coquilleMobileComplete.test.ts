@@ -61,6 +61,12 @@ describe("l'en-tête laisse renommer la page", () => {
     expect(header).toContain("p.onRename!(e.target.value)")
   })
 
+  it("le champ se vise au doigt et se referme par « Ok »", () => {
+    expect(header).toMatch(/aria-label="Nom de la page"[\s\S]*?minHeight: 28/)
+    expect(header).toContain('enterKeyHint="done"')
+    expect(header).toContain('placeholder="Ma page"')
+  })
+
   it("sans la fonction, le nom reste en lecture seule — aucun champ mort", () => {
     expect(header).toContain("p.onRename\n")
     expect(header).toContain('{p.pageName || "Ma page"}')
