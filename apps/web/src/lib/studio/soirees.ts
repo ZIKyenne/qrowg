@@ -3,6 +3,7 @@
 // Les soirées vivent aujourd'hui dans des blocs à champs plats :
 //   · `timeline` (le cas du Red Fish) : e{n}_date « 19 novembre », e{n}_title,
 //     e{n}_desc, e{n}_icon — du TEXTE LIBRE, sans année ni heure ;
+//   · `event_program` (« Programme ») : s{n}_time « 10/12 », s{n}_title, s{n}_desc ;
 //   · `event_info` : name, date, time, location, price.
 // Aucune IA ici : la date est lue par motif (« 19 novembre », « 19/11 »,
 // « 19/11/2026 »). Une date lue dans du texte libre reste « à confirmer » —
@@ -12,6 +13,7 @@
 
 import { dateChezLeCommerce, fuseauDuBloc } from "@/lib/heureDuCommerce"
 import { plafondDesLignes } from "@/app/dashboard/builder/shared-renderer/models/plafondDesLignes"
+import { eventProgramViewModel } from "@/app/dashboard/builder/shared-renderer/models/eventProgram"
 
 export type Certitude = "structuree" | "lue" | "illisible"
 /** Ce que la PAGE dit du sort de la soirée (convention texte : « Annulé », « Reporté »). */
@@ -157,6 +159,20 @@ export function soireesDeLaPage(blocs: readonly BlocLu[], now: Date): Soiree[] {
           prix: "", lieu: "", icone: s(c[`e${n}_icon`]), certitude: "lue", statut: statutDe(titre, dateTexte, description),
         })
       }
+    } else if (b.type === "event_program") {
+      // Le bloc « Programme » (v456) : s{n}_time, s{n}_title, s{n}_desc. Comme la
+      // timeline, il sert aussi au déroulé d'UNE soirée (« 20h · Concert ») :
+      // seule une ligne datée d'un jour est une soirée. Lu par le modèle du
+      // rendu — seulement les lignes que la page AFFICHE.
+      eventProgramViewModel(c).items.forEach((it, i) => {
+        const titre = s(it.title), quand = s(it.time), description = s(it.desc)
+        const d = dateDeSoiree(quand, auj) ?? dateDeSoiree(titre, auj)
+        if (!d || !garder(d.date)) return
+        sorties.push({
+          blocId, rang: i + 1, titre: titreSansStatut(titre), dateTexte: quand || titre, date: d.date, heure: heureDe(quand) || heureDe(description), description,
+          prix: "", lieu: "", icone: "", certitude: "lue", statut: statutDe(titre, quand, description),
+        })
+      })
     } else if (b.type === "event_info") {
       const titre = s(c.name), dateTexte = s(c.date)
       if (!titre && !dateTexte) continue

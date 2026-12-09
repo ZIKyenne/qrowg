@@ -319,7 +319,11 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
   const [quoi, setQuoi] = useState<"fermeture" | "soirees" | "horaires">("fermeture")
   const [enCours, setEnCours] = useState<string | null>(null)
+  // Un refus PAR carte : le refus de « Depuis ma page » s'affichait sous le
+  // formulaire « À la main », hors de vue — on cliquait « Préparer » et « rien
+  // ne changeait » (retour du 9 déc.).
   const [refus, setRefus] = useState("")
+  const [refusPage, setRefusPage] = useState("")
   const [usage, setUsage] = useState<Usage>("fermeture")
   const [modeleId, setModeleId] = useState(modelesDeLUsage("fermeture")[0].id)
   const [pageMain, setPageMain] = useState(page)
@@ -329,10 +333,10 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
   const changerUsage = (u: Usage) => { setUsage(u); setModeleId(modelesDeLUsage(u)[0].id); setFaits(depart(u)) }
   const m = modele(modeleId, usage)
   async function depuisLaPage() {
-    setEnCours("page"); setRefus("")
+    setEnCours("page"); setRefusPage("")
     const r = await preparerDepuisLaPage(page, quoi).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefusPage(r && !r.ok ? r.phrase : "Réessayez."); return }
     if (r.projets.length === 1) router.push(`/dashboard/studio/${r.projets[0]}`)
     else { toast.success(r.projets.length ? `${r.projets.length} créations préparées` : "Préparation lancée"); router.refresh() }
   }
@@ -360,6 +364,7 @@ function Creer({ pages, pageSuivie }: { pages: { id: string; titre: string }[]; 
               <option value="horaires">Les horaires (visuel et affiche de porte)</option>
               <option value="soirees">Les soirées à venir (et leur programme)</option>
             </Select>
+            {refusPage && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refusPage}</p>}
             <div><Button size="sm" onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer</Button></div>
           </>
         ) : <p style={{ margin: 0, fontSize: 13 }}>Aucune page publiée pour l&apos;instant.</p>}

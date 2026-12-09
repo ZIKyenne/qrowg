@@ -420,7 +420,7 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande)
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
-  if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la (date comprise) dans une timeline ou un bloc « Infos événement », publiez, puis revenez ici." }
+  if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la avec sa date (« 12/12 » ou « 12 décembre ») dans un bloc « Programme », « Infos événement » ou une timeline, publiez, puis revenez ici. Une heure seule (« 21h ») décrit le déroulé d'une soirée, pas une soirée." }
   if (r.raison === "aucun_horaire") return { ok: false, phrase: "Votre page n'affiche pas d'horaires. Ajoutez un bloc « Horaires », publiez, puis revenez ici." }
   if (r.raison === "page") return { ok: false, phrase: "Publiez d'abord la page : le Studio part de ce que vos clients voient." }
   revalidatePath("/dashboard/studio")

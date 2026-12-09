@@ -53,6 +53,24 @@ describe("lecture des soirées", () => {
     expect(redFish.map(s => [s.titre, s.date, s.heure, s.certitude])).toEqual([["Beaujolais", "2026-12-19", "", "lue"], ["Années 80-90", "2026-12-27", "21h", "lue"]])
   })
 
+  it("bloc « Programme » : une ligne datée d'un jour est une soirée (page The red fish2, 9 déc.)", () => {
+    // Contenu réel : le Studio n'y lisait AUCUNE soirée, et « Préparer » se taisait.
+    const [s, ...rien] = soireesDeLaPage([{ id: "p", type: "event_program", content: { title: "Programme", s1_time: "10/12", s1_title: "Soirée CHAMPAGNE", s1_desc: "castelneau, baty ...." } }], NOW)
+    expect(rien).toEqual([])
+    expect(s).toMatchObject({ titre: "Soirée CHAMPAGNE", date: "2026-12-10", heure: "", description: "castelneau, baty ....", certitude: "lue", statut: "prevue", rang: 1 })
+  })
+
+  it("bloc « Programme » : le déroulé d'UNE soirée (heures seules) n'en crée aucune ; la date peut être dans le titre", () => {
+    const deroule = soireesDeLaPage([{ id: "p", type: "event_program", content: { s1_time: "20h", s1_title: "Accueil", s2_time: "21h30", s2_title: "Concert" } }], NOW)
+    expect(deroule).toEqual([])
+    const [s] = soireesDeLaPage([{ id: "p", type: "event_program", content: { s1_time: "21h", s1_title: "Quiz musical · 12 décembre" } }], NOW)
+    expect(s).toMatchObject({ date: "2026-12-12", heure: "21h" })
+  })
+
+  it("bloc « Programme » : une ligne sans titre ne s'affiche pas, donc ne compte pas", () => {
+    expect(soireesDeLaPage([{ id: "p", type: "event_program", content: { s1_time: "12/12", s1_title: "" } }], NOW)).toEqual([])
+  })
+
   it("« Infos événement » : date structurée, heure, tarif, lieu", () => {
     const [s] = soireesDeLaPage([{ id: "e", type: "event_info", content: { name: "Quiz", date: "2026-12-12", time: "21h00 - 23h00", price: "5 €", location: "Salle du haut" } }], NOW)
     expect(s).toMatchObject({ titre: "Quiz", date: "2026-12-12", heure: "21h – 23h", prix: "5 €", lieu: "Salle du haut", certitude: "structuree", statut: "prevue" })
