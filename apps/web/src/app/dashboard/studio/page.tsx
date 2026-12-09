@@ -49,7 +49,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   }))
   // La file active des rappels du jour J : datés, à venir, soirée toujours prévue.
   const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
-  const rappels = fileDesRappels(sup, parId, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)))
+  const aujourdhui = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))
+  const rappels = fileDesRappels(sup, parId, aujourdhui)
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
 
   return (
@@ -64,6 +65,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}
         rappels={rappels}
+        aujourdhui={aujourdhui}
       />
     </div>
   )

@@ -13,8 +13,10 @@ import type { FormatId } from "./scene"
 
 export type Ton = "success" | "warning" | "danger" | "neutral"
 
-/** L'étiquette d'état d'une création, la même partout. */
-export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = []): { ton: Ton; texte: string } {
+/** L'étiquette d'état d'une création, la même partout. Une création mise de
+ *  côté le reste ; sinon, une création passée n'a plus d'autre état à dire. */
+export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [], o: { passee?: boolean } = {}): { ton: Ton; texte: string } {
+  if (o.passee && etat !== "ecarte") return { ton: "neutral", texte: "Passée" }
   switch (etat) {
     case "a_confirmer": {
       const d = aConfirmer.includes("date"), h = aConfirmer.includes("heure")
@@ -26,6 +28,28 @@ export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [])
     case "ecarte": return { ton: "neutral", texte: "Mise de côté" }
     default: return { ton: "success", texte: "Prête" }
   }
+}
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+const jourIso = (v: unknown) => (typeof v === "string" && ISO.test(v) ? v : null)
+
+/**
+ * Le dernier jour où une annonce sert encore : la soirée, le dernier jour de
+ * fermeture (le premier, si la fin manque), la fin de la période du programme.
+ * null pour ce qui n'a pas de date (horaires, plat, cocktail, recrutement) :
+ * cela ne passe jamais. Une date illisible ne fait rien passer.
+ */
+export function dernierJour(usage: string, faits: Record<string, string | undefined>): string | null {
+  if (usage === "soiree") return jourIso(faits.date)
+  if (usage === "fermeture") return jourIso(faits.fin) ?? jourIso(faits.debut)
+  if (usage === "programme") return jourIso(faits.periode_fin)
+  return null
+}
+
+/** Passée : son dernier jour est derrière nous (le jour même, elle sert encore — c'est le jour du rappel). */
+export function estPassee(usage: string, faits: Record<string, string | undefined>, aujourdhui: string | null | undefined): boolean {
+  const d = dernierJour(usage, faits)
+  return !!d && !!aujourdhui && ISO.test(aujourdhui) && d < aujourdhui
 }
 
 /** L'ordre de lecture des formats : ce qu'on publie d'abord, l'imprimé en dernier. */
@@ -54,6 +78,8 @@ export type CreationPourEtape = {
   echecs?: number
   /** Le rappel du jour J est à publier aujourd'hui. */
   rappelAujourdhui?: boolean
+  /** Son dernier jour est passé (voir `estPassee`). */
+  passee?: boolean
 }
 
 const liste = (s: readonly string[]) => s.map(x => LIBELLE_SUPPORT[x] ?? x).join(", ")
@@ -65,6 +91,9 @@ const liste = (s: readonly string[]) => s.map(x => LIBELLE_SUPPORT[x] ?? x).join
  */
 export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "ecarte") return null
+  // Passée : plus rien à confirmer, relire ou publier. La laisser dans « À faire »
+  // y empilerait chaque soirée finie, en tête — elle n'est plus une tâche.
+  if (c.passee) return null
   if (c.etat === "source_annulee") return { action: "Décider", detail: "Retirée de votre page : annoncer l'annulation, un report, ou rien.", ton: "danger", rang: 0 }
   if (c.etat === "conflit") return { action: "Trancher", detail: "Votre page et votre retouche ne disent pas la même chose.", ton: "warning", rang: 1 }
   if (c.etat === "a_confirmer") {

@@ -33,7 +33,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
-import { etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
+import { estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import type { Identite } from "@/lib/studio/identite"
@@ -56,7 +56,7 @@ type Etat = { faits: Record<string, string>; retouches: Retouches }
 const PAS = 0.01
 
 const MUTED = "var(--muted)"
-export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null }) {
+export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "" }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
   const toast = useToast()
   const router = useRouter()
   const mobile = useIsMobile(860)
@@ -203,7 +203,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const exportDe = (f: FormatId, n = 1) => exports.find(x => x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)
   const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
   const maj = (p: EtatProjetVu) => { setServeur(p); setLocal({ faits: p.faits, retouches: p.retouches }); router.refresh() }
-  const etat = etiquetteDEtat(serveur.etat, serveur.a_confirmer)
+  // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).
+  // Plus rien à confirmer ni à publier ; les fichiers restent téléchargeables.
+  const passee = estPassee(depart.usage, serveur.faits, aujourdhui)
+  const etat = etiquetteDEtat(serveur.etat, serveur.a_confirmer, { passee })
   // Sur téléphone, l'aperçu tient en entier dans ~46 % de la hauteur : les réglages restent à portée de pouce.
   // Sur ordinateur, il tient dans la fenêtre (il reste collé pendant qu'on fait défiler le panneau).
   const largeurApercu = mobile
@@ -355,7 +358,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
-      {bloque && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Les fichiers se téléchargent déjà. Vous pourrez les déclarer publiés une fois réglé ce qui est indiqué dans « Avant de publier ».</p>}
+      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. Les fichiers restent téléchargeables.</p>}
+      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Les fichiers se téléchargent déjà. Vous pourrez les déclarer publiés une fois réglé ce qui est indiqué dans « Avant de publier ».</p>}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
         {formatsVus.map((f, i) => {
           const s = supportDe(f)
@@ -388,7 +392,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   </div>
                 )
               })}
-              {s && (
+              {s && !passee && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {(s.statut !== "publie" || s.a_relire) && <Button size="sm" variant={s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : "C'est publié"}</Button>}
                   {s.statut === "a_faire" && <Button size="sm" variant="ghost" onClick={() => support(s.support, "ecarte")}>Je ne le publie pas</Button>}
@@ -467,7 +471,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <Button size="sm" variant="ghost" onClick={() => { setBrouillon(null); oublier(cleBrouillon) }}>Les oublier</Button>
         </p>
       )}
-      {serveur.conflits.map(c => {
+      {!passee && serveur.conflits.map(c => {
         const ch = modeleCourant.champs.find(x => x.id === c.champ)
         return (
           <div key={c.champ} role="alert" className="qd-carte" style={{ padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -480,7 +484,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </div>
         )
       })}
-      <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} />
+      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} />}
       {serveur.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
     </>
   )

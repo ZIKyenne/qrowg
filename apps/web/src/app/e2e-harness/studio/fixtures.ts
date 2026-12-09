@@ -9,6 +9,9 @@ import type { CreationVue, TacheVue } from "@/app/dashboard/studio/StudioAccueil
 import type { ProjetInitial, ExportVu, SupportVu, PageVue } from "@/app/dashboard/studio/[id]/EditeurStudio"
 import { MENTION_ALCOOL, type RappelActif } from "@/lib/studio/projets"
 
+/** Le jour du banc : la veille de la première soirée. Fixe, pour que les captures ne vieillissent pas. */
+export const JOUR_DU_BANC = "2026-12-09"
+
 export const IDENTITE = identiteDeLaPage(
   { title: "Le Comptoir d'essai", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } },
   [{ type: "profile", content: { name: "Le Comptoir d'essai" } }, { type: "social_links", content: { instagram: "lecomptoirdessai" } }],

@@ -56,3 +56,24 @@ test.describe("Studio", () => {
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
   })
 })
+
+test.describe("Studio : le lendemain d'une soirée", () => {
+  test("une soirée passée quitte « À faire » pour le tiroir des passées", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?jour=2026-12-12")
+    // Cocktails (11/12) est passée ; années 80/90 (12/12) se tient aujourd'hui.
+    await expect(page.getByText("À faire · 3")).toBeVisible()
+    await expect(page.getByRole("listitem").filter({ hasText: "Cocktails hivernaux" }).getByRole("button", { name: /Confirmer/ })).toHaveCount(0)
+    const tiroir = page.locator("details", { hasText: "Passées" })
+    await expect(tiroir.locator("summary")).toContainText("· 1")
+    await tiroir.locator("summary").click()
+    await expect(tiroir.getByText("Passée", { exact: true })).toBeVisible()
+  })
+
+  test("l'éditeur d'une soirée passée : fichiers oui, rien à publier ni à confirmer", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=confirmer&jour=2026-12-12")
+    await expect(page.getByText(/Cette soirée est passée/)).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
+    await expect(page.getByRole("button", { name: "C'est publié" })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /Télécharger/ }).first()).toBeVisible()
+  })
+})

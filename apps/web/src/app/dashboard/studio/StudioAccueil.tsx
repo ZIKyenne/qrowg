@@ -18,7 +18,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
 import { MODELES, modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, COLLECTIONS, collectionDes, collectionConseillee } from "@/lib/studio/modeles"
 import type { RappelActif } from "@/lib/studio/projets"
-import { etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
+import { dernierJour, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, USAGES_STUDIO, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
@@ -99,6 +99,8 @@ export function StudioAccueil(props: {
   envois?: { id: string; statut: string; destinataire: string; cree_le: string }[]
   pageSuivie?: string | null
   rappels?: RappelActif[]
+  /** Le jour du commerce (AAAA-MM-JJ), décidé au rendu serveur : jamais `new Date()` côté client. */
+  aujourdhui?: string
 }) {
   const [onglet, setOnglet] = useState(props.demo ? "modeles" : "creations")
   const entete = (
@@ -127,7 +129,7 @@ export function StudioAccueil(props: {
       {entete}
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
-      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} onCreer={() => setOnglet("creer")} />}
+      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} />}
       {onglet === "modeles" && <Galerie identite={creations[0]?.identite ?? IDENTITE_DEMO} preferences={props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={creations[0]?.identite ?? null} />}
@@ -140,7 +142,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ creations, rappels, envois, onCreer }: { creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; onCreer: () => void }) {
+function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -157,11 +159,37 @@ function Creations({ creations, rappels, envois, onCreer }: { creations: Creatio
   }
   const confirmableIci = (c: CreationVue) => c.etat === "a_confirmer" && (!(c.aConfirmer ?? []).includes("date") || !!c.faits.date)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
+  const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, passee: passee(c) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
-  // Les créations mises de côté ferment la marche, estompées.
-  const toutes = [...creations].sort((a, b) => Number(a.etat === "ecarte") - Number(b.etat === "ecarte"))
+  // Les créations mises de côté ferment la marche, estompées. Les passées ont
+  // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
+  // s'ajouterait à la grille, semaine après semaine.
+  const toutes = creations.filter(c => !passee(c)).sort((a, b) => Number(a.etat === "ecarte") - Number(b.etat === "ecarte"))
+  const passees = creations.filter(passee).sort((a, b) => (dernierJour(b.usage, b.faits) ?? "").localeCompare(dernierJour(a.usage, a.faits) ?? ""))
+  const grille = { margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12 } as const
+  const carteDe = (c: CreationVue) => {
+    const estPasse = passee(c)
+    const etat = etiquetteDEtat(c.etat, c.aConfirmer, { passee: estPasse })
+    const rappel = estPasse ? undefined : rappelDe(c.id)
+    return (
+      <li key={c.id} style={{ opacity: c.etat === "ecarte" || estPasse ? 0.6 : 1 }}>
+        <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: 12, display: "flex", gap: 12, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%" }}>
+          <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={64} />
+          <span style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+            <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
+            <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
+            <span style={{ fontSize: 12, color: MUTED }}>
+              {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · créée à la main" : ""}
+              {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
+              {!estPasse && c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}
+            </span>
+          </span>
+        </Link>
+      </li>
+    )
+  }
 
   if (!creations.length) {
     return (
@@ -204,35 +232,23 @@ function Creations({ creations, rappels, envois, onCreer }: { creations: Creatio
         <p role="status" className="qd-carte" style={{ margin: 0, padding: 14, fontSize: 14 }}>Tout est à jour : rien à confirmer, rien à publier.</p>
       )}
 
-      <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <h2 id="toutes" style={{ margin: 0, fontSize: 16 }}>Toutes vos créations</h2>
-        <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12 }}>
-          {toutes.map(c => {
-            const etat = etiquetteDEtat(c.etat, c.aConfirmer)
-            const rappel = rappelDe(c.id)
-            return (
-              <li key={c.id} style={{ opacity: c.etat === "ecarte" ? 0.6 : 1 }}>
-                <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: 12, display: "flex", gap: 12, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%" }}>
-                  <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={64} />
-                  <span style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
-                    <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
-                    <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
-                    <span style={{ fontSize: 12, color: MUTED }}>
-                      {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · créée à la main" : ""}
-                      {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
-                      {c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
+      {toutes.length > 0 && (
+        <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <h2 id="toutes" style={{ margin: 0, fontSize: 16 }}>Toutes vos créations</h2>
+          <ul style={grille}>{toutes.map(carteDe)}</ul>
+        </div>
+      )}
+
+      {passees.length > 0 && (
+        <details>
+          <summary style={{ cursor: "pointer", fontSize: 14, padding: "12px 0" }}>Passées <span style={{ color: MUTED }}>· {passees.length}</span></summary>
+          <ul style={{ ...grille, marginTop: 8 }}>{passees.map(carteDe)}</ul>
+        </details>
+      )}
 
       {envois.length > 0 && (
         <details style={{ fontSize: 13, color: MUTED }}>
-          <summary style={{ cursor: "pointer", color: "var(--ink)", fontSize: 14 }}>Récapitulatifs par e-mail</summary>
+          <summary style={{ cursor: "pointer", color: "var(--ink)", fontSize: 14, padding: "12px 0" }}>Récapitulatifs par e-mail</summary>
           {envois.map(e => (
             <p key={e.id} style={{ margin: "6px 0 0" }}>{new Date(e.cree_le).toLocaleDateString("fr-FR", { timeZone: FUSEAU_DEFAUT })} · {e.destinataire} · {STATUT_ENVOI[e.statut] ?? e.statut}</p>
           ))}

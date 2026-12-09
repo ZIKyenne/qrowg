@@ -6,6 +6,8 @@ import { modele } from "@/lib/studio/modeles"
 import { supportsAttendus } from "@/lib/studio/projets"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { qrAutorise } from "@/lib/studio/destination"
+import { isoDuJour } from "@/lib/studio/faits"
+import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { EditeurStudio, type ExportVu, type SupportVu } from "./EditeurStudio"
 
 export const metadata = { title: "Studio — création" }
@@ -33,6 +35,7 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
       <EditeurStudio
         projet={{ id: p.id, usage: p.usage, modele_id: p.modele_id, identite: p.identite, faits: p.faits, conflits: p.conflits ?? [], alertes: p.alertes ?? [], retouches: p.retouches ?? {}, version: p.version, etat: p.etat, source_type: p.source_type, actif: p.actif, a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null }}
         exports={(exports ?? []) as ExportVu[]}
+        aujourdhui={isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))}
         supports={tous}
         page={ctx ? {
           titre: ctx.titre, photos: ctx.photos, lien: ctx.destination?.lien ?? null, publiee: !!ctx.destination, suivi: !!ctx.destination?.suivi,
