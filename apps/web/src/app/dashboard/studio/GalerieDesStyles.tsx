@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Modal } from "@/components/ui/Modal"
 import { useToast } from "@/components/Toast"
+import { useIsMobile } from "@/lib/useIsMobile"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, type Collection } from "@/lib/studio/modeles"
@@ -69,6 +70,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
   const [filtre, setFiltre] = useState<string>("Tous")
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
+  // Téléphone : deux colonnes, une miniature par style (16 cartes empilées
+  // faisaient 5 000 px). Le détail garde tous les formats et « Choisir ».
+  const compact = useIsMobile("md")
   const actuel = modelesActuels ? collectionDes(modelesActuels) : null
   const ambiances = ["Tous", ...new Set(COLLECTIONS.map(ambianceDe))]
   const visibles = COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
@@ -92,12 +96,26 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
       {/* Une seule ligne qui défile : sur téléphone, les filtres prenaient trois lignes. */}
       <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
         {ambiances.map(a => (
-          <Button key={a} size="sm" variant={filtre === a ? "primary" : "ghost"} aria-pressed={filtre === a} onClick={() => setFiltre(a)}>{a}</Button>
+          <Button key={a} size="sm" variant={filtre === a ? "primary" : "ghost"} aria-pressed={filtre === a} onClick={() => setFiltre(a)} style={{ flexShrink: 0 }}>{a}</Button>
         ))}
       </div>
-      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 268px), 1fr))", gap: 14 }}>
+      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(100%, 268px), 1fr))", gap: compact ? 10 : 14 }}>
         {visibles.map(c => {
           const estActuel = actuel?.id === c.id
+          if (compact) return (
+            <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 8, padding: 10, width: "100%", boxSizing: "border-box" }}>
+                <span style={{ display: "flex", justifyContent: "center", padding: "8px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
+                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} />
+                </span>
+                <strong style={{ fontSize: 14 }}>{c.nom}</strong>
+                <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                  <Badge tone="neutral">{ambianceDe(c)}</Badge>
+                  {estActuel && <Badge tone="accent">Votre style</Badge>}
+                </span>
+              </button>
+            </li>
+          )
           return (
             <li key={c.id} className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} style={{ all: "unset", cursor: "pointer", display: "block", borderRadius: 10 }}>
