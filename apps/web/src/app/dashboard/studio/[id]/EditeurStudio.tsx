@@ -420,6 +420,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         {formatsVus.map((f, i) => {
           const s = supportDe(f)
           const sur = ecransDu(modeleCourant, f, serveur.faits)
+          // Une seule action de poids par fichier : le déclarer publié (ou revenir en arrière).
+          const actionPublie = s && !passee ? (
+            (s.statut !== "publie" || s.a_relire)
+              ? <Button size="sm" variant={s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : "C'est publié"}</Button>
+              : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
+          ) : null
           return (
             <li key={f} style={{ display: "flex", gap: 12, padding: "12px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
               {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
@@ -428,11 +434,18 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                 <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : 52} polices={POLICES_APERCU} />
               </button>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
                 {s?.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
                 {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
                 {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && <span style={{ fontSize: 12, color: MUTED }}>à publier le {jourEcrit(s.echeance)}</span>}
+                {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
+                {s && !passee && s.statut === "a_faire" && (
+                  <button type="button" onClick={() => support(s.support, "ecarte")}
+                    style={{ marginLeft: "auto", minHeight: 32, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: MUTED, textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    Je ne le publie pas
+                  </button>
+                )}
               </div>
               {Array.from({ length: sur }, (_, k) => k + 1).map(n => {
                 const ex = exportDe(f, n)
@@ -440,7 +453,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                 const bloquants = bloquantsDe(f, n)
                 return (
                   <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 12, color: MUTED, minWidth: 74 }}>{sur > 1 ? `Écran ${n}/${sur}` : FORMATS[f].sortie === "pdf" ? "Fichier PDF" : "Image PNG"}</span>
+                    {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
                     {ex?.statut === "pret" ? (
                       <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>
                     ) : ex?.statut === "echec" ? (
@@ -450,17 +463,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                     ) : (
                       <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>Préparer le fichier</Button>
                     )}
+                    {sur === 1 && actionPublie}
                     {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 13, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
                   </div>
                 )
               })}
-              {s && !passee && (
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {(s.statut !== "publie" || s.a_relire) && <Button size="sm" variant={s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : "C'est publié"}</Button>}
-                  {s.statut === "a_faire" && <Button size="sm" variant="ghost" onClick={() => support(s.support, "ecarte")}>Je ne le publie pas</Button>}
-                  {s.statut !== "a_faire" && !s.a_relire && <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>}
-                </div>
-              )}
+              {sur > 1 && actionPublie && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{actionPublie}</div>}
               </div>
             </li>
           )

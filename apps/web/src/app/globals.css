@@ -761,6 +761,8 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
    ════════════════════════════════════════════════════════════════════════════ */
 .ui-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  /* `ButtonLink` rend un <a> : sans ceci, la variante ghost gardait le soulignement des liens. */
+  text-decoration: none;
   border: 1px solid transparent; border-radius: 12px;
   font-family: 'Inter', system-ui, sans-serif; font-weight: 700; line-height: 1;
   white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
