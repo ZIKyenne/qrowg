@@ -99,29 +99,28 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p style={{ margin: 0, fontSize: 14, color: MUTED }}>
-        {COLLECTIONS.length} styles, chacun décliné sur toutes vos annonces, en story, en post et en affiche A4.
-        {peutChoisir ? " Celui que vous choisissez habille vos prochaines annonces." : ""}
-      </p>
-      {conseils.length > 0 && (
-        <p style={{ margin: 0, fontSize: 14 }}>
-          <strong>Conseillés pour {identite.nom || "votre page"}</strong> <span style={{ color: MUTED }}>: {conseils.map(c => COLLECTIONS.find(x => x.id === c.id)?.nom).filter(Boolean).join(", ")}, en tête de la liste.</span>
-        </p>
-      )}
-      {/* Une seule ligne qui défile : sur téléphone, les filtres prenaient trois lignes. */}
-      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
-        {ambiances.map(a => (
-          <Button key={a} size="sm" variant={filtre === a ? "primary" : "ghost"} aria-pressed={filtre === a} onClick={() => setFiltre(a)} style={{ flexShrink: 0 }}>{a}</Button>
-        ))}
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {/* Pas de paragraphe d'introduction : les cartes parlent d'elles-mêmes, les
+          conseillés sont en tête et portent leur badge. Une seule ligne de filtres, petits. */}
+      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
+        {ambiances.map(a => {
+          const n = a === "Tous" ? COLLECTIONS.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
+          const actif = filtre === a
+          return (
+            <button key={a} type="button" aria-pressed={actif} onClick={() => setFiltre(a)}
+              style={{ flexShrink: 0, minHeight: 30, padding: "0 10px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#111" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid var(--gold, #C9A84C)" : "1px solid var(--line)" }}>
+              {a} <span style={{ opacity: 0.6, fontWeight: 400 }}>{n}</span>
+            </button>
+          )
+        })}
       </div>
-      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(100%, 268px), 1fr))", gap: compact ? 10 : 14 }}>
+      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(100%, 240px), 1fr))", gap: compact ? 8 : 10 }}>
         {visibles.map(c => {
           const estActuel = actuel?.id === c.id
           if (compact) return (
             <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 8, padding: 10, width: "100%", boxSizing: "border-box" }}>
-                <span style={{ display: "flex", justifyContent: "center", padding: "8px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
+                <span style={{ display: "flex", justifyContent: "center", padding: "6px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} />
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
@@ -132,23 +131,20 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
             </li>
           )
           return (
-            <li key={c.id} className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} style={{ all: "unset", cursor: "pointer", display: "block", borderRadius: 10 }}>
+            <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+              {/* Toute l'image ouvre le détail : plus de bouton « Voir en grand » à côté. */}
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir en grand" style={{ all: "unset", cursor: "zoom-in", display: "block", borderRadius: 10 }}>
                 <Triptyque c={c} identite={identite} />
               </button>
-              <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-                <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                  <strong style={{ fontSize: 15 }}>{c.nom}</strong>
-                  <Badge tone="neutral">{ambianceDe(c)}</Badge>
-                  {estActuel && <Badge tone="accent">Votre style</Badge>}
-                  {!estActuel && raisonDe.has(c.id) && <Badge tone="success">Conseillé</Badge>}
+              <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0 }}>
+                <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: 1 }}>
+                  <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                    <strong style={{ fontSize: 14 }}>{c.nom}</strong>
+                    {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                  </span>
+                  {raisonDe.has(c.id) && <span title={raisonDe.get(c.id)} style={{ fontSize: 12, color: "var(--success)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{raisonDe.get(c.id)}</span>}
                 </span>
-                {raisonDe.has(c.id) && <span style={{ fontSize: 13, color: "var(--success)", lineHeight: 1.4 }}>{raisonDe.get(c.id)}</span>}
-                <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.4 }}>{c.pourQui ?? c.description}</span>
-              </div>
-              <div style={{ display: "flex", gap: 8, marginTop: "auto", flexWrap: "wrap" }}>
-                <Button size="sm" variant="ghost" onClick={() => setOuvert(c)}>Voir en grand</Button>
-                {peutChoisir && !estActuel && <Button size="sm" variant="secondary" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)}>Choisir</Button>}
+                {peutChoisir && !estActuel && <Button size="sm" variant="secondary" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)} style={{ flexShrink: 0 }}>Choisir</Button>}
               </div>
             </li>
           )
@@ -171,10 +167,9 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
   const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : 200)
   return (
     <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>Conseillé pour votre page · {raison}</p>}
-        <p style={{ margin: 0, fontSize: 14 }}>{c.description}</p>
-        {c.pourQui && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pensé pour : {c.pourQui}</p>}
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
           {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "primary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>
@@ -186,8 +181,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
             </figure>
           ))}
         </div>
-        {!c.ambiance && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ce style reprend les couleurs et la police de votre page.</p>}
-        {c.ambiance && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ses couleurs sont celles du style. Dans chaque création, vous pouvez prendre celles de votre page.</p>}
+        <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque création peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
       </div>
     </Modal>
   )

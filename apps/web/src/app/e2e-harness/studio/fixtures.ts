@@ -55,6 +55,14 @@ export const RAPPELS: RappelActif[] = []
 export const PREFERENCES = preferencesLues(null)
 export const PAGES = [{ id: "page-essai", titre: "Le Comptoir d'essai" }]
 
+/** Un second commerce (?pages=2) : le Studio doit le lister et habiller ses aperçus à ses couleurs. */
+export const IDENTITE_2 = identiteDeLaPage(
+  { title: "La Cave d'essai", theme: { bg: "#F4EFE6", text: "#1E2A24", primary: "#2F5D46", accent: "#2F5D46", muted: "#5E6B63", fontDisplay: "Cormorant Garamond" } },
+  [{ type: "profile", content: { name: "La Cave d'essai" } }],
+)
+export const PAGES_DEUX = [...PAGES, { id: "page-cave", titre: "La Cave d'essai" }]
+export const IDENTITES_DEUX = [{ id: "page-essai", titre: PAGES[0].titre, identite: IDENTITE }, { id: "page-cave", titre: "La Cave d'essai", identite: IDENTITE_2 }]
+
 /** Une création ouverte dans l'éditeur, selon le cas demandé. */
 export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page: PageVue } {
   const page: PageVue = { titre: "Le Comptoir d'essai", photos: [], lien: "https://qrowg.com/le-comptoir-dessai", publiee: true, suivi: true, qrAJour: true }

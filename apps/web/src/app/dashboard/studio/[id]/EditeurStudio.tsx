@@ -71,6 +71,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [panneau, setPanneau] = useState<"publier" | "texte" | "mise_en_page">("publier")
   const [selection, setSelection] = useState<string | null>(null)
   const [fines, setFines] = useState(false)
+  // Les bandes qu'Instagram recouvre (pseudo, barre de réponse) : visibles à la demande.
+  const [zones, setZones] = useState(false)
+  // Partage direct du fichier (feuille de partage du téléphone → Instagram, WhatsApp…).
+  const [partageable, setPartageable] = useState(false)
+  useEffect(() => {
+    try { setPartageable(typeof navigator !== "undefined" && !!navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })) } catch { setPartageable(false) }
+  }, [])
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
   const [brouillon, setBrouillon] = useState<Etat | null>(null)
@@ -241,11 +248,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const secondaires = modeleCourant.champs.filter(c => SECONDAIRES.has(c.id))
   const secondaireEnConflit = serveur.conflits.some(c => SECONDAIRES.has(c.champ))
   const texte = (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ce texte vaut pour tous les formats et la légende. Votre page publique ne change pas.</p>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {depart.usage === "programme" && (
         <p role="note" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 13 }}>
-          Les soirées du programme viennent de votre page. Pour en ajouter, en retirer ou changer une date, modifiez votre page puis publiez : le programme suit.
+          Les soirées viennent de votre page : modifiez-la puis publiez, le programme suit.
         </p>
       )}
       {modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id)).map(champ)}
@@ -392,14 +398,31 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     else toast.success("Tous les fichiers sont prêts")
   }
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee"
+  // Feuille de partage du téléphone, fichier joint ; la légende part dans le presse-papiers
+  // (Instagram n'accepte pas de texte avec une image partagée).
+  async function partager(f: FormatId, n: number) {
+    setEnCours(`partage-${f}-${n}`)
+    try {
+      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`)
+      if (!r.ok) throw new Error()
+      const b = await r.blob()
+      const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"
+      const fichier = new File([b], `${nomDuFormat(f).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`, { type: b.type || (ext === "pdf" ? "application/pdf" : "image/png") })
+      await navigator.clipboard?.writeText(texteLegende).catch(() => {})
+      await navigator.share({ files: [fichier], title: titre })
+      toast.success("Légende copiée : collez-la sous la publication")
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === "AbortError")) toast.error("Partage impossible : téléchargez le fichier.")
+    } finally { setEnCours(null) }
+  }
   const publier = (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
       {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. Les fichiers restent téléchargeables.</p>}
-      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Téléchargez dès maintenant si vous voulez. Pour cocher « publié », réglez d&apos;abord « Avant de publier », en haut.</p>}
+      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Pour cocher « publié », réglez d&apos;abord « Avant de publier », en haut.</p>}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} sur {suivis.length}</strong> <span style={{ color: MUTED }}>publié{publies > 1 ? "s" : ""} · téléchargez chaque fichier, publiez-le, puis cochez-le ici</span></>}</span>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} sur {suivis.length}</strong> <span style={{ color: MUTED }}>publié{publies > 1 ? "s" : ""}</span></>}</span>
           <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
             <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
           </span>
@@ -427,13 +450,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
           ) : null
           return (
-            <li key={f} style={{ display: "flex", gap: 12, padding: "12px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
+            <li key={f} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
               {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
               <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
                 style={{ flexShrink: 0, width: 56, display: "flex", justifyContent: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
                 <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : 52} polices={POLICES_APERCU} />
               </button>
-              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
                 {s?.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
@@ -455,7 +478,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
                     {ex?.statut === "pret" ? (
-                      <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>
+                      <>
+                        <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>
+                        {partageable && <Button size="sm" variant="ghost" loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
+                      </>
                     ) : ex?.statut === "echec" ? (
                       <><Badge tone="warning">Échec</Badge><Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Relancer</Button></>
                     ) : ex?.statut === "en_cours" ? (
@@ -477,14 +503,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       {enEchec.length > 1 && (
         <Button size="sm" variant="secondary" loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Relancer les {enEchec.length} fichiers en échec</Button>
       )}
-      <div role="region" aria-labelledby="legende" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+      <div role="region" aria-labelledby="legende" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <h3 id="legende" style={{ margin: 0, fontSize: 14 }}>Légende Instagram</h3>
           <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(texteLegende).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier</Button>
         </div>
-        <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={6} />
+        <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={4} />
       </div>
-      <p style={{ margin: 0, fontSize: 12, color: MUTED }}>QRowg ne publie rien à votre place. Si vous modifiez l&apos;annonce, un fichier déjà publié est signalé comme ancienne version.</p>
     </div>
   )
 
@@ -496,6 +521,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <Button key={f} role="tab" aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
       </div>
+      {FORMATS[format].zoneHaut > 0 && (
+        <Button size="sm" variant={zones ? "secondary" : "ghost"} aria-pressed={zones} onClick={() => setZones(z => !z)} title="Montrer les bandes recouvertes par Instagram">Zones Instagram</Button>
+      )}
       {ecrans > 1 && (
         <div role="group" aria-label="Écran" style={{ display: "flex", gap: 8 }}>
           {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
@@ -511,9 +539,14 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         {...carteCliquable(() => setPanneau("mise_en_page"))}
         aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
         onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } }}
-        style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer" }}
+        style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
         <RenduScene scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} />
+        {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
+          <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>
+            {z === "haut" ? "Pseudo, barre de progression" : "Barre de réponse"}
+          </span>
+        ))}
       </div>
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
@@ -556,13 +589,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </div>
         )
       })}
-      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} />}
+      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} onCorriger={() => { setPanneau("texte"); requestAnimationFrame(() => (document.querySelector<HTMLInputElement>('[data-panneau-studio] input[type="date"]'))?.focus()) }} />}
       {serveur.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
     </>
   )
 
   const entete = (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
       <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED, textDecoration: "none" }}>← Studio</Link>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
@@ -574,12 +607,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   if (mobile) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingBottom: actions ? "calc(76px + env(safe-area-inset-bottom))" : undefined }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingBottom: actions ? "calc(76px + env(safe-area-inset-bottom))" : undefined }}>
         {entete}
         {bandeaux}
         {apercu}
         <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
-        <div>{contenuPanneau}</div>
+        <div data-panneau-studio>{contenuPanneau}</div>
         {actions && (
           <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "var(--surface-2, #121110)", borderTop: "1px solid var(--line)" }}>
             {actions}
@@ -590,13 +623,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>{entete}{actions}</div>
       {bandeaux}
       {/* Deux colonnes dès qu'elles tiennent : l'aperçu (collant) à gauche, le panneau à droite. */}
-      <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 1fr) 400px" : "minmax(0, 1fr)", gap: 24, alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 1fr) 400px" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         {apercu}
-        <div className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
+        <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
           <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
           {contenuPanneau}
         </div>

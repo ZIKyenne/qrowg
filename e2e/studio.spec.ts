@@ -9,7 +9,7 @@ const sansDefilementHorizontal = (page: import("@playwright/test").Page) =>
 test.describe("Studio", () => {
   test("l'accueil propose d'abord ce qui bloque, dans l'ordre des dates", async ({ page }, info) => {
     await page.goto("/e2e-harness/studio")
-    await expect(page.getByRole("heading", { level: 1, name: "Vos visuels, prêts à publier" })).toBeVisible()
+    await expect(page.getByRole("heading", { level: 1, name: "Studio" })).toBeVisible()
     await expect(page.getByText("À faire · 4")).toBeVisible()
     // Les trois dates à confirmer passent avant le programme à relire ; jamais « Publier » sur une date non confirmée.
     const boutons = page.getByRole("button", { name: /^(Confirmer la date|Relire|Publier)/ })
@@ -77,6 +77,30 @@ test.describe("Studio", () => {
     await expect(page.getByRole("link", { name: /^Tout télécharger|^Télécharger les \d+ fichiers prêts/ })).toHaveAttribute("href", /\/api\/studio\/pack\?projet=/)
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
+  })
+
+  test("éditeur : « Avant de publier » replié dit ce qui reste, « Changer » mène au champ date", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=confirmer")
+    const volet = page.locator("details").filter({ has: page.getByRole("heading", { name: "Avant de publier" }) })
+    await expect(volet).toContainText("confirmer la date")
+    await expect(volet.getByRole("button", { name: "Confirmer cette date" })).toBeHidden()
+    await volet.locator("summary").click()
+    await volet.getByRole("button", { name: "Changer" }).click()
+    await expect(page.getByRole("tab", { name: "Texte" })).toHaveAttribute("aria-selected", "true")
+    await expect(page.locator('input[type="date"]:focus')).toHaveCount(1)
+    // Les bandes recouvertes par Instagram se montrent à la demande.
+    await page.getByRole("tab", { name: "Story", exact: true }).click()
+    await page.getByRole("button", { name: "Zones Instagram" }).click()
+    await expect(page.getByText("Barre de réponse")).toBeVisible()
+  })
+
+  test("deux commerces publiés : listés tous les deux, les aperçus suivent celui choisi", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?pages=2")
+    await page.getByRole("tab", { name: "Réglages" }).click()
+    await expect(page.getByRole("heading", { name: "Vos commerces (2)" })).toBeVisible()
+    await expect(page.getByRole("region", { name: "Vos commerces (2)" }).getByText("La Cave d'essai", { exact: true })).toBeVisible()
+    await page.getByLabel("Aux couleurs de").selectOption({ label: "La Cave d'essai" })
+    expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
   test("éditeur : les fichiers en échec se relancent d'un geste", async ({ page }) => {

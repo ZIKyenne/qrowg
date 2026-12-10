@@ -13,12 +13,15 @@ import { jourEcrit } from "@/lib/studio/modeles"
 import type { Usage } from "@/lib/studio/changements"
 import { confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
 
-type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void }
+type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void }
 
-// Chaque décision est une rangée d'une même carte « Avant de publier ».
-const carte = { padding: "12px 14px", fontSize: 13, display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)" }
+// Chaque décision est une rangée compacte d'un même volet repliable « Avant de
+// publier » : replié, il dit en une ligne ce qui reste à régler, sans manger la page.
+// Une rangée = le constat à gauche, ses boutons à droite (ils passent dessous sur téléphone).
+const carte = { padding: "8px 12px", fontSize: 13, display: "flex", flexWrap: "wrap" as const, alignItems: "center", justifyContent: "space-between", gap: "6px 12px", borderTop: "1px solid var(--line)" }
+const ligne = { display: "flex", gap: 8, flexWrap: "wrap" as const, alignItems: "center" }
 
-export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj }: Props) {
+export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj, onCorriger }: Props) {
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
   const [nouvelleDate, setNouvelleDate] = useState("")
@@ -32,20 +35,31 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
     onMaj(r.projet)
   }
 
-  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13 }}>Enregistrez d&apos;abord vos changements.</span> : null
+  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13, width: "100%" }}>Enregistrez d&apos;abord vos changements.</span> : null
   const dateAConfirmer = serveur.a_confirmer.includes("date")
   const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version
 
-  const aDecider = serveur.etat === "source_annulee" || ((dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee") || (relecture && serveur.etat !== "ecarte")
+  const retiree = serveur.etat === "source_annulee"
+  const aConfirmer = (dateAConfirmer || heureAConfirmer) && !retiree
+  const aRelire = relecture && !retiree && serveur.etat !== "ecarte"
+  const points = [
+    retiree && (usage === "soiree" ? "soirée retirée de votre page" : "retirée de votre page"),
+    aConfirmer && (dateAConfirmer && heureAConfirmer ? "confirmer date et heure" : heureAConfirmer ? "confirmer l'heure" : "confirmer la date"),
+    aRelire && "relire (alcool)",
+  ].filter((x): x is string => !!x)
+  const aDecider = points.length > 0
   return (
     <>
       {serveur.etat === "ecarte" && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Création mise de côté : rien n&apos;a été annoncé. Elle reste consultable ici.</p>
       )}
-      {aDecider && <div className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
-        <h2 style={{ margin: 0, padding: "12px 14px 0", fontSize: 15 }}>Avant de publier</h2>
-        <div style={{ marginTop: 10 }}>
+      {aDecider && <details open={retiree || undefined} className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
+        <summary style={{ cursor: "pointer", padding: "9px 12px", display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap", listStyle: "revert" }}>
+          <h2 style={{ margin: 0, fontSize: 14, display: "inline" }}>Avant de publier</h2>
+          <span style={{ fontSize: 13, color: "var(--warning)" }}>{points.length} point{points.length > 1 ? "s" : ""} : {points.join(" · ")}</span>
+        </summary>
+        <div>
 
       {serveur.etat === "source_annulee" && usage === "soiree" && (
         <div role="alert" style={carte}>
@@ -79,17 +93,16 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
         <div role="alert" style={carte}>
           <span>
             {dateAConfirmer && (<>
-              {serveur.faits.statut === "reportee" ? "Nouvelle date du report" : "Date lue dans le texte de votre page"} :{" "}
-              <strong>{serveur.faits.date ? jourEcrit(serveur.faits.date) : "aucune"}</strong>.{" "}
+              {serveur.faits.statut === "reportee" ? "Nouvelle date" : "Date devinée"} :{" "}
+              <strong>{serveur.faits.date ? jourEcrit(serveur.faits.date) : "aucune"}</strong>
             </>)}
-            {heureAConfirmer && (<>Heure lue dans le texte de votre page : <strong>{serveur.faits.heure || "aucune"}</strong>.{" "}</>)}
-            {/* Créations antérieures à la confirmation de l'heure : l'heure se voit quand même au moment de confirmer. */}
-            {dateAConfirmer && !heureAConfirmer && serveur.faits.heure && (<>Heure : <strong>{serveur.faits.heure}</strong>.{" "}</>)}
-            {dateAConfirmer && serveur.faits.statut === "reportee" ? "Elle ne s'affiche qu'une fois confirmée." : dateAConfirmer ? "Vérifiez : le rappel du jour J n'est programmé qu'une fois la date confirmée." : "Vérifiez-la : le Studio l'a devinée, rien ne part avant votre accord."}
+            {/* L'heure se voit au moment de confirmer, qu'elle soit à confirmer ou non. */}
+            {serveur.faits.heure && (dateAConfirmer || heureAConfirmer) ? <>{dateAConfirmer ? " · " : "Heure devinée : "}<strong>{serveur.faits.heure}</strong></> : heureAConfirmer ? <>Heure devinée : <strong>aucune</strong></> : null}
+            <span style={{ color: "var(--muted)" }}>{dateAConfirmer ? " · le rappel du jour J part une fois confirmée." : " · rien ne part avant votre accord."}</span>
           </span>
-          <span style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <span style={ligne}>
             <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{dateAConfirmer && heureAConfirmer ? "Confirmer la date et l'heure" : heureAConfirmer ? "Confirmer cette heure" : "Confirmer cette date"}</Button>
-            <span style={{ color: "var(--muted)", fontSize: 13 }}>Sinon, corrigez-la dans l&apos;onglet « Texte ».</span>
+            {onCorriger && <Button size="sm" variant="ghost" onClick={onCorriger}>Changer</Button>}
           </span>
           {attendre}
         </div>
@@ -97,13 +110,13 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
 
       {relecture && serveur.etat !== "source_annulee" && serveur.etat !== "ecarte" && (
         <div role="alert" style={carte}>
-          <span><strong>Annonce liée à l&apos;alcool.</strong> Relisez cette version (texte, mention sanitaire, visuel) avant de la diffuser. QRowg la signale ; il ne vérifie pas sa conformité à la loi.</span>
+          <span><strong>Alcool</strong> : relisez texte, mention sanitaire et visuel. <span style={{ color: "var(--muted)" }}>QRowg ne vérifie pas la conformité à la loi.</span></span>
           <span><Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button></span>
           {attendre}
         </div>
       )}
         </div>
-      </div>}
+      </details>}
     </>
   )
 }

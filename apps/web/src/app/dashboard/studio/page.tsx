@@ -56,7 +56,12 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // montre les styles avec SON nom et conseille ceux qui vont avec elle.
   const pagesPubliees = (pages.data ?? []) as { id: string; title: string | null }[]
   const pageDeReference = pagesPubliees.find(p => p.id === pageSuivie) ?? pagesPubliees[0] ?? null
-  const contexte = pageDeReference ? await contexteDeLaPage(e, pageDeReference.id, prefs.data?.instagram).catch(() => null) : null
+  // Chaque page publiée a ses couleurs : on les lit toutes (6 au plus), pour que
+  // les aperçus suivent la page choisie — un compte à deux pages n'en voyait qu'une.
+  const aLire = [pageDeReference, ...pagesPubliees.filter(p => p.id !== pageDeReference?.id)].filter(Boolean).slice(0, 6) as { id: string }[]
+  const contextes = await Promise.all(aLire.map(p => contexteDeLaPage(e, p.id, prefs.data?.instagram).catch(() => null)))
+  const identites = contextes.filter((c): c is NonNullable<typeof c> => !!c).map(c => ({ id: c.pageId, titre: c.titre, identite: c.identite }))
+  const contexte = contextes[0] ?? null
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
 
   return (
@@ -73,6 +78,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         rappels={rappels}
         aujourdhui={aujourdhui}
         pageDeReference={contexte ? { identite: contexte.identite, titre: contexte.titre } : null}
+        identitesDesPages={identites}
       />
     </div>
   )
