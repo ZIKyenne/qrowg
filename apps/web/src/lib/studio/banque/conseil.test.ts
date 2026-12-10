@@ -35,7 +35,13 @@ describe("conseil de styles", () => {
   })
 
   it("le titre de la page compte aussi, quand le nom ne dit rien", () => {
-    expect(stylesConseilles(page("Chez Paulette"), ["Boulangerie artisanale"])[0].id).toBe("terroir")
+    expect(stylesConseilles(page("Chez Paulette"), ["Boulangerie artisanale"])[0].id).toBe("fournil")
+  })
+
+  it("les styles de métier passent en tête de leur secteur", () => {
+    expect(stylesConseilles(page("Cave Saint-Jean"))[0].id).toBe("grand-cru")
+    expect(stylesConseilles(page("Smash Burger"))[0].id).toBe("snack")
+    expect(stylesConseilles(page("Atelier Coiffure"))[0].id).toBe("salon")
   })
 
   it("sans métier, la couleur et la clarté du fond départagent", () => {

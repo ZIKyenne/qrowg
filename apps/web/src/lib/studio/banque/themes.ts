@@ -1,6 +1,6 @@
 // themes.ts — la banque de styles du Studio (v457).
 //
-// Quatorze directions franches, chacune avec SA palette (contrastes vérifiés
+// Dix-huit directions franches, chacune avec SA palette (contrastes vérifiés
 // par le banc), SES polices et SON décor. Un thème se décline seul sur les
 // sept annonces et les quatre formats (composition.ts) : pour en ajouter un,
 // il suffit d'une entrée ici. Les décors n'emploient que des rôles de couleur
@@ -468,4 +468,144 @@ const riviera: Theme = {
   },
 }
 
-export const THEMES: readonly Theme[] = [neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera]
+// ── 15. Fournil ──────────────────────────────────────────────────────────────
+const fournil: Theme = {
+  id: "fournil", nom: "Fournil", ambiance: "Chaleureux",
+  description: "Crème de farine et brun de croûte : la voûte du four en fond, une italique gourmande, des grains de blé.",
+  pourQui: "Boulangeries, pâtisseries, viennoiseries, salons de thé",
+  palette: { fond: "#F6EEDF", surface: "#EBDCC0", texte: "#3A2416", primaire: "#9C4E1A", accent: "#6B4A2B", discret: "#6E5844" },
+  polices: { titre: "dmserif-i", corps: "dmsans", accent: "cormorant" },
+  textes: {
+    etiquette: ST("accent", 0.03, "primaire", { majuscules: true, espacement: 0.22 }),
+    hero: ST("titre", 0.11, "texte", { interligne: 1.02 }),
+    titre: ST("titre", 0.058, "texte"),
+    cle: ST("accent", 0.052, "primaire"),
+    sous: ST("titre", 0.044, "accent"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("accent", 0.032, "primaire", { majuscules: true, espacement: 0.2 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
+  marge: { x: 0.13, y: 0.05 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    const grains: Element[] = []
+    for (let i = -2; i <= 2; i++) grains.push(D({ id: `d_grain${i + 2}`, genre: "pastille", x: 0.5 + i * 0.045 - 0.009, y: y1 - 0.012 - 0.009 * A(f), w: 0.018, h: 0.03 * A(f), fond: "primaire", rayon: 0.009, rotation: i * 14, opacite: 0.75 }))
+    return [
+      // La chaleur du four : un halo sans bord (un disque net coupait le titre).
+      rond("d_four", f, 0.5, (y0 + y1) / 2 - 0.04, 0.62, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 1, versOpacite: 0 } }),
+      D({ id: "d_ciel", genre: "trait", x: 0.1, y: y0 + 0.012, w: 0.8, h: 0.0016, fond: "primaire", opacite: 0.6 }),
+      D({ id: "d_sol", genre: "trait", x: 0.1, y: y1 - 0.03, w: 0.8, h: 0.0016, fond: "primaire", opacite: 0.6 }),
+      ...grains,
+    ]
+  },
+}
+
+// ── 16. Grand cru ────────────────────────────────────────────────────────────
+const grandCru: Theme = {
+  id: "grand-cru", nom: "Grand cru", ambiance: "Élégant",
+  description: "Bordeaux profond, or rosé et capitales gravées : l'arche d'une cave voûtée, la sérénité d'un millésime.",
+  pourQui: "Caves, bars à vin, cavistes, domaines, dégustations",
+  palette: { fond: "#2A0E16", surface: "#3D1722", texte: "#F6EADB", primaire: "#D9B27C", accent: "#EBCFA6", discret: "#C7A9A0" },
+  polices: { titre: "cormorant", corps: "dmsans", accent: "dmserif-i" },
+  textes: {
+    etiquette: ST("corps", 0.022, "primaire", { majuscules: true, espacement: 0.34, poids: 600 }),
+    hero: ST("titre", 0.112, "texte", { interligne: 1.0 }),
+    titre: ST("titre", 0.062, "texte"),
+    cle: ST("accent", 0.05, "primaire"),
+    sous: ST("accent", 0.044, "accent"),
+    texte: ST("corps", 0.031, "texte"),
+    discret: ST("corps", 0.025, "discret"),
+    signature: ST("corps", 0.022, "primaire", { majuscules: true, espacement: 0.32, poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.06, epaisseur: 0.002 },
+  marge: { x: 0.17, y: 0.05 },
+  reserve: { haut: 0.05, bas: 0.03 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      rond("d_lueur", f, 0.5, (y0 + y1) / 2, 0.55, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 0.9, versOpacite: 0 } }),
+      // L'arche de la cave : un cadre aux angles très arrondis, doublé d'un filet.
+      cadre("d_arche", 0.08, y0, y1, { bordure: "primaire", epaisseur: 0.0028, rayon: 0.42 }),
+      cadre("d_arche2", 0.1, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "primaire", epaisseur: 0.001, rayon: 0.4, opacite: 0.55 }),
+      rond("d_cachet", f, 0.5, y1, 0.026, { fond: "fond", bordure: "primaire", epaisseur: 0.0022 }),
+      losange("d_cachet_l", f, 0.5, y1, 0.016, "primaire"),
+    ]
+  },
+}
+
+// ── 17. Snack ────────────────────────────────────────────────────────────────
+const snack: Theme = {
+  id: "snack", nom: "Snack", ambiance: "Festif",
+  description: "Rouge ketchup, jaune moutarde, damier de diner : des capitales grasses qui donnent faim.",
+  pourQui: "Fast-food, burgers, tacos, kebabs, friteries, food trucks",
+  palette: { fond: "#C8221B", surface: "#FFF4DE", texte: "#FFFFFF", primaire: "#FFD23F", accent: "#1B1B1B", discret: "#FFE3D6" },
+  polices: { titre: "archivo", corps: "dmsans", accent: "anton" },
+  textes: {
+    etiquette: ST("accent", 0.03, "accent", { majuscules: true, espacement: 0.05 }),
+    hero: ST("titre", 0.088, "texte", { majuscules: true, interligne: 1.0, ombre: "accent" }),
+    titre: ST("titre", 0.05, "texte", { majuscules: true }),
+    cle: ST("accent", 0.05, "primaire", { majuscules: true }),
+    sous: ST("corps", 0.036, "texte", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.027, "discret"),
+    signature: ST("accent", 0.036, "primaire", { majuscules: true, espacement: 0.04 }),
+  },
+  etiquette: { forme: "pastille", fond: "primaire" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }),
+  decor: (f, c) => {
+    // Le damier du diner, en haut et en bas : douze carreaux par rangée.
+    const n = 12, cote = 1 / n, h = cote * A(f)
+    const yH = f === "story" || f === "rappel" ? Math.max(0, c.haut - h - 0.01) : 0
+    const yB = f === "story" || f === "rappel" ? Math.min(1 - h, c.bas + 0.01) : 1 - h
+    const els: Element[] = []
+    for (let i = 0; i < n; i++) {
+      if (i % 2 === 0) els.push(D({ id: `d_dh${i}`, genre: "pastille", x: i * cote, y: yH, w: cote, h, fond: "surface" }))
+      if (i % 2 === 1) els.push(D({ id: `d_db${i}`, genre: "pastille", x: i * cote, y: yB, w: cote, h, fond: "surface" }))
+    }
+    return [
+      rond("d_eclat", f, 0.88, (c.haut + c.bas) / 2 - 0.18, 0.22, { fond: "primaire", opacite: 0.14 }),
+      rond("d_eclat2", f, 0.1, (c.haut + c.bas) / 2 + 0.2, 0.16, { fond: "primaire", opacite: 0.1 }),
+      ...els,
+    ]
+  },
+}
+
+// ── 18. Salon ────────────────────────────────────────────────────────────────
+const salon: Theme = {
+  id: "salon", nom: "Salon", ambiance: "Minimal",
+  description: "Rose poudré, terre cuite et une grande arche dessinée : le calme d'un salon soigné.",
+  pourQui: "Coiffeurs, barbiers, instituts de beauté, ongleries, spas",
+  palette: { fond: "#F3E6E1", surface: "#E8D1C8", texte: "#2B2120", primaire: "#93503F", accent: "#2B2120", discret: "#6F5B57" },
+  polices: { titre: "cormorant", corps: "dmsans", accent: "dmsans" },
+  textes: {
+    etiquette: ST("accent", 0.022, "primaire", { majuscules: true, espacement: 0.3, poids: 600 }),
+    hero: ST("titre", 0.118, "texte", { interligne: 0.98 }),
+    titre: ST("titre", 0.064, "texte"),
+    cle: ST("accent", 0.034, "primaire", { majuscules: true, espacement: 0.08, poids: 600 }),
+    sous: ST("titre", 0.046, "discret"),
+    texte: ST("corps", 0.031, "texte", { poids: 400 }),
+    discret: ST("corps", 0.025, "discret", { poids: 400 }),
+    signature: ST("accent", 0.022, "texte", { majuscules: true, espacement: 0.3, poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.002 },
+  marge: { x: 0.12, y: 0.05 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      // En haut à droite, assez petit pour ne jamais toucher le titre (même la story de rappel, plus haute).
+      rond("d_soleil", f, 0.8, y0 + 0.06, 0.17, { fond: "surface" }),
+      rond("d_arche", f, 0.8, y0 + 0.06, 0.2, { bordure: "primaire", epaisseur: 0.0016, opacite: 0.7 }),
+      D({ id: "d_ligne", genre: "trait", x: 0.07, y: y0 + 0.02, w: 0.0016, h: y1 - y0 - 0.04, fond: "primaire", opacite: 0.45 }),
+    ]
+  },
+}
+
+export const THEMES: readonly Theme[] = [neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon]
