@@ -20,6 +20,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, type Collection } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
+import { stylesConseilles } from "@/lib/studio/banque/conseil"
 import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
@@ -64,7 +65,12 @@ function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identite: Iden
   )
 }
 
-export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean }) {
+/**
+ * `conseiller` : l'identité est celle d'une VRAIE page (pas la démo) — les
+ * styles qui lui vont passent en tête, avec leur raison. `indices` : ce qui
+ * nomme le commerce en plus de son nom (le titre de la page).
+ */
+export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [] }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[] }) {
   const router = useRouter()
   const toast = useToast()
   const [filtre, setFiltre] = useState<string>("Tous")
@@ -75,7 +81,12 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
   const compact = useIsMobile("md")
   const actuel = modelesActuels ? collectionDes(modelesActuels) : null
   const ambiances = ["Tous", ...new Set(COLLECTIONS.map(ambianceDe))]
+  const conseils = conseiller ? stylesConseilles(identite, indices) : []
+  const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
+  const rangConseil = (c: Collection) => { const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
+  // Tri stable : les conseillés d'abord (dans l'ordre du conseil), le reste dans l'ordre de la banque.
   const visibles = COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
+    .map((c, i) => ({ c, i })).sort((a, b) => rangConseil(a.c) - rangConseil(b.c) || a.i - b.i).map(x => x.c)
 
   async function choisir(c: Collection) {
     setEnCours(c.id)
@@ -93,6 +104,11 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
         {COLLECTIONS.length} styles. Chacun se décline sur toutes vos annonces (soirée, fermeture, programme, horaires, plat, cocktail, recrutement), en story, en post et en affiche A4.
         {peutChoisir ? " Le style choisi s'applique à vos prochaines créations ; chaque création peut en changer." : ""}
       </p>
+      {conseils.length > 0 && (
+        <p style={{ margin: 0, fontSize: 14 }}>
+          <strong>Conseillés pour {identite.nom || "votre page"}</strong> <span style={{ color: MUTED }}>: {conseils.map(c => COLLECTIONS.find(x => x.id === c.id)?.nom).filter(Boolean).join(", ")}, en tête de la liste.</span>
+        </p>
+      )}
       {/* Une seule ligne qui défile : sur téléphone, les filtres prenaient trois lignes. */}
       <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
         {ambiances.map(a => (
@@ -110,8 +126,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                  <Badge tone="neutral">{ambianceDe(c)}</Badge>
-                  {estActuel && <Badge tone="accent">Votre style</Badge>}
+                  {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                 </span>
               </button>
             </li>
@@ -126,7 +141,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
                   <strong style={{ fontSize: 15 }}>{c.nom}</strong>
                   <Badge tone="neutral">{ambianceDe(c)}</Badge>
                   {estActuel && <Badge tone="accent">Votre style</Badge>}
+                  {!estActuel && raisonDe.has(c.id) && <Badge tone="success">Conseillé</Badge>}
                 </span>
+                {raisonDe.has(c.id) && <span style={{ fontSize: 13, color: "var(--success)", lineHeight: 1.4 }}>{raisonDe.get(c.id)}</span>}
                 <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.4 }}>{c.pourQui ?? c.description}</span>
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: "auto", flexWrap: "wrap" }}>
@@ -138,7 +155,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
         })}
       </ul>
       {ouvert && (
-        <DetailDuStyle c={ouvert} identite={identite} onClose={() => setOuvert(null)}
+        <DetailDuStyle c={ouvert} identite={identite} raison={raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           action={peutChoisir && actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : actuel?.id === ouvert.id ? <Badge tone="accent">Votre style actuel</Badge> : undefined} />
       )}
     </div>
@@ -146,7 +163,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
 }
 
 /** Un style sur chacune des annonces, tous ses formats côte à côte. */
-function DetailDuStyle({ c, identite, onClose, action }: { c: Collection; identite: Identite; onClose: () => void; action?: React.ReactNode }) {
+function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode }) {
   const [usage, setUsage] = useState<Usage>("soiree")
   const id = c.modeles[usage] ?? ""
   const m = modele(id, usage)
@@ -155,6 +172,7 @@ function DetailDuStyle({ c, identite, onClose, action }: { c: Collection; identi
   return (
     <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>Conseillé pour votre page · {raison}</p>}
         <p style={{ margin: 0, fontSize: 14 }}>{c.description}</p>
         {c.pourQui && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pensé pour : {c.pourQui}</p>}
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -180,7 +198,10 @@ function DetailDuStyle({ c, identite, onClose, action }: { c: Collection; identi
  * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
  */
 export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style" }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string }) {
-  const modeles = modelesDeLUsage(usage)
+  // Les styles qui vont avec la page d'abord ; le style en cours garde sa place dans la liste.
+  const ordre = stylesConseilles(identite).map(c => c.id)
+  const rang = (theme?: string) => { const i = theme ? ordre.indexOf(theme) : -1; return i < 0 ? ordre.length : i }
+  const modeles = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
   return (
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <legend style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>

@@ -15,6 +15,7 @@ import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { isoDuJour } from "@/lib/studio/faits"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
+import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
 
 export const metadata = { title: "Studio" }
@@ -51,6 +52,11 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
   const aujourdhui = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))
   const rappels = fileDesRappels(sup, parId, aujourdhui)
+  // L'identité de la page suivie (sinon de la dernière publiée) : la galerie
+  // montre les styles avec SON nom et conseille ceux qui vont avec elle.
+  const pagesPubliees = (pages.data ?? []) as { id: string; title: string | null }[]
+  const pageDeReference = pagesPubliees.find(p => p.id === pageSuivie) ?? pagesPubliees[0] ?? null
+  const contexte = pageDeReference ? await contexteDeLaPage(e, pageDeReference.id, prefs.data?.instagram).catch(() => null) : null
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
 
   return (
@@ -66,6 +72,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         pageSuivie={pageSuivie ?? null}
         rappels={rappels}
         aujourdhui={aujourdhui}
+        pageDeReference={contexte ? { identite: contexte.identite, titre: contexte.titre } : null}
       />
     </div>
   )

@@ -1,0 +1,109 @@
+// conseil.ts — les styles de la banque qui vont avec CETTE page (v460).
+//
+// Quatorze styles, c'est beaucoup à parcourir : le Studio en met trois en tête,
+// chacun avec SA raison, tirée de ce que la page dit vraiment — le métier lu
+// dans le nom du commerce ou le titre de la page, la clarté du fond, la teinte
+// de la couleur principale, une photo publiée. Rien n'est deviné au-delà : une
+// page sans indice n'a pas de conseil (liste vide), plutôt qu'un conseil au
+// hasard présenté comme personnel. Module PUR.
+
+import type { Identite } from "../identite"
+import { THEMES } from "./themes"
+
+export type Conseil = { id: string; raison: string }
+
+/** Un métier reconnu, et les styles pensés pour lui, du plus au moins indiqué. */
+type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
+
+// Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
+const SECTEURS: readonly Secteur[] = [
+  { pour: "les bars à cocktails", motif: /\b(cocktails?|speakeasy|mixolog\w*)\b/, styles: ["palace", "neon", "galerie"] },
+  { pour: "les bars de nuit", motif: /\b(club|boite|discotheque|karaoke|lounge|nightclub)\b/, styles: ["neon", "billet", "soleil"] },
+  { pour: "les caves et bars à vin", motif: /\b(cave|caviste|vins?|wine|oenoth\w*)\b/, styles: ["palace", "galerie", "terroir"] },
+  { pour: "les rooftops et bars d'été", motif: /\b(rooftop|plage|beach|paillote|guinguette)\b/, styles: ["soleil", "riviera", "neon"] },
+  { pour: "les concerts et soirées", motif: /\b(concerts?|live|theatre|spectacles?|quiz|blind ?test)\b/, styles: ["billet", "affiche", "neon"] },
+  { pour: "les bars et pubs", motif: /\b(bar|pub|tavern\w*|bieres?|beer|brewpub)\b/, styles: ["ardoise", "neon", "billet"] },
+  { pour: "les bistrots et brasseries", motif: /\b(bistrots?|bistro|brasserie|bouchon|estaminet|comptoir)\b/, styles: ["ardoise", "terroir", "editorial"] },
+  { pour: "les burgers et la street-food", motif: /\b(burgers?|smash|kebab|tacos|food ?truck|street ?food|snack|fast ?food|friterie)\b/, styles: ["affiche", "pop", "retro"] },
+  { pour: "les pizzerias et la cuisine italienne", motif: /\b(pizz\w*|trattoria|osteria|italien\w*|pasta)\b/, styles: ["riviera", "affiche", "terroir"] },
+  { pour: "les boulangeries et épiceries fines", motif: /\b(boulang\w*|patisser\w*|fournil|epicerie|fromag\w*|primeur|traiteur|boucherie)\b/, styles: ["terroir", "editorial", "pop"] },
+  { pour: "les brunchs et glaciers", motif: /\b(brunch|glac\w*|crepe\w*|creperie|gaufres?|bubble|donuts?)\b/, styles: ["pop", "retro", "soleil"] },
+  { pour: "les cafés", motif: /\b(cafe|coffee|torref\w*|salon de the|tea ?room)\b/, styles: ["editorial", "suisse", "retro"] },
+  { pour: "les tables gastronomiques", motif: /\b(gastronom\w*|bistronom\w*|fine dining)\b/, styles: ["galerie", "palace", "editorial"] },
+  { pour: "les hôtels", motif: /\b(hotel|resort)\b/, styles: ["palace", "galerie", "editorial"] },
+  { pour: "les coiffeurs et instituts", motif: /\b(coiff\w*|barbier|barber\w*|onglerie|esthetique|institut|spa)\b/, styles: ["suisse", "galerie", "editorial"] },
+  { pour: "les boutiques", motif: /\b(boutique|concept ?store|librairie|fleuris\w*)\b/, styles: ["editorial", "suisse", "galerie"] },
+  { pour: "les restaurants", motif: /\b(restaurant|resto|cuisine|table)\b/, styles: ["plein-cadre", "riviera", "ardoise"] },
+]
+
+const POIDS_SECTEUR = [6, 4.5, 3]
+
+/** Minuscules sans accents : « Boîte » et « boite » se valent. */
+export const normaliser = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+
+/** Le premier métier reconnu dans ces textes, sinon null. */
+export function secteurLu(textes: readonly string[]): Secteur | null {
+  const t = normaliser(textes.filter(Boolean).join(" · "))
+  return t.trim() ? SECTEURS.find(s => s.motif.test(t)) ?? null : null
+}
+
+function rvb(hex: string): [number, number, number] | null {
+  const h = hex.trim().replace(/^#/, "")
+  const p = h.length === 3 ? h.split("").map(c => c + c).join("") : h
+  if (!/^[0-9a-f]{6}$/i.test(p)) return null
+  return [0, 2, 4].map(i => parseInt(p.slice(i, i + 2), 16) / 255) as [number, number, number]
+}
+
+/** Luminance relative (WCAG). */
+export function luminance(hex: string): number | null {
+  const c = rvb(hex)
+  if (!c) return null
+  const [r, g, b] = c.map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/** Teinte (0-360) d'une couleur franche ; null pour un gris, un noir, un blanc. */
+export function teinte(hex: string): number | null {
+  const c = rvb(hex)
+  if (!c) return null
+  const max = Math.max(...c), min = Math.min(...c), d = max - min
+  const l = (max + min) / 2
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1))
+  if (s < 0.25 || l < 0.12 || l > 0.92) return null
+  const [r, g, b] = c
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return (h * 60 + 360) % 360
+}
+
+const ecart = (a: number, b: number) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d }
+const sombre = (hex: string) => { const l = luminance(hex); return l === null ? null : l < 0.18 }
+
+/**
+ * Les styles conseillés pour cette page, au plus `max`, chacun avec sa raison.
+ * `textes` : ce qui nomme le commerce (nom, titre de la page). Vide si rien ne
+ * permet de conseiller.
+ */
+export function stylesConseilles(identite: Pick<Identite, "nom" | "couleurs" | "photo">, textes: readonly string[] = [], max = 3): Conseil[] {
+  const secteur = secteurLu([identite.nom, ...textes])
+  const pageSombre = sombre(identite.couleurs.fond)
+  const teintePage = teinte(identite.couleurs.primaire)
+  const scores = THEMES.map((t, rang) => {
+    let score = 0
+    const raisons: { poids: number; texte: string }[] = []
+    const r = secteur ? secteur.styles.indexOf(t.id) : -1
+    if (secteur && r >= 0) { score += POIDS_SECTEUR[r]; raisons.push({ poids: POIDS_SECTEUR[r], texte: `Pensé pour ${secteur.pour}` }) }
+    const teinteStyle = teinte(t.palette.primaire)
+    if (teintePage !== null && teinteStyle !== null) {
+      const e = ecart(teintePage, teinteStyle)
+      if (e <= 25) { score += 2; raisons.push({ poids: 2, texte: "Proche de la couleur de votre page" }) }
+      else if (e <= 45) score += 0.75
+    }
+    const styleSombre = sombre(t.palette.fond)
+    if (pageSombre !== null && styleSombre === pageSombre) { score += 1.25; raisons.push({ poids: 1.25, texte: pageSombre ? "Fond sombre, comme votre page" : "Fond clair, comme votre page" }) }
+    if (identite.photo && t.id === "plein-cadre") { score += 2.5; raisons.push({ poids: 2.5, texte: "Met en valeur la photo de votre page" }) }
+    raisons.sort((a, b) => b.poids - a.poids)
+    return { id: t.id, score, rang, raison: raisons[0]?.texte ?? "", fort: !!secteur && r >= 0 || raisons.some(x => x.poids >= 2) }
+  })
+  // Un conseil se mérite : le métier, la couleur ou la photo. La seule clarté du fond ne suffit pas.
+  return scores.filter(s => s.fort).sort((a, b) => b.score - a.score || a.rang - b.rang).slice(0, max).map(({ id, raison }) => ({ id, raison }))
+}

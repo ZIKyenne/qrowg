@@ -82,6 +82,8 @@ export function StudioAccueil(props: {
   rappels?: RappelActif[]
   /** Le jour du commerce (AAAA-MM-JJ), décidé au rendu serveur : jamais `new Date()` côté client. */
   aujourdhui?: string
+  /** La page suivie (sinon la dernière publiée), lue côté serveur : son identité sert aux aperçus et au conseil de styles. */
+  pageDeReference?: { identite: Identite; titre: string } | null
 }) {
   const [onglet, setOnglet] = useState(props.demo ? "modeles" : "creations")
   const entete = (
@@ -105,15 +107,17 @@ export function StudioAccueil(props: {
   }
 
   const creations = props.creations ?? []
+  const ref = props.pageDeReference ?? null
+  const identite = ref?.identite ?? creations[0]?.identite ?? null
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {entete}
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
       {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} />}
-      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={creations[0]?.identite ?? IDENTITE_DEMO} />}
-      {onglet === "modeles" && <GalerieDesStyles identite={creations[0]?.identite ?? IDENTITE_DEMO} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
-      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={creations[0]?.identite ?? null} />}
+      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} />}
+      {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
+      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={identite} />}
     </div>
   )
 }
