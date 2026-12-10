@@ -98,7 +98,7 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "conflit") return { action: "Trancher", detail: "Votre page et votre retouche ne disent pas la même chose.", ton: "warning", rang: 1 }
   if (c.etat === "a_confirmer") {
     const q = ceQuIlFautConfirmer(c.aConfirmer)
-    return { action: `Confirmer ${q.objet}`, detail: `${q.lue.charAt(0).toUpperCase()}${q.lue.slice(1)} dans le texte de votre page.`, ton: "warning", rang: 2 }
+    return { action: `Confirmer ${q.objet}`, detail: `Devinée${q.lue === "lues" ? "s" : ""} dans le texte de votre page : vérifiez avant de publier.`, ton: "warning", rang: 2 }
   }
   if (c.etat === "a_relire") return { action: "Relire", detail: "Annonce liée à l'alcool : à relire avant de la diffuser.", ton: "warning", rang: 3 }
   if (c.echecs) return { action: c.echecs > 1 ? `Relancer ${c.echecs} fichiers` : "Relancer le fichier", detail: "Le rendu a échoué : les autres fichiers restent disponibles.", ton: "warning", rang: 4 }

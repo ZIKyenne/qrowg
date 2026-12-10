@@ -9,7 +9,7 @@
 // en petit ; « Voir » ouvre le style sur chacune des sept annonces ; « Choisir »
 // règle d'un geste le modèle de toutes les annonces.
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
@@ -54,7 +54,7 @@ export function Apercu({ modeleId, usage, format, identite, faits, largeur }: { 
 }
 
 /** Les trois formats d'un style, côte à côte, sur l'annonce de soirée. */
-function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identite: Identite; echelle?: number }) {
+export function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identite: Identite; echelle?: number }) {
   const id = c.modeles.soiree ?? ""
   return (
     <div style={{ display: "flex", gap: 8 * echelle, alignItems: "flex-end", justifyContent: "center", padding: `${14 * echelle}px ${10 * echelle}px`, background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
@@ -101,8 +101,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <p style={{ margin: 0, fontSize: 14, color: MUTED }}>
-        {COLLECTIONS.length} styles. Chacun se décline sur toutes vos annonces (soirée, fermeture, programme, horaires, plat, cocktail, recrutement), en story, en post et en affiche A4.
-        {peutChoisir ? " Le style choisi s'applique à vos prochaines créations ; chaque création peut en changer." : ""}
+        {COLLECTIONS.length} styles, chacun décliné sur toutes vos annonces, en story, en post et en affiche A4.
+        {peutChoisir ? " Celui que vous choisissez habille vos prochaines annonces." : ""}
       </p>
       {conseils.length > 0 && (
         <p style={{ margin: 0, fontSize: 14 }}>
@@ -147,8 +147,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.4 }}>{c.pourQui ?? c.description}</span>
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: "auto", flexWrap: "wrap" }}>
-                <Button size="sm" variant="secondary" onClick={() => setOuvert(c)}>Voir les annonces</Button>
-                {peutChoisir && !estActuel && <Button size="sm" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)}>Choisir</Button>}
+                <Button size="sm" variant="ghost" onClick={() => setOuvert(c)}>Voir en grand</Button>
+                {peutChoisir && !estActuel && <Button size="sm" variant="secondary" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)}>Choisir</Button>}
               </div>
             </li>
           )
@@ -197,22 +197,29 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
  * Choisir le style d'UNE annonce, en voyant chaque style avec ce contenu-là :
  * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
  */
-export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style" }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string }) {
+export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style", largeur = 60, titreMasque = false }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
+  // Le style en cours reste sous les yeux : rangé loin dans le bandeau, on ne voyait pas lequel était pris.
+  const bandeau = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = bandeau.current?.querySelector<HTMLElement>('[aria-checked="true"]')
+    const b = bandeau.current
+    if (el && b) b.scrollLeft = Math.max(0, el.offsetLeft - b.offsetLeft - 8)
+  }, [valeur, usage])
   // Les styles qui vont avec la page d'abord ; le style en cours garde sa place dans la liste.
   const ordre = stylesConseilles(identite).map(c => c.id)
   const rang = (theme?: string) => { const i = theme ? ordre.indexOf(theme) : -1; return i < 0 ? ordre.length : i }
   const modeles = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
   return (
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-      <legend style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>
-      <div role="radiogroup" aria-label={libelle} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
+      <legend style={titreMasque ? { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } : { fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>
+      <div ref={bandeau} role="radiogroup" aria-label={libelle} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
         {modeles.map(m => {
           const actif = m.id === valeur
           return (
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
-              <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} largeur={60} />
-              <span style={{ fontSize: 12, maxWidth: 76, textAlign: "center", lineHeight: 1.25 }}>{m.theme ? m.nom : `${m.nom} · vos couleurs`}</span>
+              <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} largeur={largeur} />
+              <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.theme ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>
           )
         })}

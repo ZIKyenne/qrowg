@@ -70,6 +70,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [ecranVu, setEcranVu] = useState(1)
   const [panneau, setPanneau] = useState<"publier" | "texte" | "mise_en_page">("publier")
   const [selection, setSelection] = useState<string | null>(null)
+  const [fines, setFines] = useState(false)
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
   const [brouillon, setBrouillon] = useState<Etat | null>(null)
@@ -84,10 +85,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   useEffect(() => { setExports(exportsDepart) }, [exportsDepart])
 
   const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
+  // Un style essayé se voit tout de suite dans l'aperçu, avant de le prendre.
+  const modeleVu = (versModele && modele(versModele, depart.usage)) || modeleCourant
   const modifie = JSON.stringify(local) !== JSON.stringify({ faits: serveur.faits, retouches: serveur.retouches })
-  const ecrans = ecransDu(modeleCourant, format, local.faits)
+  const ecrans = ecransDu(modeleVu, format, local.faits)
   const ecranCourant = Math.min(ecranVu, ecrans)
-  const scene = useMemo(() => sceneDuProjet(modeleCourant, format, local.faits, depart.identite, local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleCourant, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
+  const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
   const alertes = useMemo(() => controlesDeScene(scene), [scene])
   const texteLegende = legende(depart.usage, local.faits, serveur.a_confirmer)
 
@@ -253,15 +256,34 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   const miseEnPage = (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {modelesDeLUsage(depart.usage).length > 1 && (
+        <div role="region" aria-labelledby="mp-modele" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <h3 id="mp-modele" style={{ margin: 0, fontSize: 14 }}>Style de cette création</h3>
+          <ChoixDuStyle libelle="Styles" titreMasque largeur={64} usage={depart.usage} valeur={versModele ?? serveur.modele_id} onChange={id => setVersModele(id === serveur.modele_id ? null : id)} identite={depart.identite} faits={serveur.faits} desactive={modifie} />
+          {modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
+          {versModele && (() => {
+            const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues
+            return (
+              <div role="status" style={{ fontSize: 13 }}>
+                <p style={{ margin: "0 0 8px" }}>Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <Button size="sm" onClick={confirmerModele}>Prendre ce style</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setVersModele(null)}>Garder l&apos;actuel</Button>
+                </div>
+              </div>
+            )
+          })()}
+        </div>
+      )}
       {modeleCourant.palette && (
-        <div role="region" aria-labelledby="mp-couleurs" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div role="region" aria-labelledby="mp-couleurs" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs</h3>
           <Switch label="Prendre les couleurs de ma page" checked={serveur.faits.couleurs === "page"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ couleurs: v ? "page" : "" })} />
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
         </div>
       )}
       {modeleCourant.formats.includes("a4") && (
-        <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
           <Switch label="Fond blanc (imprimante de bureau)" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ papier: v ? "clair" : "" })} />
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Presque pas d&apos;encre, aucun aplat strié. Vos couleurs sont gardées, assombries juste assez pour se lire sur blanc.</p>
@@ -289,9 +311,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
       )}
       {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
-      <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <h3 id="mp-element" style={{ margin: 0, fontSize: 14 }}>Retoucher « {FORMATS[format].libelle} »</h3>
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Seulement ce format. Touchez un élément de l&apos;aperçu ou choisissez-le ici.</p>
+      <details open={fines} onToggle={e => setFines((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+        <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Retouches fines · {FORMATS[format].libelle}</summary>
+      <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+        <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Déplacer, agrandir ou masquer un élément, sur ce format seulement. Touchez-le dans l&apos;aperçu ou choisissez-le ici.</p>
         <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {elementsEditables.map(e => (
             <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => setSelection(e.id)} aria-pressed={selection === e.id}>
@@ -331,25 +354,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </>
         )}
       </div>
-      {modelesDeLUsage(depart.usage).length > 1 && (
-        <div role="region" aria-labelledby="mp-modele" style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
-          <h3 id="mp-modele" style={{ margin: 0, fontSize: 14 }}>Modèle</h3>
-          <ChoixDuStyle libelle="Style de cette création" usage={depart.usage} valeur={versModele ?? serveur.modele_id} onChange={id => setVersModele(id === serveur.modele_id ? null : id)} identite={depart.identite} faits={serveur.faits} desactive={modifie} />
-          {modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
-          {versModele && (() => {
-            const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues
-            return (
-              <div role="status" style={{ fontSize: 13 }}>
-                <p style={{ margin: "0 0 8px" }}>Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <Button size="sm" onClick={confirmerModele}>Changer de modèle</Button>
-                  <Button size="sm" variant="ghost" onClick={() => setVersModele(null)}>Garder l&apos;actuel</Button>
-                </div>
-              </div>
-            )
-          })()}
-        </div>
-      )}
+      </details>
       <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <Button size="sm" variant="ghost" onClick={dupliquer} disabled={!depart.actif}>Dupliquer cette création</Button>
       </div>
@@ -360,18 +365,35 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const formatsVus = formatsDansLOrdre(modeleCourant.formats)
   const supportDe = (f: FormatId) => supports.find(s => s.support === SUPPORTS_PAR_FORMAT[f])
   const enEchec = exports.filter(x => x.statut === "echec" && x.version === serveur.version)
+  // Avancement : ce qui reste à diffuser, sans compter ce qu'on a choisi de ne pas publier.
+  const suivis = formatsVus.map(supportDe).filter((x): x is SupportVu => !!x && x.statut !== "ecarte")
+  const publies = suivis.filter(x => x.statut === "publie" && !x.a_relire).length
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee"
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
       {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. Les fichiers restent téléchargeables.</p>}
       {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Les fichiers se téléchargent déjà. Vous pourrez les déclarer publiés une fois réglé ce qui est indiqué dans « Avant de publier ».</p>}
+      {suivis.length > 0 && !passee && (
+        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} sur {suivis.length}</strong> <span style={{ color: MUTED }}>publié{publies > 1 ? "s" : ""} · téléchargez chaque fichier, publiez-le, puis cochez-le ici</span></>}</span>
+          <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+            <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
+          </span>
+        </div>
+      )}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
         {formatsVus.map((f, i) => {
           const s = supportDe(f)
           const sur = ecransDu(modeleCourant, f, serveur.faits)
           return (
-            <li key={f} style={{ display: "flex", flexDirection: "column", gap: 8, padding: "12px 0", borderTop: i ? "1px solid var(--line)" : undefined }}>
+            <li key={f} style={{ display: "flex", gap: 12, padding: "12px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
+              {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
+              <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
+                style={{ flexShrink: 0, width: 56, display: "flex", justifyContent: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
+                <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : 52} polices={POLICES_APERCU} />
+              </button>
+              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
                 {s?.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
@@ -405,6 +427,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   {s.statut !== "a_faire" && !s.a_relire && <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>}
                 </div>
               )}
+              </div>
             </li>
           )
         })}
@@ -419,7 +442,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
         <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={6} />
       </div>
-      <p style={{ margin: 0, fontSize: 13, color: MUTED }}>QRowg ne publie rien à votre place. Un fichier déjà diffusé n&apos;est jamais modifié : une nouvelle version le signale comme ancienne.</p>
+      <p style={{ margin: 0, fontSize: 12, color: MUTED }}>QRowg ne publie rien à votre place. Si vous modifiez l&apos;annonce, un fichier déjà publié est signalé comme ancienne version.</p>
     </div>
   )
 
@@ -445,16 +468,17 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div
         {...carteCliquable(() => setPanneau("mise_en_page"))}
         aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
-        onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) setSelection(el) }}
+        onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } }}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer" }}
       >
         <RenduScene scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} />
       </div>
+      {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
   )
 
-  const onglets = [{ id: "publier", label: "Publier" }, { id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Mise en page" }]
+  const onglets = [{ id: "publier", label: "Publier" }, { id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }]
   const contenuPanneau = panneau === "publier" ? publier : panneau === "texte" ? texte : miseEnPage
 
   // Annuler / Rétablir / Enregistrer n'apparaissent que s'il y a quelque chose à défaire ou à enregistrer.

@@ -15,9 +15,28 @@ test.describe("Studio", () => {
     const boutons = page.getByRole("button", { name: /^(Confirmer la date|Relire|Publier)/ })
     await expect(boutons.first()).toHaveText(/Confirmer la date/)
     await expect(page.getByRole("button", { name: /^Publier$/ })).toHaveCount(0)
-    await expect(page.getByText("Date à confirmer").first()).toBeVisible()
+    await expect(page.getByText("Devinée dans le texte de votre page", { exact: false }).first()).toBeVisible()
+    // Ce qui est à faire n'est pas répété dans la grille dessous (chaque création apparaissait deux fois).
+    await expect(page.getByText("Cocktails hivernaux · vendredi 11 décembre")).toHaveCount(1)
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-accueil-${info.project.name}.png`, fullPage: true })
+  })
+
+  test("créer : on choisit l'annonce, la source, et l'aperçu suit ce qu'on écrit", async ({ page }) => {
+    await page.goto("/e2e-harness/studio")
+    await page.getByRole("tab", { name: "Créer" }).click()
+    await expect(page.getByRole("heading", { name: "Que voulez-vous annoncer ?" })).toBeVisible()
+    // Les horaires ne s'écrivent pas à la main : seule la page les donne.
+    await page.getByRole("radio", { name: /^Horaires/ }).click()
+    await expect(page.getByRole("radio", { name: "L'écrire moi-même" })).toHaveCount(0)
+    await expect(page.getByRole("button", { name: "Préparer depuis ma page" })).toBeVisible()
+    // Une soirée s'écrit aussi à la main ; l'aperçu reprend le nom tapé.
+    await page.getByRole("radio", { name: /^Soirée/ }).click()
+    await page.getByRole("radio", { name: "L'écrire moi-même" }).click()
+    await page.getByLabel("Nom de la soirée").fill("Nuit du jazz")
+    await expect(page.locator("[data-element]").filter({ hasText: "Nuit du jazz" }).first()).toBeVisible()
+    await expect(page.getByRole("button", { name: "Créer l'annonce" })).toBeVisible()
+    expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
   test("sans création : rien d'inventé, on propose de créer", async ({ page }) => {

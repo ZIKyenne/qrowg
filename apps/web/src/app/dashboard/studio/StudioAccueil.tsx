@@ -16,7 +16,7 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
-import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, COLLECTIONS, collectionDes, collectionConseillee } from "@/lib/studio/modeles"
+import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes } from "@/lib/studio/modeles"
 import type { RappelActif } from "@/lib/studio/projets"
 import { dernierJour, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
@@ -25,7 +25,8 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Changement, Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { IDENTITE_DEMO } from "./demo"
-import { GalerieDesStyles, ChoixDuStyle, faitsDExemple } from "./GalerieDesStyles"
+import { GalerieDesStyles, ChoixDuStyle, Apercu, Triptyque, faitsDExemple } from "./GalerieDesStyles"
+import { useIsMobile } from "@/lib/useIsMobile"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { limite } from "@/lib/limitesDeSaisie"
 import { confirmerLaDate, confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, type ConfirmationDemandee } from "./actions"
@@ -115,9 +116,9 @@ export function StudioAccueil(props: {
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
       {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} />}
-      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} />}
+      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} modelesParDefaut={props.preferences?.modeles} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
-      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={identite} />}
+      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={identite} onVoirStyles={() => setOnglet("modeles")} />}
     </div>
   )
 }
@@ -151,7 +152,9 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creati
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
   // s'ajouterait à la grille, semaine après semaine.
-  const toutes = creations.filter(c => !passee(c)).sort((a, b) => Number(a.etat === "ecarte") - Number(b.etat === "ecarte"))
+  // Ce qui est « À faire » n'est pas répété dessous : chaque création apparaissait deux fois.
+  const enTete = new Set(aFaire.map(x => x.c.id))
+  const toutes = creations.filter(c => !passee(c) && !enTete.has(c.id)).sort((a, b) => Number(a.etat === "ecarte") - Number(b.etat === "ecarte"))
   const passees = creations.filter(passee).sort((a, b) => (dernierJour(b.usage, b.faits) ?? "").localeCompare(dernierJour(a.usage, a.faits) ?? ""))
   const grille = { margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12 } as const
   const carteDe = (c: CreationVue) => {
@@ -194,10 +197,15 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creati
           <ol className="qd-carte" style={{ margin: 0, padding: 0, listStyle: "none" }}>
             {aFaire.map(({ c, e }, i) => (
               <li key={c.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "12px 14px", borderTop: i ? "1px solid var(--line)" : undefined, flexWrap: "wrap" }}>
-                <span aria-hidden style={{ width: 8, height: 8, borderRadius: 99, flexShrink: 0, background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
-                <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+                <Link href={`/dashboard/studio/${c.id}`} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
+                  <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={40} />
+                </Link>
+                <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
                   <span style={{ fontSize: 14, fontWeight: 600 }}>{titreCreation(c)}</span>
-                  <span style={{ fontSize: 13, color: MUTED }}>{e!.detail}{(c.aConfirmer ?? []).includes("heure") && c.faits.heure ? ` Heure lue : ${c.faits.heure}.` : ""}</span>
+                  <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
+                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
+                    <span>{e!.detail}{(c.aConfirmer ?? []).includes("heure") && c.faits.heure ? ` Heure lue : ${c.faits.heure}.` : ""}</span>
+                  </span>
                 </span>
                 <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {confirmableIci(c) ? (
@@ -219,7 +227,7 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creati
 
       {toutes.length > 0 && (
         <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h2 id="toutes" style={{ margin: 0, fontSize: 16 }}>Toutes vos créations</h2>
+          <h2 id="toutes" style={{ margin: 0, fontSize: 16 }}>{aFaire.length ? "Prêtes ou publiées" : "Vos créations"}</h2>
           <ul style={grille}>{toutes.map(carteDe)}</ul>
         </div>
       )}
@@ -298,86 +306,169 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   )
 }
 
-function Creer({ pages, pageSuivie, identite }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite }) {
+/**
+ * Ce qu'on peut annoncer, dans l'ordre où un commerce y pense. `page` : ce que
+ * le Studio sait relire dans la page publiée (`preparerDepuisLaPage`) ;
+ * `main` : ce qu'on peut écrire soi-même (`creerManuellement`).
+ */
+const ANNONCES: { usage: Usage; dit: string; page?: "fermeture" | "soirees" | "horaires"; main: boolean }[] = [
+  { usage: "soiree", dit: "Un concert, un DJ, une dégustation", page: "soirees", main: true },
+  { usage: "fermeture", dit: "Congés, travaux, jour férié", page: "fermeture", main: true },
+  { usage: "programme", dit: "Toutes les soirées à venir", page: "soirees", main: false },
+  { usage: "horaires", dit: "Pour Instagram et la porte", page: "horaires", main: false },
+  { usage: "plat", dit: "Le plat, la formule, l'ardoise", main: true },
+  { usage: "cocktail", dit: "Une nouvelle carte, un produit", main: true },
+  { usage: "recrutement", dit: "Serveur, barman, cuisinier…", main: true },
+]
+
+/** Les aides des champs parlent de la page d'où vient l'annonce : écrite à la main, elles n'ont pas de sens. */
+const aideALaMain = (aide?: string) => (aide && !/\bpage\b/i.test(aide) ? aide : undefined)
+
+/** Ce que « Reprendre ma page » va chercher, dit avant le clic. */
+const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
+  fermeture: "La fermeture annoncée sur votre page, avec ses vraies dates.",
+  soirees: "Chaque soirée datée de votre page devient une annonce, et le programme du mois les regroupe.",
+  horaires: "Les horaires affichés sur votre page, en visuel et en affiche de porte.",
+}
+
+function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; modelesParDefaut?: Partial<Record<Usage, string>> }) {
   const router = useRouter()
   const toast = useToast()
+  const compact = useIsMobile(900)
   const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
-  const [quoi, setQuoi] = useState<"fermeture" | "soirees" | "horaires">("fermeture")
   const [enCours, setEnCours] = useState<string | null>(null)
-  // Un refus PAR carte : le refus de « Depuis ma page » s'affichait sous le
-  // formulaire « À la main », hors de vue — on cliquait « Préparer » et « rien
-  // ne changeait » (retour du 9 déc.).
+  // Un refus affiché SOUS le bouton qui l'a provoqué : ailleurs, on cliquait
+  // « Préparer » et « rien ne changeait » (retour du 9 déc.).
   const [refus, setRefus] = useState("")
-  const [refusPage, setRefusPage] = useState("")
-  const [usage, setUsage] = useState<Usage>("fermeture")
-  const [modeleId, setModeleId] = useState(modelesDeLUsage("fermeture")[0].id)
-  const [pageMain, setPageMain] = useState(page)
+  const [usage, setUsage] = useState<Usage>("soiree")
+  const annonce = ANNONCES.find(a => a.usage === usage)!
+  // Depuis la page quand elle sait le faire (les vraies dates, tenues à jour) ; sinon à la main.
+  const [source, setSource] = useState<"page" | "main">(pages.length ? "page" : "main")
+  const sourceEffective: "page" | "main" = !annonce.page || !pages.length ? "main" : !annonce.main ? "page" : source
+  const modeleDe = (u: Usage) => {
+    const prefere = modelesParDefaut?.[u]
+    return prefere && modele(prefere, u) ? prefere : modelesDeLUsage(u)[0].id
+  }
+  const [modeleId, setModeleId] = useState(modeleDe("soiree"))
   const [avecQr, setAvecQr] = useState(false)
   const depart = (u: Usage): Record<string, string> => ({ surtitre: A_LA_MAIN.find(x => x.usage === u)?.surtitre ?? "" })
-  const [faits, setFaits] = useState<Record<string, string>>(depart("fermeture"))
-  const changerUsage = (u: Usage) => { setUsage(u); setModeleId(modelesDeLUsage(u)[0].id); setFaits(depart(u)) }
+  const [faits, setFaits] = useState<Record<string, string>>(depart("soiree"))
+  const [format, setFormat] = useState<FormatId>("story")
+  const choisir = (u: Usage) => { setUsage(u); setModeleId(modeleDe(u)); setFaits(depart(u)); setRefus("") }
   const m = modele(modeleId, usage)
+  const formats = m ? formatsDansLOrdre(m.formats) : []
+  const formatVu = formats.includes(format) ? format : formats[0]
+
   async function depuisLaPage() {
-    setEnCours("page"); setRefusPage("")
-    const r = await preparerDepuisLaPage(page, quoi).catch(() => null)
+    if (!annonce.page) return
+    setEnCours("page"); setRefus("")
+    const r = await preparerDepuisLaPage(page, annonce.page).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefusPage(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     if (r.projets.length === 1) router.push(`/dashboard/studio/${r.projets[0]}`)
-    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées` : "Préparation lancée"); router.refresh() }
+    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh() }
   }
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
     setEnCours("main"); setRefus("")
     const envoi = usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits
-    const r = await creerManuellement(usage, modeleId, envoi, { pageId: pageMain || null, qr: avecQr && !!pageMain }).catch(() => null)
+    const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     router.push(`/dashboard/studio/${r.id}`)
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
-  const repris = (id: string) => !!pageMain && (id === "nom" || id === "adresse" || id === "instagram")
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 16, alignItems: "start" }}>
-      <div role="region" className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="depuis-page">
-        <h2 id="depuis-page" style={{ margin: 0, fontSize: 16 }}>Depuis ma page</h2>
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le Studio reprend ce que votre page publiée annonce, avec ses vraies dates. Une date ou une heure lue dans un texte vous sera demandée en confirmation.</p>
-        {pages.length ? (
-          <>
-            <Select label="Page" value={page} onChange={e => setPage(e.target.value)}>{pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}</Select>
-            <Select label="Préparer" value={quoi} onChange={e => setQuoi(e.target.value as "fermeture" | "soirees" | "horaires")}>
-              <option value="fermeture">La fermeture annoncée</option>
-              <option value="horaires">Les horaires (visuel et affiche de porte)</option>
-              <option value="soirees">Les soirées à venir (et leur programme)</option>
-            </Select>
-            {refusPage && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refusPage}</p>}
-            <div><Button size="sm" onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer</Button></div>
-          </>
-        ) : <p style={{ margin: 0, fontSize: 13 }}>Aucune page publiée pour l&apos;instant.</p>}
+  const repris = (id: string) => !!page && (id === "nom" || id === "adresse" || id === "instagram")
+  // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple.
+  const faitsVus = { ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }
+  const titreEtape = (n: number, texte: string) => (
+    <h2 style={{ margin: 0, fontSize: 16, display: "flex", gap: 10, alignItems: "center" }}>
+      <span aria-hidden style={{ width: 24, height: 24, borderRadius: 99, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, background: "var(--gold, #C9A84C)", color: "#111", flexShrink: 0 }}>{n}</span>
+      {texte}
+    </h2>
+  )
+
+  const choixDePage = pages.length > 1 && (
+    <Select label={sourceEffective === "page" ? "Depuis la page" : "Aux couleurs de"} value={page} onChange={e => setPage(e.target.value)} hint={sourceEffective === "main" ? "Couleurs, police, nom et adresse viennent de cette page." : undefined}>
+      {pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
+      {sourceEffective === "main" && <option value="">Aucune page</option>}
+    </Select>
+  )
+
+  const apercu = m && formatVu && (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16 }}>
+      <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
-      <form className="qd-carte" onSubmit={aLaMain} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }} aria-labelledby="a-la-main">
-        <h2 id="a-la-main" style={{ margin: 0, fontSize: 16 }}>À la main</h2>
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Une annonce sans toucher à votre page. Elle ne sera pas actualisée par vos publications.</p>
-        <Select label="Annonce" value={usage} onChange={e => changerUsage(e.target.value as Usage)}>
-          {A_LA_MAIN.map(x => <option key={x.usage} value={x.usage}>{LIBELLE_USAGE[x.usage]}</option>)}
-        </Select>
-        <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={{ ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }} />
-        {pages.length > 0 && (
-          <Select label="Aux couleurs de" value={pageMain} onChange={e => setPageMain(e.target.value)} hint="Couleurs, police, nom et adresse viennent de cette page.">
-            {pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
-            <option value="">Aucune page</option>
-          </Select>
-        )}
-        {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
-        {m?.champs.filter(c => c.id !== "mention" && c.id !== "surtitre" && !repris(c.id)).map(c => {
-          const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : c.aide, required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
-          if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
-          if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
-          return <Input key={c.id} {...commun} />
-        })}
-        {pageMain && m?.formats.includes("a4") && <Switch label="QR de la page sur l'affiche A4" checked={avecQr} onChange={setAvecQr} />}
-        {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
-        <div><Button type="submit" size="sm" loading={enCours === "main"}>Créer</Button></div>
-      </form>
+      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} faits={faitsVus} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
+      <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
+        {sourceEffective === "page" ? "Exemple : le Studio y mettra ce que dit votre page." : "Aperçu exact du fichier. Un champ vide garde son exemple."}
+      </p>
+    </div>
+  )
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <span id="creer-quoi">{titreEtape(1, "Que voulez-vous annoncer ?")}</span>
+        <div role="radiogroup" aria-label="Annonce" style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(140px, 1fr))", gap: 8 }}>
+          {ANNONCES.map(a => {
+            const actif = a.usage === usage
+            return (
+              <button key={a.usage} type="button" role="radio" aria-checked={actif} onClick={() => choisir(a.usage)}
+                style={{ textAlign: "left", padding: "10px 12px", minHeight: 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 3 }}>
+                <strong style={{ fontSize: 14 }}>{LIBELLE_USAGE[a.usage]}</strong>
+                <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{a.dit}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 20, alignItems: "start" }}>
+        {/* Téléphone : l'aperçu d'abord, on voit ce qu'on fabrique avant de remplir. */}
+        {compact && apercu}
+        <div className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+          {titreEtape(2, sourceEffective === "page" ? "D'où vient l'annonce ?" : "Votre annonce")}
+          {annonce.page && annonce.main && pages.length > 0 && (
+            <div role="radiogroup" aria-label="Source de l'annonce" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
+              {([["page", "Reprendre ma page"], ["main", "L'écrire moi-même"]] as const).map(([v, l]) => (
+                <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} onClick={() => { setSource(v); setRefus("") }}
+                  style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, border: 0, cursor: "pointer", fontSize: 14, fontWeight: 600, color: sourceEffective === v ? "#111" : "var(--ink)", background: sourceEffective === v ? "var(--gold, #C9A84C)" : "transparent" }}>{l}</button>
+              ))}
+            </div>
+          )}
+
+          {sourceEffective === "page" ? (
+            <>
+              <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
+              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Quand vous changerez votre page puis la publierez, l&apos;annonce suivra. Une date lue dans un texte vous sera demandée en confirmation.</p>
+              {choixDePage}
+              {pages.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages[0].titre}</strong></p>}
+              {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
+              <div><Button onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer depuis ma page</Button></div>
+            </>
+          ) : (
+            <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {!pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
+              <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} />
+              {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
+              {m?.champs.filter(c => c.id !== "mention" && c.id !== "surtitre" && !repris(c.id)).map(c => {
+                const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : aideALaMain(c.aide), required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
+                if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
+                if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
+                return <Input key={c.id} {...commun} />
+              })}
+              {choixDePage}
+              {page && m?.formats.includes("a4") && <Switch label="QR de la page sur l'affiche A4" checked={avecQr} onChange={setAvecQr} />}
+              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Votre page publique ne change pas, et cette annonce ne suivra pas ses publications.</p>
+              {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
+              <div><Button type="submit" loading={enCours === "main"}>Créer l&apos;annonce</Button></div>
+            </form>
+          )}
+        </div>
+        {!compact && apercu}
+      </div>
     </div>
   )
 }
@@ -389,7 +480,7 @@ const AIDE_MODE: Record<Mode, string> = {
   demande: "Ne fait rien seul : vous préparez depuis l'onglet Créer.",
 }
 
-function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; identite: Identite | null }) {
+function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; identite: Identite | null; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -421,7 +512,7 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
   const basculer = (u: Usage, f: FormatId, v: boolean) => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })
   const formats = (u: Usage) => (
     <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: "8px 16px", flexWrap: "wrap" }}>
-      <legend style={{ fontSize: 13, color: MUTED, marginBottom: 6 }}>Formats préparés (au moins un)</legend>
+      <legend style={{ fontSize: 13, color: MUTED, marginBottom: 6 }}>Formats préparés</legend>
       {formatsDe(u).map(f => {
         const actif = (p.formats[u] ?? []).includes(f)
         return <Switch key={f} label={FORMATS[f].libelle} checked={actif} disabled={actif && (p.formats[u] ?? []).length === 1} onChange={v => basculer(u, f, v)} />
@@ -449,35 +540,34 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite }: {
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-style">
         <h2 id="r-style" style={titre}>Style des annonces</h2>
-        <p style={aide}>Le style de toutes vos annonces, d&apos;un geste. Pour les voir en grand, ouvrez l&apos;onglet Modèles.</p>
-        <div role="radiogroup" aria-label="Style" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 150px), 1fr))", gap: 8 }}>
-          {COLLECTIONS.map(c => {
-            const active = collectionDes(p.modeles)?.id === c.id
-            return (
-              <button key={c.id} type="button" role="radio" aria-checked={active} onClick={() => setP({ ...p, modeles: { ...p.modeles, ...c.modeles } })}
-                style={{ textAlign: "left", padding: "8px 10px", minHeight: 44, borderRadius: 10, cursor: "pointer", background: "transparent", color: "var(--ink)", border: active ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 4 }}>
-                <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                  <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                  {identite && collectionConseillee(identite).id === c.id && <Badge tone="neutral">Conseillée</Badge>}
-                  {active && <Badge tone="accent">Choisie</Badge>}
-                </span>
-                <span style={{ fontSize: 12, color: MUTED }}>{c.ambiance ?? "Vos couleurs"}</span>
-              </button>
-            )
-          })}
-        </div>
-        {!collectionDes(p.modeles) && <p style={aide}>Vos annonces mélangent plusieurs styles (choisis un par un ci-dessous).</p>}
+        {/* Le choix du style se fait dans la galerie, en images : une seule porte
+            (une liste de noms ici, avec son propre « conseillé », contredisait la galerie). */}
+        {(() => {
+          const c = collectionDes(p.modeles)
+          return (
+            <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+              {c && <div style={{ width: 260, maxWidth: "100%" }}><Triptyque c={c} identite={identite ?? IDENTITE_DEMO} echelle={0.85} /></div>}
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: "1 1 200px" }}>
+                <span style={{ fontSize: 15 }}>{c ? <><strong>{c.nom}</strong> <span style={{ color: MUTED }}>· {c.ambiance ?? "aux couleurs de votre page"}</span></> : "Plusieurs styles, choisis annonce par annonce"}</span>
+                <span style={aide}>Il habille toutes vos prochaines annonces. Chaque création peut en changer.</span>
+                <div><Button type="button" size="sm" variant="secondary" onClick={onVoirStyles}>Changer de style</Button></div>
+              </div>
+            </div>
+          )
+        })()}
       </div>
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-quand">
         <h2 id="r-quand" style={titre}>Quand vous publiez votre page</h2>
         <p style={aide}>Pour chaque annonce que votre page peut contenir : ce que fait le Studio, et les formats qu&apos;il prépare.</p>
         {USAGES_ACTIFS.map((u, i) => (
-          <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8, paddingTop: i ? 12 : 0, borderTop: i ? "1px solid var(--line)" : undefined }}>
-            <Select label={LIBELLE_USAGE[u]} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })} hint={AIDE_MODE[p.modes[u] as Mode]}>
-              {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
-            </Select>
-            {formats(u)}
+          <div key={u} style={{ display: "flex", gap: "8px 24px", flexWrap: "wrap", alignItems: "flex-start", paddingTop: i ? 12 : 0, borderTop: i ? "1px solid var(--line)" : undefined }}>
+            <div style={{ flex: "1 1 240px", maxWidth: 320 }}>
+              <Select label={LIBELLE_USAGE[u]} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })} hint={AIDE_MODE[p.modes[u] as Mode]}>
+                {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
+              </Select>
+            </div>
+            <div style={{ flex: "1 1 260px", paddingTop: 4 }}>{formats(u)}</div>
           </div>
         ))}
       </div>
