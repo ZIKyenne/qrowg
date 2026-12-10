@@ -15,9 +15,9 @@ import { Tabs } from "@/components/ui/Tabs"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
-import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes } from "@/lib/studio/modeles"
+import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes, jourCourt } from "@/lib/studio/modeles"
 import type { RappelActif } from "@/lib/studio/projets"
-import { dernierJour, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
+import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
@@ -237,8 +237,33 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
     )
   }
 
+  // Vue d'ensemble : les prochains jours, dans l'ordre, et où en est chacun.
+  const frise = aVenir(creations, aujourdhui)
+  const pointDe = (c: CreationVue) => c.etat !== "pret" ? "var(--warning)" : c.aFaire.length ? "var(--muted)" : "var(--success)"
+  const etatCourt = (c: CreationVue) => c.etat !== "pret" ? etiquetteDEtat(c.etat, c.aConfirmer).texte : c.aFaire.length ? "À publier" : "Tout publié"
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {frise.length > 1 && (
+        <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <h2 id="a-venir" style={{ margin: 0, fontSize: 15 }}>À venir</h2>
+          <ol style={{ margin: 0, padding: "0 0 4px", listStyle: "none", display: "flex", gap: 6, overflowX: "auto", scrollbarWidth: "thin" }}>
+            {frise.map(({ c, jour, dans }) => (
+              <li key={c.id} style={{ flex: "0 0 auto" }}>
+                <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left", gap: 2, padding: "7px 10px", width: 172, color: "var(--ink)", textDecoration: "none" }}>
+                  <span style={{ fontSize: 12, display: "flex", gap: 6, alignItems: "baseline" }}>
+                    <strong style={{ color: dans <= 1 ? "var(--gold, #C9A84C)" : "var(--ink)" }}>{echeanceCourte(dans)}</strong>
+                    <span style={{ color: MUTED }}>{jourCourt(jour)}</span>
+                  </span>
+                  <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.usage === "fermeture" ? "Fermeture" : (c.faits.titre || LIBELLE_USAGE[c.usage])}</span>
+                  <span style={{ fontSize: 12, color: MUTED, display: "flex", gap: 5, alignItems: "center" }}>
+                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, background: pointDe(c) }} />{etatCourt(c)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       {aFaire.length > 0 ? (
         <div role="region" aria-labelledby="a-faire" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <h2 id="a-faire" style={{ margin: 0, fontSize: 15 }}>À faire <span style={{ color: MUTED, fontWeight: 400 }}>· {aFaire.length}</span></h2>

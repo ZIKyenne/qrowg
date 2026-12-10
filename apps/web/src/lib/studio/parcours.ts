@@ -52,6 +52,31 @@ export function estPassee(usage: string, faits: Record<string, string | undefine
   return !!d && !!aujourdhui && ISO.test(aujourdhui) && d < aujourdhui
 }
 
+/**
+ * La frise « À venir » : les annonces datées qui ne sont pas passées, dans
+ * l'ordre de leur premier jour (la soirée ; le début d'une fermeture, ou
+ * aujourd'hui si elle a commencé). Ni programme (une période, pas un jour),
+ * ni création mise de côté, ni date illisible. Sans « aujourd'hui » valide,
+ * rien : on ne devine jamais le jour du commerce.
+ */
+export function aVenir<T extends { usage: string; faits: Record<string, string | undefined>; etat: string }>(creations: readonly T[], aujourdhui: string | null | undefined, max = 8): { c: T; jour: string; dans: number }[] {
+  if (!aujourdhui || !ISO.test(aujourdhui)) return []
+  const t0 = Date.parse(aujourdhui + "T00:00:00Z")
+  return creations
+    .filter(c => c.etat !== "ecarte" && (c.usage === "soiree" || c.usage === "fermeture") && !estPassee(c.usage, c.faits, aujourdhui))
+    .map(c => {
+      const debut = c.usage === "soiree" ? jourIso(c.faits.date) : jourIso(c.faits.debut) ?? jourIso(c.faits.fin)
+      const jour = debut && debut < aujourdhui ? aujourdhui : debut
+      return jour ? { c, jour, dans: Math.round((Date.parse(jour + "T00:00:00Z") - t0) / 86400000) } : null
+    })
+    .filter((x): x is { c: T; jour: string; dans: number } => !!x)
+    .sort((a, b) => a.jour.localeCompare(b.jour))
+    .slice(0, max)
+}
+
+/** « Aujourd'hui », « Demain », « Dans 3 j » : l'échéance en un coup d'œil. */
+export const echeanceCourte = (dans: number) => (dans <= 0 ? "Aujourd'hui" : dans === 1 ? "Demain" : `Dans ${dans} j`)
+
 /** L'ordre de lecture des formats : ce qu'on publie d'abord, l'imprimé en dernier. */
 const ORDRE: FormatId[] = ["story", "post", "rappel", "a4"]
 export const formatsDansLOrdre = (formats: readonly FormatId[]): FormatId[] => ORDRE.filter(f => formats.includes(f))

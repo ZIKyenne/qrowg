@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { dernierJour, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
+import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
 
 describe("étiquette d'état", () => {
   it("dit ce qui est à confirmer, pas toujours « la date »", () => {
@@ -81,5 +81,33 @@ describe("création passée", () => {
   it("l'étiquette dit « Passée », sauf pour une création mise de côté", () => {
     expect(etiquetteDEtat("a_confirmer", ["date"], { passee: true })).toEqual({ ton: "neutral", texte: "Passée" })
     expect(etiquetteDEtat("ecarte", [], { passee: true }).texte).toBe("Mise de côté")
+  })
+})
+
+describe("frise « À venir »", () => {
+  const c = (id: string, usage: string, faits: Record<string, string>, etat = "pret") => ({ id, usage, faits, etat })
+  const jour = "2026-12-09"
+  it("trie par premier jour, écarte passé, programme, mis de côté et date illisible", () => {
+    const l = aVenir([
+      c("b", "soiree", { date: "2026-12-19" }),
+      c("a", "soiree", { date: "2026-12-11" }),
+      c("passee", "soiree", { date: "2026-12-08" }),
+      c("prog", "programme", { periode_fin: "2026-12-31" }),
+      c("cote", "soiree", { date: "2026-12-10" }, "ecarte"),
+      c("flou", "soiree", { date: "vendredi" }),
+      c("horaires", "horaires", {}),
+    ], jour)
+    expect(l.map(x => [x.c.id, x.jour, x.dans])).toEqual([["a", "2026-12-11", 2], ["b", "2026-12-19", 10]])
+  })
+  it("une fermeture commencée compte pour aujourd'hui, jusqu'à sa fin", () => {
+    expect(aVenir([c("f", "fermeture", { debut: "2026-12-01", fin: "2026-12-12" })], jour)[0]).toMatchObject({ jour, dans: 0 })
+    expect(aVenir([c("f", "fermeture", { debut: "2026-12-01", fin: "2026-12-05" })], jour)).toEqual([])
+  })
+  it("sans jour du commerce valide, rien n'est deviné ; le nombre est plafonné", () => {
+    expect(aVenir([c("a", "soiree", { date: "2026-12-11" })], "")).toEqual([])
+    expect(aVenir(Array.from({ length: 12 }, (_, i) => c(String(i), "soiree", { date: `2026-12-${String(10 + i).padStart(2, "0")}` })), jour, 8)).toHaveLength(8)
+  })
+  it("dit l'échéance en mots courts", () => {
+    expect([0, 1, 5, -1].map(echeanceCourte)).toEqual(["Aujourd'hui", "Demain", "Dans 5 j", "Aujourd'hui"])
   })
 })

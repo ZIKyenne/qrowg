@@ -16,6 +16,10 @@ test.describe("Studio", () => {
     await expect(boutons.first()).toHaveText(/Confirmer la date/)
     await expect(page.getByRole("button", { name: /^Publier$/ })).toHaveCount(0)
     await expect(page.getByText("Devinée dans votre page", { exact: false }).first()).toBeVisible()
+    // La frise « À venir » : les prochains jours, dans l'ordre, sans le programme (une période).
+    const frise = page.getByRole("navigation", { name: "À venir" })
+    await expect(frise.getByRole("link")).toHaveCount(3)
+    await expect(frise.getByRole("link").first()).toContainText("Dans 2 j")
     // Ce qui est à faire n'est pas répété dans la grille dessous (chaque création apparaissait deux fois).
     await expect(page.getByText("Cocktails hivernaux · vendredi 11 décembre")).toHaveCount(1)
     expect(await sansDefilementHorizontal(page)).toBe(false)
