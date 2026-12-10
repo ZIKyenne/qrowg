@@ -45,6 +45,12 @@ export const CREATIONS: CreationVue[] = [
 ]
 
 export const TACHES: TacheVue[] = []
+/** ?taches=1 : ce que le gérant voit juste après une publication — une proposition, une préparation en cours, un échec. */
+export const TACHES_EXEMPLE: TacheVue[] = [
+  { id: "t1", pageId: "page-essai", statut: "a_confirmer", majLe: "2026-12-09T10:00:00Z", erreur: null, changements: [{ usage: "fermeture", cle: "fermeture-noel", genre: "ajout", avant: null, apres: { debut: "2026-12-24", fin: "2026-12-26" } as never, champs: [] }] },
+  { id: "t2", pageId: "page-essai", statut: "en_cours", majLe: "2026-12-09T10:00:00Z", erreur: null, changements: [{ usage: "soiree", cle: "soiree-jazz", genre: "ajout", avant: null, apres: { titre: "Nuit du jazz" } as never, champs: [] }, { usage: "horaires", cle: "horaires", genre: "modification", avant: null, apres: null, champs: [] }] },
+  { id: "t3", pageId: "page-essai", statut: "echec", majLe: "2026-12-09T10:00:00Z", erreur: "Rendu interrompu", changements: [{ usage: "programme", cle: "programme-mois", genre: "modification", avant: null, apres: null, champs: [] }] },
+]
 export const RAPPELS: RappelActif[] = []
 export const PREFERENCES = preferencesLues(null)
 export const PAGES = [{ id: "page-essai", titre: "Le Comptoir d'essai" }]

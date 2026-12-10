@@ -375,6 +375,22 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const publies = suivis.filter(x => x.statut === "publie" && !x.a_relire).length
   const attendus = formatsVus.reduce((n, f) => n + ecransDu(modeleCourant, f, serveur.faits), 0)
   const prets = exports.filter(x => x.statut === "pret" && x.version === serveur.version).length
+  // Jamais produits (ni prêts, ni en cours, ni en échec — l'échec a son « Relancer ») et sans alerte bloquante.
+  const manquants = modifie ? [] : formatsVus.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, k) => ({ f, n: k + 1 })))
+    .filter(({ f, n }) => !exportDe(f, n) && bloquantsDe(f, n).length === 0)
+  async function preparerManquants() {
+    setEnCours("manquants")
+    let ko = 0
+    for (const { f, n } of manquants) {
+      const r = await genererExport(depart.id, f, false, n).catch(() => null)
+      if (!r || !r.ok) { ko++; if (r && !r.ok) { toast.error(r.phrase); break } continue }
+      if (r.export.statut !== "pret") ko++
+      setExports(xs => [...xs.filter(y => !(y.format === f && y.version === serveur.version && (y.ecran ?? 1) === n)), { format: f, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
+    }
+    setEnCours(null)
+    if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être préparés. Réessayez dans un instant.`)
+    else toast.success("Tous les fichiers sont prêts")
+  }
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee"
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -390,6 +406,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
       )}
       {/* Tout d'un coup : un .zip des fichiers prêts et la légende (avant : un téléchargement par fichier). */}
+      {manquants.length > 0 && depart.actif && (
+        <Button variant={prets ? "ghost" : "secondary"} fullWidth loading={enCours === "manquants"} disabled={!!enCours && enCours !== "manquants"} onClick={preparerManquants}>
+          {manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
+        </Button>
+      )}
       {prets > 1 && !modifie && (
         <ButtonLink href={`/api/studio/pack?projet=${depart.id}`} variant="secondary" fullWidth>
           {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}

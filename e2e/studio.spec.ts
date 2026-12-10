@@ -88,6 +88,17 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
     await expect(page.getByRole("button", { name: "C'est publié" }).first()).toBeEnabled()
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
+    // L'affiche A4 n'a jamais été produite : un clic la prépare, sans chercher son bouton.
+    await expect(page.getByRole("button", { name: "Préparer le fichier manquant" })).toBeVisible()
+  })
+
+  test("après une publication : chaque préparation dit où elle en est et quoi faire", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?taches=1")
+    await expect(page.getByRole("heading", { name: "Après votre publication" })).toBeVisible()
+    await expect(page.getByText("rien ne se fait sans votre accord", { exact: false })).toBeVisible()
+    await expect(page.getByText("La préparation a échoué. Relancez", { exact: false })).toBeVisible()
+    await expect(page.getByRole("button", { name: "Actualiser" })).toHaveCount(0)
+    expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 })
 

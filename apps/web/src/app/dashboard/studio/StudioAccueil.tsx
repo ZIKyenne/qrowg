@@ -4,7 +4,7 @@
 // En démonstration (formule sans Studio) : la galerie et un aperçu sur un
 // commerce fictif, rien n'est enregistré.
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
@@ -290,6 +290,15 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   const [enCours, setEnCours] = useState<string | null>(null)
   const pertinentes = taches.filter(t => t.changements.some(c => USAGES_ACTIFS.includes(c.usage)))
   const suivieEnAttente = pageSuivie && !pertinentes.some(t => t.pageId === pageSuivie)
+  // Tant qu'une préparation tourne (ou qu'une publication vient d'arriver), la page se
+  // relit seule toutes les 5 s, deux minutes au plus : plus de bouton « Actualiser ».
+  const attendre = !!suivieEnAttente || pertinentes.some(t => t.statut === "en_file" || t.statut === "en_cours")
+  useEffect(() => {
+    if (!attendre) return
+    let n = 0
+    const id = window.setInterval(() => { if (++n > 24) window.clearInterval(id); else router.refresh() }, 5000)
+    return () => window.clearInterval(id)
+  }, [attendre, router])
   if (!pertinentes.length && !suivieEnAttente) return null
   async function confirmer(id: string) {
     setEnCours(id)
@@ -312,29 +321,43 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
     return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
   }
+  // Une ligne = une publication : ce qui a changé, puis où en est la préparation, dit en clair.
+  const etatDe = (t: TacheVue): { phrase: string; ton: string } =>
+    t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
+      : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
+      : t.statut === "partiel" ? { phrase: "Une partie des visuels n'a pas pu être préparée. Relancez pour compléter.", ton: "var(--warning)" }
+      : { phrase: "La préparation a échoué. Relancez : rien n'a été envoyé.", ton: "var(--warning)" }
   return (
-    <div role="region" aria-label="Préparations" className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
+    <div role="region" aria-labelledby="apres-publication" className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
+      <h2 id="apres-publication" style={{ margin: 0, padding: "12px 14px 0", fontSize: 15 }}>Après votre publication</h2>
       {suivieEnAttente && (
-        <p role="status" style={{ margin: 0, fontSize: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <p role="status" style={{ margin: 0, padding: "10px 14px 12px", fontSize: 14, color: MUTED }}>
           Publication prise en compte. Si elle change une fermeture, vos horaires ou une soirée, la préparation apparaît ici dans quelques secondes.
-          <Button size="sm" variant="ghost" onClick={() => router.refresh()}>Actualiser</Button>
         </p>
       )}
-      {pertinentes.map(t => (
-        <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 14 }}>{t.changements.filter(c => USAGES_ACTIFS.includes(c.usage)).map(decrire).join(" · ")}</span>
-          {t.statut === "a_confirmer" ? (
-            <Button size="sm" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
-          ) : t.statut === "en_file" || t.statut === "en_cours" ? (
-            <span style={{ display: "flex", gap: 8, alignItems: "center" }}><Badge tone="neutral">Préparation en cours…</Badge><Button size="sm" variant="ghost" onClick={() => router.refresh()}>Actualiser</Button></span>
-          ) : (
-            <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <Badge tone="warning">{t.statut === "partiel" ? "Résultat partiel" : "Échec"}</Badge>
-              <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Relancer</Button>
-            </span>
-          )}
-        </div>
-      ))}
+      <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none" }}>
+        {pertinentes.map(t => {
+          const e = etatDe(t)
+          return (
+            <li key={t.id} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", padding: "12px 14px", borderTop: "1px solid var(--line)" }}>
+              <span style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>{t.changements.filter(c => USAGES_ACTIFS.includes(c.usage)).map(decrire).join(" · ")}</span>
+                <span role="status" style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
+                  <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e.ton }} />
+                  {e.phrase}
+                </span>
+              </span>
+              {t.statut === "a_confirmer" ? (
+                <Button size="sm" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
+              ) : t.statut === "en_file" || t.statut === "en_cours" ? (
+                <Badge tone="neutral">En cours…</Badge>
+              ) : (
+                <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Relancer</Button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
