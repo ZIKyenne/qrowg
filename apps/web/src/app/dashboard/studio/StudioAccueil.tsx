@@ -86,7 +86,7 @@ export function StudioAccueil(props: {
   /** La page suivie (sinon la dernière publiée), lue côté serveur : son identité sert aux aperçus et au conseil de styles. */
   pageDeReference?: { identite: Identite; titre: string } | null
 }) {
-  const [onglet, setOnglet] = useState(props.demo ? "modeles" : "creations")
+  const [onglet, setOnglet] = useState(props.demo ? "creer" : "creations")
   const entete = (
     <PageHeader
       kicker="Studio"
@@ -102,7 +102,9 @@ export function StudioAccueil(props: {
           <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les créations enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Multi-sites.</p>
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
-        <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />
+        {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
+        <Tabs fill={false} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
+        {onglet === "creer" ? <Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /> : <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />}
       </div>
     )
   }
@@ -362,7 +364,7 @@ const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
   horaires: "Les horaires affichés sur votre page, en visuel et en affiche de porte.",
 }
 
-function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; modelesParDefaut?: Partial<Record<Usage, string>> }) {
+function Creer({ pages, pageSuivie, identite, modelesParDefaut, demo = false }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
   const toast = useToast()
   const compact = useIsMobile(900)
@@ -385,6 +387,7 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
   const depart = (u: Usage): Record<string, string> => ({ surtitre: A_LA_MAIN.find(x => x.usage === u)?.surtitre ?? "" })
   const [faits, setFaits] = useState<Record<string, string>>(depart("soiree"))
   const [format, setFormat] = useState<FormatId>("story")
+  const [signatureOuverte, setSignatureOuverte] = useState(true)
   const choisir = (u: Usage) => { setUsage(u); setModeleId(modeleDe(u)); setFaits(depart(u)); setRefus("") }
   const m = modele(modeleId, usage)
   const formats = m ? formatsDansLOrdre(m.formats) : []
@@ -401,6 +404,7 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
   }
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
+    if (demo) return
     setEnCours("main"); setRefus("")
     const envoi = usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits
     const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page }).catch(() => null)
@@ -410,6 +414,19 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
   const repris = (id: string) => !!page && (id === "nom" || id === "adresse" || id === "instagram")
+  type ChampDuModele = NonNullable<typeof m>["champs"][number]
+  const SIGNATURE = new Set(["nom", "adresse", "instagram"])
+  const visibles = (m?.champs ?? []).filter(c => c.id !== "mention" && c.id !== "surtitre" && !repris(c.id))
+  const annonceVisible = visibles.filter(c => !SIGNATURE.has(c.id))
+  const signature = visibles.filter(c => SIGNATURE.has(c.id))
+  // Un champ requis replié bloquerait l'envoi sans qu'on le voie : on rouvre si l'un d'eux est vide.
+  const signatureAFaire = signature.some(c => !c.facultatif && !(faits[c.id] ?? "").trim())
+  const rendreChamp = (c: ChampDuModele) => {
+    const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : aideALaMain(c.aide), required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
+    if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
+    if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
+    return <Input key={c.id} {...commun} />
+  }
   // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple.
   const faitsVus = { ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }
   const titreEtape = (n: number, texte: string) => (
@@ -433,7 +450,7 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
       </div>
       <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} faits={faitsVus} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
       <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
-        {sourceEffective === "page" ? "Exemple : le Studio y mettra ce que dit votre page." : "Aperçu exact du fichier. Un champ vide garde son exemple."}
+        {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : "Aperçu exact du fichier. Un champ vide garde son exemple."}
       </p>
     </div>
   )
@@ -460,7 +477,7 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
         {/* Téléphone : l'aperçu d'abord, on voit ce qu'on fabrique avant de remplir. */}
         {compact && apercu}
         <div className="qd-carte" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
-          {titreEtape(2, sourceEffective === "page" ? "D'où vient l'annonce ?" : "Votre annonce")}
+          {titreEtape(2, sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce")}
           {annonce.page && annonce.main && pages.length > 0 && (
             <div role="radiogroup" aria-label="Source de l'annonce" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
               {([["page", "Reprendre ma page"], ["main", "L'écrire moi-même"]] as const).map(([v, l]) => (
@@ -470,7 +487,14 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
             </div>
           )}
 
-          {sourceEffective === "page" ? (
+          {!annonce.main && !pages.length ? (
+            // Horaires et programme se LISENT sur la page : sans page publiée, rien à écrire ici.
+            <>
+              <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
+              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{demo ? "Avec Multi-sites, le Studio les reprend de votre page publiée et les tient à jour à chaque publication." : "Publiez d'abord votre page : le Studio les reprendra et les tiendra à jour à chaque publication."}</p>
+              {demo && <div><ButtonLink href="/upgrade?reason=studio">Voir la formule Multi-sites</ButtonLink></div>}
+            </>
+          ) : sourceEffective === "page" ? (
             <>
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Quand vous changerez votre page puis la publierez, l&apos;annonce suivra. Une date lue dans un texte vous sera demandée en confirmation.</p>
@@ -481,20 +505,27 @@ function Creer({ pages, pageSuivie, identite, modelesParDefaut }: { pages: { id:
             </>
           ) : (
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {!pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
+              {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
               <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} />
               {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
-              {m?.champs.filter(c => c.id !== "mention" && c.id !== "surtitre" && !repris(c.id)).map(c => {
-                const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : aideALaMain(c.aide), required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
-                if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
-                if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
-                return <Input key={c.id} {...commun} />
-              })}
+              {annonceVisible.map(rendreChamp)}
+              {/* Sans page, la signature se tape ; elle passe après l'annonce, repliée une fois remplie. */}
+              {signature.length > 0 && (
+                <details open={signatureOuverte || signatureAFaire} onToggle={e => setSignatureOuverte((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+                  <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Signature{faits.nom ? ` · ${faits.nom}` : ""}</summary>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 10 }}>{signature.map(rendreChamp)}</div>
+                </details>
+              )}
               {choixDePage}
               {page && m?.formats.includes("a4") && <Switch label="QR de la page sur l'affiche A4" checked={avecQr} onChange={setAvecQr} />}
-              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Votre page publique ne change pas, et cette annonce ne suivra pas ses publications.</p>
+              {!demo && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Votre page publique ne change pas, et cette annonce ne suivra pas ses publications.</p>}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
-              <div><Button type="submit" loading={enCours === "main"}>Créer l&apos;annonce</Button></div>
+              {demo ? (
+                <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                  <ButtonLink href="/upgrade?reason=studio">Créer mes annonces avec Multi-sites</ButtonLink>
+                  <span style={{ fontSize: 13, color: MUTED }}>Essai sur un commerce fictif : rien n&apos;est enregistré.</span>
+                </div>
+              ) : <div><Button type="submit" loading={enCours === "main"}>Créer l&apos;annonce</Button></div>}
             </form>
           )}
         </div>

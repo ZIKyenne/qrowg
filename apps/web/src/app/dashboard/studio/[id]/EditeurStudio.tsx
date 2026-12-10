@@ -373,6 +373,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // Avancement : ce qui reste à diffuser, sans compter ce qu'on a choisi de ne pas publier.
   const suivis = formatsVus.map(supportDe).filter((x): x is SupportVu => !!x && x.statut !== "ecarte")
   const publies = suivis.filter(x => x.statut === "publie" && !x.a_relire).length
+  const attendus = formatsVus.reduce((n, f) => n + ecransDu(modeleCourant, f, serveur.faits), 0)
+  const prets = exports.filter(x => x.statut === "pret" && x.version === serveur.version).length
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee"
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -386,6 +388,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
             <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
           </span>
         </div>
+      )}
+      {/* Tout d'un coup : un .zip des fichiers prêts et la légende (avant : un téléchargement par fichier). */}
+      {prets > 1 && !modifie && (
+        <ButtonLink href={`/api/studio/pack?projet=${depart.id}`} variant="secondary" fullWidth>
+          {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
+        </ButtonLink>
       )}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
         {formatsVus.map((f, i) => {

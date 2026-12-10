@@ -54,12 +54,27 @@ test.describe("Studio", () => {
     }
   })
 
+  test("démonstration : on essaie Créer sur un commerce fictif, sans rien enregistrer", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?demo=1")
+    await expect(page.getByRole("tab", { name: "Essayer" })).toHaveAttribute("aria-selected", "true")
+    await page.getByLabel("Nom de la soirée").fill("Nuit du jazz")
+    await expect(page.locator("[data-element]").filter({ hasText: "Nuit du jazz" }).first()).toBeVisible()
+    await expect(page.getByRole("button", { name: "Créer l'annonce" })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: "Créer mes annonces avec Multi-sites" })).toHaveAttribute("href", "/upgrade?reason=studio")
+    // Horaires : lus sur la page, jamais un formulaire à la main.
+    await page.getByRole("radio", { name: /^Horaires/ }).click()
+    await expect(page.getByLabel("Nom de la soirée")).toHaveCount(0)
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+  })
+
   test("éditeur : une date lue bloque la publication, pas le téléchargement", async ({ page }, info) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer")
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toBeVisible()
     const publie = page.getByRole("button", { name: "C'est publié" }).first()
     await expect(publie).toBeDisabled()
     await expect(page.getByRole("link", { name: /Télécharger/ }).first()).toBeVisible()
+    // Tout d'un coup : un seul .zip, la légende comprise.
+    await expect(page.getByRole("link", { name: /^Tout télécharger|^Télécharger les \d+ fichiers prêts/ })).toHaveAttribute("href", /\/api\/studio\/pack\?projet=/)
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
   })

@@ -105,6 +105,7 @@ vi.mock("@/lib/supabase/server", () => ({
 }))
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
+import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
 import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement } from "./actions"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
@@ -133,6 +134,28 @@ beforeEach(() => {
 })
 
 describe("Studio — cloisonnement", () => {
+  it("tout télécharger : un .zip des fichiers prêts de la version, avec la légende ; cloisonné comme un fichier", async () => {
+    const pack = () => toutTelecharger(new Request(`https://qrowg.test/api/studio/pack?projet=${P}`) as any)
+    expect((await pack()).status).toBe(401)
+    banc.session = BOB
+    expect((await pack()).status).toBe(404)
+    for (const qui of [ALICE, EVE]) {
+      banc.session = qui
+      const r = await pack()
+      expect(r.status).toBe(200)
+      expect(r.headers.get("content-type")).toBe("application/zip")
+      expect(r.headers.get("content-disposition")).toMatch(/attachment; filename="[a-z0-9-]+-v1\.zip"/)
+      const JSZip = (await import("jszip")).default
+      const z = await JSZip.loadAsync(Buffer.from(await r.arrayBuffer()))
+      expect(Object.keys(z.files).sort()).toEqual(["fermeture-24-decembre-story-v1.png", "legende-instagram.txt"])
+      expect(await z.file("fermeture-24-decembre-story-v1.png")!.async("string")).toBe("PNG-ALICE")
+      expect(await z.file("legende-instagram.txt")!.async("string")).toMatch(/24/)
+    }
+    // Une version sans fichier prêt : rien à emballer.
+    banc.base.studio_projets[0].version = 2
+    expect((await pack()).status).toBe(404)
+  })
+
   it("sans session : 401 au téléchargement, refus aux actions", async () => {
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(401)
     expect(await genererExport(P, "post")).toMatchObject({ ok: false })
