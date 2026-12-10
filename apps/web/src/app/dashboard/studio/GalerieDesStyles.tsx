@@ -35,7 +35,8 @@ export const faitsDExemple = (usage: Usage, identite: Identite): Record<string, 
   ...FAITS_DEMO[usage],
   nom: identite.nom || FAITS_DEMO[usage].nom,
   instagram: identite.instagram || FAITS_DEMO[usage].instagram,
-  adresse: identite.adresse || FAITS_DEMO[usage].adresse,
+  // Le commerce est connu mais sans adresse : rien plutôt que « Votre adresse » sous son vrai nom.
+  adresse: identite.nom ? identite.adresse : FAITS_DEMO[usage].adresse,
 })
 
 /** Un aperçu exact (même scène que le fichier), à la largeur donnée. */
@@ -88,7 +89,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir }: { id
         {COLLECTIONS.length} styles. Chacun se décline sur toutes vos annonces (soirée, fermeture, programme, horaires, plat, cocktail, recrutement), en story, en post et en affiche A4.
         {peutChoisir ? " Le style choisi s'applique à vos prochaines créations ; chaque création peut en changer." : ""}
       </p>
-      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+      {/* Une seule ligne qui défile : sur téléphone, les filtres prenaient trois lignes. */}
+      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
         {ambiances.map(a => (
           <Button key={a} size="sm" variant={filtre === a ? "primary" : "ghost"} aria-pressed={filtre === a} onClick={() => setFiltre(a)}>{a}</Button>
         ))}

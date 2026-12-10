@@ -83,7 +83,8 @@ const affiche: Theme = {
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.01)
     return [
-      rond("d_soleil", f, 0.9, y0 + 0.1, 0.24, { fond: "primaire" }),
+      // Dans le coin, hors de la ligne des titres : à 0,24 il mordait sur « SOIRÉE » et « PROGRAMME ».
+      rond("d_soleil", f, 0.95, y0 + 0.04, 0.14, { fond: "primaire" }),
       D({ id: "d_barre_h", genre: "trait", x: 0.08, y: y0, w: 0.84, h: 0.01, fond: "texte" }),
       D({ id: "d_barre_b", genre: "trait", x: 0.08, y: y1 - 0.004, w: 0.84, h: 0.004, fond: "texte" }),
     ]
