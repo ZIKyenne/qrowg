@@ -175,8 +175,8 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>Conseillé pour votre page · {raison}</p>}
         <p style={{ margin: 0, fontSize: 14 }}>{c.description}</p>
         {c.pourQui && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pensé pour : {c.pourQui}</p>}
-        <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "primary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)}>{LIBELLE_USAGE[u]}</Button>)}
+        <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
+          {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "primary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>
         <div style={{ display: "flex", gap: 16, overflowX: "auto", paddingBottom: 8, alignItems: "flex-end" }}>
           {formats.map(f => (

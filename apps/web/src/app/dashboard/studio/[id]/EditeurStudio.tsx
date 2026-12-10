@@ -243,6 +243,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const texte = (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ce texte vaut pour tous les formats et la légende. Votre page publique ne change pas.</p>
+      {depart.usage === "programme" && (
+        <p role="note" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 13 }}>
+          Les soirées du programme viennent de votre page. Pour en ajouter, en retirer ou changer une date, modifiez votre page puis publiez : le programme suit.
+        </p>
+      )}
       {modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id)).map(champ)}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
@@ -373,7 +378,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
       {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. Les fichiers restent téléchargeables.</p>}
-      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Les fichiers se téléchargent déjà. Vous pourrez les déclarer publiés une fois réglé ce qui est indiqué dans « Avant de publier ».</p>}
+      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Téléchargez dès maintenant si vous voulez. Pour cocher « publié », réglez d&apos;abord « Avant de publier », en haut.</p>}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} sur {suivis.length}</strong> <span style={{ color: MUTED }}>publié{publies > 1 ? "s" : ""} · téléchargez chaque fichier, publiez-le, puis cochez-le ici</span></>}</span>

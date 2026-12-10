@@ -115,7 +115,7 @@ export function StudioAccueil(props: {
       {entete}
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
-      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} />}
+      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} modelesParDefaut={props.preferences?.modeles} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={identite} onVoirStyles={() => setOnglet("modeles")} />}
@@ -128,7 +128,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void }) {
+function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree }: { creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -180,11 +180,42 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer }: { creati
   }
 
   if (!creations.length) {
+    // Premier écran d'un abonné : ce que fait le Studio, en trois temps, et à
+    // quoi ressemblera SON annonce (son style, ses couleurs) — pas une phrase seule.
+    const exemple = modeleSoiree && modele(modeleSoiree, "soiree") ? modeleSoiree : modelesDeLUsage("soiree")[0].id
+    const etapes = [
+      ["Annoncez sur votre page", "Une soirée, une fermeture, vos horaires : ajoutez-les à votre page, puis publiez."],
+      ["Le Studio prépare vos visuels", "Story, post et affiche A4, à votre style, avec les vraies dates de votre page."],
+      ["Vous publiez", "Téléchargez, publiez sur Instagram ou imprimez, puis cochez : le Studio suit ce qui reste à faire."],
+    ]
     return (
-      <div className="qd-carte" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 10 }}>
-        <h2 style={{ margin: 0, fontSize: 16 }}>Aucune création pour l&apos;instant</h2>
-        <p style={{ margin: 0, fontSize: 14, color: MUTED }}>Annoncez une fermeture, vos horaires ou une soirée sur votre page, puis publiez : les visuels arrivent ici. Vous pouvez aussi en créer une à la main.</p>
-        <div><Button size="sm" variant="secondary" onClick={onCreer}>Créer une annonce</Button></div>
+      <div className="qd-carte" style={{ padding: 20, display: "flex", gap: 24, flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 14 }}>
+          <h2 style={{ margin: 0, fontSize: 18 }}>Vos premières annonces arrivent ici</h2>
+          <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+            {etapes.map(([t, d], i) => (
+              <li key={t} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <span aria-hidden style={{ width: 26, height: 26, borderRadius: 99, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, background: "var(--gold, #C9A84C)", color: "#111" }}>{i + 1}</span>
+                <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  <strong style={{ fontSize: 14 }}>{t}</strong>
+                  <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.45 }}>{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Button size="sm" onClick={onCreer}>Créer une annonce maintenant</Button>
+            <Button size="sm" variant="ghost" onClick={onStyles}>Voir les styles</Button>
+          </div>
+        </div>
+        <figure style={{ margin: "0 auto", display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
+          <div aria-hidden style={{ display: "flex", gap: 8, alignItems: "flex-end", padding: 14, background: "rgba(255,255,255,0.035)", borderRadius: 12 }}>
+            <Apercu modeleId={exemple} usage="soiree" format="story" identite={identite} largeur={78} />
+            <Apercu modeleId={exemple} usage="soiree" format="post" identite={identite} largeur={112} />
+            <Apercu modeleId={exemple} usage="soiree" format="a4" identite={identite} largeur={96} />
+          </div>
+          <figcaption style={{ fontSize: 12, color: MUTED }}>Exemple d&apos;une soirée, à votre style</figcaption>
+        </figure>
       </div>
     )
   }
