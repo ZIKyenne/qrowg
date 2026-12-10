@@ -98,9 +98,9 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "conflit") return { action: "Trancher", detail: "Votre page et votre retouche ne disent pas la même chose.", ton: "warning", rang: 1 }
   if (c.etat === "a_confirmer") {
     const q = ceQuIlFautConfirmer(c.aConfirmer)
-    return { action: `Confirmer ${q.objet}`, detail: `Devinée${q.lue === "lues" ? "s" : ""} dans le texte de votre page : vérifiez avant de publier.`, ton: "warning", rang: 2 }
+    return { action: `Confirmer ${q.objet}`, detail: `Devinée${q.lue === "lues" ? "s" : ""} dans votre page : à vérifier.`, ton: "warning", rang: 2 }
   }
-  if (c.etat === "a_relire") return { action: "Relire", detail: "Annonce liée à l'alcool : à relire avant de la diffuser.", ton: "warning", rang: 3 }
+  if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3 }
   if (c.echecs) return { action: c.echecs > 1 ? `Relancer ${c.echecs} fichiers` : "Relancer le fichier", detail: "Le rendu a échoué : les autres fichiers restent disponibles.", ton: "warning", rang: 4 }
   if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: "Publier le rappel", detail: "C'est aujourd'hui.", ton: "success", rang: 5 }
   if (c.aFaire.length) return { action: "Publier", detail: liste(c.aFaire), ton: "neutral", rang: 6 }

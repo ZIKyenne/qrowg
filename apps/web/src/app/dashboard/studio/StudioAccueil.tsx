@@ -537,7 +537,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
           ) : sourceEffective === "page" ? (
             <>
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
-              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Quand vous changerez votre page puis la publierez, l&apos;annonce suivra. Une date lue dans un texte vous sera demandée en confirmation.</p>
+              <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Elle suivra chaque publication de votre page.</p>
               {choixDePage}
               {pages.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages[0].titre}</strong></p>}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
@@ -576,10 +576,11 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
 }
 
 /** Ce que fait chaque mode, dit là où on le choisit. */
+// Dit UNE fois sous le tableau (elle se répétait sous chaque annonce).
 const AIDE_MODE: Record<Mode, string> = {
-  auto: "Prépare dès la publication (activé établissement par établissement pendant le pilote ; sinon, le Studio vous propose).",
-  proposer: "Vous propose de préparer : rien ne se fait sans votre accord.",
-  demande: "Ne fait rien seul : vous préparez depuis l'onglet Créer.",
+  auto: "prépare dès la publication (pendant le pilote, seulement si activé pour vous)",
+  proposer: "vous le propose, rien sans votre accord",
+  demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
 function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
@@ -612,12 +613,19 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, ide
   const enAttente = enregistree && !preferences.destinataireConfirme
   const formatsDe = (u: Usage) => formatsDansLOrdre([...new Set(modelesDeLUsage(u).flatMap(m => m.formats))])
   const basculer = (u: Usage, f: FormatId, v: boolean) => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })
+  // Formats en pastilles cochables (des interrupteurs pleine taille doublaient la hauteur).
   const formats = (u: Usage) => (
-    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: "8px 16px", flexWrap: "wrap" }}>
-      <legend style={{ fontSize: 13, color: MUTED, marginBottom: 6 }}>Formats préparés</legend>
+    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 4, flexWrap: "wrap" }}>
+      <legend className="sr-only">Formats préparés · {LIBELLE_USAGE[u]}</legend>
       {formatsDe(u).map(f => {
         const actif = (p.formats[u] ?? []).includes(f)
-        return <Switch key={f} label={FORMATS[f].libelle} checked={actif} disabled={actif && (p.formats[u] ?? []).length === 1} onChange={v => basculer(u, f, v)} />
+        const seul = actif && (p.formats[u] ?? []).length === 1
+        return (
+          <button key={f} type="button" role="checkbox" aria-checked={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
+            style={{ minHeight: 30, padding: "0 10px", borderRadius: 99, fontSize: 12.5, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)", textDecoration: actif ? "none" : "line-through" }}>
+            {actif ? "✓ " : ""}{FORMATS[f].libelle}
+          </button>
+        )
       })}
     </fieldset>
   )
@@ -666,16 +674,19 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, ide
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-quand">
         <h2 id="r-quand" style={titre}>Quand vous publiez votre page</h2>
+        {/* Une ligne par annonce : son nom, ce que fait le Studio, ses formats. */}
         {USAGES_ACTIFS.map((u, i) => (
-          <div key={u} style={{ display: "flex", gap: "6px 20px", flexWrap: "wrap", alignItems: "flex-start", paddingTop: i ? 10 : 0, borderTop: i ? "1px solid var(--line)" : undefined }}>
-            <div style={{ flex: "1 1 240px", maxWidth: 320 }}>
-              <Select label={LIBELLE_USAGE[u]} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })} hint={AIDE_MODE[p.modes[u] as Mode]}>
+          <div key={u} style={{ display: "flex", gap: "6px 12px", flexWrap: "wrap", alignItems: "center", paddingTop: i ? 8 : 0, borderTop: i ? "1px solid var(--line)" : undefined }}>
+            <label style={{ display: "flex", gap: 8, alignItems: "center", flex: "1 1 290px", fontSize: 14 }}>
+              <span style={{ flex: "0 0 150px", fontWeight: 600 }}>{LIBELLE_USAGE[u]}</span>
+              <select value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })} style={{ minHeight: 34, padding: "0 8px", borderRadius: 8, background: "var(--surface-2, #121110)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: 13 }}>
                 {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
-              </Select>
-            </div>
-            <div style={{ flex: "1 1 260px", paddingTop: 4 }}>{formats(u)}</div>
+              </select>
+            </label>
+            {formats(u)}
           </div>
         ))}
+        <p style={aide}>{MODES.map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}. </span>)}</p>
       </div>
 
       <details className="qd-carte" style={{ padding: 14 }}>

@@ -15,7 +15,7 @@ test.describe("Studio", () => {
     const boutons = page.getByRole("button", { name: /^(Confirmer la date|Relire|Publier)/ })
     await expect(boutons.first()).toHaveText(/Confirmer la date/)
     await expect(page.getByRole("button", { name: /^Publier$/ })).toHaveCount(0)
-    await expect(page.getByText("Devinée dans le texte de votre page", { exact: false }).first()).toBeVisible()
+    await expect(page.getByText("Devinée dans votre page", { exact: false }).first()).toBeVisible()
     // Ce qui est à faire n'est pas répété dans la grille dessous (chaque création apparaissait deux fois).
     await expect(page.getByText("Cocktails hivernaux · vendredi 11 décembre")).toHaveCount(1)
     expect(await sansDefilementHorizontal(page)).toBe(false)
@@ -90,7 +90,7 @@ test.describe("Studio", () => {
     await expect(page.locator('input[type="date"]:focus')).toHaveCount(1)
     // Les bandes recouvertes par Instagram se montrent à la demande.
     await page.getByRole("tab", { name: "Story", exact: true }).click()
-    await page.getByRole("button", { name: "Zones Instagram" }).click()
+    await page.getByRole("button", { name: "Voir les zones Instagram" }).click()
     await expect(page.getByText("Barre de réponse")).toBeVisible()
   })
 

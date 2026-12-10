@@ -297,7 +297,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
           <Switch label="Fond blanc (imprimante de bureau)" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ papier: v ? "clair" : "" })} />
-          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Presque pas d&apos;encre, aucun aplat strié. Vos couleurs sont gardées, assombries juste assez pour se lire sur blanc.</p>
+          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
           {page && <Switch label="QR de votre page en bas de l'affiche" checked={!!serveur.faits.qr} disabled={modifie || !depart.actif || enCours === "photo-qr" || (!serveur.faits.qr && !page.publiee)} onChange={v => photoEtQr({ qr: v })} />}
           {page && serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Ce QR ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
           {page && serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
@@ -521,9 +521,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <Button key={f} role="tab" aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
       </div>
-      {FORMATS[format].zoneHaut > 0 && (
-        <Button size="sm" variant={zones ? "secondary" : "ghost"} aria-pressed={zones} onClick={() => setZones(z => !z)} title="Montrer les bandes recouvertes par Instagram">Zones Instagram</Button>
-      )}
       {ecrans > 1 && (
         <div role="group" aria-label="Écran" style={{ display: "flex", gap: 8 }}>
           {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
@@ -548,6 +545,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </span>
         ))}
       </div>
+      {/* Sous l'aperçu, discret : parmi les formats, on le prenait pour un format de plus. */}
+      {FORMATS[format].zoneHaut > 0 && (
+        <button type="button" aria-pressed={zones} onClick={() => setZones(z => !z)}
+          style={{ minHeight: 30, padding: "0 4px", border: 0, background: "none", cursor: "pointer", fontSize: 12.5, color: zones ? "var(--gold, #C9A84C)" : MUTED, textDecoration: "underline", textUnderlineOffset: 3 }}>
+          {zones ? "Masquer les zones Instagram" : "Voir les zones Instagram"}
+        </button>
+      )}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
