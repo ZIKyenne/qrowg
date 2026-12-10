@@ -212,7 +212,8 @@ const pop: Theme = {
     const points: Element[] = []
     for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) points.push(rond(`d_pt${i}${j}`, f, 0.07 + i * 0.045, y0 + 0.02 + j * 0.045 * A(f), 0.008, { fond: "accent", opacite: 0.35 }))
     return [
-      rond("d_rose", f, 0.98, y0 + 0.02, 0.3, { fond: "primaire" }),
+      // Rentré dans l'angle : plus grand et plus bas, il passait sous les titres courts (« Nos horaires », « Ce soir »).
+      rond("d_rose", f, 1.0, y0 - 0.03, 0.25, { fond: "primaire" }),
       rond("d_bleu", f, 0.02, y1 - 0.02, 0.18, { fond: "accent" }),
       D({ id: "d_bande", genre: "pastille", x: 0.62, y: y1 - 0.05, w: 0.5, h: 0.04, fond: "surface", rayon: 0.02, rotation: -14 }),
       ...points,
@@ -301,13 +302,19 @@ const soleil: Theme = {
   etiquette: { forme: "contour", trait: "texte" },
   align: "center", vertical: "bas", liste: "colonnes", separateur: "discret", photo: "plein",
   marge: { x: 0.11, y: 0.03 },
-  decor: (f, c) => [
-    D({ id: "d_ciel", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { de: "fond", vers: "surface", angle: 180 } }),
-    ...(c.photo ? [] : [
-      rond("d_halo", f, 0.5, c.haut + 0.02, 0.46, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.3, versOpacite: 0 } }),
-      rond("d_soleil", f, 0.5, c.haut + 0.02, 0.24, { fond: "primaire", degrade: { de: "primaire", vers: "fond", angle: 180, deOpacite: 0.95, versOpacite: 0.1 } }),
-    ]),
-  ],
+  decor: (f, c) => {
+    // En story, le soleil plus petit et plus haut : à la taille du post, il descendait sur l'étiquette.
+    const story = f === "story" || f === "rappel"
+    const cy = story ? c.haut - 0.01 : c.haut + 0.02
+    const r = story ? 0.17 : 0.24
+    return [
+      D({ id: "d_ciel", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { de: "fond", vers: "surface", angle: 180 } }),
+      ...(c.photo ? [] : [
+        rond("d_halo", f, 0.5, cy, r * 1.9, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.3, versOpacite: 0 } }),
+        rond("d_soleil", f, 0.5, cy, r, { fond: "primaire", degrade: { de: "primaire", vers: "fond", angle: 180, deOpacite: 0.95, versOpacite: 0.1 } }),
+      ]),
+    ]
+  },
 }
 
 // ── 10. Rétro 70 ─────────────────────────────────────────────────────────────
@@ -568,11 +575,8 @@ const snack: Theme = {
       if (i % 2 === 0) els.push(D({ id: `d_dh${i}`, genre: "pastille", x: i * cote, y: yH, w: cote, h, fond: "surface" }))
       if (i % 2 === 1) els.push(D({ id: `d_db${i}`, genre: "pastille", x: i * cote, y: yB, w: cote, h, fond: "surface" }))
     }
-    return [
-      rond("d_eclat", f, 0.88, (c.haut + c.bas) / 2 - 0.18, 0.22, { fond: "primaire", opacite: 0.14 }),
-      rond("d_eclat2", f, 0.1, (c.haut + c.bas) / 2 + 0.2, 0.16, { fond: "primaire", opacite: 0.1 }),
-      ...els,
-    ]
+    // Pas de disques translucides : sur le rouge, ils faisaient des taches sous le texte.
+    return els
   },
 }
 
