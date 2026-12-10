@@ -118,6 +118,9 @@ test.describe("Studio", () => {
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
     // L'affiche A4 n'a jamais été produite : un clic la prépare, sans chercher son bouton.
     await expect(page.getByRole("button", { name: "Préparer le fichier manquant" })).toBeVisible()
+    // Le rappel du jour J s'ajoute à l'agenda : un fichier .ics, fait dans le navigateur.
+    const [ics] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Me le rappeler" }).click()])
+    expect(ics.suggestedFilename()).toBe("rappel-2026-12-12.ics")
   })
 
   test("après une publication : chaque préparation dit où elle en est et quoi faire", async ({ page }) => {

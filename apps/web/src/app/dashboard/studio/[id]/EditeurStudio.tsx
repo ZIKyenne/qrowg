@@ -36,6 +36,7 @@ import { SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
+import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
@@ -415,6 +416,17 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       if (!(e instanceof DOMException && e.name === "AbortError")) toast.error("Partage impossible : téléchargez le fichier.")
     } finally { setEnCours(null) }
   }
+  // « Me le rappeler » : l'agenda du téléphone sonne le jour J (fichier .ics fait ici, rien n'est envoyé).
+  function rappelerDansLAgenda(jour: string) {
+    const ics = rappelIcs({ uid: `${depart.id}-rappel-${jour}`, titre, jour, lien: `${location.origin}/dashboard/studio/${depart.id}`, maintenant: new Date() })
+    if (!ics) { toast.error("Date illisible : corrigez-la dans l'onglet Texte."); return }
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }))
+    const a = document.createElement("a")
+    a.href = url; a.download = `rappel-${jour}.ics`
+    document.body.appendChild(a); a.click(); a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    toast.success("Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
+  }
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
@@ -461,7 +473,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
                 {s?.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
                 {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
-                {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && <span style={{ fontSize: 12, color: MUTED }}>à publier le {jourEcrit(s.echeance)}</span>}
                 {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
                 {s && !passee && s.statut === "a_faire" && (
                   <button type="button" onClick={() => support(s.support, "ecarte")}
@@ -470,6 +481,18 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   </button>
                 )}
               </div>
+              {/* L'échéance du rappel sur sa ligne, avec de quoi ne pas l'oublier. */}
+              {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && (
+                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
+                  À publier le {jourEcrit(s.echeance)}
+                  {!passee && !bloque && (
+                    <button type="button" onClick={() => rappelerDansLAgenda(s.echeance!)}
+                      style={{ minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                      Me le rappeler
+                    </button>
+                  )}
+                </span>
+              )}
               {Array.from({ length: sur }, (_, k) => k + 1).map(n => {
                 const ex = exportDe(f, n)
                 const cle = `export-${f}-${n}`

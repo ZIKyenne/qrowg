@@ -77,7 +77,9 @@ export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: Ex
   }
   if (cas === "pret") return {
     projet: base("s2", "soiree", "soiree-affiche", FAITS.s2),
-    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")],
+    // Le rappel se publie le jour de la soirée : son échéance, comme en base.
+    supports: supports(["story", "post", "rappel"]).map(x => x.support === "rappel" ? { ...x, echeance: FAITS.s2.date } : x), page,
   }
   return {
     projet: base("s1", "soiree", "soiree-affiche", FAITS.s1, { etat: "a_confirmer", a_confirmer: ["date"], alcool: true }),
