@@ -504,13 +504,15 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
             const actif = a.usage === usage
             return (
               <button key={a.usage} type="button" role="radio" aria-checked={actif} onClick={() => choisir(a.usage)}
-                style={{ textAlign: "left", padding: "10px 12px", minHeight: 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 3 }}>
-                <strong style={{ fontSize: 14 }}>{LIBELLE_USAGE[a.usage]}</strong>
-                <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{a.dit}</span>
+                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}>
+                <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25 }}>{LIBELLE_USAGE[a.usage]}</strong>
+                {!compact && <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{a.dit}</span>}
               </button>
             )
           })}
         </div>
+        {/* Téléphone : la description de la seule tuile choisie (sept descriptions remplissaient l'écran). */}
+        {compact && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>{ANNONCES.find(a => a.usage === usage)?.dit}</p>}
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>
