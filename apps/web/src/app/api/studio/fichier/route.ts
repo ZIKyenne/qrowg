@@ -12,7 +12,7 @@ import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
-import { evenement, noterEvenement } from "@/lib/studio/mesures"
+import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -49,12 +49,9 @@ export async function GET(req: NextRequest) {
   // Le premier téléchargement d'une version = un pack récupéré (la clé l'empêche de compter deux fois).
   await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${ex.version}`, ex.user_id, { projet_id: projet, format }))
   // Fichier récupéré, par support et par version ; « partage » = la feuille de partage du téléphone
-  // a été demandée (un signal technique : ce n'est PAS une publication).
-  const via = u.searchParams.get("via") === "partage" ? "partage" : "telechargement"
-  const ne = Date.parse(String((p as Record<string, unknown>).cree_le ?? ""))
-  await noterEvenement(e.admin, evenement("fichier_recupere", `fichier:${projet}:${format}:${ex.version}:${via}`, ex.user_id, {
-    projet_id: projet, format, origine: via, usage: (p as Record<string, unknown>).usage, duree_ms: Number.isFinite(ne) ? Date.now() - ne : null,
-  }))
+  // a été demandée (un signal technique : ce n'est PAS une publication) ; `depuis=afaire` = arrivé par le raccourci.
+  await noterFichierRecupere(e.admin, { projet, version: ex.version, format, userId: ex.user_id, usage: p.usage, creeLe: p.cree_le,
+    origine: origineDuFichier(u.searchParams.get("via"), u.searchParams.get("depuis")) })
 
   const type = ex.fichier?.endsWith(".pdf") ? "application/pdf" : "image/png"
   const nom = String(ex.fichier ?? `creation.${type === "application/pdf" ? "pdf" : "png"}`).replace(/[^a-z0-9.-]/gi, "-")

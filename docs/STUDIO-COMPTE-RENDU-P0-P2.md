@@ -46,6 +46,8 @@ Six événements s'ajoutent dans `studio_evenements`. Ils ne portent aucun conte
 | `date_corrigee` | — | corrections après confirmation |
 | `soiree_choisie` | nouvelle / existante | temps de choix et doublons évités |
 
+Depuis v482, l'origine d'un fichier dit aussi si le gérant est arrivé par le raccourci « À faire » (suffixe `_afaire`, sans migration), et le .zip compte un fichier par support (voie `pack`). Le pilotage compare ainsi « À faire » aux autres entrées à tâche semblable (même usage, même support), comme le demande la première ligne du tableau de mesures.
+
 `mesuresDuParcours` est une fonction pure et testée. Elle est affichée dans `/dashboard/pilotage`, et chaque chiffre est donné avec son échantillon ou son dénominateur.
 
 ### Recette automatisée complémentaire (v481)

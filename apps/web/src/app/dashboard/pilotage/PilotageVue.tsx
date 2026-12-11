@@ -18,7 +18,9 @@ function Parcours({ p }: { p: MesuresParcours }) {
       <h3 style={{ fontSize: 14, margin: "12px 0 4px", color: "var(--ink)" }}>Parcours</h3>
       <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, color: "var(--ink)", lineHeight: 1.8 }}>
         <li>Premier fichier récupéré, depuis la naissance de la création : {p.premierFichier.length ? p.premierFichier.map(f => `${LIBELLE_SUPPORT[f.format] ?? f.format} ${med(f)}`).join(" · ") : "pas encore de donnée"}</li>
+        {p.raccourci.length > 0 && <li>Raccourci « À faire » contre les autres entrées, à tâche semblable : {p.raccourci.map(r => `${(LIBELLE_USAGE as Record<string, string>)[r.usage] ?? r.usage} · ${LIBELLE_SUPPORT[r.format] ?? r.format} — « À faire » ${med(r.afaire)}, autres ${med(r.autre)}`).join(" ; ")}</li>}
         <li>Parcours terminés (un fichier récupéré, puis un support déclaré publié) : {prt(p.parcoursTermines)}</li>
+        <li>… dont le premier fichier est venu de « À faire » : {prt(p.parcoursTerminesDepuisAFaire)}</li>
         <li>Fichiers passés par la feuille de partage (signal technique, pas une publication) : {prt(p.viaPartage)}</li>
         <li>Confirmation de la date, depuis la naissance de la création : {med(p.confirmation)} · corrigée après confirmation : {prt(p.correctionsApresConfirmation)}</li>
         <li>Page modifiée → support redéclaré : {med(p.redeclaration)} · {p.redeclaration.sur} support{p.redeclaration.sur > 1 ? "s" : ""} devenu{p.redeclaration.sur > 1 ? "s" : ""} périmé{p.redeclaration.sur > 1 ? "s" : ""}</li>

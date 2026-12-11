@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { dureeLisible, evenement, estSecondeCreationAutreJour, mesuresDuParcours, mesuresDuStudio, NOMS_EVENEMENTS, type LigneEvenement } from "./mesures"
+import { dureeLisible, evenement, origineDuFichier, estSecondeCreationAutreJour, mesuresDuParcours, mesuresDuStudio, NOMS_EVENEMENTS, type LigneEvenement } from "./mesures"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
@@ -136,5 +136,36 @@ describe("le parcours (v480)", () => {
     expect(dureeLisible(7 * 60e3)).toBe("7 min")
     expect(dureeLisible(3 * H)).toBe("3 h")
     expect(dureeLisible(2.5 * J)).toBe("2,5 j")
+  })
+})
+
+describe("le raccourci « À faire » (cahier, ligne 1)", () => {
+  const T0 = Date.parse("2026-11-01T10:00:00Z")
+  const f = (projet_id: string, format: string, usage: string, origine: string, duree_ms: number, t = T0): LigneEvenement =>
+    ({ nom: "fichier_recupere", user_id: "u", projet_id, format, usage, origine, duree_ms, cree_le: new Date(t).toISOString() })
+
+  it("la voie et l'entrée se lisent dans l'origine, sans champ de plus", () => {
+    expect(origineDuFichier("partage", "afaire")).toBe("partage_afaire")
+    expect(origineDuFichier(null, null)).toBe("telechargement")
+    expect(origineDuFichier("n'importe", "ailleurs")).toBe("telechargement")
+    expect(origineDuFichier(null, "afaire", true)).toBe("pack_afaire")
+    expect(evenement("fichier_recupere", "k", "u", { origine: "partage_afaire" }).origine).toBe("partage_afaire")
+  })
+
+  it("compare sur des tâches semblables (même usage, même support), au premier fichier de chaque création", () => {
+    const p = mesuresDuParcours([
+      f("p1", "story", "soiree", "telechargement_afaire", 60e3),
+      f("p1", "story", "soiree", "telechargement", 1e9, T0 + 1),
+      f("p2", "story", "soiree", "telechargement_afaire", 120e3),
+      f("p3", "story", "soiree", "partage", 600e3),
+      f("p4", "post", "fermeture", "pack", 300e3),
+      { nom: "publication_declaree", user_id: "u", projet_id: "p1", format: "story", origine: "premiere", cree_le: new Date(T0 + 5).toISOString() },
+    ], new Date(T0 + 30 * 864e5))
+    expect(p.raccourci).toEqual([
+      { usage: "soiree", format: "story", afaire: { ms: 90e3, n: 2 }, autre: { ms: 600e3, n: 1 } },
+      { usage: "fermeture", format: "post", afaire: { ms: null, n: 0 }, autre: { ms: 300e3, n: 1 } },
+    ])
+    expect(p.parcoursTerminesDepuisAFaire).toEqual({ a: 1, sur: 2, pct: 50 })
+    expect(p.viaPartage).toEqual({ a: 1, sur: 5, pct: 20 })
   })
 })

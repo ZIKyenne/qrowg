@@ -7,8 +7,9 @@
 //                               le signe qu'un commerce revient, une fois par compte
 //
 // Et le parcours (v480), pour distinguer ce que le code SAIT de ce que le gérant DIT :
-//   fichier_recupere      un fichier téléchargé (origine telechargement | partage : la feuille de
-//                         partage ouverte n'est qu'un signal technique, pas une publication)
+//   fichier_recupere      un fichier téléchargé (origine telechargement | partage | pack : la feuille de
+//                         partage ouverte n'est qu'un signal technique, pas une publication ;
+//                         suffixe `_afaire` quand le gérant est arrivé par le raccourci « À faire »)
 //                         — duree_ms = depuis la naissance de la création
 //   publication_declaree  « publié » déclaré (origine premiere | redeclaration) — c'est une
 //                         DÉCLARATION, jamais une preuve ; les scans du QR se lisent ailleurs
@@ -64,6 +65,23 @@ export async function noterEvenement(admin: any, e: Evenement): Promise<void> {
   try { await admin.from("studio_evenements").insert({ ...e, cree_le: new Date().toISOString() }) } catch { /* la mesure ne casse rien */ }
 }
 
+/** Par où le fichier est sorti, et si le gérant venait du raccourci « À faire ». */
+export type Voie = "telechargement" | "partage" | "pack"
+export function origineDuFichier(via: string | null, depuis: string | null, pack = false): string {
+  const voie: Voie = pack ? "pack" : via === "partage" ? "partage" : "telechargement"
+  return depuis === "afaire" ? `${voie}_afaire` : voie
+}
+const voieDe = (origine: string | null | undefined) => (origine ?? "").replace(/_afaire$/, "")
+const depuisAFaire = (origine: string | null | undefined) => (origine ?? "").endsWith("_afaire")
+
+/** Un fichier récupéré, par création, support, version et voie (la clé l'empêche de compter deux fois). */
+export async function noterFichierRecupere(admin: any, f: { projet: string; version: number; format: string; userId: string; usage?: string | null; creeLe?: string | null; origine: string }): Promise<void> {
+  const ne = Date.parse(String(f.creeLe ?? ""))
+  await noterEvenement(admin, evenement("fichier_recupere", `fichier:${f.projet}:${f.format}:${f.version}:${f.origine}`, f.userId, {
+    projet_id: f.projet, format: f.format, origine: f.origine, usage: f.usage, duree_ms: Number.isFinite(ne) ? Date.now() - ne : null,
+  }))
+}
+
 /** La deuxième création, un autre jour : à noter si la PREMIÈRE création exportée de ce compte date d'un autre jour civil. */
 export function estSecondeCreationAutreJour(premier: { projet_id?: string | null; cree_le: string } | null, projetId: string, maintenant: Date): boolean {
   if (!premier || !premier.projet_id || premier.projet_id === projetId) return false
@@ -96,8 +114,15 @@ export type Part = { a: number; sur: number; pct: number | null }
 export type MesuresParcours = {
   /** Naissance de la création → premier fichier récupéré, par support (un projet compte une fois par support). */
   premierFichier: ({ format: string } & Mediane)[]
+  /**
+   * Le raccourci « À faire » comparé aux autres entrées, sur des tâches semblables
+   * (même usage, même support) : premier fichier, médiane et échantillon de chaque côté.
+   */
+  raccourci: { usage: string; format: string; afaire: Mediane; autre: Mediane }[]
   /** Créations dont un fichier a été récupéré ET dont au moins un support est déclaré publié. */
   parcoursTermines: Part
+  /** La même proportion, pour les créations dont le premier fichier est venu du raccourci « À faire ». */
+  parcoursTerminesDepuisAFaire: Part
   /** Fichiers récupérés via la feuille de partage (signal technique) / tous les fichiers récupérés. */
   viaPartage: Part
   /** Naissance de la création → première confirmation de la date. */
@@ -165,10 +190,17 @@ export function mesuresDuParcours(lignes: readonly LigneEvenement[], maintenant:
   const fichiers = de("fichier_recupere"), declares = de("publication_declaree")
 
   const parSupport = new Map<string, LigneEvenement[]>()
+  const semblables = new Map<string, { afaire: LigneEvenement[]; autre: LigneEvenement[] }>()
   for (const l of premiers(fichiers, l => (l.projet_id && l.format ? `${l.projet_id}:${l.format}` : null))) {
     parSupport.set(l.format!, [...(parSupport.get(l.format!) ?? []), l])
+    const k = `${l.usage ?? "?"}|${l.format}`
+    const g = semblables.get(k) ?? { afaire: [], autre: [] }
+    ;(depuisAFaire(l.origine) ? g.afaire : g.autre).push(l)
+    semblables.set(k, g)
   }
   const avecFichier = new Set(fichiers.map(l => l.projet_id).filter(Boolean))
+  const premierParProjet = premiers(fichiers, l => l.projet_id ?? null)
+  const viaAFaire = new Set(premierParProjet.filter(l => depuisAFaire(l.origine)).map(l => l.projet_id))
   const avecDeclaration = new Set(declares.map(l => l.projet_id).filter(Boolean))
 
   const confirmees = premiers(de("date_confirmee"), l => l.projet_id ?? null)
@@ -204,8 +236,11 @@ export function mesuresDuParcours(lignes: readonly LigneEvenement[], maintenant:
 
   return {
     premierFichier: [...parSupport].map(([format, ls]) => ({ format, ...medianeDe(ls) })).sort((a, b) => b.n - a.n),
+    raccourci: [...semblables].map(([k, g]) => { const [usage, format] = k.split("|"); return { usage, format, afaire: medianeDe(g.afaire), autre: medianeDe(g.autre) } })
+      .sort((a, b) => b.afaire.n + b.autre.n - (a.afaire.n + a.autre.n)),
     parcoursTermines: part([...avecFichier].filter(id => avecDeclaration.has(id)).length, avecFichier.size),
-    viaPartage: part(fichiers.filter(l => l.origine === "partage").length, fichiers.length),
+    parcoursTerminesDepuisAFaire: part([...viaAFaire].filter(id => avecDeclaration.has(id)).length, viaAFaire.size),
+    viaPartage: part(fichiers.filter(l => voieDe(l.origine) === "partage").length, fichiers.length),
     confirmation: medianeDe(confirmees),
     correctionsApresConfirmation: part(corrigees.size, confirmeesIds.size),
     redeclaration: { ms: mediane(delais), n: delais.length, sur: relus.length },

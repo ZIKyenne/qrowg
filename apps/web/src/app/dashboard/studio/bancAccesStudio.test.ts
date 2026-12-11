@@ -213,6 +213,11 @@ describe("Studio — cloisonnement", () => {
       expect(await z.file("fermeture-24-decembre-story-v1.png")!.async("string")).toBe("PNG-ALICE")
       expect(await z.file("legende-instagram.txt")!.async("string")).toMatch(/24/)
     }
+    // Mesure : le .zip compte un fichier récupéré par support (voie « pack »), une fois ; « À faire » se lit dans l'origine.
+    expect(banc.base.studio_evenements.filter((x: any) => x.nom === "fichier_recupere").map((x: any) => [x.cle, x.origine]))
+      .toEqual([[`fichier:${P}:story:1:pack`, "pack"]])
+    expect((await toutTelecharger(new Request(`https://qrowg.test/api/studio/pack?projet=${P}&depuis=afaire`) as any)).status).toBe(200)
+    expect(banc.base.studio_evenements.filter((x: any) => x.nom === "fichier_recupere").at(-1)).toMatchObject({ origine: "pack_afaire", format: "story" })
     // Une version sans fichier prêt : rien à emballer.
     banc.base.studio_projets[0].version = 2
     expect((await pack()).status).toBe(404)

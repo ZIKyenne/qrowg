@@ -20,7 +20,7 @@ test.describe("Studio", () => {
     await expect(region.getByRole("link", { name: /^Ouvrir la story/ })).toHaveCount(0)
     await expect(region.getByText(/à vérifier|Dans votre page/).first()).toBeVisible()
     // P1.1 : « Relire » ouvre la création SUR la relecture.
-    await expect(region.getByRole("link", { name: "Relire" }).first()).toHaveAttribute("href", /\?ouvrir=alcool$/)
+    await expect(region.getByRole("link", { name: "Relire" }).first()).toHaveAttribute("href", /\?ouvrir=alcool&depuis=afaire$/)
     // P1.7 : plus de « Corriger » redondant à côté de « Confirmer ».
     await expect(region.getByRole("link", { name: "Corriger" })).toHaveCount(0)
     // La frise « À venir » : les prochains jours, dans l'ordre, sans le programme (une période).
@@ -125,6 +125,13 @@ test.describe("Studio", () => {
   test("P1.1 : ?ouvrir=format:rappel montre le rappel dans l'aperçu", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=pret&ouvrir=format%3Arappel")
     await expect(page.getByRole("tab", { name: /rappel/i })).toHaveAttribute("aria-selected", "true")
+  })
+
+  test("mesure : arrivé par « À faire », les téléchargements le disent ; sinon non", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret&depuis=afaire")
+    await expect(page.locator('a[href*="/api/studio/"]').first()).toHaveAttribute("href", /depuis=afaire/)
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    await expect(page.locator('a[href*="/api/studio/"]').first()).not.toHaveAttribute("href", /depuis=/)
   })
 
   test("P2.2 : « Prévoir pour… » propose un jour entre aujourd'hui et la soirée", async ({ page }) => {

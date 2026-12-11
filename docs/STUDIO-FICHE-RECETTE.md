@@ -116,6 +116,7 @@ Dans `/dashboard/pilotage`, bloc « Studio » puis « Parcours » :
 | 8.3 | « Confirmation de la date » a n ≥ 1, et « corrigée après confirmation » est au moins à 1 après le test 2.4 | |
 | 8.4 | « Page modifiée → support redéclaré » a n ≥ 1 après le test 6 | |
 | 8.5 | « Choix d'une soirée » a n ≥ 1 | |
+| 8.6 | Après un téléchargement fait depuis « Ouvrir la prochaine action » : la ligne « Raccourci « À faire » » montre n ≥ 1 côté « À faire » | |
 
 ---
 

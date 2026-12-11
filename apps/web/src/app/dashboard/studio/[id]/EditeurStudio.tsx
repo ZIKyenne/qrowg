@@ -96,6 +96,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [ecran, setEcran] = useState(390)
   const [hauteur, setHauteur] = useState(760)
   useEffect(() => { const lire = () => { setEcran(window.innerWidth); setHauteur(window.innerHeight) }; lire(); window.addEventListener("resize", lire); return () => window.removeEventListener("resize", lire) }, [])
+  // Mesure seulement : arrivé par le raccourci « À faire » ? Transmis aux téléchargements, rien d'autre.
+  const [depuis, setDepuis] = useState("")
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("depuis") === "afaire") setDepuis("&depuis=afaire") }, [])
   // P1.1 : « À faire » ouvre la création SUR ce qui bloque (?ouvrir=date|alcool|photo|conflit|retrait|echec)
   // ou sur le support à publier (?ouvrir=format:rappel) : la ligne est dépliée, montrée, son bouton a le focus.
   useEffect(() => {
@@ -476,7 +479,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   async function partager(f: FormatId, n: number) {
     setEnCours(`partage-${f}-${n}`); setRepliPartage(null)
     try {
-      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage`)
+      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage${depuis}`)
       if (!r.ok) throw new Error()
       const b = await r.blob()
       const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"
@@ -524,7 +527,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </Button>
       )}
       {prets > 1 && !modifie && !bloque && (
-        <ButtonLink href={`/api/studio/pack?projet=${depart.id}`} variant="secondary" fullWidth>
+        <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="secondary" fullWidth>
           {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
         </ButtonLink>
       )}
@@ -625,12 +628,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                       <>
                         {bloque
                           ? <Button size="sm" variant="secondary" disabled title="Réglez d'abord « Avant de publier »">Télécharger</Button>
-                          : <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>}
+                          : <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
                         {partageable && !bloque && <Button size="sm" variant="ghost" loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
                         {repliPartage === `${f}-${n}` && !bloque && (
                           <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
                             Téléchargez l&apos;image, puis ouvrez Instagram.
-                            <ButtonLink size="sm" variant="ghost" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger l&apos;image</ButtonLink>
+                            <ButtonLink size="sm" variant="ghost" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger l&apos;image</ButtonLink>
                           </span>
                         )}
                       </>

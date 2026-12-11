@@ -101,8 +101,9 @@ export type Etape = {
 }
 
 /** P1.1 : le lien qui ouvre la création SUR ce qu'il y a à faire. */
+/** Le lien d'une étape de « À faire » ; `depuis=afaire` sert seulement à la mesure du raccourci. */
 export const lienDEtape = (id: string, e: Pick<Etape, "cible"> | null | undefined) =>
-  `/dashboard/studio/${id}${e?.cible ? `?ouvrir=${encodeURIComponent(e.cible)}` : ""}`
+  `/dashboard/studio/${id}?${e?.cible ? `ouvrir=${encodeURIComponent(e.cible)}&` : ""}depuis=afaire`
 
 /** Le support à ouvrir en premier, dans l'ordre où on publie. */
 const ORDRE_DE_PUBLICATION = ["story", "post", "affiche", "rappel"] as const

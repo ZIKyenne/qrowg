@@ -15,12 +15,13 @@ import { BUCKET } from "@/lib/studio/moteur"
 import { legende } from "@/lib/studio/modeles"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { slugifyBase } from "@/lib/slug"
-import { evenement, noterEvenement } from "@/lib/studio/mesures"
+import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export async function GET(req: NextRequest) {
-  const projet = new URL(req.url).searchParams.get("projet") ?? ""
+  const u = new URL(req.url)
+  const projet = u.searchParams.get("projet") ?? ""
   if (!UUID.test(projet)) return NextResponse.json({ error: "Demande invalide." }, { status: 400 })
   const e = await espaceStudio()
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ces fichiers." }, { status: 401 })
@@ -51,6 +52,11 @@ export async function GET(req: NextRequest) {
   const contenu = await zip.generateAsync({ type: "uint8array", compression: "STORE" })
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).in("id", prets.map(x => x.id))
   await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${p.version}`, p.user_id, { projet_id: projet }))
+  // Le .zip livre chaque support : chacun est un fichier récupéré (voie « pack »).
+  const origine = origineDuFichier(null, u.searchParams.get("depuis"), true)
+  for (const format of new Set(prets.map(x => x.format))) {
+    await noterFichierRecupere(e.admin, { projet, version: p.version, format, userId: p.user_id, usage: p.usage, creeLe: p.cree_le, origine })
+  }
 
   const base = slugifyBase(titreDuProjet({ usage: p.usage, faits: p.faits ?? {} })) || "creation"
   return new NextResponse(contenu as unknown as BodyInit, {

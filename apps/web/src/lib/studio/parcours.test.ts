@@ -139,8 +139,8 @@ describe("P1.1 — le lien d'une étape ouvre la décision qui bloque", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: [], photoAAttester: true })).toMatchObject({ cible: "photo" })
     expect(prochaineEtape({ etat: "conflit", aFaire: [] })).toMatchObject({ action: "Choisir quel texte garder", cible: "conflit" })
     expect(prochaineEtape({ etat: "source_annulee", aFaire: [] })).toMatchObject({ cible: "retrait" })
-    expect(lienDEtape("abc", { cible: "format:rappel" })).toBe("/dashboard/studio/abc?ouvrir=format%3Arappel")
-    expect(lienDEtape("abc", null)).toBe("/dashboard/studio/abc")
+    expect(lienDEtape("abc", { cible: "format:rappel" })).toBe("/dashboard/studio/abc?ouvrir=format%3Arappel&depuis=afaire")
+    expect(lienDEtape("abc", null)).toBe("/dashboard/studio/abc?depuis=afaire")
   })
 })
 
