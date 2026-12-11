@@ -8,7 +8,7 @@ import { describe, it, expect } from "vitest"
 
 import { THEMES, themeDe } from "./index"
 import { MODELES, MODELES_THEMES, COLLECTIONS, collectionDes, modele, sceneDuProjet, ecransDu } from "../modeles"
-import { controlesDeScene, type FormatId } from "../scene"
+import { controlesDeScene, lisibles, seuilDeLecture, type FormatId } from "../scene"
 import { identiteDeLaPage } from "../identite"
 import { MENTION_ALCOOL } from "../projets"
 import { USAGES_STUDIO } from "../preferences"
@@ -69,6 +69,35 @@ describe("banque de styles", () => {
       const c = COLLECTIONS.find(x => x.id === t.id)!
       expect(c.ambiance).toBe(t.ambiance)
       expect(collectionDes(c.modeles)?.id).toBe(t.id)
+    }
+  })
+
+  // Mesuré le 11 déc. : l'accent des styles écrivait jours, dates, signature et
+  // mention sanitaire entre 2,75 et 4,4 ; l'heure d'un programme « Affiche » en
+  // rouge sur son soleil rouge (1,0). La scène partagée corrige ; ici, on vérifie
+  // que plus rien ne reste à corriger, palette du style comme couleurs de la page.
+  it("lisibilité : chaque texte tient son seuil sur ce qui est sous lui, dans tous les modèles", () => {
+    const SNACK = identiteDeLaPage({ title: "Snack", theme: { bg: "#C8102E", text: "#FFFFFF", primary: "#FFD23F", accent: "#FFD23F", muted: "#FFD6D6" } }, [])
+    for (const m of MODELES) for (const f of m.formats as FormatId[]) for (const id of [RF, SNACK]) for (const couleurs of [undefined, "page"]) {
+      const fx = { ...faits(m.usage, f, DENSE[m.usage] ?? {}), ...(couleurs ? { couleurs } : {}) }
+      for (let e = 1; e <= ecransDu(m, f, fx); e++) {
+        const s = sceneDuProjet(m, f, fx, id, {}, { ecran: e } as never)
+        expect(lisibles(s.elements, s.fond, s.w), `${m.id}/${f}/${couleurs ?? "style"}`).toEqual(s.elements)
+      }
+    }
+  })
+
+  it("lisibilité : l'heure d'un programme « Affiche » ne se perd plus dans le soleil ; la mention sanitaire se lit comme un petit texte", () => {
+    const m = modele("affiche-programme", "programme")!
+    // Un programme court : la première heure tombe dans le disque du décor.
+    const s = sceneDuProjet(m, "post", faits("programme", "post", { nombre: "2", e1_date: "2026-12-05", e1_titre: "Quiz", e1_heure: "21h", e2_date: "2026-12-12", e2_titre: "Karaoké", e2_heure: "21h" }), RF)
+    const heure = s.elements.find(x => x.id === "l1_info")!
+    const soleil = s.elements.find(x => x.id === "d_soleil")!
+    expect(rapportContraste(heure.couleur, soleil.fond!) ?? 0).toBeGreaterThanOrEqual(seuilDeLecture(heure, s.w))
+    for (const t of THEMES) for (const f of ["story", "post", "a4"] as const) {
+      const sc = sceneDuProjet(modele(`${t.id}-soiree`, "soiree")!, f, faits("soiree", f, DENSE.soiree), RF)
+      const mention = sc.elements.find(x => x.id === "mention")
+      if (mention?.lignes.length) expect(seuilDeLecture(mention, sc.w), `${t.id}/${f}`).toBe(4.5)
     }
   })
 

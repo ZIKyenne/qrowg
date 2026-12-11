@@ -17,6 +17,7 @@
 import type { Identite } from "./identite"
 import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "./typo"
+import { couleurQuiTient } from "./papier"
 
 export type FormatId = "story" | "post" | "rappel" | "a4"
 
@@ -287,7 +288,59 @@ export function composer(
       ...(e.genre === "photo" ? { photo: { src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1) }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }
-  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: poses }
+  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: lisibles(poses, c.fond, f.w) }
+}
+
+/**
+ * Le contraste qu'un texte doit tenir (WCAG) : 4,5 pour le texte courant, 3
+ * pour le grand. Une story de 1080 px se lit sur un écran d'environ 390 px :
+ * « grand » = 6 % de la largeur au moins (≈ 24 px affichés), 4,8 % en gras.
+ */
+export function seuilDeLecture(e: Pick<ElementPose, "taille" | "poids">, largeur: number): number {
+  const t = e.taille / largeur
+  return t >= 0.06 || (e.poids === 600 && t >= 0.048) ? 3 : 4.5
+}
+
+const contient = (x: ElementPose, px: number, py: number) => {
+  if (px < x.x || px > x.x + x.w || py < x.y || py > x.y + x.h) return false
+  // Un disque (rayon ≥ moitié du côté) : le coin de sa boîte n'est pas sous lui.
+  if (x.rayon * 2 < Math.min(x.w, x.h) - 1) return true
+  const dx = (px - x.x - x.w / 2) / (x.w / 2), dy = (py - x.y - x.h / 2) / (x.h / 2)
+  return dx * dx + dy * dy <= 1
+}
+
+/**
+ * Chaque texte se lit sur ce qui est VRAIMENT sous lui : son propre fond, sinon
+ * la dernière forme pleine posée avant lui à l'endroit où il s'écrit (là où
+ * l'alignement le met, pas le centre de sa boîte), sinon le fond de la scène.
+ * Sous le seuil, sa couleur est rapprochée du noir ou du blanc juste assez,
+ * teinte gardée. Mesuré le 11 déc. : l'accent des styles portait des jours,
+ * des dates, la signature et la mention sanitaire entre 2,75 et 4,4 ; l'heure
+ * d'un programme « Affiche » s'écrivait en rouge sur son soleil rouge (1,0).
+ * Sous une photo, un dégradé ou une forme translucide, le fond réel est
+ * inconnu : on n'y touche pas.
+ */
+export function lisibles(poses: readonly ElementPose[], fondScene: string, largeur: number): ElementPose[] {
+  return poses.map((e, i) => {
+    if (e.genre !== "texte" || !e.lignes.length) return e
+    let fonds: string[]
+    if (e.fond) fonds = [e.fond]
+    else {
+      const larg = Math.min(e.w, Math.max(...e.lignes.map(l => l.length)) * (e.taille * 0.55 + e.espacement))
+      const x0 = e.align === "left" ? e.x : e.align === "right" ? e.x + e.w - larg : e.x + (e.w - larg) / 2
+      const hTexte = Math.min(e.h, e.lignes.length * e.taille * e.interligne)
+      const y0 = e.y + (e.h - hTexte) / 2
+      const ys = hTexte > e.taille * 1.5 ? [y0 + e.taille / 2, y0 + hTexte - e.taille / 2] : [y0 + hTexte / 2]
+      const sous: (ElementPose | null)[] = []
+      for (const py of ys) for (const px of [x0 + 2, x0 + larg / 2, x0 + larg - 2]) {
+        sous.push(poses.slice(0, i).filter(x => x.genre !== "texte" && x.genre !== "qr" && (x.fond || x.genre === "photo") && contient(x, px, py)).pop() ?? null)
+      }
+      if (sous.some(x => x && (x.genre === "photo" || x.degrade || (x.opacite ?? 1) < 1 || x.rotation))) return e
+      fonds = [...new Set(sous.map(x => x?.fond ?? fondScene))]
+    }
+    const couleur = couleurQuiTient(e.couleur, fonds, seuilDeLecture(e, largeur))
+    return couleur === e.couleur ? e : { ...e, couleur }
+  })
 }
 
 export type Alerte = { element: string; niveau: "bloquant" | "attention"; phrase: string }

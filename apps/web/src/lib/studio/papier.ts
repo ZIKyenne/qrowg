@@ -16,6 +16,27 @@ export function assombrirJusqua(couleur: string, fond: string, cible: number): s
   return "#111111"
 }
 
+/**
+ * `couleur`, ou au plus près d'elle (mêlée de noir ou de blanc, la teinte
+ * gardée), jusqu'à tenir `cible` sur CHACUN des `fonds` — un texte à cheval
+ * sur deux aplats doit se lire sur les deux. À défaut, blanc ou presque noir,
+ * le meilleur des deux. Module PUR.
+ */
+export function couleurQuiTient(couleur: string, fonds: readonly string[], cible: number): string {
+  const pire = (c: string) => Math.min(...fonds.map(f => rapportContraste(c, f) ?? 0))
+  if (!fonds.length || pire(couleur) >= cible) return couleur
+  const m = /^#?([0-9a-f]{6})$/i.exec(couleur.length === 4 ? `#${[...couleur.slice(1)].map(x => x + x).join("")}` : couleur)
+  if (m) {
+    const rgb = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16))
+    const vers = (cible: number, k: number) => "#" + rgb.map(v => Math.round(v + (cible - v) * k).toString(16).padStart(2, "0")).join("")
+    for (let k = 0.05; k <= 1.0001; k += 0.05) {
+      const ok = [vers(0, k), vers(255, k)].filter(c => pire(c) >= cible).sort((a, b) => pire(b) - pire(a))
+      if (ok.length) return ok[0]
+    }
+  }
+  return pire("#FFFFFF") >= pire("#111111") ? "#FFFFFF" : "#111111"
+}
+
 export const PAPIER = "#FFFFFF"
 
 /**

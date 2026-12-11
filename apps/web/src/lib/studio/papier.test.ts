@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { assombrirJusqua, couleursPapier, PAPIER } from "./papier"
+import { assombrirJusqua, couleurQuiTient, couleursPapier, PAPIER } from "./papier"
 import { rapportContraste } from "@/lib/contrasteQr"
 import { MODELES, sceneDuProjet, couleursDuModele } from "./modeles"
 import type { Identite } from "./identite"
@@ -57,5 +57,20 @@ describe("l'A4 « papier » dans la scène", () => {
     const fond = base.fond // la page, ou la palette du style
     for (const f of m.formats.filter(f => f !== "a4")) expect(sceneDuProjet(m, f, { ...faits, papier: "clair" }, identite).fond).toBe(fond)
     expect(sceneDuProjet(m, "a4", faits, identite).fond).toBe(fond)
+  })
+})
+
+describe("couleurQuiTient", () => {
+  it("garde une couleur qui tient ; sinon la rapproche du noir ou du blanc, teinte gardée", () => {
+    expect(couleurQuiTient("#FFFFFF", ["#0B0B0B"], 4.5)).toBe("#FFFFFF")
+    const rouge = couleurQuiTient("#C8102E", ["#0B0B0B"], 4.5)
+    expect(c(rouge, "#0B0B0B")).toBeGreaterThanOrEqual(4.5)
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(rouge.slice(i, i + 2), 16))
+    expect(r).toBeGreaterThan(g); expect(r).toBeGreaterThan(b) // encore rouge, pas gris
+  })
+  it("tient sur CHAQUE fond d'un texte à cheval ; à défaut, blanc ou presque noir", () => {
+    const x = couleurQuiTient("#E2361C", ["#E2361C", "#F1ECE2"], 4.5)
+    expect(Math.min(c(x, "#E2361C"), c(x, "#F1ECE2"))).toBeGreaterThanOrEqual(4.5)
+    expect(["#FFFFFF", "#111111"]).toContain(couleurQuiTient("#777777", ["#000000", "#FFFFFF"], 7))
   })
 })
