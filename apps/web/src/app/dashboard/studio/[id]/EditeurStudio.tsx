@@ -25,6 +25,7 @@ import { Input, Textarea, Select } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
 import Vignette from "@/components/Vignette"
 import { Tabs } from "@/components/ui/Tabs"
+import { Modal } from "@/components/ui/Modal"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { carteCliquable } from "@/lib/useFermetureModale"
@@ -49,7 +50,7 @@ export type ProjetInitial = {
   version: number; etat: string; source_type: string; actif: boolean
   a_confirmer: string[]; alcool: boolean; relu_version: number | null
 }
-export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null }
+export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null; telecharge_le?: string | null }
 export type SupportVu = { support: string; statut: string; version_publiee: number | null; a_relire: boolean; echeance: string | null }
 /** Ce que la page du projet offre : ses photos publiées, son adresse, l'état de son QR. */
 export type PageVue = { titre: string; photos: string[]; lien: string | null; publiee: boolean; suivi: boolean; qrAJour: boolean }
@@ -88,6 +89,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [photoProposee, setPhotoProposee] = useState<string | null>(null)
   // P1.2 : partage impossible sur cet appareil → on dit quoi faire, sous le fichier concerné.
   const [repliPartage, setRepliPartage] = useState<string | null>(null)
+  // UX §4 : un fichier récupéré (téléchargé ou partagé) fait passer « C'est publié » au premier plan.
+  const [recuperes, setRecuperes] = useState<Set<string>>(() => new Set())
+  const recuperer = (f: FormatId, n: number) => setRecuperes(x => new Set(x).add(`${f}-${n}`))
+  const [agrandi, setAgrandi] = useState(false)
   // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
   const [prevoir, setPrevoir] = useState(false)
   const [jourPrevu, setJourPrevu] = useState("")
@@ -272,8 +277,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const etat = etiquetteDEtat(serveur.etat, serveur.a_confirmer, { passee })
   // Sur téléphone, l'aperçu tient en entier dans ~46 % de la hauteur : les réglages restent à portée de pouce.
   // Sur ordinateur, il tient dans la fenêtre (il reste collé pendant qu'on fait défiler le panneau).
+  // UX §4 : sur téléphone, l'aperçu est COMPACT (≈ 30 % de la hauteur) pour ne pas repousser le premier
+  // geste de publication ; « Agrandir l'aperçu » montre le visuel entier. Dans Style, on touche les éléments : plus grand.
   const largeurApercu = mobile
-    ? Math.max(180, Math.floor(Math.min(340, ecran - 32, (hauteur * 0.46 * FORMATS[format].w) / FORMATS[format].h)))
+    ? Math.max(120, Math.floor(Math.min(340, ecran - 32, (hauteur * (panneau === "mise_en_page" ? 0.46 : 0.3) * FORMATS[format].w) / FORMATS[format].h)))
     : Math.floor(Math.min(format === "post" || format === "a4" ? 420 : 340, ((hauteur - 140) * FORMATS[format].w) / FORMATS[format].h))
   const bloquantsDe = (f: FormatId, n: number) => modifie ? [] : controlesDeScene(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: n, aConfirmer: serveur.a_confirmer }))
     .filter(a => a.niveau === "bloquant").map(a => a.phrase)
@@ -487,6 +494,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       await navigator.clipboard?.writeText(texteLegende).catch(() => {})
       if (navigator.canShare && !navigator.canShare({ files: [fichier] })) throw new Error("fichiers")
       await navigator.share({ files: [fichier], title: titre })
+      recuperer(f, n)
       toast.success("Légende copiée : collez-la sous la publication")
     } catch (e) {
       // Annulé par la personne : rien à dire. Sinon, le geste qui marche partout.
@@ -520,25 +528,30 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </span>
         </div>
       )}
-      {/* Tout d'un coup : un .zip des fichiers prêts et la légende (avant : un téléchargement par fichier). */}
-      {manquants.length > 0 && depart.actif && (
-        <Button variant={prets ? "ghost" : "secondary"} fullWidth loading={enCours === "manquants"} disabled={!!enCours && enCours !== "manquants"} onClick={preparerManquants}>
-          {manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
-        </Button>
-      )}
-      {prets > 1 && !modifie && !bloque && (
-        <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="secondary" fullWidth>
-          {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
-        </ButtonLink>
-      )}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
         {formatsVus.map((f, i) => {
           const s = supportDe(f)
           const sur = ecransDu(modeleCourant, f, serveur.faits)
-          // Une seule action de poids par fichier : le déclarer publié (ou revenir en arrière).
-          const actionPublie = s && !passee ? (
-            (s.statut !== "publie" || s.a_relire)
-              ? <Button size="sm" variant={s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : "C'est publié"}</Button>
+          // UX §4 : sur le support ACTIF (celui de l'aperçu), UNE action dorée — celle de l'étape où il en est :
+          // préparer → réessayer → partager (sinon télécharger) → « C'est publié » une fois le fichier récupéré.
+          // Les autres supports gardent leurs gestes, sans or. Déclarer reste un geste explicite.
+          const actif = format === f
+          const aDeclarer = !!s && !passee && (s.statut !== "publie" || s.a_relire)
+          const recupere = (n: number) => recuperes.has(`${f}-${n}`) || !!exportDe(f, n)?.telecharge_le
+          const primaireDe = (n: number): "preparer" | "reessayer" | "partager" | "telecharger" | "publie" | null => {
+            if (!actif || passee || modifie) return null
+            const ex = exportDe(f, n)
+            if (!ex) return bloquantsDe(f, n).length ? null : "preparer"
+            if (ex.statut === "echec") return "reessayer"
+            if (ex.statut !== "pret" || bloque) return null
+            if (!recupere(n)) return partageable ? "partager" : "telecharger"
+            return aDeclarer && sur === 1 ? "publie" : null
+          }
+          const toutRecupere = Array.from({ length: sur }, (_, k) => k + 1).every(recupere)
+          // Le déclarer publié (ou revenir en arrière).
+          const actionPublie = (doree: boolean) => s && !passee ? (
+            aDeclarer
+              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : "C'est publié"}</Button>
               : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
           ) : null
           return (
@@ -621,6 +634,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                 const ex = exportDe(f, n)
                 const cle = `export-${f}-${n}`
                 const bloquants = bloquantsDe(f, n)
+                const primaire = primaireDe(n)
                 return (
                   <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
@@ -628,35 +642,52 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                       <>
                         {bloque
                           ? <Button size="sm" variant="secondary" disabled title="Réglez d'abord « Avant de publier »">Télécharger</Button>
-                          : <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
-                        {partageable && !bloque && <Button size="sm" variant="ghost" loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
+                          : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
+                        {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
                         {repliPartage === `${f}-${n}` && !bloque && (
                           <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
                             Téléchargez l&apos;image, puis ouvrez Instagram.
-                            <ButtonLink size="sm" variant="ghost" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger l&apos;image</ButtonLink>
+                            <ButtonLink size="sm" variant="ghost" onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger l&apos;image</ButtonLink>
                           </span>
                         )}
                       </>
                     ) : ex?.statut === "echec" ? (
-                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
+                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
                     ) : ex?.statut === "en_cours" ? (
                       <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Vérifier</Button></>
                     ) : (
-                      <Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>Préparer le fichier</Button>
+                      <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
                     )}
-                    {sur === 1 && actionPublie}
+                    {sur === 1 && actionPublie(primaire === "publie")}
                     {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 13, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
                   </div>
                 )
               })}
-              {sur > 1 && actionPublie && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{actionPublie}</div>}
+              {sur > 1 && s && !passee && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{actionPublie(actif && toutRecupere && aDeclarer && !bloque && !modifie)}</div>}
               </div>
             </li>
           )
         })}
       </ul>
-      {enEchec.length > 1 && (
-        <Button size="sm" variant="secondary" loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
+      {/* UX §4 : les gestes groupés, ensemble et sous le support actif — ils ne lui font plus concurrence. */}
+      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || enEchec.length > 1) && (
+        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
+          {manquants.length > 0 && depart.actif && (
+            <Button variant="secondary" fullWidth loading={enCours === "manquants"} disabled={!!enCours && enCours !== "manquants"} onClick={preparerManquants}>
+              {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
+            </Button>
+          )}
+          {enEchec.length > 1 && (
+            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
+          )}
+          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
+          {prets > 1 && !modifie && !bloque && (
+            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
+              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
+            </ButtonLink>
+          )}
+        </div>
       )}
       <div role="region" aria-labelledby="legende" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
@@ -700,6 +731,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </span>
         ))}
       </div>
+      {/* UX §4 : relire le visuel ENTIER (au toucher ou au clavier) ; la fermeture rend le focus au bouton. */}
+      <button type="button" onClick={() => setAgrandi(true)} aria-haspopup="dialog"
+        style={{ minHeight: 44, padding: "0 10px", border: "1px solid var(--line)", borderRadius: 8, background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--ink)" }}>
+        Agrandir l&apos;aperçu
+      </button>
       {/* Sous l'aperçu, discret : parmi les formats, on le prenait pour un format de plus. */}
       {FORMATS[format].zoneHaut > 0 && (
         <button type="button" aria-pressed={zones} onClick={() => setZones(z => !z)}
@@ -710,6 +746,17 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
+  )
+
+  // La fenêtre « Agrandir l'aperçu » : le visuel entier, aux proportions du format, sans recadrage.
+  const largeurAgrandie = Math.max(160, Math.floor(Math.min(mobile ? ecran - 32 : 560, ((hauteur - (mobile ? 170 : 200)) * FORMATS[format].w) / FORMATS[format].h)))
+  const fenetreAgrandie = (
+    <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}`} maxWidth={largeurAgrandie + 48}
+      footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setAgrandi(false)}>Fermer</Button>}>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <RenduScene scene={scene} largeur={largeurAgrandie} polices={POLICES_APERCU} />
+      </div>
+    </Modal>
   )
 
   const onglets = [{ id: "publier", label: "Publier" }, { id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }]
@@ -761,6 +808,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <Badge tone={etat.ton}>{etat.texte}</Badge>
         <span>{modeleCourant.nom}{versionUtile ? ` · version ${serveur.version}` : ""}{depart.source_type === "manuel" ? " · créée à la main" : ""}</span>
       </span>
+      {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
     </div>
   )
 
@@ -769,9 +817,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingBottom: actions ? "calc(76px + env(safe-area-inset-bottom))" : undefined }}>
         {entete}
         {bandeaux}
-        {apercu}
+        {/* UX §4 : onglets, puis le format actif (aperçu compact), puis la liste des supports. */}
         <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
+        {apercu}
         <div data-panneau-studio>{contenuPanneau}</div>
+        {fenetreAgrandie}
         {actions && (
           <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "var(--surface-2, #121110)", borderTop: "1px solid var(--line)" }}>
             {actions}
@@ -786,13 +836,14 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>{entete}{actions}</div>
       {bandeaux}
       {/* Deux colonnes dès qu'elles tiennent : l'aperçu (collant) à gauche, le panneau à droite. */}
-      <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 1fr) 400px" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 11fr) minmax(400px, 9fr)" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         {apercu}
         <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
           <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
           {contenuPanneau}
         </div>
       </div>
+      {fenetreAgrandie}
     </div>
   )
 }

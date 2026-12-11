@@ -120,7 +120,7 @@ export function StudioAccueil(props: {
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Vos annonces prêtes à publier, à vos couleurs.</p>
       </div>
       {/* UX §3 : la page source se lit dès l'entrée (sélecteur s'il y en a plusieurs). */}
-      {pagesId.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pagesId[0].titre}</strong></p>}
+      {pagesId.length <= 1 && (pagesId[0]?.titre ?? props.pageDeReference?.titre) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pagesId[0]?.titre ?? props.pageDeReference?.titre}</strong></p>}
       {pagesId.length > 1 && (
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: MUTED }}>
           Page

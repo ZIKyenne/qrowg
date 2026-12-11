@@ -150,6 +150,40 @@ test.describe("Studio", () => {
     await expect(page.locator('a[href*="/api/studio/"]').first()).not.toHaveAttribute("href", /depuis=/)
   })
 
+  test("UX §4 : une seule action dorée dans Publier, sur le support actif ; les gestes groupés à part", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    const panneau = page.locator("[data-panneau-studio]")
+    await expect(panneau.locator(".da-btn-primary")).toHaveCount(1)
+    // Le support actif (la story) porte l'action dorée.
+    await expect(panneau.locator('[data-cible="format:story"] .da-btn-primary')).toHaveCount(1)
+    // Changer de format déplace l'action dorée (re-cliquer tant que la page s'hydrate).
+    await expect(async () => {
+      await page.getByRole("tab", { name: "Post", exact: true }).click()
+      await expect(panneau.locator('[data-cible="format:post"] .da-btn-primary')).toHaveCount(1, { timeout: 1000 })
+    }).toPass()
+    await expect(panneau.locator(".da-btn-primary")).toHaveCount(1)
+    await expect(page.getByRole("group", { name: "Tous les fichiers" })).toBeVisible()
+  })
+
+  test("UX §4 : « Agrandir l'aperçu » montre le visuel entier et rend le focus à la fermeture", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    const bouton = page.getByRole("button", { name: "Agrandir l'aperçu" })
+    const fenetre = page.getByRole("dialog")
+    await expect(async () => { await bouton.click(); await expect(fenetre).toBeVisible({ timeout: 1000 }) }).toPass()
+    await fenetre.getByRole("button", { name: "Fermer", exact: true }).click()
+    await expect(fenetre).toBeHidden()
+    await expect(bouton).toBeFocused()
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+  })
+
+  test("UX §4 : sur téléphone, le premier geste de publication est dans le premier écran", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "disposition téléphone")
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    const geste = page.locator('[data-panneau-studio] .da-btn-primary')
+    // Mesuré une fois la page hydratée (le rendu serveur ne connaît pas l'écran).
+    await expect.poll(async () => { const b = await geste.boundingBox(); return b ? b.y + b.height : Infinity }).toBeLessThanOrEqual(page.viewportSize()!.height)
+  })
+
   test("P2.2 : « Prévoir pour… » propose un jour entre aujourd'hui et la soirée", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
     await page.getByRole("button", { name: "Prévoir pour…" }).click()

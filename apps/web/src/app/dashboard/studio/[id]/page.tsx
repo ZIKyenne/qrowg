@@ -20,7 +20,7 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
   const p = await projetAccessible(e, id)
   if (!p || !modele(p.modele_id, p.usage)) notFound()
   const [{ data: exports }, { data: supports }, ctx] = await Promise.all([
-    e.supabase.from("studio_exports").select("format, ecran, version, statut, fichier, erreur").eq("projet_id", id),
+    e.supabase.from("studio_exports").select("format, ecran, version, statut, fichier, erreur, telecharge_le").eq("projet_id", id),
     e.supabase.from("studio_supports").select("support, statut, version_publiee, a_relire, echeance").eq("projet_id", id),
     contexteDeLaPage(e, p.page_id),
   ])
