@@ -1,6 +1,6 @@
 # Studio QRowg — compte rendu de livraison P0 → P2, mesures, cadrage P3
 
-Livré du 9 au 11 décembre 2026, commits v473 → v481 sur `main`. Rien n'est poussé ni déployé : le push, l'application de la migration et la mise en production restent des gestes du propriétaire.
+Livré du 9 au 11 décembre 2026, commits v473 → v481 sur `main`. **État au 11/12 :** poussé par le propriétaire, v480 en production (Vercel READY, aucune erreur d'exécution sur 6 h), migration appliquée (contrainte et index vérifiés en lecture seule), premier événement `date_confirmee` enregistré en production.
 
 ---
 
@@ -125,15 +125,15 @@ Voir `docs/STUDIO-P3-CADRAGE.md`.
 - **Migration unique :** `supabase/migrations/20261211090000_studio_evenements_parcours.sql`.
   - Elle est additive : elle élargit la contrainte `nom` de `studio_evenements` et ajoute un index partiel `(projet_id, nom)`.
   - Les lignes existantes restent valides.
-  - **Elle n'est pas appliquée.** Tant qu'elle ne l'est pas, la base refuse les nouveaux événements, `noterEvenement` les ignore sans erreur et le pilotage affiche « pas encore de donnée ».
+  - **Appliquée le 11/12** par le propriétaire : `studio_evenements_nom_check` contient les 11 noms, l'index `studio_evenements_projet` existe (vérifié en lecture seule).
 - **Créations existantes :** compatibles. Les champs nouveaux (`date_source`, `photo_droits`, `echeance` de la story) sont facultatifs.
   - **Effet visible :** une création existante qui contient une photo sans attestation n'est plus téléchargeable tant que le gérant n'a pas répondu dans « Avant de publier ». C'est voulu. **Prévenir le pilote.**
 - **Flags :**
   - `STUDIO_ENVOI` reste absent exprès : pas de récapitulatif par e-mail.
   - Aucun autre flag n'a été introduit.
 - **Conditions de mise en production :**
-  1. Pousser `main` (v473 → v481).
-  2. Appliquer la migration dans l'éditeur SQL.
+  1. ~~Pousser `main` (v473 → v481).~~ Fait.
+  2. ~~Appliquer la migration dans l'éditeur SQL.~~ Fait.
   3. Faire les recettes physiques ci-dessus.
   4. Valider la mention avec le juriste.
   5. Prévenir le pilote du blocage photo.
