@@ -188,5 +188,9 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
     expect(dernierBrouillon(cs, "plat", ["titre", "prix", "description"])).toEqual({ titre: "Tartare", description: "Frites maison" })
     expect(dernierBrouillon(cs, "soiree", ["titre", "date", "mention"])).toEqual({ titre: "Quiz" })
     expect(dernierBrouillon(cs, "cocktail", ["titre"])).toBeNull()
+    // Sur la page choisie seulement.
+    const deuxPages = [{ ...cs[0], pageId: "A" }, { ...cs[1], pageId: "B" }]
+    expect(dernierBrouillon(deuxPages, "plat", ["titre"], "A")).toEqual({ titre: "Burger" })
+    expect(dernierBrouillon(deuxPages, "plat", ["titre"], "C")).toBeNull()
   })
 })

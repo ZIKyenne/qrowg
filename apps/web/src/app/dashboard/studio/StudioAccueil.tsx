@@ -134,7 +134,7 @@ export function StudioAccueil(props: {
       {entete}
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
-      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} />}
+      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
@@ -147,7 +147,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree }: { creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { envoiDisponible?: boolean; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -246,7 +246,12 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
   const etatCourt = (c: CreationVue) => c.etat !== "pret" ? etiquetteDEtat(c.etat, c.aConfirmer).texte : c.aFaire.length ? "À publier" : "Tout publié"
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      {semaine && <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{semaine}</p>}
+      {semaine && (
+        <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600, display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
+          {semaine}
+          {aFaire[0] && <Link href={lienDEtape(aFaire[0].c.id, aFaire[0].e)} style={{ fontSize: 13, fontWeight: 400, color: "var(--gold, #C9A84C)" }}>Ouvrir la prochaine action</Link>}
+        </p>
+      )}
       {frise.length > 1 && (
         <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {/* P1.7 : la frise dit d'abord la prochaine soirée, en clair. */}
@@ -318,7 +323,7 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
         </details>
       )}
 
-      {envois.length > 0 && (
+      {envois.length > 0 && envoiDisponible && (
         <details style={{ fontSize: 13, color: MUTED }}>
           <summary style={{ cursor: "pointer", color: "var(--ink)", fontSize: 14, padding: "4px 0" }}>Récapitulatifs par e-mail</summary>
           {envois.map(e => (
@@ -608,9 +613,10 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {/* P2 : repartir de la dernière annonce du même genre (texte seulement, jamais la date). */}
               {(() => {
-                const brouillon = !demo && m ? dernierBrouillon(creations, usage, m.champs.map(c => c.id)) : null
-                if (!brouillon || Object.entries(brouillon).every(([k, v]) => faits[k] === v)) return null
-                return <div><Button type="button" size="sm" variant="ghost" onClick={() => setFaits({ ...faits, ...brouillon })}>Reprendre ma dernière annonce</Button></div>
+                const brouillon = !demo && m ? dernierBrouillon(creations, usage, m.champs.map(c => c.id), page) : null
+                if (!brouillon) return null
+                if (Object.entries(brouillon).every(([k, v]) => faits[k] === v)) return <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vérifiez le titre, le prix et la date.</p>
+                return <div><Button type="button" size="sm" variant="ghost" onClick={() => setFaits({ ...faits, ...brouillon })}>Reprendre votre dernière annonce</Button></div>
               })()}
               {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
               <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} />

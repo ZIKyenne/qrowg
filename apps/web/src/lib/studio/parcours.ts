@@ -264,8 +264,9 @@ export function echeanceDeLAnnonce(date: string | undefined, aujourdhui: string 
  * création la plus récente du même usage, ses seuls champs éditables (jamais
  * la date : une nouvelle annonce a sa propre date).
  */
-export function dernierBrouillon<T extends { usage: string; faits: Record<string, string | undefined>; majLe: string; sourceType?: string }>(creations: readonly T[], usage: string, champs: readonly string[]): Record<string, string> | null {
-  const c = [...creations].filter(x => x.usage === usage).sort((a, b) => b.majLe.localeCompare(a.majLe))[0]
+export function dernierBrouillon<T extends { usage: string; faits: Record<string, string | undefined>; majLe: string; sourceType?: string; pageId?: string | null; etat?: string }>(creations: readonly T[], usage: string, champs: readonly string[], pageId?: string | null): Record<string, string> | null {
+  // Sur la page choisie (chaque établissement a ses formules), jamais une création mise de côté.
+  const c = [...creations].filter(x => x.usage === usage && x.etat !== "ecarte" && (pageId === undefined || (x.pageId ?? null) === (pageId || null))).sort((a, b) => b.majLe.localeCompare(a.majLe))[0]
   if (!c) return null
   const SANS = new Set(["date", "debut", "fin", "heure", "reouverture", "mention"])
   const repris = Object.fromEntries(champs.filter(k => !SANS.has(k) && (c.faits[k] ?? "").trim()).map(k => [k, c.faits[k]!]))

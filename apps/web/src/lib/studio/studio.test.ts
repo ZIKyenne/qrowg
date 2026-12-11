@@ -274,6 +274,8 @@ describe("P2 — « Appliquer aussi au post »", async () => {
     expect(appliquerAussiA(r, "story", "post", "titre", ["titre"])).toEqual({ story: r.story, post: { titre: { dy: 0.05, echelle: 1.2, align: "left" } } })
     expect(appliquerAussiA(r, "story", "post", "titre", ["prix"])).toBeNull()
     expect(appliquerAussiA(r, "story", "story", "titre", ["titre"])).toBeNull()
+    // Seulement échelle et alignement : un masque ou un cadrage ne se reporte pas.
+    expect(appliquerAussiA({ story: { titre: { masque: true, dx: 0.2 } } }, "story", "post", "titre", ["titre"])).toBeNull()
     expect(appliquerAussiA(r, "post", "story", "absent", ["absent"])).toBeNull()
   })
 })

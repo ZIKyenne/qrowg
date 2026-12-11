@@ -636,7 +636,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div role="region" aria-labelledby="legende" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
           <h3 id="legende" style={{ margin: 0, fontSize: 14 }}>Légende Instagram</h3>
-          <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(texteLegende).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier</Button>
+          <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(texteLegende).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier la légende</Button>
         </div>
         <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={4} />
       </div>

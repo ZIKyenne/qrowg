@@ -489,16 +489,16 @@ export function changerDeModele(retouches: Retouches, vers: Modele): { retouches
 /** Tous les éléments qu'un modèle peut poser sur un format (avec ou sans photo, avec le pied QR). */
 /**
  * P2 « Appliquer aussi au post » : la retouche d'un élément reportée sur un
- * autre format — taille, masque, alignement, cadrage de photo. Jamais le
- * déplacement : les proportions diffèrent, un décalage de story sortirait du
- * post. Rien si l'élément n'existe pas dans l'autre format.
+ * autre format — échelle et alignement SEULEMENT. Jamais le déplacement ni le
+ * masque ni le cadrage : propres à chaque format. Rien si l'élément n'existe
+ * pas dans l'autre format, ou s'il n'y a ni échelle ni alignement à reporter.
  */
 export function appliquerAussiA(retouches: Retouches, de: FormatId, vers: FormatId, element: string, idsVers: readonly string[]): Retouches | null {
   const r = retouches[de]?.[element]
   if (de === vers || !r || !idsVers.includes(element)) return null
-  const { dx: _dx, dy: _dy, ...reportable } = r
-  const actuel = retouches[vers]?.[element] ?? {}
-  const suivant = { ...(actuel.dx !== undefined ? { dx: actuel.dx } : {}), ...(actuel.dy !== undefined ? { dy: actuel.dy } : {}), ...reportable }
+  const reportable = { ...(r.echelle !== undefined ? { echelle: r.echelle } : {}), ...(r.align !== undefined ? { align: r.align } : {}) }
+  if (!Object.keys(reportable).length) return null
+  const suivant = { ...(retouches[vers]?.[element] ?? {}), ...reportable }
   return { ...retouches, [vers]: { ...(retouches[vers] ?? {}), [element]: suivant } }
 }
 
