@@ -510,6 +510,25 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     expect(base.studio_projets).toHaveLength(1)
     expect(await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle: "inconnue" })).toMatchObject({ projets: [], raison: "aucune_soiree" })
   })
+
+  it("recette « page et soirée » : une soirée parmi trois, choisie deux fois EN MÊME TEMPS (double clic, deux onglets) → un seul projet", async () => {
+    base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
+    base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }
+    base.blocks.push(
+      evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12" }),
+      evenement("b-s2", 3, { name: "Années 80-90", date: "2026-12-19" }),
+      evenement("b-s3", 4, { name: "Karaoké", date: "2026-12-26" }),
+    )
+    await publier()
+    const cle = (base.studio_sources[0].faits.soirees as { cle: string; titre: string }[]).find(s => s.titre === "Karaoké")!.cle
+    const [a, b] = await Promise.all([
+      preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle }),
+      preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle }),
+    ])
+    expect(base.studio_projets.map(p => p.faits.titre)).toEqual(["Karaoké"])
+    expect(new Set([...a.projets, ...b.projets])).toEqual(new Set([base.studio_projets[0].id]))
+    expect(base.studio_exports.filter(e => e.statut === "pret").map(e => e.format)).toEqual(["post"])
+  })
 })
 
 // ── Relecture sécurité : le QR imprimé ne mène que chez QRowg ───────────────
