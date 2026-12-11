@@ -184,6 +184,39 @@ test.describe("Studio", () => {
     await expect.poll(async () => { const b = await geste.boundingBox(); return b ? b.y + b.height : Infinity }).toBeLessThanOrEqual(page.viewportSize()!.height)
   })
 
+  test("UX §5 Créer : deux familles ; sur téléphone, le formulaire avant l'aperçu", async ({ page }, info) => {
+    await page.goto("/e2e-harness/studio")
+    await page.getByRole("tab", { name: "Créer" }).click()
+    const types = page.getByRole("radiogroup", { name: "Annonce" })
+    await expect(types.getByText("Depuis votre page", { exact: true })).toBeVisible()
+    await expect(types.getByText("À saisir", { exact: true })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /D'où vient l'annonce \? · Soirée/ })).toBeVisible()
+    if (info.project.name === "mobile") {
+      await expect(page.getByRole("button", { name: "Voir l'aperçu" })).toBeVisible()
+      const ordre = await page.evaluate(() => {
+        const etape = [...document.querySelectorAll("h2")].find(h => h.textContent?.includes("D'où vient"))!
+        return !!(etape.compareDocumentPosition(document.getElementById("apercu-creer")!) & Node.DOCUMENT_POSITION_FOLLOWING)
+      })
+      expect(ordre).toBe(true)
+    }
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+  })
+
+  test("UX §5 Modèles : le filtre survit ; sur téléphone, un format à la fois dans le détail", async ({ page }, info) => {
+    await page.goto("/e2e-harness/studio")
+    await page.getByRole("tab", { name: "Modèles" }).click()
+    await page.getByRole("button", { name: /^Festif/ }).click()
+    await page.getByRole("tab", { name: "Créations" }).click()
+    await page.getByRole("tab", { name: "Modèles" }).click()
+    await expect(page.getByRole("button", { name: /^Festif/ })).toHaveAttribute("aria-pressed", "true")
+    if (info.project.name === "mobile") {
+      await page.getByRole("button", { name: /^Voir le style / }).first().click()
+      const detail = page.getByRole("dialog")
+      await expect(detail.getByRole("group", { name: "Format" })).toBeVisible()
+      await expect(detail.getByRole("button", { name: "Post", exact: true })).toBeVisible()
+    }
+  })
+
   test("P2.2 : « Prévoir pour… » propose un jour entre aujourd'hui et la soirée", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
     await page.getByRole("button", { name: "Prévoir pour…" }).click()

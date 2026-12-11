@@ -556,7 +556,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   )
 
   const apercu = m && formatVu && (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16 }}>
+    <div id="apercu-creer" tabIndex={-1} aria-label="Aperçu" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16, outline: "none" }}>
       <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
@@ -571,8 +571,14 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <span id="creer-quoi">{titreEtape(1, "Que voulez-vous annoncer ?")}</span>
-        <div role="radiogroup" aria-label="Annonce" style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(140px, 1fr))", gap: 8 }}>
-          {ANNONCES.map(a => {
+        {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
+            Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
+        <div role="radiogroup" aria-label="Annonce" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {([["Depuis votre page", ANNONCES.filter(a => a.page)], ["À saisir", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
+          <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <span style={{ fontSize: 12.5, color: MUTED, fontWeight: 600 }}>{groupe}</span>
+          <div style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))", gap: 8 }}>
+          {liste.map(a => {
             const actif = a.usage === usage
             return (
               <button key={a.usage} type="button" role="radio" aria-checked={actif} onClick={() => choisir(a.usage)}
@@ -582,21 +588,29 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
               </button>
             )
           })}
+          </div>
+          </div>
+          ))}
         </div>
         {/* Téléphone : la description de la seule tuile choisie (sept descriptions remplissaient l'écran). */}
         {compact && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>{ANNONCES.find(a => a.usage === usage)?.dit}</p>}
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>
-        {/* Téléphone : l'aperçu d'abord, on voit ce qu'on fabrique avant de remplir. */}
-        {compact && apercu}
         <div className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
-          {titreEtape(2, sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce")}
+          {titreEtape(2, `${sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce"} · ${LIBELLE_USAGE[usage]}`)}
+          {/* Téléphone : le formulaire d'abord (l'action reste à portée), l'aperçu juste dessous, à un geste. */}
+          {compact && apercu && (
+            <button type="button" onClick={() => { const el = document.getElementById("apercu-creer"); el?.scrollIntoView({ block: "start", behavior: "smooth" }); el?.focus({ preventScroll: true }) }}
+              style={{ alignSelf: "flex-start", minHeight: 44, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 13, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Voir l&apos;aperçu
+            </button>
+          )}
           {annonce.page && annonce.main && pages.length > 0 && (
             <div role="radiogroup" aria-label="Source de l'annonce" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
               {([["page", "Depuis ma page"], ["main", "Saisir l'annonce"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} onClick={() => { setSource(v); setRefus("") }}
-                  style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, border: 0, cursor: "pointer", fontSize: 14, fontWeight: 600, color: sourceEffective === v ? "#111" : "var(--ink)", background: sourceEffective === v ? "var(--gold, #C9A84C)" : "transparent" }}>{l}</button>
+                  style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "rgba(201,168,76,0.16)" : "transparent", border: sourceEffective === v ? "1px solid rgba(201,168,76,0.7)" : "1px solid transparent" }}>{l}</button>
               ))}
             </div>
           )}
@@ -662,7 +676,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
             </form>
           )}
         </div>
-        {!compact && apercu}
+        {apercu}
       </div>
     </div>
   )

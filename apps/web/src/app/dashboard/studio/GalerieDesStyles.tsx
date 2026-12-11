@@ -73,7 +73,10 @@ export function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identit
 export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [] }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[] }) {
   const router = useRouter()
   const toast = useToast()
-  const [filtre, setFiltre] = useState<string>("Tous")
+  const [filtre, setFiltreBrut] = useState<string>("Tous")
+  // Le filtre survit au détail ET au retour sur l'onglet (UX §5 : ne pas l'effacer).
+  useEffect(() => { try { const f = sessionStorage.getItem("studio:filtre-styles"); if (f) setFiltreBrut(f) } catch { /* rien */ } }, [])
+  const setFiltre = (f: string) => { setFiltreBrut(f); try { sessionStorage.setItem("studio:filtre-styles", f) } catch { /* rien */ } }
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
   // Téléphone : deux colonnes, une miniature par style (16 cartes empilées
@@ -108,7 +111,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const actif = filtre === a
           return (
             <button key={a} type="button" aria-pressed={actif} onClick={() => setFiltre(a)}
-              style={{ flexShrink: 0, minHeight: 30, padding: "0 10px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#111" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid var(--gold, #C9A84C)" : "1px solid var(--line)" }}>
+              style={{ flexShrink: 0, minHeight: 30, padding: "0 10px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
               {a} <span style={{ opacity: 0.6, fontWeight: 400 }}>{n}</span>
             </button>
           )
@@ -133,8 +136,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           return (
             <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
               {/* Toute l'image ouvre le détail : plus de bouton « Voir en grand » à côté. */}
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir en grand" style={{ all: "unset", cursor: "zoom-in", display: "block", borderRadius: 10 }}>
-                <Triptyque c={c} identite={identite} />
+              {/* UX §5 : un format principal, le même sur toutes les cartes (le post), en grand ; les autres dans le détail. */}
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ all: "unset", cursor: "zoom-in", display: "flex", justifyContent: "center", padding: "10px 0", background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
+                <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />
               </button>
               <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0 }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: 1 }}>
@@ -142,8 +146,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                     {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                   </span>
-                  {raisonDe.has(c.id) && <span title={raisonDe.get(c.id)} style={{ fontSize: 12, color: "var(--success)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{raisonDe.get(c.id)}</span>}
                 </span>
+                {/* La raison du conseil se lit à la demande, dans le détail. */}
+                <Button size="sm" variant="ghost" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ flexShrink: 0 }}>Voir le style</Button>
                 {peutChoisir && !estActuel && <Button size="sm" variant="secondary" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)} style={{ flexShrink: 0 }}>Choisir</Button>}
               </div>
             </li>
@@ -164,6 +169,10 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
   const id = c.modeles[usage] ?? ""
   const m = modele(id, usage)
   const formats = m ? formatsDansLOrdre(m.formats) : []
+  // UX §5 : sur téléphone, UNE prévisualisation à la fois, un sélecteur de format, puis « Choisir ce style ».
+  const compact = useIsMobile("md")
+  const [formatVu, setFormatVu] = useState<FormatId>("story")
+  const fVu = formats.includes(formatVu) ? formatVu : formats[0]
   const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : 200)
   return (
     <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
@@ -171,8 +180,18 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>Conseillé pour votre page · {raison}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
-          {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "primary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
+          {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "secondary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>
+        {compact && fVu ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
+            {formats.length > 1 && (
+              <div role="group" aria-label="Format" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+                {formats.map(f => <Button key={f} size="sm" variant={fVu === f ? "secondary" : "ghost"} aria-pressed={fVu === f} onClick={() => setFormatVu(f)}>{FORMATS[f].libelle}</Button>)}
+              </div>
+            )}
+            <Apercu modeleId={id} usage={usage} format={fVu} identite={identite} largeur={fVu === "story" || fVu === "rappel" ? 190 : 260} />
+          </div>
+        ) : (
         <div style={{ display: "flex", gap: 16, overflowX: "auto", paddingBottom: 8, alignItems: "flex-end" }}>
           {formats.map(f => (
             <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
@@ -181,6 +200,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
             </figure>
           ))}
         </div>
+        )}
         <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque création peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
       </div>
     </Modal>
