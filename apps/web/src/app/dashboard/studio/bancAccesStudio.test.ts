@@ -491,6 +491,8 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await choisirPhotoEtQr(P, 3, { qr: false })).toMatchObject({ ok: true, projet: { faits: { qr: "" } } })
     // Une retouche ne peut pas glisser une adresse : « qr » n'est pas un champ éditable.
     expect(await enregistrerProjet(P, 4, { faits: { qr: "https://piege.test" } })).toMatchObject({ ok: false })
+    // L'éditeur renvoie tous les faits : le QR posé par le serveur, inchangé, ne bloque pas l'enregistrement.
+    expect(await enregistrerProjet(P, 4, { faits: { ...projet().faits, message: "Venez nombreux" } })).toMatchObject({ ok: true, projet: { version: 5, faits: { qr: "", message: "Venez nombreux" } } })
   })
 
   it("fond blanc de l'A4 : deux valeurs seulement, permis sans page rattachée, jamais par une retouche", async () => {

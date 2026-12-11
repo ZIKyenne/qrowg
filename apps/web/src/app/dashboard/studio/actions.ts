@@ -151,6 +151,10 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(changements.faits)) {
       const champ = m.champs.find(c => c.id === k)
+      // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose
+      // (statut, QR, photo et son attestation…) : inchangés, ils passent ;
+      // modifiés, ils sont refusés — seul le serveur les écrit.
+      if (!champ && v === (p.faits?.[k] ?? undefined)) continue
       if (!champ) return { ok: false, phrase: "Ce champ n'existe pas dans ce modèle." }
       const ok = faitValide(champ, v)
       if (ok === null) return { ok: false, phrase: `« ${champ.libelle} » : ${champ.type === "date" ? "choisissez une date valide." : champ.facultatif ? `${champ.max} signes au plus.` : `obligatoire, ${champ.max} signes au plus.`}` }
