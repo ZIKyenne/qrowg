@@ -1,4 +1,4 @@
-# Studio QRowg — compte rendu de livraison P0 → P2, mesures, cadrage P3
+# Studio QRowg — compte rendu de livraison P0 → P2, mesures, revue UX/UI, cadrage P3
 
 Livré du 9 au 11 décembre 2026, commits v473 → v481 sur `main`. **État au 11/12 :** poussé par le propriétaire, v480 en production (Vercel READY, aucune erreur d'exécution sur 6 h), migration appliquée (contrainte et index vérifiés en lecture seule), premier événement `date_confirmee` enregistré en production.
 
@@ -55,6 +55,29 @@ Depuis v482, l'origine d'un fichier dit aussi si le gérant est arrivé par le r
 - Une soirée parmi trois, choisie deux fois en même temps : un seul projet est créé.
 - Une heure seule à confirmer : un seul geste la confirme.
 
+### Revue UX/UI (v483 → v489)
+
+Spécification : `docs/STUDIO-UX-UI-SPEC.md`. Captures avant/après à 320, 360, 390, 768 et 1440 px sur 14 écrans du banc : `node scripts/captures-studio.mjs <dossier>`. Le script signale aussi tout défilement horizontal ; il n'en reste aucun.
+
+- **Accueil (v483).** Chaque ligne d'« À faire » porte une raison et un seul bouton, par exemple « Vérifier la date » ou « Relire l'annonce ». Un ancien visuel montre d'abord le changement : « Date changée : … → … ». « Page : … » est affiché en tête. Le suivi après publication est placé sous « À faire ». L'onglet et la page choisis sont retrouvés au retour.
+- **Éditeur (v484).**
+  - Une seule action dorée, sur le support actif.
+  - « Préparer », « Réessayer », le .zip et les autres gestes groupés sont réunis dans « Tous les fichiers ».
+  - L'aperçu est compact, avec un bouton « Agrandir l'aperçu » qui rend le focus à la fermeture.
+  - Sur téléphone, le premier geste de publication est dans le premier écran.
+- **Créer et Modèles (v485).**
+  - Créer : les types sont rangés en « Depuis votre page » et « À saisir ». Sur téléphone, le formulaire vient avant l'aperçu.
+  - Modèles : une vignette par carte. Le filtre est retenu. Sur téléphone, le détail montre un format à la fois.
+- **Réglages (v486).** Sur téléphone, un résumé repliable par annonce. Sur bureau, un tableau.
+- **Largeur 320 px (v487).** La primitive d'onglets resserre ses marges au lieu de rogner le dernier onglet. Le libellé du .zip est raccourci.
+- **Contraste des visuels (v488).**
+  - Constat : l'audit de tous les modèles, formats et écrans a trouvé des jours d'horaires, des dates, des signatures et la mention sanitaire entre 2,75 et 4,4 de contraste. Exemples : rouge sur noir, jaune sur rouge. Il a aussi trouvé une heure de programme « Affiche » en rouge sur le disque rouge du décor (1,0).
+  - Correction : la scène partagée (`lisibles`) mesure chaque texte là où il s'écrit et rapproche sa couleur du noir ou du blanc jusqu'à 4,5, ou 3 pour un grand texte, en gardant la teinte.
+  - Test : un test exige que plus rien ne reste à corriger dans aucun modèle.
+- **États de l'éditeur (v489).**
+  - Le banc couvre désormais la relecture alcool, la version ancienne, le conflit et l'annonce retirée, chacun joué en e2e avec le focus attendu.
+  - Correction : un fichier se préparait encore un à un pour une annonce retirée. `genererExport` refuse désormais ce cas, et l'éditeur n'offre plus ce geste.
+
 ### Cadrage P3 (75cf688a)
 
 Voir `docs/STUDIO-P3-CADRAGE.md`.
@@ -82,11 +105,11 @@ Voir `docs/STUDIO-P3-CADRAGE.md`.
 
 | Commande | Résultat |
 |---|---|
-| `npx vitest run apps/web/src/app/dashboard/studio apps/web/src/lib/studio --exclude "**/studio/rendreFichier*"` | 551 tests passent (549 en v480, + 2 tests de recette en v481) |
-| `rendreFichier` (rendu réel PNG/PDF, environ 10 min) | 76/76 lors du dernier passage (P0) ; non relancé depuis, car le rendu n'a pas changé |
+| `npx vitest run apps/web/src/app/dashboard/studio apps/web/src/lib/studio --exclude "**/studio/rendreFichier*"` | 560 tests passent (v489) |
+| `rendreFichier` (rendu réel PNG/PDF) | 76/76, relancé en v488 (les couleurs du rendu ont changé) |
 | `npx tsc --noEmit -p .` | 0 erreur |
-| `E2E_PORT=3123 npx playwright test e2e/studio.spec.ts` | 32/32 (bureau + mobile émulé) |
-| `next build` + `check-jsx-imports` + `budget-page-publique` | OK ; page publique à 180 Ko gzip pour un plafond de 197 Ko |
+| `E2E_PORT=3123 npx playwright test e2e/studio.spec.ts` | 57 passent, 1 ignoré volontairement (bureau + mobile émulé, v489) |
+| `next build` + `check-jsx-imports` + `budget-page-publique` | OK en v488 ; page publique à 180 Ko gzip pour un plafond de 197 Ko |
 
 **Échecs initiaux, puis corrigés :**
 
@@ -117,6 +140,9 @@ Voir `docs/STUDIO-P3-CADRAGE.md`.
 | Partage vers Instagram sur vrai téléphone (iOS et Android) | **À effectuer** | Testé seulement en mobile émulé : l'émulation ne prouve pas la feuille de partage. |
 | Ajout à l'agenda (.ics) sur vrai téléphone | **À effectuer** | Même raison. |
 | Impression A4 : lisibilité, scan du QR, destination | **À effectuer** | Demande une imprimante et une affiche avec QR. Aucune création avec QR en production à ce jour. |
+| Écrans de la revue UX/UI sur vrai téléphone (clavier ouvert, paysage, zoom, luminosité basse) | **À effectuer** | Vérifié en émulation à 320–1440 px. Fiche de recette, section 8. |
+| Contraste des visuels | **Réalisé (banc + rendu)**, papier **à effectuer** | Audit de tous les modèles et rendus PNG de Horaires sombre et Snack rouge. Le papier reste à juger : fiche, tests 7.7 et 7.8. |
+| Chronométrage Red Fish (accueil → fichier → déclaration), comparé au parcours précédent | **À effectuer** | Demande le gérant et un vrai téléphone. Fiche, test 8.11. Les mesures de parcours (v480, v482) donneront les chiffres en production. |
 | Attestation photo, rendu visuel sur téléphone | **À effectuer** | Logique testée ; affichage non vérifié sur un vrai appareil. |
 | Texte de la mention sanitaire et formulation du droit à l'image | **À effectuer (juridique)** | Validation produit et juridique au regard des articles L3323-2 et L3323-4 du Code de la santé publique et de la fiche Service Public sur le droit à l'image. |
 

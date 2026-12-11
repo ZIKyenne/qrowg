@@ -104,19 +104,39 @@ Sur l'ordinateur, avec l'imprimante de bureau.
 | 7.4 | Polices | Les polices du style s'affichent, pas une police de secours | |
 | 7.5 | Mention sanitaire (soirée avec alcool) | Présente et lisible sur le papier | |
 | 7.6 | QR (si l'affiche en porte un) : scanner le papier à 1 m avec les deux téléphones | Le scan ouvre **la page de test** | |
+| 7.7 | Style « Snack » (fond rouge plein) : imprimer une fois tel quel, une fois avec « Fond blanc » | Tel quel : texte jaune pâle et blanc lisibles, mention sanitaire lisible. Fond blanc : encre raisonnable | |
+| 7.8 | Style « Horaires » sombre, sept jours d'horaires longs | Jours et heures lisibles sur le papier, rien de coupé | |
 
-## 8. Vérifier les mesures (après les tests)
+## 8. Écrans du Studio (revue UX/UI)
+
+Sur les deux téléphones. Ces points ne se prouvent pas en émulation.
+
+| # | Geste | Résultat attendu | Résultat |
+|---|---|---|---|
+| 8.1 | Accueil, onglet Créations | « À faire » visible sans défiler ; chaque ligne a **un** bouton ; la page est nommée en haut (« Page : … ») | |
+| 8.2 | Appuyer sur « Vérifier la date » d'une ligne | L'éditeur s'ouvre sur la confirmation, bouton déjà visé | |
+| 8.3 | Revenir en arrière (geste ou bouton du navigateur) | Même onglet, même page choisie | |
+| 8.4 | Dans l'éditeur d'une soirée prête, sans défiler | Le premier « Télécharger » ou « Partager » est dans l'écran | |
+| 8.5 | « Agrandir l'aperçu », puis fermer | Visuel entier, rien de recadré ; retour au même endroit | |
+| 8.6 | Onglet Texte, toucher un champ (clavier ouvert) | Le champ reste visible au-dessus du clavier ; aucun aperçu ne le recouvre | |
+| 8.7 | Tourner le téléphone en paysage, puis revenir | Rien ne déborde sur le côté ; on garde sa place | |
+| 8.8 | Zoomer à deux doigts sur l'éditeur, puis dézoomer | Le texte grossit, la page revient d'elle-même | |
+| 8.9 | Réglages : ouvrir « Soirée » dans « Quand vous publiez » | Le résumé dit le mode et le nombre de formats ; le menu tient dans la largeur | |
+| 8.10 | Luminosité de l'écran au minimum, sur l'accueil | Fond, cartes et carte sélectionnée restent distincts | |
+| 8.11 | Chronométrer : accueil → rappel prêt → fichier récupéré → « C'est publié » | Noter le temps et le nombre de touchers (à comparer au parcours précédent) | |
+
+## 9. Vérifier les mesures (après les tests)
 
 Dans `/dashboard/pilotage`, bloc « Studio » puis « Parcours » :
 
 | # | Attendu | Résultat |
 |---|---|---|
-| 8.1 | « Premier fichier récupéré » montre story et post avec n ≥ 1 | |
-| 8.2 | « Fichiers passés par la feuille de partage » est supérieur à 0 | |
-| 8.3 | « Confirmation de la date » a n ≥ 1, et « corrigée après confirmation » est au moins à 1 après le test 2.4 | |
-| 8.4 | « Page modifiée → support redéclaré » a n ≥ 1 après le test 6 | |
-| 8.5 | « Choix d'une soirée » a n ≥ 1 | |
-| 8.6 | Après un téléchargement fait depuis « Ouvrir la prochaine action » : la ligne « Raccourci « À faire » » montre n ≥ 1 côté « À faire » | |
+| 9.1 | « Premier fichier récupéré » montre story et post avec n ≥ 1 | |
+| 9.2 | « Fichiers passés par la feuille de partage » est supérieur à 0 | |
+| 9.3 | « Confirmation de la date » a n ≥ 1, et « corrigée après confirmation » est au moins à 1 après le test 2.4 | |
+| 9.4 | « Page modifiée → support redéclaré » a n ≥ 1 après le test 6 | |
+| 9.5 | « Choix d'une soirée » a n ≥ 1 | |
+| 9.6 | Après un téléchargement fait depuis « Ouvrir la prochaine action » : la ligne « Raccourci « À faire » » montre n ≥ 1 côté « À faire » | |
 
 ---
 
