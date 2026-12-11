@@ -15,6 +15,8 @@ const banc = vi.hoisted(() => ({
   base: {} as Record<string, Record<string, any>[]>,
   fichiers: new Map<string, Buffer>(),
   rendus: 0,
+  /** Glisse une écriture concurrente juste avant la prochaine mise à jour de cette table (une fois). */
+  avantMaj: null as null | { table: string; faire: () => void },
 }))
 
 vi.mock("server-only", () => ({}))
@@ -63,6 +65,7 @@ function requete(table: string, moi: string | null) {
       return { data: retour ? [{ ...l }] : null, error: null }
     }
     if (op === "update") {
+      if (banc.avantMaj?.table === table) { const f = banc.avantMaj.faire; banc.avantMaj = null; f() }
       const ls = t().filter(l => lisible(l) && ecrivable(l) && filtres.every(f => f(l)))
       ls.forEach(l => Object.assign(l, JSON.parse(JSON.stringify(patch))))
       return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
@@ -80,6 +83,7 @@ function requete(table: string, moi: string | null) {
     update(p: any) { op = "update"; patch = p; return q },
     eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
+    is(c: string, v: unknown) { filtres.push(l => (l[c] ?? null) === v); return q },
     in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
     order(c: string) { tri = c; return q },
     limit(n: number) { limite = n; return q },
@@ -121,6 +125,7 @@ const ID = { nom: "The Red Fish", adresse: "", instagram: "", logo: "", photo: "
 const url = (q: string) => new Request(`https://qrowg.test/api/studio/fichier?${q}`) as any
 
 beforeEach(() => {
+  banc.avantMaj = null
   banc.session = null
   banc.rendus = 0
   banc.fichiers = new Map([[`alice/${P}/v1/fermeture-24-decembre-story-v1.png`, Buffer.from("PNG-ALICE")]])
@@ -172,6 +177,21 @@ describe("Studio — ce qui peut sortir (P0.1, P0.2)", () => {
     expect(await marquerSupport(P, "story", "publie", 2)).toEqual({ ok: true })
     expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 2 })
     expect(banc.base.studio_supports[0].historique).toHaveLength(1)
+  })
+
+  it("course : la version change ENTRE la lecture et l'écriture → la déclaration est refusée et le support repasse « à relire »", async () => {
+    banc.session = ALICE
+    // Pendant que « C'est publié » écrit, la page corrige la date : version 2.
+    banc.avantMaj = { table: "studio_supports", faire: () => { Object.assign(banc.base.studio_projets[0], { version: 2, faits: { ...FAITS, debut: "2026-12-26" } }) } }
+    expect(await marquerSupport(P, "story", "publie", 1)).toEqual({ ok: false, phrase: "La date a changé. Ouvrez la dernière version." })
+    expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 1, a_relire: true })
+  })
+
+  it("course : deux déclarations simultanées — la seconde ne réécrit pas la ligne que la première vient de changer", async () => {
+    banc.session = ALICE
+    banc.avantMaj = { table: "studio_supports", faire: () => { Object.assign(banc.base.studio_supports[0], { statut: "ecarte", historique: [{ statut: "ecarte" }] }) } }
+    expect(await marquerSupport(P, "story", "publie", 1)).toMatchObject({ ok: false, phrase: expect.stringMatching(/Une autre déclaration/) })
+    expect(banc.base.studio_supports[0]).toMatchObject({ statut: "ecarte", historique: [{ statut: "ecarte" }] })
   })
 })
 

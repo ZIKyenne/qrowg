@@ -379,11 +379,32 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   const patch = statut === "publie"
     ? { statut, version_publiee: p.version, publie_le: quand, a_relire: false, historique }
     : { statut, a_relire: false, historique }
-  const { data, error } = await e.admin.from("studio_supports").update(patch).eq("projet_id", p.id).eq("support", support).select("support")
-  if (error) return REFUS_RESEAU
-  if (!data?.length) {
+  // Écriture CONDITIONNELLE : seulement si la ligne est encore celle qu'on a lue.
+  // Deux déclarations simultanées ne s'écrasent plus (l'historique de l'une perdait l'autre).
+  const DEJA_PRIS = { ok: false as const, phrase: "Une autre déclaration vient d'arriver sur ce support. Rouvrez la création." }
+  if (s) {
+    let q = e.admin.from("studio_supports").update(patch).eq("projet_id", p.id).eq("support", support).eq("statut", s.statut)
+    if (typeof s.a_relire === "boolean") q = q.eq("a_relire", s.a_relire)
+    q = s.version_publiee == null ? q.is("version_publiee", null) : q.eq("version_publiee", s.version_publiee)
+    const { data, error } = await q.select("support")
+    if (error) return REFUS_RESEAU
+    if (!data?.length) return DEJA_PRIS
+  } else {
+    // Clé primaire (projet_id, support) : une insertion concurrente échoue au lieu de doubler.
     const { error: e2 } = await e.admin.from("studio_supports").insert({ projet_id: p.id, support, user_id: p.user_id, ...patch })
-    if (e2) return REFUS_RESEAU
+    if (e2) return DEJA_PRIS
+  }
+  // La version a pu changer ENTRE la lecture et l'écriture (correction depuis la page,
+  // autre onglet). On relit : si elle a bougé, la déclaration porte sur une version
+  // qui n'est plus la courante → le support repasse « à relire », comme le fait le
+  // moteur quand la nouvelle version arrive après. Les deux ordres convergent.
+  if (statut === "publie") {
+    const { data: apres } = await e.admin.from("studio_projets").select("version, faits").eq("id", p.id).maybeSingle()
+    if (apres && apres.version !== p.version) {
+      await e.admin.from("studio_supports").update({ a_relire: true }).eq("projet_id", p.id).eq("support", support).eq("version_publiee", p.version)
+      revalidatePath(`/dashboard/studio/${projetId}`)
+      return { ok: false, phrase: phraseVersionPerimee(ecartsEntre(p.faits ?? {}, (apres.faits as Record<string, string>) ?? {}).date) }
+    }
   }
   revalidatePath(`/dashboard/studio/${projetId}`)
   revalidatePath("/dashboard/studio")
