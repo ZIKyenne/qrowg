@@ -284,6 +284,15 @@ describe("Studio — cloisonnement", () => {
     expect(banc.rendus).toBe(0)
   })
 
+  it("annonce retirée de la page ou mise de côté : aucun fichier ne se prépare, même un à un", async () => {
+    banc.session = ALICE
+    banc.base.studio_projets[0].etat = "source_annulee"
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/plus sur votre page/) })
+    banc.base.studio_projets[0].etat = "ecarte"
+    expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/mise de côté/) })
+    expect(banc.rendus).toBe(0)
+  })
+
   it("deux onglets : le second reçoit la version distante, rien n'est écrasé", async () => {
     banc.session = ALICE
     const a = await enregistrerProjet(P, 1, { faits: { message: "Onglet A" } })

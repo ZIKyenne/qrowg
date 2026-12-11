@@ -1,5 +1,5 @@
 // Banc d'essai de l'éditeur d'une création du Studio. GATÉ : 404 en production.
-// ?cas=confirmer (défaut) | programme | pret · ?jour=AAAA-MM-JJ (défaut JOUR_DU_BANC)
+// ?cas=confirmer (défaut) | programme | pret | alcool | perime | conflit | retiree · ?jour=AAAA-MM-JJ (défaut JOUR_DU_BANC)
 import { notFound } from "next/navigation"
 import { harnessAutorise } from "../../gate"
 import EditeurHarness from "./EditeurHarness"

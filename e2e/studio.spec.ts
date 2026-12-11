@@ -245,6 +245,49 @@ test.describe("Studio", () => {
     await expect(jour).toHaveCount(0)
   })
 
+  // UX §6.2 : chaque état de l'éditeur dit son geste, et « À faire » y mène directement (?ouvrir=…).
+  test("UX §6.2 relecture alcool : les fichiers restent fermés, le focus est sur la relecture", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=alcool&ouvrir=alcool")
+    const relu = page.getByRole("button", { name: "J'ai relu la version 1" })
+    await expect(relu).toBeFocused()
+    await expect(page.getByText(/Réglez d.abord « Avant de publier »/)).toBeVisible()
+    await expect(page.locator("a, button").filter({ hasText: /^Télécharger$/ }).and(page.locator(":not([disabled])"))).toHaveCount(0)
+  })
+
+  test("UX §6.2 version devenue ancienne : le changement d'abord, puis la déclaration de la nouvelle version", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=perime&ouvrir=format:story")
+    await expect(page.getByText("Publié · ancienne version")).toBeVisible()
+    await expect(page.getByText("Date changée : sam. 12 déc. → dim. 13 déc.")).toBeVisible()
+    await expect(page.getByRole("button", { name: "J'ai publié la version 2" })).toBeVisible()
+  })
+
+  test("UX §6.2 conflit : deux choix nommés, le focus sur le premier, la publication attend", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=conflit&ouvrir=conflit")
+    await expect(page.getByRole("button", { name: "Garder le texte de la page" })).toBeFocused()
+    await expect(page.getByRole("button", { name: "Garder ma correction" })).toBeVisible()
+    await expect(page.getByText(/Réglez d.abord « Avant de publier »/)).toBeVisible()
+  })
+
+  test("UX §6.2 annonce retirée : on dit ce qui reste à retirer et on propose d'annoncer", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=retiree&ouvrir=retrait")
+    await expect(page.getByText("Cette soirée n'est plus sur votre page.")).toBeVisible()
+    await expect(page.getByRole("button", { name: "Annoncer l'annulation" })).toBeFocused()
+    await expect(page.getByText("Les visuels déjà diffusés restent à retirer.")).toBeVisible()
+    // Le support diffusé est désigné ; plus rien ne se prépare pour une soirée qui n'est plus annoncée.
+    await expect(page.getByText("Publié · à retirer")).toBeVisible()
+    await expect(page.getByRole("button", { name: /^Préparer/ })).toHaveCount(0)
+  })
+
+  test("UX §6.3 clavier : Échap ferme l'aperçu agrandi et rend le focus au bouton", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    const agrandir = page.getByRole("button", { name: "Agrandir l'aperçu" })
+    // Au clavier seul ; répété tant que la page n'est pas hydratée.
+    await expect(async () => { await agrandir.focus(); await page.keyboard.press("Enter"); await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1000 }) }).toPass()
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("dialog")).toHaveCount(0)
+    await expect(agrandir).toBeFocused()
+  })
+
   test("éditeur : les fichiers en échec se relancent d'un geste", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=programme")
     await expect(page.getByRole("button", { name: /Réessayer les 2 fichiers en échec/ })).toBeVisible()

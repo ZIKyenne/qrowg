@@ -64,7 +64,8 @@ export const PAGES_DEUX = [...PAGES, { id: "page-cave", titre: "La Cave d'essai"
 export const IDENTITES_DEUX = [{ id: "page-essai", titre: PAGES[0].titre, identite: IDENTITE }, { id: "page-cave", titre: "La Cave d'essai", identite: IDENTITE_2 }]
 
 /** Une création ouverte dans l'éditeur, selon le cas demandé. */
-export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page: PageVue } {
+// ?cas= : confirmer (défaut) | programme | pret | alcool | perime | conflit | retiree — les états de l'éditeur (spec UX §4 et §6.2).
+export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page: PageVue; ecartsPublies?: Record<string, string[]> } {
   const page: PageVue = { titre: "Le Comptoir d'essai", photos: [], lien: "https://qrowg.com/le-comptoir-dessai", publiee: true, suivi: true, qrAJour: true }
   const supports = (s: string[]): SupportVu[] => s.map(support => ({ support, statut: "a_faire", version_publiee: null, a_relire: false, echeance: null }))
   const ex = (format: ExportVu["format"], statut: string): ExportVu => ({ format, ecran: 1, version: 1, statut, fichier: statut === "pret" ? `x-${format}.png` : null, erreur: statut === "echec" ? "Rendu interrompu" : null })
@@ -74,6 +75,29 @@ export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: Ex
   if (cas === "programme") return {
     projet: base("prog", "programme", "programme-liste", FAITS.programme, { etat: "a_relire", alcool: true }),
     exports: [ex("story", "echec"), ex("post", "echec")], supports: supports(["story", "post"]), page,
+  }
+  // Relecture alcool : fichiers prêts, mais fermés tant que la version n'est pas relue.
+  if (cas === "alcool") return {
+    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "a_relire", alcool: true }),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
+  }
+  // Version devenue ancienne : la story a été publiée en version 1, la date a changé depuis.
+  if (cas === "perime") return {
+    projet: base("s2", "soiree", "soiree-affiche", { ...FAITS.s2, date: "2026-12-13" }, { version: 2 }),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")].map(x => ({ ...x, version: 2 })),
+    supports: supports(["story", "post", "rappel"]).map(x => x.support === "story" ? { ...x, statut: "publie", version_publiee: 1, a_relire: true } : x), page,
+    ecartsPublies: { story: ["Date changée : sam. 12 déc. → dim. 13 déc."] },
+  }
+  // Page et correction du gérant en désaccord sur le titre.
+  if (cas === "conflit") return {
+    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "conflit", conflits: [{ champ: "titre", studio: "Soirée années 80", site: "Soirée années 80 / 90" }] }),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
+  }
+  // La soirée a disparu de la page alors que sa story était déjà publiée.
+  if (cas === "retiree") return {
+    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "source_annulee" }),
+    exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")],
+    supports: supports(["story", "post", "rappel"]).map(x => x.support === "story" ? { ...x, statut: "publie", version_publiee: 1 } : x), page,
   }
   if (cas === "pret") return {
     projet: base("s2", "soiree", "soiree-affiche", FAITS.s2),

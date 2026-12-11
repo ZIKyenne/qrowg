@@ -463,7 +463,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const attendus = formatsVus.reduce((n, f) => n + ecransDu(modeleCourant, f, serveur.faits), 0)
   const prets = exports.filter(x => x.statut === "pret" && x.version === serveur.version).length
   // Jamais produits (ni prêts, ni en cours, ni en échec — l'échec a son « Relancer ») et sans alerte bloquante.
-  const manquants = modifie ? [] : formatsVus.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, k) => ({ f, n: k + 1 })))
+  // Retirée de la page ou mise de côté : rien ne se prépare (le serveur le refuse aussi).
+  const plusAnnoncee = serveur.etat === "source_annulee" || serveur.etat === "ecarte"
+  const manquants = modifie || plusAnnoncee ? [] : formatsVus.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, k) => ({ f, n: k + 1 })))
     .filter(({ f, n }) => !exportDe(f, n) && bloquantsDe(f, n).length === 0)
   async function preparerManquants() {
     setEnCours("manquants")
@@ -564,7 +566,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
-                {s?.statut === "publie" && <Badge tone={s.a_relire ? "warning" : "success"}>{s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
+                {s?.statut === "publie" && <Badge tone={s.a_relire || serveur.etat === "source_annulee" ? "warning" : "success"}>{serveur.etat === "source_annulee" ? "Publié · à retirer" : s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
                 {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
                 {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
                 {s && !passee && s.statut === "a_faire" && (
@@ -652,10 +654,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                         )}
                       </>
                     ) : ex?.statut === "echec" ? (
-                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
+                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
                     ) : ex?.statut === "en_cours" ? (
-                      <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Vérifier</Button></>
-                    ) : (
+                      <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Vérifier</Button></>
+                    ) : plusAnnoncee ? null : (
                       <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
                     )}
                     {sur === 1 && actionPublie(primaire === "publie")}
@@ -670,7 +672,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         })}
       </ul>
       {/* UX §4 : les gestes groupés, ensemble et sous le support actif — ils ne lui font plus concurrence. */}
-      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || enEchec.length > 1) && (
+      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
         <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
           {manquants.length > 0 && depart.actif && (
@@ -678,7 +680,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
             </Button>
           )}
-          {enEchec.length > 1 && (
+          {enEchec.length > 1 && !plusAnnoncee && (
             <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
           )}
           {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}

@@ -20,6 +20,10 @@ const ECRANS = [
   { nom: "editeur-confirmer", url: "/e2e-harness/studio/creation?cas=confirmer" },
   { nom: "editeur-pret", url: "/e2e-harness/studio/creation?cas=pret" },
   { nom: "editeur-programme", url: "/e2e-harness/studio/creation?cas=programme" },
+  { nom: "editeur-alcool", url: "/e2e-harness/studio/creation?cas=alcool" },
+  { nom: "editeur-perime", url: "/e2e-harness/studio/creation?cas=perime" },
+  { nom: "editeur-conflit", url: "/e2e-harness/studio/creation?cas=conflit" },
+  { nom: "editeur-retiree", url: "/e2e-harness/studio/creation?cas=retiree" },
 ]
 
 const navigateur = await chromium.launch()

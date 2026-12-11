@@ -360,6 +360,9 @@ export async function genererExport(projetId: string, format: string, relancer =
   if (!o.p.actif) return REFUS_FORMULE
   if (!FORMAT_IDS.includes(format as FormatId)) return { ok: false, phrase: "Format inconnu." }
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > 99) return { ok: false, phrase: "Écran inconnu." }
+  // Comme la préparation groupée (assurerExportsDuProjet) : rien ne se rend pour ce qui n'est plus annoncé.
+  if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
+  if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
   if (!(await dansLeDebit("rendu", o.p.user_id, 60))) return REFUS_DEBIT
   const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer, ecran)
   revalidatePath(`/dashboard/studio/${projetId}`)
