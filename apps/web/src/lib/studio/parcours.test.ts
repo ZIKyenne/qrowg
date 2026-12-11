@@ -17,8 +17,8 @@ describe("prochaine étape", () => {
   const supports = ["story", "post", "rappel"]
   it("ce qui bloque passe avant la publication : jamais « publier » une date non confirmée", () => {
     const e = prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: supports, echecs: 2 })
-    expect(e).toMatchObject({ action: "Confirmer la date", rang: 2 })
-    expect(prochaineEtape({ etat: "a_relire", aFaire: supports })).toMatchObject({ action: "Relire" })
+    expect(e).toMatchObject({ action: "Vérifier la date", detail: "Date à vérifier", rang: 2 })
+    expect(prochaineEtape({ etat: "a_relire", aFaire: supports })).toMatchObject({ action: "Relire l'annonce" })
     expect(prochaineEtape({ etat: "source_annulee", aFaire: supports })).toMatchObject({ action: "Décider", ton: "danger" })
   })
   it("puis les fichiers en échec, puis le rappel du jour, puis le reste à publier", () => {
@@ -77,7 +77,7 @@ describe("création passée", () => {
   })
   it("une création passée sort de « À faire », même bloquée", () => {
     expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: ["story"], echecs: 2, passee: true })).toBeNull()
-    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: ["story"], passee: false })).toMatchObject({ action: "Confirmer la date" })
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: ["story"], passee: false })).toMatchObject({ action: "Vérifier la date" })
   })
   it("l'étiquette dit « Passée », sauf pour une création mise de côté", () => {
     expect(etiquetteDEtat("a_confirmer", ["date"], { passee: true })).toEqual({ ton: "neutral", texte: "Passée" })
@@ -198,8 +198,23 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
 describe("P2.2 — la story d'annonce prévue pour aujourd'hui", () => {
   it("remonte dans « À faire » avec son accès direct, après ce qui bloque", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: ["story", "post"], annonceAujourdhui: true })).toMatchObject({ action: "Publier la story aujourd'hui", cible: "format:story", rang: 5 })
-    expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], annonceAujourdhui: true })).toMatchObject({ action: "Relire" })
+    expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], annonceAujourdhui: true })).toMatchObject({ action: "Relire l'annonce" })
     // Déjà publiée : plus rien à rappeler.
     expect(prochaineEtape({ etat: "pret", aFaire: ["post"], annonceAujourdhui: true })).toMatchObject({ action: "Ouvrir le post" })
+  })
+})
+
+describe("UX — une raison courte, le geste qui la règle (spec UX §3)", () => {
+  it("date, heure, les deux : « … à vérifier » → « Vérifier … »", () => {
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["heure"], aFaire: [] })).toMatchObject({ action: "Vérifier l'heure", detail: "Heure à vérifier" })
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date", "heure"], aFaire: [] })).toMatchObject({ action: "Vérifier la date et l'heure", detail: "Date et heure à vérifier" })
+  })
+  it("ancien visuel : ouvre le support mis à jour, la différence de date d'abord", () => {
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "affiche"], aRelire: ["affiche"], changementDeDate: "Date changée : sam. 12 déc. → sam. 19 déc." }))
+      .toEqual({ action: "Ouvrir l'affiche mise à jour", detail: "Date changée : sam. 12 déc. → sam. 19 déc.", ton: "warning", rang: 5, cible: "format:a4" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["story"], aRelire: ["story"] })).toMatchObject({ action: "Ouvrir la story mise à jour", detail: "Ancien visuel publié" })
+    // Le rappel du jour reste devant ; un blocage aussi.
+    expect(prochaineEtape({ etat: "pret", aFaire: ["rappel", "story"], aRelire: ["story"], rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel" })
+    expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], aRelire: ["story"] })).toMatchObject({ action: "Relire l'annonce" })
   })
 })

@@ -17,7 +17,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
 import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes, jourCourt } from "@/lib/studio/modeles"
 import { photoAAttester, type RappelActif } from "@/lib/studio/projets"
-import { aVenir, dernierBrouillon, resumeDeLaSemaine, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, libelleDeConfirmation, lienDEtape, prochaineEtape } from "@/lib/studio/parcours"
+import { aVenir, dernierBrouillon, resumeDeLaSemaine, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, lienDEtape, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
@@ -28,7 +28,7 @@ import { GalerieDesStyles, ChoixDuStyle, Apercu, Triptyque, faitsDExemple } from
 import { useIsMobile } from "@/lib/useIsMobile"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { limite } from "@/lib/limitesDeSaisie"
-import { confirmerLaDate, confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, soireesDeMaPage, type ConfirmationDemandee } from "./actions"
+import { confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, soireesDeMaPage, type ConfirmationDemandee } from "./actions"
 
 /** Ce que devient la demande de confirmation d'une autre adresse, dit au gérant. */
 const PHRASE_CONFIRMATION: Record<ConfirmationDemandee, string> = {
@@ -46,6 +46,9 @@ export type CreationVue = {
   aConfirmer?: string[]
   /** Fichiers de la version courante en échec. */
   echecs?: number
+  /** Supports publiés dont le visuel est devenu ancien, et la différence de date si elle existe. */
+  aRelire?: string[]
+  changementDeDate?: string | null
 }
 export type TacheVue = { id: string; pageId: string; statut: string; changements: Changement[]; majLe: string; erreur: string | null }
 
@@ -94,6 +97,20 @@ export function StudioAccueil(props: {
   const [onglet, setOnglet] = useState(props.demo ? "creer" : "creations")
   const pagesId = props.identitesDesPages ?? []
   const [pageVue, setPageVue] = useState(pagesId[0]?.id ?? "")
+  // Retour depuis l'éditeur : l'onglet et la page choisie sont retrouvés (le temps de l'onglet du navigateur),
+  // seulement s'ils sont encore valables ; sinon, le départ sûr (Créations, première page).
+  useEffect(() => {
+    if (props.demo) return
+    try {
+      const o = sessionStorage.getItem("studio:onglet"), pg = sessionStorage.getItem("studio:page")
+      if (o && ["creations", "creer", "modeles", "identite"].includes(o)) setOnglet(o)
+      if (pg && pagesId.some(x => x.id === pg)) setPageVue(pg)
+    } catch { /* stockage indisponible : départ par défaut */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // Écrit au geste (pas dans un effet : en développement, React rejoue les effets et l'écrasait).
+  const retenir = (cle: string, v: string) => { if (!props.demo) try { sessionStorage.setItem(cle, v) } catch { /* rien */ } }
+  const changerOnglet = (v: string) => { setOnglet(v); retenir("studio:onglet", v) }
   // En-tête court : le fil d'Ariane dit déjà « Studio » ; l'explication vit dans
   // l'écran vide et la démonstration, pas au-dessus de chaque onglet.
   const entete = (
@@ -102,10 +119,12 @@ export function StudioAccueil(props: {
         <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.2 }}>Studio</h1>
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Vos annonces prêtes à publier, à vos couleurs.</p>
       </div>
+      {/* UX §3 : la page source se lit dès l'entrée (sélecteur s'il y en a plusieurs). */}
+      {pagesId.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pagesId[0].titre}</strong></p>}
       {pagesId.length > 1 && (
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: MUTED }}>
-          Aux couleurs de
-          <select value={pageVue} onChange={e => setPageVue(e.target.value)} style={{ minHeight: 36, padding: "0 10px", borderRadius: 8, background: "var(--surface-2, #121110)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: 13 }}>
+          Page
+          <select aria-label="Page" value={pageVue} onChange={e => { setPageVue(e.target.value); retenir("studio:page", e.target.value) }} style={{ minHeight: 36, padding: "0 10px", borderRadius: 8, background: "var(--surface-2, #121110)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: 13 }}>
             {pagesId.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
           </select>
         </label>
@@ -134,12 +153,11 @@ export function StudioAccueil(props: {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {entete}
-      <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
-      <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
-      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
+      <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
+      {onglet === "creations" && <Creations suivi={<Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
-      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
+      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} />}
     </div>
   )
 }
@@ -149,27 +167,19 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { envoiDisponible?: boolean; annonces?: RappelActif[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
-  // Une date (ou une heure) lue dans la page se confirme depuis la liste : elle
-  // est écrite dans le titre de la ligne, sous les yeux de qui confirme.
-  async function confirmer(c: CreationVue) {
-    setEnCours(c.id)
-    const r = await confirmerLaDate(c.id, c.version).catch(() => null)
-    setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
-    const d = (c.aConfirmer ?? []).includes("date"), h = (c.aConfirmer ?? []).includes("heure")
-    toast.success(d && h ? "Date et heure confirmées" : h ? "Heure confirmée" : "Date confirmée")
-    router.refresh()
-  }
-  const confirmableIci = (c: CreationVue) => c.etat === "a_confirmer" && (!(c.aConfirmer ?? []).includes("date") || !!c.faits.date)
+  // UX §3 : la date se vérifie DANS l'éditeur, devant le visuel et l'extrait de la page
+  // (« Vérifier la date » y met le focus sur la confirmation) — plus de confirmation à l'aveugle d'ici.
+  // Le titre d'une ligne : le nom, puis la date courte qui distingue deux annonces.
+  const titreCourt = (c: CreationVue) => c.usage === "soiree" && c.faits.date ? `${c.faits.titre || "Soirée"} · ${jourCourt(c.faits.date)}` : titreCreation(c)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
   const annonceDe = (id: string) => annonces.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
@@ -212,6 +222,8 @@ function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCr
       ["Vous publiez", "Téléchargez, publiez sur Instagram ou imprimez, puis cochez : le Studio suit ce qui reste à faire."],
     ]
     return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {suivi}
       <div className="qd-carte" style={{ padding: 16, display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
         <div style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 12 }}>
           <h2 style={{ margin: 0, fontSize: 18 }}>Vos premières annonces arrivent ici</h2>
@@ -240,6 +252,7 @@ function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCr
           <figcaption style={{ fontSize: 12, color: MUTED }}>Exemple d&apos;une soirée, à votre style</figcaption>
         </figure>
       </div>
+      </div>
     )
   }
 
@@ -256,6 +269,35 @@ function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCr
           {aFaire[0] && <Link href={lienDEtape(aFaire[0].c.id, aFaire[0].e)} style={{ fontSize: 13, fontWeight: 400, color: "var(--gold, #C9A84C)" }}>Ouvrir la prochaine action</Link>}
         </p>
       )}
+      {aFaire.length > 0 ? (
+        <div role="region" aria-labelledby="a-faire" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <h2 id="a-faire" style={{ margin: 0, fontSize: 15 }}>À faire <span style={{ color: MUTED, fontWeight: 400 }}>· {aFaire.length}</span></h2>
+          <ol className="qd-carte" style={{ margin: 0, padding: 0, listStyle: "none" }}>
+            {aFaire.map(({ c, e }, i) => (
+              <li key={c.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "8px 12px", borderTop: i ? "1px solid var(--line)" : undefined, flexWrap: "wrap" }}>
+                <Link href={lienDEtape(c.id, e)} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
+                  <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={40} />
+                </Link>
+                <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+                  <Link href={lienDEtape(c.id, e)} title={titreCreation(c)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none" }}>{titreCourt(c)}</Link>
+                  <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
+                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
+                    <span>{e!.detail}</span>
+                  </span>
+                </span>
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {/* Un seul bouton : le geste qui règle la raison ; la première ligne seule est dorée. */}
+                  <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <p role="status" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 14 }}>Tout est à jour : rien à confirmer, rien à publier.</p>
+      )}
+      {/* Le suivi d'arrière-plan (préparations après publication) vient APRÈS ce qui se règle d'un geste. */}
+      {suivi}
       {frise.length > 1 && (
         <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {/* P1.7 : la frise dit d'abord la prochaine soirée, en clair. */}
@@ -280,37 +322,6 @@ function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCr
             ))}
           </ol>
         </nav>
-      )}
-      {aFaire.length > 0 ? (
-        <div role="region" aria-labelledby="a-faire" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 id="a-faire" style={{ margin: 0, fontSize: 15 }}>À faire <span style={{ color: MUTED, fontWeight: 400 }}>· {aFaire.length}</span></h2>
-          <ol className="qd-carte" style={{ margin: 0, padding: 0, listStyle: "none" }}>
-            {aFaire.map(({ c, e }, i) => (
-              <li key={c.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "8px 12px", borderTop: i ? "1px solid var(--line)" : undefined, flexWrap: "wrap" }}>
-                <Link href={lienDEtape(c.id, e)} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
-                  <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={40} />
-                </Link>
-                <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-                  <Link href={lienDEtape(c.id, e)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none" }}>{titreCreation(c)}</Link>
-                  <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
-                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
-                    <span>{c.etat === "a_confirmer" && c.faits.date_source ? <>Dans votre page : « {c.faits.date_source} »</> : e!.detail}</span>
-                  </span>
-                </span>
-                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {/* P1.7 : plus de « Corriger » à côté — le titre et la vignette ouvrent déjà la création. */}
-                  {confirmableIci(c) ? (
-                    <Button size="sm" variant={i === 0 ? "primary" : "secondary"} loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => confirmer(c)}>{libelleDeConfirmation(c.aConfirmer, c.faits, jourEcrit)}</Button>
-                  ) : (
-                    <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : (
-        <p role="status" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 14 }}>Tout est à jour : rien à confirmer, rien à publier.</p>
       )}
 
       {toutes.length > 0 && (
@@ -376,6 +387,8 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
     return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
   }
+  // Ce qui demande un geste passe devant ce qui tourne tout seul.
+  const rangDe = (t: TacheVue) => (t.statut === "a_confirmer" ? 0 : t.statut === "en_file" || t.statut === "en_cours" ? 2 : 1)
   // Une ligne = une publication : ce qui a changé, puis où en est la préparation, dit en clair.
   const etatDe = (t: TacheVue): { phrase: string; ton: string } =>
     t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
@@ -391,8 +404,9 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
         </p>
       )}
       <ul style={{ margin: "6px 0 0", padding: 0, listStyle: "none" }}>
-        {pertinentes.map(t => {
+        {[...pertinentes].sort((a, b) => rangDe(a) - rangDe(b)).map((t, i, triees) => {
           const e = etatDe(t)
+          const premiereAction = triees.findIndex(x => x.statut === "a_confirmer") === i
           return (
             <li key={t.id} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", padding: "8px 12px", borderTop: "1px solid var(--line)" }}>
               <span style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
@@ -403,7 +417,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
                 </span>
               </span>
               {t.statut === "a_confirmer" ? (
-                <Button size="sm" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
+                <Button size="sm" variant={premiereAction ? "primary" : "secondary"} loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
               ) : t.statut === "en_file" || t.statut === "en_cours" ? (
                 <Badge tone="neutral">En cours…</Badge>
               ) : (

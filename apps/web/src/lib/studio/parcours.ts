@@ -117,6 +117,10 @@ export type CreationPourEtape = {
   aConfirmer?: readonly string[]
   /** Supports encore à publier (ou à relire après une nouvelle version). */
   aFaire: readonly string[]
+  /** Supports déjà publiés dont le visuel est devenu ancien (la page a changé). */
+  aRelire?: readonly string[]
+  /** Si la date a bougé depuis la version publiée : la phrase qui le dit (« Date changée : … »). */
+  changementDeDate?: string | null
   /** Fichiers de la version courante en échec. */
   echecs?: number
   /** Le rappel du jour J est à publier aujourd'hui. */
@@ -141,15 +145,21 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.passee) return null
   if (c.etat === "source_annulee") return { action: "Décider", detail: "Retirée de votre page : annoncer l'annulation, un report, ou rien.", ton: "danger", rang: 0, cible: "retrait" }
   if (c.etat === "conflit") return { action: "Choisir quel texte garder", detail: "Votre page et votre correction ne disent pas la même chose.", ton: "warning", rang: 1, cible: "conflit" }
+  // UX : une raison COURTE et le geste qui la règle (« Date à vérifier » → « Vérifier la date ») ;
+  // l'extrait lu dans la page et le bouton qui confirme vivent dans l'éditeur, sous les yeux du visuel.
   if (c.etat === "a_confirmer") {
     const q = ceQuIlFautConfirmer(c.aConfirmer)
-    return { action: `Confirmer ${q.objet}`, detail: q.objet === "l'heure" ? "Heure à vérifier : lue dans votre page." : "Date à vérifier : lue dans votre page.", ton: "warning", rang: 2, cible: "date" }
+    const quoi = q.objet === "l'heure" ? "Heure" : q.objet === "la date et l'heure" ? "Date et heure" : "Date"
+    return { action: `Vérifier ${q.objet}`, detail: `${quoi} à vérifier`, ton: "warning", rang: 2, cible: "date" }
   }
-  if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3, cible: "alcool" }
-  if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Vos droits sur la photo sont à confirmer.", ton: "warning", rang: 3, cible: "photo" }
-  if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: "Un fichier n'a pas pu être produit : les autres restent disponibles.", ton: "warning", rang: 4, cible: "echec" }
-  if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: "Vous l'aviez prévue pour aujourd'hui.", ton: "success", rang: 5, cible: "format:story" }
-  if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: OUVRIR.rappel, detail: "Le rappel est à publier aujourd'hui.", ton: "success", rang: 5, cible: "format:rappel" }
+  if (c.etat === "a_relire") return { action: "Relire l'annonce", detail: "Parle d'alcool : relecture", ton: "warning", rang: 3, cible: "alcool" }
+  if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Droits sur la photo à confirmer", ton: "warning", rang: 3, cible: "photo" }
+  if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: c.echecs > 1 ? "Fichiers en échec" : "Un fichier en échec", ton: "warning", rang: 4, cible: "echec" }
+  if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: "Story prévue aujourd'hui", ton: "success", rang: 5, cible: "format:story" }
+  if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: OUVRIR.rappel, detail: "Rappel à publier aujourd'hui", ton: "success", rang: 5, cible: "format:rappel" }
+  // Un visuel déjà diffusé est devenu ancien : la différence de date d'abord, si elle existe.
+  const perime = ORDRE_DE_PUBLICATION.find(x => (c.aRelire ?? []).includes(x))
+  if (perime) return { action: ouvrirLaMiseAJour(perime), detail: c.changementDeDate || "Ancien visuel publié", ton: "warning", rang: 5, cible: `format:${FORMAT_DU_SUPPORT[perime]}` }
   const premier = ORDRE_DE_PUBLICATION.find(x => c.aFaire.includes(x))
   if (c.aFaire.length) return { action: premier ? OUVRIR[premier] : "Ouvrir", detail: `À publier : ${liste(c.aFaire)}`, ton: "neutral", rang: 6, ...(premier ? { cible: `format:${FORMAT_DU_SUPPORT[premier]}` } : {}) }
   return null
@@ -226,6 +236,17 @@ export function resumeDesEcarts(e: { ecarts: readonly Ecart[]; programme: boolea
   })
   if (!lignes.length && e.programme) lignes.push("Les soirées du programme ont changé depuis la publication.")
   return lignes
+}
+
+/**
+ * Pour « À faire » : la différence de date (ou d'heure) entre la version publiée et la
+ * courante, en une ligne courte — « Date changée : sam. 12 déc. → sam. 19 déc. ». null sinon.
+ */
+export function changementDeDate(avant: Record<string, string | undefined> | null | undefined, apres: Record<string, string | undefined>, jour: (iso: string) => string): string | null {
+  const e = ecartsEntre(avant, apres).ecarts.find(x => x.champ !== "statut" && DATES.has(x.champ))
+  if (!e || !e.avant || !e.apres) return null
+  if (e.champ === "heure") return `Heure changée : ${heureEcrite(e.avant)} → ${heureEcrite(e.apres)}`
+  return `Date changée : ${jour(e.avant) || e.avant} → ${jour(e.apres) || e.apres}`
 }
 
 const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour" }

@@ -14,6 +14,8 @@ import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { isoDuJour } from "@/lib/studio/faits"
+import { changementDeDate } from "@/lib/studio/parcours"
+import { jourCourt } from "@/lib/studio/modeles"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
@@ -32,7 +34,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
 
   const [projets, supports, taches, prefs, pages, envois, echecs] = await Promise.all([
     e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
-    e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance").eq("user_id", proprio),
+    e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance, version_publiee").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
     e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
@@ -40,13 +42,24 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     e.supabase.from("studio_exports").select("projet_id, version").eq("user_id", proprio).eq("statut", "echec").order("maj_le", { ascending: false }).limit(500),
   ])
 
-  const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean })[]
+  const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean; version_publiee: number | null })[]
+  // Un visuel diffusé devenu ancien : les faits de la version publiée, pour dire ce qui a changé (la date d'abord).
+  const perimes = sup.filter(s => s.a_relire && s.version_publiee != null)
+  const versionsPubliees = perimes.length
+    ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
+    : []
   const echecsDe = (id: string, version: number) => ((echecs.data ?? []) as { projet_id: string; version: number }[]).filter(x => x.projet_id === id && x.version === version).length
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
     modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
     aConfirmer: p.a_confirmer ?? [], echecs: echecsDe(p.id, p.version),
+    ...(() => {
+      const miens = perimes.filter(s => s.projet_id === p.id)
+      if (!miens.length) return {}
+      const avant = versionsPubliees.find(v => v.projet_id === p.id && v.version === miens[0].version_publiee)?.faits
+      return { aRelire: miens.map(s => s.support), changementDeDate: changementDeDate(avant, p.faits ?? {}, jourCourt) }
+    })(),
   }))
   // La file active des rappels du jour J : datés, à venir, soirée toujours prévue.
   const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
