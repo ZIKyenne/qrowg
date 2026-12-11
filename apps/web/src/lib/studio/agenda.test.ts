@@ -36,3 +36,12 @@ describe("rappel d'agenda (.ics)", () => {
     expect(ics).toContain("URL:https://qrowg.com/dashboard/studio/projet-1\r\n")
   })
 })
+
+describe("P2 — rappel de la story d'annonce", () => {
+  it("son texte dit d'annoncer, pas « jour J »", () => {
+    const ics = rappelIcs({ uid: "p-annonce-2026-12-16", titre: "Quiz", jour: "2026-12-16", annonce: true, maintenant: new Date("2026-12-11T10:00:00Z") })!
+    expect(ics).toContain("Annoncez la soirée")
+    expect(ics).not.toContain("jour J")
+    expect(ics).toContain("DTSTART:20261216T110000")
+  })
+})

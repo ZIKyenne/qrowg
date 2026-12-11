@@ -31,9 +31,9 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
+import { appliquerAussiA, idsDesElements, legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { ATTESTATION_PHOTO, photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
-import { estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
+import { echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { rappelIcs } from "@/lib/studio/agenda"
@@ -395,6 +395,14 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               {fleche(retoucheCourante.masque ? "Afficher" : "Masquer", { masque: !retoucheCourante.masque })}
               <Button size="sm" variant="ghost" onClick={() => retoucher(null)}>Rétablir</Button>
             </div>
+            {/* P2 : une retouche de story vaut souvent pour le post (et inversement) — taille, masque, alignement. */}
+            {(() => {
+              const autre: FormatId | null = format === "story" ? "post" : format === "post" ? "story" : null
+              if (!autre || !modeleCourant.formats.includes(autre) || !local.retouches[format]?.[selection]) return null
+              const suivant = appliquerAussiA(local.retouches, format, autre, selection, idsDesElements(modeleCourant, autre))
+              if (!suivant) return null
+              return <div><Button size="sm" variant="ghost" onClick={() => { changer({ ...local, retouches: suivant }); toast.success(autre === "post" ? "Appliqué aussi au post" : "Appliqué aussi à la story") }}>{autre === "post" ? "Appliquer aussi au post" : "Appliquer aussi à la story"}</Button></div>
+            })()}
             {elementsEditables.find(x => x.id === selection)?.genre === "photo" && (() => {
               const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
               const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
@@ -470,15 +478,15 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     } finally { setEnCours(null) }
   }
   // « Me le rappeler » : l'agenda du téléphone sonne le jour J (fichier .ics fait ici, rien n'est envoyé).
-  function rappelerDansLAgenda(jour: string) {
-    const ics = rappelIcs({ uid: `${depart.id}-rappel-${jour}`, titre, jour, lien: `${location.origin}/dashboard/studio/${depart.id}`, maintenant: new Date() })
+  function rappelerDansLAgenda(jour: string, quoi: "rappel" | "annonce" = "rappel") {
+    const ics = rappelIcs({ uid: `${depart.id}-${quoi}-${jour}`, titre, jour, annonce: quoi === "annonce", lien: `${location.origin}/dashboard/studio/${depart.id}?ouvrir=${encodeURIComponent(quoi === "annonce" ? "format:story" : "format:rappel")}`, maintenant: new Date() })
     if (!ics) { toast.error("Date illisible : corrigez-la dans l'onglet Texte."); return }
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }))
     const a = document.createElement("a")
-    a.href = url; a.download = `rappel-${jour}.ics`
+    a.href = url; a.download = `${quoi}-${jour}.ics`
     document.body.appendChild(a); a.click(); a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    toast.success("Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
+    toast.success(quoi === "annonce" ? `Ouvrez le fichier : l'agenda vous préviendra le ${jourEcrit(jour)} à 11 h` : "Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
   }
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -557,6 +565,21 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   Imprimez en A4, puis testez le QR.
                 </span>
               )}
+              {/* P2 : la story d'annonce a aussi son jour (J-3), avec de quoi ne pas l'oublier. */}
+              {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {
+                const ech = echeanceDeLAnnonce(serveur.faits.date, aujourdhui)
+                return ech && (
+                  <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
+                    {ech === aujourdhui ? "À publier dès aujourd'hui" : `À publier le ${jourEcrit(ech)}`}
+                    {ech !== aujourdhui && (
+                      <button type="button" onClick={() => rappelerDansLAgenda(ech, "annonce")}
+                        style={{ minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                        Me le rappeler
+                      </button>
+                    )}
+                  </span>
+                )
+              })()}
               {/* L'échéance du rappel sur sa ligne, avec de quoi ne pas l'oublier. */}
               {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && (
                 <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>

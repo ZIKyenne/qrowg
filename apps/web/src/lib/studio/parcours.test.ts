@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { ouvrirLaMiseAJour, resumeDesEcarts, heureEcrite, libelleDeConfirmation, lienDEtape, aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
+import { dernierBrouillon, echeanceDeLAnnonce, resumeDeLaSemaine, ouvrirLaMiseAJour, resumeDesEcarts, heureEcrite, libelleDeConfirmation, lienDEtape, aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
 
 describe("étiquette d'état", () => {
   it("dit ce qui est à confirmer, pas toujours « la date »", () => {
@@ -166,5 +166,27 @@ describe("P1.4 — l'écart depuis la publication, en clair", () => {
     expect(resumeDesEcarts({ ecarts: [], programme: true }, court)).toEqual(["Les soirées du programme ont changé depuis la publication."])
     expect(resumeDesEcarts({ ecarts: [], programme: false }, court)).toEqual([])
     expect(ouvrirLaMiseAJour("affiche")).toBe("Ouvrir l'affiche mise à jour")
+  })
+})
+
+describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", () => {
+  const c = (usage: string, faits: Record<string, string>, aFaire: string[] = [], etat = "pret", majLe = "2026-12-01") => ({ usage, faits, aFaire, etat, majLe })
+  it("résumé des 7 prochains jours", () => {
+    const cs = [c("soiree", { date: "2026-12-12" }, ["story"]), c("soiree", { date: "2026-12-16" }, []), c("soiree", { date: "2026-12-30" }, ["story", "post"]), c("soiree", { date: "2026-12-13" }, ["post"], "ecarte")]
+    expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées, 1 story à publier")
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-30" })], "2026-12-11")).toBeNull()
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée, 2 stories, 1 post à publier")
+  })
+  it("échéance de l'annonce : J-3, jamais avant aujourd'hui", () => {
+    expect(echeanceDeLAnnonce("2026-12-19", "2026-12-11")).toBe("2026-12-16")
+    expect(echeanceDeLAnnonce("2026-12-12", "2026-12-11")).toBe("2026-12-11")
+    expect(echeanceDeLAnnonce("2026-12-10", "2026-12-11")).toBeNull()
+    expect(echeanceDeLAnnonce("", "2026-12-11")).toBeNull()
+  })
+  it("dernier brouillon : le plus récent du même usage, sans dates ni mention", () => {
+    const cs = [c("plat", { titre: "Burger", prix: "14 €" }, [], "pret", "2026-12-01"), c("plat", { titre: "Tartare", prix: "", description: "Frites maison" }, [], "pret", "2026-12-05"), c("soiree", { titre: "Quiz", date: "2026-12-12" })]
+    expect(dernierBrouillon(cs, "plat", ["titre", "prix", "description"])).toEqual({ titre: "Tartare", description: "Frites maison" })
+    expect(dernierBrouillon(cs, "soiree", ["titre", "date", "mention"])).toEqual({ titre: "Quiz" })
+    expect(dernierBrouillon(cs, "cocktail", ["titre"])).toBeNull()
   })
 })

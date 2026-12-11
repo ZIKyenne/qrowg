@@ -266,3 +266,14 @@ describe("préférences — quand le Studio agit", () => {
     expect(decisionEnvoi({ ...p, destinataireConfirme: false }, true, "1")).toMatchObject({ raison: "non_confirme" })
   })
 })
+
+describe("P2 — « Appliquer aussi au post »", async () => {
+  const { appliquerAussiA } = await import("./modeles")
+  it("reporte taille, masque, alignement ; garde le placement propre au post", () => {
+    const r = { story: { titre: { dx: 0.1, echelle: 1.2, align: "left" as const } }, post: { titre: { dy: 0.05 } } }
+    expect(appliquerAussiA(r, "story", "post", "titre", ["titre"])).toEqual({ story: r.story, post: { titre: { dy: 0.05, echelle: 1.2, align: "left" } } })
+    expect(appliquerAussiA(r, "story", "post", "titre", ["prix"])).toBeNull()
+    expect(appliquerAussiA(r, "story", "story", "titre", ["titre"])).toBeNull()
+    expect(appliquerAussiA(r, "post", "story", "absent", ["absent"])).toBeNull()
+  })
+})

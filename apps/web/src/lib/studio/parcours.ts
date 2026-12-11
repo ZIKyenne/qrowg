@@ -226,3 +226,48 @@ export function resumeDesEcarts(e: { ecarts: readonly Ecart[]; programme: boolea
 
 const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour" }
 export const ouvrirLaMiseAJour = (support: string) => MISE_A_JOUR[support] ?? "Ouvrir la version mise à jour"
+
+// ── P2 : la semaine, l'échéance de l'annonce, le dernier brouillon ─────────
+
+const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`
+
+/**
+ * « Cette semaine · 2 soirées, 1 story à publier » — les 7 prochains jours.
+ * null s'il n'y a rien : on ne remplit pas l'écran d'un zéro.
+ */
+export function resumeDeLaSemaine<T extends { usage: string; faits: Record<string, string | undefined>; etat: string; aFaire: readonly string[] }>(creations: readonly T[], aujourdhui: string | null | undefined): string | null {
+  const semaine = aVenir(creations, aujourdhui, 50).filter(x => x.dans <= 6)
+  if (!semaine.length) return null
+  const soirees = semaine.filter(x => x.c.usage === "soiree").length
+  const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
+  const aPublier = semaine.flatMap(x => x.c.aFaire)
+  const stories = aPublier.filter(x => x === "story" || x === "rappel").length
+  const posts = aPublier.filter(x => x === "post").length
+  const affiches = aPublier.filter(x => x === "affiche").length
+  const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
+  const publier = [stories && pluriel(stories, "story", "stories"), posts && pluriel(posts, "post", "posts"), affiches && pluriel(affiches, "affiche", "affiches")].filter(Boolean)
+  return `Cette semaine · ${quoi.join(", ")}${publier.length ? `, ${publier.join(", ")} à publier` : ""}`
+}
+
+/**
+ * Le jour où publier la story d'ANNONCE : 3 jours avant la soirée (assez tôt
+ * pour qu'on s'organise), jamais avant aujourd'hui, jamais après la soirée.
+ */
+export function echeanceDeLAnnonce(date: string | undefined, aujourdhui: string | null | undefined, avance = 3): string | null {
+  if (!date || !ISO.test(date) || !aujourdhui || !ISO.test(aujourdhui) || date < aujourdhui) return null
+  const j = new Date(Date.parse(date + "T00:00:00Z") - avance * 86400000).toISOString().slice(0, 10)
+  return j < aujourdhui ? aujourdhui : j
+}
+
+/**
+ * Le dernier brouillon à reprendre pour une annonce écrite à la main : la
+ * création la plus récente du même usage, ses seuls champs éditables (jamais
+ * la date : une nouvelle annonce a sa propre date).
+ */
+export function dernierBrouillon<T extends { usage: string; faits: Record<string, string | undefined>; majLe: string; sourceType?: string }>(creations: readonly T[], usage: string, champs: readonly string[]): Record<string, string> | null {
+  const c = [...creations].filter(x => x.usage === usage).sort((a, b) => b.majLe.localeCompare(a.majLe))[0]
+  if (!c) return null
+  const SANS = new Set(["date", "debut", "fin", "heure", "reouverture", "mention"])
+  const repris = Object.fromEntries(champs.filter(k => !SANS.has(k) && (c.faits[k] ?? "").trim()).map(k => [k, c.faits[k]!]))
+  return Object.keys(repris).length ? repris : null
+}

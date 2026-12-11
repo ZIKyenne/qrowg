@@ -17,7 +17,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
 import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes, jourCourt } from "@/lib/studio/modeles"
 import { photoAAttester, type RappelActif } from "@/lib/studio/projets"
-import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, libelleDeConfirmation, lienDEtape, prochaineEtape } from "@/lib/studio/parcours"
+import { aVenir, dernierBrouillon, resumeDeLaSemaine, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, libelleDeConfirmation, lienDEtape, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
@@ -135,7 +135,7 @@ export function StudioAccueil(props: {
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
       {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} />}
-      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} />}
+      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
     </div>
@@ -241,10 +241,12 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
 
   // Vue d'ensemble : les prochains jours, dans l'ordre, et où en est chacun.
   const frise = aVenir(creations, aujourdhui)
+  const semaine = resumeDeLaSemaine(creations, aujourdhui)
   const pointDe = (c: CreationVue) => c.etat !== "pret" ? "var(--warning)" : c.aFaire.length ? "var(--muted)" : "var(--success)"
   const etatCourt = (c: CreationVue) => c.etat !== "pret" ? etiquetteDEtat(c.etat, c.aConfirmer).texte : c.aFaire.length ? "À publier" : "Tout publié"
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {semaine && <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{semaine}</p>}
       {frise.length > 1 && (
         <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {/* P1.7 : la frise dit d'abord la prochaine soirée, en clair. */}
@@ -431,7 +433,7 @@ const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
   horaires: "Les horaires affichés sur votre page, en visuel et en affiche de porte.",
 }
 
-function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false }: { pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
+function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [] }: { /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
   const toast = useToast()
   const compact = useIsMobile(900)
@@ -604,6 +606,12 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
             </>
           ) : (
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {/* P2 : repartir de la dernière annonce du même genre (texte seulement, jamais la date). */}
+              {(() => {
+                const brouillon = !demo && m ? dernierBrouillon(creations, usage, m.champs.map(c => c.id)) : null
+                if (!brouillon || Object.entries(brouillon).every(([k, v]) => faits[k] === v)) return null
+                return <div><Button type="button" size="sm" variant="ghost" onClick={() => setFaits({ ...faits, ...brouillon })}>Reprendre ma dernière annonce</Button></div>
+              })()}
               {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
               <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} />
               {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}

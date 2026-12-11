@@ -31,7 +31,7 @@ const utc = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/,
  * Le fichier .ics d'un rappel, ou null si le jour ou l'heure est illisible
  * (on ne programme jamais une alarme sur une date devinée de travers).
  */
-export function rappelIcs(o: { uid: string; titre: string; jour: string; heure?: string; lien?: string; maintenant: Date }): string | null {
+export function rappelIcs(o: { uid: string; titre: string; jour: string; heure?: string; lien?: string; maintenant: Date; /** P2 : la story d'ANNONCE a son propre texte. */ annonce?: boolean }): string | null {
   const j = JOUR.exec(o.jour)
   const h = HEURE.exec(o.heure ?? "11:00")
   if (!j || !h) return null
@@ -48,7 +48,7 @@ export function rappelIcs(o: { uid: string; titre: string; jour: string; heure?:
     `DTSTART:${debut}`,
     "DURATION:PT15M",
     `SUMMARY:${echapperIcs(`Publier la story : ${o.titre}`)}`,
-    `DESCRIPTION:${echapperIcs(`C'est le jour J. Téléchargez la story de rappel dans le Studio et publiez-la.${o.lien ? `\n${o.lien}` : ""}`)}`,
+    `DESCRIPTION:${echapperIcs(`${o.annonce ? "Annoncez la soirée : téléchargez la story d'annonce dans le Studio et publiez-la." : "C'est le jour J. Téléchargez la story de rappel dans le Studio et publiez-la."}${o.lien ? `\n${o.lien}` : ""}`)}`,
     ...(o.lien ? [`URL:${o.lien}`] : []),
     "BEGIN:VALARM",
     "ACTION:DISPLAY",

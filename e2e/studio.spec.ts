@@ -11,6 +11,8 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio")
     await expect(page.getByRole("heading", { level: 1, name: "Studio" })).toBeVisible()
     await expect(page.getByText("À faire · 4")).toBeVisible()
+    // P2 : la semaine en une ligne.
+    await expect(page.getByText(/^Cette semaine · \d+ soirées?/)).toBeVisible()
     // Les trois dates à confirmer passent avant le programme à relire ; jamais « Ouvrir la story » sur une date non confirmée.
     // P1.3 : le bouton dit ce qu'il confirme (« Confirmer le 11 décembre… »).
     const region = page.getByRole("region", { name: /À faire/ })
