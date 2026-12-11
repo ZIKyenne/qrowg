@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest"
-import { evenement, estSecondeCreationAutreJour, mesuresDuStudio, NOMS_EVENEMENTS } from "./mesures"
+import { dureeLisible, evenement, estSecondeCreationAutreJour, mesuresDuParcours, mesuresDuStudio, NOMS_EVENEMENTS, type LigneEvenement } from "./mesures"
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 
 describe("un événement ne porte que des champs techniques", () => {
   it("les faits, titres, adresses passés par erreur tombent", () => {
@@ -8,7 +10,7 @@ describe("un événement ne porte que des champs techniques", () => {
   })
   it("pas de nombre négatif ni de texte libre", () => {
     expect(evenement("export_echoue", "k", "u", { duree_ms: -5, usage: "plat du jour !" })).toEqual({ cle: "k", nom: "export_echoue", user_id: "u", duree_ms: 0 })
-    expect(NOMS_EVENEMENTS).toHaveLength(5)
+    expect(NOMS_EVENEMENTS).toHaveLength(11)
   })
 })
 
@@ -44,5 +46,95 @@ describe("les mesures du pilotage", () => {
   })
   it("sans données : des zéros et des « null », jamais une division par zéro", () => {
     expect(mesuresDuStudio([])).toMatchObject({ comptesActifs: 0, tauxDEchec: null, tauxDeRetour: null, dureeMedianeMs: null, parPack: null })
+  })
+})
+
+describe("le parcours (v480)", () => {
+  const T0 = Date.parse("2026-11-01T10:00:00Z"), H = 3600e3, J = 864e5
+  const l = (nom: string, user_id: string, t: number, x: Partial<LigneEvenement> = {}): LigneEvenement => ({ nom, user_id, cree_le: new Date(t).toISOString(), ...x })
+  const maintenant = new Date(T0 + 30 * J)
+
+  it("la base SQL accepte exactement les noms du code (sinon l'insertion est avalée en silence)", () => {
+    const sql = readFileSync(join(__dirname, "../../../../../supabase/migrations/20261211090000_studio_evenements_parcours.sql"), "utf8")
+    const noms = [...sql.slice(sql.indexOf("check (nom in")).matchAll(/'([a-z_]+)'/g)].map(m => m[1])
+    expect(noms.sort()).toEqual([...NOMS_EVENEMENTS].sort())
+  })
+
+  it("premier fichier par support : une fois par création et par support, le plus ancien", () => {
+    const p = mesuresDuParcours([
+      l("fichier_recupere", "u1", T0 + H, { projet_id: "p1", format: "story", duree_ms: 60e3 }),
+      l("fichier_recupere", "u1", T0 + 2 * H, { projet_id: "p1", format: "story", duree_ms: 999e3, origine: "partage" }),
+      l("fichier_recupere", "u2", T0 + H, { projet_id: "p2", format: "story", duree_ms: 120e3 }),
+      l("fichier_recupere", "u2", T0 + H, { projet_id: "p2", format: "a4", duree_ms: 30e3 }),
+    ], maintenant)
+    expect(p.premierFichier).toEqual([{ format: "story", ms: 90e3, n: 2 }, { format: "a4", ms: 30e3, n: 1 }])
+    expect(p.viaPartage).toEqual({ a: 1, sur: 4, pct: 25 })
+  })
+
+  it("parcours terminé = fichier récupéré ET déclaration ; une déclaration seule ne compte pas au dénominateur", () => {
+    const p = mesuresDuParcours([
+      l("fichier_recupere", "u1", T0, { projet_id: "p1", format: "story" }),
+      l("fichier_recupere", "u1", T0, { projet_id: "p2", format: "story" }),
+      l("publication_declaree", "u1", T0 + H, { projet_id: "p1", format: "story", origine: "premiere" }),
+      l("publication_declaree", "u1", T0 + H, { projet_id: "p9", format: "story", origine: "premiere" }),
+    ], maintenant)
+    expect(p.parcoursTermines).toEqual({ a: 1, sur: 2, pct: 50 })
+  })
+
+  it("confirmation : la première par création ; correction comptée seulement après une confirmation", () => {
+    const p = mesuresDuParcours([
+      l("date_confirmee", "u1", T0, { projet_id: "p1", duree_ms: 10 * 60e3 }),
+      l("date_confirmee", "u1", T0 + J, { projet_id: "p1", duree_ms: J }),
+      l("date_confirmee", "u2", T0, { projet_id: "p2", duree_ms: 30 * 60e3 }),
+      l("date_corrigee", "u1", T0 + 2 * J, { projet_id: "p1" }),
+      l("date_corrigee", "u3", T0, { projet_id: "p3" }),
+    ], maintenant)
+    expect(p.confirmation).toEqual({ ms: 20 * 60e3, n: 2 })
+    expect(p.correctionsApresConfirmation).toEqual({ a: 1, sur: 2, pct: 50 })
+  })
+
+  it("redéclaration : du support périmé à la redéclaration suivante du MÊME support", () => {
+    const p = mesuresDuParcours([
+      l("support_a_relire", "u1", T0, { projet_id: "p1", format: "story" }),
+      l("publication_declaree", "u1", T0 - H, { projet_id: "p1", format: "story", origine: "premiere" }),
+      l("publication_declaree", "u1", T0 + 2 * H, { projet_id: "p1", format: "post", origine: "redeclaration" }),
+      l("publication_declaree", "u1", T0 + 3 * H, { projet_id: "p1", format: "story", origine: "redeclaration" }),
+      l("support_a_relire", "u1", T0, { projet_id: "p1", format: "rappel" }),
+    ], maintenant)
+    expect(p.redeclaration).toEqual({ ms: 3 * H, n: 1, sur: 2 })
+  })
+
+  it("choix de soirée : médiane des durées valides, neuves et doublons évités", () => {
+    const p = mesuresDuParcours([
+      l("soiree_choisie", "u1", T0, { origine: "nouvelle", duree_ms: 4000 }),
+      l("soiree_choisie", "u1", T0, { origine: "nouvelle", duree_ms: 8000 }),
+      l("soiree_choisie", "u1", T0, { origine: "existante", duree_ms: null }),
+    ], maintenant)
+    expect(p.choixDeSoiree).toEqual({ ms: 6000, n: 2, nouvelles: 2, existantes: 1 })
+  })
+
+  it("retour la semaine suivante : seuls les comptes dont la semaine suivante est écoulée entrent au dénominateur", () => {
+    const p = mesuresDuParcours([
+      l("preparation_demarree", "revenu", T0), l("fichier_recupere", "revenu", T0 + 8 * J),
+      l("preparation_demarree", "perdu", T0), l("fichier_recupere", "perdu", T0 + 15 * J),
+      l("preparation_demarree", "trop-tot", T0 + 25 * J), l("preparation_demarree", "trop-tot", T0 + 26 * J),
+      l("preparation_demarree", "hors-fenetre", T0 - 5 * J),
+    ], maintenant)
+    expect(p.retourSemaineSuivante).toMatchObject({ a: 1, sur: 2, pct: 50 })
+    expect(p.retourSemaineSuivante.periode).toBe("première activité entre J-30 et J-14")
+  })
+
+  it("rien à mesurer : des données absentes, jamais des zéros trompeurs", () => {
+    const p = mesuresDuParcours([], maintenant)
+    expect(p.confirmation).toEqual({ ms: null, n: 0 })
+    expect(p.parcoursTermines.pct).toBeNull()
+    expect(p.retourSemaineSuivante.pct).toBeNull()
+  })
+
+  it("une durée se lit", () => {
+    expect(dureeLisible(42_000)).toBe("42 s")
+    expect(dureeLisible(7 * 60e3)).toBe("7 min")
+    expect(dureeLisible(3 * H)).toBe("3 h")
+    expect(dureeLisible(2.5 * J)).toBe("2,5 j")
   })
 })

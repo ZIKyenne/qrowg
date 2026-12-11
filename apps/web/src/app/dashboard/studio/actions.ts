@@ -122,6 +122,17 @@ const vue = (p: Record<string, any>): EtatProjetVu => ({
   a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null, alertes: p.alertes ?? [],
 })
 
+/** Depuis la naissance de la création (mesure : jamais de contenu, une durée). */
+const depuisLaNaissance = (p: Record<string, any>) => { const t = Date.parse(p.cree_le ?? ""); return Number.isFinite(t) ? Date.now() - t : null }
+
+/** La date ou l'heure changée APRÈS une confirmation : une correction (mesure seulement). */
+async function noterCorrectionDeDate(e: Espace, p: Record<string, any>, version: number) {
+  try {
+    const { data } = await e.admin.from("studio_evenements").select("id").eq("projet_id", p.id).eq("nom", "date_confirmee").limit(1)
+    if (data?.length) await noterEvenement(e.admin, evenement("date_corrigee", `corrige:${p.id}:${version}`, p.user_id, { projet_id: p.id, usage: p.usage }))
+  } catch { /* la mesure ne casse rien */ }
+}
+
 async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: number, patch: Record<string, unknown>): Promise<ReponseProjet> {
   // L'état n'est jamais saisi : il se calcule (conflit, retrait, date à confirmer, relecture).
   const fusion = { conflits: [], a_confirmer: [], ...p, ...patch, version: versionAttendue + 1 } as unknown as Projet
@@ -149,6 +160,7 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
   const m = modele(p.modele_id, p.usage)
   if (!m) return REFUS_ACCES
   const patch: Record<string, unknown> = {}
+  let confirmeeEnTapant = false, corrigee = false
   if (changements.faits) {
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(changements.faits)) {
@@ -169,7 +181,8 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     // Une date que le gérant TAPE lui-même est confirmée par lui.
     // Une date ou une heure que le gérant TAPE lui-même est confirmée par lui.
     const tapes = ["date", "heure"].filter(c => faits[c] !== p.faits[c])
-    if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c))
+    if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) { patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c)); confirmeeEnTapant = true }
+    else if (tapes.length) corrigee = true
     // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
     const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in changements.faits })
     if (!a.ok) return { ok: false, phrase: a.phrase }
@@ -181,7 +194,10 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     if (!r) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce modèle." }
     patch.retouches = r
   }
-  return ecrireProjet(e, p, versionAttendue, patch)
+  const rep = await ecrireProjet(e, p, versionAttendue, patch)
+  if (rep.ok && confirmeeEnTapant) await noterEvenement(e.admin, evenement("date_confirmee", `confirme:${p.id}:${rep.projet.version}`, p.user_id, { projet_id: p.id, usage: p.usage, origine: "saisie", duree_ms: depuisLaNaissance(p) }))
+  else if (rep.ok && corrigee) await noterCorrectionDeDate(e, p, rep.projet.version)
+  return rep
 }
 
 export async function trancherConflit(projetId: string, versionAttendue: number, champ: string, choix: "studio" | "site"): Promise<ReponseProjet> {
@@ -203,7 +219,9 @@ export async function confirmerLaDate(projetId: string, versionAttendue: number)
   if (!lus.includes("date") && !lus.includes("heure")) return { ok: true, projet: vue(p) }
   if (lus.includes("date") && !/^\d{4}-\d{2}-\d{2}$/.test(p.faits?.date ?? "")) return { ok: false, phrase: "Choisissez d'abord la date dans l'onglet « Texte »." }
   const r = confirmerFait(confirmerFait(p as unknown as Projet, "date"), "heure")
-  return ecrireProjet(e, p, versionAttendue, { a_confirmer: r.a_confirmer, alertes: r.alertes })
+  const rep = await ecrireProjet(e, p, versionAttendue, { a_confirmer: r.a_confirmer, alertes: r.alertes })
+  if (rep.ok) await noterEvenement(e.admin, evenement("date_confirmee", `confirme:${p.id}:${rep.projet.version}`, p.user_id, { projet_id: p.id, usage: p.usage, origine: "bouton", duree_ms: depuisLaNaissance(p) }))
+  return rep
 }
 
 /**
@@ -374,6 +392,8 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   const { data: s } = await e.supabase.from("studio_supports").select("historique, statut, version_publiee, a_relire").eq("projet_id", p.id).eq("support", support).maybeSingle()
   // Idempotent : la même déclaration, pour la même version, ne réécrit rien.
   if (s && s.statut === statut && (statut !== "publie" || (s.version_publiee === p.version && !s.a_relire))) return { ok: true }
+  // Redéclarer = déclarer à nouveau un support qui avait été publié puis est devenu périmé.
+  const redeclaration = s?.statut === "publie" && (!!s.a_relire || s.version_publiee !== p.version)
   const quand = new Date().toISOString()
   const historique = [...((s?.historique as unknown[]) ?? []), { statut, version: p.version, le: quand, par: e.userId }].slice(-50)
   const patch = statut === "publie"
@@ -405,6 +425,10 @@ export async function marquerSupport(projetId: string, support: string, statut: 
       revalidatePath(`/dashboard/studio/${projetId}`)
       return { ok: false, phrase: phraseVersionPerimee(ecartsEntre(p.faits ?? {}, (apres.faits as Record<string, string>) ?? {}).date) }
     }
+    // Une DÉCLARATION du gérant, pas une preuve : elle se compte à part des fichiers récupérés et des scans.
+    await noterEvenement(e.admin, evenement("publication_declaree", `declare:${p.id}:${support}:${p.version}`, p.user_id, {
+      projet_id: p.id, usage: p.usage, format: support, origine: redeclaration ? "redeclaration" : "premiere", duree_ms: redeclaration ? null : depuisLaNaissance(p),
+    }))
   }
   revalidatePath(`/dashboard/studio/${projetId}`)
   revalidatePath("/dashboard/studio")
@@ -520,7 +544,7 @@ export async function confirmerProposition(tacheId: string): Promise<{ ok: true;
   return { ok: true, statut: r.statut }
 }
 
-export async function preparerDepuisLaPage(pageId: string, quoi: string = "fermeture", cle?: string): Promise<{ ok: true; projets: string[] } | Refus> {
+export async function preparerDepuisLaPage(pageId: string, quoi: string = "fermeture", cle?: string, dureeDuChoixMs?: number): Promise<{ ok: true; projets: string[] } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!UUID.test(pageId)) return REFUS_ACCES
@@ -533,6 +557,12 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   if (quoi !== "fermeture" && quoi !== "soirees" && quoi !== "horaires") return REFUS_ACCES
   if (cle !== undefined && (quoi !== "soirees" || typeof cle !== "string" || !cle || cle.length > 200)) return REFUS_ACCES
   if (!(await dansLeDebit("preparation", page.user_id, 20))) return REFUS_DEBIT
+  // Mesure : la soirée choisie avait-elle déjà sa création ? (la contrainte unique empêche le doublon ; on compte l'évitement)
+  let existait = false
+  if (cle) {
+    const { data: deja } = await e.admin.from("studio_projets").select("id").eq("user_id", page.user_id).eq("page_id", pageId).eq("usage", "soiree").in("source_cle", [cle, cleDansLaPage(pageId, cle)]).limit(1)
+    existait = !!deja?.length
+  }
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle })
   if (cle && r.raison === "aucune_soiree") return { ok: false, phrase: "Cette soirée n'est plus annoncée sur votre page publiée." }
   if (r.raison === "formule") return REFUS_FORMULE
@@ -540,6 +570,11 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la avec sa date (« 12/12 » ou « 12 décembre ») dans un bloc « Programme », « Infos événement » ou une timeline, publiez, puis revenez ici. Une heure seule (« 21h ») décrit le déroulé d'une soirée, pas une soirée." }
   if (r.raison === "aucun_horaire") return { ok: false, phrase: "Votre page n'affiche pas d'horaires. Ajoutez un bloc « Horaires », publiez, puis revenez ici." }
   if (r.raison === "page") return { ok: false, phrase: "Publiez d'abord la page : le Studio part de ce que vos clients voient." }
+  if (cle && r.projets[0]) {
+    // Durée mesurée par le navigateur (de l'affichage de la liste au choix) : bornée, jamais crue au-delà d'une heure.
+    const duree = typeof dureeDuChoixMs === "number" && Number.isFinite(dureeDuChoixMs) && dureeDuChoixMs >= 0 && dureeDuChoixMs <= 3600_000 ? dureeDuChoixMs : null
+    await noterEvenement(e.admin, evenement("soiree_choisie", `choix:${r.projets[0]}:${Date.now()}`, page.user_id, { projet_id: r.projets[0], usage: "soiree", origine: existait ? "existante" : "nouvelle", duree_ms: duree }))
+  }
   revalidatePath("/dashboard/studio")
   return { ok: true, projets: r.projets }
 }

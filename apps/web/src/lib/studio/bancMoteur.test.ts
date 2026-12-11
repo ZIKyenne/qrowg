@@ -211,6 +211,9 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     // La story déjà publiée n'est pas modifiée : elle est à relire.
     expect(base.studio_supports.find(s => s.support === "story")).toMatchObject({ statut: "publie", version_publiee: 1, a_relire: true })
     expect(base.studio_versions.map(v => v.version).sort()).toEqual([1, 2])
+    // v480 : le départ du délai « page modifiée → redéclaration », une fois, sans contenu.
+    const relus = (base.studio_evenements ?? []).filter(e => e.nom === "support_a_relire")
+    expect(relus.map(e => [e.cle, e.format])).toEqual([[`relire:${p.id}:story:2`, "story"]])
   })
 
   it("deux révisions rapprochées traitées dans le désordre : la plus ancienne n'écrase rien et son mail est remplacé", async () => {

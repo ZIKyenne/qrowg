@@ -4,7 +4,7 @@
 // En démonstration (formule sans Studio) : la galerie et un aperçu sur un
 // commerce fictif, rien n'est enregistré.
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
@@ -475,16 +475,18 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
 
   // P1.5 : les soirées de la page, pour en préparer UNE (ou ouvrir celle qui existe déjà).
   const [soirees, setSoirees] = useState<{ cle: string; titre: string; date: string; projetId: string | null }[]>([])
+  // Mesure : du moment où la liste s'affiche au choix (une durée, aucun contenu).
+  const listeVueA = useRef<number | null>(null)
   const voirSoirees = !demo && usage === "soiree" && sourceEffective === "page" && !!page
   useEffect(() => {
     if (!voirSoirees) { setSoirees([]); return }
     let vivant = true
-    soireesDeMaPage(page).then(r => { if (vivant) setSoirees(r && r.ok ? r.soirees : []) }, () => { if (vivant) setSoirees([]) })
+    soireesDeMaPage(page).then(r => { if (vivant) { setSoirees(r && r.ok ? r.soirees : []); listeVueA.current = Date.now() } }, () => { if (vivant) setSoirees([]) })
     return () => { vivant = false }
   }, [voirSoirees, page])
   async function cetteSoiree(cle: string) {
     setEnCours(`soiree-${cle}`); setRefus("")
-    const r = await preparerDepuisLaPage(page, "soirees", cle).catch(() => null)
+    const r = await preparerDepuisLaPage(page, "soirees", cle, listeVueA.current ? Date.now() - listeVueA.current : undefined).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
     if (r.projets[0]) router.push(`/dashboard/studio/${r.projets[0]}`)

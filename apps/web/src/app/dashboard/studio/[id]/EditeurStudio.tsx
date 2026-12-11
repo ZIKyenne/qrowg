@@ -476,7 +476,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   async function partager(f: FormatId, n: number) {
     setEnCours(`partage-${f}-${n}`); setRepliPartage(null)
     try {
-      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`)
+      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage`)
       if (!r.ok) throw new Error()
       const b = await r.blob()
       const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"

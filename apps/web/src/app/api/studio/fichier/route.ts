@@ -48,6 +48,13 @@ export async function GET(req: NextRequest) {
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).eq("id", ex.id)
   // Le premier téléchargement d'une version = un pack récupéré (la clé l'empêche de compter deux fois).
   await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${ex.version}`, ex.user_id, { projet_id: projet, format }))
+  // Fichier récupéré, par support et par version ; « partage » = la feuille de partage du téléphone
+  // a été demandée (un signal technique : ce n'est PAS une publication).
+  const via = u.searchParams.get("via") === "partage" ? "partage" : "telechargement"
+  const ne = Date.parse(String((p as Record<string, unknown>).cree_le ?? ""))
+  await noterEvenement(e.admin, evenement("fichier_recupere", `fichier:${projet}:${format}:${ex.version}:${via}`, ex.user_id, {
+    projet_id: projet, format, origine: via, usage: (p as Record<string, unknown>).usage, duree_ms: Number.isFinite(ne) ? Date.now() - ne : null,
+  }))
 
   const type = ex.fichier?.endsWith(".pdf") ? "application/pdf" : "image/png"
   const nom = String(ex.fichier ?? `creation.${type === "application/pdf" ? "pdf" : "png"}`).replace(/[^a-z0-9.-]/gi, "-")

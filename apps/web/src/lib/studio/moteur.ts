@@ -209,7 +209,11 @@ export async function assurerSupports(admin: Base, projetId: string, userId: str
   }
   for (const s of supportsApresVersion(lus, version)) {
     const avant = lus.find(l => l.support === s.support)
-    if (avant && s.a_relire && !avant.a_relire) await admin.from("studio_supports").update({ a_relire: true }).eq("projet_id", projetId).eq("support", s.support)
+    if (avant && s.a_relire && !avant.a_relire) {
+      await admin.from("studio_supports").update({ a_relire: true }).eq("projet_id", projetId).eq("support", s.support)
+      // Mesure : le départ du délai « page modifiée → redéclaration ».
+      await noterEvenement(admin, evenement("support_a_relire", `relire:${projetId}:${s.support}:${version}`, userId, { projet_id: projetId, format: s.support }))
+    }
   }
   if (!projet) return
   const quand = new Date().toISOString()

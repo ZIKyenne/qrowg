@@ -3,7 +3,7 @@ import { redirect, notFound } from "next/navigation"
 import { estAdministrateur } from "@/lib/admin"
 import { APPAREILS_HUMAINS } from "@/lib/robots"
 import { calculerPilotage } from "@/lib/pilotage"
-import { mesuresDuStudio, type MesuresStudio } from "@/lib/studio/mesures"
+import { mesuresDuParcours, mesuresDuStudio, type MesuresParcours, type MesuresStudio } from "@/lib/studio/mesures"
 import PilotageVue from "./PilotageVue"
 
 export const metadata = { title: "Pilotage — QRowg" }
@@ -36,10 +36,11 @@ export default async function PilotagePage() {
   ])
   // Le Studio se lit à part : sa table peut ne pas exister encore (migration
   // à appliquer). Son absence ne cache pas le reste du pilotage.
-  const evts = await (admin as any).from("studio_evenements").select("nom, user_id, duree_ms, octets, usage").gte("cree_le", new Date(Date.now() - 30 * 864e5).toISOString()).order("cree_le", { ascending: false }).limit(PLAFOND)
+  const evts = await (admin as any).from("studio_evenements").select("nom, user_id, duree_ms, octets, usage, projet_id, format, origine, cree_le").gte("cree_le", new Date(Date.now() - 30 * 864e5).toISOString()).order("cree_le", { ascending: false }).limit(PLAFOND)
   // Table absente (migration pas appliquée) ≠ base qui ne répond pas : deux phrases différentes.
   const tableAbsente = !!evts.error && (evts.error.code === "42P01" || evts.error.code === "PGRST205" || /does not exist|could not find the table/i.test(String(evts.error.message ?? "")))
-  const studio: (MesuresStudio & { tronque: boolean }) | "absente" | "erreur" = evts.error ? (tableAbsente ? "absente" : "erreur") : { ...mesuresDuStudio(evts.data ?? []), tronque: (evts.data ?? []).length >= PLAFOND }
+  const studio: (MesuresStudio & { tronque: boolean; parcours: MesuresParcours }) | "absente" | "erreur" = evts.error ? (tableAbsente ? "absente" : "erreur")
+    : { ...mesuresDuStudio(evts.data ?? []), parcours: mesuresDuParcours(evts.data ?? [], new Date()), tronque: (evts.data ?? []).length >= PLAFOND }
   const erreur = [comptes, pages, scans, abonnements].find(r => r.error)?.error
   if (erreur) return <PilotageVue pilotage={null} erreur="La base n'a pas répondu : les chiffres ne sont pas affichés plutôt que faux." />
 

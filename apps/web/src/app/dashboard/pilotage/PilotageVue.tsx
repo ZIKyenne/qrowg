@@ -2,13 +2,37 @@
 import { PageHeader } from "@/components/ui/PageHeader"
 import { PLANS } from "@/lib/plans"
 import type { Pilotage } from "@/lib/pilotage"
-import type { MesuresStudio } from "@/lib/studio/mesures"
+import { dureeLisible, type Mediane, type MesuresParcours, type MesuresStudio, type Part } from "@/lib/studio/mesures"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 
 const MUTED = "var(--muted)"
+const LIBELLE_SUPPORT: Record<string, string> = { story: "story", post: "post", rappel: "rappel", a4: "affiche A4", affiche: "affiche" }
+
+/** Médiane + échantillon, ou « pas encore de donnée » : jamais un chiffre sans son « sur combien ». */
+const med = (m: Mediane) => (m.ms === null ? "pas encore de donnée" : `médiane ${dureeLisible(m.ms)} (n = ${m.n})`)
+const prt = (p: Part) => (p.pct === null ? "pas encore de donnée" : `${p.a} sur ${p.sur} (${String(p.pct).replace(".", ",")} %)`)
+
+function Parcours({ p }: { p: MesuresParcours }) {
+  return (
+    <>
+      <h3 style={{ fontSize: 14, margin: "12px 0 4px", color: "var(--ink)" }}>Parcours</h3>
+      <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, color: "var(--ink)", lineHeight: 1.8 }}>
+        <li>Premier fichier récupéré, depuis la naissance de la création : {p.premierFichier.length ? p.premierFichier.map(f => `${LIBELLE_SUPPORT[f.format] ?? f.format} ${med(f)}`).join(" · ") : "pas encore de donnée"}</li>
+        <li>Parcours terminés (un fichier récupéré, puis un support déclaré publié) : {prt(p.parcoursTermines)}</li>
+        <li>Fichiers passés par la feuille de partage (signal technique, pas une publication) : {prt(p.viaPartage)}</li>
+        <li>Confirmation de la date, depuis la naissance de la création : {med(p.confirmation)} · corrigée après confirmation : {prt(p.correctionsApresConfirmation)}</li>
+        <li>Page modifiée → support redéclaré : {med(p.redeclaration)} · {p.redeclaration.sur} support{p.redeclaration.sur > 1 ? "s" : ""} devenu{p.redeclaration.sur > 1 ? "s" : ""} périmé{p.redeclaration.sur > 1 ? "s" : ""}</li>
+        <li>Choix d&apos;une soirée dans la liste : {med(p.choixDeSoiree)} · {p.choixDeSoiree.nouvelles} création{p.choixDeSoiree.nouvelles > 1 ? "s" : ""} neuve{p.choixDeSoiree.nouvelles > 1 ? "s" : ""}, {p.choixDeSoiree.existantes} doublon{p.choixDeSoiree.existantes > 1 ? "s" : ""} évité{p.choixDeSoiree.existantes > 1 ? "s" : ""}</li>
+        <li>Retour la semaine suivante : {prt(p.retourSemaineSuivante)} — comptes dont la {p.retourSemaineSuivante.periode}</li>
+      </ul>
+      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>« Publié » est une déclaration du gérant, pas une preuve. Les scans du QR se lisent dans Analytics, par support.</p>
+    </>
+  )
+}
+
 const cellule = { padding: "10px 12px", borderBottom: "1px solid var(--line)", fontSize: 14, textAlign: "left" as const }
 
-export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean }) | "absente" | "erreur" | null }) {
+export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours }) | "absente" | "erreur" | null }) {
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
@@ -82,6 +106,7 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
                 {studio.parUsage.length > 0 && <li>Par usage : {studio.parUsage.map(u => `${(LIBELLE_USAGE as Record<string, string>)[u.usage] ?? u.usage} ${u.exports}`).join(", ")}</li>}
               </ul>
             )}
+            {studio && typeof studio === "object" && studio.parcours && <Parcours p={studio.parcours} />}
             <p style={{ margin: "8px 0 0", fontSize: 12.5, color: MUTED }}>Le coût est donné en ressources, pas en euros : multipliez par le tarif d&apos;hébergement du moment. Aucun contenu d&apos;annonce n&apos;est enregistré.</p>
           </section>
 

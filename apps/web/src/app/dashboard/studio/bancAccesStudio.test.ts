@@ -250,11 +250,15 @@ describe("Studio — cloisonnement", () => {
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
     banc.session = ALICE
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
-    expect(banc.base.studio_evenements).toEqual([expect.objectContaining({ nom: "pack_recupere", cle: `recup:${P}:1`, user_id: "alice", projet_id: P, format: "story" })])
+    expect(banc.base.studio_evenements.filter((x: any) => x.nom === "pack_recupere")).toEqual([expect.objectContaining({ nom: "pack_recupere", cle: `recup:${P}:1`, user_id: "alice", projet_id: P, format: "story" })])
+    // v480 : le fichier récupéré, par support et version ; la feuille de partage compte à part (signal technique).
+    expect((await telecharger(url(`projet=${P}&format=story&via=partage`))).status).toBe(200)
+    const fichiers = banc.base.studio_evenements.filter((x: any) => x.nom === "fichier_recupere")
+    expect(fichiers.map((x: any) => [x.cle, x.origine, x.user_id])).toEqual([[`fichier:${P}:story:1:telechargement`, "telechargement", "alice"], [`fichier:${P}:story:1:partage`, "partage", "alice"]])
     expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/Red Fish|Fermeture|2026-12-24/)
     banc.session = BOB
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
-    expect(banc.base.studio_evenements).toHaveLength(1)
+    expect(banc.base.studio_evenements).toHaveLength(3)
   })
 
   it("un membre editor de l'équipe travaille dans le Studio du propriétaire", async () => {
@@ -420,6 +424,15 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
     expect(r).toMatchObject({ ok: true, projet: { a_confirmer: [], etat: "pret", version: 2 } })
     expect(rappel().echeance).toBe("2026-12-27")
     expect(await marquerSupport(S, "post", "publie")).toEqual({ ok: true })
+    // v480 : la confirmation et la DÉCLARATION se mesurent, sans contenu.
+    const evts = banc.base.studio_evenements.map((x: any) => [x.nom, x.cle, x.origine, x.format ?? null])
+    expect(evts).toEqual([["date_confirmee", `confirme:${S}:2`, "bouton", null], ["publication_declaree", `declare:${S}:post:2`, "premiere", "post"]])
+    expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/titre|2026-12-2|Red Fish/)
+    // Une date corrigée après confirmation : comptée comme correction.
+    const p2 = banc.base.studio_projets.find((x: any) => x.id === S)
+    const r2 = await enregistrerProjet(S, p2!.version, { faits: { heure: "22:30" } })
+    expect(r2).toMatchObject({ ok: true })
+    expect(banc.base.studio_evenements.at(-1)).toMatchObject({ nom: "date_corrigee", projet_id: S })
   })
 
   it("date et heure lues : un geste confirme les deux ; une heure TAPÉE par le gérant est confirmée par lui", async () => {
