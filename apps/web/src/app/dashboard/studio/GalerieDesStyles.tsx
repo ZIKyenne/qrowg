@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/Badge"
 import { Modal } from "@/components/ui/Modal"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
+import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, type Collection } from "@/lib/studio/modeles"
@@ -75,8 +76,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const toast = useToast()
   const [filtre, setFiltreBrut] = useState<string>("Tous")
   // Le filtre survit au détail ET au retour sur l'onglet (UX §5 : ne pas l'effacer).
-  useEffect(() => { try { const f = sessionStorage.getItem("studio:filtre-styles"); if (f) setFiltreBrut(f) } catch { /* rien */ } }, [])
-  const setFiltre = (f: string) => { setFiltreBrut(f); try { sessionStorage.setItem("studio:filtre-styles", f) } catch { /* rien */ } }
+  // Seulement une ambiance qui existe encore : un filtre d'avant un déploiement viderait la grille.
+  useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && COLLECTIONS.some(c => ambianceDe(c) === f)) setFiltreBrut(f) }, [])
+  const setFiltre = (f: string) => { setFiltreBrut(f); ecrire("studio:filtre-styles", f, "onglet") }
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
   // Téléphone : deux colonnes, une miniature par style (16 cartes empilées
@@ -137,8 +139,11 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
             <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
               {/* Toute l'image ouvre le détail : plus de bouton « Voir en grand » à côté. */}
               {/* UX §5 : un format principal, le même sur toutes les cartes (le post), en grand ; les autres dans le détail. */}
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ all: "unset", cursor: "zoom-in", display: "flex", justifyContent: "center", padding: "10px 0", background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
-                <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ all: "unset", cursor: "zoom-in", display: "block", borderRadius: 10 }}>
+                {/* La tuile : la vignette est une carte cliquable, pas un bouton dessiné. */}
+                <div style={{ display: "flex", justifyContent: "center", padding: "10px 0", background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
+                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />
+                </div>
               </button>
               <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0 }}>
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: 1 }}>

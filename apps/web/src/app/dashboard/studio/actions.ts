@@ -318,7 +318,7 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
     // P0.1 : une photo n'entre qu'avec l'attestation de droits du gérant, pour CE média.
     if (choix.photo && choix.attestation !== true && faits.photo_droits !== choix.photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
     faits.photo = choix.photo
-    if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : new Date().toISOString().slice(0, 10) }
+    if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     else { delete faits.photo_droits; delete faits.photo_droits_le }
   }
   if (choix.qr !== undefined) {
@@ -337,7 +337,7 @@ export async function attesterPhoto(projetId: string, versionAttendue: number, c
   if (!p.faits?.photo) return { ok: true, projet: vue(p) }
   const faits = { ...p.faits }
   if (choix === "sans") { faits.photo = ""; delete faits.photo_droits; delete faits.photo_droits_le }
-  else { faits.photo_droits = faits.photo; faits.photo_droits_le = new Date().toISOString().slice(0, 10) }
+  else { faits.photo_droits = faits.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
   return ecrireProjet(e, p, versionAttendue, { faits })
 }
 
@@ -516,7 +516,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
-    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = new Date().toISOString().slice(0, 10) }
+    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
@@ -563,7 +563,7 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   // Mesure : la soirée choisie avait-elle déjà sa création ? (la contrainte unique empêche le doublon ; on compte l'évitement)
   let existait = false
   if (cle) {
-    const { data: deja } = await e.admin.from("studio_projets").select("id").eq("user_id", page.user_id).eq("page_id", pageId).eq("usage", "soiree").in("source_cle", [cle, cleDansLaPage(pageId, cle)]).limit(1)
+    const { data: deja } = await e.admin.from("studio_projets").select("id").eq("user_id", page.user_id).eq("page_id", pageId).eq("usage", "soiree").in("source_cle", [cle, cleDansLaPage(pageId, cle)]).order("maj_le", { ascending: false }).limit(1)
     existait = !!deja?.length
   }
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle })

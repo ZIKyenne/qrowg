@@ -10,6 +10,7 @@
 
 import { ceQuIlFautConfirmer, LIBELLE_SUPPORT, SUPPORTS_PAR_FORMAT } from "./projets"
 import type { FormatId } from "./scene"
+import { jourDecale } from "./jours"
 
 export type Ton = "success" | "warning" | "danger" | "neutral"
 
@@ -243,10 +244,14 @@ export function resumeDesEcarts(e: { ecarts: readonly Ecart[]; programme: boolea
  * courante, en une ligne courte — « Date changée : sam. 12 déc. → sam. 19 déc. ». null sinon.
  */
 export function changementDeDate(avant: Record<string, string | undefined> | null | undefined, apres: Record<string, string | undefined>, jour: (iso: string) => string): string | null {
-  const e = ecartsEntre(avant, apres).ecarts.find(x => x.champ !== "statut" && DATES.has(x.champ))
-  if (!e || !e.avant || !e.apres) return null
-  if (e.champ === "heure") return `Heure changée : ${heureEcrite(e.avant)} → ${heureEcrite(e.apres)}`
-  return `Date changée : ${jour(e.avant) || e.avant} → ${jour(e.apres) || e.apres}`
+  // Le premier écart qui se DIT : deux côtés renseignés, et différents une fois écrits
+  // (« 21h » → « 21:00 » n'est pas un changement d'heure ; un côté vide ne cache pas l'écart suivant).
+  for (const e of ecartsEntre(avant, apres).ecarts) {
+    if (e.champ === "statut" || !DATES.has(e.champ) || !e.avant || !e.apres) continue
+    const [a, b] = e.champ === "heure" ? [heureEcrite(e.avant), heureEcrite(e.apres)] : [jour(e.avant) || e.avant, jour(e.apres) || e.apres]
+    if (a !== b) return `${e.champ === "heure" ? "Heure" : "Date"} changée : ${a} → ${b}`
+  }
+  return null
 }
 
 const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour" }
@@ -280,7 +285,8 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
  */
 export function echeanceDeLAnnonce(date: string | undefined, aujourdhui: string | null | undefined, avance = 3): string | null {
   if (!date || !ISO.test(date) || !aujourdhui || !ISO.test(aujourdhui) || date < aujourdhui) return null
-  const j = new Date(Date.parse(date + "T00:00:00Z") - avance * 86400000).toISOString().slice(0, 10)
+  const j = jourDecale(date, -avance)
+  if (!j) return null
   return j < aujourdhui ? aujourdhui : j
 }
 

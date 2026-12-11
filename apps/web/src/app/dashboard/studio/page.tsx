@@ -46,7 +46,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // Un visuel diffusé devenu ancien : les faits de la version publiée, pour dire ce qui a changé (la date d'abord).
   const perimes = sup.filter(s => s.a_relire && s.version_publiee != null)
   const versionsPubliees = perimes.length
-    ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
+    ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))]).in("version", [...new Set(perimes.map(s => s.version_publiee as number))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
     : []
   const echecsDe = (id: string, version: number) => ((echecs.data ?? []) as { projet_id: string; version: number }[]).filter(x => x.projet_id === id && x.version === version).length
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({

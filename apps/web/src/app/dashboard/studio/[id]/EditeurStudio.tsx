@@ -21,7 +21,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
-import { Input, Textarea, Select } from "@/components/ui/Input"
+import { Input, Textarea } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
 import Vignette from "@/components/Vignette"
 import { Tabs } from "@/components/ui/Tabs"
@@ -32,11 +32,13 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { appliquerAussiA, idsDesElements, legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
-import { ATTESTATION_PHOTO, echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
+import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
+import { echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
 import { echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
+import { RetouchesFines } from "./RetouchesFines"
+import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
@@ -56,7 +58,6 @@ export type SupportVu = { support: string; statut: string; version_publiee: numb
 export type PageVue = { titre: string; photos: string[]; lien: string | null; publiee: boolean; suivi: boolean; qrAJour: boolean }
 
 type Etat = { faits: Record<string, string>; retouches: Retouches }
-const PAS = 0.01
 
 const MUTED = "var(--muted)"
 export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {} }: { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
@@ -91,7 +92,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [repliPartage, setRepliPartage] = useState<string | null>(null)
   // UX §4 : un fichier récupéré (téléchargé ou partagé) fait passer « C'est publié » au premier plan.
   const [recuperes, setRecuperes] = useState<Set<string>>(() => new Set())
-  const recuperer = (f: FormatId, n: number) => setRecuperes(x => new Set(x).add(`${f}-${n}`))
+  // Par VERSION : le fichier d'avant une correction ne compte pas pour la nouvelle.
+  const recuperer = (f: FormatId, n: number) => setRecuperes(x => new Set(x).add(`${serveur.version}-${f}-${n}`))
   const [agrandi, setAgrandi] = useState(false)
   // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
   const [prevoir, setPrevoir] = useState(false)
@@ -328,7 +330,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     </div>
   )
 
-  const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   const miseEnPage = (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {modelesDeLUsage(depart.usage).length > 1 && (
@@ -368,85 +369,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           {page && !page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
         </div>
       )}
-      {accepteUnePhoto && (
-        <div role="region" aria-labelledby="mp-photo" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-          <h3 id="mp-photo" style={{ margin: 0, fontSize: 14 }}>Photo</h3>
-          {!page ? <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Cette création n&apos;est rattachée à aucune page : les photos viennent de votre page publiée.</p>
-            : page.photos.length ? (
-              <div role="radiogroup" aria-label="Photo" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <Button size="sm" variant={!serveur.faits.photo ? "primary" : "ghost"} aria-pressed={!serveur.faits.photo} disabled={modifie || !depart.actif} onClick={() => photoEtQr({ photo: "" })}>Sans photo</Button>
-                {page.photos.map((src, i) => (
-                  <button key={src} type="button" aria-label={`Photo ${i + 1} de votre page`} aria-pressed={serveur.faits.photo === src} disabled={modifie || !depart.actif || enCours === "photo-qr"} aria-expanded={photoProposee === src} onClick={() => serveur.faits.photo === src ? undefined : serveur.faits.photo_droits === src ? photoEtQr({ photo: src }) : setPhotoProposee(src)}
-                    style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: serveur.faits.photo === src ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", background: "none" }}>
-                    <Vignette src={src} alt="" style={{ width: 56, height: 56, objectFit: "cover" }} />
-                  </button>
-                ))}
-              </div>
-            ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>}
-          {photoProposee && (
-            <div role="group" aria-label="Droits sur la photo" className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
-              <p style={{ margin: 0 }}>{ATTESTATION_PHOTO}</p>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <Button size="sm" loading={enCours === "photo-qr"} onClick={() => photoEtQr({ photo: photoProposee, attestation: true })}>J&apos;ai les droits</Button>
-                <Button size="sm" variant="ghost" onClick={() => { setPhotoProposee(null); if (serveur.faits.photo) photoEtQr({ photo: "" }) }}>Utiliser sans photo</Button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      {accepteUnePhoto && <ChoixDeLaPhoto page={page} faits={serveur.faits} fige={modifie || !depart.actif} enCours={enCours === "photo-qr"} proposee={photoProposee} onProposee={setPhotoProposee} choisir={photoEtQr} />}
       {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
-      <details open={fines} onToggle={e => setFines((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Retouches fines · {FORMATS[format].libelle}</summary>
-      <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
-        <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Déplacer, agrandir ou masquer un élément, sur ce format seulement. Touchez-le dans l&apos;aperçu ou choisissez-le ici.</p>
-        <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {elementsEditables.map(e => (
-            <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => setSelection(e.id)} aria-pressed={selection === e.id}>
-              {e.libelle}{local.retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}
-            </Button>
-          ))}
-        </div>
-        {selection && (
-          <>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
-              {fleche("Monter", { dy: (retoucheCourante.dy ?? 0) - PAS })}
-              {fleche("Descendre", { dy: (retoucheCourante.dy ?? 0) + PAS })}
-              {fleche("Gauche", { dx: (retoucheCourante.dx ?? 0) - PAS })}
-              {fleche("Droite", { dx: (retoucheCourante.dx ?? 0) + PAS })}
-              {fleche("Plus petit", { echelle: Math.max(0.5, (retoucheCourante.echelle ?? 1) - 0.05) })}
-              {fleche("Plus grand", { echelle: Math.min(1.8, (retoucheCourante.echelle ?? 1) + 0.05) })}
-              {fleche(retoucheCourante.masque ? "Afficher" : "Masquer", { masque: !retoucheCourante.masque })}
-              <Button size="sm" variant="ghost" onClick={() => retoucher(null)}>Rétablir</Button>
-            </div>
-            {/* P2 : une retouche de story vaut souvent pour le post (et inversement) — taille, masque, alignement. */}
-            {(() => {
-              const autre: FormatId | null = format === "story" ? "post" : format === "post" ? "story" : null
-              if (!autre || !modeleCourant.formats.includes(autre) || !local.retouches[format]?.[selection]) return null
-              const suivant = appliquerAussiA(local.retouches, format, autre, selection, idsDesElements(modeleCourant, autre))
-              if (!suivant) return null
-              return <div><Button size="sm" variant="ghost" onClick={() => { changer({ ...local, retouches: suivant }); toast.success(autre === "post" ? "Appliqué aussi au post" : "Appliqué aussi à la story") }}>{autre === "post" ? "Appliquer aussi au post" : "Appliquer aussi à la story"}</Button></div>
-            })()}
-            {elementsEditables.find(x => x.id === selection)?.genre === "photo" && (() => {
-              const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
-              const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
-              return (
-                <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
-                  <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
-                  <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
-                  <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
-                  <Button size="sm" variant="secondary" onClick={() => cadrer(0.1, 0)}>Voir à droite</Button>
-                </div>
-              )
-            })()}
-            <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {(["left", "center", "right"] as const).map(a => (
-                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-      </details>
+      <RetouchesFines format={format} ouvert={fines} onOuvert={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
+        retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} modele={modeleCourant} onRetouches={r => changer({ ...local, retouches: r })} />
       <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <Button size="sm" variant="ghost" onClick={dupliquer} disabled={!depart.actif}>Dupliquer cette création</Button>
       </div>
@@ -539,17 +465,22 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           // Les autres supports gardent leurs gestes, sans or. Déclarer reste un geste explicite.
           const actif = format === f
           const aDeclarer = !!s && !passee && (s.statut !== "publie" || s.a_relire)
-          const recupere = (n: number) => recuperes.has(`${f}-${n}`) || !!exportDe(f, n)?.telecharge_le
-          const primaireDe = (n: number): "preparer" | "reessayer" | "partager" | "telecharger" | "publie" | null => {
+          const recupere = (n: number) => recuperes.has(`${serveur.version}-${f}-${n}`) || !!exportDe(f, n)?.telecharge_le
+          const etapeDe = (n: number): "preparer" | "reessayer" | "partager" | "telecharger" | "publie" | null => {
             if (!actif || passee || modifie) return null
             const ex = exportDe(f, n)
-            if (!ex) return bloquantsDe(f, n).length ? null : "preparer"
-            if (ex.statut === "echec") return "reessayer"
+            const produit = depart.actif && !plusAnnoncee
+            if (!ex) return produit && !bloquantsDe(f, n).length ? "preparer" : null
+            if (ex.statut === "echec") return produit ? "reessayer" : null
             if (ex.statut !== "pret" || bloque) return null
             if (!recupere(n)) return partageable ? "partager" : "telecharger"
             return aDeclarer && sur === 1 ? "publie" : null
           }
-          const toutRecupere = Array.from({ length: sur }, (_, k) => k + 1).every(recupere)
+          // Plusieurs écrans (programme) : l'or va au PREMIER écran qui attend un geste, pas à chacun.
+          const ecransDuSupport = Array.from({ length: sur }, (_, k) => k + 1)
+          const premierAAgir = ecransDuSupport.find(n => etapeDe(n) !== null)
+          const primaireDe = (n: number) => (n === premierAAgir ? etapeDe(n) : null)
+          const toutRecupere = ecransDuSupport.every(recupere)
           // Le déclarer publié (ou revenir en arrière).
           const actionPublie = (doree: boolean) => s && !passee ? (
             aDeclarer
@@ -734,10 +665,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         ))}
       </div>
       {/* UX §4 : relire le visuel ENTIER (au toucher ou au clavier) ; la fermeture rend le focus au bouton. */}
-      <button type="button" onClick={() => setAgrandi(true)} aria-haspopup="dialog"
-        style={{ minHeight: 44, padding: "0 10px", border: "1px solid var(--line)", borderRadius: 8, background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--ink)" }}>
-        Agrandir l&apos;aperçu
-      </button>
+      <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog">Agrandir l&apos;aperçu</Button>
       {/* Sous l'aperçu, discret : parmi les formats, on le prenait pour un format de plus. */}
       {FORMATS[format].zoneHaut > 0 && (
         <button type="button" aria-pressed={zones} onClick={() => setZones(z => !z)}

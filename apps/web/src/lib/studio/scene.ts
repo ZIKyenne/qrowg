@@ -323,21 +323,19 @@ const contient = (x: ElementPose, px: number, py: number) => {
 export function lisibles(poses: readonly ElementPose[], fondScene: string, largeur: number): ElementPose[] {
   return poses.map((e, i) => {
     if (e.genre !== "texte" || !e.lignes.length) return e
-    let fonds: string[]
-    if (e.fond) fonds = [e.fond]
-    else {
-      const larg = Math.min(e.w, Math.max(...e.lignes.map(l => l.length)) * (e.taille * 0.55 + e.espacement))
-      const x0 = e.align === "left" ? e.x : e.align === "right" ? e.x + e.w - larg : e.x + (e.w - larg) / 2
-      const hTexte = Math.min(e.h, e.lignes.length * e.taille * e.interligne)
-      const y0 = e.y + (e.h - hTexte) / 2
-      const ys = hTexte > e.taille * 1.5 ? [y0 + e.taille / 2, y0 + hTexte - e.taille / 2] : [y0 + hTexte / 2]
-      const sous: (ElementPose | null)[] = []
-      for (const py of ys) for (const px of [x0 + 2, x0 + larg / 2, x0 + larg - 2]) {
-        sous.push(poses.slice(0, i).filter(x => x.genre !== "texte" && x.genre !== "qr" && (x.fond || x.genre === "photo") && contient(x, px, py)).pop() ?? null)
-      }
-      if (sous.some(x => x && (x.genre === "photo" || x.degrade || (x.opacite ?? 1) < 1 || x.rotation))) return e
-      fonds = [...new Set(sous.map(x => x?.fond ?? fondScene))]
+    // Un texte translucide ou tourné ne se mesure pas ainsi. Son propre `fond`, le rendu ne le peint pas (RenduScene) : on ne s'y fie pas.
+    if ((e.opacite ?? 1) < 1 || e.rotation || e.degrade) return e
+    const larg = Math.min(e.w, Math.max(...e.lignes.map(l => l.length)) * (e.taille * 0.55 + e.espacement))
+    const x0 = e.align === "left" ? e.x : e.align === "right" ? e.x + e.w - larg : e.x + (e.w - larg) / 2
+    const hTexte = Math.min(e.h, e.lignes.length * e.taille * e.interligne)
+    const y0 = e.y + (e.h - hTexte) / 2
+    const ys = hTexte > e.taille * 1.5 ? [y0 + e.taille / 2, y0 + hTexte - e.taille / 2] : [y0 + hTexte / 2]
+    const sous: (ElementPose | null)[] = []
+    for (const py of ys) for (const px of [x0 + 2, x0 + larg / 2, x0 + larg - 2]) {
+      sous.push(poses.slice(0, i).filter(x => x.genre !== "texte" && x.genre !== "qr" && (x.fond || x.degrade || x.genre === "photo") && contient(x, px, py)).pop() ?? null)
     }
+    if (sous.some(x => x && (x.genre === "photo" || x.degrade || (x.opacite ?? 1) < 1 || x.rotation))) return e
+    const fonds = [...new Set(sous.map(x => x?.fond ?? fondScene))]
     const couleur = couleurQuiTient(e.couleur, fonds, seuilDeLecture(e, largeur))
     return couleur === e.couleur ? e : { ...e, couleur }
   })

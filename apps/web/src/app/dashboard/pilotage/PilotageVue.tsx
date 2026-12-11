@@ -27,7 +27,7 @@ function Parcours({ p }: { p: MesuresParcours }) {
         <li>Choix d&apos;une soirée dans la liste : {med(p.choixDeSoiree)} · {p.choixDeSoiree.nouvelles} création{p.choixDeSoiree.nouvelles > 1 ? "s" : ""} neuve{p.choixDeSoiree.nouvelles > 1 ? "s" : ""}, {p.choixDeSoiree.existantes} doublon{p.choixDeSoiree.existantes > 1 ? "s" : ""} évité{p.choixDeSoiree.existantes > 1 ? "s" : ""}</li>
         <li>Retour la semaine suivante : {prt(p.retourSemaineSuivante)} — comptes dont la {p.retourSemaineSuivante.periode}</li>
       </ul>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>« Publié » est une déclaration du gérant, pas une preuve. Les scans du QR se lisent dans Analytics, par support.</p>
+      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>« Publié » est une déclaration du gérant, pas une preuve. Les scans du QR se lisent dans Statistiques, par support.</p>
     </>
   )
 }

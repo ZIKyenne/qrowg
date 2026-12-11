@@ -35,6 +35,7 @@ import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
 import type { FormatId, Retouches } from "./scene"
+import { jourDepuisIso } from "./jours"
 
 export type FaitsProjet = Record<string, string>
 export type Conflit = { champ: string; studio: string; site: string }
@@ -506,8 +507,8 @@ export function fileDesRappels(lignes: readonly LigneRappel[], projets: Readonly
 /** null si ce jour convient ; sinon la phrase qui dit pourquoi. */
 export function refusDeLEcheanceDeStory(jour: string, p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">, aujourdhui: string): string | null {
   if (p.usage !== "soiree") return "Seule une soirée se prévoit."
-  // Aller-retour : Date.parse accepte un 30 février (il le reporte en mars).
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour) || Number.isNaN(Date.parse(jour + "T00:00:00Z")) || new Date(jour + "T00:00:00Z").toISOString().slice(0, 10) !== jour) return "Choisissez une date valide."
+  // jourDepuisIso refuse aussi un 30 février (Date.parse le reporte en mars).
+  if (!jourDepuisIso(jour)) return "Choisissez une date valide."
   const soiree = echeanceDuRappel(p)
   if (!soiree) return (p.a_confirmer ?? []).includes("date") ? "Confirmez d'abord la date de la soirée." : "Cette soirée n'a plus lieu : rien à prévoir."
   if (jour < aujourdhui) return "Ce jour est passé : choisissez aujourd'hui ou plus tard."

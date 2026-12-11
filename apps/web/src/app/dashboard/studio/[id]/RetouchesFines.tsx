@@ -1,0 +1,78 @@
+"use client"
+
+// Retouches fines d'une création du Studio : déplacer, agrandir, masquer,
+// aligner ou recadrer un élément, sur un format. Sorti d'EditeurStudio.tsx
+// (cliquet de taille des fichiers) ; l'état reste chez l'éditeur.
+
+import { Button } from "@/components/ui/Button"
+import { useToast } from "@/components/Toast"
+import { FORMATS, type Element, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
+import { appliquerAussiA, idsDesElements } from "@/lib/studio/modeles"
+import type { Modele } from "@/lib/studio/gabarit"
+
+const MUTED = "var(--muted)"
+const PAS = 0.01
+
+export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, onSelection, retouches, retoucheCourante, retoucher, modele, onRetouches }: {
+  format: FormatId; ouvert: boolean; onOuvert: (v: boolean) => void
+  elements: Element[]; selection: string | null; onSelection: (id: string) => void
+  retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void
+  modele: Modele; onRetouches: (r: Retouches) => void
+}) {
+  const toast = useToast()
+  const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
+  return (
+      <details open={ouvert} onToggle={e => onOuvert((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+        <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Retouches fines · {FORMATS[format].libelle}</summary>
+      <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+        <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Déplacer, agrandir ou masquer un élément, sur ce format seulement. Touchez-le dans l&apos;aperçu ou choisissez-le ici.</p>
+        <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {elements.map(e => (
+            <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => onSelection(e.id)} aria-pressed={selection === e.id}>
+              {e.libelle}{retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}
+            </Button>
+          ))}
+        </div>
+        {selection && (
+          <>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
+              {fleche("Monter", { dy: (retoucheCourante.dy ?? 0) - PAS })}
+              {fleche("Descendre", { dy: (retoucheCourante.dy ?? 0) + PAS })}
+              {fleche("Gauche", { dx: (retoucheCourante.dx ?? 0) - PAS })}
+              {fleche("Droite", { dx: (retoucheCourante.dx ?? 0) + PAS })}
+              {fleche("Plus petit", { echelle: Math.max(0.5, (retoucheCourante.echelle ?? 1) - 0.05) })}
+              {fleche("Plus grand", { echelle: Math.min(1.8, (retoucheCourante.echelle ?? 1) + 0.05) })}
+              {fleche(retoucheCourante.masque ? "Afficher" : "Masquer", { masque: !retoucheCourante.masque })}
+              <Button size="sm" variant="ghost" onClick={() => retoucher(null)}>Rétablir</Button>
+            </div>
+            {/* P2 : une retouche de story vaut souvent pour le post (et inversement) — taille, masque, alignement. */}
+            {(() => {
+              const autre: FormatId | null = format === "story" ? "post" : format === "post" ? "story" : null
+              if (!autre || !modele.formats.includes(autre) || !retouches[format]?.[selection]) return null
+              const suivant = appliquerAussiA(retouches, format, autre, selection, idsDesElements(modele, autre))
+              if (!suivant) return null
+              return <div><Button size="sm" variant="ghost" onClick={() => { onRetouches(suivant); toast.success(autre === "post" ? "Appliqué aussi au post" : "Appliqué aussi à la story") }}>{autre === "post" ? "Appliquer aussi au post" : "Appliquer aussi à la story"}</Button></div>
+            })()}
+            {elements.find(x => x.id === selection)?.genre === "photo" && (() => {
+              const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
+              const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
+              return (
+                <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
+                  <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
+                  <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
+                  <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
+                  <Button size="sm" variant="secondary" onClick={() => cadrer(0.1, 0)}>Voir à droite</Button>
+                </div>
+              )
+            })()}
+            <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {(["left", "center", "right"] as const).map(a => (
+                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      </details>
+  )
+}

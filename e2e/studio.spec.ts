@@ -122,6 +122,23 @@ test.describe("Studio", () => {
     expect(await page.getByLabel("Page", { exact: true }).evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("La Cave d'essai")
   })
 
+  test("UX §3 : un lien ?page= posé après une publication l'emporte sur la page et l'onglet retenus", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?pages=2")
+    const choix = page.getByLabel("Page", { exact: true })
+    await expect(async () => {
+      await choix.selectOption({ label: "La Cave d'essai" })
+      await page.getByRole("tab", { name: "Modèles" }).click()
+      expect(await page.evaluate(() => sessionStorage.getItem("studio:onglet"))).toBe("modeles")
+    }).toPass()
+    // Le gérant publie « Le Comptoir d'essai » et suit le lien du Studio.
+    await page.goto("/e2e-harness/studio?pages=2&page=page-essai")
+    await expect(page.getByRole("tab", { name: "Créations" })).toHaveAttribute("aria-selected", "true")
+    await expect.poll(() => choix.evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("Le Comptoir d'essai")
+    // Et c'est désormais ce qui est retenu.
+    await page.reload()
+    await expect.poll(() => choix.evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("Le Comptoir d'essai")
+  })
+
   test("deux commerces publiés : listés tous les deux, les aperçus suivent celui choisi", async ({ page }) => {
     await page.goto("/e2e-harness/studio?pages=2")
     await page.getByRole("tab", { name: "Réglages" }).click()
@@ -169,7 +186,8 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
     const bouton = page.getByRole("button", { name: "Agrandir l'aperçu" })
     const fenetre = page.getByRole("dialog")
-    await expect(async () => { await bouton.click(); await expect(fenetre).toBeVisible({ timeout: 1000 }) }).toPass()
+    // Ne reclique que si la fenêtre n'est pas déjà ouverte (serveur froid : elle peut tarder plus d'une seconde).
+    await expect(async () => { if (!(await fenetre.isVisible())) await bouton.click(); await expect(fenetre).toBeVisible({ timeout: 1000 }) }).toPass()
     await fenetre.getByRole("button", { name: "Fermer", exact: true }).click()
     await expect(fenetre).toBeHidden()
     await expect(bouton).toBeFocused()
@@ -282,7 +300,7 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
     const agrandir = page.getByRole("button", { name: "Agrandir l'aperçu" })
     // Au clavier seul ; répété tant que la page n'est pas hydratée.
-    await expect(async () => { await agrandir.focus(); await page.keyboard.press("Enter"); await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1000 }) }).toPass()
+    await expect(async () => { if (!(await page.getByRole("dialog").isVisible())) { await agrandir.focus(); await page.keyboard.press("Enter") } await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1000 }) }).toPass()
     await page.keyboard.press("Escape")
     await expect(page.getByRole("dialog")).toHaveCount(0)
     await expect(agrandir).toBeFocused()

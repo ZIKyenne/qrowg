@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
 
   let q = e.supabase.from("studio_exports").select("id, user_id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("ecran", ecran).eq("statut", "pret")
   q = q.eq("version", voulue)
-  const { data: lignes } = await q.limit(1)
+  const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
   const ex = lignes?.[0]
   if (!ex?.chemin) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
 

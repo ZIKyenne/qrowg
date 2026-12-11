@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { dernierBrouillon, echeanceDeLAnnonce, resumeDeLaSemaine, ouvrirLaMiseAJour, resumeDesEcarts, heureEcrite, libelleDeConfirmation, lienDEtape, aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
+import { changementDeDate, dernierBrouillon, echeanceDeLAnnonce, resumeDeLaSemaine, ouvrirLaMiseAJour, resumeDesEcarts, heureEcrite, libelleDeConfirmation, lienDEtape, aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
 
 describe("étiquette d'état", () => {
   it("dit ce qui est à confirmer, pas toujours « la date »", () => {
@@ -216,5 +216,22 @@ describe("UX — une raison courte, le geste qui la règle (spec UX §3)", () =>
     // Le rappel du jour reste devant ; un blocage aussi.
     expect(prochaineEtape({ etat: "pret", aFaire: ["rappel", "story"], aRelire: ["story"], rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel" })
     expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], aRelire: ["story"] })).toMatchObject({ action: "Relire l'annonce" })
+  })
+})
+
+describe("changementDeDate : la différence qui se dit, ou rien", () => {
+  const jour = (iso: string) => ({ "2026-12-12": "sam. 12 déc.", "2026-12-19": "sam. 19 déc." } as Record<string, string>)[iso] ?? ""
+  it("une date déplacée", () => {
+    expect(changementDeDate({ date: "2026-12-12" }, { date: "2026-12-19" }, jour)).toBe("Date changée : sam. 12 déc. → sam. 19 déc.")
+  })
+  it("une heure réécrite sans changer n'est pas un changement", () => {
+    expect(changementDeDate({ heure: "21h" }, { heure: "21:00" }, jour)).toBeNull()
+  })
+  it("un côté vide ne cache pas l'écart suivant", () => {
+    expect(changementDeDate({ heure: "", date: "2026-12-12" }, { heure: "20h", date: "2026-12-19" }, jour)).toBe("Date changée : sam. 12 déc. → sam. 19 déc.")
+  })
+  it("rien de daté qui bouge : null", () => {
+    expect(changementDeDate({ titre: "A" }, { titre: "B" }, jour)).toBeNull()
+    expect(changementDeDate(null, { date: "2026-12-19" }, jour)).toBeNull()
   })
 })
