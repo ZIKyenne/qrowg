@@ -19,7 +19,7 @@ import { MODELE_PAR_DEFAUT, modele } from "./modeles"
 
 export type Mode = "auto" | "proposer" | "demande"
 export const MODES: readonly Mode[] = ["auto", "proposer", "demande"]
-export const LIBELLE_MODE: Record<Mode, string> = { auto: "Automatique", proposer: "Me proposer", demande: "À la demande" }
+export const LIBELLE_MODE: Record<Mode, string> = { auto: "Préparer à la publication", proposer: "Me proposer les visuels", demande: "Préparer sur demande" }
 
 /** Usages qu'une PUBLICATION peut déclencher (une source structurée existe sur la page). */
 export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "horaires", "soiree", "programme"]

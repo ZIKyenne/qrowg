@@ -20,7 +20,7 @@ export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [],
   switch (etat) {
     case "a_confirmer": {
       const d = aConfirmer.includes("date"), h = aConfirmer.includes("heure")
-      return { ton: "warning", texte: d && h ? "Date et heure à confirmer" : h ? "Heure à confirmer" : "Date à confirmer" }
+      return { ton: "warning", texte: d && h ? "Date et heure à vérifier" : h ? "Heure à vérifier" : "Date à vérifier" }
     }
     case "a_relire": return { ton: "warning", texte: "À relire" }
     case "conflit": return { ton: "warning", texte: "À trancher" }
@@ -92,7 +92,22 @@ export type Etape = {
   ton: Ton
   /** Plus petit = plus urgent. */
   rang: number
+  /**
+   * P1.1 : où l'éditeur s'ouvre — la décision qui bloque (« date », « alcool »,
+   * « photo », « conflit », « retrait », « echec ») ou le support à publier
+   * (« format:rappel », « format:story »…).
+   */
+  cible?: string
 }
+
+/** P1.1 : le lien qui ouvre la création SUR ce qu'il y a à faire. */
+export const lienDEtape = (id: string, e: Pick<Etape, "cible"> | null | undefined) =>
+  `/dashboard/studio/${id}${e?.cible ? `?ouvrir=${encodeURIComponent(e.cible)}` : ""}`
+
+/** Le support à ouvrir en premier, dans l'ordre où on publie. */
+const ORDRE_DE_PUBLICATION = ["story", "post", "affiche", "rappel"] as const
+const FORMAT_DU_SUPPORT: Record<string, FormatId> = { story: "story", post: "post", affiche: "a4", rappel: "rappel" }
+const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel" }
 
 export type CreationPourEtape = {
   etat: string
@@ -121,17 +136,18 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   // Passée : plus rien à confirmer, relire ou publier. La laisser dans « À faire »
   // y empilerait chaque soirée finie, en tête — elle n'est plus une tâche.
   if (c.passee) return null
-  if (c.etat === "source_annulee") return { action: "Décider", detail: "Retirée de votre page : annoncer l'annulation, un report, ou rien.", ton: "danger", rang: 0 }
-  if (c.etat === "conflit") return { action: "Trancher", detail: "Votre page et votre retouche ne disent pas la même chose.", ton: "warning", rang: 1 }
+  if (c.etat === "source_annulee") return { action: "Décider", detail: "Retirée de votre page : annoncer l'annulation, un report, ou rien.", ton: "danger", rang: 0, cible: "retrait" }
+  if (c.etat === "conflit") return { action: "Choisir quel texte garder", detail: "Votre page et votre correction ne disent pas la même chose.", ton: "warning", rang: 1, cible: "conflit" }
   if (c.etat === "a_confirmer") {
     const q = ceQuIlFautConfirmer(c.aConfirmer)
-    return { action: `Confirmer ${q.objet}`, detail: `Devinée${q.lue === "lues" ? "s" : ""} dans votre page : à vérifier.`, ton: "warning", rang: 2 }
+    return { action: `Confirmer ${q.objet}`, detail: q.objet === "l'heure" ? "Heure à vérifier : lue dans votre page." : "Date à vérifier : lue dans votre page.", ton: "warning", rang: 2, cible: "date" }
   }
-  if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3 }
-  if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Vos droits sur la photo sont à confirmer.", ton: "warning", rang: 3 }
-  if (c.echecs) return { action: c.echecs > 1 ? `Relancer ${c.echecs} fichiers` : "Relancer le fichier", detail: "Le rendu a échoué : les autres fichiers restent disponibles.", ton: "warning", rang: 4 }
-  if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: "Publier le rappel", detail: "C'est aujourd'hui.", ton: "success", rang: 5 }
-  if (c.aFaire.length) return { action: "Publier", detail: liste(c.aFaire), ton: "neutral", rang: 6 }
+  if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3, cible: "alcool" }
+  if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Vos droits sur la photo sont à confirmer.", ton: "warning", rang: 3, cible: "photo" }
+  if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: "Un fichier n'a pas pu être produit : les autres restent disponibles.", ton: "warning", rang: 4, cible: "echec" }
+  if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: OUVRIR.rappel, detail: "Le rappel est à publier aujourd'hui.", ton: "success", rang: 5, cible: "format:rappel" }
+  const premier = ORDRE_DE_PUBLICATION.find(x => c.aFaire.includes(x))
+  if (c.aFaire.length) return { action: premier ? OUVRIR[premier] : "Ouvrir", detail: `À publier : ${liste(c.aFaire)}`, ton: "neutral", rang: 6, ...(premier ? { cible: `format:${FORMAT_DU_SUPPORT[premier]}` } : {}) }
   return null
 }
 
@@ -163,3 +179,50 @@ export function ecartsEntre(avant: Record<string, string | undefined> | null | u
 
 /** La phrase d'une déclaration « publié » refusée parce que la version a changé. */
 export const phraseVersionPerimee = (dateChangee: boolean) => dateChangee ? "La date a changé. Ouvrez la dernière version." : "Le visuel a changé. Ouvrez la dernière version."
+
+// ── Confirmer ce qui a été lu (P1.3) ────────────────────────────────────────
+
+/** « 21h », « 21:30 », « 21 h 30 » → « 21 h » / « 21 h 30 » ; sinon le texte tel quel. */
+export function heureEcrite(h: string | undefined): string {
+  const m = /^\s*(\d{1,2})\s*(?:h|:)\s*(\d{2})?\s*$/i.exec(h ?? "")
+  if (!m) return (h ?? "").trim()
+  return `${+m[1]} h${m[2] && m[2] !== "00" ? ` ${m[2]}` : ""}`
+}
+
+/**
+ * Le bouton qui confirme dit CE qu'il confirme : « Confirmer le 11 décembre à 21 h ».
+ * Sans date lisible, retombe sur l'objet (« Confirmer l'heure »).
+ */
+export function libelleDeConfirmation(aConfirmer: readonly string[] | null | undefined, faits: { date?: string; heure?: string }, jourEcrit: (iso: string, avecJour?: boolean) => string): string {
+  const d = (aConfirmer ?? []).includes("date"), h = (aConfirmer ?? []).includes("heure")
+  const jour = faits.date ? jourEcrit(faits.date, false) : ""
+  const heure = heureEcrite(faits.heure)
+  if (d && jour) return `Confirmer le ${jour}${heure ? ` à ${heure}` : ""}`
+  if (h && heure) return `Confirmer ${heure}`
+  return d && h ? "Confirmer la date et l'heure" : h ? "Confirmer l'heure" : "Confirmer la date"
+}
+
+// ── Ce qui a changé depuis la publication (P1.4) ────────────────────────────
+
+const AVANT_APRES: Record<string, [string, string]> = {
+  date: ["Date publiée", "Nouvelle date"], debut: ["Premier jour publié", "Nouveau premier jour"], fin: ["Dernier jour publié", "Nouveau dernier jour"],
+  heure: ["Heure publiée", "Nouvelle heure"], lieu: ["Lieu publié", "Nouveau lieu"], prix: ["Tarif publié", "Nouveau tarif"], titre: ["Titre publié", "Nouveau titre"],
+}
+const JOURS_ISO = new Set(["date", "debut", "fin"])
+
+/**
+ * « Date publiée : 12 déc. · Nouvelle date : 19 déc. » — deux écarts au plus,
+ * les plus graves ; le statut se dit ailleurs (alerte d'annulation, de report).
+ */
+export function resumeDesEcarts(e: { ecarts: readonly Ecart[]; programme: boolean }, jour: (iso: string) => string): string[] {
+  const lignes = e.ecarts.filter(x => AVANT_APRES[x.champ]).slice(0, 2).map(x => {
+    const [a, n] = AVANT_APRES[x.champ]
+    const v = (t: string) => !t ? "aucun" : JOURS_ISO.has(x.champ) ? (jour(t) || t) : x.champ === "heure" ? heureEcrite(t) : t
+    return `${a} : ${v(x.avant)} · ${n} : ${v(x.apres)}`
+  })
+  if (!lignes.length && e.programme) lignes.push("Les soirées du programme ont changé depuis la publication.")
+  return lignes
+}
+
+const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour" }
+export const ouvrirLaMiseAJour = (support: string) => MISE_A_JOUR[support] ?? "Ouvrir la version mise à jour"

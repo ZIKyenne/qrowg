@@ -11,11 +11,16 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio")
     await expect(page.getByRole("heading", { level: 1, name: "Studio" })).toBeVisible()
     await expect(page.getByText("À faire · 4")).toBeVisible()
-    // Les trois dates à confirmer passent avant le programme à relire ; jamais « Publier » sur une date non confirmée.
-    const boutons = page.getByRole("button", { name: /^(Confirmer la date|Relire|Publier)/ })
-    await expect(boutons.first()).toHaveText(/Confirmer la date/)
-    await expect(page.getByRole("button", { name: /^Publier$/ })).toHaveCount(0)
-    await expect(page.getByText("Devinée dans votre page", { exact: false }).first()).toBeVisible()
+    // Les trois dates à confirmer passent avant le programme à relire ; jamais « Ouvrir la story » sur une date non confirmée.
+    // P1.3 : le bouton dit ce qu'il confirme (« Confirmer le 11 décembre… »).
+    const region = page.getByRole("region", { name: /À faire/ })
+    await expect(region.getByRole("button").first()).toHaveText(/^Confirmer le \d/)
+    await expect(region.getByRole("link", { name: /^Ouvrir la story/ })).toHaveCount(0)
+    await expect(region.getByText(/à vérifier|Dans votre page/).first()).toBeVisible()
+    // P1.1 : « Relire » ouvre la création SUR la relecture.
+    await expect(region.getByRole("link", { name: "Relire" }).first()).toHaveAttribute("href", /\?ouvrir=alcool$/)
+    // P1.7 : plus de « Corriger » redondant à côté de « Confirmer ».
+    await expect(region.getByRole("link", { name: "Corriger" })).toHaveCount(0)
     // La frise « À venir » : les prochains jours, dans l'ordre, sans le programme (une période).
     const frise = page.getByRole("navigation", { name: "À venir" })
     await expect(frise.getByRole("link")).toHaveCount(3)
@@ -32,11 +37,11 @@ test.describe("Studio", () => {
     await expect(page.getByRole("heading", { name: "Que voulez-vous annoncer ?" })).toBeVisible()
     // Les horaires ne s'écrivent pas à la main : seule la page les donne.
     await page.getByRole("radio", { name: /^Horaires/ }).click()
-    await expect(page.getByRole("radio", { name: "L'écrire moi-même" })).toHaveCount(0)
+    await expect(page.getByRole("radio", { name: "Saisir l'annonce" })).toHaveCount(0)
     await expect(page.getByRole("button", { name: "Préparer depuis ma page" })).toBeVisible()
     // Une soirée s'écrit aussi à la main ; l'aperçu reprend le nom tapé.
     await page.getByRole("radio", { name: /^Soirée/ }).click()
-    await page.getByRole("radio", { name: "L'écrire moi-même" }).click()
+    await page.getByRole("radio", { name: "Saisir l'annonce" }).click()
     await page.getByLabel("Nom de la soirée").fill("Nuit du jazz")
     await expect(page.locator("[data-element]").filter({ hasText: "Nuit du jazz" }).first()).toBeVisible()
     await expect(page.getByRole("button", { name: "Créer l'annonce" })).toBeVisible()
@@ -84,13 +89,13 @@ test.describe("Studio", () => {
     await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
   })
 
-  test("éditeur : « Avant de publier » replié dit ce qui reste, « Changer » mène au champ date", async ({ page }) => {
+  test("éditeur : « Avant de publier » replié dit ce qui reste, « Corriger » mène au champ date", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer")
     const volet = page.locator("details").filter({ has: page.getByRole("heading", { name: "Avant de publier" }) })
     await expect(volet).toContainText("confirmer la date")
-    await expect(volet.getByRole("button", { name: "Confirmer cette date" })).toBeHidden()
+    await expect(volet.getByRole("button", { name: /^Confirmer le / })).toBeHidden()
     await volet.locator("summary").click()
-    await volet.getByRole("button", { name: "Changer" }).click()
+    await volet.getByRole("button", { name: "Corriger" }).click()
     await expect(page.getByRole("tab", { name: "Texte" })).toHaveAttribute("aria-selected", "true")
     await expect(page.locator('input[type="date"]:focus')).toHaveCount(1)
     // Les bandes recouvertes par Instagram se montrent à la demande.
@@ -108,9 +113,21 @@ test.describe("Studio", () => {
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
+  test("P1.1 : ?ouvrir=date ouvre « Avant de publier » et met le focus sur la confirmation", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=confirmer&ouvrir=date")
+    const bouton = page.getByRole("button", { name: /^Confirmer le / })
+    await expect(bouton).toBeVisible()
+    await expect(bouton).toBeFocused()
+  })
+
+  test("P1.1 : ?ouvrir=format:rappel montre le rappel dans l'aperçu", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret&ouvrir=format%3Arappel")
+    await expect(page.getByRole("tab", { name: /rappel/i })).toHaveAttribute("aria-selected", "true")
+  })
+
   test("éditeur : les fichiers en échec se relancent d'un geste", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=programme")
-    await expect(page.getByRole("button", { name: /Relancer les 2 fichiers en échec/ })).toBeVisible()
+    await expect(page.getByRole("button", { name: /Réessayer les 2 fichiers en échec/ })).toBeVisible()
   })
 
   test("éditeur : une création prête se publie", async ({ page }) => {

@@ -17,7 +17,7 @@ import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
 import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes, jourCourt } from "@/lib/studio/modeles"
 import { photoAAttester, type RappelActif } from "@/lib/studio/projets"
-import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
+import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, libelleDeConfirmation, lienDEtape, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
@@ -28,7 +28,7 @@ import { GalerieDesStyles, ChoixDuStyle, Apercu, Triptyque, faitsDExemple } from
 import { useIsMobile } from "@/lib/useIsMobile"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { limite } from "@/lib/limitesDeSaisie"
-import { confirmerLaDate, confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, type ConfirmationDemandee } from "./actions"
+import { confirmerLaDate, confirmerProposition, creerManuellement, enregistrerPreferences, preparerDepuisLaPage, renvoyerConfirmation, soireesDeMaPage, type ConfirmationDemandee } from "./actions"
 
 /** Ce que devient la demande de confirmation d'une autre adresse, dit au gérant. */
 const PHRASE_CONFIRMATION: Record<ConfirmationDemandee, string> = {
@@ -76,6 +76,8 @@ export function StudioAccueil(props: {
   preferences?: Preferences
   destinataireBrut?: string
   emailDuCompte?: string
+  /** P1.7 : sans `STUDIO_ENVOI=1`, aucun e-mail ne part — ses réglages se cachent. */
+  envoiDisponible?: boolean
   pages?: { id: string; titre: string }[]
   envois?: { id: string; statut: string; destinataire: string; cree_le: string }[]
   pageSuivie?: string | null
@@ -135,7 +137,7 @@ export function StudioAccueil(props: {
       {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
-      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
+      {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
     </div>
   )
 }
@@ -245,7 +247,11 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {frise.length > 1 && (
         <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 id="a-venir" style={{ margin: 0, fontSize: 15 }}>À venir</h2>
+          {/* P1.7 : la frise dit d'abord la prochaine soirée, en clair. */}
+          <h2 id="a-venir" style={{ margin: 0, fontSize: 15 }}>À venir{(() => {
+            const s = frise.find(x => x.c.usage === "soiree")
+            return s ? <span style={{ color: MUTED, fontWeight: 400 }}> · Prochaine soirée · {jourEcrit(s.jour).split(" ")[0]} {jourCourt(s.jour).split(" ").slice(1).join(" ")}</span> : null
+          })()}</h2>
           <ol style={{ margin: 0, padding: "0 0 4px", listStyle: "none", display: "flex", gap: 6, overflowX: "auto", scrollbarWidth: "thin" }}>
             {frise.map(({ c, jour, dans }) => (
               <li key={c.id} style={{ flex: "0 0 auto" }}>
@@ -270,24 +276,22 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
           <ol className="qd-carte" style={{ margin: 0, padding: 0, listStyle: "none" }}>
             {aFaire.map(({ c, e }, i) => (
               <li key={c.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "8px 12px", borderTop: i ? "1px solid var(--line)" : undefined, flexWrap: "wrap" }}>
-                <Link href={`/dashboard/studio/${c.id}`} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
+                <Link href={lienDEtape(c.id, e)} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
                   <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={40} />
                 </Link>
                 <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-                  <span style={{ fontSize: 14, fontWeight: 600 }}>{titreCreation(c)}</span>
+                  <Link href={lienDEtape(c.id, e)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none" }}>{titreCreation(c)}</Link>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
                     <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
-                    <span>{e!.detail}{(c.aConfirmer ?? []).includes("heure") && c.faits.heure ? ` Heure lue : ${c.faits.heure}.` : ""}</span>
+                    <span>{c.etat === "a_confirmer" && c.faits.date_source ? <>Dans votre page : « {c.faits.date_source} »</> : e!.detail}</span>
                   </span>
                 </span>
                 <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {/* P1.7 : plus de « Corriger » à côté — le titre et la vignette ouvrent déjà la création. */}
                   {confirmableIci(c) ? (
-                    <>
-                      <Button size="sm" variant={i === 0 ? "primary" : "secondary"} loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => confirmer(c)}>{e!.action}</Button>
-                      <ButtonLink href={`/dashboard/studio/${c.id}`} size="sm" variant="ghost">Corriger</ButtonLink>
-                    </>
+                    <Button size="sm" variant={i === 0 ? "primary" : "secondary"} loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => confirmer(c)}>{libelleDeConfirmation(c.aConfirmer, c.faits, jourEcrit)}</Button>
                   ) : (
-                    <ButtonLink href={`/dashboard/studio/${c.id}`} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
+                    <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
                   )}
                 </span>
               </li>
@@ -420,7 +424,7 @@ const ANNONCES: { usage: Usage; dit: string; page?: "fermeture" | "soirees" | "h
 /** Les aides des champs parlent de la page d'où vient l'annonce : écrite à la main, elles n'ont pas de sens. */
 const aideALaMain = (aide?: string) => (aide && !/\bpage\b/i.test(aide) ? aide : undefined)
 
-/** Ce que « Reprendre ma page » va chercher, dit avant le clic. */
+/** Ce que « Depuis ma page » va chercher, dit avant le clic. */
 const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
   fermeture: "La fermeture annoncée sur votre page, avec ses vraies dates.",
   soirees: "Chaque soirée datée de votre page devient une annonce, et le programme du mois les regroupe.",
@@ -458,6 +462,22 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   const formats = m ? formatsDansLOrdre(m.formats) : []
   const formatVu = formats.includes(format) ? format : formats[0]
 
+  // P1.5 : les soirées de la page, pour en préparer UNE (ou ouvrir celle qui existe déjà).
+  const [soirees, setSoirees] = useState<{ cle: string; titre: string; date: string; projetId: string | null }[]>([])
+  const voirSoirees = !demo && usage === "soiree" && sourceEffective === "page" && !!page
+  useEffect(() => {
+    if (!voirSoirees) { setSoirees([]); return }
+    let vivant = true
+    soireesDeMaPage(page).then(r => { if (vivant) setSoirees(r && r.ok ? r.soirees : []) }, () => { if (vivant) setSoirees([]) })
+    return () => { vivant = false }
+  }, [voirSoirees, page])
+  async function cetteSoiree(cle: string) {
+    setEnCours(`soiree-${cle}`); setRefus("")
+    const r = await preparerDepuisLaPage(page, "soirees", cle).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (r.projets[0]) router.push(`/dashboard/studio/${r.projets[0]}`)
+  }
   async function depuisLaPage() {
     if (!annonce.page) return
     setEnCours("page"); setRefus("")
@@ -547,7 +567,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
           {titreEtape(2, sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce")}
           {annonce.page && annonce.main && pages.length > 0 && (
             <div role="radiogroup" aria-label="Source de l'annonce" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
-              {([["page", "Reprendre ma page"], ["main", "L'écrire moi-même"]] as const).map(([v, l]) => (
+              {([["page", "Depuis ma page"], ["main", "Saisir l'annonce"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} onClick={() => { setSource(v); setRefus("") }}
                   style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, border: 0, cursor: "pointer", fontSize: 14, fontWeight: 600, color: sourceEffective === v ? "#111" : "var(--ink)", background: sourceEffective === v ? "var(--gold, #C9A84C)" : "transparent" }}>{l}</button>
               ))}
@@ -567,8 +587,20 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Elle suivra chaque publication de votre page.</p>
               {choixDePage}
               {pages.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages[0].titre}</strong></p>}
+              {soirees.length > 0 && (
+                <ul aria-label="Soirées de votre page" style={{ margin: 0, padding: 0, listStyle: "none", borderTop: "1px solid var(--line)" }}>
+                  {soirees.map(x => (
+                    <li key={x.cle} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "6px 0", borderBottom: "1px solid var(--line)" }}>
+                      <span style={{ fontSize: 14, minWidth: 0 }}><strong>{x.titre}</strong>{x.date ? <span style={{ color: MUTED }}> · {jourCourt(x.date)}</span> : null}</span>
+                      {x.projetId
+                        ? <ButtonLink size="sm" variant="ghost" href={`/dashboard/studio/${x.projetId}`}>Ouvrir la création</ButtonLink>
+                        : <Button size="sm" variant="secondary" loading={enCours === `soiree-${x.cle}`} disabled={!!enCours} onClick={() => cetteSoiree(x.cle)}>Préparer cette soirée</Button>}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
-              <div><Button onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>Préparer depuis ma page</Button></div>
+              <div><Button onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>{soirees.length > 1 ? "Préparer toutes les soirées" : "Préparer depuis ma page"}</Button></div>
             </>
           ) : (
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -610,7 +642,7 @@ const AIDE_MODE: Record<Mode, string> = {
   demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
-function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
+function Identite_({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -736,7 +768,7 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, ide
         <p style={aide}>La mention sanitaire est ajoutée d&apos;office, et chaque version attend votre relecture avant téléchargement. QRowg signale ; il ne vérifie pas la conformité à la loi.</p>
       </div>
 
-      <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">
+      {envoiDisponible && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">
         <h2 id="r-recap" style={titre}>Récapitulatif par e-mail</h2>
         <Input type="email" label="Adresse" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Une autre adresse que la vôtre reçoit d'abord un lien à confirmer : rien n'y part avant." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
         {enregistree && (
@@ -747,7 +779,7 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, ide
         )}
         {etatConfirmation && <p role="status" style={aide}>{etatConfirmation}</p>}
         <Switch label="L'envoyer automatiquement" checked={p.envoiAuto} onChange={v => setP({ ...p, envoiAuto: v })} />
-      </div>
+      </div>}
 
       {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
       {/* La barre d'enregistrement n'apparaît que s'il y a quelque chose à enregistrer. */}

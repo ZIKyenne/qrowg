@@ -538,7 +538,7 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
  */
 export type ALaDemande = "fermeture" | "soirees" | "horaires"
 
-export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture"): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
+export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture", opts: { cle?: string } = {}): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
   const o = await observerPublication(admin, pageId, "demande", now, env)
   if (o.statut === "ignore") return { projets: [], raison: o.raison === "formule" ? "formule" : "page" }
   if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true, sansMesure: true })
@@ -564,9 +564,11 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
     // le programme de chaque période qui en compte plusieurs.
     const aujourdhui = isoDuJour(dateChezLeCommerce(now, faits?.fuseau ?? "Europe/Paris"))
     const soirees = (faits?.soirees ?? []).filter(s => s.cle && s.statut !== "annulee" && (!s.date || s.date >= aujourdhui))
+      // P1.5 : UNE soirée choisie, par sa clé stable — la même clé retrouve le même projet (idempotent).
+      .filter(s => !opts.cle || s.cle === opts.cle || cleDansLaPage(pageId, s.cle!) === opts.cle)
     if (!soirees.length) return { projets: [], raison: "aucune_soiree" }
     const parSoiree: Changement[] = soirees.map(s => ({ usage: "soiree", cle: s.cle!, genre: "ajout", avant: null, apres: s, champs: [] }))
-    changements = [...parSoiree, ...programmesDeLaRevision(await programmesExistants(admin, lu.page.user_id, pageId), faits.soirees, parSoiree, aujourdhui)]
+    changements = opts.cle ? parSoiree : [...parSoiree, ...programmesDeLaRevision(await programmesExistants(admin, lu.page.user_id, pageId), faits.soirees, parSoiree, aujourdhui)]
   }
   const projets: string[] = []
   for (const ch of changements) {

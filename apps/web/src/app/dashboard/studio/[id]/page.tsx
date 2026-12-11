@@ -2,7 +2,8 @@
 // d'un autre espace → 404), puis l'éditeur (îlot client).
 import { notFound, redirect } from "next/navigation"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
-import { modele } from "@/lib/studio/modeles"
+import { jourCourt, modele } from "@/lib/studio/modeles"
+import { ecartsEntre, resumeDesEcarts } from "@/lib/studio/parcours"
 import { supportsAttendus } from "@/lib/studio/projets"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { qrAutorise } from "@/lib/studio/destination"
@@ -30,6 +31,15 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
   const tous = lus.length
     ? [...lus].sort((a, b) => ordre.indexOf(a.support) - ordre.indexOf(b.support))
     : ordre.map(s => ({ support: s, statut: "a_faire", version_publiee: null, a_relire: false, echeance: null }))
+  // P1.4 : ce qui a changé depuis la version DIFFUSÉE de chaque support à refaire (sous RLS).
+  const diffusees = [...new Set(tous.filter(s => s.a_relire && s.version_publiee && s.version_publiee !== p.version).map(s => s.version_publiee!))]
+  const { data: anciennes } = diffusees.length
+    ? await e.supabase.from("studio_versions").select("version, faits").eq("projet_id", id).in("version", diffusees)
+    : { data: [] as { version: number; faits: Record<string, string> }[] }
+  const ecartsPublies = Object.fromEntries(tous.filter(s => s.a_relire && s.version_publiee).map(s => {
+    const avant = (anciennes ?? []).find((v: { version: number }) => v.version === s.version_publiee)?.faits as Record<string, string> | undefined
+    return [s.support, avant ? resumeDesEcarts(ecartsEntre(avant, p.faits), jourCourt) : []]
+  }))
   return (
     <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
       <EditeurStudio
@@ -37,6 +47,7 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
         exports={(exports ?? []) as ExportVu[]}
         aujourdhui={isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))}
         supports={tous}
+        ecartsPublies={ecartsPublies}
         page={ctx ? {
           titre: ctx.titre, photos: ctx.photos, lien: ctx.destination?.lien ?? null, publiee: !!ctx.destination, suivi: !!ctx.destination?.suivi,
           // Le QR enregistré mène-t-il toujours là où le serveur le placerait aujourd'hui ?

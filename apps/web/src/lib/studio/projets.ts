@@ -123,6 +123,8 @@ export function faitsDeSoiree(s: Soiree, identite: Identite, avant: Soiree | nul
     statut: s.statut,
     // L'ancienne date d'un report n'est connue que si la page l'a changée.
     date_initiale: s.statut === "reportee" && avant?.date && avant.date !== s.date ? avant.date : "",
+    // P1.3 : le texte d'où la date a été lue, montré à qui la confirme (jamais affiché sur un visuel).
+    date_source: s.certitude === "structuree" ? "" : s.dateTexte.trim().slice(0, 80),
     message: "",
     mention: "",
     nom: identite.nom,
@@ -375,6 +377,7 @@ export function appliquerChangement(
       faitsChanges.push(c)
     }
   }
+  if (faitsChanges.includes("date") || faitsChanges.includes("heure")) faits.date_source = nouveaux.date_source ?? ""
   if (!faitsChanges.length && !nouveauxConflits.length && existant.etat !== "source_annulee") {
     return { action: "ignorer", raison: "sans_effet" }
   }

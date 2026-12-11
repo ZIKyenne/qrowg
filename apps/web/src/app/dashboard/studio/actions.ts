@@ -18,7 +18,9 @@
 
 import { revalidatePath } from "next/cache"
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
-import { assurerExport, assurerSupports, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
+import { assurerExport, assurerSupports, cleDansLaPage, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
+import { isoDuJour, type FaitsPublies } from "@/lib/studio/faits"
+import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { modele, faitValide, changerDeModele, idsDesElements } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
@@ -469,7 +471,7 @@ export async function confirmerProposition(tacheId: string): Promise<{ ok: true;
   return { ok: true, statut: r.statut }
 }
 
-export async function preparerDepuisLaPage(pageId: string, quoi: string = "fermeture"): Promise<{ ok: true; projets: string[] } | Refus> {
+export async function preparerDepuisLaPage(pageId: string, quoi: string = "fermeture", cle?: string): Promise<{ ok: true; projets: string[] } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!UUID.test(pageId)) return REFUS_ACCES
@@ -480,8 +482,10 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   // La lecture sous RLS ne suffit pas : la page doit être celle d'un compte où l'on peut ÉCRIRE.
   if (!(await peutEcrire(e, page.user_id))) return REFUS_ROLE
   if (quoi !== "fermeture" && quoi !== "soirees" && quoi !== "horaires") return REFUS_ACCES
+  if (cle !== undefined && (quoi !== "soirees" || typeof cle !== "string" || !cle || cle.length > 200)) return REFUS_ACCES
   if (!(await dansLeDebit("preparation", page.user_id, 20))) return REFUS_DEBIT
-  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande)
+  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle })
+  if (cle && r.raison === "aucune_soiree") return { ok: false, phrase: "Cette soirée n'est plus annoncée sur votre page publiée." }
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
   if (r.raison === "aucune_soiree") return { ok: false, phrase: "Votre page n'annonce aucune soirée datée à venir. Ajoutez-la avec sa date (« 12/12 » ou « 12 décembre ») dans un bloc « Programme », « Infos événement » ou une timeline, publiez, puis revenez ici. Une heure seule (« 21h ») décrit le déroulé d'une soirée, pas une soirée." }
@@ -489,6 +493,28 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
   if (r.raison === "page") return { ok: false, phrase: "Publiez d'abord la page : le Studio part de ce que vos clients voient." }
   revalidatePath("/dashboard/studio")
   return { ok: true, projets: r.projets }
+}
+
+/**
+ * P1.5 : les soirées à venir que la page publiée annonce, pour en choisir UNE ;
+ * chacune dit si sa création existe déjà (on l'ouvre au lieu d'en refaire une).
+ * Rien n'est écrit. Titre et date seulement : le reste du texte ne sort pas.
+ */
+export async function soireesDeMaPage(pageId: string): Promise<{ ok: true; soirees: { cle: string; titre: string; date: string; projetId: string | null }[] } | Refus> {
+  const e = await espaceStudio()
+  if (!e) return REFUS_SESSION
+  if (!UUID.test(pageId)) return REFUS_ACCES
+  const { data: page } = await e.supabase.from("pages").select("id, user_id").eq("id", pageId).maybeSingle()
+  const { data: bloc } = await e.supabase.from("blocks").select("id").eq("page_id", pageId).limit(1).maybeSingle()
+  if (!page || !bloc) return REFUS_ACCES
+  if (!(await peutEcrire(e, page.user_id))) return REFUS_ROLE
+  const { data: src } = await e.admin.from("studio_sources").select("faits").eq("page_id", pageId).maybeSingle()
+  const aujourdhui = isoDuJour(dateChezLeCommerce(new Date(), (src?.faits as FaitsPublies | null)?.fuseau ?? FUSEAU_DEFAUT))
+  const lues = ((src?.faits as FaitsPublies | null)?.soirees ?? []).filter(s => s.cle && s.statut !== "annulee" && (!s.date || s.date >= aujourdhui)).slice(0, 30)
+  if (!lues.length) return { ok: true, soirees: [] }
+  const cles = lues.map(s => cleDansLaPage(pageId, s.cle!))
+  const { data: projets } = await e.admin.from("studio_projets").select("id, source_cle").eq("user_id", page.user_id).eq("page_id", pageId).eq("usage", "soiree").in("source_cle", cles)
+  return { ok: true, soirees: lues.map((s, i) => ({ cle: s.cle!, titre: s.titre || "Soirée", date: s.date ?? "", projetId: (projets ?? []).find((x: { id: string; source_cle: string }) => x.source_cle === cles[i])?.id ?? null })) }
 }
 
 export async function envoyerLeRecap(tacheId: string): Promise<{ ok: true; statut: string; raison?: string } | Refus> {

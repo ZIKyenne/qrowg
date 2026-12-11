@@ -72,6 +72,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         preferences={preferencesLues(prefs.data)}
         destinataireBrut={prefs.data?.destinataire ?? ""}
         emailDuCompte={e.email}
+        envoiDisponible={process.env.STUDIO_ENVOI === "1"}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}

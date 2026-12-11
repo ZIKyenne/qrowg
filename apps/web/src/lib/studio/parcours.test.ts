@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest"
-import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
+import { ouvrirLaMiseAJour, resumeDesEcarts, heureEcrite, libelleDeConfirmation, lienDEtape, aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, prochaineEtape } from "./parcours"
 
 describe("étiquette d'état", () => {
   it("dit ce qui est à confirmer, pas toujours « la date »", () => {
-    expect(etiquetteDEtat("a_confirmer", ["date"]).texte).toBe("Date à confirmer")
-    expect(etiquetteDEtat("a_confirmer", ["heure"]).texte).toBe("Heure à confirmer")
-    expect(etiquetteDEtat("a_confirmer", ["date", "heure"]).texte).toBe("Date et heure à confirmer")
+    expect(etiquetteDEtat("a_confirmer", ["date"]).texte).toBe("Date à vérifier")
+    expect(etiquetteDEtat("a_confirmer", ["heure"]).texte).toBe("Heure à vérifier")
+    expect(etiquetteDEtat("a_confirmer", ["date", "heure"]).texte).toBe("Date et heure à vérifier")
   })
   it("un état inconnu ne prétend pas un blocage", () => {
     expect(etiquetteDEtat("pret")).toEqual({ ton: "success", texte: "Prête" })
@@ -22,10 +22,11 @@ describe("prochaine étape", () => {
     expect(prochaineEtape({ etat: "source_annulee", aFaire: supports })).toMatchObject({ action: "Décider", ton: "danger" })
   })
   it("puis les fichiers en échec, puis le rappel du jour, puis le reste à publier", () => {
-    expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 2 })).toMatchObject({ action: "Relancer 2 fichiers" })
-    expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 1 })).toMatchObject({ action: "Relancer le fichier" })
-    expect(prochaineEtape({ etat: "pret", aFaire: supports, rappelAujourdhui: true })).toMatchObject({ action: "Publier le rappel" })
-    expect(prochaineEtape({ etat: "pret", aFaire: ["story", "post"] })).toEqual({ action: "Publier", detail: "Story d'annonce, Post Instagram", ton: "neutral", rang: 6 })
+    expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 2 })).toMatchObject({ action: "Réessayer les 2 fichiers", cible: "echec" })
+    expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 1 })).toMatchObject({ action: "Réessayer" })
+    expect(prochaineEtape({ etat: "pret", aFaire: supports, rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel", cible: "format:rappel" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"] })).toEqual({ action: "Ouvrir la story", detail: "À publier : Post Instagram, Story d'annonce", ton: "neutral", rang: 6, cible: "format:story" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["affiche"] })).toMatchObject({ action: "Ouvrir l'affiche", cible: "format:a4" })
   })
   it("rien à faire : rien n'est inventé", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: [] })).toBeNull()
@@ -128,5 +129,42 @@ describe("écart entre deux versions", () => {
   })
   it("sans version d'avant connue, rien n'est affirmé", () => {
     expect(ecartsEntre(null, { date: "2026-12-12" })).toEqual({ ecarts: [], programme: false, date: false })
+  })
+})
+
+describe("P1.1 — le lien d'une étape ouvre la décision qui bloque", () => {
+  it("chaque état bloquant a sa cible, le lien la porte", () => {
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: [] })).toMatchObject({ cible: "date", detail: expect.stringMatching(/^Date à vérifier/) })
+    expect(prochaineEtape({ etat: "a_relire", aFaire: [] })).toMatchObject({ cible: "alcool" })
+    expect(prochaineEtape({ etat: "pret", aFaire: [], photoAAttester: true })).toMatchObject({ cible: "photo" })
+    expect(prochaineEtape({ etat: "conflit", aFaire: [] })).toMatchObject({ action: "Choisir quel texte garder", cible: "conflit" })
+    expect(prochaineEtape({ etat: "source_annulee", aFaire: [] })).toMatchObject({ cible: "retrait" })
+    expect(lienDEtape("abc", { cible: "format:rappel" })).toBe("/dashboard/studio/abc?ouvrir=format%3Arappel")
+    expect(lienDEtape("abc", null)).toBe("/dashboard/studio/abc")
+  })
+})
+
+describe("P1.3 — confirmer dit ce qu'il confirme", () => {
+  const jour = (iso: string) => iso === "2026-12-11" ? "11 décembre" : ""
+  it("date et heure en clair", () => {
+    expect(heureEcrite("21h")).toBe("21 h")
+    expect(heureEcrite("21:30")).toBe("21 h 30")
+    expect(heureEcrite("21 h 00")).toBe("21 h")
+    expect(heureEcrite("dès 20h")).toBe("dès 20h")
+    expect(libelleDeConfirmation(["date"], { date: "2026-12-11", heure: "21h" }, jour)).toBe("Confirmer le 11 décembre à 21 h")
+    expect(libelleDeConfirmation(["date"], { date: "2026-12-11" }, jour)).toBe("Confirmer le 11 décembre")
+    expect(libelleDeConfirmation(["heure"], { date: "2026-12-11", heure: "21h" }, jour)).toBe("Confirmer 21 h")
+    expect(libelleDeConfirmation(["date"], { date: "" }, jour)).toBe("Confirmer la date")
+  })
+})
+
+describe("P1.4 — l'écart depuis la publication, en clair", () => {
+  const court = (iso: string) => ({ "2026-12-12": "12 déc.", "2026-12-19": "19 déc." } as Record<string, string>)[iso] ?? ""
+  it("date puis heure, deux lignes au plus ; le programme dit qu'il a changé", () => {
+    const e = ecartsEntre({ date: "2026-12-12", heure: "21h", lieu: "Salle", titre: "Quiz" }, { date: "2026-12-19", heure: "22h", lieu: "Cour", titre: "Quiz" })
+    expect(resumeDesEcarts(e, court)).toEqual(["Date publiée : 12 déc. · Nouvelle date : 19 déc.", "Heure publiée : 21 h · Nouvelle heure : 22 h"])
+    expect(resumeDesEcarts({ ecarts: [], programme: true }, court)).toEqual(["Les soirées du programme ont changé depuis la publication."])
+    expect(resumeDesEcarts({ ecarts: [], programme: false }, court)).toEqual([])
+    expect(ouvrirLaMiseAJour("affiche")).toBe("Ouvrir l'affiche mise à jour")
   })
 })

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
 import { jourEcrit } from "@/lib/studio/modeles"
+import { libelleDeConfirmation } from "@/lib/studio/parcours"
 import type { Usage } from "@/lib/studio/changements"
 import { photoAAttester, ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import { attesterPhoto, confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
@@ -65,7 +66,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
         <div>
 
       {serveur.etat === "source_annulee" && usage === "soiree" && (
-        <div role="alert" style={carte}>
+        <div role="alert" data-cible="retrait" style={carte}>
           <span><strong>Cette soirée n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé. Que s&apos;est-il passé ?</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "annuler"} onClick={() => agir("annuler", () => trancherLeRetrait(projetId, serveur.version, { choix: "annuler" }))}>Annoncer l&apos;annulation</Button>
@@ -83,7 +84,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       )}
 
       {serveur.etat === "source_annulee" && usage !== "soiree" && (
-        <div role="alert" style={carte}>
+        <div role="alert" data-cible="retrait" style={carte}>
           <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
@@ -93,33 +94,34 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       )}
 
       {(dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee" && (
-        <div role="alert" style={carte}>
+        <div role="alert" data-cible="date" style={carte}>
           <span>
-            {dateAConfirmer && (<>
+            {/* P1.3 : le texte de la page d'où la date a été lue, sous les yeux de qui confirme. */}
+            {serveur.faits.date_source ? (<>Dans votre page : « <strong>{serveur.faits.date_source}</strong> »</>) : dateAConfirmer && (<>
               {serveur.faits.statut === "reportee" ? "Nouvelle date" : "Date devinée"} :{" "}
               <strong>{serveur.faits.date ? jourEcrit(serveur.faits.date) : "aucune"}</strong>
             </>)}
             {/* L'heure se voit au moment de confirmer, qu'elle soit à confirmer ou non. */}
-            {serveur.faits.heure && (dateAConfirmer || heureAConfirmer) ? <>{dateAConfirmer ? " · " : "Heure devinée : "}<strong>{serveur.faits.heure}</strong></> : heureAConfirmer ? <>Heure devinée : <strong>aucune</strong></> : null}
+            {serveur.faits.date_source ? null : serveur.faits.heure && (dateAConfirmer || heureAConfirmer) ? <>{dateAConfirmer ? " · " : "Heure devinée : "}<strong>{serveur.faits.heure}</strong></> : heureAConfirmer ? <>Heure devinée : <strong>aucune</strong></> : null}
             <span style={{ color: "var(--muted)" }}>{dateAConfirmer ? " · le rappel du jour J part une fois confirmée." : " · rien ne part avant votre accord."}</span>
           </span>
           <span style={ligne}>
-            <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{dateAConfirmer && heureAConfirmer ? "Confirmer la date et l'heure" : heureAConfirmer ? "Confirmer cette heure" : "Confirmer cette date"}</Button>
-            {onCorriger && <Button size="sm" variant="ghost" onClick={onCorriger}>Changer</Button>}
+            <Button size="sm" variant="secondary" disabled={modifie || (dateAConfirmer && !serveur.faits.date)} loading={enCours === "date"} onClick={() => agir("date", () => confirmerLaDate(projetId, serveur.version))}>{libelleDeConfirmation(serveur.a_confirmer, serveur.faits, jourEcrit)}</Button>
+            {onCorriger && <Button size="sm" variant="ghost" onClick={onCorriger}>Corriger</Button>}
           </span>
           {attendre}
         </div>
       )}
 
       {relecture && serveur.etat !== "source_annulee" && serveur.etat !== "ecarte" && (
-        <div role="alert" style={carte}>
+        <div role="alert" data-cible="alcool" style={carte}>
           <span><strong>Alcool</strong> : relisez texte, mention sanitaire et visuel. <span style={{ color: "var(--muted)" }}>QRowg ne vérifie pas la conformité à la loi.</span></span>
           <span><Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button></span>
           {attendre}
         </div>
       )}
       {photo && (
-        <div role="alert" style={carte}>
+        <div role="alert" data-cible="photo" style={carte}>
           <span><strong>Photo</strong> : {ATTESTATION_PHOTO.charAt(0).toLowerCase() + ATTESTATION_PHOTO.slice(1)} <span style={{ color: "var(--muted)" }}>Vos justificatifs restent chez vous.</span></span>
           <span style={ligne}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "photo"} onClick={() => agir("photo", () => attesterPhoto(projetId, serveur.version, "droits"))}>J&apos;ai les droits</Button>

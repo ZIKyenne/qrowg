@@ -493,6 +493,20 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees")).projets.sort()).toEqual([...r.projets].sort())
     expect(base.studio_projets).toHaveLength(3)
   })
+
+  it("P1.5 : UNE soirée choisie par sa clé — un seul projet, pas de programme, et la même clé rouvre le même", async () => {
+    base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
+    base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }
+    base.blocks.push(evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12" }), evenement("b-s2", 3, { name: "Années 80-90", date: "2026-12-19" }))
+    await publier()
+    const cle = (base.studio_sources[0].faits.soirees as { cle: string; titre: string }[]).find(s => s.titre === "Années 80-90")!.cle
+    const r = await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle })
+    expect(r.projets).toHaveLength(1)
+    expect(base.studio_projets.map(p => [p.usage, p.faits.titre])).toEqual([["soiree", "Années 80-90"]])
+    expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle })).projets).toEqual(r.projets)
+    expect(base.studio_projets).toHaveLength(1)
+    expect(await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { cle: "inconnue" })).toMatchObject({ projets: [], raison: "aucune_soiree" })
+  })
 })
 
 // ── Relecture sécurité : le QR imprimé ne mène que chez QRowg ───────────────
