@@ -684,7 +684,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
           {prets > 1 && !modifie && !bloque && (
             <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
-              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
+              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
             </ButtonLink>
           )}
         </div>

@@ -13,7 +13,8 @@ export interface TabsProps {
 
 export function Tabs({ items, value, onChange, fill = true }: TabsProps) {
   return (
-    <div role="tablist" style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+    // Marge qui se resserre sous 560 px : quatre onglets tiennent à 320 px ; au-delà, défilement plutôt que rognage.
+    <div role="tablist" style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.08)", overflowX: "auto", scrollbarWidth: "none" }}>
       {items.map((t) => {
         const on = t.id === value
         return (
@@ -26,7 +27,9 @@ export function Tabs({ items, value, onChange, fill = true }: TabsProps) {
             style={{
               flex: fill ? 1 : undefined,
               minHeight: 46,
-              padding: "0 14px",
+              padding: "0 clamp(8px, 2.5vw, 14px)",
+              flexShrink: 0,
+              whiteSpace: "nowrap",
               background: on ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "transparent",
               border: "none",
               borderBottom: on ? "3px solid var(--accent)" : "3px solid transparent",
