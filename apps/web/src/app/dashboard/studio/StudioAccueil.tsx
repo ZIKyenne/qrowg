@@ -699,6 +699,8 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, envoiDisponib
   const [refus, setRefus] = useState("")
   const [etatConfirmation, setEtatConfirmation] = useState("")
   const [renvoi, setRenvoi] = useState(false)
+  // UX §5 : téléphone = un résumé par annonce qui s'ouvre ; bureau = un tableau aligné.
+  const etroit = useIsMobile("md")
   const modifie = JSON.stringify(p) !== JSON.stringify(preferences) || destinataire !== destinataireBrut
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
@@ -742,9 +744,9 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, envoiDisponib
   const commerces = identitesDesPages.length ? identitesDesPages.map(x => ({ cle: x.id, identite: x.identite })) : identite ? [{ cle: "seule", identite }] : []
   const aide = { margin: 0, fontSize: 13, color: MUTED }
   return (
-    <form onSubmit={enregistrer} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 760 }}>
+    <form onSubmit={enregistrer} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 1040 }}>
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-commerce">
-        <h2 id="r-commerce" style={titre}>{commerces.length > 1 ? `Vos commerces (${commerces.length})` : "Votre commerce"}</h2>
+        <h2 id="r-commerce" style={titre}>{commerces.length > 1 ? `Vos pages (${commerces.length})` : "Votre page"}</h2>
         {commerces.length ? (
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
             {commerces.map(({ cle, identite: id }) => (
@@ -762,7 +764,8 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, envoiDisponib
       </div>
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-style">
-        <h2 id="r-style" style={titre}>Style des annonces</h2>
+        <h2 id="r-style" style={titre}>Style par défaut</h2>
+        <p style={aide}>Pour vos prochaines annonces. Une création déjà faite garde le sien (onglet Style de la création).</p>
         {/* Le choix du style se fait dans la galerie, en images : une seule porte
             (une liste de noms ici, avec son propre « conseillé », contredisait la galerie). */}
         {(() => {
@@ -781,18 +784,49 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, envoiDisponib
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-quand">
         <h2 id="r-quand" style={titre}>Quand vous publiez votre page</h2>
-        {/* Une ligne par annonce : son nom, ce que fait le Studio, ses formats. */}
-        {USAGES_ACTIFS.map((u, i) => (
-          <div key={u} style={{ display: "flex", gap: "6px 12px", flexWrap: "wrap", alignItems: "center", paddingTop: i ? 8 : 0, borderTop: i ? "1px solid var(--line)" : undefined }}>
-            <label style={{ display: "flex", gap: 8, alignItems: "center", flex: "1 1 290px", fontSize: 14 }}>
-              <span style={{ flex: "0 0 150px", fontWeight: 600 }}>{LIBELLE_USAGE[u]}</span>
-              <select value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })} style={{ minHeight: 34, padding: "0 8px", borderRadius: 8, background: "var(--surface-2, #121110)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: 13 }}>
-                {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
-              </select>
-            </label>
-            {formats(u)}
-          </div>
-        ))}
+        {(() => {
+          const choixDuMode = (u: Usage, plein = false) => (
+            <select aria-label={`Quand vous publiez · ${LIBELLE_USAGE[u]}`} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })}
+              style={{ minHeight: 44, width: plein ? "100%" : undefined, maxWidth: "100%", padding: "0 8px", borderRadius: 8, background: "var(--surface-2, #121110)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: 14 }}>
+              {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
+            </select>
+          )
+          // Téléphone : un résumé par annonce (« Soirée · Me proposer les visuels · 3 formats ») qui s'ouvre sur le mode et les formats.
+          if (etroit) return (
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {USAGES_ACTIFS.map((u, i) => {
+                const n = (p.formats[u] ?? []).length
+                return (
+                  <details key={u} style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
+                    <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 14, listStyle: "revert" }}>
+                      <strong>{LIBELLE_USAGE[u]}</strong> <span style={{ color: MUTED }}>· {LIBELLE_MODE[p.modes[u] ?? "demande"]} · {n} format{n > 1 ? "s" : ""}</span>
+                    </summary>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "4px 0 12px" }}>
+                      {choixDuMode(u, true)}
+                      {formats(u)}
+                    </div>
+                  </details>
+                )
+              })}
+            </div>
+          )
+          // Bureau : un tableau, colonnes alignées — l'annonce, ce que fait le Studio, les formats.
+          const colonnes = "minmax(140px, 200px) minmax(220px, 260px) minmax(0, 1fr)"
+          return (
+            <div role="table" aria-labelledby="r-quand" style={{ display: "flex", flexDirection: "column" }}>
+              <div role="row" style={{ display: "grid", gridTemplateColumns: colonnes, gap: 12, padding: "0 0 6px", fontSize: 12.5, color: MUTED, fontWeight: 600 }}>
+                <span role="columnheader">Annonce</span><span role="columnheader">Ce que fait le Studio</span><span role="columnheader">Formats préparés</span>
+              </div>
+              {USAGES_ACTIFS.map(u => (
+                <div key={u} role="row" style={{ display: "grid", gridTemplateColumns: colonnes, gap: 12, alignItems: "center", padding: "8px 0", borderTop: "1px solid var(--line)" }}>
+                  <span role="rowheader" style={{ fontSize: 14, fontWeight: 600 }}>{LIBELLE_USAGE[u]}</span>
+                  <span role="cell">{choixDuMode(u)}</span>
+                  <span role="cell">{formats(u)}</span>
+                </div>
+              ))}
+            </div>
+          )
+        })()}
         <p style={aide}>{MODES.map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}. </span>)}</p>
       </div>
 

@@ -125,8 +125,8 @@ test.describe("Studio", () => {
   test("deux commerces publiés : listés tous les deux, les aperçus suivent celui choisi", async ({ page }) => {
     await page.goto("/e2e-harness/studio?pages=2")
     await page.getByRole("tab", { name: "Réglages" }).click()
-    await expect(page.getByRole("heading", { name: "Vos commerces (2)" })).toBeVisible()
-    await expect(page.getByRole("region", { name: "Vos commerces (2)" }).getByText("La Cave d'essai", { exact: true })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Vos pages (2)" })).toBeVisible()
+    await expect(page.getByRole("region", { name: "Vos pages (2)" }).getByText("La Cave d'essai", { exact: true })).toBeVisible()
     await page.getByLabel("Page", { exact: true }).selectOption({ label: "La Cave d'essai" })
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
@@ -215,6 +215,23 @@ test.describe("Studio", () => {
       await expect(detail.getByRole("group", { name: "Format" })).toBeVisible()
       await expect(detail.getByRole("button", { name: "Post", exact: true })).toBeVisible()
     }
+  })
+
+  test("UX §5 Réglages : un résumé par annonce sur téléphone, un tableau sur bureau ; la barre n'apparaît qu'en cas de modification", async ({ page }, info) => {
+    await page.goto("/e2e-harness/studio")
+    await page.getByRole("tab", { name: "Réglages" }).click()
+    await expect(page.getByRole("heading", { name: "Style par défaut" })).toBeVisible()
+    await expect(page.getByText("Modifications non enregistrées")).toHaveCount(0)
+    if (info.project.name === "mobile") {
+      const soiree = page.locator("summary").filter({ hasText: /^Soirée\s*·/ })
+      await expect(soiree).toContainText("formats")
+      await soiree.click()
+      await page.getByLabel("Quand vous publiez · Soirée").selectOption({ index: 0 })
+    } else {
+      await expect(page.getByRole("columnheader", { name: "Formats préparés" })).toBeVisible()
+      await page.getByLabel("Quand vous publiez · Soirée").selectOption({ index: 0 })
+    }
+    expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
   test("P2.2 : « Prévoir pour… » propose un jour entre aujourd'hui et la soirée", async ({ page }) => {
