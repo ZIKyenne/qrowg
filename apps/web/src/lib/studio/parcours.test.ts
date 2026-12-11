@@ -194,3 +194,12 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
     expect(dernierBrouillon(deuxPages, "plat", ["titre"], "C")).toBeNull()
   })
 })
+
+describe("P2.2 — la story d'annonce prévue pour aujourd'hui", () => {
+  it("remonte dans « À faire » avec son accès direct, après ce qui bloque", () => {
+    expect(prochaineEtape({ etat: "pret", aFaire: ["story", "post"], annonceAujourdhui: true })).toMatchObject({ action: "Publier la story aujourd'hui", cible: "format:story", rang: 5 })
+    expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], annonceAujourdhui: true })).toMatchObject({ action: "Relire" })
+    // Déjà publiée : plus rien à rappeler.
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post"], annonceAujourdhui: true })).toMatchObject({ action: "Ouvrir le post" })
+  })
+})

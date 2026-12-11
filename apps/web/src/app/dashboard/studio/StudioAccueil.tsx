@@ -82,6 +82,8 @@ export function StudioAccueil(props: {
   envois?: { id: string; statut: string; destinataire: string; cree_le: string }[]
   pageSuivie?: string | null
   rappels?: RappelActif[]
+  /** P2.2 : stories d'annonce prévues (même forme que les rappels). */
+  annonces?: RappelActif[]
   /** Le jour du commerce (AAAA-MM-JJ), décidé au rendu serveur : jamais `new Date()` côté client. */
   aujourdhui?: string
   /** La page suivie (sinon la dernière publiée), lue côté serveur : son identité sert aux aperçus et au conseil de styles. */
@@ -134,7 +136,7 @@ export function StudioAccueil(props: {
       {entete}
       <Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={setOnglet} />
-      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
+      {onglet === "creations" && <Creations creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => setOnglet("creer")} onStyles={() => setOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <Identite_ preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => setOnglet("modeles")} />}
@@ -147,7 +149,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { envoiDisponible?: boolean; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ creations, rappels, annonces = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { envoiDisponible?: boolean; annonces?: RappelActif[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -164,9 +166,10 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
   }
   const confirmableIci = (c: CreationVue) => c.etat === "a_confirmer" && (!(c.aConfirmer ?? []).includes("date") || !!c.faits.date)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
+  const annonceDe = (id: string) => annonces.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
@@ -189,6 +192,7 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
             <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
             <span style={{ fontSize: 12, color: MUTED }}>
               {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · créée à la main" : ""}
+              {(() => { const a = estPasse ? undefined : annonceDe(c.id); return a && !a.aujourdhui && c.aFaire.includes("story") ? ` · story le ${jourEcrit(a.echeance)}` : "" })()}
               {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
               {!estPasse && c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}
             </span>

@@ -110,7 +110,7 @@ vi.mock("@/lib/supabase/server", () => ({
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
 import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement, attesterPhoto } from "./actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
 import { publicationPossible } from "@/lib/studio/projets"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
@@ -365,6 +365,28 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
   const S = "22222222-2222-4222-8222-222222222222"
   const SOIREE = { surtitre: "Soirée", titre: "Happy hour cocktails", date: "2026-12-27", heure: "21h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "" }
   const soiree = (o: Record<string, any> = {}) => ({ id: S, user_id: "alice", page_id: null, usage: "soiree", source_type: "page", source_cle: "p:soiree-x", revision_source: 2, modele_id: "soiree-affiche", modele_version: 1, identite: ID, faits_origine: { ...SOIREE }, faits: { ...SOIREE }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", a_confirmer: [], alcool: false, relu_version: null, ...o })
+
+  it("P2.2 : « Prévoir pour… » pose le jour de la story d'annonce, borné à la soirée ; un autre espace est refusé", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-11T10:00:00Z"))
+    try {
+      banc.session = ALICE
+      banc.base.studio_projets.push(soiree())
+      banc.base.studio_supports = (banc.base.studio_supports ?? []).filter((x: any) => x.projet_id !== S)
+      expect(await prevoirLaStory(S, "2026-12-24")).toEqual({ ok: true })
+      const story = () => banc.base.studio_supports.find((x: any) => x.projet_id === S && x.support === "story")!
+      expect(story()).toMatchObject({ statut: "a_faire", echeance: "2026-12-24" })
+      expect(await prevoirLaStory(S, "2026-12-28")).toMatchObject({ ok: false, phrase: expect.stringMatching(/avant la soirée/) })
+      expect(await prevoirLaStory(S, "2026-12-10")).toMatchObject({ ok: false, phrase: expect.stringMatching(/passé/) })
+      expect(await prevoirLaStory(S, "pas une date")).toMatchObject({ ok: false })
+      expect(story().echeance).toBe("2026-12-24")
+      // Changer, puis retirer.
+      expect(await prevoirLaStory(S, "2026-12-11")).toEqual({ ok: true })
+      expect(await prevoirLaStory(S, null)).toEqual({ ok: true })
+      expect(story().echeance).toBeNull()
+      banc.session = BOB
+      expect(await prevoirLaStory(S, "2026-12-24")).toMatchObject({ ok: false })
+    } finally { vi.useRealTimers() }
+  })
 
   it("P0.1 : une correction qui parle de vin est repérée (mention posée, relecture) ; la mention ne se vide pas ; le gérant peut déclarer l'alcool", async () => {
     banc.session = ALICE

@@ -12,7 +12,7 @@ import { redirect } from "next/navigation"
 import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { preferencesLues } from "@/lib/studio/preferences"
-import { fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
+import { fileDesAnnonces, fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { isoDuJour } from "@/lib/studio/faits"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
@@ -52,6 +52,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
   const aujourdhui = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))
   const rappels = fileDesRappels(sup, parId, aujourdhui)
+  // P2.2 : les stories d'annonce que le gérant a prévues, encore valables.
+  const annonces = fileDesAnnonces(sup, parId, aujourdhui)
   // L'identité de la page suivie (sinon de la dernière publiée) : la galerie
   // montre les styles avec SON nom et conseille ceux qui vont avec elle.
   const pagesPubliees = (pages.data ?? []) as { id: string; title: string | null }[]
@@ -77,6 +79,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}
         rappels={rappels}
+        annonces={annonces}
         aujourdhui={aujourdhui}
         pageDeReference={contexte ? { identite: contexte.identite, titre: contexte.titre } : null}
         identitesDesPages={identites}

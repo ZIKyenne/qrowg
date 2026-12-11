@@ -120,6 +120,8 @@ export type CreationPourEtape = {
   echecs?: number
   /** Le rappel du jour J est à publier aujourd'hui. */
   rappelAujourdhui?: boolean
+  /** P2.2 : la story d'annonce est prévue pour aujourd'hui. */
+  annonceAujourdhui?: boolean
   /** Son dernier jour est passé (voir `estPassee`). */
   passee?: boolean
 }
@@ -145,6 +147,7 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3, cible: "alcool" }
   if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Vos droits sur la photo sont à confirmer.", ton: "warning", rang: 3, cible: "photo" }
   if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: "Un fichier n'a pas pu être produit : les autres restent disponibles.", ton: "warning", rang: 4, cible: "echec" }
+  if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: "Vous l'aviez prévue pour aujourd'hui.", ton: "success", rang: 5, cible: "format:story" }
   if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: OUVRIR.rappel, detail: "Le rappel est à publier aujourd'hui.", ton: "success", rang: 5, cible: "format:rappel" }
   const premier = ORDRE_DE_PUBLICATION.find(x => c.aFaire.includes(x))
   if (c.aFaire.length) return { action: premier ? OUVRIR[premier] : "Ouvrir", detail: `À publier : ${liste(c.aFaire)}`, ton: "neutral", rang: 6, ...(premier ? { cible: `format:${FORMAT_DU_SUPPORT[premier]}` } : {}) }

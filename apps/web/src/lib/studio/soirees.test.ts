@@ -284,3 +284,39 @@ describe("rendu des soirées et des programmes", () => {
     expect(nomDeFichier(baseDuNom({ usage: "programme", faits: { periode_type: "mois", periode_debut: "2026-12-01" } }), "story", 1, "png", 2, 2)).toBe("programme-decembre-story-2sur2-v1.png")
   })
 })
+
+describe("P2.2 — échéance de la story d'annonce (jour civil du commerce)", async () => {
+  const { refusDeLEcheanceDeStory, fileDesAnnonces } = await import("./projets")
+  const { isoDuJour } = await import("./faits")
+  const { dateChezLeCommerce } = await import("@/lib/heureDuCommerce")
+  const soiree = (f: Record<string, string> = {}, o: Record<string, unknown> = {}) => ({ usage: "soiree" as const, faits: { date: "2026-12-19", statut: "prevue", ...f }, a_confirmer: [] as string[], etat: "pret" as const, ...o }) as any
+  it("entre aujourd'hui et le jour de la soirée, bornes comprises", () => {
+    expect(refusDeLEcheanceDeStory("2026-12-16", soiree(), "2026-12-11")).toBeNull()
+    expect(refusDeLEcheanceDeStory("2026-12-11", soiree(), "2026-12-11")).toBeNull()
+    expect(refusDeLEcheanceDeStory("2026-12-19", soiree(), "2026-12-11")).toBeNull()
+    expect(refusDeLEcheanceDeStory("2026-12-20", soiree(), "2026-12-11")).toMatch(/avant la soirée/)
+    expect(refusDeLEcheanceDeStory("2026-12-10", soiree(), "2026-12-11")).toMatch(/passé/)
+    expect(refusDeLEcheanceDeStory("2026-02-30", soiree(), "2026-01-01")).toMatch(/valide/)
+    expect(refusDeLEcheanceDeStory("2026-13-01", soiree(), "2026-01-01")).toMatch(/valide/)
+    expect(refusDeLEcheanceDeStory("2026-12-16", soiree({ statut: "annulee" }), "2026-12-11")).toMatch(/n'a plus lieu/)
+    expect(refusDeLEcheanceDeStory("2026-12-16", soiree({}, { a_confirmer: ["date"] }), "2026-12-11")).toMatch(/Confirmez/)
+  })
+  it("la file : soirée avancée, annulée ou échéance passée en sortent d'elles-mêmes", () => {
+    const projets = new Map([["a", soiree()], ["b", soiree({ date: "2026-12-14" })], ["c", soiree({ statut: "annulee" })], ["d", soiree()]])
+    const lignes = [
+      { projet_id: "a", support: "story", statut: "a_faire", echeance: "2026-12-16" },
+      { projet_id: "b", support: "story", statut: "a_faire", echeance: "2026-12-16" }, // soirée avancée au 14 : après elle
+      { projet_id: "c", support: "story", statut: "a_faire", echeance: "2026-12-12" },
+      { projet_id: "d", support: "story", statut: "publie", echeance: "2026-12-12" },
+      { projet_id: "a", support: "rappel", statut: "a_faire", echeance: "2026-12-19" },
+    ]
+    expect(fileDesAnnonces(lignes, projets, "2026-12-11")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: false }])
+    expect(fileDesAnnonces(lignes, projets, "2026-12-16")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: true }])
+    expect(fileDesAnnonces(lignes, projets, "2026-12-17")).toEqual([])
+  })
+  it("minuit et changement d'heure : le jour est celui de Paris, pas de l'UTC", () => {
+    expect(isoDuJour(dateChezLeCommerce(new Date("2026-12-15T23:30:00Z"), "Europe/Paris"))).toBe("2026-12-16")
+    expect(isoDuJour(dateChezLeCommerce(new Date("2026-03-28T23:30:00Z"), "Europe/Paris"))).toBe("2026-03-29")
+    expect(isoDuJour(dateChezLeCommerce(new Date("2026-10-24T22:30:00Z"), "Europe/Paris"))).toBe("2026-10-25")
+  })
+})

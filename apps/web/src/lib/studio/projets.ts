@@ -496,6 +496,38 @@ export function fileDesRappels(lignes: readonly LigneRappel[], projets: Readonly
     .sort((a, b) => (a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : 0))
 }
 
+// ── Story d'annonce : le jour prévu par le gérant (P2.2) ─────────────────────
+//
+// Même colonne que le rappel (`studio_supports.echeance`, ligne « story »),
+// posée par le GÉRANT et jamais par le moteur. Jour civil du commerce : pas
+// d'heure, donc ni minuit ni changement d'heure ne la déplacent. Elle n'est
+// active que tant que la soirée a lieu, n'est pas passée et vient après elle.
+
+/** null si ce jour convient ; sinon la phrase qui dit pourquoi. */
+export function refusDeLEcheanceDeStory(jour: string, p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">, aujourdhui: string): string | null {
+  if (p.usage !== "soiree") return "Seule une soirée se prévoit."
+  // Aller-retour : Date.parse accepte un 30 février (il le reporte en mars).
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour) || Number.isNaN(Date.parse(jour + "T00:00:00Z")) || new Date(jour + "T00:00:00Z").toISOString().slice(0, 10) !== jour) return "Choisissez une date valide."
+  const soiree = echeanceDuRappel(p)
+  if (!soiree) return (p.a_confirmer ?? []).includes("date") ? "Confirmez d'abord la date de la soirée." : "Cette soirée n'a plus lieu : rien à prévoir."
+  if (jour < aujourdhui) return "Ce jour est passé : choisissez aujourd'hui ou plus tard."
+  if (jour > soiree) return "La story d'annonce se publie avant la soirée, au plus tard le jour même."
+  return null
+}
+
+/** L'échéance d'une story ENCORE valable (la soirée a pu bouger depuis), sinon null. */
+export const echeanceDeStoryValable = (jour: string | null | undefined, p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">, aujourdhui: string): string | null =>
+  jour && !refusDeLEcheanceDeStory(jour, p, aujourdhui) ? jour : null
+
+/** La file des stories d'annonce prévues : à faire, valables, la plus proche d'abord. */
+export function fileDesAnnonces(lignes: readonly LigneRappel[], projets: ReadonlyMap<string, Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">>, aujourdhui: string): RappelActif[] {
+  return lignes
+    .filter(l => l.support === "story" && l.statut === "a_faire" && l.echeance)
+    .filter(l => { const p = projets.get(l.projet_id); return !!p && echeanceDeStoryValable(l.echeance, p, aujourdhui) === l.echeance })
+    .map(l => ({ projetId: l.projet_id, echeance: l.echeance!, aujourdhui: l.echeance === aujourdhui }))
+    .sort((a, b) => (a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : 0))
+}
+
 // ── Fichiers ─────────────────────────────────────────────────────────────────
 
 const propre = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")

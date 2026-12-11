@@ -22,7 +22,7 @@ import { assurerExport, assurerSupports, cleDansLaPage, envDuServeur, executerTa
 import { isoDuJour, type FaitsPublies } from "@/lib/studio/faits"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { modele, faitValide, changerDeModele, idsDesElements } from "@/lib/studio/modeles"
-import { alcoolApresCorrection, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
+import { alcoolApresCorrection, refusDeLEcheanceDeStory, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
@@ -405,6 +405,34 @@ export async function marquerSupport(projetId: string, support: string, statut: 
       revalidatePath(`/dashboard/studio/${projetId}`)
       return { ok: false, phrase: phraseVersionPerimee(ecartsEntre(p.faits ?? {}, (apres.faits as Record<string, string>) ?? {}).date) }
     }
+  }
+  revalidatePath(`/dashboard/studio/${projetId}`)
+  revalidatePath("/dashboard/studio")
+  return { ok: true }
+}
+
+/**
+ * P2.2 « Prévoir pour… » : le jour où le gérant publiera la story d'annonce
+ * (null = retirer). Jour civil du commerce, borné entre aujourd'hui et la
+ * soirée. Une tâche humaine : rien ne part tout seul, l'agenda (.ics) est
+ * fait par le navigateur.
+ */
+export async function prevoirLaStory(projetId: string, jour: string | null): Promise<{ ok: true } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (jour !== null) {
+    if (typeof jour !== "string") return REFUS_ACCES
+    const refus = refusDeLEcheanceDeStory(jour, p as unknown as Projet, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)))
+    if (refus) return { ok: false, phrase: refus }
+  }
+  const m = modele(p.modele_id, p.usage)
+  if (!m || !supportsAttendus(m.formats).includes("story")) return { ok: false, phrase: "Cette création n'a pas de story d'annonce." }
+  const { data, error } = await e.admin.from("studio_supports").update({ echeance: jour }).eq("projet_id", p.id).eq("support", "story").select("support")
+  if (error) return REFUS_RESEAU
+  if (!data?.length) {
+    const { error: e2 } = await e.admin.from("studio_supports").insert({ projet_id: p.id, support: "story", user_id: p.user_id, statut: "a_faire", echeance: jour })
+    if (e2) return REFUS_RESEAU
   }
   revalidatePath(`/dashboard/studio/${projetId}`)
   revalidatePath("/dashboard/studio")

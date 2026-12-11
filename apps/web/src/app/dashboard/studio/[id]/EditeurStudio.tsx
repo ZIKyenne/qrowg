@@ -32,7 +32,7 @@ import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { appliquerAussiA, idsDesElements, legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
-import { ATTESTATION_PHOTO, photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
+import { ATTESTATION_PHOTO, echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
 import { echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
@@ -41,7 +41,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
 import { ChoixDuStyle } from "../GalerieDesStyles"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
+import { declarerAlcool, prevoirLaStory, enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -88,6 +88,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [photoProposee, setPhotoProposee] = useState<string | null>(null)
   // P1.2 : partage impossible sur cet appareil → on dit quoi faire, sous le fichier concerné.
   const [repliPartage, setRepliPartage] = useState<string | null>(null)
+  // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
+  const [prevoir, setPrevoir] = useState(false)
+  const [jourPrevu, setJourPrevu] = useState("")
   const cleBrouillon = `qrowg-studio-brouillon-${depart.id}`
   // Largeur d'écran mesurée après montage (jamais pendant le rendu : l'hydratation divergerait).
   const [ecran, setEcran] = useState(390)
@@ -221,6 +224,16 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     // La version VUE part avec la déclaration : si la création a changé entre-temps, le serveur refuse.
     const r = await marquerSupport(depart.id, s, statut, statut === "publie" ? serveur.version : undefined).catch(() => null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    router.refresh()
+  }
+
+  async function prevoirStory(jour: string | null) {
+    setEnCours("prevoir")
+    const r = await prevoirLaStory(depart.id, jour).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    setPrevoir(false)
+    toast.success(jour ? `Story prévue le ${jourEcrit(jour)}` : "Jour retiré")
     router.refresh()
   }
 
@@ -565,18 +578,27 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                   Imprimez en A4, puis testez le QR.
                 </span>
               )}
-              {/* P2 : la story d'annonce a aussi son jour (J-3), avec de quoi ne pas l'oublier. */}
+              {/* P2.2 : « Prévoir pour… » — le jour où publier la story d'annonce, choisi par le gérant. */}
               {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {
-                const ech = echeanceDeLAnnonce(serveur.faits.date, aujourdhui)
-                return ech && (
+                const prevue = echeanceDeStoryValable(s.echeance, { usage: depart.usage, faits: serveur.faits, a_confirmer: serveur.a_confirmer, etat: serveur.etat as Projet["etat"] }, aujourdhui)
+                const lien = { minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, textDecoration: "underline", textUnderlineOffset: 3 } as const
+                if (prevoir) return (
+                  <span role="group" aria-label="Prévoir la story d'annonce" style={{ display: "flex", gap: 8, alignItems: "flex-end", flexWrap: "wrap" }}>
+                    <Input type="date" label="Prévoir pour le" value={jourPrevu} min={aujourdhui} max={serveur.faits.date} onChange={e => setJourPrevu(e.target.value)} />
+                    <Button size="sm" variant="secondary" disabled={!jourPrevu} loading={enCours === "prevoir"} onClick={() => prevoirStory(jourPrevu)}>Enregistrer</Button>
+                    <Button size="sm" variant="ghost" onClick={() => setPrevoir(false)}>Annuler</Button>
+                  </span>
+                )
+                return (
                   <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
-                    {ech === aujourdhui ? "À publier dès aujourd'hui" : `À publier le ${jourEcrit(ech)}`}
-                    {ech !== aujourdhui && (
-                      <button type="button" onClick={() => rappelerDansLAgenda(ech, "annonce")}
-                        style={{ minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-                        Me le rappeler
-                      </button>
-                    )}
+                    {prevue ? <>{prevue === aujourdhui ? "À publier aujourd'hui" : `À publier le ${jourEcrit(prevue)}`}
+                      {prevue !== aujourdhui && <button type="button" onClick={() => rappelerDansLAgenda(prevue, "annonce")} style={{ ...lien, color: "var(--gold, #C9A84C)" }}>Ajouter à mon agenda</button>}
+                      <button type="button" onClick={() => { setJourPrevu(prevue); setPrevoir(true) }} style={{ ...lien, color: MUTED }}>Changer</button>
+                      <button type="button" disabled={enCours === "prevoir"} onClick={() => prevoirStory(null)} style={{ ...lien, color: MUTED }}>Retirer</button>
+                    </> : <>
+                      {s.echeance && <span style={{ color: "var(--warning)" }}>Le jour prévu ne convient plus.</span>}
+                      <button type="button" onClick={() => { setJourPrevu(echeanceDeLAnnonce(serveur.faits.date, aujourdhui) ?? aujourdhui); setPrevoir(true) }} style={{ ...lien, color: "var(--gold, #C9A84C)" }}>Prévoir pour…</button>
+                    </>}
                   </span>
                 )
               })()}

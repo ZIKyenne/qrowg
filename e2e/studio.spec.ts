@@ -127,6 +127,17 @@ test.describe("Studio", () => {
     await expect(page.getByRole("tab", { name: /rappel/i })).toHaveAttribute("aria-selected", "true")
   })
 
+  test("P2.2 : « Prévoir pour… » propose un jour entre aujourd'hui et la soirée", async ({ page }) => {
+    await page.goto("/e2e-harness/studio/creation?cas=pret")
+    await page.getByRole("button", { name: "Prévoir pour…" }).click()
+    const jour = page.getByLabel("Prévoir pour le")
+    await expect(jour).toBeVisible()
+    await expect(jour).toHaveAttribute("max", /^\d{4}-\d{2}-\d{2}$/)
+    expect(await jour.inputValue()).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    await page.getByRole("group", { name: "Prévoir la story d'annonce" }).getByRole("button", { name: "Annuler" }).click()
+    await expect(jour).toHaveCount(0)
+  })
+
   test("éditeur : les fichiers en échec se relancent d'un geste", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=programme")
     await expect(page.getByRole("button", { name: /Réessayer les 2 fichiers en échec/ })).toBeVisible()
