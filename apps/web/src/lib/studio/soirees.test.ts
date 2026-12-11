@@ -163,7 +163,8 @@ describe("projets de soirée", () => {
     expect(etatDuProjet({ ...p, relu_version: 1 })).toBe("pret")
     expect(etatDuProjet({ ...p, relu_version: 1, version: 2 })).toBe("a_relire") // une nouvelle version se relit
     const sansMention = (appliquerChangement(null, ajout(soiree({ cle: "s", titre: "Happy hour cocktails", date: "2026-12-12" })), 2, ID, MOD, { mentionAlcool: false }) as { projet: Projet }).projet
-    expect(sansMention.faits.mention).toBe("")
+    // P0.1 : la préférence ne retire plus la mention, l'ancienne colonne est ignorée.
+    expect(sansMention.faits.mention).toBe(MENTION_ALCOOL)
   })
 
   it("report publié : la nouvelle date attend confirmation, l'ancienne est gardée", () => {

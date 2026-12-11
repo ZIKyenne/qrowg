@@ -10,6 +10,7 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
+import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
 import { legende } from "@/lib/studio/modeles"
 import { titreDuProjet } from "@/lib/studio/titres"
@@ -25,6 +26,8 @@ export async function GET(req: NextRequest) {
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ces fichiers." }, { status: 401 })
   const p = await projetAccessible(e, projet)
   if (!p) return NextResponse.json({ error: "Création introuvable." }, { status: 404 })
+  const d = diffusionPossible({ conflits: [], a_confirmer: [], ...p } as unknown as Projet, p.version)
+  if (!d.ok) return NextResponse.json({ error: d.phrase }, { status: 409 })
 
   const { data: lignes } = await e.supabase.from("studio_exports").select("id, chemin, fichier, format, ecran")
     .eq("projet_id", projet).eq("version", p.version).eq("statut", "pret")

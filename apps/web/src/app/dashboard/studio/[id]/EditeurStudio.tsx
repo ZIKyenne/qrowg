@@ -32,7 +32,7 @@ import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
-import { SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
+import { ATTESTATION_PHOTO, photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
@@ -41,7 +41,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
 import { ChoixDuStyle } from "../GalerieDesStyles"
-import { enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -84,6 +84,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [brouillon, setBrouillon] = useState<Etat | null>(null)
   const [exports, setExports] = useState(exportsDepart)
   const [versModele, setVersModele] = useState<string | null>(null)
+  // P0.1 : la photo choisie attend l'attestation de droits avant d'entrer dans la création.
+  const [photoProposee, setPhotoProposee] = useState<string | null>(null)
   const cleBrouillon = `qrowg-studio-brouillon-${depart.id}`
   // Largeur d'écran mesurée après montage (jamais pendant le rendu : l'hydratation divergerait).
   const [ecran, setEcran] = useState(390)
@@ -193,9 +195,19 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
 
   async function support(s: string, statut: "publie" | "ecarte" | "a_faire") {
-    const r = await marquerSupport(depart.id, s, statut).catch(() => null)
+    // La version VUE part avec la déclaration : si la création a changé entre-temps, le serveur refuse.
+    const r = await marquerSupport(depart.id, s, statut, statut === "publie" ? serveur.version : undefined).catch(() => null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
     router.refresh()
+  }
+
+  async function declarer() {
+    setEnCours("alcool")
+    const r = await declarerAlcool(depart.id, serveur.version).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    maj(r.projet)
+    toast.success("Mention sanitaire ajoutée : relisez cette version")
   }
 
   async function confirmerModele() {
@@ -229,11 +241,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
-  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | "" }) {
+  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }) {
     setEnCours("photo-qr")
     const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (choix.photo !== undefined) setPhotoProposee(null)
     maj(r.projet)
   }
   const copierLien = () => page?.lien && navigator.clipboard?.writeText(page.lien).then(() => toast.success("Lien copié"), () => toast.error("Copie impossible : sélectionnez le lien."))
@@ -256,6 +269,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </p>
       )}
       {modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id)).map(champ)}
+      {/* P0.1 : le repérage peut manquer (photo de bouteilles, nom de cocktail inconnu) ; la déclaration ne se retire pas. */}
+      {!serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
+        <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} loading={enCours === "alcool"} onClick={declarer}>Cette annonce concerne de l&apos;alcool</Button>
+      )}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600 }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>
@@ -313,13 +330,22 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               <div role="radiogroup" aria-label="Photo" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <Button size="sm" variant={!serveur.faits.photo ? "primary" : "ghost"} aria-pressed={!serveur.faits.photo} disabled={modifie || !depart.actif} onClick={() => photoEtQr({ photo: "" })}>Sans photo</Button>
                 {page.photos.map((src, i) => (
-                  <button key={src} type="button" aria-label={`Photo ${i + 1} de votre page`} aria-pressed={serveur.faits.photo === src} disabled={modifie || !depart.actif || enCours === "photo-qr"} onClick={() => photoEtQr({ photo: src })}
+                  <button key={src} type="button" aria-label={`Photo ${i + 1} de votre page`} aria-pressed={serveur.faits.photo === src} disabled={modifie || !depart.actif || enCours === "photo-qr"} aria-expanded={photoProposee === src} onClick={() => serveur.faits.photo === src ? undefined : serveur.faits.photo_droits === src ? photoEtQr({ photo: src }) : setPhotoProposee(src)}
                     style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: serveur.faits.photo === src ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", background: "none" }}>
                     <Vignette src={src} alt="" style={{ width: 56, height: 56, objectFit: "cover" }} />
                   </button>
                 ))}
               </div>
             ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>}
+          {photoProposee && (
+            <div role="group" aria-label="Droits sur la photo" className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
+              <p style={{ margin: 0 }}>{ATTESTATION_PHOTO}</p>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <Button size="sm" loading={enCours === "photo-qr"} onClick={() => photoEtQr({ photo: photoProposee, attestation: true })}>J&apos;ai les droits</Button>
+                <Button size="sm" variant="ghost" onClick={() => { setPhotoProposee(null); if (serveur.faits.photo) photoEtQr({ photo: "" }) }}>Utiliser sans photo</Button>
+              </div>
+            </div>
+          )}
         </div>
       )}
       {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
@@ -398,7 +424,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être préparés. Réessayez dans un instant.`)
     else toast.success("Tous les fichiers sont prêts")
   }
-  const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee"
+  const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee" || photoAAttester(serveur.faits)
   // Feuille de partage du téléphone, fichier joint ; la légende part dans le presse-papiers
   // (Instagram n'accepte pas de texte avec une image partagée).
   async function partager(f: FormatId, n: number) {
@@ -430,8 +456,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
-      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. Les fichiers restent téléchargeables.</p>}
-      {bloque && !passee && !modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Pour cocher « publié », réglez d&apos;abord « Avant de publier », en haut.</p>}
+      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
+      {bloque && !modifie && !passee && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Réglez d&apos;abord « Avant de publier », en haut : les fichiers se téléchargent ensuite. L&apos;aperçu reste là pour vérifier.</p>}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} sur {suivis.length}</strong> <span style={{ color: MUTED }}>publié{publies > 1 ? "s" : ""}</span></>}</span>
@@ -446,7 +472,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           {manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
         </Button>
       )}
-      {prets > 1 && !modifie && (
+      {prets > 1 && !modifie && !bloque && (
         <ButtonLink href={`/api/studio/pack?projet=${depart.id}`} variant="secondary" fullWidth>
           {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} fichiers prêts (+ légende)`}
         </ButtonLink>
@@ -502,8 +528,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                     {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
                     {ex?.statut === "pret" ? (
                       <>
-                        <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>
-                        {partageable && <Button size="sm" variant="ghost" loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
+                        {bloque
+                          ? <Button size="sm" variant="secondary" disabled title="Réglez d'abord « Avant de publier »">Télécharger</Button>
+                          : <ButtonLink size="sm" variant="secondary" href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}`}>Télécharger</ButtonLink>}
+                        {partageable && !bloque && <Button size="sm" variant="ghost" loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
                       </>
                     ) : ex?.statut === "echec" ? (
                       <><Badge tone="warning">Échec</Badge><Button size="sm" variant="secondary" loading={enCours === cle} disabled={modifie || !depart.actif} onClick={() => produire(f, true, n)}>Relancer</Button></>

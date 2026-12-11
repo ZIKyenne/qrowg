@@ -96,6 +96,8 @@ export type Etape = {
 
 export type CreationPourEtape = {
   etat: string
+  /** P0.1 : une photo dont les droits ne sont pas encore attestés. */
+  photoAAttester?: boolean
   aConfirmer?: readonly string[]
   /** Supports encore à publier (ou à relire après une nouvelle version). */
   aFaire: readonly string[]
@@ -126,8 +128,38 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
     return { action: `Confirmer ${q.objet}`, detail: `Devinée${q.lue === "lues" ? "s" : ""} dans votre page : à vérifier.`, ton: "warning", rang: 2 }
   }
   if (c.etat === "a_relire") return { action: "Relire", detail: "Parle d'alcool : à relire.", ton: "warning", rang: 3 }
+  if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Vos droits sur la photo sont à confirmer.", ton: "warning", rang: 3 }
   if (c.echecs) return { action: c.echecs > 1 ? `Relancer ${c.echecs} fichiers` : "Relancer le fichier", detail: "Le rendu a échoué : les autres fichiers restent disponibles.", ton: "warning", rang: 4 }
   if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: "Publier le rappel", detail: "C'est aujourd'hui.", ton: "success", rang: 5 }
   if (c.aFaire.length) return { action: "Publier", detail: liste(c.aFaire), ton: "neutral", rang: 6 }
   return null
 }
+
+// ── Écart entre deux versions (P0.2 / P1.4) ─────────────────────────────────
+
+export type Ecart = { champ: string; libelle: string; avant: string; apres: string }
+
+/** Les faits qui comptent pour un client, du plus grave au moins grave. */
+const CHAMPS_QUI_COMPTENT: [string, string][] = [
+  ["date", "Date"], ["debut", "Premier jour fermé"], ["fin", "Dernier jour fermé"], ["periode_debut", "Début du programme"], ["periode_fin", "Fin du programme"],
+  ["heure", "Heure"], ["lieu", "Lieu"], ["prix", "Tarif"], ["statut", "Statut"], ["titre", "Titre"],
+]
+const DATES = new Set(["date", "debut", "fin", "periode_debut", "periode_fin", "heure"])
+
+/**
+ * Ce qui a changé entre la version publiée (ou vue) et la courante, dans l'ordre
+ * de gravité ; « programme » si une entrée de programme a bougé ; `miseEnPage`
+ * si seul l'habillage a changé. Valeurs brutes : l'affichage les met en mots.
+ */
+export function ecartsEntre(avant: Record<string, string | undefined> | null | undefined, apres: Record<string, string | undefined>): { ecarts: Ecart[]; programme: boolean; date: boolean } {
+  if (!avant) return { ecarts: [], programme: false, date: false }
+  const ecarts = CHAMPS_QUI_COMPTENT
+    .filter(([c]) => (avant[c] ?? "") !== (apres[c] ?? ""))
+    .map(([c, l]) => ({ champ: c, libelle: l, avant: avant[c] ?? "", apres: apres[c] ?? "" }))
+  const cles = new Set([...Object.keys(avant), ...Object.keys(apres)].filter(k => /^e\d+_/.test(k) || k === "nombre"))
+  const programme = [...cles].some(k => (avant[k] ?? "") !== (apres[k] ?? ""))
+  return { ecarts, programme, date: ecarts.some(e => DATES.has(e.champ)) }
+}
+
+/** La phrase d'une déclaration « publié » refusée parce que la version a changé. */
+export const phraseVersionPerimee = (dateChangee: boolean) => dateChangee ? "La date a changé. Ouvrez la dernière version." : "Le visuel a changé. Ouvrez la dernière version."

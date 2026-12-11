@@ -111,3 +111,22 @@ describe("frise « À venir »", () => {
     expect([0, 1, 5, -1].map(echeanceCourte)).toEqual(["Aujourd'hui", "Demain", "Dans 5 j", "Aujourd'hui"])
   })
 })
+
+import { ecartsEntre, phraseVersionPerimee } from "./parcours"
+
+describe("écart entre deux versions", () => {
+  it("met la date d'abord, et le dit", () => {
+    const r = ecartsEntre({ date: "2026-12-12", titre: "Quiz", prix: "5 €" }, { date: "2026-12-19", titre: "Quiz", prix: "6 €" })
+    expect(r.ecarts.map(e => e.champ)).toEqual(["date", "prix"])
+    expect(r.date).toBe(true)
+    expect(phraseVersionPerimee(r.date)).toBe("La date a changé. Ouvrez la dernière version.")
+  })
+  it("une entrée de programme qui bouge est vue ; un habillage seul ne donne aucun écart de fait", () => {
+    expect(ecartsEntre({ e1_titre: "Quiz" }, { e1_titre: "Blind test" }).programme).toBe(true)
+    expect(ecartsEntre({ titre: "Quiz", papier: "" }, { titre: "Quiz", papier: "clair" })).toEqual({ ecarts: [], programme: false, date: false })
+    expect(phraseVersionPerimee(false)).toBe("Le visuel a changé. Ouvrez la dernière version.")
+  })
+  it("sans version d'avant connue, rien n'est affirmé", () => {
+    expect(ecartsEntre(null, { date: "2026-12-12" })).toEqual({ ecarts: [], programme: false, date: false })
+  })
+})

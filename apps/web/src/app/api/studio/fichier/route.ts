@@ -8,7 +8,8 @@
 // connexion : il ne périme pas, et ne donne rien à qui le trouverait.
 
 import { NextRequest, NextResponse } from "next/server"
-import { espaceStudio } from "@/lib/studio/espace"
+import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
+import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
@@ -29,9 +30,16 @@ export async function GET(req: NextRequest) {
   const e = await espaceStudio()
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ce fichier." }, { status: 401 })
 
+  // La création, lue sous RLS : sa version courante et ce qui bloque sa diffusion.
+  const p = await projetAccessible(e, projet)
+  if (!p) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
+  const voulue = version ?? p.version
+  const d = diffusionPossible({ conflits: [], a_confirmer: [], ...p } as unknown as Projet, voulue)
+  if (!d.ok) return NextResponse.json({ error: d.phrase }, { status: 409 })
+
   let q = e.supabase.from("studio_exports").select("id, user_id, chemin, fichier, statut, version").eq("projet_id", projet).eq("format", format).eq("ecran", ecran).eq("statut", "pret")
-  if (version !== null) q = q.eq("version", version)
-  const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
+  q = q.eq("version", voulue)
+  const { data: lignes } = await q.limit(1)
   const ex = lignes?.[0]
   if (!ex?.chemin) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
 

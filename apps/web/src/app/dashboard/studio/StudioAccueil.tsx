@@ -16,7 +16,7 @@ import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId, type Retouches } from "@/lib/studio/scene"
 import { modele, modelesDeLUsage, periodeEcrite, sceneDuProjet, jourEcrit, collectionDes, jourCourt } from "@/lib/studio/modeles"
-import type { RappelActif } from "@/lib/studio/projets"
+import { photoAAttester, type RappelActif } from "@/lib/studio/projets"
 import { aVenir, dernierJour, echeanceCourte, estPassee, etiquetteDEtat, formatsDansLOrdre, prochaineEtape } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
@@ -164,7 +164,7 @@ function Creations({ creations, rappels, envois, aujourdhui, onCreer, onStyles, 
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, passee: passee(c) }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
@@ -732,8 +732,8 @@ function Identite_({ preferences, destinataireBrut, emailDuCompte, identite, ide
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-alcool">
         <h2 id="r-alcool" style={titre}>Annonces liées à l&apos;alcool</h2>
-        <Switch label="Ajouter la mention sanitaire" checked={p.mentionAlcool} onChange={v => setP({ ...p, mentionAlcool: v })} />
-        <p style={aide}>Une annonce qui parle d&apos;alcool attend votre relecture. QRowg ne vérifie pas sa conformité à la loi.</p>
+        {/* P0.1 : plus d'interrupteur — la mention ne se retire pas. */}
+        <p style={aide}>La mention sanitaire est ajoutée d&apos;office, et chaque version attend votre relecture avant téléchargement. QRowg signale ; il ne vérifie pas la conformité à la loi.</p>
       </div>
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">

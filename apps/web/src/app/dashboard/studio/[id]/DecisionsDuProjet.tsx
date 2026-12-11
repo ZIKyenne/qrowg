@@ -11,7 +11,8 @@ import { Input } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
 import { jourEcrit } from "@/lib/studio/modeles"
 import type { Usage } from "@/lib/studio/changements"
-import { confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
+import { photoAAttester, ATTESTATION_PHOTO } from "@/lib/studio/projets"
+import { attesterPhoto, confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
 
 type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void }
 
@@ -43,10 +44,12 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
   const retiree = serveur.etat === "source_annulee"
   const aConfirmer = (dateAConfirmer || heureAConfirmer) && !retiree
   const aRelire = relecture && !retiree && serveur.etat !== "ecarte"
+  const photo = photoAAttester(serveur.faits) && !retiree && serveur.etat !== "ecarte"
   const points = [
     retiree && (usage === "soiree" ? "soirée retirée de votre page" : "retirée de votre page"),
     aConfirmer && (dateAConfirmer && heureAConfirmer ? "confirmer date et heure" : heureAConfirmer ? "confirmer l'heure" : "confirmer la date"),
     aRelire && "relire (alcool)",
+    photo && "droits sur la photo",
   ].filter((x): x is string => !!x)
   const aDecider = points.length > 0
   return (
@@ -112,6 +115,16 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
         <div role="alert" style={carte}>
           <span><strong>Alcool</strong> : relisez texte, mention sanitaire et visuel. <span style={{ color: "var(--muted)" }}>QRowg ne vérifie pas la conformité à la loi.</span></span>
           <span><Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button></span>
+          {attendre}
+        </div>
+      )}
+      {photo && (
+        <div role="alert" style={carte}>
+          <span><strong>Photo</strong> : {ATTESTATION_PHOTO.charAt(0).toLowerCase() + ATTESTATION_PHOTO.slice(1)} <span style={{ color: "var(--muted)" }}>Vos justificatifs restent chez vous.</span></span>
+          <span style={ligne}>
+            <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "photo"} onClick={() => agir("photo", () => attesterPhoto(projetId, serveur.version, "droits"))}>J&apos;ai les droits</Button>
+            <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "sans-photo"} onClick={() => agir("sans-photo", () => attesterPhoto(projetId, serveur.version, "sans"))}>Utiliser sans photo</Button>
+          </span>
           {attendre}
         </div>
       )}

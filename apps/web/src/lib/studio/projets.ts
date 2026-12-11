@@ -174,6 +174,22 @@ export function faitsDeHoraires(h: FaitsHoraires, identite: Identite): FaitsProj
   return f
 }
 
+/**
+ * Après une correction du gérant (ou sa déclaration « Cette annonce concerne de
+ * l'alcool ») : le repérage se refait sur les textes corrigés, et il ne se défait
+ * jamais (une déclaration ou un repérage positif reste acquis). La mention ne
+ * peut pas être vidée tant que l'annonce parle d'alcool ; manquante, elle est
+ * remise. `porteMention` : le modèle a une place pour elle.
+ */
+export function alcoolApresCorrection(a: { usage: Usage; alcoolAvant: boolean; faits: FaitsProjet; porteMention: boolean; mentionVideeExpres?: boolean; declare?: boolean }): { ok: true; alcool: boolean; faits: FaitsProjet } | { ok: false; phrase: string } {
+  const alcool = a.alcoolAvant || !!a.declare || concerneLAlcool(...textesALire(a.usage, a.faits))
+  if (!alcool) return { ok: true, alcool, faits: a.faits }
+  if (a.declare && !a.porteMention) return { ok: false, phrase: "Ce type d'annonce n'a pas de place pour la mention sanitaire : créez plutôt une soirée, un plat ou un cocktail." }
+  if (!a.porteMention) return { ok: true, alcool, faits: a.faits }
+  if (a.mentionVideeExpres && !String(a.faits.mention ?? "").trim()) return { ok: false, phrase: "La mention sanitaire est obligatoire sur une annonce qui parle d'alcool." }
+  return { ok: true, alcool, faits: String(a.faits.mention ?? "").trim() ? a.faits : { ...a.faits, mention: MENTION_ALCOOL } }
+}
+
 /** Les textes qui décident du repérage « alcool » pour un jeu de faits. */
 export function textesALire(usage: Usage, f: FaitsProjet): string[] {
   if (usage === "soiree") return [f.titre, f.description, f.prix, f.message].map(x => x ?? "")
@@ -213,13 +229,37 @@ export function ceQuIlFautConfirmer(aConfirmer: readonly string[] | null | undef
   return { objet: h ? "l'heure" : "la date", lue: "lue" }
 }
 
+/**
+ * P0.1 — Une photo diffusée par le Studio (story, post, vitrine) suppose que le
+ * commerce en a les droits et les autorisations des personnes visibles. Le
+ * gérant l'atteste pour CE média : `photo_droits` garde l'image attestée, une
+ * autre photo demande une nouvelle attestation. Les justificatifs restent chez lui.
+ */
+export const photoAAttester = (f: Record<string, string | undefined> | null | undefined) => !!f?.photo && f.photo_droits !== f.photo
+export const ATTESTATION_PHOTO = "J'ai les droits d'utiliser cette photo et les autorisations nécessaires pour ces supports."
+
 /** Peut-on déclarer un support publié dans cette version ? Sinon : la phrase à montrer. */
-export function publicationPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version">): { ok: true } | { ok: false; phrase: string } {
+export function publicationPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version"> & { faits?: Record<string, string | undefined> }): { ok: true } | { ok: false; phrase: string } {
   const e = etatDuProjet(p)
   if (e === "conflit") return { ok: false, phrase: "Choisissez d'abord entre l'information de votre page et votre retouche." }
+  if (e === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
   if (e === "a_confirmer") { const q = ceQuIlFautConfirmer(p.a_confirmer); return { ok: false, phrase: `Confirmez d'abord ${q.objet}, ${q.lue} dans le texte de votre page.` } }
   if (e === "a_relire") return { ok: false, phrase: "Cette annonce parle d'alcool : relisez cette version et confirmez-le avant de la déclarer publiée." }
+  if (photoAAttester(p.faits)) return { ok: false, phrase: "Confirmez d'abord vos droits sur la photo, ou utilisez l'annonce sans photo." }
   return { ok: true }
+}
+
+/**
+ * Un fichier peut-il SORTIR (téléchargement, pack, partage) ? Seulement celui de
+ * la version courante — jamais un ancien rendu servi faute du nouveau — et
+ * seulement si cette version est publiable : date confirmée, alcool relu, pas de
+ * conflit ni de retrait à trancher. L'aperçu, lui, reste visible dans l'éditeur
+ * pour vérifier. Les routes répondent 409 avec la phrase.
+ */
+export function diffusionPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version"> & { faits?: Record<string, string | undefined> }, versionDuFichier: number): { ok: true } | { ok: false; phrase: string } {
+  if (versionDuFichier !== p.version) return { ok: false, phrase: "Le visuel a changé. Ouvrez la dernière version." }
+  const r = publicationPossible(p)
+  return r.ok ? r : { ok: false, phrase: r.phrase.replace(" avant de la déclarer publiée", " avant de la télécharger").replace("Confirmez d'abord", "Confirmez d'abord, avant de télécharger,") }
 }
 
 export type Decision =
@@ -230,7 +270,8 @@ export type Decision =
 export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet; mentionAlcool?: boolean }): Projet {
   const faits = { ...args.faits }
   const alcool = concerneLAlcool(...textesALire(args.ch.usage, faits))
-  if (alcool && args.mentionAlcool !== false && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
+  // La mention est d'office : aucune préférence ne la retire (P0.1, l'ancien réglage est ignoré).
+  if (alcool && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
   // Tout ce qui est LU dans le texte d'une soirée se confirme : la date, et l'heure
   // devinée dans la même ligne ou dans la description.
   const aConfirmer = args.ch.usage === "soiree" && args.ch.apres && args.ch.apres.certitude !== "structuree" ? ["date", ...(faits.heure ? ["heure"] : [])] : []
@@ -348,7 +389,7 @@ export function appliquerChangement(
   if (ch.usage === "soiree" && ch.genre === "report") alertes = [...new Set([...alertes, "Votre page indique que cette soirée est reportée. Confirmez la nouvelle date avant qu'elle s'affiche."])]
 
   const alcool = existant.alcool || concerneLAlcool(...textesALire(ch.usage, faits))
-  if (alcool && !existant.alcool && opts.mentionAlcool !== false && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
+  if (alcool && "mention" in faits && !faits.mention) faits.mention = MENTION_ALCOOL
 
   const projet: Projet = {
     ...existant,

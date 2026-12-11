@@ -106,7 +106,8 @@ vi.mock("@/lib/supabase/server", () => ({
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
 import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
-import { enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement } from "./actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement, attesterPhoto } from "./actions"
+import { publicationPossible } from "@/lib/studio/projets"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
 const BOB = { id: "bob", email: "bob@autre.test" }       // autre espace, Multi-sites aussi
@@ -131,6 +132,47 @@ beforeEach(() => {
     studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
     studio_supports: [{ projet_id: P, support: "story", user_id: "alice", statut: "a_faire", historique: [] }],
   }
+})
+
+describe("Studio — ce qui peut sortir (P0.1, P0.2)", () => {
+  const pack = () => toutTelecharger(new Request(`https://qrowg.test/api/studio/pack?projet=${P}`) as any)
+  it("date à confirmer, alcool non relu, retrait à trancher : ni fichier, ni .zip (409, la phrase dit quoi faire)", async () => {
+    banc.session = ALICE
+    for (const etat of [{ a_confirmer: ["date"], etat: "a_confirmer" }, { alcool: true, relu_version: null, etat: "a_relire" }, { etat: "source_annulee" }]) {
+      Object.assign(banc.base.studio_projets[0], { a_confirmer: [], alcool: false, relu_version: null }, etat)
+      const r = await telecharger(url(`projet=${P}&format=story`))
+      expect(r.status).toBe(409)
+      expect((await r.json()).error).toMatch(/d'abord|relisez/)
+      expect((await pack()).status).toBe(409)
+    }
+    // Relue pour CETTE version : le fichier sort.
+    Object.assign(banc.base.studio_projets[0], { etat: "pret", alcool: true, relu_version: 1 })
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+  })
+
+  it("jamais un ancien rendu : la version courante seulement, même faute du nouveau", async () => {
+    banc.session = ALICE
+    banc.base.studio_projets[0].version = 2
+    // Sans version demandée, la v1 prête n'est PAS servie à la place de la v2.
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
+    const r = await telecharger(url(`projet=${P}&format=story&version=1`))
+    expect(r.status).toBe(409)
+    expect((await r.json()).error).toBe("Le visuel a changé. Ouvrez la dernière version.")
+  })
+
+  it("« C'est publié » sur une version dépassée est refusé, en disant si c'est la date ; répété, il ne fait rien", async () => {
+    banc.session = ALICE
+    banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", faits: { ...FAITS, debut: "2026-12-23" } }]
+    banc.base.studio_projets[0].version = 2
+    expect(await marquerSupport(P, "story", "publie", 1)).toEqual({ ok: false, phrase: "La date a changé. Ouvrez la dernière version." })
+    expect(banc.base.studio_supports[0].statut).toBe("a_faire")
+    banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", faits: { ...FAITS } }]
+    expect(await marquerSupport(P, "story", "publie", 1)).toEqual({ ok: false, phrase: "Le visuel a changé. Ouvrez la dernière version." })
+    expect(await marquerSupport(P, "story", "publie", 2)).toEqual({ ok: true })
+    expect(await marquerSupport(P, "story", "publie", 2)).toEqual({ ok: true })
+    expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 2 })
+    expect(banc.base.studio_supports[0].historique).toHaveLength(1)
+  })
 })
 
 describe("Studio — cloisonnement", () => {
@@ -279,7 +321,9 @@ describe("Studio — rôles d'équipe (relecture sécurité du 8 décembre)", ()
     const reglages = { ok: false, phrase: expect.stringMatching(/propriétaire du compte ou un administrateur/) }
     expect(await enregistrerPreferences({ destinataire: "eve@resto.test" }), "se désigner destinataire des récaps").toEqual(reglages)
     expect(await enregistrerPreferences({ envoiAuto: true })).toEqual(reglages)
-    expect(await enregistrerPreferences({ mentionAlcool: false })).toEqual(reglages)
+    // P0.1 : la mention sanitaire n'est plus un réglage ; le vieux champ est ignoré, par tous.
+    expect(await enregistrerPreferences({ mentionAlcool: false })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].mention_alcool).toBeUndefined()
     expect(banc.base.studio_preferences[0].destinataire ?? null).toBeNull()
     expect(await renvoyerConfirmation()).toEqual(reglages)
   })
@@ -301,6 +345,22 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
   const S = "22222222-2222-4222-8222-222222222222"
   const SOIREE = { surtitre: "Soirée", titre: "Happy hour cocktails", date: "2026-12-27", heure: "21h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "" }
   const soiree = (o: Record<string, any> = {}) => ({ id: S, user_id: "alice", page_id: null, usage: "soiree", source_type: "page", source_cle: "p:soiree-x", revision_source: 2, modele_id: "soiree-affiche", modele_version: 1, identite: ID, faits_origine: { ...SOIREE }, faits: { ...SOIREE }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", a_confirmer: [], alcool: false, relu_version: null, ...o })
+
+  it("P0.1 : une correction qui parle de vin est repérée (mention posée, relecture) ; la mention ne se vide pas ; le gérant peut déclarer l'alcool", async () => {
+    banc.session = ALICE
+    banc.base.studio_projets.push(soiree({ faits: { ...SOIREE, titre: "Quiz musical" } }))
+    const ligne = () => banc.base.studio_projets.find((x: any) => x.id === S)!
+    const r = await enregistrerProjet(S, 1, { faits: { description: "Un verre de vin offert" } })
+    expect(r).toMatchObject({ ok: true, projet: { alcool: true, etat: "a_relire", version: 2, faits: { mention: expect.stringMatching(/abus d'alcool/) } } })
+    expect(await enregistrerProjet(S, 2, { faits: { mention: "" } })).toEqual({ ok: false, phrase: "La mention sanitaire est obligatoire sur une annonce qui parle d'alcool." })
+    expect(ligne().faits.mention).toMatch(/abus d'alcool/)
+    // Déclaration sur une soirée que le repérage a manquée.
+    ligne().alcool = false; ligne().faits = { ...SOIREE, titre: "Soirée Fred", mention: "" }
+    expect(await declarerAlcool(S, 2)).toMatchObject({ ok: true, projet: { alcool: true, etat: "a_relire", version: 3, faits: { mention: expect.stringMatching(/abus/) } } })
+    // Un étranger ne déclare rien.
+    banc.session = BOB
+    expect(await declarerAlcool(S, 3)).toMatchObject({ ok: false })
+  })
   const ligne = () => banc.base.studio_projets.find(p => p.id === S)!
   const rappel = () => banc.base.studio_supports.find(x => x.projet_id === S && x.support === "rappel")!
   beforeEach(() => {
@@ -400,7 +460,25 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     projet().modele_id = "fermeture-affiche"
     expect(await choisirPhotoEtQr(P, 1, { photo: "https://ailleurs.test/x.jpg" })).toMatchObject({ ok: false })
     expect(await choisirPhotoEtQr(P, 1, { photo: `${STOCK}bob/pain.jpg` })).toMatchObject({ ok: false })
-    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: PHOTO } } })
+    // P0.1 : sans attestation de droits, la photo n'entre pas.
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: PHOTO, photo_droits: PHOTO } } })
+    // Reprendre la même photo ne redemande rien ; la retirer efface l'attestation.
+    expect(await choisirPhotoEtQr(P, 2, { photo: "" })).toMatchObject({ ok: true, projet: { faits: { photo: "" } } })
+    expect(projet().faits.photo_droits).toBeUndefined()
+  })
+
+  it("P0.1 : une photo sans attestation bloque le téléchargement ; « J'ai les droits » ou « sans photo » débloque", async () => {
+    banc.session = ALICE
+    projet().modele_id = "fermeture-affiche"
+    projet().faits = { ...projet().faits, photo: PHOTO }
+    expect(publicationPossible(projet() as any).ok).toBe(false)
+    expect(await attesterPhoto(P, 1, "droits")).toMatchObject({ ok: true, projet: { version: 2, faits: { photo_droits: PHOTO } } })
+    expect(publicationPossible(projet() as any).ok).toBe(true)
+    projet().faits = { ...projet().faits, photo_droits: "autre" }
+    expect(await attesterPhoto(P, 2, "sans")).toMatchObject({ ok: true, projet: { faits: { photo: "" } } })
+    banc.session = BOB
+    expect(await attesterPhoto(P, 3, "droits")).toMatchObject({ ok: false })
   })
 
   it("QR : le serveur pose le QR actif de la page (scans comptés), jamais une adresse du navigateur", async () => {
@@ -432,7 +510,8 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("création à la main : identité de LA page choisie ; une page d'un autre espace est refusée", async () => {
     banc.session = ALICE
-    const r = await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO })
+    expect(await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    const r = await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO, attestation: true })
     expect(r).toMatchObject({ ok: true })
     const cree = banc.base.studio_projets.find(x => x.id === (r as any).id)!
     expect(cree).toMatchObject({ page_id: PAGE, usage: "cocktail", alcool: true, faits: { nom: "The Red Fish", photo: PHOTO, qr: "https://qrowg.test/q/tableRF", mention: expect.stringMatching(/modération/) } })

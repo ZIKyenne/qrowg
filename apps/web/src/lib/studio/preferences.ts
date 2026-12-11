@@ -70,7 +70,8 @@ export function preferencesLues(row: Record<string, any> | null | undefined): Pr
     destinataireConfirme: emailValide(r.destinataire) && !!r.destinataire_confirme_le,
     envoiAuto: r.envoi_auto === true,
     instagram: typeof r.instagram === "string" ? r.instagram.slice(0, 31) : "",
-    mentionAlcool: r.mention_alcool !== false,
+    // Toujours vrai : l'ancien réglage « sans mention » (colonne mention_alcool) est ignoré, sans être effacé.
+    mentionAlcool: true,
   }
 }
 

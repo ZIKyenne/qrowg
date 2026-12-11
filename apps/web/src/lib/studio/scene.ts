@@ -242,7 +242,10 @@ export function composer(
   })
   const poses: ElementPose[] = []
   for (const e of elements) {
-    const r = retouches[e.id] ?? {}
+    // La mention sanitaire ne se retouche ni en taille ni en visibilité, et reste dans
+    // le cadre : sans elle, une annonce liée à l'alcool partirait sans son message légal.
+    const r0 = retouches[e.id] ?? {}
+    const r: typeof r0 = e.id === "mention" ? { ...r0, masque: false, echelle: Math.max(1, r0.echelle ?? 1), dx: borne(r0.dx ?? 0, -e.x, 1 - e.x - e.w), dy: borne(r0.dy ?? 0, -e.y, 1 - e.y - e.h) } : r0
     if (r.masque) continue
     const source = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
     const brut = e.genre === "texte" ? sansPictogrammes(source) : source

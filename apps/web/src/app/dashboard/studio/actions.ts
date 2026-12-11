@@ -20,7 +20,8 @@ import { revalidatePath } from "next/cache"
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
 import { assurerExport, assurerSupports, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
 import { modele, faitValide, changerDeModele, idsDesElements } from "@/lib/studio/modeles"
-import { confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
+import { alcoolApresCorrection, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
+import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
@@ -163,6 +164,11 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     // Une date ou une heure que le gérant TAPE lui-même est confirmée par lui.
     const tapes = ["date", "heure"].filter(c => faits[c] !== p.faits[c])
     if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c))
+    // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
+    const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in changements.faits })
+    if (!a.ok) return { ok: false, phrase: a.phrase }
+    patch.faits = a.faits
+    if (a.alcool && !p.alcool) patch.alcool = true
   }
   if (changements.retouches !== undefined) {
     const r = await retouchesValides(changements.retouches, p.modele_id, p.usage)
@@ -239,11 +245,31 @@ export async function marquerRelu(projetId: string, versionAttendue: number): Pr
 }
 
 /**
+ * « Cette annonce concerne de l'alcool » : la déclaration du gérant, quand le
+ * repérage l'a manqué (une photo de bouteilles, un nom de cocktail inconnu).
+ * Elle ne se retire pas : une déclaration négative ne peut pas annuler un
+ * repérage. Nouvelle version, donc nouvelle relecture.
+ */
+export async function declarerAlcool(projetId: string, versionAttendue: number): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
+  if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
+  if (p.alcool) return { ok: true, projet: vue(p) }
+  const m = modele(p.modele_id, p.usage)
+  if (!m) return REFUS_ACCES
+  const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: false, faits: { ...p.faits }, porteMention: m.champs.some(c => c.id === "mention"), declare: true })
+  if (!a.ok) return { ok: false, phrase: a.phrase }
+  return ecrireProjet(e, p, versionAttendue, { alcool: true, faits: a.faits })
+}
+
+/**
  * La photo et le QR d'une création : choisis PARMI ce que le serveur calcule
  * de la page du projet (photos publiées, destination du QR). Rien d'autre
  * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
  */
-export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | "" }): Promise<ReponseProjet> {
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
@@ -265,12 +291,29 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   if (!ctx) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : la photo et le QR viennent de la page." }
   if (choix.photo !== undefined) {
     if (choix.photo && !ctx.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
+    // P0.1 : une photo n'entre qu'avec l'attestation de droits du gérant, pour CE média.
+    if (choix.photo && choix.attestation !== true && faits.photo_droits !== choix.photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
     faits.photo = choix.photo
+    if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : new Date().toISOString().slice(0, 10) }
+    else { delete faits.photo_droits; delete faits.photo_droits_le }
   }
   if (choix.qr !== undefined) {
     if (choix.qr && !ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
     faits.qr = choix.qr ? ctx.destination!.qr : ""
   }
+  return ecrireProjet(e, p, versionAttendue, { faits })
+}
+
+/** « Avant de publier » d'une création qui a déjà une photo : attester les droits, ou la retirer. */
+export async function attesterPhoto(projetId: string, versionAttendue: number, choix: "droits" | "sans"): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!Number.isInteger(versionAttendue) || (choix !== "droits" && choix !== "sans")) return REFUS_ACCES
+  if (!p.faits?.photo) return { ok: true, projet: vue(p) }
+  const faits = { ...p.faits }
+  if (choix === "sans") { faits.photo = ""; delete faits.photo_droits; delete faits.photo_droits_le }
+  else { faits.photo_droits = faits.photo; faits.photo_droits_le = new Date().toISOString().slice(0, 10) }
   return ecrireProjet(e, p, versionAttendue, { faits })
 }
 
@@ -301,7 +344,13 @@ export async function genererExport(projetId: string, format: string, relancer =
 
 // ── Suivi par support ────────────────────────────────────────────────────────
 
-export async function marquerSupport(projetId: string, support: string, statut: "publie" | "ecarte" | "a_faire"): Promise<{ ok: true } | Refus> {
+/**
+ * Déclarer un support publié (ou écarté, ou à refaire). P0.2 : la déclaration
+ * « publié » porte la version que le gérant a VUE ; si la création a changé
+ * depuis, elle est refusée (« La date a changé… ») plutôt que de dater du
+ * mauvais visuel. Répéter la même déclaration ne fait rien (double clic).
+ */
+export async function marquerSupport(projetId: string, support: string, statut: "publie" | "ecarte" | "a_faire", versionVue?: number): Promise<{ ok: true } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
@@ -309,10 +358,16 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   const m = modele(p.modele_id, p.usage)
   if (!m || !supportsAttendus(m.formats).includes(support)) return { ok: false, phrase: "Support inconnu pour cette création." }
   if (statut === "publie") {
+    if (versionVue !== undefined && (!Number.isInteger(versionVue) || versionVue !== p.version)) {
+      const { data: vue } = await e.supabase.from("studio_versions").select("faits").eq("projet_id", p.id).eq("version", versionVue).maybeSingle()
+      return { ok: false, phrase: phraseVersionPerimee(ecartsEntre(vue?.faits as Record<string, string> | null, p.faits ?? {}).date) }
+    }
     const possible = publicationPossible(p as unknown as Projet)
     if (!possible.ok) return { ok: false, phrase: possible.phrase }
   }
-  const { data: s } = await e.supabase.from("studio_supports").select("historique").eq("projet_id", p.id).eq("support", support).maybeSingle()
+  const { data: s } = await e.supabase.from("studio_supports").select("historique, statut, version_publiee, a_relire").eq("projet_id", p.id).eq("support", support).maybeSingle()
+  // Idempotent : la même déclaration, pour la même version, ne réécrit rien.
+  if (s && s.statut === statut && (statut !== "publie" || (s.version_publiee === p.version && !s.a_relire))) return { ok: true }
   const quand = new Date().toISOString()
   const historique = [...((s?.historique as unknown[]) ?? []), { statut, version: p.version, le: quand, par: e.userId }].slice(-50)
   const patch = statut === "publie"
@@ -350,7 +405,7 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
   return { ok: true, id: data.id }
 }
 
-export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>, opts: { pageId?: string | null; qr?: boolean; photo?: string } = {}): Promise<{ ok: true; id: string } | Refus> {
+export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>, opts: { pageId?: string | null; qr?: boolean; photo?: string; attestation?: boolean } = {}): Promise<{ ok: true; id: string } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
@@ -379,7 +434,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
-    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; faits.photo = opts.photo }
+    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = new Date().toISOString().slice(0, 10) }
     if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
@@ -498,7 +553,7 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const actuelDest = String(actuel?.destinataire ?? "").trim().toLowerCase()
   if ((entree.destinataire !== undefined && entree.destinataire.trim().toLowerCase() !== actuelDest)
     || change(entree.envoiAuto, actuel?.envoi_auto ?? false)
-    || change(entree.mentionAlcool, actuel?.mention_alcool ?? true)) {
+    ) {
     if (!roleAtLeast(role, "admin")) return REFUS_REGLAGES
   }
   const base = preferencesLues(actuel)
@@ -538,7 +593,7 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const ligne = {
     user_id: e.proprietaire, modes, formats, modeles, destinataire, destinataire_confirme_le: confirme,
     envoi_auto: entree.envoiAuto ?? actuel?.envoi_auto ?? false, instagram: insta || null, updated_at: new Date().toISOString(),
-    mention_alcool: typeof entree.mentionAlcool === "boolean" ? entree.mentionAlcool : actuel?.mention_alcool ?? true,
+    // La mention sanitaire n'est plus réglable (P0.1) : la colonne garde sa valeur, sans effet.
   }
   const { error } = actuel
     ? await e.admin.from("studio_preferences").update(ligne).eq("user_id", e.proprietaire)

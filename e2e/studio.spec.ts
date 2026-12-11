@@ -71,14 +71,15 @@ test.describe("Studio", () => {
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
-  test("éditeur : une date lue bloque la publication, pas le téléchargement", async ({ page }, info) => {
+  test("éditeur : une date lue bloque la publication ET le téléchargement, pas l'aperçu (P0.1)", async ({ page }, info) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer")
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toBeVisible()
     const publie = page.getByRole("button", { name: "C'est publié" }).first()
     await expect(publie).toBeDisabled()
-    await expect(page.getByRole("link", { name: /Télécharger/ }).first()).toBeVisible()
-    // Tout d'un coup : un seul .zip, la légende comprise.
-    await expect(page.getByRole("link", { name: /^Tout télécharger|^Télécharger les \d+ fichiers prêts/ })).toHaveAttribute("href", /\/api\/studio\/pack\?projet=/)
+    // Aucun fichier ne sort tant que la date n'est pas confirmée : bouton grisé, pas de lien, pas de .zip.
+    await expect(page.getByRole("button", { name: /Télécharger/ }).first()).toBeDisabled()
+    await expect(page.getByRole("link", { name: /Télécharger/ })).toHaveCount(0)
+    await expect(page.getByText("Réglez d'abord « Avant de publier »")).toBeVisible()
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
   })
@@ -145,11 +146,13 @@ test.describe("Studio : le lendemain d'une soirée", () => {
     await expect(tiroir.getByText("Passée", { exact: true })).toBeVisible()
   })
 
-  test("l'éditeur d'une soirée passée : fichiers oui, rien à publier ni à confirmer", async ({ page }) => {
+  test("l'éditeur d'une soirée passée : rien à publier ni à confirmer ; jamais validée, ses fichiers restent fermés", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer&jour=2026-12-12")
     await expect(page.getByText(/Cette soirée est passée/)).toBeVisible()
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
     await expect(page.getByRole("button", { name: "C'est publié" })).toHaveCount(0)
-    await expect(page.getByRole("link", { name: /Télécharger/ }).first()).toBeVisible()
+    // P0.1 : la date n'a jamais été confirmée — le serveur refuse le fichier, l'écran le dit.
+    await expect(page.getByText(/jamais été validés/)).toBeVisible()
+    await expect(page.getByRole("link", { name: /Télécharger/ })).toHaveCount(0)
   })
 })
