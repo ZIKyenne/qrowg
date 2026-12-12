@@ -14,7 +14,7 @@ import { GENERATION_IA_ACTIVE } from "@/lib/generationIa"
 import { useAccent } from "@/lib/useAccent"
 import SubscribeButton from "@/components/SubscribeButton"
 import CheckoutErrorBanner from "@/components/CheckoutErrorBanner"
-import { effetDe, serveurAFait, refusDuServeur } from "@/lib/effetConfirme"
+import { urlDeLaCaisse, phraseDeLaCaisse, REPLI_PAIEMENT } from "./caisse"
 import GestionAbonnement from "@/components/GestionAbonnement"
 import { lireIntention } from "@/lib/intentionDOffre"
 import { PLAN_RANK, pageLimit, dynLimit } from "@/lib/plans"
@@ -159,45 +159,19 @@ export default function UpgradePage() {
     if (!user) { window.location.href = "/auth/login"; return }
     // Le refus finissait sur `setLoading(null)`, sans un mot : le bouton
     // tournait, s'arrêtait, et il ne se passait rien. Sur l'écran qui encaisse
-    // l'argent, le commerçant recliquait (lot v109).
-    const r = await effetDe("/api/stripe/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan: plan.id, annual, userId: user.id }),
-    })
-    const data = (r.corps ?? {}) as { url?: string; portal?: boolean }
-    if (serveurAFait(r) && data.url) { window.location.href = data.url; return }
-    // Déjà abonné : le serveur refuse une seconde caisse et renvoie vers le
-    // portail Stripe, où l'on change de plan sans créer un doublon.
-    if (data.portal) { await ouvrirPortail(); return }
-    setRefus(refusDuServeur(r, "Le paiement n'a pas pu démarrer. Réessayez dans un instant.") ?? "Le paiement n'a pas pu démarrer. Réessayez dans un instant.")
-    setLoading(null)
+    // l'argent, le commerçant recliquait (lot v109). Un abonné est renvoyé au
+    // portail (le serveur refuse une seconde caisse) : voir ./caisse.
+    try { window.location.href = await urlDeLaCaisse({ plan: plan.id, annual, userId: user.id }) }
+    catch (e) { setRefus(phraseDeLaCaisse(e, REPLI_PAIEMENT)); setLoading(null) }
   }
 
-  async function ouvrirPortail() {
-    setRefus("")
-    const r = await effetDe("/api/stripe/portal", { method: "POST" })
-    const d = (r.corps ?? {}) as { url?: string }
-    if (serveurAFait(r) && d.url) { window.location.href = d.url; return }
-    setRefus(refusDuServeur(r, "L'espace de gestion de l'abonnement n'a pas pu s'ouvrir.") ?? "L'espace de gestion de l'abonnement n'a pas pu s'ouvrir.")
-    setLoading(null)
-  }
-
-  // Renvoie l'URL de paiement Stripe ; le SubscribeButton redirige lui-même en fin
-  // d'animation (une string renvoyée = redirection auto). Throw -> le bouton se réinitialise.
+  // Renvoie l'URL de paiement (ou du portail) ; le SubscribeButton redirige
+  // lui-même en fin d'animation. Une erreur levée réinitialise le bouton.
   async function checkoutUrl(plan: typeof PLANS[0]): Promise<string | void> {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { window.location.href = "/auth/login"; return }
-    const res = await fetch("/api/stripe/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan: plan.id, annual, userId: user.id }),
-    })
-    const data = await res.json()
-    if (data.portal) { await ouvrirPortail(); return }
-    if (!data.url) throw new Error(data.error || "Le paiement n'a pas pu démarrer. Réessayez.")
-    return data.url as string
+    return urlDeLaCaisse({ plan: plan.id, annual, userId: user.id })
   }
 
 
@@ -391,7 +365,7 @@ export default function UpgradePage() {
                       minScanMs={1600}
                       height={48}
                       onSubscribe={() => checkoutUrl(plan)}
-                      onError={(e) => { setLoading(null); setPayErr(e instanceof Error ? e.message : "Le paiement n'a pas pu démarrer. Réessayez.") }}
+                      onError={(e) => { setLoading(null); setPayErr(phraseDeLaCaisse(e, REPLI_PAIEMENT)) }}
                     />
                   ) : (
                     <Button onClick={() => handleUpgrade(plan)} disabled={loading === plan.id || isCurrentPlan || plan.ctaDisabled} fullWidth>{loading === plan.id ? "Chargement..." : isCurrentPlan ? "Plan actuel" : plan.cta}</Button>

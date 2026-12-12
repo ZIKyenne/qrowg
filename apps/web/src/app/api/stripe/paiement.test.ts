@@ -23,9 +23,9 @@ describe("quand le paiement ne peut pas démarrer, ça se voit", () => {
     expect(upgrade).toContain("CheckoutErrorBanner")
   })
 
-  it("et il remonte le message du serveur, pas un texte générique", () => {
-    expect(upgrade).toContain('throw new Error(data.error || "Le paiement n\'a pas pu démarrer. Réessayez.")')
-  })
+  // « Il remonte le message du serveur, jamais une exception technique » et
+  // « l'abonné est renvoyé au portail » : JOUÉS depuis v492 par
+  // app/upgrade/caisse.test.ts (réseau coupé, page HTML, portail refusé…).
 })
 
 describe("un seul tunnel de paiement", () => {

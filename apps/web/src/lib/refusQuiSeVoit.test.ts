@@ -83,9 +83,11 @@ describe("l'autre moitié du produit : le client Supabase", () => {
 
 describe("les sept endroits du relevé disent maintenant leur refus", () => {
   it("l'écran qui encaisse l'argent", () => {
+    // Le refus du paiement et du portail est JOUÉ depuis v492 par
+    // app/upgrade/caisse.test.ts ; reste ici le branchement de l'écran.
     const src = lire("app/upgrade/page.tsx")
-    expect(src).toContain('refusDuServeur(r, "Le paiement n\'a pas pu démarrer. Réessayez dans un instant.")')
-    expect(src).toContain('refusDuServeur(r, "L\'espace de gestion de l\'abonnement n\'a pas pu s\'ouvrir.")')
+    expect(src).toContain("setRefus(phraseDeLaCaisse(e, REPLI_PAIEMENT))")
+    expect(src).toContain("setPayErr(phraseDeLaCaisse(e, REPLI_PAIEMENT))")
     expect(src, "un endroit où le dire").toContain('role="alert"')
     expect(src, "le refus ne finit plus sur un setLoading muet").not.toContain("} catch { setLoading(null) }")
   })
