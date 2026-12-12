@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
+import { rapporterErreur } from "@/lib/rapporterErreur"
 
 // Frontiere d'erreur applicative (sous le layout racine) : toute erreur non geree dans
 // une route affiche cette page de marque au lieu de l'ecran d'erreur brut de Next.
@@ -13,6 +14,8 @@ export function isChunkError(error?: Error): boolean {
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const chunk = isChunkError(error)
+  // Prévenir les admins (lib/erreursProd) ; une erreur de chunk est un redéploiement, pas un défaut.
+  useEffect(() => { if (!chunk) rapporterErreur(error, "page") }, [error, chunk])
   useEffect(() => {
     // Erreur de chunk (redeploiement) : on recharge UNE fois (garde-fou anti-boucle 12 s).
     if (chunk && typeof window !== "undefined") {

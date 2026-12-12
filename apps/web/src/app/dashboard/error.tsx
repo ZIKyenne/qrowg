@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { AlertTriangle, RotateCw, ArrowLeft } from "lucide-react"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
+import { rapporterErreur } from "@/lib/rapporterErreur"
 
 // Erreur de chargement de chunk (fréquente après un redéploiement : la page en cache
 // référence des chunks JS dont le hash a changé). Détection large.
@@ -14,6 +15,8 @@ function isChunkError(error?: Error): boolean {
 
 export default function DashboardError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const chunk = isChunkError(error)
+  // Prévenir les admins (lib/erreursProd) ; une erreur de chunk est un redéploiement, pas un défaut.
+  useEffect(() => { if (!chunk) rapporterErreur(error, "tableau-de-bord") }, [error, chunk])
 
   useEffect(() => {
     console.error("Dashboard error:", error)

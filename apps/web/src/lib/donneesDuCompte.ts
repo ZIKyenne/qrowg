@@ -136,6 +136,8 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
     raisonDAbsence: "Un message du formulaire de contact est rattaché à une adresse e-mail saisie, pas à un compte : rien ne prouve qu'il est le vôtre. Écrivez-nous depuis cette adresse pour le recevoir." },
   { table: "cron_runs",          quoi: "Le journal des tâches planifiées",       rattachement: { par: "user_id" },
     raisonDAbsence: "Journal technique du service (une ligne par passage d'une tâche), gardé trente jours : ce ne sont pas vos données." },
+  { table: "erreurs_prod",       quoi: "Le relevé des erreurs de production",    rattachement: { par: "user_id" },
+    raisonDAbsence: "Relevé technique du service, une ligne par erreur (message nettoyé, chemin sans requête) : rattaché à aucun compte, il ne porte pas vos données." },
 ]
 
 /**
