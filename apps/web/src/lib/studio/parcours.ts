@@ -124,6 +124,8 @@ export type CreationPourEtape = {
   changementDeDate?: string | null
   /** Fichiers de la version courante en échec. */
   echecs?: number
+  /** Supports dont le fichier de la version courante est prêt (inconnu : tous comptés « à publier »). */
+  prets?: readonly string[]
   /** Le rappel du jour J est à publier aujourd'hui. */
   rappelAujourdhui?: boolean
   /** P2.2 : la story d'annonce est prévue pour aujourd'hui. */
@@ -132,7 +134,17 @@ export type CreationPourEtape = {
   passee?: boolean
 }
 
-const liste = (s: readonly string[]) => s.map(x => LIBELLE_SUPPORT[x] ?? x).join(", ")
+const supports = (n: number) => `${n} support${n > 1 ? "s" : ""}`
+/**
+ * « 2 supports à publier · 1 support à préparer » : à publier si son fichier est
+ * prêt, à préparer sinon ; tous « à publier » quand on ne sait pas. Les supports
+ * écartés ne sont jamais dans `aFaire`.
+ */
+export function combienDeSupports(aFaire: readonly string[], prets?: readonly string[]): string {
+  const aPreparer = prets ? aFaire.filter(x => !prets.includes(x)).length : 0
+  const aPublier = aFaire.length - aPreparer
+  return [aPublier && `${supports(aPublier)} à publier`, aPreparer && `${supports(aPreparer)} à préparer`].filter(Boolean).join(" · ")
+}
 
 /**
  * La prochaine chose à faire sur une création, ou null s'il n'y a rien.
@@ -162,7 +174,8 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   const perime = ORDRE_DE_PUBLICATION.find(x => (c.aRelire ?? []).includes(x))
   if (perime) return { action: ouvrirLaMiseAJour(perime), detail: c.changementDeDate || "Ancien visuel publié", ton: "warning", rang: 5, cible: `format:${FORMAT_DU_SUPPORT[perime]}` }
   const premier = ORDRE_DE_PUBLICATION.find(x => c.aFaire.includes(x))
-  if (c.aFaire.length) return { action: premier ? OUVRIR[premier] : "Ouvrir", detail: `À publier : ${liste(c.aFaire)}`, ton: "neutral", rang: 6, ...(premier ? { cible: `format:${FORMAT_DU_SUPPORT[premier]}` } : {}) }
+  // Cahier du 11 déc. (§3) : un nombre, pas l'inventaire des formats (le détail vit dans l'éditeur).
+  if (c.aFaire.length) return { action: premier ? OUVRIR[premier] : "Ouvrir", detail: combienDeSupports(c.aFaire, c.prets), ton: "neutral", rang: 6, ...(premier ? { cible: `format:${FORMAT_DU_SUPPORT[premier]}` } : {}) }
   return null
 }
 
@@ -270,13 +283,11 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
   if (!semaine.length) return null
   const soirees = semaine.filter(x => x.c.usage === "soiree").length
   const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
-  const aPublier = semaine.flatMap(x => x.c.aFaire)
-  const stories = aPublier.filter(x => x === "story" || x === "rappel").length
-  const posts = aPublier.filter(x => x === "post").length
-  const affiches = aPublier.filter(x => x === "affiche").length
+  // Des SUPPORTS (une création en a plusieurs) : on ne compte pas une création et ses supports comme une même unité.
+  const aPublier = semaine.flatMap(x => x.c.aFaire).length
   const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
-  const publier = [stories && pluriel(stories, "story", "stories"), posts && pluriel(posts, "post", "posts"), affiches && pluriel(affiches, "affiche", "affiches")].filter(Boolean)
-  return `Cette semaine · ${quoi.join(", ")}${publier.length ? `, ${publier.join(", ")} à publier` : ""}`
+  const parties = [quoi.join(", "), aPublier ? `${supports(aPublier)} à publier` : ""].filter(Boolean)
+  return parties.length ? `Cette semaine · ${parties.join(" · ")}` : null
 }
 
 /**

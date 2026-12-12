@@ -4,6 +4,7 @@
 // Studio quand vous publiez, et l'envoi du récapitulatif. Sorti de
 // StudioAccueil.tsx (cliquet de taille des fichiers).
 
+import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
@@ -148,9 +149,14 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
               {USAGES_ACTIFS.map((u, i) => {
                 const n = (p.formats[u] ?? []).length
                 return (
-                  <details key={u} style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
-                    <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 14, listStyle: "revert" }}>
-                      <strong>{LIBELLE_USAGE[u]}</strong> <span style={{ color: MUTED }}>· {LIBELLE_MODE[p.modes[u] ?? "demande"]} · {n} format{n > 1 ? "s" : ""}</span>
+                  <details key={u} className="studio-depliable" style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
+                    {/* Cahier §5 : une ligne qui s'ouvre se reconnaît (chevron, toute la ligne au doigt). */}
+                    <summary className="studio-depliable__ligne">
+                      <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+                        <strong>{LIBELLE_USAGE[u]}</strong>
+                        <span style={{ color: MUTED, fontSize: 13 }}>{LIBELLE_MODE[p.modes[u] ?? "demande"]} · {n} format{n > 1 ? "s" : ""}</span>
+                      </span>
+                      <ChevronDown aria-hidden size={18} className="studio-depliable__chevron" />
                     </summary>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "4px 0 12px" }}>
                       {choixDuMode(u, true)}

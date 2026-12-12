@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea, Select } from "@/components/ui/Input"
@@ -39,6 +39,8 @@ export type CreationVue = {
   aConfirmer?: string[]
   /** Fichiers de la version courante en échec. */
   echecs?: number
+  /** Supports dont le fichier de la version courante est prêt. */
+  prets?: string[]
   /** Supports publiés dont le visuel est devenu ancien, et la différence de date si elle existe. */
   aRelire?: string[]
   changementDeDate?: string | null
@@ -107,6 +109,12 @@ export function StudioAccueil(props: {
     if (pg && pagesId.some(x => x.id === pg)) setPageVue(pg)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  // Un lien explicite vers un onglet (« Une annonce (Studio) » de la feuille Créer) l'ouvre, même déjà sur place.
+  const ongletDemande = useSearchParams()?.get("onglet")
+  useEffect(() => {
+    if (props.demo || !ongletDemande || !["creations", "creer", "modeles", "identite"].includes(ongletDemande)) return
+    setOnglet(ongletDemande); ecrire("studio:onglet", ongletDemande, "onglet")
+  }, [ongletDemande, props.demo])
   // Écrit au geste (pas dans un effet : en développement, React rejoue les effets et l'écrasait).
   const retenir = (cle: string, v: string) => { if (!props.demo) ecrire(cle, v, "onglet") }
   const changerOnglet = (v: string) => { setOnglet(v); retenir("studio:onglet", v) }
@@ -123,7 +131,7 @@ export function StudioAccueil(props: {
       {pagesId.length > 1 && (
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: MUTED }}>
           Page
-          <select aria-label="Page" className="ui-select ui-select--ajuste" value={pageVue} onChange={e => { setPageVue(e.target.value); retenir("studio:page", e.target.value) }}>
+          <select aria-label="Page" className="ui-select ui-select--ajuste" value={pageVue} onChange={e => choisirPage(e.target.value)}>
             {pagesId.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
           </select>
         </label>
@@ -145,7 +153,14 @@ export function StudioAccueil(props: {
     )
   }
 
-  const creations = props.creations ?? []
+  // Cahier §5 : le choix « Page » vaut pour ce qu'on voit — les créations et préparations de CETTE page
+  // (une création sans page, ou d'une page hors du choix, reste visible partout : rien ne disparaît).
+  const plusieursPages = pagesId.length > 1
+  const deLaPage = (id: string | null) => !plusieursPages || !id || id === pageVue || !pagesId.some(x => x.id === id)
+  const toutes = props.creations ?? []
+  const creations = toutes.filter(c => deLaPage(c.pageId))
+  const ailleurs = plusieursPages ? pagesId.filter(x => x.id !== pageVue).map(x => ({ ...x, n: toutes.filter(c => c.pageId === x.id).length })).filter(x => x.n) : []
+  const choisirPage = (id: string) => { setPageVue(id); retenir("studio:page", id) }
   const choisie = pagesId.find(p => p.id === pageVue)
   const ref = choisie ? { identite: choisie.identite, titre: choisie.titre } : props.pageDeReference ?? null
   const identite = ref?.identite ?? creations[0]?.identite ?? null
@@ -153,7 +168,13 @@ export function StudioAccueil(props: {
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {entete}
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
-      {onglet === "creations" && <Creations suivi={<Taches taches={props.taches ?? []} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
+      {onglet === "creations" && ailleurs.length > 0 && (
+        <p role="note" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          Créations de « {choisie?.titre} » seulement. Ailleurs :
+          {ailleurs.map(x => <button key={x.id} type="button" className="da-btn-link" style={{ minHeight: 44 }} onClick={() => choisirPage(x.id)}>{x.titre} · {x.n}</button>)}
+        </p>
+      )}
+      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} />}
@@ -178,7 +199,7 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
   const annonceDe = (id: string) => annonces.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, prets: c.prets, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
@@ -277,14 +298,15 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
                 <Link href={lienDEtape(c.id, e)} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
                   <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={40} />
                 </Link>
-                <span style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
+                {/* Cahier §3 : l'action à droite quand la largeur le permet (dès ~390 px), dessous sinon — jamais rétrécie. */}
+                <span style={{ flex: "1 1 140px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
                   <Link href={lienDEtape(c.id, e)} title={titreCreation(c)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none" }}>{titreCourt(c)}</Link>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
                     <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
                     <span>{e!.detail}</span>
                   </span>
                 </span>
-                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto" }}>
                   {/* Un seul bouton : le geste qui règle la raison ; la première ligne seule est dorée. */}
                   <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
                 </span>
@@ -481,7 +503,17 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   const [faits, setFaits] = useState<Record<string, string>>(depart("soiree"))
   const [format, setFormat] = useState<FormatId>("story")
   const [signatureOuverte, setSignatureOuverte] = useState(true)
-  const choisir = (u: Usage) => { setUsage(u); setModeleId(modeleDe(u)); setFaits(depart(u)); setRefus("") }
+  // Cahier §4 : changer de type ne jette rien — la saisie de chaque type est gardée
+  // le temps de la visite, et revient si l'on y retourne.
+  const saisies = useRef<Partial<Record<Usage, Record<string, string>>>>({})
+  const [styleOuvert, setStyleOuvert] = useState(false)
+  const choisir = (u: Usage) => {
+    if (u === usage) return
+    saisies.current[usage] = faits
+    setUsage(u); setModeleId(modeleDe(u)); setFaits(saisies.current[u] ?? depart(u)); setRefus(""); setStyleOuvert(false)
+    // Le début du formulaire, s'il est hors de vue — sans focus (le clavier ne s'ouvre pas tout seul).
+    if (compact) requestAnimationFrame(() => document.getElementById("creer-annonce")?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
+  }
   const m = modele(modeleId, usage)
   const formats = m ? formatsDansLOrdre(m.formats) : []
   const formatVu = formats.includes(format) ? format : formats[0]
@@ -491,11 +523,15 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   // Mesure : du moment où la liste s'affiche au choix (une durée, aucun contenu).
   const listeVueA = useRef<number | null>(null)
   const voirSoirees = !demo && usage === "soiree" && sourceEffective === "page" && !!page
+  const [lectureSoirees, setLectureSoirees] = useState(false)
   useEffect(() => {
-    if (!voirSoirees) { setSoirees([]); return }
-    // Une réponse en retard (page changée entre-temps) se tait : la liste reste celle de la page choisie.
+    // Page changée : la liste de l'ancienne page disparaît tout de suite (on ne lit jamais
+    // les soirées de l'une sous le nom de l'autre) ; une réponse en retard se tait.
+    setSoirees([])
+    if (!voirSoirees) { setLectureSoirees(false); return }
+    setLectureSoirees(true)
     const a = attente()
-    soireesDeMaPage(page).then(a.siEncoreLa(r => { setSoirees(r && r.ok ? r.soirees : []); listeVueA.current = Date.now() }), a.siEncoreLa(() => setSoirees([])))
+    soireesDeMaPage(page).then(a.siEncoreLa(r => { setSoirees(r && r.ok ? r.soirees : []); setLectureSoirees(false); listeVueA.current = Date.now() }), a.siEncoreLa(() => { setSoirees([]); setLectureSoirees(false) }))
     return a.abandonner
   }, [voirSoirees, page])
   async function cetteSoiree(cle: string) {
@@ -541,12 +577,8 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   }
   // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple.
   const faitsVus = { ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }
-  const titreEtape = (n: number, texte: string) => (
-    <h2 style={{ margin: 0, fontSize: 16, display: "flex", gap: 10, alignItems: "center" }}>
-      <span aria-hidden style={{ width: 24, height: 24, borderRadius: 99, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 13, background: "var(--gold, #C9A84C)", color: "#111", flexShrink: 0 }}>{n}</span>
-      {texte}
-    </h2>
-  )
+  // Les deux sections sont visibles ensemble : des pastilles 1 et 2 n'y disaient rien (cahier §4).
+  const titreEtape = (texte: string) => <h2 style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
 
   const choixDePage = pages.length > 1 && (
     <Select label={sourceEffective === "page" ? "Depuis la page" : "Aux couleurs de"} value={page} onChange={e => setPage(e.target.value)} hint={sourceEffective === "main" ? "Couleurs, police, nom et adresse viennent de cette page." : undefined}>
@@ -570,7 +602,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <span id="creer-quoi">{titreEtape(1, "Que voulez-vous annoncer ?")}</span>
+        <span id="creer-quoi">{titreEtape("Que voulez-vous annoncer ?")}</span>
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
             Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
         <div role="radiogroup" aria-label="Annonce" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -597,8 +629,8 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>
-        <div className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
-          {titreEtape(2, `${sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce"} · ${LIBELLE_USAGE[usage]}`)}
+        <div id="creer-annonce" className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10, minWidth: 0, scrollMarginTop: 12 }}>
+          {titreEtape(`${sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce"} · ${LIBELLE_USAGE[usage]}`)}
           {/* Téléphone : le formulaire d'abord (l'action reste à portée), l'aperçu juste dessous, à un geste. */}
           {compact && apercu && (
             <button type="button" className="da-btn-link" onClick={() => { const el = document.getElementById("apercu-creer"); el?.scrollIntoView({ block: "start", behavior: "smooth" }); el?.focus({ preventScroll: true }) }}
@@ -628,6 +660,7 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Elle suivra chaque publication de votre page.</p>
               {choixDePage}
               {pages.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages[0].titre}</strong></p>}
+              {lectureSoirees && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Lecture des soirées de « {pages.find(p => p.id === page)?.titre ?? "votre page"} »…</p>}
               {soirees.length > 0 && (
                 <ul aria-label="Soirées de votre page" style={{ margin: 0, padding: 0, listStyle: "none", borderTop: "1px solid var(--line)" }}>
                   {soirees.map(x => (
@@ -653,9 +686,18 @@ function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPag
                 return <div><Button type="button" size="sm" variant="ghost" onClick={() => setFaits({ ...faits, ...brouillon })}>Reprendre votre dernière annonce</Button></div>
               })()}
               {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
-              <ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} />
               {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
               {annonceVisible.map(rendreChamp)}
+              {/* Cahier §4 : le style vient APRÈS ce qu'on annonce — celui par défaut, changeable ici. */}
+              {m && modelesDeLUsage(usage).length > 1 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                    <span style={{ fontSize: 14 }}>Style : <strong>{m.nom}</strong></span>
+                    <Button type="button" size="sm" variant="secondary" aria-expanded={styleOuvert} aria-controls="creer-styles" onClick={() => setStyleOuvert(o => !o)}>{styleOuvert ? "Fermer les styles" : "Changer de style"}</Button>
+                  </div>
+                  {styleOuvert && <div id="creer-styles"><ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} /></div>}
+                </div>
+              )}
               {/* Sans page, la signature se tape ; elle passe après l'annonce, repliée une fois remplie. */}
               {signature.length > 0 && (
                 <details open={signatureOuverte || signatureAFaire} onToggle={e => setSignatureOuverte((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>

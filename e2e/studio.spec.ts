@@ -56,6 +56,31 @@ test.describe("Studio", () => {
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
+  test("cahier §4 : un plat se tape d'abord, le style vient après ; changer de type ne perd rien", async ({ page }) => {
+    await page.goto("/e2e-harness/studio")
+    await page.getByRole("tab", { name: "Créer" }).click()
+    await page.getByRole("radio", { name: /^Plat du jour/ }).click()
+    const nom = page.getByLabel("Nom du plat ou de la formule")
+    const style = page.getByRole("button", { name: "Changer de style" })
+    // Le nom du plat avant le choix du style ; les styles repliés derrière celui par défaut.
+    expect(await nom.evaluate((champ, b) => !!(champ.compareDocumentPosition(b!) & Node.DOCUMENT_POSITION_FOLLOWING), await style.elementHandle())).toBe(true)
+    await expect(page.getByRole("radiogroup", { name: "Style", exact: true })).toHaveCount(0)
+    await expect(page.getByText(/^Style :/)).toBeVisible()
+    await nom.fill("Blanquette de veau")
+    // Un détour par un autre type, puis retour : la saisie est là.
+    await page.getByRole("radio", { name: /^Cocktail/ }).click()
+    await expect(page.getByLabel("Nom du plat ou de la formule")).toHaveCount(0)
+    await page.getByRole("radio", { name: /^Plat du jour/ }).click()
+    await expect(page.getByLabel("Nom du plat ou de la formule")).toHaveValue("Blanquette de veau")
+    await style.click()
+    await expect(page.getByRole("button", { name: "Fermer les styles" })).toHaveAttribute("aria-expanded", "true")
+    await expect(page.getByRole("radiogroup", { name: "Style", exact: true })).toBeVisible()
+    await expect(page.getByLabel("Nom du plat ou de la formule")).toHaveValue("Blanquette de veau")
+    // Plus de pastilles 1 et 2 devant les sections.
+    await expect(page.getByRole("heading", { name: "Que voulez-vous annoncer ?" })).toHaveText("Que voulez-vous annoncer ?")
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+  })
+
   test("sans création : rien d'inventé, on propose de créer", async ({ page }) => {
     await page.goto("/e2e-harness/studio?vide=1")
     await expect(page.getByText("À faire ·")).toHaveCount(0)
@@ -154,6 +179,21 @@ test.describe("Studio", () => {
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
+  test("cahier §5 : le choix « Page » trie aussi les créations, et dit où sont les autres", async ({ page }) => {
+    await page.goto("/e2e-harness/studio?pages=2")
+    const choix = page.getByLabel("Page", { exact: true })
+    await expect(page.getByText("À faire · 4")).toBeVisible()
+    await choix.selectOption({ label: "La Cave d'essai" })
+    // Les créations du Comptoir ne se lisent plus sous le nom de la Cave ; elles sont nommées, à un geste.
+    await expect(page.getByText("À faire · 4")).toHaveCount(0)
+    const note = page.getByRole("note").filter({ hasText: "Créations de « La Cave d'essai » seulement" })
+    await expect(note).toBeVisible()
+    await note.getByRole("button", { name: /^Le Comptoir d'essai · \d+$/ }).click()
+    await expect.poll(() => choix.evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("Le Comptoir d'essai")
+    await expect(page.getByText("À faire · 4")).toBeVisible()
+    expect(await sansDefilementHorizontal(page)).toBe(false)
+  })
+
   test("P1.1 : ?ouvrir=date ouvre « Avant de publier » et met le focus sur la confirmation", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer&ouvrir=date")
     const bouton = page.getByRole("button", { name: /^Confirmer le / })
@@ -247,9 +287,13 @@ test.describe("Studio", () => {
     await expect(page.getByRole("heading", { name: "Style par défaut" })).toBeVisible()
     await expect(page.getByText("Modifications non enregistrées")).toHaveCount(0)
     if (info.project.name === "mobile") {
-      const soiree = page.locator("summary").filter({ hasText: /^Soirée\s*·/ })
+      // Cahier §5 : la ligne se reconnaît comme dépliable (chevron) et se touche entière (≥ 44 px).
+      const soiree = page.locator("summary").filter({ hasText: /^Soirée/ })
       await expect(soiree).toContainText("formats")
+      await expect(soiree.locator(".studio-depliable__chevron")).toBeVisible()
+      expect((await soiree.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       await soiree.click()
+      await expect(soiree.locator("xpath=..")).toHaveAttribute("open", "")
       await page.getByLabel("Quand vous publiez · Soirée").selectOption({ index: 0 })
     } else {
       await expect(page.getByRole("columnheader", { name: "Formats préparés" })).toBeVisible()

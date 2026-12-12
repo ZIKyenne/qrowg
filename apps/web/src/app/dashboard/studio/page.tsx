@@ -12,7 +12,8 @@ import { redirect } from "next/navigation"
 import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { preferencesLues } from "@/lib/studio/preferences"
-import { fileDesAnnonces, fileDesRappels, type LigneRappel, type Projet } from "@/lib/studio/projets"
+import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
+import type { FormatId } from "@/lib/studio/scene"
 import { isoDuJour } from "@/lib/studio/faits"
 import { changementDeDate } from "@/lib/studio/parcours"
 import { jourCourt } from "@/lib/studio/modeles"
@@ -39,7 +40,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
     e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
     e.supabase.from("studio_envois").select("id, revision, page_id, statut, destinataire, cree_le").eq("user_id", proprio).order("cree_le", { ascending: false }).limit(5),
-    e.supabase.from("studio_exports").select("projet_id, version").eq("user_id", proprio).eq("statut", "echec").order("maj_le", { ascending: false }).limit(500),
+    // Échecs ET fichiers prêts : « À faire » dit combien de supports sont à publier ou encore à préparer.
+    e.supabase.from("studio_exports").select("projet_id, version, statut, format").eq("user_id", proprio).in("statut", ["echec", "pret"]).order("maj_le", { ascending: false }).limit(1000),
   ])
 
   const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean; version_publiee: number | null })[]
@@ -48,12 +50,14 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const versionsPubliees = perimes.length
     ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))]).in("version", [...new Set(perimes.map(s => s.version_publiee as number))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
     : []
-  const echecsDe = (id: string, version: number) => ((echecs.data ?? []) as { projet_id: string; version: number }[]).filter(x => x.projet_id === id && x.version === version).length
+  const fichiers = (echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId }[]
+  const echecsDe = (id: string, version: number) => fichiers.filter(x => x.statut === "echec" && x.projet_id === id && x.version === version).length
+  const pretsDe = (id: string, version: number) => [...new Set(fichiers.filter(x => x.statut === "pret" && x.projet_id === id && x.version === version).map(x => SUPPORTS_PAR_FORMAT[x.format]).filter(Boolean))]
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
     modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
-    aConfirmer: p.a_confirmer ?? [], echecs: echecsDe(p.id, p.version),
+    aConfirmer: p.a_confirmer ?? [], echecs: echecsDe(p.id, p.version), prets: pretsDe(p.id, p.version),
     ...(() => {
       const miens = perimes.filter(s => s.projet_id === p.id)
       if (!miens.length) return {}

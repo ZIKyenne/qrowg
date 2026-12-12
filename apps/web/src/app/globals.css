@@ -837,6 +837,14 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .ui-input--error, .ui-textarea--error, .ui-select--error { border-color: var(--danger-border) !important; }
 /* Un choix court posé dans une ligne (page suivie, mode d'une annonce) : la largeur de son contenu, jamais plus que la ligne. */
 .ui-select--ajuste { width: auto; max-width: 100%; }
+/* Studio · Réglages (cahier du 11 déc. §5) : une ligne repliable qui se reconnaît. */
+.studio-depliable__ligne { list-style: none; cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; font-size: 14px; }
+.studio-depliable__ligne::-webkit-details-marker { display: none; }
+.studio-depliable__ligne:hover { background: rgba(255,255,255,0.04); }
+.studio-depliable__ligne:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
+.studio-depliable__chevron { flex-shrink: 0; color: var(--muted); transition: transform .18s ease; }
+.studio-depliable[open] > .studio-depliable__ligne .studio-depliable__chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .studio-depliable__chevron { transition: none; } }
 .ui-input::placeholder, .ui-textarea::placeholder { color: #6E685E; }
 
 /* ── UI PRIMITIVES — ActionRow (rangée d'action : icône + titre + sous-titre) ── */

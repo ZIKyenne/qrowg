@@ -6,7 +6,7 @@ import { useCallback, useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  QrCode, ChevronRight, Printer, Sparkles, Link2, LayoutTemplate, Image as ImageIcon,
+  QrCode, ChevronRight, Printer, Sparkles, Megaphone, Link2, LayoutTemplate, Image as ImageIcon,
   LayoutDashboard, FileText, BarChart3, Settings, MessageSquare, Users, Globe,
   CornerUpRight, User, Menu, X, LogOut, CreditCard, Target,
 } from "lucide-react"
@@ -163,6 +163,10 @@ const CREATE_ACTIONS = [
 
 // Sans compte, plusieurs de ces actions mènent à la page de connexion. On ne
 // propose que celles qui aboutissent vraiment — et pas davantage la page vierge.
+// Dans le Studio, « Créer » veut d'abord dire « une annonce » : l'entrée qui reste sur place passe en tête
+// (cahier Studio §5 — la feuille globale ne propose sinon que des pages, des QR et des supports).
+const ACTION_STUDIO = { href: "/dashboard/studio?onglet=creer", icon: Megaphone, label: "Une annonce (Studio)", sub: "Soirée, plat du jour, nouveauté — visuels prêts à publier" }
+
 const GUEST_CREATE_ACTIONS = [
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `Le plus rapide — ${MODELES_TOTAL} modèles par métier` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone — sans compte" },
@@ -604,7 +608,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
       <MobileSheet open={isMobile && !hideMobileNav && createOpen} titre="Créer" taille="compact" onTaille={() => {}}
         paliers={false} hauteurAuContenu safeAreaBasse onFermer={fermerCreer}>
           <div style={{ padding: "0 14px 12px" }}>
-            {(guest ? GUEST_CREATE_ACTIONS : CREATE_ACTIONS).map(({ href, icon: Icon, label, sub }, i) => (
+            {(guest ? GUEST_CREATE_ACTIONS : pathname === "/dashboard/studio" ? [ACTION_STUDIO, ...CREATE_ACTIONS] : CREATE_ACTIONS).map(({ href, icon: Icon, label, sub }, i) => (
               <Link key={i} href={href} onClick={() => setCreateOpen(false)}
                 style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 10px", textDecoration: "none", borderTop: i ? "1px solid var(--line)" : "none" }}>
                 <span style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Icon size={19} /></span>

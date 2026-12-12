@@ -25,7 +25,7 @@ describe("prochaine étape", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 2 })).toMatchObject({ action: "Réessayer les 2 fichiers", cible: "echec" })
     expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 1 })).toMatchObject({ action: "Réessayer" })
     expect(prochaineEtape({ etat: "pret", aFaire: supports, rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel", cible: "format:rappel" })
-    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"] })).toEqual({ action: "Ouvrir la story", detail: "À publier : Post Instagram, Story d'annonce", ton: "neutral", rang: 6, cible: "format:story" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"] })).toEqual({ action: "Ouvrir la story", detail: "2 supports à publier", ton: "neutral", rang: 6, cible: "format:story" })
     expect(prochaineEtape({ etat: "pret", aFaire: ["affiche"] })).toMatchObject({ action: "Ouvrir l'affiche", cible: "format:a4" })
   })
   it("rien à faire : rien n'est inventé", () => {
@@ -173,9 +173,9 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
   const c = (usage: string, faits: Record<string, string>, aFaire: string[] = [], etat = "pret", majLe = "2026-12-01") => ({ usage, faits, aFaire, etat, majLe })
   it("résumé des 7 prochains jours", () => {
     const cs = [c("soiree", { date: "2026-12-12" }, ["story"]), c("soiree", { date: "2026-12-16" }, []), c("soiree", { date: "2026-12-30" }, ["story", "post"]), c("soiree", { date: "2026-12-13" }, ["post"], "ecarte")]
-    expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées, 1 story à publier")
+    expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées · 1 support à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-30" })], "2026-12-11")).toBeNull()
-    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée, 2 stories, 1 post à publier")
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée · 3 supports à publier")
   })
   it("échéance de l'annonce : J-3, jamais avant aujourd'hui", () => {
     expect(echeanceDeLAnnonce("2026-12-19", "2026-12-11")).toBe("2026-12-16")
@@ -263,5 +263,22 @@ describe("blocageDeLaCreation : le geste qui rouvre les fichiers", () => {
       const e = prochaineEtape({ etat, aConfirmer: ["date"], aFaire: [] })!
       expect(b.cible).toBe(e.cible)
     }
+  })
+})
+
+import { combienDeSupports } from "./parcours"
+
+describe("combienDeSupports : un nombre, selon l'état réel des fichiers", () => {
+  it("fichiers inconnus : tous à publier", () => {
+    expect(combienDeSupports(["story", "post", "rappel"])).toBe("3 supports à publier")
+  })
+  it("prêts → à publier, les autres → à préparer", () => {
+    expect(combienDeSupports(["story", "post", "rappel"], ["story"])).toBe("1 support à publier · 2 supports à préparer")
+    expect(combienDeSupports(["affiche"], [])).toBe("1 support à préparer")
+    expect(combienDeSupports(["story", "post"], ["story", "post", "affiche"])).toBe("2 supports à publier")
+  })
+  it("l'étape d'« À faire » le reprend ; le rappel du jour garde sa phrase", () => {
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"], prets: ["post"] })?.detail).toBe("1 support à publier · 1 support à préparer")
+    expect(prochaineEtape({ etat: "pret", aFaire: ["rappel"], rappelAujourdhui: true })?.detail).toBe("Rappel à publier aujourd'hui")
   })
 })
