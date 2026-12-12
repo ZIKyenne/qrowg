@@ -11,7 +11,6 @@ import { fileURLToPath } from "node:url"
 // lance tantot depuis apps/web, tantot depuis la racine du depot.
 const ici = dirname(fileURLToPath(import.meta.url))
 const route = readFileSync(join(ici, "route.ts"), "utf-8")
-const logique = readFileSync(join(ici, "../../../../lib/webhookLogic.ts"), "utf-8")
 
 function remonterVers(cible: string): string {
   let d = ici
@@ -37,32 +36,6 @@ describe("l'abonnement s'enregistre vraiment", () => {
     expect(pose).toBe(true)
   })
 
-  it("la cible de conflit de l'upsert est bien user_id", () => {
-    // Si quelqu'un change la cible sans changer la contrainte, on retombe en 42P10.
-    const cibles = [...route.matchAll(/onConflict:\s*"([^"]+)"/g)].map(m => m[1])
-    expect(cibles.length).toBeGreaterThan(0)
-    for (const c of cibles) expect(c).toBe("user_id")
-  })
-
-  it("aucun statut d'abonnement n'est ecrit en dur dans la route", () => {
-    // « trialing » etait code en dur : un client qui venait de payer etait
-    // enregistre comme etant en essai gratuit. Le statut vient de Stripe.
-    expect(/status:\s*"trialing"/.test(route)).toBe(false)
-  })
-
-  it("la branche checkout n'ecrit aucun statut", () => {
-    // Stripe ne garantit pas l'ordre des evenements : si `subscription.created`
-    // arrive en premier, un statut ecrit par le checkout ecraserait la verite.
-    const branche = route.slice(route.indexOf('case "checkout_completed"'), route.indexOf('case "subscription_updated"'))
-    expect(branche.length).toBeGreaterThan(100)
-    // Seule exception (audit A1) : un abonnement NEUF qui remplace un ancien
-    // mort. Aucun événement de ce nouvel abonnement n'a pu écrire avant (la
-    // ligne porterait son identifiant), donc rien de vrai n'est écrasé.
-    const sansException = branche.replace(/\.\.\.\(premiereFoisPourCetAbonnement\(avant, outcome\.subscriptionId\) && avant\?\.stripe_subscription_id \? \{ status: "active", cancel_at_period_end: false \} : \{\}\)/, "")
-    expect(sansException).not.toBe(branche)
-    expect(/status:/.test(sansException)).toBe(false)
-  })
-
   it("chaque ecriture du webhook est verifiee", () => {
     // supabase-js ne leve pas d'exception : une ecriture refusee revient dans un
     // objet { error }. Non lu, le webhook repondait « received: true » a Stripe
@@ -77,14 +50,14 @@ describe("l'abonnement s'enregistre vraiment", () => {
     expect(nonVerifiees).toEqual([])
   })
 
+  // JOUÉS depuis v491 (bancWebhook.test.ts, base qui refuse comme Postgres :
+  // 42P10 sur une cible sans contrainte, 23505 sur un doublon) : la cible de
+  // conflit user_id (checkout ET événements d'abonnement), aucun statut supposé
+  // par le paiement (« trialing » en dur, écrasement d'un statut déjà donné), les
+  // dates lues sur la ligne d'abonnement. 6 mutants sur 6 détectés par le banc seul.
+
   // « Aucune conversion de date sans garde » : JOUÉ depuis v406 (bancWebhook.test.ts,
   // « Stripe sans dates de période ») — 200, aucune date inventée.
-
-  it("les dates de periode sont lues sur la ligne d'abonnement", () => {
-    // Depuis l'API Stripe 2025-03-31, elles ne sont plus sur l'abonnement.
-    expect(logique).toContain("items?.data?.[0]")
-    expect(logique).toContain("current_period_start")
-  })
 
   // « Un échec d'écriture fait répondre 500 » : JOUÉ (bancWebhook.test.ts, profils,
   // abonnements, QR de page et QR modifiables refusés, puis rejeu qui répare).

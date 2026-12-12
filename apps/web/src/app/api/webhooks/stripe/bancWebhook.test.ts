@@ -25,6 +25,9 @@ const banc = vi.hoisted(() => {
 afterAll(() => { vi.unstubAllEnvs() })
 
 // ── La fausse base : assez de PostgREST pour la route, rien de plus ───────────
+// Colonnes uniques de la vraie table (schéma initial + 20260831230000) ;
+// abonnement.test.ts vérifie que les migrations posent bien celle de user_id.
+const UNIQUES: Record<string, string[]> = { subscriptions: ["id", "user_id", "stripe_subscription_id"] }
 function requete(table: string) {
   const filtres: [string, unknown][] = []
   let op: "select" | "update" | "upsert" = "select", patch: Record<string, any> = {}, conflit = "id", tete = false
@@ -34,9 +37,17 @@ function requete(table: string) {
     if (op === "update") { const ls = lignes(); ls.forEach(l => Object.assign(l, patch)); return { data: null, error: null } }
     if (op === "upsert") {
       const t = (banc.base[table] ??= [])
-      const ex = t.find(l => l[conflit] === patch[conflit])
+      // Comme Postgres : une cible de conflit sans contrainte UNIQUE derrière est
+      // refusée (42P10), et aucune ligne ne peut en doubler une autre sur une
+      // colonne unique (23505). La cible n'est donc plus citée, elle est jouée.
+      const uniques = UNIQUES[table] ?? ["id"]
+      if (!uniques.includes(conflit)) return { data: null, error: { code: "42P10", message: `aucune contrainte unique sur ${table}(${conflit})` } }
+      const ex = patch[conflit] == null ? undefined : t.find(l => l[conflit] === patch[conflit])
       // Défauts de la vraie table `subscriptions` à la création d'une ligne.
-      if (ex) Object.assign(ex, patch); else t.push({ status: "active", cancel_at_period_end: false, ...patch })
+      const ligne: Record<string, any> = ex ? { ...ex, ...patch } : { status: "active", cancel_at_period_end: false, ...patch }
+      const doublon = uniques.find(c => ligne[c] != null && t.some(l => l !== ex && l[c] === ligne[c]))
+      if (doublon) return { data: null, error: { code: "23505", message: `doublon sur ${table}(${doublon})` } }
+      if (ex) Object.assign(ex, patch); else t.push(ligne)
       return { data: null, error: null }
     }
     const ls = lignes()
@@ -148,6 +159,37 @@ describe("souscrire", () => {
     await recevoir(checkout("sub_A"))
     for (const s of ["trialing", "active", "past_due", "active", "active"]) await recevoir(abonnement("customer.subscription.updated", "sub_A", s))
     expect(banc.envoyes).toHaveLength(1)
+  })
+
+  it("le paiement n'écrit pas de statut par-dessus celui que Stripe a déjà donné", async () => {
+    // `created` (incomplet, 3-D Secure en cours) arrive AVANT le paiement : la
+    // ligne porte la vérité de Stripe, le checkout ne la remplace pas par une supposition.
+    await recevoir(abonnement("customer.subscription.created", "sub_A", "incomplete"))
+    await recevoir(checkout("sub_A"))
+    expect(abo()).toEqual([expect.objectContaining({ stripe_subscription_id: "sub_A", status: "incomplete" })])
+    await recevoir(abonnement("customer.subscription.updated", "sub_A", "active"))
+    expect(abo()[0].status).toBe("active")
+  })
+
+  it("les dates de période viennent de la ligne d'abonnement (API Stripe 2025-03-31)", async () => {
+    // La fixture ne les met QUE sur `items.data[0]`, comme Stripe désormais.
+    await recevoir(abonnement("customer.subscription.created", "sub_A", "active"))
+    expect(abo()[0]).toMatchObject({
+      current_period_start: new Date(1764000000 * 1000).toISOString(),
+      current_period_end: new Date(1766600000 * 1000).toISOString(),
+    })
+  })
+
+  it("un nouvel abonnement remplace l'ancien sur la MÊME ligne : jamais deux lignes pour un compte", async () => {
+    banc.base.subscriptions.push({ user_id: "u1", stripe_subscription_id: "sub_mort", status: "canceled", plan: "pro", cancel_at_period_end: true })
+    expect((await recevoir(checkout("sub_B"))).status).toBe(200)
+    expect(abo()).toEqual([expect.objectContaining({ user_id: "u1", stripe_subscription_id: "sub_B", status: "active", cancel_at_period_end: false })])
+  })
+
+  it("…et de même quand Stripe annonce le nouvel abonnement AVANT son paiement", async () => {
+    banc.base.subscriptions.push({ user_id: "u1", stripe_subscription_id: "sub_mort", status: "canceled", plan: "pro", cancel_at_period_end: true })
+    expect((await recevoir(abonnement("customer.subscription.created", "sub_B", "active"))).status).toBe(200)
+    expect(abo()).toEqual([expect.objectContaining({ user_id: "u1", stripe_subscription_id: "sub_B", status: "active" })])
   })
 
   it("un prix inconnu de la configuration n'ouvre aucun plan et ne rétrograde personne", async () => {
