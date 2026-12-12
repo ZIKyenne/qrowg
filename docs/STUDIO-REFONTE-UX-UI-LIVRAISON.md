@@ -19,10 +19,10 @@ Cahier : `docs/STUDIO-REFONTE-UX-UI-CAHIER.md`. Commits v493 (§1-§2), v494 (§
 - Tests ajoutés : `retourAuSupport.test.tsx` (jsdom), `parcours.test.ts` (blocage, comptes), `lisibiliteDesInfosCles.test.ts`, e2e §4 (saisie gardée) et §5 (filtre par page, chevron). Mutants : 3/3, 1/1, 5/5 détectés.
 - Rendus PNG réels par le moteur d'export (satori), avant/après, Story/Post/Rappel, titres court/long, description absente, programme.
 - Captures avant/après 320/360/390/768/1440 : 85 + 85, aucun défilement horizontal.
+- « Rapprocher les blocs » (v497) : aussi sur les modèles classiques à positions fixes (soirée affiche/message, fermeture affiche/message). Les blocs `serre` d'un groupe remontent du vide d'un champ masqué ou d'un texte plus court que sa boîte, avec 0,4 corps d'air de chaque côté ; le pied (nom, mention) ne bouge pas. `resserrement.test.ts` : 5 tests, 4/4 mutants détectés ; rendus PNG avant/après vérifiés.
 
 ## Restent à faire sur appareil réel
 
 - Clavier iOS/Android : masquage de la barre fixe (`visualViewport`) et champ visible.
 - Partage Instagram, presse-papiers, tirage A4 imprimé (mention et QR).
 - Contraste perçu sur un écran réel en plein soleil ; texte agrandi du système.
-- « Rapprocher les blocs » : fait par le compositeur de la banque (flux) ; les trois modèles classiques à positions fixes gardent leur rythme.
