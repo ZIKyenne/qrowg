@@ -29,6 +29,7 @@ import { jauge, nombreFr } from "@/lib/chiffresLisibles"
 import { phraseDuQuota, texteDeCompte, type Compte } from "@/lib/comptesDuTableauDeBord"
 import { attente } from "@/lib/reponseAttendue"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
+import { ecouterErreursNonRattrapees } from "@/lib/rapporterErreur"
 
 const DEFAULT_ACCENT = "#D4AF45"
 const MUTED = "var(--qd-muted)"
@@ -221,6 +222,10 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
     window.addEventListener("qrowg:builder-focus", onSig as EventListener)
     return () => window.removeEventListener("qrowg:builder-focus", onSig as EventListener)
   }, [])
+
+  // Erreurs qu'aucun écran d'erreur ne voit (gestionnaires, promesses) : signalées
+  // comme les autres (lib/rapporterErreur → /api/erreurs).
+  useEffect(() => ecouterErreursNonRattrapees("non-rattrapee"), [])
 
   // La feuille « Créer » : dialogue, focus, Échap et bouton retour viennent de
   // `MobileSheet` (lot 5 « appli ») — plus un `useDialogue` à part.

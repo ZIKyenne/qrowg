@@ -140,7 +140,10 @@ describe("garde de classe : la règle v100 vaut aussi pour les aides du produit"
       for (const [i, l] of lignes.entries()) {
         const m = /export (?:async )?function (\w+)/.exec(l.trim())
         if (!m) continue
-        const corps = lignes.slice(i, i + 60).join("\n")
+        // Le corps s'arrête au prochain export : sinon une aide qui ne rend rien
+        // hériterait des `return true` de la fonction écrite sous elle.
+        const fin = lignes.findIndex((x, j) => j > i && x.startsWith("export "))
+        const corps = lignes.slice(i, Math.min(i + 60, fin === -1 ? lignes.length : fin)).join("\n")
         if (!/fetch\(/.test(corps)) continue
         if (!/method:\s*["'](POST|PUT|PATCH|DELETE)/.test(corps)) continue
         // Rend-elle quelque chose à lire ?
