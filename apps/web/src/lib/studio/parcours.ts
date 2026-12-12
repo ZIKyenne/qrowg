@@ -303,3 +303,22 @@ export function dernierBrouillon<T extends { usage: string; faits: Record<string
   const repris = Object.fromEntries(champs.filter(k => !SANS.has(k) && (c.faits[k] ?? "").trim()).map(k => [k, c.faits[k]!]))
   return Object.keys(repris).length ? repris : null
 }
+
+// ── Le geste qui débloque les fichiers (cahier du 11 déc., §1) ──────────────
+
+/** Ce qui ferme les fichiers d'une création, et le geste qui le règle dans l'éditeur. */
+export type Blocage = { cible: "retrait" | "conflit" | "date" | "alcool" | "photo"; action: string }
+
+/**
+ * Le PREMIER point qui ferme les fichiers, dans l'ordre où « À faire » les
+ * présente ; `null` s'il n'y en a pas. Un bouton « Vérifier la date » remplace
+ * ainsi « Réglez d'abord… en haut » : il mène au point, et le point réglé, au suivant.
+ */
+export function blocageDeLaCreation(c: { etat: string; aConfirmer?: readonly string[]; version: number; photoAAttester?: boolean; usage?: string }): Blocage | null {
+  if (c.etat === "source_annulee") return { cible: "retrait", action: c.usage === "soiree" ? "Décider pour cette soirée" : "Décider" }
+  if (c.etat === "conflit") return { cible: "conflit", action: "Choisir quel texte garder" }
+  if (c.etat === "a_confirmer") return { cible: "date", action: `Vérifier ${ceQuIlFautConfirmer(c.aConfirmer ?? []).objet}` }
+  if (c.etat === "a_relire") return { cible: "alcool", action: `Relire la version ${c.version}` }
+  if (c.photoAAttester) return { cible: "photo", action: "Confirmer la photo" }
+  return null
+}

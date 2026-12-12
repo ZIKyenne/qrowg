@@ -1,0 +1,114 @@
+"use client"
+
+// L'onglet « Style » de l'éditeur, sorti d'EditeurStudio.tsx (cliquet de taille).
+// Ordre (cahier du 11 déc., §2) : le style actuel et « Changer de style », puis
+// ce qui vaut pour TOUS les formats (couleurs, photo), puis ce qui ne vaut que
+// pour le format ouvert (l'affiche imprimée n'apparaît que sur l'A4 : sur une
+// story, ses réglages laissaient croire qu'ils changeaient la story), puis les
+// retouches, repliées. L'état reste chez l'éditeur.
+
+import { useState } from "react"
+import { Button } from "@/components/ui/Button"
+import { Switch } from "@/components/ui/Switch"
+import type { FormatId, Element, Retouche, Retouches } from "@/lib/studio/scene"
+import { modele, modelesDeLUsage, changerDeModele } from "@/lib/studio/modeles"
+import type { Modele } from "@/lib/studio/gabarit"
+import type { Identite } from "@/lib/studio/identite"
+import type { Usage } from "@/lib/studio/changements"
+import { ChoixDuStyle } from "../GalerieDesStyles"
+import { RetouchesFines } from "./RetouchesFines"
+import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
+import type { PageVue } from "./EditeurStudio"
+
+const MUTED = "var(--muted)"
+const section = { display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }
+
+type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }
+
+export function PanneauStyle(p: {
+  usage: Usage; actif: boolean; identite: Identite; page: PageVue | null
+  faits: Record<string, string>; modeleId: string; modeleCourant: Modele; modifie: boolean
+  format: FormatId; onFormat: (f: FormatId) => void
+  versModele: string | null; onVersModele: (id: string | null) => void; confirmerModele: () => void
+  enCoursPhotoQr: boolean; photoEtQr: (choix: ChoixPhotoEtQr) => void
+  accepteUnePhoto: boolean; photoProposee: string | null; onPhotoProposee: (u: string | null) => void
+  fines: boolean; onFines: (v: boolean) => void; elements: Element[]; selection: string | null; onSelection: (id: string | null) => void
+  retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void; onRetouches: (r: Retouches) => void
+  dupliquer: () => void
+}) {
+  const fige = p.modifie || !p.actif || p.enCoursPhotoQr
+  // La galerie de styles se replie derrière le style actuel ; un essai en cours la garde ouverte.
+  const [styles, setStyles] = useState(false)
+  const plusieursStyles = modelesDeLUsage(p.usage).length > 1
+  const essai = p.versModele ? modele(p.versModele, p.usage) : null
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {plusieursStyles && (
+        <div role="region" aria-labelledby="mp-modele" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <h3 id="mp-modele" style={{ margin: 0, fontSize: 14 }}>Style · <span style={{ fontWeight: 400 }}>{p.modeleCourant.nom}</span></h3>
+            {!p.versModele && (
+              <Button size="sm" variant="secondary" aria-expanded={styles} aria-controls="mp-styles" onClick={() => setStyles(s => !s)}>
+                {styles ? "Fermer les styles" : "Changer de style"}
+              </Button>
+            )}
+          </div>
+          {(styles || p.versModele) && (
+            <div id="mp-styles" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <ChoixDuStyle libelle="Styles" titreMasque largeur={64} usage={p.usage} valeur={p.versModele ?? p.modeleId} onChange={id => p.onVersModele(id === p.modeleId ? null : id)} identite={p.identite} faits={p.faits} desactive={p.modifie} />
+              {p.modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de style.</p>}
+            </div>
+          )}
+          {essai && (() => {
+            const perdues = changerDeModele(p.retouches, essai).perdues
+            return (
+              <div role="status" style={{ fontSize: 13 }}>
+                <p style={{ margin: "0 0 8px" }}>Essai du style « {essai.nom} ». Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <Button size="sm" onClick={() => { p.confirmerModele(); setStyles(false) }}>Prendre ce style</Button>
+                  <Button size="sm" variant="ghost" onClick={() => p.onVersModele(null)}>Garder l&apos;actuel</Button>
+                </div>
+              </div>
+            )
+          })()}
+        </div>
+      )}
+
+      {/* Pour tous les formats. */}
+      {p.modeleCourant.palette && (
+        <div role="region" aria-labelledby="mp-couleurs" style={section}>
+          <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
+          <Switch label="Prendre les couleurs de ma page" checked={p.faits.couleurs === "page"} disabled={fige} onChange={v => p.photoEtQr({ couleurs: v ? "page" : "" })} />
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
+        </div>
+      )}
+      {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr} />}
+
+      {/* Pour le seul format ouvert : l'affiche imprimée, sur l'A4 ; ailleurs, un lien qui ouvre l'A4. */}
+      {p.modeleCourant.formats.includes("a4") && (p.format === "a4" ? (
+        <div role="region" aria-labelledby="mp-affiche" style={section}>
+          <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
+          <Switch label="Fond blanc (imprimante de bureau)" checked={p.faits.papier === "clair"} disabled={fige} onChange={v => p.photoEtQr({ papier: v ? "clair" : "" })} />
+          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
+          {p.page && <Switch label="QR de votre page en bas de l'affiche" checked={!!p.faits.qr} disabled={fige || (!p.faits.qr && !p.page.publiee)} onChange={v => p.photoEtQr({ qr: v })} />}
+          {p.page && p.faits.qr && !p.page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Ce QR ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
+          {p.page && p.faits.qr && p.page.qrAJour && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{p.page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
+          {p.page && !p.page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
+        </div>
+      ) : (
+        <div style={section}>
+          <button type="button" className="da-btn-link" onClick={() => p.onFormat("a4")} style={{ alignSelf: "flex-start", minHeight: 44 }}>
+            Régler l&apos;affiche A4 (fond, QR)
+          </button>
+        </div>
+      ))}
+      {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
+
+      <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
+        retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />
+      <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+        <Button size="sm" variant="ghost" onClick={p.dupliquer} disabled={!p.actif}>Dupliquer cette création</Button>
+      </div>
+    </div>
+  )
+}

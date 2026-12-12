@@ -4,6 +4,7 @@
 // aligner ou recadrer un élément, sur un format. Sorti d'EditeurStudio.tsx
 // (cliquet de taille des fichiers) ; l'état reste chez l'éditeur.
 
+import { useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { useToast } from "@/components/Toast"
 import { FORMATS, type Element, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
@@ -15,24 +16,36 @@ const PAS = 0.01
 
 export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, onSelection, retouches, retoucheCourante, retoucher, modele, onRetouches }: {
   format: FormatId; ouvert: boolean; onOuvert: (v: boolean) => void
-  elements: Element[]; selection: string | null; onSelection: (id: string) => void
+  elements: Element[]; selection: string | null; onSelection: (id: string | null) => void
   retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void
   modele: Modele; onRetouches: (r: Retouches) => void
 }) {
   const toast = useToast()
+  // Cahier du 11 déc. (§2) : l'élément choisi d'abord ; la liste complète (une
+  // dizaine de boutons) s'ouvre à la demande. L'aperçu se touche toujours.
+  const [liste, setListe] = useState(false)
+  const choisi = elements.find(e => e.id === selection)
+  const etiquette = (e: Element) => `${e.libelle}${retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}`
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   return (
       <details open={ouvert} onToggle={e => onOuvert((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Retouches fines · {FORMATS[format].libelle}</summary>
       <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
         <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Déplacer, agrandir ou masquer un élément, sur ce format seulement. Touchez-le dans l&apos;aperçu ou choisissez-le ici.</p>
-        <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {elements.map(e => (
-            <Button key={e.id} size="sm" variant={selection === e.id ? "primary" : "ghost"} onClick={() => onSelection(e.id)} aria-pressed={selection === e.id}>
-              {e.libelle}{retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}
-            </Button>
-          ))}
-        </div>
+        {choisi && !liste ? (
+          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <span style={{ fontSize: 14 }}>Élément : <strong>{etiquette(choisi)}</strong></span>
+            <Button size="sm" variant="ghost" onClick={() => setListe(true)}>Choisir un élément</Button>
+          </div>
+        ) : (
+          <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {elements.map(e => (
+              <Button key={e.id} size="sm" variant={selection === e.id ? "secondary" : "ghost"} onClick={() => { onSelection(e.id); setListe(false) }} aria-pressed={selection === e.id}>
+                {selection === e.id ? "✓ " : ""}{etiquette(e)}
+              </Button>
+            ))}
+          </div>
+        )}
         {selection && (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
@@ -67,7 +80,7 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
             })()}
             <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {(["left", "center", "right"] as const).map(a => (
-                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "primary" : "ghost"} onClick={() => retoucher({ align: a })}>{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
+                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "secondary" : "ghost"} aria-pressed={(retoucheCourante.align ?? "") === a} onClick={() => retoucher({ align: a })}>{(retoucheCourante.align ?? "") === a ? "✓ " : ""}{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
               ))}
             </div>
           </>

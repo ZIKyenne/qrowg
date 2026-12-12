@@ -120,7 +120,15 @@ if (typeof document !== "undefined") {
  * par `rendreLeFocus`.
  */
 export function declencheursPrecedents(): HTMLElement[] {
-  return [dernier, avantDernier].filter((el): el is HTMLElement => el !== null)
+  // En dernier recours, celui qui a le focus à l'ouverture. L'écouteur ci-dessus
+  // ne voit que les focus POSTÉRIEURS au chargement du module : un bouton focusé
+  // avant l'hydratation (clavier pendant un chargement lent), puis activé, n'a
+  // jamais émis de `focusin` — la fenêtre fermée, le focus tombait sur <body>.
+  // Placé après les deux relevés, il ne prend jamais leur place (lots v387 : un
+  // champ autofocalisé de la couche n'est pas l'origine).
+  const actif = typeof document !== "undefined" ? document.activeElement : null
+  const repli = actif instanceof HTMLElement && actif !== document.body ? actif : null
+  return [dernier, avantDernier, repli].filter((el, i, t): el is HTMLElement => el !== null && t.indexOf(el) === i)
 }
 
 /**

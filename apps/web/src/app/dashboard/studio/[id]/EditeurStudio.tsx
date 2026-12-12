@@ -8,8 +8,8 @@
 //    télécharger, puis « c'est publié » ; la légende à copier ;
 //  · « Texte » : les faits communs — ils changent TOUS les formats et la
 //    légende (signature et mention repliées) ;
-//  · « Mise en page » : fond de l'affiche, QR, photo, retouches du seul format
-//    ouvert, modèle.
+//  · « Style » (PanneauStyle) : style, couleurs et photo pour tous les formats,
+//    l'affiche imprimée sur l'A4 seulement, retouches du format ouvert.
 // Ordinateur : aperçu collant à gauche, panneau à droite. Téléphone : l'aperçu,
 // puis le panneau ; la barre d'enregistrement n'apparaît que s'il y a quelque
 // chose à enregistrer. Toute retouche se fait par boutons, sans glisser-déposer.
@@ -22,7 +22,6 @@ import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea } from "@/components/ui/Input"
-import { Switch } from "@/components/ui/Switch"
 import Vignette from "@/components/Vignette"
 import { Tabs } from "@/components/ui/Tabs"
 import { Modal } from "@/components/ui/Modal"
@@ -32,18 +31,16 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { legende, modele, modelesDeLUsage, sceneDuProjet, changerDeModele, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
+import { legende, modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
-import { echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
+import { blocageDeLaCreation, echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
-import { RetouchesFines } from "./RetouchesFines"
-import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
+import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
-import { ChoixDuStyle } from "../GalerieDesStyles"
 import { declarerAlcool, prevoirLaStory, enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 
 export type ProjetInitial = {
@@ -116,16 +113,31 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       if (!m.formats.includes(f)) return
       setFormat(f); setPanneau("publier")
     } else if (cible === "echec") setPanneau("publier")
+    allerA(cible)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // Mène à une rangée (data-cible) : son volet ouvert, montrée au centre, le focus sur
+  // son action principale (sinon son premier bouton actif) — sans ouvrir de clavier.
+  function allerA(cible: string) {
     let n = 0
     const viser = () => {
       const el = document.querySelector<HTMLElement>(`[data-cible="${CSS.escape(cible)}"]`)
       if (!el) { if (++n < 10) requestAnimationFrame(viser); return }
       const d = el.closest("details"); if (d) d.open = true
       el.scrollIntoView({ block: "center" })
-      el.querySelector<HTMLElement>("button:not([disabled]), a[href]")?.focus({ preventScroll: true })
+      ;(el.querySelector<HTMLElement>("[data-action-principale]") ?? el.querySelector<HTMLElement>("button:not([disabled]), a[href]"))?.focus({ preventScroll: true })
     }
     requestAnimationFrame(viser)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }
+  // Clavier du téléphone ouvert (la zone visible rétrécit) : la barre collante s'efface,
+  // elle couvrirait le champ en cours de saisie ; elle revient clavier fermé.
+  const [clavier, setClavier] = useState(false)
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const lire = () => setClavier(vv.height < window.innerHeight * 0.75)
+    lire(); vv.addEventListener("resize", lire)
+    return () => vv.removeEventListener("resize", lire)
   }, [])
   // Les fichiers produits ailleurs (publication, autre onglet) arrivent par un rafraîchissement.
   useEffect(() => { setExports(exportsDepart) }, [exportsDepart])
@@ -331,52 +343,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   )
 
   const miseEnPage = (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      {modelesDeLUsage(depart.usage).length > 1 && (
-        <div role="region" aria-labelledby="mp-modele" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h3 id="mp-modele" style={{ margin: 0, fontSize: 14 }}>Style de cette création</h3>
-          <ChoixDuStyle libelle="Styles" titreMasque largeur={64} usage={depart.usage} valeur={versModele ?? serveur.modele_id} onChange={id => setVersModele(id === serveur.modele_id ? null : id)} identite={depart.identite} faits={serveur.faits} desactive={modifie} />
-          {modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de modèle.</p>}
-          {versModele && (() => {
-            const perdues = changerDeModele(local.retouches, modele(versModele, depart.usage)!).perdues
-            return (
-              <div role="status" style={{ fontSize: 13 }}>
-                <p style={{ margin: "0 0 8px" }}>Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <Button size="sm" onClick={confirmerModele}>Prendre ce style</Button>
-                  <Button size="sm" variant="ghost" onClick={() => setVersModele(null)}>Garder l&apos;actuel</Button>
-                </div>
-              </div>
-            )
-          })()}
-        </div>
-      )}
-      {modeleCourant.palette && (
-        <div role="region" aria-labelledby="mp-couleurs" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-          <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs</h3>
-          <Switch label="Prendre les couleurs de ma page" checked={serveur.faits.couleurs === "page"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ couleurs: v ? "page" : "" })} />
-          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
-        </div>
-      )}
-      {modeleCourant.formats.includes("a4") && (
-        <div role="region" aria-labelledby="mp-affiche" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-          <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
-          <Switch label="Fond blanc (imprimante de bureau)" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={v => photoEtQr({ papier: v ? "clair" : "" })} />
-          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
-          {page && <Switch label="QR de votre page en bas de l'affiche" checked={!!serveur.faits.qr} disabled={modifie || !depart.actif || enCours === "photo-qr" || (!serveur.faits.qr && !page.publiee)} onChange={v => photoEtQr({ qr: v })} />}
-          {page && serveur.faits.qr && !page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Ce QR ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
-          {page && serveur.faits.qr && page.qrAJour && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
-          {page && !page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
-        </div>
-      )}
-      {accepteUnePhoto && <ChoixDeLaPhoto page={page} faits={serveur.faits} fige={modifie || !depart.actif} enCours={enCours === "photo-qr"} proposee={photoProposee} onProposee={setPhotoProposee} choisir={photoEtQr} />}
-      {modifie && (modeleCourant.formats.includes("a4") || accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
-      <RetouchesFines format={format} ouvert={fines} onOuvert={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
-        retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} modele={modeleCourant} onRetouches={r => changer({ ...local, retouches: r })} />
-      <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <Button size="sm" variant="ghost" onClick={dupliquer} disabled={!depart.actif}>Dupliquer cette création</Button>
-      </div>
-    </div>
+    <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={serveur.modele_id} modeleCourant={modeleCourant} modifie={modifie}
+      format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele}
+      enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
+      fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
+      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} />
   )
 
   // Publier : une ligne par support, son fichier dessous — télécharger puis dire « c'est publié ».
@@ -409,6 +380,22 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // P1.7 : le numéro de version ne parle que s'il y a eu un avant (déjà publié, ou à relire).
   const versionUtile = serveur.version > 1 && (supports.some(x => x.statut === "publie") || (serveur.alcool && serveur.relu_version !== serveur.version))
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee" || photoAAttester(serveur.faits)
+  // Cahier du 11 déc. (§1) : le geste qui rouvre les fichiers, posé là où l'on voulait
+  // télécharger. Réglé, on passe au point suivant ; plus rien, retour au support d'où l'on venait.
+  const blocage = passee ? null : blocageDeLaCreation({ etat: serveur.etat, aConfirmer: serveur.a_confirmer, version: serveur.version, photoAAttester: photoAAttester(serveur.faits), usage: depart.usage })
+  const retourA = useRef<FormatId | null>(null)
+  const resoudre = () => { if (!blocage) return; retourA.current = format; allerA(blocage.cible) }
+  const cibleDuBlocage = blocage?.cible ?? ""
+  useEffect(() => {
+    const f = retourA.current
+    if (!f) return
+    if (cibleDuBlocage) { allerA(cibleDuBlocage); return }
+    retourA.current = null
+    setPanneau("publier"); setFormat(f); setSelection(null)
+    allerA(`format:${f}`)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cibleDuBlocage, serveur.version])
+  const principale = (oui: boolean) => (oui ? { "data-action-principale": "" } : {})
   // Feuille de partage du téléphone, fichier joint ; la légende part dans le presse-papiers
   // (Instagram n'accepte pas de texte avec une image partagée).
   async function partager(f: FormatId, n: number) {
@@ -447,7 +434,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
       )}
-      {bloque && !modifie && !passee && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Réglez d&apos;abord « Avant de publier », en haut : les fichiers se téléchargent ensuite. L&apos;aperçu reste là pour vérifier.</p>}
+      {blocage && !modifie && (
+        <div role="status" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
+          <span style={{ color: "var(--warning)" }}>Les fichiers s&apos;ouvrent après cette vérification.</span>
+          <Button size="sm" onClick={resoudre}>{blocage.action}</Button>
+        </div>
+      )}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} support{publies > 1 ? "s" : ""} sur {suivis.length}</strong> <span style={{ color: MUTED }}>terminé{publies > 1 ? "s" : ""}</span></>}</span>
@@ -484,7 +476,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           // Le déclarer publié (ou revenir en arrière).
           const actionPublie = (doree: boolean) => s && !passee ? (
             aDeclarer
-              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : "C'est publié"}</Button>
+              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : "C'est publié"}</Button>
               : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
           ) : null
           return (
@@ -520,7 +512,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               {/* P1.6 : sur la ligne de l'affiche, le fond blanc à portée et le geste d'après. */}
               {f === "a4" && !passee && (
                 <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
-                  <button type="button" role="switch" aria-checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onClick={() => photoEtQr({ papier: serveur.faits.papier === "clair" ? "" : "clair" })}
+                  <button type="button" role="switch" aria-checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onClick={() => { setFormat("a4"); setSelection(null); photoEtQr({ papier: serveur.faits.papier === "clair" ? "" : "clair" }) }}
                     style={{ minHeight: 28, padding: "0 8px", borderRadius: 99, cursor: "pointer", fontSize: 12, color: serveur.faits.papier === "clair" ? "var(--ink)" : MUTED, background: serveur.faits.papier === "clair" ? "rgba(201,168,76,0.14)" : "transparent", border: serveur.faits.papier === "clair" ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)" }}>
                     {serveur.faits.papier === "clair" ? "✓ " : ""}Fond blanc
                   </button>
@@ -574,9 +566,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                     {ex?.statut === "pret" ? (
                       <>
                         {bloque
-                          ? <Button size="sm" variant="secondary" disabled title="Réglez d'abord « Avant de publier »">Télécharger</Button>
-                          : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
-                        {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
+                          ? blocage && !modifie
+                            ? <Button size="sm" variant="secondary" onClick={resoudre}>{blocage.action}</Button>
+                            : <Button size="sm" variant="secondary" disabled title="Fichiers fermés">Télécharger</Button>
+                          : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} {...principale(primaire === "telecharger")} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
+                        {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} {...principale(primaire === "partager")} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
                         {repliPartage === `${f}-${n}` && !bloque && (
                           <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
                             Téléchargez l&apos;image, puis ouvrez Instagram.
@@ -585,11 +579,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
                         )}
                       </>
                     ) : ex?.statut === "echec" ? (
-                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
+                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} {...principale(primaire === "reessayer")} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
                     ) : ex?.statut === "en_cours" ? (
                       <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Vérifier</Button></>
                     ) : plusAnnoncee ? null : (
-                      <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
+                      <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} {...principale(primaire === "preparer")} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
                     )}
                     {sur === 1 && actionPublie(primaire === "publie")}
                     {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 13, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
@@ -681,8 +675,14 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // La fenêtre « Agrandir l'aperçu » : le visuel entier, aux proportions du format, sans recadrage.
   const largeurAgrandie = Math.max(160, Math.floor(Math.min(mobile ? ecran - 32 : 560, ((hauteur - (mobile ? 170 : 200)) * FORMATS[format].w) / FORMATS[format].h)))
   const fenetreAgrandie = (
-    <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}`} maxWidth={largeurAgrandie + 48}
+    <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}${serveur.alcool ? ` · version ${serveur.version}` : ""}`} maxWidth={largeurAgrandie + 48}
       footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setAgrandi(false)}>Fermer</Button>}>
+      {(formatsVus.length > 1 || ecrans > 1) && (
+        <div role="group" aria-label="Visuel affiché" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", marginBottom: 10 }}>
+          {formatsVus.map(f => <Button key={f} size="sm" variant={format === f ? "secondary" : "ghost"} aria-pressed={format === f} onClick={() => { setFormat(f); setSelection(null) }}>{FORMATS[f].libelle}</Button>)}
+          {ecrans > 1 && Array.from({ length: ecrans }, (_, i) => <Button key={`e${i}`} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} aria-label={`Écran ${i + 1} sur ${ecrans}`} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
+        </div>
+      )}
       <div style={{ display: "flex", justifyContent: "center" }}>
         <RenduScene scene={scene} largeur={largeurAgrandie} polices={POLICES_APERCU} />
       </div>
@@ -725,7 +725,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           </div>
         )
       })}
-      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} onCorriger={() => { setPanneau("texte"); requestAnimationFrame(() => (document.querySelector<HTMLInputElement>('[data-panneau-studio] input[type="date"]'))?.focus()) }} />}
+      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} onVoir={() => setAgrandi(true)} onCorriger={() => { setPanneau("texte"); requestAnimationFrame(() => (document.querySelector<HTMLInputElement>('[data-panneau-studio] input[type="date"]'))?.focus()) }} />}
       {serveur.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
     </>
   )
@@ -752,7 +752,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         {apercu}
         <div data-panneau-studio>{contenuPanneau}</div>
         {fenetreAgrandie}
-        {actions && (
+        {actions && !clavier && (
           <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "var(--surface-2, #121110)", borderTop: "1px solid var(--line)" }}>
             {actions}
           </div>

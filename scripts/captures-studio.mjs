@@ -24,6 +24,10 @@ const ECRANS = [
   { nom: "editeur-perime", url: "/e2e-harness/studio/creation?cas=perime" },
   { nom: "editeur-conflit", url: "/e2e-harness/studio/creation?cas=conflit" },
   { nom: "editeur-retiree", url: "/e2e-harness/studio/creation?cas=retiree" },
+  // Cahier du 11 déc. : Style d'un format non imprimé, et la saisie d'un plat.
+  { nom: "editeur-pret-style", url: "/e2e-harness/studio/creation?cas=pret", onglet: "Style" },
+  { nom: "editeur-alcool-style", url: "/e2e-harness/studio/creation?cas=alcool", onglet: "Style" },
+  { nom: "creer-plat", url: "/e2e-harness/studio", onglet: "Créer", radio: /^Plat du jour/ },
 ]
 
 const navigateur = await chromium.launch()
@@ -34,6 +38,7 @@ for (const l of LARGEURS) {
   for (const e of ECRANS) {
     await page.goto(base + e.url, { waitUntil: "networkidle" })
     if (e.onglet) await page.getByRole("tab", { name: e.onglet, exact: true }).click()
+    if (e.radio) await page.getByRole("radio", { name: e.radio }).first().click()
     await page.waitForTimeout(400)
     // Défilement horizontal = défaut (critère du cahier).
     const deborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

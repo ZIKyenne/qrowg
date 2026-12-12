@@ -235,3 +235,33 @@ describe("changementDeDate : la différence qui se dit, ou rien", () => {
     expect(changementDeDate(null, { date: "2026-12-19" }, jour)).toBeNull()
   })
 })
+
+import { blocageDeLaCreation } from "./parcours"
+
+describe("blocageDeLaCreation : le geste qui rouvre les fichiers", () => {
+  it("rien ne bloque : null", () => {
+    expect(blocageDeLaCreation({ etat: "pret", version: 2 })).toBeNull()
+    expect(blocageDeLaCreation({ etat: "ecarte", version: 2 })).toBeNull()
+  })
+  it("le geste dit l'objet exact de la vérification", () => {
+    expect(blocageDeLaCreation({ etat: "a_confirmer", aConfirmer: ["date"], version: 1 })).toEqual({ cible: "date", action: "Vérifier la date" })
+    expect(blocageDeLaCreation({ etat: "a_confirmer", aConfirmer: ["heure"], version: 1 })?.action).toBe("Vérifier l'heure")
+    expect(blocageDeLaCreation({ etat: "a_confirmer", aConfirmer: ["date", "heure"], version: 1 })?.action).toBe("Vérifier la date et l'heure")
+  })
+  it("la relecture nomme la version : relire la 3 ne vaut pas pour la 4", () => {
+    expect(blocageDeLaCreation({ etat: "a_relire", version: 3 })).toEqual({ cible: "alcool", action: "Relire la version 3" })
+  })
+  it("même ordre qu'« À faire » : retrait, conflit, date, alcool, photo", () => {
+    expect(blocageDeLaCreation({ etat: "source_annulee", version: 1, usage: "soiree", photoAAttester: true })?.cible).toBe("retrait")
+    expect(blocageDeLaCreation({ etat: "conflit", version: 1, photoAAttester: true })?.cible).toBe("conflit")
+    expect(blocageDeLaCreation({ etat: "a_relire", version: 1, photoAAttester: true })?.cible).toBe("alcool")
+    expect(blocageDeLaCreation({ etat: "pret", version: 1, photoAAttester: true })).toEqual({ cible: "photo", action: "Confirmer la photo" })
+  })
+  it("chaque cible a sa rangée dans l'éditeur (data-cible), comme les liens d'« À faire »", () => {
+    for (const etat of ["source_annulee", "conflit", "a_confirmer", "a_relire"]) {
+      const b = blocageDeLaCreation({ etat, version: 1 })!
+      const e = prochaineEtape({ etat, aConfirmer: ["date"], aFaire: [] })!
+      expect(b.cible).toBe(e.cible)
+    }
+  })
+})

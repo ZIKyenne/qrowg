@@ -15,7 +15,7 @@ import type { Usage } from "@/lib/studio/changements"
 import { photoAAttester, ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import { attesterPhoto, confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
 
-type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void }
+type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void; /** Voir les visuels de cette version (aperçu agrandi) : regarder n'est pas relire. */ onVoir?: () => void }
 
 // Chaque décision est une rangée compacte d'un même volet repliable « Avant de
 // publier » : replié, il dit en une ligne ce qui reste à régler, sans manger la page.
@@ -23,7 +23,7 @@ type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: b
 const carte = { padding: "8px 12px", fontSize: 13, display: "flex", flexWrap: "wrap" as const, alignItems: "center", justifyContent: "space-between", gap: "6px 12px", borderTop: "1px solid var(--line)" }
 const ligne = { display: "flex", gap: 8, flexWrap: "wrap" as const, alignItems: "center" }
 
-export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj, onCorriger }: Props) {
+export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj, onCorriger, onVoir }: Props) {
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
   const [nouvelleDate, setNouvelleDate] = useState("")
@@ -116,7 +116,10 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
       {relecture && serveur.etat !== "source_annulee" && serveur.etat !== "ecarte" && (
         <div role="alert" data-cible="alcool" style={carte}>
           <span><strong>Alcool</strong> : relisez texte, mention sanitaire et visuel. <span style={{ color: "var(--muted)" }}>QRowg ne vérifie pas la conformité à la loi.</span></span>
-          <span><Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button></span>
+          <span style={ligne}>
+            {onVoir && <Button size="sm" variant="ghost" onClick={onVoir} aria-haspopup="dialog">Voir les visuels</Button>}
+            <Button size="sm" variant="secondary" disabled={modifie} loading={enCours === "relu"} onClick={() => agir("relu", () => marquerRelu(projetId, serveur.version))}>J&apos;ai relu la version {serveur.version}</Button>
+          </span>
           {attendre}
         </div>
       )}

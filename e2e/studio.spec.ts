@@ -89,10 +89,16 @@ test.describe("Studio", () => {
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toBeVisible()
     const publie = page.getByRole("button", { name: "C'est publié" }).first()
     await expect(publie).toBeDisabled()
-    // Aucun fichier ne sort tant que la date n'est pas confirmée : bouton grisé, pas de lien, pas de .zip.
-    await expect(page.getByRole("button", { name: /Télécharger/ }).first()).toBeDisabled()
+    // Aucun fichier ne sort tant que la date n'est pas confirmée : pas de lien, pas de .zip ; à la place
+    // de « Télécharger », le geste qui débloque (cahier du 11 déc., §1).
     await expect(page.getByRole("link", { name: /Télécharger/ })).toHaveCount(0)
-    await expect(page.getByText("Réglez d'abord « Avant de publier »")).toBeVisible()
+    await expect(page.getByRole("button", { name: /^Télécharger$/ })).toHaveCount(0)
+    const verifier = page.getByRole("status").filter({ hasText: "Les fichiers s'ouvrent après cette vérification." }).getByRole("button", { name: "Vérifier la date" })
+    await expect(verifier).toBeVisible()
+    // Plus de « Réglez d'abord… en haut » : le bouton mène au point, focus sur la confirmation.
+    await expect(page.getByText(/Réglez d.abord/)).toHaveCount(0)
+    await verifier.click()
+    await expect(page.getByRole("button", { name: /^Confirmer le / })).toBeFocused()
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-editeur-${info.project.name}.png`, fullPage: true })
   })
@@ -264,11 +270,22 @@ test.describe("Studio", () => {
   })
 
   // UX §6.2 : chaque état de l'éditeur dit son geste, et « À faire » y mène directement (?ouvrir=…).
-  test("UX §6.2 relecture alcool : les fichiers restent fermés, le focus est sur la relecture", async ({ page }) => {
+  test("UX §6.2 relecture alcool : les fichiers restent fermés, on regarde les visuels avant de dire « relu »", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=alcool&ouvrir=alcool")
     const relu = page.getByRole("button", { name: "J'ai relu la version 1" })
-    await expect(relu).toBeFocused()
-    await expect(page.getByText(/Réglez d.abord « Avant de publier »/)).toBeVisible()
+    await expect(relu).toBeVisible()
+    // Le focus va à « Voir les visuels » : regarder d'abord, et regarder ne vaut pas relecture.
+    const voir = page.getByRole("button", { name: "Voir les visuels" })
+    await expect(voir).toBeFocused()
+    await voir.click()
+    const fenetre = page.getByRole("dialog")
+    await expect(fenetre).toContainText("version 1")
+    const formats = fenetre.getByRole("group", { name: "Visuel affiché" })
+    await formats.getByRole("button", { name: "Post", exact: true }).click()
+    await expect(formats.getByRole("button", { name: "Post", exact: true })).toHaveAttribute("aria-pressed", "true")
+    await page.keyboard.press("Escape")
+    await expect(relu).toBeEnabled()
+    await expect(page.getByRole("status").filter({ hasText: "Les fichiers s'ouvrent après cette vérification." }).getByRole("button", { name: "Relire la version 1" })).toBeVisible()
     await expect(page.locator("a, button").filter({ hasText: /^Télécharger$/ }).and(page.locator(":not([disabled])"))).toHaveCount(0)
   })
 
@@ -283,7 +300,7 @@ test.describe("Studio", () => {
     await page.goto("/e2e-harness/studio/creation?cas=conflit&ouvrir=conflit")
     await expect(page.getByRole("button", { name: "Garder le texte de la page" })).toBeFocused()
     await expect(page.getByRole("button", { name: "Garder ma correction" })).toBeVisible()
-    await expect(page.getByText(/Réglez d.abord « Avant de publier »/)).toBeVisible()
+    await expect(page.getByRole("status").filter({ hasText: "Les fichiers s'ouvrent après cette vérification." }).getByRole("button", { name: "Choisir quel texte garder" })).toBeVisible()
   })
 
   test("UX §6.2 annonce retirée : on dit ce qui reste à retirer et on propose d'annoncer", async ({ page }) => {
