@@ -80,7 +80,7 @@ function carteEncadree(format: FormatId, opts: { grosPrix: boolean; double: bool
 const pied = (format: FormatId, y: (f: number) => number, w = 0.76, x = 0.12, align: "center" | "left" = "center"): Element[] => [
   { id: "message", libelle: "Message", genre: "texte", champ: "message", siVide: "masquer", x, y: y(0.795), w, h: y(0.85) - y(0.795), taille: 0.03, lignes: 2, couleur: "texte", align },
   { id: "nom", libelle: "Nom du commerce", genre: "texte", champ: signature(format), x, y: y(0.86), w, h: y(0.915) - y(0.86), taille: format === "a4" ? 0.045 : 0.036, lignes: 1, police: "titre", poids: 600, couleur: "texte", align },
-  { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x, y: y(0.925), w, h: y(0.975) - y(0.925), taille: 0.022, lignes: 2, couleur: "discret", align },
+  { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x, y: y(0.92), w, h: y(0.985) - y(0.92), taille: 0.026, lignes: 2, couleur: "discret", align },
 ]
 
 // ── Composition « photo » : la photo en haut, l'annonce dessous ─────────────
@@ -259,7 +259,7 @@ const programmeAgenda: Modele = {
     els.push(
       { id: "message", libelle: "Message", genre: "texte", champ: "message", siVide: "masquer", x: 0.09, y: haut + h * 0.83, w: 0.82, h: h * 0.05, taille: 0.03, lignes: 2, couleur: "texte", align: "left" },
       { id: "signature", libelle: "Signature", genre: "texte", champ: signature(format), x: 0.09, y: haut + h * 0.885, w: 0.82, h: h * 0.045, taille: format === "a4" ? 0.042 : 0.034, lignes: 1, poids: 600, couleur: "texte", align: "left" },
-      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.09, y: haut + h * 0.935, w: 0.82, h: h * 0.045, taille: 0.022, lignes: 2, couleur: "discret", align: "left" },
+      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.09, y: haut + h * 0.932, w: 0.82, h: h * 0.06, taille: 0.026, lignes: 2, couleur: "discret", align: "left" },
     )
     return els
   },

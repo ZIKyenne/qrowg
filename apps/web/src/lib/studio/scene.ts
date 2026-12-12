@@ -296,7 +296,14 @@ export function composer(
  * pour le grand. Une story de 1080 px se lit sur un écran d'environ 390 px :
  * « grand » = 6 % de la largeur au moins (≈ 24 px affichés), 4,8 % en gras.
  */
-export function seuilDeLecture(e: Pick<ElementPose, "taille" | "poids">, largeur: number): number {
+/**
+ * Les informations qu'on vient chercher (date, heure, prix, réouverture…) : jamais le seuil « grand texte ».
+ * Cahier Studio §6 — une date rouge sur bordeaux passait à 3:1 et ressortait mal sur un téléphone.
+ */
+export const INFOS_CLES: ReadonlySet<string> = new Set(["date_phrase", "rappel_heure", "prix", "reouverture", "details", "effet"])
+
+export function seuilDeLecture(e: Pick<ElementPose, "taille" | "poids"> & { id?: string }, largeur: number): number {
+  if (e.id && INFOS_CLES.has(e.id)) return 4.5
   const t = e.taille / largeur
   return t >= 0.06 || (e.poids === 600 && t >= 0.048) ? 3 : 4.5
 }
@@ -334,11 +341,64 @@ export function lisibles(poses: readonly ElementPose[], fondScene: string, large
     for (const py of ys) for (const px of [x0 + 2, x0 + larg / 2, x0 + larg - 2]) {
       sous.push(poses.slice(0, i).filter(x => x.genre !== "texte" && x.genre !== "qr" && (x.fond || x.degrade || x.genre === "photo") && contient(x, px, py)).pop() ?? null)
     }
-    if (sous.some(x => x && (x.genre === "photo" || x.degrade || (x.opacite ?? 1) < 1 || x.rotation))) return e
-    const fonds = [...new Set(sous.map(x => x?.fond ?? fondScene))]
+    if (sous.some(x => x && (x.genre === "photo" || x.rotation))) return e
+    let fonds: string[]
+    if (sous.some(x => x && (x.degrade || (x.opacite ?? 1) < 1))) {
+      // Un dégradé ou un voile sous le texte : on ne savait pas le mesurer, on laissait. Pour une
+      // information clé (date, heure, prix), on compose les teintes qu'il prend réellement à ces points.
+      if (!INFOS_CLES.has(e.id)) return e
+      const t = ys.flatMap(py => [x0 + 2, x0 + larg / 2, x0 + larg - 2].map(px => teintesSous(poses.slice(0, i), px, py, fondScene)))
+      if (t.some(x => !x)) return e
+      fonds = [...new Set(t.flat() as string[])]
+    } else fonds = [...new Set(sous.map(x => x?.fond ?? fondScene))]
     const couleur = couleurQuiTient(e.couleur, fonds, seuilDeLecture(e, largeur))
     return couleur === e.couleur ? e : { ...e, couleur }
   })
+}
+
+type Rgba = [number, number, number, number]
+const STOP = /rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/g
+const hexa = (h: string): Rgba | null => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h.length === 4 ? `#${[...h.slice(1)].map(x => x + x).join("")}` : h)
+  return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)).concat(1) as Rgba : null
+}
+const enHexa = (c: number[]) => "#" + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, "0")).join("")
+const sur = (haut: Rgba, bas: number[], a: number) => [0, 1, 2].map(k => haut[k] * haut[3] * a + bas[k] * (1 - haut[3] * a))
+
+/**
+ * Les teintes que prend le fond à un point : chaque couche (aplat, voile, dégradé échantillonné en cinq
+ * pas) composée sur les précédentes. `null` si une couche ne se calcule pas (photo, rotation). Module PUR.
+ */
+export function teintesSous(couches: readonly ElementPose[], px: number, py: number, fondScene: string): string[] | null {
+  let teintes: number[][] = [hexa(fondScene) ?? [0, 0, 0]]
+  for (const x of couches) {
+    if (x.genre === "texte" || x.genre === "qr" || !contient(x, px, py)) continue
+    if (x.genre === "photo" || x.rotation) return null
+    const a = x.opacite ?? 1
+    let haut: Rgba[]
+    if (x.degrade) {
+      const stops = [...x.degrade.matchAll(STOP)].map(m => [+m[1], +m[2], +m[3], +m[4]] as Rgba)
+      if (stops.length < 2) return null
+      const [d, v] = [stops[0], stops[stops.length - 1]]
+      // La position exacte du point dans le dégradé quand on la connaît (vertical, ou radial depuis le centre,
+      // arrêt à 70 % comme dans `composer`) ; sinon tout l'éventail, en cinq pas.
+      const angle = /^linear-gradient\((\d+)deg/.exec(x.degrade)?.[1]
+      // CSS « circle at center » : le rayon va jusqu'au coin le plus loin (demi-diagonale).
+      const rayon = Math.hypot(x.w / 2, x.h / 2) * 0.7
+      const pos = x.degrade.startsWith("radial-gradient")
+        ? (rayon ? Math.hypot(px - x.x - x.w / 2, py - x.y - x.h / 2) / rayon : 1)
+        : angle === "180" ? (py - x.y) / x.h : angle === "0" ? 1 - (py - x.y) / x.h : null
+      const pas = pos == null ? [0, 0.25, 0.5, 0.75, 1] : [Math.max(0, Math.min(1, pos))]
+      haut = pas.map(k => d.map((c, j) => c + (v[j] - c) * k) as Rgba)
+    } else if (x.fond) {
+      const h = hexa(x.fond)
+      if (!h) return null
+      haut = [h]
+    } else continue
+    teintes = teintes.flatMap(b => haut.map(h => sur(h, b, a)))
+    teintes = [...new Map(teintes.map(t => [enHexa(t), t])).values()].slice(0, 60)
+  }
+  return [...new Set(teintes.map(enHexa))]
 }
 
 export type Alerte = { element: string; niveau: "bloquant" | "attention"; phrase: string }

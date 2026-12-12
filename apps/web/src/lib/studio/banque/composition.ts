@@ -80,6 +80,10 @@ const ECHELLE_MAX = 1.55
 
 type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lignes: number; echelle?: number; etiquette?: boolean }
 
+/** Tailles plancher du pied, en fraction de la largeur (formats écran). */
+export const NOM_MIN = 0.028
+export const MENTION_TAILLE = 0.026
+
 const L = (id: string, role: RoleTexte, lignes: number, o: Partial<Ligne> = {}): Ligne => ({ id, champ: id, role, lignes, ...o })
 
 /** Ce que dit chaque annonce, dans l'ordre de lecture. Les identifiants sont ceux des faits (retouches portables). */
@@ -177,7 +181,9 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   const fabriquerPied = (s: number): Bloc => {
     const els: ((y: number) => Element)[] = []
     let h = 0
-    const sig = t.textes.signature
+    // Cahier §6 : le nom du commerce reste lisible sur un téléphone (≈ 10 px affichés), quel que soit le style
+    // — même quand la composition entière se réduit (`s` < 1) pour tenir.
+    const sig = format === "a4" ? t.textes.signature : { ...t.textes.signature, taille: Math.max(t.textes.signature.taille, NOM_MIN / s) }
     const nomChamp = format === "a4" ? "nom" : "signature"
     if (qr) {
       const cote = Math.max(QR_COTE_MIN.a4, 0.16)
@@ -205,7 +211,8 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
       }
     }
     if (!textes || (textes.mention ?? "").trim()) {
-      const st = { ...t.textes.discret, taille: 0.022, majuscules: false, espacement: 0 }
+      // La mention sanitaire : entière, et lisible à l'usage (≈ 9,5 px sur un écran de 360) ; l'A4 imprimé garde 0,022.
+      const st = { ...t.textes.discret, taille: format === "a4" ? 0.022 : MENTION_TAILLE, majuscules: false, espacement: 0 }
       const m = mesurer(textes?.mention ?? "Mention", st, t.polices, w * W, st.taille * W, 2)
       const y0 = h + 0.008
       els.push(y => ({ id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x, y: y + y0, w, h: (m.h / H) * 1.04, ...style(st, 1), lignes: 2, align }))

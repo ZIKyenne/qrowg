@@ -254,7 +254,7 @@ function dispositionRappel(): Element[] {
     { id: "titre", libelle: "Nom de la soirée", genre: "texte", champ: "titre", x: 0.1, y: haut + h * 0.34, w: 0.8, h: h * 0.24, taille: 0.1, lignes: 3, police: "titre", poids: 600, couleur: "texte" },
     { id: "rappel_heure", libelle: "Heure", genre: "texte", champ: "rappel_heure", siVide: "masquer", x: 0.1, y: haut + h * 0.6, w: 0.8, h: h * 0.08, taille: 0.06, lignes: 1, poids: 600, couleur: "accent" },
     { id: "infos", libelle: "Tarif et lieu", genre: "texte", champ: "infos", siVide: "masquer", x: 0.1, y: haut + h * 0.69, w: 0.8, h: h * 0.07, taille: 0.038, lignes: 2, couleur: "discret" },
-    { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.1, y: haut + h * 0.79, w: 0.8, h: h * 0.05, taille: 0.024, lignes: 2, couleur: "discret" },
+    { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.1, y: haut + h * 0.785, w: 0.8, h: h * 0.065, taille: 0.026, lignes: 2, couleur: "discret" },
     { id: "signature", libelle: "Signature", genre: "texte", champ: "signature", x: 0.1, y: haut + h * 0.88, w: 0.8, h: h * 0.07, taille: 0.036, lignes: 2, poids: 600, couleur: "texte" },
   ]
 }
@@ -284,7 +284,7 @@ const soireeAffiche: Modele = {
       { id: "infos", libelle: "Tarif et lieu", genre: "texte", champ: "infos", siVide: "masquer", x: 0.12, y: haut + h * 0.74, w: 0.76, h: h * 0.05, taille: 0.034, lignes: 2, couleur: "discret" },
       { id: "message", libelle: "Message", genre: "texte", champ: "message", siVide: "masquer", x: 0.12, y: haut + h * 0.79, w: 0.76, h: h * 0.05, taille: 0.03, lignes: 2, couleur: "texte" },
       { id: "nom", libelle: "Nom du commerce", genre: "texte", champ: a4 ? "nom" : "signature", x: 0.12, y: haut + h * 0.86, w: 0.76, h: h * 0.05, taille: a4 ? 0.045 : 0.036, lignes: 1, police: "titre", poids: 600, couleur: "texte" },
-      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.12, y: haut + h * 0.92, w: 0.76, h: h * 0.05, taille: 0.022, lignes: 2, couleur: "discret" },
+      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.1, y: haut + h * 0.915, w: 0.8, h: h * 0.065, taille: 0.026, lignes: 2, couleur: "discret" },
     ]
   },
 }
@@ -312,7 +312,7 @@ const soireeMessage: Modele = {
       { id: "infos", libelle: "Tarif et lieu", genre: "texte", champ: "infos", siVide: "masquer", x: 0.09, y: haut + h * 0.76, w: 0.82, h: h * 0.05, taille: 0.034, lignes: 2, couleur: "discret", align: "left" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.09, y: haut + h * 0.84, w: 0.82, h: 0.002, fond: "discret", verrouille: true },
       { id: "signature", libelle: "Signature", genre: "texte", champ: "signature", x: 0.09, y: haut + h * 0.86, w: 0.82, h: h * 0.05, taille: 0.034, lignes: 1, poids: 600, couleur: "texte", align: "left" },
-      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.09, y: haut + h * 0.92, w: 0.82, h: h * 0.05, taille: 0.022, lignes: 2, couleur: "discret", align: "left" },
+      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.09, y: haut + h * 0.915, w: 0.82, h: h * 0.065, taille: 0.026, lignes: 2, couleur: "discret", align: "left" },
     ]
   },
 }
@@ -367,7 +367,7 @@ const programmeListe: Modele = {
     els.push(
       { id: "message", libelle: "Message", genre: "texte", champ: "message", siVide: "masquer", x: 0.1, y: haut + h * 0.83, w: 0.8, h: h * 0.05, taille: 0.03, lignes: 2, couleur: "texte" },
       { id: "signature", libelle: "Signature", genre: "texte", champ: format === "a4" ? "nom" : "signature", x: 0.1, y: haut + h * 0.885, w: 0.8, h: h * 0.045, taille: format === "a4" ? 0.042 : 0.034, lignes: 1, police: "titre", poids: 600, couleur: "texte" },
-      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.1, y: haut + h * 0.935, w: 0.8, h: h * 0.045, taille: 0.022, lignes: 2, couleur: "discret" },
+      { id: "mention", libelle: "Mention sanitaire", genre: "texte", champ: "mention", siVide: "masquer", x: 0.1, y: haut + h * 0.932, w: 0.8, h: h * 0.06, taille: 0.026, lignes: 2, couleur: "discret" },
     )
     return els
   },
