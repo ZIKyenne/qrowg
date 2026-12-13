@@ -202,8 +202,9 @@ describe("le rapport du lundi", () => {
 })
 
 describe("le rapport de l'abonnement", () => {
+  // Les rapports détaillés sont un droit du plan (Établissement et au-delà).
   const abonner = (n: number) => {
-    commercants(n)
+    commercants(n, () => ({ plan: "pro" }))
     for (let i = 0; i < n; i++) banc.base.report_subscriptions.push({ id: `r_${i}`, user_id: `u_${String(i).padStart(2, "0")}`, email: `c${i}@exemple.fr`, frequency: "weekly", enabled: true, last_sent_at: null })
   }
 
@@ -265,6 +266,24 @@ describe("le rapport de l'abonnement", () => {
     await tache(abonnes, "/api/reports/send")
     expect(banc.base.report_subscriptions[0].last_sent_at).toBeNull()
     expect(dernier()).toMatchObject({ statut: "erreur" })
+  })
+
+  it("le rapport part à l'adresse du COMPTE, jamais à celle écrite sur la ligne d'abonnement", async () => {
+    // L'utilisateur peut écrire sa ligne d'abonnement lui-même (droits en base) :
+    // un rapport signé QRowg ne doit pas partir à l'adresse de son choix.
+    abonner(1)
+    banc.base.report_subscriptions[0].email = "victime@ailleurs.fr"
+    await tache(abonnes, "/api/reports/send")
+    expect(banc.envois.map(e => e.to)).toEqual(["c0@exemple.fr"])
+  })
+
+  it("un compte dont le plan n'inclut pas les rapports n'en reçoit pas, même abonné en base", async () => {
+    abonner(2)
+    banc.base.profiles[1].plan = "free"
+    await tache(abonnes, "/api/reports/send")
+    expect(banc.envois.map(e => e.to)).toEqual(["c0@exemple.fr"])
+    expect(banc.base.report_subscriptions[1].last_sent_at).toBeNull()
+    expect(dernier().detail).toContain("1 plan sans rapports détaillés")
   })
 
   it("les abonnements illisibles : erreur, pas « aucun abonnement actif »", async () => {

@@ -1,4 +1,5 @@
 import { peutRecevoir } from "./consentementEmail"
+import { canDynStats } from "./plans"
 // rapportHebdo.ts — deux rapports hebdomadaires, deux interrupteurs, deux chiffres.
 //
 // Relevé du 14 septembre. `vercel.json` planifie DEUX tâches qui envoient chacune
@@ -36,12 +37,13 @@ import { peutRecevoir } from "./consentementEmail"
 /** La clé de la préférence, telle que l'écran Réglages l'écrit. */
 export const PREFERENCE_HEBDO = "weekly_report"
 
-export type RaisonNonEnvoi = "desactive" | "deja_couvert" | "sans_adresse" | null
+export type RaisonNonEnvoi = "desactive" | "deja_couvert" | "sans_adresse" | "hors_plan" | null
 
 export const LIBELLE_RAISON: Record<Exclude<RaisonNonEnvoi, null>, string> = {
   desactive: "rapport coupé dans les Réglages",
   deja_couvert: "déjà couvert par son abonnement",
   sans_adresse: "sans adresse e-mail",
+  hors_plan: "plan sans rapports détaillés",
 }
 
 type Preferences = Record<string, unknown> | null | undefined
@@ -84,8 +86,12 @@ export function raisonDuRapportAbonne(p: {
   email?: string | null
   preferences?: Preferences
   frequence?: string | null
+  /** Le plan du compte, lu par la tâche : la ligne d'abonnement peut avoir été
+   *  écrite directement en base, sans passer par le contrôle de la route. */
+  plan?: string | null
 }): RaisonNonEnvoi {
   if (!adresse(p.email)) return "sans_adresse"
+  if (p.plan !== undefined && !canDynStats(p.plan)) return "hors_plan"
   if (p.frequence === "weekly" && hebdoDesactive(p.preferences)) return "desactive"
   return null
 }

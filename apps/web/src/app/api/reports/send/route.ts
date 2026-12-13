@@ -124,9 +124,9 @@ export async function GET(req: NextRequest) {
 
     // 1. Récupérer les abonnements actifs à traiter
     const now = new Date()
-    const subs = await toutesLesLignes<{ id: string; user_id: string; email: string; frequency: string; last_sent_at: string | null }>((de, a) => supabase
+    const subs = await toutesLesLignes<{ id: string; user_id: string; frequency: string; last_sent_at: string | null }>((de, a) => supabase
       .from("report_subscriptions")
-      .select("id, user_id, email, frequency, last_sent_at")
+      .select("id, user_id, frequency, last_sent_at")
       .eq("enabled", true)
       .in("frequency", frequencyParam ? [frequencyParam] : ["weekly", "monthly"])
       .order("id").range(de, a))
@@ -158,7 +158,7 @@ export async function GET(req: NextRequest) {
 
         const { data: profile, error: lectureProfil } = await supabase
           .from("profiles")
-          .select("full_name, email, preferences")
+          .select("full_name, email, preferences, plan")
           .eq("id", sub.user_id)
           .maybeSingle()
         // Sans profil lu, l'interrupteur des Réglages valait « activé » (opt-out) :
@@ -167,7 +167,12 @@ export async function GET(req: NextRequest) {
 
         // L'interrupteur « Rapport hebdomadaire » des Réglages gouverne les deux
         // tâches : sans cela l'écran Réglages ment à qui le coupe (lot v91).
-        const refus = raisonDuRapportAbonne({ email: sub.email, preferences: (profile as any)?.preferences, frequence: sub.frequency })
+        // Le destinataire est celui du COMPTE, jamais la colonne de la ligne
+        // d'abonnement : l'utilisateur peut écrire cette ligne lui-même (droits
+        // en base), et un rapport signé QRowg partait à l'adresse de son choix.
+        // Le plan aussi est relu ici : la route n'est pas le seul chemin d'écriture.
+        const destinataire = (profile as any)?.email as string | null | undefined
+        const refus = raisonDuRapportAbonne({ email: destinataire, preferences: (profile as any)?.preferences, frequence: sub.frequency, plan: (profile as any)?.plan ?? null })
         if (refus) { ignorer(refus); continue }
 
         // Périmètre : les pages du compte ET celles des équipes dont il est
@@ -288,7 +293,7 @@ export async function GET(req: NextRequest) {
           },
           body: JSON.stringify({
             from:    EMAIL_FROM,
-            to:      [sub.email],
+            to:      [destinataire as string],   // écarté plus haut s’il manque (raisonDuRapportAbonne)
             subject: `📊 Votre rapport ${sub.frequency === "weekly" ? "hebdomadaire" : "mensuel"} QRowg`,
             html,
             text: texteDeLEmail(html),
@@ -313,7 +318,7 @@ export async function GET(req: NextRequest) {
           .select("id")
         if (noteErr || !note?.length) errors.push(`date d'envoi non enregistrée (${sub.id}) : ${noteErr?.message ?? "aucune ligne"}`)
       } catch (e: any) {
-        errors.push(sansAdresses(`${sub.email}: ${e.message}`))
+        errors.push(sansAdresses(`${sub.id}: ${e.message}`))
       }
     }
 

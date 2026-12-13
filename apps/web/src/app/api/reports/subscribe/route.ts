@@ -12,25 +12,27 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
 
-    const body = await req.json()
-    const { frequency, enabled } = body as {
-      frequency: "weekly" | "monthly"
-      enabled: boolean
-    }
+    const body = await req.json().catch(() => null)
+    const { frequency, enabled } = (body ?? {}) as { frequency?: unknown; enabled?: unknown }
 
-    if (!["weekly", "monthly"].includes(frequency)) {
+    if (frequency !== "weekly" && frequency !== "monthly") {
       return NextResponse.json({ error: "Fréquence invalide" }, { status: 400 })
     }
+    // Sans `enabled`, le contrôle du plan était sauté et l'upsert laissait la base
+    // poser son défaut (true) : un compte gratuit s'abonnait en l'omettant.
+    if (typeof enabled !== "boolean") {
+      return NextResponse.json({ error: "État invalide" }, { status: 400 })
+    }
 
-    // L'adresse est TOUJOURS celle du compte. Avant, `email` était accepté tel
-    // quel dans le corps : un rapport hebdomadaire signé QRowg pouvait être
-    // adressé à n'importe qui.
+    // L'adresse est TOUJOURS celle de la connexion. Avant, `email` était accepté
+    // tel quel dans le corps, puis lu dans `profiles.email` — que l'utilisateur
+    // peut réécrire : un rapport signé QRowg pouvait être adressé à n'importe qui.
     const { data: profile } = await supabase
       .from("profiles")
-      .select("email, plan")
+      .select("plan")
       .eq("id", user.id)
       .single()
-    const targetEmail = profile?.email
+    const targetEmail = user.email
 
     // Audit du 14 novembre 2026 (E) : seul l'écran vérifiait le plan. Un appel
     // direct abonnait n'importe quel compte. Se DÉSABONNER reste toujours permis.

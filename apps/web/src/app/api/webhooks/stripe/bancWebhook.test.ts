@@ -19,7 +19,8 @@ const banc = vi.hoisted(() => {
   return {
     base: {} as Record<string, Record<string, any>[]>,
     refus: new Set<string>(),                       // « table.operation » refusées par la base
-    envoyes: [] as { to: string; subject: string }[],
+    absentes: new Set<string>(),                    // « table.colonne » pas encore créées (migration en retard)
+    envoyes: [] as { to: string; subject: string; html?: string }[],
   }
 })
 afterAll(() => { vi.unstubAllEnvs() })
@@ -30,10 +31,13 @@ afterAll(() => { vi.unstubAllEnvs() })
 const UNIQUES: Record<string, string[]> = { subscriptions: ["id", "user_id", "stripe_subscription_id"] }
 function requete(table: string) {
   const filtres: [string, unknown][] = []
-  let op: "select" | "update" | "upsert" = "select", patch: Record<string, any> = {}, conflit = "id", tete = false
+  let op: "select" | "update" | "upsert" = "select", patch: Record<string, any> = {}, conflit = "id", tete = false, colonnes = ""
   const lignes = () => (banc.base[table] ??= []).filter(l => filtres.every(([c, v]) => l[c] === v))
   const executer = (): { data: any; error: any; count?: number } => {
     if (banc.refus.has(`${table}.${op}`)) return { data: null, error: { message: `refusé par le banc (${table}.${op})` } }
+    // Comme Postgres : nommer une colonne qui n'existe pas encore est refusé (42703).
+    const manque = colonnes.split(",").map(c => c.trim()).find(c => banc.absentes.has(`${table}.${c}`))
+    if (manque) return { data: null, error: { code: "42703", message: `column ${table}.${manque} does not exist` } }
     if (op === "update") { const ls = lignes(); ls.forEach(l => Object.assign(l, patch)); return { data: null, error: null } }
     if (op === "upsert") {
       const t = (banc.base[table] ??= [])
@@ -55,7 +59,7 @@ function requete(table: string) {
   }
   const une = async () => { const r = executer(); return { ...r, data: r.data?.[0] ?? null } }
   const q: any = {
-    select(_c?: string, o?: { head?: boolean }) { if (o?.head) tete = true; return q },
+    select(c?: string, o?: { head?: boolean }) { colonnes = c ?? ""; if (o?.head) tete = true; return q },
     update(p: Record<string, any>) { op = "update"; patch = p; return q },
     upsert(p: Record<string, any>, o?: { onConflict?: string }) { op = "upsert"; patch = p; conflit = o?.onConflict ?? "id"; return q },
     eq(c: string, v: unknown) { filtres.push([c, v]); return q },
@@ -68,7 +72,7 @@ function requete(table: string) {
 }
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ from: (t: string) => requete(t) }) }))
 vi.mock("resend", () => ({
-  Resend: class { emails = { send: async (m: { to: string; subject: string }) => { banc.envoyes.push({ to: m.to, subject: m.subject }); return { data: { id: "e" }, error: null } } } },
+  Resend: class { emails = { send: async (m: { to: string; subject: string; html?: string }) => { banc.envoyes.push({ to: m.to, subject: m.subject, html: m.html }); return { data: { id: "e" }, error: null } } } },
 }))
 
 // ── Les événements, à la forme de Stripe ──────────────────────────────────────
@@ -102,6 +106,7 @@ beforeEach(() => {
     subscriptions: [], instant_qrs: [], qr_codes: [],
   }
   banc.refus.clear()
+  banc.absentes.clear()
   banc.envoyes.length = 0
   vi.spyOn(console, "warn").mockImplementation(() => {})
   vi.spyOn(console, "error").mockImplementation(() => {})
@@ -270,6 +275,70 @@ describe("partir, et ce qui s'éteint", () => {
     expect(profil().plan).toBe("pro")
     expect(abo()[0].cancel_at_period_end).toBe(true)
     expect(banc.envoyes).toHaveLength(1)
+  })
+})
+
+describe("retour au gratuit, jours offerts déjà écoulés (U1)", () => {
+  // Au rendu, TOUTES ses pages passent en pause, même celle que le quota garde :
+  // l'e-mail le dit, au lieu d'inviter à « choisir ses pages actives ».
+  const ilYa = (jours: number) => new Date(Date.now() - jours * 86_400_000).toISOString()
+  const abonneDepuisLongtemps = (pages: string[]) => {
+    profil().plan = "pro"
+    profil().free_published_since = ilYa(90)
+    banc.base.subscriptions.push({ user_id: "u1", stripe_subscription_id: "sub_A", status: "active", plan: "pro" })
+    banc.base.qr_codes = pages.map(id => ({ id, user_id: "u1", status: "active", paused_reason: null, keep_on_downgrade: false }))
+  }
+
+  it("deux pages : l'une s'éteint, l'autre aussi au rendu — l'e-mail compte les deux et mène aux plans", async () => {
+    abonneDepuisLongtemps(["q1", "q2"])
+    expect((await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))).status).toBe(200)
+    expect(sujets()).toEqual(["Vos 2 pages sont en pause"])
+    const html = banc.envoyes[0].html ?? ""
+    expect(html).toContain("Choisir un plan")
+    expect(html).toContain("https://qrowg.com/upgrade")
+    expect(html).not.toContain("Choisir mes pages actives")
+  })
+
+  it("une seule page, que le quota garde : rien ne s'éteint, mais il est prévenu quand même", async () => {
+    abonneDepuisLongtemps(["q1"])
+    await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))
+    expect(banc.base.qr_codes[0].status).toBe("active")
+    expect(sujets()).toEqual(["Votre page est en pause"])
+  })
+
+  it("jours offerts pas encore écoulés : l'e-mail habituel, qui invite à choisir", async () => {
+    abonneDepuisLongtemps(["q1", "q2"])
+    profil().free_published_since = ilYa(3)
+    await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))
+    expect(sujets()).toEqual(["Une de vos pages est en pause"])
+    expect(banc.envoyes[0].html).toContain("Choisir mes pages actives")
+  })
+})
+
+describe("déployé avant ses migrations : le webhook tient", () => {
+  const abonne = () => {
+    profil().plan = "pro"
+    banc.base.subscriptions.push({ user_id: "u1", stripe_subscription_id: "sub_A", status: "active", plan: "pro" })
+    banc.base.instant_qrs = ["l1", "l2"].map(id => ({ id, user_id: "u1", dynamic: true, status: "active", expires_at: null, paused_reason: null, label: id }))
+    banc.base.qr_codes = ["q1", "q2"].map(id => ({ id, user_id: "u1", status: "active", paused_reason: null }))
+  }
+
+  it("sans la colonne du choix (keep_on_downgrade) : l'ordre d'origine décide, rien n'échoue", async () => {
+    abonne()
+    banc.absentes.add("instant_qrs.keep_on_downgrade").add("qr_codes.keep_on_downgrade")
+    expect((await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))).status).toBe(200)
+    expect(banc.base.instant_qrs.map(l => l.status)).toEqual(["active", "paused"])   // le plus ancien reste
+    expect(banc.base.qr_codes.map(q => q.status)).toEqual(["active", "paused"])
+  })
+
+  it("sans la colonne du motif de pause sur les pages : 200 (Stripe ne rejoue pas sans fin), pages laissées telles quelles", async () => {
+    abonne()
+    banc.absentes.add("qr_codes.keep_on_downgrade").add("qr_codes.paused_reason")
+    expect((await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))).status).toBe(200)
+    expect(profil().plan).toBe("free")
+    expect(banc.base.qr_codes.map(q => q.status)).toEqual(["active", "active"])
+    expect(banc.base.instant_qrs.map(l => l.status)).toEqual(["active", "paused"])   // les liens, eux, sont réconciliés
+    expect(sujets()).not.toContain("Une de vos pages est en pause")
   })
 })
 

@@ -37,11 +37,8 @@ describe("réconciliation des QR de page", () => {
 })
 
 describe("câblage", () => {
-  const lire = (p: string) => readFileSync(join(__dirname, "..", p), "utf8")
-  it("le webhook réconcilie les QR de page sur montée, changement et annulation", () => {
-    const r = lire("app/api/webhooks/stripe/route.ts")
-    expect(r.match(/reconcilePageQrs\(outcome\.userId/g)?.length).toBe(3)
-  })
+  // Montée, changement et annulation réconcilient les QR de page : JOUÉ dans
+  // app/api/webhooks/stripe/bancWebhook.test.ts (« partir », « changer de formule »).
   // « Une pause manuelle est marquée, une activation efface le motif » : JOUÉ
   // depuis v400 (app/api/qr-status/bancStatut.test.ts).
   it("la migration ajoute la colonne", () => {
@@ -60,12 +57,8 @@ describe("retour au gratuit, jours offerts écoulés (U1)", () => {
     expect(phrasePagesEssaiEcoule(3, 30)).toContain("vos 3 pages ne sont plus visibles")
     expect(une).not.toMatch(/Choisissez/)
   })
-  it("le webhook prend cette voie quand l'essai est expiré, et compte la page gardée par le quota", () => {
-    const r = readFileSync(join(__dirname, "..", "app/api/webhooks/stripe/route.ts"), "utf8")
-    expect(r).toContain("if (essaiExpire(plan, prof.free_published_since))")
-    expect(r).toContain("const enLigne = (count ?? 0) + nb")
-    expect(r).toContain('emailButton("Choisir un plan →", "https://qrowg.com/upgrade")')
-  })
+  // Le webhook prend cette voie quand l'essai est expiré et compte la page gardée
+  // par le quota : JOUÉ dans bancWebhook.test.ts (« retour au gratuit, jours offerts déjà écoulés »).
 })
 
 describe("déployé avant la migration", () => {
@@ -77,8 +70,6 @@ describe("déployé avant la migration", () => {
     expect(colonneMotifAbsente(null)).toBe(false)
   })
   // La pause sans la colonne du motif est JOUÉE depuis v400 (qr-status/bancStatut.test.ts).
-  it("le webhook ne boucle pas quand la colonne du motif manque", () => {
-    const w = readFileSync(join(__dirname, "../app/api/webhooks/stripe/route.ts"), "utf8")
-    expect(w).toContain("if (error && colonneMotifAbsente(error))")
-  })
+  // Le webhook ne boucle pas quand la colonne du motif manque : JOUÉ dans
+  // bancWebhook.test.ts (« déployé avant ses migrations »).
 })

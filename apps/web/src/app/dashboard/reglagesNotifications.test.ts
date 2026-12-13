@@ -46,27 +46,16 @@ describe("alertes de scans", () => {
 })
 
 describe("rapport hebdomadaire", () => {
-  const route = lire("../api/emails/weekly/route.ts")
-
-  it("la route lit la préférence", () => {
-    // Depuis le lot v91, la clé vit dans `lib/rapportHebdo` : les DEUX rapports
-    // hebdomadaires du produit lisent le même interrupteur, au lieu que celui de
-    // l'abonnement l'ignore. La route applique la règle, elle ne la réécrit pas.
-    expect(route).toContain("raisonDuRapportSimple(")
-    const module = lire("../../lib/rapportHebdo.ts")
-    expect(module).toContain("weekly_report")
-    expect(lire("../api/reports/send/route.ts")).toContain("raisonDuRapportAbonne(")
-  })
+  // La route lit la préférence (et le rapport de l'abonnement aussi) : JOUÉ dans
+  // app/api/cron/bancEnvoisAutomatiques.test.ts (« pas chez qui l'a coupé… »,
+  // « profil lu et rapport coupé »).
 
   it("et une tâche planifiée l'appelle vraiment", () => {
     expect(crons.map(c => c.path)).toContain("/api/emails/weekly")
   })
 
-  it("elle ne filtre plus sur un compteur qui vaut zéro pour tout le monde", () => {
-    // profiles.total_pages n'est jamais incrémenté : `.gt("total_pages", 0)`
-    // excluait jusqu'au compte qui possède douze pages.
-    expect(route).not.toContain('gt("total_pages"')
-  })
+  // Elle ne filtre plus sur profiles.total_pages (jamais incrémenté) : JOUÉ dans
+  // bancEnvoisAutomatiques.test.ts (« part chez CHAQUE commerçant qui a une page »).
 })
 
 describe("nouveaux messages", () => {
@@ -96,16 +85,10 @@ describe("accusé de réception au visiteur", () => {
   })
 })
 
-describe("rapports par e-mail", () => {
-  it("ne partent qu'à l'adresse du compte, jamais à celle du corps de requête", () => {
-    const route = lire("../api/reports/subscribe/route.ts")
-    expect(route).not.toMatch(/const \{ frequency, enabled, email \}/)
-    // Le plan est lu en même temps (audit E : contrôle serveur du droit) ; l'adresse vient toujours du profil.
-    expect(route).toContain('.select("email, plan")')
-    expect(route).toContain("const targetEmail = profile?.email")
-    expect(lire("./analytics/ReportSubscriptionPanel.tsx")).not.toContain("setEditEmail")
-  })
-})
+// Rapports par e-mail : l'adresse est celle de la connexion, jamais celle du corps
+// ni du profil, et le plan est vérifié — JOUÉ sur la vraie route
+// (app/api/reports/subscribe/bancAbonnementRapports.test.ts) et dans la tâche
+// d'envoi (bancEnvoisAutomatiques.test.ts, « …à l'adresse du COMPTE »).
 
 describe("nouveautés produit et offres", () => {
   it("ne prétendent pas être branchées : aucun envoi ne les lit", () => {

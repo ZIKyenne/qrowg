@@ -88,39 +88,17 @@ describe("ce qui peut être gardé, et les deux portes qui le lisent", () => {
     expect(estGardable("page", { status: "draft" })).toBe(false)
   })
 
-  it("la liste et l'enregistrement lisent la MÊME règle", () => {
-    // La liste ne proposait que l'actif et le permanent ; l'enregistrement
-    // n'exigeait que la propriété. Marquer un lien en essai consommait la seule
-    // place du plan gratuit, et le QR de la vitrine passait en pause (v421).
-    const route = readFileSync(join(__dirname, "../app/api/abonnement/garde/route.ts"), "utf8")
-    expect(route.match(/estGardable\(/g), "la liste (x2) et la vérification (x1)").toHaveLength(3)
-    expect(route, "la règle est réécrite à la main quelque part").not.toMatch(/status === "active"/)
-  })
-
-  it("et rien n'est écrit avant que TOUT soit vérifié", () => {
-    // Un refus qui a déjà effacé l'ancien choix laisse le compte sans choix du
-    // tout : à l'échéance, le webhook éteint les plus récents sans préavis.
-    const route = readFileSync(join(__dirname, "../app/api/abonnement/garde/route.ts"), "utf8")
-    const verifie = route.indexOf('.select("id, status"')
-    const efface = route.indexOf("keep_on_downgrade: false")
-    expect(verifie, "la vérification a disparu").toBeGreaterThan(0)
-    expect(efface, "l'effacement a disparu").toBeGreaterThan(0)
-    expect(verifie, "la route écrit avant d'avoir tout vérifié").toBeLessThan(efface)
-  })
+  // La liste et l'enregistrement lisent la MÊME règle, et rien n'est écrit avant
+  // que tout soit vérifié : JOUÉ sur la vraie route dans
+  // app/api/abonnement/garde/bancGardeAuRetour.test.ts (« un lien en essai ne prend
+  // pas la place… », « le QR d'un autre commerce : refusé, et RIEN n'est touché »).
 })
 
-describe("le webhook et l'écran tiennent sans la migration", () => {
-  const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
-  it("le webhook réordonne les deux réconciliations, avec repli", () => {
-    const w = lire("../app/api/webhooks/stripe/route.ts")
-    expect(w).toContain("planDynamicReconcile(gardesDAbord(")
-    expect(w).toContain("planPagesReconcile(gardesDAbord(")
-    expect(w.match(/colonneGardeAbsente\(/g)?.length).toBeGreaterThanOrEqual(2)
-  })
-  it("Facturation propose le choix là où elle prévient", () => {
-    const g = lire("../components/GestionAbonnement.tsx")
-    expect(g).toContain("{avertissement && <ChoixAuRetour pagesEnPauseAuRetour={joursOffertsEcoules} />}")
-  })
+describe("tenir sans la migration", () => {
+  // Le webhook réordonne les deux réconciliations, avec repli sans la colonne :
+  // JOUÉ dans app/api/webhooks/stripe/bancWebhook.test.ts (« partir… »,
+  // « déployé avant ses migrations »). Facturation propose le choix là où elle
+  // prévient : JOUÉ au navigateur (e2e/choixAuRetour.spec.ts, filet CI).
   it("la migration existe, et n'ajoute que deux colonnes", () => {
     const dir = join(__dirname, "../../../../supabase/migrations")
     const f = readdirSync(dir).sort().find(n => n.endsWith("_garde_au_retour.sql"))
