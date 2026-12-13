@@ -539,3 +539,52 @@ describe("quand la base ne répond pas", () => {
     expect(r.headers.get("location")).toContain("/")
   })
 })
+
+// ── Vague 2, point 6 : un contenu suspendu après un signalement ─────────────
+describe("un QR suspendu par la modération", () => {
+  it("QR de page : 451, « Contenu suspendu », sans le nom ni le numéro du commerce, et rien ne compte", async () => {
+    Object.assign(qrEnBase("table-4")!, { suspendu_le: "2026-12-13T10:00:00Z" })
+    const r = await scanner("table-4")
+    expect(r.statut).toBe(451)
+    expect(r.vers).toBeNull()
+    expect(r.html).toContain("Contenu suspendu")
+    expect(r.html).not.toContain("Le Comptoir")
+    expect(r.html).not.toContain("01 23 45 67 89")
+    expect(r.entetes.get("x-robots-tag")).toContain("noindex")
+    expect(scans()).toHaveLength(0)
+  })
+
+  it("même son lien forcé ne s'ouvre plus, ni pour l'aperçu du propriétaire", async () => {
+    Object.assign(qrEnBase("vitrine")!, { suspendu_le: "2026-12-13T10:00:00Z" })
+    expect((await scanner("vitrine")).statut).toBe(451)
+    expect((await scanner("vitrine", { params: "?preview=1" })).statut).toBe(451)
+  })
+
+  it("QR de lien : 451 avant le mot de passe, sans compter le scan", async () => {
+    banc.base.instant_qrs.push({ id: "i_x", short_code: "promo", user_id: MOI, dynamic: true, status: "active", kind: "link",
+      dest_url: "https://faux-site.example/connexion", expires_at: null, total_scans: 0, password_hash: "h", suspendu_le: "2026-12-13T10:00:00Z" })
+    const r = await scanner("promo")
+    expect(r.statut).toBe(451)
+    expect(r.html).toContain("Contenu suspendu")
+    expect(r.html).not.toContain("faux-site")
+    expect(evenementsDeLien()).toHaveLength(0)
+  })
+
+  it("non suspendu : la colonne absente (migration à venir) ne change rien", async () => {
+    expect(qrEnBase("table-4")).not.toHaveProperty("suspendu_le")
+    expect((await scanner("table-4")).vers).toBe("https://qrowg.com/le-comptoir?s=table-4")
+  })
+})
+
+describe("« Signaler ce QR » sous les murs", () => {
+  it("sous un mur d'un QR connu : le lien mène au formulaire, pour ce code", async () => {
+    Object.assign(qrEnBase("table-4")!, { status: "paused" })
+    expect((await scanner("table-4")).html).toContain('href="https://qrowg.com/signaler?qr=table-4"')
+    Object.assign(qrEnBase("table-4")!, { status: "active", suspendu_le: "2026-12-13T10:00:00Z" })
+    expect((await scanner("table-4")).html).toContain("signaler?qr=table-4")
+  })
+
+  it("pas sous « code inconnu » : il n'y a rien à signaler", async () => {
+    expect((await scanner("jamais-imprime")).html).not.toContain("signaler")
+  })
+})

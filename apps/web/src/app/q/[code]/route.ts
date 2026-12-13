@@ -8,6 +8,7 @@ import { createHash } from "node:crypto"
 import { empreinteAppareil, selDeHachage } from "@/lib/empreinteDeScan"
 import { detectDevice, escapeHtml, type OverrideDest } from "./qrResolve"
 import { ouMeneLeScan, type PageDuQr, type QrScanne } from "@/lib/ouMeneLeScan"
+import { lienDeSignalement } from "@/lib/signalement"
 import { moyensDeJoindre, phraseDuMur, titreDuMur, type MoyenDeJoindre, type RaisonDuMur } from "./joindreLeCommerce"
 import { harnessAutorise } from "@/app/e2e-harness/gate"
 import { rateLimit, ipOf } from "@/lib/rateLimit"
@@ -63,13 +64,14 @@ const TEINTE_DU_MUR: Record<RaisonDuMur, string> = {
   en_pause: "249,115,22",
   brouillon: "201,168,76",
   erreur: "255,107,107",
+  suspendu: "255,107,107",
 }
 const EMOJI_DU_MUR: Record<RaisonDuMur, string> = {
-  introuvable: "🔍", expire: "⌛", en_pause: "⏸", brouillon: "🚧", erreur: "⚠️",
+  introuvable: "🔍", expire: "⌛", en_pause: "⏸", brouillon: "🚧", erreur: "⚠️", suspendu: "🛑",
 }
 const ETIQUETTE_DU_MUR: Record<RaisonDuMur, string> = {
   introuvable: "Code inconnu", expire: "Expiré", en_pause: "En pause",
-  brouillon: "Bientôt en ligne", erreur: "Indisponible",
+  brouillon: "Bientôt en ligne", erreur: "Indisponible", suspendu: "Suspendu",
 }
 
 /**
@@ -85,11 +87,16 @@ function murHtml(o: {
   moyens?: MoyenDeJoindre[]
   message?: string | null
   appUrl: string
+  /** Le code scanné : sous un mur, le visiteur peut signaler ce QR. */
+  code?: string
 }): string {
   const teinte = TEINTE_DU_MUR[o.raison]
   const titre = titreDuMur(o.raison, o.nom)
   const moyens = o.moyens ?? []
   const phrase = (o.message && o.message.trim()) ? o.message.trim() : phraseDuMur(o.raison, o.nom, moyens.length > 0)
+  // « Signaler » (vague 2, pt 6) : sous tout mur qui désigne un QR existant.
+  const signaler = o.code && o.raison !== "introuvable" && o.raison !== "erreur"
+    ? ` · <a class="link" href="${escapeHtml(o.appUrl + lienDeSignalement("qr", o.code))}">Signaler ce QR</a>` : ""
   const boutons = moyens.map(m => `  <a class="joindre" href="${escapeHtml(m.href)}">${escapeHtml(m.libelle)}</a>`).join("\n")
   return `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
@@ -115,7 +122,7 @@ p{font-size:15px;line-height:1.7;color:#BDB6A8;margin-bottom:24px}
   <h1>${escapeHtml(titre)}</h1>
   <p>${escapeHtml(phrase)}</p>
 ${boutons}
-  <div class="pied"><a class="link" href="${o.appUrl}">QR Code créé avec QRowg</a></div>
+  <div class="pied"><a class="link" href="${o.appUrl}">QR Code créé avec QRowg</a>${signaler}</div>
 </div>
 </body></html>`
 }
@@ -297,7 +304,7 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
     const secours = await destinationDeSecours(code)
     after(() => signalerPanneDuQr({ code, cause, secours: !!secours }))
     if (secours) return redirectNoStore(secours)
-    return new NextResponse(murHtml({ raison: "erreur", appUrl }), { status: 503, headers: { ...ENTETES_HTML, "Retry-After": "30" } })
+    return new NextResponse(murHtml({ code, raison: "erreur", appUrl }), { status: 503, headers: { ...ENTETES_HTML, "Retry-After": "30" } })
   }
 
   try {
@@ -339,19 +346,22 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       const htmlNoStore = (html: string, status: number) =>
         new NextResponse(html, { status, headers: { ...ENTETES_HTML } })
       const { data: inst, error: instErr } = await supabase
-        .from("instant_qrs").select("id, user_id, kind, dynamic, dest_url, status, expires_at, total_scans, password_hash")
+        .from("instant_qrs").select("*")
         .eq("short_code", code).maybeSingle()
       if (instErr) return await panne(`instant_qrs : ${instErr.message}`)
       if (inst && inst.dynamic) {
+        // Suspendu par la modération : avant tout le reste, mot de passe compris.
+        // `*` ci-dessus : la colonne absente (migration à venir) vaut « non suspendu ».
+        if ((inst as any).suspendu_le) { after(() => oublierDestination(code)); return htmlNoStore(murHtml({ code, raison: "suspendu", appUrl }), 451) }
         const st = inst.status ?? "active"
         if (inst.expires_at && new Date(inst.expires_at) < new Date() && st === "active") {
           supabase.from("instant_qrs").update({ status: "expired" }).eq("id", inst.id).then(() => {}, () => {})
           after(() => oublierDestination(code))
-          return htmlNoStore(murHtml({ raison: "expire", appUrl }), 410)
+          return htmlNoStore(murHtml({ code, raison: "expire", appUrl }), 410)
         }
         if (st === "paused" || st === "expired") after(() => oublierDestination(code))
-        if (st === "paused") return htmlNoStore(murHtml({ raison: "en_pause", appUrl }), 503)
-        if (st === "expired") return htmlNoStore(murHtml({ raison: "expire", appUrl }), 410)
+        if (st === "paused") return htmlNoStore(murHtml({ code, raison: "en_pause", appUrl }), 503)
+        if (st === "expired") return htmlNoStore(murHtml({ code, raison: "expire", appUrl }), 410)
 
         // Mot de passe (sécurité du lien, Pro+) : exiger le bon pw avant de résoudre/compter le scan.
         // `viaFormulaire` retient qu'on arrive de l'envoi du formulaire : la réponse ne
@@ -415,7 +425,7 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
         if (kind === "text" || kind === "wifi" || kind === "contact") { compterLien(); return htmlNoStore(instantContentHtml(kind, content, appUrl), 200) }
         if (/^https?:\/\//i.test(content)) return sortir(content) // repli
       }
-      return murResponse({ raison: "introuvable", appUrl }, 404)
+      return murResponse({ code, raison: "introuvable", appUrl }, 404)
     }
 
     const qrStatus = qr.status ?? "active"
@@ -524,6 +534,7 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
     // `?preview` reste la porte du propriétaire : il doit voir sa page avant
     // tout le monde, et ce scan-là ne compte pas.
     let etat: QrScanne = {
+      suspendu: !!(qr as any).suspendu_le,
       statut: qr.status,
       expireLe: qr.expires_at as string | null,
       override: qr.dest_override as OverrideDest,
@@ -557,21 +568,24 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       case "expirer":
         // La date de fin est passée : on l'inscrit, une fois, sans attendre.
         supabase.from("qr_codes").update({ status: "expired" }).eq("id", qr.id).then(() => {}, () => {})
-        return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
+        return murResponse({ code, raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
       case "mur":
         switch (verdict.raison) {
           case "en_pause":
-            return murResponse({ raison: "en_pause", message: qr.pause_message ?? null, ...(await commerceDuQr()), appUrl }, 503)
+            return murResponse({ code, raison: "en_pause", message: qr.pause_message ?? null, ...(await commerceDuQr()), appUrl }, 503)
           case "expire":
-            return murResponse({ raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
+            return murResponse({ code, raison: "expire", ...(await commerceDuQr()), appUrl }, 410)
+          case "suspendu":
+            // Ni le nom ni les moyens de joindre : le contenu peut usurper un commerce.
+            return murResponse({ code, raison: "suspendu", appUrl }, 451)
           case "brouillon":
-            return murResponse({ raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
+            return murResponse({ code, raison: "brouillon", ...(await commerceDuQr()), appUrl }, 404)
           default:
-            return murResponse({ raison: "erreur", appUrl }, 500)
+            return murResponse({ code, raison: "erreur", appUrl }, 500)
         }
       default:
         // `relire` deux fois de suite : la base répond mais ne rend rien d'utilisable.
-        return murResponse({ raison: "erreur", appUrl }, 500)
+        return murResponse({ code, raison: "erreur", appUrl }, 500)
     }
   } catch (e) {
     // Une exception (réseau, base) est une panne, pas un code inconnu.

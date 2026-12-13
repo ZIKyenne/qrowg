@@ -1,5 +1,6 @@
 "use client"
 
+import { lienDeSignalement } from "@/lib/signalement"
 import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 import SmartImage from "@/components/SmartImage"
@@ -376,6 +377,11 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
             <div style={{ marginTop: 8, fontSize: 11.5, letterSpacing: 0.8, color: theme.muted, opacity: 0.85, fontFamily: theme.fontBody }}>Créé avec QRowg</div>
           </footer>
         )}
+        {/* « Signaler ce contenu » (vague 2, pt 6) : sur CHAQUE page, branding retiré
+            ou non — c'est une obligation d'hébergeur, pas une publicité. */}
+        <p style={{ margin: 0, padding: showBranding ? "0 24px 28px" : "22px 24px 28px", textAlign: "center", fontFamily: theme.fontBody }}>
+          <a href={lienDeSignalement("page", page.slug)} rel="nofollow" style={{ display: "inline-flex", alignItems: "center", minHeight: 32, fontSize: 12, color: theme.muted, textDecoration: "underline", textUnderlineOffset: 3 }}>Signaler ce contenu</a>
+        </p>
       </div>
     </div>
     </InstantDuRendu>

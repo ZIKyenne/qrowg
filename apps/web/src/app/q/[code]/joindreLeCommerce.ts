@@ -94,7 +94,7 @@ export function moyensDeJoindre(blocs: BlocConnu[] | null | undefined): MoyenDeJ
  * joignable par ce QR » se lit ; « Ce QR Code n'existe pas ou n'est plus actif »
  * énonce deux choses contradictoires et n'aide personne.
  */
-export type RaisonDuMur = "introuvable" | "expire" | "en_pause" | "brouillon" | "erreur"
+export type RaisonDuMur = "introuvable" | "expire" | "en_pause" | "brouillon" | "erreur" | "suspendu"
 
 /** Ce qui s'est passé, en une phrase courte et neutre. */
 const SITUATION: Record<RaisonDuMur, string> = {
@@ -103,6 +103,7 @@ const SITUATION: Record<RaisonDuMur, string> = {
   en_pause: "Cette page est momentanément fermée.",
   brouillon: "Cette page n'est pas encore en ligne.",
   erreur: "Cette page ne s'ouvre pas en ce moment.",
+  suspendu: "Ce contenu a été suspendu après un signalement.",
 }
 
 /** Ce qu'on peut faire quand on n'a AUCUN moyen de joindre le commerce à offrir. */
@@ -112,6 +113,7 @@ const A_DEFAUT: Record<RaisonDuMur, string> = {
   en_pause: "Réessayez un peu plus tard.",
   brouillon: "Revenez bientôt.",
   erreur: "Réessayez dans un instant.",
+  suspendu: "Il est en cours d'examen par QRowg.",
 }
 
 /**
@@ -121,6 +123,8 @@ const A_DEFAUT: Record<RaisonDuMur, string> = {
  * comment le joindre » au-dessus d'une carte vide serait pire que le mur.
  */
 export function phraseDuMur(raison: RaisonDuMur, nom?: string | null, avecMoyens = false): string {
+  // Suspendu : ni le nom, ni « joignable autrement » — le contenu peut usurper.
+  if (raison === "suspendu") return `${SITUATION[raison]} ${A_DEFAUT[raison]}`
   const commerce = texte(nom)
   const suite = !avecMoyens
     ? A_DEFAUT[raison]
@@ -133,12 +137,14 @@ export function phraseDuMur(raison: RaisonDuMur, nom?: string | null, avecMoyens
 /** Le titre du mur, court, qui ne fait pas porter la faute au client. */
 export function titreDuMur(raison: RaisonDuMur, nom?: string | null): string {
   const commerce = texte(nom)
-  if (commerce && raison !== "introuvable") return commerce
+  // Suspendu : on ne reprend pas le nom que le contenu se donne (il peut usurper).
+  if (commerce && raison !== "introuvable" && raison !== "suspendu") return commerce
   switch (raison) {
     case "expire": return "Ce QR Code a expiré"
     case "en_pause": return "Page momentanément fermée"
     case "brouillon": return "Page pas encore en ligne"
     case "erreur": return "Page momentanément inaccessible"
+    case "suspendu": return "Contenu suspendu"
     default: return "QR Code introuvable"
   }
 }

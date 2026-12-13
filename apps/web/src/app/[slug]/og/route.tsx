@@ -56,12 +56,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
 
     const { data: page } = await admin
       .from("pages")
-      .select("id, title, seo_title, seo_description, theme")
+      .select("*")   // `*` : suspendu_le absente (migration à venir) = non suspendue
       .eq("slug", slug)
       .eq("status", "published")
       .single()
 
-    if (!page) return fallback()
+    // Suspendue (signalement) : l'aperçu des partages ne montre plus rien d'elle.
+    if (!page || (page as any).suspendu_le) return fallback()
 
     // Bloc profil = source la plus riche (nom, accroche, avatar)
     const { data: profBlock } = await admin

@@ -45,6 +45,8 @@ export type PageDuQr = { slug?: string | null; status?: string | null } | null |
 
 /** Tout ce que le jugement lit d'un QR — rien d'autre. */
 export type QrScanne = {
+  /** `qr_codes.suspendu_le` posé par la modération (vague 2, pt 6). Rien ne passe outre. */
+  suspendu?: boolean
   /** `qr_codes.status`. Absent = actif (les QR d'avant la colonne). */
   statut?: string | null
   /** `qr_codes.expires_at`. */
@@ -111,6 +113,9 @@ export function ouMeneLeScan(e: QrScanne, ctx: ContexteDuScan = {}): VerdictDuSc
   const apercu = !!ctx.apercu
   const statut = e.statut ?? "active"
   const maintenant = ctx.maintenant ?? new Date()
+
+  // ── 0. Suspendu après un signalement : ni la page, ni le lien, ni l'aperçu ──
+  if (e.suspendu) return { porte: "mur", raison: "suspendu" }
 
   // ── 1. La date d'expiration, avant le statut : c'est elle qui le change ──
   if (statut === "active" && dateDepassee(e.expireLe, maintenant)) return { porte: "expirer" }

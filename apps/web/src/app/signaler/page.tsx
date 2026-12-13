@@ -1,0 +1,37 @@
+import type { Metadata } from "next"
+import FormulaireDeSignalement from "./FormulaireDeSignalement"
+
+// « Signaler ce contenu » (vague 2, point 6). On arrive ici depuis le pied d'une
+// page publique (?page=<slug>) ou d'un écran de QR (?qr=<code>). Hors index :
+// cette page n'a rien à dire à un moteur de recherche.
+
+export const metadata: Metadata = {
+  title: "Signaler un contenu — QRowg",
+  robots: { index: false, follow: false },
+}
+
+const REFERENCE = /^[a-z0-9][a-z0-9_-]{0,119}$/i
+
+export default async function SignalerPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const p = await searchParams
+  const un = (v: string | string[] | undefined) => (typeof v === "string" && REFERENCE.test(v) ? v : null)
+  const page = un(p.page), qr = un(p.qr)
+  const cible = page ? { cible: "page" as const, reference: page } : qr ? { cible: "qr" as const, reference: qr } : null
+  return (
+    <main style={{ minHeight: "100vh", background: "#080808", color: "#F5F0E8", fontFamily: "DM Sans, Arial, sans-serif", display: "flex", justifyContent: "center", padding: "48px 20px" }}>
+      <div style={{ maxWidth: 520, width: "100%" }}>
+        <h1 style={{ fontSize: 26, fontWeight: 700, margin: "0 0 10px" }}>Signaler un contenu</h1>
+        <p style={{ fontSize: 15, lineHeight: 1.65, color: "#BDB6A8", margin: "0 0 28px" }}>
+          Une page ou un QR Code hébergé sur QRowg vous semble frauduleux, dangereux ou illicite ? Dites-le-nous :
+          chaque signalement est examiné, et un contenu dangereux est suspendu.
+        </p>
+        {cible
+          ? <FormulaireDeSignalement cible={cible.cible} reference={cible.reference} />
+          : <p role="alert" style={{ fontSize: 15, lineHeight: 1.65, color: "#E6C766" }}>
+              Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné,
+              ou écrivez à <a href="mailto:contact@qrowg.com" style={{ color: "#C9A84C" }}>contact@qrowg.com</a> en indiquant son adresse.
+            </p>}
+      </div>
+    </main>
+  )
+}

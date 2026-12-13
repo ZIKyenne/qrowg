@@ -20,7 +20,7 @@ import { contraste, CONTRASTE_MIN } from "@/app/dashboard/builder/couleurLisible
 
 const ROUTE = fs.readFileSync(path.join(__dirname, "route.ts"), "utf8")
 
-const RAISONS: RaisonDuMur[] = ["introuvable", "expire", "en_pause", "brouillon", "erreur"]
+const RAISONS: RaisonDuMur[] = ["introuvable", "expire", "en_pause", "brouillon", "erreur", "suspendu"]
 
 const bloc = (type: string, content: Record<string, unknown>): BlocConnu => ({ type, content })
 
@@ -77,10 +77,18 @@ describe("ce qu'on offre au client devant le mur", () => {
 describe("ce qu'on dit au client", () => {
   it("nomme le commerce quand on le connaît, sur chaque raison sauf le code inconnu", () => {
     for (const r of RAISONS) {
-      if (r === "introuvable") continue
+      if (r === "introuvable" || r === "suspendu") continue
       expect(titreDuMur(r, "Le Comptoir"), r).toBe("Le Comptoir")
       expect(phraseDuMur(r, "Le Comptoir", true), r).toContain("Le Comptoir")
     }
+  })
+
+  it("suspendu : jamais le nom que le contenu se donne, jamais « joignable » (il peut usurper)", () => {
+    expect(titreDuMur("suspendu", "Ma Banque")).toBe("Contenu suspendu")
+    const ph = phraseDuMur("suspendu", "Ma Banque", true)
+    expect(ph).not.toContain("Ma Banque")
+    expect(ph).not.toMatch(/joignable|Voici comment/)
+    expect(ph).toContain("signalement")
   })
 
   it("ne promet « voici comment le joindre » que si on a quelque chose à offrir", () => {
@@ -131,7 +139,9 @@ describe("l'écran rendu par la redirection", () => {
     const apres = ROUTE.slice(ROUTE.indexOf("const commerceDuQr"))
     const appels = [...apres.matchAll(/murResponse\(\{([^}]*)\}/g)].map(m => m[1])
     expect(appels.length).toBeGreaterThanOrEqual(4)
-    const sansCommerce = appels.filter(a => !a.includes("commerceDuQr()") && !a.includes('raison: "erreur"'))
+    // « suspendu » (vague 2, pt 6) n'en offre AUCUN, exprès : un contenu frauduleux
+    // peut usurper un commerce, ses « moyens de le joindre » seraient la ruse elle-même.
+    const sansCommerce = appels.filter(a => !a.includes("commerceDuQr()") && !a.includes('raison: "erreur"') && !a.includes('raison: "suspendu"'))
     expect(sansCommerce, `Ces murs oublient le commerce : ${sansCommerce.join(" | ")}`).toEqual([])
   })
 

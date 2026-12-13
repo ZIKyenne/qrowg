@@ -138,6 +138,8 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
     raisonDAbsence: "Journal technique du service (une ligne par passage d'une tâche), gardé trente jours : ce ne sont pas vos données." },
   { table: "erreurs_prod",       quoi: "Le relevé des erreurs de production",    rattachement: { par: "user_id" },
     raisonDAbsence: "Relevé technique du service, une ligne par erreur (message nettoyé, chemin sans requête) : rattaché à aucun compte, il ne porte pas vos données." },
+  { table: "signalements",       quoi: "Les signalements de contenus",            rattachement: { par: "user_id" },
+    raisonDAbsence: "Signalements déposés par des visiteurs sur une page ou un QR, sans compte ni adresse IP : rattachés à aucun compte, ils ne portent pas vos données." },
 ]
 
 /**

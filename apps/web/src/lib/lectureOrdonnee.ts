@@ -60,6 +60,8 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   pages:              { colonne: "created_at", ascendant: false },
   // Une ligne par membre ; lue pour « fait-il partie d'une équipe ? » (v414).
   team_members:       { colonne: "joined_at", ascendant: true },
+  // Modération (v502) : les 200 plus récents, les plus récents d'abord.
+  signalements:       { colonne: "cree_le", ascendant: false },
   // Pilotage (audit F) : une ligne par compte, lue en entier ; l'ordre ne sert
   // qu'à rendre la coupe déterministe si le plafond était un jour atteint.
   subscriptions:      { colonne: "created_at", ascendant: true },

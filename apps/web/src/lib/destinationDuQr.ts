@@ -128,6 +128,15 @@ export function avisDeDestination(qr: QrDuTableauDeBord, ctx: ContexteDuScan = {
             geste: "choisir_destination",
             verdict,
           }
+        case "suspendu":
+          // Aucun geste : seule la modération rétablit (vague 2, pt 6).
+          return {
+            urgence: "urgent",
+            titre: "Ce QR a été suspendu par QRowg",
+            detail: "Après un signalement, ce code affiche un écran « contenu suspendu » au lieu de sa destination. Si c'est une erreur, écrivez à contact@qrowg.com.",
+            geste: null,
+            verdict,
+          }
         case "introuvable":
           // Le tableau de bord ne liste que des QR qui existent : ce verdict ne
           // peut venir que d'un appel sans code. Rien d'utile à dire.

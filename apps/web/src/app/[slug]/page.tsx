@@ -8,6 +8,7 @@ import { descriptionRepli, typeOg, jsonLdPage } from "@/lib/identitePageSeo"
 import { normalizePageTheme } from "../dashboard/builder/types"
 import { essaiExpire } from "@/lib/essaiGratuit"
 import { PageEnPause } from "./PageEnPause"
+import { PageSuspendue } from "./PageSuspendue"
 import type { Metadata } from "next"
 import { lirePagePubliee, blocsAffiches, estLAdresseDeReveil, reveillerLaBase } from "./lecturePublique"
 
@@ -39,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await lirePagePubliee(slug)
 
   if (!page) return { title: "Page introuvable" }
+  // Suspendue après un signalement : ni titre repris, ni aperçu, ni index.
+  if ((page as any).suspendu_le) return { title: "Contenu suspendu", robots: { index: false, follow: false } }
 
   // Une page en pause n'est JAMAIS proposée aux moteurs. Sans cela, l'écran
   // d'attente finirait en cache à la place du commerce, et c'est lui qui
@@ -99,6 +102,11 @@ export default async function PublicPage({ params }: Props) {
   const page = await lirePagePubliee(slug)
 
   if (!page) notFound()
+
+  // Suspendue par la modération (vague 2, pt 6) : rien du contenu ne part, pas
+  // même son titre ni ses couleurs — une page frauduleuse peut usurper un commerce.
+  // `suspendu_le` vient du `select *` : absente avant la migration = non suspendue.
+  if ((page as any).suspendu_le) return <PageSuspendue reference={page.slug} />
 
   // "Sans branding" est un avantage payant : on n'affiche le footer QRowg que
   // si le plan du proprietaire ne retire pas le branding (free).

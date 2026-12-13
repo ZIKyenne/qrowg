@@ -45,7 +45,7 @@
 export const SEGMENTS_SERVIS: readonly string[] = [
   "apercu", "api", "auth", "bars-et-restaurants", "contact", "creer", "dashboard", "desabonnement", "examples", "features",
   "generateur-qr-code", "generateur-qr-code-wifi", "guides", "legal", "outils",
-  "privacy", "q", "qr-code", "security", "terms", "upgrade",
+  "privacy", "q", "qr-code", "security", "signaler", "terms", "upgrade",
 ]
 
 /**

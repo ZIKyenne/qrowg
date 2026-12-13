@@ -320,9 +320,10 @@ type BranchesExclusives = {
 
 const BRANCHES_EXCLUSIVES: Record<string, BranchesExclusives> = {
   "[slug]/page.tsx": {
-    condition: "if (essaiExpire(",
-    branches: ["PageEnPause", "PublicPageClient"],
-    porteurs: ["app/[slug]/PageEnPause.tsx", "app/[slug]/PublicPageClient.tsx"],
+    // Contenu suspendu par la modération (v502), puis essai écoulé, puis la page.
+    condition: "if ((page as any).suspendu_le) return <PageSuspendue",
+    branches: ["PageSuspendue", "PageEnPause", "PublicPageClient"],
+    porteurs: ["app/[slug]/PageEnPause.tsx", "app/[slug]/PageSuspendue.tsx", "app/[slug]/PublicPageClient.tsx"],
   },
 }
 
@@ -354,8 +355,10 @@ function derogationTenue(src: string, nom: string, trouves: string[]): string[] 
     const tag = d.branches[rang]
     const i = src.indexOf(`<${tag}`, precedent)
     if (i < 0) { manques.push(`<${tag}> n'est plus rendu ici`); break }
-    if (rang === 0 && !/\breturn\b/.test(src.slice(iCond, i)))
-      manques.push(`aucun \`return\` entre la condition et <${tag}> : les deux branches peuvent se rendre ensemble`)
+    // Chaque sortie avant la dernière branche est un `return` : sans lui, deux
+    // branches se rendraient ensemble.
+    if (rang < d.branches.length - 1 && !/\breturn\b/.test(src.slice(precedent, i)))
+      manques.push(`aucun \`return\` avant <${tag}> : deux branches peuvent se rendre ensemble`)
     precedent = i
   }
   return manques
