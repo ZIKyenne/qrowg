@@ -66,6 +66,22 @@ export const PHRASE_EN_DIRECT = "Vos modifications sont visibles par vos clients
 /** Bouton de la feuille Publier d'une page déjà en ligne : il force l'enregistrement, rien de plus. */
 export const LIBELLE_ENREGISTRER_EN_LIGNE = "Enregistrer maintenant"
 
+// Décision D1-B (13 déc., migration 20261215090000) : la page en ligne a sa copie
+// (`version_publiee`). L'éditeur écrit un brouillon ; « Mettre à jour la page » le
+// met en ligne. Une page sans copie (migration pas encore appliquée, page créée
+// déjà en ligne) se lit en direct : les phrases D1-A restent vraies pour elle.
+export const PHRASE_BROUILLON = "Vos clients voient la page telle que vous l'avez publiée. Vos modifications restent en brouillon jusqu'à la mise à jour."
+export const PHRASE_A_PUBLIER = "Des modifications attendent : vos clients voient encore la version publiée."
+export const LIBELLE_METTRE_A_JOUR = "Mettre à jour la page"
+export const LIBELLE_A_JOUR = "Page à jour"
+
+/** Où en est une page en ligne : lue en direct, ou copie publiée + brouillon (à publier ou non). */
+export interface EtatEnLigne { brouillonSepare: boolean; aPublier: boolean }
+export const phraseEnLigne = (e?: EtatEnLigne | null): string =>
+  !e?.brouillonSepare ? PHRASE_EN_DIRECT : e.aPublier ? PHRASE_A_PUBLIER : PHRASE_BROUILLON
+export const libelleEnLigne = (e?: EtatEnLigne | null): string =>
+  !e?.brouillonSepare ? LIBELLE_ENREGISTRER_EN_LIGNE : e.aPublier ? LIBELLE_METTRE_A_JOUR : LIBELLE_A_JOUR
+
 export interface PublishStatusFlags {
   /** Statut serveur de la page ("published" | "draft" | autre). */
   pageStatus: string

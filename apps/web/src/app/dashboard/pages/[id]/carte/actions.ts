@@ -12,6 +12,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 import { signalerPublication } from "@/lib/studio/declencheur"
 import { accessibleOwnerIds } from "@/lib/team"
+import { reporterEnLigne } from "@/lib/versionEnLigne"
 import { avecEpuise, toutEnVente, BLOCS_DE_CARTE, CLE_EPUISES, estEditable, carteDeLaPage, cleDuPlat } from "@/app/dashboard/builder/shared-renderer/models/epuises"
 import { avecAllergenes, ALLERGENES } from "@/app/dashboard/builder/shared-renderer/models/allergenes"
 import { BLOCS_TRADUISIBLES, repartirLaTraduction, avecLangue, languesDuBloc, couvertureDeLaPage, aTraduireDansLaPage } from "@/app/dashboard/builder/shared-renderer/models/traductionDesCartes"
@@ -37,6 +38,20 @@ function revalider(slug: unknown) {
   if (typeof slug === "string" && /^[a-z0-9-]{1,80}$/i.test(slug)) { try { revalidatePath(`/${slug}`) } catch { /* rendu suivant */ } }
 }
 
+/**
+ * Ma carte reste EN DIRECT (D1-B) : l'éditeur prépare un brouillon, mais un produit
+ * épuisé doit l'être tout de suite chez le client. Les blocs que le geste vient
+ * d'écrire sont recopiés dans la version publiée — eux seuls, pas le brouillon du
+ * reste de la page. Faux si la base refuse : le geste n'est pas en ligne, l'écran
+ * ne doit pas dire « fait ». Page lue en direct (sans version) : rien à recopier.
+ */
+async function enLigne(supabase: any, pageId: unknown, slug: unknown, blocs: string[]): Promise<boolean> {
+  if (typeof pageId === "string" && (await reporterEnLigne(supabase, pageId, blocs)) === "refus") return false
+  revalider(slug)
+  return true
+}
+const slugDe = (bloc: any) => { const p = bloc?.pages; return Array.isArray(p) ? p[0]?.slug : p?.slug }
+
 // La page, parmi celles du compte et de son équipe. Pas une simple lecture par
 // identifiant : toute page PUBLIÉE est lisible par tout compte connecté (policy
 // « Lecture pages publiées »), mais ses blocs ne le sont pas. Avant v404, sur la
@@ -55,15 +70,14 @@ export async function basculerEpuise(blocId: string, nom: string, epuise: boolea
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 
-  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, pages(slug)").eq("id", blocId).maybeSingle()
+  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, page_id, pages(slug)").eq("id", blocId).maybeSingle()
   if (error || !bloc || !(BLOCS_DE_CARTE as readonly string[]).includes((bloc as any).type)) return { ok: false, phrase: "Produit introuvable." }
 
   const content = avecEpuise(((bloc as any).content ?? {}) as Record<string, unknown>, nom, !!epuise)
   const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: content as Json }).eq("id", blocId).select("id")
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
 
-  const page = (bloc as any).pages
-  revalider(Array.isArray(page) ? page[0]?.slug : page?.slug)
+  if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
   return { ok: true }
 }
 
@@ -78,12 +92,14 @@ export async function toutRemettreEnVente(pageId: string): Promise<Reponse> {
   const { data: blocs, error } = await supabase.from("blocks").select("id, content").eq("page_id", pageId).in("type", [...BLOCS_DE_CARTE]).order("position", { ascending: true })
   if (error) return { ok: false, phrase: REFUS }
 
+  const ecrits: string[] = []
   for (const b of (blocs ?? []) as { id: string; content: Record<string, unknown> | null }[]) {
     if (!b.content?.[CLE_EPUISES]) continue
     const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: toutEnVente(b.content) as Json }).eq("id", b.id).select("id")
     if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
+    ecrits.push(b.id)
   }
-  revalider(page.slug)
+  if (!(await enLigne(supabase, pageId, page.slug, ecrits))) return { ok: false, phrase: REFUS }
   return { ok: true }
 }
 
@@ -100,7 +116,7 @@ export async function changerPrix(blocId: string, identite: string, prix: string
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 
-  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, pages(slug)").eq("id", blocId).maybeSingle()
+  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, page_id, pages(slug)").eq("id", blocId).maybeSingle()
   if (error || !bloc || !(BLOCS_DE_CARTE as readonly string[]).includes((bloc as any).type)) return { ok: false, phrase: "Produit introuvable." }
 
   const { content, changees } = avecPrix((bloc as any).type, ((bloc as any).content ?? {}) as Record<string, any>, identite, p)
@@ -109,8 +125,7 @@ export async function changerPrix(blocId: string, identite: string, prix: string
   const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: content as Json }).eq("id", blocId).select("id")
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
 
-  const page = (bloc as any).pages
-  revalider(Array.isArray(page) ? page[0]?.slug : page?.slug)
+  if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
   return { ok: true }
 }
 
@@ -127,7 +142,7 @@ export async function ajouterProduit(
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 
-  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, pages(slug)").eq("id", blocId).maybeSingle()
+  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, page_id, pages(slug)").eq("id", blocId).maybeSingle()
   if (error || !bloc || !estEditable((bloc as any).type)) return { ok: false, phrase: "Rubrique introuvable." }
 
   // Règles (format, doublon, plafond) : dans le module pur, vérifiées ICI.
@@ -136,8 +151,7 @@ export async function ajouterProduit(
   const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: r.content }).eq("id", blocId).select("id")
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
 
-  const page = (bloc as any).pages
-  revalider(Array.isArray(page) ? page[0]?.slug : page?.slug)
+  if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
   return { ok: true, produit: r.produit }
 }
 
@@ -176,7 +190,7 @@ export async function importerCarte(pageId: string, titre: string, sections: Sec
   if (vide) {
     const { data: fait, error: e5 } = await supabase.from("blocks").update({ content: contenuDeGrandeCarte(titre, propres) }).eq("id", vide).select("id")
     if (e5 || !fait?.length) return { ok: false, phrase: REFUS }
-    revalider(page.slug)
+    if (!(await enLigne(supabase, pageId, page.slug, [vide]))) return { ok: false, phrase: REFUS }
     return { ok: true }
   }
   const { position, decaler } = placeDeLaCarte((blocs ?? []) as { id: string; type: string; position: number }[])
@@ -188,7 +202,7 @@ export async function importerCarte(pageId: string, titre: string, sections: Sec
     .insert({ page_id: pageId, type: "menu_tabs", position, is_visible: true, content: contenuDeGrandeCarte(titre, propres) })
     .select("id")
   if (e2 || !cree?.length) return { ok: false, phrase: REFUS }
-  revalider(page.slug)
+  if (!(await enLigne(supabase, pageId, page.slug, [...decaler.map(d => d.id), (cree[0] as any).id]))) return { ok: false, phrase: REFUS }
   return { ok: true }
 }
 
@@ -215,7 +229,7 @@ export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise
     if (!r.ok) return r
     const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: r.content }).eq("id", bloc.id).select("id")
     if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
-    revalider(page.slug)
+    if (!(await enLigne(supabase, pageId, page.slug, [bloc.id]))) return { ok: false, phrase: REFUS }
     return { ok: true, ardoise: ardoiseDeLaPage([{ ...bloc, content: r.content }], now)! }
   }
 
@@ -231,7 +245,7 @@ export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise
   const { data: cree, error: e4 } = await supabase.from("blocks")
     .insert({ page_id: pageId, type: TYPE_ARDOISE, position, is_visible: true, content: r.content }).select("id")
   if (e4 || !cree?.length) return { ok: false, phrase: REFUS }
-  revalider(page.slug)
+  if (!(await enLigne(supabase, pageId, page.slug, [...decaler.map(d => d.id), (cree[0] as any).id]))) return { ok: false, phrase: REFUS }
   return { ok: true, ardoise: ardoiseDeLaPage([{ id: (cree[0] as any).id, type: TYPE_ARDOISE, content: r.content, position, visible: true }], now)! }
 }
 
@@ -255,13 +269,15 @@ export async function enregistrerTraduction(pageId: string, langue: string, text
   // Les lignes déjà enregistrées d'abord, la réponse collée ensuite : elle l'emporte.
   const fusion = retirer ? "" : [...lus.map(b => String(b.content[`tr_${l}`] ?? "")), texte].join("\n")
   const parBloc = repartirLaTraduction(lus, fusion)
+  const ecrits: string[] = []
   for (const b of lus) {
     const lignes = retirer ? "" : (parBloc.get(b.id) ?? "")
     if (String(b.content[`tr_${l}`] ?? "") === lignes && languesDuBloc(b.content).includes(l) === !!lignes.trim()) continue
     const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: avecLangue(b.content, l, lignes) }).eq("id", b.id).select("id")
     if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
+    ecrits.push(b.id)
   }
-  revalider(page.slug)
+  if (!(await enLigne(supabase, pageId, page.slug, ecrits))) return { ok: false, phrase: REFUS }
   const c = couvertureDeLaPage(aTraduireDansLaPage(lus), fusion)
   return { ok: true, traduits: c.traduits, total: c.total }
 }
@@ -275,7 +291,7 @@ export async function changerAllergenes(blocId: string, identite: string, codes:
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
-  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, pages(slug)").eq("id", blocId).maybeSingle()
+  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, page_id, pages(slug)").eq("id", blocId).maybeSingle()
   if (error || !bloc || !(BLOCS_DE_CARTE as readonly string[]).includes((bloc as any).type)) return { ok: false, phrase: "Produit introuvable." }
   const content = ((bloc as any).content ?? {}) as Record<string, any>
   // Le produit doit exister dans ce bloc : on n'écrit pas d'allergènes pour un nom inventé.
@@ -285,8 +301,7 @@ export async function changerAllergenes(blocId: string, identite: string, codes:
   if (!existe) return { ok: false, phrase: "Ce produit a changé depuis l'ouverture de l'écran. Rechargez la page." }
   const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: avecAllergenes(content, identite, codes) }).eq("id", blocId).select("id")
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
-  const page = (bloc as any).pages
-  revalider(Array.isArray(page) ? page[0]?.slug : page?.slug)
+  if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
   return { ok: true }
 }
 
@@ -313,7 +328,7 @@ async function horairesDeLaPage(pageId: string): Promise<{ refus: string } | { s
 async function ecrireHoraires(l: { supabase: any; slug: string; bloc: any }, content: Record<string, any>, pageId: string): Promise<ReponseFermeture> {
   const { data: fait, error } = await l.supabase.from("blocks").update({ content }).eq("id", l.bloc.id).select("id")
   if (error || !fait?.length) return { ok: false, phrase: REFUS }
-  revalider(l.slug)
+  if (!(await enLigne(l.supabase, pageId, l.slug, [l.bloc.id]))) return { ok: false, phrase: REFUS }
   // Geste qui met la page en ligne tout de suite : le Studio en est averti (après la réponse).
   const studio = await signalerPublication(pageId, "ma-carte")
   return { ok: true, fermeture: fermetureDeLaPage([{ ...l.bloc, content }], new Date())!, studio }
@@ -342,7 +357,7 @@ async function blocDeCarte(blocId: string): Promise<{ refus: string } | { supaba
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { refus: "Votre session a expiré. Reconnectez-vous puis réessayez." }
-  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, pages(slug)").eq("id", blocId).maybeSingle()
+  const { data: bloc, error } = await supabase.from("blocks").select("id, type, content, page_id, pages(slug)").eq("id", blocId).maybeSingle()
   // Corriger / retirer / remettre : les deux menus seulement (les autres cartes se composent dans l'éditeur).
   if (error || !bloc || !estEditable((bloc as any).type)) return { refus: "Produit introuvable." }
   return { supabase, bloc }
@@ -350,9 +365,7 @@ async function blocDeCarte(blocId: string): Promise<{ refus: string } | { supaba
 async function ecrire(supabase: any, bloc: any, content: Record<string, any>): Promise<string | null> {
   const { data: fait, error } = await supabase.from("blocks").update({ content }).eq("id", bloc.id).select("id")
   if (error || !fait?.length) return REFUS
-  const page = bloc.pages
-  revalider(Array.isArray(page) ? page[0]?.slug : page?.slug)
-  return null
+  return (await enLigne(supabase, bloc.page_id, slugDe(bloc), [bloc.id])) ? null : REFUS
 }
 const valide = (blocId: string, section: number | null) => UUID_RE.test(blocId) && (section === null || Number.isInteger(section))
 

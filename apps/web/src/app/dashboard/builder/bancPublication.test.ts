@@ -23,6 +23,9 @@ const banc = vi.hoisted(() => ({
   revalidationEnPanne: false,
   panne: null as null | { code: string; message: string },
   lectures: 0,
+  // D1-B : les appels de fonctions et la réponse de publier_la_version.
+  rpcs: [] as { nom: string; args: any }[],
+  reponseVersion: { data: true, error: null } as { data: any; error: any },
 }))
 
 vi.mock("next/cache", () => ({
@@ -73,11 +76,15 @@ vi.mock("@/lib/supabase/server", () => ({
   createServerSupabaseClient: async () => ({
     auth: { getUser: async () => ({ data: { user: banc.session } }) },
     from: (t: string) => requete(t, banc.session?.id ?? "anon"),
+    rpc: async (nom: string, args: any) => {
+      if (nom === "proprietaires_accessibles") return { data: null, error: { code: "PGRST202" } }
+      banc.rpcs.push({ nom, args }); return banc.reponseVersion
+    },
   }),
 }))
 
 import { publishPage } from "./publishActions"
-import { ESSAI_TERMINE_MSG } from "./publish"
+import { ESSAI_TERMINE_MSG, VERSION_REFUSEE_MSG } from "./publish"
 
 const UU = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`
 const MOI = "u_moi", AUTRE = "u_autre"
@@ -90,6 +97,8 @@ beforeEach(() => {
   banc.revalidationEnPanne = false
   banc.panne = null
   banc.lectures = 0
+  banc.rpcs = []
+  banc.reponseVersion = { data: true, error: null }
   banc.base = {
     profiles: [{ id: MOI, plan: "starter", free_published_since: null }, { id: AUTRE, plan: "starter", free_published_since: null }],
     pages: [
@@ -179,5 +188,27 @@ describe("ce qui ne doit jamais dire « Publié »", () => {
     expect(r.message).not.toMatch(/relation|pages|interne/)
     expect(page(1).status).toBe("draft")
     expect(banc.revalidees).toEqual([])
+  })
+})
+
+describe("brouillon séparé (D1-B)", () => {
+  it("mettre à jour une page déjà en ligne refait sa version ; le premier passage en ligne, c'est la base qui la fige", async () => {
+    expect((await publishPage(UU(1))).ok).toBe(true)
+    expect(banc.rpcs, "premier passage : le déclencheur en base s'en charge").toEqual([])
+    expect(await publishPage(UU(2))).toMatchObject({ ok: true, alreadyPublished: true })
+    expect(banc.rpcs).toEqual([{ nom: "publier_la_version", args: { p_page: UU(2) } }])
+  })
+
+  it("une version refusée n'est pas un « Publié » : les clients verraient l'ancienne", async () => {
+    banc.reponseVersion = { data: null, error: { code: "42501", message: "permission denied" } }
+    expect(await publishPage(UU(2))).toEqual({ ok: false, message: VERSION_REFUSEE_MSG })
+    expect(banc.revalidees).toEqual([])
+  })
+
+  it("migration pas encore appliquée (fonction inconnue) : la page se lit en direct, publier suffit", async () => {
+    banc.reponseVersion = { data: null, error: { code: "PGRST202", message: "not found" } }
+    expect((await publishPage(UU(2))).ok).toBe(true)
+    banc.reponseVersion = { data: false, error: null }   // page sans version : rien à refaire
+    expect((await publishPage(UU(2))).ok).toBe(true)
   })
 })

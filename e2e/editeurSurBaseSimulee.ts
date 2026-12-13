@@ -23,9 +23,9 @@ export const depart = (): Tables => ({
 export type Base = Awaited<ReturnType<typeof baseSimulee>>
 
 /** `avant` : routes à poser APRÈS le banc (Playwright essaie la dernière route d'abord). */
-export async function ouvrir(page: Page, avant?: () => Promise<unknown>) {
+export async function ouvrir(page: Page, avant?: (base: Base) => unknown) {
   const base = await baseSimulee(page, depart())
-  await avant?.()
+  await avant?.(base)
   // Le délai de sauvegarde (800 ms, DELAI_SAUVEGARDE_MS) peut être RETENU : tant que
   // `__retenirLeDelai` est vrai, un minuteur de 800 ms est noté mais jamais lancé.
   // (Figer toute l'horloge — page.clock — empêche l'éditeur de démarrer en développement.)

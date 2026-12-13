@@ -78,7 +78,7 @@ Objectif : **première page publiée en moins de 5 minutes au téléphone ; chan
 2. **FAIT v345 (décision : alerter seulement).** **Nouvelle recette « menu » (M).** On arrive dans Ma carte, ou sur « Coller ma carte », avec des champs vides au lieu de « — » et « À compléter ». *Décidé le 23 nov. : alerter seulement (comportement déjà en place).*
 3. **FAIT v343.** **Inscription à 2 champs (S).** Le « Nom complet » obligatoire ne sert pas à publier.
 4. **FAIT v346.** **20 blocs pour un resto (M).** La bibliothèque filtrée par métier existe déjà, derrière un drapeau désactivé. Un resto voit d'abord les ~20 blocs utiles (profil, menu, carte illustrée, boissons, plat du jour, happy hour, horaires, plan d'accès, appel, réservation, avis, Wi-Fi, réseaux) au lieu de 194.
-5. **D1-B, brouillon séparé (L).** Sur une page publiée, une saisie à moitié tapée part en ligne après 800 ms. Avec un brouillon, l'éditeur prépare et un clic publie ; Ma carte reste en direct, c'est son rôle. *Migration et QA : ton accord nécessaire.*
+5. **D1-B, brouillon séparé (L).** Sur une page publiée, une saisie à moitié tapée part en ligne après 800 ms. Avec un brouillon, l'éditeur prépare et un clic publie ; Ma carte reste en direct, c'est son rôle. *Migration et QA : ton accord nécessaire.* **→ FAIT v504** : `pages.version_publiee` = ce que voient les clients (titre, thème, blocs). La page publique, son aperçu social et le Studio lisent la version ; l'éditeur écrit le brouillon. Le passage en ligne (n'importe quel chemin, tableau de bord compris) fige la version par un déclencheur ; « Mettre à jour la page » la refait (`publier_la_version`) et ne s'allume que s'il y a vraiment une différence (clés internes, ordre des clés jsonb et rangs espacés ignorés) ; Ma carte recopie en ligne les seuls blocs qu'elle écrit (`reporter_en_ligne`), et un report refusé n'est jamais un « fait ». Sans version (migration pas appliquée, page créée déjà en ligne) : lecture en direct et phrases D1-A, comme avant. Migration `20261215090000_brouillon_separe.sql` **À APPLIQUER** (elle fige les 5 pages en ligne telles qu'elles sont). Reste : QA navigateur sur une vraie page (éditeur → aperçu → mettre à jour).
 6. **Mesure réelle (D5).** Chronométrer trois vrais restaurateurs sur leur téléphone. C'est le seul chiffre qui valide cette vague.
 
 ### Vague 2 — Le client qui scanne *(environ 2 semaines)*
@@ -144,7 +144,7 @@ Ce n'est pas du code, mais c'est le chantier qui compte le plus.
 | **U8 Avis** | Retirer le bloc « Avis clients », ou le garder en n'affichant que des avis marqués « non vérifiés » ? | Vague 0 — **tranché le 23 nov. : retirer** |
 | Équipe | ~~Rattacher les droits d'équipe au plan et retirer la suppression au rôle éditeur ?~~ FAIT v503 — migration appliquée le 13 déc. | Vague 0 |
 | Recette menu | Bloquer la publication d'un prix d'exemple, ou seulement alerter ? | Vague 1 |
-| D1-B | Lancer le brouillon séparé ? (migration) | Vague 1 |
+| D1-B | ~~Lancer le brouillon séparé ?~~ FAIT v504 — migration `20261215090000` à appliquer | Vague 1 |
 | Signalement | ~~Ajouter le statut « suspendu » et le lien de signalement ?~~ FAIT v502 — migration appliquée le 13 déc. | Vague 2 |
 | Erreurs | ~~Accepter un outil externe de suivi des erreurs ?~~ Tranché le 12 déc. : option maison (v498). | Vague 4 |
 | Terrain | Trois restaurateurs pour le chronométrage, et un téléphone pour les mesures réelles (D5) | Vagues 1 à 3 |

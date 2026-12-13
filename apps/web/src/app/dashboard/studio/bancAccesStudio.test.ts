@@ -558,6 +558,18 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(projet().faits.photo_droits).toBeUndefined()
   })
 
+  it("brouillon séparé (D1-B) : une photo ajoutée au brouillon, pas encore publiée, n'entre pas", async () => {
+    banc.session = ALICE
+    projet().modele_id = "fermeture-affiche"
+    const NOUVELLE = `${STOCK}alice/terrasse.jpg`
+    // En ligne : la galerie sans la nouvelle photo. Dans le brouillon : avec.
+    const enLigne = structuredClone(banc.base.blocks.filter(b => b.page_id === PAGE))
+    banc.base.pages[0].version_publiee = { title: "The Red Fish", theme: banc.base.pages[0].theme, blocks: enLigne }
+    banc.base.blocks.find(b => b.id === "b2")!.content.images.push({ src: NOUVELLE })
+    expect(await choisirPhotoEtQr(P, 1, { photo: NOUVELLE, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/pas publiée/) })
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true })).toMatchObject({ ok: true })
+  })
+
   it("P0.1 : une photo sans attestation bloque le téléchargement ; « J'ai les droits » ou « sans photo » débloque", async () => {
     banc.session = ALICE
     projet().modele_id = "fermeture-affiche"

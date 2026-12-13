@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 import { readFileSync } from "node:fs"
 import { createAdminClient } from "@/lib/supabase/server"
+import { pageAffichee, versionDe } from "@/lib/versionEnLigne"
 import { isPublicHttpUrl } from "@/lib/safeUrl"
 
 // Image Open Graph generee dynamiquement par page (1200x630) — identite or/noir QRowg.
@@ -54,7 +55,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     const { slug } = await ctx.params
     const admin = createAdminClient()
 
-    const { data: page } = await admin
+    const { data: ligne } = await admin
       .from("pages")
       .select("*")   // `*` : suspendu_le absente (migration à venir) = non suspendue
       .eq("slug", slug)
@@ -62,17 +63,22 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
       .single()
 
     // Suspendue (signalement) : l'aperçu des partages ne montre plus rien d'elle.
-    if (!page || (page as any).suspendu_le) return fallback()
+    if (!ligne || (ligne as any).suspendu_le) return fallback()
+    // Brouillon séparé (D1-B) : l'aperçu montre la version EN LIGNE, comme la page.
+    const version = versionDe(ligne as any)
+    const page = pageAffichee(ligne as any)
 
     // Bloc profil = source la plus riche (nom, accroche, avatar)
-    const { data: profBlock } = await admin
-      .from("blocks")
-      .select("content")
-      .eq("page_id", (page as any).id)
-      .eq("type", "profile")
-      .order("position")
-      .limit(1)
-      .maybeSingle()
+    const { data: profBlock } = version
+      ? { data: (version.blocks ?? []).filter(b => b?.type === "profile").sort((a, b) => (a.position ?? 0) - (b.position ?? 0))[0] ?? null }
+      : await admin
+        .from("blocks")
+        .select("content")
+        .eq("page_id", (page as any).id)
+        .eq("type", "profile")
+        .order("position")
+        .limit(1)
+        .maybeSingle()
 
     const pc = (profBlock as any)?.content || {}
     const theme = (page as any).theme || {}

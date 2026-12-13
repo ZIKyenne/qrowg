@@ -21,6 +21,9 @@ const banc = vi.hoisted(() => ({
   base: {} as Record<string, Record<string, any>[]>,
   revalidees: [] as string[],
   pannes: [] as ((table: string, op: string) => any)[],
+  // D1-B : les reports en ligne demandés à la base, et sa réponse.
+  reports: [] as { nom: string; args: any }[],
+  reponseRpc: { data: true, error: null } as { data: any; error: any },
 }))
 
 vi.mock("next/cache", () => ({ revalidatePath: (p: string) => { banc.revalidees.push(p) } }))
@@ -78,6 +81,11 @@ vi.mock("@/lib/supabase/server", () => ({
   createServerSupabaseClient: async () => ({
     auth: { getUser: async () => ({ data: { user: banc.session } }) },
     from: (t: string) => requete(t, banc.session?.id ?? "anon"),
+    rpc: async (nom: string, args: any) => {
+      // L'équipe (v503) n'est pas jouée ici : fonction « absente », repli sur l'appartenance.
+      if (nom === "proprietaires_accessibles") return { data: null, error: { code: "PGRST202" } }
+      banc.reports.push({ nom, args }); return banc.reponseRpc
+    },
   }),
 }))
 
@@ -97,6 +105,8 @@ beforeEach(() => {
   banc.session = { id: MOI }
   banc.revalidees = []
   banc.pannes = []
+  banc.reports = []
+  banc.reponseRpc = { data: true, error: null }
   banc.base = {
     teams: [], team_members: [],
     pages: [
@@ -262,5 +272,42 @@ describe("ce qui n'écrit rien", () => {
 
   it("une fermeture sans horaires sur la page : la phrase dit quoi faire", async () => {
     expect(await annoncerFermeture(PAGE, "2026-12-24", null)).toEqual({ ok: false, phrase: "Ajoutez d'abord vos horaires à la page." })
+  })
+})
+
+describe("Ma carte reste en direct (D1-B, brouillon séparé)", () => {
+  const reportes = () => banc.reports.map(r => ({ nom: r.nom, page: r.args.p_page, blocs: [...r.args.p_blocs].sort() }))
+
+  it("chaque geste recopie en ligne les blocs qu'il vient d'écrire — eux seuls, pas le brouillon du reste", async () => {
+    await basculerEpuise(COCKTAILS, "Spritz", true)
+    expect(reportes()).toEqual([{ nom: "reporter_en_ligne", page: PAGE, blocs: [COCKTAILS] }])
+    banc.reports = []
+    await toutRemettreEnVente(PAGE)
+    expect(reportes()).toEqual([{ nom: "reporter_en_ligne", page: PAGE, blocs: [BOISSONS, COCKTAILS].sort() }])
+    banc.reports = []
+    // Coller une carte : le bloc qui descend d'un cran ET la carte créée.
+    await importerCarte(PAGE, "Cave", [{ titre: "Vins", produits: [{ nom: "Bordeaux", prix: "6€", desc: "" }] }])
+    const cree = banc.base.blocks.find(b => b.page_id === PAGE && JSON.stringify(b.content).includes("Bordeaux"))!.id
+    expect(reportes()).toEqual([{ nom: "reporter_en_ligne", page: PAGE, blocs: [INFOS, cree].sort() }])
+    expect(banc.revalidees).toContain("/red-fish")
+  })
+
+  it("un report refusé par la base n'est pas un « fait » ; une base sans la fonction (migration à venir), si", async () => {
+    banc.reponseRpc = { data: null, error: { code: "42501", message: "permission denied" } }
+    const r = await basculerEpuise(COCKTAILS, "Spritz", true)
+    expect(r.ok).toBe(false)
+    expect(banc.revalidees).toEqual([])
+    banc.reponseRpc = { data: null, error: { code: "PGRST202", message: "function not found" } }
+    expect(await basculerEpuise(COCKTAILS, "Mojito", true)).toEqual({ ok: true })
+    // Page sans version publiée (lue en direct) : la base répond « rien écrit » — c'est en ligne.
+    banc.reponseRpc = { data: false, error: null }
+    expect(await changerPrix(COCKTAILS, "Mojito", "10€")).toEqual({ ok: true })
+  })
+
+  it("rien d'écrit, rien à reporter", async () => {
+    expect(await toutRemettreEnVente(PAGE)).toEqual({ ok: true })   // BOISSONS épuisé : écrit
+    banc.reports = []
+    expect(await toutRemettreEnVente(PAGE)).toEqual({ ok: true })   // plus rien d'épuisé
+    expect(banc.reports).toEqual([])
   })
 })

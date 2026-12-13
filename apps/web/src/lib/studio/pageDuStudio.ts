@@ -1,4 +1,5 @@
 import "server-only"
+import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 
 // pageDuStudio.ts — ce qu'une page apporte à une création : son identité
 // visuelle, ses photos publiées, la destination de son QR.
@@ -18,10 +19,16 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export async function contexteDeLaPage(e: Espace, pageId: string | null | undefined, instagram?: string | null): Promise<ContexteDePage | null> {
   if (!pageId || !UUID.test(pageId)) return null
-  const { data: page } = await e.supabase.from("pages").select("id, user_id, slug, title, theme, status").eq("id", pageId).maybeSingle()
-  if (!page || page.user_id !== e.proprietaire) return null
+  // `*` : version_publiee (D1-B). Photos, nom, adresse : ce que voient les clients
+  // (la version publiée), pas un brouillon — « seulement une photo PUBLIÉE » (P0.1).
+  const { data: ligne } = await e.supabase.from("pages").select("*").eq("id", pageId).maybeSingle()
+  if (!ligne || ligne.user_id !== e.proprietaire) return null
+  const version = ligne.status === "published" ? versionDe(ligne) : null
+  const page = version ? pageAffichee(ligne) : ligne
   const [{ data: blocs }, { data: qrs }] = await Promise.all([
-    e.supabase.from("blocks").select("id, type, content, is_visible, position").eq("page_id", pageId).order("position", { ascending: true }),
+    version
+      ? Promise.resolve({ data: [...(version.blocks ?? [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)) })
+      : e.supabase.from("blocks").select("id, type, content, is_visible, position").eq("page_id", pageId).order("position", { ascending: true }),
     e.supabase.from("qr_codes").select("short_code, status, expires_at, dest_override, page_id").eq("page_id", pageId).order("created_at", { ascending: true }).limit(20),
   ])
   const b = (blocs ?? []) as any[]

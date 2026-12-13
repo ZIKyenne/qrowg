@@ -1,4 +1,5 @@
 import "server-only"
+import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 
 // moteur.ts — le travail de fond du Studio, avec la clé de service.
 //
@@ -74,8 +75,13 @@ const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").repla
 type PageLue = { id: string; user_id: string; slug: string; title: string | null; theme: unknown; status: string }
 
 async function lirePage(admin: Base, pageId: string): Promise<{ page: PageLue; blocs: any[] } | null> {
-  const { data: page } = await admin.from("pages").select("id, user_id, slug, title, theme, status").eq("id", pageId).maybeSingle()
-  if (!page) return null
+  // `*` : version_publiee (D1-B), absente avant la migration. Le Studio réagit à ce
+  // que voient les clients : la VERSION PUBLIÉE, jamais le brouillon de l'éditeur.
+  const { data: ligne } = await admin.from("pages").select("*").eq("id", pageId).maybeSingle()
+  if (!ligne) return null
+  const version = ligne.status === "published" ? versionDe(ligne) : null
+  const page = (version ? pageAffichee(ligne) : ligne) as PageLue
+  if (version) return { page, blocs: [...(version.blocks ?? [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)) }
   const { data: blocs } = await admin.from("blocks").select("id, type, content, is_visible, position").eq("page_id", pageId).order("position", { ascending: true })
   return { page, blocs: blocs ?? [] }
 }

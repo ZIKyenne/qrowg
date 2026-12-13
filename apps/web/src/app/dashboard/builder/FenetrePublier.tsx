@@ -11,13 +11,15 @@ import QRCanvas from "../qr-codes/QRCanvas"
 import { printStudioUrl, type printHandoff } from "../print-studio/handoff"
 import { AlertesPublication } from "./AlertesPublication"
 import { G, MUTED, IS_UUID } from "./builderConstants"
-import { PHRASE_EN_DIRECT, LIBELLE_ENREGISTRER_EN_LIGNE } from "./builderUx"
+import { phraseEnLigne, libelleEnLigne, type EtatEnLigne } from "./builderUx"
 import type { Block, PageTheme } from "./types"
 
 export type FenetrePublierProps = {
   onClose: () => void
   guest: boolean
   pageStatus: string
+  /** D1-B : page lue en direct, ou version publiée + brouillon (à publier ou non). */
+  enLigne?: EtatEnLigne
   pageSlug: string
   pageName: string
   blocks: Block[]
@@ -41,7 +43,7 @@ export type FenetrePublierProps = {
 }
 
 export function FenetrePublier({
-  onClose, guest, pageStatus, pageSlug, pageName, blocks, theme, pageStats, liveId,
+  onClose, guest, pageStatus, enLigne, pageSlug, pageName, blocks, theme, pageStats, liveId,
   publishing, publishSuccess, publishWasUpdate, publishError, setPublishError, handlePublish,
   qrTarget, qrShortCode, handoff, downloadQrPng, onVoir, onVoirTheme, onMasquer,
 }: FenetrePublierProps) {
@@ -55,7 +57,7 @@ export function FenetrePublier({
           </div>
           <div>
             <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>{guest ? "Mettre en ligne" : pageStatus==="published" ? "Page en ligne" : "Publier la page"}</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{guest ? "Dernière étape : votre compte" : pageStatus==="published" ? PHRASE_EN_DIRECT : "Rendre la page accessible"}</p>
+            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>{guest ? "Dernière étape : votre compte" : pageStatus==="published" ? phraseEnLigne(enLigne) : "Rendre la page accessible"}</p>
           </div>
         </div>
 
@@ -99,13 +101,13 @@ export function FenetrePublier({
           {guest ? <><Send size={14} /> Créer mon compte et publier</> : publishing ? (
             <span style={{display:"flex",alignItems:"center",gap:8,justifyContent:"center"}}>
               <span style={{display:"inline-block",width:14,height:14,border:"2px solid #08080880",borderTopColor:"var(--bg)",borderRadius:"50%",animation:"mo-spin 0.7s linear infinite"}} />
-              {pageStatus==="published" ? "Enregistrement…" : "Publication…"}
+              {pageStatus==="published" && !enLigne?.brouillonSepare ? "Enregistrement…" : "Publication…"}
             </span>
           ) : publishSuccess ? (
             <span style={{display:"flex",alignItems:"center",gap:8,justifyContent:"center"}}>
               <Check size={15} /> {publishWasUpdate ? "Page à jour !" : "Page publiée !"}
             </span>
-          ) : pageStatus==="published" ? <><RefreshCw size={14} /> {LIBELLE_ENREGISTRER_EN_LIGNE}</> : <><Send size={14} /> Publier maintenant</>}
+          ) : pageStatus==="published" ? <><RefreshCw size={14} /> {libelleEnLigne(enLigne)}</> : <><Send size={14} /> Publier maintenant</>}
         </button>
 
         {/* Invité : dire exactement ce qui va se passer, sans surprise. */}

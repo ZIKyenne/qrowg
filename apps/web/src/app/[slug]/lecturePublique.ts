@@ -11,6 +11,7 @@
 
 import { cache } from "react"
 import { createAdminClient } from "@/lib/supabase/server"
+import { pageAffichee } from "@/lib/versionEnLigne"
 
 // ── L'adresse de réveil ─────────────────────────────────────────────────────
 //
@@ -78,5 +79,7 @@ export const lirePagePubliee = cache(async (slug: string) => {
   const duree = Date.now() - debut
   if (duree > SEUIL_LECTURE_LENTE_MS) console.warn(`[lecture-publique] lecture lente : ${duree} ms`)
   // Lignes brutes de la base, typées comme l'ancienne lecture `select("*")`.
-  return data as (Record<string, any> & { blocks?: any[] }) | null
+  // Brouillon séparé (D1-B) : titre, thème et blocs de la VERSION PUBLIÉE quand la
+  // page en a une — le brouillon de l'éditeur ne part jamais chez un client.
+  return data ? pageAffichee(data as Record<string, any> & { blocks?: any[] }) : null
 })

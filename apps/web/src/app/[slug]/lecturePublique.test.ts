@@ -4,13 +4,14 @@ import { join } from "node:path"
 
 // Client simulé : la lecture « dure » ce que dit `dureeSimulee` (horloge avancée).
 let dureeSimulee = 0
+let ligneSimulee: Record<string, any> = { id: "p" }
 const tables: string[] = []
 const limites: number[] = []
 vi.mock("@/lib/supabase/server", () => {
   const chaine: any = {
     from: (t: string) => { tables.push(t); return chaine }, select: () => chaine, eq: () => chaine,
     limit: async (n: number) => { limites.push(n); return { data: [] } },
-    single: async () => { vi.setSystemTime(Date.now() + dureeSimulee); return { data: { id: "p" } } },
+    single: async () => { vi.setSystemTime(Date.now() + dureeSimulee); return { data: ligneSimulee } },
   }
   return { createAdminClient: () => chaine }
 })
@@ -119,5 +120,30 @@ describe("la sonde de réveil réveille aussi la base", () => {
     await reveillerLaBase()
     expect(tables).toEqual(["pages"])
     expect(limites).toEqual([1])
+  })
+})
+
+describe("brouillon séparé (D1-B) : la page publique lit la version publiée", () => {
+  it("titre, thème et blocs de la version ; le brouillon ne part pas ; la version non plus", async () => {
+    ligneSimulee = {
+      id: "p", slug: "red-fish", title: "Brouillon à moitié tapé", theme: { bg: "#ffffff" },
+      blocks: [{ id: "b1", type: "text", position: 0, is_visible: true, content: { text: "Happy hour de 18h à 2" } }],
+      version_publiee: { title: "Red Fish", theme: { bg: "#080808" }, blocks: [{ id: "b1", type: "text", position: 0, is_visible: true, content: { text: "Happy hour de 18h à 20h" } }] },
+    }
+    const page = (await lirePagePubliee("red-fish"))!
+    expect(page.title).toBe("Red Fish")
+    expect(page.theme).toEqual({ bg: "#080808" })
+    expect(page.blocks![0].content.text).toBe("Happy hour de 18h à 20h")
+    expect(page).not.toHaveProperty("version_publiee")
+    expect(JSON.stringify(page)).not.toContain("à moitié tapé")
+  })
+
+  it("sans version (migration à venir, page créée déjà en ligne) : lue en direct, comme avant", async () => {
+    ligneSimulee = { id: "p", title: "En direct", blocks: [{ id: "b1", type: "text", position: 0, is_visible: true, content: {} }], version_publiee: null }
+    const page = (await lirePagePubliee("x"))!
+    expect(page.title).toBe("En direct")
+    expect(page.blocks).toHaveLength(1)
+    expect(page).not.toHaveProperty("version_publiee")
+    ligneSimulee = { id: "p" }
   })
 })

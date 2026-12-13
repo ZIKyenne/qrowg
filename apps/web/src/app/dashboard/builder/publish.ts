@@ -9,8 +9,9 @@
 
 import { safeErrorMessage, USER_MESSAGES } from "./builderErrors"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
+import { publierLaVersion } from "@/lib/versionEnLigne"
 
-export type SupabaseLike = { from(table: string): any }
+export type SupabaseLike = { from(table: string): any; rpc?: any }
 
 // Date de publication : on ne RÉINITIALISE PAS la date de 1re publication (valeur SEO /
 // analytics). Première publication → maintenant ; publication ultérieure → date conservée.
@@ -37,6 +38,10 @@ export async function persistPublishedStatus(client: SupabaseLike, pageId: strin
   const { data: ecrite, error } = await client.from("pages").update({ status: "published", published_at: publishedAt }).eq("id", pageId).select("id")
   if (error) return { ok: false, message: messageDeRefus(error) }
   if (!ecrite?.length) return { ok: false, message: USER_MESSAGES.FORBIDDEN }
+  // Brouillon séparé (D1-B) : passer en ligne fige la version (déclencheur en base) ;
+  // sur une page DÉJÀ en ligne, c'est ici que le brouillon devient la version
+  // publiée. Un refus n'est pas un « Publié » : les clients verraient l'ancienne.
+  if (alreadyPublished && (await publierLaVersion(client, pageId)) === "refus") return { ok: false, message: VERSION_REFUSEE_MSG }
   return { ok: true, publishedAt, slug: page.slug, alreadyPublished }
 }
 
@@ -45,6 +50,7 @@ export async function persistPublishedStatus(client: SupabaseLike, pageId: strin
 // Classé « contrainte », ce refus s'affichait « format invalide » (avant v403) :
 // le commerçant cherchait une faute dans sa page au lieu de choisir un plan.
 export const ESSAI_TERMINE_MSG = `Les ${DUREE_ESSAI_JOURS} jours offerts du plan gratuit sont écoulés : choisissez un plan pour remettre une page en ligne.`
+export const VERSION_REFUSEE_MSG = "Vos modifications sont enregistrées, mais la page en ligne n'a pas pu être mise à jour. Réessayez dans un instant."
 function messageDeRefus(error: any): string {
   if (/ESSAI_TERMINE/.test(String(error?.message ?? ""))) return ESSAI_TERMINE_MSG
   return safeErrorMessage(error)

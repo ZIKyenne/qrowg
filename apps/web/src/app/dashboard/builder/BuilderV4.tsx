@@ -39,7 +39,7 @@ import { useRaccourcisDeLEditeur } from "./useRaccourcisDeLEditeur"
   import { BlockSettingsPanel } from "./BlockSettingsPanel"
   import { CanvasToolbar } from "./CanvasToolbar"
   import { MobileBuilderShell } from "./MobileBuilderShell"
-  import { PHRASE_EN_DIRECT } from "./builderUx"
+  import { phraseEnLigne, LIBELLE_METTRE_A_JOUR } from "./builderUx"; import { useVersionEnLigne } from "./useVersionEnLigne"
   import BuilderWelcome from "./BuilderWelcome"
   import { InsertBetweenBlocks } from "./InsertBetweenBlocks"
   import { deviceFrameWidth, deviceLabel, canvasChrome, fitZoom, stepZoom, toggleOrientation, type CanvasDevice, type CanvasOrientation, type CanvasMode } from "./builderCanvas"
@@ -571,7 +571,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
       async function load() {
         try {
           // 1) Page (CRITIQUE). Erreur/absence/page d'autrui → écran dédié, ready RESTE false (aucun autosave).
-          const { data: pg, error: pageErr } = await supabase.from("pages").select("title,slug,status,theme,total_views,user_id").eq("id", liveId!).single()
+          const { data: pg, error: pageErr } = await supabase.from("pages").select("*").eq("id", liveId!).single() // * : version_publiee (D1-B), absente avant migration
           if (!alive()) return
           if (pageErr || !pg) { setLoadState(loadStateFromError(pageErr, false)); return }
           if (!(await tientLaPage(supabase, pg.user_id))) { if (alive()) setLoadState("forbidden"); return }
@@ -586,7 +586,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           // Thème NORMALISÉ à la frontière (fin des casts aveugles) : accepte les anciens
           // formats et garantit un PageTheme canonique complet côté Builder.
           const normTheme = normalizePageTheme(pg.theme)
-          setPageSlug(pg.slug); setPageStatus(pg.status || "draft")
+          setPageSlug(pg.slug); setPageStatus(pg.status || "draft"); versionEnLigne.charger(pg as any)
           setPageStats(s => ({ ...s, views: pg.total_views || 0 }))
           // Repart de l'état chargé (blocs + thème + nom) : évite l'undo->démo qui
           // écrasait le contenu, et cale le snapshot d'historique sur la page réelle.
@@ -697,8 +697,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
       },
     })
 
-    // Refs fraîches pour les closures stables du contrôleur de publication (créé une fois).
     const liveIdRef = useRef(liveId); useEffect(() => { liveIdRef.current = liveId }, [liveId])
+    const versionEnLigne = useVersionEnLigne({ pageId: IS_UUID(liveId) ? liveId : undefined, pageStatus, pageName, theme, blocks }) // D1-B : brouillon séparé
     const mountedRef = useRef(true); useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false } }, []) // true à CHAQUE montage : le mode strict remonte (v390)
 
     // ── Contrôleur de publication ───────────────────────────────────────────────
@@ -719,7 +719,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             setPublishError("")
             // Repère 6 — le bout du parcours : une page en ligne, un QR qui sert.
             if (!publieeRef.current) { publieeRef.current = true; marque(FUNNEL.pagePubliee, { auto: autoPubRef.current, blocs: blocksRef.current }) }
-            setPageStatus("published")
+            setPageStatus("published"); void versionEnLigne.publiee() // relue en base : ce qui est VRAIMENT en ligne
             setPublishWasUpdate(s.alreadyPublished)
             setPublishSuccess(true)
             // Uniquement la PREMIÈRE fois : une mise à jour de page n'est pas un événement.
@@ -1289,7 +1289,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center" }}>Le QR est généré dès que la page est en ligne.</p>
               )
             )}
-            pageStatus={pageStatus} publishing={publishing} publishError={publishError} onPublish={() => { void handlePublish() }}
+            pageStatus={pageStatus} enLigne={versionEnLigne.etat} publishing={publishing} publishError={publishError} onPublish={() => { void handlePublish() }}
             publicUrl={pageStatus === "published" && pageSlug ? `/${pageSlug}` : undefined} guest={guest}
             renderCanvas={() => blocks.map(b => (
               <div key={b.id} data-block-id={b.id} onClick={() => setSelectedId(b.id)} style={{ cursor: "pointer", boxShadow: selectedId === b.id ? `inset 0 0 0 2px ${G}` : "none", opacity: b.visible ? (b.draft ? 0.6 : 1) : 0.35 }}>
@@ -1374,17 +1374,17 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
 
           <div style={{ position: "relative", flexShrink: 0 }}>
             <button onClick={() => { setShowPublishPopup(true); if (!guest && pageStatus !== "published" && !publishing && IS_UUID(liveId)) void handlePublish() }}
-              title={pageStatus === "published" ? `En ligne · ${PHRASE_EN_DIRECT}` : undefined}
-              className={pageStatus === "published" ? undefined : "da-btn-primary da-btn-primary--sm"}
-              style={pageStatus === "published"
+              title={pageStatus === "published" ? `En ligne · ${phraseEnLigne(versionEnLigne.etat)}` : undefined}
+              className={pageStatus === "published" && !versionEnLigne.etat.aPublier ? undefined : "da-btn-primary da-btn-primary--sm"}
+              style={pageStatus === "published" && !versionEnLigne.etat.aPublier
                 ? { display: "flex", alignItems: "center", gap: 6, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 9, padding: "8px 18px", color: "var(--success)", fontSize: 14, fontWeight: 700, cursor: "pointer" }
                 : undefined}>
-              {pageStatus==="published" ? <><Check size={13} /> Publié</> : <span>Publier</span>}
+              {pageStatus==="published" ? (versionEnLigne.etat.aPublier ? <span>{LIBELLE_METTRE_A_JOUR}</span> : <><Check size={13} /> Publié</>) : <span>Publier</span>}
             </button>
             {/* Fenêtre « Publier » — FenetrePublier.tsx */}
             {showPublishPopup && (
               <FenetrePublier onClose={() => setShowPublishPopup(false)}
-                guest={guest} pageStatus={pageStatus} pageSlug={pageSlug} pageName={pageName} blocks={blocks} theme={theme}
+                guest={guest} pageStatus={pageStatus} enLigne={versionEnLigne.etat} pageSlug={pageSlug} pageName={pageName} blocks={blocks} theme={theme}
                 pageStats={pageStats} liveId={liveId} publishing={publishing} publishSuccess={publishSuccess}
                 publishWasUpdate={publishWasUpdate} publishError={publishError} setPublishError={setPublishError}
                 handlePublish={handlePublish} qrTarget={qrTarget} qrShortCode={qrShortCode} handoff={handoff} downloadQrPng={downloadQrPng}
