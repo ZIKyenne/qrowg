@@ -193,6 +193,16 @@ describe("le commerçant est prévenu", () => {
     expect(auCommercant()[0].html).toContain("Un devis pour 40 couverts")
   })
 
+  it("l'adresse et le nom sont ceux de la page EN LIGNE, pas du brouillon en cours (D1-B)", async () => {
+    Object.assign(banc.base.pages[0], { title: "Le Compt", version_publiee: { title: "Le Comptoir", blocks: [{ id: "b_form", content: { email_dest: "devis@lecomptoir.fr" } }] } })
+    banc.base.blocks = []                        // retiré du brouillon, toujours en ligne
+    await envoyer(lead())
+    expect(auCommercant()[0].to).toBe("devis@lecomptoir.fr")
+    expect(auCommercant()[0].html).toContain("« Le Comptoir »")
+    expect(auCommercant()[0].html).not.toContain("« Le Compt »")
+    expect(auVisiteur()[0].subject).toBe("Nous avons bien reçu votre demande — Le Comptoir")
+  })
+
   it("une adresse de visiteur mal tapée ne coûte plus la notification (défaut v411)", async () => {
     for (const email of ["jean@gmail", "a@x.fr, pirate@y.fr", "a@b.fr?bcc=pirate@y.fr", "pas une adresse"]) {
       banc.envoyes = []

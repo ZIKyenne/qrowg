@@ -26,6 +26,7 @@
 import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
+import { lireBibliotheque, usagesDuMedia } from "../app/dashboard/assets/usagesDesMedias"
 import {
   nomDeFichierDeUrl, contientLeMedia, pagesUtilisantLeMedia,
   phraseUtilisation, phraseSuppressionMedia, phraseSuppressionLot,
@@ -154,6 +155,15 @@ describe("les deux confirmations disent ce qui est, pas ce qui pourrait être", 
     const lecture = lire("app/dashboard/assets/usagesDesMedias.ts")
     expect(lecture).toContain("catch")
     expect(lecture).toContain('select("page_id, content")')
+  })
+
+  it("un média retiré du brouillon mais encore EN LIGNE est toujours « utilisé » (D1-B)", async () => {
+    const version = { title: "Le Comptoir", theme: {}, blocks: [{ id: "b1", content: { img1: URL_MEDIA } }] }
+    const page = (id: string, status: string) => ({ id, user_id: "moi", title: "Le Comptoir", status, theme: {}, version_publiee: version })
+    const base: Record<string, any[]> = { pages: [page("p1", "published"), page("p2", "draft"), { ...page("p3", "published"), user_id: "autre" }], blocks: [{ page_id: "p1", content: { img1: "" } }] }
+    const client = { from: (t: string) => ({ select: () => ({ eq: async (c: string, v: string) => ({ data: base[t].filter(l => l[c] === v) }), in: async () => ({ data: base[t] }) }) }) }
+    const usages = usagesDuMedia(await lireBibliotheque(client, "moi"), URL_MEDIA)
+    expect(usages).toEqual([{ titre: "Le Comptoir", status: "published" }])   // la page hors ligne : sa version ne compte plus
   })
 })
 

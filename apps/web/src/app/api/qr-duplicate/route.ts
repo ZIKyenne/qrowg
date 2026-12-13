@@ -88,6 +88,8 @@ export async function POST(req: NextRequest) {
       // Un domaine personnalisé ne se copie pas : deux pages sur le même domaine.
       setIfPresent(p, "custom_domain", null)
       setIfPresent(p, "published_at", null)
+      // Ni ce que les clients de l'ORIGINAL voient : la copie est un brouillon neuf (D1-B).
+      setIfPresent(p, "version_publiee", null)
 
       const { data: insertedPage, error: e2 } = await supabase
         .from("pages")

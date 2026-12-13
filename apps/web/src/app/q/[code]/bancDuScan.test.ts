@@ -576,6 +576,27 @@ describe("un QR suspendu par la modération", () => {
   })
 })
 
+describe("les coordonnées du mur viennent de la page en ligne (D1-B)", () => {
+  const version = { title: "Le Comptoir en ligne", blocks: [
+    { id: "b2", type: "call_button", is_visible: false, position: 0, content: { phone: "07 00 00 00 00" } },
+    { id: "b1", type: "call_button", is_visible: true, position: 1, content: { phone: "09 88 77 66 55" } },
+  ] }
+  it("numéro publié, jamais celui du brouillon ni d'un bloc masqué", async () => {
+    Object.assign(banc.base.pages[0], { version_publiee: version })
+    Object.assign(qrEnBase("table-4")!, { status: "paused" })
+    const { html } = await scanner("table-4")
+    expect(html).toMatch(/tel:\+?0988776655|tel:\+33988776655/)
+    expect(html).toContain("Le Comptoir en ligne")
+    expect(html).not.toContain("0123456789")
+    expect(html).not.toContain("0700000000")
+  })
+  it("page hors ligne : son ancienne version ne ressort pas", async () => {
+    Object.assign(banc.base.pages[0], { version_publiee: version, status: "draft" })
+    Object.assign(qrEnBase("table-4")!, { status: "paused" })
+    expect((await scanner("table-4")).html).not.toContain("0988776655")
+  })
+})
+
 describe("« Signaler ce QR » sous les murs", () => {
   it("sous un mur d'un QR connu : le lien mène au formulaire, pour ce code", async () => {
     Object.assign(qrEnBase("table-4")!, { status: "paused" })

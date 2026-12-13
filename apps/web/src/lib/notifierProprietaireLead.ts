@@ -16,6 +16,7 @@ import { createAdminClient } from "@/lib/supabase/server"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { escapeHtml as esc } from "@/lib/escapeHtml"
 import { emailShell, emailH1, emailButton } from "@/lib/emailLayout"
+import { pageAffichee } from "@/lib/versionEnLigne"
 import { destinataireDuBloc } from "@/lib/destinataireLead"
 import { lienEmail, lienTelephone, adresseEmailValide } from "./lienDeContact"
 import { peutRecevoir } from "./consentementEmail"
@@ -63,10 +64,13 @@ export async function notifierProprietaireLead(brut: LeadPourEmail): Promise<{ e
     // revenait vide, et l'e-mail au commerçant ne partait JAMAIS (« page introuvable »).
     // Présent depuis le 6 sept. ; aucune demande reçue en production à ce jour.
     const [{ data: page }, { data: blocsDeLaPage }] = await Promise.all([
-      admin.from("pages").select("title, user_id").eq("id", pageId).single(),
+      admin.from("pages").select("*").eq("id", pageId).single(),   // `*` : version_publiee
       admin.from("blocks").select("id, content").eq("page_id", pageId),
     ])
     if (!page) return { envoye: false, raison: "page introuvable" }
+    // Le visiteur a écrit depuis la version EN LIGNE (D1-B) : une adresse à moitié
+    // tapée dans le brouillon, ou un bloc qui en est retiré, ne détourne pas sa demande.
+    const enLigne = pageAffichee({ ...page, blocks: blocsDeLaPage ?? [] } as Record<string, any>)
 
     const { data: profile } = await admin
       .from("profiles")
@@ -76,7 +80,7 @@ export async function notifierProprietaireLead(brut: LeadPourEmail): Promise<{ e
 
     // L'adresse saisie sur le bloc prime sur celle du compte : c'est ce que le
     // commercant a explicitement demande. A defaut, l'adresse du compte.
-    const to = destinataireDuBloc(blocsDeLaPage ?? [], blockId) ?? profile?.email
+    const to = destinataireDuBloc(enLigne.blocks, blockId) ?? profile?.email
     if (!to) return { envoye: false, raison: "pas de destinataire" }
     // Respecte l'opt-out si défini
     if (!peutRecevoir("lead", profile?.preferences)) return { envoye: false, raison: "opt-out" }
@@ -101,12 +105,12 @@ export async function notifierProprietaireLead(brut: LeadPourEmail): Promise<{ e
     const content = `
       <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">${esc(label)}</div>
       ${emailH1("Nouveau message reçu")}
-      <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;">Depuis votre page <strong style="color:#B8B2A4;">« ${esc(page.title)} »</strong></p>
+      <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;">Depuis votre page <strong style="color:#B8B2A4;">« ${esc(enLigne.title)} »</strong></p>
       ${message ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;margin:0 0 18px;"><tr><td style="padding:16px 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;white-space:pre-wrap;">${esc(message)}</td></tr></table>` : ""}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 0 28px;">${rows.join("")}</table>
       ${emailButton("Voir dans mes messages →", "https://qrowg.com/dashboard/leads")}
     `
-    const html = emailShell({ preheader: `${label} sur votre page « ${page.title} »`, content })
+    const html = emailShell({ preheader: `${label} sur votre page « ${enLigne.title} »`, content })
 
     const { data: sent, error } = await resend.emails.send({
       from: EMAIL_FROM,

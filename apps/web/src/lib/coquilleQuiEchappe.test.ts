@@ -119,7 +119,7 @@ describe("garde de classe : le texte s'échappe à la source", () => {
     for (const [f, morceau] of [
       ["app/api/contact/route.ts", "preheader: `Message de ${cleanName}`"],
       ["app/api/team/route.ts", "preheader: `${inviter} vous invite sur QRowg`"],
-      ["lib/notifierProprietaireLead.ts", "preheader: `${label} sur votre page « ${page.title} »`"],
+      ["lib/notifierProprietaireLead.ts", "preheader: `${label} sur votre page « ${enLigne.title} »`"],
       ["app/api/reports/send/route.ts", "preheader: `Vos performances QRowg · ${params.period}`"],
     ] as const) {
       expect(lire(f), f).toContain(morceau)

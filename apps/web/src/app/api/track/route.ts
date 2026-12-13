@@ -34,18 +34,24 @@ function str(v: unknown, max: number): string | null {
 function num01(v: unknown): number { const n = Number(v); return n >= 0 && n <= 1 ? Math.round(n * 1000) / 1000 : 0 }
 function clampNum(v: unknown, lo: number, hi: number): number { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : 0 }
 
+const CLE_ETRANGERE = "23503"
+
 // Insert résilient pour l'attribution par support : tente avec qr_source ; si la colonne
 // n'existe pas encore (migration non appliquée), réessaie SANS -> le tracking ne casse jamais.
+// Même règle pour le bloc : retiré du brouillon mais encore en ligne (D1-B), il n'existe
+// plus en base et la clé étrangère refuse la ligne — le clic s'écrit alors sans lui.
 // Renvoie l'identifiant de la ligne écrite (null si l'écriture a échoué) : l'alerte
 // « premier scan » s'en sert pour savoir si c'est bien elle qui a écrit la première.
 async function insertTracked(admin: any, table: string, row: Record<string, unknown>, qs: string | null): Promise<string | null> {
-  const ecrire = (r: Record<string, unknown>) => admin.from(table).insert(r).select("id").maybeSingle()
-  if (qs) {
-    const { data, error } = await ecrire({ ...row, qr_source: qs })
+  let ligne: Record<string, unknown> = qs ? { ...row, qr_source: qs } : row
+  for (;;) {
+    const { data, error } = await admin.from(table).insert(ligne).select("id").maybeSingle()
     if (!error) return (data as { id?: string } | null)?.id ?? null
+    // Chaque tour retire une colonne : la boucle s'arrête toujours.
+    if (error.code === CLE_ETRANGERE && ligne.block_id) ligne = { ...ligne, block_id: null }
+    else if ("qr_source" in ligne) { const { qr_source: _support, ...reste } = ligne; ligne = reste }
+    else return null
   }
-  const { data } = await ecrire(row)
-  return (data as { id?: string } | null)?.id ?? null
 }
 
 export async function POST(req: NextRequest) {

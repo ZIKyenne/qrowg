@@ -3,6 +3,7 @@ import { identiteRenseignee } from "@/lib/editeur"
 import { VERTICAL_ORDER } from "./qr-code/verticals"
 import { GUIDE_ORDER, reviseLe } from "./guides/guides"
 import { jugerPage } from "@/lib/indexation"
+import { pageAffichee } from "@/lib/versionEnLigne"
 import { REVISIONS, jour } from "@/lib/datesContenu"
 
 // Les dates viennent de lib/datesContenu, la MÊME source que les pages : le
@@ -59,16 +60,18 @@ export default async function sitemap() {
   // simplement pas proposées. Voir lib/indexation.ts pour le détail du critère.
   const { data: pages } = await supabase
     .from("pages")
-    .select("slug, title, updated_at, blocks(content)")
+    .select("*, blocks(content)")   // `*` : version_publiee
     .eq("status", "published")
     .order("updated_at", { ascending: false })
     .limit(1000)
 
   const userPages = (pages || [])
+    // Ce qui est EN LIGNE, comme la page publique (D1-B) — pas le brouillon en cours.
+    .map(page => pageAffichee(page as Record<string, any>))
     .filter(page => jugerPage({
       slug: page.slug,
       title: page.title,
-      blocks: (page as { blocks?: { content?: unknown }[] }).blocks,
+      blocks: page.blocks,
     }).indexable)
     .map(page => ({
       url: `${baseUrl}/${page.slug}`,

@@ -170,6 +170,13 @@ describe("dupliquer un QR : une autre page, avec son contenu", () => {
     expect(qr.pages).toMatchObject({ id: copie.id, title: "Le Comptoir (copie)" })
   })
 
+  it("la copie n'emporte pas ce que les clients de l'original voient (D1-B)", async () => {
+    banc.base.pages[0].version_publiee = { title: "Le Comptoir", theme: {}, blocks: [{ id: "b1" }] }
+    const { qr } = await (await appel(dupliquer, { qr_id: QR })).json()
+    expect(banc.base.pages.find(p => p.id === qr.page_id)!.version_publiee).toBeNull()
+    expect(banc.base.pages[0].version_publiee).not.toBeNull()
+  })
+
   it("le QR copié garde l'apparence et le nom, pas l'histoire : scans, destination, pause, garde", async () => {
     const { qr } = await (await appel(dupliquer, { qr_id: QR })).json()
     const l = banc.base.qr_codes.find(x => x.id === qr.id)!

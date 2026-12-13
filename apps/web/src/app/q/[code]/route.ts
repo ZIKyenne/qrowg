@@ -17,6 +17,7 @@ import { verifyLinkPassword } from "@/lib/linkPassword"
 import { utilisateurDesCookies, estDeLaMaison } from "@/lib/visiteurDeLaMaison"
 import { retenirDestination, oublierDestination, destinationDeSecours } from "@/lib/derniereDestination"
 import { signalerPanneDuQr } from "@/lib/alerteRedirection"
+import { versionDe } from "@/lib/versionEnLigne"
 
 // Redirection NON mise en cache : un QR est DYNAMIQUE (le proprietaire peut changer sa
 // destination apres impression) -> chaque scan doit re-resoudre cote serveur. Sans no-store,
@@ -437,10 +438,15 @@ async function resoudre(req: NextRequest, { params }: { params: Promise<{ code: 
       const nom = ((qr as any).pages?.title as string | null) ?? null
       if (!qr.page_id) return { nom, moyens: [] }
       try {
-        const { data: blocs } = await supabase
-          .from("blocks").select("type, content")
-          .eq("page_id", qr.page_id).eq("is_visible", true).order("position").limit(60)
-        return { nom, moyens: moyensDeJoindre(blocs as any) }
+        const [{ data: page }, { data: blocs }] = await Promise.all([
+          supabase.from("pages").select("*").eq("id", qr.page_id).maybeSingle(),   // `*` : version_publiee
+          supabase.from("blocks").select("type, content")
+            .eq("page_id", qr.page_id).eq("is_visible", true).order("position").limit(60),
+        ])
+        // Page en ligne : ses coordonnées publiées, pas un numéro à moitié tapé dans le brouillon (D1-B).
+        const version = page?.status === "published" ? versionDe(page as any) : null
+        if (!version) return { nom, moyens: moyensDeJoindre(blocs as any) }
+        return { nom: version.title ?? nom, moyens: moyensDeJoindre((version.blocks ?? []).filter(b => b.is_visible === true) as any) }
       } catch { return { nom, moyens: [] } }
     }
 

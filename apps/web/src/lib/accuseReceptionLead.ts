@@ -18,6 +18,7 @@ import { escapeHtml as esc } from "@/lib/escapeHtml"
 import { emailShell } from "@/lib/emailLayout"
 import { peutRecevoir } from "./consentementEmail"
 import { adresseEmailValide } from "./lienDeContact"
+import { pageAffichee } from "@/lib/versionEnLigne"
 
 const TYPE_INTRO: Record<string, string> = {
   quote: "Votre demande de devis a bien été reçue.",
@@ -48,8 +49,10 @@ export function accuseActive(preferences: unknown): boolean {
 export async function envoyerAccuseReception(lead: AccuseInput): Promise<AccuseResultat> {
   if (!estEmail(lead.email)) return { envoye: false, raison: "pas d'e-mail" }
   const admin = createAdminClient()
-  const { data: page } = await admin.from("pages").select("title, user_id").eq("id", lead.pageId).maybeSingle()
-  if (!page) return { envoye: false, raison: "page introuvable" }
+  const { data: ligne } = await admin.from("pages").select("*").eq("id", lead.pageId).maybeSingle()
+  if (!ligne) return { envoye: false, raison: "page introuvable" }
+  // Le nom que le visiteur a vu : la version en ligne, pas le brouillon en cours (D1-B).
+  const page = pageAffichee(ligne)
 
   const { data: profile } = await admin.from("profiles").select("email, full_name, preferences").eq("id", page.user_id).maybeSingle()
   if (!accuseActive(profile?.preferences)) return { envoye: false, raison: "opt-out" }

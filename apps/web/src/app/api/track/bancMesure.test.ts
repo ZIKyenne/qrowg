@@ -329,6 +329,24 @@ describe("un clic", () => {
     expect(clics()[0]).toMatchObject({ page_id: PAGE, block_id: "b7", click_target: "tel:+33102030405", qr_source: "tablier" })
   })
 
+  it("sur un bloc retiré du brouillon mais encore en ligne : compté, avec son support, sans le bloc (D1-B)", async () => {
+    banc.echecs.push((t, l) => t === "block_clicks" && l.block_id ? { code: "23503", message: "violates foreign key constraint" } : null)
+    await appel({ type: "click", pageId: PAGE, blockId: "b_retire", clickTarget: "tel:+33102030405" },
+      { referer: "https://qrowg.com/la-carte?s=tablier" })
+    expect(clics()).toHaveLength(1)
+    expect(clics()[0]).toMatchObject({ page_id: PAGE, block_id: null, click_target: "tel:+33102030405", qr_source: "tablier" })
+  })
+
+  it("une base sans la colonne du support garde le clic et son bloc ; une base en panne n'écrit rien", async () => {
+    banc.echecs.push((t, l) => t === "block_clicks" && "qr_source" in l ? { code: "PGRST204", message: "qr_source" } : null)
+    await appel({ type: "click", pageId: PAGE, blockId: "b7", clickTarget: "x" }, { referer: "https://qrowg.com/la-carte?s=tablier" })
+    expect(clics()).toHaveLength(1)
+    expect(clics()[0]).toMatchObject({ block_id: "b7", qr_source: null })
+    banc.echecs.push(t => t === "block_clicks" ? { code: "XX000", message: "panne" } : null)
+    await appel({ type: "click", pageId: PAGE, blockId: "b7", clickTarget: "y" })
+    expect(clics()).toHaveLength(1)
+  })
+
   it("un clic sans cible n'est pas un clic", async () => {
     await appel({ type: "click", pageId: PAGE, blockId: "b7" })
     await appel({ type: "click", pageId: PAGE, clickTarget: "" })
