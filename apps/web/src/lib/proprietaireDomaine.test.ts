@@ -33,17 +33,10 @@ describe("proprietaire", () => {
   it("un domaine inconnu n'a pas de propriétaire", () => { expect(proprietaire("evil.example", V)).toBeNull() })
 })
 
-describe("la route de résolution", () => {
-  const src = readFileSync(join(ici, "..", "app", "api", "domains", "resolve", "route.ts"), "utf8")
-  it("cherche d'abord le propriétaire et s'arrête s'il n'y en a pas", () => {
-    expect(src).toContain("const owner = proprietaire(domain, verifs ?? [])")
-    expect(src).toMatch(/if \(!owner\) \{\s*return new NextResponse\(notFoundHtml/)
-  })
-  it("chaque lecture est filtrée par ce propriétaire", () => {
-    const n = (src.match(/\.eq\("user_id", owner\.user_id\)/g) || []).length
-    expect(n, "redirection exacte, redirection racine, routes, vérification").toBeGreaterThanOrEqual(4)
-  })
-})
+// La route de résolution cherche d'abord le propriétaire, s'arrête sans lui, et
+// filtre chaque lecture par lui (redirections exacte et racine, routes, page) :
+// JOUÉ sur la vraie route dans app/api/domains/bancRoutesDeDomaine.test.ts
+// (« la redirection d'un AUTRE compte… », « une route d'un autre compte… »).
 
 describe("la migration", () => {
   const sql = readFileSync(join(ici, "..", "..", "..", "..", "supabase", "migrations", "20260904120000_domaines_proprietaire.sql"), "utf8")

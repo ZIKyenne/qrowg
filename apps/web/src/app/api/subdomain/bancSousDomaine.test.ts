@@ -28,9 +28,15 @@ const banc = vi.hoisted(() => ({
   enPanne: new Set<string>(),
   sansEcriture: false,
   avantEcriture: null as null | (() => void),
+  // Les clés de débit demandées, et celles que le limiteur refuse.
+  debit: [] as string[],
+  debitRefuse: false,
 }))
 
-vi.mock("@/lib/rateLimit", () => ({ rateLimit: async () => true, ipOf: () => "1.2.3.4" }))
+vi.mock("@/lib/rateLimit", () => ({
+  rateLimit: async (cle: string) => { banc.debit.push(cle); return !banc.debitRefuse },
+  ipOf: () => "1.2.3.4",
+}))
 
 function requete(table: string, moi: string | null) {
   const filtres: ((l: Record<string, any>) => boolean)[] = []
@@ -101,6 +107,8 @@ beforeEach(() => {
   banc.enPanne = new Set()
   banc.sansEcriture = false
   banc.avantEcriture = null
+  banc.debit = []
+  banc.debitRefuse = false
   banc.base = {
     profiles: [{ id: MOI, username: null }, { id: AUTRE, username: "chez-autre" }],
     pages: [],
@@ -157,10 +165,20 @@ describe("réserver son sous-domaine", () => {
     expect(profil(MOI).username).toBeNull()
   })
 
+  it("la vérification de disponibilité est bornée en débit, comme celle de l'écran Profil", async () => {
+    banc.debitRefuse = true
+    const r = await disponible(new NextRequest("https://qrowg.com/api/subdomain?username=chez-autre"))
+    expect(r.status).toBe(429)
+    expect(JSON.stringify(await r.json())).not.toContain(AUTRE)
+    expect(banc.debit).toEqual(["subdomain:1.2.3.4"])
+  })
+
   it("sans session : 401", async () => {
     banc.session = null
     expect((await poser({ username: "chez-moi" })).status).toBe(401)
     expect((await liberer()).status).toBe(401)
+    expect((await disponible(new NextRequest("https://qrowg.com/api/subdomain?username=chez-autre"))).status).toBe(401)
+    expect(banc.debit).toEqual([])
   })
 })
 
@@ -198,6 +216,19 @@ describe("l'écran Profil vérifie avec la même règle", () => {
     expect(await libre("chez-autre")).toEqual({ statut: 200, corps: { libre: false } })
     profil(MOI).username = "chez-moi"
     expect(await libre("Chez-Moi")).toEqual({ statut: 200, corps: { libre: true } })
+  })
+
+  it("sans session : 401, et la question n'atteint ni le limiteur ni la base", async () => {
+    banc.session = null
+    banc.enPanne = new Set(["profiles"])          // une lecture répondrait 500
+    expect((await libre("chez-autre")).statut).toBe(401)
+    expect(banc.debit).toEqual([])
+  })
+
+  it("débit borné par adresse : au-delà, 429 — on n'énumère pas les noms à la chaîne", async () => {
+    banc.debitRefuse = true
+    expect(await libre("chez-autre")).toEqual({ statut: 429, corps: { error: "Trop de vérifications" } })
+    expect(banc.debit).toEqual(["username:1.2.3.4"])
   })
 })
 

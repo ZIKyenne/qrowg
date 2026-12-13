@@ -189,6 +189,41 @@ describe("ce que voit le visiteur d'un domaine", () => {
     expect(r.statut).toBe(301)
     expect(r.vers).toBe("https://principal.fr/menu")
   })
+
+  it("vers le principal, un chemin piégé reste un chemin (pas de redirection ouverte)", async () => {
+    verifie(MOI, "principal.fr", { is_primary: true })
+    const r = await visiter("exemple.fr", "@evil.com")
+    expect(new URL(r.vers!).host).toBe("principal.fr")
+  })
+
+  it("ses redirections s'appliquent : exacte d'abord, puis celle de la racine", async () => {
+    banc.base.domain_redirects.push(
+      { id: "d1", user_id: MOI, from_domain: "exemple.fr", from_path: "/promo", to_url: "/la-carte", redirect_type: 302, enabled: true },
+      { id: "d2", user_id: MOI, from_domain: "exemple.fr", from_path: "/", to_url: "https://boutique.exemple.fr", redirect_type: 301, enabled: true },
+    )
+    expect(await visiter("exemple.fr", "/promo")).toEqual({ statut: 302, vers: "https://qrowg.com/la-carte" })
+    expect(await visiter("exemple.fr", "/autre")).toEqual({ statut: 301, vers: "https://boutique.exemple.fr/" })
+  })
+
+  it("la redirection d'un AUTRE compte sur ce domaine n'est jamais suivie, ni exacte ni de la racine", async () => {
+    // Une ligne laissée par un ancien propriétaire, ou écrite par un tiers : le
+    // domaine appartient à celui qui l'a vérifié, lui seul décide où il mène.
+    banc.base.domain_verifications[0].page_id = P("1")
+    banc.base.domain_redirects.push(
+      { id: "x1", user_id: AUTRE, from_domain: "exemple.fr", from_path: "/promo", to_url: "https://hameconnage.example", redirect_type: 302, enabled: true },
+      { id: "x2", user_id: AUTRE, from_domain: "exemple.fr", from_path: "/", to_url: "https://hameconnage.example", redirect_type: 301, enabled: true },
+    )
+    for (const chemin of ["/promo", "/autre"]) {
+      const r = await visiter("exemple.fr", chemin)
+      expect(r.vers, chemin).toBe("https://qrowg.com/accueil")
+    }
+  })
+
+  it("une redirection désactivée ne mène plus nulle part", async () => {
+    banc.base.domain_verifications[0].page_id = P("1")
+    banc.base.domain_redirects.push({ id: "d1", user_id: MOI, from_domain: "exemple.fr", from_path: "/promo", to_url: "https://ailleurs.example", redirect_type: 302, enabled: false })
+    expect((await visiter("exemple.fr", "/promo")).vers).toBe("https://qrowg.com/accueil")
+  })
 })
 
 describe("poser une route", () => {

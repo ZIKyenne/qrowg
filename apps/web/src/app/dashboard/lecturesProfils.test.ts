@@ -58,22 +58,9 @@ describe("le navigateur ne lit jamais le profil de quelqu'un d'autre", () => {
 })
 
 describe("la vérification d'un nom d'utilisateur passe par le serveur", () => {
-  const route = readFileSync(join(SRC, "app/api/account/username-libre/route.ts"), "utf8")
-
-  it("exige une session", () => {
-    expect(route).toContain("getUser()")
-    expect(route).toContain('status: 401')
-  })
-
-  it("limite le débit, pour qu'on ne puisse pas énumérer les noms", () => {
-    expect(route).toContain("rateLimit(")
-  })
-
-  it("ne renvoie qu'un booléen, jamais la ligne trouvée", () => {
-    expect(route).toMatch(/libre: /)
-    expect(route).not.toMatch(/NextResponse\.json\(\{[^}]*\bemail\b/)
-    expect(route).not.toMatch(/NextResponse\.json\(\{[^}]*\bdata\b\s*[,}]/)
-  })
+  // Session exigée, débit borné, un booléen et jamais l'identifiant trouvé :
+  // JOUÉ sur la vraie route dans app/api/subdomain/bancSousDomaine.test.ts
+  // (« l'écran Profil vérifie avec la même règle »).
 
   it("l'écran Profil l'appelle au lieu d'interroger la table", () => {
     const page = readFileSync(join(SRC, "app/dashboard/profile/page.tsx"), "utf8")
@@ -87,15 +74,10 @@ describe("la vérification d'un nom d'utilisateur passe par le serveur", () => {
 // le POST retombait sur 23505 (500).
 describe("la disponibilité d'un sous-domaine est testée avec la clé de service", () => {
   const route = readFileSync(join(__dirname, "../api/subdomain/route.ts"), "utf8")
-  const get = route.slice(route.indexOf("export async function GET"), route.indexOf("export async function POST"))
   const post = route.slice(route.indexOf("export async function POST"), route.indexOf("export async function DELETE"))
 
-  it("GET : session, débit borné, lecture par createAdminClient, jamais l'identifiant du tiers", () => {
-    expect(get).toContain('if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 })')
-    expect(get).toContain('rateLimit("subdomain:" + ipOf(req)')
-    expect(get).toContain("createAdminClient()")
-    expect(get).not.toContain('.select("id, username")')
-  })
+  // GET : session, débit borné, lecture par la clé de service (le nom d'un autre
+  // compte est vu pris), jamais l'identifiant du tiers : JOUÉ dans bancSousDomaine.test.ts.
 
   it("POST : écriture par la session, jamais par la clé de service", () => {
     // Unicité vue par la clé de service et 409 : JOUÉS depuis v415 (api/subdomain/bancSousDomaine.test.ts).
