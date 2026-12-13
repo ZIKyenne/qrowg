@@ -28,6 +28,7 @@ const banc = vi.hoisted(() => {
     hebergeur: [] as { methode: string; url: string; corps?: any }[],
     hebergeurEnPanne: false,
     suppressionRefusee: false,
+    redirections: "ok" as "ok" | "upsert refusé" | "update ignoré",
   }
 })
 
@@ -60,6 +61,7 @@ function requete(table: string, moi: string | null) {
   }
   const executer = () => {
     if (op === "upsert") {
+      if (table === "domain_redirects" && banc.redirections === "upsert refusé") return { data: null, error: { code: "42501", message: "refusé" } }
       if (table === "domain_verifications" && conflit === "user_id,domain" && !banc.migree)
         return { data: null, error: { code: "42P10", message: "there is no unique or exclusion constraint matching the ON CONFLICT specification" } }
       const cles = conflit.split(",")
@@ -70,6 +72,8 @@ function requete(table: string, moi: string | null) {
       return { data: [{ ...l }], error: null }
     }
     if (op === "update") {
+      // La RLS qui écarte une ligne ne lève rien : zéro ligne, aucune erreur.
+      if (table === "domain_redirects" && banc.redirections === "update ignoré") return { data: retour ? [] : null, error: null }
       const ls = t().filter(garde)
       for (const l of ls) { const err = unicite({ ...l, ...charge }, l); if (err) return { data: null, error: err } }
       ls.forEach(l => Object.assign(l, charge)); return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
@@ -130,6 +134,7 @@ beforeEach(() => {
   banc.hebergeur = []
   banc.hebergeurEnPanne = false
   banc.suppressionRefusee = false
+  banc.redirections = "ok"
   banc.base = {
     profiles: [{ id: MOI, plan: "pro" }, { id: AUTRE, plan: "business" }],
     plan_domain_limits: [],
@@ -257,6 +262,60 @@ describe("le domaine principal", () => {
     expect(j).toMatchObject({ ok: true, primary: "lecomptoir.fr", redirected: ["lecomptoir.com"] })
     expect(domaines().filter(d => d.is_primary).map(d => d.domain)).toEqual(["lecomptoir.fr"])
     expect(banc.base.domain_redirects).toEqual([expect.objectContaining({ user_id: MOI, from_domain: "lecomptoir.com", to_url: "https://lecomptoir.fr", redirect_type: 301 })])
+  })
+
+  // Où mène un hôte, comme /api/domains/resolve : le non-principal renvoie au
+  // principal, puis ses redirections actives. Au-delà de 5 sauts, c'est une boucle.
+  const suivre = (hote: string): string => {
+    for (let saut = 0; saut < 5; saut++) {
+      const principal = domaines().find(d => d.is_primary)?.domain
+      const r = banc.base.domain_redirects?.find(x => x.from_domain === hote && x.enabled)
+      const vers = principal && hote !== principal ? principal : r ? new URL(r.to_url).hostname : null
+      if (!vers) return hote
+      hote = vers
+    }
+    return "BOUCLE"
+  }
+  const deux = async () => {
+    banc.base.profiles[0].plan = "business"
+    for (const d of ["lecomptoir.fr", "lecomptoir.com"]) { await ajouter(d); poserTxt(d); await verifier(d) }
+  }
+  const principal = (domain: string) => appel("POST", { action: "set_primary", domain })
+
+  it("changer de principal, puis revenir : jamais de boucle entre les deux", async () => {
+    await deux()
+    for (const d of ["lecomptoir.fr", "lecomptoir.com", "lecomptoir.fr"]) {
+      expect((await principal(d)).status).toBe(200)
+      expect([suivre("lecomptoir.fr"), suivre("lecomptoir.com")], d).toEqual([d, d])
+    }
+  })
+
+  it("la redirection qui ferait boucle ne s'éteint pas : 500, et le principal ne change pas", async () => {
+    await deux()
+    await principal("lecomptoir.fr")
+    banc.redirections = "update ignoré"
+    expect((await principal("lecomptoir.com")).status).toBe(500)
+    expect(domaines().filter(d => d.is_primary).map(d => d.domain)).toEqual(["lecomptoir.fr"])
+  })
+
+  it("une redirection que la base refuse n'est pas annoncée", async () => {
+    await deux()
+    banc.redirections = "upsert refusé"
+    expect(await (await principal("lecomptoir.fr")).json()).toMatchObject({ ok: true, redirected: [] })
+  })
+
+  it("une redirection du principal vers l'extérieur reste en place", async () => {
+    await deux()
+    banc.base.domain_redirects = [{ id: "r1", user_id: MOI, from_domain: "lecomptoir.fr", from_path: "/resa", to_url: "https://resa.exemple.fr", enabled: true, label: "Réservation" }]
+    await principal("lecomptoir.fr")
+    expect(banc.base.domain_redirects.find(r => r.id === "r1")!.enabled).toBe(true)
+  })
+
+  it("supprimer le principal : l'autre domaine ne mène pas à une adresse morte", async () => {
+    await deux()
+    await principal("lecomptoir.fr")
+    await appel("DELETE", { id: domaines().find(d => d.domain === "lecomptoir.fr")!.id })
+    expect(suivre("lecomptoir.com")).toBe("lecomptoir.com")
   })
 })
 

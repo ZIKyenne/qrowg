@@ -1,6 +1,8 @@
 // app/api/domains/route.ts
 // CRUD domaines + vérification DNS + ajout Vercel
 
+import { etiquetteAuto, redirectionsEnBoucle } from "@/lib/domainePrincipal"
+import { signalerErreur } from "@/lib/erreursProd"
 import { createServerSupabaseClient, createAdminClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 import { randomBytes } from "crypto"
@@ -179,7 +181,21 @@ export async function POST(req: NextRequest) {
       .eq("user_id", user.id)
       .eq("verified", true)
 
-    // is_primary est verrouillé en base hors service role, et un index unique
+    if (!allDomains?.some(d => d.domain === domain)) return NextResponse.json({ error: "Ce domaine n'est pas un domaine vérifié de votre compte." }, { status: 404 })
+    const otherDomains = allDomains.filter(d => d.domain !== domain)
+
+    // 2. Les redirections de ce domaine vers un autre du compte (posées quand
+    //    l'autre était principal) feraient une boucle : éteintes AVANT la bascule,
+    //    sinon rien ne bascule — une boucle couperait les deux domaines.
+    const { data: siennes, error: le } = await supabase
+      .from("domain_redirects").select("id, to_url").eq("user_id", user.id).eq("from_domain", domain).eq("enabled", true)
+    for (const r of redirectionsEnBoucle(siennes ?? [], otherDomains.map(d => d.domain))) {
+      const { data: eteinte, error } = await supabase.from("domain_redirects").update({ enabled: false }).eq("id", r.id).eq("user_id", user.id).select("id")
+      if (error || !eteinte?.length) return NextResponse.json({ error: "Impossible de définir ce domaine comme principal." }, { status: 500 })
+    }
+    if (le) return NextResponse.json({ error: "Impossible de définir ce domaine comme principal." }, { status: 500 })
+
+    // 3. is_primary est verrouillé en base hors service role, et un index unique
     // partiel interdit deux principaux : les deux écritures (retirer l'ancien,
     // poser le nouveau) passent par UNE fonction transactionnelle, appelée avec
     // la clé de service (migration 20260905130000).
@@ -190,10 +206,11 @@ export async function POST(req: NextRequest) {
 
     // 4. Créer des redirections 301 automatiques:
     //    tous les autres domaines vérifiés → domaine principal
-    const otherDomains = (allDomains ?? []).filter(d => d.domain !== domain)
-
+    //    Une redirection refusée n'est pas annoncée ; le domaine renvoie quand même
+    //    au principal (la résolution le fait d'elle-même).
+    const rediriges: string[] = []
     for (const other of otherDomains) {
-      await supabase
+      const { error } = await supabase
         .from("domain_redirects")
         .upsert({
           user_id:       user.id,
@@ -201,15 +218,16 @@ export async function POST(req: NextRequest) {
           from_path:     "/",
           to_url:        `https://${domain}`,
           redirect_type: 301,
-          label:         `Auto — redirection vers domaine principal ${domain}`,
+          label:         etiquetteAuto(domain),
           enabled:       true,
         }, { onConflict: "from_domain,from_path" })
+      if (!error) rediriges.push(other.domain)
     }
 
     return NextResponse.json({
       ok:             true,
       primary:        domain,
-      redirected:     otherDomains.map(d => d.domain),
+      redirected:     rediriges,
     })
   }
 
@@ -355,8 +373,15 @@ export async function DELETE(req: NextRequest) {
   // Ses routes et ses redirections partent avec lui (v412) : uniques sur
   // (root_domain, subdomain) et (from_domain, from_path) pour TOUTE la base,
   // elles bloquaient le prochain propriétaire vérifié de ce domaine.
-  await supabase.from("domain_routes").delete().eq("user_id", user.id).eq("root_domain", existing.domain)
-  await supabase.from("domain_redirects").delete().eq("user_id", user.id).eq("from_domain", existing.domain)
+  // Celles que le produit avait créées VERS lui partent aussi : elles enverraient
+  // les autres domaines du compte sur une adresse morte.
+  const menages = await Promise.all([
+    supabase.from("domain_routes").delete().eq("user_id", user.id).eq("root_domain", existing.domain),
+    supabase.from("domain_redirects").delete().eq("user_id", user.id).eq("from_domain", existing.domain),
+    supabase.from("domain_redirects").delete().eq("user_id", user.id).eq("label", etiquetteAuto(existing.domain)),
+  ])
+  for (const { error } of menages)
+    if (error) await signalerErreur({ origine: "serveur", message: `Ménage après suppression d'un domaine : ${error.message}`, lieu: "/api/domains", genre: "domaine" })
 
   await removeFromVercel(existing.domain)
 

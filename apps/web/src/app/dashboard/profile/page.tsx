@@ -1,4 +1,5 @@
 "use client"
+import { poserLaPhoto, retirerLaPhoto } from "@/lib/photoDeProfil"
 import type { Json } from "@/lib/supabase/database.generated"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { ButtonLink } from "@/components/ui/Button"
@@ -31,7 +32,7 @@ import {
 } from "lucide-react"
 import NextStepCard from "@/components/NextStepCard"
 import { useToast } from "@/components/Toast"
-import { erreurLisible } from "@/lib/erreurLisible"
+import { MessageUtilisateur, erreurLisible } from "@/lib/erreurLisible"
 import { pourcentage, partDeJauge, nombreFr } from "@/lib/chiffresLisibles"
 import { csvDepuisObjets, TYPE_CSV } from "@/lib/exportCsv"
 import { cycleDe, echeance, type LigneAbonnement } from "@/lib/cycleAbonnement"
@@ -521,33 +522,27 @@ export default function ProfilePage() {
       canvas.width = 400; canvas.height = 400
       const ctx = canvas.getContext("2d")!
       const img = new Image(); img.src = src
-      await new Promise<void>(r => { img.onload = () => r() })
+      await new Promise<void>((r, ko) => { img.onload = () => r(); img.onerror = () => ko(new MessageUtilisateur("Cette image ne peut pas être lue. Essayez un JPG ou un PNG.")) })
       // Crop carre centree
       const size = Math.min(img.width, img.height)
       const sx = (img.width - size) / 2; const sy = (img.height - size) / 2
       ctx.drawImage(img, sx, sy, size, size, 0, 0, 400, 400)
       // Convertir en blob
       const blob: Blob = await new Promise(res => canvas.toBlob(b => res(b!), "image/jpeg", 0.92))
-      const sb = createClient()
-      const path = `avatars/${profile.id}.jpg`
-      const { error } = await sb.storage.from("page-assets").upload(path, blob, { upsert: true, contentType: "image/jpeg" })
-      if (error) { showToast("Erreur upload avatar", "err"); return }
-      const { data: { publicUrl } } = sb.storage.from("page-assets").getPublicUrl(path)
-      const cacheBust = publicUrl + "?v=" + Date.now()
-      await sb.from("profiles").update({ avatar_url: cacheBust }).eq("id", profile.id)
-      setProfile(p => p ? { ...p, avatar_url: cacheBust } : p)
-      showToast("Avatar mis a jour")
-    } catch { showToast("Erreur lors de l'upload", "err") }
-    setUploadingAvatar(false)
+      const avatar_url = await poserLaPhoto(createClient(), profile.id, blob)
+      setProfile(p => p ? { ...p, avatar_url } : p)
+      showToast("Photo mise à jour")
+    } catch (e) { showToast(erreurLisible(e, "La photo n'a pas pu être envoyée."), "err") } finally { setUploadingAvatar(false) }
   }
 
   async function deleteAvatar() {
     if (!profile?.avatar_url) return
     setDeletingAvatar(true)
-    const sb = createClient()
-    await sb.from("profiles").update({ avatar_url: null }).eq("id", profile.id)
-    setProfile(p => p ? { ...p, avatar_url: null } : p)
-    setDeletingAvatar(false); showToast("Avatar supprimé")
+    try {
+      await retirerLaPhoto(createClient(), profile.id)
+      setProfile(p => p ? { ...p, avatar_url: null } : p)
+      showToast("Photo retirée")
+    } catch (e) { showToast(erreurLisible(e, "La photo n'a pas pu être retirée."), "err") } finally { setDeletingAvatar(false) }
   }
 
   function copyReferral() {
