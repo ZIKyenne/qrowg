@@ -63,6 +63,17 @@ export async function baseSimulee(page: Page, depart: Tables) {
     const table = url.pathname.split("/rest/v1/")[1]
     const lignes = (tables[table] ??= [])
     const methode = req.method()
+    // Fonctions (POST /rest/v1/rpc/…) : pas des écritures de table. Les équipes
+    // ouvertes (v503) se calculent sur les tables simulées (le plan n'est pas joué
+    // ici) ; une fonction inconnue répond « absente », comme une base sans migration.
+    if (table.startsWith("rpc/")) {
+      const args = req.postData() ? JSON.parse(req.postData()!) : {}
+      if (table === "rpc/proprietaires_accessibles") {
+        const equipes = new Set((tables.team_members ?? []).filter(m => m.user_id === args.p_user).map(m => m.team_id))
+        return repondre(route, 200, (tables.teams ?? []).filter(t => equipes.has(t.id)).map(t => ({ owner_id: t.owner_id })))
+      }
+      return repondre(route, 404, { code: "PGRST202", message: `fonction ${table} inconnue (simulée)`, details: null, hint: null })
+    }
     // HEAD = comptage (« count: exact, head: true ») : une lecture, jamais une écriture.
     const lecture = methode === "GET" || methode === "HEAD"
     const garde = filtres(url)

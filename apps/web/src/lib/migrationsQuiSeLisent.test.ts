@@ -25,7 +25,7 @@ export function fautesDeDelimiteur(sql: string): string[] {
 
 describe("garde de classe : une migration se lit d'un bout à l'autre", () => {
   it("chaque fichier ferme ce qu'il ouvre", () => {
-    const fichiers = fs.readdirSync(DOSSIER).filter(f => f.endsWith(".sql"))
+    const fichiers = fs.readdirSync(DOSSIER).filter(f => f.endsWith(".sql")).sort()
     expect(fichiers.length).toBeGreaterThan(50)
     const fautes = fichiers.flatMap(f => fautesDeDelimiteur(fs.readFileSync(path.join(DOSSIER, f), "utf8")).map(x => `${f} : ${x}`))
     expect(fautes).toEqual([])
