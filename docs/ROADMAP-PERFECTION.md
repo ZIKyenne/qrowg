@@ -68,7 +68,7 @@ Objectif : **zéro promesse contredite, zéro faux publiable, zéro QR imprimé 
 6. **U7** Purge du stockage à la suppression d'un compte, avec un test.
 7. **FAIT v342.** **U8** Bloc avis : suppression des 5 étoiles par défaut, puis sort du bloc selon ta décision.
 8. **FAIT v341.** **Sécurité de l'inscription :** le paramètre `?error=` est affiché tel quel sur les pages de connexion, ce qui permet d'écrire n'importe quel texte sur le vrai domaine. Remplacement par des codes d'erreur connus.
-9. **Équipe :** une équipe survit aujourd'hui au retour au gratuit, et un éditeur peut supprimer des pages, ce qui supprime aussi leurs QR imprimés, sans corbeille. On rattache les droits au plan et on retire la suppression au rôle éditeur. *Migration RLS : ton accord nécessaire.*
+9. **Équipe :** une équipe survit aujourd'hui au retour au gratuit, et un éditeur peut supprimer des pages, ce qui supprime aussi leurs QR imprimés, sans corbeille. On rattache les droits au plan et on retire la suppression au rôle éditeur. *Migration RLS : ton accord nécessaire.* **→ FAIT v503** : en base, `can_read_owner` / `can_write_owner` n’ouvrent l’équipe que si le plan du propriétaire la comprend (`equipe_ouverte` = `business`) ; supprimer une page ou un QR passe par `can_delete_owner` (propriétaire ou administrateur d’équipe, plus l’éditeur) ; rien n’est effacé, l’accès revient avec Multi-sites. Côté code, `accessibleOwnerIds` (listes, éditeur, routes service-role) demande à la base les équipes ouvertes (`proprietaires_accessibles`, repli sur l’appartenance tant que la migration n’est pas là) ; le Studio applique la même règle ; « Supprimer la page » confirme la suppression (un refus silencieux affichait « Page supprimée »). En base au 13 déc. : 2 équipes, 0 membre. Migration `20261214100000_equipe_selon_le_plan.sql` **À APPLIQUER**.
 
 ### Vague 1 — Le quotidien du restaurateur, imbattable *(environ 3 semaines)*
 
@@ -90,7 +90,7 @@ Objectif : **une carte qui a l'air pro, complète et légale, lisible par un tou
 3. **FAIT v350.** **Bouton « Réserver » aux couleurs du thème (S).** Il est rouge en dur aujourd'hui, avec un contraste insuffisant sur fond clair.
 4. **FAIT v353.** **Référencement local (M).** Données structurées `Restaurant` (adresse, horaires, carte, téléphone) tirées des blocs ; image de la page et non l'avatar du compte ; langue de la page déclarée correctement.
 5. **Poids par scan sous 200 Ko (M).** On poursuit PERF-003 sur les blocs encore rendus par l'ancien moteur et très utilisés en resto (réservation, avis). Mesure sur appareil réel.
-6. **« Signaler ce contenu » sur chaque page publique et chaque écran `/q` (M).** Si une seule page d'hameçonnage est signalée par Google, **tous** les QR imprimés de tous les clients affichent l'alerte rouge. C'est aussi une obligation d'hébergeur. *Migration (statut « suspendu ») : ton accord nécessaire.*
+6. **« Signaler ce contenu » sur chaque page publique et chaque écran `/q` (M).** Si une seule page d'hameçonnage est signalée par Google, **tous** les QR imprimés de tous les clients affichent l'alerte rouge. C'est aussi une obligation d'hébergeur. *Migration (statut « suspendu ») : ton accord nécessaire.* **→ FAIT v502** : lien « Signaler ce contenu » au pied de chaque page publiée et « Signaler ce QR » sous chaque mur `/q` ; formulaire `/signaler` (motif, détail, contact facultatif), dépôt borné (4 Ko, 5 par adresse en 10 min, 100 par heure en tout), refusé pour un contenu qui n’existe pas ici (pas un relais de spam) ; e-mail aux ADMIN_EMAILS, « URGENT » pour hameçonnage ou arnaque ; modération `/dashboard/signalements` (suspendre / rétablir / classer). Une page suspendue affiche un écran neutre (noindex, sans aperçu social) ; un QR suspendu, un mur 451 que même l’aperçu du propriétaire ne contourne pas, et son secours de panne est oublié. La suspension ne se pose que côté serveur (déclencheur `garde_suspension`). Migration `20261214090000_signalements.sql` **À APPLIQUER** (avant : le dépôt part quand même par e-mail, la suspension répond 409).
 
 ### Vague 3 — QR, impression et mesure de niveau imprimeur *(environ 3 semaines)*
 
@@ -142,10 +142,10 @@ Ce n'est pas du code, mais c'est le chantier qui compte le plus.
 | **U9 Identité** | Raison sociale, forme juridique, SIRET, adresse du siège, directeur de publication | Vague 0, `/legal` |
 | **U10 TVA** | Assujetti (on active Stripe Tax) ou en franchise (on ajoute la mention 293 B) ? | Vague 0 |
 | **U8 Avis** | Retirer le bloc « Avis clients », ou le garder en n'affichant que des avis marqués « non vérifiés » ? | Vague 0 — **tranché le 23 nov. : retirer** |
-| Équipe | Rattacher les droits d'équipe au plan et retirer la suppression au rôle éditeur ? (migration RLS) | Vague 0 |
+| Équipe | ~~Rattacher les droits d'équipe au plan et retirer la suppression au rôle éditeur ?~~ FAIT v503 — migration `20261214100000` à appliquer | Vague 0 |
 | Recette menu | Bloquer la publication d'un prix d'exemple, ou seulement alerter ? | Vague 1 |
 | D1-B | Lancer le brouillon séparé ? (migration) | Vague 1 |
-| Signalement | Ajouter le statut « suspendu » et le lien de signalement ? (migration) | Vague 2 |
+| Signalement | ~~Ajouter le statut « suspendu » et le lien de signalement ?~~ FAIT v502 — migration `20261214090000` à appliquer | Vague 2 |
 | Erreurs | ~~Accepter un outil externe de suivi des erreurs ?~~ Tranché le 12 déc. : option maison (v498). | Vague 4 |
 | Terrain | Trois restaurateurs pour le chronométrage, et un téléphone pour les mesures réelles (D5) | Vagues 1 à 3 |
 

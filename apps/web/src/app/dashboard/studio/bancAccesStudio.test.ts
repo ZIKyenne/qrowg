@@ -275,6 +275,19 @@ describe("Studio — cloisonnement", () => {
     expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 1 })
   })
 
+  it("propriétaire revenu sous Multi-sites : son équipe ne touche plus à rien (l'équipe est une fonction du plan)", async () => {
+    banc.base.profiles[0].plan = "pro"
+    for (const membre of [EVE, ADA]) {
+      banc.session = membre
+      expect(await marquerSupport(P, "story", "publie"), membre.id).toMatchObject({ ok: false })
+      expect(await enregistrerPreferences({ envoiAuto: true }), membre.id).toMatchObject({ ok: false })
+    }
+    expect(banc.base.studio_supports[0].statut).toBe("a_faire")
+    // …le propriétaire, lui, garde la main sur ce qui ne dépend pas de la formule.
+    banc.session = ALICE
+    expect(await marquerSupport(P, "story", "publie")).toEqual({ ok: true })
+  })
+
   it("formule passée sous Multi-sites : consultation et téléchargement gardés, plus aucune génération", async () => {
     banc.base.profiles[0].plan = "pro"
     banc.session = ALICE

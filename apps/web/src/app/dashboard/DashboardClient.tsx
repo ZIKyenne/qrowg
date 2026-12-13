@@ -214,10 +214,15 @@ export default function DashboardClient({
     // Supprimer blocs, QR codes, scans, vues (cascade via FK). On ne retire de
     // l'UI qu'en cas de SUCCÈS (sinon la page "disparaissait" puis revenait au
     // reload sans explication).
-    const { error } = await supabase.from("pages").delete().eq("id", page.id)
+    // .select() confirme la suppression : un membre « éditeur » d'une équipe n'a
+    // pas le droit de supprimer (ses QR imprimés partiraient avec), et la base
+    // refuse alors EN SILENCE — 0 ligne, aucune erreur. Sans relire, on annonçait
+    // « Page supprimée » et la page revenait au rechargement.
+    const { data: supprimees, error } = await supabase.from("pages").delete().eq("id", page.id).select("id")
     setDeleting(false)
     setPageToDelete(null)
     if (error) { toast.error("Suppression impossible. " + erreurLisible(error)); return }
+    if (!supprimees?.length) { toast.error("Suppression impossible : seuls le propriétaire et les administrateurs de l'équipe peuvent supprimer une page."); return }
     setPages(p => p.filter(pg => pg.id !== page.id))
     toast.success("Page supprimée")
     // Refresh profile stats

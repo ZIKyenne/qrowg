@@ -85,8 +85,32 @@ export function oublierOwnerIds(userId?: string) {
   else memo.clear()
 }
 
+/** Codes d'une fonction SQL qui n'existe pas encore (migration à venir). */
+const FONCTION_ABSENTE = new Set(["PGRST202", "42883"])
+
+/**
+ * Les propriétaires d'équipes OUVERTES (plan qui comprend l'équipe) dont `userId`
+ * est membre — juge en base : `proprietaires_accessibles` (migration
+ * 20261214100000). `null` = la fonction n'est pas encore là : on lit alors
+ * l'appartenance seule, comme avant. Toute autre erreur ferme : soi seul.
+ */
+async function proprietairesOuverts(client: SupabaseClient, userId: string): Promise<string[] | null> {
+  try {
+    const { data, error } = await client.rpc("proprietaires_accessibles", { p_user: userId })
+    if (error) return FONCTION_ABSENTE.has((error as any).code) ? null : []
+    return ((data as any[]) ?? []).map(r => r?.owner_id).filter((o): o is string => typeof o === "string")
+  } catch {
+    return null
+  }
+}
+
 async function lireOwnerIds(client: SupabaseClient, userId: string): Promise<string[]> {
   const ids = new Set<string>([userId])
+  const ouverts = await proprietairesOuverts(client, userId)
+  if (ouverts) {
+    for (const o of ouverts) ids.add(o)
+    return [...ids]
+  }
   const { data } = await client.from("team_members").select("teams(owner_id)").eq("user_id", userId)
   for (const r of data ?? []) {
     const o = (r as any).teams?.owner_id

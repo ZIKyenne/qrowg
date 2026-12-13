@@ -33,6 +33,7 @@ import { envoyerParDefaut } from "@/lib/studio/moteur"
 import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast, ROLE_RANK, type TeamRole } from "@/lib/team"
+import { canTeam } from "@/lib/plans"
 import { createHash } from "node:crypto"
 
 type Refus = { ok: false; phrase: string }
@@ -48,6 +49,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /** Le rôle de la personne connectée sur ce compte : « owner », son rôle d'équipe, ou null. */
 async function roleSur(e: Espace, proprietaire: string): Promise<TeamRole | null> {
   if (proprietaire === e.userId) return "owner"
+  // Une équipe ne vaut que si le plan du propriétaire la comprend (même règle que la
+  // base, `equipe_ouverte`) : revenu au gratuit, ses membres n'y ont plus accès.
+  const { data: plan } = await e.admin.from("profiles").select("plan").eq("id", proprietaire).maybeSingle()
+  if (!canTeam((plan as any)?.plan)) return null
   const { data: equipes } = await e.admin.from("teams").select("id").eq("owner_id", proprietaire)
   const ids = (equipes ?? []).map((x: any) => x.id as string)
   if (!ids.length) return null
