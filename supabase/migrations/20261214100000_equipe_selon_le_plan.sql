@@ -91,7 +91,7 @@ create policy "Suppression qr equipe" on public.qr_codes
 -- encore la page en ligne du propriétaire comme « la sienne » dans l'éditeur.
 -- Ne répond que pour soi (ou pour le serveur, qui l'appelle pour un rapport).
 create or replace function public.proprietaires_accessibles(p_user uuid)
-returns table(owner_id uuid) language sql stable security definer set search_path = public as $
+returns table(owner_id uuid) language sql stable security definer set search_path = public as $$
   select distinct t.owner_id
   from public.team_members tm
   join public.teams t on t.id = tm.team_id
