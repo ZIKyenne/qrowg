@@ -221,6 +221,13 @@ describe("le commerçant est prévenu", () => {
     expect(e.html).toContain("&lt;script&gt;")
   })
 
+  it("ni le titre de la page, jusque dans l'aperçu de la boîte de réception", async () => {
+    banc.base.pages[0].title = '</div><a href="http://mechant.tld">ici</a>'
+    await envoyer(lead())
+    expect(auCommercant()[0].html).not.toContain('<a href="http://mechant.tld"')
+    expect(auCommercant()[0].html).toContain("&lt;/div&gt;")
+  })
+
   it("il a coupé ces e-mails : rien ne lui part (le message est quand même rangé)", async () => {
     banc.base.profiles[0].preferences = { email_leads: false }
     await envoyer(lead())

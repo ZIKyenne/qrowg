@@ -7,6 +7,8 @@ import { MousePointerClick, ArrowUpDown, TrendingUp, ExternalLink, Hash, Share2,
 import { compte, pourcentage } from "@/lib/chiffresLisibles"
 import { cleDeLien, cleDeRegroupement, libelleDeCle, cleOuvrable } from "@/lib/cleDeLien"
 
+import { BLOC_RETIRE, LIBELLE_BLOC_RETIRE } from "@/lib/clicSansBloc"
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 type Click = {
   block_id:     string
@@ -56,6 +58,7 @@ const BLOCK_TYPE_LABELS: Record<string, string> = {
   google_maps:     "Google Maps",
   link_tree:       "Link Tree",
   video:           "Vidéo",
+  [BLOC_RETIRE]:   LIBELLE_BLOC_RETIRE,
 }
 
 const BLOCK_TYPE_ICON: Record<string, ReactNode> = {

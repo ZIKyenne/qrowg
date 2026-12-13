@@ -1,13 +1,11 @@
-import { texteDeLEmail } from "@/lib/emailLayout"
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
 import { stripe } from "@/lib/stripe"
 import { createClient } from "@supabase/supabase-js"
-import { Resend } from "resend"
 import { resolveStripeEvent, premiereFoisPourCetAbonnement, evenementEncoreValable, bienvenueDue, type LigneConnue } from "@/lib/webhookLogic"
 import { buildSubscriptionEmail } from "@/lib/subscriptionEmail"
 import { emailPaiementRefuse, emailResiliationProgrammee, emailChangementDeFormule, type EmailAbonnement } from "@/lib/emailsAbonnement"
-import { EMAIL_FROM } from "@/lib/emailFrom"
+import { envoyerEmail } from "@/lib/envoyerEmail"
 import { serverError } from "@/lib/apiError"
 import { dynLimit, pageLimit } from "@/lib/plans"
 import { planPagesReconcile, phrasePagesApres, phrasePagesEssaiEcoule, colonneMotifAbsente } from "@/lib/pauseDesPages"
@@ -84,7 +82,6 @@ async function prevenirPagesCoupees(userId: string, nb: number, plan: string) {
     if (!process.env.RESEND_API_KEY) return
     const { data: prof } = await supabase.from("profiles").select("email, free_published_since").eq("id", userId).single()
     if (!prof?.email) return
-    const resend = new Resend(process.env.RESEND_API_KEY)
 
     // U1 : retour au gratuit, jours offerts déjà écoulés → TOUTES les pages
     // passent en pause (calculé au rendu), même celle que le quota garde. Le
@@ -101,11 +98,7 @@ async function prevenirPagesCoupees(userId: string, nb: number, plan: string) {
           <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;">${phrase}</p>
           ${emailButton("Choisir un plan →", "https://qrowg.com/upgrade")}`,
       })
-      await resend.emails.send({
-        from: EMAIL_FROM, to: prof.email,
-        subject: enLigne > 1 ? `Vos ${enLigne} pages sont en pause` : "Votre page est en pause",
-        html, text: texteDeLEmail(html),
-      })
+      await envoyerEmail({ to: prof.email, subject: enLigne > 1 ? `Vos ${enLigne} pages sont en pause` : "Votre page est en pause", html }, "/api/webhooks/stripe")
       return
     }
 
@@ -118,11 +111,7 @@ async function prevenirPagesCoupees(userId: string, nb: number, plan: string) {
         <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;line-height:1.6;">Rien n'est supprimé. Reprendre un plan qui les couvre les remet en ligne automatiquement.</p>
         ${emailButton("Choisir mes pages actives →", "https://qrowg.com/dashboard/qr-codes")}`,
     })
-    await resend.emails.send({
-      from: EMAIL_FROM, to: prof.email,
-      subject: nb > 1 ? `${nb} de vos pages sont en pause` : "Une de vos pages est en pause",
-      html, text: texteDeLEmail(html),
-    })
+    await envoyerEmail({ to: prof.email, subject: nb > 1 ? `${nb} de vos pages sont en pause` : "Une de vos pages est en pause", html }, "/api/webhooks/stripe")
   } catch (e) {
     console.warn("[stripe webhook] email pages en pause non envoye:", (e as any)?.message)
   }
@@ -139,7 +128,6 @@ async function prevenirQrCoupes(userId: string, nb: number, plan: string) {
     if (!process.env.RESEND_API_KEY) return
     const { data: prof } = await supabase.from("profiles").select("email").eq("id", userId).single()
     if (!prof?.email) return
-    const resend = new Resend(process.env.RESEND_API_KEY)
     const html = emailShell({
         preheader: phrase,
         content: `${emailH1("Des QR imprimés se sont arrêtés")}
@@ -147,13 +135,7 @@ async function prevenirQrCoupes(userId: string, nb: number, plan: string) {
           <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;line-height:1.6;">Les codes déjà collés ou distribués restent valables : reprendre un plan qui les couvre les rallume, sans rien réimprimer.</p>
           ${emailButton("Voir mes QR →", "https://qrowg.com/dashboard/qr-link")}`,
     })
-    await resend.emails.send({
-      from: EMAIL_FROM,
-      to: prof.email,
-      subject: nb > 1 ? `${nb} de vos QR imprimés ne fonctionnent plus` : "Un de vos QR imprimés ne fonctionne plus",
-      html,
-      text: texteDeLEmail(html),
-    })
+    await envoyerEmail({ to: prof.email, subject: nb > 1 ? `${nb} de vos QR imprimés ne fonctionnent plus` : "Un de vos QR imprimés ne fonctionne plus", html }, "/api/webhooks/stripe")
   } catch (e) {
     console.warn("[stripe webhook] email QR coupes non envoye:", (e as any)?.message)
   }
@@ -168,8 +150,7 @@ async function envoyerAuClient(userId: string, construire: (nom: string | null) 
     if (!prof?.email) return
     const e = construire(prof.full_name ?? null)
     if (!e) return
-    const resend = new Resend(process.env.RESEND_API_KEY)
-    await resend.emails.send({ from: EMAIL_FROM, to: prof.email, subject: e.subject, html: e.html, text: texteDeLEmail(e.html) })
+    await envoyerEmail({ to: prof.email, subject: e.subject, html: e.html }, "/api/webhooks/stripe")
   } catch (err) {
     console.warn(`[stripe webhook] email ${quoi} non envoye:`, (err as any)?.message)
   }
@@ -189,8 +170,7 @@ async function sendSubscriptionEmail(userId: string, plan: string, billing?: str
     // Un plan que le code ne connaît pas : l'email reste sobre (voir subscriptionEmail),
     // mais il faut le savoir — c'est le signe d'un tarif renommé chez Stripe.
     if (!planConnu) console.error("[stripe] plan inconnu dans l'email d'abonnement :", plan)
-    const resend = new Resend(process.env.RESEND_API_KEY)
-    await resend.emails.send({ from: EMAIL_FROM, to: prof.email, subject, html, text: texteDeLEmail(html) })
+    await envoyerEmail({ to: prof.email, subject, html }, "/api/webhooks/stripe")
   } catch (e) {
     console.warn("[stripe webhook] email abonnement non envoye:", (e as any)?.message)
   }

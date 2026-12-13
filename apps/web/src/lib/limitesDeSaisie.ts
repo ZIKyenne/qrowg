@@ -62,6 +62,9 @@ export const LIMITES = {
   // Le code du support (leads.qr_source) a quitté cette table : ce n'est plus
   // un texte reçu mais un code PROUVÉ, et son format le borne déjà lui-même
   // (1 à 40 caractères — voir lib/sourceVue et lib/supportProuve).
+  contactNom: 100,     // contact_messages.name     ─┐ le formulaire /contact de QRowg
+  contactSujet: 110,   // contact_messages.subject   │ (le sujet part en en-tête d'e-mail)
+  contactMessage: 2000, // contact_messages.message ─┘ refusé au-delà, jamais coupé
   leadType: 40,        // leads.type — posé par le produit, jamais tapé
   leadBloc: 200,       // leads.block_id — idem
   nomDeProduit: 120,   // « Ma carte » : un produit ajouté au comptoir ─┐ appliqués par

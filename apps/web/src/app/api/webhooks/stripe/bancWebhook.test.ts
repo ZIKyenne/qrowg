@@ -21,6 +21,8 @@ const banc = vi.hoisted(() => {
     refus: new Set<string>(),                       // « table.operation » refusées par la base
     absentes: new Set<string>(),                    // « table.colonne » pas encore créées (migration en retard)
     envoyes: [] as { to: string; subject: string; html?: string }[],
+    resendRefuse: false,
+    signales: [] as { message: string; lieu: string }[],
   }
 })
 afterAll(() => { vi.unstubAllEnvs() })
@@ -71,8 +73,9 @@ function requete(table: string) {
   return q
 }
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ from: (t: string) => requete(t) }) }))
+vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: string; lieu: string }) => { banc.signales.push(e); return "comptee" } }))
 vi.mock("resend", () => ({
-  Resend: class { emails = { send: async (m: { to: string; subject: string; html?: string }) => { banc.envoyes.push({ to: m.to, subject: m.subject, html: m.html }); return { data: { id: "e" }, error: null } } } },
+  Resend: class { emails = { send: async (m: { to: string; subject: string; html?: string }) => { if (banc.resendRefuse) return { data: null, error: { message: "refusé" } }; banc.envoyes.push({ to: m.to, subject: m.subject, html: m.html }); return { data: { id: "e" }, error: null } } } },
 }))
 
 // ── Les événements, à la forme de Stripe ──────────────────────────────────────
@@ -108,6 +111,8 @@ beforeEach(() => {
   banc.refus.clear()
   banc.absentes.clear()
   banc.envoyes.length = 0
+  banc.resendRefuse = false
+  banc.signales.length = 0
   vi.spyOn(console, "warn").mockImplementation(() => {})
   vi.spyOn(console, "error").mockImplementation(() => {})
 })
@@ -140,6 +145,14 @@ describe("souscrire", () => {
     expect((await recevoir(e)).status).toBe(200)          // Stripe rejoue
     expect(abo()).toHaveLength(1)
     expect(banc.envoyes).toHaveLength(1)
+  })
+
+  it("bienvenue refusé par Resend : le plan s'ouvre, Stripe ne rejoue pas, et l'incident est signalé", async () => {
+    banc.resendRefuse = true
+    expect((await recevoir(checkout("sub_A"))).status).toBe(200)
+    expect(profil()).toMatchObject({ plan: "pro" })
+    expect(banc.signales).toHaveLength(1)
+    expect(banc.signales[0].lieu).toBe("/api/webhooks/stripe")
   })
 
   it("Stripe dans le désordre (`created` AVANT le paiement) : le bienvenue part quand même, une fois", async () => {

@@ -1,3 +1,4 @@
+import { typeDuClic } from "@/lib/clicSansBloc"
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 import DashboardClient from "./DashboardClient"
@@ -73,7 +74,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: P
       supabase.from("block_clicks").select("block_id, click_target, clicked_at, page_id, blocks(type)").in("page_id", ids).gte("clicked_at", since90.toISOString()).order("clicked_at", { ascending: false }).limit(LIGNES_AGREGEES),
       supabase.from("page_views").select("viewed_at, page_id").in("page_id", ids).gte("viewed_at", since90.toISOString()).in("device", APPAREILS_HUMAINS).order("viewed_at", { ascending: false }).limit(LIGNES_AGREGEES),
     ])
-    goalClicks = (gc.data || []).map((c: any) => ({ block_id: c.block_id, click_target: c.click_target, clicked_at: c.clicked_at, page_id: c.page_id, block_type: c.blocks?.type || "cta_button" }))
+    goalClicks = (gc.data || []).map((c: any) => ({ block_id: c.block_id, click_target: c.click_target, clicked_at: c.clicked_at, page_id: c.page_id, block_type: typeDuClic(c) }))
     goalViews = gv.data || []
     monthViews = mCount ?? 0
     todayViews = tCount ?? 0

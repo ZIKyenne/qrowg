@@ -1,3 +1,4 @@
+import { typeDuClic } from "@/lib/clicSansBloc"
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { bilanDuMidi, type BilanDuService } from "@/lib/clientsDuService"
 import { debutDuJourIlYA } from "@/lib/jourDuCommerce"
@@ -120,7 +121,7 @@ export default async function AnalyticsPage() {
     click_target: c.click_target,
     clicked_at:   c.clicked_at,
     page_id:      c.page_id,
-    block_type:   c.blocks?.type || "cta_button",
+    block_type:   typeDuClic(c),
   }))
 
   // Les cartes « pays » et « appareils » se lisent sur les scans humains : une ligne

@@ -6,7 +6,8 @@ import { useState, FormEvent } from "react"
 
 import { creerUrl } from "../creer/entry"
 import { PLANS } from "@/lib/plans"
-import { lienEmail } from "@/lib/lienDeContact"
+import { adresseEmailValide, lienEmail } from "@/lib/lienDeContact"
+import { limite } from "@/lib/limitesDeSaisie"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { Icone } from "@/components/ui/Icone"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
@@ -104,9 +105,10 @@ export default function ContactPage() {
   function validate(): boolean {
     const e: Partial<FormState> = {}
     if (!form.name.trim() || form.name.trim().length < 2) e.name = "Merci d'indiquer votre nom."
-    if (!form.email.trim() || !/^[^@]+@[^@]+\.[^@]+$/.test(form.email)) e.email = "Email invalide."
+    if (!adresseEmailValide(form.email)) e.email = "Email invalide."
     if (!form.subject) e.subject = "Choisissez un sujet."
     if (!form.message.trim() || form.message.trim().length < 10) e.message = "Message trop court (min. 10 caractères)."
+    else if (form.message.trim().length > limite("contactMessage")) e.message = `Message trop long (max. ${limite("contactMessage")} caractères).`
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -239,7 +241,7 @@ export default function ContactPage() {
                     {/* Compteur message */}
                     <div style={{ display:"flex",justifyContent:"flex-end",marginTop:-12 }}>
                       <span style={{ color:form.message.length>1800?"#F97316":MUT.replace("0.8","0.4"),fontSize:11 }}>
-                        {form.message.length}/2000
+                        {form.message.length}/{limite("contactMessage")}
                       </span>
                     </div>
 

@@ -114,17 +114,9 @@ describe("garde de classe : le texte s'échappe à la source", () => {
     expect(fautes, "la coquille échappe déjà : le faire deux fois donne « &amp;amp; »").toEqual([])
   })
 
-  it("les quatre appelants qui portaient du contenu de quelqu'un sont couverts", () => {
-    // Deux échappaient, deux non. Aujourd'hui aucun n'a à y penser.
-    for (const [f, morceau] of [
-      ["app/api/contact/route.ts", "preheader: `Message de ${cleanName}`"],
-      ["app/api/team/route.ts", "preheader: `${inviter} vous invite sur QRowg`"],
-      ["lib/notifierProprietaireLead.ts", "preheader: `${label} sur votre page « ${enLigne.title} »`"],
-      ["app/api/reports/send/route.ts", "preheader: `Vos performances QRowg · ${params.period}`"],
-    ] as const) {
-      expect(lire(f), f).toContain(morceau)
-    }
-  })
+  // « Les quatre appelants sont couverts » citait leur code à la lettre : renommer une
+  // variable le cassait. Les textes hostiles sont désormais JOUÉS sur les routes :
+  // contact/bancContact, leads/bancLeads, team/bancEquipe.
 
   it("le balayage voit bien les coquilles — sinon il ne prouve rien", () => {
     let appels = 0

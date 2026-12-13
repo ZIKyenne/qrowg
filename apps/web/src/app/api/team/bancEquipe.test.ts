@@ -13,6 +13,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 // sur l'e-mail du compte de connexion.
 
 const banc = vi.hoisted(() => ({
+  envoyes: [] as { to: string; subject: string; html: string }[],
+  resendRefuse: false,
   session: null as null | { id: string; email: string },
   base: {} as Record<string, Record<string, any>[]>,
 }))
@@ -64,6 +66,11 @@ vi.mock("@/lib/supabase/server", () => ({
   createAdminClient: () => ({ from: (t: string) => requete(t) }),
 }))
 vi.mock("@/lib/rateLimit", () => ({ rateLimit: async () => true }))
+vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async () => "comptee" }))
+// Comme Resend : un refus est RENDU, il n'est pas levé.
+vi.mock("resend", () => ({
+  Resend: class { emails = { send: async (m: any) => { if (banc.resendRefuse) return { data: null, error: { message: "refusé" } }; banc.envoyes.push(m); return { data: { id: "e" }, error: null } } } },
+}))
 
 // ── Les personnes ─────────────────────────────────────────────────────────────
 const PATRON = { id: "u_patron", email: "patron@comptoir.fr" }
@@ -194,6 +201,29 @@ describe("inviter", () => {
     expect(lignes, "une seule invitation par adresse").toHaveLength(1)
     expect(lignes[0].token).not.toBe(premier)
     expect(lignes[0].token).toMatch(/^[0-9a-f-]{36}$/)
+  })
+
+  it("l'e-mail part avec le lien ; un nom d'équipe ou d'hôte hostile y reste du texte", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_banc"); banc.envoyes = []; banc.resendRefuse = false
+    banc.base.profiles.find(p => p.id === PATRON.id)!.full_name = '</div><a href="http://mechant.tld">ici</a>'
+    const r = await appeler("team", "POST", PATRON, { email: "nouvelle@comptoir.fr", role: "editor" })
+    expect(r.corps).toMatchObject({ ok: true, emailEnvoye: true })
+    expect(banc.envoyes[0].to).toBe("nouvelle@comptoir.fr")
+    expect(banc.envoyes[0].html).toContain("/dashboard/team/accept?token=")
+    expect(banc.envoyes[0].html).not.toContain('<a href="http://mechant.tld"')
+    vi.unstubAllEnvs()
+  })
+
+  it("Resend refuse : l'invitation existe, mais la réponse ne dit pas que l'e-mail est parti", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_banc"); banc.envoyes = []; banc.resendRefuse = true
+    const r = await appeler("team", "POST", PATRON, { email: "nouvelle@comptoir.fr", role: "editor" })
+    expect(r).toMatchObject({ statut: 200, corps: { ok: true, emailEnvoye: false } })
+    expect(banc.base.team_invitations.some(i => i.email === "nouvelle@comptoir.fr")).toBe(true)
+    vi.unstubAllEnvs(); banc.resendRefuse = false
+  })
+
+  it("une adresse que l'envoi refuserait n'est pas invitée", async () => {
+    for (const email of ["a, b@x.fr", "a@b.fr?bcc=c@d.fr", "pas une adresse", 12]) expect((await appeler("team", "POST", PATRON, { email, role: "editor" })).statut, String(email)).toBe(400)
   })
 
   it("le lien vit 7 jours, la durée du produit", async () => {

@@ -67,6 +67,11 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
 
   const canManage = data?.myRole === "owner" || data?.myRole === "admin"
 
+  // L'invitation peut exister sans que son e-mail soit parti : ne pas dire « envoyée ».
+  const annoncerInvitation = (partie: unknown, phrase: string) => partie === false
+    ? toast.error("L'invitation est enregistrée, mais l'e-mail n'est pas parti. Vérifiez l'adresse, puis renvoyez l'invitation.")
+    : toast.success(phrase)
+
   const invite = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email.trim() || inviting) return
@@ -75,7 +80,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
       const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, role }) })
       const d = await res.json()
       if (!res.ok) throw new MessageUtilisateur(d.error || "L'invitation n'a pas pu être envoyée.")
-      toast.success("Invitation envoyée à " + email)
+      annoncerInvitation(d.emailEnvoye, "Invitation envoyée à " + email)
       setEmail("")
       load()
     } catch (e) { toast.error(erreurLisible(e, "L'invitation n'a pas pu être envoyée.")) } finally { setInviting(false) }
@@ -119,7 +124,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
       const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: inv.email, role: inv.role }) })
       const d = await res.json()
       if (!res.ok) throw new MessageUtilisateur(d.error || "L'invitation n'a pas pu être renvoyée.")
-      toast.success("Nouvelle invitation envoyée à " + inv.email)
+      annoncerInvitation(d.emailEnvoye, "Nouvelle invitation envoyée à " + inv.email)
       load()
     } catch (e) { toast.error(erreurLisible(e, "L'invitation n'a pas pu être renvoyée.")) }
   }
