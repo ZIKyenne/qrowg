@@ -160,7 +160,7 @@ export function faitsAffirmes(blocs: BlocSimple[] | null | undefined, descriptio
 }
 
 /** Ce qu'on dit au commerçant, près du bouton « Publier ». */
-export function phraseAComplete(type: string, nbChamps: number): string {
+export function phraseAComplete(type: string): string {
   const quoi: Record<string, string> = {
     testimonials: "avis", video_testimonials: "avis", google_review: "avis",
     menu_section: "prix", pricing: "tarifs", opening_hours: "horaires",
@@ -168,5 +168,5 @@ export function phraseAComplete(type: string, nbChamps: number): string {
     stats_block: "chiffres", business_stats: "chiffres", stat_hero: "chiffre",
   }
   const mot = quoi[type] ?? "informations"
-  return nbChamps > 1 ? `${mot} à compléter — le produit ne les invente pas` : `${mot} à compléter — le produit ne l'invente pas`
+  return `${mot} à compléter — rien ne s'affiche en ligne en attendant`
 }

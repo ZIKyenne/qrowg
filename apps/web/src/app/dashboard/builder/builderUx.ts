@@ -73,6 +73,11 @@ export const LIBELLE_ENREGISTRER_EN_LIGNE = "Enregistrer maintenant"
 export const PHRASE_BROUILLON = "Vos clients voient la page telle que vous l'avez publiée. Vos modifications restent en brouillon jusqu'à la mise à jour."
 export const PHRASE_A_PUBLIER = "Des modifications attendent : vos clients voient encore la version publiée."
 export const LIBELLE_METTRE_A_JOUR = "Mettre à jour la page"
+/**
+ * Le même bouton, dans la barre du haut d'un téléphone : la phrase entière poussait
+ * le nom de la page hors de l'écran. Il ouvre la feuille, qui dit ce qui attend.
+ */
+export const LIBELLE_METTRE_A_JOUR_COURT = "Publier"
 export const LIBELLE_A_JOUR = "Page à jour"
 
 /** Où en est une page en ligne : lue en direct, ou copie publiée + brouillon (à publier ou non). */

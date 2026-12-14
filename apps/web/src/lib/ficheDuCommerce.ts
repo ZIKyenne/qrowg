@@ -101,7 +101,7 @@ export function carteDuCommerce(blocs: readonly Bloc[], max = 150): Record<strin
     for (const it of items) {
       if (n >= max) break
       const nom = txt(it.name)
-      if (!nom || exemplesRestants({ item1_name: nom }).length) continue
+      if (!nom || exemplesRestants({ item1_name: nom, item1_price: it.price }).some(e => e.champ === "item1_name")) continue
       const prix = it.price && !exemplesRestants({ item1_price: it.price }).length ? prixSchema(it.price) : null
       produits.push({
         "@type": "MenuItem", name: nom,

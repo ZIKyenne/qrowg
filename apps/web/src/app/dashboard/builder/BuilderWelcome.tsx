@@ -60,13 +60,14 @@ const STEPS: Step[] = [
 // Au téléphone, un seul écran. Le guide en six étapes s'ouvrait juste après
 // « Terminer et publier » et dessinait trois colonnes qui n'existent pas ici
 // (parcours du 14 déc.) : trois gestes suffisent, nommés comme les onglets du bas.
-const GESTES: { icon: string; geste: string; effet: string }[] = [
+// Deux barres du bas existent (builderFlags) : le guide prend le mot de celle qui s'affiche.
+const gestes = (redessine: boolean): { icon: string; geste: string; effet: string }[] => [
   { icon: "✏️", geste: "Touchez un bloc", effet: "pour changer son texte, son image ou son lien." },
-  { icon: "🧩", geste: "Ajouter", effet: "pour mettre un nouveau bloc." },
+  { icon: "🧩", geste: redessine ? "Ajouter" : "Blocs", effet: "pour ajouter un bloc à la page." },
   { icon: "🚀", geste: "Publier", effet: "pour mettre la page en ligne. Vous pourrez la modifier ensuite." },
 ]
 
-export default function BuilderWelcome({ mobile = false }: { mobile?: boolean }) {
+export default function BuilderWelcome({ mobile = false, redessine = false }: { mobile?: boolean; redessine?: boolean }) {
   const [show, setShow] = useState(false)
   const [i, setI] = useState(0)
 
@@ -104,7 +105,7 @@ export default function BuilderWelcome({ mobile = false }: { mobile?: boolean })
       <div style={{ width: "100%", maxHeight: "92dvh", overflowY: "auto", boxSizing: "border-box", background: "var(--surface)", borderTop: `1px solid ${G}44`, borderRadius: "22px 22px 0 0", padding: "22px 20px calc(20px + env(safe-area-inset-bottom))" }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: "0 0 14px" }}>Voici votre page</h2>
         <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-          {GESTES.map(g => (
+          {gestes(redessine).map(g => (
             <li key={g.geste} style={{ display: "flex", gap: 12, color: MUT, fontSize: 15, lineHeight: 1.5 }}>
               <span aria-hidden style={{ fontSize: 20, lineHeight: 1.15, flexShrink: 0 }}>{g.icon}</span>
               <span><strong style={{ color: INK }}>{g.geste}</strong> {g.effet}</span>

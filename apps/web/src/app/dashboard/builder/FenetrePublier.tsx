@@ -52,7 +52,7 @@ export function FenetrePublier({
       <div>
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-          <div style={{ width: 42, height: 42, borderRadius: 12, background: pageStatus==="published" ? "rgba(57,255,143,0.12)" : "color-mix(in srgb, var(--accent) 12%, transparent)", border: `1px solid ${pageStatus==="published" ? "rgba(57,255,143,0.3)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 12, background: pageStatus==="published" ? "rgba(57,255,143,0.12)" : "color-mix(in srgb, var(--accent) 12%, transparent)", border: `1px solid ${pageStatus==="published" ? "rgba(57,255,143,0.3)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
             {pageStatus==="published" ? <Globe size={20} color="var(--success)" /> : <Send size={20} color={G} />}
           </div>
           <div>

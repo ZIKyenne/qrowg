@@ -160,10 +160,10 @@ describe("un chiffre qui n'est pas dans sa description n'entre pas dans sa page"
 
 describe("ce qu'on dit au commerçant", () => {
   it("nomme ce qui manque, et pourquoi c'est vide", () => {
-    expect(phraseAComplete("menu_section", 2)).toContain("prix")
-    expect(phraseAComplete("testimonials", 1)).toContain("avis")
+    expect(phraseAComplete("menu_section")).toContain("prix")
+    expect(phraseAComplete("testimonials")).toContain("avis")
     for (const t of ["opening_hours", "google_maps_embed", "inconnu"]) {
-      expect(phraseAComplete(t, 1)).toContain("invente")
+      expect(phraseAComplete(t)).toContain("rien ne s'affiche en ligne")
     }
   })
 })

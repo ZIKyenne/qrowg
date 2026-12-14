@@ -12,6 +12,7 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { useToast } from "@/components/Toast"
 import { erreurLisible } from "@/lib/erreurLisible"
 import { construireCsv, nomDeFichierCsv, TYPE_CSV } from "@/lib/exportCsv"
+import { detailsDuMessage } from "@/lib/detailsDuMessage"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { phraseAucunResultat } from "@/lib/rechercheSouple"
 import { dateLisible } from "@/lib/jourDuCommerce"
@@ -36,7 +37,7 @@ const STATUSES: { key: string; label: string; color: string }[] = [
 ]
 
 const TYPE_LABELS: Record<string, string> = {
-  quote: "Devis", reservation: "Réservation", booking: "Réservation événement",
+  contact: "Contact", quote: "Devis", reservation: "Réservation", booking: "Réservation événement",
   register: "Inscription", rsvp: "RSVP", form: "Message",
   serveur: "Appel en salle",
 }
@@ -218,7 +219,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
             {!auTelephone && filtered.map(l => {
               // Couche « Calme » (v55) : le type n'a plus sa couleur — une carte lisible, un seul accent.
               const tc = "var(--accent)"
-              const extra = Object.entries(l.data || {}).filter(([k]) => !["nom", "email", "telephone"].includes(k.toLowerCase()))
+              const extra = detailsDuMessage(l)
               return (
                 <div key={l.id} style={{
                   background: "var(--surface)",
@@ -307,7 +308,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
  *  (rappeler, répondre) à un toucher. Statut et suppression : feuille d'actions. */
 function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions: () => void }) {
   const statut = STATUSES.find(s => s.key === (l.status || "new")) ?? STATUSES[0]
-  const extra = Object.entries(l.data || {}).filter(([k]) => !["nom", "email", "telephone"].includes(k.toLowerCase()))
+  const extra = detailsDuMessage(l)
   const tel = lienTelephone(l.phone)
   const mail = lienEmail(l.email)
   return (

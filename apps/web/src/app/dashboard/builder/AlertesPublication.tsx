@@ -62,7 +62,7 @@ export function alertesPublication(blocks: Block[], aujourdHui: Date = new Date(
       // le produit n'invente ni avis, ni prix, ni chiffre, et la phrase qui
       // l'explique existait sans écran pour la montrer (lot v115).
       const preuve = CHAMPS_DE_PREUVE[b.type] ?? CHAMPS_DE_FAIT[b.type]
-      out.push({ blocId: b.id, bloc, texte: preuve ? phraseAComplete(b.type, preuve.length) : "Bloc vide — rien à publier pour l'instant", masquable: true })
+      out.push({ blocId: b.id, bloc, texte: preuve ? phraseAComplete(b.type) : "Bloc vide — rien à publier pour l'instant", masquable: true })
       continue
     }
     // Les faits du modèle (nom, plats, prix) encore en place : un faux prix en

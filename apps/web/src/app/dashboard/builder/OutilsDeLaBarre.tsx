@@ -1,6 +1,6 @@
 "use client"
 
-// Trois outils de la barre du haut de l'éditeur, sortis de BuilderV4 (v386),
+// Les outils de la barre du haut de l'éditeur, sortis de BuilderV4 (v386),
 // leur JSX recopié tel quel :
 //   · Annuler / Rétablir ;
 //   · l'aide « ? » des raccourcis — sa liste vient désormais de la table pure
@@ -9,7 +9,7 @@
 //   · le panneau « QR Code » de la page, qui tient lui-même son ouverture.
 
 import { useState } from "react"
-import { Undo2, Redo2, QrCode } from "lucide-react"
+import { Check, Undo2, Redo2, QrCode } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { G, MUTED } from "./builderConstants"
@@ -99,5 +99,25 @@ export function PanneauQrDeLaPage({ qrTarget, pageStatus, qrShortCode, onPng }: 
           </>
         )}
       </div>
+  )
+}
+
+/** Où en est l'enregistrement : des mots sur ordinateur, un signe étroit sur téléphone. */
+export function EtatDeSauvegarde({ isMobile, saving, saved, hasUnsaved, saveError, saveErrorMsg, onSave, onRetry }: {
+  isMobile: boolean; saving: boolean; saved: boolean; hasUnsaved: boolean; saveError: boolean; saveErrorMsg: string; onSave: () => void; onRetry: () => void
+}) {
+  return (
+    <>
+      {/* Sur téléphone, un signe de largeur fixe : les mots chassaient le nom de la page à chaque frappe. */}
+      {saving && <span role="status" aria-label="Enregistrement…" style={{ color: MUTED, fontSize: 11, ...(isMobile ? { width: 14, flexShrink: 0, textAlign: "center" } : {}) }}>{isMobile ? "…" : "Enregistrement…"}</span>}
+      {saved && !saveError && !saving && <span style={{ color: "var(--success)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}><Check size={isMobile ? 14 : 10} aria-label={isMobile ? "Enregistré" : undefined} />{!isMobile && " Enregistré"}</span>}
+      {hasUnsaved && !saving && !saved && !saveError && (
+        isMobile
+          // L'enregistrement part seul dans la seconde ; un échec, lui, garde son bouton « Réessayer ».
+          ? <span role="img" aria-label="Modifications pas encore enregistrées" style={{ width: 8, height: 8, margin: "0 3px", flexShrink: 0, borderRadius: "50%", background: "var(--warning)" }} />
+          : <Button onClick={onSave} title="Enregistrer maintenant (sinon sauvegarde auto après ~1s)" variant="secondary" size="sm"><span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--warning)" }} /> Modifications non enregistrées · Enregistrer</Button>
+      )}
+      {saveError && <Button onClick={onRetry} title={saveErrorMsg ? `Erreur : ${saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">⚠ {isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} — Réessayer`}</Button>}
+    </>
   )
 }

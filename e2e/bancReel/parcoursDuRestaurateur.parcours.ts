@@ -2,61 +2,25 @@
 // dans le navigateur : il s'inscrit, colle sa carte, publie ; un client scanne, lit,
 // touche ; le commerçant change un prix. Chaque étape est relue EN BASE, pas
 // seulement à l'écran : un succès affiché ne prouve pas une écriture.
-import { test, expect, type Page } from "@playwright/test"
-import { BASE } from "./environnement.mjs"
+import { test, expect } from "@playwright/test"
+import { CARTE, IPHONE, enBase, voir, incidents, creerUnCompte, creerLaPage, unClient, passerLeGuide, mettreEnLigne } from "./outils"
 
-const CARTE = ["COCKTAILS", "Mojito 9 €", "Spritz 8 €", "", "BIÈRES", "Blonde pression 5 €"].join("\n")
-// Le navigateur de test se déclare « Headless » : la mesure le tient pour un robot.
-const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
-
-async function enBase<T = Record<string, any>>(sql: string): Promise<T[]> {
-  const r = await fetch(`${BASE}/banc/sql`, { method: "POST", body: sql })
-  const lignes = await r.json()
-  if (!r.ok) throw new Error(lignes.message)
-  return lignes
-}
-const voir = (page: Page, nom: string) => page.screenshot({ path: `test-results/parcours-${nom}.png` })
-
-/** Ce que la page dit de travers en chemin : exception, appel refusé. */
-function incidents(page: Page) {
-  const vus: string[] = []
-  page.on("pageerror", e => vus.push(`exception : ${e.message}`))
-  page.on("response", r => {
-    // Le script de mesure de Vercel n'existe que chez Vercel.
-    if (r.status() >= 400 && !r.url().includes("/_vercel/")) vus.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`)
-  })
-  return vus
-}
-
-test("s'inscrire, coller sa carte, publier, être scanné, changer un prix", async ({ page, browser, baseURL }) => {
-  const email = `resto-${Date.now()}@banc.test`
+test("s'inscrire, coller sa carte, publier, être scanné, changer un prix", async ({ page, browser }) => {
   const cotePatron = incidents(page)
 
   await test.step("le compte", async () => {
-    await page.goto("/auth/signup")
-    await page.getByLabel("Email").fill(email)
-    await page.getByLabel("Mot de passe", { exact: true }).fill(`Comptoir-${Date.now()}`)
-    await page.getByRole("button", { name: /Créer mon compte/ }).click()
-    await page.waitForURL(/\/dashboard\/onboarding/)
+    const email = await creerUnCompte(page)
     expect(await enBase(`select plan from profiles where email = '${email}'`)).toEqual([{ plan: "free" }])
   })
 
-  await test.step("la page, née avec sa carte", async () => {
-    await page.getByRole("button", { name: /Présenter un menu/ }).click()
-    await page.getByRole("button", { name: /Collez-la/ }).click()
-    await page.locator("textarea").first().fill(CARTE)
-    await expect(page.getByText("2 sections · 3 produits.")).toBeVisible()
-    await page.getByLabel("Nom de votre commerce").fill("Le Comptoir du Banc")
-    await page.getByRole("button", { name: /Bar · Cocktails/ }).click()
-    await page.waitForURL(/\/carte$/)
+  const { id: idPage, code } = await test.step("la page, née avec sa carte", async () => {
+    const nee = await creerLaPage(page, "Le Comptoir du Banc")
     await expect(page.getByText("Mojito")).toBeVisible()
     // Rien n'est en ligne : l'écran ne doit pas promettre le contraire.
     await expect(page.getByText("Vos clients le voient aussitôt")).toHaveCount(0)
     await voir(page, "1-ma-carte")
+    return nee
   })
-
-  const idPage = /pages\/([0-9a-f-]{36})/.exec(page.url())![1]
-  const [{ short_code: code }] = await enBase(`select short_code from qr_codes where page_id = '${idPage}'`)
 
   await test.step("un scan avant la publication : le mur, pas la page", async () => {
     const avant = await page.request.get(`/q/${code}`, { maxRedirects: 0, headers: { "user-agent": IPHONE } })
@@ -66,25 +30,16 @@ test("s'inscrire, coller sa carte, publier, être scanné, changer un prix", asy
 
   await test.step("le guide, puis la publication", async () => {
     await page.getByRole("link", { name: "Terminer et publier" }).click()
-    const guide = page.getByRole("dialog", { name: "Bienvenue dans votre éditeur" })
-    await expect(guide).toBeVisible()
-    await voir(page, "2-guide")
-    await guide.getByRole("button", { name: "J'ai compris" }).click()
-    await expect(guide).toHaveCount(0)
+    await passerLeGuide(page)
     await expect(page.getByText("Blonde pression").or(page.getByText("Mojito")).first()).toBeVisible()
-    // Les gestes que le guide nomme existent dans la barre du bas.
-    for (const onglet of ["Ajouter", "Publier"]) await expect(page.getByRole("tab", { name: onglet })).toBeVisible()
-    await page.getByRole("tab", { name: "Publier" }).click()
-    await page.getByRole("button", { name: "Publier maintenant" }).click()
-    await expect(page.getByRole("dialog", { name: /en ligne/ }).or(page.getByRole("heading", { name: "Votre page est en ligne" })).first()).toBeVisible()
+    await mettreEnLigne(page)
     await voir(page, "3-en-ligne")
     const [p] = await enBase(`select status, version_publiee is not null as figee from pages where id = '${idPage}'`)
     expect(p).toEqual({ status: "published", figee: true })
   })
 
   // Le client : un autre appareil, sans session.
-  const telephone = await browser.newContext({ baseURL, userAgent: IPHONE, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true })
-  const client = await telephone.newPage()
+  const client = await unClient(browser)
   const coteClient = incidents(client)
 
   await test.step("un client scanne et lit la carte", async () => {
@@ -135,7 +90,7 @@ test("s'inscrire, coller sa carte, publier, être scanné, changer un prix", asy
 
   expect(cotePatron, "incidents côté commerçant").toEqual([])
   expect(coteClient, "incidents côté client").toEqual([])
-  await telephone.close()
+  await client.context().close()
 })
 
 test("composer sans compte, s'inscrire pour publier : la page suit", async ({ page }) => {
@@ -156,8 +111,8 @@ test("composer sans compte, s'inscrire pour publier : la page suit", async ({ pa
   })
 
   await test.step("publier demande un compte, et le brouillon revient après", async () => {
-    await page.getByRole("tab", { name: "Publier" }).click()
-    await page.getByRole("dialog", { name: "Publier la page" }).getByRole("button", { name: /compte|Publier/ }).last().click()
+    await page.getByRole("button", { name: "Publier", exact: true }).click()
+    await page.getByRole("button", { name: /Créer mon compte et publier/ }).click()
     await page.waitForURL(/\/auth\/signup/)
     await voir(page, "8-inscription-invite")
     await page.getByLabel("Email").fill(email)

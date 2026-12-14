@@ -21,8 +21,16 @@ export const CLE_DE_FAIT = /^(name|tagline|price|address|phone|(item|p|s|d)\d+_(
 
 const norme = (v: string) => v.trim().replace(/\s+/g, " ").toLocaleLowerCase("fr")
 
-function indexer(): Map<string, Set<string>> {
+/** « 15 € », « 15€ » et « 15 » sont le même prix. */
+const montant = (v: unknown) => typeof v === "string" ? v.replace(/[^\d,.]/g, "").replace(".", ",") : ""
+const cleDuPrix = (cleNom: string) => cleNom.replace(/name$/, "price")
+const EST_UN_NOM = /^(name|(item|p|s|d)\d+_name)$/
+
+type Index = { valeurs: Map<string, Set<string>>; prix: Map<string, Set<string>> }
+
+function indexer(): Index {
   const idx = new Map<string, Set<string>>()   // clé → valeurs normalisées
+  const prix = new Map<string, Set<string>>()  // nom normalisé → ses prix dans les modèles
   // Les recettes de l'onboarding aussi (20 nov.) : « Entrée du jour », « Produit
   // phare »… arrivaient par là sans que l'alerte les connaisse. Leur profil est
   // laissé de côté : son nom est vide et son accroche (« Notre carte du moment »)
@@ -39,10 +47,12 @@ function indexer(): Map<string, Set<string>> {
         if (!CLE_DE_FAIT.test(k) || typeof v !== "string" || v.trim().length < 2) continue
         if (!idx.has(k)) idx.set(k, new Set())
         idx.get(k)!.add(norme(v))
+        const p = EST_UN_NOM.test(k) ? montant(b.content?.[cleDuPrix(k)]) : ""
+        if (p) prix.set(norme(v), (prix.get(norme(v)) ?? new Set()).add(p))
       }
     }
   }
-  return idx
+  return { valeurs: idx, prix }
 }
 
 /**
@@ -55,7 +65,7 @@ const ANCIENNE_RECETTE_MENU = [
   { type: "menu_section", content: { item1_name: "Dessert maison" } },
 ]
 
-let INDEX: Map<string, Set<string>> | null = null
+let INDEX: Index | null = null
 const index = () => (INDEX ??= indexer())
 
 export type ValeurDExemple = { champ: string; valeur: string }
@@ -63,8 +73,13 @@ export type ValeurDExemple = { champ: string; valeur: string }
 /** Les champs de fait de ce bloc encore identiques à un modèle. */
 export function exemplesRestants(content: Record<string, unknown> | null | undefined): ValeurDExemple[] {
   const c = content ?? {}
-  const estExemple = (k: string, v: unknown) =>
-    CLE_DE_FAIT.test(k) && typeof v === "string" && !!v.trim() && !!index().get(k)?.has(norme(v))
+  const estExemple = (k: string, v: unknown) => {
+    if (!CLE_DE_FAIT.test(k) || typeof v !== "string" || !v.trim() || !index().valeurs.get(k)?.has(norme(v))) return false
+    // « Blanquette de veau » est dans un modèle… et sur bien des ardoises. Vendue à
+    // un prix qu'aucun modèle ne lui donne, c'est le plat du commerçant (v509).
+    const p = EST_UN_NOM.test(k) ? montant(c[cleDuPrix(k)]) : ""
+    return !p || !!index().prix.get(norme(v))?.has(p)
+  }
   const out: ValeurDExemple[] = []
   for (const [k, v] of Object.entries(c)) {
     if (!estExemple(k, v)) continue
@@ -88,5 +103,5 @@ export function phraseExemples(ex: readonly ValeurDExemple[]): string | null {
   const montres = ex.slice(0, 2).map(e => `« ${e.valeur} »`).join(", ")
   const reste = ex.length - 2
   const suite = reste > 0 ? ` et ${reste} autre${reste > 1 ? "s" : ""}` : ""
-  return `Valeur${ex.length > 1 ? "s" : ""} d'exemple du modèle : ${montres}${suite} — remplacez-les par les vôtres`
+  return `Valeur${ex.length > 1 ? "s" : ""} d'exemple du modèle : ${montres}${suite} — à remplacer par ${ex.length > 1 ? "les vôtres" : "la vôtre"}`
 }

@@ -15,6 +15,9 @@ export const ENVIRONNEMENT = {
   SUPABASE_SERVICE_ROLE_KEY: cle("service_role"),
   NEXT_PUBLIC_APP_URL: SITE,
   STRIPE_SECRET_KEY: "sk_test_banc", STRIPE_WEBHOOK_SECRET: "whsec_banc", NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "pk_test_banc",
+  // L'éditeur que voient les clients. Sans cette ligne, le banc prenait le réglage de
+  // `.env.local` : une autre barre du bas, et un guide livré avec ses noms à elle (v508).
+  NEXT_PUBLIC_BUILDER_REDESIGN: "0",
   // Vides : aucun e-mail, aucune IA, aucun compteur distant, aucun envoi du Studio.
   RESEND_API_KEY: "", ANTHROPIC_API_KEY: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", STUDIO_ENVOI: "", ADMIN_EMAILS: "",
 }

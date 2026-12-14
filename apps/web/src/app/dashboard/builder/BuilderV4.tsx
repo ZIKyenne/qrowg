@@ -39,7 +39,7 @@ import { useRaccourcisDeLEditeur } from "./useRaccourcisDeLEditeur"
   import { BlockSettingsPanel } from "./BlockSettingsPanel"
   import { CanvasToolbar } from "./CanvasToolbar"
   import { MobileBuilderShell } from "./MobileBuilderShell"
-  import { phraseEnLigne, LIBELLE_METTRE_A_JOUR } from "./builderUx"; import { useVersionEnLigne } from "./useVersionEnLigne"
+  import { phraseEnLigne, LIBELLE_METTRE_A_JOUR, LIBELLE_METTRE_A_JOUR_COURT } from "./builderUx"; import { useVersionEnLigne } from "./useVersionEnLigne"
   import BuilderWelcome from "./BuilderWelcome"
   import { InsertBetweenBlocks } from "./InsertBetweenBlocks"
   import { deviceFrameWidth, deviceLabel, canvasChrome, fitZoom, stepZoom, toggleOrientation, type CanvasDevice, type CanvasOrientation, type CanvasMode } from "./builderCanvas"
@@ -62,7 +62,7 @@ import { tientLaPage } from "@/lib/team"
   import { printHandoff, printStudioUrl } from "../print-studio/handoff"
   import PublishedScreen from "./PublishedScreen"
   import { FenetrePublier } from "./FenetrePublier"
-  import { AnnulerRetablir, AideDesRaccourcis, PanneauQrDeLaPage } from "./OutilsDeLaBarre"
+  import { AnnulerRetablir, AideDesRaccourcis, EtatDeSauvegarde, PanneauQrDeLaPage } from "./OutilsDeLaBarre"
   import { BarreMultiSelection } from "./BarreMultiSelection"
   import { ListeDeLaBibliotheque } from "./ListeDeLaBibliotheque"
   import { ReglagesDuBloc } from "./ReglagesDuBloc"
@@ -1198,7 +1198,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         {/* Guide de bienvenue au 1er lancement (auto-gere via localStorage) — QWG-0016 */}
         {/* Le guide dit « on a posé 3 blocs pour toi » : hors sujet quand on arrive
             d'un modèle avec une page déjà remplie. On le garde pour la page vierge. */}
-        {!preview && !draftFound && !fromTemplate && !claimed && <BuilderWelcome mobile={isMobile} />}
+        {!preview && !draftFound && !fromTemplate && !claimed && <BuilderWelcome mobile={isMobile} redessine={BUILDER_REDESIGN} />}
 
         {/* Un visiteur qui revient a laissé du travail derrière lui. On demande avant
             de l'écraser : reprendre, ou repartir de zéro — jamais à son insu. */}
@@ -1324,14 +1324,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               Flag OFF : coquille historique inchangée (zéro régression). */}
           {BUILDER_REDESIGN ? (
             <BuilderStatus mobile={isMobile} saving={saving} saved={saved} saveError={saveError} saveErrorMsg={saveErrorMsg} hasUnsaved={hasUnsaved} onSave={saveNow} onRetry={() => sauvegarde.retry()} />
-          ) : (<>
-          {saving && <span style={{ color: MUTED, fontSize: 11 }}>Enregistrement…</span>}
-          {saved && !saveError && !saving && <span style={{ color: "var(--success)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}><Check size={10} /> Enregistré</span>}
-          {hasUnsaved && !saving && !saved && !saveError && (
-            <Button onClick={saveNow} title="Enregistrer maintenant (sinon sauvegarde auto après ~1s)" variant="secondary" size="sm"><span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--warning)" }} /> {isMobile ? "Enregistrer" : "Modifications non enregistrées · Enregistrer"}</Button>
-          )}
-          {saveError && <Button onClick={() => sauvegarde.retry()} title={saveErrorMsg ? `Erreur : ${saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">⚠ {isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} — Réessayer`}</Button>}
-          </>)}
+          ) : <EtatDeSauvegarde isMobile={isMobile} saving={saving} saved={saved} hasUnsaved={hasUnsaved} saveError={saveError} saveErrorMsg={saveErrorMsg} onSave={saveNow} onRetry={() => sauvegarde.retry()} />}
           {pageId && !IS_UUID(pageId) && !liveId && !bootstrapError && <span style={{ color: MUTED, fontSize: 11 }}>Création de la page…</span>}
           {bootstrapError && <span style={{ color: "var(--danger)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }} title={bootstrapError}>⚠ {bootstrapError}</span>}
           {/* Invité : « Mode démo » laissait croire que rien n'est gardé. C'est faux
@@ -1379,7 +1372,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               style={pageStatus === "published" && !versionEnLigne.etat.aPublier
                 ? { display: "flex", alignItems: "center", gap: 6, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 9, padding: "8px 18px", color: "var(--success)", fontSize: 14, fontWeight: 700, cursor: "pointer" }
                 : undefined}>
-              {pageStatus==="published" ? (versionEnLigne.etat.aPublier ? <span>{LIBELLE_METTRE_A_JOUR}</span> : <><Check size={13} /> Publié</>) : <span>Publier</span>}
+              {pageStatus==="published" ? (versionEnLigne.etat.aPublier ? <span>{isMobile ? LIBELLE_METTRE_A_JOUR_COURT : LIBELLE_METTRE_A_JOUR}</span> : <><Check size={13} /> Publié</>) : <span>Publier</span>}
             </button>
             {/* Fenêtre « Publier » — FenetrePublier.tsx */}
             {showPublishPopup && (
@@ -1407,15 +1400,16 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 <BlockLibrary favorites={favorites} recents={recentBlocks} recoContext={metier} mobile={isMobile} onAdd={addFromLibrary} onToggleFavorite={toggleFav} />
               </div>
             )}
-            {/* Bouton collapse/expand */}
-            <button onClick={toggleBlocks} aria-label={blocksCollapsed ? "Déployer la bibliothèque de blocs" : "Replier la bibliothèque de blocs"} title={blocksCollapsed ? "Ouvrir" : "Réduire"}
+            {/* Bouton collapse/expand. Au téléphone la bibliothèque est un onglet : rien à
+                replier, et le bouton recouvrait la croix qui efface la recherche. */}
+            {(!isMobile || blocksCollapsed) && <button onClick={toggleBlocks} aria-label={blocksCollapsed ? "Déployer la bibliothèque de blocs" : "Replier la bibliothèque de blocs"} title={blocksCollapsed ? "Ouvrir" : "Réduire"}
               style={{ position: "absolute", top: 8, right: 8, zIndex: 20, width: 32, height: 32, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, color: MUTED, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>
               {blocksCollapsed ? "›" : "‹"}
-            </button>
+            </button>}
             {/* Mode étendu: recherche normale */}
             {!blocksCollapsed && (
               <div style={{ padding: "10px 8px 10px 10px", borderBottom: "1px solid rgba(255,255,255,0.04)", flexShrink: 0 }}>
-                <div style={{ position: "relative" }}>
+                <div style={{ position: "relative", marginRight: isMobile ? 0 : 38 }}>
                   <Search size={isMobile ? 15 : 13} style={{ position: "absolute", left: isMobile ? 12 : 10, top: "50%", transform: "translateY(-50%)", color: MUTED }} />
                   <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un bloc..."
                     style={{ width: "100%", height: isMobile ? 46 : 36, background: "var(--field)", border: "1px solid var(--line)", borderRadius: isMobile ? 11 : 9, padding: isMobile ? "0 34px 0 36px" : "0 28px 0 28px", color: "var(--ink)", fontSize: isMobile ? 15 : 12.5, outline: "none", boxSizing: "border-box" }}

@@ -29,9 +29,17 @@ describe("valeurs d'exemple", () => {
     expect(exemplesRestants({ item1_name: "Foie gras poêlé", item1_price: "18€" }))
       .toEqual([{ champ: "item1_name", valeur: "Foie gras poêlé" }, { champ: "item1_price", valeur: "18€" }])
   })
+  it("un plat du modèle vendu à un autre prix est celui du commerçant (v509)", () => {
+    // « La blanquette du jour, 14 € » écrite au comptoir était dénoncée comme un exemple.
+    expect(exemplesRestants({ d1_name: "Blanquette de veau", d1_price: "14" })).toEqual([])
+    expect(exemplesRestants({ d1_name: "Blanquette de veau", d1_price: "15 €" }).map(e => e.champ)).toEqual(["d1_name", "d1_price"])
+    expect(exemplesRestants({ d1_name: "Blanquette de veau", d1_price: "15" }).map(e => e.champ)).toEqual(["d1_name"])
+    expect(exemplesRestants({ d1_name: "Blanquette de veau" })).toHaveLength(1)
+  })
   it("la phrase cite deux valeurs et compte le reste", () => {
     expect(phraseExemples([{ champ: "a", valeur: "X" }, { champ: "b", valeur: "Y" }, { champ: "c", valeur: "Z" }]))
-      .toBe("Valeurs d'exemple du modèle : « X », « Y » et 1 autre — remplacez-les par les vôtres")
+      .toBe("Valeurs d'exemple du modèle : « X », « Y » et 1 autre — à remplacer par les vôtres")
+    expect(phraseExemples([{ champ: "a", valeur: "X" }])).toBe("Valeur d'exemple du modèle : « X » — à remplacer par la vôtre")
     expect(phraseExemples([])).toBeNull()
   })
 })

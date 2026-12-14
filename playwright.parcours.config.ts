@@ -10,7 +10,7 @@ export default defineConfig({
   outputDir: "./test-results/parcours",
   workers: 1,
   reporter: [["list"]],
-  timeout: 240_000,
+  timeout: 120_000,
   expect: { timeout: 20_000 },
   use: {
     baseURL: SITE, browserName: "chromium", trace: "retain-on-failure", screenshot: "only-on-failure",
