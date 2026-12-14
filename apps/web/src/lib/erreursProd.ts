@@ -55,6 +55,8 @@ export function lieuDe(brut: unknown): string {
 /** Ce que Next lève exprès (redirection, 404) et le bruit des navigateurs : pas des erreurs. */
 export function estDuBruit(message: string, digest?: string): boolean {
   if (digest && /^(NEXT_REDIRECT|NEXT_NOT_FOUND|NEXT_HTTP_ERROR_FALLBACK|DYNAMIC_SERVER_USAGE|BAILOUT_TO_CLIENT_SIDE_RENDERING)/.test(digest)) return true
+  // Le visiteur est parti avant la fin du chargement : rien n'a échoué (v510).
+  if (/^(Error: )?The destination stream closed early\.?$/.test(message.trim())) return true
   return /^(Script error\.?|ResizeObserver loop|NEXT_REDIRECT|NEXT_NOT_FOUND)/.test(message.trim())
 }
 

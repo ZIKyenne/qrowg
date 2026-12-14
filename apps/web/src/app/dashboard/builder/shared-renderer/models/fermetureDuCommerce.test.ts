@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { avecFermeture, sansFermeture, fermetureDeLaPage, phraseDeFermeture, jourIso, versIso } from "./fermetureDuCommerce"
+import { bandeauDeFermeture, avecFermeture, sansFermeture, fermetureDeLaPage, phraseDeFermeture, jourIso, versIso } from "./fermetureDuCommerce"
 import { periodeDeConges, etatDesConges } from "@/lib/congesDates"
 import { openStatus } from "../../types"
 
@@ -23,6 +23,34 @@ describe("la phrase écrite est relue à l'identique", () => {
     expect(phraseDeFermeture(AUJ, AUJ, AUJ)).toBe("Fermé exceptionnellement le 23 novembre")
     expect(phraseDeFermeture(jourIso("2026-12-24")!, jourIso("2027-01-02")!, AUJ)).toBe("Fermé du 24 décembre au 2 janvier")
     expect(phraseDeFermeture(jourIso("2027-07-01")!, jourIso("2027-07-15")!, AUJ)).toBe("Fermé du 1er juillet au 15 juillet 2027")
+  })
+})
+
+describe("le bandeau du haut de page (v510)", () => {
+  const ferme = { mon_fri: "12h - 14h", exception: "Fermé exceptionnellement le 23 novembre" }
+  const page = (...types: string[]) => types.map(type => ({ type, content: type === "opening_hours" ? ferme : {} }))
+  it("sous le nom du commerce quand les horaires sont plus bas", () => {
+    expect(bandeauDeFermeture(page("profile", "menu_tabs", "opening_hours"), LUNDI_MIDI)).toEqual({ phrase: "Fermé · réouverture le 24 novembre", apres: 0 })
+    expect(bandeauDeFermeture(page("cover_banner", "profile", "menu_tabs", "opening_hours"), LUNDI_MIDI)?.apres).toBe(1)
+    expect(bandeauDeFermeture(page("menu_tabs", "opening_hours"), LUNDI_MIDI)?.apres).toBe(-1)
+  })
+  it("rien quand les horaires sont déjà là, quand c'est ouvert, ou le lendemain", () => {
+    expect(bandeauDeFermeture(page("profile", "opening_hours", "menu_tabs"), LUNDI_MIDI)).toBeNull()
+    expect(bandeauDeFermeture(page("opening_hours", "menu_tabs"), LUNDI_MIDI)).toBeNull()
+    expect(bandeauDeFermeture(page("profile", "menu_tabs"), LUNDI_MIDI)).toBeNull()
+    expect(bandeauDeFermeture(page("profile", "menu_tabs", "opening_hours"), new Date("2026-11-24T11:00:00Z"))).toBeNull()
+  })
+  it("une ouverture exceptionnelle n'est jamais dite fermée", () => {
+    const c = { mon_fri: "12h - 14h", sunday: "Fermé", exception: "Ouvert exceptionnellement le 23 novembre" }
+    expect(bandeauDeFermeture([{ type: "profile", content: {} }, { type: "menu_tabs", content: {} }, { type: "opening_hours", content: c }], LUNDI_MIDI)).toBeNull()
+    expect(openStatus(c, LUNDI_MIDI)?.open).toBe(true)
+    expect(openStatus({ ...c, mon_fri: "Fermé" }, LUNDI_MIDI)).toBeNull()
+    expect(fermetureDeLaPage([{ id: "h", type: "opening_hours", content: c }], LUNDI_MIDI)).toMatchObject({ etat: "aucune", phrase: expect.stringContaining("Message affiché") })
+  })
+  it("la réouverture saute les jours de fermeture habituels", () => {
+    const c = { mode: "Jour par jour", mon: "12h - 14h", tue: "Fermé", wed: "fermé", thu: "12h - 14h", exception: "Fermé le 23 novembre" }
+    expect(openStatus(c, LUNDI_MIDI)?.label).toBe("Fermé · réouverture le 26 novembre")
+    expect(fermetureDeLaPage([{ id: "h", type: "opening_hours", content: c }], LUNDI_MIDI)?.phrase).toContain("26 novembre")
   })
 })
 

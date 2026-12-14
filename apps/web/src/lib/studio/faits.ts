@@ -14,7 +14,7 @@
 // Le produit se tait quand il n'est pas sûr : une date illisible ne devient
 // pas une fermeture. Module PUR.
 
-import { periodeDeConges } from "@/lib/congesDates"
+import { annonceUneOuverture, periodeDeConges } from "@/lib/congesDates"
 import { dateChezLeCommerce, fuseauDuBloc, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { DAY_KEYS, dayField, parseHourRanges } from "@/app/dashboard/builder/types"
 import { FERME, modeJourParJour } from "@/app/dashboard/builder/shared-renderer/models/horairesGalerieReseaux"
@@ -102,7 +102,7 @@ export function reouvertureApres(fin: Date, horaires: FaitsHoraires | null): Dat
 export function fermetureDuBloc(c: Record<string, any> | null | undefined, now: Date): FaitsFermeture | null {
   if (!c) return null
   const texte = typeof c.exception === "string" ? c.exception.trim() : ""
-  if (!texte) return null
+  if (!texte || annonceUneOuverture(texte)) return null
   const aujourdhui = dateChezLeCommerce(now, fuseauDuBloc(c))
   const p = periodeDeConges(texte, aujourdhui)
   if (!p || p.fin.getTime() < aujourdhui.getTime()) return null

@@ -3,7 +3,9 @@ import { SCHEMA_ECRIT, SCHEMAS_ADMIS, schemaAdmis } from "@/lib/schemaDeLien"
 import { EMBED_HOTES } from "@/lib/hotesDeCadre.mjs"
 import { construireVCard, echapperVCard, separerNom } from "@/lib/vcard"
 import { chezLeCommerce, dateChezLeCommerce, fuseauDuBloc } from "@/lib/heureDuCommerce"
-import { etatDesConges, phrasePendantConges } from "@/lib/congesDates"
+import { annonceUneOuverture, etatDesConges } from "@/lib/congesDates"
+import { DAY_KEYS, dayField, fermetureEnCours } from "@/lib/fermetureEnCours"
+export { DAY_KEYS, dayField }
 // QRowg Builder — Types & Definitions
 
 // ── Types de base ─────────────────────────────────────────────────────────────
@@ -749,21 +751,9 @@ export function parseHourRanges(text?: string): { start: number; end: number }[]
   return ranges
 }
 
-// Clés jour par jour (index JS getDay : 0=dimanche) + libellés FR.
-export const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const
+// Libellés des jours (index JS getDay : 0=dimanche).
 export const DAY_LABELS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
 export const DAY_LABELS_FR_SHORT = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"]
-
-// Horaires bruts d'un jour donné (0=dim). Priorité au mode jour-par-jour (mon/tue/…),
-// repli sur le mode simple hérité (mon_fri / saturday / sunday). undefined = pas d'info.
-export function dayField(c: any, day: number): string | undefined {
-  const perDay = c?.[DAY_KEYS[day]]
-  const hasAnyPerDay = DAY_KEYS.some(k => c?.[k] && String(c[k]).trim())
-  if (hasAnyPerDay) return perDay && String(perDay).trim() ? String(perDay) : undefined
-  if (day === 0) return c?.sunday
-  if (day === 6) return c?.saturday
-  return c?.mon_fri
-}
 
 // Statut d'ouverture au moment `now`. Supporte le mode jour-par-jour ET le mode simple hérité.
 // Gère : ouvert, ferme bientôt (<= 30 min), fermé/ouvre à X aujourd'hui, ouvre demain / tel jour.
@@ -784,8 +774,14 @@ export function openStatus(
   // 13 septembre, voir lib/congesDates.ts). Quand le commerçant a écrit ses
   // dates, elles font foi tant qu'elles courent.
   const tz = fuseau ?? fuseauDuBloc(c)
-  const conges = etatDesConges(c.exception, dateChezLeCommerce(now, tz))
-  if (conges.etat === "pendant") return { open: false, label: phrasePendantConges(conges), color: "#FBBF24" }
+  const conges = fermetureEnCours(c, now, tz)
+  if (conges) return { open: false, label: conges.phrase, color: "#FBBF24" }
+  // Jour d'ouverture exceptionnelle : l'horaire habituel dirait « Fermé » à côté de
+  // « Ouvert le 25 décembre ». On ne connaît pas l'heure du jour : le badge se tait.
+  if (annonceUneOuverture(c.exception) && etatDesConges(c.exception, dateChezLeCommerce(now, tz)).etat === "pendant") {
+    const habituel = openStatus({ ...c, exception: "" }, now, tz)
+    return habituel?.open ? habituel : null
+  }
   const day = ici.jour // 0=dim, 6=sam
   const field = dayField(c, day) ?? ""
   // Pas d'info pour aujourd'hui -> pas de badge… sauf si la nuit d'hier court encore.

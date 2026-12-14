@@ -30,7 +30,7 @@ const PLAFONDS: Record<string, number> = {
   "app/dashboard/profile/page.tsx": 2079,
   "app/dashboard/builder/builderPanels.tsx": 2203,
   "app/dashboard/builder/editorPresets.ts": 2017,
-  "app/dashboard/builder/types.ts": 1605,
+  "app/dashboard/builder/types.ts": 1601,
   "app/qr-code/verticals.ts": 1007,
   "app/dashboard/qr-link/page.tsx": 995,
   "app/dashboard/templates/page.tsx": 950,

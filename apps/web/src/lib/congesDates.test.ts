@@ -16,7 +16,7 @@ import fs from "node:fs"
 import path from "node:path"
 import {
   etatDesConges, periodeDeConges, phraseCongesTermines, phrasePendantConges,
-  jourEnFrancais, jourDeReouverture,
+  jourEnFrancais, jourDeReouverture, annonceUneOuverture,
 } from "./congesDates"
 import { openStatus } from "@/app/dashboard/builder/types"
 import { alertesPublication } from "@/app/dashboard/builder/AlertesPublication"
@@ -100,7 +100,7 @@ describe("le badge et la bannière ne se contredisent plus", () => {
     const c = { ...BOUTIQUE, exception: "Fermé du 1er au 15 août" }
     const st = openStatus(c, new Date("2026-08-10T08:00:00Z"))
     expect(st?.open).toBe(false)
-    expect(st?.label).toBe("Fermé · réouverture le 16 août")
+    expect(st?.label).toBe("Fermé · réouverture le 17 août")   // le 16 est un dimanche, jour de fermeture
   })
 
   it("le jour de la réouverture, l'horaire habituel reprend la main", () => {
@@ -120,6 +120,13 @@ describe("le badge et la bannière ne se contredisent plus", () => {
   it("un message sans date ne change rien au badge", () => {
     const c = { ...BOUTIQUE, exception: "Fermé cet été" }
     expect(openStatus(c, RELEVE)?.label).toBe("Ouvert · ferme à 18h")
+  })
+})
+
+describe("le champ annonce aussi des ouvertures (v510)", () => {
+  it("les distingue des fermetures qui parlent de réouverture", () => {
+    for (const t of ["Ouvert exceptionnellement le 25 décembre", "Ouverture le 14 juillet", "Réouverture le 16 août"]) expect(annonceUneOuverture(t), t).toBe(true)
+    for (const t of ["Fermé le 25 décembre", "Congés du 1er au 15 août, réouverture le 16", "Ouvert tout l'été, fermé le 15 août", "Soirée découverte le 3 mai", "", null]) expect(annonceUneOuverture(t), String(t)).toBe(false)
   })
 })
 

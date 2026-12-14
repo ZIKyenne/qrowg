@@ -11,7 +11,8 @@
 // retour dans les tests — à partir de deux dates choisies au calendrier.
 // Module PUR.
 
-import { etatDesConges, jourEnFrancais, phrasePendantConges, type EtatConges } from "@/lib/congesDates"
+import { annonceUneOuverture, etatDesConges, jourEnFrancais, type EtatConges } from "@/lib/congesDates"
+import { fermetureEnCours } from "@/lib/fermetureEnCours"
 import { dateChezLeCommerce, fuseauDuBloc } from "@/lib/heureDuCommerce"
 
 export const TYPE_HORAIRES = "opening_hours"
@@ -65,13 +66,31 @@ export function fermetureDeLaPage(blocs: readonly BlocLu[], now: Date): Fermetur
   const c = b.content ?? {}
   const jour = dateChezLeCommerce(now, fuseauDuBloc(c))
   const texte = typeof c.exception === "string" ? c.exception.trim() : ""
-  const e = etatDesConges(texte, jour)
+  const lu = etatDesConges(texte, jour)
+  // Une ouverture exceptionnelle n'est pas une fermeture : c'est un message affiché.
+  const e: EtatConges = lu.etat !== "terminee" && annonceUneOuverture(texte) ? { etat: "aucune" } : lu
+  const enCours = fermetureEnCours(c, now)
   let phrase: string
-  if (e.etat === "pendant") phrase = `Fermé en ce moment. Vos clients lisent « ${phrasePendantConges(e)} ».`
+  if (enCours) phrase = `Fermé en ce moment. Vos clients lisent « ${enCours.phrase} ».`
   else if (e.etat === "avant") phrase = `Fermeture annoncée : « ${texte} ».`
   else if (texte && e.etat === "aucune") phrase = `Message affiché : « ${texte} ».`
   else phrase = "Aucune fermeture annoncée."
   return { blocId: b.id, message: e.etat === "terminee" ? "" : texte, etat: e.etat, phrase, aujourdhui: versIso(jour) }
+}
+
+/**
+ * Le bandeau du haut de la page publiée (v510) : « Fermé aujourd'hui » ne se lisait
+ * que dans le bloc Horaires, souvent sous la carte. Rend l'annonce et l'endroit où
+ * la poser — après ce bloc, -1 = en tête — ou null : pas de fermeture en cours, ou
+ * des horaires déjà à cet endroit, dont le badge dit la même chose.
+ */
+export function bandeauDeFermeture(blocs: readonly { type: string; content: Record<string, any> | null }[], now: Date): { phrase: string; apres: number } | null {
+  const i = blocs.findIndex(b => b.type === TYPE_HORAIRES && !!fermetureEnCours(b.content, now))
+  if (i < 0) return null
+  // Juste sous le nom du commerce, s'il ouvre la page (une couverture peut le précéder).
+  const profil = blocs.slice(0, 3).findIndex(b => b.type === "profile")
+  if (i <= profil + 1) return null
+  return { phrase: fermetureEnCours(blocs[i].content, now)!.phrase, apres: profil }
 }
 
 export type EcritureFermeture = { ok: true; content: Record<string, any>; message: string } | { ok: false; phrase: string }

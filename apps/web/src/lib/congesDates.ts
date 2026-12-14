@@ -184,14 +184,34 @@ export function jourEnFrancais(d: Date): string {
   return `${j === 1 ? "1er" : j} ${MOIS_LABEL[d.getUTCMonth()]}`
 }
 
-/** Le lendemain de la fin : le jour où le commerce rouvre. */
-export function jourDeReouverture(p: Periode): Date {
-  return new Date(p.fin.getTime() + JOUR_MS)
+/**
+ * « Ouvert exceptionnellement le 25 décembre » : le champ sert aussi à annoncer
+ * une OUVERTURE. Ses dates se lisent pareil, mais elles ne ferment rien (v510 :
+ * le badge disait « Fermé » ce jour-là).
+ */
+export function annonceUneOuverture(texte: string | null | undefined): boolean {
+  const t = texte || ""
+  // « Congés du 1er au 15 août, réouverture le 16 » reste une fermeture.
+  return /(^|[^\p{L}]|ré)ouvert/iu.test(t) && !/ferm|congé|conge|vacance|absen/i.test(t)
+}
+
+/**
+ * Le jour où le commerce rouvre : le lendemain de la fin — ou le premier jour
+ * d'après que l'horaire habituel ne déclare pas fermé. Un restaurant fermé le
+ * lundi, en congés jusqu'au dimanche, ne rouvre pas le lundi (v510).
+ */
+export function jourDeReouverture(p: Periode, fermeLe: (jourDeSemaine: number) => boolean = () => false): Date {
+  const lendemain = new Date(p.fin.getTime() + JOUR_MS)
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(lendemain.getTime() + i * JOUR_MS)
+    if (!fermeLe(d.getUTCDay())) return d
+  }
+  return lendemain
 }
 
 /** Le badge pendant la période : la réouverture, pas l'horaire habituel. */
-export function phrasePendantConges(p: Periode): string {
-  return `Fermé · réouverture le ${jourEnFrancais(jourDeReouverture(p))}`
+export function phrasePendantConges(p: Periode, fermeLe?: (jourDeSemaine: number) => boolean): string {
+  return `Fermé · réouverture le ${jourEnFrancais(jourDeReouverture(p, fermeLe))}`
 }
 
 /**

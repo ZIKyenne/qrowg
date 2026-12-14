@@ -100,10 +100,15 @@ test("la semaine d'un restaurateur", async ({ page, browser }) => {
     await page.getByRole("button", { name: "Fermé aujourd'hui" }).click()
     await expect(page.locator("[data-fermeture-etat=pendant]")).toBeVisible()
     await chezLeClient()
-    await expect(client.getByText(/fermé/i).first()).toBeVisible()
+    const bandeau = client.locator("[data-bandeau-fermeture]")
+    await expect(bandeau).toHaveCount(1)
+    await expect(bandeau, "visible sans faire défiler").toBeInViewport()
+    await expect(bandeau).toContainText(/^Fermé · réouverture le /)
     await voir(client, "q8-ferme")
     await page.getByRole("button", { name: "Rouvrir maintenant" }).click()
     await expect(page.locator("[data-fermeture-etat=aucune]")).toBeVisible()
+    await chezLeClient()
+    await expect(bandeau).toHaveCount(0)
   })
 
   await test.step("le QR en pause, puis réactivé", async () => {

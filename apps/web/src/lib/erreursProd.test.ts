@@ -72,6 +72,8 @@ describe("rien de personnel n'est gardé", () => {
     expect(estDuBruit("x", "NEXT_REDIRECT;replace;/connexion;307;")).toBe(true)
     expect(estDuBruit("Script error.")).toBe(true)
     expect(estDuBruit("ResizeObserver loop completed with undelivered notifications.")).toBe(true)
+    expect(estDuBruit("Error: The destination stream closed early.")).toBe(true)
+    expect(estDuBruit("Error: The destination stream errored: base injoignable")).toBe(false)
     expect(estDuBruit("TypeError: x is undefined")).toBe(false)
     expect(await signalerErreur({ ...err(), digest: "NEXT_NOT_FOUND" }, base())).toBe("ignoree")
     expect(banc.envois).toHaveLength(0)

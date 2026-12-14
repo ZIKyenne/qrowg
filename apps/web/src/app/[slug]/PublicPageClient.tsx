@@ -24,6 +24,7 @@ import { normalizePageTheme } from "../dashboard/builder/types"
 import { resolvePublicBlock } from "../dashboard/builder/shared-renderer/publicRegistry"
 import { LangueDeLaPage, BarreDesLangues } from "../dashboard/builder/shared-renderer/primitives/langueDeLaPage"
 import { languesDeLaPage, languesDuBloc, BLOCS_TRADUISIBLES } from "../dashboard/builder/shared-renderer/models/langueDesCartes"
+import { BandeauFermeture } from "./BandeauFermeture"
 import { InstantDuRendu } from "../dashboard/builder/shared-renderer/primitives/instantDuRendu"
 import { themeBackgroundStyle, blockDecoration } from "../dashboard/builder/types"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
@@ -333,6 +334,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
             barre, juste avant la première carte traduite. */}
         <LangueDeLaPage offertes={languesOffertes}>
         {/* Blocks with staggered animation */}
+        <BandeauFermeture blocks={blocks} place={-1} police={theme.fontBody} />
         {blocks.map((block, idx) => {
           const deco = blockDecoration(block.content, theme)
           const cls = [
@@ -348,6 +350,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
                   <RenderBlock block={block} theme={theme} pageId={page.id} ownerEmail={page.profiles?.contact_email || page.profiles?.email} totalViews={page.total_views} h1Owner={h1Owner} nomCommerce={page.title} carteRepliee={block.type === "menu_tabs" && premiereCarte !== block.id} />
                 </BlockBoundary>
               </div>
+              {idx < 3 && <BandeauFermeture blocks={blocks} place={idx} police={theme.fontBody} />}
             </AnimatedBlock>
           )
         })}
