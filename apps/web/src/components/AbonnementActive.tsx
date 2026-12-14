@@ -12,9 +12,9 @@ import { createClient } from "@/lib/supabase/client"
 import { getPlan } from "@/lib/plans"
 import { avantagesEnPlus } from "@/app/dashboard/offreUtile"
 import { attente } from "@/lib/reponseAttendue"
-import { gestesApresAbonnement, phraseAbonnementActif, ATTENTE_ACTIVATION_MS } from "@/lib/apresAbonnement"
+import { gestesApresAbonnement, phraseAbonnementActif, formuleActivee, ATTENTE_ACTIVATION_MS } from "@/lib/apresAbonnement"
 
-type Etat = { phase: "rien" } | { phase: "attente" } | { phase: "actif"; plan: string } | { phase: "lent" }
+type Etat = { phase: "rien" } | { phase: "attente" } | { phase: "actif"; plan: string; avant: string } | { phase: "lent" }
 
 export default function AbonnementActive() {
   const [etat, setEtat] = useState<Etat>({ phase: "rien" })
@@ -24,12 +24,14 @@ export default function AbonnementActive() {
     try { params = new URLSearchParams(window.location.search) } catch { return }
     if (params.get("upgraded") !== "true") return
     // Le bandeau ne revient pas à chaque actualisation.
-    params.delete("upgraded"); params.delete("session_id")
+    const visee = params.get("formule")
+    params.delete("upgraded"); params.delete("session_id"); params.delete("formule")
     try { window.history.replaceState(window.history.state, "", window.location.pathname + (params.toString() ? `?${params}` : "")) } catch {}
     setEtat({ phase: "attente" })
 
     const a = attente()
     const debut = Date.now()
+    let avant = "free"   // la formule quittée, quand on la voit encore avant la bascule
     const sb = createClient()
     const lire = async () => {
       if (!a.encoreAttendue()) return
@@ -38,7 +40,8 @@ export default function AbonnementActive() {
         if (user) {
           const { data } = await sb.from("profiles").select("plan").eq("id", user.id).maybeSingle()
           const plan = (data as { plan?: string } | null)?.plan
-          if (plan && plan !== "free") { if (a.encoreAttendue()) setEtat({ phase: "actif", plan }); return }
+          if (plan && formuleActivee(plan, visee)) { if (a.encoreAttendue()) setEtat({ phase: "actif", plan, avant }); return }
+          if (plan) avant = plan
         }
       } catch { /* on réessaie */ }
       if (Date.now() - debut > ATTENTE_ACTIVATION_MS) { if (a.encoreAttendue()) setEtat({ phase: "lent" }); return }
@@ -53,17 +56,17 @@ export default function AbonnementActive() {
 
   if (etat.phase === "attente") return (
     <section role="status" style={carte}>
-      <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>Paiement reçu. Activation de votre formule…</p>
+      <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>C&apos;est enregistré. Activation de votre formule…</p>
     </section>
   )
   if (etat.phase === "lent") return (
     <section role="status" style={carte}>
-      <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>Paiement reçu.</p>
+      <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>C&apos;est enregistré.</p>
       <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>L&apos;activation prend parfois une minute. Actualisez la page dans un instant ; si rien ne change, écrivez-nous.</p>
     </section>
   )
 
-  const avantages = avantagesEnPlus("free", getPlan(etat.plan).id).slice(0, 4)
+  const avantages = avantagesEnPlus(getPlan(etat.avant).id, getPlan(etat.plan).id).slice(0, 4)
   const gestes = gestesApresAbonnement(etat.plan)
   return (
     <section role="status" aria-label="Votre formule est active" style={carte}>

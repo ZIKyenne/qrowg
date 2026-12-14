@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
               flow_data: {
                 type: "subscription_update_confirm",
                 subscription_update_confirm: { subscription: active.id, items: [{ id: ligne.id, price: priceId, quantity: 1 }] },
-                after_completion: { type: "redirect", redirect: { return_url: `${appUrl}/dashboard?upgraded=true` } },
+                after_completion: { type: "redirect", redirect: { return_url: `${appUrl}/dashboard?upgraded=true&formule=${planSur}` } },
               },
             })
             return NextResponse.json({ url: portail.url, changement: true })
@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
       line_items: [{ price: priceId, quantity: 1 }],
       // La référence du paiement revient avec le client : le tableau de bord
       // attend que le plan soit activé (webhook) avant de le dire.
-      success_url: `${appUrl}/dashboard?upgraded=true&session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${appUrl}/dashboard?upgraded=true&formule=${planSur}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/upgrade?canceled=true`,
       metadata: { userId, plan, priceId, billing },
       subscription_data: {

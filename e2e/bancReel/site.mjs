@@ -12,6 +12,6 @@ const racine = resolve(import.meta.dirname, "../../apps/web")
 const mode = process.argv[2] ?? "start"
 const arguments_ = mode === "build" ? ["build"] : [mode, "--port", String(PORT)]
 const site = spawn(process.execPath, [createRequire(resolve(racine, "package.json")).resolve("next/dist/bin/next"), ...arguments_],
-  { cwd: racine, stdio: "inherit", env: { ...process.env, ...ENVIRONNEMENT } })
+  { cwd: racine, stdio: "inherit", env: { ...process.env, ...ENVIRONNEMENT, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --import=${new URL("./versLeBanc.mjs", import.meta.url)}`.trim() } })
 site.on("exit", code => process.exit(code ?? 1))
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => site.kill(s))

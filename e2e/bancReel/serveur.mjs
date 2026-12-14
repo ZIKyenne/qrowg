@@ -10,6 +10,7 @@ import { createServer } from "node:http"
 import { createHmac, randomUUID } from "node:crypto"
 import { baseNeuve } from "./postgres.mjs"
 import { schemaDe, requeteDe, appelDe } from "./rest.mjs"
+import { api as stripeApi, ecrans as stripeEcrans, leTempsPasse } from "./stripe.mjs"
 
 const PORT = Number(process.env.BANC_PORT || 54399)
 const b64 = o => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url")
@@ -69,6 +70,12 @@ async function auth(chemin, methode, q, corps, porteur) {
     return u ? [200, utilisateur(u)] : [401, { code: 401, error_code: "bad_jwt", msg: "invalid JWT" }]
   }
   if (chemin === "logout") return [204]
+  const vise = /^admin\/users\/([0-9a-f-]{36})$/.exec(chemin)
+  if (vise && methode === "DELETE") {
+    if (porteur?.role !== "service_role") return [403, { code: 403, error_code: "not_admin", msg: "User not allowed" }]
+    const [u] = await admin("delete from auth.users where id = $1 returning *", [vise[1]])
+    return u ? [200, {}] : [404, { code: 404, error_code: "user_not_found", msg: "User not found" }]
+  }
   return [404, { msg: `auth/${chemin} : non simulé` }]
 }
 
@@ -122,7 +129,10 @@ createServer(async (req, res) => {
     if (famille === "banc") {
       if (version === "pret") return repondre(200, { echecs })
       if (version === "sql") return repondre(200, await admin(octets.toString()))
+      if (version === "stripe") return repondre(...await leTempsPasse(fin[0], fin[1]))
     }
+    if (famille === "v1") return repondre(...stripeApi([version, ...fin].join("/"), methode, url.searchParams, octets.toString()))
+    if (famille === "caisse" || famille === "portail") return repondre(...await stripeEcrans(famille, version, fin[0]))
     if (famille === "storage") return repondre(...await stockage(chemin, methode, octets, req.headers))
     const corps = octets.length ? JSON.parse(octets.toString()) : undefined
     const porteur = lireJeton((req.headers.authorization ?? "").replace(/^Bearer /, "")) ?? lireJeton(String(req.headers.apikey ?? ""))

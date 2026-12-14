@@ -6,7 +6,7 @@
 // le plan ne bascule qu'à l'arrivée du webhook. Ici, les PHRASES et les GESTES ;
 // le composant attend que le plan soit actif avant de les montrer. Module PUR.
 
-import { getPlan, type PlanId } from "./plans"
+import { getPlan, PLANS, type PlanId } from "./plans"
 
 export type GesteApresAbonnement = { libelle: string; href: string }
 
@@ -19,6 +19,17 @@ export function gestesApresAbonnement(plan: PlanId | string): GesteApresAbonneme
   if (p.caps.qrStudioAdvanced) out.push({ libelle: "Personnaliser votre QR", href: "/dashboard/qr-codes" })
   if (p.caps.printStudio) out.push({ libelle: "Imprimer un support", href: "/dashboard/print-studio" })
   return out.slice(0, 3)
+}
+
+/**
+ * La formule lue en base est-elle celle que le client vient de prendre ? (v511)
+ * Un abonné qui changeait de formule lisait « Votre formule Starter est active » :
+ * n'importe quel plan payant suffisait, et l'ancien en est un. `visee` vient de
+ * l'adresse de retour ; inconnue (ancien lien), on garde la règle d'avant.
+ */
+export function formuleActivee(lue: string | null | undefined, visee: string | null | undefined): boolean {
+  if (!lue || lue === "free") return false
+  return visee && visee !== "free" && Object.hasOwn(PLANS, visee) ? lue === visee : true
 }
 
 /** La phrase d'en-tête, au nom de la formule. */

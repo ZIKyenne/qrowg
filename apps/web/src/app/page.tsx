@@ -7,6 +7,7 @@
 // ce qui canoniserait le site entier vers l'accueil.
 import type { Metadata } from "next"
 import HomeClient from "./HomeClient"
+import CompteSupprime from "@/components/CompteSupprime"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return <HomeClient />
+  return <><HomeClient /><CompteSupprime /></>
 }

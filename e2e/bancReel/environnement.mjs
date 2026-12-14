@@ -15,6 +15,9 @@ export const ENVIRONNEMENT = {
   SUPABASE_SERVICE_ROLE_KEY: cle("service_role"),
   NEXT_PUBLIC_APP_URL: SITE,
   STRIPE_SECRET_KEY: "sk_test_banc", STRIPE_WEBHOOK_SECRET: "whsec_banc", NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "pk_test_banc",
+  NEXT_PUBLIC_STRIPE_STARTER_PRICE_ID: "price_starter_banc", NEXT_PUBLIC_STRIPE_PRO_PRICE_ID: "price_pro_banc", NEXT_PUBLIC_STRIPE_BUSINESS_PRICE_ID: "price_business_banc",
+  NEXT_PUBLIC_STRIPE_STARTER_ANNUAL_PRICE_ID: "price_starter_an_banc", NEXT_PUBLIC_STRIPE_PRO_ANNUAL_PRICE_ID: "price_pro_an_banc", NEXT_PUBLIC_STRIPE_BUSINESS_ANNUAL_PRICE_ID: "price_business_an_banc",
+  BANC_STRIPE: BASE,
   // L'éditeur que voient les clients. Sans cette ligne, le banc prenait le réglage de
   // `.env.local` : une autre barre du bas, et un guide livré avec ses noms à elle (v508).
   NEXT_PUBLIC_BUILDER_REDESIGN: "0",
