@@ -55,13 +55,9 @@ describe("le reste", () => {
     // (app/api/qr-duplicate/bancDuplication.test.ts).
     expect(api("qr-duplicate/route.ts")).not.toContain("Math.random")
   })
-  it("les écritures sont vérifiées : qr-destination", () => {
-    // qr-label : JOUÉ depuis v409 (qr-style/bancReglagesQr.test.ts, écriture muette = 404).
-    const dest = api("qr-destination/route.ts")
-    expect(dest).toContain("if (restoreErr || !touche?.length)")
-    // pages/create : « QR non posé => la page part » est JOUÉ depuis v401
-    // (app/api/pages/bancCreation.test.ts), pour les deux routes de création.
-  })
+  // Les écritures vérifiées sont JOUÉES : qr-destination depuis v507
+  // (qr-destination/bancDestination.test.ts), qr-label depuis v409
+  // (qr-style/bancReglagesQr.test.ts), pages/create depuis v401 (pages/bancCreation.test.ts).
   // « v1 destination : typeof avant trim » : JOUÉ depuis v399 (app/api/v1/bancApi.test.ts)
   // — nombre, objet ou tableau en `type`/`value` : 400, jamais une exception.
   it("plus de clé « constructor » lisible sur un objet littéral", () => {

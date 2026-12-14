@@ -162,7 +162,6 @@ describe("garde de classe : aucun appel sortant n'attend indéfiniment", () => {
   it("les tâches de fond ont leur budget, et pas celui du visiteur", () => {
     for (const f of [
       "app/api/cron/relance/route.ts",
-      "app/api/cron/quota-alerts/route.ts",
       "app/api/cron/dynamic-expiry/route.ts",
       "app/api/reports/send/route.ts",
     ]) {

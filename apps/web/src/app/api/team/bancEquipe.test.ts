@@ -15,6 +15,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 const banc = vi.hoisted(() => ({
   envoyes: [] as { to: string; subject: string; html: string }[],
   resendRefuse: false,
+  ecritureRefusee: null as string | null,
+  signalees: [] as string[],
   session: null as null | { id: string; email: string },
   base: {} as Record<string, Record<string, any>[]>,
 }))
@@ -34,6 +36,7 @@ function requete(table: string) {
     return r
   }
   const executer = (): { data: any; error: any; count?: number } => {
+    if (op === "update" && table === banc.ecritureRefusee) return { data: null, error: { message: "refusé" } }
     if (op === "update") { t().filter(garde).forEach(l => Object.assign(l, patch)); return { data: null, error: null } }
     if (op === "delete") { banc.base[table] = t().filter(l => !garde(l)); return { data: null, error: null } }
     if (op === "insert") { const l = { id: `${table}_${++seq}`, ...patch }; t().push(l); return { data: [l], error: null } }
@@ -66,7 +69,7 @@ vi.mock("@/lib/supabase/server", () => ({
   createAdminClient: () => ({ from: (t: string) => requete(t) }),
 }))
 vi.mock("@/lib/rateLimit", () => ({ rateLimit: async () => true }))
-vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async () => "comptee" }))
+vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: string }) => { banc.signalees.push(e.message); return "comptee" } }))
 // Comme Resend : un refus est RENDU, il n'est pas levé.
 vi.mock("resend", () => ({
   Resend: class { emails = { send: async (m: any) => { if (banc.resendRefuse) return { data: null, error: { message: "refusé" } }; banc.envoyes.push(m); return { data: { id: "e" }, error: null } } } },
@@ -82,6 +85,8 @@ const dans = (j: number) => new Date(Date.now() + j * 86400_000).toISOString()
 
 beforeEach(() => {
   banc.session = null
+  banc.ecritureRefusee = null
+  banc.signalees = []
   banc.base = {
     profiles: [PATRON, ADMIN, EDITEUR, INVITEE, INTRUS].map(p => ({ ...p, full_name: null, plan: p === PATRON ? "business" : "free" })),
     teams: [{ id: "t1", owner_id: PATRON.id, name: "Le Comptoir", slug: "le-comptoir" }],
@@ -111,6 +116,12 @@ describe("accepter une invitation", () => {
     expect(membres()).toEqual([...AVANT, "u_invitee:admin"].sort())
     expect(banc.base.team_invitations[0].accepted_at).not.toBeNull()
     expect((await appeler("accept", "POST", INVITEE, { token: "jeton-serveuse" })).statut, "le lien ne sert qu'une fois").toBe(410)
+  })
+
+  it("le lien qui n'a pas pu être marqué « utilisé » est signalé : il rouvrirait la porte après un retrait", async () => {
+    banc.ecritureRefusee = "team_invitations"
+    expect((await appeler("accept", "POST", INVITEE, { token: "jeton-serveuse" })).statut, "elle est bien entrée").toBe(200)
+    expect(banc.signalees).toEqual([expect.stringContaining("non marquée")])
   })
 
   it("le lien transféré à quelqu'un d'autre : refusé", async () => {

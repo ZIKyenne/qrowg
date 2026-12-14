@@ -49,6 +49,7 @@ function requete(table: string) {
       return { data: retour ? lignes.map((l: any) => ({ ...l })) : null, error: null }
     }
     if (op === "update") {
+      if (inscriptionRefusee && table === "studio_exports" && patch.statut === "pret") return { data: null, error: { message: "base indisponible" } }
       const ls = t().filter(l => filtres.every(f => f(l)))
       ls.forEach(l => Object.assign(l, JSON.parse(JSON.stringify(patch))))
       return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
@@ -92,6 +93,8 @@ const env: Env = { pilote: PROPRIO, envoi: undefined, resendKey: undefined, appU
 let rendus: string[]
 let envois: { payload: any; cle: string }[]
 let panneA4 = false
+/** La base refuse d'inscrire un visuel « prêt », alors que le fichier, lui, est rangé. */
+let inscriptionRefusee = false
 const deps = {
   rendre: async (scene: any) => {
     rendus.push(scene.format)
@@ -116,7 +119,7 @@ beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW)
 afterEach(() => { vi.useRealTimers() })
 
 beforeEach(() => {
-  seq = 0; rendus = []; envois = []; panneA4 = false
+  seq = 0; rendus = []; envois = []; panneA4 = false; inscriptionRefusee = false
   fichiers = new Map()
   base = {
     pages: [{ id: PAGE, user_id: PROPRIO, slug: "the-red-fish", title: "The Red Fish", status: "published", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }],
@@ -250,6 +253,19 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     const r = await assurerExport(admin, base.studio_projets[0].id, "a4", deps, true)
     expect(r.statut).toBe("pret")
     expect(rendus).toEqual(["a4"])
+  })
+
+  it("un visuel rendu mais non inscrit en base n'est pas annoncé « prêt » : il ne se téléchargerait pas", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    panneA4 = false
+    inscriptionRefusee = true
+    const id = base.studio_projets[0].id
+    expect(await assurerExport(admin, id, "a4", deps, true)).toMatchObject({ statut: "echec", fichier: null })
+    inscriptionRefusee = false
+    expect((await assurerExport(admin, id, "a4", deps, true)).statut).toBe("pret")
   })
 
   it("le filet relance un fichier en échec SANS tâche derrière (création à la demande), et lui seul", async () => {

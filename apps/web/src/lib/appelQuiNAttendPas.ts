@@ -30,7 +30,7 @@
 //   app/auth/actions.ts:61            l'e-mail de bienvenue, pendant l'inscription
 //   app/auth/callback/route.ts:82     le même, à la confirmation
 //   app/api/unsplash/route.ts:40      la recherche de fonds, dans l'atelier
-//   app/api/cron/{relance,quota-alerts,dynamic-expiry}, api/reports/send
+//   app/api/cron/{relance,dynamic-expiry}, api/reports/send
 //   app/api/domains/route.ts:31,52   l'API de l'hébergeur, quand on ajoute un domaine
 //
 // La classe : **un appel qui sort du produit porte un délai, choisi selon qui

@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/client"
 import { libelleVisiteursUniques, infobulleVisiteursUniques } from "@/lib/compteursDePage"
 import { PAGES_APERCU_PROFIL } from "@/lib/perimetreDeMesure"
 import { compterVisiteursUniques } from "./visiteursUniquesDuCompte"
-import { PLAN_LIST, PLAN_ORDER, PLANS, fmtPrice, getPlan, minPlanFor } from "@/lib/plans"
+import { PLANS, fmtPrice, getPlan, minPlanFor } from "@/lib/plans"
 import { avantagesEnPlus } from "@/app/dashboard/offreUtile"
 import { Button } from "@/components/ui/Button"
 import { ActionRow } from "@/components/ui/ActionRow"
@@ -39,7 +39,8 @@ import { cycleDe, echeance, type LigneAbonnement } from "@/lib/cycleAbonnement"
 import { construireJournal, type ActivityEvent, type ActivityEventType } from "./journalActivite"
 import { badges as badgesDe, niveau as niveauDe, type Badge } from "./progressionProfil"
 import { SectionCard, StatPill, CountUp, SqueletteProfil, inputStyle, labelStyle, formatDate } from "./briquesProfil"
-import { ACTIVITY_CFG, ACTIVITY_FILTER_OPTS, DEFAULT_PREFS, PLAN_CFG, type PlanLimit, type Profile, type ApiKey, type RecentPage, type RecentScan, type UserPreferences, type DomainRecord, type QRStat } from "./typesProfil"
+import { ConsommationDuPlan } from "./ConsommationDuPlan"
+import { ACTIVITY_CFG, ACTIVITY_FILTER_OPTS, DEFAULT_PREFS, PLAN_CFG, type Profile, type ApiKey, type RecentPage, type RecentScan, type UserPreferences, type DomainRecord, type QRStat } from "./typesProfil"
 import { dateLisible, champsDuCommerce, aujourdHuiDuCommerce } from "@/lib/jourDuCommerce"
 import { ecrire } from "@/lib/memoireDuNavigateur"
 import { lienPartageEmail, lienPartageWhatsApp } from "@/lib/lienDeContact"
@@ -746,17 +747,11 @@ export default function ProfilePage() {
 
   // -- Consommation calculee --------------------------------------------------
   const currentPlan  = profile?.plan || "free"
-  const planLimits   = PLAN_CFG[currentPlan]?.limits ?? { pages:1, views:500, qr:1, team:null }
-  const nextPlanKey  = PLAN_ORDER[Math.min((PLAN_ORDER as readonly string[]).indexOf(currentPlan)+1, PLAN_ORDER.length-1)]
-  const nextPlan     = PLAN_CFG[nextPlanKey]
+  const planLimits   = getPlan(currentPlan).limits
   // Le quota du plan porte sur les QR ACTIFS (visitables), pas sur le total de
   // pages : on peut créer jusqu'à 300 pages, seuls les actifs consomment un slot.
   const pagesUsagePct  = planLimits.pages  ? Math.min((activeQR   / planLimits.pages)  * 100, 100) : 0
-  const viewsUsagePct  = planLimits.views  ? Math.min((totalViews  / planLimits.views)  * 100, 100) : 0
-  const isNearPages    = planLimits.pages  && activeQR    >= Math.floor(planLimits.pages  * 0.8)
-  const isNearViews    = planLimits.views  && totalViews  >= Math.floor(planLimits.views  * 0.8)
   const isAtLimitPages = planLimits.pages  && activeQR    >= planLimits.pages
-  const isAtLimitViews = planLimits.views  && totalViews  >= planLimits.views
 
   const hasChanges = form.full_name !== formOriginal.full_name
     || form.username !== formOriginal.username
@@ -920,7 +915,7 @@ export default function ProfilePage() {
               {/* Une limite absente n'est pas « ∞ » avec une jauge remplie à 12 % : on l'écrit, sans jauge (v56). */}
               {([
                 { label: "QR de page actifs", used: activeQR, limit: planLimits.pages, pct: pagesUsagePct, near: isAtLimitPages },
-                { label: "Vues ce mois", used: totalViews, limit: planLimits.views, pct: viewsUsagePct, near: isAtLimitViews },
+                { label: "Vues depuis le début", used: totalViews, limit: null, pct: 0, near: false },
               ] as const).map((g, i) => (
                 <div key={i} style={{ marginBottom: i === 0 ? 11 : 0 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
@@ -1617,146 +1612,7 @@ export default function ProfilePage() {
                 ))}
               </div>
             ) : (
-              <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
-
-                {/* Alert limite atteinte */}
-                {(isAtLimitPages || isAtLimitViews) && (
-                  <div style={{ display:"flex", alignItems:"flex-start", gap:9, padding:"10px 12px", background:"rgba(255,107,107,0.08)", border:"1px solid rgba(255,107,107,0.25)", borderRadius:9 }}>
-                    <AlertTriangle size={14} color="var(--danger)" style={{ flexShrink:0, marginTop:1 }}/>
-                    <div>
-                      <p style={{ color:"var(--danger)", fontSize:12, fontWeight:700, margin:"0 0 2px" }}>Limite atteinte</p>
-                      <p style={{ color:"rgba(255,107,107,0.8)", fontSize:11, margin:"0 0 8px" }}>
-                        {isAtLimitPages ? "Vous avez atteint la limite de QR actifs de votre plan. Mettez un QR en pause ou passez à un plan supérieur pour en activer un autre." : "Vous avez atteint la limite de vues mensuelle."}
-                      </p>
-                      <a href="/upgrade" style={{ color:"var(--danger)", fontSize:11, fontWeight:700 }}>Upgrader maintenant .</a>
-                    </div>
-                  </div>
-                )}
-
-                {/* Barre Pages */}
-                {(() => {
-                  const limit = planLimits.pages
-                  const used  = totalPages
-                  const pct   = limit ? Math.min((used/limit)*100, 100) : 0
-                  const isNear = limit && used >= Math.floor(limit * 0.8)
-                  const isAt   = limit && used >= limit
-                  const barColor = isAt ? "var(--danger)" : isNear ? "var(--accent)" : "var(--accent)"
-                  return (
-                    <div>
-                      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:6 }}>
-                        <div style={{ display:"flex", alignItems:"center", gap:7 }}>
-                          <Eye size={12} color="var(--accent)"/>
-                          <span style={{ color:"var(--ink)", fontSize:12, fontWeight:600 }}>Pages</span>
-                          {isNear && !isAt && <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:4, padding:"1px 5px" }}>Bientot plein</span>}
-                          {isAt && <span style={{ color:"var(--danger)", fontSize:11, fontWeight:700, background:"rgba(255,107,107,0.1)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:4, padding:"1px 5px" }}>Limite atteinte</span>}
-                        </div>
-                        <span style={{ color:isAt?"var(--danger)":isNear?"var(--accent)":MUTED, fontSize:11, fontWeight:600 }}>
-                          {used} {limit ? `/ ${limit}` : "/ illimite"}
-                        </span>
-                      </div>
-                      {limit ? (
-                        <div style={{ height:6, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                          <div style={{ height:"100%", width:`${pct}%`, background:isAt?"var(--danger)":isNear?`linear-gradient(90deg,var(--accent),var(--danger))`:`linear-gradient(90deg,var(--accent),var(--accent))`, borderRadius:3, transition:"width 0.6s ease" }}/>
-                        </div>
-                      ) : (
-                        <div style={{ height:6, background:`linear-gradient(90deg,var(--accent),var(--accent))`, borderRadius:3, opacity:0.3 }}/>
-                      )}
-                    </div>
-                  )
-                })()}
-
-                {/* Barre Vues */}
-                {(() => {
-                  const limit = planLimits.views
-                  const used  = totalViews
-                  const pct   = limit ? Math.min((used/limit)*100, 100) : 0
-                  const isNear = limit && used >= Math.floor(limit * 0.8)
-                  const isAt   = limit && used >= limit
-                  const barColor = isAt ? "var(--danger)" : isNear ? "var(--accent)" : G
-                  return (
-                    <div>
-                      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:6 }}>
-                        <div style={{ display:"flex", alignItems:"center", gap:7 }}>
-                          <TrendingUp size={12} color={G}/>
-                          <span style={{ color:"var(--ink)", fontSize:12, fontWeight:600 }}>Vues ce mois</span>
-                          {isNear && !isAt && <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:4, padding:"1px 5px" }}>Bientot plein</span>}
-                          {isAt && <span style={{ color:"var(--danger)", fontSize:11, fontWeight:700, background:"rgba(255,107,107,0.1)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:4, padding:"1px 5px" }}>Limite atteinte</span>}
-                        </div>
-                        <span style={{ color:isAt?"var(--danger)":isNear?"var(--accent)":MUTED, fontSize:11, fontWeight:600 }}>
-                          {used.toLocaleString("fr-FR")} {limit ? `/ ${limit.toLocaleString("fr-FR")}` : "/ illimite"}
-                        </span>
-                      </div>
-                      {limit ? (
-                        <div style={{ height:6, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                          <div style={{ height:"100%", width:`${pct}%`, background:isAt?"var(--danger)":isNear?`linear-gradient(90deg,var(--accent),var(--danger))`:`linear-gradient(90deg,${G},var(--accent))`, borderRadius:3, transition:"width 0.6s ease" }}/>
-                        </div>
-                      ) : (
-                        <div style={{ height:6, background:`linear-gradient(90deg,${G},var(--success))`, borderRadius:3, opacity:0.3 }}/>
-                      )}
-                    </div>
-                  )
-                })()}
-
-                {/* QR Codes */}
-                <div>
-                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:6 }}>
-                    <div style={{ display:"flex", alignItems:"center", gap:7 }}>
-                      <QrCode size={12} color="var(--accent)"/>
-                      <span style={{ color:"var(--ink)", fontSize:12, fontWeight:600 }}>QR Codes actifs</span>
-                    </div>
-                    {/* Ces QR sont des QR DE PAGE (`qr_codes`) : leur quota est celui
-                        des pages, pas `limits.qr`, qui borne les QR autonomes
-                        (`instant_qrs`). Divisé par le mauvais plafond, le même
-                        nombre donnait deux jauges différentes sur deux écrans. */}
-                    <span style={{ color:MUTED, fontSize:11, fontWeight:600 }}>
-                      {activeQR} {planLimits.pages ? `/ ${planLimits.pages}` : "/ illimite"}
-                    </span>
-                  </div>
-                  {planLimits.pages ? (
-                    <div style={{ height:6, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                      <div style={{ height:"100%", width:`${Math.min((activeQR/planLimits.pages)*100,100)}%`, background:"linear-gradient(90deg,var(--accent),var(--danger))", borderRadius:3, transition:"width 0.6s ease" }}/>
-                    </div>
-                  ) : (
-                    <div style={{ height:6, background:"linear-gradient(90deg,var(--accent),var(--accent))", borderRadius:3, opacity:0.3 }}/>
-                  )}
-                </div>
-
-                {/* Equipe -- Business only */}
-                {planLimits.team && (
-                  <div>
-                    <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:6 }}>
-                      <div style={{ display:"flex", alignItems:"center", gap:7 }}>
-                        <Users size={12} color="var(--accent)"/>
-                        <span style={{ color:"var(--ink)", fontSize:12, fontWeight:600 }}>Membres equipe</span>
-                      </div>
-                      <span style={{ color:MUTED, fontSize:11, fontWeight:600 }}>1 / {planLimits.team}</span>
-                    </div>
-                    <div style={{ height:6, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                      <div style={{ height:"100%", width:`${(1/planLimits.team)*100}%`, background:"linear-gradient(90deg,var(--accent),var(--accent))", borderRadius:3 }}/>
-                    </div>
-                  </div>
-                )}
-
-                {/* CTA upgrade contextuel */}
-                {currentPlan !== "business" && (isNearPages || isNearViews) && (
-                  <div style={{ padding:"12px 14px", background:`${nextPlan?.color || G}06`, border:`1px solid ${nextPlan?.color || G}20`, borderRadius:10 }}>
-                    <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
-                      <div>
-                        <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 3px" }}>
-                          Passez a {nextPlan?.label}
-                        </p>
-                        <p style={{ color:MUTED, fontSize:11, margin:0 }}>
-                          {planLimits.views ? `${(nextPlan?.limits.views || 0) > (planLimits.views || 0) ? "+" + ((nextPlan?.limits.views ?? 0) - (planLimits.views ?? 0)).toLocaleString("fr-FR") : "Illimite"} vues/mois` : "Capacite augmentee"}
-                          {" "}&middot; {nextPlan?.price_monthly}./mois
-                        </p>
-                      </div>
-                      <a href="/upgrade" className="da-btn-primary da-btn-primary--sm" style={{ flexShrink:0 }}>
-                        <Activity size={11}/> <span>Upgrader</span>
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <ConsommationDuPlan plan={currentPlan} qrActifs={activeQR} pages={totalPages} vues={totalViews} />
             )}
           </SectionCard>
           )}

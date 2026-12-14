@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { createServerSupabaseClient, createAdminClient } from "@/lib/supabase/server"
 import { canTeam, teamLimit } from "@/lib/plans"
 import { etatInvitation } from "@/lib/invitationsEquipe"
+import { signalerErreur } from "@/lib/erreursProd"
 
 // POST — accepter une invitation via son token (l'utilisateur connecté rejoint l'équipe).
 export async function POST(req: NextRequest) {
@@ -61,7 +62,10 @@ export async function POST(req: NextRequest) {
     .upsert({ team_id: inv.team_id, user_id: user.id, role: inv.role, invited_by: null }, { onConflict: "team_id,user_id" })
   if (joinErr) return NextResponse.json({ error: "Impossible de rejoindre l'équipe." }, { status: 500 })
 
-  await admin.from("team_invitations").update({ accepted_at: new Date().toISOString() }).eq("id", inv.id)
+  // L'entrée dans l'équipe a eu lieu : un échec ici ne la dément pas, mais le lien
+  // resterait valable après un retrait de l'équipe. Il est donc signalé.
+  const { error: marqueErr } = await admin.from("team_invitations").update({ accepted_at: new Date().toISOString() }).eq("id", inv.id)
+  if (marqueErr) await signalerErreur({ origine: "serveur", message: `Invitation acceptée mais non marquée : ${marqueErr.message}`, lieu: "/api/team/accept", genre: "equipe" })
 
   return NextResponse.json({ ok: true, teamId: inv.team_id })
 }

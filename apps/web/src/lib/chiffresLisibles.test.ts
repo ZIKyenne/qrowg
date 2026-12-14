@@ -188,11 +188,10 @@ describe("les cinq endroits du relevé sont branchés", () => {
     expect(src).not.toContain("Math.min(100, Math.round((qrActive / planLimit) * 100))")
   })
 
-  it("le rapport hebdomadaire et l'alerte de quota", () => {
+  it("le rapport hebdomadaire", () => {
     const rapport = lire("app/api/reports/send/route.ts")
     expect(rapport).toContain("evolution(curr, prev)")
     expect(rapport).not.toContain("Math.round(((curr - prev) / prev) * 100)")
-    expect(lire("app/api/cron/quota-alerts/route.ts")).toContain("pourcentage(views, limit)")
   })
 
   it("et les grands nombres des cartes d'analyse", () => {

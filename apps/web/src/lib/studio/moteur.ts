@@ -347,7 +347,9 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
     const chemin = `${p.user_id}/${p.id}/v${p.version}/${fichier}`
     const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
     if (error) throw new Error(error.message)
-    await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
+    // Non inscrit, le visuel n'est pas téléchargeable : il n'est pas « prêt » (v507).
+    const { error: inscription } = await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
+    if (inscription) throw new Error(inscription.message)
     await noterExportReussi(admin, mesure("export_reussi", f.octets.length), new Date())
     return { format, ecran, statut: "pret", fichier }
   } catch (e) {

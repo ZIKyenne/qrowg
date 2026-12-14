@@ -202,12 +202,6 @@ export function heureDuCommerce(instant: Date | string | number | null | undefin
   return champsDuCommerce(instant, fuseau)?.heure ?? null
 }
 
-/** La clé du mois — « 2026-07 » — chez le commerçant. */
-export function cleDuMois(instant: Date | string | number = Date.now(), fuseau?: string | null): string {
-  const c = champsDuCommerce(instant, fuseau)
-  return c ? `${c.annee}-${String(c.mois).padStart(2, "0")}` : ""
-}
-
 /**
  * L'instant précis où le jour a commencé chez le commerçant, en ISO.
  *

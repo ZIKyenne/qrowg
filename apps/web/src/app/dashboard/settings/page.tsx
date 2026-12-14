@@ -31,7 +31,6 @@ const ENVOIS: { cle: string; nom: string }[] = [
   { cle: "cron/essai", nom: "Relance avant la fin de l'essai" },
   { cle: "cron/installation", nom: "Page en ligne jamais scannée" },
   { cle: "emails/weekly", nom: "Rapport hebdomadaire" },
-  { cle: "cron/quota-alerts", nom: "Alerte de quota de vues" },
   { cle: "cron/dynamic-expiry", nom: "Alerte d'expiration d'un QR" },
 ]
 

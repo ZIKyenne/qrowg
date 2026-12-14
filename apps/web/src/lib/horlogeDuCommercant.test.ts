@@ -46,7 +46,7 @@ import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
 import {
-  champsDuCommerce, heureDuCommerce, cleDuMois,
+  champsDuCommerce, heureDuCommerce,
   debutDuJour, debutDuMois, debutDuJourIlYA, dateLisible, serieDeJours, jourDuCommerce,
 } from "./jourDuCommerce"
 
@@ -75,7 +75,6 @@ describe("le cas du relevé : le mois du quota", () => {
     // serveur en UTC :
     const ancien = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString()
     expect(ancien).toBe("2026-06-01T00:00:00.000Z")
-    expect(cleDuMois(MINUIT_PASSE)).toBe("2026-07")
   })
 
   it("la borne est maintenant minuit du 1er, chez le commerçant", () => {
@@ -140,16 +139,11 @@ describe("le cas du relevé : la date des e-mails", () => {
 })
 
 describe("les cinq endroits du relevé sont branchés", () => {
-  it("l'alerte de quota et le tableau de bord bornent le mois au même endroit", () => {
-    const alerte = lire("app/api/cron/quota-alerts/route.ts")
+  it("le tableau de bord borne le mois au même endroit que le reste", () => {
     const bord = lire("app/dashboard/DashboardClient.tsx")
-    expect(alerte).toContain("const monthStart = debutDuMois()")
-    expect(alerte).toContain("const monthKey = cleDuMois()")
     expect(bord).toContain("const monthStart = debutDuMois()")
-    for (const src of [alerte, bord]) {
-      expect(src, "une borne de mois lue sur l'horloge de la machine")
-        .not.toContain("new Date(now.getFullYear(), now.getMonth(), 1)")
-    }
+    expect(bord, "une borne de mois lue sur l'horloge de la machine")
+      .not.toContain("new Date(now.getFullYear(), now.getMonth(), 1)")
   })
 
   it("et le tableau de bord range ses sept jours par JOUR, pas par pas de 24 h", () => {

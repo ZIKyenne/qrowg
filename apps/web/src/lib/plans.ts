@@ -42,9 +42,10 @@ export type PlanLimits = {
    * Un QR est IMPRIMÉ : il est collé sur une table, une vitrine, un flyer. Écrire
    * « 200 vues / mois » sur la grille tarifaire, c'est promettre au commerçant que
    * son sticker cessera de fonctionner s'il marche trop bien — le contraire de ce
-   * qu'on lui vend. Le champ reste pour ne pas casser les écrans qui le lisent.
+   * qu'on lui vend. Le champ reste comme PREUVE de la ligne « Vues illimitées » ;
+   * l'alerte de quota et ses bandeaux, qui ne pouvaient plus servir, sont partis en v507.
    */
-  views: number | null
+  views: null
   qr: number | null    // QR vers un lien enregistrés (hors QR de page). null partout depuis le 18 nov. : les QR STATIQUES sont illimités pour tous ; seuls les modifiables sont comptés (`dyn`)
   dyn: number | null   // ...dont MODIFIABLES après impression (sous-ensemble de `qr`)
   team: number | null

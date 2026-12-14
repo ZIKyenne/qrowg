@@ -5,11 +5,10 @@ import { avecCarte } from "@/app/dashboard/builder/shared-renderer/models/epuise
 import { lienMaCarte } from "@/lib/actionsDePage"
 import { LIEN_MES_PAGES } from "@/lib/actionsDePage"
 import { PageHeader } from "@/components/ui/PageHeader"
-import { ButtonLink } from "@/components/ui/Button"
 import { useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
-import { Plus, QrCode, BarChart2, Eye, Zap, ArrowRight, Globe, Trash2, ExternalLink, Pencil, AlertTriangle, Check, MoreHorizontal, Printer, Settings, FileText, UtensilsCrossed } from "lucide-react"
+import { Plus, QrCode, BarChart2, Eye, Zap, ArrowRight, Globe, Trash2, ExternalLink, Pencil, Check, MoreHorizontal, Printer, Settings, FileText, UtensilsCrossed } from "lucide-react"
 import { getPlan, fmtPrice } from "@/lib/plans"
 import { useIsMobile } from "@/lib/useIsMobile"
 import NextStepCard from "@/components/NextStepCard"
@@ -117,7 +116,7 @@ export default function DashboardClient({
   const [deleting, setDeleting] = useState(false)
   // « Bonjour » / « Bonsoir » : l'heure du commerce, comme tout le reste (v108).
   const [hour] = useState(() => heureDuCommerce(Date.now()) ?? 12)
-  const [monthViews, setMonthViews] = useState(initialMonthViews) // vues du mois en cours (quota)
+  const [monthViews, setMonthViews] = useState(initialMonthViews) // vues du mois en cours
   const [todayViews, setTodayViews] = useState(initialTodayViews) // vues aujourd'hui (vie du dashboard)
   const [weekViews, setWeekViews] = useState<number[]>(initialWeekViews) // 7 derniers jours (mini-sparkline)
   // Les deux compteurs exacts, distincts de la liste affichée : `null` veut dire
@@ -154,7 +153,7 @@ export default function DashboardClient({
     // affichées : la liste est un écran, pas un périmètre de mesure (lot v89).
     const ids = (pagesMesurees ?? []).map(p => p.id)
     if (ids.length) {
-      // Les mêmes bornes que l'alerte de quota, calculées au même endroit : sinon
+      // Les mêmes bornes que le rendu serveur, calculées au même endroit : sinon
       // « ce mois-ci » ne veut pas dire la même chose des deux côtés (lot v108).
       const monthStart = debutDuMois()
       const todayStart = debutDuJour()
@@ -278,11 +277,6 @@ export default function DashboardClient({
   const publishedCount = publiees ?? pages.filter(p => p.status === "published").length
   const totalScans = profile?.total_scans || 0
   const guide: null | "nopage" | "noscan" = pages.length === 0 ? "nopage" : totalScans === 0 ? "noscan" : null
-  // Quota de vues mensuel (soft-cap : on alerte, on ne bloque jamais les pages publiques)
-  const viewsLimit = getPlan(profile?.plan).limits.views // null = illimité
-  const viewsPct   = viewsLimit ? Math.min(Math.round((monthViews / viewsLimit) * 100), 999) : 0
-  const nearViews  = viewsLimit != null && monthViews >= viewsLimit * 0.8 && monthViews < viewsLimit
-  const overViews  = viewsLimit != null && monthViews >= viewsLimit
   const maxToday = Math.max(1, ...weekViews)
 
   if (loading) return (
@@ -313,8 +307,8 @@ export default function DashboardClient({
           },
           {
             icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues ce mois",
-            valeur: texteDeCompte(monthViews), precision: precisionDesVues(viewsLimit, monthViews),
-            alerte: overViews, spark: true,
+            valeur: texteDeCompte(monthViews), precision: precisionDesVues(getPlan(profile?.plan).limits.views, monthViews),
+            spark: true,
           },
           {
             icon: <FileText size={15} strokeWidth={1.6} />, label: "Pages créées",
@@ -335,7 +329,7 @@ export default function DashboardClient({
                 </div>
               )}
             </div>
-            <p className="qd-stat-nombre" style={{ color: s.alerte ? "var(--danger)" : "var(--qd-ink)", fontSize: 30, fontWeight: 600, margin: "10px 0 0", lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{s.valeur}</p>
+            <p className="qd-stat-nombre" style={{ color: "var(--qd-ink)", fontSize: 30, fontWeight: 600, margin: "10px 0 0", lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{s.valeur}</p>
             <p className="qd-stat-precision" style={{ color: MUTED, fontSize: 12, margin: "6px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.precision}</p>
           </div>
         ))}
@@ -362,30 +356,10 @@ export default function DashboardClient({
           </Link>
         } />
 
-      {/* Soft-cap quota de vues : alerte (jamais de blocage des pages publiques) */}
-      {(nearViews || overViews) && (
-        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", background: overViews ? "var(--danger-bg)" : "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid " + (overViews ? "var(--danger-border)" : "color-mix(in srgb, var(--accent) 30%, transparent)"), borderRadius: 12, padding: "14px 18px" }}>
-          <AlertTriangle size={18} color={overViews ? "var(--danger)" : "var(--qd-gold)"} style={{ flexShrink: 0 }} />
-          <div style={{ flex: 1, minWidth: 220 }}>
-            <p style={{ color: "var(--qd-ink)", fontSize: 14, fontWeight: 600, margin: "0 0 2px" }}>
-              {overViews
-                ? `Quota de vues atteint (${monthViews.toLocaleString("fr-FR")} / ${viewsLimit!.toLocaleString("fr-FR")} ce mois-ci)`
-                : `Bientôt à court de vues : ${monthViews.toLocaleString("fr-FR")} / ${viewsLimit!.toLocaleString("fr-FR")} (${viewsPct}%)`}
-            </p>
-            <p style={{ color: MUTED, fontSize: 12, margin: 0, lineHeight: 1.5 }}>
-              {overViews
-                ? "Vos QR codes et vos pages restent en ligne — rien n'est coupé. Passez à un plan supérieur pour relancer le compteur et débloquer plus de vues."
-                : "Vos pages restent en ligne sans interruption. Un plan supérieur lève la limite."}
-            </p>
-          </div>
-          <ButtonLink href="/upgrade" variant="danger" size="sm"><Zap size={13} /> Augmenter mon quota</ButtonLink>
-        </div>
-      )}
-
-      {/* Assistant : conseil contextuel du parcours « normal » (onboarding fini, pas de quota).
+      {/* Assistant : conseil contextuel du parcours « normal » (onboarding fini).
           Il reste en haut parce qu'il ne parle que d'un compte qui n'a pas encore
           de quoi lire des statistiques. */}
-      {!guide && !nearViews && !overViews && (() => {
+      {!guide && (() => {
         // Le conseil suit la situation du client, pas le nombre d'objets : tant que
         // la première page publiée ne reçoit presque rien, en faire créer une
         // deuxième double le travail sans rien lancer (voir prochaineEtape.ts).

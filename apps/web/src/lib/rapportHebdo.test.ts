@@ -147,7 +147,6 @@ describe("garde de classe : une tâche planifiée ne saute jamais quelqu'un en s
     "app/api/emails/weekly/route.ts",
     "app/api/reports/send/route.ts",
     "app/api/cron/relance/route.ts",
-    "app/api/cron/quota-alerts/route.ts",
     "app/api/cron/dynamic-expiry/route.ts",
   ]
 

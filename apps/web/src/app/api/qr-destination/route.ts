@@ -171,11 +171,15 @@ export async function DELETE(req: NextRequest) {
 
   const history = [current.dest_override, ...((current.dest_history ?? []) as EntreeHistorique[])].filter(Boolean).slice(0, 10)
 
-  await supabase
+  // Confirmé (v507) : « revenu à sa page » s'affichait même quand la base refusait,
+  // et le QR imprimé continuait de mener ailleurs.
+  const { data: touche, error } = await supabase
     .from("qr_codes")
     .update({ dest_override: null, dest_history: history as Json, updated_at: new Date().toISOString() })
     .eq("id", qr_id)
     .eq("user_id", user.id)
+    .select("id")
+  if (error || !touche?.length) return NextResponse.json({ error: "La redirection n'a pas pu être retirée." }, { status: error ? 500 : 404 })
 
   return NextResponse.json({ ok: true })
 }

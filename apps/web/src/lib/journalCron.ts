@@ -11,7 +11,7 @@
 //
 // La table est FACULTATIVE. Si la migration n'a pas été appliquée, l'écriture
 // échoue en silence et la tâche fait son travail comme avant — on ne casse jamais
-// un envoi pour un journal. Même convention que `profiles.quota_alert_month`.
+// un envoi pour un journal.
 //
 //   create table if not exists public.cron_runs (
 //     id       bigint generated always as identity primary key,
@@ -29,7 +29,7 @@
 //   -- ce journal qu'à travers /api/cron/etat, qui masque la colonne `detail`
 //   -- (elle cite les adresses email des destinataires en cas d'erreur).
 
-export const TACHES = ["emails/weekly", "reports/send", "cron/quota-alerts", "cron/dynamic-expiry", "cron/relance", "cron/prune-events", "cron/purge-apercus", "cron/essai", "cron/installation", "cron/studio-reprise"] as const
+export const TACHES = ["emails/weekly", "reports/send", "cron/dynamic-expiry", "cron/relance", "cron/prune-events", "cron/purge-apercus", "cron/essai", "cron/installation", "cron/studio-reprise"] as const
 export type Tache = (typeof TACHES)[number]
 
 /**
@@ -102,7 +102,6 @@ export function jugerPassage(p: Passage | undefined, attenduToutesLesHeures: num
 export const INTERVALLE_H: Record<string, number> = {
   "emails/weekly": 24 * 7,
   "reports/send": 24, // passage QUOTIDIEN : c'est `last_sent_at` qui espace les envois
-  "cron/quota-alerts": 24 * 7,
   "cron/dynamic-expiry": 24,
   "cron/relance": 24,
   "cron/essai": 24,
