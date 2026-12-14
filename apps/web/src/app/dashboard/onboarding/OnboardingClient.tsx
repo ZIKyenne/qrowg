@@ -113,7 +113,7 @@ export default function OnboardingClient() {
             <Sparkles size={14} /> Création guidée{chosen ? " · étape 2/2" : ""}
           </p>
           <h1 style={{ color: INK, fontSize: "clamp(24px,4.6vw,38px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, margin: "12px 0 12px", textWrap: "balance" }}>
-            {chosen ? <>Vous êtes plutôt… <span style={{ color: G }}>{chosen.emoji} {chosen.label.toLowerCase()}</span></> : "Que voulez-vous accomplir ?"}
+            {chosen ? <>Votre objectif : <span style={{ color: G }}>{chosen.emoji} {chosen.label.toLowerCase()}</span></> : "Que voulez-vous accomplir ?"}
           </h1>
           <p style={{ color: MUT, fontSize: "clamp(14px,2.2vw,16px)", lineHeight: 1.6, margin: 0 }}>
             {chosen ? "Choisissez votre secteur pour un pré-remplissage plus juste — ou générez sans préciser." : "Choisissez votre objectif — on génère la page, les blocs, le QR et le suivi qui vont avec."}

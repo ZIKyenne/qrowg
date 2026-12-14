@@ -41,7 +41,7 @@ type Page = { id: string; title: string; slug: string; theme: any; total_views: 
 // donnée ancienne, un bloc retiré du produit — ne publie rien : la page ne
 // dessine pas ce qu'elle ne sait pas rendre.
 
-function RenderBlock({ block, theme, pageId, ownerEmail, totalViews, h1Owner, nomCommerce }: { block: Block; theme: any; pageId: string; ownerEmail?: string; totalViews?: number; h1Owner?: string; nomCommerce?: string | null }) {
+function RenderBlock({ block, theme, pageId, ownerEmail, totalViews, h1Owner, nomCommerce, carteRepliee }: { block: Block; theme: any; pageId: string; ownerEmail?: string; totalViews?: number; h1Owner?: string; nomCommerce?: string | null; carteRepliee?: boolean }) {
   const SharedPublic = resolvePublicBlock(block.type)
   if (!SharedPublic) return null
   // Mêmes valeurs, au caractère près, que dans l'ancien corps de RenderBlock.
@@ -56,6 +56,7 @@ function RenderBlock({ block, theme, pageId, ownerEmail, totalViews, h1Owner, no
     trackClick: (cible: string) => trackLinkClick(pageId, block.id, cible),
     // Une page n'a qu'un <h1>, et c'est le premier `profile` qui a un nom.
     titrePrincipal: h1Owner === block.id,
+    carteRepliee,
     // Le seul nombre que `visit_counter` publie : celui de la page.
     totalVues: totalViews,
     // Les formulaires : à qui le client confie ses informations, et le repli courrier.
@@ -72,6 +73,9 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
   // garantie, anciens formats pris en charge, aucun JSON invalide ne peut planter le rendu.
   const theme = normalizePageTheme(page.theme)
 
+  // On scanne pour lire la carte : la première s'affiche ouverte, les suivantes
+  // repliées (une rubrique sans produit ne compte pas, elle ne s'affiche pas).
+  const premiereCarte = blocks.find(b => b.type === "menu_tabs" && Object.entries(b.content ?? {}).some(([k, v]) => /^sec\d+_items$/.test(k) && String(v ?? "").trim()))?.id
   // Un seul <h1> par page : le premier bloc « profil » qui porte un nom le remporte.
   // Les profils suivants (une page peut en contenir plusieurs) rendent un simple
   // paragraphe de même apparence — le rendu ne bouge pas, la structure devient valide.
@@ -341,7 +345,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
               {idx === indexBarreLangues && <BarreDesLangues theme={theme} />}
               <div className={cls || undefined} style={deco.style} data-qf-block={block.id}>
                 <BlockBoundary>
-                  <RenderBlock block={block} theme={theme} pageId={page.id} ownerEmail={page.profiles?.contact_email || page.profiles?.email} totalViews={page.total_views} h1Owner={h1Owner} nomCommerce={page.title} />
+                  <RenderBlock block={block} theme={theme} pageId={page.id} ownerEmail={page.profiles?.contact_email || page.profiles?.email} totalViews={page.total_views} h1Owner={h1Owner} nomCommerce={page.title} carteRepliee={block.type === "menu_tabs" && premiereCarte !== block.id} />
                 </BlockBoundary>
               </div>
             </AnimatedBlock>

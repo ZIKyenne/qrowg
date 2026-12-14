@@ -204,8 +204,9 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
     <div style={{ maxWidth: 640, margin: "0 auto", padding: "16px 16px 130px" }}>
       <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} kicker="Ma carte" title={page.title || page.slug}
         sub={mode === "dispo"
-          ? "Touchez un produit pour l'indiquer épuisé. Vos clients le voient aussitôt, sans republier."
-          : mode === "prix" ? "Touchez un prix pour le changer. Il est en ligne dès que vous validez."
+          ? enLigne ? "Touchez un produit pour l'indiquer épuisé. Vos clients le voient aussitôt, sans republier."
+            : "Vérifiez vos produits et vos prix, puis publiez votre page."
+          : mode === "prix" ? `Touchez un prix pour le changer.${enLigne ? " Il est en ligne dès que vous validez." : ""}`
           : mode === "allergenes" ? "Indiquez les allergènes de chaque produit : vos clients les lisent sous le produit."
           : "Corrigez un nom ou une description, ou retirez un produit de la carte."} />
 
@@ -214,7 +215,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
           <p style={{ flex: 1, minWidth: 180, margin: 0, color: MUTED, fontSize: 13, lineHeight: 1.5 }}>
             Cette page est en brouillon : votre carte sera visible dès sa publication.
           </p>
-          <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="secondary">Terminer et publier</ButtonLink>
+          <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm">Terminer et publier</ButtonLink>
         </div>
       )}
 

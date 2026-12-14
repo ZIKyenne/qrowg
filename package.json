@@ -18,6 +18,7 @@
         "test:e2e:headed": "playwright test --headed",
         "test:e2e:ui": "playwright test --ui",
         "test:e2e:filet": "playwright test e2e/choixAuRetour.spec.ts e2e/historiqueDestination.spec.ts e2e/menuQuiSeDeplie.spec.ts e2e/nomDuCommerce.spec.ts e2e/unSeulMenu.spec.ts e2e/galerieDashboardForfaits.spec.ts e2e/prixAnnuelCoherent.spec.ts e2e/exportQrSansRupture.spec.ts e2e/gererUnQrCompact.spec.ts e2e/atelierQrQuiAboutit.spec.ts e2e/qrImprimeCommeDessine.spec.ts e2e/curseurAvantApres.spec.ts e2e/formulairesEnLigne.spec.ts e2e/sauvegardeDeLEditeur.spec.ts e2e/publicationDeLEditeur.spec.ts e2e/modeleQuiRemplace.spec.ts e2e/exportSansQr.spec.ts e2e/atelierDisposition.spec.ts e2e/pageDAutrui.spec.ts e2e/erreursNonRattrapees.spec.ts e2e/brouillonSepare.spec.ts --project=desktop",
+        "test:parcours": "node e2e/bancReel/site.mjs build && playwright test -c playwright.parcours.config.ts",
         "test:e2e:report": "playwright show-report",
         "lint": "turbo run lint",
         "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
@@ -28,6 +29,7 @@
     "devDependencies": {
         "@commitlint/cli": "^19.0.0",
         "@commitlint/config-conventional": "^19.0.0",
+        "@electric-sql/pglite": "0.3.16",
         "@playwright/test": "^1.62.1",
         "@types/node": "25.9.1",
         "@types/react": "18.3.31",

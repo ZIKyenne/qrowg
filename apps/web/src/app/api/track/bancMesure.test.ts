@@ -421,6 +421,20 @@ describe("les limites de débit", () => {
 
 // ── Une écriture qui échoue ───────────────────────────────────────────────────
 describe("quand la base refuse", () => {
+  // La contrainte de `page_events` refusait le type `badge` : aucun clic sur la
+  // signature enregistré pendant des mois, et rien ne l'a dit (14 déc.).
+  it("un événement ou un clic refusé est signalé, sans que le visiteur le sache", async () => {
+    const journal = vi.spyOn(console, "error").mockImplementation(() => {})
+    banc.echecs = [table => table === "pages" ? null : { code: "23514", message: "violates check constraint" }]
+    const r1 = await appel({ type: "events", pageId: PAGE, rows: [{ kind: "badge", ref: "-" }] })
+    const r2 = await appel({ type: "click", pageId: PAGE, clickTarget: "tel:+33" })
+    const dit = journal.mock.calls.map(c => String(c[0])).filter(l => l.startsWith("[ERREUR]"))
+    journal.mockRestore()
+    expect([r1.status, r2.status]).toEqual([200, 200])
+    expect(dit.some(l => l.includes("page_events") && l.includes("23514"))).toBe(true)
+    expect(dit.some(l => l.includes("block_clicks"))).toBe(true)
+  })
+
   it("une visite non écrite ne fait pas monter le compteur de la page", async () => {
     banc.echecs = [(table) => table === "page_views" ? { code: "23503", message: "refus" } : null]
     await appel({ type: "view", pageId: PAGE })

@@ -189,7 +189,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   // Aucune donnée : on masque les sections détaillées (sinon = pile de cartes vides)
   const noData = scansDeLaPage.length === 0 && vuesDeLaPage.length === 0 && (profile?.total_scans || 0) === 0
 
-  // ── Temps réel : visiteurs actifs (10 min), aujourd'hui vs hier, dernier événement ──
+  // ── Temps réel : visites récentes (10 min), aujourd'hui vs hier, dernier événement ──
   const live = useMemo(() => {
     const nowMs = Date.now()
     const allT = [
@@ -367,11 +367,11 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         {/* ── Bandeau TEMPS RÉEL (masque tant qu'aucune donnee : pas de zeros — audit #04) ── */}
         {!noData && tab === "overview" && (
         <div className="az az-deux" style={{ animationDelay: "60ms", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(150px,100%),1fr))", gap: 10, marginBottom: 10 }}>
-          {/* Visiteurs actifs (hero live) */}
+          {/* Visites récentes : des lignes de vue, pas des personnes */}
           <div className="az-card" style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "16px 18px", position: "relative", overflow: "hidden" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
               <span style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--success)", animation: live.active ? "ring 1.6s infinite" : "mo-pulse 2s infinite" }} />
-              <span style={{ color: "var(--muted)", fontSize: 11.5, fontWeight: 600 }}>Visiteurs actifs</span>
+              <span style={{ color: "var(--muted)", fontSize: 11.5, fontWeight: 600 }}>Visites récentes</span>
             </div>
             <p style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, margin: 0, lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{live.active}</p>
             <p style={{ color: "var(--muted)", fontSize: 11, margin: "2px 0 0" }}>sur les 10 dernières minutes</p>

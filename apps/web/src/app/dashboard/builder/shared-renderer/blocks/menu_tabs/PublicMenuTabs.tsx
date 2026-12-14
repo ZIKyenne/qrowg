@@ -8,7 +8,9 @@ import type { PublicAdapterProps } from "../../renderTypes"
 
 // Grande carte à onglets : barre d'onglets (sections) + produits de l'onglet actif. Compact pour les
 // gros menus. Taille de texte + densité + colonnes pilotées par le modèle. Mode « repliable » : le
-// titre devient un en-tête cliquable, fermé par défaut → empiler plusieurs cartes (Boissons, Nourriture…).
+// titre devient un en-tête cliquable → empiler plusieurs cartes (Boissons, Nourriture…). La première de
+// la page est ouverte : fermée, un client qui scannait voyait un titre, « 3 produits », et plus rien
+// (parcours du 14 déc.). Les suivantes restent repliées.
 export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
   const vm = menuTabsViewModel(content)
   // Vague 2 : dans la langue choisie sur la page (le français si ce bloc n'est pas traduit).
@@ -18,7 +20,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
   const sections = vm.enLigne.map(s => ({ ...s, title: rubriqueTraduite(tr.t, s.title) ?? s.title, items: itemsTraduits(s.items, content, tr.t, tr.langue) }))
   const { G, TEXT, MUTED, FONT_D, FONT_B } = ctx
   const [active, setActive] = useState(0)
-  const [open, setOpen] = useState(!collapsible) // fermé par défaut si repliable
+  const [open, setOpen] = useState(!collapsible || !ctx.carteRepliee)
   if (sections.length === 0) return null
   const cur = sections[Math.min(active, sections.length - 1)]
   const fs = (n: number) => Math.round(n * textScale * 10) / 10
@@ -44,7 +46,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
     </>
   )
 
-  // Mode REPLIABLE : carte avec en-tête cliquable (titre + total), fermée par défaut.
+  // Mode REPLIABLE : carte avec en-tête cliquable (titre + total).
   if (collapsible) {
     return (
       <div {...tr.attrs} style={{ padding: "6px 20px 14px" }}>

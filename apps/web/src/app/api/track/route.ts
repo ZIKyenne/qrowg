@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { KIND_SIGNATURE } from "@/lib/signatureQrowg"
 import { createAdminClient } from "@/lib/supabase/server"
 import { rateLimit, ipOf } from "@/lib/rateLimit"
+import { signalerErreur } from "@/lib/erreursProd"
 
 // Plafond de lignes d'événements par appel (cf. lib/trackEngagement : ≤ 60 taps
 // + un « vu » et une durée par bloc).
@@ -50,8 +51,15 @@ async function insertTracked(admin: any, table: string, row: Record<string, unkn
     // Chaque tour retire une colonne : la boucle s'arrête toujours.
     if (error.code === CLE_ETRANGERE && ligne.block_id) ligne = { ...ligne, block_id: null }
     else if ("qr_source" in ligne) { const { qr_source: _support, ...reste } = ligne; ligne = reste }
-    else return null
+    else { await refusSignale(table, error); return null }
   }
+}
+
+// Le visiteur n'a pas à savoir qu'une mesure s'est perdue, mais quelqu'un doit
+// l'apprendre : la contrainte de `page_events` refusait le type `badge`, et pas un
+// clic sur la signature n'a été enregistré de v173 au 14 déc. sans que rien ne crie.
+async function refusSignale(table: string, error: { code?: string; message?: string }) {
+  await signalerErreur({ origine: "serveur", message: `Suivi : écriture refusée dans ${table} — ${error.message ?? ""}`, lieu: "/api/track", genre: error.code })
 }
 
 export async function POST(req: NextRequest) {
@@ -143,7 +151,10 @@ export async function POST(req: NextRequest) {
           if (r.kind === "dwell") { base.value = clampNum(r.value, 0, 86400) }
           return base
         })
-      if (clean.length) await admin.from("page_events").insert(clean)
+      if (clean.length) {
+        const { error } = await admin.from("page_events").insert(clean)
+        if (error) await refusSignale("page_events", error)
+      }
     } else {
       return NextResponse.json({ ok: false }, { status: 400 })
     }

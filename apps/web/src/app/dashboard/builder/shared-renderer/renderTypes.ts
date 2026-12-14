@@ -35,6 +35,8 @@ export type PublicRenderCtx = {
    *  jamais : un <h1> dans un canvas de tableau de bord serait un titre de plus
    *  dans la page du tableau de bord. */
   titrePrincipal?: boolean
+  /** Une grande carte qui n'est pas la première de la page : elle s'affiche repliée. */
+  carteRepliee?: boolean
   /** Le total RÉEL de vues de la page publiée, que seul `visit_counter` lit.
    *  Absent partout ailleurs (galerie de modèles, bancs d'essai) : le bloc ne
    *  publie alors rien, plutôt qu'un chiffre de démonstration. (Rendu unique, lot 2.) */

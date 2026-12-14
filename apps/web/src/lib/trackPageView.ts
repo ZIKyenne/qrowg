@@ -9,9 +9,27 @@ import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 // en absorbant le double-appel de React StrictMode.
 const trackedPages = new Set<string>()
 
+/** Le passage d'un client : recharger la page pendant ce temps n'est pas une nouvelle visite. */
+export const DUREE_DE_VISITE_MS = 30 * 60_000
+
+/**
+ * Cet onglet a-t-il déjà compté une visite de cette page ? Un client qui rechargeait
+ * (ou dont le téléphone rouvrait l'onglet) devenait un visiteur de plus, marqué « par
+ * QR » puisque l'adresse garde `?s=` — pour un seul scan (parcours du 14 déc.).
+ */
+function dejaVenu(pageId: string, maintenant: number): boolean {
+  const cle = `qrf_vue_${pageId}`
+  const avant = Number(lire(cle, "onglet"))
+  const passe = maintenant - avant
+  if (avant > 0 && passe >= 0 && passe < DUREE_DE_VISITE_MS) return true
+  ecrire(cle, String(maintenant), "onglet")
+  return false
+}
+
 export async function trackPageView(pageId: string) {
   if (typeof window === "undefined" || !pageId || trackedPages.has(pageId)) return
   trackedPages.add(pageId)
+  if (dejaVenu(pageId, Date.now())) return
 
   try {
     const { source, referrer } = detectTrafficSource()

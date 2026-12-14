@@ -88,7 +88,7 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
             {etat === "perimee" && ardoise && (
               <Button size="sm" loading={envoi} onClick={() => envoyer(ardoise.plats)}>Remettre celle du {ardoise.ecriteLe}</Button>
             )}
-            <Button size="sm" variant={etat === "perimee" || visible ? "secondary" : "primary"} onClick={ouvrir}>
+            <Button size="sm" variant={etat === "perimee" || visible || !enLigne ? "secondary" : "primary"} onClick={ouvrir}>
               {visible ? "Modifier l'ardoise" : etat === "perimee" ? "En écrire une autre" : "Écrire l'ardoise du jour"}
             </Button>
           </div>

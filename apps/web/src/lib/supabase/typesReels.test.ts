@@ -32,10 +32,9 @@ describe("les types de la base sont les vrais", () => {
 })
 
 describe("chaque table de la production a sa migration", () => {
-  // `plan_limits` : table présente en production (4 lignes), lue par AUCUN code ni
-  // fonction de la base, créée hors migration. À supprimer ou à documenter : décision
-  // du propriétaire (relevé du 24 nov.). La liste ne peut que RÉTRÉCIR.
-  const TOLEREES_SANS_MIGRATION = ["plan_limits"]
+  // `plan_limits`, seule tolérée depuis le 24 nov., est décrite par
+  // 20261111235900_rattrapage_colonnes.sql (v508). La liste reste vide.
+  const TOLEREES_SANS_MIGRATION: string[] = []
   it("aucune nouvelle table sans `create table` dans supabase/migrations", () => {
     const dossier = join(RACINE, "supabase/migrations")
     const sql = readdirSync(dossier).sort().map(f => readFileSync(join(dossier, f), "utf8").toLowerCase()).join("\n")

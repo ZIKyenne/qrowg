@@ -87,6 +87,38 @@ jobs:
             test-results/
           retention-days: 7
 
+  # ── Le parcours du restaurateur — À CHAQUE PUSH ──
+  # Inscription → carte collée → publication → scan → prix changé, sur un site
+  # construit et une vraie base Postgres en mémoire (les migrations du dépôt,
+  # rejouées). Aucun secret : tout l'environnement vient de
+  # e2e/bancReel/environnement.mjs, et rien ne sort de la machine.
+  parcours:
+    name: 🍽️ Parcours du restaurateur (vraie base)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.1.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Construire puis jouer le parcours
+        run: pnpm test:parcours
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parcours-playwright
+          path: test-results/
+          retention-days: 7
+
   # ── QA navigateur Playwright (B11) — MANUEL uniquement (workflow_dispatch) ──
   # Ne s'exécute pas sur chaque push : le serveur Next dev requiert des variables
   # d'environnement (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY au minimum).

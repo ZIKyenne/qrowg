@@ -183,7 +183,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     defaultContent: { title: "Notre carte", text_size: "Normal", row_density: "Normal", },
     fields: [
       { key: "title", label: "Titre (optionnel)", type: "text", placeholder: "Notre carte" },
-      { key: "menu_collapsible", label: "Repliable (titre = bouton, fermé par défaut)", type: "select", options: ["Oui", "Non"] },
+      { key: "menu_collapsible", label: "Repliable (la première carte de la page reste ouverte)", type: "select", options: ["Oui", "Non"] },
       { key: "text_size", label: "Taille du texte", type: "select", options: ["Compact", "Normal", "Grand"], role: "apparence" },
       { key: "row_density", label: "Densité", type: "select", options: ["Serré", "Normal", "Aéré"] },
       { key: "item_columns", label: "Colonnes", type: "select", options: ["1 colonne", "2 colonnes"], role: "miseEnPage" },

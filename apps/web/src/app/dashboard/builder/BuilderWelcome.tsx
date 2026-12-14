@@ -16,45 +16,54 @@ const INK = "var(--ink)"
 const MUT = "rgba(168,161,144,0.94)"
 
 type Zone = "canvas" | "library" | "panel" | "topbar" | "theme" | "publish"
-type Step = { zone: Zone; icon: string; title: string; body: string; hintD: string; hintM: string }
+type Step = { zone: Zone; icon: string; title: string; body: string; hintD: string }
 
 const STEPS: Step[] = [
   {
     zone: "canvas", icon: "👋",
     title: "Voici votre page",
-    body: "Trois blocs sont déjà en place (profil, bio, bouton) : pas de page blanche, il ne reste qu'à les personnaliser. Ce guide ne s'affiche qu'une seule fois.",
-    hintD: "au centre", hintM: "onglet Page",
+    body: "Elle est au centre, telle que la verront vos visiteurs : il ne reste qu'à la personnaliser. Ce guide ne s'affiche qu'une seule fois.",
+    hintD: "au centre",
   },
   {
     zone: "library", icon: "🧩",
     title: "Ajoutez des blocs",
     body: "Choisissez un bloc, il s'ajoute à votre page. Les plus utiles sont proposés en premier ; vous pouvez aussi chercher un bloc précis ou parcourir les catégories.",
-    hintD: "← à gauche", hintM: "onglet Blocs",
+    hintD: "← à gauche",
   },
   {
     zone: "panel", icon: "✏️",
     title: "Modifiez un bloc",
     body: "Touchez un bloc de votre page : ses réglages s'ouvrent. Changez le texte, l'image ou le lien. Le style et les animations sont sous le mode « Avancé ».",
-    hintD: "réglages, à droite", hintM: "onglet Modifier",
+    hintD: "réglages, à droite",
   },
   {
     zone: "topbar", icon: "↩️",
     title: "Déplacez, annulez, prévisualisez",
     body: "Glissez un bloc pour le déplacer. Tout est enregistré au fur et à mesure, et une erreur s'annule. « Aperçu » montre la page telle que la verront vos visiteurs.",
-    hintD: "↑ en haut", hintM: "barre du haut",
+    hintD: "↑ en haut",
   },
   {
     zone: "theme", icon: "🎨",
     title: "Changez de thème",
     body: "Couleurs, polices, ambiance : choisissez un thème et toute la page s'adapte d'un coup. La couleur principale se règle ensuite en un geste.",
-    hintD: "réglages, à droite", hintM: "onglet Thème",
+    hintD: "réglages, à droite",
   },
   {
     zone: "publish", icon: "🚀",
     title: "Publiez quand vous voulez",
     body: "« Publier », et la page est en ligne. Votre QR code, lui, ne change jamais : vous pouvez modifier et republier autant de fois que vous voulez, sans réimprimer.",
-    hintD: "↑ en haut à droite", hintM: "bouton Publier",
+    hintD: "↑ en haut à droite",
   },
+]
+
+// Au téléphone, un seul écran. Le guide en six étapes s'ouvrait juste après
+// « Terminer et publier » et dessinait trois colonnes qui n'existent pas ici
+// (parcours du 14 déc.) : trois gestes suffisent, nommés comme les onglets du bas.
+const GESTES: { icon: string; geste: string; effet: string }[] = [
+  { icon: "✏️", geste: "Touchez un bloc", effet: "pour changer son texte, son image ou son lien." },
+  { icon: "🧩", geste: "Ajouter", effet: "pour mettre un nouveau bloc." },
+  { icon: "🚀", geste: "Publier", effet: "pour mettre la page en ligne. Vous pourrez la modifier ensuite." },
 ]
 
 export default function BuilderWelcome({ mobile = false }: { mobile?: boolean }) {
@@ -88,6 +97,24 @@ export default function BuilderWelcome({ mobile = false }: { mobile?: boolean })
   if (!show) return null
   const step = STEPS[i]
   const last = i === STEPS.length - 1
+
+  if (mobile) return (
+    <div ref={refAccueil} {...propsAccueil}
+      style={{ position: "fixed", inset: 0, zIndex: 9000, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(4,4,3,0.72)" }}>
+      <div style={{ width: "100%", maxHeight: "92dvh", overflowY: "auto", boxSizing: "border-box", background: "var(--surface)", borderTop: `1px solid ${G}44`, borderRadius: "22px 22px 0 0", padding: "22px 20px calc(20px + env(safe-area-inset-bottom))" }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: "0 0 14px" }}>Voici votre page</h2>
+        <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+          {GESTES.map(g => (
+            <li key={g.geste} style={{ display: "flex", gap: 12, color: MUT, fontSize: 15, lineHeight: 1.5 }}>
+              <span aria-hidden style={{ fontSize: 20, lineHeight: 1.15, flexShrink: 0 }}>{g.icon}</span>
+              <span><strong style={{ color: INK }}>{g.geste}</strong> {g.effet}</span>
+            </li>
+          ))}
+        </ul>
+        <Button onClick={finish} style={{ width: "100%" }}>J&apos;ai compris</Button>
+      </div>
+    </div>
+  )
 
   return (
     <div ref={refAccueil} {...propsAccueil}
@@ -123,7 +150,7 @@ export default function BuilderWelcome({ mobile = false }: { mobile?: boolean })
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: 0, letterSpacing: "-0.01em" }}>{step.title}</h2>
               <span style={{ fontSize: 11.5, fontWeight: 700, color: G, background: `${G}18`, border: `1px solid ${G}33`, borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>
-                {mobile ? step.hintM : step.hintD}
+                {step.hintD}
               </span>
             </div>
             <p style={{ color: MUT, fontSize: 14, lineHeight: 1.6, margin: "7px 0 0" }}>{step.body}</p>
