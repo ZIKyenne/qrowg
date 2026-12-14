@@ -25,6 +25,7 @@ const EXCEPTIONS: Record<string, { n: number; raison: string }> = {
   "app/dashboard/DashboardShell.tsx": { n: 1, raison: "la carte « Créer mon compte » du visiteur : elle promet un compte, elle en donne un" },
   "app/dashboard/builder/BuilderV4.tsx": { n: 1, raison: "le mur de la publication : publier exige une page en base, donc un compte" },
   "app/dashboard/profile/page.tsx": { n: 1, raison: "le lien de parrainage, qui doit bien mener à une inscription" },
+  "app/dashboard/team/accept/page.tsx": { n: 1, raison: "rejoindre une équipe exige un compte à l'adresse invitée ; le lien ramène à l'invitation" },
   "components/MobileNav.tsx": { n: 1, raison: "l'onglet « Compte » du visiteur : le libellé annonce ce qu'il fait" },
 }
 

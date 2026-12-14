@@ -11,6 +11,8 @@ export async function enBase<T = Record<string, any>>(sql: string): Promise<T[]>
   if (!r.ok) throw new Error(lignes.message)
   return lignes
 }
+/** Les e-mails reçus par cette adresse, dans l'ordre. */
+export const courrierDe = async (adresse: string): Promise<{ subject: string; html: string }[]> => (await fetch(`${BASE}/banc/courrier/${encodeURIComponent(adresse)}`)).json()
 export const voir = (page: Page, nom: string) => page.screenshot({ path: `test-results/parcours-${nom}.png` })
 
 /** Ce que la page dit de travers en chemin : exception, appel refusé. */

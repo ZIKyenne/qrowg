@@ -143,6 +143,10 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
   const card: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: 18 }
   const rowStyle: React.CSSProperties = { display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderBottom: "1px solid var(--line)" }
 
+  // Qui est-ce ? Le plus souvent une adresse (l'inscription ne demande pas de nom) :
+  // une seule fois, en entier, et les réglages passent dessous plutôt que dessus (v512).
+  const quiStyle: React.CSSProperties = { flex: "1 1 180px", minWidth: 0, overflowWrap: "anywhere" }
+
   return (
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(20px,4vw,40px) clamp(16px,4vw,28px)", fontFamily: "DM Sans, sans-serif" }}>
       <PageHeader kicker="Espace" title="Équipe" gap={28}
@@ -165,7 +169,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
           {data.myRole === "owner" && !data.teamEnabled && (
             <div style={{ ...card, borderColor: "color-mix(in srgb, var(--accent) 35%, transparent)" }}>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}><Sparkles size={16} color={GOLD} /> Invitez votre équipe</p>
-              <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>La collaboration en équipe est incluse dans le plan <strong style={{ color: GOLD }}>Business</strong> (jusqu'à 5 membres). Passez à Business pour inviter des éditeurs et admins.</p>
+              <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>La collaboration en équipe est incluse dans la formule <strong style={{ color: GOLD }}>{PLANS.business.label}</strong> : jusqu'à {PLANS.business.limits.team} personnes, éditeurs ou administrateurs.</p>
               <span className="da-halo-wrap">
                 <Link href="/upgrade?reason=team" className="da-btn-primary da-btn-primary--sm">
                   <span>Passer à {PLANS.business.label}</span> <ArrowRight className="da-ic da-ic-arrow" size={15} />
@@ -203,9 +207,9 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             </div>
             {/* Propriétaire */}
             <div style={rowStyle}>
-              <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={quiStyle}>
                 <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{data.owner.name || data.owner.email || "Propriétaire"}{data.myRole === "owner" ? " (vous)" : ""}</div>
-                <div style={{ color: "var(--muted)", fontSize: 12.5, overflow: "hidden", textOverflow: "ellipsis" }}>{data.owner.email}</div>
+                {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 12.5 }}>{data.owner.email}</div>}
               </div>
               <RoleBadge role="owner" />
             </div>
@@ -213,10 +217,10 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             {data.members.map(m => {
               const label = m.profiles?.full_name || m.profiles?.email || "Membre"
               return (
-                <div key={m.id} style={rowStyle}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                <div key={m.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
+                  <div style={quiStyle}>
                     <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{label}</div>
-                    <div style={{ color: "var(--muted)", fontSize: 12.5, overflow: "hidden", textOverflow: "ellipsis" }}>{m.profiles?.email}</div>
+                    {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 12.5 }}>{m.profiles.email}</div>}
                   </div>
                   {canManage && (m.role === "editor" || m.role === "admin") ? (
                     <select aria-label={`Rôle de ${m.profiles?.full_name || m.profiles?.email || "ce membre"}`} value={m.role} onChange={e => changeRole(m.id, e.target.value as "editor" | "admin")}

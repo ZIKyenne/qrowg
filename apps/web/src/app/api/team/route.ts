@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       ${esc(mentionDelaiEmail(expiresAt))}
     </p>
     <p style="margin:10px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#8A8478;line-height:1.6;">
-      Si vous n'avez pas de compte QRowg, créez-en un avec cette adresse e-mail, puis rouvrez ce lien.
+      Si vous n'avez pas de compte QRowg, le lien vous propose d'en créer un : utilisez cette adresse e-mail.
     </p>`
   const html = emailShell({ preheader: `${inviter} vous invite sur QRowg`, content })
   const emailEnvoye = await envoyerEmail({ to: email, subject: `Invitation à rejoindre « ${team.name} » sur QRowg`, html }, "/api/team")

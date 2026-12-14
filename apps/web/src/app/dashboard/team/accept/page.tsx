@@ -26,9 +26,12 @@ export default function AcceptInvitePage() {
       .catch(e => { setStatus("error"); setMsg(erreurLisible(e, "Cette invitation n'a pas pu être acceptée.")) })
   }, [])
 
+  // L'invitation elle-même : on y revient une fois connecté, sans rouvrir l'e-mail.
+  const retour = typeof window === "undefined" ? "" : encodeURIComponent(window.location.pathname + window.location.search)
+
   const wrap: React.CSSProperties = { minHeight: "70vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: "DM Sans, sans-serif" }
   const card: React.CSSProperties = { background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", borderRadius: 18, padding: "36px 32px", maxWidth: 420, width: "100%", textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }
-  const btn: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 24, padding: "12px 24px", borderRadius: 11, background: "linear-gradient(135deg,#EBCE72,#C9A84C)", color: "var(--ink-on-accent)", fontWeight: 700, fontSize: 14, textDecoration: "none" }
+  const btn: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 24, minHeight: 44, padding: "12px 24px", borderRadius: 11, background: "linear-gradient(135deg,#EBCE72,#C9A84C)", color: "var(--ink-on-accent)", fontWeight: 700, fontSize: 14, textDecoration: "none" }
 
   return (
     <div style={wrap}>
@@ -45,15 +48,18 @@ export default function AcceptInvitePage() {
             <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(57,255,143,0.14)", border: "1px solid rgba(57,255,143,0.4)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Check size={26} color="var(--success)" /></div>
             <h1 style={{ fontSize: 23, color: "var(--ink)", margin: "18px 0 8px" }}>Bienvenue dans l'équipe !</h1>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Vous avez désormais accès aux pages et QR codes partagés.</p>
-            <Link href="/dashboard" style={btn}><Users size={16} /> Aller au tableau de bord</Link>
+            <Link href="/dashboard" style={btn}><Users size={16} /> Voir les pages de l'équipe</Link>
           </>
         )}
         {status === "auth" && (
           <>
             <div style={{ width: 52, height: 52, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 40%, transparent)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Users size={24} color={GOLD} /></div>
-            <h1 style={{ fontSize: 22, color: "var(--ink)", margin: "18px 0 8px" }}>Connectez-vous d'abord</h1>
-            <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Connectez-vous (ou créez un compte avec l'adresse invitée), puis rouvrez ce lien.</p>
-            <Link href={`/auth/login?redirect=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname + window.location.search : "/dashboard/team")}`} style={btn}>Se connecter</Link>
+            <h1 style={{ fontSize: 22, color: "var(--ink)", margin: "18px 0 8px" }}>Rejoindre l'équipe</h1>
+            <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Il vous faut un compte à l'adresse qui a reçu l'invitation. Vous revenez ici juste après.</p>
+            <Link href={`/auth/signup?redirect=${retour}`} style={btn}>Créer mon compte</Link>
+            <p style={{ color: "var(--muted)", fontSize: 14, margin: "8px 0 0" }}>
+              Déjà un compte ? <Link href={`/auth/login?redirect=${retour}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: GOLD, fontWeight: 700 }}>Se connecter</Link>
+            </p>
           </>
         )}
         {status === "error" && (

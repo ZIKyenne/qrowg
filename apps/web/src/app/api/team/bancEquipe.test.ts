@@ -110,6 +110,36 @@ async function appeler(route: "team" | "accept" | "member", methode: "POST" | "P
 const membres = () => (banc.base.team_members ?? []).map(m => `${m.user_id}:${m.role}`).sort()
 const AVANT = ["u_admin:admin", "u_editeur:editor"]
 
+describe("l'équipe vide qu'on possède ne cache pas celle qu'on a rejointe (v512)", () => {
+  // Ouvrir l'écran Équipe suffit à créer la sienne : c'est le cas de tout curieux.
+  const sienne = (proprietaire: string) => banc.base.teams.unshift({ id: "t_vide", owner_id: proprietaire, name: "Mon équipe", slug: "mon-equipe" })
+
+  it("l'administrateur invité gère l'équipe rejointe", async () => {
+    sienne(ADMIN.id)
+    expect((await appeler("member", "DELETE", ADMIN, { memberId: "m_editeur" })).statut).toBe(200)
+    expect(membres()).toEqual(["u_admin:admin"])
+  })
+
+  it("et peut la quitter", async () => {
+    sienne(EDITEUR.id)
+    expect((await appeler("member", "DELETE", EDITEUR, { leave: true })).statut).toBe(200)
+    expect(membres()).toEqual(["u_admin:admin"])
+  })
+
+  it("mais celle que sa formule ouvre reste la sienne", async () => {
+    sienne(ADMIN.id)
+    banc.base.profiles.find(p => p.id === ADMIN.id)!.plan = "business"
+    expect((await appeler("member", "DELETE", ADMIN, { memberId: "m_editeur" })).statut, "pas son équipe").toBe(404)
+    expect(membres()).toEqual(AVANT)
+  })
+
+  it("et celle où quelqu'un est déjà aussi, même formule arrêtée", async () => {
+    sienne(ADMIN.id)
+    banc.base.team_members.push({ id: "m_autre", team_id: "t_vide", user_id: INVITEE.id, role: "editor", joined_at: "3" })
+    expect((await appeler("member", "DELETE", ADMIN, { memberId: "m_autre" })).statut).toBe(200)
+  })
+})
+
 describe("accepter une invitation", () => {
   it("la bonne personne, avec le bon lien : elle entre, au rôle de l'invitation, une seule fois", async () => {
     expect(await appeler("accept", "POST", INVITEE, { token: "jeton-serveuse" })).toEqual({ statut: 200, corps: { ok: true, teamId: "t1" } })

@@ -21,6 +21,8 @@ export const ENVIRONNEMENT = {
   // L'éditeur que voient les clients. Sans cette ligne, le banc prenait le réglage de
   // `.env.local` : une autre barre du bas, et un guide livré avec ses noms à elle (v508).
   NEXT_PUBLIC_BUILDER_REDESIGN: "0",
-  // Vides : aucun e-mail, aucune IA, aucun compteur distant, aucun envoi du Studio.
-  RESEND_API_KEY: "", ANTHROPIC_API_KEY: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", STUDIO_ENVOI: "", ADMIN_EMAILS: "",
+  // Fausse clé : les e-mails aboutissent à la boîte aux lettres du banc (versLeBanc.mjs).
+  RESEND_API_KEY: "re_banc",
+  // Vides : aucune IA, aucun compteur distant, aucun envoi du Studio.
+  ANTHROPIC_API_KEY: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", STUDIO_ENVOI: "", ADMIN_EMAILS: "",
 }

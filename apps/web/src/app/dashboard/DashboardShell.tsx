@@ -253,7 +253,10 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
   const hideMobileNav = pathname.startsWith("/dashboard/builder") || pathname.startsWith("/dashboard/print-studio")
   // L'éditeur d'une création du Studio garde l'en-tête, mais porte sa propre
   // barre d'actions collée en bas (Enregistrer) : la barre de nav la recouvrirait.
-  const barreMobileMasquee = hideMobileNav || /^\/dashboard\/studio\/[^/]+/.test(pathname)
+  // Invité sans compte (v512) : la page porte son propre « Créer mon compte », qui
+  // ramène à l'invitation. Ceux de la coquille la perdaient en route.
+  const porteDInvitation = guest && pathname.startsWith("/dashboard/team/accept")
+  const barreMobileMasquee = hideMobileNav || porteDInvitation || /^\/dashboard\/studio\/[^/]+/.test(pathname)
 
   useEffect(() => {
     setMounted(true)
@@ -492,7 +495,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
             <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
               {/* Visiteur sans compte : « Passer au Pro » et sa jauge n'ont aucun sens — il
                   n'a même pas de plan. On lui dit plutôt ce qu'un compte apporte. */}
-              {guest && (
+              {guest && !porteDInvitation && (
                 <ButtonLink href="/auth/signup" title="Pour publier votre page, obtenir son QR code et suivre les scans. Gratuit." size="sm">Créer mon compte</ButtonLink>
               )}
 

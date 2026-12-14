@@ -24,6 +24,7 @@ const { db, echecs } = await baseNeuve()
 for (const e of echecs) console.error("[banc] migration refusée :", e.fichier, "—", e.message)
 const schema = await schemaDe(db)
 const fichiers = new Map()
+const courrier = []
 
 // PGlite n'a qu'une connexion : chaque appel est une transaction, l'une après l'autre.
 let file = Promise.resolve()
@@ -129,8 +130,10 @@ createServer(async (req, res) => {
     if (famille === "banc") {
       if (version === "pret") return repondre(200, { echecs })
       if (version === "sql") return repondre(200, await admin(octets.toString()))
+      if (version === "courrier") return repondre(200, courrier.filter(m => [m.to].flat().includes(decodeURIComponent(fin[0]))))
       if (version === "stripe") return repondre(...await leTempsPasse(fin[0], fin[1]))
     }
+    if (famille === "resend") { courrier.push(JSON.parse(octets.toString())); return repondre(200, { id: randomUUID() }) }
     if (famille === "v1") return repondre(...stripeApi([version, ...fin].join("/"), methode, url.searchParams, octets.toString()))
     if (famille === "caisse" || famille === "portail") return repondre(...await stripeEcrans(famille, version, fin[0]))
     if (famille === "storage") return repondre(...await stockage(chemin, methode, octets, req.headers))

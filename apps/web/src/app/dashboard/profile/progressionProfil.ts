@@ -37,8 +37,8 @@ export function badges(s: StatsJoueur): Badge[] {
     { id:"scans_10k",      emoji:"💫", label:"10 000 Scans",       desc:"Top 1% des utilisateurs",                  category:"scans",     color:"var(--accent)", unlocked: s.totalScansQR >= 10000    },
     { id:"first_ref",      emoji:"🤝", label:"Parrain",            desc:"Validez votre premier parrainage",         category:"referrals", color:"var(--accent)", unlocked: s.validatedRefs >= 1       },
     { id:"refs_5",         emoji:"🌟", label:"Super Parrain",      desc:"Validez 5 parrainages",                    category:"referrals", color:"var(--accent)", unlocked: s.validatedRefs >= 5       },
-    { id:"pro_user",       emoji:"⚡", label:"Utilisateur Pro",    desc:"Passez au plan Pro ou superieur",          category:"plan",      color:"var(--accent)", unlocked: isPro                   },
-    { id:"business_user",  emoji:"👑", label:"Business",           desc:"Atteignez le plan Business",               category:"plan",      color:"var(--accent)", unlocked: isBiz                   },
+    { id:"pro_user",       emoji:"⚡", label:"Établissement",      desc:"Passez à Établissement ou au-dessus",      category:"plan",      color:"var(--accent)", unlocked: isPro                   },
+    { id:"business_user",  emoji:"👑", label:"Multi-sites",        desc:"Passez à la formule Multi-sites",          category:"plan",      color:"var(--accent)", unlocked: isBiz                   },
     { id:"early_user",     emoji:"🌱", label:"Early User",         desc:"Parmi les premiers utilisateurs",          category:"milestone", color:"var(--accent)", unlocked: isEarly                 },
   ]
 }

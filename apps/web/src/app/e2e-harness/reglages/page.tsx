@@ -25,7 +25,7 @@ export default async function E2EReglagesPage() {
           </div>
         ))}
       </SettingsSection>
-      <SettingsSection title="Équipe" sub="2 membres · plan Business" icon={<Users size={15} />} action={<button type="button" className="da-btn-primary da-btn-primary--sm">Inviter</button>} flush>
+      <SettingsSection title="Équipe" sub="2 membres · Multi-sites" icon={<Users size={15} />} action={<button type="button" className="da-btn-primary da-btn-primary--sm">Inviter</button>} flush>
         {["Studio Horizon (démo) · Propriétaire", "Léa (démo) · Éditrice"].map((m, i) => (
           <div key={m} style={{ padding: "12px 18px", borderBottom: i === 0 ? "1px solid var(--line)" : "none", color: "var(--ink)", fontSize: 13.5 }}>{m}</div>
         ))}

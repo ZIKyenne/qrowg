@@ -35,6 +35,7 @@ export async function schemaDe(db) {
     where i.indisprimary and t.relnamespace = 'public'::regnamespace group by 1`)
   const { rows: fonctions } = await db.query(`
     select p.proname as nom, p.proretset as ensemble, t.typtype as genre, t.typname as retour, p.proargnames as noms,
+      coalesce(p.proargmodes::text[] && '{t,b,o}', false) as colonnes,
       array(select format_type(x, null) from unnest(p.proargtypes) x) as types
     from pg_proc p join pg_type t on t.oid = p.prorettype where p.pronamespace = 'public'::regnamespace`)
   return { fks, pks: Object.fromEntries(pks.map(p => [p.table, p.cols])), fonctions }
@@ -175,7 +176,9 @@ export function appelDe(schema, nom, args) {
   if (!f) throw Object.assign(new Error(`Could not find the function public.${nom} in the schema cache`), { code: "PGRST202" })
   const passes = Object.entries(args).map(([c, v]) => `${id(c)} => ${argument(v, f.types[f.noms.indexOf(c)])}`).join(", ")
   const compose = f.genre === "c" || f.retour === "record"
-  if (f.ensemble || compose) return { sql: `select to_jsonb(r) as j from public.${id(nom)}(${passes}) r`, forme: f.ensemble ? "liste" : "une" }
+  // `returns table (une_colonne)` : PostgREST rend `{ une_colonne: … }`, pas la valeur nue.
+  const source = f.colonnes ? `(select * from public.${id(nom)}(${passes}))` : `public.${id(nom)}(${passes})`
+  if (f.ensemble || compose) return { sql: `select to_jsonb(r) as j from ${source} r`, forme: f.ensemble ? "liste" : "une" }
   if (f.retour === "void") return { sql: `select null::jsonb as j from (select public.${id(nom)}(${passes})) r`, forme: "vide" }
   return { sql: `select to_jsonb(public.${id(nom)}(${passes})) as j`, forme: "une" }
 }

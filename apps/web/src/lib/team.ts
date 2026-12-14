@@ -2,6 +2,7 @@
 // (teams.owner_id) ; les membres accèdent à son contenu via la RLS (Phase 2).
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { slugifyBase } from "@/lib/slug"
+import { canTeam } from "@/lib/plans"
 
 export type TeamRole = "owner" | "admin" | "editor" | "viewer"
 export const ROLE_RANK: Record<TeamRole, number> = { owner: 3, admin: 2, editor: 1, viewer: 0 }
@@ -32,15 +33,27 @@ export async function getOrCreateOwnTeam(admin: SupabaseClient, userId: string, 
   return created as any
 }
 
-// Équipe « primaire » de l'utilisateur : celle qu'il possède, sinon celle dont il
-// est membre, sinon on crée la sienne. Donne un contexte d'équipe unique et
-// cohérent (le propriétaire gère la sienne ; un membre voit celle du propriétaire).
+// Équipe « primaire » de l'utilisateur : la sienne si elle sert, sinon celle dont il
+// est membre, sinon la sienne (créée au besoin). Donne un contexte d'équipe unique
+// et cohérent (le propriétaire gère la sienne ; un membre voit celle du propriétaire).
+//
+// « Si elle sert » (v512) : ouvrir l'écran Équipe suffit à créer une équipe vide.
+// Elle passait devant l'équipe rejointe ensuite : l'administrateur invité ne voyait
+// que la sienne, ne gérait rien, et ne pouvait même pas quitter l'autre.
 export async function getPrimaryTeam(admin: SupabaseClient, userId: string, name: string) {
   const { data: owned } = await admin.from("teams").select("*").eq("owner_id", userId).limit(1).maybeSingle()
-  if (owned) return owned as any
-  const { data: mem } = await admin.from("team_members").select("teams(*)").eq("user_id", userId).limit(1).maybeSingle()
+  if (owned && await equipeEnService(admin, (owned as any).id, userId)) return owned as any
+  const { data: mem } = await admin.from("team_members").select("teams(*)").eq("user_id", userId).order("joined_at", { ascending: false }).limit(1).maybeSingle()
   if ((mem as any)?.teams) return (mem as any).teams
-  return getOrCreateOwnTeam(admin, userId, name)
+  return owned as any ?? getOrCreateOwnTeam(admin, userId, name)
+}
+
+/** Une équipe qu'on possède et qui sert : sa formule l'ouvre, ou quelqu'un y est déjà. */
+async function equipeEnService(admin: SupabaseClient, teamId: string, proprietaire: string): Promise<boolean> {
+  const { data: prof } = await admin.from("profiles").select("plan").eq("id", proprietaire).maybeSingle()
+  if (canTeam((prof as any)?.plan)) return true
+  const { data: membre } = await admin.from("team_members").select("id").eq("team_id", teamId).limit(1).maybeSingle()
+  return !!membre
 }
 
 // IDs des propriétaires dont `userId` peut voir le contenu : lui-même + les
