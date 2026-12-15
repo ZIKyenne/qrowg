@@ -893,10 +893,10 @@ describe("Studio — relecture du moteur", () => {
     const id: any = { nom: "N", adresse: "", instagram: "" }
     const per = { type: "mois", debut: "2026-12-01", fin: "2026-12-31" } as const
     const ch1: any = { usage: "programme", cle: "p", genre: "ajout", avant: null, apres: { periode: per, soirees: [S("a", "2026-12-05", "Quiz"), S("b", "2026-12-12", "Blind test"), S("c", "2026-12-19", "Années 80")] }, champs: [] }
-    const p = (appliquerChangement(null, ch1, 2, id, { id: "programme-liste", version: 1 }) as any).projet
+    const p = (appliquerChangement(null, ch1, 2, id, { id: "encadree-programme", version: 1 }) as any).projet
     p.faits.e2_titre = "Blind test géant" // correction Studio de la soirée b
     const ch2: any = { ...ch1, genre: "modification", apres: { periode: per, soirees: [S("a", "2026-12-05", "Quiz"), S("n", "2026-12-08", "Karaoké"), S("b", "2026-12-12", "Blind test"), S("c", "2026-12-19", "Années 80")] } }
-    const d: any = appliquerChangement(p, ch2, 3, id, { id: "programme-liste", version: 1 })
+    const d: any = appliquerChangement(p, ch2, 3, id, { id: "encadree-programme", version: 1 })
     expect(d.projet.conflits).toEqual([])
     expect([d.projet.faits.e2_titre, d.projet.faits.e3_titre, d.projet.faits.e4_titre]).toEqual(["Karaoké", "Blind test géant", "Années 80"])
     expect(programmeRealigne(p, ["z"]).faits.e1_titre).toBe("")

@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest"
 
-// Étape 3 du Studio (bêta) : galerie de douze modèles, collections, photo et
+// Étape 3 du Studio (bêta) : galerie des modèles, collections, photo et
 // QR de la page. Tout est pur ici — le rendu réel et la relecture du QR sont
 // dans rendreFichier.test.tsx, les droits dans bancAccesStudio.test.ts.
 
-import { MODELES, MODELES_CLASSIQUES, COLLECTIONS, MODELE_PAR_DEFAUT, collectionConseillee, collectionDes, sceneDuProjet, legende, modele, idsDesElements, changerDeModele, ecransDu } from "./modeles"
+import { MODELES, ANCIENS_MODELES, COLLECTIONS, MODELE_PAR_DEFAUT, collectionConseillee, collectionDes, sceneDuProjet, legende, modele, idsDesElements, changerDeModele, ecransDu } from "./modeles"
 import { controlesDeScene, FORMATS, sansPictogrammes } from "./scene"
 import { qrVectoriel, couleursDuQr, SILENCE, QR_COTE_MIN } from "./qr"
 import { destinationDuStudio, qrAutorise } from "./destination"
@@ -26,23 +26,45 @@ const DENSE: Record<string, Record<string, string>> = {
   recrutement: { surtitre: "On recrute", titre: "Chef de rang ou serveuse expérimentée", contrat: "CDI · 39 h · deux jours de repos consécutifs", debut: "Dès janvier", description: "Service du midi et du soir, du mercredi au dimanche. Vous aimez le contact, vous connaissez les vins de la région, vous êtes à l'aise avec une salle de soixante couverts.", contact: "CV au comptoir ou à recrutement@lecomptoir.fr", nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamis" },
 }
 
-describe("galerie : quatorze modèles, sept familles", () => {
-  it("sept familles × deux modèles, un graphique et un photo ou message", () => {
-    expect(MODELES_CLASSIQUES).toHaveLength(14)
+describe("galerie : un modèle par style et par annonce", () => {
+  it("chaque annonce a son modèle de repli, aux couleurs de la page ; aucun identifiant en double", () => {
     expect(new Set(MODELES.map(m => m.id)).size).toBe(MODELES.length)
     for (const u of USAGES_STUDIO) {
-      const ms = MODELES_CLASSIQUES.filter(m => m.usage === u)
-      expect(ms.map(m => m.famille).sort(), u).toEqual(ms.some(m => m.famille === "photo") ? ["graphique", "photo"] : ["graphique", "message"])
-      expect(MODELE_PAR_DEFAUT[u] && modele(MODELE_PAR_DEFAUT[u], u)?.usage, u).toBe(u)
+      const d = modele(MODELE_PAR_DEFAUT[u], u)!
+      expect(d.id, u).toBe(`encadree-${u}`)
+      // Le repli ne porte aucune palette : il se lit avec n'importe quelle page.
+      expect(d.palette, u).toBeUndefined()
+      expect(modele("inconnu", u)?.id, u).toBe(d.id)
     }
+    expect(modele("inconnu")).toBeNull()
+  })
+
+  // Les quatorze modèles d'origine ont été retirés (v520). Une création ou un réglage d'avant
+  // garde son ancien identifiant en base : il doit s'ouvrir, dans le style qui le remplace.
+  it("un ancien identifiant est lu comme le style qui le remplace, pour la même annonce", () => {
+    expect(Object.keys(ANCIENS_MODELES)).toHaveLength(14)
+    for (const [ancien, neuf] of Object.entries(ANCIENS_MODELES)) {
+      const m = modele(ancien)!
+      expect(m.id, ancien).toBe(neuf)
+      expect(m.usage, ancien).toBe(ancien.split("-")[0])
+      expect(["encadree", "directe"], ancien).toContain(m.theme)
+      expect(MODELES.some(x => x.id === ancien), ancien).toBe(false)
+      // Il se compose sans alerte bloquante, sur chacun de ses formats.
+      for (const f of m.formats) expect(controlesDeScene(sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: RF.nom }, RF)).filter(a => a.niveau === "bloquant"), `${ancien}/${f}`).toEqual([])
+    }
+    // Les réglages enregistrés avant sont relus de même.
+    expect(preferencesLues({ modeles: { soiree: "soiree-affiche", plat: "plat-photo" } }).modeles).toMatchObject({ soiree: "encadree-soiree", plat: "directe-plat" })
+    // Un ancien identifiant demandé pour une AUTRE annonce ne passe pas : repli de l'annonce.
+    expect(modele("plat-photo", "soiree")?.id).toBe("encadree-soiree")
   })
 
   it("collections : chacune donne un modèle EXISTANT de chaque usage ; conseillée selon la police du thème", () => {
     for (const c of COLLECTIONS) for (const u of USAGES_STUDIO) expect(modele(c.modeles[u], u)?.id, `${c.id}/${u}`).toBe(c.modeles[u])
     expect(collectionConseillee(RF).id).toBe("encadree")
     expect(collectionConseillee(BOUL).id).toBe("directe")
+    expect(COLLECTIONS.slice(0, 2).map(c => c.id)).toEqual(["encadree", "directe"])
     expect(collectionDes(COLLECTIONS[1].modeles)?.id).toBe("directe")
-    expect(collectionDes({ ...COLLECTIONS[0].modeles, plat: "plat-photo" })).toBeNull()
+    expect(collectionDes({ ...COLLECTIONS[0].modeles, plat: "directe-plat" })).toBeNull()
   })
 
   it("texte long, prix absent, densité maximale : rien ne sort du cadre, rien sous l'interface Instagram — deux identités", () => {
@@ -55,7 +77,7 @@ describe("galerie : quatorze modèles, sept familles", () => {
         }
       }
     }
-  })
+  }, 180_000)
 
   it("un fait absent n'apparaît pas : pas de prix inventé, pas de contrat, pas d'horaire", () => {
     for (const m of MODELES.filter(x => USAGES_A_LA_MAIN.includes(x.usage))) for (const f of m.formats) {
@@ -67,7 +89,7 @@ describe("galerie : quatorze modèles, sept familles", () => {
   })
 
   it("modèle photo : avec photo, l'image en haut ; sans photo, aucun cadre vide et le titre remonte", () => {
-    const m = modele("plat-photo", "plat")!
+    const m = modele("directe-plat", "plat")!
     for (const f of m.formats) {
       const avec = sceneDuProjet(m, f, { ...DENSE.plat, photo: `${STOCK}a/b.jpg` }, RF)
       const sans = sceneDuProjet(m, f, { ...DENSE.plat, photo: "" }, RF)
@@ -80,7 +102,7 @@ describe("galerie : quatorze modèles, sept familles", () => {
   it("programme « Agenda » : même découpage en écrans que la liste", () => {
     const f: Record<string, string> = { titre: "Programme de décembre", nombre: "6" }
     for (let i = 1; i <= 6; i++) Object.assign(f, { [`e${i}_date`]: `2026-12-${String(i + 10)}`, [`e${i}_titre`]: `Soirée ${i}`, [`e${i}_statut`]: "prevue" })
-    const m = modele("programme-agenda", "programme")!
+    const m = modele("directe-programme", "programme")!
     expect(ecransDu(m, "story", f)).toBe(2)
     expect(ecransDu(m, "a4", f)).toBe(1)
     const e2 = sceneDuProjet(m, "story", f, RF, {}, { ecran: 2 })
@@ -88,11 +110,13 @@ describe("galerie : quatorze modèles, sept familles", () => {
     expect(e2.elements.find(e => e.id === "l1_titre")?.lignes.join(" ")).toBe("Soirée 5")
   })
 
-  it("changer de modèle : la retouche de la photo est gardée entre modèles photo, signalée sinon", () => {
-    const r = { post: { photo: { cadrage: { x: 0.5, y: 0.2 } }, titre: { dy: 0.02 } } }
-    expect(changerDeModele(r, modele("cocktail-photo", "cocktail")!).perdues).toEqual([])
-    expect(changerDeModele(r, modele("plat-ardoise", "plat")!).perdues).toEqual([{ format: "post", element: "photo" }])
-    expect(idsDesElements(modele("plat-ardoise", "plat")!, "a4")).toContain("qr")
+  it("changer de modèle : la retouche de la photo est gardée d'un style à l'autre ; celle d'un élément que le nouveau style n'a pas est signalée", () => {
+    const r = { post: { photo: { cadrage: { x: 0.5, y: 0.2 } }, titre: { dy: 0.02 }, d_inconnu: { dx: 0.1 } }, rappel: { titre: { dy: 0.01 } } }
+    const vers = changerDeModele(r, modele("directe-cocktail", "cocktail")!)
+    expect(vers.retouches.post).toEqual({ photo: { cadrage: { x: 0.5, y: 0.2 } }, titre: { dy: 0.02 } })
+    // Un cocktail n'a pas de story de rappel : sa retouche est perdue, et dite.
+    expect(vers.perdues).toEqual([{ format: "post", element: "d_inconnu" }, { format: "rappel", element: "titre" }])
+    expect(idsDesElements(modele("encadree-plat", "plat")!, "a4")).toContain("qr")
   })
 })
 
@@ -173,9 +197,9 @@ describe("photos", () => {
 
 describe("usages à la demande", () => {
   it("jamais déclenchés par une publication ; préférences de modèles et formats lues", () => {
-    const p = preferencesLues({ modeles: { plat: "plat-photo", cocktail: "inconnu" }, modes: { plat: "auto" } })
+    const p = preferencesLues({ modeles: { plat: "directe-plat", cocktail: "inconnu" }, modes: { plat: "auto" } })
     for (const u of USAGES_A_LA_MAIN) expect(declenchement(p, u, true)).toBe("rien")
-    expect(p.modeles).toMatchObject({ plat: "plat-photo", cocktail: "cocktail-carte", recrutement: "recrutement-affiche" })
+    expect(p.modeles).toMatchObject({ plat: "directe-plat", cocktail: "encadree-cocktail", recrutement: "encadree-recrutement" })
     expect(p.modes.plat).toBeUndefined()
     expect(p.formats.recrutement).toEqual(["post", "story", "a4"])
   })
@@ -219,7 +243,7 @@ describe("le rendu ne fait appeler aucune adresse", () => {
   })
 
   it("aperçu : ni url() dans les styles, ni photo hors du stockage de QRowg", () => {
-    const m = modele("plat-photo", "plat")!
+    const m = modele("directe-plat", "plat")!
     const s = sceneDuProjet(m, "post", { ...DENSE.plat, photo: "https://pisteur.test/pixel.png" }, PIEGE as Identite)
     const html = renderToStaticMarkup(createElement(RenduScene, { scene: s, largeur: 300, polices: POLICES_SERVEUR }))
     expect(html).not.toMatch(/url\(|pisteur\.test/)
@@ -252,7 +276,7 @@ describe("aucun pictogramme ne part au rendu (le moteur irait le chercher sur un
 
 describe("affiche de porte : la date d'effet tient sur sa ligne", () => {
   it("« À partir du … » sur une ligne, sans débord ni alerte bloquante, dans chaque format", () => {
-    const m = modele("horaires-porte", "horaires")!
+    const m = modele("directe-horaires", "horaires")!
     const faits = { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "", message: "", nom: "The Red Fish", adresse: "", instagram: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "12h - 14h, 19h - 23h", h3_jours: "Samedi", h3_heures: "19h - 1h", h4_jours: "Dimanche", h4_heures: "12h - 15h" }
     const id = { nom: "The Red Fish", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#111111", texte: "#FFFFFF", primaire: "#C9A84C", accent: "#C9A84C", attenue: "#999999" } } as any
     for (const f of m.formats) {

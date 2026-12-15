@@ -49,7 +49,7 @@ describe("mention sanitaire dans chaque fichier", () => {
 
 describe("la mention ne se retouche pas hors de la vue", () => {
   it("masquer, réduire ou pousser hors cadre est sans effet sur la mention", () => {
-    const m = MODELES.find(x => x.id === "soiree-affiche")!
+    const m = MODELES.find(x => x.id === "encadree-soiree")!
     const faits = { ...FAITS.soiree, mention: MENTION_ALCOOL }
     for (const f of m.formats as FormatId[]) {
       const neutre = sceneDuProjet(m, f, faits, ID).elements.find(e => e.id === "mention")!

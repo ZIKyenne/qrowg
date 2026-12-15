@@ -81,13 +81,6 @@ export type Element = {
   verrouille?: boolean
   /** Masqué tant que son champ est vide (ex. réouverture inconnue). */
   siVide?: "masquer"
-  /**
-   * Bloc de contenu resserré : les éléments d'un même groupe, dans l'ordre de la
-   * liste, remontent du vide laissé par un champ masqué ou un texte plus court que
-   * sa boîte ; le vide gagné passe sous le groupe, au-dessus du pied. Un déplacement
-   * à la main part de cette place.
-   */
-  serre?: string
   // ── Banque de thèmes (v457) : tous facultatifs, absents = rendu d'avant ──
   /** Fond en dégradé : de `fond` (ou `de`) vers `vers`, opacités facultatives. */
   degrade?: { de?: Role; vers: Role; angle?: number; deOpacite?: number; versOpacite?: number; radial?: boolean }
@@ -313,19 +306,14 @@ export function composer(
     ...(e.ombre ? { ombre: c[e.ombre] } : {}),
   })
   const poses: ElementPose[] = []
-  // Vide accumulé par groupe resserré : la suite du groupe remonte d'autant.
-  const creux: Record<string, number> = {}
-  const suivantDuGroupe = (i: number, g: string) => elements.slice(i + 1).find(n => n.serre === g)
-  for (const [i, e] of elements.entries()) {
+  for (const e of elements) {
     // La mention sanitaire ne se retouche ni en taille ni en visibilité, et reste dans
     // le cadre : sans elle, une annonce liée à l'alcool partirait sans son message légal.
     const r0 = retouches[e.id] ?? {}
     const r: typeof r0 = e.id === "mention" ? { ...r0, masque: false, echelle: Math.max(1, r0.echelle ?? 1), dx: borne(r0.dx ?? 0, -e.x, 1 - e.x - e.w), dy: borne(r0.dy ?? 0, -e.y, 1 - e.y - e.h) } : r0
-    const g = e.serre ?? null
     const source = e.champ ? (textes[e.champ] ?? "") : (e.texte ?? "")
     const brut = e.genre === "texte" ? sansPictogrammes(source) : source
     if (r.masque || ((e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && e.siVide === "masquer" && !brut.trim())) {
-      if (g) { const n = suivantDuGroupe(i, g); creux[g] = (creux[g] ?? 0) + (n ? Math.max(0, n.y - e.y) : e.h) * f.h }
       continue
     }
     if (e.genre === "qr") {
@@ -348,9 +336,9 @@ export function composer(
     const echelle = borne(r.echelle ?? 1, 0.5, 1.8)
     // Un filet vertical est plus fin que 2 % de la largeur : le plancher ne vaut pas pour lui (v515).
     const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), e.genre === "trait" ? 0.001 : 0.02, 1) * f.w
-    let h = e.h * echelle * f.h
+    const h = e.h * echelle * f.h
     const x = borne(e.x + (r.dx ?? 0), -0.2, 1) * f.w
-    const y = borne(e.y + (r.dy ?? 0), -0.2, 1) * f.h - (g ? creux[g] ?? 0 : 0)
+    const y = borne(e.y + (r.dy ?? 0), -0.2, 1) * f.h
     const police = e.police ?? "corps"
     const policeId = polices[police]
     const interligne = e.interligne ?? POLICES[policeId].interligne
@@ -362,13 +350,6 @@ export function composer(
     const fit: Ajustement = e.genre === "texte"
       ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne, e.poids ?? 400, car)
       : { lignes: [], taille: taille0, deborde: false }
-    if (g && e.genre === "texte" && fit.lignes.length && !fit.deborde) {
-      // La boîte épouse le texte : ce qu'il n'occupe pas remonte la suite du groupe.
-      // Un peu d'air autour du texte (0,4 corps de chaque côté) : resserré, jamais collé.
-      const utile = Math.min(h, corpsCumules(fit) * interligne + 0.8 * fit.taille)
-      creux[g] = (creux[g] ?? 0) + (h - utile)
-      h = utile
-    }
     poses.push({
       id: e.id, libelle: e.libelle, genre: e.genre, x, y, w, h,
       lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne,

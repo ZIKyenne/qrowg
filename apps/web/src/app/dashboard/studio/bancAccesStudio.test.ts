@@ -133,7 +133,7 @@ beforeEach(() => {
     profiles: [{ id: "alice", plan: "business" }, { id: "bob", plan: "business" }, { id: "eve", plan: "free" }],
     teams: [{ id: "t1", owner_id: "alice" }],
     team_members: [{ team_id: "t1", user_id: "eve", role: "editor" }, { team_id: "t1", user_id: "vic", role: "viewer" }, { team_id: "t1", user_id: "ada", role: "admin" }],
-    studio_projets: [{ id: P, user_id: "alice", page_id: null, usage: "fermeture", source_type: "page", source_cle: "fermeture-x", revision_source: 2, modele_id: "fermeture-affiche", modele_version: 1, identite: ID, faits_origine: { ...FAITS }, faits: { ...FAITS }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret" }],
+    studio_projets: [{ id: P, user_id: "alice", page_id: null, usage: "fermeture", source_type: "page", source_cle: "fermeture-x", revision_source: 2, modele_id: "encadree-fermeture", modele_version: 1, identite: ID, faits_origine: { ...FAITS }, faits: { ...FAITS }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret" }],
     studio_exports: [{ id: "e1", projet_id: P, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: `alice/${P}/v1/fermeture-24-decembre-story-v1.png`, fichier: "fermeture-24-decembre-story-v1.png", tentatives: 1 }],
     studio_supports: [{ projet_id: P, support: "story", user_id: "alice", statut: "a_faire", historique: [] }],
   }
@@ -360,7 +360,7 @@ describe("Studio — rôles d'équipe (relecture sécurité du 8 décembre)", ()
     expect(await marquerSupport(P, "story", "publie")).toEqual(role)
     expect(await dupliquerProjet(P)).toEqual(role)
     expect(await enregistrerPreferences({ modes: { fermeture: "auto" } })).toEqual(role)
-    expect(await creerManuellement("plat", "plat-ardoise", { titre: "x" })).toEqual(role)
+    expect(await creerManuellement("plat", "encadree-plat", { titre: "x" })).toEqual(role)
     expect(banc.rendus).toBe(0)
     expect(banc.base.studio_projets).toHaveLength(1)
     expect(banc.base.studio_projets[0].faits.message).toBe("")
@@ -395,7 +395,7 @@ describe("Studio — rôles d'équipe (relecture sécurité du 8 décembre)", ()
 describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
   const S = "22222222-2222-4222-8222-222222222222"
   const SOIREE = { surtitre: "Soirée", titre: "Happy hour cocktails", date: "2026-12-27", heure: "21h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "" }
-  const soiree = (o: Record<string, any> = {}) => ({ id: S, user_id: "alice", page_id: null, usage: "soiree", source_type: "page", source_cle: "p:soiree-x", revision_source: 2, modele_id: "soiree-affiche", modele_version: 1, identite: ID, faits_origine: { ...SOIREE }, faits: { ...SOIREE }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", a_confirmer: [], alcool: false, relu_version: null, ...o })
+  const soiree = (o: Record<string, any> = {}) => ({ id: S, user_id: "alice", page_id: null, usage: "soiree", source_type: "page", source_cle: "p:soiree-x", revision_source: 2, modele_id: "encadree-soiree", modele_version: 1, identite: ID, faits_origine: { ...SOIREE }, faits: { ...SOIREE }, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", a_confirmer: [], alcool: false, relu_version: null, ...o })
 
   it("P2.2 : « Prévoir pour… » pose le jour de la story d'annonce, borné à la soirée ; un autre espace est refusé", async () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-11T10:00:00Z"))
@@ -547,7 +547,7 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("photo : seulement une photo PUBLIÉE sur la page du projet, sur le stockage QRowg", async () => {
     banc.session = ALICE
-    projet().modele_id = "fermeture-affiche"
+    projet().modele_id = "encadree-fermeture"
     expect(await choisirPhotoEtQr(P, 1, { photo: "https://ailleurs.test/x.jpg" })).toMatchObject({ ok: false })
     expect(await choisirPhotoEtQr(P, 1, { photo: `${STOCK}bob/pain.jpg` })).toMatchObject({ ok: false })
     // P0.1 : sans attestation de droits, la photo n'entre pas.
@@ -560,7 +560,7 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("brouillon séparé (D1-B) : une photo ajoutée au brouillon, pas encore publiée, n'entre pas", async () => {
     banc.session = ALICE
-    projet().modele_id = "fermeture-affiche"
+    projet().modele_id = "encadree-fermeture"
     const NOUVELLE = `${STOCK}alice/terrasse.jpg`
     // En ligne : la galerie sans la nouvelle photo. Dans le brouillon : avec.
     const enLigne = structuredClone(banc.base.blocks.filter(b => b.page_id === PAGE))
@@ -572,7 +572,7 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("P0.1 : une photo sans attestation bloque le téléchargement ; « J'ai les droits » ou « sans photo » débloque", async () => {
     banc.session = ALICE
-    projet().modele_id = "fermeture-affiche"
+    projet().modele_id = "encadree-fermeture"
     projet().faits = { ...projet().faits, photo: PHOTO }
     expect(publicationPossible(projet() as any).ok).toBe(false)
     expect(await attesterPhoto(P, 1, "droits")).toMatchObject({ ok: true, projet: { version: 2, faits: { photo_droits: PHOTO } } })
@@ -614,21 +614,21 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("création à la main : identité de LA page choisie ; une page d'un autre espace est refusée", async () => {
     banc.session = ALICE
-    expect(await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
-    const r = await creerManuellement("cocktail", "cocktail-photo", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO, attestation: true })
+    expect(await creerManuellement("cocktail", "directe-cocktail", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    const r = await creerManuellement("cocktail", "directe-cocktail", { surtitre: "Nouveauté", titre: "Spritz rouge", nom: "" }, { pageId: PAGE, qr: true, photo: PHOTO, attestation: true })
     expect(r).toMatchObject({ ok: true })
     const cree = banc.base.studio_projets.find(x => x.id === (r as any).id)!
     expect(cree).toMatchObject({ page_id: PAGE, usage: "cocktail", alcool: true, faits: { nom: "The Red Fish", photo: PHOTO, qr: "https://qrowg.test/q/tableRF", mention: expect.stringMatching(/modération/) } })
     expect(cree.identite.couleurs.fond).toBe("#0B0B0B")
     expect(cree.etat).toBe("a_relire")
-    expect(await creerManuellement("plat", "plat-ardoise", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { pageId: PAGE_BOB })).toMatchObject({ ok: false })
-    expect(await creerManuellement("plat", "plat-ardoise", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { photo: PHOTO })).toMatchObject({ ok: false })
+    expect(await creerManuellement("plat", "encadree-plat", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { pageId: PAGE_BOB })).toMatchObject({ ok: false })
+    expect(await creerManuellement("plat", "encadree-plat", { surtitre: "Plat du jour", titre: "Burger", nom: "x" }, { photo: PHOTO })).toMatchObject({ ok: false })
   })
 
   it("recrutement sans alcool, sans page : prêt, nom obligatoire", async () => {
     banc.session = ALICE
-    expect(await creerManuellement("recrutement", "recrutement-affiche", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "" })).toMatchObject({ ok: false })
-    const r = await creerManuellement("recrutement", "recrutement-affiche", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "The Red Fish" })
+    expect(await creerManuellement("recrutement", "encadree-recrutement", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "" })).toMatchObject({ ok: false })
+    const r = await creerManuellement("recrutement", "encadree-recrutement", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "The Red Fish" })
     expect(r).toMatchObject({ ok: true })
     expect(banc.base.studio_projets.find(x => x.id === (r as any).id)).toMatchObject({ etat: "pret", alcool: false, page_id: null })
   })
@@ -641,9 +641,9 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
 
   it("préférences : une collection règle tous les usages ; un mode sur un usage à la demande est refusé", async () => {
     banc.session = ALICE
-    expect(await enregistrerPreferences({ modeles: { plat: "plat-photo", cocktail: "cocktail-photo", recrutement: "recrutement-message", programme: "programme-agenda" } })).toMatchObject({ ok: true })
-    expect(banc.base.studio_preferences[0].modeles).toMatchObject({ plat: "plat-photo", programme: "programme-agenda" })
-    expect(await enregistrerPreferences({ modeles: { plat: "cocktail-photo" } })).toMatchObject({ ok: false })
+    expect(await enregistrerPreferences({ modeles: { plat: "directe-plat", cocktail: "directe-cocktail", recrutement: "directe-recrutement", programme: "directe-programme" } })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].modeles).toMatchObject({ plat: "directe-plat", programme: "directe-programme" })
+    expect(await enregistrerPreferences({ modeles: { plat: "directe-cocktail" } })).toMatchObject({ ok: false })
     expect(await enregistrerPreferences({ modes: { plat: "auto" } })).toMatchObject({ ok: false })
   })
 })

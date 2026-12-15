@@ -12,7 +12,7 @@ vi.mock("server-only", () => ({}))
 
 import { inflateSync, deflateSync } from "node:zlib"
 import { rendrePng, rendrePdfA4, avecPhotosInline } from "./rendreFichier"
-import { MODELES, MODELES_CLASSIQUES, sceneDuProjet, ecransDu } from "./modeles"
+import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
 import { MENTION_ALCOOL } from "./projets"
 import { THEMES } from "./banque"
@@ -80,9 +80,9 @@ function lirePng(png: Buffer): { w: number; h: number; rgba: Uint8ClampedArray }
 const dims = (png: Buffer) => ({ w: png.readUInt32BE(16), h: png.readUInt32BE(20) })
 
 describe("rendu serveur", () => {
-  // Les 14 modèles classiques sur deux identités ; la banque de styles est rendue
-  // en entier (chaque style × chaque annonce) par banque/banque.test.tsx.
-  for (const id of [RF, BOUL]) for (const m of MODELES_CLASSIQUES) {
+  // Les deux styles aux couleurs de la page, sur deux identités (bar sombre à empattements,
+  // boulangerie claire sans) ; les styles à palette ont leur fichier plus bas, un par style.
+  for (const id of [RF, BOUL]) for (const m of MODELES.filter(x => !x.palette)) {
     it(`${id.nom} · ${m.id} : chaque format PNG aux dimensions exactes, chaque écran`, async () => {
       for (const f of m.formats.filter(x => x !== "a4")) {
         const faits = faitsDe(m.usage, id, f)
@@ -113,7 +113,7 @@ describe("rendu serveur", () => {
   }
 
   it("A4 sur fond blanc : le papier reste blanc et le QR imprimé se relit", async () => {
-    const m = MODELES.find(x => x.id === "fermeture-affiche")!
+    const m = MODELES.find(x => x.id === "encadree-fermeture")!
     const scene = sceneDuProjet(m, "a4", { ...faitsDe(m.usage, RF, "a4"), papier: "clair" }, RF)
     const qr = scene.elements.find(e => e.genre === "qr")!
     const k = 1654 / scene.w
@@ -127,7 +127,7 @@ describe("rendu serveur", () => {
   }, 90_000)
 
   it("photo : chargée en données inline si autorisée, retirée sinon — jamais d'adresse distante au moteur", async () => {
-    const m = MODELES.find(x => x.id === "plat-photo")!
+    const m = MODELES.find(x => x.id === "directe-plat")!
     const s = sceneDuProjet(m, "post", faitsDe("plat", RF, "post"), RF)
     expect((await avecPhotosInline(s, chargeur)).elements.find(e => e.genre === "photo")?.photo?.src).toMatch(/^data:image\/png;base64,/)
     expect((await avecPhotosInline(s, async () => null)).elements.some(e => e.genre === "photo")).toBe(false)

@@ -92,14 +92,15 @@ export function stylesConseilles(identite: Pick<Identite, "nom" | "couleurs" | "
     const raisons: { poids: number; texte: string }[] = []
     const r = secteur ? secteur.styles.indexOf(t.id) : -1
     if (secteur && r >= 0) { score += POIDS_SECTEUR[r]; raisons.push({ poids: POIDS_SECTEUR[r], texte: `Pensé pour ${secteur.pour}` }) }
-    const teinteStyle = teinte(t.palette.primaire)
+    // Un style sans palette prend les couleurs de la page : rien à rapprocher.
+    const teinteStyle = t.palette ? teinte(t.palette.primaire) : null
     if (teintePage !== null && teinteStyle !== null) {
       const e = ecart(teintePage, teinteStyle)
       if (e <= 25) { score += 2; raisons.push({ poids: 2, texte: "Proche de la couleur de votre page" }) }
       else if (e <= 45) score += 0.75
     }
-    const styleSombre = sombre(t.palette.fond)
-    if (pageSombre !== null && styleSombre === pageSombre) { score += 1.25; raisons.push({ poids: 1.25, texte: pageSombre ? "Fond sombre, comme votre page" : "Fond clair, comme votre page" }) }
+    const styleSombre = t.palette ? sombre(t.palette.fond) : null
+    if (pageSombre !== null && styleSombre !== null && styleSombre === pageSombre) { score += 1.25; raisons.push({ poids: 1.25, texte: pageSombre ? "Fond sombre, comme votre page" : "Fond clair, comme votre page" }) }
     if (identite.photo && t.id === "plein-cadre") { score += 2.5; raisons.push({ poids: 2.5, texte: "Met en valeur la photo de votre page" }) }
     raisons.sort((a, b) => b.poids - a.poids)
     return { id: t.id, score, rang, raison: raisons[0]?.texte ?? "", fort: !!secteur && r >= 0 || raisons.some(x => x.poids >= 2) }

@@ -16,7 +16,7 @@ const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", 
 const MUTED = "var(--muted)"
 
 export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onProposee, choisir, places, placeDuStyle, effetDuStyle }: {
-  /** Les places que le style accepte (vide : un modèle classique, à place fixe), celle qu'il prend seul, et son rendu. */
+  /** Les places que le style accepte, celle qu'il prend seul, et son rendu. */
   places: readonly PlaceDePhoto[]; placeDuStyle: PlaceDePhoto | null; effetDuStyle: "nb" | "teinte" | null
   page: PageVue | null; faits: Record<string, string>; fige: boolean; enCours: boolean
   proposee: string | null; onProposee: (src: string | null) => void

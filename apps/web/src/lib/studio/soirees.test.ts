@@ -20,7 +20,7 @@ const ID: Identite = {
   nom: "The Red Fish", adresse: "12 rue du Port, 51100 Reims", instagram: "@theredfish", logo: "", photo: "", police: "serif",
   couleurs: { fond: "#0B0B0B", surface: "#161616", texte: "#F2E8D5", primaire: "#E0313F", accent: "#E0313F", discret: "#BDB4A4" },
 }
-const MOD = { id: "soiree-affiche", version: 1 }
+const MOD = { id: "encadree-soiree", version: 1 }
 
 const soiree = (o: Partial<Soiree> & { titre: string; date: string | null }): Soiree => ({
   blocId: "b", rang: 1, dateTexte: o.date ?? "", heure: "", description: "", prix: "", lieu: "", icone: "", certitude: "structuree", statut: "prevue", ...o,
@@ -262,13 +262,13 @@ describe("rendu des soirées et des programmes", () => {
   })
 
   it("tarif absent → aucun élément « tarif » ; date absente → rien d'inventé", () => {
-    const s = sceneDuProjet(modele("soiree-affiche")!, "post", { ...dense, prix: "", lieu: "" }, ID)
+    const s = sceneDuProjet(modele("encadree-soiree")!, "post", { ...dense, prix: "", lieu: "" }, ID)
     expect(s.elements.find(e => e.id === "infos")).toBeUndefined()
-    expect(sceneDuProjet(modele("soiree-affiche")!, "post", { ...dense, date: "", heure: "" }, ID).elements.find(e => e.id === "date_phrase")).toBeUndefined()
+    expect(sceneDuProjet(modele("encadree-soiree")!, "post", { ...dense, date: "", heure: "" }, ID).elements.find(e => e.id === "date_phrase")).toBeUndefined()
   })
 
   it("la story rappel : « Ce soir », le nom, l'heure", () => {
-    const s = sceneDuProjet(modele("soiree-message")!, "rappel", dense, ID)
+    const s = sceneDuProjet(modele("directe-soiree")!, "rappel", dense, ID)
     expect(s.elements.find(e => e.id === "rappel_titre")!.lignes).toEqual(["Ce soir"])
     expect(s.elements.find(e => e.id === "rappel_heure")!.lignes.join(" ")).toBe("Dès 21h")
   })
@@ -280,7 +280,7 @@ describe("rendu des soirées et des programmes", () => {
   }
 
   it("à partir de cinq soirées, le programme se découpe en écrans (4 par story) ; l'A4 en tient huit", () => {
-    const m = modele("programme-liste")!
+    const m = modele("encadree-programme")!
     expect(ecransDu(m, "story", programme(4))).toBe(1)
     expect(ecransDu(m, "story", programme(6))).toBe(2)
     expect(ecransDu(m, "a4", programme(6))).toBe(1)
@@ -293,7 +293,7 @@ describe("rendu des soirées et des programmes", () => {
   })
 
   it("programme dense : chaque écran reste lisible", () => {
-    const m = modele("programme-liste")!
+    const m = modele("encadree-programme")!
     for (const f of m.formats) for (let e = 1; e <= ecransDu(m, f, programme(8)); e++) {
       const s = sceneDuProjet(m, f, { ...programme(8), message: "Réservation conseillée.", mention: MENTION_ALCOOL }, ID, {}, { ecran: e })
       expect(controlesDeScene(s).filter(a => a.niveau === "bloquant" || f === "story"), `${f}/${e}`).toEqual([])

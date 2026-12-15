@@ -343,7 +343,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   )
 
   const miseEnPage = (
-    <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={serveur.modele_id} modeleCourant={modeleCourant} modifie={modifie}
+    <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={modeleCourant.id} modeleCourant={modeleCourant} modifie={modifie}
       format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}

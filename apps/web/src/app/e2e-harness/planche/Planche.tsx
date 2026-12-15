@@ -1,12 +1,12 @@
 "use client"
 import { useEffect, useState } from "react"
 import { THEMES } from "@/lib/studio/banque"
-import { modele, MODELES_CLASSIQUES } from "@/lib/studio/modeles"
+import { modele } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import { Apercu, faitsDExemple } from "@/app/dashboard/studio/GalerieDesStyles"
-import { IDENTITE } from "../studio/fixtures"
+import { IDENTITE, IDENTITE_2 } from "../studio/fixtures"
 
 const LARGEUR: Record<FormatId, number> = { story: 96, rappel: 96, post: 150, a4: 120 } as Record<FormatId, number>
 
@@ -29,19 +29,19 @@ function photoDEssai(): string {
   return c.toDataURL("image/png")
 }
 
-export default function Planche({ style, logo, zoom = 1, photo, place, effet }: { style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string }) {
+export default function Planche({ style, logo, zoom = 1, photo, place, effet, claire }: { style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string; /** L'autre page d'essai : fond clair. */ claire?: boolean }) {
   const [src, setSrc] = useState("")
   useEffect(() => { if (photo) setSrc(photoDEssai()) }, [photo])
   const avecPhoto = (f: Record<string, string>) => (src ? { ...f, photo: src, ...(place ? { photo_place: place } : {}), ...(effet ? { photo_effet: effet } : {}) } : f)
   const t = THEMES.find(x => x.id === style) ?? THEMES[0]
-  const identite = logo ? { ...IDENTITE, logo: LOGO } : IDENTITE
-  const classiques = style === "classiques"
+  const page = claire ? IDENTITE_2 : IDENTITE
+  const identite = logo ? { ...page, logo: LOGO } : page
   return (
     <main style={{ padding: 16, background: "#1b1b1b", color: "#eee", fontFamily: "sans-serif", minHeight: "100vh" }}>
-      <h1 data-planche={classiques ? "classiques" : t.id} style={{ fontSize: 16, margin: "0 0 12px" }}>{classiques ? "Modèles classiques" : t.nom}</h1>
+      <h1 data-planche={t.id} style={{ fontSize: 16, margin: "0 0 12px" }}>{t.nom}</h1>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {USAGES_STUDIO.map(u => {
-          return (classiques ? MODELES_CLASSIQUES.filter(x => x.usage === u) : [modele(`${t.id}-${u}`, u)]).map(m => m && (
+          return [modele(`${t.id}-${u}`, u)].map(m => m && (
             <section key={m.id} style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
               <span style={{ width: 90, fontSize: 11, flexShrink: 0 }}>{LIBELLE_USAGE[u]}</span>
               {formatsDansLOrdre(m.formats).map(f => (

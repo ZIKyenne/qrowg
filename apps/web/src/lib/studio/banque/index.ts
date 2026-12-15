@@ -17,7 +17,7 @@ const FORMATS_DE: Record<Usage, FormatId[]> = {
   horaires: ["post", "story", "a4"], plat: ["post", "story", "a4"], cocktail: ["post", "story", "a4"], recrutement: ["post", "story", "a4"],
 }
 
-/** Les modèles de la banque, à partir des champs de chaque usage (repris des modèles d'origine). */
+/** Les modèles de la banque, à partir des champs de chaque usage (`champs.ts`). */
 export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
   const sortie: Modele[] = []
   for (const t of THEMES) {
@@ -32,11 +32,10 @@ export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
         formats: FORMATS_DE[usage],
         champs: champs[usage],
         theme: t.id,
-        palette: t.palette,
-        polices: t.polices,
-        qrInterne: true,
+        // Sans palette ni polices : le modèle prend celles de la page (« Encadrée », « Directe »).
+        ...(t.palette ? { palette: t.palette } : {}),
+        ...(t.polices !== "page" ? { polices: t.polices } : {}),
         ...(usage === "programme" ? { parEcran: PAR_ECRAN } : {}),
-        logoInterne: true,
         disposition: (format, lignes, opts) => composerTheme(t, usage, format, lignes, opts),
       })
     }

@@ -38,10 +38,10 @@ const cree = (id: string, usage: CreationVue["usage"], modeleId: string, faits: 
 })
 
 export const CREATIONS: CreationVue[] = [
-  cree("s1", "soiree", "soiree-affiche", FAITS.s1, "a_confirmer", ["story", "post", "rappel"]),
-  cree("s2", "soiree", "soiree-affiche", FAITS.s2, "a_confirmer", ["story", "post", "rappel"]),
-  cree("s3", "soiree", "soiree-affiche", FAITS.s3, "a_confirmer", ["story", "post", "rappel"], { echecs: 3 }),
-  cree("prog", "programme", "programme-liste", FAITS.programme, "a_relire", ["story", "post"], { echecs: 2 }),
+  cree("s1", "soiree", "encadree-soiree", FAITS.s1, "a_confirmer", ["story", "post", "rappel"]),
+  cree("s2", "soiree", "encadree-soiree", FAITS.s2, "a_confirmer", ["story", "post", "rappel"]),
+  cree("s3", "soiree", "encadree-soiree", FAITS.s3, "a_confirmer", ["story", "post", "rappel"], { echecs: 3 }),
+  cree("prog", "programme", "encadree-programme", FAITS.programme, "a_relire", ["story", "post"], { echecs: 2 }),
 ]
 
 export const TACHES: TacheVue[] = []
@@ -73,40 +73,40 @@ export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: Ex
     id, usage, modele_id, identite: IDENTITE, faits, conflits: [], alertes: [], retouches: {}, version: 1, etat: "pret", source_type: "page", actif: true, a_confirmer: [], alcool: false, relu_version: null, ...o,
   })
   if (cas === "programme") return {
-    projet: base("prog", "programme", "programme-liste", FAITS.programme, { etat: "a_relire", alcool: true }),
+    projet: base("prog", "programme", "encadree-programme", FAITS.programme, { etat: "a_relire", alcool: true }),
     exports: [ex("story", "echec"), ex("post", "echec")], supports: supports(["story", "post"]), page,
   }
   // Relecture alcool : fichiers prêts, mais fermés tant que la version n'est pas relue.
   if (cas === "alcool") return {
-    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "a_relire", alcool: true }),
+    projet: base("s2", "soiree", "encadree-soiree", FAITS.s2, { etat: "a_relire", alcool: true }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
   }
   // Version devenue ancienne : la story a été publiée en version 1, la date a changé depuis.
   if (cas === "perime") return {
-    projet: base("s2", "soiree", "soiree-affiche", { ...FAITS.s2, date: "2026-12-13" }, { version: 2 }),
+    projet: base("s2", "soiree", "encadree-soiree", { ...FAITS.s2, date: "2026-12-13" }, { version: 2 }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")].map(x => ({ ...x, version: 2 })),
     supports: supports(["story", "post", "rappel"]).map(x => x.support === "story" ? { ...x, statut: "publie", version_publiee: 1, a_relire: true } : x), page,
     ecartsPublies: { story: ["Date changée : sam. 12 déc. → dim. 13 déc."] },
   }
   // Page et correction du gérant en désaccord sur le titre.
   if (cas === "conflit") return {
-    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "conflit", conflits: [{ champ: "titre", studio: "Soirée années 80", site: "Soirée années 80 / 90" }] }),
+    projet: base("s2", "soiree", "encadree-soiree", FAITS.s2, { etat: "conflit", conflits: [{ champ: "titre", studio: "Soirée années 80", site: "Soirée années 80 / 90" }] }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
   }
   // La soirée a disparu de la page alors que sa story était déjà publiée.
   if (cas === "retiree") return {
-    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2, { etat: "source_annulee" }),
+    projet: base("s2", "soiree", "encadree-soiree", FAITS.s2, { etat: "source_annulee" }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")],
     supports: supports(["story", "post", "rappel"]).map(x => x.support === "story" ? { ...x, statut: "publie", version_publiee: 1 } : x), page,
   }
   if (cas === "pret") return {
-    projet: base("s2", "soiree", "soiree-affiche", FAITS.s2),
+    projet: base("s2", "soiree", "encadree-soiree", FAITS.s2),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")],
     // Le rappel se publie le jour de la soirée : son échéance, comme en base.
     supports: supports(["story", "post", "rappel"]).map(x => x.support === "rappel" ? { ...x, echeance: FAITS.s2.date } : x), page,
   }
   return {
-    projet: base("s1", "soiree", "soiree-affiche", FAITS.s1, { etat: "a_confirmer", a_confirmer: ["date"], alcool: true }),
+    projet: base("s1", "soiree", "encadree-soiree", FAITS.s1, { etat: "a_confirmer", a_confirmer: ["date"], alcool: true }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,
   }
 }

@@ -75,7 +75,7 @@ describe("horaires : ce qui produit un pack", () => {
 
   it("date d'effet : invisible si vide, dite partout si donnée (visuel, légende, titre, nom de fichier)", () => {
     const f = faitsDeHoraires(h(BLOC), RF)
-    const m = modele("horaires-tableau", "horaires")!
+    const m = modele("encadree-horaires", "horaires")!
     const lignes = (x: Record<string, string>) => sceneDuProjet(m, "post", x, RF).elements.flatMap(e => e.lignes).join(" ")
     expect(lignes(f)).not.toMatch(/partir du/)
     expect(legende("horaires", f)).not.toMatch(/partir du/)

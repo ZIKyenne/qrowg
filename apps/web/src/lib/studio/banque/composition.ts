@@ -14,7 +14,7 @@
 import { FORMATS, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
-import { POLICES, type JeuDePolices, type PoliceId } from "../typo"
+import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "../typo"
 import { largeurDe } from "../chasse"
 import { pictoPour } from "../dessins"
 import type { Couleurs } from "../identite"
@@ -51,7 +51,7 @@ export type Boite = { x: number; y: number; w: number; h: number }
 /** `plein` : en story, les bornes d'un cadre qui va de bord à bord (absent ailleurs). */
 export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number; plein?: { y0: number; y1: number } }
 
-export type Ambiance = "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo"
+export type Ambiance = "Vos couleurs" | "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo"
 
 export type Theme = {
   id: string
@@ -61,8 +61,10 @@ export type Theme = {
   description: string
   /** Pour quels commerces il est pensé (affiché dans la galerie). */
   pourQui: string
-  palette: Couleurs
-  polices: JeuDePolices
+  /** La palette du style. Absente : le style prend les couleurs de la page. */
+  palette?: Couleurs
+  /** Les polices du style, ou `page` : la police des titres de la page, DM Sans pour le reste. */
+  polices: JeuDePolices | "page"
   textes: Record<RoleTexte, StyleTexte>
   /** Traitement de l'étiquette (« Soirée », « Plat du jour »…). */
   etiquette: { forme: "texte" | "pastille" | "contour" | "filet"; fond?: Role; trait?: Role }
@@ -210,7 +212,9 @@ function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, 
 
 type Bloc = { h: number; poser: (y: number) => Element[]; /** Corps réellement posé, en px (titre seulement). */ corps?: number }
 
-export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
+export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
+  // Un style « aux couleurs de la page » en prend aussi la police : celle qui sera posée est celle qu'on mesure.
+  const t = { ...t0, polices: t0.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t0.polices }
   const F = FORMATS[format]
   const W = F.w, H = F.h
   const { haut, bas } = utile(format)

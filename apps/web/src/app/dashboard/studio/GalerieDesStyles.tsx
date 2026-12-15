@@ -239,7 +239,7 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desacti
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
               <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} largeur={largeur} />
-              <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.theme ? m.nom : `${m.nom} · vos couleurs`}</span>
+              <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>
           )
         })}

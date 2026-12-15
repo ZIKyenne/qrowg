@@ -1,7 +1,9 @@
 // themes.ts — la banque de styles du Studio (v457).
 //
 // Dix-huit directions franches, chacune avec SA palette (contrastes vérifiés
-// par le banc), SES polices et SON décor. Un thème se décline seul sur les
+// par le banc), SES polices et SON décor — et, en tête, deux styles qui prennent
+// les couleurs et la police de la PAGE (« Encadrée », « Directe » : les modèles
+// d'origine, refaits ici en v520). Un thème se décline seul sur les
 // sept annonces et les quatre formats (composition.ts) : pour en ajouter un,
 // il suffit d'une entrée ici. Les décors n'emploient que des rôles de couleur
 // (jamais une valeur libre) et restent dans le cadre. Module PUR.
@@ -30,6 +32,57 @@ type Textes = Record<RoleTexte, StyleTexte>
 
 /** Les bornes d'un cadre plein format : la story garde ses bandeaux, l'A4 et le post leurs marges. */
 const bornes = (c: CtxDecor, marge: number) => c.plein ?? ({ y0: Math.max(0.025, c.haut - marge), y1: Math.min(0.975, c.bas + marge) })
+
+// ── Aux couleurs de la page : Encadrée ───────────────────────────────────────
+// Ni palette ni polices : la page les donne. Les couleurs d'une page sont libres ;
+// le moteur garde chaque texte lisible sur ce qui est réellement dessous (`lisibles`).
+const encadree: Theme = {
+  id: "encadree", nom: "Encadrée", ambiance: "Vos couleurs",
+  description: "Un cadre aux couleurs de votre page, les titres centrés en grand. Le ton d'une affiche de bar.",
+  pourQui: "Tous les commerces : elle prend les couleurs et la police de votre page",
+  polices: "page",
+  textes: {
+    etiquette: ST("corps", 0.03, "accent", { majuscules: true, espacement: 0.14, poids: 600 }),
+    hero: ST("titre", 0.1, "texte", { poids: 600 }),
+    titre: ST("titre", 0.056, "texte", { poids: 600 }),
+    cle: ST("corps", 0.05, "primaire", { poids: 600 }),
+    sous: ST("corps", 0.04, "discret", { poids: 600 }),
+    texte: ST("corps", 0.033, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.036, "texte", { poids: 600 }),
+  },
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.16, epaisseur: 0.003 },
+  marge: { x: 0.13, y: 0.04 },
+  decor: (_f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [cadre("d_cadre", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.006, rayon: 0.01 })]
+  },
+}
+
+// ── Aux couleurs de la page : Directe ────────────────────────────────────────
+const directe: Theme = {
+  id: "directe", nom: "Directe", ambiance: "Vos couleurs",
+  description: "Alignée à gauche, une étiquette de couleur, la photo du commerce quand elle existe. Le ton d'un message aux habitués.",
+  pourQui: "Tous les commerces : elle prend les couleurs et la police de votre page",
+  polices: "page",
+  textes: {
+    etiquette: ST("corps", 0.028, "fond", { majuscules: true, espacement: 0.08, poids: 600 }),
+    hero: ST("titre", 0.11, "texte", { poids: 600, interligne: 1.04 }),
+    titre: ST("titre", 0.058, "texte", { poids: 600 }),
+    cle: ST("corps", 0.05, "primaire", { poids: 600 }),
+    sous: ST("corps", 0.04, "texte", { poids: 600 }),
+    texte: ST("corps", 0.034, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("corps", 0.032, "texte", { poids: 600 }),
+  },
+  etiquette: { forme: "pastille", fond: "primaire" },
+  align: "left", vertical: "haut", liste: "empile", separateur: "discret", photo: "haut",
+  marge: { x: 0.1, y: 0.03 },
+  // Un seul signe : une barre de la couleur de la page, sur toute la hauteur du bord gauche.
+  decor: () => [D({ id: "d_barre", genre: "pastille", x: 0, y: 0, w: 0.024, h: 1, fond: "primaire" })],
+}
 
 // ── 1. Néon ──────────────────────────────────────────────────────────────────
 const neon: Theme = {
@@ -663,4 +716,4 @@ const salon: Theme = {
   },
 }
 
-export const THEMES: readonly Theme[] = [neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon]
+export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon]

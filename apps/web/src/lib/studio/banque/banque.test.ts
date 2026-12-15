@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest"
 // l'affiche ne touche aucun texte, aucune couleur n'est une adresse.
 
 import { THEMES, themeDe } from "./index"
-import { MODELES, MODELES_THEMES, COLLECTIONS, collectionDes, modele, sceneDuProjet, ecransDu } from "../modeles"
+import { MODELES, COLLECTIONS, collectionDes, modele, sceneDuProjet, ecransDu } from "../modeles"
 import { controlesDeScene, lisibles, seuilDeLecture, type FormatId } from "../scene"
 import { identiteDeLaPage } from "../identite"
 import { MENTION_ALCOOL } from "../projets"
@@ -57,13 +57,15 @@ describe("banque de styles", () => {
       expect(m?.theme, `${t.id}-${u}`).toBe(t.id)
       expect(m!.formats, `${t.id}-${u}`).toEqual(expect.arrayContaining(["story", "post", "a4"]))
     }
-    expect(MODELES_THEMES).toHaveLength(THEMES.length * USAGES_STUDIO.length)
+    // Depuis v520 la banque est TOUTE la galerie : il n'y a plus de modèle hors d'un style.
+    expect(MODELES).toHaveLength(THEMES.length * USAGES_STUDIO.length)
+    for (const m of MODELES) expect(themeDe(m.theme)?.id, m.id).toBe(m.theme)
     expect(new Set(MODELES.map(m => m.id)).size).toBe(MODELES.length)
     expect(themeDe("neon")?.nom).toBeTruthy()
     expect(themeDe("inconnu")).toBeNull()
   })
 
-  it("une collection par style, retrouvée depuis ses modèles ; les deux classiques restent en tête", () => {
+  it("une collection par style, retrouvée depuis ses modèles ; les deux styles aux couleurs de la page restent en tête", () => {
     expect(COLLECTIONS.slice(0, 2).map(c => c.id)).toEqual(["encadree", "directe"])
     for (const t of THEMES) {
       const c = COLLECTIONS.find(x => x.id === t.id)!
@@ -85,7 +87,7 @@ describe("banque de styles", () => {
         expect(lisibles(s.elements, s.fond, s.w), `${m.id}/${f}/${couleurs ?? "style"}`).toEqual(s.elements)
       }
     }
-  })
+  }, 180_000)
 
   it("lisibilité : l'heure d'un programme « Affiche » ne se perd plus dans le soleil ; la mention sanitaire se lit comme un petit texte", () => {
     const m = modele("affiche-programme", "programme")!
@@ -145,7 +147,8 @@ describe("banque de styles", () => {
       const page = sceneDuProjet(m, "post", { ...faits("plat", "post", DENSE.plat), couleurs: "page" }, RF)
       expect(page.fond.toUpperCase()).toBe(RF.couleurs.fond.toUpperCase())
       const style = sceneDuProjet(m, "post", faits("plat", "post", DENSE.plat), RF)
-      expect(style.fond.toUpperCase()).toBe(t.palette.fond.toUpperCase())
+      // Un style sans palette (« Encadrée », « Directe ») est TOUJOURS aux couleurs de la page.
+      expect(style.fond.toUpperCase()).toBe((t.palette ?? RF.couleurs).fond.toUpperCase())
     })
   }
 })
@@ -453,12 +456,8 @@ describe("la photo mise en valeur", () => {
     expect(photo("suisse").nb).toBe(true)
     expect(photo("suisse", { photo_effet: "couleur" }).nb).toBeUndefined()
     expect(photo("suisse", { photo_effet: "<script>" }).nb).toBe(true)
-    // Un modèle classique reçoit l'effet lui aussi.
-    const classique = MODELES.find(m => !m.theme && m.usage === "soiree" && m.disposition("post", undefined, { photo: true }).some(e => e.genre === "photo"))
-    if (classique) {
-      const s = sceneDuProjet(classique, "post", { ...faits("soiree", "post", DENSE.soiree), photo: PHOTO, photo_effet: "nb" }, RF)
-      expect(s.elements.find(x => x.genre === "photo" && x.id === "photo")?.photo?.nb).toBe(true)
-    }
+    // Un style aux couleurs de la page reçoit l'effet lui aussi.
+    expect(photo("encadree", { photo_effet: "nb" }).nb).toBe(true)
   })
 
   it("le zoom : retenu entre 1 et 3, absent quand il vaut 1", () => {

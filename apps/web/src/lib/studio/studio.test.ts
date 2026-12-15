@@ -131,7 +131,7 @@ const ID = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", tex
 describe("projets — la vie d'une création", () => {
   const base = comparer(null, faitsDeLaPage(pageAvec(""), NOW), 1, "2026-12-01").faits
   const r2 = comparer(base, faitsDeLaPage(pageAvec("Fermé du 24 au 26 décembre"), NOW), 2, "2026-12-01")
-  const m = { id: "fermeture-affiche", version: 1 }
+  const m = { id: "encadree-fermeture", version: 1 }
   const cree = appliquerChangement(null, r2.changements[0], 2, ID, m)
   const projet = (cree as any).projet as Projet
 
@@ -220,7 +220,7 @@ describe("modèles et scène — une seule définition de rendu", () => {
   })
 
   it("retouches bornées : un élément masqué disparaît, déplacé il bouge, les faits ne changent pas", () => {
-    const m = modele("fermeture-affiche", "fermeture")!
+    const m = modele("encadree-fermeture", "fermeture")!
     const s = sceneDuProjet(m, "post", faits, ID, { post: { nom: { masque: true }, periode: { dy: 0.1 } } })
     expect(s.elements.find(e => e.id === "nom")).toBeUndefined()
     const s0 = sceneDuProjet(m, "post", faits, ID)
@@ -228,7 +228,7 @@ describe("modèles et scène — une seule définition de rendu", () => {
   })
 
   it("changer de modèle : faits repris, retouches inconnues listées AVANT confirmation", () => {
-    const r = changerDeModele({ story: { cadre: { dx: 0.1 }, periode: { dy: 0.02 } } }, modele("fermeture-message")!)
+    const r = changerDeModele({ story: { cadre: { dx: 0.1 }, periode: { dy: 0.02 } } }, modele("directe-fermeture")!)
     expect(r.retouches).toEqual({ story: { periode: { dy: 0.02 } } })
     expect(r.perdues).toEqual([{ format: "story", element: "cadre" }])
   })
@@ -240,7 +240,7 @@ describe("modèles et scène — une seule définition de rendu", () => {
   })
 
   it("faits saisis : bornés, dates au bon format, obligatoires refusés vides", () => {
-    const m = modele("fermeture-affiche")!
+    const m = modele("encadree-fermeture")!
     const c = (id: string) => m.champs.find(x => x.id === id)!
     expect(faitValide(c("debut"), "24/12/2026")).toBeNull()
     expect(faitValide(c("reouverture"), "")).toBe("")
