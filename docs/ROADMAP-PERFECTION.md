@@ -135,6 +135,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v518 — Studio : la photo mise en valeur** : quatre places (bandeau, médaillon, bord à bord, fond), trois rendus (couleurs, noir et blanc, teinte du style), zoom ; choix dans l'onglet Style. Corrigé : « Coucher de soleil » cachait la photo sous son ciel. Pas fait : l'import depuis le téléphone.
    **v519 — Studio : plus de caractère typographique** : trois graisses de plus (noir, léger, italique), titre en bloc (lignes de même largeur, corps différents), une ligne du titre dans une autre police. Sept styles touchés. Un titre d'une ligne ne change pas.
    **v520 — Studio : les modèles classiques retirés** : « Encadrée » et « Directe » refaits dans la banque (couleurs et police de la page), « Encadrée » par défaut ; anciens identifiants lus comme leurs remplaçants, sans migration ; vingt styles, un seul moteur de composition.
+   **v521 — Studio : importer une photo depuis le téléphone** : galerie ou appareil photo, réduite et réencodée en JPEG avant l'envoi, attestation de droits, acceptée par le serveur d'après son dossier de stockage ; aucune migration.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

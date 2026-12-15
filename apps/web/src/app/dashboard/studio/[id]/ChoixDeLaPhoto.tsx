@@ -1,42 +1,71 @@
 "use client"
 
-// La photo d'une création du Studio : aucune, ou l'une des photos publiées de
-// la page — jamais sans l'attestation de droits du gérant, pour CE média.
+// La photo d'une création du Studio : aucune, l'une des photos publiées de la
+// page, ou une photo importée du téléphone (v521) — jamais sans l'attestation
+// de droits du gérant, pour CE média.
 // Sorti d'EditeurStudio.tsx (cliquet de taille des fichiers).
 
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/Button"
 import Vignette from "@/components/Vignette"
 import { ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import type { PageVue } from "./EditeurStudio"
 import type { PlaceDePhoto } from "@/lib/studio/banque/composition"
+import { IMPORT_REEL, type ImportDePhoto } from "./importerPhoto"
+import { attente } from "@/lib/reponseAttendue"
 
 const PLACES: Record<PlaceDePhoto, string> = { haut: "En bandeau", medaillon: "En médaillon", bord: "En tête, bord à bord", plein: "En fond" }
 const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", "Teinte du style"]] as const
 
 const MUTED = "var(--muted)"
 
-export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onProposee, choisir, places, placeDuStyle, effetDuStyle }: {
+export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onProposee, choisir, places, placeDuStyle, effetDuStyle, importDePhoto = IMPORT_REEL }: {
+  /** L'import depuis le téléphone ; un double au banc d'essai. */
+  importDePhoto?: ImportDePhoto
   /** Les places que le style accepte, celle qu'il prend seul, et son rendu. */
   places: readonly PlaceDePhoto[]; placeDuStyle: PlaceDePhoto | null; effetDuStyle: "nb" | "teinte" | null
   page: PageVue | null; faits: Record<string, string>; fige: boolean; enCours: boolean
   proposee: string | null; onProposee: (src: string | null) => void
   choisir: (c: { photo?: string; attestation?: boolean; photoPlace?: string; photoEffet?: string }) => void
 }) {
+  const fichier = useRef<HTMLInputElement>(null)
+  const [importees, setImportees] = useState<string[]>([])
+  const [envoi, setEnvoi] = useState(false)
+  const [refus, setRefus] = useState<string | null>(null)
+  useEffect(() => {
+    const a = attente()
+    importDePhoto.precedentes().then(a.siEncoreLa((l: string[]) => setImportees(d => [...new Set([...d, ...l])])), () => {})
+    return a.abandonner
+  }, [importDePhoto])
+  const dePage = page?.photos ?? []
+  // La photo en place, si elle ne vient ni de la page ni de la liste : une importée d'un autre membre, ou plus ancienne.
+  const autres = [...new Set([...(faits.photo && !dePage.includes(faits.photo) ? [faits.photo] : []), ...importees])].filter(s => !dePage.includes(s))
+  const vignettes = [...dePage.map((src, i) => ({ src, nom: `Photo ${i + 1} de votre page` })), ...autres.map((src, i) => ({ src, nom: `Photo importée ${i + 1}` }))]
+  async function importer(f: File | undefined) {
+    if (!f || envoi) return
+    setEnvoi(true); setRefus(null)
+    const r = await importDePhoto.importer(f).catch(() => null)
+    setEnvoi(false)
+    if (!r || !r.ok) { setRefus(r ? r.phrase : "L'envoi n'a pas abouti. Réessayez."); return }
+    setImportees(d => [r.url, ...d.filter(s => s !== r.url)])
+    onProposee(r.url)
+  }
   return (
     <div role="region" aria-labelledby="mp-photo" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
       <h3 id="mp-photo" style={{ margin: 0, fontSize: 14 }}>Photo</h3>
-      {!page ? <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Cette création n&apos;est rattachée à aucune page : les photos viennent de votre page publiée.</p>
-        : page.photos.length ? (
-          <div role="radiogroup" aria-label="Photo" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <Button size="sm" variant={!faits.photo ? "primary" : "ghost"} aria-pressed={!faits.photo} disabled={fige} onClick={() => choisir({ photo: "" })}>Sans photo</Button>
-            {page.photos.map((src, i) => (
-              <button key={src} type="button" aria-label={`Photo ${i + 1} de votre page`} aria-pressed={faits.photo === src} disabled={fige || enCours} aria-expanded={proposee === src} onClick={() => faits.photo === src ? undefined : faits.photo_droits === src ? choisir({ photo: src }) : onProposee(src)}
+      <div role="group" aria-label="Photo" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            {vignettes.length > 0 && <Button size="sm" variant={!faits.photo ? "primary" : "ghost"} aria-pressed={!faits.photo} disabled={fige} onClick={() => choisir({ photo: "" })}>Sans photo</Button>}
+            {vignettes.map(({ src, nom }) => (
+              <button key={src} type="button" aria-label={nom} aria-pressed={faits.photo === src} disabled={fige || enCours} aria-expanded={proposee === src} onClick={() => faits.photo === src ? undefined : faits.photo_droits === src ? choisir({ photo: src }) : onProposee(src)}
                 style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: faits.photo === src ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", background: "none" }}>
                 <Vignette src={src} alt="" style={{ width: 56, height: 56, objectFit: "cover" }} />
               </button>
             ))}
-          </div>
-        ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>}
+            <Button size="sm" variant="secondary" loading={envoi} disabled={fige || enCours} onClick={() => fichier.current?.click()}>Importer une photo</Button>
+            <input ref={fichier} type="file" accept="image/*" hidden aria-label="Importer une photo depuis cet appareil" onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ""; importer(f) }} />
+      </div>
+      {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger, #c0392b)" }}>{refus}</p>}
+      {!faits.photo && !proposee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{dePage.length ? "Une photo de votre page, ou une photo de votre téléphone (galerie ou appareil photo)." : "Depuis votre téléphone : galerie ou appareil photo. Sans photo, l'annonce garde une mise en page complète."}</p>}
       {faits.photo && !proposee && (() => {
         const place = (places as readonly string[]).includes(faits.photo_place) ? faits.photo_place : placeDuStyle
         const effet = faits.photo_effet === "couleur" || faits.photo_effet === "nb" || faits.photo_effet === "teinte" ? faits.photo_effet : effetDuStyle ?? "couleur"

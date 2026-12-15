@@ -18,6 +18,7 @@ import type { Usage } from "@/lib/studio/changements"
 import { ChoixDuStyle } from "../GalerieDesStyles"
 import { RetouchesFines } from "./RetouchesFines"
 import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
+import type { ImportDePhoto } from "./importerPhoto"
 import type { PageVue } from "./EditeurStudio"
 import { themeDe } from "@/lib/studio/banque"
 import { placesDePhoto } from "@/lib/studio/banque/composition"
@@ -33,7 +34,7 @@ export function PanneauStyle(p: {
   format: FormatId; onFormat: (f: FormatId) => void
   versModele: string | null; onVersModele: (id: string | null) => void; confirmerModele: () => void
   enCoursPhotoQr: boolean; photoEtQr: (choix: ChoixPhotoEtQr) => void
-  accepteUnePhoto: boolean; photoProposee: string | null; onPhotoProposee: (u: string | null) => void
+  importDePhoto?: ImportDePhoto; accepteUnePhoto: boolean; photoProposee: string | null; onPhotoProposee: (u: string | null) => void
   fines: boolean; onFines: (v: boolean) => void; elements: Element[]; selection: string | null; onSelection: (id: string | null) => void
   retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void; onRetouches: (r: Retouches) => void
   dupliquer: () => void
@@ -92,7 +93,7 @@ export function PanneauStyle(p: {
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>L&apos;image de profil de votre page, posée près du nom de votre commerce.</p>
         </div>
       )}
-      {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr}
+      {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr} importDePhoto={p.importDePhoto}
         places={theme ? placesDePhoto(theme) : []} placeDuStyle={theme?.photo ?? null} effetDuStyle={theme?.photoEffet ?? null} />}
 
       {/* Pour le seul format ouvert : l'affiche imprimée, sur l'A4 ; ailleurs, un lien qui ouvre l'A4. */}

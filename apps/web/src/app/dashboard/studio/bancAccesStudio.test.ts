@@ -570,6 +570,38 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true })).toMatchObject({ ok: true })
   })
 
+  it("photo importée (v521) : acceptée dans le dossier du propriétaire ou du membre connecté, avec attestation — jamais ailleurs", async () => {
+    banc.session = ALICE
+    projet().modele_id = "encadree-fermeture"
+    const IMPORT = `${STOCK}alice/studio-1797346800000-k3j9x2ab.jpg`
+    // Sans attestation, elle n'entre pas plus qu'une photo de la page.
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    // Le dossier d'un autre compte, un autre nom de fichier, un autre format : refusés.
+    for (const src of [`${STOCK}bob/studio-1797346800000-k3j9x2ab.jpg`, `${STOCK}alice/terrasse-1797346800000.jpg`, `${STOCK}alice/studio-1797346800000-k3j9x2ab.png`, `${STOCK}alice/../bob/studio-1797346800000-k3j9x2ab.jpg`, "https://ailleurs.test/alice/studio-1797346800000-k3j9x2ab.jpg"])
+      expect(await choisirPhotoEtQr(P, 1, { photo: src, attestation: true }), src).toMatchObject({ ok: false })
+    expect(projet().faits.photo ?? "").toBe("")
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: IMPORT, photo_droits: IMPORT } } })
+    // Un membre de l'équipe importe dans SON dossier : accepté pour la création de l'espace.
+    banc.session = EVE
+    const DE_EVE = `${STOCK}eve/studio-1797346900000-zz81qp4m.jpg`
+    expect(await choisirPhotoEtQr(P, 2, { photo: DE_EVE, attestation: true })).toMatchObject({ ok: true, projet: { version: 3, faits: { photo: DE_EVE, photo_droits: DE_EVE } } })
+    // Le propriétaire ne peut pas pour autant désigner le dossier d'un membre qui n'est pas lui.
+    banc.session = ALICE
+    expect(await choisirPhotoEtQr(P, 3, { photo: `${STOCK}ada/studio-1797346900000-zz81qp4m.jpg`, attestation: true })).toMatchObject({ ok: false })
+  })
+
+  it("photo importée : une création sans page l'accepte ; le QR et une photo de page, eux, demandent toujours la page", async () => {
+    banc.session = ALICE
+    projet().modele_id = "encadree-fermeture"
+    projet().page_id = null
+    const IMPORT = `${STOCK}alice/studio-1797346800000-k3j9x2ab.jpg`
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/aucune de vos pages/) })
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true, qr: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/aucune de vos pages/) })
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: IMPORT } } })
+    expect(await choisirPhotoEtQr(P, 2, { photo: "" })).toMatchObject({ ok: true, projet: { version: 3, faits: { photo: "" } } })
+    expect(projet().faits.photo_droits).toBeUndefined()
+  })
+
   it("P0.1 : une photo sans attestation bloque le téléchargement ; « J'ai les droits » ou « sans photo » débloque", async () => {
     banc.session = ALICE
     projet().modele_id = "encadree-fermeture"

@@ -28,6 +28,8 @@ import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
+import { prefixeDesImages } from "@/lib/studio/photo"
+import { photoImportee } from "@/lib/studio/photoImportee"
 import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
 import { envoyerParDefaut } from "@/lib/studio/moteur"
@@ -297,8 +299,10 @@ export async function declarerAlcool(projetId: string, versionAttendue: number):
 
 /**
  * La photo et le QR d'une création : choisis PARMI ce que le serveur calcule
- * de la page du projet (photos publiées, destination du QR). Rien d'autre
- * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
+ * de la page du projet (photos publiées, destination du QR). Seule autre
+ * photo acceptée : celle que le gérant a importée (v521), reconnue à son
+ * rangement — le dossier de stockage du propriétaire ou du membre connecté,
+ * où eux seuls peuvent écrire. Ni une adresse tapée, ni une image d'ailleurs.
  */
 export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean; photoPlace?: string; photoEffet?: string }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
@@ -328,10 +332,13 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
     faits.photo_effet = choix.photoEffet
   }
   if (choix.photo === undefined && choix.qr === undefined && choix.logo === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
+  const importee = photoImportee(choix.photo, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL), [e.proprietaire, e.userId])
+  // Une photo importée (ou le retrait de la photo) ne demande pas de page ; le logo et le QR, si.
+  const sansPage = choix.qr === undefined && choix.logo === undefined && (importee || choix.photo === "")
   const ctx = await contexteDeLaPage(e, p.page_id)
-  if (!ctx) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : la photo et le QR viennent de la page." }
+  if (!ctx && !sansPage) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : le QR et les photos de la page viennent de la page. Vous pouvez importer une photo." }
   if (choix.photo !== undefined) {
-    if (choix.photo && !ctx.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
+    if (choix.photo && !importee && !ctx?.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
     // P0.1 : une photo n'entre qu'avec l'attestation de droits du gérant, pour CE média.
     if (choix.photo && choix.attestation !== true && faits.photo_droits !== choix.photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
     faits.photo = choix.photo
@@ -340,12 +347,12 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   }
   // Le logo (v514) : l'image de profil de la page, lue ICI — jamais une adresse reçue du navigateur.
   if (choix.logo !== undefined) {
-    if (choix.logo && !ctx.identite.logo) return { ok: false, phrase: "Votre page n'a pas d'image de profil utilisable (JPEG ou PNG) : ajoutez-la dans votre page, puis revenez." }
-    faits.logo = choix.logo ? ctx.identite.logo : ""
+    if (choix.logo && !ctx?.identite.logo) return { ok: false, phrase: "Votre page n'a pas d'image de profil utilisable (JPEG ou PNG) : ajoutez-la dans votre page, puis revenez." }
+    faits.logo = choix.logo ? ctx!.identite.logo : ""
   }
   if (choix.qr !== undefined) {
-    if (choix.qr && !ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
-    faits.qr = choix.qr ? ctx.destination!.qr : ""
+    if (choix.qr && !ctx?.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
+    faits.qr = choix.qr ? ctx!.destination!.qr : ""
   }
   return ecrireProjet(e, p, versionAttendue, { faits })
 }
