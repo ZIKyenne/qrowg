@@ -28,6 +28,7 @@ import { Modal } from "@/components/ui/Modal"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { carteCliquable } from "@/lib/useFermetureModale"
+import { ApercuTactile } from "./ApercuTactile"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
@@ -187,6 +188,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (r === null) delete parFormat[selection]
     else parFormat[selection] = { ...retoucheCourante, ...r }
     changer({ ...local, retouches: { ...local.retouches, [format]: parFormat } })
+  }
+
+  /** Un geste sur l'aperçu : son premier mouvement entre dans l'historique, les suivants le prolongent. */
+  function retoucherDuDoigt(id: string, r: Retouche, debut: boolean) {
+    const suivant = { ...local, retouches: { ...local.retouches, [format]: { ...(local.retouches[format] ?? {}), [id]: r } } }
+    if (debut) changer(suivant); else setLocal(suivant)
   }
 
   async function enregistrer() {
@@ -651,7 +658,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } }}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
-        <RenduScene scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} />
+        <ApercuTactile scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele ? [] : elementsEditables.map(x => x.id)}
+          retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} />
         {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
           <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>
             {z === "haut" ? "Pseudo, barre de progression" : "Barre de réponse"}

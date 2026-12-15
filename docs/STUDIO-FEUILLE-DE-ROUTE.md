@@ -139,7 +139,7 @@ Le cœur du chantier. C'est ici que le « croquis » disparaît.
 
 ### Étape 2 — Un éditeur qu'on a plaisir à utiliser (gros)
 
-1. **Toucher l'image** : glisser un élément, pincer pour agrandir, recadrer la photo du doigt, avec des repères d'alignement.
+1. **Toucher l'image** : glisser un élément, pincer pour agrandir, recadrer la photo du doigt, avec des repères d'alignement. **Fait en v522** : un élément choisi se glisse du doigt (à la souris, on l'attrape directement), des repères bleus l'aimantent au milieu de l'image et aux bords des autres éléments ; un point doré à son coin l'agrandit, deux doigts écartés aussi ; la photo se recadre en glissant et se zoome en pinçant. Un geste entier = un seul cran d'« Annuler ». Au doigt, seul l'élément déjà choisi capte le geste : ailleurs, l'aperçu laisse défiler la page. Corrigé au passage : dans l'aperçu, une photo zoomée restait à la largeur de son cadre (le fichier, lui, était juste). Reste : déplacer aux flèches du clavier (avec la finition, point 7), désélectionner d'un toucher à côté, et l'essai sur un vrai téléphone.
 2. **Enregistrement automatique** : plus de « enregistrez d'abord », et une annulation qui couvre tout, style et photo compris.
 3. **Fichiers prêts sans attendre** : préparation en arrière-plan dès l'ouverture, avec une progression.
 4. **Légende modifiable**, avec deux ou trois variantes proposées et des mots-dièse du métier.

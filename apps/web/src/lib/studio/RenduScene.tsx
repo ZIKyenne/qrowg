@@ -53,7 +53,9 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
                 const z = e.photo.zoom ?? 1, w = e.w * k * z, h = e.h * k * z
                 return <img src={e.photo.src} alt="" width={Math.round(w)} height={Math.round(h)}
                   style={{
-                    width: w, height: h, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%`,
+                    // maxWidth : la feuille globale borne les images à 100 % de leur parent — une photo zoomée restait
+                    // à la largeur du cadre dans l'aperçu, alors que le fichier, lui, la zoomait (v522).
+                    width: w, height: h, maxWidth: w, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%`,
                     ...(z > 1 ? { position: "absolute" as const, left: -(w - e.w * k) * e.photo.x, top: -(h - e.h * k) * e.photo.y } : {}),
                     // Noir et blanc : le moteur du fichier connaît ce filtre (vérifié sur un vrai PNG), pas les modes de fusion.
                     ...(e.photo.nb ? { filter: "grayscale(1)" } : {}),

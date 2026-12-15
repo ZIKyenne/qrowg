@@ -31,7 +31,7 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
       <details open={ouvert} onToggle={e => onOuvert((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Retouches fines · {FORMATS[format].libelle}</summary>
       <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
-        <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Déplacer, agrandir ou masquer un élément, sur ce format seulement. Touchez-le dans l&apos;aperçu ou choisissez-le ici.</p>
+        <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Touchez un élément dans l&apos;aperçu, puis glissez-le ; tirez son point doré pour l&apos;agrandir. Sur la photo : glissez pour recadrer, écartez deux doigts pour zoomer. Ces retouches valent pour ce format seulement.</p>
         {choisi && !liste ? (
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <span style={{ fontSize: 14 }}>Élément : <strong>{etiquette(choisi)}</strong></span>
