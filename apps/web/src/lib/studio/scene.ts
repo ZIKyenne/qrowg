@@ -296,7 +296,8 @@ export function composer(
       continue
     }
     const echelle = borne(r.echelle ?? 1, 0.5, 1.8)
-    const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), 0.02, 1) * f.w
+    // Un filet vertical est plus fin que 2 % de la largeur : le plancher ne vaut pas pour lui (v515).
+    const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), e.genre === "trait" ? 0.001 : 0.02, 1) * f.w
     let h = e.h * echelle * f.h
     const x = borne(e.x + (r.dx ?? 0), -0.2, 1) * f.w
     const y = borne(e.y + (r.dy ?? 0), -0.2, 1) * f.h - (g ? creux[g] ?? 0 : 0)

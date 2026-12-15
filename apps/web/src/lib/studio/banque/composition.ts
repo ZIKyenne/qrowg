@@ -74,7 +74,22 @@ export type Theme = {
   /** Part de la hauteur libre que la composition cherche à remplir (0,8 par défaut). */
   remplissage?: number
   /** Marge supplémentaire en haut et en bas de la zone de texte (talon d'un billet…). */
-  reserve?: { haut?: number; bas?: number }
+  reserve?: { haut?: number; bas?: number } | ((f: FormatId) => { haut?: number; bas?: number })
+  /**
+   * La STRUCTURE de l'affiche (v515). `pile` : tout s'empile (défaut). `ecarte` :
+   * la tête en haut, le reste calé en bas, le vide entre les deux. `colonnes` :
+   * le titre sur toute la largeur, puis la date ou le prix à gauche et le texte à
+   * droite (une annonce à liste, ou le rappel, reste empilée).
+   */
+  miseEnPage?: "pile" | "ecarte" | "colonnes"
+  /** `ecarte` : où la composition se sépare — sous le titre (défaut) ou au-dessus. */
+  coupure?: "apres-titre" | "avant-titre"
+  /** La date, l'heure ou le prix dans un bloc : aplat (`plein`) ou filet autour (`encadre`). */
+  cle?: { forme: "plein" | "encadre"; fond?: Role; trait?: Role; texte?: Role; /** Coins : arrondi complet. */ pilule?: boolean; /** Sur toute la largeur du texte. */ large?: boolean }
+  /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
+  bandeau?: { fond: Role; texte: Role; retrait?: number }
+  /** Soirée : la date passe au-dessus du titre. */
+  dateEnTete?: boolean
 }
 
 /** Agrandissement maximal d'une composition courte. */
@@ -87,6 +102,9 @@ const MARGE_Y_STORY = 0.012
 const COTE_DU_LOGO: Partial<Record<FormatId, number>> = { story: 0.13, rappel: 0.13, post: 0.11, a4: 0.1 }
 /** Jusqu'où le titre seul peut grandir quand la composition laisse de la hauteur. */
 const ELAN_MAX = 1.8
+/** Une mise en page écartée ne remplit pas tout : le vide sépare la tête du reste. */
+const REMPLISSAGE_ECARTE = 0.84
+const ECHELLE_MAX_COLONNES = 1.25
 
 type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lignes: number; echelle?: number; etiquette?: boolean }
 
@@ -156,7 +174,8 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   const texteDe = (l: Ligne) => (l.champ ? textes?.[l.champ] ?? "Texte d'exemple" : l.texte ?? "")
 
   // La zone de contenu : marges du thème, bandeaux Instagram exclus.
-  const reserve = { haut: t.reserve?.haut ?? 0, bas: t.reserve?.bas ?? 0 }
+  const reserve0 = typeof t.reserve === "function" ? t.reserve(format) : t.reserve
+  const reserve = { haut: reserve0?.haut ?? 0, bas: reserve0?.bas ?? 0 }
   let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
   const decor = t.decor(format, { photo, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
   let vertical = t.vertical
@@ -239,10 +258,16 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   }
 
   // Les lignes de texte du contenu (et la liste, pour un programme ou des horaires).
-  const lignes = (rappel ? RAPPEL : CONTENU[usage]).filter(rempli)
+  const dansLOrdre = (ls: Ligne[]) => t.dateEnTete && usage === "soiree" && !rappel
+    ? [...ls.filter(l => l.etiquette), ...ls.filter(l => l.role === "cle"), ...ls.filter(l => !l.etiquette && l.role !== "cle")]
+    : ls
+  const lignes = dansLOrdre((rappel ? RAPPEL : CONTENU[usage]).filter(rempli))
+  const mep = t.miseEnPage ?? "pile"
   const apres = (rappel ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
 
-  function blocDeTexte(l: Ligne, s: number, elan = 1): Bloc {
+  type Place = { x?: number; w?: number; align?: "left" | "center"; lignes?: number }
+  function blocDeTexte(l: Ligne, s: number, elan = 1, o: Place = {}): Bloc {
+    const x = o.x ?? zone.x, w = o.w ?? zone.w, align = o.align ?? t.align, nMax = o.lignes ?? l.lignes
     const st = t.textes[l.role]
     const k = s * echelleTheme * (l.echelle ?? 1) * (l.role === "hero" ? elan : 1)
     const taille = st.taille * W * k
@@ -264,9 +289,62 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
         },
       }
     }
-    const m = mesurer(texteDe(l), st, t.polices, w * W, taille, l.lignes)
+    const lie = l.champ ? { champ: l.champ, siVide: "masquer" as const } : { texte: l.texte }
+    // LA DATE OU LE PRIX EN BLOC (v515) : la boîte épouse le texte mesuré.
+    if (l.role === "cle" && t.cle && o.w === undefined) {
+      const c = t.cle
+      const padX = taille * 0.6, padY = taille * 0.42
+      const m = mesurer(texteDe(l), st, t.polices, w * W - 2 * padX, taille, nMax)
+      const largeur = c.large ? w : Math.min(w, (m.largeur + 2 * padX) / W)
+      const hB = (m.h + 2 * padY) / H
+      const gauche = align === "left" ? x : x + (w - largeur) / 2
+      // Sur plusieurs lignes, une pilule devient une ellipse qui rogne les coins du texte : coins simplement adoucis.
+      const rayon = c.pilule ? (m.lignes > 1 ? (taille * 0.6) / W : hB * (H / W) * 0.5) : 0.01
+      return {
+        h: hB,
+        poser: y => [
+          c.forme === "plein"
+            ? { id: "cle_fond", libelle: "Fond de la date ou du prix", genre: "pastille", x: gauche, y, w: largeur, h: hB, fond: c.fond ?? "primaire", rayon, verrouille: true }
+            : { id: "cle_fond", libelle: "Cadre de la date ou du prix", genre: "cadre", x: gauche, y, w: largeur, h: hB, bordure: c.trait ?? "primaire", epaisseur: 0.003, rayon, verrouille: true },
+          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align: "center" },
+        ],
+      }
+    }
+    const m = mesurer(texteDe(l), st, t.polices, w * W, taille, nMax)
     const h = (m.h / H) * 1.04 + 0.5 / H
-    return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...(l.champ ? { champ: l.champ, siVide: "masquer" as const } : { texte: l.texte }), x, y, w, h, ...style(st, k), lignes: l.lignes, align }] }
+    // LE TITRE SUR SA BANDE (v515) : un aplat de bord à bord, le titre dedans.
+    if (l.role === "hero" && t.bandeau && !(photo && t.photo === "plein")) {
+      const b = t.bandeau, padY = (m.taille * 0.32) / H, r = b.retrait ?? 0
+      return {
+        h: h + 2 * padY, corps: m.taille,
+        poser: y => [
+          { id: "bandeau", libelle: "Bande du titre", genre: "pastille", x: r, y, w: 1 - 2 * r, h: h + 2 * padY, fond: b.fond, verrouille: true },
+          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y: y + padY, w, h, ...style({ ...st, couleur: b.texte, lueur: undefined, ombre: undefined }, k), lignes: nMax, align },
+        ],
+      }
+    }
+    return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y, w, h, ...style(st, k), lignes: nMax, align }] }
+  }
+
+  /** DEUX COLONNES (v515) : la date ou le prix à gauche, le texte à droite, un filet entre les deux. */
+  function blocEnColonnes(cles: Ligne[], autres: Ligne[], s: number, g: number): Bloc {
+    const wG = w * 0.36, gout = w * 0.07, xD = x + wG + gout, wD = w - wG - gout
+    // Les colonnes ne suivent pas tout l'agrandissement : étroites, elles brideraient le titre.
+    const sc = Math.min(s, ECHELLE_MAX_COLONNES)
+    const pile = (ls: Ligne[], o: Place) => {
+      const bs = ls.map(l => blocDeTexte(l, sc, 1, o))
+      return { bs, h: bs.reduce((a, b, i) => a + b.h + (i ? g * 0.8 : 0), 0) }
+    }
+    const G = pile(cles, { x, w: wG, align: "left", lignes: 4 }), D = pile(autres, { x: xD, w: wD, align: "left" })
+    const h = Math.max(G.h, D.h)
+    const poser = (p: typeof G, y: number) => { const els: Element[] = []; for (const b of p.bs) { els.push(...b.poser(y)); y += b.h + g * 0.8 } return els }
+    return {
+      h,
+      poser: y => [
+        { id: "col_filet", libelle: "Filet des colonnes", genre: "trait", x: x + wG + gout / 2, y, w: 0.002, h, fond: t.separateur ?? t.textes.cle.couleur, opacite: 0.6, verrouille: true },
+        ...poser(G, y), ...poser(D, y),
+      ],
+    }
   }
 
   function blocDeListe(s: number): Bloc | null {
@@ -342,7 +420,12 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     coupes = 0
     const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
-    for (const l of lignes) b.push({ b: blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
+    const iH = lignes.findIndex(l => l.role === "hero")
+    const suite = lignes.slice(iH + 1)
+    const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")
+    const colonnes = mep === "colonnes" && !rappel && usage !== "programme" && usage !== "horaires" && iH >= 0 && cles.length > 0 && autres.length > 0
+    for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
+    if (colonnes) b.push({ b: blocEnColonnes(cles, autres, s, g), gap: g, apresHero: false })
     const liste = blocDeListe(s)
     if (liste) b.push({ b: liste, gap: g * 1.2, apresHero: false })
     for (const l of apres) b.push({ b: blocDeTexte(l, s), gap: g, apresHero: false })
@@ -353,7 +436,8 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   // En story, le cadre va de bord à bord (v513) : la zone sûre n'a plus à garder
   // d'air pour lui, le contenu peut la remplir — c'est là que les titres grandissent.
   const story = F.zoneHaut > 0
-  const cible = story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
+  // Écartée, la composition garde du vide entre sa tête et son pied : c'est lui qui fait l'affiche.
+  const cible = mep === "ecarte" ? REMPLISSAGE_ECARTE : story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
   let s = 1
   let c = construire(1)
   if (c.besoin > c.dispo || c.coupe) {
@@ -382,18 +466,25 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   }
   const { blocs, pied, dispo } = c
 
+  const filet = t.bandeau ? undefined : t.filet
   const filetH = t.filet ? 0.012 : 0
   const contenuH = blocs.reduce((a, x, i) => a + x.b.h + (i < blocs.length - 1 ? x.gap : 0), 0) + filetH
-  let y = vertical === "haut" ? zone.y : vertical === "bas" ? zone.y + Math.max(0, dispo - contenuH) : zone.y + Math.max(0, (dispo - contenuH) / 2)
+  // ÉCARTÉE (v515) : la tête part du haut, le reste se cale en bas.
+  const iTitre = blocs.findIndex(x0 => x0.apresHero)
+  const coupe = mep === "ecarte" && iTitre >= 0 ? (t.coupure === "avant-titre" ? iTitre : iTitre + 1) : -1
+  const ecarte = coupe > 0 && coupe < blocs.length
+  const hauteurDepuis = (k: number) => blocs.slice(k).reduce((a, x0, i, r) => a + x0.b.h + (i < r.length - 1 ? x0.gap : 0), 0) + (iTitre >= k ? filetH : 0)
+  let y = ecarte || vertical === "haut" ? zone.y : vertical === "bas" ? zone.y + Math.max(0, dispo - contenuH) : zone.y + Math.max(0, (dispo - contenuH) / 2)
   const sortie: Element[] = [...decor]
   for (const [i, x0] of blocs.entries()) {
+    if (ecarte && i === coupe) y = Math.max(y, zone.y + dispo - hauteurDepuis(coupe))
     sortie.push(...x0.b.poser(y))
     y += x0.b.h
-    if (x0.apresHero && t.filet) {
-      const fw = t.filet.largeur
-      sortie.push({ id: "trait", libelle: "Filet", genre: "trait", x: align === "left" ? x : x + (w - fw) / 2, y: y + x0.gap * 0.45, w: fw, h: t.filet.epaisseur ?? 0.003, fond: t.filet.couleur, verrouille: true })
-      y += filetH
+    if (x0.apresHero && filet) {
+      const fw = filet.largeur
+      sortie.push({ id: "trait", libelle: "Filet", genre: "trait", x: align === "left" ? x : x + (w - fw) / 2, y: y + x0.gap * 0.45, w: fw, h: filet.epaisseur ?? 0.003, fond: filet.couleur, verrouille: true })
     }
+    if (x0.apresHero) y += filetH
     if (i < blocs.length - 1) y += x0.gap
   }
   sortie.push(...pied.poser(zone.y + zone.h - pied.h))

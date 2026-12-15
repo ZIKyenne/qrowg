@@ -12,7 +12,7 @@ const LARGEUR: Record<FormatId, number> = { story: 96, rappel: 96, post: 150, a4
 /** Un logo d'essai (disque clair sur fond rouge), en données inline : aucun réseau. */
 const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAABM0lEQVR4nO3cwVFDMRBEQYfgSMg/BKfhDLhwdwYuQLs7+6GrXgCaPku6Pe4fetMtfoLlAQIECBCgxQECBAgQoMUBAgQIEKDFAQJ0XaCvz+f3+0dAP3KJS80BHbqkpIaAynXGjNqBmmjGmHqBBnS6jbqAxmi6mVqAIjpNRvVAQZ0Oo2KguE65USVQ3KXDCNAUUFykyagGKG7RZwSoHyiu0Gp0ChTf320ECFAQKL58wAgQoBRQfPOMESBAgAABArQhQIAAAQK0OECAAP0poGsZ/XojIEBBoKsYnQwEBCgLtN/ocJ3bHYA2AO00KtnljiKgPUB7jAoXuWk/DuStxl6jjiHei0WBvDgMMw2c3KvnNUBVUsOn9fPCYqBLBAgQIECAFgcIECBAgBYHCBAgQIAWBwjQWS/gYA8J4FfHugAAAABJRU5ErkJggg=="
 
-export default function Planche({ style, logo }: { style: string; logo?: boolean }) {
+export default function Planche({ style, logo, zoom = 1 }: { style: string; logo?: boolean; zoom?: number }) {
   const t = THEMES.find(x => x.id === style) ?? THEMES[0]
   const identite = logo ? { ...IDENTITE, logo: LOGO } : IDENTITE
   const classiques = style === "classiques"
@@ -26,7 +26,7 @@ export default function Planche({ style, logo }: { style: string; logo?: boolean
               <span style={{ width: 90, fontSize: 11, flexShrink: 0 }}>{LIBELLE_USAGE[u]}</span>
               {formatsDansLOrdre(m.formats).map(f => (
                 <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={faitsDExemple(u, identite)} largeur={LARGEUR[f] ?? 120} />
+                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={faitsDExemple(u, identite)} largeur={(LARGEUR[f] ?? 120) * zoom} />
                   <figcaption style={{ fontSize: 9 }}>{FORMATS[f].libelle}</figcaption>
                 </figure>
               ))}

@@ -185,3 +185,80 @@ describe("le logo du commerce", () => {
     expect(double.elements.some(x => x.id === "logo")).toBe(false)
   })
 })
+
+// ── Les mises en page (v515) ─────────────────────────────────────────────────
+// Avant : une seule structure pour dix-huit styles (tout empilé, le plus souvent
+// centré). Chaque structure est vérifiée ici sur ce qu'elle POSE, pas sur son nom.
+describe("les mises en page", () => {
+  const scene = (id: string, usage: string, f: FormatId, jeu = DENSE) => sceneDuProjet(modele(`${id}-${usage}`, usage as never)!, f, faits(usage, f, jeu[usage]), RF)
+  const el = (s: ReturnType<typeof scene>, id: string) => s.elements.find(x => x.id === id)!
+  const basDuTexte = (x: { y: number; h: number; lignes: string[]; taille: number; interligne: number }) => x.y + (x.h + x.lignes.length * x.taille * x.interligne) / 2
+
+  it("écartée : la tête en haut, le reste calé en bas, du vide entre les deux", () => {
+    for (const f of ["story", "post", "a4"] as const) {
+      const s = scene("affiche", "soiree", f, CREUX)
+      const titre = el(s, "titre"), date = el(s, "date_phrase")
+      expect(date.y - basDuTexte(titre), `affiche/${f}`).toBeGreaterThan(0.06 * s.h)
+      // Coupée AVANT le titre : l'étiquette reste seule en haut, le titre descend avec la suite.
+      const g = scene("galerie", "soiree", f, DENSE)
+      expect(el(g, "titre").y - basDuTexte(el(g, "etiquette")), `galerie/${f}`).toBeGreaterThan(0.03 * g.h)
+    }
+  })
+
+  it("deux colonnes : la date à gauche, le texte à droite, un filet entre les deux ; une liste reste empilée", () => {
+    for (const f of ["story", "post", "a4"] as const) {
+      const s = scene("editorial", "soiree", f)
+      const date = el(s, "date_phrase"), texte = el(s, "description"), filet = el(s, "col_filet")
+      expect(date.x + date.w, f).toBeLessThanOrEqual(filet.x)
+      expect(filet.x + filet.w, f).toBeLessThanOrEqual(texte.x)
+      expect(Math.abs(date.y - texte.y), f).toBeLessThan(2)
+      expect(filet.w, f).toBeLessThan(0.01 * s.w)
+      // Le titre garde toute la largeur.
+      expect(el(s, "titre").w, f).toBeGreaterThan(date.w * 2)
+    }
+    expect(scene("editorial", "programme", "post").elements.some(x => x.id === "col_filet")).toBe(false)
+    // Sans texte à mettre en face de la date, pas de colonne vide.
+    expect(scene("editorial", "soiree", "post", CREUX).elements.some(x => x.id === "col_filet")).toBe(false)
+  })
+
+  it("la date ou le prix en bloc : le texte est dans sa boîte et s'y lit à 4,5:1", () => {
+    for (const [id, usage, champ] of [["fournil", "plat", "prix"], ["retro", "soiree", "date_phrase"], ["snack", "cocktail", "prix"], ["ardoise", "plat", "prix"], ["terroir", "fermeture", "reouverture"], ["billet", "soiree", "date_phrase"]] as const) {
+      for (const f of ["story", "post", "a4"] as const) {
+        const s = scene(id, usage, f)
+        const boite = el(s, "cle_fond"), t = el(s, champ)
+        const ctx = `${id}/${usage}/${f}`
+        expect(t.x >= boite.x - 1 && t.x + t.w <= boite.x + boite.w + 1 && t.y >= boite.y - 1 && t.y + t.h <= boite.y + boite.h + 1, ctx).toBe(true)
+        expect(boite.x >= 0 && boite.x + boite.w <= s.w, ctx).toBe(true)
+        // Encadré, le bloc n'a pas de fond : ce qui est dessous est déjà jugé par le test de lisibilité.
+        if (boite.fond) expect(rapportContraste(t.couleur, boite.fond) ?? 0, ctx).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+    // Un style sans bloc n'en pose pas.
+    expect(scene("palace", "plat", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
+  })
+
+  it("le titre sur sa bande : de bord à bord, le titre dedans et lisible", () => {
+    for (const f of ["story", "post", "a4"] as const) {
+      const s = scene("pop", "soiree", f)
+      const bande = el(s, "bandeau"), titre = el(s, "titre")
+      expect(bande.x, f).toBe(0)
+      expect(bande.w, f).toBe(s.w)
+      expect(titre.y >= bande.y && basDuTexte(titre) <= bande.y + bande.h, f).toBe(true)
+      expect(rapportContraste(titre.couleur, bande.fond!) ?? 0, f).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it("la date en tête : au-dessus du titre pour une soirée, jamais pour une fermeture", () => {
+    for (const id of ["billet", "grand-cru"]) {
+      const s = scene(id, "soiree", "post")
+      expect(el(s, "date_phrase").y, id).toBeLessThan(el(s, "titre").y)
+      const fe = scene(id, "fermeture", "post")
+      expect(el(fe, "reouverture").y, id).toBeGreaterThan(el(fe, "periode").y)
+    }
+  })
+
+  it("les styles ne partagent plus une seule structure", () => {
+    const signature = (t: (typeof THEMES)[number]) => [t.miseEnPage ?? "pile", t.coupure ?? "", t.cle?.forme ?? "", t.bandeau ? "bande" : "", t.dateEnTete ? "date" : "", t.align, t.vertical, t.photo].join("|")
+    expect(new Set(THEMES.map(signature)).size).toBeGreaterThanOrEqual(14)
+  })
+})

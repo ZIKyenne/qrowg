@@ -78,6 +78,7 @@ const affiche: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "haut",
+  miseEnPage: "ecarte",
   filet: { couleur: "primaire", largeur: 0.3, epaisseur: 0.008 },
   marge: { x: 0.08, y: 0.05 },
   decor: (f, c) => {
@@ -145,6 +146,7 @@ const ardoise: Theme = {
   },
   etiquette: { forme: "filet", trait: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  cle: { forme: "encadre", trait: "primaire" },
   filet: { couleur: "primaire", largeur: 0.2, epaisseur: 0.004 },
   marge: { x: 0.13, y: 0.04 },
   decor: (f, c) => {
@@ -177,6 +179,7 @@ const editorial: Theme = {
   },
   etiquette: { forme: "filet", trait: "primaire" },
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
+  miseEnPage: "colonnes",
   marge: { x: 0.09, y: 0.06 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0)
@@ -206,6 +209,7 @@ const pop: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "accent", photo: "haut",
+  bandeau: { fond: "primaire", texte: "fond" },
   marge: { x: 0.12, y: 0.04 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -240,7 +244,10 @@ const suisse: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "left", vertical: "bas", liste: "colonnes", separateur: "texte", photo: "haut",
+  miseEnPage: "ecarte", coupure: "avant-titre",
   marge: { x: 0.08, y: 0.03 },
+  // Hors story, le carré et son filet occupent le haut : l'étiquette commence dessous.
+  reserve: f => (f === "story" || f === "rappel" ? {} : { haut: 0.16 * A(f) + 0.02 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0)
     return [
@@ -269,6 +276,7 @@ const terroir: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  cle: { forme: "encadre", trait: "primaire", pilule: true },
   filet: { couleur: "accent", largeur: 0.16, epaisseur: 0.003 },
   marge: { x: 0.13, y: 0.045 },
   decor: (f, c) => {
@@ -336,6 +344,7 @@ const retro: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }),
   decor: f => {
     const y = f === "story" || f === "rappel" ? 0.86 : 0.915
@@ -368,6 +377,7 @@ const galerie: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  miseEnPage: "ecarte", coupure: "avant-titre",
   filet: { couleur: "texte", largeur: 0.08, epaisseur: 0.0015 },
   marge: { x: 0.13, y: 0.05 },
   decor: (f, c) => {
@@ -425,6 +435,7 @@ const billet: Theme = {
   },
   etiquette: { forme: "contour", trait: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  dateEnTete: true, cle: { forme: "encadre", trait: "primaire" },
   marge: { x: 0.15, y: 0.04 },
   reserve: { haut: 0.08 },
   decor: (f, c) => {
@@ -461,6 +472,7 @@ const riviera: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  miseEnPage: "ecarte",
   filet: { couleur: "accent", largeur: 0.14, epaisseur: 0.003 },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.1 }),
   decor: f => {
@@ -494,6 +506,7 @@ const fournil: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
   marge: { x: 0.13, y: 0.05 },
   decor: (f, c) => {
@@ -529,6 +542,7 @@ const grandCru: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  dateEnTete: true,
   filet: { couleur: "primaire", largeur: 0.06, epaisseur: 0.002 },
   marge: { x: 0.17, y: 0.05 },
   reserve: { haut: 0.05, bas: 0.03 },
@@ -564,6 +578,7 @@ const snack: Theme = {
   },
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  cle: { forme: "plein", fond: "accent", texte: "primaire" },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }),
   decor: (f, c) => {
     // Le damier du diner, en haut et en bas : douze carreaux par rangée.
