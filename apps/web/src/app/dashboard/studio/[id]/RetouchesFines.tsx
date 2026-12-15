@@ -68,13 +68,16 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
             })()}
             {elements.find(x => x.id === selection)?.genre === "photo" && (() => {
               const c = retoucheCourante.cadrage ?? { x: 0.5, y: 0.5 }
-              const cadrer = (dx: number, dy: number) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)) } })
+              const zoom = c.zoom ?? 1
+              const cadrer = (dx: number, dy: number, dz = 0) => retoucher({ cadrage: { x: Math.min(1, Math.max(0, c.x + dx)), y: Math.min(1, Math.max(0, c.y + dy)), zoom: Math.round(Math.min(3, Math.max(1, zoom + dz)) * 100) / 100 } })
               return (
                 <div role="group" aria-label="Cadrage de la photo" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 8 }}>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(0, -0.1)}>Voir plus haut</Button>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(0, 0.1)}>Voir plus bas</Button>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(-0.1, 0)}>Voir à gauche</Button>
                   <Button size="sm" variant="secondary" onClick={() => cadrer(0.1, 0)}>Voir à droite</Button>
+                  <Button size="sm" variant="secondary" disabled={zoom >= 3} onClick={() => cadrer(0, 0, 0.25)}>Zoomer</Button>
+                  <Button size="sm" variant="secondary" disabled={zoom <= 1} onClick={() => cadrer(0, 0, -0.25)}>Dézoomer</Button>
                 </div>
               )
             })()}

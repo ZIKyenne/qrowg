@@ -390,3 +390,94 @@ describe("le prix et la date en vedette", () => {
     expect(rappel.elements.some(x => x.id.startsWith("cal_"))).toBe(false)
   })
 })
+
+// ── La photo mise en valeur (v518) ───────────────────────────────────────────
+describe("la photo mise en valeur", () => {
+  const PHOTO = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/salle.jpg"
+  const scene = (id: string, f: FormatId, plus: Record<string, string> = {}, jeu = DENSE) => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, f, { ...faits("soiree", f, jeu.soiree), photo: PHOTO, ...plus }, RF)
+  /** Une couche pleine et opaque : aplat sans dégradé, ou dégradé dont toutes les couleurs sont opaques. */
+  const opaque = (x: { fond: string | null; degrade?: string; opacite?: number; genre: string }) =>
+    x.genre !== "texte" && x.genre !== "dessin" && (x.opacite ?? 1) === 1 && (x.degrade ? [...x.degrade.matchAll(/rgba\([^)]*,\s*([\d.]+)\)/g)].every(m => +m[1] === 1) : !!x.fond)
+
+  it("chaque style, chacune de ses places, tous formats : une photo, rien de coupé ni sous Instagram, et JAMAIS recouverte par un aplat du décor", async () => {
+    const { placesDePhoto } = await import("./composition")
+    for (const t of THEMES) for (const place of placesDePhoto(t)) for (const f of ["story", "post", "a4"] as const) for (const [nomJeu, jeu] of [["dense", DENSE], ["creux", CREUX]] as const) {
+      const s = scene(t.id, f, { photo_place: place }, jeu)
+      const ctx = `${t.id}/${place}/${f}/${nomJeu}`
+      const photos = s.elements.filter(x => x.genre === "photo" && x.id === "photo")
+      expect(photos.length, ctx).toBe(1)
+      const p = photos[0], i = s.elements.indexOf(p)
+      expect(controlesDeScene(s).filter(a => a.niveau === "bloquant" || f === "story"), ctx).toEqual([])
+      // Ce qui est peint APRÈS la photo ne la cache pas : mesuré sur une grille de points.
+      let caches = 0, total = 0
+      for (let a = 0.1; a < 1; a += 0.2) for (let b = 0.1; b < 1; b += 0.2) {
+        const px = p.x + p.w * a, py = p.y + p.h * b
+        total++
+        if (s.elements.slice(i + 1).some(x => opaque(x) && px >= x.x && px <= x.x + x.w && py >= x.y && py <= x.y + x.h)) caches++
+      }
+      expect(caches / total, `${ctx} : photo recouverte`).toBeLessThan(0.5)
+      if (place === "bord") expect([p.x, p.y, p.w], ctx).toEqual([0, 0, s.w])
+      if (place === "plein") expect([p.x, p.y, p.w, p.h], ctx).toEqual([0, 0, s.w, s.h])
+      if (place === "medaillon") {
+        expect(Math.abs(p.w - p.h), ctx).toBeLessThan(1.5)
+        expect(Math.abs(p.rayon - p.w / 2), ctx).toBeLessThan(1)
+        for (const x of s.elements) if (x.genre === "texte" && x.lignes.length) {
+          const hT = x.lignes.length * x.taille * x.interligne
+          expect(chevauche(p, { x: x.x, y: x.y + Math.max(0, (x.h - hT) / 2), w: x.w, h: hT }), `${ctx} : photo × ${x.id}`).toBe(false)
+        }
+      }
+    }
+  })
+
+  it("une place que le style n'ouvre pas est ignorée : il garde la sienne", async () => {
+    const { placesDePhoto } = await import("./composition")
+    const billet = themeDe("billet")!
+    expect(placesDePhoto(billet)).not.toContain("plein")
+    const de = (plus: Record<string, string>) => { const p = scene("billet", "post", plus).elements.find(x => x.id === "photo")!; return [p.x, p.y, p.w, p.h] }
+    expect(de({ photo_place: "plein" })).toEqual(de({}))
+    expect(de({ photo_place: "n'importe quoi" })).toEqual(de({}))
+    // Le bandeau et le médaillon restent dans les marges : permis partout.
+    for (const t of THEMES) expect(placesDePhoto(t), t.id).toEqual(expect.arrayContaining(["haut", "medaillon", t.photo]))
+  })
+
+  it("le rendu : celui du style par défaut, celui du gérant s'il en choisit un", () => {
+    const photo = (id: string, plus: Record<string, string> = {}) => scene(id, "post", plus).elements.find(x => x.id === "photo")!.photo!
+    expect(photo("palace").nb).toBeUndefined()
+    expect(photo("palace").voile).toBeUndefined()
+    expect(photo("palace", { photo_effet: "nb" }).nb).toBe(true)
+    expect(photo("palace", { photo_effet: "nb" }).voile).toBeUndefined()
+    const teinte = photo("palace", { photo_effet: "teinte" })
+    expect(teinte.nb).toBe(true)
+    expect(teinte.voile).toMatch(/^rgba\(\d+, ?\d+, ?\d+, ?0\.4\)$/)
+    // Suisse est en noir et blanc de lui-même ; « en couleurs » le lui retire.
+    expect(photo("suisse").nb).toBe(true)
+    expect(photo("suisse", { photo_effet: "couleur" }).nb).toBeUndefined()
+    expect(photo("suisse", { photo_effet: "<script>" }).nb).toBe(true)
+    // Un modèle classique reçoit l'effet lui aussi.
+    const classique = MODELES.find(m => !m.theme && m.usage === "soiree" && m.disposition("post", undefined, { photo: true }).some(e => e.genre === "photo"))
+    if (classique) {
+      const s = sceneDuProjet(classique, "post", { ...faits("soiree", "post", DENSE.soiree), photo: PHOTO, photo_effet: "nb" }, RF)
+      expect(s.elements.find(x => x.genre === "photo" && x.id === "photo")?.photo?.nb).toBe(true)
+    }
+  })
+
+  it("le zoom : retenu entre 1 et 3, absent quand il vaut 1", () => {
+    const m = modele("palace-soiree", "soiree")!
+    const fx = { ...faits("soiree", "post", DENSE.soiree), photo: PHOTO }
+    const zoom = (z: number | undefined) => sceneDuProjet(m, "post", fx, RF, { post: { photo: { cadrage: { x: 0.2, y: 0.8, ...(z === undefined ? {} : { zoom: z }) } } } }).elements.find(x => x.id === "photo")!.photo!
+    expect(zoom(undefined).zoom).toBeUndefined()
+    expect(zoom(1).zoom).toBeUndefined()
+    expect(zoom(2).zoom).toBe(2)
+    expect(zoom(99).zoom).toBe(3)
+    expect([zoom(2).x, zoom(2).y]).toEqual([0.2, 0.8])
+  })
+
+  it("« Coucher de soleil » : son ciel ne cache plus la photo", () => {
+    const s = scene("soleil", "post")
+    const ciel = s.elements.find(x => x.id === "d_ciel")!
+    expect(opaque(ciel)).toBe(false)
+    // Sans photo, le ciel reste plein.
+    const sans = sceneDuProjet(modele("soleil-soiree", "soiree")!, "post", faits("soiree", "post", DENSE.soiree), RF)
+    expect(opaque(sans.elements.find(x => x.id === "d_ciel")!)).toBe(true)
+  })
+})

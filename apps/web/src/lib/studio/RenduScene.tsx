@@ -48,8 +48,18 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
           return (
             <div key={e.id} data-element={e.id} style={{ ...base, ...contour, backgroundColor: e.fond ?? "transparent", borderRadius: e.rayon * k, overflow: "hidden" }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- le moteur serveur ne connaît que <img> */}
-              {photoAffichable(e.photo.src) && <img src={e.photo.src} alt="" width={Math.round(e.w * k)} height={Math.round(e.h * k)}
-                style={{ width: e.w * k, height: e.h * k, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%` }} />}
+              {photoAffichable(e.photo.src) && (() => {
+                // Zoom (v518) : la photo déborde de son cadre, décalée pour garder visible le point choisi.
+                const z = e.photo.zoom ?? 1, w = e.w * k * z, h = e.h * k * z
+                return <img src={e.photo.src} alt="" width={Math.round(w)} height={Math.round(h)}
+                  style={{
+                    width: w, height: h, objectFit: "cover", objectPosition: `${Math.round(e.photo.x * 100)}% ${Math.round(e.photo.y * 100)}%`,
+                    ...(z > 1 ? { position: "absolute" as const, left: -(w - e.w * k) * e.photo.x, top: -(h - e.h * k) * e.photo.y } : {}),
+                    // Noir et blanc : le moteur du fichier connaît ce filtre (vérifié sur un vrai PNG), pas les modes de fusion.
+                    ...(e.photo.nb ? { filter: "grayscale(1)" } : {}),
+                  }} />
+              })()}
+              {photoAffichable(e.photo.src) && e.photo.voile && <div style={{ position: "absolute", left: 0, top: 0, width: e.w * k, height: e.h * k, backgroundColor: e.photo.voile }} />}
             </div>
           )
         }

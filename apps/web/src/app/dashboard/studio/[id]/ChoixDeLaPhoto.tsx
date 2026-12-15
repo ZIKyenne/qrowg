@@ -8,13 +8,19 @@ import { Button } from "@/components/ui/Button"
 import Vignette from "@/components/Vignette"
 import { ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import type { PageVue } from "./EditeurStudio"
+import type { PlaceDePhoto } from "@/lib/studio/banque/composition"
+
+const PLACES: Record<PlaceDePhoto, string> = { haut: "En bandeau", medaillon: "En médaillon", bord: "En tête, bord à bord", plein: "En fond" }
+const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", "Teinte du style"]] as const
 
 const MUTED = "var(--muted)"
 
-export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onProposee, choisir }: {
+export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onProposee, choisir, places, placeDuStyle, effetDuStyle }: {
+  /** Les places que le style accepte (vide : un modèle classique, à place fixe), celle qu'il prend seul, et son rendu. */
+  places: readonly PlaceDePhoto[]; placeDuStyle: PlaceDePhoto | null; effetDuStyle: "nb" | "teinte" | null
   page: PageVue | null; faits: Record<string, string>; fige: boolean; enCours: boolean
   proposee: string | null; onProposee: (src: string | null) => void
-  choisir: (c: { photo: string; attestation?: boolean }) => void
+  choisir: (c: { photo?: string; attestation?: boolean; photoPlace?: string; photoEffet?: string }) => void
 }) {
   return (
     <div role="region" aria-labelledby="mp-photo" style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
@@ -31,6 +37,29 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
             ))}
           </div>
         ) : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Aucune photo publiée sur votre page. Sans photo, l&apos;annonce garde une mise en page complète.</p>}
+      {faits.photo && !proposee && (() => {
+        const place = (places as readonly string[]).includes(faits.photo_place) ? faits.photo_place : placeDuStyle
+        const effet = faits.photo_effet === "couleur" || faits.photo_effet === "nb" || faits.photo_effet === "teinte" ? faits.photo_effet : effetDuStyle ?? "couleur"
+        return (
+          <>
+            {places.length > 1 && (
+              <div role="group" aria-label="Place de la photo" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <span style={{ fontSize: 13, color: MUTED, width: "100%" }}>Sa place</span>
+                {places.map(pl => (
+                  <Button key={pl} size="sm" variant={place === pl ? "secondary" : "ghost"} aria-pressed={place === pl} disabled={fige || enCours} onClick={() => choisir({ photoPlace: pl })}>{place === pl ? "✓ " : ""}{PLACES[pl]}</Button>
+                ))}
+              </div>
+            )}
+            <div role="group" aria-label="Rendu de la photo" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <span style={{ fontSize: 13, color: MUTED, width: "100%" }}>Son rendu</span>
+              {EFFETS.map(([id, nom]) => (
+                <Button key={id} size="sm" variant={effet === id ? "secondary" : "ghost"} aria-pressed={effet === id} disabled={fige || enCours} onClick={() => choisir({ photoEffet: id })}>{effet === id ? "✓ " : ""}{nom}</Button>
+              ))}
+            </div>
+            <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pour recadrer ou zoomer : « Retouches », puis touchez la photo.</p>
+          </>
+        )
+      })()}
       {proposee && (
         <div role="group" aria-label="Droits sur la photo" className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
           <p style={{ margin: 0 }}>{ATTESTATION_PHOTO}</p>

@@ -19,11 +19,13 @@ import { ChoixDuStyle } from "../GalerieDesStyles"
 import { RetouchesFines } from "./RetouchesFines"
 import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
 import type { PageVue } from "./EditeurStudio"
+import { themeDe } from "@/lib/studio/banque"
+import { placesDePhoto } from "@/lib/studio/banque/composition"
 
 const MUTED = "var(--muted)"
 const section = { display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }
 
-type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }
+type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean; photoPlace?: string; photoEffet?: string }
 
 export function PanneauStyle(p: {
   usage: Usage; actif: boolean; identite: Identite; page: PageVue | null
@@ -41,6 +43,7 @@ export function PanneauStyle(p: {
   const [styles, setStyles] = useState(false)
   const plusieursStyles = modelesDeLUsage(p.usage).length > 1
   const essai = p.versModele ? modele(p.versModele, p.usage) : null
+  const theme = themeDe(p.modeleCourant.theme)
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {plusieursStyles && (
@@ -89,7 +92,8 @@ export function PanneauStyle(p: {
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>L&apos;image de profil de votre page, posée près du nom de votre commerce.</p>
         </div>
       )}
-      {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr} />}
+      {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr}
+        places={theme ? placesDePhoto(theme) : []} placeDuStyle={theme?.photo ?? null} effetDuStyle={theme?.photoEffet ?? null} />}
 
       {/* Pour le seul format ouvert : l'affiche imprimée, sur l'A4 ; ailleurs, un lien qui ouvre l'A4. */}
       {p.modeleCourant.formats.includes("a4") && (p.format === "a4" ? (

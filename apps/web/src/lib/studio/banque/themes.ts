@@ -50,6 +50,8 @@ const neon: Theme = {
   } satisfies Textes,
   etiquette: { forme: "contour", trait: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  photoEffet: "teinte",
+  photosPossibles: ["plein", "bord"],
   picto: { couleur: "accent" },
   marge: { x: 0.14, y: 0.03 },
   decor: (f, c) => {
@@ -84,7 +86,8 @@ const affiche: Theme = {
     signature: ST("titre", 0.042, "texte", { majuscules: true, espacement: 0.03 }),
   },
   etiquette: { forme: "pastille", fond: "accent" },
-  align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "haut",
+  align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "bord",
+  photosPossibles: ["plein", "bord"],
   cle: { forme: "macaron", dents: 16, fond: "primaire", texte: "fond" }, calendrier: {},
   miseEnPage: "ecarte",
   filet: { couleur: "primaire", largeur: 0.3, epaisseur: 0.008 },
@@ -187,7 +190,8 @@ const editorial: Theme = {
     signature: ST("corps", 0.023, "texte", { majuscules: true, espacement: 0.22, poids: 600 }),
   },
   etiquette: { forme: "filet", trait: "primaire" },
-  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
+  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "bord",
+  photosPossibles: ["plein", "bord"],
   miseEnPage: "colonnes",
   marge: { x: 0.09, y: 0.06 },
   decor: (f, c) => {
@@ -256,6 +260,8 @@ const suisse: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "left", vertical: "bas", liste: "colonnes", separateur: "texte", photo: "haut",
+  photoEffet: "nb",
+  photosPossibles: ["plein", "bord"],
   calendrier: {},
   miseEnPage: "ecarte", coupure: "avant-titre",
   marge: { x: 0.08, y: 0.03 },
@@ -289,7 +295,7 @@ const terroir: Theme = {
     signature: ST("titre", 0.042, "texte"),
   },
   etiquette: { forme: "texte" },
-  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "accent" },
   cle: { forme: "encadre", trait: "primaire", pilule: true },
   filet: { couleur: "accent", largeur: 0.16, epaisseur: 0.003 },
@@ -324,6 +330,7 @@ const soleil: Theme = {
   },
   etiquette: { forme: "contour", trait: "texte" },
   align: "center", vertical: "bas", liste: "colonnes", separateur: "discret", photo: "plein",
+  photosPossibles: ["bord"],
   marge: { x: 0.11, y: 0.03 },
   decor: (f, c) => {
     // En story, le soleil plus petit et plus haut : à la taille du post, il descendait sur l'étiquette.
@@ -331,7 +338,9 @@ const soleil: Theme = {
     const cy = story ? c.haut - 0.01 : c.haut + 0.02
     const r = story ? 0.17 : 0.24
     return [
-      D({ id: "d_ciel", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { de: "fond", vers: "surface", angle: 180 } }),
+      // Avec une photo, le ciel devient un voile : opaque, il la recouvrait entièrement — la photo
+      // choisie n'apparaissait jamais dans ce style (vu sur planche, v518).
+      D({ id: "d_ciel", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { de: "fond", vers: "surface", angle: 180, ...(c.photo ? { deOpacite: 0.3, versOpacite: 0.88 } : {}) } }),
       ...(c.photo ? [] : [
         rond("d_halo", f, 0.5, cy, r * 1.9, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.3, versOpacite: 0 } }),
         rond("d_soleil", f, 0.5, cy, r, { fond: "primaire", degrade: { de: "primaire", vers: "fond", angle: 180, deOpacite: 0.95, versOpacite: 0.1 } }),
@@ -394,6 +403,7 @@ const galerie: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  photosPossibles: ["plein", "bord"],
   miseEnPage: "ecarte", coupure: "avant-titre",
   filet: { couleur: "texte", largeur: 0.08, epaisseur: 0.0015 },
   marge: { x: 0.13, y: 0.05 },
@@ -426,6 +436,7 @@ const pleinCadre: Theme = {
   },
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "plein",
+  photosPossibles: ["bord"],
   cle: { forme: "bandeau", fond: "primaire", texte: "fond" },
   marge: { x: 0.09, y: 0.03 },
   decor: (f, c) => c.photo ? [] : [
@@ -527,7 +538,7 @@ const fournil: Theme = {
     signature: ST("accent", 0.032, "primaire", { majuscules: true, espacement: 0.2 }),
   },
   etiquette: { forme: "texte" },
-  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "primaire" },
   cle: { forme: "macaron", fond: "primaire", texte: "fond", pilule: true },
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
@@ -564,7 +575,7 @@ const grandCru: Theme = {
     signature: ST("corps", 0.022, "primaire", { majuscules: true, espacement: 0.32, poids: 600 }),
   },
   etiquette: { forme: "texte" },
-  align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "medaillon",
   dateEnTete: true,
   filet: { couleur: "primaire", largeur: 0.06, epaisseur: 0.002 },
   marge: { x: 0.17, y: 0.05 },
@@ -637,7 +648,8 @@ const salon: Theme = {
     signature: ST("accent", 0.022, "texte", { majuscules: true, espacement: 0.3, poids: 600 }),
   },
   etiquette: { forme: "texte" },
-  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
+  align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "medaillon",
+  photosPossibles: ["plein", "bord"],
   filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.002 },
   marge: { x: 0.12, y: 0.05 },
   decor: (f, c) => {

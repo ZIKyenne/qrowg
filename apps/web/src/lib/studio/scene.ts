@@ -51,6 +51,9 @@ export type Element = {
   id: string
   libelle: string
   genre: "texte" | "cadre" | "trait" | "pastille" | "photo" | "qr" | "dessin"
+  /** Photo (v518) : en noir et blanc, ou en noir et blanc sous un voile de la couleur `teinte` (défaut : primaire). */
+  effet?: "nb" | "teinte"
+  teinte?: Role
   /** Dessin vectoriel (v516) : sa désignation dans `dessins.ts` (« picto:verre », « eclat:12 »…), peint en `couleur`. */
   dessin?: string
   /** Texte lié à un fait (`periode`, `nom`…) ou texte fixe. */
@@ -104,7 +107,7 @@ export type Element = {
 
 /** Ce que le gérant a changé sur UN format : jamais les faits, seulement la disposition. */
 /** `cadrage` : le point de la photo gardé visible (0 à 1 sur chaque axe). */
-export type Retouche = { dx?: number; dy?: number; echelle?: number; masque?: boolean; align?: "left" | "center" | "right"; cadrage?: { x: number; y: number } }
+export type Retouche = { dx?: number; dy?: number; echelle?: number; masque?: boolean; align?: "left" | "center" | "right"; cadrage?: { x: number; y: number; /** Agrandissement de la photo dans son cadre (1 à 3). */ zoom?: number } }
 export type Retouches = Partial<Record<FormatId, Record<string, Retouche>>>
 
 export type ElementPose = {
@@ -133,7 +136,7 @@ export type ElementPose = {
   /** Le texte n'a pas tenu, même réduit : il a été coupé. */
   deborde: boolean
   /** Photo : son adresse et le point gardé visible. */
-  photo?: { src: string; x: number; y: number }
+  photo?: { src: string; x: number; y: number; /** Agrandissement (1 = la photo remplit juste son cadre). */ zoom?: number; nb?: boolean; /** Voile de couleur posé sur la photo (rgba). */ voile?: string }
   /** Dessin : son tracé, plein ou au trait, déjà résolu (jamais une saisie). */
   dessin?: { vbW: number; vbH: number; chemin: string; plein: boolean; trait: number }
   /** QR : matrice vectorielle et couleurs (foncé sur clair). */
@@ -332,7 +335,12 @@ export function composer(
       espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
       verrouille: !!e.verrouille, deborde: fit.deborde,
       ...(trace ? { dessin: trace } : {}),
-      ...(e.genre === "photo" ? { photo: { src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1) }, fond: e.fond ? c[e.fond] : c.surface } : {}),
+      ...(e.genre === "photo" ? { photo: {
+        src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1),
+        ...((r.cadrage?.zoom ?? 1) > 1 ? { zoom: borne(r.cadrage!.zoom!, 1, 3) } : {}),
+        ...(e.effet ? { nb: true } : {}),
+        ...(e.effet === "teinte" ? { voile: rgba(c[e.teinte ?? "primaire"], 0.4) } : {}),
+      }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }
   return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: lisibles(poses, c.fond, f.w) }

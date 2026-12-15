@@ -17,6 +17,7 @@
 // formats et supports connus). Les phrases rendues sont écrites pour le gérant.
 
 import { revalidatePath } from "next/cache"
+import { EFFETS_DE_PHOTO, PLACES_DE_PHOTO } from "@/lib/studio/banque/composition"
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
 import { assurerExport, assurerSupports, cleDansLaPage, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
 import { isoDuJour, type FaitsPublies } from "@/lib/studio/faits"
@@ -97,7 +98,8 @@ async function retouchesValides(brut: unknown, modeleId: string, usage: Usage): 
       if (r.align === "left" || r.align === "center" || r.align === "right") propre.align = r.align
       if (r.cadrage && typeof r.cadrage === "object") {
         const x = nombre(r.cadrage.x, 0, 1), y = nombre(r.cadrage.y, 0, 1)
-        if (x !== undefined && y !== undefined) propre.cadrage = { x, y }
+        const zoom = nombre(r.cadrage.zoom, 1, 3)
+        if (x !== undefined && y !== undefined) propre.cadrage = { x, y, ...(zoom !== undefined && zoom > 1 ? { zoom } : {}) }
       }
       ;((sortie[format as FormatId] ??= {}) as Record<string, Retouche>)[id] = propre
     }
@@ -298,7 +300,7 @@ export async function declarerAlcool(projetId: string, versionAttendue: number):
  * de la page du projet (photos publiées, destination du QR). Rien d'autre
  * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
  */
-export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }): Promise<ReponseProjet> {
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean; photoPlace?: string; photoEffet?: string }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
@@ -314,6 +316,16 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   if (choix.couleurs !== undefined) {
     if (choix.couleurs !== "page" && choix.couleurs !== "") return { ok: false, phrase: "Choix de couleurs inconnu." }
     faits.couleurs = choix.couleurs
+  }
+  // La place et le rendu de la photo (v518) : des valeurs d'une liste fermée. Une place que le style
+  // ne connaît pas est ignorée par la composition, qui garde alors celle du style.
+  if (choix.photoPlace !== undefined) {
+    if (!(PLACES_DE_PHOTO as readonly string[]).includes(choix.photoPlace)) return { ok: false, phrase: "Place de photo inconnue." }
+    faits.photo_place = choix.photoPlace
+  }
+  if (choix.photoEffet !== undefined) {
+    if (!(EFFETS_DE_PHOTO as readonly string[]).includes(choix.photoEffet)) return { ok: false, phrase: "Rendu de photo inconnu." }
+    faits.photo_effet = choix.photoEffet
   }
   if (choix.photo === undefined && choix.qr === undefined && choix.logo === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
   const ctx = await contexteDeLaPage(e, p.page_id)

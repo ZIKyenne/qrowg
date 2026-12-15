@@ -20,6 +20,12 @@ import { pictoPour } from "../dessins"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
 
+/** Où un style peut poser la photo du commerce (v518). */
+export const PLACES_DE_PHOTO = ["haut", "medaillon", "plein", "bord"] as const
+export type PlaceDePhoto = (typeof PLACES_DE_PHOTO)[number]
+/** Le rendu de la photo choisi par le gérant : en couleurs, en noir et blanc, ou teintée à la couleur du style. */
+export const EFFETS_DE_PHOTO = ["couleur", "nb", "teinte"] as const
+
 export type RoleTexte = "etiquette" | "hero" | "titre" | "cle" | "sous" | "texte" | "discret" | "signature"
 
 export type StyleTexte = {
@@ -64,8 +70,20 @@ export type Theme = {
   liste: "colonnes" | "empile"
   /** Séparateur entre les lignes d'une liste. */
   separateur?: Role
-  /** Ce que devient la photo du commerce : en grand derrière le texte, ou en bandeau haut. */
-  photo: "plein" | "haut"
+  /**
+   * Ce que devient la photo du commerce. `haut` : un bandeau dans les marges ; `medaillon` : un
+   * disque en tête de l'annonce ; `plein` : en grand derrière le texte, sous un voile ; `bord` :
+   * de bord à bord en haut, fondue dans le fond.
+   */
+  photo: PlaceDePhoto
+  /**
+   * Les places qu'on peut choisir EN PLUS de celle du style, du bandeau et du médaillon (toujours
+   * permis : ils restent dans les marges). `plein` et `bord` passent SOUS le décor : ne les
+   * ouvrir qu'à un style dont le décor ne couvre pas la photo.
+   */
+  photosPossibles?: readonly PlaceDePhoto[]
+  /** Le rendu de la photo propre au style (absent : en couleurs). */
+  photoEffet?: "nb" | "teinte"
   /** Marges intérieures (fractions de la largeur et de la hauteur), éventuellement par format. */
   marge?: { x: number; y: number } | ((f: FormatId) => { x: number; y: number })
   /** Le fond et les ornements. Toujours `decor: true` et verrouillés. */
@@ -121,6 +139,12 @@ const ELAN_MAX = 1.8
 /** Une mise en page écartée ne remplit pas tout : le vide sépare la tête du reste. */
 const REMPLISSAGE_ECARTE = 0.84
 const ECHELLE_MAX_COLONNES = 1.25
+/**
+ * Jusqu'où un bloc à taille propre (macaron, tuile, médaillon, pictogramme) suit la réduction
+ * de la composition. Trop haut, il ne cède rien : c'est le titre qui rapetisse à sa place
+ * (vu sur « Suisse » avec une photo de bord à bord, v518).
+ */
+const PLANCHER_DES_BLOCS = 0.5
 
 type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lignes: number; echelle?: number; etiquette?: boolean }
 
@@ -147,6 +171,10 @@ const APRES_LISTE: Partial<Record<Usage, Ligne[]>> = {
 const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titre", "titre", 3, { echelle: 1.25 }), L("rappel_heure", "cle", 1, { echelle: 1.2 }), L("infos", "discret", 2)]
 const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement"]
 export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8 }
+
+/** Les places de photo qu'un style accepte : la sienne, le bandeau et le médaillon, et celles qu'il ouvre. */
+export const placesDePhoto = (t: Pick<Theme, "photo" | "photosPossibles">): PlaceDePhoto[] =>
+  PLACES_DE_PHOTO.filter(p => p === t.photo || p === "haut" || p === "medaillon" || (t.photosPossibles ?? []).includes(p))
 
 // ── Mesure : `ajuster` lui-même (scene.ts), donc les vraies chasses ───────────
 
@@ -185,6 +213,9 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   // déjà l'écart, la zone sûre est rendue entière au contenu.
   const marge = F.zoneHaut > 0 ? { x: marge0.x, y: Math.min(marge0.y, MARGE_Y_STORY) } : marge0
   const photo = !!opts.photo && !rappel && AVEC_PHOTO.includes(usage)
+  const place: PlaceDePhoto = placesDePhoto(t).includes(opts.photoPlace as PlaceDePhoto) ? opts.photoPlace as PlaceDePhoto : t.photo
+  const effetPhoto = opts.photoEffet === "couleur" ? undefined : opts.photoEffet === "nb" || opts.photoEffet === "teinte" ? opts.photoEffet : t.photoEffet
+  const laPhoto = (o: { x: number; y: number; w: number; h: number; rayon?: number }): Element => ({ id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", ...o, ...(effetPhoto ? { effet: effetPhoto } : {}) })
   const textes = opts.textes
   const rempli = (l: Ligne) => !textes || !l.champ || !!(textes[l.champ] ?? "").trim()
   const texteDe = (l: Ligne) => (l.champ ? textes?.[l.champ] ?? "Texte d'exemple" : l.texte ?? "")
@@ -195,15 +226,26 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
   const decor = t.decor(format, { photo, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
   let vertical = t.vertical
-  if (photo && t.photo === "haut") {
+  if (photo && place === "haut") {
     const ph = zone.h * (format === "post" ? 0.4 : 0.38)
-    decor.push({ id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: zone.x, y: zone.y, w: zone.w, h: ph, rayon: 0.012 })
+    decor.push(laPhoto({ x: zone.x, y: zone.y, w: zone.w, h: ph, rayon: 0.012 }))
     zone = { ...zone, y: zone.y + ph + 0.025, h: zone.h - ph - 0.025 }
     vertical = "haut"
   }
-  if (photo && t.photo === "plein") {
+  if (photo && place === "bord") {
+    // DE BORD À BORD (v518) : la photo part du haut du format — sous l'interface d'Instagram
+    // en story, elle n'y perd que du ciel — et se fond dans le fond avant le texte.
+    const fin = zone.y + zone.h * (format === "post" ? 0.4 : 0.36)
     decor.unshift(
-      { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: 1, h: 1 },
+      laPhoto({ x: 0, y: 0, w: 1, h: fin }),
+      { id: "d_fondu", libelle: "Fondu", genre: "cadre", x: 0, y: fin - 0.14, w: 1, h: 0.141, fond: "fond", degrade: { vers: "fond", angle: 180, deOpacite: 0, versOpacite: 1 }, decor: true, verrouille: true },
+    )
+    zone = { ...zone, y: fin + 0.015, h: zone.y + zone.h - fin - 0.015 }
+    vertical = "haut"
+  }
+  if (photo && place === "plein") {
+    decor.unshift(
+      laPhoto({ x: 0, y: 0, w: 1, h: 1 }),
       { id: "d_voile", libelle: "Voile", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { vers: "fond", angle: 180, deOpacite: 0.05, versOpacite: 0.94 }, decor: true, verrouille: true },
     )
     zone = { ...zone, y: zone.y + zone.h * 0.4, h: zone.h * 0.6 }
@@ -312,7 +354,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
       // LE MACARON (v517) : le texte doit tenir sur deux lignes dans le disque, à un corps qui se lit.
       if (c.forme === "macaron") {
         const p = POLICES[t.polices[st.police]]
-        const D = 0.29 * W * Math.max(0.8, Math.min(1.3, s)), corps = D * 0.25
+        const D = 0.29 * W * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s)), corps = D * 0.25
         const esp = (st.espacement ?? 0) * corps
         const r = ajuster(sansPictogrammes(texteDe(l)), D * 0.74, Infinity, corps, 2, t.polices[st.police], !!st.majuscules, esp, st.interligne ?? p.interligne, st.poids ?? 400)
         if (!r.deborde && r.taille >= D * 0.15) {
@@ -358,7 +400,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     const m = mesurer(texteDe(l), st, t.polices, w * W, taille, nMax)
     const h = (m.h / H) * 1.04 + 0.5 / H
     // LE TITRE SUR SA BANDE (v515) : un aplat de bord à bord, le titre dedans.
-    if (l.role === "hero" && t.bandeau && !(photo && t.photo === "plein")) {
+    if (l.role === "hero" && t.bandeau && !(photo && place === "plein")) {
       const b = t.bandeau, padY = (m.taille * 0.32) / H, r = b.retrait ?? 0
       return {
         h: h + 2 * padY, corps: m.taille,
@@ -378,7 +420,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
    */
   function blocCalendrier(s: number): Bloc {
     const c = t.calendrier ?? {}
-    const u = 0.25 * Math.max(0.8, Math.min(1.3, s)), uH = (u * W) / H
+    const u = 0.25 * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s)), uH = (u * W) / H
     const xT = t.align === "left" ? x : x + (w - u) / 2
     const heure = !textes || !!(textes.cal_heure ?? "").trim()
     const stH = t.textes.cle, kH = s * echelleTheme * 1.25
@@ -493,8 +535,17 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
     // LE PICTOGRAMME (v516) : au-dessus de tout, aligné comme le texte. Il suit l'échelle sans s'emballer.
+    // LE MÉDAILLON (v518) : la photo dans un disque cerclé, en tête de l'annonce.
+    if (photo && place === "medaillon") {
+      const d = 0.36 * Math.max(PLANCHER_DES_BLOCS, Math.min(1.25, s)), hD = (d * W) / H, a = 0.012, aH = (a * W) / H
+      const xD = t.align === "left" ? x : x + (w - d) / 2
+      b.push({ b: { h: hD, poser: y => [
+        { id: "d_cercle", libelle: "Cercle de la photo", genre: "cadre", x: xD, y, w: d, h: hD, bordure: t.textes.cle.couleur, epaisseur: 0.003, rayon: d / 2, verrouille: true },
+        laPhoto({ x: xD + a, y: y + aH, w: d - 2 * a, h: hD - 2 * aH, rayon: (d - 2 * a) / 2 }),
+      ] }, gap: g * 1.1, apresHero: false })
+    }
     if (t.picto && !photo) {
-      const cote = (t.picto.cote ?? 0.11) * Math.max(0.7, Math.min(1.5, s)), hP = (cote * W) / H
+      const cote = (t.picto.cote ?? 0.11) * Math.max(PLANCHER_DES_BLOCS, Math.min(1.5, s)), hP = (cote * W) / H
       const xP = t.align === "left" ? x : x + (w - cote) / 2
       const p = t.picto
       b.push({ b: { h: hP, poser: y => [{ id: "picto", libelle: "Pictogramme", genre: "dessin", dessin: `picto:${pictoPour(usage, textes)}`, couleur: p.couleur, x: xP, y, w: cote, h: hP }] }, gap: g * 0.9, apresHero: false })

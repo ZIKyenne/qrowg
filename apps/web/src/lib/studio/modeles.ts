@@ -471,7 +471,10 @@ export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet
   const qr = format === "a4" && !!faits.qr
   // La photo choisie EST parfois l'image de profil : on ne la montre pas deux fois.
   const logo = !!(textes.logo ?? "").trim() && textes.logo !== faits.photo
-  const pose = m.disposition(format, lignes, { photo: !!faits.photo, textes, qr, logo })
+  const pose0 = m.disposition(format, lignes, { photo: !!faits.photo, textes, qr, logo, photoPlace: faits.photo_place, photoEffet: faits.photo_effet })
+  // L'effet de la photo (v518) : les styles de la banque le posent eux-mêmes ; un modèle classique le reçoit ici.
+  const effet: "nb" | "teinte" | null = faits.photo_effet === "nb" || faits.photo_effet === "teinte" ? faits.photo_effet : null
+  const pose = effet && !m.theme ? pose0.map(e => (e.genre === "photo" && e.id === "photo" ? { ...e, effet } : e)) : pose0
   // Le logo : les styles de la banque le posent dans leur pied ; les classiques le reçoivent en tête.
   const base = logo && !m.logoInterne && !pose.some(e => e.id === "logo") ? avecLogo(pose, format) : pose
   // Le QR de la page : sur l'affiche imprimée seulement, quand le gérant l'a choisi.

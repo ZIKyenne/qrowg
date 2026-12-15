@@ -206,3 +206,40 @@ describe("dessins : peints par le moteur du fichier", () => {
     expect(partTrame).toBeLessThan(0.3)
   }, 120_000)
 })
+
+// ── La photo dans le fichier (v518) : noir et blanc, teinte, zoom ────────────
+// L'aperçu les fait dans un navigateur ; ici, c'est le moteur du fichier téléchargé.
+describe("photo : rendu et zoom peints par le moteur du fichier", () => {
+  const m = MODELES.find(x => x.id === "palace-soiree")!
+  const rendre = async (plus: Record<string, string>, retouches = {}) => {
+    const scene = sceneDuProjet(m, "post", { ...faitsDe("soiree", RF, "post"), ...plus }, RF, retouches)
+    const p = scene.elements.find(e => e.id === "photo")!
+    const png = lirePng(await rendrePng(scene, undefined, chargeur))
+    const pixel = (a: number, b: number) => { const i = (Math.round(p.y + p.h * b) * png.w + Math.round(p.x + p.w * a)) * 4; return [png.rgba[i], png.rgba[i + 1], png.rgba[i + 2]] }
+    return { pixel, p }
+  }
+  const ecart = ([r, v, b]: number[]) => Math.max(r, v, b) - Math.min(r, v, b)
+
+  it("en couleurs, la photo garde ses couleurs ; en noir et blanc, elle n'en a plus ; teintée, elle prend la couleur du style", async () => {
+    const couleur = await rendre({})
+    expect(ecart(couleur.pixel(0.5, 0.5))).toBeGreaterThan(40)
+    const nb = await rendre({ photo_effet: "nb" })
+    for (const [a, b] of [[0.2, 0.3], [0.5, 0.5], [0.8, 0.7]]) expect(ecart(nb.pixel(a, b)), `${a},${b}`).toBeLessThan(6)
+    // Teinte : du gris sous un voile à 40 % de la couleur principale — plus gris, pas encore la couleur pleine.
+    const teinte = await rendre({ photo_effet: "teinte" })
+    const [r, v, b] = teinte.pixel(0.5, 0.5), gris = nb.pixel(0.5, 0.5)[0]
+    const or = [0xcd, 0xaa, 0x63]
+    for (const [k, c] of [r, v, b].entries()) expect(Math.abs(c - (gris * 0.6 + or[k] * 0.4)), `canal ${k}`).toBeLessThan(12)
+  }, 120_000)
+
+  it("zoomée, la photo montre moins large : le point gardé visible reste au bord qu'on a choisi", async () => {
+    // La photo d'essai rougit de gauche à droite. Sans zoom, le bord droit du cadre montre son bord droit.
+    const entier = await rendre({})
+    const zoome = await rendre({}, { post: { photo: { cadrage: { x: 0, y: 0.5, zoom: 2 } } } })
+    expect(zoome.p.photo?.zoom).toBe(2)
+    // Cadrée à gauche et zoomée deux fois : le bord droit du cadre ne montre plus que le milieu de la photo.
+    expect(entier.pixel(0.95, 0.5)[0] - zoome.pixel(0.95, 0.5)[0]).toBeGreaterThan(25)
+    // Le bord gauche, lui, n'a pas bougé.
+    expect(Math.abs(entier.pixel(0.03, 0.5)[0] - zoome.pixel(0.03, 0.5)[0])).toBeLessThan(12)
+  }, 120_000)
+})
