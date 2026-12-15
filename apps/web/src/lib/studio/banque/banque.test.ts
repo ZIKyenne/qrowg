@@ -197,7 +197,8 @@ describe("les mises en page", () => {
   it("écartée : la tête en haut, le reste calé en bas, du vide entre les deux", () => {
     for (const f of ["story", "post", "a4"] as const) {
       const s = scene("affiche", "soiree", f, CREUX)
-      const titre = el(s, "titre"), date = el(s, "date_phrase")
+      // La date d'« Affiche » est une tuile (v517) : c'est elle qui est calée en bas.
+      const titre = el(s, "titre"), date = el(s, "cal_fond")
       expect(date.y - basDuTexte(titre), `affiche/${f}`).toBeGreaterThan(0.06 * s.h)
       // Coupée AVANT le titre : l'étiquette reste seule en haut, le titre descend avec la suite.
       const g = scene("galerie", "soiree", f, DENSE)
@@ -222,7 +223,7 @@ describe("les mises en page", () => {
   })
 
   it("la date ou le prix en bloc : le texte est dans sa boîte et s'y lit à 4,5:1", () => {
-    for (const [id, usage, champ] of [["fournil", "plat", "prix"], ["retro", "soiree", "date_phrase"], ["snack", "cocktail", "prix"], ["ardoise", "plat", "prix"], ["terroir", "fermeture", "reouverture"], ["billet", "soiree", "date_phrase"]] as const) {
+    for (const [id, usage, champ] of [["fournil", "plat", "prix"], ["retro", "soiree", "date_phrase"], ["snack", "cocktail", "prix"], ["ardoise", "plat", "prix"], ["terroir", "fermeture", "reouverture"], ["billet", "fermeture", "reouverture"]] as const) {
       for (const f of ["story", "post", "a4"] as const) {
         const s = scene(id, usage, f)
         const boite = el(s, "cle_fond"), t = el(s, champ)
@@ -251,7 +252,7 @@ describe("les mises en page", () => {
   it("la date en tête : au-dessus du titre pour une soirée, jamais pour une fermeture", () => {
     for (const id of ["billet", "grand-cru"]) {
       const s = scene(id, "soiree", "post")
-      expect(el(s, "date_phrase").y, id).toBeLessThan(el(s, "titre").y)
+      expect((s.elements.find(x => x.id === "cal_fond") ?? el(s, "date_phrase")).y, id).toBeLessThan(el(s, "titre").y)
       const fe = scene(id, "fermeture", "post")
       expect(el(fe, "reouverture").y, id).toBeGreaterThan(el(fe, "periode").y)
     }
@@ -300,5 +301,92 @@ describe("les éléments graphiques", () => {
     const de = (jeu: Record<string, string>, u: "plat" | "cocktail") => sceneDuProjet(modele(`ardoise-${u}`, u)!, "post", faits(u, "post", jeu), RF).elements.find(x => x.id === "picto")!.dessin!.chemin
     expect(de({ titre: "Burger maison" }, "plat")).not.toBe(de({ titre: "Blanquette" }, "plat"))
     expect(de({ titre: "Mojito" }, "cocktail")).not.toBe(de({ titre: "Tarte aux pralines" }, "cocktail"))
+  })
+})
+
+// ── Le prix et la date en vedette (v517) ─────────────────────────────────────
+describe("le prix et la date en vedette", () => {
+  const scene = (id: string, usage: string, f: FormatId, jeu: Record<string, string>) => sceneDuProjet(modele(`${id}-${usage}`, usage as never)!, f, faits(usage, f, jeu), RF)
+  const el = (s: ReturnType<typeof scene>, id: string) => s.elements.find(x => x.id === id)
+
+  it("macaron : un prix court tient dans un disque, son texte dedans et lisible ; un prix long retombe sur un bloc", () => {
+    for (const id of ["snack", "retro", "fournil", "affiche", "pop"]) for (const f of ["story", "post", "a4"] as const) {
+      const ctx = `${id}/${f}`
+      const s = scene(id, "plat", f, { titre: "Croque-monsieur", prix: "9,50 €" })
+      const disque = el(s, "cle_fond")!, prix = el(s, "prix")!
+      // Un vrai disque : aussi haut que large, rayon de moitié.
+      expect(Math.abs(disque.w - disque.h), ctx).toBeLessThan(1.5)
+      expect(Math.abs(disque.rayon - disque.w / 2), ctx).toBeLessThan(1)
+      // Les quatre coins du texte sont dans le disque.
+      const hT = prix.lignes.length * prix.taille * prix.interligne
+      const cx = disque.x + disque.w / 2, cy = disque.y + disque.h / 2
+      for (const [px, py] of [[prix.x, prix.y + (prix.h - hT) / 2], [prix.x + prix.w, prix.y + (prix.h + hT) / 2]]) expect(Math.hypot(px - cx, py - cy), ctx).toBeLessThanOrEqual(disque.w / 2)
+      expect(prix.deborde, ctx).toBe(false)
+      expect(prix.lignes.join(" "), ctx).toContain("9,50")
+      expect(rapportContraste(prix.couleur, disque.fond!) ?? 0, ctx).toBeGreaterThanOrEqual(4.5)
+      // Les dents, quand le style en a, entourent le disque dans sa couleur.
+      const dents = el(s, "cle_dents")
+      if (dents) { expect(dents.couleur, ctx).toBe(disque.fond); expect(dents.w, ctx).toBeGreaterThan(disque.w) }
+      // Un prix long : plus de disque, un bloc où tout le texte tient.
+      const long = scene(id, "plat", f, DENSE.plat)
+      const bloc = el(long, "cle_fond")!, p2 = el(long, "prix")!
+      expect(bloc.w, ctx).toBeGreaterThan(bloc.h * 1.5)
+      expect(p2.deborde, ctx).toBe(false)
+      expect(el(long, "cle_dents"), ctx).toBeUndefined()
+    }
+    expect(THEMES.some(t => t.cle?.forme === "macaron" && t.cle.dents) && THEMES.some(t => t.cle?.forme === "macaron" && !t.cle.dents)).toBe(true)
+  })
+
+  it("bande : de bord à bord, le texte dedans", () => {
+    for (const id of ["riviera", "plein-cadre"]) for (const f of ["story", "post", "a4"] as const) {
+      const s = scene(id, "soiree", f, DENSE.soiree)
+      const bande = el(s, "cle_fond")!, date = el(s, "date_phrase")!
+      expect([bande.x, bande.w], `${id}/${f}`).toEqual([0, s.w])
+      expect(date.y >= bande.y && date.y + date.h <= bande.y + bande.h + 1, `${id}/${f}`).toBe(true)
+    }
+  })
+
+  it("tuile calendrier : mois, jour et jour de la semaine dans la tuile, l'heure dessous — à la place de la phrase", () => {
+    for (const id of THEMES.filter(t => t.calendrier).map(t => t.id)) for (const f of ["story", "post", "a4"] as const) {
+      const ctx = `${id}/${f}`
+      const s = scene(id, "soiree", f, DENSE.soiree)
+      const tuile = el(s, "cal_fond")!
+      expect(Math.abs(tuile.w - tuile.h), ctx).toBeLessThan(1.5)
+      expect(el(s, "cal_num")!.lignes, ctx).toEqual(["19"])
+      expect(el(s, "cal_mois")!.lignes.join("").toLowerCase(), ctx).toBe("décembre")
+      expect(el(s, "cal_jour")!.lignes.join("").toLowerCase(), ctx).toBe("samedi")
+      for (const k of ["cal_num", "cal_mois", "cal_jour"]) {
+        const x = el(s, k)!
+        expect(x.deborde, `${ctx}/${k}`).toBe(false)
+        expect(x.x >= tuile.x && x.x + x.w <= tuile.x + tuile.w + 1 && x.y >= tuile.y - 1 && x.y + x.h <= tuile.y + tuile.h + 1, `${ctx}/${k}`).toBe(true)
+      }
+      const heure = el(s, "cal_heure")!
+      expect(heure.lignes.join("").toLowerCase(), ctx).toBe("21h")
+      expect(heure.y, ctx).toBeGreaterThanOrEqual(tuile.y + tuile.h)
+      // La date n'est pas dite deux fois.
+      expect(el(s, "date_phrase"), ctx).toBeUndefined()
+    }
+    expect(THEMES.filter(t => t.calendrier).length).toBeGreaterThanOrEqual(3)
+  })
+
+  it("tuile calendrier : jamais pour une date qui n'est pas ferme, ni sur la story de rappel", () => {
+    const m = modele("billet-soiree", "soiree")!
+    const base = { titre: "Quiz", date: "2026-12-19", heure: "21h" }
+    const de = (fx: Record<string, string>, ctx = {}) => sceneDuProjet(m, "post", faits("soiree", "post", fx), RF, {}, ctx as never)
+    const annulee = de({ ...base, statut: "annulee" })
+    expect(annulee.elements.some(x => x.id.startsWith("cal_"))).toBe(false)
+    expect(annulee.elements.find(x => x.id === "date_phrase")!.lignes.join(" ")).toMatch(/Prévue le/i)
+    const reportee = de({ ...base, statut: "reportee", date_initiale: "2026-12-12" })
+    expect(reportee.elements.some(x => x.id.startsWith("cal_"))).toBe(false)
+    expect(reportee.elements.find(x => x.id === "date_phrase")!.lignes.join(" ")).toMatch(/Nouvelle date/i)
+    const aConfirmer = de(base, { aConfirmer: ["date"] })
+    expect(aConfirmer.elements.some(x => x.id === "cal_num")).toBe(false)
+    // Sans heure : la tuile seule, rien de vide dessous.
+    const sansHeure = de({ titre: "Quiz", date: "2026-12-19" })
+    expect(sansHeure.elements.some(x => x.id === "cal_num")).toBe(true)
+    expect(sansHeure.elements.some(x => x.id === "cal_heure")).toBe(false)
+    // Le rappel du soir dit « Ce soir » : pas de calendrier.
+    const rappel = sceneDuProjet(m, "rappel", faits("soiree", "rappel", base), RF)
+    expect(rappel.elements.some(x => x.id.startsWith("cal_"))).toBe(false)
   })
 })

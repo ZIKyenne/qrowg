@@ -86,7 +86,20 @@ export type Theme = {
   /** `ecarte` : où la composition se sépare — sous le titre (défaut) ou au-dessus. */
   coupure?: "apres-titre" | "avant-titre"
   /** La date, l'heure ou le prix dans un bloc : aplat (`plein`) ou filet autour (`encadre`). */
-  cle?: { forme: "plein" | "encadre"; fond?: Role; trait?: Role; texte?: Role; /** Coins : arrondi complet. */ pilule?: boolean; /** Sur toute la largeur du texte. */ large?: boolean }
+  cle?: {
+    /**
+     * `plein` : un aplat ; `encadre` : un filet autour ; `bandeau` : une bande de bord à bord ;
+     * `macaron` (v517) : un disque, dentelé ou non, pour un prix ou une heure COURTS — un texte
+     * qui n'y tient pas retombe sur l'aplat.
+     */
+    forme: "plein" | "encadre" | "bandeau" | "macaron"
+    fond?: Role; trait?: Role; texte?: Role
+    /** Coins : arrondi complet. */ pilule?: boolean
+    /** Sur toute la largeur du texte. */ large?: boolean
+    /** Macaron : nombre de dents (0 ou absent : disque lisse). */ dents?: number
+  }
+  /** Soirée à date ferme (v517) : la date devient une tuile de calendrier (mois, jour, jour de la semaine), l'heure dessous. */
+  calendrier?: { fond?: Role; bande?: Role }
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
@@ -296,6 +309,27 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     // LA DATE OU LE PRIX EN BLOC (v515) : la boîte épouse le texte mesuré.
     if (l.role === "cle" && t.cle && o.w === undefined) {
       const c = t.cle
+      // LE MACARON (v517) : le texte doit tenir sur deux lignes dans le disque, à un corps qui se lit.
+      if (c.forme === "macaron") {
+        const p = POLICES[t.polices[st.police]]
+        const D = 0.29 * W * Math.max(0.8, Math.min(1.3, s)), corps = D * 0.25
+        const esp = (st.espacement ?? 0) * corps
+        const r = ajuster(sansPictogrammes(texteDe(l)), D * 0.74, Infinity, corps, 2, t.polices[st.police], !!st.majuscules, esp, st.interligne ?? p.interligne, st.poids ?? 400)
+        if (!r.deborde && r.taille >= D * 0.15) {
+          const dents = c.dents ?? 0
+          const ext = dents ? D / 0.8 : D, extF = ext / W, hF = ext / H, dF = D / W, dH = D / H
+          const gauche = align === "left" ? x : x + (w - extF) / 2
+          return {
+            h: hF,
+            poser: y => [
+              ...(dents ? [{ id: "cle_dents", libelle: "Macaron", genre: "dessin" as const, dessin: `eclat:${dents}`, couleur: c.fond ?? "primaire" as Role, x: gauche, y, w: extF, h: hF, verrouille: true }] : []),
+              // Le disque porte la couleur : c'est sur lui que la lisibilité du texte est jugée.
+              { id: "cle_fond", libelle: "Fond du macaron", genre: "pastille", x: gauche + (extF - dF) / 2, y: y + (hF - dH) / 2, w: dF, h: dH, fond: c.fond ?? "primaire", rayon: dF / 2, verrouille: true },
+              { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x: gauche + (extF - dF * 0.74) / 2, y: y + (hF - dH * 0.5) / 2, w: dF * 0.74, h: dH * 0.5, ...style({ ...st, taille: corps / W, couleur: c.texte ?? st.couleur, lueur: undefined, ombre: undefined }, 1), lignes: 2, align: "center" },
+            ],
+          }
+        }
+      }
       const padX = taille * 0.6, padY = taille * 0.42
       const m = mesurer(texteDe(l), st, t.polices, w * W - 2 * padX, taille, nMax)
       const largeur = c.large ? w : Math.min(w, (m.largeur + 2 * padX) / W)
@@ -303,10 +337,18 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
       const gauche = align === "left" ? x : x + (w - largeur) / 2
       // Sur plusieurs lignes, une pilule devient une ellipse qui rogne les coins du texte : coins simplement adoucis.
       const rayon = c.pilule ? (m.lignes > 1 ? (taille * 0.6) / W : hB * (H / W) * 0.5) : 0.01
+      // LA BANDE (v517) : de bord à bord, le texte reste dans les marges.
+      if (c.forme === "bandeau") return {
+        h: hB,
+        poser: y => [
+          { id: "cle_fond", libelle: "Bande de la date ou du prix", genre: "pastille", x: 0, y, w: 1, h: hB, fond: c.fond ?? "primaire", verrouille: true },
+          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y, w, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align },
+        ],
+      }
       return {
         h: hB,
         poser: y => [
-          c.forme === "plein"
+          c.forme !== "encadre"
             ? { id: "cle_fond", libelle: "Fond de la date ou du prix", genre: "pastille", x: gauche, y, w: largeur, h: hB, fond: c.fond ?? "primaire", rayon, verrouille: true }
             : { id: "cle_fond", libelle: "Cadre de la date ou du prix", genre: "cadre", x: gauche, y, w: largeur, h: hB, bordure: c.trait ?? "primaire", epaisseur: 0.003, rayon, verrouille: true },
           { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align: "center" },
@@ -327,6 +369,33 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
       }
     }
     return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y, w, h, ...style(st, k), lignes: nMax, align }] }
+  }
+
+  /**
+   * LA TUILE CALENDRIER (v517) : le mois sur une bande, le jour en grand, le jour de la
+   * semaine dessous ; l'heure sous la tuile. Les quatre textes viennent des faits
+   * (`cal_*`, `textesDesFaits`) : corriger la date corrige la tuile.
+   */
+  function blocCalendrier(s: number): Bloc {
+    const c = t.calendrier ?? {}
+    const u = 0.25 * Math.max(0.8, Math.min(1.3, s)), uH = (u * W) / H
+    const xT = t.align === "left" ? x : x + (w - u) / 2
+    const heure = !textes || !!(textes.cal_heure ?? "").trim()
+    const stH = t.textes.cle, kH = s * echelleTheme * 1.25
+    const mH = heure ? mesurer(textes?.cal_heure ?? "21h", stH, t.polices, w * W, stH.taille * W * kH, 1) : null
+    const hHeure = mH ? (mH.h / H) * 1.04 : 0, ecart = mH ? 0.012 : 0
+    const T = (id: string, libelle: string, o: Partial<Element>): Element => ({ id, libelle, genre: "texte", champ: id, siVide: "masquer", x: xT + u * 0.05, w: u * 0.9, y: 0, h: 0, lignes: 1, align: "center", ...o })
+    return {
+      h: uH + ecart + hHeure,
+      poser: y => [
+        { id: "cal_fond", libelle: "Tuile du calendrier", genre: "pastille", x: xT, y, w: u, h: uH, fond: c.fond ?? "surface", bordure: c.bande ?? "primaire", epaisseur: 0.003, rayon: 0.008, verrouille: true },
+        { id: "cal_bande", libelle: "Bande du mois", genre: "pastille", x: xT, y, w: u, h: uH * 0.27, fond: c.bande ?? "primaire", rayon: 0.008, verrouille: true },
+        T("cal_mois", "Mois", { y, h: uH * 0.27, police: "corps", poids: 600, taille: u * 0.11, majuscules: true, espacement: 0.08, couleur: "fond" }),
+        T("cal_num", "Jour du mois", { y: y + uH * 0.27, h: uH * 0.51, police: "titre", poids: t.textes.hero.poids ?? 400, taille: u * 0.42, couleur: "texte", interligne: 1 }),
+        T("cal_jour", "Jour de la semaine", { y: y + uH * 0.77, h: uH * 0.2, police: "corps", poids: 600, taille: u * 0.095, majuscules: true, espacement: 0.1, couleur: "texte" }),
+        ...(mH ? [{ id: "cal_heure", libelle: "Heure", genre: "texte" as const, champ: "cal_heure", siVide: "masquer" as const, x, y: y + uH + ecart, w, h: hHeure, ...style(stH, kH), lignes: 1, align: t.align }] : []),
+      ],
+    }
   }
 
   /** DEUX COLONNES (v515) : la date ou le prix à gauche, le texte à droite, un filet entre les deux. */
@@ -434,7 +503,9 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     const suite = lignes.slice(iH + 1)
     const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")
     const colonnes = mep === "colonnes" && !rappel && usage !== "programme" && usage !== "horaires" && iH >= 0 && cles.length > 0 && autres.length > 0
-    for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
+    // Soirée à date ferme : la tuile remplace la phrase de date (les faits `cal_*` sont vides sinon).
+    const tuile = (l: Ligne) => !!t.calendrier && l.id === "date_phrase" && usage === "soiree" && !rappel && (!textes || !!(textes.cal_num ?? "").trim())
+    for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: tuile(l) ? blocCalendrier(s) : blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
     if (colonnes) b.push({ b: blocEnColonnes(cles, autres, s, g), gap: g, apresHero: false })
     const liste = blocDeListe(s)
     if (liste) b.push({ b: liste, gap: g * 1.2, apresHero: false })

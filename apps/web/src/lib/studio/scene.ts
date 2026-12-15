@@ -347,7 +347,7 @@ export function composer(
  * Les informations qu'on vient chercher (date, heure, prix, réouverture…) : jamais le seuil « grand texte ».
  * Cahier Studio §6 — une date rouge sur bordeaux passait à 3:1 et ressortait mal sur un téléphone.
  */
-export const INFOS_CLES: ReadonlySet<string> = new Set(["date_phrase", "rappel_heure", "prix", "reouverture", "details", "effet"])
+export const INFOS_CLES: ReadonlySet<string> = new Set(["date_phrase", "rappel_heure", "prix", "reouverture", "details", "effet", "cal_jour", "cal_num", "cal_mois", "cal_heure"])
 
 export function seuilDeLecture(e: Pick<ElementPose, "taille" | "poids"> & { id?: string }, largeur: number): number {
   if (e.id && INFOS_CLES.has(e.id)) return 4.5

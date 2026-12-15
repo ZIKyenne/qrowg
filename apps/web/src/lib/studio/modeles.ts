@@ -91,6 +91,13 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
     t.date_phrase = dateDeLaSoiree(f, ctx.aConfirmer)
     t.initialement = f.statut === "reportee" && f.date_initiale ? `Initialement le ${jourEcrit(f.date_initiale)}` : ""
     t.infos = f.statut === "annulee" ? "" : joindre(f.prix, f.lieu)
+    // LA TUILE CALENDRIER (v517) : seulement pour une date ferme. Annulée, reportée ou à
+    // confirmer, la soirée garde sa phrase (« Nouvelle date à venir », « Prévue le… »).
+    const jour = f.statut === "annulee" || f.statut === "reportee" || (ctx.aConfirmer ?? []).includes("date") ? null : jourIso(f.date ?? "")
+    t.cal_jour = jour ? majuscule(JOURS[jour.getUTCDay()]) : ""
+    t.cal_num = jour ? String(jour.getUTCDate()) : ""
+    t.cal_mois = jour ? majuscule(MOIS[jour.getUTCMonth()]) : ""
+    t.cal_heure = jour ? f.heure ?? "" : ""
     t.rappel_titre = f.statut === "annulee" ? "Annulée" : "Ce soir"
     t.rappel_heure = f.statut === "annulee" ? "" : f.heure ? `Dès ${f.heure.split("–")[0].trim()}` : ""
   }

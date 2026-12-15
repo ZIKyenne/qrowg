@@ -85,6 +85,7 @@ const affiche: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "haut",
+  cle: { forme: "macaron", dents: 16, fond: "primaire", texte: "fond" }, calendrier: {},
   miseEnPage: "ecarte",
   filet: { couleur: "primaire", largeur: 0.3, epaisseur: 0.008 },
   marge: { x: 0.08, y: 0.05 },
@@ -217,6 +218,7 @@ const pop: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "accent", photo: "haut",
+  cle: { forme: "macaron", dents: 14, fond: "accent", texte: "fond" }, calendrier: { bande: "accent" },
   picto: { couleur: "accent" },
   bandeau: { fond: "primaire", texte: "fond" },
   marge: { x: 0.12, y: 0.04 },
@@ -254,6 +256,7 @@ const suisse: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "left", vertical: "bas", liste: "colonnes", separateur: "texte", photo: "haut",
+  calendrier: {},
   miseEnPage: "ecarte", coupure: "avant-titre",
   marge: { x: 0.08, y: 0.03 },
   // Hors story, le carré et son filet occupent le haut : l'étiquette commence dessous.
@@ -357,7 +360,7 @@ const retro: Theme = {
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
   picto: { couleur: "accent" },
-  cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
+  cle: { forme: "macaron", dents: 12, fond: "primaire", texte: "fond", pilule: true },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }),
   decor: f => {
     const y = f === "story" || f === "rappel" ? 0.86 : 0.915
@@ -423,6 +426,7 @@ const pleinCadre: Theme = {
   },
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "plein",
+  cle: { forme: "bandeau", fond: "primaire", texte: "fond" },
   marge: { x: 0.09, y: 0.03 },
   decor: (f, c) => c.photo ? [] : [
     D({ id: "d_fond", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "surface", degrade: { de: "surface", vers: "fond", angle: 160 } }),
@@ -449,6 +453,7 @@ const billet: Theme = {
   },
   etiquette: { forme: "contour", trait: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  calendrier: {},
   picto: { couleur: "primaire" },
   dateEnTete: true, cle: { forme: "encadre", trait: "primaire" },
   marge: { x: 0.15, y: 0.04 },
@@ -487,6 +492,7 @@ const riviera: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  cle: { forme: "bandeau", fond: "primaire", texte: "fond" },
   picto: { couleur: "primaire" },
   miseEnPage: "ecarte",
   filet: { couleur: "accent", largeur: 0.14, epaisseur: 0.003 },
@@ -523,7 +529,7 @@ const fournil: Theme = {
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
-  cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
+  cle: { forme: "macaron", fond: "primaire", texte: "fond", pilule: true },
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
   marge: { x: 0.13, y: 0.05 },
   decor: (f, c) => {
@@ -596,7 +602,7 @@ const snack: Theme = {
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
-  cle: { forme: "plein", fond: "accent", texte: "primaire" },
+  cle: { forme: "macaron", dents: 18, fond: "primaire", texte: "accent" },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }),
   decor: (f, c) => {
     // Le damier du diner, en haut et en bas : douze carreaux par rangée.
