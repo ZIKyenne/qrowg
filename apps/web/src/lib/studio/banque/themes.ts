@@ -18,6 +18,9 @@ const rond = (id: string, f: FormatId, cx: number, cy: number, r: number, o: Par
 /** Un losange (carré tourné), côté en fraction de la largeur. */
 const losange = (id: string, f: FormatId, cx: number, cy: number, c: number, fond: Role): Element =>
   D({ id, genre: "pastille", x: cx - c / 2, y: cy - (c / 2) * A(f), w: c, h: c * A(f), fond, rotation: 45 })
+/** Un dessin de la bibliothèque (`dessins.ts`), dans un carré : centre (cx, cy), côté en fraction de la LARGEUR. */
+const dessin = (id: string, f: FormatId, cx: number, cy: number, cote: number, designation: string, couleur: Role, o: Partial<Element> = {}): Element =>
+  D({ id, genre: "dessin", dessin: designation, couleur, x: cx - cote / 2, y: cy - (cote / 2) * A(f), w: cote, h: cote * A(f), ...o })
 /** Un cadre rectangulaire entre les bornes verticales données. */
 const cadre = (id: string, x: number, y0: number, y1: number, o: Partial<Element>): Element =>
   D({ id, genre: "cadre", x, y: y0, w: 1 - 2 * x, h: y1 - y0, ...o })
@@ -47,6 +50,7 @@ const neon: Theme = {
   } satisfies Textes,
   etiquette: { forme: "contour", trait: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "accent" },
   marge: { x: 0.14, y: 0.03 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -55,6 +59,9 @@ const neon: Theme = {
       rond("d_halo2", f, 0.88, y1 - 0.1, 0.45, { fond: "accent", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.26, versOpacite: 0 } }),
       cadre("d_tube", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.005, rayon: 0.04, lueur: "primaire" }),
       cadre("d_tube2", 0.085, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "accent", epaisseur: 0.0018, rayon: 0.03, opacite: 0.7 }),
+      dessin("d_et1", f, 0.875, y0 + 0.075, 0.045, "forme:etincelle", "accent"),
+      dessin("d_et2", f, 0.125, y1 - 0.085, 0.036, "forme:etincelle", "primaire"),
+      dessin("d_et3", f, 0.845, y1 - 0.05, 0.022, "forme:etincelle", "accent", { opacite: 0.8 }),
     ]
   },
 }
@@ -146,6 +153,7 @@ const ardoise: Theme = {
   },
   etiquette: { forme: "filet", trait: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
   filet: { couleur: "primaire", largeur: 0.2, epaisseur: 0.004 },
   marge: { x: 0.13, y: 0.04 },
@@ -209,6 +217,7 @@ const pop: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "accent", photo: "haut",
+  picto: { couleur: "accent" },
   bandeau: { fond: "primaire", texte: "fond" },
   marge: { x: 0.12, y: 0.04 },
   decor: (f, c) => {
@@ -218,7 +227,8 @@ const pop: Theme = {
     return [
       // Rentré dans l'angle : plus grand et plus bas, il passait sous les titres courts (« Nos horaires », « Ce soir »).
       rond("d_rose", f, 1.0, y0 - 0.03, 0.25, { fond: "primaire" }),
-      rond("d_bleu", f, 0.02, y1 - 0.02, 0.18, { fond: "accent" }),
+      // Rentré dans l'angle (v516) : plus large, il avalait le début du nom du commerce quand celui-ci tient sur une ligne.
+      rond("d_bleu", f, 0.0, y1 + 0.005, 0.15, { fond: "accent" }),
       D({ id: "d_bande", genre: "pastille", x: 0.62, y: y1 - 0.05, w: 0.5, h: 0.04, fond: "surface", rayon: 0.02, rotation: -14 }),
       ...points,
     ]
@@ -252,6 +262,7 @@ const suisse: Theme = {
     const { y0, y1 } = bornes(c, 0)
     return [
       D({ id: "d_carre", genre: "pastille", x: 0.08, y: y0, w: 0.16, h: 0.16 * A(f), fond: "primaire" }),
+      D({ id: "d_trame", genre: "dessin", dessin: "points:8x4", couleur: "texte", x: 0.6, y: y0, w: 0.32, h: 0.16 * A(f), opacite: 0.55 }),
       D({ id: "d_lig", genre: "trait", x: 0.08, y: y0 + 0.16 * A(f) + 0.02, w: 0.84, h: 0.0012, fond: "discret", opacite: 0.25 }),
     ]
   },
@@ -276,6 +287,7 @@ const terroir: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "accent" },
   cle: { forme: "encadre", trait: "primaire", pilule: true },
   filet: { couleur: "accent", largeur: 0.16, epaisseur: 0.003 },
   marge: { x: 0.13, y: 0.045 },
@@ -344,6 +356,7 @@ const retro: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
+  picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }),
   decor: f => {
@@ -353,6 +366,7 @@ const retro: Theme = {
       D({ id: "d_r1", genre: "pastille", x: 0, y, w: 1, h: e, fond: "primaire" }),
       D({ id: "d_r2", genre: "pastille", x: 0, y: y + e * 1.3, w: 1, h: e, fond: "accent" }),
       D({ id: "d_r3", genre: "pastille", x: 0, y: y + e * 2.6, w: 1, h: e, fond: "texte" }),
+      dessin("d_rayons", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.78, "rayons:18", "primaire", { opacite: 0.1 }),
       rond("d_disque", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.2, { fond: "primaire", opacite: 0.18 }),
     ]
   },
@@ -435,6 +449,7 @@ const billet: Theme = {
   },
   etiquette: { forme: "contour", trait: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "primaire" },
   dateEnTete: true, cle: { forme: "encadre", trait: "primaire" },
   marge: { x: 0.15, y: 0.04 },
   reserve: { haut: 0.08 },
@@ -472,6 +487,7 @@ const riviera: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "primaire" },
   miseEnPage: "ecarte",
   filet: { couleur: "accent", largeur: 0.14, epaisseur: 0.003 },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.1 }),
@@ -506,6 +522,7 @@ const fournil: Theme = {
   },
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
   marge: { x: 0.13, y: 0.05 },
@@ -578,6 +595,7 @@ const snack: Theme = {
   },
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "accent", texte: "primaire" },
   marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }),
   decor: (f, c) => {

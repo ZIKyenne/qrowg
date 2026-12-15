@@ -262,3 +262,43 @@ describe("les mises en page", () => {
     expect(new Set(THEMES.map(signature)).size).toBeGreaterThanOrEqual(14)
   })
 })
+
+// ── Les éléments graphiques (v516) ───────────────────────────────────────────
+describe("les éléments graphiques", () => {
+  it("un style à pictogramme en pose un seul, dans le cadre, hors d'Instagram, sans toucher un texte ; aucun quand une photo est posée", () => {
+    const avec = THEMES.filter(t => t.picto)
+    expect(avec.length).toBeGreaterThanOrEqual(6)
+    expect(THEMES.length - avec.length).toBeGreaterThanOrEqual(6)
+    for (const t of avec) for (const u of USAGES_STUDIO) {
+      const m = modele(`${t.id}-${u}`, u)!
+      for (const f of m.formats as FormatId[]) for (const [nomJeu, jeu] of [["dense", DENSE[u]], ["creux", CREUX[u]]] as const) {
+        const s = sceneDuProjet(m, f, faits(u, f, jeu), RF)
+        const ctx = `${m.id}/${f}/${nomJeu}`
+        const p = s.elements.filter(x => x.id === "picto")
+        expect(p.length, ctx).toBe(1)
+        const d = p[0]
+        expect(d.dessin?.chemin.length, ctx).toBeGreaterThan(10)
+        expect(Math.abs(d.w - d.h), ctx).toBeLessThan(1.5)
+        expect(d.x >= 0 && d.y >= 0 && d.x + d.w <= s.w && d.y + d.h <= s.h, ctx).toBe(true)
+        if (f === "story" || f === "rappel") expect(d.y >= 0.13 * s.h && d.y + d.h <= 0.82 * s.h, `${ctx} : sous Instagram`).toBe(true)
+        for (const x of s.elements) if (x.genre === "texte" && x.lignes.length) {
+          const hT = x.lignes.length * x.taille * x.interligne
+          expect(chevauche(d, { x: x.x, y: x.y + Math.max(0, (x.h - hT) / 2), w: x.w, h: hT }), `${ctx} : picto × ${x.id}`).toBe(false)
+        }
+        // Il se voit : 3:1 au moins sur ce qui est VRAIMENT sous lui (le ticket de « Billet »), sinon le fond.
+        const cx = d.x + d.w / 2, cy = d.y + d.h / 2
+        const dessous = s.elements.slice(0, s.elements.indexOf(d)).filter(x => x.genre !== "texte" && x.fond && !x.degrade && (x.opacite ?? 1) === 1 && x.x <= cx && cx <= x.x + x.w && x.y <= cy && cy <= x.y + x.h).pop()
+        expect(rapportContraste(d.couleur, dessous?.fond ?? s.fond) ?? 0, ctx).toBeGreaterThanOrEqual(3)
+      }
+    }
+    const photo = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/photo.jpg"
+    const s = sceneDuProjet(modele("ardoise-plat", "plat")!, "post", { ...faits("plat", "post", DENSE.plat), photo }, RF)
+    expect(s.elements.some(x => x.id === "picto")).toBe(false)
+  })
+
+  it("le pictogramme suit les mots de l'annonce", () => {
+    const de = (jeu: Record<string, string>, u: "plat" | "cocktail") => sceneDuProjet(modele(`ardoise-${u}`, u)!, "post", faits(u, "post", jeu), RF).elements.find(x => x.id === "picto")!.dessin!.chemin
+    expect(de({ titre: "Burger maison" }, "plat")).not.toBe(de({ titre: "Blanquette" }, "plat"))
+    expect(de({ titre: "Mojito" }, "cocktail")).not.toBe(de({ titre: "Tarte aux pralines" }, "cocktail"))
+  })
+})

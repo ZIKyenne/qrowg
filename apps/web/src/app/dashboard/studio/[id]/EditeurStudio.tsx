@@ -298,7 +298,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     : Math.floor(Math.min(format === "post" || format === "a4" ? 420 : 340, ((hauteur - 140) * FORMATS[format].w) / FORMATS[format].h))
   const bloquantsDe = (f: FormatId, n: number) => modifie ? [] : controlesDeScene(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: n, aConfirmer: serveur.a_confirmer }))
     .filter(a => a.niveau === "bloquant").map(a => a.phrase)
-  const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
+  const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr" || e.genre === "dessin") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
   async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }) {

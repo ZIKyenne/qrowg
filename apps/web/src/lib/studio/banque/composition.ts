@@ -16,6 +16,7 @@ import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, type JeuDePolices } from "../typo"
 import { largeurDe } from "../chasse"
+import { pictoPour } from "../dessins"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
 
@@ -88,6 +89,8 @@ export type Theme = {
   cle?: { forme: "plein" | "encadre"; fond?: Role; trait?: Role; texte?: Role; /** Coins : arrondi complet. */ pilule?: boolean; /** Sur toute la largeur du texte. */ large?: boolean }
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
+  /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
+  picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
   /** Soirée : la date passe au-dessus du titre. */
   dateEnTete?: boolean
 }
@@ -420,6 +423,13 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     coupes = 0
     const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
+    // LE PICTOGRAMME (v516) : au-dessus de tout, aligné comme le texte. Il suit l'échelle sans s'emballer.
+    if (t.picto && !photo) {
+      const cote = (t.picto.cote ?? 0.11) * Math.max(0.7, Math.min(1.5, s)), hP = (cote * W) / H
+      const xP = t.align === "left" ? x : x + (w - cote) / 2
+      const p = t.picto
+      b.push({ b: { h: hP, poser: y => [{ id: "picto", libelle: "Pictogramme", genre: "dessin", dessin: `picto:${pictoPour(usage, textes)}`, couleur: p.couleur, x: xP, y, w: cote, h: hP }] }, gap: g * 0.9, apresHero: false })
+    }
     const iH = lignes.findIndex(l => l.role === "hero")
     const suite = lignes.slice(iH + 1)
     const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")

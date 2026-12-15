@@ -167,3 +167,42 @@ describe("banque de styles : un vrai fichier par style", () => {
     }, 120_000)
   }
 })
+
+// ── Les dessins (v516) : tracés vectoriels dans le fichier produit ───────────
+// L'aperçu les montre dans un navigateur ; ici c'est le moteur du fichier
+// téléchargé qui doit les peindre, au trait (pictogramme) comme en aplat (trame).
+describe("dessins : peints par le moteur du fichier", () => {
+  const proche = (rgba: Uint8ClampedArray, i: number, hex: string) => {
+    const c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16))
+    return Math.abs(rgba[i] - c[0]) + Math.abs(rgba[i + 1] - c[1]) + Math.abs(rgba[i + 2] - c[2]) < 60
+  }
+  const pixelsDe = (png: { w: number; rgba: Uint8ClampedArray }, e: { x: number; y: number; w: number; h: number; couleur: string }) => {
+    let n = 0
+    for (let y = Math.ceil(e.y); y < Math.floor(e.y + e.h); y++) for (let x = Math.ceil(e.x); x < Math.floor(e.x + e.w); x++) if (proche(png.rgba, (y * png.w + x) * 4, e.couleur)) n++
+    return n / (e.w * e.h)
+  }
+
+  it("un pictogramme au trait et une trame pleine sortent dans le PNG, à leur place et dans leur couleur", async () => {
+    const sans = (usage: string, id: Identite, f: string) => ({ ...faitsDe(usage, id, f), photo: "" })
+    // Ardoise : le pictogramme du plat du jour, jaune craie sur l'ardoise.
+    const ardoise = sceneDuProjet(MODELES.find(m => m.id === "ardoise-plat")!, "post", sans("plat", RF, "post"), RF)
+    const picto = ardoise.elements.find(e => e.id === "picto")!
+    expect(picto.dessin?.plein).toBe(false)
+    const a = lirePng(await rendrePng(ardoise, undefined, chargeur))
+    const part = pixelsDe(a, picto)
+    // Un trait : il couvre une petite part de son carré, jamais rien, jamais tout.
+    expect(part).toBeGreaterThan(0.03)
+    expect(part).toBeLessThan(0.5)
+    // Suisse : la trame de points, pleine.
+    const suisse = sceneDuProjet(MODELES.find(m => m.id === "suisse-soiree")!, "post", sans("soiree", RF, "post"), RF)
+    const trame = suisse.elements.find(e => e.id === "d_trame")!
+    expect(trame.dessin?.plein).toBe(true)
+    const s = lirePng(await rendrePng(suisse, undefined, chargeur))
+    // Translucide sur blanc : on compte ce qui n'est plus le fond.
+    let sombres = 0
+    for (let y = Math.ceil(trame.y); y < Math.floor(trame.y + trame.h); y++) for (let x = Math.ceil(trame.x); x < Math.floor(trame.x + trame.w); x++) if (s.rgba[(y * s.w + x) * 4] < 200) sombres++
+    const partTrame = sombres / (trame.w * trame.h)
+    expect(partTrame).toBeGreaterThan(0.04)
+    expect(partTrame).toBeLessThan(0.3)
+  }, 120_000)
+})

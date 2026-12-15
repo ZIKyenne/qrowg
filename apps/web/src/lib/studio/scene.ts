@@ -18,6 +18,7 @@ import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "./typo"
 import { couleurQuiTient } from "./papier"
 import { couperALaLargeur, largeurDe } from "./chasse"
+import { dessinDe } from "./dessins"
 
 export type FormatId = "story" | "post" | "rappel" | "a4"
 
@@ -49,7 +50,9 @@ export type Role = "fond" | "surface" | "texte" | "primaire" | "accent" | "discr
 export type Element = {
   id: string
   libelle: string
-  genre: "texte" | "cadre" | "trait" | "pastille" | "photo" | "qr"
+  genre: "texte" | "cadre" | "trait" | "pastille" | "photo" | "qr" | "dessin"
+  /** Dessin vectoriel (v516) : sa désignation dans `dessins.ts` (« picto:verre », « eclat:12 »…), peint en `couleur`. */
+  dessin?: string
   /** Texte lié à un fait (`periode`, `nom`…) ou texte fixe. */
   champ?: string
   texte?: string
@@ -131,6 +134,8 @@ export type ElementPose = {
   deborde: boolean
   /** Photo : son adresse et le point gardé visible. */
   photo?: { src: string; x: number; y: number }
+  /** Dessin : son tracé, plein ou au trait, déjà résolu (jamais une saisie). */
+  dessin?: { vbW: number; vbH: number; chemin: string; plein: boolean; trait: number }
   /** QR : matrice vectorielle et couleurs (foncé sur clair). */
   qr?: { modules: number; chemin: string; sombre: string; clair: string }
   /** Dégradé CSS déjà résolu (couleurs rgba issues d'hexadécimaux validés : jamais d'url()). */
@@ -295,6 +300,9 @@ export function composer(
       })
       continue
     }
+    // Un dessin inconnu de la bibliothèque ne dessine rien.
+    const trace = e.genre === "dessin" ? dessinDe(e.dessin) : null
+    if (e.genre === "dessin" && !trace) continue
     const echelle = borne(r.echelle ?? 1, 0.5, 1.8)
     // Un filet vertical est plus fin que 2 % de la largeur : le plancher ne vaut pas pour lui (v515).
     const w = borne(e.w * (e.genre === "texte" ? Math.max(1, echelle) : echelle), e.genre === "trait" ? 0.001 : 0.02, 1) * f.w
@@ -323,6 +331,7 @@ export function composer(
       align: r.align ?? e.align ?? "center", police, policeId, poids: e.poids ?? 400, ...effets(e),
       espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
       verrouille: !!e.verrouille, deborde: fit.deborde,
+      ...(trace ? { dessin: trace } : {}),
       ...(e.genre === "photo" ? { photo: { src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1) }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }

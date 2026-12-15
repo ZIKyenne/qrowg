@@ -62,6 +62,18 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
             </div>
           )
         }
+        if (e.genre === "dessin" && e.dessin) {
+          const d = e.dessin
+          return (
+            <div key={e.id} data-element={e.id} style={{ ...base, ...contour, alignItems: "center", justifyContent: "center", ...(e.opacite !== undefined ? { opacity: e.opacite } : {}), ...(e.rotation ? { transform: `rotate(${e.rotation}deg)` } : {}) }}>
+              <svg width={e.w * k} height={e.h * k} viewBox={`0 0 ${d.vbW} ${d.vbH}`}>
+                {d.plein
+                  ? <path d={d.chemin} fill={e.couleur} />
+                  : <path d={d.chemin} fill="none" stroke={e.couleur} strokeWidth={d.trait} strokeLinecap="round" strokeLinejoin="round" />}
+              </svg>
+            </div>
+          )
+        }
         if (e.genre !== "texte") {
           return (
             <div key={e.id} data-element={e.id} style={{
