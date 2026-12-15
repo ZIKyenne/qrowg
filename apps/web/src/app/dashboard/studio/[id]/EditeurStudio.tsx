@@ -332,7 +332,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} importDePhoto={importDePhoto} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
-      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} />
+      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
   )
 
   // Publier : une ligne par support, son fichier dessous — télécharger puis dire « c'est publié ».

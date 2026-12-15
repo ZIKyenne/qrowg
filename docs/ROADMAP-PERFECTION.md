@@ -140,6 +140,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v523 — Studio : l'éditeur enregistre tout seul** (étape 2, point 2) : envoi 2,5 s après la dernière modification, frappe pendant l'envoi préservée, refus non retenté ; « Annuler » couvre le style, la photo, le QR et le fond par `restaurerEtat`, qui revalide tout côté serveur.
    **v524 — Studio : les fichiers prêts sans attendre** (étape 2, point 3) : préparation automatique sur l'onglet « Publier », progression, une tentative par version, plafond horaire séparé.
    **v525 — Studio : la légende modifiable** (étape 2, point 4) : légende écrite par le gérant, trois départs, mots-dièse, périmée dès que l'annonce change, mention sanitaire gardée, pas de nouvelle version pour la seule légende.
+   **v526 — Studio : les libertés de base** (étape 2, point 5) : un texte libre par annonce, la police du titre parmi celles du style, une couleur d'accent (teintes proposées ou roue, jamais confondue avec le fond).
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

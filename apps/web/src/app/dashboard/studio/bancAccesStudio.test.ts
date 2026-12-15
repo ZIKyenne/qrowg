@@ -111,6 +111,8 @@ vi.mock("@/lib/supabase/server", () => ({
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
 import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
 import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
+import { nuancesProposees } from "@/lib/studio/libertes"
+import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
 import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
 import { publicationPossible } from "@/lib/studio/projets"
@@ -661,6 +663,27 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await enregistrerProjet(P, 1, { faits: { ...sans, legende: "Vieil onglet." } })).toMatchObject({ ok: false, phrase: expect.stringMatching(/modifiée ailleurs/) })
     for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await enregistrerProjet(P, 2, { faits: { ...sans, legende: "Pas à moi." } })).toMatchObject({ ok: false }) }
     expect(projet().faits.legende).toBeUndefined()
+  })
+
+  it("les libertés (v526) : texte libre, police du titre et accent sont rangés, bornés, et s'effacent quand l'éditeur ne les renvoie plus", async () => {
+    banc.session = ALICE
+    const faits = { ...projet().faits }
+    const fond = couleursSures(projet().identite?.couleurs).fond
+    const accent = nuancesProposees(fond)[0]
+    expect(await enregistrerProjet(P, 1, { faits: { ...faits, libre: "Réouverture en fanfare", police_titre: "accent", accent: accent.toLowerCase() } }))
+      .toMatchObject({ ok: true, projet: { version: 2, faits: { libre: "Réouverture en fanfare", police_titre: "accent", accent } } })
+    const avec = { ...projet().faits }
+    // Hors du style, pas une couleur, une adresse glissée, la couleur du fond, un texte libre trop long : refus, rien n'est écrit.
+    for (const piege of [{ police_titre: "comic" }, { police_titre: "titre" }, { accent: "red" }, { accent: "url(https://piege.test/x.png)" }, { accent: fond }, { libre: "x".repeat(200) }])
+      expect(await enregistrerProjet(P, 2, { faits: { ...avec, ...piege } }), JSON.stringify(piege)).toMatchObject({ ok: false })
+    expect(projet().version).toBe(2)
+    // Renvoyés tels quels avec un autre changement : gardés.
+    expect(await enregistrerProjet(P, 2, { faits: { ...avec, message: "À très vite." } })).toMatchObject({ ok: true, projet: { version: 3, faits: { police_titre: "accent", accent } } })
+    // « Annuler » : l'éditeur renvoie les faits d'avant, sans ces clés — elles s'effacent.
+    expect(await enregistrerProjet(P, 3, { faits })).toMatchObject({ ok: true, projet: { version: 4 } })
+    for (const k of ["police_titre", "accent"]) expect(projet().faits[k], k).toBeUndefined()
+    for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await enregistrerProjet(P, 4, { faits: { ...faits, accent } })).toMatchObject({ ok: false }) }
+    expect(projet().faits.accent).toBeUndefined()
   })
 
   it("revenir à un état : rien de ce que dit le navigateur n'est cru", async () => {

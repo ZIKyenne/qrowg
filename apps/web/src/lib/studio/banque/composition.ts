@@ -17,6 +17,7 @@ import { QR_COTE_MIN } from "../qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "../typo"
 import { largeurDe } from "../chasse"
 import { pictoPour } from "../dessins"
+import { jeuChoisi } from "../libertes"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
 
@@ -160,19 +161,22 @@ export const MENTION_TAILLE = 0.026
 
 const L = (id: string, role: RoleTexte, lignes: number, o: Partial<Ligne> = {}): Ligne => ({ id, champ: id, role, lignes, ...o })
 
+/** Le texte libre du gérant (v526) : une ligne de plus, dans la voix du titre, en fin d'annonce. Vide, elle n'existe pas. */
+const LIBRE = L("libre", "titre", 2, { echelle: 0.7 })
+
 /** Ce que dit chaque annonce, dans l'ordre de lecture. Les identifiants sont ceux des faits (retouches portables). */
 export const CONTENU: Record<Usage, Ligne[]> = {
-  fermeture: [L("surtitre", "etiquette", 1, { etiquette: true }), L("fermes", "sous", 1, { champ: undefined, texte: "Nous serons fermés" }), L("periode", "hero", 3, { echelle: 0.82 }), L("reouverture", "cle", 2, { champ: "reouverture_phrase" }), L("message", "texte", 3)],
-  soiree: [L("etiquette", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("date_phrase", "cle", 2), L("initialement", "discret", 1), L("description", "texte", 3), L("infos", "discret", 2), L("message", "texte", 2)],
-  plat: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.9 }), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("quand", "discret", 1), L("message", "texte", 2)],
-  cocktail: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("message", "texte", 2)],
-  recrutement: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.85 }), L("details", "cle", 2), L("description", "texte", 5, { echelle: 0.95 }), L("contact", "titre", 2, { echelle: 0.75 })],
+  fermeture: [L("surtitre", "etiquette", 1, { etiquette: true }), L("fermes", "sous", 1, { champ: undefined, texte: "Nous serons fermés" }), L("periode", "hero", 3, { echelle: 0.82 }), L("reouverture", "cle", 2, { champ: "reouverture_phrase" }), L("message", "texte", 3), LIBRE],
+  soiree: [L("etiquette", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("date_phrase", "cle", 2), L("initialement", "discret", 1), L("description", "texte", 3), L("infos", "discret", 2), L("message", "texte", 2), LIBRE],
+  plat: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.9 }), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("quand", "discret", 1), L("message", "texte", 2), LIBRE],
+  cocktail: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "texte", 3), L("prix", "cle", 1, { echelle: 1.35 }), L("message", "texte", 2), LIBRE],
+  recrutement: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.85 }), L("details", "cle", 2), L("description", "texte", 5, { echelle: 0.95 }), L("contact", "titre", 2, { echelle: 0.75 }), LIBRE],
   programme: [L("titre", "hero", 2, { echelle: 0.72 }), L("pagination", "discret", 1)],
   horaires: [L("surtitre", "hero", 1, { echelle: 0.72 }), L("effet", "cle", 1, { echelle: 0.8 })],
 }
 const APRES_LISTE: Partial<Record<Usage, Ligne[]>> = {
-  programme: [L("message", "texte", 2)],
-  horaires: [L("note", "discret", 2), L("message", "texte", 1)],
+  programme: [L("message", "texte", 2), LIBRE],
+  horaires: [L("note", "discret", 2), L("message", "texte", 1), LIBRE],
 }
 const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titre", "titre", 3, { echelle: 1.25 }), L("rappel_heure", "cle", 1, { echelle: 1.2 }), L("infos", "discret", 2)]
 const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement"]
@@ -214,7 +218,8 @@ type Bloc = { h: number; poser: (y: number) => Element[]; /** Corps réellement 
 
 export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
   // Un style « aux couleurs de la page » en prend aussi la police : celle qui sera posée est celle qu'on mesure.
-  const t = { ...t0, polices: t0.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t0.polices }
+  // … et le titre peut prendre une autre voix du style (v526) : c'est avec elle qu'on mesure.
+  const t = { ...t0, polices: jeuChoisi(t0.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t0.polices, opts.policeTitre) }
   const F = FORMATS[format]
   const W = F.w, H = F.h
   const { haut, bas } = utile(format)
@@ -648,5 +653,5 @@ const LIBELLES: Record<string, string> = {
   surtitre: "Titre", etiquette: "Étiquette", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
   titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
   prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
-  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure",
+  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Texte libre",
 }

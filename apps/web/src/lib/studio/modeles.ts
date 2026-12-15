@@ -16,6 +16,8 @@
 import { composer, couleursSures, type Element, type FormatId, type Retouches, type Scene } from "./scene"
 import type { Identite } from "./identite"
 import { couleursPapier } from "./papier"
+import { couleursAvecAccent, jeuChoisi } from "./libertes"
+import { jeuDeLaPage } from "./typo"
 import type { Usage } from "./changements"
 import { joindre, type Champ, type Modele } from "./gabarit"
 import { CHAMPS_DE } from "./champs"
@@ -243,12 +245,14 @@ export function sceneDuProjet(m: Modele, format: FormatId, faits: FaitsProjet, i
   // Un modèle de la banque a sa palette ; « couleurs de ma page » la remplace par celles de la page.
   const base = couleursDuModele(m, faits, identite)
   const encre = format === "a4" && faits.papier === "clair" ? { ...base, couleurs: couleursPapier(couleursSures(base.couleurs)) } : base
-  return composer(format, elementsDuFormat(m, format, faits, n, textes, identite.police), textes, encre, retouches[format] ?? {}, m.polices)
+  return composer(format, elementsDuFormat(m, format, faits, n, textes, identite.police), textes, encre, retouches[format] ?? {}, jeuChoisi(m.polices ?? jeuDeLaPage(identite.police), faits.police_titre))
 }
 
 /** L'identité telle que le modèle la peint : sa palette (banque de thèmes), sauf choix des couleurs de la page. */
 export function couleursDuModele(m: Modele, faits: FaitsProjet, identite: Identite): Identite {
-  return m.palette && faits.couleurs !== "page" ? { ...identite, couleurs: m.palette } : identite
+  const base = m.palette && faits.couleurs !== "page" ? { ...identite, couleurs: m.palette } : identite
+  // L'accent du gérant (v526) remplace la couleur vive — ignoré s'il ne se détache plus du fond (libertes.ts).
+  return faits.accent ? { ...base, couleurs: couleursAvecAccent(couleursSures(base.couleurs), faits.accent) } : base
 }
 
 /**
@@ -259,7 +263,7 @@ export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet
   // La photo choisie EST parfois l'image de profil : on ne la montre pas deux fois.
   const logo = !!(textes.logo ?? "").trim() && textes.logo !== faits.photo
   // Le QR de la page : sur l'affiche imprimée seulement, quand le gérant l'a choisi.
-  return m.disposition(format, lignes, { photo: !!faits.photo, textes, qr: format === "a4" && !!faits.qr, logo, photoPlace: faits.photo_place, photoEffet: faits.photo_effet, police })
+  return m.disposition(format, lignes, { photo: !!faits.photo, textes, qr: format === "a4" && !!faits.qr, logo, photoPlace: faits.photo_place, photoEffet: faits.photo_effet, police, policeTitre: faits.police_titre })
 }
 
 /**

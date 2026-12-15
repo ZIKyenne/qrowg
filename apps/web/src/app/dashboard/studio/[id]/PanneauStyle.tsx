@@ -17,6 +17,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { ChoixDuStyle } from "../GalerieDesStyles"
 import { RetouchesFines } from "./RetouchesFines"
+import { LibertesDuStyle } from "./LibertesDuStyle"
 import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
 import type { ImportDePhoto } from "./importerPhoto"
 import type { PageVue } from "./EditeurStudio"
@@ -38,6 +39,8 @@ export function PanneauStyle(p: {
   fines: boolean; onFines: (v: boolean) => void; elements: Element[]; selection: string | null; onSelection: (id: string | null) => void
   retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void; onRetouches: (r: Retouches) => void
   dupliquer: () => void
+  /** Les faits tels que l'éditeur les a en main, et de quoi les changer (libertés : enregistrées et annulables comme un texte). */
+  faitsLocaux: Record<string, string>; onFaits: (faits: Record<string, string>) => void
 }) {
   const fige = p.modifie || !p.actif || p.enCoursPhotoQr
   // La galerie de styles se replie derrière le style actuel ; un essai en cours la garde ouverte.
@@ -86,6 +89,7 @@ export function PanneauStyle(p: {
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
         </div>
       )}
+      <LibertesDuStyle modele={p.modeleCourant} identite={p.identite} faits={p.faitsLocaux} onFaits={p.onFaits} fige={!p.actif || !!p.versModele} />
       {(p.page || p.faits.logo) && (
         <div role="region" aria-labelledby="mp-logo" style={section}>
           <h3 id="mp-logo" style={{ margin: 0, fontSize: 14 }}>Logo <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>

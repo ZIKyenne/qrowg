@@ -195,10 +195,10 @@ export function alcoolApresCorrection(a: { usage: Usage; alcoolAvant: boolean; f
 
 /** Les textes qui décident du repérage « alcool » pour un jeu de faits. */
 export function textesALire(usage: Usage, f: FaitsProjet): string[] {
-  if (usage === "soiree") return [f.titre, f.description, f.prix, f.message].map(x => x ?? "")
-  if (usage === "programme") return [f.titre, f.message, ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
-  if (usage === "plat" || usage === "cocktail") return [f.surtitre, f.titre, f.description, f.message].map(x => x ?? "")
-  return [f.message ?? ""]
+  if (usage === "soiree") return [f.titre, f.description, f.prix, f.message, f.libre].map(x => x ?? "")
+  if (usage === "programme") return [f.titre, f.message, f.libre ?? "", ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
+  if (usage === "plat" || usage === "cocktail") return [f.surtitre, f.titre, f.description, f.message, f.libre].map(x => x ?? "")
+  return [f.message ?? "", f.libre ?? ""]
 }
 
 /** Les faits repris du site pour un changement (ce que la page dit maintenant). */

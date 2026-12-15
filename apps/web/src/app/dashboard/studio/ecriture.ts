@@ -15,6 +15,8 @@ import { assurerSupports } from "@/lib/studio/moteur"
 import { modele, faitValide, idsDesElements } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, etatDuProjet, type Projet } from "@/lib/studio/projets"
 import { LEGENDE_MAX, rangerLaLegende } from "@/lib/studio/legendePerso"
+import { rangerLesLibertes } from "@/lib/studio/libertes"
+import { couleursSures } from "@/lib/studio/scene"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
 import { rateLimit } from "@/lib/rateLimit"
@@ -166,7 +168,7 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
   {
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(demandes)) {
-      if (k === "legende" || k === "legende_source") continue // rangée plus bas, une fois les faits corrigés
+      if (k === "legende" || k === "legende_source" || k === "police_titre" || k === "accent") continue // rangés plus bas, une fois les faits corrigés
       const champ = m.champs.find(c => c.id === k)
       // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose
       // (statut, QR, photo et son attestation…) : inchangés, ils passent ;
@@ -189,8 +191,12 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
     // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
     const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in demandes })
     if (!a.ok) return { ok: false, phrase: a.phrase }
+    // Les libertés (v526) : la police du titre parmi celles du style, un accent qui se détache du fond du style.
+    const fond = couleursSures(m.palette && a.faits.couleurs !== "page" ? m.palette : p.identite?.couleurs).fond
+    const libres = rangerLesLibertes(a.faits, demandes, fond)
+    if ("refus" in libres) return { ok: false, phrase: libres.refus as string }
     // La légende écrite par le gérant (v525) : rangée avec la proposée qu'il avait sous les yeux.
-    const avecLegende = rangerLaLegende(p.usage, a.faits, demandes, (patch.a_confirmer as string[] | undefined) ?? p.a_confirmer ?? [])
+    const avecLegende = rangerLaLegende(p.usage, libres, demandes, (patch.a_confirmer as string[] | undefined) ?? p.a_confirmer ?? [])
     if (!avecLegende) return { ok: false, phrase: `La légende : ${LEGENDE_MAX.toLocaleString("fr-FR")} signes au plus.` }
     patch.faits = avecLegende
     if (a.alcool && !p.alcool) patch.alcool = true
