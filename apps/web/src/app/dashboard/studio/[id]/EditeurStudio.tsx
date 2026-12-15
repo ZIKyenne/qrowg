@@ -42,7 +42,8 @@ import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
-import { declarerAlcool, prevoirLaStory, enregistrerProjet, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
+import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
+import { useSauvegardeAuto } from "./useSauvegardeAuto"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -55,7 +56,9 @@ export type SupportVu = { support: string; statut: string; version_publiee: numb
 /** Ce que la page du projet offre : ses photos publiées, son adresse, l'état de son QR. */
 export type PageVue = { titre: string; photos: string[]; lien: string | null; publiee: boolean; suivi: boolean; qrAJour: boolean }
 
-type Etat = { faits: Record<string, string>; retouches: Retouches }
+/** Ce que l'éditeur tient et que « Annuler » sait défaire : textes, retouches, et le style (v523). */
+type Etat = { faits: Record<string, string>; retouches: Retouches; modele_id?: string }
+const etatDe = (p: { faits: Record<string, string>; retouches: Retouches; modele_id: string }): Etat => ({ faits: p.faits, retouches: p.retouches, modele_id: p.modele_id })
 
 const MUTED = "var(--muted)"
 export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, importDePhoto }: { /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
@@ -64,7 +67,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const mobile = useIsMobile(860)
   const m = modele(depart.modele_id, depart.usage)!
   const [serveur, setServeur] = useState<EtatProjetVu>({ version: depart.version, faits: depart.faits, retouches: depart.retouches, etat: depart.etat, conflits: depart.conflits, modele_id: depart.modele_id, a_confirmer: depart.a_confirmer, alcool: depart.alcool, relu_version: depart.relu_version, alertes: depart.alertes })
-  const [local, setLocal] = useState<Etat>({ faits: depart.faits, retouches: depart.retouches })
+  const [local, setLocal] = useState<Etat>(etatDe(depart))
   const [passe, setPasse] = useState<Etat[]>([])
   const [futur, setFutur] = useState<Etat[]>([])
   const [format, setFormat] = useState<FormatId>(formatsDansLOrdre(m.formats)[0])
@@ -146,7 +149,19 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
   // Un style essayé se voit tout de suite dans l'aperçu, avant de le prendre.
   const modeleVu = (versModele && modele(versModele, depart.usage)) || modeleCourant
-  const modifie = JSON.stringify(local) !== JSON.stringify({ faits: serveur.faits, retouches: serveur.retouches })
+  // Enregistrement automatique (v523) : voir useSauvegardeAuto.
+  const { enregistrer, modifie, sauvegarde, enEchec: nonEnregistre } = useSauvegardeAuto({
+    projetId: depart.id, local, serveur, actif: depart.actif, suspendu: !!versModele,
+    onEnvoi: (enCoursMaintenant, manuel) => { if (enCoursMaintenant) setRefus(""); if (manuel) setEnCours(enCoursMaintenant ? "enregistrer" : null) },
+    // Conflit : la version distante est restituée ; le travail local reste récupérable.
+    onRefus: (phrase, envoye, conflit) => { setRefus(phrase); if (conflit) { setBrouillon(envoye); setServeur(conflit); setLocal(etatDe(conflit)) } },
+    onAccepte: (projet, cleEnvoyee, manuel) => {
+      setServeur(projet); setBrouillon(null)
+      setLocal(l => JSON.stringify(l) === cleEnvoyee ? etatDe(projet) : l)
+      if (manuel) toast.success(`Version ${projet.version} enregistrée`)
+      router.refresh()
+    },
+  })
   const ecrans = ecransDu(modeleVu, format, local.faits)
   const ecranCourant = Math.min(ecranVu, ecrans)
   const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
@@ -178,6 +193,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setFutur([])
     setLocal(suivant)
   }
+  /** Un changement que le serveur vient d'écrire (style, photo, QR, fond…) entre aussi dans l'historique. */
+  const dansLHistoire = () => { setPasse(p => [...p.slice(-49), local]); setFutur([]) }
   const annuler = () => { const p = passe[passe.length - 1]; if (!p) return; setFutur(f => [local, ...f]); setPasse(passe.slice(0, -1)); setLocal(p) }
   const retablir = () => { const f = futur[0]; if (!f) return; setPasse(p => [...p, local]); setFutur(futur.slice(1)); setLocal(f) }
 
@@ -196,25 +213,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (debut) changer(suivant); else setLocal(suivant)
   }
 
-  async function enregistrer() {
-    setEnCours("enregistrer"); setRefus("")
-    const r = await enregistrerProjet(depart.id, serveur.version, { faits: local.faits, retouches: local.retouches })
-      .catch(() => ({ ok: false as const, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }))
-    setEnCours(null)
-    if (!r.ok) {
-      setRefus(r.phrase)
-      if ("conflit" in r && r.conflit) {
-        // Version distante restituée ; le travail local reste récupérable.
-        setBrouillon(local)
-        setServeur(r.conflit)
-        setLocal({ faits: r.conflit.faits, retouches: r.conflit.retouches })
-      }
-      return
-    }
-    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches }); setBrouillon(null)
-    toast.success(`Version ${r.projet.version} enregistrée`)
-    router.refresh()
-  }
 
   async function produire(f: FormatId, relancer: boolean, n = 1) {
     setEnCours(`export-${f}-${n}`)
@@ -246,7 +244,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   async function trancher(champ: string, choix: "studio" | "site") {
     const r = await trancherConflit(depart.id, serveur.version, champ, choix).catch(() => null)
     if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
-    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches })
+    setServeur(r.projet); setLocal(etatDe(r.projet))
   }
 
   async function support(s: string, statut: "publie" | "ecarte" | "a_faire") {
@@ -280,7 +278,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     const r = await changerModeleDuProjet(depart.id, serveur.version, versModele).catch(() => null)
     setVersModele(null)
     if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
-    setServeur(r.projet); setLocal({ faits: r.projet.faits, retouches: r.projet.retouches })
+    dansLHistoire()
+    setServeur(r.projet); setLocal(etatDe(r.projet))
   }
 
   async function dupliquer() {
@@ -291,7 +290,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const exportDe = (f: FormatId, n = 1) => exports.find(x => x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)
   const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
-  const maj = (p: EtatProjetVu) => { setServeur(p); setLocal({ faits: p.faits, retouches: p.retouches }); router.refresh() }
+  const maj = (p: EtatProjetVu) => { setServeur(p); setLocal(etatDe(p)); router.refresh() }
   // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).
   // Plus rien à confirmer ni à publier ; les fichiers restent téléchargeables.
   const passee = estPassee(depart.usage, serveur.faits, aujourdhui)
@@ -314,6 +313,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setEnCours(null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
     if (choix.photo !== undefined) setPhotoProposee(null)
+    dansLHistoire()
     maj(r.projet)
   }
   const copierLien = () => page?.lien && navigator.clipboard?.writeText(page.lien).then(() => toast.success("Lien copié"), () => toast.error("Copie impossible : sélectionnez le lien."))
@@ -436,7 +436,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Enregistrez vos changements : les fichiers suivront cette nouvelle version.</p>}
+      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vos changements s&apos;enregistrent : les fichiers suivront cette nouvelle version.</p>}
       {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
       {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
@@ -703,9 +703,10 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // Annuler / Rétablir / Enregistrer n'apparaissent que s'il y a quelque chose à défaire ou à enregistrer.
   const actions = (modifie || passe.length > 0 || futur.length > 0) ? (
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
+      <span role="status" data-sauvegarde style={{ fontSize: 13, color: nonEnregistre ? "var(--danger)" : MUTED }}>{!modifie ? "Enregistré" : sauvegarde ? "Enregistrement…" : nonEnregistre ? "Non enregistré" : "Modifié"}</span>
       <Button size="sm" variant="ghost" onClick={annuler} disabled={!passe.length} aria-label="Annuler la dernière modification">Annuler</Button>
       <Button size="sm" variant="ghost" onClick={retablir} disabled={!futur.length} aria-label="Rétablir">Rétablir</Button>
-      <Button size="sm" onClick={enregistrer} loading={enCours === "enregistrer"} disabled={!modifie || !depart.actif}>{modifie ? "Enregistrer" : "Enregistré"}</Button>
+      <Button size="sm" onClick={() => enregistrer()} loading={enCours === "enregistrer"} disabled={!modifie || !depart.actif}>{modifie ? "Enregistrer" : "Enregistré"}</Button>
     </div>
   ) : null
 
@@ -716,7 +717,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (
         <p role="status" style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
           Des changements non enregistrés existent pour cette création.
-          <Button size="sm" variant="secondary" onClick={() => { changer(brouillon); setBrouillon(null) }}>Les reprendre</Button>
+          <Button size="sm" variant="secondary" onClick={() => { changer({ ...brouillon, modele_id: brouillon.modele_id ?? serveur.modele_id }); setBrouillon(null) }}>Les reprendre</Button>
           <Button size="sm" variant="ghost" onClick={() => { setBrouillon(null); oublier(cleBrouillon) }}>Les oublier</Button>
         </p>
       )}
@@ -729,7 +730,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "site")}>Garder le texte de la page</Button>
               <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "studio")}>Garder ma correction</Button>
             </span>
-            {modifie && <span style={{ color: MUTED, fontSize: 13 }}>Enregistrez d&apos;abord vos changements.</span>}
+            {modifie && <span style={{ color: MUTED, fontSize: 13 }}>Un instant : vos changements s&apos;enregistrent.</span>}
           </div>
         )
       })}

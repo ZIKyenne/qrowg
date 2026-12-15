@@ -18,147 +18,28 @@
 
 import { revalidatePath } from "next/cache"
 import { EFFETS_DE_PHOTO, PLACES_DE_PHOTO } from "@/lib/studio/banque/composition"
-import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
+import { espaceStudio, type Espace } from "@/lib/studio/espace"
 import { assurerExport, assurerSupports, cleDansLaPage, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande, type EtatExport } from "@/lib/studio/moteur"
 import { isoDuJour, type FaitsPublies } from "@/lib/studio/faits"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
-import { modele, faitValide, changerDeModele, idsDesElements } from "@/lib/studio/modeles"
+import { modele, faitValide, changerDeModele } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, refusDeLEcheanceDeStory, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, projetNeuf, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
-import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
+import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee } from "@/lib/studio/photoImportee"
+import { FAITS_DU_SERVEUR } from "@/lib/studio/sauvegarde"
 import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
 import { envoyerParDefaut } from "@/lib/studio/moteur"
 import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
-import { roleAtLeast, ROLE_RANK, type TeamRole } from "@/lib/team"
-import { canTeam } from "@/lib/plans"
+import { roleAtLeast } from "@/lib/team"
 import { createHash } from "node:crypto"
-
-type Refus = { ok: false; phrase: string }
-const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
-const REFUS_ACCES: Refus = { ok: false, phrase: "Cette création est introuvable, ou votre compte n'y a pas accès." }
-const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos créations restent consultables, mais aucune nouvelle n'est générée." }
-const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
-const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
-const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs, l'envoi automatique et la mention sanitaire se règlent par le propriétaire du compte ou un administrateur de l'équipe." }
-const REFUS_DEBIT: Refus = { ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes." }
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-/** Le rôle de la personne connectée sur ce compte : « owner », son rôle d'équipe, ou null. */
-async function roleSur(e: Espace, proprietaire: string): Promise<TeamRole | null> {
-  if (proprietaire === e.userId) return "owner"
-  // Une équipe ne vaut que si le plan du propriétaire la comprend (même règle que la
-  // base, `equipe_ouverte`) : revenu au gratuit, ses membres n'y ont plus accès.
-  const { data: plan } = await e.admin.from("profiles").select("plan").eq("id", proprietaire).maybeSingle()
-  if (!canTeam((plan as any)?.plan)) return null
-  const { data: equipes } = await e.admin.from("teams").select("id").eq("owner_id", proprietaire)
-  const ids = (equipes ?? []).map((x: any) => x.id as string)
-  if (!ids.length) return null
-  const { data: membres } = await e.admin.from("team_members").select("role").eq("user_id", e.userId).in("team_id", ids)
-  const roles: TeamRole[] = (membres ?? []).map((x: any) => x.role as TeamRole).filter((r: TeamRole) => r in ROLE_RANK)
-  return roles.sort((a: TeamRole, b: TeamRole) => ROLE_RANK[b] - ROLE_RANK[a])[0] ?? null
-}
-const peutEcrire = async (e: Espace, proprietaire: string) => roleAtLeast(await roleSur(e, proprietaire), "editor")
-/** Plafond par compte : vrai si l'opération peut partir. */
-const dansLeDebit = (quoi: string, proprietaire: string, max: number) => rateLimit(`studio-${quoi}:${proprietaire}`, max, 3600_000)
-
-async function ouvrir(projetId: string): Promise<{ e: Espace; p: Record<string, any> & { actif: boolean } } | Refus> {
-  const e = await espaceStudio()
-  if (!e) return REFUS_SESSION
-  const p = await projetAccessible(e, projetId)
-  if (!p) return REFUS_ACCES
-  // Toutes les actions sur un projet écrivent, rendent ou décident : un lecteur s'arrête ici.
-  if (!(await peutEcrire(e, p.user_id))) return REFUS_ROLE
-  return { e, p }
-}
-
-// ── Retouches : bornées, sur des éléments que le modèle connaît ──────────────
-
-const nombre = (v: unknown, min: number, max: number): number | undefined =>
-  typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v * 1000) / 1000)) : undefined
-
-async function retouchesValides(brut: unknown, modeleId: string, usage: Usage): Promise<Retouches | null> {
-  const m = modele(modeleId, usage)
-  if (!m || !brut || typeof brut !== "object") return null
-  const sortie: Retouches = {}
-  for (const [format, parEl] of Object.entries(brut as Record<string, unknown>)) {
-    if (!FORMAT_IDS.includes(format as FormatId) || !m.formats.includes(format as FormatId) || !parEl || typeof parEl !== "object") return null
-    const ids = new Set(idsDesElements(m, format as FormatId))
-    for (const [id, r] of Object.entries(parEl as Record<string, any>)) {
-      if (!ids.has(id) || !r || typeof r !== "object") return null
-      const propre: Retouche = {}
-      const dx = nombre(r.dx, -0.5, 0.5), dy = nombre(r.dy, -0.5, 0.5), ech = nombre(r.echelle, 0.5, 1.8)
-      if (dx !== undefined) propre.dx = dx
-      if (dy !== undefined) propre.dy = dy
-      if (ech !== undefined) propre.echelle = ech
-      if (r.masque === true) propre.masque = true
-      if (r.align === "left" || r.align === "center" || r.align === "right") propre.align = r.align
-      if (r.cadrage && typeof r.cadrage === "object") {
-        const x = nombre(r.cadrage.x, 0, 1), y = nombre(r.cadrage.y, 0, 1)
-        const zoom = nombre(r.cadrage.zoom, 1, 3)
-        if (x !== undefined && y !== undefined) propre.cadrage = { x, y, ...(zoom !== undefined && zoom > 1 ? { zoom } : {}) }
-      }
-      ;((sortie[format as FormatId] ??= {}) as Record<string, Retouche>)[id] = propre
-    }
-  }
-  return sortie
-}
-
-// ── Enregistrer un projet (faits communs et/ou retouches d'un format) ────────
-
-export type EtatProjetVu = {
-  version: number; faits: Record<string, string>; retouches: Retouches; etat: string; conflits: { champ: string; studio: string; site: string }[]; modele_id: string
-  a_confirmer: string[]; alcool: boolean; relu_version: number | null; alertes: string[]
-}
-type ReponseProjet = { ok: true; projet: EtatProjetVu } | { ok: false; phrase: string; conflit?: EtatProjetVu }
-
-/** Les formats dont le projet suit déjà les supports (ceux réglés à sa création), sinon ceux du modèle. */
-async function formatsSuivis(e: Espace, projetId: string, formatsDuModele: readonly FormatId[]): Promise<FormatId[]> {
-  const { data } = await e.admin.from("studio_supports").select("support").eq("projet_id", projetId)
-  const suivis = new Set((data ?? []).map((s: any) => s.support))
-  const parFormat: Record<string, FormatId> = { story: "story", rappel: "rappel", post: "post", affiche: "a4" }
-  const f = [...suivis].map(s => parFormat[s as string]).filter((x): x is FormatId => !!x && formatsDuModele.includes(x))
-  return f.length ? f : [...formatsDuModele]
-}
-
-const vue = (p: Record<string, any>): EtatProjetVu => ({
-  version: p.version, faits: p.faits, retouches: p.retouches ?? {}, etat: p.etat, conflits: p.conflits ?? [], modele_id: p.modele_id,
-  a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null, alertes: p.alertes ?? [],
-})
-
-/** Depuis la naissance de la création (mesure : jamais de contenu, une durée). */
-const depuisLaNaissance = (p: Record<string, any>) => { const t = Date.parse(p.cree_le ?? ""); return Number.isFinite(t) ? Date.now() - t : null }
-
-/** La date ou l'heure changée APRÈS une confirmation : une correction (mesure seulement). */
-async function noterCorrectionDeDate(e: Espace, p: Record<string, any>, version: number) {
-  try {
-    const { data } = await e.admin.from("studio_evenements").select("id").eq("projet_id", p.id).eq("nom", "date_confirmee").limit(1)
-    if (data?.length) await noterEvenement(e.admin, evenement("date_corrigee", `corrige:${p.id}:${version}`, p.user_id, { projet_id: p.id, usage: p.usage }))
-  } catch { /* la mesure ne casse rien */ }
-}
-
-async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: number, patch: Record<string, unknown>): Promise<ReponseProjet> {
-  // L'état n'est jamais saisi : il se calcule (conflit, retrait, date à confirmer, relecture).
-  const fusion = { conflits: [], a_confirmer: [], ...p, ...patch, version: versionAttendue + 1 } as unknown as Projet
-  patch = { ...patch, etat: etatDuProjet(fusion) }
-  const { data, error } = await e.admin.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() })
-    .eq("id", p.id).eq("version", versionAttendue).select("*")
-  if (error) return REFUS_RESEAU
-  if (!data?.length) {
-    const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
-    return { ok: false, phrase: "Cette création a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
-  }
-  const neuf = data[0]
-  // Les supports déjà publiés passent « à relire » : le fichier diffusé n'est pas touché.
-  const m = modele(neuf.modele_id, neuf.usage)
-  if (m) await assurerSupports(e.admin, neuf.id, neuf.user_id, await formatsSuivis(e, neuf.id, m.formats), neuf.version, neuf)
-  return { ok: true, projet: vue(neuf) }
-}
+import { type Refus, REFUS_SESSION, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_ROLE, REFUS_REGLAGES, REFUS_DEBIT, UUID, roleSur, peutEcrire, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, faitsCorriges, noterLaDate } from "./ecriture"
+export type { EtatProjetVu } from "./ecriture"
 
 export async function enregistrerProjet(projetId: string, versionAttendue: number, changements: { faits?: Record<string, unknown>; retouches?: unknown }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
@@ -168,35 +49,12 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
   if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
   const m = modele(p.modele_id, p.usage)
   if (!m) return REFUS_ACCES
-  const patch: Record<string, unknown> = {}
-  let confirmeeEnTapant = false, corrigee = false
+  let patch: Record<string, unknown> = {}
+  let drapeaux = { confirmeeEnTapant: false, corrigee: false }
   if (changements.faits) {
-    const faits = { ...p.faits }
-    for (const [k, v] of Object.entries(changements.faits)) {
-      const champ = m.champs.find(c => c.id === k)
-      // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose
-      // (statut, QR, photo et son attestation…) : inchangés, ils passent ;
-      // modifiés, ils sont refusés — seul le serveur les écrit.
-      if (!champ && v === (p.faits?.[k] ?? undefined)) continue
-      if (!champ) return { ok: false, phrase: "Ce champ n'existe pas dans ce modèle." }
-      const ok = faitValide(champ, v)
-      if (ok === null) return { ok: false, phrase: `« ${champ.libelle} » : ${champ.type === "date" ? "choisissez une date valide." : champ.facultatif ? `${champ.max} signes au plus.` : `obligatoire, ${champ.max} signes au plus.`}` }
-      faits[k] = ok
-    }
-    if (p.usage === "fermeture" && faits.debut && faits.fin && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
-    patch.faits = faits
-    // Un fait corrigé qui tranche un conflit le fait disparaître.
-    patch.conflits = (p.conflits ?? []).filter((c: any) => !(c.champ in (changements.faits ?? {})))
-    // Une date que le gérant TAPE lui-même est confirmée par lui.
-    // Une date ou une heure que le gérant TAPE lui-même est confirmée par lui.
-    const tapes = ["date", "heure"].filter(c => faits[c] !== p.faits[c])
-    if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) { patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c)); confirmeeEnTapant = true }
-    else if (tapes.length) corrigee = true
-    // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
-    const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in changements.faits })
-    if (!a.ok) return { ok: false, phrase: a.phrase }
-    patch.faits = a.faits
-    if (a.alcool && !p.alcool) patch.alcool = true
+    const f = faitsCorriges(p, m, changements.faits)
+    if ("ok" in f) return f
+    patch = f.patch; drapeaux = f
   }
   if (changements.retouches !== undefined) {
     const r = await retouchesValides(changements.retouches, p.modele_id, p.usage)
@@ -204,8 +62,7 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     patch.retouches = r
   }
   const rep = await ecrireProjet(e, p, versionAttendue, patch)
-  if (rep.ok && confirmeeEnTapant) await noterEvenement(e.admin, evenement("date_confirmee", `confirme:${p.id}:${rep.projet.version}`, p.user_id, { projet_id: p.id, usage: p.usage, origine: "saisie", duree_ms: depuisLaNaissance(p) }))
-  else if (rep.ok && corrigee) await noterCorrectionDeDate(e, p, rep.projet.version)
+  await noterLaDate(e, p, rep, drapeaux)
   return rep
 }
 
@@ -379,6 +236,65 @@ export async function changerModeleDuProjet(projetId: string, versionAttendue: n
   if (!m || m.id !== modeleId) return { ok: false, phrase: "Ce modèle n'existe pas pour cette création." }
   const { retouches } = changerDeModele(p.retouches ?? {}, m)
   return ecrireProjet(e, p, versionAttendue, { modele_id: m.id, modele_version: m.version, retouches })
+}
+
+/**
+ * Revenir à un état précédent de la création (« Annuler » après un changement
+ * de style, de photo, de QR, de logo, de fond ou de couleurs — v523).
+ *
+ * L'état visé vient du navigateur : rien n'y est cru. Les textes repassent par
+ * la validation des champs ; le style doit exister pour cette annonce ; la
+ * photo doit être autorisée (publiée sur la page, ou importée par l'espace) et
+ * attestée ; le QR et le logo sont RECALCULÉS depuis la page, jamais recopiés.
+ * Une seule écriture, donc une seule version.
+ */
+export async function restaurerEtat(projetId: string, versionAttendue: number, cible: { modele_id: string; faits: Record<string, unknown>; retouches: unknown; attestation?: boolean }): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
+  if (!Number.isInteger(versionAttendue) || !cible || typeof cible !== "object" || !cible.faits || typeof cible.faits !== "object") return REFUS_ACCES
+  const m = modele(String(cible.modele_id), p.usage)
+  if (!m || m.id !== cible.modele_id) return { ok: false, phrase: "Ce modèle n'existe pas pour cette création." }
+  const duServeur = FAITS_DU_SERVEUR as readonly string[]
+  const f = faitsCorriges(p, m, Object.fromEntries(Object.entries(cible.faits).filter(([k]) => !duServeur.includes(k))))
+  if ("ok" in f) return f
+  const faits: Record<string, string> = { ...((f.patch.faits as Record<string, string> | undefined) ?? p.faits) }
+  const avant = (k: string): string => (typeof p.faits?.[k] === "string" ? p.faits[k] : "")
+  const vise = (k: string): string => (typeof cible.faits[k] === "string" ? (cible.faits[k] as string) : "")
+  // Une clé absente de l'état visé redevient absente ; une clé vide reste vide.
+  const poser = (k: string, v: string) => { if (v || typeof cible.faits[k] === "string") faits[k] = v; else delete faits[k] }
+  for (const [k, permis] of [["papier", ["clair"]], ["couleurs", ["page"]], ["photo_place", PLACES_DE_PHOTO], ["photo_effet", EFFETS_DE_PHOTO]] as const) {
+    const v = vise(k)
+    if (v && !(permis as readonly string[]).includes(v)) return { ok: false, phrase: "Ce réglage n'existe pas." }
+    poser(k, v)
+  }
+  const photo = vise("photo"), qr = !!vise("qr"), logo = !!vise("logo")
+  const change = { photo: photo !== avant("photo"), qr: qr !== !!avant("qr"), logo: logo !== !!avant("logo") }
+  if (change.photo || change.qr || change.logo) {
+    const importee = photoImportee(photo, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL), [e.proprietaire, e.userId])
+    const ctx = await contexteDeLaPage(e, p.page_id)
+    if (change.photo) {
+      if (photo && !importee && !ctx?.photos.includes(photo)) return { ok: false, phrase: "Cette photo n'est plus disponible : elle n'est plus publiée sur votre page." }
+      if (photo && cible.attestation !== true && p.faits?.photo_droits !== photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
+      poser("photo", photo)
+      if (photo) { faits.photo_droits = photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
+      else { delete faits.photo_droits; delete faits.photo_droits_le }
+    }
+    if (change.qr) {
+      if (qr && !ctx?.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
+      poser("qr", qr ? ctx!.destination!.qr : "")
+    }
+    if (change.logo) {
+      if (logo && !ctx?.identite.logo) return { ok: false, phrase: "Votre page n'a plus d'image de profil utilisable." }
+      poser("logo", logo ? ctx!.identite.logo : "")
+    }
+  }
+  const retouches = await retouchesValides(cible.retouches, m.id, p.usage)
+  if (!retouches) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce modèle." }
+  const rep = await ecrireProjet(e, p, versionAttendue, { ...f.patch, faits, retouches, ...(m.id !== p.modele_id ? { modele_id: m.id, modele_version: m.version } : {}) })
+  await noterLaDate(e, p, rep, f)
+  return rep
 }
 
 // ── Exports ──────────────────────────────────────────────────────────────────

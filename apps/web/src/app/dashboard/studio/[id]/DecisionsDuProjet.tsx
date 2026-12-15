@@ -37,7 +37,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
     onMaj(r.projet)
   }
 
-  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13, width: "100%" }}>Enregistrez d&apos;abord vos changements.</span> : null
+  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13, width: "100%" }}>Un instant : vos changements s&apos;enregistrent.</span> : null
   const dateAConfirmer = serveur.a_confirmer.includes("date")
   const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version

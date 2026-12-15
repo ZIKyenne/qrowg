@@ -60,7 +60,7 @@ export function PanneauStyle(p: {
           {(styles || p.versModele) && (
             <div id="mp-styles" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <ChoixDuStyle libelle="Styles" titreMasque largeur={64} usage={p.usage} valeur={p.versModele ?? p.modeleId} onChange={id => p.onVersModele(id === p.modeleId ? null : id)} identite={p.identite} faits={p.faits} desactive={p.modifie} />
-              {p.modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez avant de changer de style.</p>}
+              {p.modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un instant : vos changements s&apos;enregistrent.</p>}
             </div>
           )}
           {essai && (() => {
@@ -114,7 +114,7 @@ export function PanneauStyle(p: {
           </button>
         </div>
       ))}
-      {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Enregistrez d&apos;abord vos changements pour choisir la photo, le QR ou le fond.</p>}
+      {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un instant : vos changements s&apos;enregistrent, puis la photo, le QR et le fond se débloquent.</p>}
 
       <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
         retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />

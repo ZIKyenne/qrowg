@@ -1,0 +1,152 @@
+// @vitest-environment jsdom
+//
+// Étape 2, point 2 — l'éditeur enregistre tout seul, joué dans l'éditeur monté.
+// Les actions serveur sont remplacées par leur réponse ; ce qu'elles valident
+// est joué sur la vraie route dans bancAccesStudio.test.ts.
+
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
+import { act, type ReactNode } from "react"
+import { createRoot, type Root } from "react-dom/client"
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn() }))
+vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
+vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
+vi.mock("@/app/dashboard/studio/actions", () => ({
+  enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
+  marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: vi.fn(),
+  trancherConflit: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
+}))
+
+import { EditeurStudio } from "./EditeurStudio"
+import { ToastProvider } from "@/components/Toast"
+import { casDeLEditeur, JOUR_DU_BANC } from "@/app/e2e-harness/studio/fixtures"
+import { DELAI_AUTO } from "@/lib/studio/sauvegarde"
+
+let racine: Root, hote: HTMLDivElement
+const images = async (n = 4) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise(r => requestAnimationFrame(() => r(null))) }) }
+const patienter = async (ms: number) => { await act(async () => { await new Promise(r => setTimeout(r, ms)) }); await images() }
+const SANS_IMPORT = { importer: async () => ({ ok: false as const, phrase: "" }), precedentes: async () => [] }
+type Vu = { version: number; faits: Record<string, string>; retouches: Record<string, unknown>; modele_id: string }
+let depart: Vu
+/** La réponse d'un serveur qui accepte : l'état reçu, une version de plus. */
+const accepte = (version: number, o: Partial<Vu> = {}) => ({ ok: true, projet: { etat: "pret", conflits: [], a_confirmer: [], alcool: false, relu_version: null, alertes: [], ...depart, ...o, version } })
+
+beforeEach(() => {
+  Element.prototype.scrollIntoView = () => {}
+  Element.prototype.setPointerCapture = () => {}
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia
+  localStorage.clear()
+  hote = document.createElement("div"); document.body.appendChild(hote)
+  racine = createRoot(hote)
+})
+afterEach(() => { act(() => racine.unmount()); hote.remove(); vi.clearAllMocks() })
+
+async function monter() {
+  const c = casDeLEditeur("pret")
+  depart = { version: c.projet.version, faits: c.projet.faits, retouches: c.projet.retouches, modele_id: c.projet.modele_id }
+  await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} importDePhoto={SANS_IMPORT} /></ToastProvider>) })
+  await images()
+}
+async function pointeur(el: Element, type: string, x: number, y: number) {
+  const ev = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 })
+  Object.defineProperties(ev, { pointerId: { value: 1 }, pointerType: { value: "mouse" } })
+  await act(async () => { el.dispatchEvent(ev) })
+}
+const titre = () => hote.querySelector<HTMLElement>('[data-apercu-studio] [data-element="titre"]')!
+/** Une modification : le titre glissé de `dy` pixels. */
+async function glisser(dy: number) {
+  await pointeur(titre(), "pointerdown", 100, 100)
+  await pointeur(titre(), "pointermove", 100, 100 + dy / 2); await images(2)
+  await pointeur(titre(), "pointermove", 100, 100 + dy); await images(2)
+  await pointeur(titre(), "pointerup", 100, 100 + dy); await images(2)
+}
+const etat = () => hote.querySelector("[data-sauvegarde]")?.textContent
+const bouton = (nom: string | RegExp) => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => { const t = (b.getAttribute("aria-label") ?? "") + " " + (b.textContent ?? ""); return typeof nom === "string" ? t.includes(nom) : nom.test(t) })
+const cliquer = async (b: HTMLElement | undefined) => { expect(b, "bouton introuvable").toBeTruthy(); await act(async () => { b!.click() }); await images() }
+
+describe("l'éditeur enregistre tout seul", () => {
+  it("rien ne part pendant qu'on modifie ; quelques secondes après la dernière modification, un seul envoi, sans rien demander", async () => {
+    await monter()
+    actions.enregistrer.mockImplementation(async (_id: string, v: number, c: { retouches: Record<string, unknown> }) => accepte(v + 1, { retouches: c.retouches }))
+    await glisser(60)
+    expect(etat()).toBe("Modifié")
+    await patienter(DELAI_AUTO - 1200)
+    await glisser(30) // encore une modification : le délai repart
+    await patienter(DELAI_AUTO - 1200)
+    expect(actions.enregistrer, "le délai repart à chaque modification").not.toHaveBeenCalled()
+    await patienter(1600)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(actions.enregistrer.mock.calls[0][1], "sur la version connue").toBe(depart.version)
+    expect(etat()).toBe("Enregistré")
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer, "rien à renvoyer une fois enregistré").toHaveBeenCalledTimes(1)
+  }, 30000)
+
+  it("ce qu'on modifie PENDANT l'envoi n'est pas écrasé par la réponse, et part à l'envoi suivant", async () => {
+    await monter()
+    let rendre: (v: unknown) => void = () => {}
+    actions.enregistrer.mockImplementationOnce((_id: string, v: number, c: { retouches: Record<string, unknown> }) => new Promise(r => { rendre = () => r(accepte(v + 1, { retouches: c.retouches })) }))
+    actions.enregistrer.mockImplementation(async (_id: string, v: number, c: { retouches: Record<string, unknown> }) => accepte(v + 1, { retouches: c.retouches }))
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(etat()).toBe("Enregistrement…")
+    const premier = JSON.stringify(actions.enregistrer.mock.calls[0][2].retouches)
+    await glisser(40) // pendant que le premier envoi est en route
+    const place = titre().style.top
+    await act(async () => { rendre(null) }); await images()
+    expect(titre().style.top, "la réponse du serveur n'a pas ramené l'élément en arrière").toBe(place)
+    expect(etat()).toBe("Modifié")
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(2)
+    expect(actions.enregistrer.mock.calls[1][1], "le second envoi part de la version rendue par le premier").toBe(depart.version + 1)
+    expect(JSON.stringify(actions.enregistrer.mock.calls[1][2].retouches)).not.toBe(premier)
+    expect(etat()).toBe("Enregistré")
+  }, 30000)
+
+  it("un refus s'affiche et n'est pas retenté en boucle ; une nouvelle modification relance l'envoi", async () => {
+    await monter()
+    actions.enregistrer.mockResolvedValue({ ok: false, phrase: "« Titre » : obligatoire, 60 signes au plus." })
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(etat()).toBe("Non enregistré")
+    expect(hote.querySelector('[role="alert"]')?.textContent).toMatch(/obligatoire/)
+    await patienter(DELAI_AUTO + 600)
+    expect(actions.enregistrer, "pas de nouvel essai tant que rien n'a changé").toHaveBeenCalledTimes(1)
+    await glisser(30)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(2)
+  }, 30000)
+
+  it("« Annuler » revient aussi sur un changement de style : l'état d'avant est redemandé au serveur, tout de suite", async () => {
+    await monter()
+    actions.modele.mockImplementation(async (_id: string, v: number, id: string) => accepte(v + 1, { modele_id: id }))
+    actions.restaurer.mockImplementation(async (_id: string, v: number, c: { modele_id: string }) => accepte(v + 1, { modele_id: c.modele_id }))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"], button')].find(b => b.textContent?.trim() === "Style"))
+    await cliquer(bouton("Changer de style"))
+    const autre = [...hote.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(b => b.getAttribute("aria-checked") === "false")
+    await cliquer(autre)
+    await cliquer(bouton("Prendre ce style"))
+    expect(actions.modele).toHaveBeenCalledTimes(1)
+    const choisi = actions.modele.mock.calls[0][2]
+    expect(choisi).not.toBe(depart.modele_id)
+
+    await cliquer(bouton("Annuler la dernière modification"))
+    await patienter(200)
+    expect(actions.restaurer, "sans attendre le délai d'une saisie").toHaveBeenCalledTimes(1)
+    expect(actions.restaurer.mock.calls[0][1]).toBe(depart.version + 1)
+    expect(actions.restaurer.mock.calls[0][2]).toMatchObject({ modele_id: depart.modele_id })
+    expect(actions.enregistrer).not.toHaveBeenCalled()
+    expect(etat()).toBe("Enregistré")
+
+    // « Rétablir » repasse au style choisi, par la même porte.
+    await cliquer(bouton("Rétablir"))
+    await patienter(200)
+    expect(actions.restaurer).toHaveBeenCalledTimes(2)
+    expect(actions.restaurer.mock.calls[1][2]).toMatchObject({ modele_id: choisi })
+  }, 30000)
+})

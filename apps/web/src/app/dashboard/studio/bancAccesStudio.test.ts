@@ -110,7 +110,7 @@ vi.mock("@/lib/supabase/server", () => ({
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
 import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
 import { publicationPossible } from "@/lib/studio/projets"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
@@ -600,6 +600,52 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: IMPORT } } })
     expect(await choisirPhotoEtQr(P, 2, { photo: "" })).toMatchObject({ ok: true, projet: { version: 3, faits: { photo: "" } } })
     expect(projet().faits.photo_droits).toBeUndefined()
+  })
+
+  it("annuler couvre tout (v523) : revenir à l'état d'avant un changement de style et de photo, en une seule version", async () => {
+    banc.session = ALICE
+    projet().modele_id = "encadree-fermeture"
+    const depart = { modele_id: "encadree-fermeture", faits: { ...projet().faits }, retouches: { story: { surtitre: { dy: 0.05 } } } }
+    projet().retouches = depart.retouches
+    expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true, qr: true })).toMatchObject({ ok: true, projet: { version: 2 } })
+    expect(await changerModeleDuProjet(P, 2, "directe-fermeture")).toMatchObject({ ok: true, projet: { version: 3, modele_id: "directe-fermeture" } })
+    const avecPhoto = { modele_id: "directe-fermeture", faits: { ...projet().faits }, retouches: projet().retouches ?? {} }
+    // Annuler deux fois : retour au départ — style, photo, QR, attestation et retouches.
+    const r = await restaurerEtat(P, 3, depart)
+    expect(r).toMatchObject({ ok: true, projet: { version: 4, modele_id: "encadree-fermeture", retouches: { story: { surtitre: { dy: 0.05 } } } } })
+    expect(projet().faits.photo ?? "").toBe("")
+    expect(projet().faits.qr ?? "").toBe("")
+    expect(projet().faits.photo_droits).toBeUndefined()
+    // Rétablir : la photo revient — mais pas sans attestation, puisqu'elle avait été effacée.
+    expect(await restaurerEtat(P, 4, avecPhoto)).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    expect(await restaurerEtat(P, 4, { ...avecPhoto, attestation: true })).toMatchObject({ ok: true, projet: { version: 5, modele_id: "directe-fermeture", faits: { photo: PHOTO, photo_droits: PHOTO, qr: "https://qrowg.test/q/tableRF" } } })
+  })
+
+  it("revenir à un état : rien de ce que dit le navigateur n'est cru", async () => {
+    banc.session = ALICE
+    projet().modele_id = "encadree-fermeture"
+    const etat = (faits: Record<string, unknown>, o: Record<string, unknown> = {}) => ({ modele_id: "encadree-fermeture", faits: { ...projet().faits, ...faits }, retouches: {}, attestation: true, ...o })
+    // Une photo d'ailleurs, d'un autre espace, ou d'un dossier qui n'est pas le sien.
+    for (const photo of ["https://ailleurs.test/x.jpg", `${STOCK}bob/pain.jpg`, `${STOCK}bob/studio-1797346800000-k3j9x2ab.jpg`])
+      expect(await restaurerEtat(P, 1, etat({ photo })), photo).toMatchObject({ ok: false })
+    // Un QR « restauré » vers une adresse piégée : c'est la destination de la page qui est écrite.
+    expect(await restaurerEtat(P, 1, etat({ qr: "https://piege.test" }))).toMatchObject({ ok: true, projet: { version: 2, faits: { qr: "https://qrowg.test/q/tableRF" } } })
+    // Un logo « restauré » : celui de la page, pas l'adresse reçue.
+    expect(await restaurerEtat(P, 2, etat({ logo: "https://piege.test/logo.png" }))).toMatchObject({ ok: true, projet: { version: 3, faits: { logo: `${STOCK}alice/logo.png` } } })
+    // Réglages hors liste, style inconnu ou d'une autre annonce, champ inventé, retouche d'un élément inconnu, texte trop long.
+    expect(await restaurerEtat(P, 3, etat({ papier: "rose" }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({ photo_place: "partout" }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({}, { modele_id: "inconnu-fermeture" }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({}, { modele_id: "encadree-soiree" }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({ invente: "x" }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({ surtitre: "x".repeat(500) }))).toMatchObject({ ok: false })
+    expect(await restaurerEtat(P, 3, etat({}, { retouches: { story: { inconnu: { dx: 0.1 } } } }))).toMatchObject({ ok: false })
+    expect(projet().version).toBe(3)
+    // Une version périmée est refusée, comme pour un enregistrement.
+    expect(await restaurerEtat(P, 1, etat({}))).toMatchObject({ ok: false, phrase: expect.stringMatching(/modifiée ailleurs/) })
+    // Un autre espace, un lecteur, personne : rien.
+    for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await restaurerEtat(P, 3, etat({}))).toMatchObject({ ok: false }) }
+    expect(projet().version).toBe(3)
   })
 
   it("P0.1 : une photo sans attestation bloque le téléchargement ; « J'ai les droits » ou « sans photo » débloque", async () => {
