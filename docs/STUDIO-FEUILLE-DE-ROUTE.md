@@ -1,0 +1,199 @@
+# Studio QRowg — revue complète et feuille de route
+
+*15 décembre 2026, après v512. Rien n'est codé ici : c'est un état des lieux et un plan.*
+
+## 1. Le verdict
+
+Le Studio est **solide dessous et pauvre dessus**. La plomberie (détecter ce qui change sur la page, préparer les fichiers, garder les règles sur l'alcool et les photos, tenir les droits d'équipe) est faite et testée. Ce que le commerçant voit, lui, a l'air d'une maquette : des visuels timides, tous bâtis sur la même grille, et un éditeur où tout passe par des boutons.
+
+L'impression de « croquis » a trois causes, dans cet ordre :
+
+1. **Les visuels.** Une seule mise en page pour 18 styles, aucun élément graphique, des titres petits, des stories à moitié vides.
+2. **L'éditeur.** On ne touche pas à l'image : on règle des curseurs à côté.
+3. **Le périmètre.** Sept annonces, quatre formats, rien sur la carte, aucune publication.
+
+La feuille de route suit cet ordre. Tant que le visuel n'est pas beau, le reste ne compte pas.
+
+## 2. Comment la revue a été faite
+
+- **Les visuels ont été regardés**, pas déduits : 12 des 18 styles rendus avec leurs 7 annonces et tous leurs formats, plus les écrans du Studio en 390 px et 1440 px. Quelques captures sont dans `docs/captures-studio-revue-15-dec/`.
+- **Tout le code a été relu** en trois passes : moteur de rendu et banque de styles, interface et actions, détection et serveur.
+- **La production a été lue en chiffres seulement** (requête agrégée, aucune donnée personnelle).
+- Les constats repris plus bas ont été revérifiés dans le code. Ceux qui ne l'ont pas été sont marqués « à confirmer ».
+
+### L'usage réel aujourd'hui
+
+| Mesure (production, 15 déc.) | Valeur |
+|---|---|
+| Comptes en formule Multi-sites | 1 |
+| Comptes ayant une création | 1 |
+| Créations | 6 (4 soirées, 1 horaires, 1 programme) |
+| Fichiers rendus | 29, tous prêts |
+| Fichiers téléchargés | 13, plus 8 packs |
+| Publications déclarées | 1 |
+
+Le Studio n'a qu'un utilisateur : le bar pilote. Toute décision de priorité doit se lire avec ce chiffre.
+
+## 3. Ce qui tient, et qu'on garde
+
+- **Le déclenchement** : seules une publication ou une fermeture annoncée dans Ma carte lancent le Studio, jamais la sauvegarde automatique.
+- **Une seule scène** pour l'aperçu et le fichier : ce qu'on voit est ce qu'on télécharge.
+- **Les règles** : mention alcool impossible à retirer, attestation des droits par photo, fichier refusé tant qu'une date n'est pas confirmée.
+- **La sécurité** : seul le serveur écrit, rôles d'équipe contrôlés, QR de confiance, stockage privé.
+- **Le contraste** : les informations clés restent lisibles dans tous les styles, et un test le garde.
+- **Le parcours « À faire »** : il dit quoi faire ensuite, dans le bon ordre.
+- **Les états vides et la démonstration** pour un compte sans accès.
+
+## 4. Pourquoi ça ressemble à un croquis
+
+### 4.1 Les visuels
+
+| Constat | Preuve |
+|---|---|
+| **Une seule structure pour 18 styles** : étiquette, titre, filet, date, texte, pied, empilés et le plus souvent centrés. 13 styles sur 18 sont centrés, 16 mettent la photo en bandeau haut. Néon, Palace, Ardoise, Terroir et Grand cru sont la même affiche avec d'autres couleurs. | `banque/composition.ts:90-98`, planches |
+| **Les stories sont à moitié vides.** Le contenu et son cadre tiennent dans une boîte au milieu ; un tiers de l'écran reste un fond nu. La zone réservée à Instagram (31 % de la hauteur) est retirée au décor aussi, alors qu'elle ne devrait l'être qu'au texte. | `scene.ts:39`, `composition.ts:157`, planche Palace |
+| **Les titres sont timides.** La largeur d'un texte est estimée, pas mesurée, et l'estimation est prudente : les titres sortent plus petits qu'ils ne pourraient. Lignes non équilibrées, pas de césure, pas d'espaces insécables. | `scene.ts:170-190` |
+| **Aucun élément graphique.** Le moteur ne connaît que le texte, le rectangle, la photo et le QR. Pas d'illustration, de pictogramme, de motif, de texture ni de grain. Les emojis sont retirés. | `scene.ts:52` |
+| **Le logo du commerce n'est jamais posé.** Le champ existe dans l'identité, aucun modèle ne s'en sert. | `identite.ts:27`, aucun usage dans `lib/studio` |
+| **La photo est sous-employée** : une seule par création, deux cadrages, aucun traitement, jamais sur le rappel, et seulement une image déjà publiée sur la page. Pas d'import depuis le téléphone. | `photo.ts:24-50`, `composition.ts:160-173` |
+| **Le prix et la date sont du texte comme un autre.** Pas de macaron de prix, pas de bloc « calendrier », pas de bandeau. | planches |
+| **Peu de polices** : 9 familles, une seule graisse chacune (sauf une). | `typo.ts:28-41` |
+| **Deux générations de modèles.** Les 14 « classiques » sont codés à la main en coordonnées et tirent le niveau vers le bas ; « Encadrée » est encore le style par défaut. | `modeles.ts:177-375` |
+| **L'affiche A4 est une image à 200 points par pouce** dans un PDF, sans fonds perdus ni traits de coupe. Le QR, vectoriel dans la scène, sort en pixels. | `rendreFichier.tsx:78-84` |
+
+### 4.2 L'éditeur
+
+| Constat | Preuve |
+|---|---|
+| **On ne manipule pas l'image.** Déplacer un élément de 10 % demande dix touchers sur un bouton. Pas de glisser, pas de pincement, pas de zoom de la photo. | `RetouchesFines.tsx:52-84` |
+| **« Enregistrez d'abord » partout** : changer de style, de photo ou de couleurs exige un enregistrement préalable, et ces choix échappent à l'annulation. | `PanneauStyle.tsx:39, 59, 105` |
+| **Aucune liberté** : pas de texte libre, de choix de police, de couleur précise, de logo. | `EditeurStudio.tsx:318-343` |
+| **La légende Instagram est figée** : en lecture seule, sans mot-dièse ni appel à l'action. | `EditeurStudio.tsx:624`, `modeles.ts:122-162` |
+| **Les fichiers se « préparent » un par un**, sans progression ; l'écran se rafraîchit toutes les 5 secondes. | `EditeurStudio.tsx:383-388` |
+| **Pas de suppression, de renommage ni d'historique** ; la duplication est cachée en bas de l'onglet Style. | `actions.ts`, `PanneauStyle.tsx:110` |
+| **Finition** : cibles tactiles de 28 à 32 px, boutons radio et cases faits main sans navigation au clavier, 315 styles écrits en ligne, trois fichiers de plus de 700 lignes. | `EditeurStudio.tsx`, `StudioAccueil.tsx` |
+
+### 4.3 Le périmètre
+
+- **Annonces** : soirée, fermeture, programme, horaires, plat, cocktail, recrutement. Manquent la promotion et l'happy hour, le menu du jour à plusieurs lignes, le match retransmis, l'avis client, le jeu concours, la privatisation et l'annonce libre.
+- **Formats** : story, story de rappel, post 4:5, affiche A4. Manquent le carré, le paysage 16:9 pour l'écran du bar, A5 et A3, le chevalet de table, les bannières.
+- **Détection** : le Studio lit les horaires et les soirées. Il ne voit **rien de la carte** : ni nouveau plat, ni prix changé, ni ardoise du jour, alors que l'ardoise existe déjà dans Ma carte.
+- **Publication** : tout est déclaratif. Le commerçant télécharge, poste lui-même, puis dit « c'est publié ».
+- **Calendrier** : une frise de huit dates, pas de vue du mois.
+- **Accès** : réservé à la formule à 29,90 €. Un compte sans accès voit une démonstration sur un commerce fictif, jamais sur sa propre page.
+
+### 4.4 Ce qui est fragile dessous
+
+| Défaut | Gravité | Preuve |
+|---|---|---|
+| **Le filet peut se bloquer pour toujours.** Il prend les tâches les plus anciennes, puis ignore celles qui ont épuisé leurs essais : quinze tâches mortes suffisent à masquer toutes les suivantes. Même défaut pour les fichiers. | Haute | `moteur.ts:600-605, 625-633` |
+| **Le rappel du jour J n'est lu par aucune tâche planifiée** : il n'existe qu'à l'écran et dans le fichier d'agenda. | Moyenne | aucune lecture de `echeance` hors écran |
+| **Une tâche interrompue attend jusqu'à 24 h** si personne n'ouvre le Studio (une seule reprise par jour). | Moyenne | `api/cron/studio-reprise` |
+| **Les pannes du moteur sont muettes** : elles n'arrivent pas dans le suivi des erreurs. | Moyenne | `moteur.ts` |
+| **Dates lues de travers** (à confirmer par des tests) : une vieille soirée sans année peut revenir comme une soirée de l'an prochain ; « pas annulé » se lit « annulé » ; « tous les jeudis » et « du 12 au 14 » ne sont pas compris. | Moyenne | `soirees.ts:47-110` |
+| **Rien n'est purgé** : fichiers, versions et tâches s'accumulent. | Basse | migrations |
+
+## 5. La cible
+
+Un commerçant publie sa page, ouvre le Studio et trouve **une annonce qu'il aurait payé un graphiste pour avoir** : à son nom, avec son logo et sa photo, un titre qui a du poids, une mise en page qui change selon le style. Il la retouche du doigt, et elle part où il veut, sur Instagram, sur l'écran du bar ou chez l'imprimeur.
+
+Trois critères disent si on y est :
+
+1. **Montrée à côté d'une affiche faite par un professionnel, l'annonce ne fait pas « modèle gratuit ».**
+2. **De la publication de la page au fichier posté : moins de deux minutes, sans aide.**
+3. **Le commerçant revient chaque semaine sans qu'on le relance.**
+
+## 6. La feuille de route
+
+Six étapes. Chacune se termine par une recette visible, pas par du code livré. Les tailles sont relatives : **petit** = un lot, **moyen** = deux à quatre lots, **gros** = cinq lots ou plus.
+
+### Étape 0 — Réparer ce qui peut casser (petit)
+
+À faire d'abord, parce que tout le reste s'appuie dessus.
+
+- Débloquer le filet : filtrer les tâches épuisées dans la requête, leur donner un statut « abandonnée ».
+- Passer la reprise d'une fois par jour à une fois par heure, et borner le rendu par temps.
+- Envoyer les pannes du moteur au suivi des erreurs.
+- Corriger les dates piégées et les couvrir par des tests : vieille entrée re-datée, « pas annulé », jours de la semaine.
+- Purger les fichiers des anciennes versions.
+
+**Fini quand** : une tâche morte ne masque plus les suivantes (test), et une panne de rendu arrive dans le suivi.
+
+### Étape 1 — Des visuels qui ont de l'allure (gros)
+
+Le cœur du chantier. C'est ici que le « croquis » disparaît.
+
+1. **La story pleine hauteur.** Le fond, le décor et la photo occupent tout l'écran ; seul le texte évite les zones d'Instagram. *Petit, effet immédiat.*
+2. **Le texte mesuré pour de vrai.** Largeurs tirées des polices, lignes équilibrées, espaces insécables : les titres peuvent enfin être gros. *Moyen. Débloque tout le reste.*
+3. **Le logo du commerce**, posé dans le pied ou en tête. *Petit.*
+4. **Six à huit mises en page au lieu d'une** : titre géant calé à gauche, photo plein fond avec voile, bloc date en vedette, diagonale, deux colonnes, bandeau latéral. Chaque style choisit la sienne. *Gros.*
+5. **Des éléments graphiques** : formes libres, motifs, grain, une petite famille de pictogrammes par métier (verre, fourchette, note de musique). *Moyen.*
+6. **Le prix et la date traités comme des vedettes** : macaron, bloc calendrier, bandeau. *Moyen.*
+7. **La photo mise en valeur** : plein fond, traitement (noir et blanc, teinte du style), plusieurs cadrages, et import depuis le téléphone avec recadrage. *Moyen.*
+8. **Plus de caractère typographique** : graisses supplémentaires, mélange de deux tailles dans un titre. *Moyen.*
+9. **Retirer les 14 modèles classiques** en les refaisant dans la banque. Le style par défaut devient un style de la banque. *Moyen.*
+
+**Fini quand** : la planche de recette des 18 styles est validée par toi, style par style, à côté de trois affiches de référence que tu auras choisies. Aucun style ne ressemble à un autre quand on enlève la couleur.
+
+### Étape 2 — Un éditeur qu'on a plaisir à utiliser (gros)
+
+1. **Toucher l'image** : glisser un élément, pincer pour agrandir, recadrer la photo du doigt, avec des repères d'alignement.
+2. **Enregistrement automatique** : plus de « enregistrez d'abord », et une annulation qui couvre tout, style et photo compris.
+3. **Fichiers prêts sans attendre** : préparation en arrière-plan dès l'ouverture, avec une progression.
+4. **Légende modifiable**, avec deux ou trois variantes proposées et des mots-dièse du métier.
+5. **Les libertés de base** : un texte libre, le choix de la police parmi celles du style, une couleur d'accent.
+6. **Gérer ses créations** : supprimer, renommer, dupliquer, revenir à une version précédente.
+7. **Finition** : composants communs du produit à la place des faits main, cibles tactiles de 44 px, raccourcis clavier, découpage des trois gros fichiers.
+
+**Fini quand** : une personne qui n'a jamais vu le Studio change le titre, déplace la date, change la photo et télécharge sa story en moins de deux minutes sur téléphone, sans lire d'aide.
+
+### Étape 3 — Plus d'annonces, plus de supports (moyen à gros)
+
+- **Annonces** : promotion et happy hour, menu du jour à plusieurs lignes, match retransmis, avis client, jeu concours, privatisation, annonce libre.
+- **Formats** : carré, paysage 16:9 pour l'écran du bar, A5 et A3, chevalet de table. Le paysage demande que les mises en page de l'étape 1 sachent s'y adapter : à prévoir dès leur conception.
+- **Impression de qualité** : PDF vectoriel, 300 points par pouce, fonds perdus et traits de coupe pour l'imprimeur.
+
+**Fini quand** : une soirée sort en story, post, écran du bar et affiche A3 imprimée chez un imprimeur, sans retouche.
+
+### Étape 4 — Le Studio travaille tout seul (moyen à gros)
+
+- **Lire la carte** : un nouveau plat, un prix changé ou l'ardoise du jour proposent une annonce. C'est le manque le plus visible pour un restaurant.
+- **Un calendrier éditorial** : la vue du mois, avec ce qui est prêt, ce qui est à publier et ce qui manque.
+- **Des rappels pilotés par le calendrier** : le jour J, trois jours avant, et le programme du mois suivant préparé sans attendre une publication.
+- **Le récapitulatif par e-mail**, regroupé et désabonnable. Il reste éteint tant que tu ne l'autorises pas.
+
+**Fini quand** : pendant deux semaines, le bar pilote n'a rien à saisir dans le Studio ; il n'a qu'à relire et poster.
+
+### Étape 5 — Publier et mesurer (gros, avec des décisions)
+
+- **Publication directe ou programmée** vers Instagram, Facebook et la fiche Google. Elle demande une validation par Meta et Google : c'est un chantier administratif autant que technique.
+- **Un QR par affiche** et ses scans, pour dire « cette affiche a amené 40 personnes » (cadrage déjà écrit : `docs/STUDIO-P3-CADRAGE.md`).
+- **Une boucle pour l'écran du bar** : les annonces en cours qui défilent sur une adresse à ouvrir sur la télé.
+
+**Fini quand** : une annonce part sur Instagram à l'heure choisie sans téléchargement, et l'affiche de la soirée affiche son nombre de scans.
+
+### Étape 6 — Ouvrir le Studio (petit à moyen, décision commerciale)
+
+Avec un seul compte en Multi-sites, le Studio n'a pas de public. Deux pistes à trancher :
+
+- **L'essai sur sa propre page** : tout compte voit ses annonces à lui, avec un filigrane tant qu'il n'a pas la formule.
+- **Un accès partiel plus bas dans la grille** : par exemple deux créations par mois en Établissement.
+
+## 7. L'ordre que je recommande
+
+1. **Étape 0**, tout de suite : c'est court et ça évite une panne silencieuse.
+2. **Étape 1, points 1 à 3** : story pleine hauteur, texte mesuré, logo. Trois changements qui se voient sur les 18 styles d'un coup.
+3. **Étape 1, points 4 à 9**, un style à la fois, avec ta validation sur planche.
+4. **Étape 2**.
+5. **Étapes 3 et 4**, selon ce que le bar pilote réclame.
+6. **Étapes 5 et 6**, après tes décisions.
+
+## 8. Ce que j'attends de toi
+
+| Décision | Pourquoi elle bloque |
+|---|---|
+| **Trois affiches de référence** que tu trouves réussies | Sans elles, « beau » reste mon avis, pas le tien. |
+| **Publication directe : oui ou non ?** | Elle engage une validation par Meta de plusieurs semaines. |
+| **Qui a droit au Studio ?** | L'étape 6 change la grille tarifaire. |
+| **E-mails du Studio : les allumer ?** | `STUDIO_ENVOI` est éteint à ta demande. |
+| **Les tests sur vrai téléphone et l'impression A4** | Toujours en attente depuis le 11 décembre (`docs/STUDIO-FICHE-RECETTE.md`). |
