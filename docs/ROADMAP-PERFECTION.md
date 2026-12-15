@@ -133,6 +133,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v516 — Studio : des éléments graphiques** : la scène dessine des tracés vectoriels (`dessins.ts` : 15 pictogrammes, formes, motifs) ; neuf styles posent un pictogramme choisi d'après les mots de l'annonce, trois reçoivent étincelles, rayons ou trame. Peints à l'identique dans le fichier téléchargé. Pas de grain.
    **v517 — Studio : le prix et la date en vedette** : macaron de prix (repli sur un bloc si le texte est long), tuile de calendrier pour la date d'une soirée ferme, bande de bord à bord ; neuf styles concernés.
    **v518 — Studio : la photo mise en valeur** : quatre places (bandeau, médaillon, bord à bord, fond), trois rendus (couleurs, noir et blanc, teinte du style), zoom ; choix dans l'onglet Style. Corrigé : « Coucher de soleil » cachait la photo sous son ciel. Pas fait : l'import depuis le téléphone.
+   **v519 — Studio : plus de caractère typographique** : trois graisses de plus (noir, léger, italique), titre en bloc (lignes de même largeur, corps différents), une ligne du titre dans une autre police. Sept styles touchés. Un titre d'une ligne ne change pas.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

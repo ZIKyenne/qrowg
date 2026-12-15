@@ -77,7 +77,7 @@ const affiche: Theme = {
   polices: { titre: "anton", corps: "dmsans", accent: "spacemono" },
   textes: {
     etiquette: ST("accent", 0.026, "fond", { majuscules: true, espacement: 0.06 }),
-    hero: ST("titre", 0.15, "texte", { majuscules: true, interligne: 0.98 }),
+    hero: ST("titre", 0.15, "texte", { majuscules: true, interligne: 0.98, bloc: 2 }),
     titre: ST("titre", 0.068, "texte", { majuscules: true }),
     cle: ST("accent", 0.036, "primaire", { majuscules: true }),
     sous: ST("corps", 0.036, "texte", { poids: 600 }),
@@ -247,7 +247,7 @@ const suisse: Theme = {
   description: "La grille du design suisse : blanc, noir, un carré rouge, une linéale grasse alignée à gauche.",
   pourQui: "Boutiques, cafés de spécialité, ateliers, salons de coiffure",
   palette: { fond: "#FFFFFF", surface: "#F2F2F2", texte: "#0E0E0E", primaire: "#E8341C", accent: "#0E0E0E", discret: "#5E5E5E" },
-  polices: { titre: "dmsans-titre", corps: "dmsans", accent: "spacemono" },
+  polices: { titre: "dmsans-noir", corps: "dmsans", accent: "spacemono" },
   textes: {
     etiquette: ST("accent", 0.024, "primaire", { majuscules: true }),
     hero: ST("titre", 0.118, "texte", { poids: 600, interligne: 1.0 }),
@@ -393,7 +393,7 @@ const galerie: Theme = {
   polices: { titre: "dmserif-i", corps: "dmsans", accent: "dmserif" },
   textes: {
     etiquette: ST("corps", 0.021, "discret", { majuscules: true, espacement: 0.38, poids: 600 }),
-    hero: ST("titre", 0.122, "texte", { interligne: 1.0 }),
+    hero: ST("titre", 0.122, "texte", { interligne: 1.0, accentue: { police: "dmserif", ligne: "premiere" } }),
     titre: ST("titre", 0.06, "texte"),
     cle: ST("accent", 0.045, "texte"),
     sous: ST("titre", 0.042, "accent"),
@@ -454,7 +454,7 @@ const billet: Theme = {
   polices: { titre: "anton", corps: "dmsans", accent: "spacemono" },
   textes: {
     etiquette: ST("accent", 0.023, "primaire", { majuscules: true, espacement: 0.08 }),
-    hero: ST("titre", 0.115, "texte", { majuscules: true, interligne: 1.0 }),
+    hero: ST("titre", 0.115, "texte", { majuscules: true, interligne: 1.0, bloc: 1.6 }),
     titre: ST("titre", 0.058, "texte", { majuscules: true }),
     cle: ST("accent", 0.032, "primaire", { majuscules: true }),
     sous: ST("corps", 0.034, "texte", { poids: 600 }),
@@ -566,7 +566,7 @@ const grandCru: Theme = {
   polices: { titre: "cormorant", corps: "dmsans", accent: "dmserif-i" },
   textes: {
     etiquette: ST("corps", 0.022, "primaire", { majuscules: true, espacement: 0.34, poids: 600 }),
-    hero: ST("titre", 0.112, "texte", { interligne: 1.0 }),
+    hero: ST("titre", 0.112, "texte", { interligne: 1.0, accentue: { police: "cormorant-i", ligne: "derniere" } }),
     titre: ST("titre", 0.062, "texte"),
     cle: ST("accent", 0.05, "primaire"),
     sous: ST("accent", 0.044, "accent"),
@@ -602,7 +602,7 @@ const snack: Theme = {
   polices: { titre: "archivo", corps: "dmsans", accent: "anton" },
   textes: {
     etiquette: ST("accent", 0.03, "accent", { majuscules: true, espacement: 0.05 }),
-    hero: ST("titre", 0.088, "texte", { majuscules: true, interligne: 1.0, ombre: "accent" }),
+    hero: ST("titre", 0.088, "texte", { majuscules: true, interligne: 1.0, ombre: "accent", bloc: 1.5 }),
     titre: ST("titre", 0.05, "texte", { majuscules: true }),
     cle: ST("accent", 0.05, "primaire", { majuscules: true }),
     sous: ST("corps", 0.036, "texte", { poids: 600 }),
@@ -636,10 +636,10 @@ const salon: Theme = {
   description: "Rose poudré, terre cuite et une grande arche dessinée : le calme d'un salon soigné.",
   pourQui: "Coiffeurs, barbiers, instituts de beauté, ongleries, spas",
   palette: { fond: "#F3E6E1", surface: "#E8D1C8", texte: "#2B2120", primaire: "#93503F", accent: "#2B2120", discret: "#6F5B57" },
-  polices: { titre: "cormorant", corps: "dmsans", accent: "dmsans" },
+  polices: { titre: "cormorant-leger", corps: "dmsans", accent: "dmsans" },
   textes: {
     etiquette: ST("accent", 0.022, "primaire", { majuscules: true, espacement: 0.3, poids: 600 }),
-    hero: ST("titre", 0.118, "texte", { interligne: 0.98 }),
+    hero: ST("titre", 0.118, "texte", { interligne: 0.98, accentue: { police: "cormorant-i", ligne: "derniere" } }),
     titre: ST("titre", 0.064, "texte"),
     cle: ST("accent", 0.034, "primaire", { majuscules: true, espacement: 0.08, poids: 600 }),
     sous: ST("titre", 0.046, "discret"),

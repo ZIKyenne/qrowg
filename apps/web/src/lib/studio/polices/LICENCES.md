@@ -6,8 +6,8 @@ et redistribution autorisés). Fichiers `woff`, sous-ensemble « latin » de
 
 | Fichier | Famille | Auteur |
 |---|---|---|
-| Cormorant-600.woff | Cormorant Garamond | Christian Thalmann |
-| DMSans-400/600.woff | DM Sans | Colophon Foundry |
+| Cormorant-300/600/600i.woff | Cormorant Garamond | Christian Thalmann |
+| DMSans-400/600/900.woff | DM Sans | Colophon Foundry |
 | DMSerifDisplay-400(i).woff | DM Serif Display | Colophon Foundry |
 | Anton-400.woff | Anton | Vernon Adams |
 | ArchivoBlack-400.woff | Archivo Black | Omnibus-Type |
@@ -18,4 +18,5 @@ et redistribution autorisés). Fichiers `woff`, sous-ensemble « latin » de
 
 Ajouter une police : déposer le `.woff`, puis `node scripts/polices-studio.mjs`
 (la garde `policesEmbarquees.test.ts` vérifie que le module suit les fichiers),
-puis la déclarer dans `lib/studio/typo.ts`.
+puis la déclarer dans `lib/studio/typo.ts` (sous un nom de famille À ELLE : le moteur du
+fichier choisit par le nom) et dans `app/dashboard/studio/polices.ts` (l'aperçu).

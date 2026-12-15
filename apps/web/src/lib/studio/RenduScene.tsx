@@ -102,13 +102,19 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
         const halo = e.lueur ? `0 0 ${Math.round(e.taille * 0.35 * k)}px ${e.lueur}` : e.ombre ? `${Math.round(e.taille * 0.06 * k)}px ${Math.round(e.taille * 0.06 * k)}px 0 ${e.ombre}` : null
         return (
           <div key={e.id} data-element={e.id} style={{ ...base, ...contour, flexDirection: "column", justifyContent: "center", alignItems: justify, ...(e.opacite !== undefined ? { opacity: e.opacite } : {}), ...(e.rotation ? { transform: `rotate(${e.rotation}deg)` } : {}) }}>
-            {e.lignes.map((l, i) => (
-              <div key={i} style={{
-                display: "flex", whiteSpace: "pre", color: e.couleur, fontFamily: polices[e.policeId] ?? polices.dmsans, fontWeight: g.poids, ...(g.style === "italic" ? { fontStyle: "italic" } : {}),
-                fontSize: e.taille * k, lineHeight: `${e.taille * e.interligne * k}px`, letterSpacing: e.espacement * k,
-                ...(halo ? { textShadow: halo } : {}),
-              }}>{l}</div>
-            ))}
+            {e.lignes.map((l, i) => {
+              // Titre mêlé (v519) : chaque ligne a son corps, et l'une d'elles peut avoir sa police.
+              const corps = e.tailles?.[i] ?? e.taille
+              const autre = e.accent?.ligne === i ? e.accent.policeId : null
+              const gl = autre ? graisse(autre, e.poids) : g
+              return (
+                <div key={i} style={{
+                  display: "flex", whiteSpace: "pre", color: e.couleur, fontFamily: polices[autre ?? e.policeId] ?? polices.dmsans, fontWeight: gl.poids, ...(gl.style === "italic" ? { fontStyle: "italic" } : {}),
+                  fontSize: corps * k, lineHeight: `${corps * e.interligne * k}px`, letterSpacing: e.taille ? e.espacement * (corps / e.taille) * k : 0,
+                  ...(halo ? { textShadow: halo } : {}),
+                }}>{l}</div>
+              )
+            })}
           </div>
         )
       })}

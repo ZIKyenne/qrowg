@@ -11,10 +11,10 @@
 // Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
-import { FORMATS, ajuster, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { FORMATS, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
-import { POLICES, type JeuDePolices } from "../typo"
+import { POLICES, type JeuDePolices, type PoliceId } from "../typo"
 import { largeurDe } from "../chasse"
 import { pictoPour } from "../dessins"
 import type { Couleurs } from "../identite"
@@ -39,6 +39,10 @@ export type StyleTexte = {
   interligne?: number
   lueur?: Role
   ombre?: Role
+  /** Titre en bloc (v519) : les lignes courtes grossissent jusqu'à la largeur de la plus longue (rapport maximal). */
+  bloc?: number
+  /** Une ligne du titre dans une autre police. */
+  accentue?: { police: PoliceId; ligne: "premiere" | "derniere" }
 }
 
 /** Une zone en fractions du format. */
@@ -191,11 +195,15 @@ let coupes = 0
 function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, taillePx: number, lignesMax: number): Mesure {
   const p = POLICES[jeu[st.police]]
   const interligne = st.interligne ?? p.interligne
-  const r = ajuster(sansPictogrammes(texte), wPx, Infinity, taillePx, lignesMax, jeu[st.police], !!st.majuscules, (st.espacement ?? 0) * taillePx, interligne, st.poids ?? 400)
+  const police = jeu[st.police], poids = st.poids ?? 400, esp = (st.espacement ?? 0) * taillePx
+  const car = { ...(st.bloc ? { bloc: st.bloc } : {}), ...(st.accentue && st.accentue.police !== police ? { accent: st.accentue } : {}) }
+  const r = ajuster(sansPictogrammes(texte), wPx, Infinity, taillePx, lignesMax, police, !!st.majuscules, esp, interligne, poids, car)
   if (r.deborde) coupes++
   const n = Math.max(1, r.lignes.length)
-  const police = jeu[st.police], poids = st.poids ?? 400, esp = (st.espacement ?? 0) * taillePx
-  return { taille: r.taille, lignes: n, h: n * r.taille * interligne, largeur: r.lignes.reduce((m, l) => Math.max(m, largeurDe(l, police, poids, r.taille, esp)), 0) }
+  // Un titre mêlé : chaque ligne a son corps (et l'une, sa police) — hauteur et largeur le suivent.
+  const corps = (i: number) => r.tailles?.[i] ?? r.taille
+  const largeur = r.lignes.reduce((m, l, i) => Math.max(m, largeurDe(l, i === r.accent && st.accentue ? st.accentue.police : police, poids, corps(i), esp * (corps(i) / r.taille))), 0)
+  return { taille: r.taille, lignes: n, h: (r.lignes.length ? corpsCumules(r) : r.taille) * interligne, largeur }
 }
 
 // ── Composition ──────────────────────────────────────────────────────────────
@@ -628,6 +636,7 @@ function style(st: StyleTexte, k: number): Partial<Element> {
     taille: st.taille * k, police: st.police, poids: st.poids ?? 400, couleur: st.couleur,
     ...(st.majuscules ? { majuscules: true } : {}), ...(st.espacement ? { espacement: st.espacement } : {}),
     ...(st.interligne ? { interligne: st.interligne } : {}), ...(st.lueur ? { lueur: st.lueur } : {}), ...(st.ombre ? { ombre: st.ombre } : {}),
+    ...(st.bloc ? { bloc: st.bloc } : {}), ...(st.accentue ? { accentue: st.accentue } : {}),
   }
 }
 

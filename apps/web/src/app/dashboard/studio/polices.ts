@@ -22,6 +22,9 @@ const archivo = localFont({ src: "../../../lib/studio/polices/ArchivoBlack-400.w
 const caveat = localFont({ src: "../../../lib/studio/polices/Caveat-700.woff", weight: "700", display: "swap", preload: false })
 const pacifico = localFont({ src: "../../../lib/studio/polices/Pacifico-400.woff", weight: "400", display: "swap", preload: false })
 const spaceMono = localFont({ src: "../../../lib/studio/polices/SpaceMono-700.woff", weight: "700", display: "swap", preload: false })
+const dmSansNoir = localFont({ src: "../../../lib/studio/polices/DMSans-900.woff", weight: "900", display: "swap", preload: false })
+const cormorantLeger = localFont({ src: "../../../lib/studio/polices/Cormorant-300.woff", weight: "300", display: "swap", preload: false })
+const cormorantItalique = localFont({ src: "../../../lib/studio/polices/Cormorant-600i.woff", weight: "600", style: "italic", display: "swap", preload: false })
 const unbounded = localFont({ src: "../../../lib/studio/polices/Unbounded-700.woff", weight: "700", display: "swap", preload: false })
 
 export const POLICES_APERCU: PolicesDuRendu = {
@@ -36,4 +39,7 @@ export const POLICES_APERCU: PolicesDuRendu = {
   pacifico: pacifico.style.fontFamily,
   spacemono: spaceMono.style.fontFamily,
   unbounded: unbounded.style.fontFamily,
+  "dmsans-noir": dmSansNoir.style.fontFamily,
+  "cormorant-leger": cormorantLeger.style.fontFamily,
+  "cormorant-i": cormorantItalique.style.fontFamily,
 }

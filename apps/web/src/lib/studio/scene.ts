@@ -101,6 +101,13 @@ export type Element = {
   ombre?: Role
   /** Interligne propre (sinon celui de la police). */
   interligne?: number
+  /**
+   * TITRE EN BLOC (v519) : sur plusieurs lignes, chaque ligne prend la largeur de la plus
+   * longue — les lignes courtes grossissent, jusqu'à ce rapport (2 = deux fois le corps).
+   */
+  bloc?: number
+  /** Une ligne du titre dans une autre police (l'italique d'une famille, le romain d'une italique). */
+  accentue?: { police: PoliceId; ligne: "premiere" | "derniere" }
   /** Décor de fond : ne bouge jamais avec la composition (pied QR compris). */
   decor?: boolean
 }
@@ -120,6 +127,10 @@ export type ElementPose = {
   h: number
   lignes: string[]
   taille: number
+  /** Le corps de CHAQUE ligne, quand elles diffèrent (titre en bloc) : `taille` reste le corps de base. */
+  tailles?: number[]
+  /** La ligne posée dans une autre police. */
+  accent?: { ligne: number; policeId: PoliceId }
   interligne: number
   couleur: string
   fond: string | null
@@ -177,21 +188,48 @@ export function couper(texte: string, max: number): string[] {
  * La largeur est MESURÉE (chasse.ts) : la coupe suit les vraies chasses de la
  * police, les lignes sont équilibrées, les espaces insécables respectées.
  */
-export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE, poids = 400): Ajustement {
+export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE, poids = 400, car: Caractere = {}): Ajustement {
   // Fonction pure, appelée des dizaines de fois avec les mêmes arguments pendant
   // qu'une composition cherche son échelle : le résultat est gardé.
-  const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids].join("|#|")
+  const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car.bloc ?? 0, car.accent?.police ?? "", car.accent?.ligne ?? ""].join("|#|")
   const connu = AJUSTEMENTS.get(cle)
-  if (connu) return { ...connu, lignes: [...connu.lignes] }
+  if (connu) return copie(connu)
   if (AJUSTEMENTS.size > 4000) AJUSTEMENTS.clear()
-  const r = ajusterVraiment(texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids)
+  const r = ajusterVraiment(texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car)
   AJUSTEMENTS.set(cle, r)
-  return { ...r, lignes: [...r.lignes] }
+  return copie(r)
 }
-type Ajustement = { lignes: string[]; taille: number; deborde: boolean }
+/** Ce qui donne une voix à un titre de plusieurs lignes : voir `Element.bloc` et `Element.accentue`. */
+export type Caractere = { bloc?: number; accent?: { police: PoliceId; ligne: "premiere" | "derniere" } }
+/** `tailles` : le corps de chaque ligne quand elles diffèrent ; `accent` : le rang de la ligne posée dans l'autre police. */
+export type Ajustement = { lignes: string[]; taille: number; deborde: boolean; tailles?: number[]; accent?: number }
+const copie = (r: Ajustement): Ajustement => ({ ...r, lignes: [...r.lignes], ...(r.tailles ? { tailles: [...r.tailles] } : {}) })
+
+/** La hauteur des lignes d'un texte, en corps cumulés (à multiplier par l'interligne). */
+export const corpsCumules = (r: { lignes: readonly string[]; taille: number; tailles?: readonly number[] }) =>
+  r.tailles ? r.tailles.reduce((a, b) => a + b, 0) : r.lignes.length * r.taille
+/** La hauteur réellement occupée par un texte posé. */
+export const hauteurDuTexte = (e: Pick<ElementPose, "lignes" | "taille" | "tailles" | "interligne">) => corpsCumules(e) * e.interligne
+
+/**
+ * LE MÉLANGE (v519). La ligne accentuée est mesurée dans SA police (et réduite si elle
+ * dépasse) ; en bloc, chaque ligne est portée à la largeur de la plus longue. Un interlettrage
+ * suit le corps : la largeur d'une ligne reste proportionnelle à son corps.
+ */
+function melange(lignes: string[], taille: number, wPx: number, mesure: (l: string) => number, car: Caractere, poids: number, espacement: number): Pick<Ajustement, "tailles" | "accent"> {
+  if (lignes.length < 2 || (!car.bloc && !car.accent)) return {}
+  const iA = car.accent ? (car.accent.ligne === "premiere" ? 0 : lignes.length - 1) : -1
+  const larg = lignes.map((l, i) => (i === iA ? largeurDe(l, car.accent!.police, poids, taille, espacement) : mesure(l)))
+  const k = larg.map(w => (w > wPx ? wPx / w : 1))
+  if (car.bloc) {
+    const cible = Math.max(...larg.map((w, i) => w * k[i]))
+    larg.forEach((w, i) => { if (w > 0) k[i] = Math.min(Math.max(1, car.bloc!), cible / w) })
+  }
+  return { ...(k.some(x => Math.abs(x - 1) > 0.02) ? { tailles: k.map(x => taille * x) } : {}), ...(iA >= 0 ? { accent: iA } : {}) }
+}
 const AJUSTEMENTS = new Map<string, Ajustement>()
 
-function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement: number, interligne: number, poids: number): Ajustement {
+function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement: number, interligne: number, poids: number, car: Caractere): Ajustement {
   const t = majuscules ? texte.toLocaleUpperCase("fr-FR") : texte
   if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
   const police = policeDe(famille)
@@ -200,7 +238,8 @@ function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: numb
   for (;;) {
     const mesure = (l: string) => largeurDe(l, police, poids, taille, espacement)
     const c = couperALaLargeur(t, wPx, mesure)
-    if (c.tient && c.lignes.length <= lignesMax && c.lignes.length * taille * interligne <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false }
+    const mix = melange(c.lignes, taille, wPx, mesure, car, poids, espacement)
+    if (c.tient && c.lignes.length <= lignesMax && corpsCumules({ lignes: c.lignes, taille, ...mix }) * interligne <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false, ...mix }
     if (taille * 0.92 < plancher) {
       const garde = c.lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * interligne)))))
       const der = garde.length - 1
@@ -316,19 +355,25 @@ export function composer(
     const policeId = polices[police]
     const interligne = e.interligne ?? POLICES[policeId].interligne
     const taille0 = (e.taille ?? 0.04) * f.w * echelle
-    const fit = e.genre === "texte"
-      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne, e.poids ?? 400)
+    const car: Caractere = {
+      ...(e.bloc ? { bloc: e.bloc } : {}),
+      ...(e.accentue && Object.hasOwn(POLICES, e.accentue.police) && e.accentue.police !== policeId ? { accent: e.accentue } : {}),
+    }
+    const fit: Ajustement = e.genre === "texte"
+      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne, e.poids ?? 400, car)
       : { lignes: [], taille: taille0, deborde: false }
     if (g && e.genre === "texte" && fit.lignes.length && !fit.deborde) {
       // La boîte épouse le texte : ce qu'il n'occupe pas remonte la suite du groupe.
       // Un peu d'air autour du texte (0,4 corps de chaque côté) : resserré, jamais collé.
-      const utile = Math.min(h, (fit.lignes.length * interligne + 0.8) * fit.taille)
+      const utile = Math.min(h, corpsCumules(fit) * interligne + 0.8 * fit.taille)
       creux[g] = (creux[g] ?? 0) + (h - utile)
       h = utile
     }
     poses.push({
       id: e.id, libelle: e.libelle, genre: e.genre, x, y, w, h,
       lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne,
+      ...(fit.tailles ? { tailles: fit.tailles.map(v => Math.round(v * 10) / 10) } : {}),
+      ...(fit.accent !== undefined && car.accent ? { accent: { ligne: fit.accent, policeId: car.accent.police } } : {}),
       couleur: couleur(e.couleur, c.texte), fond: e.fond ? c[e.fond] : null, bordure: e.bordure ? c[e.bordure] : null,
       epaisseur: (e.epaisseur ?? 0) * f.w, rayon: (e.rayon ?? 0) * f.w,
       align: r.align ?? e.align ?? "center", police, policeId, poids: e.poids ?? 400, ...effets(e),
@@ -389,7 +434,7 @@ export function lisibles(poses: readonly ElementPose[], fondScene: string, large
     if ((e.opacite ?? 1) < 1 || e.rotation || e.degrade) return e
     const larg = Math.min(e.w, Math.max(...e.lignes.map(l => l.length)) * (e.taille * 0.55 + e.espacement))
     const x0 = e.align === "left" ? e.x : e.align === "right" ? e.x + e.w - larg : e.x + (e.w - larg) / 2
-    const hTexte = Math.min(e.h, e.lignes.length * e.taille * e.interligne)
+    const hTexte = Math.min(e.h, hauteurDuTexte(e))
     const y0 = e.y + (e.h - hTexte) / 2
     const ys = hTexte > e.taille * 1.5 ? [y0 + e.taille / 2, y0 + hTexte - e.taille / 2] : [y0 + hTexte / 2]
     const sous: (ElementPose | null)[] = []
@@ -469,7 +514,7 @@ export function controlesDeScene(s: Scene): Alerte[] {
       continue
     }
     if (e.genre !== "texte" || !e.lignes.length) continue
-    const hTexte = e.lignes.length * e.taille * e.interligne
+    const hTexte = hauteurDuTexte(e)
     // Le texte est centré verticalement dans sa boîte (convention du rendu).
     const haut = e.y + Math.max(0, (e.h - hTexte) / 2)
     if (e.deborde) alertes.push({ element: e.id, niveau: "bloquant", phrase: `« ${e.libelle} » est trop long pour ce format : il a été coupé. Raccourcissez-le ou agrandissez l'élément.` })

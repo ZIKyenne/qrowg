@@ -12,11 +12,13 @@
 
 export type PoliceId =
   | "cormorant" | "dmsans" | "dmsans-titre" | "dmserif" | "dmserif-i" | "anton" | "archivo" | "caveat" | "pacifico" | "spacemono" | "unbounded"
+  // v519 : trois graisses de plus, pour qu'un titre ait une voix (noir, léger, italique).
+  | "dmsans-noir" | "cormorant-leger" | "cormorant-i"
 
 export type DefPolice = {
   famille: string
   fichier: string
-  poids: 400 | 600 | 700
+  poids: 300 | 400 | 600 | 700 | 900
   style: "normal" | "italic"
   signe: number
   /** Facteur des capitales (plus faible pour les polices déjà larges ou condensées). */
@@ -37,6 +39,9 @@ export const POLICES: Record<PoliceId, DefPolice> = {
   caveat: { famille: "Caveat", fichier: "Caveat-700.woff", poids: 700, style: "normal", signe: 0.44, maj: 1.2, interligne: 1.1 },
   pacifico: { famille: "Pacifico", fichier: "Pacifico-400.woff", poids: 400, style: "normal", signe: 0.62, maj: 1.15, interligne: 1.3 },
   spacemono: { famille: "SpaceMono", fichier: "SpaceMono-700.woff", poids: 700, style: "normal", signe: 0.62, maj: 1.0, interligne: 1.14 },
+  "dmsans-noir": { famille: "DMSansNoir", fichier: "DMSans-900.woff", poids: 900, style: "normal", signe: 0.62, maj: 1.2, interligne: 1.0 },
+  "cormorant-leger": { famille: "CormorantLeger", fichier: "Cormorant-300.woff", poids: 300, style: "normal", signe: 0.48, maj: 1.22, interligne: 1.1 },
+  "cormorant-i": { famille: "CormorantItalique", fichier: "Cormorant-600i.woff", poids: 600, style: "italic", signe: 0.47, maj: 1.22, interligne: 1.14 },
   unbounded: { famille: "Unbounded", fichier: "Unbounded-700.woff", poids: 700, style: "normal", signe: 0.79, maj: 1.1, interligne: 1.08 },
 }
 

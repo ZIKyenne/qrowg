@@ -481,3 +481,46 @@ describe("la photo mise en valeur", () => {
     expect(opaque(sans.elements.find(x => x.id === "d_ciel")!)).toBe(true)
   })
 })
+
+// ── v519 : la typographie — graisses neuves, titre en bloc, ligne accentuée ──
+describe("le caractère typographique", () => {
+  it("un titre mêlé tient dans sa boîte, ligne par ligne, mesuré dans la police de chaque ligne — tous styles, annonces, formats", async () => {
+    const { largeurDe } = await import("../chasse")
+    const { hauteurDuTexte } = await import("../scene")
+    let meles = 0
+    for (const t of THEMES) for (const u of USAGES_STUDIO) for (const f of ["story", "post", "a4"] as const) for (const [nomJeu, jeu] of [["dense", DENSE], ["creux", CREUX]] as const) {
+      const s = sceneDuProjet(modele(`${t.id}-${u}`, u)!, f, faits(u, f, jeu[u]), RF)
+      for (const e of s.elements) {
+        if (e.genre !== "texte" || (!e.tailles && !e.accent)) continue
+        meles++
+        const ctx = `${t.id}/${u}/${f}/${nomJeu}/${e.id}`
+        expect(e.lignes.length, ctx).toBeGreaterThan(1)
+        if (e.tailles) expect(e.tailles.length, ctx).toBe(e.lignes.length)
+        e.lignes.forEach((l, i) => {
+          const corps = e.tailles?.[i] ?? e.taille
+          const large = largeurDe(l, e.accent?.ligne === i ? e.accent.policeId : e.policeId, e.poids, corps, e.espacement * (corps / e.taille))
+          expect(large, `${ctx} ligne ${i}`).toBeLessThanOrEqual(e.w + 1)
+        })
+        expect(hauteurDuTexte(e), ctx).toBeLessThanOrEqual(e.h + 1)
+        expect(e.deborde, ctx).toBe(false)
+      }
+    }
+    expect(meles).toBeGreaterThan(40)
+  })
+
+  it("chaque style touché a bien sa voix : bloc, italique, romain, noir, léger", () => {
+    const titre = (id: string, f: FormatId = "post") => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, f, faits("soiree", f, DENSE.soiree), RF).elements.find(e => e.id === "titre")!
+    for (const id of ["affiche", "billet", "snack"]) {
+      const e = titre(id)
+      expect(e.tailles, id).toBeDefined()
+      expect(Math.max(...e.tailles!) / e.taille, id).toBeLessThanOrEqual(2.001)
+    }
+    expect(titre("grand-cru").accent).toMatchObject({ policeId: "cormorant-i" })
+    expect(titre("salon").accent).toMatchObject({ policeId: "cormorant-i" })
+    expect(titre("salon").policeId).toBe("cormorant-leger")
+    expect(titre("galerie").accent).toEqual({ ligne: 0, policeId: "dmserif" })
+    expect(titre("suisse").policeId).toBe("dmsans-noir")
+    // Les autres styles ne sont pas touchés.
+    for (const id of ["neon", "palace", "pop", "terroir"]) { const e = titre(id); expect(e.tailles, id).toBeUndefined(); expect(e.accent, id).toBeUndefined() }
+  })
+})

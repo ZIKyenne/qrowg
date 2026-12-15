@@ -21,7 +21,7 @@ import { FORMATS, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 
-type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 400 | 600 | 700 }
+type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 300 | 400 | 600 | 700 | 900 }
 let polices: Police[] | null = null
 function chargerPolices(): Police[] {
   if (!polices) {

@@ -16,6 +16,7 @@ import { MODELES, MODELES_CLASSIQUES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
 import { MENTION_ALCOOL } from "./projets"
 import { THEMES } from "./banque"
+import { largeurDe, MARGE_DE_MESURE } from "./chasse"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
 const BOUL = identiteDeLaPage({ title: "Fournil des Halles", theme: { bg: "#F7F1E6", text: "#3B2A1E", primary: "#9C4A1A", accent: "#7A5A1E", muted: "#6E5B4A", fontDisplay: "DM Sans" } }, [])
@@ -242,4 +243,83 @@ describe("photo : rendu et zoom peints par le moteur du fichier", () => {
     // Le bord gauche, lui, n'a pas bougé.
     expect(Math.abs(entier.pixel(0.03, 0.5)[0] - zoome.pixel(0.03, 0.5)[0])).toBeLessThan(12)
   }, 120_000)
+})
+
+// ── La typographie dans le fichier (v519) : graisses neuves et titre mêlé ────
+// Une police mal déclarée ne plante pas : le moteur en dessine une autre, sans rien dire.
+// On regarde donc l'ENCRE du titre dans le PNG — sa largeur, ligne par ligne, et sa quantité.
+describe("typographie : graisses et titre mêlé peints par le moteur du fichier", () => {
+  type Pose = ReturnType<typeof sceneDuProjet>["elements"][number]
+  const TITRE = "Grand quiz musical des fêtes"
+  const sceneDe = (style: string) => sceneDuProjet(MODELES.find(x => x.id === `${style}-soiree`)!, "post", { ...faitsDe("soiree", RF, "post"), titre: TITRE, photo: "" }, RF)
+  const proche = (rgba: Uint8ClampedArray, i: number, hex: string) => {
+    const c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16))
+    return Math.abs(rgba[i] - c[0]) + Math.abs(rgba[i + 1] - c[1]) + Math.abs(rgba[i + 2] - c[2]) < 60
+  }
+  /** L'encre de chaque ligne du titre : sa largeur (du premier au dernier pixel) et son nombre de pixels. */
+  const encre = async (scene: ReturnType<typeof sceneDuProjet>, e: Pose) => {
+    const png = lirePng(await rendrePng(scene))
+    const corps = e.lignes.map((_, i) => e.tailles?.[i] ?? e.taille)
+    let y = e.y + (e.h - corps.reduce((a, b) => a + b, 0) * e.interligne) / 2
+    return corps.map(c => {
+      // Le cœur de la ligne (60 %) : ni les accents de la suivante, ni les jambages de la précédente.
+      const y0 = Math.round(y + c * e.interligne * 0.2), y1 = Math.round(y + c * e.interligne * 0.8)
+      y += c * e.interligne
+      let min = Infinity, max = -Infinity, n = 0
+      for (let py = y0; py < y1; py++) for (let px = Math.max(0, Math.floor(e.x - 20)); px < Math.min(png.w, Math.ceil(e.x + e.w + 20)); px++) {
+        if (!proche(png.rgba, (py * png.w + px) * 4, e.couleur)) continue
+        n++; if (px < min) min = px; if (px > max) max = px
+      }
+      return { largeur: max - min, pixels: n }
+    })
+  }
+  const titreDe = (scene: ReturnType<typeof sceneDuProjet>) => scene.elements.find(e => e.id === "titre")!
+  const avecPolice = (scene: ReturnType<typeof sceneDuProjet>, policeId: Pose["policeId"], poids: 400 | 600) =>
+    ({ ...scene, elements: scene.elements.map(e => (e.id === "titre" ? { ...e, policeId, poids, accent: undefined } : e)) })
+  const attendue = (e: Pose, i: number, police: Pose["policeId"], poids = e.poids) => {
+    const c = e.tailles?.[i] ?? e.taille
+    return largeurDe(e.lignes[i], police, poids, c, e.espacement * (c / e.taille)) / MARGE_DE_MESURE
+  }
+
+  it("titre en bloc (Affiche brute) : des corps différents, et dans le fichier des lignes de même largeur", async () => {
+    const scene = sceneDe("affiche"), e = titreDe(scene)
+    expect(e.lignes.length).toBeGreaterThan(1)
+    expect(e.tailles).toBeDefined()
+    expect(Math.max(...e.tailles!) / Math.min(...e.tailles!)).toBeGreaterThan(1.08)
+    const l = await encre(scene, e)
+    const large = Math.max(...l.map(x => x.largeur))
+    // Seules les lignes que le rapport maximal n'a pas arrêtées vont jusqu'au bord commun.
+    const pleines = l.filter((_, i) => e.tailles![i] / e.taille < 1.99)
+    expect(pleines.length).toBeGreaterThan(1)
+    for (const x of pleines) expect(x.largeur / large).toBeGreaterThan(0.95)
+    expect(large).toBeLessThanOrEqual(e.w + 2)
+  }, 120_000)
+
+  it("ligne en italique (Grand cru, Salon) : dessinée dans l'italique de Cormorant, pas dans une police de repli", async () => {
+    for (const style of ["grand-cru", "salon"]) {
+      const scene = sceneDe(style), e = titreDe(scene)
+      expect(e.accent, style).toEqual({ ligne: e.lignes.length - 1, policeId: "cormorant-i" })
+      const l = await encre(scene, e)
+      const i = e.accent!.ligne, vue = l[i].largeur
+      expect(Math.abs(vue - attendue(e, i, "cormorant-i")) / vue, style).toBeLessThan(0.06)
+      // Le repli du moteur (DM Sans) serait bien plus large.
+      expect(attendue(e, i, "dmsans", 400) / vue, style).toBeGreaterThan(1.12)
+    }
+  }, 120_000)
+
+  it("Suisse en noir : plus d'encre que le même titre en demi-gras ; Salon en léger : moins que Cormorant 600", async () => {
+    const somme = (l: { pixels: number }[]) => l.reduce((a, x) => a + x.pixels, 0)
+    const suisse = sceneDe("suisse"), eS = titreDe(suisse)
+    expect(eS.policeId).toBe("dmsans-noir")
+    const noir = somme(await encre(suisse, eS)), demi = somme(await encre(avecPolice(suisse, "dmsans", 600), eS))
+    expect(noir / demi).toBeGreaterThan(1.1)
+
+    const salon = sceneDe("salon"), eL = titreDe(salon)
+    expect(eL.policeId).toBe("cormorant-leger")
+    const leger = somme((await encre(salon, eL)).slice(0, -1)), plein = somme((await encre(avecPolice(salon, "cormorant", 600), eL)).slice(0, -1))
+    expect(leger / plein).toBeLessThan(0.85)
+    // Et c'est bien du Cormorant léger : sa première ligne a la largeur que ses chasses annoncent.
+    const vue = (await encre(salon, eL))[0].largeur
+    expect(Math.abs(vue - attendue(eL, 0, "cormorant-leger")) / vue).toBeLessThan(0.06)
+  }, 180_000)
 })
