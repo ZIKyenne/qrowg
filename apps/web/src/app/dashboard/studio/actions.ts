@@ -38,7 +38,8 @@ import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
 import { createHash } from "node:crypto"
-import { type Refus, REFUS_SESSION, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_ROLE, REFUS_REGLAGES, REFUS_DEBIT, UUID, roleSur, peutEcrire, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, faitsCorriges, noterLaDate } from "./ecriture"
+import { type Refus, REFUS_SESSION, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_ROLE, REFUS_REGLAGES, REFUS_DEBIT, UUID, roleSur, peutEcrire, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
+import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 export type { EtatProjetVu } from "./ecriture"
 
 export async function enregistrerProjet(projetId: string, versionAttendue: number, changements: { faits?: Record<string, unknown>; retouches?: unknown }): Promise<ReponseProjet> {
@@ -61,6 +62,10 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
     if (!r) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce modèle." }
     patch.retouches = r
   }
+  // Seule la légende a bougé : pas de nouvelle version, les fichiers prêts le restent.
+  const memesRetouches = patch.retouches === undefined || JSON.stringify(patch.retouches) === JSON.stringify(p.retouches ?? {})
+  if (patch.faits && memesRetouches && !patch.alcool && !patch.a_confirmer && (patch.conflits as unknown[] | undefined)?.length === (p.conflits ?? []).length
+    && seuleLaLegendeChange(p.faits ?? {}, patch.faits as Record<string, string>)) return ecrireLaLegende(e, p, versionAttendue, patch.faits as Record<string, unknown>)
   const rep = await ecrireProjet(e, p, versionAttendue, patch)
   await noterLaDate(e, p, rep, drapeaux)
   return rep

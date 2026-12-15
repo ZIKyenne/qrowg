@@ -11,7 +11,8 @@
 import { emailShell, emailH1, emailP, emailButton } from "@/lib/emailLayout"
 import { escapeHtml } from "@/lib/escapeHtml"
 import { LIBELLE_USAGE } from "./preferences"
-import { legende, jourEcrit, type FaitsProjet } from "./modeles"
+import { jourEcrit, type FaitsProjet } from "./modeles"
+import { legendeFinale } from "./legendePerso"
 import { titreDuProjet } from "./titres"
 import { ceQuIlFautConfirmer } from "./projets"
 import { FORMATS, type FormatId } from "./scene"
@@ -44,7 +45,7 @@ export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]
     const prets = p.formats.filter(f => f.statut === "pret").map(f => FORMATS[f.format].libelle)
     const ko = p.formats.filter(f => f.statut !== "pret").map(f => FORMATS[f.format].libelle)
     const lien = `${args.appUrl}/dashboard/studio/${encodeURIComponent(p.id)}`
-    const l = legende(p.usage, p.faits, p.aConfirmer ?? [])
+    const l = legendeFinale(p.usage, p.faits, p.aConfirmer ?? []).texte
     return [
       `<h2 style="margin:24px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#F5F0E6;">${escapeHtml(titreDuProjet(p))} <span style="color:#8A8478;font-weight:400;">· version ${p.version}</span></h2>`,
       prets.length ? emailP(`Prêts : ${escapeHtml(prets.join(", "))}${args.joints && !p.enAttenteDeRelecture ? " (en pièces jointes)" : ""}.`) : "",

@@ -1,0 +1,66 @@
+"use client"
+
+// La légende Instagram, modifiable (v525). Sortie d'EditeurStudio.tsx (cliquet
+// de taille des fichiers). Elle fait partie de la création : elle s'enregistre
+// toute seule, s'annule comme le reste, et c'est elle qui part dans le .zip,
+// l'e-mail récapitulatif et le partage. Les règles (périmée, mention sanitaire,
+// variantes) sont dans lib/studio/legendePerso.
+
+import { Button } from "@/components/ui/Button"
+import { Textarea } from "@/components/ui/Input"
+import { useToast } from "@/components/Toast"
+import type { Usage } from "@/lib/studio/changements"
+import { aLeMotDiese, basculerMotDiese, faitsAvecLegende, legendeFinale, LEGENDE_MAX, motsDiese, variantes } from "@/lib/studio/legendePerso"
+
+const PASTILLE = { minHeight: 32, padding: "4px 10px", borderRadius: 999, borderWidth: 1, borderStyle: "solid", borderColor: "var(--line)", background: "transparent", color: "inherit", fontSize: 13, cursor: "pointer" } as const
+
+export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, onChange }: {
+  usage: Usage; faits: Record<string, string>; aConfirmer: readonly string[]; alcool: boolean
+  /** Faux : formule inactive ou annonce passée — la légende se lit et se copie, c'est tout. */
+  modifiable: boolean
+  onChange: (faits: Record<string, string>) => void
+}) {
+  const toast = useToast()
+  const f = legendeFinale(usage, faits, aConfirmer)
+  // Ce que le gérant a sous les doigts : sa légende (même périmée, pour la reprendre), sinon la proposée.
+  const saisie = f.personnalisee ? faits.legende ?? "" : f.proposee
+  const ecrire = (texte: string) => onChange(faitsAvecLegende(usage, faits, texte, aConfirmer))
+  const departs = variantes(usage, faits, aConfirmer, alcool)
+  const mots = motsDiese(usage, faits)
+  return (
+    <div role="region" aria-labelledby="legende" data-legende={f.perimee ? "perimee" : f.personnalisee ? "perso" : "proposee"} style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+        <h3 id="legende" style={{ margin: 0, fontSize: 14 }}>Légende Instagram</h3>
+        <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(f.texte).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier la légende</Button>
+      </div>
+      {f.perimee && (
+        <div role="status" style={{ fontSize: 13, lineHeight: 1.45, padding: "8px 10px", borderRadius: 8, border: "1px solid var(--line)" }}>
+          L'annonce a changé depuis que vous avez écrit cette légende. Tant que vous ne l'avez pas reprise, c'est la légende proposée qui est copiée et envoyée.
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+            <Button size="sm" variant="secondary" onClick={() => ecrire(faits.legende ?? "")}>Ma légende est toujours juste</Button>
+            <Button size="sm" variant="secondary" onClick={() => ecrire("")}>Prendre la légende proposée</Button>
+          </div>
+        </div>
+      )}
+      <Textarea aria-labelledby="legende" value={saisie} readOnly={!modifiable} rows={6} maxLength={LEGENDE_MAX} onChange={e => ecrire(e.target.value)} />
+      {modifiable && (
+        <>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, opacity: 0.75 }}>
+            <span>{f.personnalisee ? "Votre légende." : "Légende proposée : modifiez-la librement."}{faits.mention && f.personnalisee && !f.perimee && !saisie.includes(faits.mention.trim()) ? " La mention sanitaire est ajoutée à la fin." : ""}</span>
+            <span style={{ whiteSpace: "nowrap" }} aria-label={`${saisie.length} signes sur ${LEGENDE_MAX}`}>{saisie.length} / {LEGENDE_MAX}</span>
+          </div>
+          <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            <span style={{ fontSize: 12, opacity: 0.75 }}>Repartir de :</span>
+            {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => ecrire(v.texte)}>{v.nom}</button>)}
+          </div>
+          <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            {mots.map(m => {
+              const mis = aLeMotDiese(saisie, m)
+              return <button key={m} type="button" aria-pressed={mis} data-mot={m} style={{ ...PASTILLE, ...(mis ? { borderColor: "currentColor", fontWeight: 600 } : {}) }} onClick={() => ecrire(basculerMotDiese(saisie, m))}>{m}</button>
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

@@ -32,11 +32,13 @@ import { ApercuTactile } from "./ApercuTactile"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
-import { legende, modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
+import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
 import { blocageDeLaCreation, echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
+import { LegendeDuProjet } from "./LegendeDuProjet"
+import { legendeFinale } from "@/lib/studio/legendePerso"
 import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
@@ -165,7 +167,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const ecranCourant = Math.min(ecranVu, ecrans)
   const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
   const alertes = useMemo(() => controlesDeScene(scene), [scene])
-  const texteLegende = legende(depart.usage, local.faits, serveur.a_confirmer)
+  const texteLegende = legendeFinale(depart.usage, local.faits, serveur.a_confirmer).texte
 
   // Brouillon local récupérable (onglet fermé, conflit d'édition). Il est LU
   // avant que l'écriture ne s'arme : au montage, rien n'est encore modifié, et
@@ -595,13 +597,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           )}
         </div>
       )}
-      <div role="region" aria-labelledby="legende" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-          <h3 id="legende" style={{ margin: 0, fontSize: 14 }}>Légende Instagram</h3>
-          <Button size="sm" variant="secondary" onClick={() => { navigator.clipboard?.writeText(texteLegende).then(() => toast.success("Légende copiée"), () => toast.error("Copie impossible : sélectionnez le texte.")) }}>Copier la légende</Button>
-        </div>
-        <Textarea aria-labelledby="legende" value={texteLegende} readOnly rows={4} />
-      </div>
+      <LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />
     </div>
   )
 

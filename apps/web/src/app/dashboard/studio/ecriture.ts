@@ -14,6 +14,7 @@ import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace
 import { assurerSupports } from "@/lib/studio/moteur"
 import { modele, faitValide, idsDesElements } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, etatDuProjet, type Projet } from "@/lib/studio/projets"
+import { LEGENDE_MAX, rangerLaLegende } from "@/lib/studio/legendePerso"
 import { FORMAT_IDS, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
 import { rateLimit } from "@/lib/rateLimit"
@@ -119,9 +120,22 @@ export const depuisLaNaissance = (p: Record<string, any>) => { const t = Date.pa
 /** La date ou l'heure changée APRÈS une confirmation : une correction (mesure seulement). */
 export async function noterCorrectionDeDate(e: Espace, p: Record<string, any>, version: number) {
   try {
-    const { data } = await e.admin.from("studio_evenements").select("id").eq("projet_id", p.id).eq("nom", "date_confirmee").limit(1)
+    const { data } = await e.admin.from("studio_evenements").select("id").eq("projet_id", p.id).eq("nom", "date_confirmee").order("id").limit(1)
     if (data?.length) await noterEvenement(e.admin, evenement("date_corrigee", `corrige:${p.id}:${version}`, p.user_id, { projet_id: p.id, usage: p.usage }))
   } catch { /* la mesure ne casse rien */ }
+}
+
+/**
+ * Seule la légende a changé : l'image est la même, la version aussi — les
+ * fichiers déjà prêts le restent et une annonce relue n'est pas à relire.
+ * L'écriture garde le verrou de version (rien n'est écrasé à l'aveugle).
+ */
+export async function ecrireLaLegende(e: Espace, p: Record<string, any>, versionAttendue: number, faits: Record<string, unknown>): Promise<ReponseProjet> {
+  const { data, error } = await e.admin.from("studio_projets").update({ faits, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
+  if (error) return REFUS_RESEAU
+  if (data?.length) return { ok: true, projet: vue(data[0]) }
+  const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
+  return { ok: false, phrase: "Cette création a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
 }
 
 export async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: number, patch: Record<string, unknown>): Promise<ReponseProjet> {
@@ -152,6 +166,7 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
   {
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(demandes)) {
+      if (k === "legende" || k === "legende_source") continue // rangée plus bas, une fois les faits corrigés
       const champ = m.champs.find(c => c.id === k)
       // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose
       // (statut, QR, photo et son attestation…) : inchangés, ils passent ;
@@ -174,7 +189,10 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
     // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
     const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in demandes })
     if (!a.ok) return { ok: false, phrase: a.phrase }
-    patch.faits = a.faits
+    // La légende écrite par le gérant (v525) : rangée avec la proposée qu'il avait sous les yeux.
+    const avecLegende = rangerLaLegende(p.usage, a.faits, demandes, (patch.a_confirmer as string[] | undefined) ?? p.a_confirmer ?? [])
+    if (!avecLegende) return { ok: false, phrase: `La légende : ${LEGENDE_MAX.toLocaleString("fr-FR")} signes au plus.` }
+    patch.faits = avecLegende
     if (a.alcool && !p.alcool) patch.alcool = true
   }
   return { patch, confirmeeEnTapant, corrigee }

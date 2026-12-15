@@ -12,7 +12,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
-import { legende } from "@/lib/studio/modeles"
+import { legendeFinale } from "@/lib/studio/legendePerso"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { slugifyBase } from "@/lib/slug"
 import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
     vus.add(nom)
     zip.file(nom, new Uint8Array(await blob.arrayBuffer()))
   }
-  zip.file("legende-instagram.txt", legende(p.usage, p.faits ?? {}, p.a_confirmer ?? []) + "\n")
+  zip.file("legende-instagram.txt", legendeFinale(p.usage, p.faits ?? {}, p.a_confirmer ?? []).texte + "\n")
 
   const contenu = await zip.generateAsync({ type: "uint8array", compression: "STORE" })
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).in("id", prets.map(x => x.id))

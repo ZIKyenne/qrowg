@@ -110,6 +110,8 @@ vi.mock("@/lib/supabase/server", () => ({
 
 import { GET as telecharger } from "@/app/api/studio/fichier/route"
 import { GET as toutTelecharger } from "@/app/api/studio/pack/route"
+import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
+import { legende } from "@/lib/studio/modeles"
 import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -631,6 +633,34 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     // Rétablir : la photo revient — mais pas sans attestation, puisqu'elle avait été effacée.
     expect(await restaurerEtat(P, 4, avecPhoto)).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
     expect(await restaurerEtat(P, 4, { ...avecPhoto, attestation: true })).toMatchObject({ ok: true, projet: { version: 5, modele_id: "directe-fermeture", faits: { photo: PHOTO, photo_droits: PHOTO, qr: "https://qrowg.test/q/tableRF" } } })
+  })
+
+  it("la légende du gérant (v525) : rangée sans nouvelle version, périmée dès que l'annonce change, retirée quand il y renonce", async () => {
+    banc.session = ALICE
+    const faits = { ...projet().faits }
+    const proposee = legende("fermeture", faits)
+    const avec = faitsAvecLegende("fermeture", faits, "Fermé quelques jours, on revient vite.\n\n#fermeture")
+    // Seule la légende change : même version — les fichiers prêts le restent.
+    expect(await enregistrerProjet(P, 1, { faits: avec, retouches: {} })).toMatchObject({ ok: true, projet: { version: 1, faits: { legende: avec.legende, legende_source: proposee } } })
+    expect(legendeFinale("fermeture", projet().faits)).toMatchObject({ texte: avec.legende, perimee: false })
+    // L'annonce change : nouvelle version ; sa légende reste rangée mais ne part plus.
+    expect(await enregistrerProjet(P, 1, { faits: { ...avec, message: "Retour le 5 janvier." } })).toMatchObject({ ok: true, projet: { version: 2, faits: { legende: avec.legende } } })
+    const apres = legendeFinale("fermeture", projet().faits)
+    expect(apres).toMatchObject({ perimee: true })
+    expect(apres.texte).toMatch(/5 janvier/)
+    expect(apres.texte).not.toMatch(/on revient vite/)
+    // Trop longue, ou pas un texte : refus, rien n'est écrit.
+    expect(await enregistrerProjet(P, 2, { faits: { ...projet().faits, legende: "x".repeat(2201) } })).toMatchObject({ ok: false, phrase: expect.stringMatching(/légende/i) })
+    expect(await enregistrerProjet(P, 2, { faits: { ...projet().faits, legende: { piege: 1 } } })).toMatchObject({ ok: false })
+    // Il y renonce (ou annule) : l'éditeur renvoie les faits sans légende, elle est retirée — sans nouvelle version.
+    const { legende: _l, legende_source: _s, ...sans } = projet().faits
+    expect(await enregistrerProjet(P, 2, { faits: sans })).toMatchObject({ ok: true, projet: { version: 2 } })
+    expect(projet().faits.legende).toBeUndefined()
+    expect(projet().faits.legende_source).toBeUndefined()
+    // Le verrou de version tient aussi pour la légende seule ; et personne d'autre n'écrit.
+    expect(await enregistrerProjet(P, 1, { faits: { ...sans, legende: "Vieil onglet." } })).toMatchObject({ ok: false, phrase: expect.stringMatching(/modifiée ailleurs/) })
+    for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await enregistrerProjet(P, 2, { faits: { ...sans, legende: "Pas à moi." } })).toMatchObject({ ok: false }) }
+    expect(projet().faits.legende).toBeUndefined()
   })
 
   it("revenir à un état : rien de ce que dit le navigateur n'est cru", async () => {
