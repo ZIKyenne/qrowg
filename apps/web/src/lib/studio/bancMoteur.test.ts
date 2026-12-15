@@ -11,9 +11,11 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 //   puis relancé seul · mail jamais envoyé deux fois · formule sans Studio.
 
 vi.mock("server-only", () => ({}))
+const signalees: string[] = []
+vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: string }) => { signalees.push(e.message); return "comptee" } }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
-import { observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, type Env } from "./moteur"
+import { observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
 import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
 import { comparer } from "./changements"
@@ -37,7 +39,7 @@ let seq = 0
 
 function requete(table: string) {
   const filtres: ((l: Record<string, any>) => boolean)[] = []
-  let op: "select" | "update" | "insert" = "select", patch: any = null, retour = false, tri: [string, boolean] | null = null, limite: number | null = null
+  let op: "select" | "update" | "insert" | "delete" = "select", patch: any = null, retour = false, tri: [string, boolean] | null = null, limite: number | null = null
   const t = () => (base[table] ??= [])
   const executer = () => {
     if (op === "insert") {
@@ -48,6 +50,7 @@ function requete(table: string) {
       t().push(...lignes)
       return { data: retour ? lignes.map((l: any) => ({ ...l })) : null, error: null }
     }
+    if (op === "delete") { base[table] = t().filter(l => !filtres.every(f => f(l))); return { data: null, error: null } }
     if (op === "update") {
       if (inscriptionRefusee && table === "studio_exports" && patch.statut === "pret") return { data: null, error: { message: "base indisponible" } }
       const ls = t().filter(l => filtres.every(f => f(l)))
@@ -63,6 +66,8 @@ function requete(table: string) {
     select() { if (op !== "select") retour = true; return q },
     insert(p: any) { op = "insert"; patch = p; return q },
     update(p: any) { op = "update"; patch = p; return q },
+    delete() { op = "delete"; return q },
+    lt(c: string, v: any) { filtres.push(l => (l[c] ?? 0) < v); return q },
     eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
     in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
@@ -79,6 +84,7 @@ const admin = {
   storage: {
     from: () => ({
       upload: async (chemin: string, octets: Buffer) => { fichiers.set(chemin, octets); return { error: null } },
+      remove: async (chemins: string[]) => { chemins.forEach(c => fichiers.delete(c)); return { error: null } },
       download: async (chemin: string) => (fichiers.has(chemin) ? { data: new Blob([new Uint8Array(fichiers.get(chemin)!)]), error: null } : { data: null, error: { message: "absent" } }),
     }),
   },
@@ -305,6 +311,54 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     a4.tentatives = 4
     await reprendre(admin, plusTard, env, {}, deps)
     expect(rendus).toEqual([])
+  })
+
+  it("des tâches à bout d'essais ne masquent pas les suivantes (v513)", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const vraie = base.studio_jobs[0]
+    // Quinze tâches mortes, plus anciennes que la vraie : elles occupaient toute la file.
+    base.studio_jobs.unshift(...Array.from({ length: 15 }, (_, i) => ({ id: `morte-${i}`, user_id: PROPRIO, page_id: PAGE, revision: 900 + i, statut: "echec", tentatives: TENTATIVES_MAX, maj_le: "2026-11-01T00:00:00Z", changements: [] })))
+    vraie.statut = "echec"; vraie.tentatives = 1
+    await reprendre(admin, new Date(NOW.getTime() + 3600_000), env, { max: 15 }, deps)
+    expect(vraie.statut).toBe("termine")
+  })
+
+  it("le fichier en échec d'une ancienne version quitte la file au lieu d'y rester en tête", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    base.studio_jobs = []
+    const a4 = base.studio_exports.find(e => e.format === "a4")!
+    base.studio_projets[0].version = 2
+    await reprendre(admin, new Date(Date.parse(a4.maj_le) + 3600_000), env, {}, deps)
+    expect(base.studio_exports.some(e => e.id === a4.id)).toBe(false)
+    expect(base.studio_exports.filter(e => e.statut === "pret"), "les fichiers prêts ne sont pas touchés").toHaveLength(2)
+  })
+
+  it("la purge retire les fichiers des versions remplacées depuis un mois, jamais la version courante", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const avant = base.studio_exports.length
+    expect(avant).toBe(3)
+    const dansDeuxMois = new Date(NOW.getTime() + 60 * 86_400_000)
+    expect(await purgerAnciensFichiers(admin, dansDeuxMois), "version courante : rien ne part").toBe(0)
+    base.studio_projets[0].version = 2
+    expect(await purgerAnciensFichiers(admin, new Date(NOW.getTime() + 10 * 86_400_000)), "trop récent").toBe(0)
+    expect(await purgerAnciensFichiers(admin, dansDeuxMois)).toBe(3)
+    expect(base.studio_exports).toEqual([])
+    expect(fichiers.size).toBe(0)
+  })
+
+  it("une panne de rendu rejoint le suivi des erreurs", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    expect(signalees.some(m => m.includes("Studio") && m.includes("rendu A4 indisponible"))).toBe(true)
   })
 
   it("le récapitulatif ne part qu'une fois, même relancé, et la clé d'idempotence est transmise", async () => {

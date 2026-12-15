@@ -12,7 +12,7 @@
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
 import { FORMATS, REDUCTION_MIN, couper, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
-import { utile, type OptionsDeDisposition } from "../gabarit"
+import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, type JeuDePolices } from "../typo"
 import type { Couleurs } from "../identite"
@@ -36,7 +36,8 @@ export type StyleTexte = {
 /** Une zone en fractions du format. */
 export type Boite = { x: number; y: number; w: number; h: number }
 
-export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number }
+/** `plein` : en story, les bornes d'un cadre qui va de bord à bord (absent ailleurs). */
+export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number; plein?: { y0: number; y1: number } }
 
 export type Ambiance = "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo"
 
@@ -155,7 +156,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   // La zone de contenu : marges du thème, bandeaux Instagram exclus.
   const reserve = { haut: t.reserve?.haut ?? 0, bas: t.reserve?.bas ?? 0 }
   let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
-  const decor = t.decor(format, { photo, zone, haut, bas })
+  const decor = t.decor(format, { photo, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
   let vertical = t.vertical
   if (photo && t.photo === "haut") {
     const ph = zone.h * (format === "post" ? 0.4 : 0.38)

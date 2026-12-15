@@ -119,11 +119,13 @@ Six étapes. Chacune se termine par une recette visible, pas par du code livré.
 
 **Fini quand** : une tâche morte ne masque plus les suivantes (test), et une panne de rendu arrive dans le suivi.
 
+**Fait en v513** : filet débloqué (les tâches épuisées sont écartées par la requête ; un rendu raté d'une ancienne version quitte la file), pannes envoyées au suivi des erreurs, fichiers des anciennes versions purgés après 30 jours, dates corrigées (entrée sans année trop lointaine, « pas annulé », « samedi 12 »). **Reste** : la reprise horaire (dépend de la formule Vercel, à décider) et le rendu borné par temps.
+
 ### Étape 1 — Des visuels qui ont de l'allure (gros)
 
 Le cœur du chantier. C'est ici que le « croquis » disparaît.
 
-1. **La story pleine hauteur.** Le fond, le décor et la photo occupent tout l'écran ; seul le texte évite les zones d'Instagram. *Petit, effet immédiat.*
+1. **La story pleine hauteur.** Le fond, le décor et la photo occupent tout l'écran ; seul le texte évite les zones d'Instagram. *Petit, effet immédiat.* **Fait en v513** pour le fond, les cadres et les décors des 18 styles et des modèles classiques (`bornesDuCadre`, `cadreClassique`). Reste : la photo en bandeau, les bandes de Snack, et le contenu, toujours de la même taille au milieu — c'est le point 2.
 2. **Le texte mesuré pour de vrai.** Largeurs tirées des polices, lignes équilibrées, espaces insécables : les titres peuvent enfin être gros. *Moyen. Débloque tout le reste.*
 3. **Le logo du commerce**, posé dans le pied ou en tête. *Petit.*
 4. **Six à huit mises en page au lieu d'une** : titre géant calé à gauche, photo plein fond avec voile, bloc date en vedette, diagonale, deux colonnes, bandeau latéral. Chaque style choisit la sienne. *Gros.*

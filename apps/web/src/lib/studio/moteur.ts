@@ -37,6 +37,7 @@ import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./reca
 import { FORMATS, type FormatId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
+import { signalerErreur } from "@/lib/erreursProd"
 
 type Base = any
 export const BUCKET = "studio-exports"
@@ -69,6 +70,11 @@ export async function envoyerParDefaut(env: Env, payload: Record<string, unknown
 }
 
 const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/\s+/g, " ").slice(0, 200)
+
+/** Une panne du Studio rejoint le suivi des erreurs (v513) : elle restait dans une
+ *  colonne que personne ne lit. Une alerte par panne et par jour, sans contenu du commerce. */
+const signaler = (admin: Base, ou: string, e: unknown) =>
+  signalerErreur({ origine: "serveur", message: `Studio — ${ou} : ${court(e)}`, lieu: "lib/studio/moteur", genre: "studio" }, admin).catch(() => {})
 
 // ── Lecture ──────────────────────────────────────────────────────────────────
 
@@ -355,6 +361,7 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
   } catch (e) {
     await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
     await noterEvenement(admin, mesure("export_echoue"))
+    await signaler(admin, `rendu ${format}`, e)
     return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
   }
 }
@@ -445,6 +452,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     return { statut, projets }
   } catch (e) {
     await admin.from("studio_jobs").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", tacheId)
+    await signaler(admin, "préparation", e)
     return { statut: "echec", projets: [] }
   }
 }
@@ -597,12 +605,14 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
 
 /** Reprend les tâches restées en file, interrompues ou en échec récupérable. */
 export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId?: string; max?: number } = {}, deps: Dependances = {}): Promise<number> {
-  let q = admin.from("studio_jobs").select("id, statut, tentatives, maj_le").in("statut", ["en_file", "en_cours", "partiel", "echec"])
+  // Les tâches à bout d'essais sont écartées PAR LA REQUÊTE (v513) : triées en tête
+  // (les plus anciennes) puis sautées ici, une quinzaine suffisait à masquer toutes
+  // les suivantes, pour toujours.
+  let q = admin.from("studio_jobs").select("id, statut, tentatives, maj_le").in("statut", ["en_file", "en_cours", "partiel", "echec"]).lt("tentatives", TENTATIVES_MAX)
   if (opts.userId) q = q.eq("user_id", opts.userId)
   const { data } = await q.order("maj_le", { ascending: true }).limit(opts.max ?? 10)
   let n = 0
   for (const t of data ?? []) {
-    if ((t.tentatives ?? 0) >= TENTATIVES_MAX) continue
     if (t.statut === "en_cours" && now.getTime() - Date.parse(t.maj_le) < 600_000) continue
     if (t.statut === "en_file" && t.tentatives === 0 && now.getTime() - Date.parse(t.maj_le) < 60_000) continue // laissé à after()
     await executerTache(admin, t.id, now, env, deps)
@@ -622,7 +632,7 @@ export const EXPORT_REPRISE_APRES_MS = 5 * 60_000
  * le filet ne connaissait que les tâches. Borné par `TENTATIVES_MAX`.
  */
 export async function reprendreExports(admin: Base, now: Date, opts: { userId?: string; max?: number } = {}, deps: Dependances = {}): Promise<number> {
-  let q = admin.from("studio_exports").select("id, projet_id, version, format, ecran, statut, tentatives, maj_le").in("statut", ["echec", "en_cours"])
+  let q = admin.from("studio_exports").select("id, projet_id, version, format, ecran, statut, tentatives, maj_le").in("statut", ["echec", "en_cours"]).lt("tentatives", TENTATIVES_MAX)
   if (opts.userId) q = q.eq("user_id", opts.userId)
   const { data } = await q.order("maj_le", { ascending: true }).limit(50)
   const max = opts.max ?? 10
@@ -630,15 +640,41 @@ export async function reprendreExports(admin: Base, now: Date, opts: { userId?: 
   let n = 0
   for (const x of data ?? []) {
     if (n >= max) break
-    if ((x.tentatives ?? 0) >= TENTATIVES_MAX) continue
     const age = now.getTime() - Date.parse(x.maj_le ?? 0)
     if (age < (x.statut === "en_cours" ? 600_000 : EXPORT_REPRISE_APRES_MS)) continue
     if (!versions.has(x.projet_id)) {
       const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
       versions.set(x.projet_id, p?.version ?? null)
     }
-    if (versions.get(x.projet_id) !== x.version) continue // une ancienne version ne se refait pas
+    // Une ancienne version ne se refait pas : sa ligne sans fichier ne sert plus à
+    // rien, et resterait en tête de cette file à chaque passage.
+    if (versions.get(x.projet_id) !== x.version) { await admin.from("studio_exports").delete().eq("id", x.id).neq("statut", "pret"); continue }
     await assurerExport(admin, x.projet_id, x.format as FormatId, deps, true, x.ecran ?? 1)
+    n++
+  }
+  return n
+}
+
+/** Les fichiers d'une ancienne version ne se téléchargent plus (seule la version
+ *  courante se diffuse) : passé ce délai, ils sont retirés du stockage. */
+export const PURGE_APRES_JOURS = 30
+
+/** Retire les fichiers des versions remplacées depuis plus de trente jours. Borné, et
+ *  jamais la version courante : la ligne ne part que si le fichier est parti. */
+export async function purgerAnciensFichiers(admin: Base, now: Date, max = 40): Promise<number> {
+  const avant = new Date(now.getTime() - PURGE_APRES_JOURS * 86_400_000).toISOString()
+  const { data } = await admin.from("studio_exports").select("id, projet_id, version, chemin").eq("statut", "pret").lt("maj_le", avant).order("maj_le", { ascending: true }).limit(max)
+  const versions = new Map<string, number | null>()
+  let n = 0
+  for (const x of data ?? []) {
+    if (!versions.has(x.projet_id)) {
+      const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
+      versions.set(x.projet_id, p ? p.version : null)
+    }
+    const courante = versions.get(x.projet_id)
+    if (courante === null || courante === undefined || x.version >= courante) continue
+    if (x.chemin) { const { error } = await admin.storage.from(BUCKET).remove([x.chemin]); if (error) continue }
+    await admin.from("studio_exports").delete().eq("id", x.id)
     n++
   }
   return n
@@ -653,6 +689,7 @@ export async function apresPublication(admin: Base, pageId: string, origine: str
     return o
   } catch (e) {
     console.error("[studio] après publication", court(e))
+    await signaler(admin, "après publication", e)
     return null
   }
 }

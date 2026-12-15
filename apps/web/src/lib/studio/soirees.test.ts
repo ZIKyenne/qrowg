@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest"
 // Studio — étape 2 : soirées, programmes, rappels, annulations, reports.
 // Les règles PURES : lecture de la page, changements, projets, rendu.
 
-import { heureDe, statutDe, soireesDeLaPage, titreSansStatut, type Soiree } from "./soirees"
+import { dateDeSoiree, heureDe, statutDe, soireesDeLaPage, titreSansStatut, type Soiree } from "./soirees"
 import { comparer, programmesDeLaRevision, periodePour, cleDeProgramme, type Changement } from "./changements"
 import {
   appliquerChangement, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, fileDesRappels, echeanceDuRappel,
@@ -26,6 +26,38 @@ const soiree = (o: Partial<Soiree> & { titre: string; date: string | null }): So
   blocId: "b", rang: 1, dateTexte: o.date ?? "", heure: "", description: "", prix: "", lieu: "", icone: "", certitude: "structuree", statut: "prevue", ...o,
 })
 const faits = (soirees: Soiree[]): FaitsPublies => ({ v: 1, fuseau: "Europe/Paris", fermeture: null, horaires: null, soirees })
+
+describe("les dates écrites à la main (v513)", () => {
+  const le15 = new Date("2026-12-15T00:00:00Z")
+  const lue = (t: string) => dateDeSoiree(t, le15)?.date ?? null
+
+  it("une vieille soirée restée sur la page ne revient pas comme celle de l'an prochain", () => {
+    expect(lue("19 septembre")).toBeNull()
+    expect(lue("19/09")).toBeNull()
+    // Hier reste hier, et le printemps prochain s'annonce déjà.
+    expect(lue("10 décembre")).toBe("2026-12-10")
+    expect(lue("14 février")).toBe("2027-02-14")
+    expect(lue("19 septembre 2027"), "l'année écrite fait foi").toBe("2027-09-19")
+  })
+
+  it("« samedi 19 », sans mois : le seul samedi 19 à venir", () => {
+    expect(lue("Samedi 19 · 21h")).toBe("2026-12-19")
+    expect(lue("vendredi 1er")).toBe("2027-01-01")
+    expect(lue("lundi 19"), "aucun lundi 19 dans les deux mois").toBeNull()
+  })
+
+  it("un jour seul ou une habitude ne disent pas quel jour", () => {
+    expect(lue("samedi")).toBeNull()
+    expect(lue("tous les jeudis")).toBeNull()
+    expect(lue("samedi 21h")).toBeNull()
+  })
+
+  it("la négation ne fait pas une annulation", () => {
+    expect(statutDe("La soirée n'est pas annulée")).toBe("prevue")
+    expect(statutDe("Concert non reporté, on vous attend")).toBe("prevue")
+    expect(statutDe("Annulé, pas reporté")).toBe("annulee")
+  })
+})
 
 describe("lecture des soirées", () => {
   it("l'heure écrite à la main, sans rien inventer", () => {

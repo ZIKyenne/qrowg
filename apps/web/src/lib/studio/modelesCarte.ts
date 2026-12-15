@@ -10,7 +10,7 @@
 // inventé pour remplir la case. Module PUR.
 
 import type { Element, FormatId } from "./scene"
-import { utile, type Champ, type Modele } from "./gabarit"
+import { cadreClassique, utile, type Champ, type Modele } from "./gabarit"
 import { limite } from "@/lib/limitesDeSaisie"
 
 const IDENTITE: Champ[] = [
@@ -64,9 +64,9 @@ function carteEncadree(format: FormatId, opts: { grosPrix: boolean; double: bool
   const h = bas - haut
   const a4 = format === "a4"
   const els: Element[] = [
-    { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+    { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
   ]
-  if (opts.double) els.push({ id: "cadre_int", libelle: "Cadre intérieur", genre: "cadre", x: 0.085, y: haut + 0.005, w: 0.83, h: h - 0.01, bordure: "discret", epaisseur: 0.002, rayon: 0.008, verrouille: true })
+  if (opts.double) els.push({ id: "cadre_int", libelle: "Cadre intérieur", genre: "cadre", ...cadreClassique(format, 0.06, 0.025), bordure: "discret", epaisseur: 0.002, rayon: 0.008, verrouille: true })
   els.push(
     { id: "surtitre", libelle: "Étiquette", genre: "texte", champ: "surtitre", x: 0.12, y: haut + h * 0.07, w: 0.76, h: h * 0.06, taille: 0.04, lignes: 1, majuscules: true, espacement: 0.14, poids: 600, couleur: "accent" },
     { id: "titre", libelle: "Nom", genre: "texte", champ: "titre", x: 0.11, y: haut + h * 0.15, w: 0.78, h: h * 0.26, taille: a4 ? 0.11 : 0.1, lignes: 3, police: "titre", poids: 600, couleur: "texte" },
@@ -183,7 +183,7 @@ const recrutementAffiche: Modele = {
     const y = (f: number) => haut + h * f
     const a4 = format === "a4"
     return [
-      { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
       { id: "surtitre", libelle: "Étiquette", genre: "texte", champ: "surtitre", x: 0.1, y: y(0.06), w: 0.8, h: h * 0.12, taille: a4 ? 0.11 : 0.1, lignes: 1, majuscules: true, espacement: 0.04, police: "titre", poids: 600, couleur: "primaire" },
       { id: "titre", libelle: "Poste", genre: "texte", champ: "titre", x: 0.1, y: y(0.2), w: 0.8, h: h * 0.16, taille: 0.075, lignes: 2, police: "titre", poids: 600, couleur: "texte" },
       { id: "details", libelle: "Contrat et début", genre: "texte", champ: "details", siVide: "masquer", x: 0.12, y: y(0.37), w: 0.76, h: h * 0.06, taille: 0.038, lignes: 2, poids: 600, couleur: "accent" },
@@ -303,7 +303,7 @@ const horairesTableau: Modele = {
     const h = bas - haut
     const y = (f: number) => haut + h * f
     return [
-      { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
       { id: "surtitre", libelle: "Titre", genre: "texte", champ: "surtitre", x: 0.1, y: y(0.05), w: 0.8, h: h * 0.11, taille: 0.08, lignes: 1, police: "titre", poids: 600, couleur: "texte" },
       { id: "effet", libelle: "À partir du", genre: "texte", champ: "effet", siVide: "masquer", x: 0.12, y: y(0.165), w: 0.76, h: h * 0.05, taille: 0.034, lignes: 1, poids: 600, couleur: "accent" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.42, y: y(0.225), w: 0.16, h: 0.003, fond: "primaire", verrouille: true },

@@ -26,7 +26,7 @@ const ST = (police: StyleTexte["police"], taille: number, couleur: Role, o: Part
 type Textes = Record<RoleTexte, StyleTexte>
 
 /** Les bornes d'un cadre plein format : la story garde ses bandeaux, l'A4 et le post leurs marges. */
-const bornes = (c: CtxDecor, marge: number) => ({ y0: Math.max(0.025, c.haut - marge), y1: Math.min(0.975, c.bas + marge) })
+const bornes = (c: CtxDecor, marge: number) => c.plein ?? ({ y0: Math.max(0.025, c.haut - marge), y1: Math.min(0.975, c.bas + marge) })
 
 // ── 1. Néon ──────────────────────────────────────────────────────────────────
 const neon: Theme = {

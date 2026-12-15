@@ -73,7 +73,7 @@ export function dateDeSoiree(texte: string, aujourdhui: Date): { date: string; c
     jour = +l[1]; mois = m; annee = l[3] ? +l[3] : null
   } else {
     const c = EN_CHIFFRES.exec(t)
-    if (!c) return null
+    if (!c) return jourDeSemaineNumerote(t, aujourdhui)
     jour = +c[1]; mois = +c[2] - 1
     if (mois < 0 || mois > 11) return null
     if (c[3]) annee = c[3].length === 2 ? 2000 + +c[3] : +c[3]
@@ -82,7 +82,33 @@ export function dateDeSoiree(texte: string, aujourdhui: Date): { date: string; c
   const base = aujourdhui.getUTCFullYear()
   for (const a of [base, base + 1]) {
     const d = valide(jour, mois, a)
-    if (d && d.getTime() >= aujourdhui.getTime() - 45 * JOUR_MS) return { date: iso(d), certitude: "lue" }
+    if (!d || d.getTime() < aujourdhui.getTime() - 45 * JOUR_MS) continue
+    // Trop loin pour être une annonce (v513) : un « 19 septembre » resté sur la page
+    // en décembre est une soirée PASSÉE, pas celle de l'an prochain.
+    return d.getTime() <= aujourdhui.getTime() + HORIZON_SANS_ANNEE * JOUR_MS ? { date: iso(d), certitude: "lue" } : null
+  }
+  return null
+}
+
+/** Sans année, personne n'annonce une soirée à plus de huit mois. */
+export const HORIZON_SANS_ANNEE = 240
+
+const JOURS_SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+const JOUR_NUMEROTE = new RegExp(String.raw`(?<!\p{L})(${JOURS_SEMAINE.join("|")})\s+(\d{1,2})(?:er)?(?![\d/.h:])`, "iu")
+
+/**
+ * « Samedi 12 », sans mois (v513) : le jour de la semaine ET le quantième ne
+ * tombent ensemble qu'une fois dans les deux mois qui viennent. « Samedi » seul ou
+ * « tous les jeudis » ne disent pas quel jour : ils restent illisibles.
+ */
+function jourDeSemaineNumerote(texte: string, aujourdhui: Date): { date: string; certitude: Certitude } | null {
+  const m = JOUR_NUMEROTE.exec(texte)
+  if (!m) return null
+  const semaine = JOURS_SEMAINE.indexOf(m[1].toLowerCase()), quantieme = +m[2]
+  const depart = Date.UTC(aujourdhui.getUTCFullYear(), aujourdhui.getUTCMonth(), aujourdhui.getUTCDate())
+  for (let i = -1; i <= 62; i++) {
+    const d = new Date(depart + i * JOUR_MS)
+    if (d.getUTCDate() === quantieme && d.getUTCDay() === semaine) return { date: iso(d), certitude: "lue" }
   }
   return null
 }
@@ -107,8 +133,9 @@ const sansAccents = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").to
  */
 export function statutDe(...textes: string[]): StatutSoiree {
   const t = sansAccents(textes.join(" "))
-  if (/\bannule(e|es|s)?\b/.test(t)) return "annulee"
-  if (/\breporte(e|es|s)?\b/.test(t)) return "reportee"
+  // « N'est pas annulée », « non reporté » : la négation dit le contraire (v513).
+  if (/(?<!\b(?:pas|non|jamais)\s)\bannule(e|es|s)?\b/.test(t)) return "annulee"
+  if (/(?<!\b(?:pas|non|jamais)\s)\breporte(e|es|s)?\b/.test(t)) return "reportee"
   return "prevue"
 }
 

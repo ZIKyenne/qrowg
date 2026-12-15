@@ -18,7 +18,7 @@ import type { Identite } from "./identite"
 import { couleursPapier } from "./papier"
 import type { Usage } from "./changements"
 import { limite } from "@/lib/limitesDeSaisie"
-import { avecPiedQr, joindre, utile, type Champ, type Modele } from "./gabarit"
+import { avecPiedQr, cadreClassique, joindre, utile, type Champ, type Modele } from "./gabarit"
 import { MODELES_CARTE } from "./modelesCarte"
 import { modelesDesThemes, THEMES } from "./banque"
 
@@ -189,7 +189,7 @@ const fermetureAffiche: Modele = {
     const h = bas - haut
     const m = a4 ? 0.06 : 0.06
     return [
-      { id: "cadre", libelle: "Cadre", genre: "cadre", x: m, y: haut - 0.01, w: 1 - 2 * m, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format, m), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
       { id: "surtitre", libelle: "Titre", genre: "texte", champ: "surtitre", x: 0.12, y: haut + h * 0.08, w: 0.76, h: h * 0.08, taille: 0.042, lignes: 2, majuscules: true, espacement: 0.12, poids: 600, couleur: "accent" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.42, y: haut + h * 0.18, w: 0.16, h: 0.003, fond: "primaire", verrouille: true },
       { id: "fermes", libelle: "Annonce", genre: "texte", texte: "Nous serons fermés", x: 0.12, y: haut + h * 0.23, w: 0.76, h: h * 0.07, taille: 0.045, lignes: 1, couleur: "discret" },
@@ -249,7 +249,7 @@ function dispositionRappel(): Element[] {
   const { haut, bas } = utile("rappel")
   const h = bas - haut
   return [
-    { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+    { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique("rappel"), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
     { id: "rappel_titre", libelle: "Ce soir", genre: "texte", champ: "rappel_titre", x: 0.1, y: haut + h * 0.1, w: 0.8, h: h * 0.2, taille: 0.2, lignes: 1, police: "titre", poids: 600, couleur: "primaire" },
     { id: "titre", libelle: "Nom de la soirée", genre: "texte", serre: "contenu", champ: "titre", x: 0.1, y: haut + h * 0.34, w: 0.8, h: h * 0.24, taille: 0.1, lignes: 3, police: "titre", poids: 600, couleur: "texte" },
     { id: "rappel_heure", libelle: "Heure", genre: "texte", serre: "contenu", champ: "rappel_heure", siVide: "masquer", x: 0.1, y: haut + h * 0.6, w: 0.8, h: h * 0.08, taille: 0.06, lignes: 1, poids: 600, couleur: "accent" },
@@ -274,7 +274,7 @@ const soireeAffiche: Modele = {
     const h = bas - haut
     const a4 = format === "a4"
     return [
-      { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
       { id: "etiquette", libelle: "Étiquette", genre: "texte", champ: "etiquette", x: 0.12, y: haut + h * 0.06, w: 0.76, h: h * 0.06, taille: 0.04, lignes: 1, majuscules: true, espacement: 0.14, poids: 600, couleur: "accent" },
       { id: "titre", libelle: "Nom de la soirée", genre: "texte", champ: "titre", x: 0.1, y: haut + h * 0.14, w: 0.8, h: h * 0.27, taille: a4 ? 0.11 : 0.1, lignes: 3, police: "titre", poids: 600, couleur: "texte" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.42, y: haut + h * 0.43, w: 0.16, h: 0.003, fond: "primaire", verrouille: true },
@@ -351,7 +351,7 @@ const programmeListe: Modele = {
     // Les lignes restent au pas d'un écran plein ; peu de soirées → centrées.
     const depart = zoneHaut + ((max - n) * pas) / 2
     const els: Element[] = [
-      { id: "cadre", libelle: "Cadre", genre: "cadre", x: 0.06, y: haut - 0.01, w: 0.88, h: h + 0.02, bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
+      { id: "cadre", libelle: "Cadre", genre: "cadre", ...cadreClassique(format), bordure: "primaire", epaisseur: 0.006, rayon: 0.01, verrouille: true },
       { id: "titre", libelle: "Titre", genre: "texte", champ: "titre", x: 0.1, y: haut + h * 0.05, w: 0.8, h: h * 0.11, taille: 0.075, lignes: 2, police: "titre", poids: 600, couleur: "texte" },
       { id: "pagination", libelle: "Écran", genre: "texte", champ: "pagination", siVide: "masquer", x: 0.7, y: haut + h * 0.165, w: 0.2, h: h * 0.035, taille: 0.026, lignes: 1, couleur: "discret", align: "right" },
       { id: "trait", libelle: "Filet", genre: "trait", x: 0.42, y: haut + h * 0.18, w: 0.16, h: 0.003, fond: "primaire", verrouille: true },

@@ -40,6 +40,25 @@ export type Modele = {
 /** Bornes verticales utiles d'un format (hors zones masquées par Instagram). */
 export const utile = (f: FormatId) => ({ haut: FORMATS[f].zoneHaut + 0.03, bas: 1 - FORMATS[f].zoneBas - 0.03 })
 
+/**
+ * Bornes verticales d'un CADRE ou d'un fond (v513). En story, il va de bord à
+ * bord : seul le texte évite les bandeaux d'Instagram. Avant, le cadre s'arrêtait
+ * lui aussi aux bandeaux, et l'annonce tenait dans une boîte au milieu d'un écran
+ * resté nu sur un tiers de sa hauteur. `retrait` : écart au bord, celui des côtés.
+ */
+export const BORD_DE_STORY = 0.03
+export function bornesDuCadre(f: FormatId, debord = 0.01): { y0: number; y1: number } {
+  if (FORMATS[f].zoneHaut > 0) return { y0: BORD_DE_STORY, y1: 1 - BORD_DE_STORY }
+  const { haut, bas } = utile(f)
+  return { y0: haut - debord, y1: bas + debord }
+}
+/** Le cadre des modèles classiques, prêt à étaler dans un élément. */
+export const cadreClassique = (f: FormatId, x = 0.06, retrait = 0) => {
+  const { y0, y1 } = bornesDuCadre(f)
+  const r = retrait * (FORMATS[f].w / FORMATS[f].h)
+  return { x: x + retrait, y: y0 + r, w: 1 - 2 * (x + retrait), h: y1 - y0 - 2 * r }
+}
+
 export const joindre = (...t: (string | undefined)[]) => t.map(x => (x ?? "").trim()).filter(Boolean).join("  ·  ")
 
 /**
