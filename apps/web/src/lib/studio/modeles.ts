@@ -18,7 +18,7 @@ import type { Identite } from "./identite"
 import { couleursPapier } from "./papier"
 import type { Usage } from "./changements"
 import { limite } from "@/lib/limitesDeSaisie"
-import { avecPiedQr, cadreClassique, joindre, utile, type Champ, type Modele } from "./gabarit"
+import { avecLogo, avecPiedQr, cadreClassique, joindre, utile, type Champ, type Modele } from "./gabarit"
 import { MODELES_CARTE } from "./modelesCarte"
 import { modelesDesThemes, THEMES } from "./banque"
 
@@ -462,7 +462,11 @@ export function couleursDuModele(m: Modele, faits: FaitsProjet, identite: Identi
 /** Les éléments que le modèle pose sur ce format pour ces faits (photo choisie, QR de la page). */
 export function elementsDuFormat(m: Modele, format: FormatId, faits: FaitsProjet, lignes?: number, textes: Record<string, string> = textesDesFaits(m.usage, faits)): Element[] {
   const qr = format === "a4" && !!faits.qr
-  const base = m.disposition(format, lignes, { photo: !!faits.photo, textes, qr })
+  // La photo choisie EST parfois l'image de profil : on ne la montre pas deux fois.
+  const logo = !!(textes.logo ?? "").trim() && textes.logo !== faits.photo
+  const pose = m.disposition(format, lignes, { photo: !!faits.photo, textes, qr, logo })
+  // Le logo : les styles de la banque le posent dans leur pied ; les classiques le reçoivent en tête.
+  const base = logo && !m.logoInterne && !pose.some(e => e.id === "logo") ? avecLogo(pose, format) : pose
   // Le QR de la page : sur l'affiche imprimée seulement, quand le gérant l'a choisi.
   return qr && !m.qrInterne ? avecPiedQr(base, format) : base
 }
@@ -506,6 +510,7 @@ export function idsDesElements(m: Modele, format: FormatId): string[] {
   const ids = new Set<string>()
   for (const photo of [false, true]) for (const e of m.disposition(format, undefined, { photo })) ids.add(e.id)
   if (format === "a4") { ids.add("qr"); ids.add("qr_phrase") }
+  ids.add("logo")
   return [...ids]
 }
 

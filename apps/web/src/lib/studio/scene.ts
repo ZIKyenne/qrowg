@@ -9,15 +9,15 @@
 // qui empêche l'aperçu de promettre une mise en page que le fichier ne tient
 // pas.
 //
-// La mesure du texte est une estimation prudente (largeur moyenne d'un signe
-// par famille de police) : elle se trompe vers le « trop large », donc vers
-// une police un peu plus petite — jamais vers un texte qui déborde du cadre.
+// La mesure du texte est RÉELLE depuis v514 : les chasses viennent des fichiers
+// de police (chasse.ts, metriques.ts). L'aperçu et le serveur lisent la même table.
 // Module PUR.
 
 import type { Identite } from "./identite"
 import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "./typo"
 import { couleurQuiTient } from "./papier"
+import { couperALaLargeur, largeurDe } from "./chasse"
 
 export type FormatId = "story" | "post" | "rappel" | "a4"
 
@@ -166,23 +166,40 @@ export function couper(texte: string, max: number): string[] {
 /**
  * Ajuste un texte à sa boîte : réduit le corps jusqu'à ce qu'il tienne en
  * `lignesMax` lignes et dans la hauteur. Au plancher, coupe proprement.
+ * La largeur est MESURÉE (chasse.ts) : la coupe suit les vraies chasses de la
+ * police, les lignes sont équilibrées, les espaces insécables respectées.
  */
-export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE): { lignes: string[]; taille: number; deborde: boolean } {
+export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE, poids = 400): Ajustement {
+  // Fonction pure, appelée des dizaines de fois avec les mêmes arguments pendant
+  // qu'une composition cherche son échelle : le résultat est gardé.
+  const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids].join("|#|")
+  const connu = AJUSTEMENTS.get(cle)
+  if (connu) return { ...connu, lignes: [...connu.lignes] }
+  if (AJUSTEMENTS.size > 4000) AJUSTEMENTS.clear()
+  const r = ajusterVraiment(texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids)
+  AJUSTEMENTS.set(cle, r)
+  return { ...r, lignes: [...r.lignes] }
+}
+type Ajustement = { lignes: string[]; taille: number; deborde: boolean }
+const AJUSTEMENTS = new Map<string, Ajustement>()
+
+function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement: number, interligne: number, poids: number): Ajustement {
   const t = majuscules ? texte.toLocaleUpperCase("fr-FR") : texte
   if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
-  const p = POLICES[policeDe(famille)]
-  const facteur = p.signe * (majuscules ? p.maj : 1)
+  const police = policeDe(famille)
   let taille = taillePx
   const plancher = taillePx * REDUCTION_MIN
   for (;;) {
-    const max = Math.max(1, Math.floor(wPx / (taille * facteur + espacement)))
-    const lignes = couper(t, max)
-    const tientEnLargeur = lignes.every(l => l.length <= max)
-    if (tientEnLargeur && lignes.length <= lignesMax && lignes.length * taille * interligne <= hPx + 0.5) return { lignes, taille, deborde: false }
+    const mesure = (l: string) => largeurDe(l, police, poids, taille, espacement)
+    const c = couperALaLargeur(t, wPx, mesure)
+    if (c.tient && c.lignes.length <= lignesMax && c.lignes.length * taille * interligne <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false }
     if (taille * 0.92 < plancher) {
-      const garde = lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * interligne)))))
+      const garde = c.lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * interligne)))))
       const der = garde.length - 1
-      garde[der] = garde[der].slice(0, Math.max(1, max - 1)).trimEnd() + "…"
+      let fin = garde[der]
+      // Les points de suspension remplacent ce qui dépasse : la ligne coupée tient, elle aussi.
+      do { fin = fin.slice(0, -1).trimEnd() } while (fin.length > 1 && mesure(fin + "…") > wPx)
+      garde[der] = fin + "…"
       return { lignes: garde, taille, deborde: true }
     }
     taille *= 0.92
@@ -288,7 +305,7 @@ export function composer(
     const interligne = e.interligne ?? POLICES[policeId].interligne
     const taille0 = (e.taille ?? 0.04) * f.w * echelle
     const fit = e.genre === "texte"
-      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne)
+      ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne, e.poids ?? 400)
       : { lignes: [], taille: taille0, deborde: false }
     if (g && e.genre === "texte" && fit.lignes.length && !fit.deborde) {
       // La boîte épouse le texte : ce qu'il n'occupe pas remonte la suite du groupe.

@@ -23,7 +23,7 @@ import type { PageVue } from "./EditeurStudio"
 const MUTED = "var(--muted)"
 const section = { display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }
 
-type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }
+type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }
 
 export function PanneauStyle(p: {
   usage: Usage; actif: boolean; identite: Identite; page: PageVue | null
@@ -80,6 +80,13 @@ export function PanneauStyle(p: {
           <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
           <Switch label="Prendre les couleurs de ma page" checked={p.faits.couleurs === "page"} disabled={fige} onChange={v => p.photoEtQr({ couleurs: v ? "page" : "" })} />
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
+        </div>
+      )}
+      {(p.page || p.faits.logo) && (
+        <div role="region" aria-labelledby="mp-logo" style={section}>
+          <h3 id="mp-logo" style={{ margin: 0, fontSize: 14 }}>Logo <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
+          <Switch label="Afficher mon logo" checked={!!p.faits.logo} disabled={fige} onChange={v => p.photoEtQr({ logo: v })} />
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>L&apos;image de profil de votre page, posée près du nom de votre commerce.</p>
         </div>
       )}
       {p.accepteUnePhoto && <ChoixDeLaPhoto page={p.page} faits={p.faits} fige={p.modifie || !p.actif} enCours={p.enCoursPhotoQr} proposee={p.photoProposee} onProposee={p.onPhotoProposee} choisir={p.photoEtQr} />}

@@ -3,18 +3,19 @@
 // Un THÈME décrit un style (palette, polices, traitement de chaque rôle de
 // texte, décor, alignement). Une ANNONCE décrit son contenu (étiquette, titre,
 // date, prix…, rangés par rôle). Ce moteur les croise pour n'importe quel
-// format : il MESURE chaque texte avec le même estimateur que le rendu
-// (`ajuster`), empile les lignes réellement remplies, réduit l'ensemble s'il
+// format : il MESURE chaque texte avec la fonction même du rendu
+// (`ajuster`, sur les vraies chasses des polices), empile les lignes réellement remplies, réduit l'ensemble s'il
 // ne tient pas, puis le place (centré, en haut ou en bas) dans la zone du
 // thème — hors des bandeaux d'Instagram pour une story.
 //
 // Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
-import { FORMATS, REDUCTION_MIN, couper, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { FORMATS, ajuster, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, type JeuDePolices } from "../typo"
+import { largeurDe } from "../chasse"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
 
@@ -78,6 +79,14 @@ export type Theme = {
 
 /** Agrandissement maximal d'une composition courte. */
 const ECHELLE_MAX = 1.55
+/** La story est haute : sa composition peut grandir davantage, et remplir presque toute la zone sûre. */
+const ECHELLE_MAX_STORY = 2
+const REMPLISSAGE_STORY = 0.94
+const MARGE_Y_STORY = 0.012
+/** Côté du logo dans le pied, en fraction de la largeur. */
+const COTE_DU_LOGO: Partial<Record<FormatId, number>> = { story: 0.13, rappel: 0.13, post: 0.11, a4: 0.1 }
+/** Jusqu'où le titre seul peut grandir quand la composition laisse de la hauteur. */
+const ELAN_MAX = 1.8
 
 type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lignes: number; echelle?: number; etiquette?: boolean }
 
@@ -105,49 +114,42 @@ const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titr
 const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement"]
 export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8 }
 
-// ── Mesure : le même calcul que `ajuster` (scene.ts) ────────────────────────
+// ── Mesure : `ajuster` lui-même (scene.ts), donc les vraies chasses ───────────
 
-type Mesure = { taille: number; lignes: number; h: number }
+type Mesure = { taille: number; lignes: number; h: number; /** La ligne la plus large, en px. */ largeur: number }
 
 /** Les textes qu'`ajuster` devrait couper à l'échelle en cours (remis à zéro par `construire`). */
 let coupes = 0
 
 /**
- * Réduit le corps comme `ajuster` le fera (même pas de 0,92, même plancher) :
- * la boîte est taillée pour le corps RÉEL. Un texte qui ne tient pas même au
+ * Mesure un texte PAR `ajuster` lui-même : la boîte est taillée pour le corps
+ * et les lignes que le rendu posera, au pixel. Un texte qui ne tient pas même au
  * plancher est compté dans `coupes` : la composition entière se réduit alors.
  */
 function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, taillePx: number, lignesMax: number): Mesure {
   const p = POLICES[jeu[st.police]]
-  const t = sansPictogrammes(st.majuscules ? texte.toLocaleUpperCase("fr-FR") : texte)
-  const facteur = p.signe * (st.majuscules ? p.maj : 1)
   const interligne = st.interligne ?? p.interligne
-  let taille = taillePx
-  for (;;) {
-    // L'espacement reste celui du corps demandé, comme dans `ajuster`.
-    const max = Math.max(1, Math.floor(wPx / (taille * facteur + (st.espacement ?? 0) * taillePx)))
-    const ls = couper(t, max)
-    if ((ls.length <= lignesMax && ls.every(l => l.length <= max)) || taille * 0.92 < taillePx * REDUCTION_MIN) {
-      if (ls.length > lignesMax || !ls.every(l => l.length <= max)) coupes++
-      const n = Math.max(1, Math.min(lignesMax, ls.length))
-      // La boîte garde la hauteur du corps demandé quand le texte tient d'emblée ;
-      // sinon, celle du corps réduit.
-      return { taille, lignes: n, h: n * taille * interligne }
-    }
-    taille *= 0.92
-  }
+  const r = ajuster(sansPictogrammes(texte), wPx, Infinity, taillePx, lignesMax, jeu[st.police], !!st.majuscules, (st.espacement ?? 0) * taillePx, interligne, st.poids ?? 400)
+  if (r.deborde) coupes++
+  const n = Math.max(1, r.lignes.length)
+  const police = jeu[st.police], poids = st.poids ?? 400, esp = (st.espacement ?? 0) * taillePx
+  return { taille: r.taille, lignes: n, h: n * r.taille * interligne, largeur: r.lignes.reduce((m, l) => Math.max(m, largeurDe(l, police, poids, r.taille, esp)), 0) }
 }
 
 // ── Composition ──────────────────────────────────────────────────────────────
 
-type Bloc = { h: number; poser: (y: number) => Element[] }
+type Bloc = { h: number; poser: (y: number) => Element[]; /** Corps réellement posé, en px (titre seulement). */ corps?: number }
 
 export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
   const F = FORMATS[format]
   const W = F.w, H = F.h
   const { haut, bas } = utile(format)
   const rappel = format === "rappel"
-  const marge = (typeof t.marge === "function" ? t.marge(format) : t.marge) ?? { x: 0.1, y: 0.02 }
+  const marge0 = (typeof t.marge === "function" ? t.marge(format) : t.marge) ?? { x: 0.1, y: 0.02 }
+  // En story, la marge verticale écartait le texte d'un cadre arrêté aux bandeaux
+  // d'Instagram. Le cadre va maintenant de bord à bord (v513) : les bandeaux font
+  // déjà l'écart, la zone sûre est rendue entière au contenu.
+  const marge = F.zoneHaut > 0 ? { x: marge0.x, y: Math.min(marge0.y, MARGE_Y_STORY) } : marge0
   const photo = !!opts.photo && !rappel && AVEC_PHOTO.includes(usage)
   const textes = opts.textes
   const rempli = (l: Ligne) => !textes || !l.champ || !!(textes[l.champ] ?? "").trim()
@@ -191,19 +193,33 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
       const coteH = (cote * W) / H
       const xT = x + cote + 0.04, wT = w - cote - 0.04
       const phrase = mesurer(textes?.qr_phrase ?? "Scannez pour retrouver notre page", t.textes.texte, t.polices, wT * W, t.textes.texte.taille * W * s, 3)
-      const nom = mesurer(textes?.nom ?? "Nom", sig, t.polices, wT * W, sig.taille * W * s, 2)
-      const blocH = Math.max(coteH, (phrase.h + nom.h) / H + 0.012)
+      // Le logo (v514) tient à gauche du nom, sur sa ligne : le QR garde toute sa place.
+      const cL = opts.logo ? 0.07 : 0, hL = (cL * W) / H, decal = opts.logo ? cL + 0.02 : 0
+      const nom = mesurer(textes?.nom ?? "Nom", sig, t.polices, (wT - decal) * W, sig.taille * W * s, 2)
+      const rang = Math.max(nom.h / H, hL)
+      const blocH = Math.max(coteH, phrase.h / H + rang + 0.012)
+      const y0 = (blocH - phrase.h / H - rang - 0.012) / 2, yR = y0 + phrase.h / H + 0.012
       els.push(
         y => ({ id: "qr", libelle: "QR de votre page", genre: "qr", champ: "qr", siVide: "masquer", x, y: y + (blocH - coteH) / 2, w: cote, h: coteH, rayon: 0.006 }),
-        y => ({ id: "qr_phrase", libelle: "Phrase du QR", genre: "texte", champ: "qr_phrase", siVide: "masquer", x: xT, y: y + (blocH - (phrase.h + nom.h) / H - 0.012) / 2, w: wT, h: (phrase.h / H) * 1.04, ...style(t.textes.texte, s), lignes: 3, align: "left" }),
-        y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x: xT, y: y + (blocH + (phrase.h - nom.h) / H + 0.012) / 2, w: wT, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align: "left" }),
+        y => ({ id: "qr_phrase", libelle: "Phrase du QR", genre: "texte", champ: "qr_phrase", siVide: "masquer", x: xT, y: y + y0, w: wT, h: (phrase.h / H) * 1.04, ...style(t.textes.texte, s), lignes: 3, align: "left" }),
+        y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x: xT + decal, y: y + yR + (rang - nom.h / H) / 2, w: wT - decal, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align: "left" }),
       )
+      if (opts.logo) els.push(y => ({ id: "logo", libelle: "Logo", genre: "photo", champ: "logo", siVide: "masquer", x: xT, y: y + yR + (rang - hL) / 2, w: cL, h: hL, rayon: cL / 2 }))
       h = blocH
     } else {
       // Deux lignes au plus : un nom long (« Le Comptoir des Amis de la Place… ») n'est plus coupé.
       const nom = mesurer(textes?.[nomChamp] ?? "Nom", sig, t.polices, w * W, sig.taille * W * s, 2)
-      els.push(y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x, y, w, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align }))
-      h = (nom.h / H) * 1.04
+      // Le logo du commerce (v514), au-dessus de son nom et aligné comme lui : un rond,
+      // comme sur sa page. Absent s'il n'y en a pas — rien n'est dessiné à sa place.
+      let dy = 0
+      if (opts.logo) {
+        const cote = COTE_DU_LOGO[format] ?? 0.12, hL = (cote * W) / H
+        const xL = align === "left" ? x : x + (w - cote) / 2
+        els.push(y => ({ id: "logo", libelle: "Logo", genre: "photo", champ: "logo", siVide: "masquer", x: xL, y, w: cote, h: hL, rayon: cote / 2 }))
+        dy = hL + 0.012
+      }
+      els.push(y => ({ id: "nom", libelle: "Nom du commerce", genre: "texte", champ: nomChamp, siVide: "masquer", x, y: y + dy, w, h: (nom.h / H) * 1.04, ...style(sig, s), lignes: nom.lignes, align }))
+      h = dy + (nom.h / H) * 1.04
       if (format === "a4" && (!textes || (textes.adresse ?? "").trim())) {
         const adr = mesurer(textes?.adresse ?? "Adresse", t.textes.discret, t.polices, w * W, t.textes.discret.taille * W * s * 0.9, 1)
         const y0 = h + 0.006
@@ -226,14 +242,14 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   const lignes = (rappel ? RAPPEL : CONTENU[usage]).filter(rempli)
   const apres = (rappel ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
 
-  function blocDeTexte(l: Ligne, s: number): Bloc {
+  function blocDeTexte(l: Ligne, s: number, elan = 1): Bloc {
     const st = t.textes[l.role]
-    const k = s * echelleTheme * (l.echelle ?? 1)
+    const k = s * echelleTheme * (l.echelle ?? 1) * (l.role === "hero" ? elan : 1)
     const taille = st.taille * W * k
     if (l.etiquette && t.etiquette.forme !== "texte") {
       const m = mesurer(texteDe(l), st, t.polices, w * W * 0.8, taille, 1)
-      const p = POLICES[t.polices[st.police]]
-      const largeur = Math.min(w, (sansPictogrammes(texteDe(l)).length * taille * (p.signe * (st.majuscules ? p.maj : 1) + (st.espacement ?? 0)) + taille * 1.6) / W)
+      // La pastille épouse le texte MESURÉ, avec 0,8 corps d'air de chaque côté.
+      const largeur = Math.min(w, (m.largeur + taille * 1.6) / W)
       const hBoite = (m.h + taille * 0.9) / H
       const gauche = align === "left" ? x : x + (w - largeur) / 2
       return {
@@ -250,7 +266,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     }
     const m = mesurer(texteDe(l), st, t.polices, w * W, taille, l.lignes)
     const h = (m.h / H) * 1.04 + 0.5 / H
-    return { h, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...(l.champ ? { champ: l.champ, siVide: "masquer" as const } : { texte: l.texte }), x, y, w, h, ...style(st, k), lignes: l.lignes, align }] }
+    return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...(l.champ ? { champ: l.champ, siVide: "masquer" as const } : { texte: l.texte }), x, y, w, h, ...style(st, k), lignes: l.lignes, align }] }
   }
 
   function blocDeListe(s: number): Bloc | null {
@@ -322,19 +338,22 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
   // Taille : la composition s'AJUSTE à la zone. Trop longue, elle se réduit ;
   // trop courte, elle s'agrandit (jusqu'à remplir `remplissage` de la hauteur
   // libre) : une affiche ne flotte pas au milieu du vide.
-  const construire = (s: number) => {
+  const construire = (s: number, elan = 1) => {
     coupes = 0
     const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
-    for (const l of lignes) b.push({ b: blocDeTexte(l, s), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
+    for (const l of lignes) b.push({ b: blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
     const liste = blocDeListe(s)
     if (liste) b.push({ b: liste, gap: g * 1.2, apresHero: false })
     for (const l of apres) b.push({ b: blocDeTexte(l, s), gap: g, apresHero: false })
     const p = fabriquerPied(Math.max(0.7, Math.min(1.2, s)))
     const besoin = b.reduce((a, x, i) => a + x.b.h + (i < b.length - 1 ? x.gap : 0), 0) + (t.filet ? 0.012 : 0)
-    return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0 }
+    return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0, titre: b.reduce((a, x) => a + (x.b.corps ?? 0), 0) }
   }
-  const cible = t.remplissage ?? 0.8
+  // En story, le cadre va de bord à bord (v513) : la zone sûre n'a plus à garder
+  // d'air pour lui, le contenu peut la remplir — c'est là que les titres grandissent.
+  const story = F.zoneHaut > 0
+  const cible = story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
   let s = 1
   let c = construire(1)
   if (c.besoin > c.dispo || c.coupe) {
@@ -344,7 +363,7 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     }
   } else {
     // Recherche de l'échelle la plus grande qui tient dans la part visée.
-    let bas = 1, haut = ECHELLE_MAX
+    let bas = 1, haut = story ? ECHELLE_MAX_STORY : ECHELLE_MAX
     for (let tour = 0; tour < 7; tour++) {
       const m = (bas + haut) / 2
       const e = construire(m)
@@ -353,6 +372,13 @@ export function composerTheme(t: Theme, usage: Usage, format: FormatId, lignesLi
     }
     s = bas
     c = construire(s)
+    // L'ÉLAN DU TITRE (v514) : la hauteur encore libre va au titre seul. Les textes
+    // secondaires gardent leur taille ; le titre prend celle que la largeur lui
+    // laisse — quitte à passer sur une ligne de plus, s'il en sort plus gros.
+    for (let elan = 1.08; elan <= ELAN_MAX + 0.001; elan += 0.08) {
+      const e = construire(s, elan)
+      if (e.besoin <= e.dispo * cible && !e.coupe && e.titre > c.titre * 1.02) c = e
+    }
   }
   const { blocs, pied, dispo } = c
 

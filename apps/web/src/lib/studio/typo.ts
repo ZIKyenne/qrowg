@@ -5,9 +5,9 @@
 // demandée à cette graisse : le navigateur fabriquerait sinon un faux gras que
 // le fichier serveur, lui, ne dessine pas (l'aperçu mentirait).
 //
-// `signe` : largeur moyenne d'un signe, en fraction du corps, pour un texte
-// français courant. Estimation PRUDENTE (vers le trop large) : `ajuster`
-// réduit alors un peu le corps plutôt que de laisser déborder.
+// `signe` et `maj` : l'ancienne estimation (largeur moyenne d'un signe). Depuis
+// v514 la largeur se MESURE (chasse.ts, metriques.ts) ; ces deux nombres ne
+// servent plus à la composition et restent comme repère lisible.
 // Module PUR (aucun octet de police ici : voir policesEmbarquees.ts).
 
 export type PoliceId =

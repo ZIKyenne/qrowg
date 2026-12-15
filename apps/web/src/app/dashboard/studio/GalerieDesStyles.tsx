@@ -38,6 +38,7 @@ export const faitsDExemple = (usage: Usage, identite: Identite): Record<string, 
   ...FAITS_DEMO[usage],
   nom: identite.nom || FAITS_DEMO[usage].nom,
   instagram: identite.instagram || FAITS_DEMO[usage].instagram,
+  logo: identite.logo,
   // Le commerce est connu mais sans adresse : rien plutôt que « Votre adresse » sous son vrai nom.
   adresse: identite.nom ? identite.adresse : FAITS_DEMO[usage].adresse,
 })

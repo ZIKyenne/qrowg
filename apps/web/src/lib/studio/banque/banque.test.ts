@@ -149,3 +149,39 @@ describe("banque de styles", () => {
     })
   }
 })
+
+// ── Le logo du commerce (v514) ───────────────────────────────────────────────
+describe("le logo du commerce", () => {
+  const LOGO = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/logo.png"
+
+  it("tous les modèles, tous les formats : le logo est posé une fois, dans le cadre, hors d'Instagram, sans toucher un texte ni le QR", () => {
+    for (const m of MODELES) for (const f of m.formats as FormatId[]) for (const [nomJeu, jeu] of [["dense", DENSE[m.usage]], ["creux", CREUX[m.usage]]] as const) {
+      const fx = { ...faits(m.usage, f, jeu ?? {}), logo: LOGO }
+      for (let e = 1; e <= ecransDu(m, f, fx); e++) {
+        const s = sceneDuProjet(m, f, fx, RF, {}, { ecran: e })
+        const ctx = `${m.id}/${f}/${nomJeu}/écran ${e}`
+        const logos = s.elements.filter(x => x.id === "logo")
+        expect(logos.length, ctx).toBe(1)
+        const l = logos[0]
+        expect(l.photo?.src, ctx).toBe(LOGO)
+        expect(Math.abs(l.w - l.h), ctx).toBeLessThan(1.5)
+        expect(l.x >= 0 && l.y >= 0 && l.x + l.w <= s.w && l.y + l.h <= s.h, ctx).toBe(true)
+        if (f === "story" || f === "rappel") expect(l.y >= 0.13 * s.h && l.y + l.h <= 0.82 * s.h, `${ctx} : logo sous Instagram`).toBe(true)
+        for (const x of s.elements) if ((x.genre === "texte" && x.lignes.length) || x.genre === "qr") {
+          const hT = x.genre === "texte" ? x.lignes.length * x.taille * x.interligne : x.h
+          const boite = { x: x.x, y: x.y + Math.max(0, (x.h - hT) / 2), w: x.w, h: hT }
+          expect(chevauche(l, boite), `${ctx} : logo × ${x.id}`).toBe(false)
+        }
+        expect(controlesDeScene(s).filter(a => a.niveau === "bloquant"), ctx).toEqual([])
+      }
+    }
+  })
+
+  it("sans logo, rien n'est posé à sa place ; la photo choisie n'est pas montrée deux fois", () => {
+    const m = modele("palace-soiree", "soiree")!
+    const sans = sceneDuProjet(m, "post", faits("soiree", "post", DENSE.soiree), RF)
+    expect(sans.elements.some(x => x.id === "logo")).toBe(false)
+    const double = sceneDuProjet(m, "post", { ...faits("soiree", "post", DENSE.soiree), logo: LOGO, photo: LOGO }, RF)
+    expect(double.elements.some(x => x.id === "logo")).toBe(false)
+  })
+})

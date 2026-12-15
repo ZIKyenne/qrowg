@@ -108,7 +108,7 @@ export function faitsDeFermeture(f: FaitsFermeture, identite: Identite): FaitsPr
     message: "",
     nom: identite.nom,
     adresse: identite.adresse,
-    instagram: identite.instagram,
+    instagram: identite.instagram, logo: identite.logo,
   }
 }
 
@@ -130,7 +130,7 @@ export function faitsDeSoiree(s: Soiree, identite: Identite, avant: Soiree | nul
     mention: "",
     nom: identite.nom,
     adresse: identite.adresse,
-    instagram: identite.instagram,
+    instagram: identite.instagram, logo: identite.logo,
   }
 }
 
@@ -152,7 +152,7 @@ export function faitsDeProgramme(p: FaitsProgramme, identite: Identite): FaitsPr
     mention: "",
     nom: identite.nom,
     adresse: identite.adresse,
-    instagram: identite.instagram,
+    instagram: identite.instagram, logo: identite.logo,
   }
   for (let i = 0; i < ENTREES_MAX; i++) {
     const s = p.soirees[i]
@@ -172,7 +172,7 @@ export function faitsDeProgramme(p: FaitsProgramme, identite: Identite): FaitsPr
  */
 export function faitsDeHoraires(h: FaitsHoraires, identite: Identite): FaitsProjet {
   const lignes = lignesHoraires(h)
-  const f: FaitsProjet = { surtitre: "Nos horaires", nombre: String(lignes.length), note: h.note ?? "", date_effet: "", message: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram }
+  const f: FaitsProjet = { surtitre: "Nos horaires", nombre: String(lignes.length), note: h.note ?? "", date_effet: "", message: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram, logo: identite.logo }
   for (let i = 0; i < 7; i++) { f[`h${i + 1}_jours`] = lignes[i]?.jours ?? ""; f[`h${i + 1}_heures`] = lignes[i]?.heures ?? "" }
   return f
 }

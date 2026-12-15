@@ -12,6 +12,7 @@
 
 import { adresseDuCommerce, imageDeLaPage } from "@/lib/ficheDuCommerce"
 import { rapportContraste } from "@/lib/contrasteQr"
+import { photoAutorisee, prefixeDesImages } from "./photo"
 import { normalizePageTheme } from "@/app/dashboard/builder/types"
 
 export type Couleurs = { fond: string; surface: string; texte: string; primaire: string; accent: string; discret: string }
@@ -68,6 +69,14 @@ function instagramDesBlocs(blocs: readonly Bloc[]): string {
   return ""
 }
 
+/**
+ * Le logo du commerce : l'image de profil de SA page, si le moteur a le droit de
+ * la charger (stockage de QRowg, JPEG ou PNG). Sinon rien : ni initiale, ni pictogramme.
+ */
+export function logoDeLaPage(avatar: unknown): string {
+  return photoAutorisee(avatar, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)) ? avatar : ""
+}
+
 export function identiteDeLaPage(page: { title?: string | null; theme?: unknown }, blocs: readonly Bloc[]): Identite {
   const t = normalizePageTheme(page.theme ?? {})
   const fond = hex(t.bg, "#111111")
@@ -87,7 +96,7 @@ export function identiteDeLaPage(page: { title?: string | null; theme?: unknown 
       discret: accentLisible(hex(t.muted, texte), fond, texte),
     },
     police: familleDePolice(t.fontDisplay),
-    logo: "",
+    logo: logoDeLaPage(profil.avatar),
     photo: imageDeLaPage(blocs),
   }
 }

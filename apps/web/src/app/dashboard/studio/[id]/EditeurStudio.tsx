@@ -301,7 +301,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr") && !e.verrouille)
   const accepteUnePhoto = [false, true].some(photo => modeleCourant.formats.some(f => modeleCourant.disposition(f, undefined, { photo }).some(e => e.genre === "photo")))
 
-  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }) {
+  async function photoEtQr(choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }) {
     setEnCours("photo-qr")
     const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
     setEnCours(null)

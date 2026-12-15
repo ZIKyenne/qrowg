@@ -298,7 +298,7 @@ export async function declarerAlcool(projetId: string, versionAttendue: number):
  * de la page du projet (photos publiées, destination du QR). Rien d'autre
  * n'est accepté — ni une adresse tapée, ni une image d'ailleurs.
  */
-export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean }): Promise<ReponseProjet> {
+export async function choisirPhotoEtQr(projetId: string, versionAttendue: number, choix: { photo?: string; qr?: boolean; papier?: "clair" | ""; couleurs?: "page" | ""; attestation?: boolean; logo?: boolean }): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
@@ -315,7 +315,7 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
     if (choix.couleurs !== "page" && choix.couleurs !== "") return { ok: false, phrase: "Choix de couleurs inconnu." }
     faits.couleurs = choix.couleurs
   }
-  if (choix.photo === undefined && choix.qr === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
+  if (choix.photo === undefined && choix.qr === undefined && choix.logo === undefined) return ecrireProjet(e, p, versionAttendue, { faits })
   const ctx = await contexteDeLaPage(e, p.page_id)
   if (!ctx) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : la photo et le QR viennent de la page." }
   if (choix.photo !== undefined) {
@@ -325,6 +325,11 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
     faits.photo = choix.photo
     if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     else { delete faits.photo_droits; delete faits.photo_droits_le }
+  }
+  // Le logo (v514) : l'image de profil de la page, lue ICI — jamais une adresse reçue du navigateur.
+  if (choix.logo !== undefined) {
+    if (choix.logo && !ctx.identite.logo) return { ok: false, phrase: "Votre page n'a pas d'image de profil utilisable (JPEG ou PNG) : ajoutez-la dans votre page, puis revenez." }
+    faits.logo = choix.logo ? ctx.identite.logo : ""
   }
   if (choix.qr !== undefined) {
     if (choix.qr && !ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
@@ -521,6 +526,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
+    if (ctx.identite.logo) faits.logo = ctx.identite.logo
     if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }

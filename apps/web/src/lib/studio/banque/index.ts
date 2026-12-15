@@ -36,6 +36,7 @@ export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
         polices: t.polices,
         qrInterne: true,
         ...(usage === "programme" ? { parEcran: PAR_ECRAN } : {}),
+        logoInterne: true,
         disposition: (format, lignes, opts) => composerTheme(t, usage, format, lignes, opts),
       })
     }

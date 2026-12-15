@@ -279,3 +279,21 @@ describe("P2 — « Appliquer aussi au post »", async () => {
     expect(appliquerAussiA(r, "post", "story", "absent", ["absent"])).toBeNull()
   })
 })
+
+describe("le logo vient de la page, et de nulle part ailleurs (v514)", () => {
+  it("l'image de profil hébergée chez QRowg devient le logo ; une adresse d'ailleurs, un format non rendu ou rien : pas de logo", async () => {
+    const { logoDeLaPage, identiteDeLaPage } = await import("./identite")
+    const avant = process.env.NEXT_PUBLIC_SUPABASE_URL
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://exemple.supabase.co"
+    try {
+      const bon = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/logo.png"
+      expect(logoDeLaPage(bon)).toBe(bon)
+      expect(identiteDeLaPage({ title: "Bar" }, [{ type: "profile", content: { name: "Bar", avatar: bon } }]).logo).toBe(bon)
+      for (const mauvais of ["https://ailleurs.example/logo.png", "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/logo.webp", "https://exemple.supabase.co/storage/v1/object/public/page-assets/../secret.png", "", null, 12]) expect(logoDeLaPage(mauvais), String(mauvais)).toBe("")
+      expect(identiteDeLaPage({ title: "Bar" }, [{ type: "profile", content: { name: "Bar" } }]).logo).toBe("")
+    } finally {
+      if (avant === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+      else process.env.NEXT_PUBLIC_SUPABASE_URL = avant
+    }
+  })
+})
