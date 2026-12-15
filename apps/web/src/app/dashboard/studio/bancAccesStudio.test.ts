@@ -266,6 +266,18 @@ describe("Studio — cloisonnement", () => {
     expect(banc.base.studio_evenements).toHaveLength(3)
   })
 
+  it("préparation automatique (v524) : son propre plafond, qui ne mange pas celui des demandes du gérant", async () => {
+    banc.session = ALICE
+    expect(await genererExport(P, "post")).toMatchObject({ ok: true, export: { statut: "pret" } })
+    // Quarante préparations automatiques dans l'heure, pas une de plus.
+    for (let i = 0; i < 40; i++) expect(await genererExport(P, "post", false, 1, true), `auto ${i + 1}`).toMatchObject({ ok: true })
+    expect(await genererExport(P, "post", false, 1, true)).toMatchObject({ ok: false, phrase: expect.stringMatching(/Beaucoup de demandes/) })
+    // Le gérant, lui, peut toujours demander son fichier.
+    expect(await genererExport(P, "post")).toMatchObject({ ok: true, export: { statut: "pret" } })
+    // Un « auto » qui n'est pas exactement vrai compte comme une demande ordinaire.
+    expect(await genererExport(P, "post", false, 1, "oui" as unknown as boolean)).toMatchObject({ ok: true })
+  })
+
   it("un membre editor de l'équipe travaille dans le Studio du propriétaire", async () => {
     banc.session = EVE
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)

@@ -138,6 +138,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v521 — Studio : importer une photo depuis le téléphone** : galerie ou appareil photo, réduite et réencodée en JPEG avant l'envoi, attestation de droits, acceptée par le serveur d'après son dossier de stockage ; aucune migration.
    **v522 — Studio : toucher l'image** (étape 2, point 1) : glisser un élément avec repères aimantés, l'agrandir par sa poignée ou à deux doigts, recadrer et zoomer la photo du doigt ; un geste = un cran d'annulation.
    **v523 — Studio : l'éditeur enregistre tout seul** (étape 2, point 2) : envoi 2,5 s après la dernière modification, frappe pendant l'envoi préservée, refus non retenté ; « Annuler » couvre le style, la photo, le QR et le fond par `restaurerEtat`, qui revalide tout côté serveur.
+   **v524 — Studio : les fichiers prêts sans attendre** (étape 2, point 3) : préparation automatique sur l'onglet « Publier », progression, une tentative par version, plafond horaire séparé.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

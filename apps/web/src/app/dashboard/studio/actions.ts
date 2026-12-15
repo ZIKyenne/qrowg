@@ -299,7 +299,8 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
 
 // ── Exports ──────────────────────────────────────────────────────────────────
 
-export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1): Promise<{ ok: true; export: EtatExport } | Refus> {
+/** `auto` : la préparation que l'éditeur lance seul (v524) — son propre plafond, pour ne jamais manger celui des demandes du gérant. */
+export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1, auto = false): Promise<{ ok: true; export: EtatExport } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   if (!o.p.actif) return REFUS_FORMULE
@@ -308,7 +309,7 @@ export async function genererExport(projetId: string, format: string, relancer =
   // Comme la préparation groupée (assurerExportsDuProjet) : rien ne se rend pour ce qui n'est plus annoncé.
   if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
   if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
-  if (!(await dansLeDebit("rendu", o.p.user_id, 60))) return REFUS_DEBIT
+  if (!(await (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60)))) return REFUS_DEBIT
   const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer, ecran)
   revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }

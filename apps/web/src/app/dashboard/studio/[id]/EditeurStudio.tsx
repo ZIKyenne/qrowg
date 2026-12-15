@@ -44,6 +44,7 @@ import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "../polices"
 import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
+import { useFichiers, usePreparationAuto } from "./useFichiers"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -85,7 +86,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const [enCours, setEnCours] = useState<string | null>(null)
   const [refus, setRefus] = useState("")
   const [brouillon, setBrouillon] = useState<Etat | null>(null)
-  const [exports, setExports] = useState(exportsDepart)
   const [versModele, setVersModele] = useState<string | null>(null)
   // P0.1 : la photo choisie attend l'attestation de droits avant d'entrer dans la création.
   const [photoProposee, setPhotoProposee] = useState<string | null>(null)
@@ -144,7 +144,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     return () => vv.removeEventListener("resize", lire)
   }, [])
   // Les fichiers produits ailleurs (publication, autre onglet) arrivent par un rafraîchissement.
-  useEffect(() => { setExports(exportsDepart) }, [exportsDepart])
 
   const modeleCourant = modele(serveur.modele_id, depart.usage) ?? m
   // Un style essayé se voit tout de suite dans l'aperçu, avant de le prendre.
@@ -214,32 +213,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
 
 
-  async function produire(f: FormatId, relancer: boolean, n = 1) {
-    setEnCours(`export-${f}-${n}`)
-    const r = await genererExport(depart.id, f, relancer, n).catch(() => ({ ok: false as const, phrase: "Le fichier n'a pas pu être produit. Réessayez." }))
-    setEnCours(null)
-    if (!r.ok) { toast.error(r.phrase); return }
-    setExports(xs => [...xs.filter(x => !(x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)), { format: f, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
-    if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
-  }
-
-  // Tous les fichiers en échec de cette version, l'un après l'autre (le serveur borne les rendus).
-  async function relancerTout() {
-    const enEchec = exports.filter(x => x.statut === "echec" && x.version === serveur.version)
-    if (!enEchec.length) return
-    setEnCours("tout")
-    let ko = 0
-    for (const x of enEchec) {
-      const n = x.ecran ?? 1
-      const r = await genererExport(depart.id, x.format, true, n).catch(() => null)
-      if (!r || !r.ok) { ko++; if (r && !r.ok) { toast.error(r.phrase); break } continue }
-      if (r.export.statut !== "pret") ko++
-      setExports(xs => [...xs.filter(y => !(y.format === x.format && y.version === serveur.version && (y.ecran ?? 1) === n)), { format: x.format, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
-    }
-    setEnCours(null)
-    if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être produits. Réessayez dans un instant.`)
-    else toast.success("Tous les fichiers sont prêts")
-  }
+  // Les fichiers : un par un, tous d'un coup, ou tout seuls (v524) — voir useFichiers.
+  const { exports, prepa, produire, preparer } = useFichiers({ projetId: depart.id, exportsDepart, version: serveur.version, toast, onEnCours: setEnCours })
+  const relancerTout = () => preparer(exports.filter(x => x.statut === "echec" && x.version === serveur.version).map(x => ({ f: x.format, n: x.ecran ?? 1 })), { relancer: true })
 
   async function trancher(champ: string, choix: "studio" | "site") {
     const r = await trancherConflit(depart.id, serveur.version, champ, choix).catch(() => null)
@@ -371,19 +347,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const plusAnnoncee = serveur.etat === "source_annulee" || serveur.etat === "ecarte"
   const manquants = modifie || plusAnnoncee ? [] : formatsVus.flatMap(f => Array.from({ length: ecransDu(modeleCourant, f, serveur.faits) }, (_, k) => ({ f, n: k + 1 })))
     .filter(({ f, n }) => !exportDe(f, n) && bloquantsDe(f, n).length === 0)
-  async function preparerManquants() {
-    setEnCours("manquants")
-    let ko = 0
-    for (const { f, n } of manquants) {
-      const r = await genererExport(depart.id, f, false, n).catch(() => null)
-      if (!r || !r.ok) { ko++; if (r && !r.ok) { toast.error(r.phrase); break } continue }
-      if (r.export.statut !== "pret") ko++
-      setExports(xs => [...xs.filter(y => !(y.format === f && y.version === serveur.version && (y.ecran ?? 1) === n)), { format: f, ecran: n, version: serveur.version, statut: r.export.statut, fichier: r.export.fichier, erreur: r.export.erreur ?? null }])
-    }
-    setEnCours(null)
-    if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être préparés. Réessayez dans un instant.`)
-    else toast.success("Tous les fichiers sont prêts")
-  }
+  const preparerManquants = () => preparer(manquants)
+  // Tout seuls : onglet « Publier » ouvert, création enregistrée, rien d'autre en route.
+  usePreparationAuto({ manquants, version: serveur.version, preparer, permis: depart.actif && panneau === "publier" && !modifie && !sauvegarde && !enCours && !passee })
   // P1.7 : le numéro de version ne parle que s'il y a eu un avant (déjà publié, ou à relire).
   const versionUtile = serveur.version > 1 && (supports.some(x => x.statut === "publie") || (serveur.alcool && serveur.relu_version !== serveur.version))
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee" || photoAAttester(serveur.faits)
@@ -437,6 +403,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const publier = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vos changements s&apos;enregistrent : les fichiers suivront cette nouvelle version.</p>}
+      {prepa && (
+        <p role="status" data-preparation style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", flexDirection: "column", gap: 4 }}>
+          <span>Préparation des fichiers… {prepa.fait} sur {prepa.total}</span>
+          <span aria-hidden style={{ height: 4, borderRadius: 2, background: "var(--line)", overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: `${Math.round((prepa.fait / prepa.total) * 100)}%`, background: "var(--gold, #C9A84C)", transition: "width .3s" }} /></span>
+        </p>
+      )}
       {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
       {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
@@ -608,7 +580,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
           {manquants.length > 0 && depart.actif && (
-            <Button variant="secondary" fullWidth loading={enCours === "manquants"} disabled={!!enCours && enCours !== "manquants"} onClick={preparerManquants}>
+            <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
               {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
             </Button>
           )}
