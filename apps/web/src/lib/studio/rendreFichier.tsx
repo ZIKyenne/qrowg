@@ -21,6 +21,7 @@ import { FORMATS, PAPIERS, type PapierId, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 import { pngRetourne } from "./pngTourne"
+import { FOND_PERDU_MM, avecFondsPerdus, modulesDuQr, planImprimeur, rvb } from "./impression"
 
 type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 300 | 400 | 600 | 700 | 900 }
 let polices: Police[] | null = null
@@ -110,9 +111,52 @@ export async function rendrePdfChevalet(scene: Scene, charger?: ChargeurDePhoto)
   return Buffer.from(pdf.output("arraybuffer"))
 }
 
+/**
+ * LE FICHIER POUR L'IMPRIMEUR (v531) : une page plus grande que le format fini, qui
+ * porte l'affiche avec 3 mm de fonds perdus et ses huit traits de coupe.
+ *   · L'image est rendue par le même moteur que l'aperçu, à 300 points par pouce.
+ *   · Le QR est redessiné PAR-DESSUS en tracés : il reste net à n'importe quelle
+ *     échelle, là où le PDF courant le sortait en pixels.
+ *   · La page déclare son format fini et son fond perdu (TrimBox, BleedBox) : le
+ *     logiciel d'imposition de l'imprimeur les lit.
+ * Les textes restent dans l'image : le moteur ne donne pas leurs contours, et les
+ * redessiner avec une autre bibliothèque perdrait le crénage et les ligatures.
+ */
+export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger?: ChargeurDePhoto): Promise<Buffer> {
+  const p = PAPIERS[papier]
+  const parMm = scene.w / p.mm.w // px de scène par mm de papier
+  const etendue = avecFondsPerdus(scene, FOND_PERDU_MM * parMm)
+  const png = await rendrePng(etendue, Math.round((p.rendu * etendue.w) / scene.w), charger)
+  const plan = planImprimeur(p.mm)
+  const { jsPDF } = await import("jspdf")
+  const pdf = new jsPDF({ unit: "mm", format: [plan.page.w, plan.page.h], orientation: "portrait", compress: true })
+  pdf.addImage(new Uint8Array(png), "PNG", plan.image.x, plan.image.y, plan.image.w, plan.image.h, undefined, "FAST")
+  for (const e of scene.elements) {
+    if (e.genre !== "qr" || !e.qr) continue
+    const clair = rvb(e.qr.clair), sombre = rvb(e.qr.sombre)
+    if (!clair || !sombre) continue // couleur inattendue : le QR de l'image reste seul
+    const x = plan.fini.x + e.x / parMm, y = plan.fini.y + e.y / parMm, cote = e.w / parMm, u = cote / e.qr.modules, r = e.rayon / parMm
+    pdf.setFillColor(...clair)
+    if (r > 0) pdf.roundedRect(x, y, cote, cote, r, r, "F"); else pdf.rect(x, y, cote, cote, "F")
+    pdf.setFillColor(...sombre)
+    for (const m of modulesDuQr(e.qr.chemin)) pdf.rect(x + m.x * u, y + m.y * u, m.l * u, u, "F")
+  }
+  pdf.setDrawColor(0, 0, 0)
+  pdf.setLineWidth(0.1)
+  for (const [x1, y1, x2, y2] of plan.traits) pdf.line(x1, y1, x2, y2)
+  // Les boîtes de la page, en points depuis le coin bas-gauche.
+  const pt = (mm: number) => (mm * 72) / 25.4
+  const boite = (b: { x: number; y: number; w: number; h: number }) => ({ bottomLeftX: pt(b.x), bottomLeftY: pt(plan.page.h - b.y - b.h), topRightX: pt(b.x + b.w), topRightY: pt(plan.page.h - b.y) })
+  const page = pdf.getCurrentPageInfo().pageContext as { trimBox: unknown; bleedBox: unknown }
+  page.trimBox = boite(plan.fini)
+  page.bleedBox = boite(plan.image)
+  return Buffer.from(pdf.output("arraybuffer"))
+}
+
 /** L'affiche sur un autre papier (v530) : la même scène, une autre feuille. */
 export async function rendrePapier(scene: Scene, papier: PapierId, charger?: ChargeurDePhoto): Promise<Buffer> {
   if (papier === "chevalet") return rendrePdfChevalet(scene, charger)
+  if (PAPIERS[papier].imprimeur) return rendrePdfImprimeur(scene, papier, charger)
   const p = PAPIERS[papier]
   const png = await rendrePng(scene, p.rendu, charger)
   const { jsPDF } = await import("jspdf")

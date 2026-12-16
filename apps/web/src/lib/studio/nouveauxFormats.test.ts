@@ -123,7 +123,7 @@ describe("ce que le gérant en voit", () => {
 
 describe("les papiers de l'affiche", () => {
   it("A5, A3 et chevalet : des tirages de l'A4, pas des formats de l'éditeur", () => {
-    expect(PAPIER_IDS).toEqual(["a5", "a3", "chevalet"])
+    expect(PAPIER_IDS).toEqual(["a5", "a3", "chevalet", "imp_a5", "imp_a4", "imp_a3"])
     for (const p of PAPIER_IDS) {
       expect(estUnPapier(p)).toBe(true)
       expect((FORMAT_IDS as string[]).includes(p), p).toBe(false)

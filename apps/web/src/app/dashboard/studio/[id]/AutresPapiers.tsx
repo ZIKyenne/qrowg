@@ -5,6 +5,10 @@
 // feuille : rien ne s'y retouche à part, et ils ne se préparent qu'à la
 // demande. Un clic prépare le PDF (ou retrouve celui de cette version), puis
 // le télécharge.
+//
+// v531 : une seconde rangée, « Pour l'imprimeur » — les mêmes formats à 300
+// points par pouce, avec fonds perdus et traits de coupe. Plus longs à
+// préparer (jusqu'à une vingtaine de secondes) : la rangée le dit.
 
 import { useState } from "react"
 import { LienGeste } from "./LienGeste"
@@ -31,15 +35,22 @@ export function AutresPapiers({ projetId, version, depuis, ferme }: {
     window.location.assign(`/api/studio/fichier?projet=${projetId}&format=${papier}&version=${version}${depuis}`)
   }
 
-  return (
-    <span role="group" aria-label="L'affiche sur un autre papier" data-autres-papiers style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "var(--muted)", marginTop: -4 }}>
-      Autres papiers :
-      {PAPIER_IDS.map(p => (
-        <LienGeste key={p} title={PAPIERS[p].aide} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
+  const rangee = (titre: string, nom: string, ids: PapierId[], attr: Record<string, string>) => (
+    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "var(--muted)", marginTop: -4 }}>
+      {titre}
+      {ids.map(p => (
+        <LienGeste key={p} title={PAPIERS[p].aide} aria-label={`${nom} : ${PAPIERS[p].libelle}`} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
           {enCours === p ? "Préparation…" : PAPIERS[p].libelle}
         </LienGeste>
       ))}
-      {dit && <span role="status" style={{ width: "100%", fontSize: 12.5, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
+      {enCours && ids.includes(enCours) && PAPIERS[enCours].imprimeur && <span role="status" style={{ width: "100%", fontSize: 12.5 }}>Un fichier d&apos;imprimeur demande jusqu&apos;à une vingtaine de secondes.</span>}
+      {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 12.5, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
     </span>
+  )
+  return (
+    <>
+      {rangee("Autres papiers :", "L'affiche sur un autre papier", PAPIER_IDS.filter(p => !PAPIERS[p].imprimeur), { "data-autres-papiers": "" })}
+      {rangee("Pour l'imprimeur :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
+    </>
   )
 }

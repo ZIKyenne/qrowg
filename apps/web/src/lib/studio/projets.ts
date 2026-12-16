@@ -541,7 +541,7 @@ const propre = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLower
 /** Nom de fichier lisible : `annees-80-90-story-rappel-v2.png`, `programme-decembre-story-2sur3-v1.png`. */
 export function nomDeFichier(base: string, format: FichierId, version: number, extension: "png" | "pdf", ecran = 1, ecrans = 1): string {
   const b = propre(base).slice(0, 50).replace(/-$/, "") || "creation"
-  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4", carre: "carre", paysage: "ecran-16x9", a5: "affiche-a5", a3: "affiche-a3", chevalet: "chevalet-de-table" }[format]
+  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4", carre: "carre", paysage: "ecran-16x9", a5: "affiche-a5", a3: "affiche-a3", chevalet: "chevalet-de-table", imp_a5: "imprimeur-a5", imp_a4: "imprimeur-a4", imp_a3: "imprimeur-a3" }[format]
   return `${b}-${suffixe}${ecrans > 1 ? `-${ecran}sur${ecrans}` : ""}-v${version}.${extension}`
 }
 

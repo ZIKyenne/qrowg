@@ -307,7 +307,7 @@ describe("Studio — cloisonnement", () => {
 
   it("v530 — les papiers de l'affiche : A5, A3 et chevalet se tirent de l'A4 à la demande, se téléchargent, et ne comptent pas parmi les formats", async () => {
     banc.session = ALICE
-    for (const [papier, suffixe] of [["a5", "affiche-a5"], ["a3", "affiche-a3"], ["chevalet", "chevalet-de-table"]] as const) {
+    for (const [papier, suffixe] of [["a5", "affiche-a5"], ["a3", "affiche-a3"], ["chevalet", "chevalet-de-table"], ["imp_a5", "imprimeur-a5"], ["imp_a4", "imprimeur-a4"], ["imp_a3", "imprimeur-a3"]] as const) {
       // Jamais par la préparation automatique : un papier est un geste du gérant.
       expect(await genererExport(P, papier, false, 1, true), papier).toMatchObject({ ok: false, phrase: "Format inconnu." })
       const r = await genererExport(P, papier)

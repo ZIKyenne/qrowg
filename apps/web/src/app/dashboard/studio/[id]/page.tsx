@@ -12,6 +12,10 @@ import { FORMAT_IDS } from "@/lib/studio/scene"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { EditeurStudio, type ExportVu, type SupportVu } from "./EditeurStudio"
 
+// Un fichier d'imprimeur (v531) est rendu à 300 points par pouce : jusqu'à une vingtaine de secondes.
+// Les actions lancées depuis cette page (préparer un fichier) héritent de cette durée.
+export const maxDuration = 60
+
 export const metadata = { title: "Studio — création" }
 
 export default async function PageCreation({ params }: { params: Promise<{ id: string }> }) {

@@ -13,6 +13,7 @@ vi.mock("server-only", () => ({}))
 import { inflateSync, deflateSync } from "node:zlib"
 import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline } from "./rendreFichier"
 import { pngRetourne } from "./pngTourne"
+import { avecFondsPerdus, modulesDuQr } from "./impression"
 import { FORMATS } from "./scene"
 import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
@@ -375,4 +376,71 @@ describe("les papiers de l'affiche : A5, A3, chevalet de table", () => {
     expect(r.extension).toBe("pdf")
     expect(r.type).toBe("application/pdf")
   }, 60_000)
+})
+
+// ── v531 : le fichier pour l'imprimeur ──────────────────────────────────────
+describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR en tracés", () => {
+  const m = MODELES.find(x => x.id === "directe-fermeture")!
+  const scene = sceneDuProjet(m, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "" }, RF)
+  /** Les flux du PDF, décompressés (jsPDF les compresse un par un). */
+  const flux = (pdf: Buffer) => {
+    const sortie: string[] = []
+    let i = 0
+    for (;;) {
+      const a = pdf.indexOf("stream\n", i); if (a < 0) break
+      const b = pdf.indexOf("endstream", a); if (b < 0) break
+      try { sortie.push(inflateSync(pdf.subarray(a + 7, b)).toString("latin1")) } catch { /* une image, ou un flux non compressé */ }
+      i = b + 9
+    }
+    return sortie
+  }
+
+  it("le fond perdu est peint : la barre rouge de « Directe » dépasse le format fini, en haut, à gauche et en bas", async () => {
+    const b = 18, k = 0.5
+    const { w, h, rgba } = lirePng(await rendrePng(avecFondsPerdus(scene, b), Math.round((scene.w + 2 * b) * k), chargeur))
+    expect({ w, h }).toEqual({ w: Math.round((scene.w + 2 * b) * k), h: Math.round((scene.h + 2 * b) * k) })
+    const px = (x: number, y: number) => [rgba[(y * w + x) * 4], rgba[(y * w + x) * 4 + 1], rgba[(y * w + x) * 4 + 2]]
+    // Dans le fond perdu (à 2 px du bord de l'image) : le rouge de la barre, pas le fond de la page.
+    for (const [x, y] of [[2, 2], [2, Math.floor(h / 2)], [2, h - 3]]) {
+      const [r, g, bl] = px(x, y)
+      expect(r > 150 && g < 60 && bl < 90, `${x},${y} : ${r},${g},${bl}`).toBe(true)
+    }
+    // Du côté où rien ne touchait le bord : le fond de l'affiche, prolongé.
+    const [r, g, bl] = px(w - 3, Math.floor(h / 2))
+    expect(r < 40 && g < 40 && bl < 40).toBe(true)
+  }, 60_000)
+
+  it("A4 : une page de 230 × 317 mm qui déclare son format fini et son fond perdu, 300 points par pouce, le QR en tracés", async () => {
+    const pdf = await rendrePapier(scene, "imp_a4", chargeur)
+    const texte = pdf.toString("latin1")
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
+    expect(texte).toMatch(/\/MediaBox \[0 0 651\.9\d* 898\.5\d*\]/)
+    // Format fini : 10 mm de chaque bord ; fond perdu : 7 mm.
+    expect(texte).toMatch(/\/TrimBox \[28\.3\d* 28\.3\d* 623\.6\d* 870\.2\d*\]/)
+    expect(texte).toMatch(/\/BleedBox \[19\.8\d* 19\.8\d* 632\.1\d* 878\.7\d*\]/)
+    // L'image : 216 mm de large (fonds perdus compris) à 300 points par pouce.
+    expect(texte).toMatch(/\/Width 2551/)
+    // Le QR : un rectangle par suite de modules sombres (son fond, arrondi, est un tracé courbe) ; huit traits de coupe.
+    const contenu = flux(pdf).join("\n")
+    const qr = scene.elements.find(e => e.genre === "qr")!
+    const modules = modulesDuQr(qr.qr!.chemin).length
+    expect(modules).toBeGreaterThan(100)
+    expect((contenu.match(/ re\n/g) ?? []).length).toBe(modules)
+    // Huit traits de coupe, et les quatre côtés droits du fond arrondi du QR.
+    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8 + 4)
+    expect(pdf.length).toBeLessThan(12 * 1024 * 1024)
+  }, 180_000)
+
+  it("A5 : la même affiche sur une page de 168 × 230 mm", async () => {
+    const pdf = await rendrePapier(scene, "imp_a5", chargeur)
+    expect(pdf.toString("latin1")).toMatch(/\/MediaBox \[0 0 476\.2\d* 651\.9\d*\]/)
+    expect(pdf.toString("latin1")).toMatch(/\/Width 1819/)
+  }, 120_000)
+
+  it("sans QR sur l'affiche : aucun tracé de QR, les traits de coupe seulement", async () => {
+    const sans = sceneDuProjet(m, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "", qr: "" }, RF)
+    const contenu = flux(await rendrePapier(sans, "imp_a5", chargeur)).join("\n")
+    expect((contenu.match(/ re\n/g) ?? []).length).toBe(0)
+    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8)
+  }, 120_000)
 })

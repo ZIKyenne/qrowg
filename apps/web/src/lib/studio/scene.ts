@@ -53,12 +53,21 @@ export const FORMAT_IDS = Object.keys(FORMATS) as FormatId[]
  * part : ils se tirent de l'A4, à la demande. Le chevalet est une feuille A4 à
  * couper en deux bandes et à plier : deux chevalets, deux faces A6 chacun.
  */
-export type PapierId = "a5" | "a3" | "chevalet"
-export type DefPapier = { id: PapierId; libelle: string; /** La feuille, en mm. */ feuille: "a5" | "a4" | "a3"; mm: { w: number; h: number }; /** Largeur du rendu, en px. */ rendu: number; aide: string }
+export type PapierId = "a5" | "a3" | "chevalet" | "imp_a5" | "imp_a4" | "imp_a3"
+export type DefPapier = {
+  id: PapierId; libelle: string; /** La feuille, en mm (le format FINI, pour un fichier d'imprimeur). */ feuille: "a5" | "a4" | "a3"; mm: { w: number; h: number }
+  /** Largeur du rendu du format, en px. */ rendu: number; aide: string
+  /** FICHIER POUR L'IMPRIMEUR (v531) : fonds perdus de 3 mm, traits de coupe, QR vectoriel (impression.ts). */
+  imprimeur?: boolean
+}
 export const PAPIERS: Record<PapierId, DefPapier> = {
   a5: { id: "a5", libelle: "A5", feuille: "a5", mm: { w: 148, h: 210 }, rendu: 1654, aide: "Pour un comptoir ou une vitrine." },
   a3: { id: "a3", libelle: "A3", feuille: "a3", mm: { w: 297, h: 420 }, rendu: 2339, aide: "À faire imprimer : la plupart des imprimantes s'arrêtent au A4." },
   chevalet: { id: "chevalet", libelle: "Chevalet de table", feuille: "a4", mm: { w: 210, h: 297 }, rendu: 1654, aide: "Une feuille A4 : coupez-la en deux bandes, pliez chaque bande. Deux chevalets à poser sur les tables." },
+  // 300 points par pouce au format fini : 1748 px pour 148 mm, 2480 px pour 210 mm. L'A3 reprend les pixels de l'A4 (≈ 212 ppp) : une affiche se lit de loin.
+  imp_a5: { id: "imp_a5", libelle: "A5", feuille: "a5", mm: { w: 148, h: 210 }, rendu: 1748, imprimeur: true, aide: "Fichier pour l'imprimeur : 300 points par pouce, fonds perdus de 3 mm et traits de coupe." },
+  imp_a4: { id: "imp_a4", libelle: "A4", feuille: "a4", mm: { w: 210, h: 297 }, rendu: 2480, imprimeur: true, aide: "Fichier pour l'imprimeur : 300 points par pouce, fonds perdus de 3 mm et traits de coupe." },
+  imp_a3: { id: "imp_a3", libelle: "A3", feuille: "a3", mm: { w: 297, h: 420 }, rendu: 2480, imprimeur: true, aide: "Fichier pour l'imprimeur : environ 210 points par pouce (une affiche se lit de loin), fonds perdus de 3 mm et traits de coupe." },
 }
 export const PAPIER_IDS = Object.keys(PAPIERS) as PapierId[]
 export const estUnPapier = (v: unknown): v is PapierId => typeof v === "string" && Object.hasOwn(PAPIERS, v)
