@@ -25,8 +25,13 @@ import { isoDuJour, type FaitsFermeture, type FaitsHoraires, type FaitsPublies }
 import { apparier, type Soiree } from "./soirees"
 import { empreinteDesHoraires, empreinteDuJour } from "./horaires"
 
-/** `plat`, `cocktail`, `recrutement` : créations à la demande (aucune source structurée sur la page). */
+/**
+ * `plat`, `cocktail`, `recrutement`, et les sept annonces de la v529 (`promo` … `annonce`) :
+ * créations à la demande (aucune source structurée sur la page). En base, `studio_projets.usage`
+ * est un texte libre : un usage de plus ne demande aucune migration.
+ */
 export type Usage = "fermeture" | "horaires" | "soiree" | "programme" | "plat" | "cocktail" | "recrutement"
+  | "promo" | "menu" | "match" | "avis" | "concours" | "privatisation" | "annonce"
 export type Genre = "ajout" | "modification" | "suppression" | "annulation" | "report"
 
 /** La période couverte par un programme : FIXÉE à sa création (sa clé n'en change plus). */

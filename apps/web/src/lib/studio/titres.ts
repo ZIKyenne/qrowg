@@ -19,5 +19,9 @@ export function titreDuProjet(p: { usage: Usage; faits: FaitsProjet }): string {
   if (p.usage === "horaires") return `${f.surtitre || LIBELLE_USAGE.horaires}${f.date_effet ? ` · à partir du ${jourEcrit(f.date_effet, false)}` : ""}`
   if (p.usage === "recrutement") return `Recrutement${f.titre ? ` · ${f.titre}` : ""}`
   if (p.usage === "plat" || p.usage === "cocktail") return f.titre ? `${f.surtitre || LIBELLE_USAGE[p.usage]} · ${f.titre}` : LIBELLE_USAGE[p.usage]
+  if (p.usage === "menu") return `${f.surtitre || LIBELLE_USAGE.menu}${f.quand ? ` · ${f.quand}` : ""}`
+  if (p.usage === "avis") return `${LIBELLE_USAGE.avis}${f.auteur ? ` · ${f.auteur}` : ""}`
+  if (p.usage === "match") return `${f.titre || LIBELLE_USAGE.match}${f.date ? ` · ${jourEcrit(f.date)}` : ""}`
+  if (f.titre) return `${f.surtitre || LIBELLE_USAGE[p.usage]} · ${f.titre}`
   return LIBELLE_USAGE[p.usage]
 }

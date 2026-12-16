@@ -37,11 +37,12 @@ const jourIso = (v: unknown) => (typeof v === "string" && ISO.test(v) ? v : null
 /**
  * Le dernier jour où une annonce sert encore : la soirée, le dernier jour de
  * fermeture (le premier, si la fin manque), la fin de la période du programme.
- * null pour ce qui n'a pas de date (horaires, plat, cocktail, recrutement) :
+ * Un match retransmis passe comme une soirée, le lendemain de sa date.
+ * null pour ce qui n'a pas de date (horaires, plat, cocktail, recrutement…) :
  * cela ne passe jamais. Une date illisible ne fait rien passer.
  */
 export function dernierJour(usage: string, faits: Record<string, string | undefined>): string | null {
-  if (usage === "soiree") return jourIso(faits.date)
+  if (usage === "soiree" || usage === "match") return jourIso(faits.date)
   if (usage === "fermeture") return jourIso(faits.fin) ?? jourIso(faits.debut)
   if (usage === "programme") return jourIso(faits.periode_fin)
   return null

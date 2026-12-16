@@ -13,15 +13,20 @@ export { THEMES } from "./themes"
 export type { Theme, Ambiance } from "./composition"
 
 const FORMATS_DE: Record<Usage, FormatId[]> = {
+  promo: ["post", "story", "a4"], menu: ["post", "story", "a4"], match: ["post", "story", "a4"], avis: ["post", "story", "a4"],
+  concours: ["post", "story", "a4"], privatisation: ["post", "story", "a4"], annonce: ["post", "story", "a4"],
   fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel", "a4"], programme: ["story", "post", "a4"],
   horaires: ["post", "story", "a4"], plat: ["post", "story", "a4"], cocktail: ["post", "story", "a4"], recrutement: ["post", "story", "a4"],
 }
+
+/** Les annonces dans l'ordre où elles sont entrées dans la banque : les sept d'origine, puis celles de la v529. */
+const USAGES_DE_LA_BANQUE: Usage[] = ["fermeture", "soiree", "programme", "horaires", "plat", "cocktail", "recrutement", "promo", "menu", "match", "avis", "concours", "privatisation", "annonce"]
 
 /** Les modèles de la banque, à partir des champs de chaque usage (`champs.ts`). */
 export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
   const sortie: Modele[] = []
   for (const t of THEMES) {
-    for (const usage of Object.keys(FORMATS_DE) as Usage[]) {
+    for (const usage of USAGES_DE_LA_BANQUE) {
       sortie.push({
         id: `${t.id}-${usage}`,
         version: 1,

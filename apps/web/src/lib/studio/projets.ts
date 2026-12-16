@@ -36,6 +36,7 @@ import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
 import type { FormatId, Retouches } from "./scene"
 import { jourDepuisIso } from "./jours"
+import { CHAMPS_DE } from "./champs"
 
 export type FaitsProjet = Record<string, string>
 export type Conflit = { champ: string; studio: string; site: string }
@@ -198,8 +199,12 @@ export function textesALire(usage: Usage, f: FaitsProjet): string[] {
   if (usage === "soiree") return [f.titre, f.description, f.prix, f.message, f.libre].map(x => x ?? "")
   if (usage === "programme") return [f.titre, f.message, f.libre ?? "", ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
   if (usage === "plat" || usage === "cocktail") return [f.surtitre, f.titre, f.description, f.message, f.libre].map(x => x ?? "")
+  // Les annonces écrites à la main de la v529 : tout ce que le gérant a saisi, hors signature et mention.
+  if ((NOUVELLES as readonly string[]).includes(usage)) return CHAMPS_DE[usage].filter(c => c.type !== "date" && !HORS_LECTURE.has(c.id)).map(c => f[c.id] ?? "")
   return [f.message ?? "", f.libre ?? ""]
 }
+const NOUVELLES: readonly Usage[] = ["promo", "menu", "match", "concours", "privatisation", "annonce"]
+const HORS_LECTURE = new Set(["nom", "adresse", "instagram", "mention"])
 
 /** Les faits repris du site pour un changement (ce que la page dit maintenant). */
 export function faitsDuChangement(ch: Changement, identite: Identite): FaitsProjet | null {
@@ -558,6 +563,9 @@ export function baseDuNom(p: Pick<Projet, "usage" | "faits">): string {
     return p.faits.periode_type === "semaine" ? `programme-semaine-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : `programme-${MOIS_FICHIER[+d[2] - 1]}`
   }
   if (p.usage === "recrutement") return `recrutement-${p.faits.titre || ""}`
+  if (p.usage === "menu") return p.faits.surtitre || "menu"
+  if (p.usage === "avis") return `avis-${p.faits.auteur || "client"}`
+  if (p.usage === "match") return `match-${p.faits.titre || ""}`
   if (p.usage === "horaires") {
     const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.faits.date_effet ?? "")
     return d ? `horaires-${+d[3]}-${MOIS_FICHIER[+d[2] - 1]}` : "horaires"

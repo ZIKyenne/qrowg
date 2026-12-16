@@ -12,6 +12,7 @@ import { controlesDeScene, lisibles, seuilDeLecture, type FormatId } from "../sc
 import { identiteDeLaPage } from "../identite"
 import { MENTION_ALCOOL } from "../projets"
 import { USAGES_STUDIO } from "../preferences"
+import { DENSE_V529, CREUX_V529 } from "../annoncesDEssai.test-aide"
 import { rapportContraste } from "@/lib/contrasteQr"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
@@ -34,6 +35,7 @@ const DENSE: Record<string, Record<string, string>> = {
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau à l'ancienne, riz pilaf et légumes glacés", description: "Mijotée depuis ce matin, servie avec une salade de saison et le pain de la boulangerie voisine.", prix: "14,50 € · entrée + plat 18 €", quand: "Du lundi au vendredi, le midi" },
   cocktail: { surtitre: "Cocktail du mois", titre: "Spritz rouge à l'orange sanguine et au romarin", description: "Bitter, prosecco, orange sanguine pressée, romarin frais et une pointe de poivre.", prix: "9 € · 6 € à l'happy hour", mention: MENTION_ALCOOL },
   recrutement: { surtitre: "On recrute", titre: "Serveur ou serveuse en salle", contrat: "CDI · 35 h · week-ends tournants", debut: "Dès janvier", description: "Service du soir du mercredi au samedi, deux jours de repos consécutifs. Bonne humeur exigée.", contact: "CV au comptoir ou par message" },
+  ...DENSE_V529,
 }
 const CREUX: Record<string, Record<string, string>> = {
   fermeture: { debut: "2026-12-24", fin: "2026-12-24" },
@@ -43,6 +45,7 @@ const CREUX: Record<string, Record<string, string>> = {
   plat: { titre: "Croque-monsieur" },
   cocktail: { titre: "Mojito" },
   recrutement: { titre: "Plongeur" },
+  ...CREUX_V529,
 }
 
 const faits = (usage: string, f: FormatId, base: Record<string, string>) => ({ ...base, nom: NOM, adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamisdelaplace", qr: f === "a4" ? QR : "" })

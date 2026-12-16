@@ -14,13 +14,16 @@ import { titreDuProjet } from "./titres"
 import { USAGES_A_LA_MAIN, USAGES_STUDIO, preferencesLues, declenchement } from "./preferences"
 import { rapportContraste } from "@/lib/contrasteQr"
 import type { Identite } from "./identite"
+import { DENSE_V529, signe } from "./annoncesDEssai.test-aide"
 
 const RF: Identite = { nom: "The Red Fish", adresse: "Reims", instagram: "@theredfish", logo: "", photo: "", police: "serif", couleurs: { fond: "#0B0B0B", surface: "#1A1A1A", texte: "#F2E8D5", primaire: "#C8102E", accent: "#E0B95B", discret: "#BDB4A4" } }
 const BOUL: Identite = { nom: "Fournil des Halles", adresse: "Place du Marché", instagram: "@fournil", logo: "", photo: "", police: "sans", couleurs: { fond: "#F7F1E6", surface: "#EFE5D3", texte: "#3B2A1E", primaire: "#9C4A1A", accent: "#7A5A1E", discret: "#6E5B4A" } }
 const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
 const PREFIXE = prefixeDesImages("https://base.supabase.test")
 
+const SIGNE = { nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamis" }
 const DENSE: Record<string, Record<string, string>> = {
+  ...signe(DENSE_V529, SIGNE),
   plat: { surtitre: "Formule du midi", titre: "Blanquette de veau à l'ancienne, riz pilaf et légumes glacés du marché", description: "Mijotée depuis ce matin avec les champignons de Paris, servie avec une salade de saison et le pain de la boulangerie voisine.", prix: "14,50 € · entrée + plat 18 €", quand: "Du lundi au vendredi, le midi", message: "Réservez au 03 26 00 00 00, nous gardons votre table.", mention: "", nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamis" },
   cocktail: { surtitre: "Cocktail du mois", titre: "Spritz rouge à l'orange sanguine et au romarin", description: "Bitter italien, prosecco, eau gazeuse, sirop d'orange sanguine maison, romarin frais et glace pilée.", prix: "9 €", message: "Disponible tout le mois de décembre, aussi en version sans alcool.", mention: "L'abus d'alcool est dangereux pour la santé. À consommer avec modération.", nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle", instagram: "@lecomptoirdesamis" },
   recrutement: { surtitre: "On recrute", titre: "Chef de rang ou serveuse expérimentée", contrat: "CDI · 39 h · deux jours de repos consécutifs", debut: "Dès janvier", description: "Service du midi et du soir, du mercredi au dimanche. Vous aimez le contact, vous connaissez les vins de la région, vous êtes à l'aise avec une salle de soixante couverts.", contact: "CV au comptoir ou à recrutement@lecomptoir.fr", nom: "Le Comptoir des Amis de la Place du Marché", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdesamis" },
@@ -80,7 +83,8 @@ describe("galerie : un modèle par style et par annonce", () => {
   }, 180_000)
 
   it("un fait absent n'apparaît pas : pas de prix inventé, pas de contrat, pas d'horaire", () => {
-    for (const m of MODELES.filter(x => USAGES_A_LA_MAIN.includes(x.usage))) for (const f of m.formats) {
+    // Les trois annonces d'origine ; celles de la v529 ont le même contrôle, champ par champ, dans nouvellesAnnonces.test.ts.
+    for (const m of MODELES.filter(x => ["plat", "cocktail", "recrutement"].includes(x.usage))) for (const f of m.formats) {
       // Le surtitre est un fait SAISI (« Formule du midi ») : les styles de la banque l'affichent ; on le neutralise ici.
       const s = sceneDuProjet(m, f, { ...DENSE[m.usage], surtitre: "À la carte", prix: "", contrat: "", debut: "", quand: "", description: "" }, RF)
       const textes = s.elements.flatMap(e => e.lignes).join(" ")

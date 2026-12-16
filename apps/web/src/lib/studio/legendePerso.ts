@@ -89,6 +89,7 @@ export function faitsAvecLegende(usage: Usage, faits: FaitsProjet, texte: string
 const INVITATION: Partial<Record<Usage, string>> = {
   soiree: "On vous attend.", programme: "On vous attend.", plat: "À découvrir sur place.", cocktail: "À découvrir sur place.",
   recrutement: "Envoyez-nous votre candidature.", fermeture: "Merci de votre compréhension.", horaires: "À bientôt.",
+  promo: "À découvrir sur place.", menu: "À découvrir sur place.", match: "On vous attend.", avis: "Merci à vous.", privatisation: "Parlons-en.",
 }
 
 export type Variante = { id: "complete" | "courte" | "invitation"; nom: string; texte: string }
@@ -101,7 +102,7 @@ export function variantes(usage: Usage, faits: FaitsProjet, aConfirmer: readonly
   const pied = [faits.nom, faits.adresse].filter(Boolean).join(" · ")
   // Courte : les deux premières lignes de l'annonce, puis ce qui doit rester (mention, pied).
   // Un programme ou des horaires SONT leur liste : pas de version courte.
-  if (usage !== "programme" && usage !== "horaires") {
+  if (usage !== "programme" && usage !== "horaires" && usage !== "menu") {
     const corps = complete.split("\n").map(l => l.trim()).filter(l => l && l !== mention && l !== pied)
     const courte = [corps.slice(0, 2).join("\n"), mention, pied].filter(Boolean).join("\n\n")
     if (corps.length > 2 && courte !== complete) v.push({ id: "courte", nom: "Courte", texte: courte })
@@ -121,6 +122,8 @@ const MOTS: Record<Usage, string[]> = {
   soiree: ["#soirée", "#sortir", "#agenda"], programme: ["#programme", "#agenda", "#sortir"],
   plat: ["#platdujour", "#restaurant", "#carte"], cocktail: ["#cocktail", "#bar", "#carte"],
   recrutement: ["#recrutement", "#emploi", "#onrecrute"], fermeture: ["#fermeture", "#infospratiques"], horaires: ["#horaires", "#infospratiques"],
+  promo: ["#bonplan", "#happyhour", "#offre"], menu: ["#menudujour", "#restaurant", "#faitmaison"], match: ["#match", "#sport", "#sortir"],
+  avis: ["#avisclient", "#merci"], concours: ["#jeuconcours", "#concours"], privatisation: ["#privatisation", "#evenement"], annonce: ["#infospratiques"],
 }
 
 /** Les mots-dièse proposés : ceux de l'annonce, et le nom du commerce. Aucun n'est ajouté d'office. */

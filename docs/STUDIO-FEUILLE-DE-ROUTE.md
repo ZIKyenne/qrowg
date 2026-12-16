@@ -151,7 +151,7 @@ Le cœur du chantier. C'est ici que le « croquis » disparaît.
 
 ### Étape 3 — Plus d'annonces, plus de supports (moyen à gros)
 
-- **Annonces** : promotion et happy hour, menu du jour à plusieurs lignes, match retransmis, avis client, jeu concours, privatisation, annonce libre.
+- **Annonces** : promotion et happy hour, menu du jour à plusieurs lignes, match retransmis, avis client, jeu concours, privatisation, annonce libre. **Fait en v529** : les sept s'écrivent à la main depuis « Créer », dans les 20 styles, en post, story et affiche A4, sans migration. Le menu porte jusqu'à six lignes (plat et prix sur la même rangée, une ligne vide n'existe pas) ; le match a une date et passe le lendemain ; l'avis client est cité entre guillemets et le Studio n'en propose aucun (on recopie un avis réellement reçu). Reste à voir sur planche avec toi, comme les autres annonces.
 - **Formats** : carré, paysage 16:9 pour l'écran du bar, A5 et A3, chevalet de table. Le paysage demande que les mises en page de l'étape 1 sachent s'y adapter : à prévoir dès leur conception.
 - **Impression de qualité** : PDF vectoriel, 300 points par pouce, fonds perdus et traits de coupe pour l'imprimeur.
 

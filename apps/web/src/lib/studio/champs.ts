@@ -89,7 +89,94 @@ const CHAMPS_HORAIRES: Champ[] = [
   MESSAGE, LIBRE, ...IDENTITE,
 ]
 
+// ── Les sept annonces de la v529 : toutes écrites à la main ──────────────────
+
+const ETIQUETTE = (aide: string): Champ => ({ id: "surtitre", libelle: "Étiquette", type: "texte", aide, max: limite("studioTitre") })
+const DESCRIPTION: Champ = { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") }
+
+const CHAMPS_PROMO: Champ[] = [
+  ETIQUETTE("« Happy hour », « Promotion », « Offre du moment »…"),
+  { id: "titre", libelle: "L'offre", type: "texte", aide: "« La pinte à 5 € », « Le deuxième café offert »…", max: limite("studioNom") },
+  DESCRIPTION,
+  { id: "quand", libelle: "Quand", type: "texte", facultatif: true, aide: "« Du lundi au vendredi, 17h – 19h »… Laissé vide, rien n'est affiché.", max: limite("studioNom") },
+  { id: "conditions", libelle: "Conditions", type: "texte", facultatif: true, aide: "« Hors jours fériés », « Dans la limite des stocks »…", max: limite("studioNom") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
+/** Combien de lignes porte un menu du jour. */
+export const LIGNES_DE_MENU = 6
+const CHAMPS_MENU: Champ[] = [
+  { id: "surtitre", libelle: "Titre", type: "texte", aide: "« Menu du jour », « L'ardoise », « Formule midi »…", max: limite("studioTitre") },
+  { id: "quand", libelle: "Quand", type: "texte", facultatif: true, aide: "« Ce midi », « Du lundi au vendredi »… Laissé vide, rien n'est affiché.", max: limite("studioTitre") },
+  ...Array.from({ length: LIGNES_DE_MENU }, (_, k): Champ[] => [
+    { id: `p${k + 1}_nom`, libelle: `Ligne ${k + 1}`, type: "texte", ...(k ? { facultatif: true } : { aide: "Un plat par ligne. Une ligne laissée vide n'apparaît pas." }), max: limite("studioNom") },
+    { id: `p${k + 1}_prix`, libelle: `Prix ${k + 1}`, type: "texte", facultatif: true, max: 12 },
+  ]).flat(),
+  { id: "formule", libelle: "Formule", type: "texte", facultatif: true, aide: "« Entrée + plat : 16 € »… Laissée vide, elle n'apparaît pas.", max: limite("studioNom") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
+/**
+ * Les champs tels qu'un formulaire les range : un plat et son prix vont sur la même rangée
+ * (douze champs empilés ne se lisaient plus comme un menu). Tout autre champ reste seul.
+ */
+export function rangees(champs: readonly Champ[]): (Champ | [Champ, Champ])[] {
+  const sortie: (Champ | [Champ, Champ])[] = []
+  for (const c of champs) {
+    const m = /^p(\d)_prix$/.exec(c.id), avant = sortie[sortie.length - 1]
+    if (m && avant && !Array.isArray(avant) && avant.id === `p${m[1]}_nom`) sortie[sortie.length - 1] = [avant, c]
+    else sortie.push(c)
+  }
+  return sortie
+}
+
+const CHAMPS_MATCH: Champ[] = [
+  ETIQUETTE("« Match en direct », « Sur écran géant »…"),
+  { id: "titre", libelle: "L'affiche", type: "texte", aide: "« France – Irlande », « La finale »…", max: limite("studioNom") },
+  { id: "description", libelle: "Compétition", type: "texte", facultatif: true, aide: "Laissée vide, elle n'apparaît pas.", max: limite("studioNom") },
+  { id: "date", libelle: "Date", type: "date", max: 10 },
+  { id: "heure", libelle: "Heure", type: "texte", facultatif: true, aide: "« 21h », « Coup d'envoi 21h10 »… Laissée vide, rien n'est inventé.", max: limite("studioTitre") },
+  { id: "pratique", libelle: "Infos pratiques", type: "texte", facultatif: true, aide: "« Réservation conseillée », « Entrée libre »…", max: limite("studioNom") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
+const CHAMPS_AVIS: Champ[] = [
+  ETIQUETTE("« Avis client », « Ils en parlent », « Merci »…"),
+  { id: "titre", libelle: "L'avis", type: "long", aide: "Recopiez un avis réellement reçu, tel qu'il a été écrit, avec l'accord de son auteur. Les guillemets sont ajoutés.", max: limite("studioMessage") },
+  { id: "auteur", libelle: "Signé", type: "texte", facultatif: true, aide: "Un prénom suffit. Laissé vide, l'avis n'est pas signé.", max: limite("studioTitre") },
+  { id: "source", libelle: "Où il a été laissé", type: "texte", facultatif: true, aide: "« Avis Google », « Livre d'or »…", max: limite("studioTitre") },
+  MESSAGE, LIBRE, ...IDENTITE,
+]
+
+const CHAMPS_CONCOURS: Champ[] = [
+  ETIQUETTE("« Jeu concours », « À gagner »…"),
+  { id: "titre", libelle: "Ce qu'on gagne", type: "texte", aide: "« Un dîner pour deux », « Dix places à gagner »…", max: limite("studioNom") },
+  { id: "description", libelle: "Comment participer", type: "long", max: limite("studioMessage") },
+  { id: "fin", libelle: "Jusqu'à quand", type: "texte", facultatif: true, aide: "« Jusqu'au 31 décembre »… Laissé vide, rien n'est affiché.", max: limite("studioTitre") },
+  { id: "reglement", libelle: "Tirage et règlement", type: "texte", facultatif: true, aide: "« Tirage au sort le 2 janvier. Règlement au comptoir. » Le règlement du jeu reste de votre responsabilité.", max: limite("studioAdresse") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
+const CHAMPS_PRIVATISATION: Champ[] = [
+  ETIQUETTE("« Privatisation », « Vos événements »…"),
+  { id: "titre", libelle: "Titre", type: "texte", aide: "« Votre soirée chez nous », « La salle rien que pour vous »…", max: limite("studioNom") },
+  { ...DESCRIPTION, libelle: "Pour quelles occasions" },
+  { id: "capacite", libelle: "Capacité", type: "texte", facultatif: true, aide: "« Jusqu'à 60 personnes »… Laissée vide, rien n'est affiché.", max: limite("studioTitre") },
+  { id: "contact", libelle: "Comment réserver", type: "texte", aide: "Un numéro, une adresse e-mail, « Au comptoir »…", max: limite("studioAdresse") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
+const CHAMPS_ANNONCE: Champ[] = [
+  ETIQUETTE("« Information », « Nouveau », « À noter »…"),
+  { id: "titre", libelle: "Titre", type: "texte", max: limite("studioNom") },
+  DESCRIPTION,
+  { id: "important", libelle: "Ligne mise en avant", type: "texte", facultatif: true, aide: "Une date, un prix, un lieu : ce qu'on doit retenir. Laissée vide, elle n'apparaît pas.", max: limite("studioTitre") },
+  { id: "precision", libelle: "Précision", type: "texte", facultatif: true, max: limite("studioNom") },
+  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+]
+
 export const CHAMPS_DE: Record<Usage, Champ[]> = {
+  promo: CHAMPS_PROMO, menu: CHAMPS_MENU, match: CHAMPS_MATCH, avis: CHAMPS_AVIS, concours: CHAMPS_CONCOURS, privatisation: CHAMPS_PRIVATISATION, annonce: CHAMPS_ANNONCE,
   fermeture: CHAMPS_FERMETURE, soiree: CHAMPS_SOIREE, programme: CHAMPS_PROGRAMME, horaires: CHAMPS_HORAIRES,
   plat: CHAMPS_PLAT, cocktail: CHAMPS_COCKTAIL, recrutement: CHAMPS_RECRUTEMENT,
 }

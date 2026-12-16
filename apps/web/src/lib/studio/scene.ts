@@ -218,7 +218,9 @@ function melange(lignes: string[], taille: number, wPx: number, mesure: (l: stri
     const cible = Math.max(...larg.map((w, i) => w * k[i]))
     larg.forEach((w, i) => { if (w > 0) k[i] = Math.min(Math.max(1, car.bloc!), cible / w) })
   }
-  return { ...(k.some(x => Math.abs(x - 1) > 0.02) ? { tailles: k.map(x => taille * x) } : {}), ...(iA >= 0 ? { accent: iA } : {}) }
+  // Une ligne qui dépasse est TOUJOURS réduite, même de 1 % (une citation de six lignes sortait de 7 px, v529) ;
+  // seul l'agrandissement d'un bloc a un seuil.
+  return { ...(k.some(x => x < 0.999 || x - 1 > 0.02) ? { tailles: k.map(x => taille * x) } : {}), ...(iA >= 0 ? { accent: iA } : {}) }
 }
 const AJUSTEMENTS = new Map<string, Ajustement>()
 

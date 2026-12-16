@@ -20,6 +20,7 @@ import { pictoPour } from "../dessins"
 import { jeuChoisi } from "../libertes"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
+import { LIGNES_DE_MENU } from "../champs"
 
 /** Où un style peut poser la photo du commerce (v518). */
 export const PLACES_DE_PHOTO = ["haut", "medaillon", "plein", "bord"] as const
@@ -173,13 +174,25 @@ export const CONTENU: Record<Usage, Ligne[]> = {
   recrutement: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.85 }), L("details", "cle", 2), L("description", "texte", 5, { echelle: 0.95 }), L("contact", "titre", 2, { echelle: 0.75 }), LIBRE],
   programme: [L("titre", "hero", 2, { echelle: 0.72 }), L("pagination", "discret", 1)],
   horaires: [L("surtitre", "hero", 1, { echelle: 0.72 }), L("effet", "cle", 1, { echelle: 0.8 })],
+  // v529 — sept annonces de plus, écrites à la main.
+  promo: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "texte", 3), L("quand", "cle", 2), L("conditions", "discret", 2), L("message", "texte", 2), LIBRE],
+  menu: [L("surtitre", "hero", 2, { echelle: 0.72 }), L("quand", "cle", 1, { echelle: 0.8 })],
+  match: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "sous", 2), L("date_phrase", "cle", 2), L("pratique", "discret", 2), L("message", "texte", 2), LIBRE],
+  avis: [L("surtitre", "etiquette", 1, { etiquette: true }), L("citation", "hero", 6, { echelle: 0.6 }), L("auteur", "cle", 1, { echelle: 0.85 }), L("source", "discret", 1), L("message", "texte", 2), LIBRE],
+  concours: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.9 }), L("description", "texte", 4), L("fin", "cle", 1), L("reglement", "discret", 3), L("message", "texte", 2), LIBRE],
+  privatisation: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3, { echelle: 0.85 }), L("description", "texte", 3), L("capacite", "cle", 1), L("contact", "titre", 2, { echelle: 0.75 }), L("message", "texte", 2), LIBRE],
+  annonce: [L("surtitre", "etiquette", 1, { etiquette: true }), L("titre", "hero", 3), L("description", "texte", 4), L("important", "cle", 2), L("precision", "discret", 2), L("message", "texte", 2), LIBRE],
 }
 const APRES_LISTE: Partial<Record<Usage, Ligne[]>> = {
   programme: [L("message", "texte", 2), LIBRE],
   horaires: [L("note", "discret", 2), L("message", "texte", 1), LIBRE],
+  // La formule parle dans la voix du titre : « Quand » tient déjà le bloc de la ligne clé, et il n'y en a qu'un par image.
+  menu: [L("formule", "titre", 2, { echelle: 0.75 }), L("message", "texte", 2), LIBRE],
 }
+/** Les annonces qui portent une liste : elles ne se rangent ni en colonnes ni autour d'une photo. */
+const EN_LISTE: readonly Usage[] = ["programme", "horaires", "menu"]
 const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titre", "titre", 3, { echelle: 1.25 }), L("rappel_heure", "cle", 1, { echelle: 1.2 }), L("infos", "discret", 2)]
-const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement"]
+const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement", "promo", "match", "avis", "concours", "privatisation", "annonce"]
 export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8 }
 
 /** Les places de photo qu'un style accepte : la sienne, le bandeau et le médaillon, et celles qu'il ouvre. */
@@ -224,6 +237,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   const W = F.w, H = F.h
   const { haut, bas } = utile(format)
   const rappel = format === "rappel"
+  const libelleDe = (id: string) => LIBELLES_DE[usage]?.[id] ?? LIBELLES[id] ?? id
   const marge0 = (typeof t.marge === "function" ? t.marge(format) : t.marge) ?? { x: 0.1, y: 0.02 }
   // En story, la marge verticale écartait le texte d'un cadre arrêté aux bandeaux
   // d'Instagram. Le cadre va maintenant de bord à bord (v513) : les bandeaux font
@@ -384,7 +398,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
               ...(dents ? [{ id: "cle_dents", libelle: "Macaron", genre: "dessin" as const, dessin: `eclat:${dents}`, couleur: c.fond ?? "primaire" as Role, x: gauche, y, w: extF, h: hF, verrouille: true }] : []),
               // Le disque porte la couleur : c'est sur lui que la lisibilité du texte est jugée.
               { id: "cle_fond", libelle: "Fond du macaron", genre: "pastille", x: gauche + (extF - dF) / 2, y: y + (hF - dH) / 2, w: dF, h: dH, fond: c.fond ?? "primaire", rayon: dF / 2, verrouille: true },
-              { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x: gauche + (extF - dF * 0.74) / 2, y: y + (hF - dH * 0.5) / 2, w: dF * 0.74, h: dH * 0.5, ...style({ ...st, taille: corps / W, couleur: c.texte ?? st.couleur, lueur: undefined, ombre: undefined }, 1), lignes: 2, align: "center" },
+              { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x: gauche + (extF - dF * 0.74) / 2, y: y + (hF - dH * 0.5) / 2, w: dF * 0.74, h: dH * 0.5, ...style({ ...st, taille: corps / W, couleur: c.texte ?? st.couleur, lueur: undefined, ombre: undefined }, 1), lignes: 2, align: "center" },
             ],
           }
         }
@@ -401,7 +415,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         h: hB,
         poser: y => [
           { id: "cle_fond", libelle: "Bande de la date ou du prix", genre: "pastille", x: 0, y, w: 1, h: hB, fond: c.fond ?? "primaire", verrouille: true },
-          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y, w, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align },
+          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y, w, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align },
         ],
       }
       return {
@@ -410,7 +424,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
           c.forme !== "encadre"
             ? { id: "cle_fond", libelle: "Fond de la date ou du prix", genre: "pastille", x: gauche, y, w: largeur, h: hB, fond: c.fond ?? "primaire", rayon, verrouille: true }
             : { id: "cle_fond", libelle: "Cadre de la date ou du prix", genre: "cadre", x: gauche, y, w: largeur, h: hB, bordure: c.trait ?? "primaire", epaisseur: 0.003, rayon, verrouille: true },
-          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align: "center" },
+          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align: "center" },
         ],
       }
     }
@@ -423,11 +437,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         h: h + 2 * padY, corps: m.taille,
         poser: y => [
           { id: "bandeau", libelle: "Bande du titre", genre: "pastille", x: r, y, w: 1 - 2 * r, h: h + 2 * padY, fond: b.fond, verrouille: true },
-          { id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y: y + padY, w, h, ...style({ ...st, couleur: b.texte, lueur: undefined, ombre: undefined }, k), lignes: nMax, align },
+          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y: y + padY, w, h, ...style({ ...st, couleur: b.texte, lueur: undefined, ombre: undefined }, k), lignes: nMax, align },
         ],
       }
     }
-    return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: LIBELLES[l.id] ?? l.id, genre: "texte", ...lie, x, y, w, h, ...style(st, k), lignes: nMax, align }] }
+    return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y, w, h, ...style(st, k), lignes: nMax, align }] }
   }
 
   /**
@@ -479,23 +493,31 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   }
 
   function blocDeListe(s: number): Bloc | null {
-    if (rappel || (usage !== "programme" && usage !== "horaires")) return null
+    if (rappel || !EN_LISTE.includes(usage)) return null
     const prog = usage === "programme"
-    const max = prog ? PAR_ECRAN[format] ?? 4 : 7
-    const n = prog ? Math.max(1, Math.min(lignesListe ?? max, max)) : Math.max(1, textes ? Array.from({ length: 7 }, (_, i) => i + 1).filter(i => (textes[`h${i}_jours`] ?? "").trim()).length : 7)
-    const ids = Array.from({ length: n }, (_, i) => i + 1).map(i => prog ? { a: `l${i}_date`, b: `l${i}_titre`, c: `l${i}_info`, i } : { a: `h${i}_jours`, b: `h${i}_heures`, c: "", i })
-    const stA = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
-    const stB = prog ? t.textes.titre : { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
+    // LE MENU (v529) : le plat à gauche, son prix à droite — les lignes sont saisies, une ligne vide n'existe pas.
+    const carte = usage === "menu"
+    const max = prog ? PAR_ECRAN[format] ?? 4 : carte ? LIGNES_DE_MENU : 7
+    const tete = (i: number) => (carte ? `p${i}_nom` : `h${i}_jours`)
+    const tous = Array.from({ length: max }, (_, i) => i + 1)
+    const remplis = textes ? tous.filter(i => (textes[tete(i)] ?? "").trim()) : tous
+    const rangs = prog ? tous.slice(0, Math.max(1, Math.min(lignesListe ?? max, max))) : carte ? (remplis.length ? remplis : [1]) : tous.slice(0, Math.max(1, remplis.length))
+    const n = rangs.length
+    const ids = rangs.map(i => prog ? { a: `l${i}_date`, b: `l${i}_titre`, c: `l${i}_info`, i } : carte ? { a: `p${i}_nom`, b: `p${i}_prix`, c: "", i } : { a: `h${i}_jours`, b: `h${i}_heures`, c: "", i })
+    const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
+    const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
+    const stA = carte ? enCorps : stCle
+    const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
-    const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : 0.78)
-    const kB = s * echelleTheme * (prog ? 0.7 : 0.72)
+    const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 : 0.78)
+    const kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 : 0.72)
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
-    const colA = !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    const colA = carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
     const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
-      const libA = prog ? `Soirée ${i} — date` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : `Ligne ${i} — heures`
+      const libA = prog ? `Soirée ${i} — date` : carte ? `Ligne ${i} — plat` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : carte ? `Ligne ${i} — prix` : `Ligne ${i} — heures`
       if (t.liste === "colonnes" || !prog) {
         const wA = w * colA - 0.02, wB = w - w * colA
         const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, 2)
@@ -570,7 +592,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const iH = lignes.findIndex(l => l.role === "hero")
     const suite = lignes.slice(iH + 1)
     const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")
-    const colonnes = mep === "colonnes" && !rappel && usage !== "programme" && usage !== "horaires" && iH >= 0 && cles.length > 0 && autres.length > 0
+    const colonnes = mep === "colonnes" && !rappel && !EN_LISTE.includes(usage) && iH >= 0 && cles.length > 0 && autres.length > 0
     // Soirée à date ferme : la tuile remplace la phrase de date (les faits `cal_*` sont vides sinon).
     const tuile = (l: Ligne) => !!t.calendrier && l.id === "date_phrase" && usage === "soiree" && !rappel && (!textes || !!(textes.cal_num ?? "").trim())
     for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: tuile(l) ? blocCalendrier(s) : blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
@@ -654,4 +676,11 @@ const LIBELLES: Record<string, string> = {
   titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
   prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
   effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Texte libre",
+  citation: "Avis", auteur: "Signé", source: "Où il a été laissé", conditions: "Conditions", pratique: "Infos pratiques",
+  fin: "Jusqu'à quand", reglement: "Tirage et règlement", capacite: "Capacité", important: "Ligne mise en avant", precision: "Précision", formule: "Formule",
+}
+/** Un même fait ne porte pas le même nom dans toutes les annonces. */
+const LIBELLES_DE: Partial<Record<Usage, Record<string, string>>> = {
+  match: { description: "Compétition", titre: "L'affiche" }, privatisation: { contact: "Comment réserver", description: "Occasions" },
+  promo: { titre: "L'offre" }, concours: { titre: "Ce qu'on gagne", description: "Comment participer" },
 }

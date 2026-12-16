@@ -48,6 +48,7 @@ import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
+import { rangees } from "@/lib/studio/champs"
 import { POLICES_APERCU } from "../polices"
 import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
@@ -349,7 +350,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           Les soirées viennent de votre page : modifiez-la puis publiez, le programme suit.
         </p>
       )}
-      {modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id)).map(champ)}
+      {rangees(modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id))).map(r => Array.isArray(r)
+        ? <div key={r[0].id} data-rangee style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 104px", gap: 8, alignItems: "start" }}>{champ(r[0])}{champ(r[1])}</div>
+        : champ(r))}
       {/* P0.1 : le repérage peut manquer (photo de bouteilles, nom de cocktail inconnu) ; la déclaration ne se retire pas. */}
       {!serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
         <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} loading={enCours === "alcool"} onClick={declarer}>Cette annonce concerne de l&apos;alcool</Button>

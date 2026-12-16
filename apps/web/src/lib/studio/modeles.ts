@@ -20,7 +20,7 @@ import { couleursAvecAccent, jeuChoisi } from "./libertes"
 import { jeuDeLaPage } from "./typo"
 import type { Usage } from "./changements"
 import { joindre, type Champ, type Modele } from "./gabarit"
-import { CHAMPS_DE } from "./champs"
+import { CHAMPS_DE, LIGNES_DE_MENU } from "./champs"
 import { modelesDesThemes, THEMES } from "./banque"
 
 export type { Champ, Modele } from "./gabarit"
@@ -62,6 +62,12 @@ export function periodeEcrite(debut: string, fin: string): string {
 }
 
 export type FaitsProjet = Record<string, string>
+
+/** « … » autour d'une parole rapportée — jamais deux fois. */
+export function entreGuillemets(t: string): string {
+  const s = t.trim()
+  return !s || /^[«"“]/.test(s) ? s : `« ${s} »`
+}
 
 /** Ce que le rendu doit savoir en plus des faits. */
 export type Contexte = { ecran?: number; parEcran?: number; aConfirmer?: readonly string[] }
@@ -121,6 +127,9 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
   if (usage === "plat") t.details = joindre(f.quand, f.prix)
   if (usage === "cocktail") t.details = f.prix ?? ""
   if (usage === "recrutement") t.details = joindre(f.contrat, f.debut)
+  if (usage === "match") t.date_phrase = f.date ? joindre(majuscule(jourEcrit(f.date)), f.heure) : f.heure ?? ""
+  // Un avis est une parole rapportée : les guillemets sont posés ici, sauf si le gérant les a déjà mis.
+  if (usage === "avis") t.citation = entreGuillemets(f.titre ?? "")
   // La phrase du QR : ce que le client trouvera en scannant (jamais une promesse).
   t.qr_phrase = f.qr ? `Scannez pour retrouver ${(f.nom ?? "").trim() || "notre page"}` : ""
   return t
@@ -166,6 +175,23 @@ export function legende(usage: Usage, f: FaitsProjet, aConfirmer: readonly strin
   if (usage === "recrutement") {
     return [joindre(f.surtitre, f.titre).replace("  ·  ", " : "), t.details, f.description ? `\n${f.description}` : "", f.contact ? `\n${f.contact}` : "", f.message ? `\n${f.message}` : "", ...pied].filter(Boolean).join("\n").trim()
   }
+  if (usage === "menu") {
+    const lignes = Array.from({ length: LIGNES_DE_MENU }, (_, i) => [f[`p${i + 1}_nom`], f[`p${i + 1}_prix`]] as const).filter(([nom]) => (nom ?? "").trim()).map(([nom, prix]) => `${nom}${prix ? ` · ${prix}` : ""}`)
+    return [joindre(f.surtitre || "Menu du jour", f.quand).replace("  ·  ", " — "), "", ...lignes, f.formule ? `\n${f.formule}` : "", f.message ? `\n${f.message}` : "", ...pied].filter((l, i) => l || i === 1).join("\n").replace(/\n{3,}/g, "\n\n").trim()
+  }
+  if (usage === "avis") {
+    return [t.citation, f.auteur ? `— ${joindre(f.auteur, f.source).replace("  ·  ", ", ")}` : f.source, f.message ? `\n${f.message}` : "", pied[1]].filter(Boolean).join("\n").trim()
+  }
+  // Les annonces à titre : l'étiquette et le titre, puis chaque ligne remplie, dans l'ordre de l'image.
+  const SUITE: Partial<Record<Usage, (string | undefined)[]>> = {
+    promo: [f.description, f.quand, f.conditions],
+    match: [f.description, t.date_phrase, f.pratique],
+    concours: [f.description, f.fin, f.reglement],
+    privatisation: [f.description, f.capacite, f.contact],
+    annonce: [f.description, f.important, f.precision],
+  }
+  const suite = SUITE[usage]
+  if (suite) return [joindre(f.surtitre, f.titre).replace("  ·  ", " — "), ...suite, f.message ? `\n${f.message}` : "", ...pied].filter(Boolean).join("\n").trim()
   return ""
 }
 
@@ -178,6 +204,8 @@ export const MODELES: readonly Modele[] = modelesDesThemes(CHAMPS_DE)
 export const MODELE_PAR_DEFAUT: Record<Usage, string> = {
   fermeture: "encadree-fermeture", soiree: "encadree-soiree", programme: "encadree-programme",
   plat: "encadree-plat", cocktail: "encadree-cocktail", recrutement: "encadree-recrutement", horaires: "encadree-horaires",
+  promo: "encadree-promo", menu: "encadree-menu", match: "encadree-match", avis: "encadree-avis",
+  concours: "encadree-concours", privatisation: "encadree-privatisation", annonce: "encadree-annonce",
 }
 
 /**
@@ -205,7 +233,7 @@ export type Collection = {
   id: string; nom: string; description: string; modeles: Partial<Record<Usage, string>>
   ambiance: string; pourQui: string
 }
-const USAGES_DES_COLLECTIONS: Usage[] = ["fermeture", "soiree", "programme", "plat", "cocktail", "recrutement", "horaires"]
+const USAGES_DES_COLLECTIONS: Usage[] = ["fermeture", "soiree", "programme", "plat", "cocktail", "recrutement", "horaires", "promo", "menu", "match", "avis", "concours", "privatisation", "annonce"]
 export const COLLECTIONS: readonly Collection[] = THEMES.map(t => ({
   id: t.id, nom: t.nom, description: t.description, ambiance: t.ambiance, pourQui: t.pourQui,
   modeles: Object.fromEntries(USAGES_DES_COLLECTIONS.map(u => [u, `${t.id}-${u}`])) as Partial<Record<Usage, string>>,

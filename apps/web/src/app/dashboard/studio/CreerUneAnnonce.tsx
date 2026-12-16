@@ -16,6 +16,7 @@ import { dernierBrouillon, formatsDansLOrdre } from "@/lib/studio/parcours"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
+import { rangees } from "@/lib/studio/champs"
 import { ChoixDuStyle, Apercu, faitsDExemple } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
@@ -28,6 +29,9 @@ const MUTED = "var(--muted)"
 const A_LA_MAIN: { usage: Usage; surtitre: string }[] = [
   { usage: "fermeture", surtitre: "Fermeture exceptionnelle" }, { usage: "soiree", surtitre: "Soirée" },
   { usage: "plat", surtitre: "Plat du jour" }, { usage: "cocktail", surtitre: "Nouveauté" }, { usage: "recrutement", surtitre: "On recrute" },
+  { usage: "promo", surtitre: "Happy hour" }, { usage: "menu", surtitre: "Menu du jour" }, { usage: "match", surtitre: "Match en direct" },
+  { usage: "avis", surtitre: "Avis client" }, { usage: "concours", surtitre: "Jeu concours" }, { usage: "privatisation", surtitre: "Privatisation" },
+  { usage: "annonce", surtitre: "Information" },
 ]
 
 /**
@@ -42,7 +46,14 @@ const ANNONCES: { usage: Usage; dit: string; page?: "fermeture" | "soirees" | "h
   { usage: "horaires", dit: "Pour Instagram et la porte", page: "horaires", main: false },
   { usage: "plat", dit: "Le plat, la formule, l'ardoise", main: true },
   { usage: "cocktail", dit: "Une nouvelle carte, un produit", main: true },
+  { usage: "menu", dit: "Plusieurs plats, leurs prix", main: true },
+  { usage: "promo", dit: "Une offre, ses jours, ses heures", main: true },
+  { usage: "match", dit: "L'affiche, la date, l'heure", main: true },
+  { usage: "concours", dit: "Le lot, comment participer", main: true },
+  { usage: "privatisation", dit: "Louer la salle, réserver", main: true },
+  { usage: "avis", dit: "Un vrai avis reçu, cité", main: true },
   { usage: "recrutement", dit: "Serveur, barman, cuisinier…", main: true },
+  { usage: "annonce", dit: "Tout le reste, à votre façon", main: true },
 ]
 
 /** Les aides des champs parlent de la page d'où vient l'annonce : écrite à la main, elles n'ont pas de sens. */
@@ -265,7 +276,9 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
               })()}
               {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
               {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
-              {annonceVisible.map(rendreChamp)}
+              {rangees(annonceVisible).map(r => Array.isArray(r)
+        ? <div key={r[0].id} data-rangee style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 8, alignItems: "start" }}>{rendreChamp(r[0])}{rendreChamp(r[1])}</div>
+        : rendreChamp(r))}
               {/* Cahier §4 : le style vient APRÈS ce qu'on annonce — celui par défaut, changeable ici. */}
               {m && modelesDeLUsage(usage).length > 1 && (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>

@@ -788,6 +788,31 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(banc.base.studio_projets.find(x => x.id === (r as any).id)).toMatchObject({ etat: "pret", alcool: false, page_id: null })
   })
 
+  it("v529 — les sept nouvelles annonces se créent à la main ; un champ obligatoire vide est refusé, l'alcool est repéré", async () => {
+    banc.session = ALICE
+    const NOM = { nom: "The Red Fish" }
+    const minimum: Record<string, Record<string, string>> = {
+      promo: { surtitre: "Promotion", titre: "Le deuxième café offert" }, menu: { surtitre: "Menu du jour", p1_nom: "Blanquette", p1_prix: "14 €", p3_nom: "Tarte" },
+      match: { surtitre: "Match en direct", titre: "La finale", date: "2026-12-19" }, avis: { surtitre: "Avis client", titre: "Parfait." },
+      concours: { surtitre: "Jeu concours", titre: "Un dîner pour deux", description: "Aimez cette publication." },
+      privatisation: { surtitre: "Privatisation", titre: "La salle", contact: "Au comptoir" }, annonce: { surtitre: "Information", titre: "La terrasse rouvre" },
+    }
+    for (const [usage, faits] of Object.entries(minimum)) {
+      const r = await creerManuellement(usage, `encadree-${usage}`, { ...faits, ...NOM })
+      expect(r, usage).toMatchObject({ ok: true })
+      const ligne = banc.base.studio_projets.find(x => x.id === (r as any).id)
+      expect(ligne, usage).toMatchObject({ usage, etat: "pret", alcool: false, page_id: null, modele_id: `encadree-${usage}`, source_type: "manuel" })
+      expect(ligne!.faits, usage).toMatchObject(faits)
+      // Le fait obligatoire propre à l'annonce : sans lui, rien n'est créé.
+      const requis = Object.keys(faits).find(k => k !== "surtitre")!
+      expect(await creerManuellement(usage, `encadree-${usage}`, { ...faits, ...NOM, [requis]: "" }), `${usage} sans ${requis}`).toMatchObject({ ok: false })
+    }
+    expect(await creerManuellement("match", "encadree-match", { ...minimum.match, ...NOM, date: "19/12" })).toMatchObject({ ok: false, phrase: expect.stringMatching(/date valide/) })
+    const promo = await creerManuellement("promo", "encadree-promo", { surtitre: "Happy hour", titre: "La pinte de bière à 5 €", ...NOM })
+    expect(banc.base.studio_projets.find(x => x.id === (promo as any).id)).toMatchObject({ alcool: true })
+    expect(banc.base.studio_projets.find(x => x.id === (promo as any).id)!.faits.mention).toBeTruthy()
+  })
+
   it("un autre espace ne pose ni photo ni QR sur la création d'Alice", async () => {
     banc.session = BOB
     expect(await choisirPhotoEtQr(P, 1, { qr: true })).toMatchObject({ ok: false })

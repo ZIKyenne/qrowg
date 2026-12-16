@@ -123,6 +123,7 @@ const MOTS: [PictoId, string[]][] = [
 ]
 const DEFAUT: Record<Usage, PictoId> = {
   soiree: "etoile", plat: "couverts", cocktail: "etoile", programme: "calendrier", horaires: "horloge", fermeture: "lune", recrutement: "equipe",
+  promo: "etoile", menu: "couverts", match: "ballon", avis: "etoile", concours: "etoile", privatisation: "equipe", annonce: "etoile",
 }
 
 /**
@@ -132,7 +133,7 @@ const DEFAUT: Record<Usage, PictoId> = {
  * fermeture et recrutement gardent le pictogramme de leur genre.
  */
 export function pictoPour(usage: Usage, textes: Record<string, string> | undefined): PictoId {
-  if (usage === "horaires" || usage === "fermeture" || usage === "recrutement" || usage === "programme") return DEFAUT[usage]
+  if (usage === "horaires" || usage === "fermeture" || usage === "recrutement" || usage === "programme" || usage === "menu" || usage === "avis" || usage === "privatisation") return DEFAUT[usage]
   const lu = " " + sansAccents([textes?.titre, textes?.surtitre, textes?.etiquette, textes?.description].filter(Boolean).join(" ")).split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " "
   for (const [id, mots] of MOTS) if (mots.some(m => lu.includes(` ${m} `))) return id
   return DEFAUT[usage]

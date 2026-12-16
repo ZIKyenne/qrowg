@@ -9,6 +9,7 @@ import { USAGES_STUDIO } from "./preferences"
 import { concerneLAlcool, textesALire } from "./projets"
 import { accentPossible, couleurPropre, couleursAvecAccent, jeuChoisi, nuancesProposees, policesDuTitre, rangerLesLibertes, NUANCES } from "./libertes"
 import type { Usage } from "./changements"
+import { CREUX_V529, signe } from "./annoncesDEssai.test-aide"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
 const ID = { nom: "Le Comptoir", adresse: "3 rue du Port" }
@@ -20,6 +21,7 @@ const FAITS: Record<Usage, Record<string, string>> = {
   cocktail: { ...ID, surtitre: "Nouveauté", titre: "Spritz maison", description: "Agrumes, romarin, eau pétillante.", prix: "9 €" },
   recrutement: { ...ID, surtitre: "On recrute", titre: "Serveur, serveuse", contrat: "CDI · 35 h", debut: "Dès janvier", description: "Service en salle et en terrasse.", contact: "CV au comptoir" },
   programme: { ...ID, titre: "Programme de décembre", ...LISTE(4, i => ({ [`e${i}_date`]: `2026-12-1${i}`, [`e${i}_titre`]: `Soirée numéro ${i}`, [`e${i}_heure`]: "21h" })) },
+  ...signe(CREUX_V529, ID),
   horaires: { ...ID, surtitre: "Nos horaires", ...LISTE(3, i => ({ [`h${i}_jours`]: ["Lundi", "Mardi", "Mercredi"][i - 1], [`h${i}_heures`]: "9h–18h" })) },
 }
 const FORMATS_VUS: FormatId[] = ["story", "post", "a4"]
