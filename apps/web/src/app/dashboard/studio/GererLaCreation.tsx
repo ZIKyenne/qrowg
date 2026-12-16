@@ -1,0 +1,147 @@
+"use client"
+
+// Gérer une création (v527) : la renommer, la copier, revenir à une version
+// précédente, la supprimer. Une seule fenêtre, ouverte depuis la liste (⋯) et
+// depuis l'éditeur — les mêmes gestes aux deux endroits.
+//
+// Supprimer est le seul geste sans retour : il se confirme dans la fenêtre,
+// en disant ce qui part avec la création.
+
+import { useEffect, useState } from "react"
+import { Modal } from "@/components/ui/Modal"
+import { Button } from "@/components/ui/Button"
+import { Input } from "@/components/ui/Input"
+import { RenduScene } from "@/lib/studio/RenduScene"
+import { modele, sceneDuProjet } from "@/lib/studio/modeles"
+import { titreDuProjet } from "@/lib/studio/titres"
+import { dateDeVersion, faitsRenommes, resumeDeVersion, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
+import type { Identite } from "@/lib/studio/identite"
+import type { Retouches } from "@/lib/studio/scene"
+import type { Usage } from "@/lib/studio/changements"
+import { POLICES_APERCU } from "./polices"
+import { dupliquerProjet, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
+
+const MUTED = "var(--muted)"
+
+/** Les gestes du serveur ; doublés au banc d'essai. */
+export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: typeof dupliquerProjet; supprimer: typeof supprimerProjet; versions: typeof versionsDuProjet; revenir: typeof revenirALaVersion }
+// Lus à l'ouverture de la fenêtre, pas au chargement du module : un écran qui ne l'ouvre jamais ne les touche pas.
+const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion })
+
+export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string }
+
+export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme, onDuplique, onSupprime, retour, gestes: gestesRecus }: {
+  creation: CreationGeree
+  /** Formule sans Studio : on peut encore supprimer, rien d'autre. */
+  actif?: boolean
+  onFermer: () => void
+  onRenomme: (intitule: string) => void
+  onDuplique: (id: string) => void
+  onSupprime: () => void
+  /** Dans l'éditeur seulement : revenir à une version. `empeche` dit pourquoi ce n'est pas possible maintenant. */
+  retour?: { empeche?: string; onRevenu: (projet: EtatProjetVu) => void }
+  gestes?: GestesDeGestion
+}) {
+  const [gestes] = useState(() => gestesRecus ?? gestesDuServeur())
+  const automatique = titreDuProjet({ usage: c.usage, faits: faitsRenommes(c.faits, "") })
+  const [nom, setNom] = useState(c.faits.intitule ?? "")
+  const [enCours, setEnCours] = useState<string | null>(null)
+  const [refus, setRefus] = useState("")
+  const [aSupprimer, setASupprimer] = useState(false)
+  const [versions, setVersions] = useState<VersionVue[] | null>(null)
+  useEffect(() => { setNom(c.faits.intitule ?? "") }, [c.faits.intitule])
+
+  async function faire<R extends { ok: boolean; phrase?: string }>(quoi: string, geste: () => Promise<R>): Promise<(R & { ok: true }) | null> {
+    setEnCours(quoi); setRefus("")
+    const r = await geste().catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { setRefus(r?.phrase ?? "Le réseau n'a pas répondu. Réessayez."); return null }
+    return r as R & { ok: true }
+  }
+  const renommer = async () => { const r = await faire("renommer", () => gestes.renommer(c.id, nom)); if (r) { setNom(r.intitule); onRenomme(r.intitule) } }
+  const dupliquer = async () => { const r = await faire("dupliquer", () => gestes.dupliquer(c.id)); if (r) onDuplique(r.id) }
+  const supprimer = async () => { const r = await faire("supprimer", () => gestes.supprimer(c.id)); if (r) onSupprime() }
+  const voirLesVersions = async () => { const r = await faire("versions", () => gestes.versions(c.id)); if (r) setVersions(r.versions) }
+  const revenir = async (v: number) => { const r = await faire(`revenir-${v}`, () => gestes.revenir(c.id, c.version, v)); if (r && retour) { retour.onRevenu(r.projet); onFermer() } }
+
+  const nomChange = nom.trim() !== (c.faits.intitule ?? "")
+  const section = { display: "flex", flexDirection: "column", gap: 8, paddingTop: 14, borderTop: "1px solid var(--line)" } as const
+  const titreDeSection = { margin: 0, fontSize: 14, fontWeight: 600, color: "var(--ink)" } as const
+
+  return (
+    <Modal open onClose={onFermer} title="Gérer cette création" maxWidth={520}>
+      <div data-gestion style={{ display: "flex", flexDirection: "column", gap: 14, fontSize: 14, color: "var(--ink)" }}>
+        <form onSubmit={e => { e.preventDefault(); if (nomChange && !enCours) void renommer() }} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <Input label="Nom de la création" value={nom} maxLength={INTITULE_MAX} disabled={!actif} placeholder={automatique} onChange={e => setNom(e.target.value)}
+            hint={`Pour vous y retrouver dans la liste : il n'apparaît pas sur le visuel. Vide, le nom automatique revient : « ${automatique} ».`} />
+          <div><Button type="submit" size="sm" variant="secondary" data-geste="renommer" disabled={!actif || !nomChange || !!enCours} loading={enCours === "renommer"}>Renommer</Button></div>
+        </form>
+
+        <div style={section}>
+          <h3 style={titreDeSection}>Dupliquer</h3>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Une copie indépendante, au même style et avec les mêmes textes. Rien n'y est marqué comme publié.</p>
+          <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>Dupliquer cette création</Button></div>
+        </div>
+
+        {retour && (
+          <div style={section} data-versions>
+            <h3 style={titreDeSection}>Versions précédentes</h3>
+            {versions === null ? (
+              <>
+                <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Chaque version dont les fichiers ont été préparés est gardée. Y revenir crée une nouvelle version : l'actuelle n'est pas perdue.</p>
+                <div><Button size="sm" variant="secondary" data-geste="versions" onClick={voirLesVersions} disabled={!!enCours} loading={enCours === "versions"}>Voir les versions précédentes</Button></div>
+              </>
+            ) : versions.length === 0 ? (
+              <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Aucune version précédente : une version est gardée dès que ses fichiers ont été préparés, puis remplacée par une autre.</p>
+            ) : (
+              <>
+                {retour.empeche && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{retour.empeche}</p>}
+                <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
+                  {versions.map(v => {
+                    const m = modele(v.modele_id, c.usage)
+                    const lignes = resumeDeVersion(c.usage, v, { modele_id: c.modele_id, faits: c.faits, retouches: c.retouches })
+                    return (
+                      <li key={v.version} data-version={v.version} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                        {m && (
+                          <div aria-hidden style={{ width: 44, flexShrink: 0, borderRadius: 4, overflow: "hidden", lineHeight: 0 }}>
+                            <RenduScene scene={sceneDuProjet(m, m.formats.includes("story") ? "story" : m.formats[0], v.faits, c.identite, (v.retouches ?? {}) as Retouches)} largeur={44} polices={POLICES_APERCU} />
+                          </div>
+                        )}
+                        <span style={{ flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+                          <strong style={{ fontSize: 14 }}>Version {v.version}{dateDeVersion(v.le) ? <span style={{ fontWeight: 400, color: MUTED }}> · {dateDeVersion(v.le)}</span> : null}</strong>
+                          {(lignes.length ? lignes : ["Même image que la version actuelle"]).map(l => <span key={l} style={{ fontSize: 13, color: MUTED, lineHeight: 1.4, overflowWrap: "anywhere" }}>{l}</span>)}
+                        </span>
+                        {/* Même image : y revenir ne changerait rien — pas de bouton. */}
+                        {lignes.length > 0 && <Button size="sm" variant="secondary" data-geste="revenir" onClick={() => revenir(v.version)} disabled={!actif || !!enCours || !!retour.empeche} loading={enCours === `revenir-${v.version}`}>Revenir à cette version</Button>}
+                      </li>
+                    )
+                  })}
+                </ol>
+              </>
+            )}
+          </div>
+        )}
+
+        <div style={section}>
+          <h3 style={titreDeSection}>Supprimer</h3>
+          {!aSupprimer ? (
+            <div><Button size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus("") }} disabled={!!enCours}>Supprimer cette création…</Button></div>
+          ) : (
+            <div role="alertdialog" aria-label="Confirmer la suppression" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+                « {titreDuProjet(c)} » sera supprimée pour de bon, avec ses fichiers, ses versions et son suivi de publication. Ce qui est déjà publié sur vos réseaux n'est pas touché.
+                {c.sourceType !== "manuel" ? " Si cette annonce change à nouveau sur votre page, le Studio en préparera une nouvelle." : ""}
+              </p>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <Button size="sm" variant="danger" data-geste="confirmer-suppression" onClick={supprimer} disabled={!!enCours} loading={enCours === "supprimer"}>Supprimer définitivement</Button>
+                <Button size="sm" variant="ghost" onClick={() => setASupprimer(false)} disabled={!!enCours}>Garder</Button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
+      </div>
+    </Modal>
+  )
+}

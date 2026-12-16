@@ -85,6 +85,8 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   studio_envois: { colonne: "cree_le", ascendant: false },
   studio_evenements: { colonne: "cree_le", ascendant: false },
   studio_exports: { colonne: "version", ascendant: false },
+  // Les versions figées d'une création : la plus récente d'abord (v527).
+  studio_versions: { colonne: "version", ascendant: false },
 }
 
 /** L'ordre à poser sur une lecture de cette table. `null` si on ne la connaît pas. */

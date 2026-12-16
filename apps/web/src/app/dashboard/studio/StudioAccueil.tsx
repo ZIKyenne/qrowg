@@ -30,6 +30,7 @@ import { useIsMobile } from "@/lib/useIsMobile"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { attente } from "@/lib/reponseAttendue"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
+import { GererLaCreation } from "./GererLaCreation"
 import { confirmerProposition, creerManuellement, preparerDepuisLaPage, soireesDeMaPage } from "./actions"
 
 export type CreationVue = {
@@ -194,7 +195,22 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
   // UX §3 : la date se vérifie DANS l'éditeur, devant le visuel et l'extrait de la page
   // (« Vérifier la date » y met le focus sur la confirmation) — plus de confirmation à l'aveugle d'ici.
   // Le titre d'une ligne : le nom, puis la date courte qui distingue deux annonces.
-  const titreCourt = (c: CreationVue) => c.usage === "soiree" && c.faits.date ? `${c.faits.titre || "Soirée"} · ${jourCourt(c.faits.date)}` : titreCreation(c)
+  // Gérer une création depuis la liste (v527) : renommer, dupliquer, supprimer.
+  const [geree, setGeree] = useState<CreationVue | null>(null)
+  const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
+    <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, supprimer" onClick={() => setGeree(c)}
+      style={{ width: 44, height: 44, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: MUTED, fontSize: 20, lineHeight: 1, cursor: "pointer", ...style }}>
+      <span aria-hidden>⋯</span>
+    </button>
+  )
+  const fenetreDeGestion = geree && (
+    <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType }}
+      onFermer={() => setGeree(null)}
+      onRenomme={n => { toast.success(n ? "Création renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
+      onDuplique={id => router.push(`/dashboard/studio/${id}`)}
+      onSupprime={() => { toast.success("Création supprimée"); setGeree(null); router.refresh() }} />
+  )
+  const titreCourt = (c: CreationVue) => c.faits.intitule?.trim() ? titreCreation(c) : c.usage === "soiree" && c.faits.date ? `${c.faits.titre || "Soirée"} · ${jourCourt(c.faits.date)}` : titreCreation(c)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
   const annonceDe = (id: string) => annonces.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
@@ -214,8 +230,8 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
     const etat = etiquetteDEtat(c.etat, c.aConfirmer, { passee: estPasse })
     const rappel = estPasse ? undefined : rappelDe(c.id)
     return (
-      <li key={c.id} style={{ opacity: c.etat === "ecarte" || estPasse ? 0.6 : 1 }}>
-        <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: 8, display: "flex", gap: 10, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%" }}>
+      <li key={c.id} style={{ position: "relative" }}>
+        <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: "8px 44px 8px 8px", display: "flex", gap: 10, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%", opacity: c.etat === "ecarte" || estPasse ? 0.6 : 1 }}>
           <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={52} />
           <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
             <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
@@ -228,6 +244,7 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
             </span>
           </span>
         </Link>
+        {boutonGerer(c, { position: "absolute", top: 0, right: 0 })}
       </li>
     )
   }
@@ -309,6 +326,7 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
                 <span style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto" }}>
                   {/* Un seul bouton : le geste qui règle la raison ; la première ligne seule est dorée. */}
                   <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
+                  {boutonGerer(c)}
                 </span>
               </li>
             ))}
@@ -367,6 +385,7 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
           ))}
         </details>
       )}
+      {fenetreDeGestion}
     </div>
   )
 }

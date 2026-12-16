@@ -4,6 +4,7 @@ import { EditeurStudio } from "@/app/dashboard/studio/[id]/EditeurStudio"
 import { casDeLEditeur } from "../fixtures"
 import { reduireEnJpeg, type ImportDePhoto } from "@/app/dashboard/studio/[id]/importerPhoto"
 import { raisonDeRefus } from "@/lib/studio/photoImportee"
+import type { GestesDeGestion } from "@/app/dashboard/studio/GererLaCreation"
 
 // Double de l'import : la VRAIE réduction en JPEG (décodage, orientation, fond
 // blanc), mais aucun envoi — la photo reste dans la page, en données inline.
@@ -20,12 +21,25 @@ const IMPORT_DU_BANC: ImportDePhoto = {
   },
 }
 
+// Double des gestes de gestion : aucune base au banc — le nom est rendu tel
+// quel, deux versions précédentes sont fabriquées depuis la création montrée.
+const gestionDuBanc = (p: { modele_id: string; faits: Record<string, string>; retouches: unknown }): GestesDeGestion => ({
+  renommer: async (_id, nom) => ({ ok: true, intitule: nom.trim() }),
+  dupliquer: async () => ({ ok: false, phrase: "Au banc d'essai, rien n'est enregistré." }),
+  supprimer: async () => ({ ok: false, phrase: "Au banc d'essai, rien n'est supprimé." }),
+  versions: async () => ({ ok: true, versions: [
+    { version: 2, le: "2026-12-12T17:04:00Z", modele_id: p.modele_id, faits: { ...p.faits, message: "Bonnes fêtes à tous" }, retouches: p.retouches },
+    { version: 1, le: "2026-12-10T09:00:00Z", modele_id: p.modele_id, faits: p.faits, retouches: p.retouches },
+  ] }),
+  revenir: async () => ({ ok: false, phrase: "Au banc d'essai, rien n'est enregistré." }),
+})
+
 export default function EditeurHarness({ cas, jour }: { cas: string; jour: string }) {
   const c = casDeLEditeur(cas)
   return (
     <ToastProvider>
       <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
-        <EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} />
+        <EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} gestesDeGestion={gestionDuBanc(c.projet)} />
       </div>
     </ToastProvider>
   )

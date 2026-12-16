@@ -8,6 +8,8 @@ import { LIBELLE_USAGE } from "./preferences"
 
 export function titreDuProjet(p: { usage: Usage; faits: FaitsProjet }): string {
   const f = p.faits ?? {}
+  // Le nom donné par le gérant (v527) passe avant le nom automatique.
+  if (f.intitule?.trim()) return f.intitule.trim()
   if (p.usage === "fermeture") return `${LIBELLE_USAGE.fermeture} · ${periodeEcrite(f.debut ?? "", f.fin ?? "")}`
   if (p.usage === "soiree") {
     const sort = f.statut === "annulee" ? "Annulation · " : f.statut === "reportee" ? "Report · " : ""

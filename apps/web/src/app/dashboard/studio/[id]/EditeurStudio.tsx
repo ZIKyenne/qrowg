@@ -36,6 +36,8 @@ import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/
 import { echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
 import { blocageDeLaCreation, echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
+import { faitsRenommes } from "@/lib/studio/gestion"
+import { GererLaCreation, type GestesDeGestion } from "../GererLaCreation"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
 import { legendeFinale } from "@/lib/studio/legendePerso"
@@ -64,7 +66,7 @@ type Etat = { faits: Record<string, string>; retouches: Retouches; modele_id?: s
 const etatDe = (p: { faits: Record<string, string>; retouches: Retouches; modele_id: string }): Etat => ({ faits: p.faits, retouches: p.retouches, modele_id: p.modele_id })
 
 const MUTED = "var(--muted)"
-export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, importDePhoto }: { /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
+export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, importDePhoto, gestesDeGestion }: { /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; /** Double des gestes de gestion (renommer, supprimer, versions), au banc d'essai. */ gestesDeGestion?: GestesDeGestion; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
   const toast = useToast()
   const router = useRouter()
   const mobile = useIsMobile(860)
@@ -269,6 +271,16 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const exportDe = (f: FormatId, n = 1) => exports.find(x => x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)
   const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
   const maj = (p: EtatProjetVu) => { setServeur(p); setLocal(etatDe(p)); router.refresh() }
+  // Gérer la création (v527) : le nom ne passe pas par l'enregistrement — il se pose des deux côtés à la fois.
+  const [gestion, setGestion] = useState(false)
+  const fenetreDeGestion = gestion && (
+    <GererLaCreation gestes={gestesDeGestion} actif={depart.actif} onFermer={() => setGestion(false)}
+      creation={{ id: depart.id, usage: depart.usage, faits: serveur.faits, version: serveur.version, modele_id: serveur.modele_id, retouches: serveur.retouches, identite: depart.identite, sourceType: depart.source_type }}
+      onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Création renommée" : "Nom automatique repris"); router.refresh() }}
+      onDuplique={id => router.push(`/dashboard/studio/${id}`)}
+      onSupprime={() => { toast.success("Création supprimée"); router.push("/dashboard/studio") }}
+      retour={{ empeche: modifie || sauvegarde ? "Vos dernières modifications ne sont pas encore enregistrées : attendez un instant." : undefined, onRevenu: p => { maj(p); toast.success(`Version ${p.version} : l'ancienne version est reprise`) } }} />
+  )
   // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).
   // Plus rien à confirmer ni à publier ; les fichiers restent téléchargeables.
   const passee = estPassee(depart.usage, serveur.faits, aujourdhui)
@@ -716,6 +728,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         <span>{modeleCourant.nom}{versionUtile ? ` · version ${serveur.version}` : ""}{depart.source_type === "manuel" ? " · créée à la main" : ""}</span>
       </span>
       {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
+      <span><Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)}>Renommer, dupliquer, versions…</Button></span>
+      {fenetreDeGestion}
     </div>
   )
 

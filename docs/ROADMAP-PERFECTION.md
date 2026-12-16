@@ -141,6 +141,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v524 — Studio : les fichiers prêts sans attendre** (étape 2, point 3) : préparation automatique sur l'onglet « Publier », progression, une tentative par version, plafond horaire séparé.
    **v525 — Studio : la légende modifiable** (étape 2, point 4) : légende écrite par le gérant, trois départs, mots-dièse, périmée dès que l'annonce change, mention sanitaire gardée, pas de nouvelle version pour la seule légende.
    **v526 — Studio : les libertés de base** (étape 2, point 5) : un texte libre par annonce, la police du titre parmi celles du style, une couleur d'accent (teintes proposées ou roue, jamais confondue avec le fond).
+   **v527 — Studio : gérer ses créations** (étape 2, point 6) : fenêtre « Gérer cette création » depuis la liste (⋯) et l'éditeur — renommer (`faits.intitule`, sans nouvelle version), dupliquer (copie nommée), supprimer (deux temps, propriétaire ou administrateur, fichiers d'abord), revenir à une version préparée (nouvelle version, validation de `restaurerEtat`). `lib/studio/gestion.ts` (pur), `GererLaCreation.tsx`, quatre actions. Aucune migration.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

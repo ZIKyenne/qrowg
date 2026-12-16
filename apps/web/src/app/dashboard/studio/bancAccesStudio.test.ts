@@ -15,6 +15,7 @@ const banc = vi.hoisted(() => ({
   base: {} as Record<string, Record<string, any>[]>,
   fichiers: new Map<string, Buffer>(),
   rendus: 0,
+  stockageEnPanne: false,
   /** Glisse une écriture concurrente juste avant la prochaine mise à jour de cette table (une fois). */
   avantMaj: null as null | { table: string; faire: () => void },
 }))
@@ -43,7 +44,7 @@ function proprietairesDe(moi: string, minimumEditor: boolean): Set<string> {
 
 function requete(table: string, moi: string | null) {
   const filtres: ((l: Record<string, any>) => boolean)[] = []
-  let op: "select" | "update" | "insert" = "select", patch: any = null, retour = false, tri: string | null = null, limite: number | null = null
+  let op: "select" | "update" | "insert" | "delete" = "select", patch: any = null, retour = false, tri: string | null = null, limite: number | null = null
   const t = () => (banc.base[table] ??= [])
   const lisible = (l: any) => {
     if (moi === null) return true // clé de service
@@ -64,6 +65,13 @@ function requete(table: string, moi: string | null) {
       t().push(l)
       return { data: retour ? [{ ...l }] : null, error: null }
     }
+    if (op === "delete") {
+      const ls = t().filter(l => lisible(l) && ecrivable(l) && filtres.every(f => f(l)))
+      banc.base[table] = t().filter(l => !ls.includes(l))
+      // Les clés étrangères « on delete cascade » de la migration du Studio.
+      if (table === "studio_projets") for (const fille of ["studio_versions", "studio_exports", "studio_supports"]) banc.base[fille] = (banc.base[fille] ?? []).filter(l => !ls.some(p => p.id === l.projet_id))
+      return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
+    }
     if (op === "update") {
       if (banc.avantMaj?.table === table) { const f = banc.avantMaj.faire; banc.avantMaj = null; f() }
       const ls = t().filter(l => lisible(l) && ecrivable(l) && filtres.every(f => f(l)))
@@ -81,6 +89,7 @@ function requete(table: string, moi: string | null) {
     select() { if (op !== "select") retour = true; return q },
     insert(p: any) { op = "insert"; patch = p; return q },
     update(p: any) { op = "update"; patch = p; return q },
+    delete() { op = "delete"; return q },
     eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
     is(c: string, v: unknown) { filtres.push(l => (l[c] ?? null) === v); return q },
@@ -96,6 +105,7 @@ function requete(table: string, moi: string | null) {
 const stockage = {
   from: () => ({
     upload: async (c: string, o: Buffer) => { banc.fichiers.set(c, o); return { error: null } },
+    remove: async (cs: string[]) => { if (banc.stockageEnPanne) return { error: { message: "panne" } }; cs.forEach(c => banc.fichiers.delete(c)); return { error: null } },
     download: async (c: string) => (banc.fichiers.has(c) ? { data: new Blob([new Uint8Array(banc.fichiers.get(c)!)]), error: null } : { data: null, error: { message: "absent" } }),
   }),
 }
@@ -114,7 +124,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
 import { publicationPossible } from "@/lib/studio/projets"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites
@@ -132,6 +142,7 @@ beforeEach(() => {
   banc.avantMaj = null
   banc.session = null
   banc.rendus = 0
+  banc.stockageEnPanne = false
   banc.fichiers = new Map([[`alice/${P}/v1/fermeture-24-decembre-story-v1.png`, Buffer.from("PNG-ALICE")]])
   banc.base = {
     profiles: [{ id: "alice", plan: "business" }, { id: "bob", plan: "business" }, { id: "eve", plan: "free" }],
@@ -788,5 +799,116 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(banc.base.studio_preferences[0].modeles).toMatchObject({ plat: "directe-plat", programme: "directe-programme" })
     expect(await enregistrerPreferences({ modeles: { plat: "directe-cocktail" } })).toMatchObject({ ok: false })
     expect(await enregistrerPreferences({ modes: { plat: "auto" } })).toMatchObject({ ok: false })
+  })
+})
+
+describe("Studio — gérer ses créations (v527)", () => {
+  const projet = () => banc.base.studio_projets.find(x => x.id === P)
+  const FICHIER = `alice/${P}/v1/fermeture-24-decembre-story-v1.png`
+
+  it("renommer : le nom se range sans nouvelle version, se vide, se borne ; l'enregistrement de l'éditeur ne l'efface ni ne le change", async () => {
+    banc.session = ALICE
+    expect(await renommerProjet(P, "  Noël \n 2026  ")).toEqual({ ok: true, intitule: "Noël 2026" })
+    expect(projet()).toMatchObject({ version: 1, faits: { intitule: "Noël 2026", debut: "2026-12-24" } })
+    // Les fichiers prêts le restent : même version.
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+    expect(await renommerProjet(P, "x".repeat(61))).toMatchObject({ ok: false, phrase: expect.stringMatching(/60 signes/) })
+    // L'éditeur renvoie ses faits : sans le nom, ou avec un nom périmé — celui de la base reste.
+    expect(await enregistrerProjet(P, 1, { faits: { ...FAITS, message: "À très vite" } })).toMatchObject({ ok: true, projet: { version: 2, faits: { intitule: "Noël 2026", message: "À très vite" } } })
+    expect(await enregistrerProjet(P, 2, { faits: { ...FAITS, message: "À bientôt", intitule: "Autre" } })).toMatchObject({ ok: true, projet: { version: 3, faits: { intitule: "Noël 2026" } } })
+    banc.session = EVE
+    expect(await renommerProjet(P, "")).toEqual({ ok: true, intitule: "" })
+    expect("intitule" in projet()!.faits).toBe(false)
+    for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await renommerProjet(P, "Piraté")).toMatchObject({ ok: false }) }
+    expect("intitule" in projet()!.faits).toBe(false)
+  })
+
+  it("renommer : des faits écrits entre la lecture et l'écriture ne sont pas écrasés", async () => {
+    banc.session = ALICE
+    banc.avantMaj = { table: "studio_projets", faire: () => { Object.assign(projet()!, { version: 2, faits: { ...FAITS, message: "Écrit ailleurs" } }) } }
+    expect(await renommerProjet(P, "Noël")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Réessayez/) })
+    expect(projet()!.faits).toMatchObject({ message: "Écrit ailleurs" })
+    expect(projet()!.faits.intitule).toBeUndefined()
+  })
+
+  it("dupliquer : la copie porte le nom de l'original suivi de « (copie) »", async () => {
+    banc.session = ALICE
+    const r = await dupliquerProjet(P)
+    expect(r).toMatchObject({ ok: true })
+    const copie = banc.base.studio_projets.find(x => x.id === (r as { id: string }).id)!
+    expect(copie.faits.intitule).toMatch(/^Fermeture.* \(copie\)$/)
+    expect(projet()!.faits.intitule).toBeUndefined()
+  })
+
+  it("supprimer : propriétaire ou administrateur seulement ; les fichiers partent d'abord, puis la création et tout ce qui la suit — elle seule", async () => {
+    const AUTRE = "44444444-4444-4444-8444-444444444444", CHEZ_BOB = "55555555-5555-4555-8555-555555555555"
+    banc.base.studio_projets.push({ ...projet()!, id: AUTRE, source_cle: "fermeture-y" }, { ...projet()!, id: CHEZ_BOB, user_id: "bob" })
+    banc.base.studio_exports.push({ id: "e2", projet_id: AUTRE, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: "alice/autre.png", fichier: "autre.png", tentatives: 1 })
+    banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", modele_id: "encadree-fermeture", faits: { ...FAITS }, retouches: {} }, { projet_id: AUTRE, version: 1, user_id: "alice", modele_id: "encadree-fermeture", faits: { ...FAITS }, retouches: {} }]
+    banc.fichiers.set("alice/autre.png", Buffer.from("AUTRE"))
+    // Ni un autre espace, ni un lecteur, ni un visiteur ; un éditeur écrit mais ne supprime pas.
+    for (const qui of [BOB, VIC, null, EVE]) { banc.session = qui; expect(await supprimerProjet(P), String(qui?.id)).toMatchObject({ ok: false }) }
+    banc.session = EVE
+    expect(await supprimerProjet(P)).toMatchObject({ phrase: expect.stringMatching(/propriétaire.*administrateur/) })
+    expect(banc.base.studio_projets).toHaveLength(3)
+    // Le stockage ne répond pas : rien ne part.
+    banc.session = ADA
+    banc.stockageEnPanne = true
+    expect(await supprimerProjet(P)).toMatchObject({ ok: false })
+    expect(projet()).toBeTruthy()
+    banc.stockageEnPanne = false
+    expect(await supprimerProjet(P)).toEqual({ ok: true })
+    expect(projet()).toBeUndefined()
+    expect(banc.fichiers.has(FICHIER)).toBe(false)
+    expect(banc.base.studio_exports.map(x => x.id)).toEqual(["e2"])
+    expect(banc.base.studio_supports).toHaveLength(0)
+    expect(banc.base.studio_versions.map(x => x.projet_id)).toEqual([AUTRE])
+    // Le voisin et la création d'un autre espace n'ont pas bougé.
+    expect(banc.base.studio_projets.map(x => x.id).sort()).toEqual([AUTRE, CHEZ_BOB].sort())
+    expect(banc.fichiers.has("alice/autre.png")).toBe(true)
+    // Une seconde fois : plus rien à supprimer.
+    expect(await supprimerProjet(P)).toMatchObject({ ok: false })
+    // Une formule sans Studio peut toujours retirer ses créations.
+    banc.base.profiles[0].plan = "free"
+    banc.session = ALICE
+    expect(await supprimerProjet(AUTRE)).toEqual({ ok: true })
+  })
+
+  it("versions : la liste vient de la base, sans la version courante ; y revenir crée une nouvelle version, garde le nom et vide ce qui a été ajouté depuis", async () => {
+    banc.session = ALICE
+    const V1 = { ...FAITS, debut: "2026-12-23", message: "Bonnes fêtes" }
+    banc.base.studio_versions = [
+      { projet_id: P, version: 1, user_id: "alice", cree_le: "2026-12-01T10:00:00Z", modele_id: "encadree-fermeture", faits: V1, retouches: { story: { surtitre: { dy: 0.05 } } } },
+      { projet_id: P, version: 2, user_id: "alice", cree_le: "2026-12-02T10:00:00Z", modele_id: "directe-fermeture", faits: { ...FAITS }, retouches: {} },
+      { projet_id: P, version: 3, user_id: "alice", cree_le: "2026-12-03T10:00:00Z", modele_id: "directe-fermeture", faits: { ...FAITS }, retouches: {} },
+      { projet_id: "ailleurs", version: 1, user_id: "bob", cree_le: "2026-12-01T10:00:00Z", modele_id: "encadree-fermeture", faits: { ...FAITS, message: "Chez Bob" }, retouches: {} },
+    ]
+    Object.assign(projet()!, { version: 3, modele_id: "directe-fermeture", faits: { ...FAITS, libre: "Entrée libre", intitule: "Noël 2026", accent: "#FFE39A" } })
+    const l = await versionsDuProjet(P)
+    expect(l).toMatchObject({ ok: true, versions: [{ version: 2, modele_id: "directe-fermeture" }, { version: 1, le: "2026-12-01T10:00:00Z", faits: { message: "Bonnes fêtes" } }] })
+    // Ni la version courante, ni une version inconnue, ni une version d'une autre création.
+    expect(await revenirALaVersion(P, 3, 3)).toMatchObject({ ok: false })
+    expect(await revenirALaVersion(P, 3, 9)).toMatchObject({ ok: false, phrase: "Cette version n'existe plus." })
+    // Un autre onglet a écrit entre-temps : pas d'écrasement.
+    expect(await revenirALaVersion(P, 2, 1)).toMatchObject({ ok: false, phrase: expect.stringMatching(/modifiée ailleurs/) })
+    const r = await revenirALaVersion(P, 3, 1)
+    expect(r).toMatchObject({ ok: true, projet: { version: 4, modele_id: "encadree-fermeture", retouches: { story: { surtitre: { dy: 0.05 } } }, faits: { debut: "2026-12-23", message: "Bonnes fêtes", intitule: "Noël 2026", libre: "" } } })
+    expect(projet()!.faits.accent).toBeUndefined()
+    // L'historique n'est pas réécrit.
+    expect(banc.base.studio_versions.filter(v => v.projet_id === P).map(v => v.version)).toEqual([1, 2, 3])
+    for (const qui of [BOB, VIC, null]) {
+      banc.session = qui
+      expect(await versionsDuProjet(P)).toMatchObject({ ok: false })
+      expect(await revenirALaVersion(P, 4, 2)).toMatchObject({ ok: false })
+    }
+    expect(projet()!.version).toBe(4)
+  })
+
+  it("versions : une annonce qui a changé de nature depuis ne se reprend pas, et la phrase le dit", async () => {
+    banc.session = ALICE
+    banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", cree_le: "2026-12-01T10:00:00Z", modele_id: "encadree-fermeture", faits: { ...FAITS, statut: "prevue" }, retouches: {} }]
+    Object.assign(projet()!, { version: 2, faits: { ...FAITS, statut: "annulee" } })
+    expect(await revenirALaVersion(P, 2, 1)).toMatchObject({ ok: false, phrase: expect.stringMatching(/changé de nature/) })
+    expect(projet()!.version).toBe(2)
   })
 })

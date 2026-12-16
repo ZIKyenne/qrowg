@@ -30,7 +30,10 @@ import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee } from "@/lib/studio/photoImportee"
-import { FAITS_DU_SERVEUR } from "@/lib/studio/sauvegarde"
+import { FAITS_DU_SERVEUR, photoAttestee } from "@/lib/studio/sauvegarde"
+import { faitsDeLaVersion, faitsRenommes, nettoyerIntitule, nomDeLaCopie, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
+import { titreDuProjet } from "@/lib/studio/titres"
+import { BUCKET } from "@/lib/studio/moteur"
 import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
 import { envoyerParDefaut } from "@/lib/studio/moteur"
@@ -428,6 +431,8 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
     ...(p as unknown as Projet),
     source_type: "manuel", source_cle: `manuel-${crypto.randomUUID()}`, revision_source: 0,
     faits_origine: { ...p.faits }, conflits: [], alertes: [], version: 1, etat: "pret", relu_version: null,
+    // La copie se distingue de l'original dans la liste (v527).
+    faits: faitsRenommes(p.faits, nomDeLaCopie(titreDuProjet({ usage: p.usage, faits: p.faits }))),
   }
   const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne(copie), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
@@ -436,6 +441,86 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
   if (m) await assurerSupports(e.admin, data.id, p.user_id, await formatsSuivis(e, p.id, m.formats), 1, copie)
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
+}
+
+// ── Gérer ses créations (v527) : renommer, supprimer, revenir à une version ──
+
+/**
+ * Le nom que le gérant donne à sa création. Il ne change pas l'image : la
+ * version reste la même (les fichiers prêts le restent). Vide : le nom
+ * automatique revient.
+ */
+export async function renommerProjet(projetId: string, nom: string): Promise<{ ok: true; intitule: string } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  const intitule = nettoyerIntitule(nom)
+  if (intitule === null) return { ok: false, phrase: `Le nom : ${INTITULE_MAX} signes au plus.` }
+  // Verrou de version : des faits écrits entre la lecture et ici ne sont pas écrasés.
+  const { data, error } = await e.admin.from("studio_projets").update({ faits: faitsRenommes(p.faits ?? {}, intitule) }).eq("id", p.id).eq("version", p.version).select("id")
+  if (error) return REFUS_RESEAU
+  if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
+  revalidatePath("/dashboard/studio")
+  return { ok: true, intitule }
+}
+
+/**
+ * Supprimer une création, pour de bon : ses fichiers d'abord (une ligne ne
+ * part que si ses fichiers sont partis), puis la création — versions, exports
+ * et suivi de publication la suivent (clés étrangères en cascade). Réservé au
+ * propriétaire et aux administrateurs, comme toute suppression de l'équipe ;
+ * permis même sans formule Studio : chacun peut retirer ses données.
+ */
+export async function supprimerProjet(projetId: string): Promise<{ ok: true } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!roleAtLeast(await roleSur(e, p.user_id), "admin")) return { ok: false, phrase: "Seul le propriétaire du compte ou un administrateur peut supprimer une création." }
+  const { data: ex, error: lecture } = await e.admin.from("studio_exports").select("chemin").eq("projet_id", p.id)
+  if (lecture) return REFUS_RESEAU
+  const chemins = [...new Set(((ex ?? []) as { chemin: string | null }[]).map(x => x.chemin).filter((c): c is string => !!c))]
+  if (chemins.length) { const { error } = await e.admin.storage.from(BUCKET).remove(chemins); if (error) return REFUS_RESEAU }
+  const { data, error } = await e.admin.from("studio_projets").delete().eq("id", p.id).eq("user_id", p.user_id).select("id")
+  if (error || !data?.length) return REFUS_RESEAU
+  revalidatePath("/dashboard/studio")
+  return { ok: true }
+}
+
+/** Les versions précédentes dont des fichiers ont été préparés, de la plus récente à la plus ancienne (douze au plus). */
+export async function versionsDuProjet(projetId: string): Promise<{ ok: true; versions: VersionVue[] } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  const { data, error } = await e.supabase.from("studio_versions").select("version, cree_le, modele_id, faits, retouches").eq("projet_id", p.id).order("version", { ascending: false }).limit(13)
+  if (error) return REFUS_RESEAU
+  const versions = ((data ?? []) as { version: number; cree_le: string; modele_id: string; faits: Record<string, string>; retouches: unknown }[])
+    .filter(v => v.version !== p.version).slice(0, 12)
+    .map(v => ({ version: v.version, le: v.cree_le, modele_id: v.modele_id, faits: v.faits ?? {}, retouches: v.retouches ?? {} }))
+  return { ok: true, versions }
+}
+
+/**
+ * Revenir à une version précédente. La version est relue EN BASE (sous RLS) :
+ * le navigateur ne dit que son numéro. Elle repasse par toute la validation
+ * de `restaurerEtat` (photo encore permise, QR et logo recalculés), et devient
+ * une NOUVELLE version : rien de l'historique n'est effacé. Le nom reste.
+ */
+export async function revenirALaVersion(projetId: string, versionAttendue: number, version: number): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (!Number.isInteger(version) || version < 1 || version === p.version) return REFUS_ACCES
+  const { data: v } = await e.supabase.from("studio_versions").select("modele_id, faits, retouches").eq("projet_id", p.id).eq("version", version).maybeSingle()
+  if (!v) return { ok: false, phrase: "Cette version n'existe plus." }
+  const faits = (v.faits ?? {}) as Record<string, string>
+  // Un style retiré depuis : celui qui le remplace, sans les retouches (elles visaient l'ancienne mise en page).
+  const m = modele(v.modele_id, p.usage)
+  if (!m) return { ok: false, phrase: "Le style de cette version n'existe plus." }
+  const r = await restaurerEtat(projetId, versionAttendue, { modele_id: m.id, faits: faitsDeLaVersion(p.usage, m.id, faits), retouches: m.id === v.modele_id ? v.retouches ?? {} : {}, attestation: photoAttestee(faits) })
+  // Un fait que seul le serveur pose (annulation, report…) a changé depuis : l'annonce n'est plus la même.
+  if (!r.ok && r.phrase === "Ce champ n'existe pas dans ce modèle.") return { ok: false, phrase: "Cette version ne peut plus être reprise : l'annonce a changé de nature depuis (annulation, report ou nouvelle période)." }
+  if (r.ok) revalidatePath("/dashboard/studio")
+  return r
 }
 
 export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>, opts: { pageId?: string | null; qr?: boolean; photo?: string; attestation?: boolean } = {}): Promise<{ ok: true; id: string } | Refus> {
