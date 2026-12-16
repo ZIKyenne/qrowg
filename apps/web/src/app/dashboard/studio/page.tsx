@@ -19,6 +19,8 @@ import { changementDeDate } from "@/lib/studio/parcours"
 import { jourCourt } from "@/lib/studio/modeles"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
+import { evenementsSansAnnonce } from "@/lib/studio/calendrier"
+import type { FaitsPublies } from "@/lib/studio/faits"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
 
 export const metadata = { title: "Studio" }
@@ -34,7 +36,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   after(async () => { try { await reprendre(e.admin, new Date(), envDuServeur(), { userId: proprio, max: 3 }) } catch { /* le cron rattrapera */ } })
 
   const [projets, supports, taches, prefs, pages, envois, echecs] = await Promise.all([
-    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
+    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, source_cle, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
     e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance, version_publiee").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
@@ -82,6 +84,16 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const contextes = await Promise.all(aLire.map(p => contexteDeLaPage(e, p.id, prefs.data?.instagram).catch(() => null)))
   const identites = contextes.filter((c): c is NonNullable<typeof c> => !!c).map(c => ({ id: c.pageId, titre: c.titre, identite: c.identite }))
   const contexte = contextes[0] ?? null
+  // v535 — le calendrier : ce que les pages PUBLIÉES annoncent (leur dernière photo) et qui n'a pas de création.
+  // La photo n'est lisible que par le serveur : bornée au propriétaire de l'espace. Toutes ses pages suivies sont lues
+  // (pas seulement les 50 listées plus haut), puis on ne garde que celles qui sont ENCORE publiées.
+  const toutesLesPhotos = ((await e.admin.from("studio_sources").select("page_id, faits").eq("user_id", proprio)).data ?? []) as { page_id: string; faits: FaitsPublies | null }[]
+  const encorePubliees = toutesLesPhotos.length
+    ? new Set((((await e.supabase.from("pages").select("id").eq("user_id", proprio).eq("status", "published").in("id", toutesLesPhotos.map(s => s.page_id))).data ?? []) as { id: string }[]).map(p => p.id))
+    : new Set<string>()
+  const photos = toutesLesPhotos.filter(s => encorePubliees.has(s.page_id))
+  const clesDesProjets = new Set(((projets.data ?? []) as any[]).filter(p => p.source_type !== "manuel" && p.source_cle).map(p => String(p.source_cle)))
+  const manques = evenementsSansAnnonce(photos.map(s => ({ pageId: s.page_id, faits: s.faits })), clesDesProjets, aujourdhui)
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur }))
 
   return (
@@ -98,6 +110,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         pageSuivie={pageSuivie ?? null}
         rappels={rappels}
         annonces={annonces}
+        manques={manques}
         aujourdhui={aujourdhui}
         pageDeReference={contexte ? { identite: contexte.identite, titre: contexte.titre } : null}
         identitesDesPages={identites}

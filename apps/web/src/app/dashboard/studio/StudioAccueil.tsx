@@ -29,6 +29,8 @@ import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { GererLaCreation } from "./GererLaCreation"
 import { confirmerProposition } from "./actionsDuCompte"
 import { Creer } from "./CreerUneAnnonce"
+import { CalendrierDuMois } from "./CalendrierDuMois"
+import { joursDeLaCreation, type Manque } from "@/lib/studio/calendrier"
 
 export type CreationVue = {
   id: string; usage: Usage; faits: Record<string, string>; version: number; etat: string; majLe: string; identite: Identite
@@ -74,6 +76,8 @@ export function StudioAccueil(props: {
   rappels?: RappelActif[]
   /** P2.2 : stories d'annonce prévues (même forme que les rappels). */
   annonces?: RappelActif[]
+  /** v535 : ce que les pages annoncent (soirée datée, fermeture) et qui n'a pas d'annonce au Studio. */
+  manques?: Manque[]
   /** Le jour du commerce (AAAA-MM-JJ), décidé au rendu serveur : jamais `new Date()` côté client. */
   aujourdhui?: string
   /** La page suivie (sinon la dernière publiée), lue côté serveur : son identité sert aux aperçus et au conseil de styles. */
@@ -166,7 +170,7 @@ export function StudioAccueil(props: {
           {ailleurs.map(x => <button key={x.id} type="button" className="da-btn-link" style={{ minHeight: 44 }} onClick={() => choisirPage(x.id)}>{x.titre} · {x.n}</button>)}
         </p>
       )}
-      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
+      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
       {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {onglet === "identite" && props.preferences && <ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} />}
@@ -179,7 +183,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -286,6 +290,10 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
 
   // Vue d'ensemble : les prochains jours, dans l'ordre, et où en est chacun.
   const frise = aVenir(creations, aujourdhui)
+  // v535 : le calendrier du mois. Il ne s'affiche que s'il a quelque chose de daté à montrer.
+  const duCalendrier = creations.map(c => ({ id: c.id, usage: c.usage, titre: c.faits.intitule?.trim() || (c.usage === "fermeture" ? "Fermeture" : c.faits.titre || LIBELLE_USAGE[c.usage]), faits: c.faits, etat: c.etat, aFaire: c.aFaire }))
+  const echeances = [...rappels.map(r => ({ projetId: r.projetId, support: "rappel" as const, jour: r.echeance })), ...annonces.map(r => ({ projetId: r.projetId, support: "story" as const, jour: r.echeance }))]
+  const calendrierUtile = !!aujourdhui && (manques.length > 0 || echeances.length > 0 || creations.some(c => c.etat !== "ecarte" && joursDeLaCreation(c.usage, c.faits).length > 0))
   const semaine = resumeDeLaSemaine(creations, aujourdhui)
   const pointDe = (c: CreationVue) => c.etat !== "pret" ? "var(--warning)" : c.aFaire.length ? "var(--muted)" : "var(--success)"
   const etatCourt = (c: CreationVue) => c.etat !== "pret" ? etiquetteDEtat(c.etat, c.aConfirmer).texte : c.aFaire.length ? "À publier" : "Tout publié"
@@ -353,6 +361,8 @@ function Creations({ suivi, creations, rappels, annonces = [], envois, aujourdhu
           </ol>
         </nav>
       )}
+
+      {calendrierUtile && <CalendrierDuMois creations={duCalendrier} echeances={echeances} manques={manques} aujourdhui={aujourdhui} />}
 
       {toutes.length > 0 && (
         <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 6 }}>

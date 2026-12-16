@@ -845,6 +845,35 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .studio-depliable__chevron { flex-shrink: 0; color: var(--muted); transition: transform .18s ease; }
 .studio-depliable[open] > .studio-depliable__ligne .studio-depliable__chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .studio-depliable__chevron { transition: none; } }
+/* Studio · calendrier éditorial (v535) : la vue du mois. Une forme par état, jamais la couleur seule. */
+.studio-cal { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.studio-cal__tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.studio-cal__nav { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+.studio-cal__aller { cursor: pointer; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; }
+.studio-cal__aller--texte { font-size: 13px; padding: 0 12px; }
+.studio-cal__aller:hover { border-color: rgba(232,200,119,.4); }
+.studio-cal__aller:focus-visible, .studio-cal__jour:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
+.studio-cal__carte { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.studio-cal__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.studio-cal__entete { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
+.studio-cal__jour { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
+button.studio-cal__jour { cursor: pointer; background: rgba(255,255,255,0.04); }
+button.studio-cal__jour:hover { border-color: rgba(232,200,119,.4); }
+.studio-cal__jour--hors { visibility: hidden; }
+.studio-cal__jour--passe .studio-cal__numero { color: var(--muted); }
+.studio-cal__jour--auj .studio-cal__numero { color: var(--gold, #C9A84C); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.studio-cal__jour--choisi { border-color: var(--gold, #C9A84C); }
+.studio-cal__numero { line-height: 1; }
+.studio-cal__marques { display: flex; gap: 3px; align-items: center; height: 9px; }
+.studio-cal__marque { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; box-sizing: border-box; }
+.studio-cal__marque--manque { border: 2px solid var(--danger); border-radius: 999px; }
+.studio-cal__marque--bloque { background: var(--warning); transform: rotate(45deg); width: 7px; height: 7px; }
+.studio-cal__marque--a_publier { background: var(--gold, #C9A84C); border-radius: 999px; }
+.studio-cal__marque--publie { background: var(--success); border-radius: 2px; }
+.studio-cal__detail { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.studio-cal__ligne { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 0; }
+.studio-cal__legende { margin: 0; padding: 0; list-style: none; display: flex; gap: 4px 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.studio-cal__legende li { display: flex; gap: 6px; align-items: center; }
 .ui-input::placeholder, .ui-textarea::placeholder { color: #6E685E; }
 
 /* ── UI PRIMITIVES — ActionRow (rangée d'action : icône + titre + sous-titre) ── */

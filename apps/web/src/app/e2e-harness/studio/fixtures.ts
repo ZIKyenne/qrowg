@@ -8,6 +8,7 @@ import { preferencesLues } from "@/lib/studio/preferences"
 import type { CreationVue, TacheVue } from "@/app/dashboard/studio/StudioAccueil"
 import type { ProjetInitial, ExportVu, SupportVu, PageVue } from "@/app/dashboard/studio/[id]/EditeurStudio"
 import { MENTION_ALCOOL, type RappelActif } from "@/lib/studio/projets"
+import type { Manque } from "@/lib/studio/calendrier"
 
 /** Le jour du banc : la veille de la première soirée. Fixe, pour que les captures ne vieillissent pas. */
 export const JOUR_DU_BANC = "2026-12-09"
@@ -43,6 +44,19 @@ export const CREATIONS: CreationVue[] = [
   cree("s3", "soiree", "encadree-soiree", FAITS.s3, "a_confirmer", ["story", "post", "rappel"], { echecs: 3 }),
   cree("prog", "programme", "encadree-programme", FAITS.programme, "a_relire", ["story", "post"], { echecs: 2 }),
 ]
+
+/** ?calendrier=1 : un mois qui montre les quatre états — à vérifier, à publier, publiée, et deux annonces qui manquent. */
+export const CREATIONS_DU_MOIS: CreationVue[] = [
+  cree("s1", "soiree", "encadree-soiree", FAITS.s1, "a_confirmer", ["story", "post", "rappel"]),
+  cree("s2", "soiree", "encadree-soiree", FAITS.s2, "pret", ["story", "rappel"], { aConfirmer: [], prets: ["story", "post", "rappel"] }),
+  cree("s3", "soiree", "encadree-soiree", FAITS.s3, "pret", [], { aConfirmer: [] }),
+]
+export const MANQUES_DU_MOIS: Manque[] = [
+  { pageId: "page-essai", quoi: "fermeture", cle: "fermeture-2026-12-24-r4", titre: "Fermeture", debut: "2026-12-24", fin: "2026-12-26" },
+  { pageId: "page-essai", quoi: "soirees", cle: "soiree-reveillon", titre: "Réveillon du Nouvel An", debut: "2026-12-31", fin: "2026-12-31" },
+]
+export const RAPPELS_DU_MOIS: RappelActif[] = [{ projetId: "s2", echeance: "2026-12-12", aujourdhui: false }]
+export const ANNONCES_DU_MOIS: RappelActif[] = [{ projetId: "s2", echeance: "2026-12-10", aujourdhui: false }]
 
 export const TACHES: TacheVue[] = []
 /** ?taches=1 : ce que le gérant voit juste après une publication — une proposition, une préparation en cours, un échec. */
