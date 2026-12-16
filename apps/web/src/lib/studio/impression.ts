@@ -79,3 +79,89 @@ export function rvb(hex: string): [number, number, number] | null {
   const v = m[1].length === 3 ? m[1].split("").map(c => c + c).join("") : m[1]
   return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)]
 }
+
+// ── v532 : les textes en tracés ──────────────────────────────────────────────
+//
+// Le moteur de rendu sait donner le CONTOUR de chaque lettre (crénage et
+// ligatures de la police compris). Le fichier d'imprimeur les redessine
+// par-dessus l'image, comme le QR : un texte reste net à n'importe quelle
+// échelle. L'image garde ses textes dessous — si un contour manquait, le texte
+// serait toujours là, en pixels.
+
+const seCroisent = (a: Boite, b: Boite) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+/**
+ * Un texte se redessine en tracés s'il est droit, opaque, d'une couleur pleine,
+ * et si rien de ce qui reste dans l'image ne passe DEVANT lui : un tracé posé
+ * par-dessus l'image passerait devant ce qui le recouvrait.
+ */
+export function idsDesTextesTraces(scene: Scene): Set<string> {
+  const ids = new Set<string>()
+  const devant: Boite[] = []
+  for (let i = scene.elements.length - 1; i >= 0; i--) {
+    const e = scene.elements[i]
+    const ok = e.genre === "texte" && !e.rotation && (e.opacite === undefined || e.opacite >= 1) && rvb(e.couleur) !== null && !devant.some(d => seCroisent(d, e))
+    if (ok) ids.add(e.id); else devant.push(e)
+  }
+  return ids
+}
+
+/**
+ * La scène réduite à ses textes à tracer, sur fond transparent, sans halo ni
+ * ombre (eux restent dans l'image) : ce que le moteur rend alors en tracés
+ * n'est QUE du texte, placé exactement comme dans l'image.
+ */
+export function sceneDesTextes(scene: Scene): Scene {
+  const ids = idsDesTextesTraces(scene)
+  const elements = scene.elements.filter(e => ids.has(e.id)).map(e => {
+    const { lueur: _l, ombre: _o, ...reste } = e
+    return reste
+  })
+  return { ...scene, fond: "transparent", elements }
+}
+
+export type Trace = { couleur: [number, number, number]; segments: Segment[] }
+/** Un pas de contour : aller, ligne, courbe de Bézier cubique, fermer. */
+export type Segment = { op: "m" | "l"; c: [number, number] } | { op: "c"; c: [number, number, number, number, number, number] } | { op: "h" }
+
+/** « M1 2L3 4Q5 6 7 8Z » → pas de contour (les courbes quadratiques deviennent cubiques) ; null si le tracé emploie autre chose. */
+export function segmentsDuTrace(d: string): Segment[] | null {
+  const jetons = d.match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g)
+  if (!jetons) return null
+  const sortie: Segment[] = []
+  let i = 0, x = 0, y = 0
+  const n = () => { const v = Number(jetons[i++]); if (!Number.isFinite(v)) throw new Error("nombre"); return v }
+  try {
+    while (i < jetons.length) {
+      const op = jetons[i++]
+      if (op === "M" || op === "L") { x = n(); y = n(); sortie.push({ op: op === "M" ? "m" : "l", c: [x, y] }) }
+      else if (op === "Q") {
+        const qx = n(), qy = n(), fx = n(), fy = n()
+        sortie.push({ op: "c", c: [x + (2 / 3) * (qx - x), y + (2 / 3) * (qy - y), fx + (2 / 3) * (qx - fx), fy + (2 / 3) * (qy - fy), fx, fy] })
+        x = fx; y = fy
+      } else if (op === "C") {
+        const c = [n(), n(), n(), n(), n(), n()] as [number, number, number, number, number, number]
+        sortie.push({ op: "c", c }); x = c[4]; y = c[5]
+      } else if (op === "Z" || op === "z") sortie.push({ op: "h" })
+      else return null
+    }
+  } catch { return null }
+  return sortie.length ? sortie : null
+}
+
+/**
+ * Les tracés de texte d'un SVG du moteur. N'est retenu qu'un `<path>` qui porte
+ * une couleur pleine et un tracé, rien d'autre : au moindre attribut de plus
+ * (transformation, filtre, masque), ce texte reste à l'image.
+ */
+export function tracesDuSvg(svg: string): Trace[] {
+  const sortie: Trace[] = []
+  for (const m of svg.matchAll(/<path\b([^>]*?)\/?>/g)) {
+    const attributs = [...m[1].matchAll(/([\w:-]+)="([^"]*)"/g)]
+    if (attributs.length !== 2) continue
+    const fill = attributs.find(a => a[1] === "fill")?.[2], d = attributs.find(a => a[1] === "d")?.[2]
+    const couleur = fill ? rvb(fill) : null, segments = d ? segmentsDuTrace(d) : null
+    if (couleur && segments) sortie.push({ couleur, segments })
+  }
+  return sortie
+}

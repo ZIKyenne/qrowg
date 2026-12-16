@@ -85,6 +85,7 @@
         "react-simple-maps": "^3.0.0",
         "recharts": "^3.8.1",
         "resend": "^6.12.4",
+        "satori": "0.25.0",
         "stripe": "^22.2.0",
         "svg2pdf.js": "2.9.0"
     }

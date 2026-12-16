@@ -21,7 +21,7 @@ import { FORMATS, PAPIERS, type PapierId, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
 import { pngRetourne } from "./pngTourne"
-import { FOND_PERDU_MM, avecFondsPerdus, modulesDuQr, planImprimeur, rvb } from "./impression"
+import { FOND_PERDU_MM, avecFondsPerdus, modulesDuQr, planImprimeur, rvb, sceneDesTextes, tracesDuSvg, type Trace } from "./impression"
 
 type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 300 | 400 | 600 | 700 | 900 }
 let polices: Police[] | null = null
@@ -86,6 +86,20 @@ export async function rendrePdfA4(scene: Scene, charger?: ChargeurDePhoto): Prom
 }
 
 /**
+ * LES TEXTES EN TRACÉS (v532) : la scène réduite à ses textes, rendue par le MÊME
+ * moteur que l'image (`satori`, à la version que Next embarque — voir la note de
+ * package.json dans la feuille de route) mais en contours au lieu de pixels.
+ * Les coordonnées sont celles de l'image rendue à `largeur` pixels.
+ */
+export async function tracesDesTextes(scene: Scene, largeur: number): Promise<Trace[]> {
+  const textes = sceneDesTextes(scene)
+  if (!textes.elements.length) return []
+  const { default: satori } = await import("satori")
+  const svg = await satori(<RenduScene scene={textes} largeur={largeur} polices={POLICES_SERVEUR} />, { width: largeur, height: Math.round((textes.h * largeur) / textes.w), fonts: chargerPolices(), embedFont: true })
+  return tracesDuSvg(svg)
+}
+
+/**
  * LE CHEVALET DE TABLE (v530) : une feuille A4, deux bandes à couper, chacune pliée
  * en deux faces A6. La face du haut est posée tête en bas : une fois la bande pliée
  * et posée sur sa tranche, les deux faces se lisent à l'endroit. La face est rendue
@@ -117,16 +131,20 @@ export async function rendrePdfChevalet(scene: Scene, charger?: ChargeurDePhoto)
  *   · L'image est rendue par le même moteur que l'aperçu, à 300 points par pouce.
  *   · Le QR est redessiné PAR-DESSUS en tracés : il reste net à n'importe quelle
  *     échelle, là où le PDF courant le sortait en pixels.
+ *   · Les TEXTES aussi (v532), lettre par lettre, avec le crénage et les
+ *     ligatures de leur police. Restent à l'image : un halo, une ombre (le texte
+ *     net est posé dessus), un texte tourné, translucide ou recouvert.
  *   · La page déclare son format fini et son fond perdu (TrimBox, BleedBox) : le
  *     logiciel d'imposition de l'imprimeur les lit.
- * Les textes restent dans l'image : le moteur ne donne pas leurs contours, et les
- * redessiner avec une autre bibliothèque perdrait le crénage et les ligatures.
  */
 export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger?: ChargeurDePhoto): Promise<Buffer> {
   const p = PAPIERS[papier]
   const parMm = scene.w / p.mm.w // px de scène par mm de papier
   const etendue = avecFondsPerdus(scene, FOND_PERDU_MM * parMm)
-  const png = await rendrePng(etendue, Math.round((p.rendu * etendue.w) / scene.w), charger)
+  const largeur = Math.round((p.rendu * etendue.w) / scene.w)
+  const png = await rendrePng(etendue, largeur, charger)
+  // Sans tracés, le fichier reste juste : les textes sont dans l'image, à 300 points par pouce.
+  const traces = await tracesDesTextes(etendue, largeur).catch(e => { console.error("[studio] textes en tracés indisponibles :", e instanceof Error ? e.message : e); return [] as Trace[] })
   const plan = planImprimeur(p.mm)
   const { jsPDF } = await import("jspdf")
   const pdf = new jsPDF({ unit: "mm", format: [plan.page.w, plan.page.h], orientation: "portrait", compress: true })
@@ -140,6 +158,19 @@ export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger
     if (r > 0) pdf.roundedRect(x, y, cote, cote, r, r, "F"); else pdf.rect(x, y, cote, cote, "F")
     pdf.setFillColor(...sombre)
     for (const m of modulesDuQr(e.qr.chemin)) pdf.rect(x + m.x * u, y + m.y * u, m.l * u, u, "F")
+  }
+  // Les textes : un pixel de l'image → des millimètres de la page.
+  const mm = plan.image.w / largeur
+  const X = (v: number) => plan.image.x + v * mm, Y = (v: number) => plan.image.y + v * mm
+  for (const t of traces) {
+    pdf.setFillColor(...t.couleur)
+    for (const s of t.segments) {
+      if (s.op === "m") pdf.moveTo(X(s.c[0]), Y(s.c[1]))
+      else if (s.op === "l") pdf.lineTo(X(s.c[0]), Y(s.c[1]))
+      else if (s.op === "c") pdf.curveTo(X(s.c[0]), Y(s.c[1]), X(s.c[2]), Y(s.c[3]), X(s.c[4]), Y(s.c[5]))
+      else pdf.close()
+    }
+    pdf.fill()
   }
   pdf.setDrawColor(0, 0, 0)
   pdf.setLineWidth(0.1)

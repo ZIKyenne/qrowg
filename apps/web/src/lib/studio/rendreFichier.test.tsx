@@ -11,9 +11,9 @@ import { describe, it, expect, vi } from "vitest"
 vi.mock("server-only", () => ({}))
 
 import { inflateSync, deflateSync } from "node:zlib"
-import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline } from "./rendreFichier"
+import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline, tracesDesTextes } from "./rendreFichier"
 import { pngRetourne } from "./pngTourne"
-import { avecFondsPerdus, modulesDuQr } from "./impression"
+import { avecFondsPerdus, modulesDuQr, sceneDesTextes } from "./impression"
 import { FORMATS } from "./scene"
 import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
@@ -379,7 +379,7 @@ describe("les papiers de l'affiche : A5, A3, chevalet de table", () => {
 })
 
 // ── v531 : le fichier pour l'imprimeur ──────────────────────────────────────
-describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR en tracés", () => {
+describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR et textes en tracés", () => {
   const m = MODELES.find(x => x.id === "directe-fermeture")!
   const scene = sceneDuProjet(m, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "" }, RF)
   /** Les flux du PDF, décompressés (jsPDF les compresse un par un). */
@@ -410,7 +410,7 @@ describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR en tra
     expect(r < 40 && g < 40 && bl < 40).toBe(true)
   }, 60_000)
 
-  it("A4 : une page de 230 × 317 mm qui déclare son format fini et son fond perdu, 300 points par pouce, le QR en tracés", async () => {
+  it("A4 : une page de 230 × 317 mm qui déclare son format fini et son fond perdu, 300 points par pouce, le QR et les textes en tracés", async () => {
     const pdf = await rendrePapier(scene, "imp_a4", chargeur)
     const texte = pdf.toString("latin1")
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
@@ -426,8 +426,21 @@ describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR en tra
     const modules = modulesDuQr(qr.qr!.chemin).length
     expect(modules).toBeGreaterThan(100)
     expect((contenu.match(/ re\n/g) ?? []).length).toBe(modules)
-    // Huit traits de coupe, et les quatre côtés droits du fond arrondi du QR.
-    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8 + 4)
+    // Les textes (v532) : chaque ligne de chaque texte est un contour rempli, pas à pas celui que rend le moteur.
+    const traces = await tracesDesTextes(avecFondsPerdus(scene, (3 * scene.w) / 210), 2551)
+    const lignes = scene.elements.filter(e => e.genre === "texte").reduce((n, e) => n + e.lignes.filter(l => l.trim()).length, 0)
+    expect(lignes).toBeGreaterThan(6)
+    expect(traces.length).toBe(lignes)
+    const pas = (op: string) => traces.reduce((n, t) => n + t.segments.filter(x => x.op === op).length, 0)
+    expect(pas("c")).toBeGreaterThan(500)
+    expect((contenu.match(/\nf\n/g) ?? []).length + (contenu.endsWith("\nf") ? 1 : 0)).toBeGreaterThanOrEqual(traces.length)
+    expect((contenu.match(/ m\n/g) ?? []).length).toBeGreaterThanOrEqual(pas("m"))
+    // Huit traits de coupe, les quatre côtés droits du fond arrondi du QR, et les segments droits des lettres.
+    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8 + 4 + pas("l"))
+    // Les courbes : celles des lettres, plus les quatre coins du fond du QR.
+    expect((contenu.match(/ c\n/g) ?? []).length).toBe(4 + pas("c"))
+    // La couleur du grand texte (crème de l'identité) est bien une couleur de remplissage du PDF.
+    expect(contenu).toMatch(/0\.95 0\.91 0\.84 rg/)
     expect(pdf.length).toBeLessThan(12 * 1024 * 1024)
   }, 180_000)
 
@@ -437,10 +450,43 @@ describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR en tra
     expect(pdf.toString("latin1")).toMatch(/\/Width 1819/)
   }, 120_000)
 
-  it("sans QR sur l'affiche : aucun tracé de QR, les traits de coupe seulement", async () => {
+  it("sans QR sur l'affiche : aucun tracé de QR — les traits de coupe et les lettres seulement", async () => {
     const sans = sceneDuProjet(m, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "", qr: "" }, RF)
     const contenu = flux(await rendrePapier(sans, "imp_a5", chargeur)).join("\n")
+    const traces = await tracesDesTextes(avecFondsPerdus(sans, (3 * sans.w) / 210), 1819)
     expect((contenu.match(/ re\n/g) ?? []).length).toBe(0)
-    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8)
+    expect((contenu.match(/ l\n/g) ?? []).length).toBe(8 + traces.reduce((n, t) => n + t.segments.filter(x => x.op === "l").length, 0))
   }, 120_000)
+
+  // Le tracé est posé PAR-DESSUS l'image : il doit tomber exactement sur le texte qu'elle porte.
+  // Les deux viennent du même moteur, mais de deux exemplaires (celui de Next, celui du projet) :
+  // si leurs versions divergent un jour, c'est ici que cela se voit.
+  it("les contours tombent sur les pixels : chaque ligne tracée couvre la même zone que le texte de l'image, au pixel près", async () => {
+    for (const id of ["directe-fermeture", "neon-fermeture", "retro-fermeture"]) {
+      const s = sceneDuProjet(MODELES.find(x => x.id === id)!, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "" }, RF)
+      const L = 1240
+      const traces = await tracesDesTextes(s, L)
+      expect(traces.length, id).toBeGreaterThan(6)
+      const { w, h, rgba } = lirePng(await rendrePng(sceneDesTextes(s), L, chargeur))
+      for (const [i, t] of traces.entries()) {
+        const xs: number[] = [], ys: number[] = []
+        for (const p of t.segments) if (p.op !== "h") { xs.push(p.c[p.c.length - 2]); ys.push(p.c[p.c.length - 1]) }
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
+        // L'encre de l'image sur les rangées du contour, 6 px plus large de chaque côté (pas plus haut ni plus bas :
+        // la ligne voisine y serait) : elle doit commencer et finir là où le contour commence et finit.
+        let ex0 = w, ex1 = -1, ey0 = h, ey1 = -1
+        for (let y = Math.max(0, Math.floor(y0)); y <= Math.min(h - 1, Math.ceil(y1) - 1); y++) {
+          for (let x = Math.max(0, Math.floor(x0) - 6); x <= Math.min(w - 1, Math.ceil(x1) + 6); x++) {
+            if (rgba[(y * w + x) * 4 + 3] > 96) { if (x < ex0) ex0 = x; if (x > ex1) ex1 = x; if (y < ey0) ey0 = y; if (y > ey1) ey1 = y }
+          }
+        }
+        const ecart = Math.max(Math.abs(ex0 - x0), Math.abs(ex1 + 1 - x1), Math.abs(ey0 - y0), Math.abs(ey1 + 1 - y1))
+        expect(ecart, `${id} ligne ${i} : contour ${[x0, y0, x1, y1].map(v => v.toFixed(1))} · image ${[ex0, ey0, ex1 + 1, ey1 + 1]}`).toBeLessThanOrEqual(1.5)
+      }
+    }
+  }, 120_000)
+
+  it("sans aucun texte à tracer, le moteur de contours n'est pas appelé", async () => {
+    expect(await tracesDesTextes({ ...scene, elements: scene.elements.filter(e => e.genre !== "texte") }, 800)).toEqual([])
+  })
 })
