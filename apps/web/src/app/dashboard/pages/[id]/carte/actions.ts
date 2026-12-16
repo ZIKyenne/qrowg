@@ -210,7 +210,7 @@ export async function importerCarte(pageId: string, titre: string, sections: Sec
 // Vague 1 : écrite depuis Ma carte, datée du jour du commerce, en ligne aussitôt.
 // La page n'a pas d'ardoise : on en pose une, juste avant sa carte. Règles
 // (plats vides, longueurs, prix, plafond) : ardoiseDuJour, pur et testé.
-export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise<{ ok: true; ardoise: ArdoiseVue } | { ok: false; phrase: string }> {
+export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise<{ ok: true; ardoise: ArdoiseVue; studio?: string | null } | { ok: false; phrase: string }> {
   if (!UUID_RE.test(pageId) || !Array.isArray(plats) || plats.length > PLATS_MAX * 3) return { ok: false, phrase: "Page introuvable." }
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -230,7 +230,8 @@ export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise
     const { data: fait, error: e2 } = await supabase.from("blocks").update({ content: r.content }).eq("id", bloc.id).select("id")
     if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
     if (!(await enLigne(supabase, pageId, page.slug, [bloc.id]))) return { ok: false, phrase: REFUS }
-    return { ok: true, ardoise: ardoiseDeLaPage([{ ...bloc, content: r.content }], now)! }
+    // Geste qui met l'ardoise en ligne tout de suite : le Studio en est averti (après la réponse) — v534.
+    return { ok: true, ardoise: ardoiseDeLaPage([{ ...bloc, content: r.content }], now)!, studio: await signalerPublication(pageId, "ma-carte") }
   }
 
   // Le fuseau des horaires de la page, s'il est réglé : la même journée pour les deux.
@@ -246,7 +247,7 @@ export async function ecrireArdoise(pageId: string, plats: PlatSaisi[]): Promise
     .insert({ page_id: pageId, type: TYPE_ARDOISE, position, is_visible: true, content: r.content }).select("id")
   if (e4 || !cree?.length) return { ok: false, phrase: REFUS }
   if (!(await enLigne(supabase, pageId, page.slug, [...decaler.map(d => d.id), (cree[0] as any).id]))) return { ok: false, phrase: REFUS }
-  return { ok: true, ardoise: ardoiseDeLaPage([{ id: (cree[0] as any).id, type: TYPE_ARDOISE, content: r.content, position, visible: true }], now)! }
+  return { ok: true, ardoise: ardoiseDeLaPage([{ id: (cree[0] as any).id, type: TYPE_ARDOISE, content: r.content, position, visible: true }], now)!, studio: await signalerPublication(pageId, "ma-carte") }
 }
 
 // ── Traduction de toute la carte (vague 2) ──────────────────────────────────

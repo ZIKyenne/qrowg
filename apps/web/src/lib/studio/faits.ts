@@ -19,6 +19,7 @@ import { dateChezLeCommerce, fuseauDuBloc, FUSEAU_DEFAUT } from "@/lib/heureDuCo
 import { DAY_KEYS, dayField, parseHourRanges } from "@/app/dashboard/builder/types"
 import { FERME, modeJourParJour } from "@/app/dashboard/builder/shared-renderer/models/horairesGalerieReseaux"
 import { soireesDeLaPage, type Soiree } from "./soirees"
+import { TYPE_ARDOISE, VALIDITE_PERMANENTE, etatArdoise, jourDuCommerce, platsDuJour } from "@/app/dashboard/builder/shared-renderer/models/platDuJour"
 
 export const TYPE_HORAIRES = "opening_hours"
 const JOUR_MS = 86_400_000
@@ -42,12 +43,31 @@ export type FaitsFermeture = {
 export type JourHoraire = { jour: number; texte: string; ouvert: boolean }
 export type FaitsHoraires = { jours: JourHoraire[]; note: string }
 
+/**
+ * L'ardoise du jour que la page MONTRE (v534) : celle d'aujourd'hui, ou une
+ * ardoise « jusqu'à nouvel ordre ». Une ardoise d'hier n'est plus affichée aux
+ * clients : elle n'est pas un fait.
+ */
+export type PlatDArdoise = { nom: string; prix: string }
+export type FaitsArdoise = {
+  /** Le jour qu'elle porte, « AAAA-MM-JJ » ; vide pour une ardoise permanente. */
+  date: string
+  titre: string
+  permanente: boolean
+  plats: PlatDArdoise[]
+}
+
 export type FaitsPublies = {
   v: 1
   fuseau: string
   fermeture: FaitsFermeture | null
   horaires: FaitsHoraires | null
   soirees: Soiree[]
+  /**
+   * L'ardoise du jour. ABSENTE (undefined) d'une photo prise avant la v534 : le
+   * Studio ne la connaissait pas, sa première lecture n'annonce rien.
+   */
+  ardoise?: FaitsArdoise | null
   /** Soirées à venir retirées de la page récemment : reconnues si elles reviennent (voir `apparier`). */
   retirees?: Soiree[]
 }
@@ -110,6 +130,22 @@ export function fermetureDuBloc(c: Record<string, any> | null | undefined, now: 
   return { debut: isoDuJour(p.debut), fin: isoDuJour(p.fin), reouverture: r ? isoDuJour(r) : null, texte }
 }
 
+/** L'ardoise que la page montre en ce moment : le premier bloc « Plat du jour » en ligne, s'il est du jour ou permanent. */
+export function ardoiseDesFaits(blocs: readonly BlocLu[], now: Date): FaitsArdoise | null {
+  const b = [...blocs].filter(x => x.type === TYPE_ARDOISE && visible(x)).sort(parPosition)[0]
+  const c = b?.content
+  if (!c) return null
+  const etat = etatArdoise(c, now)
+  if (etat !== "a_jour" && etat !== "permanente") return null
+  const permanente = String(c.validite || "") === VALIDITE_PERMANENTE
+  return {
+    date: permanente ? "" : jourDuCommerce(now, c),
+    titre: String(c.title || "").trim(),
+    permanente,
+    plats: platsDuJour(c).map(p => ({ nom: p.nom, prix: p.prix })),
+  }
+}
+
 /** Tous les faits que le Studio sait lire sur la page publiée. */
 export function faitsDeLaPage(blocs: readonly BlocLu[], now: Date): FaitsPublies {
   const h = blocHoraires(blocs)
@@ -120,5 +156,6 @@ export function faitsDeLaPage(blocs: readonly BlocLu[], now: Date): FaitsPublies
     fermeture: fermetureDuBloc(c, now),
     horaires: horairesDuBloc(c),
     soirees: soireesDeLaPage(blocs, now),
+    ardoise: ardoiseDesFaits(blocs, now),
   }
 }

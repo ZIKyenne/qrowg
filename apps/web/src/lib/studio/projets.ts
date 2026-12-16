@@ -30,13 +30,14 @@
 // Module PUR.
 
 import type { Changement, FaitsProgramme, Usage } from "./changements"
-import type { FaitsFermeture, FaitsHoraires } from "./faits"
+import type { FaitsArdoise, FaitsFermeture, FaitsHoraires } from "./faits"
 import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
 import type { FichierId, FormatId, Retouches } from "./scene"
 import { jourDepuisIso } from "./jours"
-import { CHAMPS_DE } from "./champs"
+import { CHAMPS_DE, LIGNES_DE_MENU } from "./champs"
+import { jourLisible } from "@/app/dashboard/builder/shared-renderer/models/platDuJour"
 
 export type FaitsProjet = Record<string, string>
 export type Conflit = { champ: string; studio: string; site: string }
@@ -81,6 +82,8 @@ export function champsDuSite(usage: Usage): string[] {
     return ["periode_type", "periode_debut", "periode_fin", "nombre", ...entrees, ...CHAMPS_IDENTITE]
   }
   if (usage === "horaires") return ["nombre", ...Array.from({ length: 7 }, (_, i) => [`h${i + 1}_jours`, `h${i + 1}_heures`]).flat(), "note", ...CHAMPS_IDENTITE]
+  // Le menu tiré de l'ardoise (v534) : son titre, son jour, ses lignes. La formule, le message restent au Studio.
+  if (usage === "menu") return ["surtitre", "quand", ...Array.from({ length: LIGNES_DE_MENU }, (_, i) => [`p${i + 1}_nom`, `p${i + 1}_prix`]).flat(), ...CHAMPS_IDENTITE]
   return CHAMPS_IDENTITE
 }
 /** Compatibilité : la liste fixe de l'étape 1. */
@@ -206,8 +209,25 @@ export function textesALire(usage: Usage, f: FaitsProjet): string[] {
 const NOUVELLES: readonly Usage[] = ["promo", "menu", "match", "concours", "privatisation", "annonce"]
 const HORS_LECTURE = new Set(["nom", "adresse", "instagram", "mention"])
 
+/**
+ * L'ardoise du jour en « Menu du jour » (v534) : une ligne par plat, son prix à
+ * côté. L'affiche porte `LIGNES_DE_MENU` lignes ; une ardoise plus longue garde les
+ * premières (le moteur le dit au gérant). Datée, elle porte son jour ; permanente,
+ * elle n'en porte pas.
+ */
+export function faitsDArdoise(a: FaitsArdoise, identite: Identite): FaitsProjet {
+  const jour = a.permanente || !a.date ? "" : jourLisible(a.date)
+  const f: FaitsProjet = {
+    surtitre: a.titre || "L'ardoise du jour", quand: jour ? jour[0].toUpperCase() + jour.slice(1) : "",
+    formule: "", message: "", mention: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram, logo: identite.logo,
+  }
+  for (let i = 0; i < LIGNES_DE_MENU; i++) { f[`p${i + 1}_nom`] = a.plats[i]?.nom ?? ""; f[`p${i + 1}_prix`] = a.plats[i]?.prix ?? "" }
+  return f
+}
+
 /** Les faits repris du site pour un changement (ce que la page dit maintenant). */
 export function faitsDuChangement(ch: Changement, identite: Identite): FaitsProjet | null {
+  if (ch.usage === "menu" && ch.apres) return ch.apres.plats.length ? faitsDArdoise(ch.apres, identite) : null
   if (ch.usage === "fermeture" && ch.apres) return faitsDeFermeture(ch.apres, identite)
   if (ch.usage === "soiree" && ch.apres) return faitsDeSoiree(ch.apres, identite, ch.avant)
   if (ch.usage === "programme" && ch.apres) return faitsDeProgramme(ch.apres, identite)
@@ -363,6 +383,13 @@ export function appliquerChangement(
   if (!existant) return { action: "creer", projet: projetNeuf({ ch, revision, identite, modeleId: modele.id, modeleVersion: modele.version, faits: nouveaux, mentionAlcool: opts.mentionAlcool }) }
 
   const champs = champsDuSite(ch.usage)
+  // L'ardoise d'un AUTRE jour (v534) : ses lignes remplacent celles d'hier, corrections comprises —
+  // une retouche faite hier sur le plat d'hier n'est pas un désaccord avec le plat d'aujourd'hui.
+  // Le titre corrigé au Studio, lui, est gardé.
+  if (ch.usage === "menu" && ch.champs.includes("date")) {
+    const duJour = champs.filter(c => c === "quand" || /^p\d+_/.test(c))
+    existant = { ...existant, faits: { ...existant.faits, ...Object.fromEntries(duJour.map(c => [c, existant!.faits_origine[c] ?? ""])) }, conflits: existant.conflits.filter(c => !duJour.includes(c.champ)) }
+  }
   const faits = { ...existant.faits }
   const conflits = existant.conflits.filter(c => !champs.includes(c.champ) || nouveaux[c.champ] === existant.faits_origine[c.champ])
   const nouveauxConflits: Conflit[] = []

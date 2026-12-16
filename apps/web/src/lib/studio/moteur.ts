@@ -28,7 +28,8 @@ import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { texteDeLEmail } from "@/lib/emailLayout"
 import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
-import { comparer, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
+import { CLE_ARDOISE, comparer, empreinteDeLArdoise, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
+import { LIGNES_DE_MENU } from "./champs"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
 import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
 import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
@@ -175,6 +176,16 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
       await admin.from("studio_sources").update({ revision: precedente, faits: src?.faits ?? null }).eq("page_id", pageId).eq("revision", revision)
       return { statut: "ignore", raison: "concurrence" }
     }
+    // L'ardoise d'aujourd'hui REMPLACE celle d'hier : une proposition de menu restée sans réponse
+    // ne s'empile pas sous la nouvelle (sinon dix jours d'ardoise = dix propositions).
+    if (retenus.some(c => c.usage === "menu")) {
+      const { data: anciennes } = await admin.from("studio_jobs").select("id, changements").eq("page_id", pageId).eq("statut", "a_confirmer").lt("revision", revision)
+      for (const a of (anciennes ?? []) as { id: string; changements: Changement[] | null }[]) {
+        const reste = (a.changements ?? []).filter(c => c.usage !== "menu")
+        if (reste.length === (a.changements ?? []).length) continue
+        await admin.from("studio_jobs").update(reste.length ? { changements: reste } : { statut: "ignore", erreur: "Remplacée par une ardoise plus récente." }).eq("id", a.id).eq("statut", "a_confirmer")
+      }
+    }
     return { statut: "tache", revision, tacheId: tache?.id ?? null, etat, changements: retenus }
   }
   return { statut: "ignore", raison: "concurrence" }
@@ -277,6 +288,13 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
       const debut = "Ce programme compte "
       projet.alertes = projet.alertes.filter(x => !x.startsWith(debut))
       if (n > ENTREES_MAX) projet.alertes = [...projet.alertes, `${debut}${n} soirées : l'affiche en montre ${ENTREES_MAX}, les premières du calendrier. Les autres restent annoncées sur votre page.`]
+    }
+    // Une ardoise plus longue que l'affiche : on le dit, au lieu de couper en silence.
+    if (ch.usage === "menu" && ch.apres) {
+      const n = ch.apres.plats.length
+      const debut = "Votre ardoise compte "
+      projet.alertes = projet.alertes.filter(x => !x.startsWith(debut))
+      if (n > LIGNES_DE_MENU) projet.alertes = [...projet.alertes, `${debut}${n} plats : l'annonce en montre ${LIGNES_DE_MENU}, les premiers. Les autres restent sur votre page.`]
     }
     // Une soirée DÉJÀ annoncée dont la date change : correction ou report ?
     // L'ancienne annonce n'est pas touchée ; la nouvelle date attend l'accord du gérant.
@@ -395,6 +413,9 @@ export const TENTATIVES_MAX = 4
  */
 export function toujoursVrai(ch: Changement, faits: FaitsPublies | null): boolean {
   if (!faits || ch.usage === "programme") return true
+  // L'ardoise : celle de la tâche doit être CELLE que la page montre encore (confirmer mardi
+  // la proposition de lundi ne ressort pas le menu de lundi).
+  if (ch.usage === "menu") return ch.cle === CLE_ARDOISE && !!ch.apres && empreinteDeLArdoise(faits.ardoise) === empreinteDeLArdoise(ch.apres)
   const present = ch.usage === "fermeture" ? faits.fermeture?.cle === ch.cle
     : ch.usage === "horaires" ? !!faits.horaires
     : (faits.soirees ?? []).some(s => s.cle === ch.cle)

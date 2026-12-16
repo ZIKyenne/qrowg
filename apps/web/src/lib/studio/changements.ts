@@ -21,13 +21,14 @@
 //    période (semaine ou mois selon l'étalement), en plus des packs par soirée.
 // Module PUR.
 
-import { isoDuJour, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
+import { isoDuJour, type FaitsArdoise, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
 import { apparier, type Soiree } from "./soirees"
 import { empreinteDesHoraires, empreinteDuJour } from "./horaires"
 
 /**
  * `plat`, `cocktail`, `recrutement`, et les sept annonces de la v529 (`promo` … `annonce`) :
- * créations à la demande (aucune source structurée sur la page). En base, `studio_projets.usage`
+ * créations à la demande (aucune source structurée sur la page). `menu` est les deux (v534) :
+ * écrit à la main, ou tiré de l'ardoise du jour de la page (clé `ardoise`). En base, `studio_projets.usage`
  * est un texte libre : un usage de plus ne demande aucune migration.
  */
 export type Usage = "fermeture" | "horaires" | "soiree" | "programme" | "plat" | "cocktail" | "recrutement"
@@ -47,7 +48,8 @@ export type Changement = { declenche?: "preparer" | "proposer" } & (
   | { usage: "fermeture"; cle: string; genre: Genre; avant: FaitsFermeture | null; apres: FaitsFermeture | null; champs: string[] }
   | { usage: "horaires"; cle: string; genre: Genre; avant: FaitsHoraires | null; apres: FaitsHoraires | null; champs: string[] }
   | { usage: "soiree"; cle: string; genre: Genre; avant: Soiree | null; apres: Soiree | null; champs: string[]; ambigu?: boolean }
-  | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] })
+  | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] }
+  | { usage: "menu"; cle: string; genre: Genre; avant: FaitsArdoise | null; apres: FaitsArdoise | null; champs: string[] })
 
 export type Comparaison = { faits: FaitsPublies; changements: Changement[]; premiere: boolean }
 
@@ -89,6 +91,30 @@ export function comparerHoraires(avant: FaitsHoraires | null, apres: FaitsHorair
   if (!apres) return [{ usage: "horaires", cle, genre: "suppression", avant, apres: null, champs: [] }]
   const champs = apres.jours.filter((j, i) => empreinteDuJour(avant?.jours[i]?.texte ?? "") !== empreinteDuJour(j.texte)).map(j => `jour${j.jour}`)
   return [{ usage: "horaires", cle, genre: avant ? "modification" : "ajout", avant, apres, champs }]
+}
+
+const memeTexte = (a: unknown, b: unknown) => { const x = signature(a), y = signature(b); return x === y }
+
+/** L'identité de l'ardoise dans le Studio : UNE annonce « Menu du jour » par page, réécrite chaque jour. */
+export const CLE_ARDOISE = "ardoise"
+
+/** Ce que l'ardoise dit aux clients : son jour, son titre, ses plats et leurs prix (ponctuation et casse à part). */
+export function empreinteDeLArdoise(a: FaitsArdoise | null | undefined): string {
+  if (!a || !a.plats.length) return ""
+  return [a.permanente ? "permanente" : a.date, signature(a.titre), ...a.plats.map(p => `${signature(p.nom)}=${signature(p.prix)}`)].join("|")
+}
+
+/**
+ * L'ardoise du jour : écrite, réécrite ou datée d'un autre jour, elle propose
+ * l'annonce « Menu du jour ». Une ardoise qui disparaît (celle d'hier, que la
+ * page ne montre plus) n'est PAS un changement : rien à dire aux clients.
+ */
+export function comparerArdoise(avant: FaitsArdoise | null, apres: FaitsArdoise | null): Changement[] {
+  if (!apres || empreinteDeLArdoise(avant) === empreinteDeLArdoise(apres)) return []
+  const champs = [...(avant && (avant.permanente ? "" : avant.date) === (apres.permanente ? "" : apres.date) ? [] : ["date"]),
+    ...(avant && memeTexte(avant.titre, apres.titre) ? [] : ["titre"]),
+    ...(avant && empreinteDeLArdoise({ ...avant, date: "", titre: "" }) === empreinteDeLArdoise({ ...apres, date: "", titre: "" }) ? [] : ["plats"])]
+  return [{ usage: "menu", cle: CLE_ARDOISE, genre: avant ? "modification" : "ajout", avant, apres, champs }]
 }
 
 /** Les champs d'une soirée qui comptent pour les clients (l'icône, l'ordre ne comptent pas). */
@@ -220,7 +246,9 @@ export function comparer(precedents: FaitsPublies | null, actuels: FaitsPublies,
   }
   const f = comparerFermeture(precedents.fermeture, actuels.fermeture, revision, aujourdhui)
   const s = comparerSoirees(precedents.soirees ?? [], actuels.soirees, revision, aujourdhui, precedents.retirees ?? [])
-  const changements = [...f.changements, ...comparerHoraires(precedents.horaires, actuels.horaires), ...s.changements]
+  // L'ardoise : une photo prise avant la v534 ne la connaissait pas — sa première lecture n'annonce rien.
+  const ardoise = precedents.ardoise === undefined ? [] : comparerArdoise(precedents.ardoise, actuels.ardoise ?? null)
+  const changements = [...f.changements, ...comparerHoraires(precedents.horaires, actuels.horaires), ...s.changements, ...ardoise]
     // Une fermeture « supprimée » parce qu'elle est terminée n'est pas un changement.
     .filter(c => !(c.usage === "fermeture" && c.genre === "suppression" && c.avant && c.avant.fin < aujourdhui))
     .filter(c => !(c.usage === "soiree" && c.genre === "suppression" && c.avant?.date && c.avant.date < aujourdhui))

@@ -207,9 +207,9 @@ describe("photos", () => {
 })
 
 describe("usages à la demande", () => {
-  it("jamais déclenchés par une publication ; préférences de modèles et formats lues", () => {
+  it("jamais déclenchés par une publication (sauf le menu, que l'ardoise du jour déclenche depuis la v534) ; préférences de modèles et formats lues", () => {
     const p = preferencesLues({ modeles: { plat: "directe-plat", cocktail: "inconnu" }, modes: { plat: "auto" } })
-    for (const u of USAGES_A_LA_MAIN) expect(declenchement(p, u, true)).toBe("rien")
+    for (const u of USAGES_A_LA_MAIN) expect(declenchement(p, u, true), u).toBe(u === "menu" ? "proposer" : "rien")
     expect(p.modeles).toMatchObject({ plat: "directe-plat", cocktail: "encadree-cocktail", recrutement: "encadree-recrutement" })
     expect(p.modes.plat).toBeUndefined()
     expect(p.formats.recrutement).toEqual(["post", "story", "a4"])

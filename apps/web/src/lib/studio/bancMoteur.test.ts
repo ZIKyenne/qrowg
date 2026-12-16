@@ -20,6 +20,7 @@ import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fe
 import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
 import { comparer } from "./changements"
 import { soireesDeLaPage } from "./soirees"
+import { ardoiseEcrite, ardoiseNeuve, type PlatSaisi } from "@/app/dashboard/builder/shared-renderer/models/ardoiseDuJour"
 
 const UNIQUES: Record<string, string[][]> = {
   studio_sources: [["page_id"]],
@@ -721,6 +722,123 @@ describe("Studio — horaires permanents", () => {
     expect((await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).projets).toEqual(r.projets)
     base.blocks = base.blocks.filter(b => b.id !== "b-h")
     expect(await preparerALaDemande(admin, PAGE, NOW, env, deps, "horaires")).toMatchObject({ projets: [], raison: "aucun_horaire" })
+  })
+})
+
+// v534 — le Studio lit la carte : l'ardoise du jour écrite dans Ma carte propose « Menu du jour ».
+describe("Studio — l'ardoise du jour", () => {
+  const MARDI = [{ nom: "Blanquette de veau", prix: "14 €", desc: "Riz pilaf" }, { nom: "Tarte tatin", prix: "6 €", desc: "" }]
+  const MERCREDI = [{ nom: "Pot-au-feu", prix: "15 €", desc: "" }, { nom: "Île flottante", prix: "6 €", desc: "" }, { nom: "Café gourmand", prix: "7 €", desc: "" }]
+  const ardoise = () => base.blocks.find(b => b.type === "plat_du_jour")
+  /** Le geste de Ma carte : l'ardoise écrite ou réécrite, datée du jour du commerce. */
+  function ecrire(plats: PlatSaisi[]) {
+    const b = ardoise()
+    const r = b ? ardoiseEcrite(b.content, plats, new Date()) : ardoiseNeuve(plats, new Date(), null)
+    if (!r.ok) throw new Error(r.phrase)
+    if (b) b.content = r.content
+    else base.blocks.push({ id: "b-ard", page_id: PAGE, type: "plat_du_jour", position: 2, is_visible: true, content: r.content })
+  }
+  const lendemain = () => vi.setSystemTime(new Date("2026-12-02T09:00:00Z"))
+  const menus = () => (base.studio_projets ?? []).filter(p => p.usage === "menu")
+  beforeEach(() => {
+    base.studio_preferences[0].modes = { fermeture: "auto", menu: "auto" }
+    base.studio_preferences[0].formats = { fermeture: ["story", "post", "a4"], menu: ["post", "story"] }
+  })
+
+  it("une ardoise déjà en ligne quand le Studio découvre la page : photographiée, rien n'est annoncé", async () => {
+    ecrire(MARDI)
+    expect(await publier()).toMatchObject({ statut: "premiere" })
+    expect(base.studio_sources[0].faits.ardoise).toEqual({ date: "2026-12-01", titre: "L'ardoise du jour", permanente: false, plats: [{ nom: "Blanquette de veau", prix: "14 €" }, { nom: "Tarte tatin", prix: "6 €" }] })
+    expect(menus()).toEqual([])
+  })
+
+  it("une photo prise avant la v534 ne connaissait pas l'ardoise : sa première lecture n'annonce rien, la suivante oui", async () => {
+    await publier()
+    delete base.studio_sources[0].faits.ardoise
+    ecrire(MARDI)
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(base.studio_sources[0].faits.ardoise.plats).toHaveLength(2)
+    ecrire([MARDI[0]])
+    expect(await publier()).toMatchObject({ statut: "tache" })
+    expect(menus()).toHaveLength(1)
+  })
+
+  it("ardoise écrite → « Menu du jour » : une ligne par plat, son prix, son jour ; les fichiers sont préparés", async () => {
+    await publier()
+    ecrire(MARDI)
+    const o = await publier()
+    expect(o).toMatchObject({ statut: "tache", etat: "en_file" })
+    expect((o as any).changements).toMatchObject([{ usage: "menu", cle: "ardoise", genre: "ajout", champs: ["date", "titre", "plats"] }])
+    expect(menus()).toHaveLength(1)
+    const p = menus()[0]
+    expect(p).toMatchObject({ source_type: "page", source_cle: `${PAGE}:ardoise`, version: 1, etat: "pret" })
+    expect(p.faits).toMatchObject({ surtitre: "L'ardoise du jour", quand: "Mardi 1 décembre", p1_nom: "Blanquette de veau", p1_prix: "14 €", p2_nom: "Tarte tatin", p2_prix: "6 €", p3_nom: "", formule: "", nom: "The Red Fish" })
+    expect(rendus.sort()).toEqual(["post", "story"])
+  })
+
+  it("réécrite le même jour → le MÊME projet, version 2 ; à la ponctuation près → rien", async () => {
+    await publier(); ecrire(MARDI); await publier()
+    ecrire([{ ...MARDI[0], prix: "13 €" }, MARDI[1]])
+    expect(await publier()).toMatchObject({ statut: "tache", changements: [{ usage: "menu", genre: "modification", champs: ["plats"] }] })
+    expect(menus()).toHaveLength(1)
+    expect(menus()[0]).toMatchObject({ version: 2 })
+    expect(menus()[0].faits.p1_prix).toBe("13 €")
+    ecrire([{ ...MARDI[0], nom: "blanquette de veau !", prix: "13€" }, MARDI[1]])
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(menus()[0]).toMatchObject({ version: 2 })
+  })
+
+  it("le lendemain : l'ardoise d'hier n'est plus montrée (rien à dire) ; celle du jour reprend le même projet, sans heurter les retouches d'hier", async () => {
+    await publier(); ecrire(MARDI); await publier()
+    // Hier, le gérant a retouché une ligne et le titre dans le Studio.
+    menus()[0].faits = { ...menus()[0].faits, p1_nom: "Blanquette de veau à l'ancienne", surtitre: "Le menu du midi" }
+    lendemain()
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(base.studio_sources[0].faits.ardoise).toBeNull()
+    expect(menus()[0]).toMatchObject({ version: 1, etat: "pret" })
+    ecrire(MERCREDI)
+    expect(await publier()).toMatchObject({ statut: "tache", changements: [{ usage: "menu", genre: "ajout" }] })
+    expect(menus()).toHaveLength(1)
+    const p = menus()[0]
+    expect(p).toMatchObject({ version: 2, etat: "pret", conflits: [] })
+    expect(p.faits).toMatchObject({ surtitre: "Le menu du midi", quand: "Mercredi 2 décembre", p1_nom: "Pot-au-feu", p2_nom: "Île flottante", p3_nom: "Café gourmand", p3_prix: "7 €" })
+  })
+
+  it("mode « Me proposer » : une proposition par ardoise — celle d'aujourd'hui remplace celle d'hier, et une vieille proposition ne ressort pas un vieux menu", async () => {
+    base.studio_preferences[0].modes = { menu: "proposer" }
+    await publier(); ecrire(MARDI)
+    const hier = await publier() as any
+    expect(hier).toMatchObject({ statut: "tache", etat: "a_confirmer" })
+    expect(menus()).toEqual([])
+    lendemain(); ecrire(MERCREDI)
+    const jour = await publier() as any
+    expect(jour).toMatchObject({ statut: "tache", etat: "a_confirmer" })
+    expect(base.studio_jobs.filter(t => t.statut === "a_confirmer").map(t => t.id)).toEqual([jour.tacheId])
+    expect(base.studio_jobs.find(t => t.id === hier.tacheId)).toMatchObject({ statut: "ignore" })
+    // Même confirmée de force, la proposition d'hier ne fabrique rien : la page ne montre plus ce menu.
+    base.studio_jobs.find(t => t.id === hier.tacheId)!.statut = "a_confirmer"
+    await executerTache(admin, hier.tacheId, new Date(), env, deps, { confirmee: true })
+    expect(menus()).toEqual([])
+    await executerTache(admin, jour.tacheId, new Date(), env, deps, { confirmee: true })
+    expect(menus()).toHaveLength(1)
+    expect(menus()[0].faits.p1_nom).toBe("Pot-au-feu")
+  })
+
+  it("une ardoise « jusqu'à nouvel ordre » : annoncée sans jour, et pas réannoncée le lendemain", async () => {
+    await publier(); ecrire(MARDI)
+    ardoise()!.content.validite = "Jusqu'à nouvel ordre"
+    await publier()
+    expect(menus()[0].faits.quand).toBe("")
+    lendemain()
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(menus()[0]).toMatchObject({ version: 1 })
+  })
+
+  it("réglée « Préparer sur demande » : l'ardoise ne déclenche rien", async () => {
+    base.studio_preferences[0].modes = { menu: "demande" }
+    await publier(); ecrire(MARDI)
+    expect(await publier()).toMatchObject({ statut: "tache", etat: "ignore", changements: [] })
+    expect(menus()).toEqual([])
   })
 })
 

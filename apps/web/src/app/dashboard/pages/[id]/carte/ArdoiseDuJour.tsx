@@ -11,7 +11,7 @@
 
 import { useRef, useState } from "react"
 import { Plus, X } from "lucide-react"
-import { Button } from "@/components/ui/Button"
+import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
@@ -19,7 +19,7 @@ import { limite } from "@/lib/limitesDeSaisie"
 import { formaterCommeAvant } from "@/app/dashboard/builder/shared-renderer/models/prixDeLaCarte"
 import { phraseArdoise, PLATS_MAX, type ArdoiseVue, type PlatSaisi } from "@/app/dashboard/builder/shared-renderer/models/ardoiseDuJour"
 
-export type EcrireArdoise = (plats: PlatSaisi[]) => Promise<{ ok: true; ardoise: ArdoiseVue } | { ok: false; phrase: string }>
+export type EcrireArdoise = (plats: PlatSaisi[]) => Promise<{ ok: true; ardoise: ArdoiseVue; studio?: string | null } | { ok: false; phrase: string }>
 
 const MUTED = "var(--muted)"
 const VIDE: PlatSaisi = { nom: "", prix: "", desc: "" }
@@ -37,6 +37,8 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
   const [lignes, setLignes] = useState<PlatSaisi[]>([VIDE])
   const [envoi, setEnvoi] = useState(false)
   const [refus, setRefus] = useState("")
+  // Studio QRowg (v534) : lien vers l'annonce « Menu du jour » proposée après ce geste (compte Multi-sites).
+  const [studio, setStudio] = useState<string | null>(null)
   const refPremier = useRef<HTMLInputElement>(null)
 
   const etat = ardoise?.etat ?? "vide"
@@ -57,7 +59,7 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
       .catch(() => ({ ok: false as const, phrase: "L'ardoise n'a pas pu être enregistrée. Réessayez." }))
     setEnvoi(false)
     if (!issue.ok) { setRefus(issue.phrase); if (!ouvert) toast.error(issue.phrase); return }
-    setArdoise(issue.ardoise); setOuvert(false)
+    setArdoise(issue.ardoise); setOuvert(false); setStudio(issue.studio ?? null)
     toast.success(enLigne ? "L'ardoise est en ligne pour aujourd'hui" : "Ardoise enregistrée : elle sera visible dès la publication de la page")
   }
 
@@ -72,6 +74,12 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
             color: visible ? "var(--success)" : etat === "perimee" ? "var(--warning)" : MUTED }}>{phrase}</p>
         </div>
 
+        {studio && !ouvert && (
+          <p role="status" data-ardoise-studio="" style={{ margin: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 13, color: "var(--ink)" }}>
+            Le Studio vous propose l&apos;annonce de ce menu.
+            <ButtonLink href={studio} size="sm" variant="secondary">Voir l&apos;annonce</ButtonLink>
+          </p>
+        )}
         {!ouvert && visible && ardoise && (
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>
             {ardoise.plats.map((p, i) => (

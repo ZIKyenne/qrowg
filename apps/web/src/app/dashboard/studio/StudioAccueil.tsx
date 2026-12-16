@@ -415,6 +415,10 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       const nom = s?.titre || "Soirée"
       return ({ ajout: `Soirée ajoutée : ${nom}`, modification: `Soirée modifiée : ${nom}`, annulation: `Soirée annulée : ${nom}`, report: `Soirée reportée : ${nom}`, suppression: `Soirée retirée de la page : ${nom}` } as Record<string, string>)[c.genre] ?? nom
     }
+    if (c.usage === "menu") {
+      const n = c.apres?.plats.length ?? 0
+      return `Ardoise du jour ${c.genre === "ajout" ? "écrite" : "réécrite"} : ${n} plat${n > 1 ? "s" : ""}`
+    }
     if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
     return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
   }

@@ -33,12 +33,13 @@ describe("sept annonces de plus", () => {
     expect(NOUVELLES).toEqual(["promo", "menu", "match", "avis", "concours", "privatisation", "annonce"])
     for (const u of NOUVELLES) {
       expect(USAGES_A_LA_MAIN, u).toContain(u)
-      expect(USAGES_ACTIFS, u).not.toContain(u)
+      // Le menu est aussi tiré de l'ardoise du jour (v534) : il est des deux listes.
+      if (u === "menu") expect(USAGES_ACTIFS).toContain(u); else expect(USAGES_ACTIFS, u).not.toContain(u)
       expect(LIBELLE_USAGE[u], u).toBeTruthy()
       expect(MODELES.filter(m => m.usage === u).map(m => m.id), u).toEqual(THEMES.map(t => `${t.id}-${u}`))
       expect(modele(MODELE_PAR_DEFAUT[u], u)?.formats, u).toEqual(["post", "story", "a4", "carre", "paysage"])
-      // Jamais préparée par une publication de la page : rien ne la décrit sur la page.
-      expect(declenchement(preferencesLues({ modes: { [u]: "auto" } }), u, true), u).toBe("rien")
+      // Jamais préparée par une publication de la page : rien ne la décrit sur la page — sauf le menu, que l'ardoise décrit.
+      expect(declenchement(preferencesLues({ modes: { [u]: "auto" } }), u, true), u).toBe(u === "menu" ? "preparer" : "rien")
       expect(preferencesLues({}).formats[u]!.length, u).toBeGreaterThan(0)
     }
     expect(USAGES_STUDIO).toHaveLength(14)

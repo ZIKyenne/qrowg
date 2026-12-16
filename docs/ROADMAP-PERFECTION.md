@@ -148,6 +148,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v531 — Studio : le fichier pour l'imprimeur** (étape 3, lot 3) : A5, A4, A3 avec fonds perdus de 3 mm, traits de coupe, TrimBox/BleedBox, image à 300 ppp et QR en tracés (`impression.ts`, `rendrePdfImprimeur`, papiers `imp_*`) ; textes encore en image ; `maxDuration = 60` sur la page de l'éditeur.
    **v532 — Studio : les textes en tracés** : dépendance `satori` 0.25.0 (la version de Next) ; dans le fichier d'imprimeur chaque ligne de texte est redessinée en contours par-dessus l'image (`sceneDesTextes`, `tracesDuSvg`, `tracesDesTextes`) ; alignement contour/image testé sur le vrai moteur.
    **v533 — Studio : le fichier d'imprimeur en CMJN** : image, textes et QR convertis par une table tirée du profil ISO Coated v2 300 % / FOGRA39 (`cmjn.ts`, `tableCmjn.ts`, `scripts/table-cmjn.py`) ; QR sombre au noir seul, traits de coupe en repérage ; pas de PDF/X.
+   **v534 — Studio : l'ardoise du jour propose « Menu du jour »** (étape 4, premier point) : `ardoiseDesFaits`, `comparerArdoise`, `faitsDArdoise` ; une annonce par page, réécrite chaque jour ; `menu` devient un usage déclenché par la page ET créable à la main ; `ecrireArdoise` prévient le Studio.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

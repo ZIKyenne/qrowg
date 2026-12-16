@@ -190,12 +190,12 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
       <details className="qd-carte" style={{ padding: 14 }}>
         <summary style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le modèle de chaque annonce</summary>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
-          {[...USAGES_ACTIFS, ...USAGES_A_LA_MAIN].map(u => (
+          {[...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])].map(u => (
             <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <Select label={LIBELLE_USAGE[u]} value={p.modeles[u]} onChange={e => setP({ ...p, modeles: { ...p.modeles, [u]: e.target.value } })}>
                 {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
               </Select>
-              {USAGES_A_LA_MAIN.includes(u) && formats(u)}
+              {USAGES_A_LA_MAIN.includes(u) && !USAGES_ACTIFS.includes(u) && formats(u)}
             </div>
           ))}
         </div>
