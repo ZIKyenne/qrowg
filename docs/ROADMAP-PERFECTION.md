@@ -147,6 +147,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v530 — Studio : les formats** (étape 3, lot 2) : carré 1080 × 1080 et écran 16:9 1920 × 1080 pour toutes les annonces (`composerEnPaysage` : le carré posé dans l'écran, photo à gauche de bord à bord) ; A5, A3 et chevalet de table tirés de l'affiche A4 à la demande (`PAPIERS`, `rendrePapier`, `pngTourne.ts`, `AutresPapiers.tsx`) ; aucune migration (`studio_exports.format` est du texte).
    **v531 — Studio : le fichier pour l'imprimeur** (étape 3, lot 3) : A5, A4, A3 avec fonds perdus de 3 mm, traits de coupe, TrimBox/BleedBox, image à 300 ppp et QR en tracés (`impression.ts`, `rendrePdfImprimeur`, papiers `imp_*`) ; textes encore en image ; `maxDuration = 60` sur la page de l'éditeur.
    **v532 — Studio : les textes en tracés** : dépendance `satori` 0.25.0 (la version de Next) ; dans le fichier d'imprimeur chaque ligne de texte est redessinée en contours par-dessus l'image (`sceneDesTextes`, `tracesDuSvg`, `tracesDesTextes`) ; alignement contour/image testé sur le vrai moteur.
+   **v533 — Studio : le fichier d'imprimeur en CMJN** : image, textes et QR convertis par une table tirée du profil ISO Coated v2 300 % / FOGRA39 (`cmjn.ts`, `tableCmjn.ts`, `scripts/table-cmjn.py`) ; QR sombre au noir seul, traits de coupe en repérage ; pas de PDF/X.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

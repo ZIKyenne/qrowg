@@ -20,7 +20,10 @@ import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
 import { FORMATS, PAPIERS, type PapierId, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
-import { pngRetourne } from "./pngTourne"
+import { deflateSync } from "node:zlib"
+import { pngRetourne, pixelsDuPng } from "./pngTourne"
+import { encreDuQr, part, pixelsEnCmjn, versCmjn, type Cmjn } from "./cmjn"
+import { PROFIL_CMJN } from "./tableCmjn"
 import { FOND_PERDU_MM, avecFondsPerdus, modulesDuQr, planImprimeur, rvb, sceneDesTextes, tracesDuSvg, type Trace } from "./impression"
 
 type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 300 | 400 | 600 | 700 | 900 }
@@ -136,6 +139,10 @@ export async function rendrePdfChevalet(scene: Scene, charger?: ChargeurDePhoto)
  *     net est posé dessus), un texte tourné, translucide ou recouvert.
  *   · La page déclare son format fini et son fond perdu (TrimBox, BleedBox) : le
  *     logiciel d'imposition de l'imprimeur les lit.
+ *   · TOUT est en CMJN (v533) — l'image, les textes, le QR — par la même table
+ *     (cmjn.ts) : plus aucune couleur d'écran dans le fichier. Le sombre neutre
+ *     d'un QR part au noir seul ; les traits de coupe sont dans les quatre encres
+ *     (couleur de repérage), comme le veut l'usage.
  */
 export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger?: ChargeurDePhoto): Promise<Buffer> {
   const p = PAPIERS[papier]
@@ -147,23 +154,26 @@ export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger
   const traces = await tracesDesTextes(etendue, largeur).catch(e => { console.error("[studio] textes en tracés indisponibles :", e instanceof Error ? e.message : e); return [] as Trace[] })
   const plan = planImprimeur(p.mm)
   const { jsPDF } = await import("jspdf")
+  declarerLeFormatCmjn(jsPDF.API as unknown as Record<string, unknown>)
   const pdf = new jsPDF({ unit: "mm", format: [plan.page.w, plan.page.h], orientation: "portrait", compress: true })
-  pdf.addImage(new Uint8Array(png), "PNG", plan.image.x, plan.image.y, plan.image.w, plan.image.h, undefined, "FAST")
+  pdf.setProperties({ subject: `CMJN — ${PROFIL_CMJN} (FOGRA39)` })
+  poserImageCmjn(pdf, png, plan.image)
+  const encre = (c: Cmjn) => pdf.setFillColor(part(c[0]), part(c[1]), part(c[2]), part(c[3]))
   for (const e of scene.elements) {
     if (e.genre !== "qr" || !e.qr) continue
     const clair = rvb(e.qr.clair), sombre = rvb(e.qr.sombre)
     if (!clair || !sombre) continue // couleur inattendue : le QR de l'image reste seul
     const x = plan.fini.x + e.x / parMm, y = plan.fini.y + e.y / parMm, cote = e.w / parMm, u = cote / e.qr.modules, r = e.rayon / parMm
-    pdf.setFillColor(...clair)
+    encre(versCmjn(...clair))
     if (r > 0) pdf.roundedRect(x, y, cote, cote, r, r, "F"); else pdf.rect(x, y, cote, cote, "F")
-    pdf.setFillColor(...sombre)
+    encre(encreDuQr(...sombre))
     for (const m of modulesDuQr(e.qr.chemin)) pdf.rect(x + m.x * u, y + m.y * u, m.l * u, u, "F")
   }
   // Les textes : un pixel de l'image → des millimètres de la page.
   const mm = plan.image.w / largeur
   const X = (v: number) => plan.image.x + v * mm, Y = (v: number) => plan.image.y + v * mm
   for (const t of traces) {
-    pdf.setFillColor(...t.couleur)
+    encre(versCmjn(...t.couleur))
     for (const s of t.segments) {
       if (s.op === "m") pdf.moveTo(X(s.c[0]), Y(s.c[1]))
       else if (s.op === "l") pdf.lineTo(X(s.c[0]), Y(s.c[1]))
@@ -172,7 +182,7 @@ export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger
     }
     pdf.fill()
   }
-  pdf.setDrawColor(0, 0, 0)
+  pdf.setDrawColor(1, 1, 1, 1) // repérage : les quatre encres, visibles sur chaque plaque
   pdf.setLineWidth(0.1)
   for (const [x1, y1, x2, y2] of plan.traits) pdf.line(x1, y1, x2, y2)
   // Les boîtes de la page, en points depuis le coin bas-gauche.
@@ -182,6 +192,38 @@ export async function rendrePdfImprimeur(scene: Scene, papier: PapierId, charger
   page.trimBox = boite(plan.fini)
   page.bleedBox = boite(plan.image)
   return Buffer.from(pdf.output("arraybuffer"))
+}
+
+/**
+ * L'image du moteur, convertie en CMJN et posée dans la page. jsPDF ne sait lire
+ * que des images d'écran : l'image est donc donnée déjà prête (quatre encres par
+ * pixel, compressées sans perte, chaque rangée notée par différence avec celle du
+ * dessus). jsPDF déclare toute image CMJN « inversée » (usage des JPEG d'Adobe) :
+ * les valeurs sont écrites inversées, pour que le lecteur les rétablisse.
+ */
+type PdfAImage = { addImage: (...a: unknown[]) => unknown; cmjnEnCours?: { w: number; h: number } }
+/** Apprend à jsPDF le format « CMJN » ; à faire AVANT de créer le document (il copie ses formats à sa création). */
+function declarerLeFormatCmjn(api: Record<string, unknown>): void {
+  if (typeof api.processCMJN === "function") return
+  api.processCMJN = function (this: PdfAImage, donnees: Uint8Array, index: number, alias: string) {
+    const d = this.cmjnEnCours
+    if (!d) throw new Error("Image CMJN sans dimensions.")
+    return { alias, index, data: Buffer.from(donnees.buffer, donnees.byteOffset, donnees.byteLength).toString("latin1"), width: d.w, height: d.h, colorSpace: "DeviceCMYK", bitsPerComponent: 8, filter: "FlateDecode", decodeParameters: `/Predictor 15 /Colors 4 /BitsPerComponent 8 /Columns ${d.w}` }
+  }
+}
+function poserImageCmjn(pdf: unknown, png: Buffer, place: { x: number; y: number; w: number; h: number }): void {
+  const { w, h, canaux, pixels } = pixelsDuPng(png)
+  const encres = pixelsEnCmjn(pixels, canaux), ligne = w * 4
+  const rangees = Buffer.alloc((ligne + 1) * h)
+  for (let y = 0; y < h; y++) {
+    const o = y * (ligne + 1), e = y * ligne
+    rangees[o] = 2 // « au-dessus » : la différence avec la rangée précédente
+    for (let x = 0; x < ligne; x++) rangees[o + 1 + x] = ((255 - encres[e + x]) - (y ? 255 - encres[e - ligne + x] : 0)) & 255
+  }
+  const flux = deflateSync(rangees, { level: 6 })
+  const doc = pdf as PdfAImage
+  doc.cmjnEnCours = { w, h }
+  try { doc.addImage(new Uint8Array(flux), "CMJN", place.x, place.y, place.w, place.h, "affiche") } finally { delete doc.cmjnEnCours }
 }
 
 /** L'affiche sur un autre papier (v530) : la même scène, une autre feuille. */

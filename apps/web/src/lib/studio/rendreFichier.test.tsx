@@ -14,6 +14,7 @@ import { inflateSync, deflateSync } from "node:zlib"
 import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline, tracesDesTextes } from "./rendreFichier"
 import { pngRetourne } from "./pngTourne"
 import { avecFondsPerdus, modulesDuQr, sceneDesTextes } from "./impression"
+import { versCmjn } from "./cmjn"
 import { FORMATS } from "./scene"
 import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
@@ -395,6 +396,25 @@ describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR et tex
     return sortie
   }
 
+  /** L'image CMJN du PDF, relue comme le ferait un lecteur : décompressée, rangées rétablies, valeurs désinversées. */
+  const imageCmjn = (pdf: Buffer) => {
+    const t = pdf.toString("latin1")
+    const tete = /\/Width (\d+)\n\/Height (\d+)\n\/ColorSpace \/DeviceCMYK\n\/Decode \[1 0 1 0 1 0 1 0\]\n\/BitsPerComponent 8\n\/DecodeParms <<\/Predictor 15 \/Colors 4 \/BitsPerComponent 8 \/Columns (\d+)>>/.exec(t)
+    expect(tete, "en-tête de l'image CMJN").not.toBeNull()
+    const w = +tete![1], h = +tete![2]
+    expect(+tete![3]).toBe(w)
+    const a = pdf.indexOf("stream\n", tete!.index) + 7, b = pdf.indexOf("endstream", a)
+    const brut = inflateSync(pdf.subarray(a, b)), ligne = w * 4
+    expect(brut.length).toBe((ligne + 1) * h)
+    const encres = new Uint8Array(ligne * h)
+    for (let y = 0; y < h; y++) {
+      expect(brut[y * (ligne + 1)]).toBe(2)
+      for (let x = 0; x < ligne; x++) encres[y * ligne + x] = (brut[y * (ligne + 1) + 1 + x] + (y ? encres[(y - 1) * ligne + x] : 0)) & 255
+    }
+    for (let i = 0; i < encres.length; i++) encres[i] = 255 - encres[i]
+    return { w, h, encres }
+  }
+
   it("le fond perdu est peint : la barre rouge de « Directe » dépasse le format fini, en haut, à gauche et en bas", async () => {
     const b = 18, k = 0.5
     const { w, h, rgba } = lirePng(await rendrePng(avecFondsPerdus(scene, b), Math.round((scene.w + 2 * b) * k), chargeur))
@@ -439,8 +459,27 @@ describe("le fichier pour l'imprimeur : fonds perdus, traits de coupe, QR et tex
     expect((contenu.match(/ l\n/g) ?? []).length).toBe(8 + 4 + pas("l"))
     // Les courbes : celles des lettres, plus les quatre coins du fond du QR.
     expect((contenu.match(/ c\n/g) ?? []).length).toBe(4 + pas("c"))
-    // La couleur du grand texte (crème de l'identité) est bien une couleur de remplissage du PDF.
-    expect(contenu).toMatch(/0\.95 0\.91 0\.84 rg/)
+    // CMJN (v533) : plus aucune couleur d'écran dans le fichier — ni dans les tracés, ni dans l'image.
+    expect(contenu).not.toMatch(/ (rg|RG)\n/)
+    expect(texte).not.toMatch(/DeviceRGB/)
+    expect(texte).toMatch(/\/ColorSpace \/DeviceCMYK/)
+    // Le crème des textes de l'identité (#F2E8D5), converti par la table.
+    const [cc, cm, cj, cn] = versCmjn(242, 232, 213).map(v => (v / 255).toFixed(2).replace(/0+$/, ""))
+    expect(contenu).toContain(`${cc} ${cm} ${cj} ${cn} k\n`)
+    // Le sombre du QR au noir seul ; les traits de coupe dans les quatre encres.
+    expect(contenu).toContain("0. 0. 0. 1. k\n")
+    expect(contenu).toContain("1. 1. 1. 1. K\n")
+    // L'image elle-même : ses pixels sont les encres de la scène. Dans le fond perdu, le rouge de la barre ;
+    // à l'opposé, le fond sombre de l'affiche.
+    const img = imageCmjn(pdf)
+    expect([img.w, img.h]).toEqual([2551, 3579])
+    const px = (x: number, y: number) => [...img.encres.subarray((y * img.w + x) * 4, (y * img.w + x) * 4 + 4)]
+    const proche = (a: number[], b: number[]) => a.every((v, i) => Math.abs(v - b[i]) <= 2)
+    expect(proche(px(4, 1800), versCmjn(200, 16, 46)), String(px(4, 1800))).toBe(true)
+    expect(proche(px(img.w - 5, 1800), versCmjn(11, 11, 11)), String(px(img.w - 5, 1800))).toBe(true)
+    let encreMax = 0
+    for (let i = 0; i < img.encres.length; i += 4 * 997) encreMax = Math.max(encreMax, img.encres[i] + img.encres[i + 1] + img.encres[i + 2] + img.encres[i + 3])
+    expect(encreMax / 2.55).toBeLessThanOrEqual(301)
     expect(pdf.length).toBeLessThan(12 * 1024 * 1024)
   }, 180_000)
 

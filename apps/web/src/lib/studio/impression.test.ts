@@ -119,6 +119,8 @@ describe("les fichiers d'imprimeur parmi les papiers", () => {
     expect(Math.round(PAPIERS.imp_a3.rendu / (297 / 25.4))).toBe(212)
     expect(PAPIERS.imp_a3.aide).toMatch(/210 points par pouce/)
     expect(PAPIERS.imp_a3.aide).not.toMatch(/300/)
+    // v533 : chacun dit que ses couleurs sont en CMJN, et ce que cela change à l'œil.
+    for (const p of imp) expect(PAPIERS[p].aide, p).toMatch(/CMJN.*plus sourdes qu'à l'écran/)
     expect(nomDeFichier("Menu du jour", "imp_a4", 3, "pdf")).toBe("menu-du-jour-imprimeur-a4-v3.pdf")
   })
 })
