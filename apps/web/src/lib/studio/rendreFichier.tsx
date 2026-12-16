@@ -17,9 +17,10 @@ import { ImageResponse } from "next/og"
 import { POLICES_EMBARQUEES } from "./policesEmbarquees"
 import { POLICES } from "./typo"
 import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
-import { FORMATS, type Scene } from "./scene"
+import { FORMATS, PAPIERS, type PapierId, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
+import { pngRetourne } from "./pngTourne"
 
 type Police = { name: string; data: Buffer; style: "normal" | "italic"; weight: 300 | 400 | 600 | 700 | 900 }
 let polices: Police[] | null = null
@@ -83,7 +84,45 @@ export async function rendrePdfA4(scene: Scene, charger?: ChargeurDePhoto): Prom
   return Buffer.from(pdf.output("arraybuffer"))
 }
 
-export async function rendreFichier(scene: Scene): Promise<{ octets: Buffer; type: string; extension: "png" | "pdf" }> {
+/**
+ * LE CHEVALET DE TABLE (v530) : une feuille A4, deux bandes à couper, chacune pliée
+ * en deux faces A6. La face du haut est posée tête en bas : une fois la bande pliée
+ * et posée sur sa tranche, les deux faces se lisent à l'endroit. La face est rendue
+ * une fois (200 ppp en A6), puis ses pixels sont retournés (`pngRetourne`) : le
+ * moteur ne sait pas tourner une scène entière, le QR en disparaissait. Un trait
+ * vertical dit où couper, un trait horizontal où plier.
+ */
+export async function rendrePdfChevalet(scene: Scene, charger?: ChargeurDePhoto): Promise<Buffer> {
+  const endroit = await rendrePng(scene, Math.floor(PAPIERS.chevalet.rendu / 2), charger)
+  const envers = pngRetourne(endroit)
+  const { jsPDF } = await import("jspdf")
+  const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true })
+  const w = 105, h = 148.5
+  for (const x of [0, w]) {
+    pdf.addImage(new Uint8Array(envers), "PNG", x, 0, w, h, "envers", "FAST")
+    pdf.addImage(new Uint8Array(endroit), "PNG", x, h, w, h, "endroit", "FAST")
+  }
+  pdf.setDrawColor(128, 128, 128)
+  pdf.setLineWidth(0.2)
+  pdf.line(w, 0, w, 297) // couper
+  pdf.setLineDashPattern([2, 2], 0)
+  pdf.line(0, h, 210, h) // plier
+  return Buffer.from(pdf.output("arraybuffer"))
+}
+
+/** L'affiche sur un autre papier (v530) : la même scène, une autre feuille. */
+export async function rendrePapier(scene: Scene, papier: PapierId, charger?: ChargeurDePhoto): Promise<Buffer> {
+  if (papier === "chevalet") return rendrePdfChevalet(scene, charger)
+  const p = PAPIERS[papier]
+  const png = await rendrePng(scene, p.rendu, charger)
+  const { jsPDF } = await import("jspdf")
+  const pdf = new jsPDF({ unit: "mm", format: p.feuille, orientation: "portrait", compress: true })
+  pdf.addImage(new Uint8Array(png), "PNG", 0, 0, p.mm.w, p.mm.h, undefined, "FAST")
+  return Buffer.from(pdf.output("arraybuffer"))
+}
+
+export async function rendreFichier(scene: Scene, papier?: PapierId): Promise<{ octets: Buffer; type: string; extension: "png" | "pdf" }> {
+  if (papier) return { octets: await rendrePapier(scene, papier), type: "application/pdf", extension: "pdf" }
   if (FORMATS[scene.format].sortie === "pdf") return { octets: await rendrePdfA4(scene), type: "application/pdf", extension: "pdf" }
   return { octets: await rendrePng(scene), type: "image/png", extension: "png" }
 }

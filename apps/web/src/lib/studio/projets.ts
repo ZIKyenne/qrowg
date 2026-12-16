@@ -34,7 +34,7 @@ import type { FaitsFermeture, FaitsHoraires } from "./faits"
 import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
-import type { FormatId, Retouches } from "./scene"
+import type { FichierId, FormatId, Retouches } from "./scene"
 import { jourDepuisIso } from "./jours"
 import { CHAMPS_DE } from "./champs"
 
@@ -86,8 +86,8 @@ export function champsDuSite(usage: Usage): string[] {
 /** Compatibilité : la liste fixe de l'étape 1. */
 export const CHAMPS_DU_SITE: Partial<Record<Usage, string[]>> = { fermeture: champsDuSite("fermeture"), soiree: champsDuSite("soiree") }
 
-export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche" }
-export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", legende: "Légende" }
+export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche", carre: "carre", paysage: "ecran" }
+export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", carre: "Post carré", ecran: "Écran du bar (16:9)", legende: "Légende" }
 
 export const MENTION_ALCOOL = "L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
 
@@ -539,9 +539,9 @@ export function fileDesAnnonces(lignes: readonly LigneRappel[], projets: Readonl
 const propre = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 /** Nom de fichier lisible : `annees-80-90-story-rappel-v2.png`, `programme-decembre-story-2sur3-v1.png`. */
-export function nomDeFichier(base: string, format: FormatId, version: number, extension: "png" | "pdf", ecran = 1, ecrans = 1): string {
+export function nomDeFichier(base: string, format: FichierId, version: number, extension: "png" | "pdf", ecran = 1, ecrans = 1): string {
   const b = propre(base).slice(0, 50).replace(/-$/, "") || "creation"
-  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4" }[format]
+  const suffixe = { story: "story", rappel: "story-rappel", post: "post", a4: "affiche-a4", carre: "carre", paysage: "ecran-16x9", a5: "affiche-a5", a3: "affiche-a3", chevalet: "chevalet-de-table" }[format]
   return `${b}-${suffixe}${ecrans > 1 ? `-${ecran}sur${ecrans}` : ""}-v${version}.${extension}`
 }
 

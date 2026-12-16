@@ -316,7 +316,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // geste de publication ; « Agrandir l'aperçu » montre le visuel entier. Dans Style, on touche les éléments : plus grand.
   const largeurApercu = mobile
     ? Math.max(120, Math.floor(Math.min(340, ecran - 32, (hauteur * (panneau === "mise_en_page" ? 0.46 : 0.3) * FORMATS[format].w) / FORMATS[format].h)))
-    : Math.floor(Math.min(format === "post" || format === "a4" ? 420 : 340, ((hauteur - 140) * FORMATS[format].w) / FORMATS[format].h))
+    : Math.floor(Math.min(format === "paysage" ? 620 : format === "post" || format === "a4" || format === "carre" ? 420 : 340, ((hauteur - 140) * FORMATS[format].w) / FORMATS[format].h))
   const bloquantsDe = (f: FormatId, n: number) => modifie ? [] : controlesDeScene(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: n, aConfirmer: serveur.a_confirmer }))
     .filter(a => a.niveau === "bloquant").map(a => a.phrase)
   const elementsEditables = elementsDuFormat(modeleCourant, format, local.faits).filter(e => (e.genre === "texte" || e.genre === "photo" || e.genre === "qr" || e.genre === "dessin") && !e.verrouille)
@@ -490,7 +490,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   )
 
   // La fenêtre « Agrandir l'aperçu » : le visuel entier, aux proportions du format, sans recadrage.
-  const largeurAgrandie = Math.max(160, Math.floor(Math.min(mobile ? ecran - 32 : 560, ((hauteur - (mobile ? 170 : 200)) * FORMATS[format].w) / FORMATS[format].h)))
+  const largeurAgrandie = Math.max(160, Math.floor(Math.min(mobile ? ecran - 32 : format === "paysage" ? 900 : 560, ((hauteur - (mobile ? 170 : 200)) * FORMATS[format].w) / FORMATS[format].h)))
   const fenetreAgrandie = (
     <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}${serveur.alcool ? ` · version ${serveur.version}` : ""}`} maxWidth={largeurAgrandie + 48}
       footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setAgrandi(false)}>Fermer</Button>}>

@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge"
 import { Input } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
 import { LienGeste } from "./LienGeste"
+import { AutresPapiers } from "./AutresPapiers"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
@@ -108,15 +109,15 @@ export function PanneauPublier(c: PublierProps) {
           // Le déclarer publié (ou revenir en arrière).
           const actionPublie = (doree: boolean) => s && !passee ? (
             aDeclarer
-              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : "C'est publié"}</Button>
+              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : f === "paysage" ? "C'est à l'écran" : "C'est publié"}</Button>
               : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
           ) : null
           return (
             <li key={f} data-cible={`format:${f}`} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
               {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
               <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
-                style={{ flexShrink: 0, width: 56, display: "flex", justifyContent: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
-                <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : 52} polices={POLICES_APERCU} />
+                style={{ flexShrink: 0, width: 56, minHeight: 44, display: "flex", justifyContent: "center", alignItems: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
+                <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : f === "paysage" ? 56 : 52} polices={POLICES_APERCU} />
               </button>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -145,6 +146,10 @@ export function PanneauPublier(c: PublierProps) {
                   <Switch label="Fond blanc" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={clair => { setFormat("a4"); setSelection(null); photoEtQr({ papier: clair ? "clair" : "" }) }} />
                   Imprimez en A4, puis testez le QR.
                 </span>
+              )}
+              {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
+              {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
+                <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} />
               )}
               {/* P2.2 : « Prévoir pour… » — le jour où publier la story d'annonce, choisi par le gérant. */}
               {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {

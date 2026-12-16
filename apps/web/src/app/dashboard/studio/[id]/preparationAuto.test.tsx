@@ -51,22 +51,29 @@ const lienA4 = () => [...hote.querySelectorAll<HTMLAnchorElement>("a")].find(a =
 const bouton = (nom: string) => [...hote.querySelectorAll<HTMLElement>('button, [role="tab"]')].find(b => b.textContent?.trim() === nom)
 
 describe("les fichiers se préparent tout seuls", () => {
-  it("à l'ouverture, le fichier manquant est préparé sans rien demander, avec une progression, puis il se télécharge", async () => {
+  it("à l'ouverture, les fichiers manquants sont préparés sans rien demander, l'un après l'autre, avec une progression, puis ils se téléchargent", async () => {
     let rendre: () => void = () => {}
     actions.exporter.mockImplementation(() => new Promise(r => { rendre = () => r(PRET) }))
     const c = await monter()
     expect(actions.exporter, "pas avant le court calme").not.toHaveBeenCalled()
     expect(lienA4()).toBeUndefined()
     await patienter(DELAI_PREPARATION + 300)
+    // Trois fichiers manquent depuis la v530 : le carré, l'écran 16:9 et l'affiche — dans l'ordre de l'éditeur, un seul à la fois.
     expect(actions.exporter).toHaveBeenCalledTimes(1)
-    expect(actions.exporter.mock.calls[0]).toEqual([c.projet.id, "a4", false, 1, true]) // `true` : le plafond des préparations automatiques
-    expect(hote.querySelector("[data-preparation]")?.textContent).toMatch(/0 sur 1/)
+    expect(actions.exporter.mock.calls[0]).toEqual([c.projet.id, "carre", false, 1, true]) // `true` : le plafond des préparations automatiques
+    expect(hote.querySelector("[data-preparation]")?.textContent).toMatch(/0 sur 3/)
     expect(texte()).toMatch(/En cours…/)
+    await act(async () => { rendre() }); await images()
+    expect(actions.exporter.mock.calls[1]).toEqual([c.projet.id, "paysage", false, 1, true])
+    expect(hote.querySelector("[data-preparation]")?.textContent).toMatch(/1 sur 3/)
+    await act(async () => { rendre() }); await images()
+    expect(actions.exporter.mock.calls[2]).toEqual([c.projet.id, "a4", false, 1, true])
+    expect(lienA4(), "pas encore").toBeUndefined()
     await act(async () => { rendre() }); await images()
     expect(hote.querySelector("[data-preparation]"), "la progression s'efface une fois fini").toBeNull()
     expect(lienA4(), "l'affiche se télécharge, sans avoir rafraîchi la page").toBeTruthy()
     await patienter(DELAI_PREPARATION + 500)
-    expect(actions.exporter, "rien à refaire").toHaveBeenCalledTimes(1)
+    expect(actions.exporter, "rien à refaire").toHaveBeenCalledTimes(3)
   }, 30000)
 
   it("un échec ne boucle pas et ne dit rien : une seule tentative par version, le bouton reste pour réessayer", async () => {
@@ -93,7 +100,8 @@ describe("les fichiers se préparent tout seuls", () => {
     expect(actions.exporter).not.toHaveBeenCalled()
     await act(async () => { bouton("Publier")!.click() }); await images()
     await patienter(DELAI_PREPARATION + 300)
-    expect(actions.exporter).toHaveBeenCalledTimes(1)
+    // Le carré, l'écran 16:9 et l'affiche.
+    expect(actions.exporter).toHaveBeenCalledTimes(3)
   }, 30000)
 
   it("une annonce retirée de la page ne prépare rien", async () => {

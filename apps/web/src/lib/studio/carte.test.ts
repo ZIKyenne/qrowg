@@ -99,6 +99,13 @@ describe("galerie : un modèle par style et par annonce", () => {
       const sans = sceneDuProjet(m, f, { ...DENSE.plat, photo: "" }, RF)
       expect(avec.elements.find(e => e.id === "photo")?.photo?.src).toBe(`${STOCK}a/b.jpg`)
       expect(sans.elements.some(e => e.genre === "photo")).toBe(false)
+      // Sur l'écran 16:9, la photo ne pousse pas le titre : elle prend la gauche, l'annonce se range à droite.
+      if (f === "paysage") {
+        const ph = avec.elements.find(e => e.id === "photo")!
+        expect(ph.x).toBe(0)
+        expect(avec.elements.find(e => e.id === "titre")!.x).toBeGreaterThanOrEqual(ph.x + ph.w)
+        continue
+      }
       expect(sans.elements.find(e => e.id === "titre")!.y).toBeLessThan(avec.elements.find(e => e.id === "titre")!.y)
     }
   })

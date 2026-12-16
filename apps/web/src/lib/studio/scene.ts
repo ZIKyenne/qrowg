@@ -20,7 +20,7 @@ import { couleurQuiTient } from "./papier"
 import { couperALaLargeur, largeurDe } from "./chasse"
 import { dessinDe } from "./dessins"
 
-export type FormatId = "story" | "post" | "rappel" | "a4"
+export type FormatId = "story" | "post" | "rappel" | "a4" | "carre" | "paysage"
 
 export type DefFormat = {
   id: FormatId
@@ -41,8 +41,29 @@ export const FORMATS: Record<FormatId, DefFormat> = {
   rappel: { id: "rappel", libelle: "Story rappel", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
   post: { id: "post", libelle: "Post", w: 1080, h: 1350, sortie: "png", rendu: { w: 1080, h: 1350 }, zoneHaut: 0, zoneBas: 0 },
   a4: { id: "a4", libelle: "Affiche A4", w: 1240, h: 1754, sortie: "pdf", rendu: { w: 1654, h: 2339 }, zoneHaut: 0, zoneBas: 0 },
+  // v530 : le carré (fil et annonces) et le paysage 16:9 (l'écran du bar).
+  carre: { id: "carre", libelle: "Carré", w: 1080, h: 1080, sortie: "png", rendu: { w: 1080, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
+  paysage: { id: "paysage", libelle: "Écran 16:9", w: 1920, h: 1080, sortie: "png", rendu: { w: 1920, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
 }
 export const FORMAT_IDS = Object.keys(FORMATS) as FormatId[]
+
+/**
+ * LES PAPIERS DE L'AFFICHE (v530) : la même scène que l'affiche A4, posée sur une
+ * autre feuille. Ce ne sont pas des formats de l'éditeur — rien ne s'y retouche à
+ * part : ils se tirent de l'A4, à la demande. Le chevalet est une feuille A4 à
+ * couper en deux bandes et à plier : deux chevalets, deux faces A6 chacun.
+ */
+export type PapierId = "a5" | "a3" | "chevalet"
+export type DefPapier = { id: PapierId; libelle: string; /** La feuille, en mm. */ feuille: "a5" | "a4" | "a3"; mm: { w: number; h: number }; /** Largeur du rendu, en px. */ rendu: number; aide: string }
+export const PAPIERS: Record<PapierId, DefPapier> = {
+  a5: { id: "a5", libelle: "A5", feuille: "a5", mm: { w: 148, h: 210 }, rendu: 1654, aide: "Pour un comptoir ou une vitrine." },
+  a3: { id: "a3", libelle: "A3", feuille: "a3", mm: { w: 297, h: 420 }, rendu: 2339, aide: "À faire imprimer : la plupart des imprimantes s'arrêtent au A4." },
+  chevalet: { id: "chevalet", libelle: "Chevalet de table", feuille: "a4", mm: { w: 210, h: 297 }, rendu: 1654, aide: "Une feuille A4 : coupez-la en deux bandes, pliez chaque bande. Deux chevalets à poser sur les tables." },
+}
+export const PAPIER_IDS = Object.keys(PAPIERS) as PapierId[]
+export const estUnPapier = (v: unknown): v is PapierId => typeof v === "string" && Object.hasOwn(PAPIERS, v)
+/** Tout ce qui peut devenir un fichier : un format de l'éditeur, ou un papier tiré de l'affiche. */
+export type FichierId = FormatId | PapierId
 
 export type Role = "fond" | "surface" | "texte" | "primaire" | "accent" | "discret"
 

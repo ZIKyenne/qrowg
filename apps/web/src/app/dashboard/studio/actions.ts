@@ -24,7 +24,7 @@ import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { modele, changerDeModele } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, refusDeLEcheanceDeStory, confirmerFait, deciderRetrait, etatDuProjet, publicationPossible, resoudreConflit, supportsAttendus, type DecisionRetrait, type Projet } from "@/lib/studio/projets"
 import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
-import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
+import { FORMAT_IDS, estUnPapier, type FichierId, type FormatId } from "@/lib/studio/scene"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee } from "@/lib/studio/photoImportee"
@@ -305,13 +305,14 @@ export async function genererExport(projetId: string, format: string, relancer =
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   if (!o.p.actif) return REFUS_FORMULE
-  if (!FORMAT_IDS.includes(format as FormatId)) return { ok: false, phrase: "Format inconnu." }
+  // Un papier (A5, A3, chevalet) se tire de l'affiche à la demande : jamais par la préparation automatique.
+  if (!FORMAT_IDS.includes(format as FormatId) && !(estUnPapier(format) && !auto)) return { ok: false, phrase: "Format inconnu." }
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > 99) return { ok: false, phrase: "Écran inconnu." }
   // Comme la préparation groupée (assurerExportsDuProjet) : rien ne se rend pour ce qui n'est plus annoncé.
   if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
   if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
   if (!(await (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60)))) return REFUS_DEBIT
-  const r = await assurerExport(o.e.admin, projetId, format as FormatId, {}, relancer, ecran)
+  const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, relancer, ecran)
   revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
 }

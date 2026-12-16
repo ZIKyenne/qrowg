@@ -8,7 +8,7 @@ import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import { Apercu, faitsDExemple } from "@/app/dashboard/studio/GalerieDesStyles"
 import { IDENTITE, IDENTITE_2 } from "../studio/fixtures"
 
-const LARGEUR: Record<FormatId, number> = { story: 96, rappel: 96, post: 150, a4: 120 } as Record<FormatId, number>
+const LARGEUR: Record<FormatId, number> = { story: 96, rappel: 96, post: 150, a4: 120, carre: 150, paysage: 267 }
 
 /** Un logo d'essai (disque clair sur fond rouge), en données inline : aucun réseau. */
 const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAABM0lEQVR4nO3cwVFDMRBEQYfgSMg/BKfhDLhwdwYuQLs7+6GrXgCaPku6Pe4fetMtfoLlAQIECBCgxQECBAgQoMUBAgQIEKDFAQJ0XaCvz+f3+0dAP3KJS80BHbqkpIaAynXGjNqBmmjGmHqBBnS6jbqAxmi6mVqAIjpNRvVAQZ0Oo2KguE65USVQ3KXDCNAUUFykyagGKG7RZwSoHyiu0Gp0ChTf320ECFAQKL58wAgQoBRQfPOMESBAgAABArQhQIAAAQK0OECAAP0poGsZ/XojIEBBoKsYnQwEBCgLtN/ocJ3bHYA2AO00KtnljiKgPUB7jAoXuWk/DuStxl6jjiHei0WBvDgMMw2c3KvnNUBVUsOn9fPCYqBLBAgQIECAFgcIECBAgBYHCBAgQIAWBwjQWS/gYA8J4FfHugAAAABJRU5ErkJggg=="
@@ -29,7 +29,7 @@ function photoDEssai(): string {
   return c.toDataURL("image/png")
 }
 
-export default function Planche({ style, logo, zoom = 1, photo, place, effet, claire }: { style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string; /** L'autre page d'essai : fond clair. */ claire?: boolean }) {
+export default function Planche({ style, logo, zoom = 1, photo, place, effet, claire, formats }: { style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string; /** L'autre page d'essai : fond clair. */ claire?: boolean; /** Seulement ces formats (« carre,paysage »). */ formats?: string }) {
   const [src, setSrc] = useState("")
   useEffect(() => { if (photo) setSrc(photoDEssai()) }, [photo])
   const avecPhoto = (f: Record<string, string>) => (src ? { ...f, photo: src, ...(place ? { photo_place: place } : {}), ...(effet ? { photo_effet: effet } : {}) } : f)
@@ -44,7 +44,7 @@ export default function Planche({ style, logo, zoom = 1, photo, place, effet, cl
           return [modele(`${t.id}-${u}`, u)].map(m => m && (
             <section key={m.id} style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
               <span style={{ width: 90, fontSize: 11, flexShrink: 0 }}>{LIBELLE_USAGE[u]}</span>
-              {formatsDansLOrdre(m.formats).map(f => (
+              {formatsDansLOrdre(m.formats).filter(f => !formats || formats.split(",").includes(f)).map(f => (
                 <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
                   <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={avecPhoto(faitsDExemple(u, identite))} largeur={(LARGEUR[f] ?? 120) * zoom} />
                   <figcaption style={{ fontSize: 9 }}>{FORMATS[f].libelle}</figcaption>

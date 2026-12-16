@@ -80,7 +80,7 @@ export function aVenir<T extends { usage: string; faits: Record<string, string |
 export const echeanceCourte = (dans: number) => (dans <= 0 ? "Aujourd'hui" : dans === 1 ? "Demain" : `Dans ${dans} j`)
 
 /** L'ordre de lecture des formats : ce qu'on publie d'abord, l'imprimé en dernier. */
-const ORDRE: FormatId[] = ["story", "post", "rappel", "a4"]
+const ORDRE: FormatId[] = ["story", "post", "carre", "rappel", "paysage", "a4"]
 export const formatsDansLOrdre = (formats: readonly FormatId[]): FormatId[] => ORDRE.filter(f => formats.includes(f))
 
 /** Le nom d'un format pour le gérant : celui du support qu'il publie. */
@@ -108,9 +108,9 @@ export const lienDEtape = (id: string, e: Pick<Etape, "cible"> | null | undefine
   `/dashboard/studio/${id}?${e?.cible ? `ouvrir=${encodeURIComponent(e.cible)}&` : ""}depuis=afaire`
 
 /** Le support à ouvrir en premier, dans l'ordre où on publie. */
-const ORDRE_DE_PUBLICATION = ["story", "post", "affiche", "rappel"] as const
-const FORMAT_DU_SUPPORT: Record<string, FormatId> = { story: "story", post: "post", affiche: "a4", rappel: "rappel" }
-const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel" }
+const ORDRE_DE_PUBLICATION = ["story", "post", "carre", "ecran", "affiche", "rappel"] as const
+const FORMAT_DU_SUPPORT: Record<string, FormatId> = { story: "story", post: "post", affiche: "a4", rappel: "rappel", carre: "carre", ecran: "paysage" }
+const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel", carre: "Ouvrir le post carré", ecran: "Ouvrir l'écran du bar" }
 
 export type CreationPourEtape = {
   etat: string
@@ -268,7 +268,7 @@ export function changementDeDate(avant: Record<string, string | undefined> | nul
   return null
 }
 
-const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour" }
+const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour", carre: "Ouvrir le post carré mis à jour", ecran: "Ouvrir l'écran du bar mis à jour" }
 export const ouvrirLaMiseAJour = (support: string) => MISE_A_JOUR[support] ?? "Ouvrir la version mise à jour"
 
 // ── P2 : la semaine, l'échéance de l'annonce, le dernier brouillon ─────────

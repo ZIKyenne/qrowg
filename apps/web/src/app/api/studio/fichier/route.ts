@@ -1,4 +1,4 @@
-// GET /api/studio/fichier?projet=<uuid>&format=<story|post|rappel|a4>[&version=<n>][&ecran=<n>]
+// GET /api/studio/fichier?projet=<uuid>&format=<story|post|rappel|a4|carre|paysage|a5|a3|chevalet>[&version=<n>][&ecran=<n>]
 //
 // Le téléchargement d'un fichier du Studio. Les fichiers vivent dans un bucket
 // PRIVÉ : aucune URL publique, aucun lien qui circule. La route vérifie la
@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
-import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
+import { FORMAT_IDS, estUnPapier, type FormatId } from "@/lib/studio/scene"
 import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   const version = versionBrute === null ? null : Number(versionBrute)
   // Un programme dense a plusieurs écrans (story 1/2, 2/2) ; 1 par défaut.
   const ecran = Number(u.searchParams.get("ecran") ?? "1")
-  if (!UUID.test(projet) || !FORMAT_IDS.includes(format as FormatId) || (version !== null && !Number.isInteger(version)) || !Number.isInteger(ecran) || ecran < 1 || ecran > 99) {
+  if (!UUID.test(projet) || !(FORMAT_IDS.includes(format as FormatId) || estUnPapier(format)) || (version !== null && !Number.isInteger(version)) || !Number.isInteger(ecran) || ecran < 1 || ecran > 99) {
     return NextResponse.json({ error: "Demande invalide." }, { status: 400 })
   }
   const e = await espaceStudio()

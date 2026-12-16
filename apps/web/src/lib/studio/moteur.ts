@@ -34,7 +34,7 @@ import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
 import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
 import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
 import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
-import { FORMATS, type FormatId } from "./scene"
+import { FORMATS, FORMAT_IDS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { signalerErreur } from "@/lib/erreursProd"
@@ -53,13 +53,13 @@ export const envDuServeur = (): Env => ({
 
 type Fichier = { octets: Buffer; type: string; extension: "png" | "pdf" }
 export type Dependances = {
-  rendre?: (scene: ReturnType<typeof sceneDuProjet>) => Promise<Fichier>
+  rendre?: (scene: ReturnType<typeof sceneDuProjet>, papier?: PapierId) => Promise<Fichier>
   envoyer?: (payload: Record<string, unknown>, opts: { idempotencyKey: string }) => Promise<{ id?: string | null; erreur?: string | null }>
 }
 
-async function rendreParDefaut(scene: ReturnType<typeof sceneDuProjet>): Promise<Fichier> {
+async function rendreParDefaut(scene: ReturnType<typeof sceneDuProjet>, papier?: PapierId): Promise<Fichier> {
   const { rendreFichier } = await import("./rendreFichier")
-  return rendreFichier(scene)
+  return rendreFichier(scene, papier)
 }
 
 export async function envoyerParDefaut(env: Env, payload: Record<string, unknown>, opts: { idempotencyKey: string }) {
@@ -307,7 +307,7 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
 
 // ── 3. Les exports ───────────────────────────────────────────────────────────
 
-export type EtatExport = { format: FormatId; ecran?: number; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
+export type EtatExport = { format: FichierId; ecran?: number; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
 
 /** Fige la version courante du projet (immuable : un second appel ne la réécrit pas). */
 async function figerVersion(admin: Base, p: any) {
@@ -316,12 +316,15 @@ async function figerVersion(admin: Base, p: any) {
   await admin.from("studio_versions").insert({ projet_id: p.id, version: p.version, user_id: p.user_id, modele_id: p.modele_id, modele_version: p.modele_version, faits: p.faits, retouches: p.retouches, identite: p.identite })
 }
 
-export async function assurerExport(admin: Base, projetId: string, format: FormatId, deps: Dependances = {}, _relancer = false, ecran = 1): Promise<EtatExport> {
+/** `format` : un format de l'éditeur, ou un papier tiré de l'affiche A4 (v530) — même scène, autre feuille. */
+export async function assurerExport(admin: Base, projetId: string, format: FichierId, deps: Dependances = {}, _relancer = false, ecran = 1): Promise<EtatExport> {
+  const papier = estUnPapier(format) ? format : undefined
+  const deScene: FormatId = estUnPapier(format) ? "a4" : format
   const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
   if (!p) return { format, ecran, statut: "echec", fichier: null, erreur: "Projet introuvable." }
   const m = modele(p.modele_id, p.usage)
-  if (!m || !m.formats.includes(format)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
-  const ecrans = ecransDu(m, format, p.faits)
+  if (!m || !m.formats.includes(deScene)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
+  const ecrans = ecransDu(m, deScene, p.faits)
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecrans) return { format, ecran, statut: "echec", fichier: null, erreur: "Cet écran n'existe pas pour cette version." }
   await figerVersion(admin, p)
 
@@ -347,8 +350,8 @@ export async function assurerExport(admin: Base, projetId: string, format: Forma
   try {
     // Le QR imprimé ne mène que chez QRowg, quoi que contienne la ligne.
     const faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, envDuServeur().appUrl) ? { ...p.faits, qr: "" } : p.faits
-    const scene = sceneDuProjet(m, format, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
-    const f = await (deps.rendre ?? rendreParDefaut)(scene)
+    const scene = sceneDuProjet(m, deScene, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
+    const f = await (deps.rendre ?? rendreParDefaut)(scene, papier)
     const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)
     const chemin = `${p.user_id}/${p.id}/v${p.version}/${fichier}`
     const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
@@ -478,7 +481,8 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
     const { data: rappel } = await admin.from("studio_supports").select("statut, echeance").eq("projet_id", p.id).eq("support", "rappel").maybeSingle()
     projets.push({
       id: p.id, usage: p.usage, version: p.version, faits: p.faits, etat: p.etat,
-      formats: (ex ?? []).map((e: any) => ({ format: e.format, statut: e.statut, fichier: e.fichier })),
+      // Les papiers tirés à la demande (A5, A3, chevalet) ne sont pas des formats du récapitulatif.
+      formats: (ex ?? []).filter((e: any) => FORMAT_IDS.includes(e.format)).map((e: any) => ({ format: e.format, statut: e.statut, fichier: e.fichier })),
       enAttenteDeRelecture: enAttente(p), aConfirmer: p.a_confirmer ?? [],
       rappelLe: rappel?.statut === "a_faire" ? rappel.echeance ?? null : null,
     })
@@ -525,9 +529,9 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   const joints: { filename: string; content: Buffer }[] = []
   let total = 0
   for (const p of projetsLus.filter((x: any) => !enAttente(x))) {
-    const { data: ex } = await admin.from("studio_exports").select("fichier, chemin, octets, statut").eq("projet_id", p.id).eq("version", p.version).eq("statut", "pret")
+    const { data: ex } = await admin.from("studio_exports").select("fichier, chemin, octets, statut, format").eq("projet_id", p.id).eq("version", p.version).eq("statut", "pret")
     for (const e of ex ?? []) {
-      if (!e.chemin || total + (e.octets ?? 0) > PIECES_JOINTES_MAX_OCTETS) continue
+      if (!e.chemin || !FORMAT_IDS.includes(e.format) || total + (e.octets ?? 0) > PIECES_JOINTES_MAX_OCTETS) continue
       const { data: blob } = await admin.storage.from(BUCKET).download(e.chemin)
       if (!blob) continue
       const octets = Buffer.from(await blob.arrayBuffer())

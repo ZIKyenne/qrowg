@@ -15,6 +15,7 @@ const banc = vi.hoisted(() => ({
   base: {} as Record<string, Record<string, any>[]>,
   fichiers: new Map<string, Buffer>(),
   rendus: 0,
+  papiers: [] as string[],
   stockageEnPanne: false,
   /** Glisse une écriture concurrente juste avant la prochaine mise à jour de cette table (une fois). */
   avantMaj: null as null | { table: string; faire: () => void },
@@ -25,7 +26,7 @@ vi.mock("next/cache", () => ({ revalidatePath: () => {} }))
 vi.mock("next/server", async (orig) => ({ ...(await orig<any>()), after: () => {} }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "test" }))
 vi.mock("@/lib/studio/rendreFichier", () => ({
-  rendreFichier: async (scene: any) => { banc.rendus++; return { octets: Buffer.from(`png-${scene.format}`), type: "image/png", extension: scene.format === "a4" ? "pdf" : "png" } },
+  rendreFichier: async (scene: any, papier?: string) => { banc.rendus++; banc.papiers.push(`${scene.format}:${papier ?? ""}`); return { octets: Buffer.from(`png-${scene.format}`), type: "image/png", extension: scene.format === "a4" ? "pdf" : "png" } },
 }))
 
 const TABLES_STUDIO = ["studio_preferences", "studio_sources", "studio_jobs", "studio_projets", "studio_versions", "studio_exports", "studio_supports", "studio_envois"]
@@ -143,6 +144,7 @@ beforeEach(() => {
   banc.avantMaj = null
   banc.session = null
   banc.rendus = 0
+  banc.papiers = []
   banc.stockageEnPanne = false
   banc.fichiers = new Map([[`alice/${P}/v1/fermeture-24-decembre-story-v1.png`, Buffer.from("PNG-ALICE")]])
   banc.base = {
@@ -301,6 +303,33 @@ describe("Studio — cloisonnement", () => {
     expect(r).toMatchObject({ ok: true, export: { statut: "pret" } })
     expect(await marquerSupport(P, "story", "publie")).toEqual({ ok: true })
     expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 1 })
+  })
+
+  it("v530 — les papiers de l'affiche : A5, A3 et chevalet se tirent de l'A4 à la demande, se téléchargent, et ne comptent pas parmi les formats", async () => {
+    banc.session = ALICE
+    for (const [papier, suffixe] of [["a5", "affiche-a5"], ["a3", "affiche-a3"], ["chevalet", "chevalet-de-table"]] as const) {
+      // Jamais par la préparation automatique : un papier est un geste du gérant.
+      expect(await genererExport(P, papier, false, 1, true), papier).toMatchObject({ ok: false, phrase: "Format inconnu." })
+      const r = await genererExport(P, papier)
+      expect(r, papier).toMatchObject({ ok: true, export: { format: papier, statut: "pret", fichier: `fermeture-24-decembre-${suffixe}-v1.pdf` } })
+      // La scène rendue est celle de l'affiche A4, posée sur ce papier.
+      expect(banc.papiers.at(-1)).toBe(`a4:${papier}`)
+      const t = await telecharger(url(`projet=${P}&format=${papier}`))
+      expect(t.status, papier).toBe(200)
+      expect(t.headers.get("content-type")).toBe("application/pdf")
+      expect(t.headers.get("content-disposition")).toContain(`${suffixe}-v1.pdf`)
+    }
+    // Une seconde demande retrouve le fichier : rien n'est rendu deux fois.
+    const avant = banc.rendus
+    expect(await genererExport(P, "a5")).toMatchObject({ ok: true, export: { statut: "pret" } })
+    expect(banc.rendus).toBe(avant)
+    // Un nom qui n'est ni un format ni un papier est refusé, à l'action comme à la route.
+    expect(await genererExport(P, "a2")).toMatchObject({ ok: false, phrase: "Format inconnu." })
+    expect((await telecharger(url(`projet=${P}&format=a2`))).status).toBe(400)
+    // Un autre espace n'en tire rien.
+    banc.session = BOB
+    expect(await genererExport(P, "chevalet")).toMatchObject({ ok: false })
+    expect((await telecharger(url(`projet=${P}&format=a5`))).status).toBe(404)
   })
 
   it("propriétaire revenu sous Multi-sites : son équipe ne touche plus à rien (l'équipe est une fonction du plan)", async () => {

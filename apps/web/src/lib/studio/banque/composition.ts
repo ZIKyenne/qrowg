@@ -141,7 +141,7 @@ const ECHELLE_MAX_STORY = 2
 const REMPLISSAGE_STORY = 0.94
 const MARGE_Y_STORY = 0.012
 /** Côté du logo dans le pied, en fraction de la largeur. */
-const COTE_DU_LOGO: Partial<Record<FormatId, number>> = { story: 0.13, rappel: 0.13, post: 0.11, a4: 0.1 }
+const COTE_DU_LOGO: Partial<Record<FormatId, number>> = { story: 0.13, rappel: 0.13, post: 0.11, a4: 0.1, carre: 0.11 }
 /** Jusqu'où le titre seul peut grandir quand la composition laisse de la hauteur. */
 const ELAN_MAX = 1.8
 /** Une mise en page écartée ne remplit pas tout : le vide sépare la tête du reste. */
@@ -193,7 +193,7 @@ const APRES_LISTE: Partial<Record<Usage, Ligne[]>> = {
 const EN_LISTE: readonly Usage[] = ["programme", "horaires", "menu"]
 const RAPPEL: Ligne[] = [L("rappel_titre", "hero", 1, { echelle: 1.6 }), L("titre", "titre", 3, { echelle: 1.25 }), L("rappel_heure", "cle", 1, { echelle: 1.2 }), L("infos", "discret", 2)]
 const AVEC_PHOTO: readonly Usage[] = ["fermeture", "soiree", "plat", "cocktail", "recrutement", "promo", "match", "avis", "concours", "privatisation", "annonce"]
-export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8 }
+export const PAR_ECRAN: Partial<Record<FormatId, number>> = { story: 4, post: 4, a4: 8, carre: 3, paysage: 3 }
 
 /** Les places de photo qu'un style accepte : la sienne, le bandeau et le médaillon, et celles qu'il ouvre. */
 export const placesDePhoto = (t: Pick<Theme, "photo" | "photosPossibles">): PlaceDePhoto[] =>
@@ -229,7 +229,41 @@ function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, 
 
 type Bloc = { h: number; poser: (y: number) => Element[]; /** Corps réellement posé, en px (titre seulement). */ corps?: number }
 
+/** L'effet posé sur la photo : celui du gérant, sinon celui du style. */
+const effetDeLaPhoto = (t: Pick<Theme, "photoEffet">, opts: OptionsDeDisposition) =>
+  opts.photoEffet === "couleur" ? undefined : opts.photoEffet === "nb" || opts.photoEffet === "teinte" ? opts.photoEffet : t.photoEffet
+
+/**
+ * L'ÉCRAN 16:9 (v530) : l'annonce est composée comme le carré — mêmes règles, mêmes
+ * tailles relatives, même décor — puis posée dans l'écran. Avec une photo, elle la
+ * laisse prendre toute la gauche, de bord à bord ; sans photo (ou en médaillon),
+ * elle se tient au centre, entre deux marges de la couleur de surface du style.
+ * Tout ce qui se mesure en fraction de la largeur (abscisses, corps, traits,
+ * arrondis) est remis à l'échelle du carré.
+ */
+function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition): Element[] {
+  const F = FORMATS.paysage, k = F.h / F.w
+  const place = placesDePhoto(t).includes(opts.photoPlace as PlaceDePhoto) ? opts.photoPlace as PlaceDePhoto : t.photo
+  const aCote = !!opts.photo && AVEC_PHOTO.includes(usage) && place !== "medaillon"
+  const x0 = aCote ? 1 - k : (1 - k) / 2
+  const carre = composerTheme(t, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts).map(e => ({
+    ...e, x: x0 + e.x * k, w: e.w * k,
+    ...(e.taille !== undefined ? { taille: e.taille * k } : {}),
+    ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
+    ...(e.rayon !== undefined ? { rayon: e.rayon * k } : {}),
+  }))
+  if (aCote) {
+    const effet = effetDeLaPhoto(t, opts)
+    // Posée APRÈS l'annonce : un décor qui déborde du carré s'arrête au bord de la photo, comme au bord du carré.
+    return [...carre, { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: x0, h: 1, ...(effet ? { effet } : {}) }]
+  }
+  const marge = (id: string, x: number): Element => ({ id, libelle: "Marge de l'écran", genre: "cadre", x, y: 0, w: x0, h: 1, fond: "surface", decor: true, verrouille: true })
+  // Les marges viennent APRÈS : elles coupent net le décor qui déborde du carré.
+  return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
+}
+
 export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
+  if (format === "paysage") return composerEnPaysage(t0, usage, lignesListe, opts)
   // Un style « aux couleurs de la page » en prend aussi la police : celle qui sera posée est celle qu'on mesure.
   // … et le titre peut prendre une autre voix du style (v526) : c'est avec elle qu'on mesure.
   const t = { ...t0, polices: jeuChoisi(t0.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t0.polices, opts.policeTitre) }
@@ -245,7 +279,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   const marge = F.zoneHaut > 0 ? { x: marge0.x, y: Math.min(marge0.y, MARGE_Y_STORY) } : marge0
   const photo = !!opts.photo && !rappel && AVEC_PHOTO.includes(usage)
   const place: PlaceDePhoto = placesDePhoto(t).includes(opts.photoPlace as PlaceDePhoto) ? opts.photoPlace as PlaceDePhoto : t.photo
-  const effetPhoto = opts.photoEffet === "couleur" ? undefined : opts.photoEffet === "nb" || opts.photoEffet === "teinte" ? opts.photoEffet : t.photoEffet
+  const effetPhoto = effetDeLaPhoto(t, opts)
   const laPhoto = (o: { x: number; y: number; w: number; h: number; rayon?: number }): Element => ({ id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", ...o, ...(effetPhoto ? { effet: effetPhoto } : {}) })
   const textes = opts.textes
   const rempli = (l: Ligne) => !textes || !l.champ || !!(textes[l.champ] ?? "").trim()
@@ -612,7 +646,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   let s = 1
   let c = construire(1)
   if (c.besoin > c.dispo || c.coupe) {
-    for (let tour = 0; tour < 8 && (c.besoin > c.dispo || c.coupe) && s >= 0.45; tour++) {
+    // Le carré (v530) est court : une annonce dense y descend un cran plus bas que sur un format en hauteur.
+    const plancher = H <= W ? 0.36 : 0.45
+    for (let tour = 0; tour < (H <= W ? 11 : 8) && (c.besoin > c.dispo || c.coupe) && s >= plancher; tour++) {
       s *= c.besoin > c.dispo ? Math.max(0.7, Math.min(0.96, (c.dispo / c.besoin) ** 0.9)) : 0.9
       c = construire(s)
     }

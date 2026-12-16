@@ -36,7 +36,7 @@ describe("sept annonces de plus", () => {
       expect(USAGES_ACTIFS, u).not.toContain(u)
       expect(LIBELLE_USAGE[u], u).toBeTruthy()
       expect(MODELES.filter(m => m.usage === u).map(m => m.id), u).toEqual(THEMES.map(t => `${t.id}-${u}`))
-      expect(modele(MODELE_PAR_DEFAUT[u], u)?.formats, u).toEqual(["post", "story", "a4"])
+      expect(modele(MODELE_PAR_DEFAUT[u], u)?.formats, u).toEqual(["post", "story", "a4", "carre", "paysage"])
       // Jamais préparée par une publication de la page : rien ne la décrit sur la page.
       expect(declenchement(preferencesLues({ modes: { [u]: "auto" } }), u, true), u).toBe("rien")
       expect(preferencesLues({}).formats[u]!.length, u).toBeGreaterThan(0)

@@ -13,7 +13,7 @@ import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
-import type { FormatId } from "@/lib/studio/scene"
+import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { isoDuJour } from "@/lib/studio/faits"
 import { changementDeDate } from "@/lib/studio/parcours"
 import { jourCourt } from "@/lib/studio/modeles"
@@ -50,7 +50,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const versionsPubliees = perimes.length
     ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))]).in("version", [...new Set(perimes.map(s => s.version_publiee as number))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
     : []
-  const fichiers = (echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId }[]
+  // Les papiers tirés de l'affiche (A5, A3, chevalet) sont des tirages à la demande : ils ne comptent ni en échec ni en « prêt ».
+  const fichiers = ((echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId }[]).filter(x => FORMAT_IDS.includes(x.format))
   const echecsDe = (id: string, version: number) => fichiers.filter(x => x.statut === "echec" && x.projet_id === id && x.version === version).length
   const pretsDe = (id: string, version: number) => [...new Set(fichiers.filter(x => x.statut === "pret" && x.projet_id === id && x.version === version).map(x => SUPPORTS_PAR_FORMAT[x.format]).filter(Boolean))]
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({

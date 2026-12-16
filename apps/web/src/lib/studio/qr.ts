@@ -64,4 +64,4 @@ export function couleursDuQr(c: Pick<Couleurs, "fond" | "texte">): { sombre: str
 }
 
 /** Côté minimal du QR, en fraction de la largeur du format (A4 : ≈ 3,2 cm). */
-export const QR_COTE_MIN: Record<string, number> = { a4: 0.15, post: 0.16, story: 0.2, rappel: 0.2 }
+export const QR_COTE_MIN: Record<string, number> = { a4: 0.15, post: 0.16, story: 0.2, rappel: 0.2, carre: 0.16, paysage: 0.1 }

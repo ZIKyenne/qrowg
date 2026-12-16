@@ -11,7 +11,9 @@ import { describe, it, expect, vi } from "vitest"
 vi.mock("server-only", () => ({}))
 
 import { inflateSync, deflateSync } from "node:zlib"
-import { rendrePng, rendrePdfA4, avecPhotosInline } from "./rendreFichier"
+import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline } from "./rendreFichier"
+import { pngRetourne } from "./pngTourne"
+import { FORMATS } from "./scene"
 import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { identiteDeLaPage, type Identite } from "./identite"
 import { MENTION_ALCOOL } from "./projets"
@@ -89,7 +91,7 @@ describe("rendu serveur", () => {
         for (let e = 1; e <= ecransDu(m, f, faits); e++) {
           const png = await rendrePng(sceneDuProjet(m, f, faits, id, {}, { ecran: e }), undefined, chargeur)
           expect(png.subarray(1, 4).toString()).toBe("PNG")
-          expect(dims(png), `${f}/${e}`).toEqual(f === "post" ? { w: 1080, h: 1350 } : { w: 1080, h: 1920 })
+          expect(dims(png), `${f}/${e}`).toEqual(FORMATS[f].rendu)
         }
       }
     }, 60_000)
@@ -322,4 +324,55 @@ describe("typographie : graisses et titre mêlé peints par le moteur du fichier
     const vue = (await encre(salon, eL))[0].largeur
     expect(Math.abs(vue - attendue(eL, 0, "cormorant-leger")) / vue).toBeLessThan(0.06)
   }, 180_000)
+})
+
+// ── v530 : l'affiche sur un autre papier ────────────────────────────────────
+describe("les papiers de l'affiche : A5, A3, chevalet de table", () => {
+  const m = MODELES.find(x => x.id === "encadree-fermeture")!
+  const scene = sceneDuProjet(m, "a4", faitsDe("fermeture", RF, "a4"), RF)
+
+  it("A5 et A3 : la même affiche, sur une feuille à leurs dimensions", async () => {
+    const a5 = await rendrePapier(scene, "a5", chargeur)
+    expect(a5.subarray(0, 5).toString()).toBe("%PDF-")
+    expect(a5.toString("latin1")).toMatch(/\/MediaBox \[0 0 419\.5\d* 595\.2\d*\]/)
+    const a3 = await rendrePapier(scene, "a3", chargeur)
+    expect(a3.toString("latin1")).toMatch(/\/MediaBox \[0 0 841\.8\d* 1190\.5\d*\]/)
+    // L'A3 est rendu plus fin que l'A4 (il est deux fois plus grand) et reste un fichier raisonnable.
+    expect(a3.length).toBeGreaterThan(a5.length)
+    expect(a3.length).toBeLessThan(8 * 1024 * 1024)
+  }, 120_000)
+
+  it("chevalet : une feuille A4, deux bandes, la face du haut retournée pixel pour pixel — QR compris", async () => {
+    const endroit = await rendrePng(scene, 827, chargeur)
+    const a = lirePng(endroit), b = lirePng(pngRetourne(endroit))
+    expect({ w: b.w, h: b.h }).toEqual({ w: a.w, h: a.h })
+    const n = a.w * a.h
+    let ecarts = 0
+    for (let i = 0; i < n; i += 7) for (let k = 0; k < 3; k++) if (a.rgba[i * 4 + k] !== b.rgba[(n - 1 - i) * 4 + k]) ecarts++
+    expect(ecarts).toBe(0)
+    // Deux demi-tours rendent l'image de départ.
+    expect(Buffer.from(lirePng(pngRetourne(pngRetourne(endroit))).rgba).equals(Buffer.from(a.rgba))).toBe(true)
+    // Le QR est toujours là, à l'envers : la zone où il tombe n'est pas un aplat.
+    const qr = scene.elements.find(e => e.genre === "qr")!
+    const k = 827 / scene.w, cx = b.w - 1 - Math.round((qr.x + qr.w / 2) * k), cy = b.h - 1 - Math.round((qr.y + qr.h / 2) * k), r = Math.floor((qr.w * k) / 3)
+    const tons = new Set<number>()
+    for (let y = cy - r; y <= cy + r; y += 2) for (let x = cx - r; x <= cx + r; x += 2) tons.add(b.rgba[(y * b.w + x) * 4] >> 6)
+    expect(tons.size).toBeGreaterThan(1)
+    const pdf = await rendrePapier(scene, "chevalet", chargeur)
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
+    expect(pdf.toString("latin1")).toMatch(/\/MediaBox \[0 0 595\.2\d* 841\.8\d*\]/)
+    // Deux images seulement dans le fichier (endroit, envers), posées deux fois chacune.
+    expect((pdf.toString("latin1").match(/\/Subtype \/Image/g) ?? []).length).toBe(2)
+    expect(pdf.length).toBeLessThan(4 * 1024 * 1024)
+  }, 120_000)
+
+  it("un fichier qui n'est pas un PNG du moteur est refusé, jamais retourné de travers", () => {
+    expect(() => pngRetourne(Buffer.from("pas un png"))).toThrow()
+  })
+
+  it("rendreFichier : un papier donne toujours un PDF, quel que soit le format de la scène", async () => {
+    const r = await rendreFichier(sceneDuProjet(m, "a4", { ...faitsDe("fermeture", RF, "a4"), photo: "" }, RF), "a5")
+    expect(r.extension).toBe("pdf")
+    expect(r.type).toBe("application/pdf")
+  }, 60_000)
 })

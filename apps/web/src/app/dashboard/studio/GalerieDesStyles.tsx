@@ -179,7 +179,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
   const compact = useIsMobile("md")
   const [formatVu, setFormatVu] = useState<FormatId>("story")
   const fVu = formats.includes(formatVu) ? formatVu : formats[0]
-  const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : 200)
+  const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : f === "paysage" ? 300 : 200)
   return (
     <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

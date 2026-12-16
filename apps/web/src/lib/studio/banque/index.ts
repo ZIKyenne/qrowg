@@ -12,11 +12,13 @@ import { THEMES } from "./themes"
 export { THEMES } from "./themes"
 export type { Theme, Ambiance } from "./composition"
 
+/** Le carré et l'écran 16:9 (v530) : pour toutes les annonces. */
+const PARTOUT: FormatId[] = ["carre", "paysage"]
 const FORMATS_DE: Record<Usage, FormatId[]> = {
-  promo: ["post", "story", "a4"], menu: ["post", "story", "a4"], match: ["post", "story", "a4"], avis: ["post", "story", "a4"],
-  concours: ["post", "story", "a4"], privatisation: ["post", "story", "a4"], annonce: ["post", "story", "a4"],
-  fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel", "a4"], programme: ["story", "post", "a4"],
-  horaires: ["post", "story", "a4"], plat: ["post", "story", "a4"], cocktail: ["post", "story", "a4"], recrutement: ["post", "story", "a4"],
+  promo: ["post", "story", "a4", ...PARTOUT], menu: ["post", "story", "a4", ...PARTOUT], match: ["post", "story", "a4", ...PARTOUT], avis: ["post", "story", "a4", ...PARTOUT],
+  concours: ["post", "story", "a4", ...PARTOUT], privatisation: ["post", "story", "a4", ...PARTOUT], annonce: ["post", "story", "a4", ...PARTOUT],
+  fermeture: ["story", "post", "a4", ...PARTOUT], soiree: ["post", "story", "rappel", "a4", ...PARTOUT], programme: ["story", "post", "a4", ...PARTOUT],
+  horaires: ["post", "story", "a4", ...PARTOUT], plat: ["post", "story", "a4", ...PARTOUT], cocktail: ["post", "story", "a4", ...PARTOUT], recrutement: ["post", "story", "a4", ...PARTOUT],
 }
 
 /** Les annonces dans l'ordre où elles sont entrées dans la banque : les sept d'origine, puis celles de la v529. */
