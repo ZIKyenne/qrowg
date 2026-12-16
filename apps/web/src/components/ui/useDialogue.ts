@@ -35,6 +35,15 @@ import { useEffect, useRef, type RefObject } from "react"
  * rendu de l'écran, et le curseur repartait du bouton d'origine pendant qu'on
  * tapait dans la fenêtre.
  */
+/**
+ * Une fenêtre modale est-elle ouverte ? Pour qui écoute le clavier de la PAGE
+ * (raccourcis de l'éditeur du Studio) : tant qu'une fenêtre est là, le clavier
+ * est à elle. Écrit ici, parce que ce fichier seul dit ce qu'est une fenêtre.
+ */
+export function uneFenetreEstOuverte(): boolean {
+  return typeof document !== "undefined" && !!document.querySelector('[role="dialog"]')
+}
+
 export function useFermetureEchap(ouvert: boolean, fermer: () => void): void {
   const fermerRef = useRef(fermer)
   fermerRef.current = fermer

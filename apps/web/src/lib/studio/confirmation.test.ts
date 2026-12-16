@@ -149,7 +149,7 @@ describe("garde : ouvrir le lien ne confirme rien", () => {
     expect(lire("app/auth/destinataire/actions.ts")).toMatch(/confirmerParLien/)
   })
   it("le lien ne part que si les envois sont ouverts, et jamais vers l'adresse de connexion (déjà vérifiée)", () => {
-    const a = lire("app/dashboard/studio/actions.ts")
+    const a = lire("app/dashboard/studio/actionsDuCompte.ts") // v528 : les réglages du compte ont leur fichier
     const f = a.slice(a.indexOf("async function demanderConfirmation"), a.indexOf("export async function renvoyerConfirmation"))
     expect(f.indexOf('env.envoi !== "1"')).toBeGreaterThan(-1)
     expect(f.indexOf('env.envoi !== "1"')).toBeLessThan(f.indexOf("envoyerParDefaut("))

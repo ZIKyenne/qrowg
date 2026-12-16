@@ -124,7 +124,8 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, enregistrerPreferences, renvoyerConfirmation, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, creerManuellement, attesterPhoto, prevoirLaStory } from "./actions"
+import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
 const ALICE = { id: "alice", email: "alice@resto.test" } // propriétaire, Multi-sites

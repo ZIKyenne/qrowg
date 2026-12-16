@@ -19,12 +19,12 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Button, ButtonLink } from "@/components/ui/Button"
+import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea } from "@/components/ui/Input"
-import Vignette from "@/components/Vignette"
 import { Tabs } from "@/components/ui/Tabs"
 import { Modal } from "@/components/ui/Modal"
+import { uneFenetreEstOuverte } from "@/components/ui/fenetreOuverte"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { carteCliquable } from "@/lib/useFermetureModale"
@@ -33,13 +33,16 @@ import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
-import { echeanceDeStoryValable, photoAAttester, SUPPORTS_PAR_FORMAT, type Projet } from "@/lib/studio/projets"
-import { blocageDeLaCreation, echeanceDeLAnnonce, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
+import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
+import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { faitsRenommes } from "@/lib/studio/gestion"
+import { commandeDe, estUnChamp, memeGeste, retoucheApres } from "@/lib/studio/raccourcis"
 import { GererLaCreation, type GestesDeGestion } from "../GererLaCreation"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
+import { PanneauPublier } from "./PanneauPublier"
+import { LienGeste } from "./LienGeste"
 import { legendeFinale } from "@/lib/studio/legendePerso"
 import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
@@ -217,6 +220,27 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
 
 
+  // Raccourcis clavier (v528) : Ctrl+S, Ctrl+Z, Ctrl+Maj+Z ; sur l'élément choisi, les flèches
+  // le déplacent (Maj : plus vite), + et − changent sa taille, Échap le lâche. Voir raccourcis.ts.
+  const dernierGeste = useRef<{ id: string; quoi: string; t: number } | null>(null)
+  const surTouche = useRef<(e: KeyboardEvent) => void>(() => {})
+  surTouche.current = e => {
+    const c = commandeDe({ key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, shift: e.shiftKey, alt: e.altKey, dansUnChamp: estUnChamp(document.activeElement), fenetreOuverte: uneFenetreEstOuverte(), selection: !!selection && !versModele })
+    if (!c) return
+    e.preventDefault()
+    if (c.quoi === "enregistrer") { if (modifie && depart.actif) void enregistrer() }
+    else if (c.quoi === "annuler") annuler()
+    else if (c.quoi === "retablir") retablir()
+    else if (c.quoi === "lacher") setSelection(null)
+    else if (selection) {
+      const pose = scene.elements.find(x => x.id === selection)
+      const t = Date.now()
+      retoucherDuDoigt(selection, retoucheApres(local.retouches[format]?.[selection] ?? {}, c, FORMATS[format], pose?.genre === "photo" ? { w: pose.w, h: pose.h } : undefined), !memeGeste(dernierGeste.current, selection, c.quoi, t))
+      dernierGeste.current = { id: selection, quoi: c.quoi, t }
+    }
+  }
+  useEffect(() => { const f = (e: KeyboardEvent) => surTouche.current(e); window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f) }, [])
+
   // Les fichiers : un par un, tous d'un coup, ou tout seuls (v524) — voir useFichiers.
   const { exports, prepa, produire, preparer } = useFichiers({ projetId: depart.id, exportsDepart, version: serveur.version, toast, onEnCours: setEnCours })
   const relancerTout = () => preparer(exports.filter(x => x.statut === "echec" && x.version === serveur.version).map(x => ({ f: x.format, n: x.ecran ?? 1 })), { relancer: true })
@@ -332,7 +356,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       )}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-          <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600 }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>
+          <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>{secondaires.map(champ)}</div>
         </details>
       )}
@@ -382,7 +406,6 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     allerA(`format:${f}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cibleDuBlocage, serveur.version])
-  const principale = (oui: boolean) => (oui ? { "data-action-principale": "" } : {})
   // Feuille de partage du téléphone, fichier joint ; la légende part dans le presse-papiers
   // (Instagram n'accepte pas de texte avec une image partagée).
   async function partager(f: FormatId, n: number) {
@@ -414,204 +437,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     toast.success(quoi === "annonce" ? `Ouvrez le fichier : l'agenda vous préviendra le ${jourEcrit(jour)} à 11 h` : "Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
   }
-  const publier = (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vos changements s&apos;enregistrent : les fichiers suivront cette nouvelle version.</p>}
-      {prepa && (
-        <p role="status" data-preparation style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", flexDirection: "column", gap: 4 }}>
-          <span>Préparation des fichiers… {prepa.fait} sur {prepa.total}</span>
-          <span aria-hidden style={{ height: 4, borderRadius: 2, background: "var(--line)", overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: `${Math.round((prepa.fait / prepa.total) * 100)}%`, background: "var(--gold, #C9A84C)", transition: "width .3s" }} /></span>
-        </p>
-      )}
-      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
-      {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
-        <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
-      )}
-      {blocage && !modifie && (
-        <div role="status" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
-          <span style={{ color: "var(--warning)" }}>Les fichiers s&apos;ouvrent après cette vérification.</span>
-          <Button size="sm" onClick={resoudre}>{blocage.action}</Button>
-        </div>
-      )}
-      {suivis.length > 0 && !passee && (
-        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} support{publies > 1 ? "s" : ""} sur {suivis.length}</strong> <span style={{ color: MUTED }}>terminé{publies > 1 ? "s" : ""}</span></>}</span>
-          <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-            <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
-          </span>
-        </div>
-      )}
-      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
-        {formatsVus.map((f, i) => {
-          const s = supportDe(f)
-          const sur = ecransDu(modeleCourant, f, serveur.faits)
-          // UX §4 : sur le support ACTIF (celui de l'aperçu), UNE action dorée — celle de l'étape où il en est :
-          // préparer → réessayer → partager (sinon télécharger) → « C'est publié » une fois le fichier récupéré.
-          // Les autres supports gardent leurs gestes, sans or. Déclarer reste un geste explicite.
-          const actif = format === f
-          const aDeclarer = !!s && !passee && (s.statut !== "publie" || s.a_relire)
-          const recupere = (n: number) => recuperes.has(`${serveur.version}-${f}-${n}`) || !!exportDe(f, n)?.telecharge_le
-          const etapeDe = (n: number): "preparer" | "reessayer" | "partager" | "telecharger" | "publie" | null => {
-            if (!actif || passee || modifie) return null
-            const ex = exportDe(f, n)
-            const produit = depart.actif && !plusAnnoncee
-            if (!ex) return produit && !bloquantsDe(f, n).length ? "preparer" : null
-            if (ex.statut === "echec") return produit ? "reessayer" : null
-            if (ex.statut !== "pret" || bloque) return null
-            if (!recupere(n)) return partageable ? "partager" : "telecharger"
-            return aDeclarer && sur === 1 ? "publie" : null
-          }
-          // Plusieurs écrans (programme) : l'or va au PREMIER écran qui attend un geste, pas à chacun.
-          const ecransDuSupport = Array.from({ length: sur }, (_, k) => k + 1)
-          const premierAAgir = ecransDuSupport.find(n => etapeDe(n) !== null)
-          const primaireDe = (n: number) => (n === premierAAgir ? etapeDe(n) : null)
-          const toutRecupere = ecransDuSupport.every(recupere)
-          // Le déclarer publié (ou revenir en arrière).
-          const actionPublie = (doree: boolean) => s && !passee ? (
-            aDeclarer
-              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} onClick={() => support(s.support, "publie")}>{s.a_relire ? `J'ai publié la version ${serveur.version}` : f === "a4" ? "C'est affiché" : "C'est publié"}</Button>
-              : <Button size="sm" variant="ghost" onClick={() => support(s.support, "a_faire")}>Annuler</Button>
-          ) : null
-          return (
-            <li key={f} data-cible={`format:${f}`} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
-              {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
-              <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
-                style={{ flexShrink: 0, width: 56, display: "flex", justifyContent: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
-                <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : 52} polices={POLICES_APERCU} />
-              </button>
-              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 14, fontWeight: 600 }}>{nomDuFormat(f)}</span>
-                {s?.statut === "publie" && <Badge tone={s.a_relire || serveur.etat === "source_annulee" ? "warning" : "success"}>{serveur.etat === "source_annulee" ? "Publié · à retirer" : s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
-                {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
-                {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
-                {s && !passee && s.statut === "a_faire" && (
-                  <button type="button" onClick={() => support(s.support, "ecarte")}
-                    style={{ marginLeft: "auto", minHeight: 32, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: MUTED, textDecoration: "underline", textUnderlineOffset: 3 }}>
-                    Je ne le publie pas
-                  </button>
-                )}
-              </div>
-              {/* P1.4 : diffusé puis changé — ce qui a bougé, et la version à rediffuser. */}
-              {s?.statut === "publie" && s.a_relire && !passee && (
-                <span role="status" style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5, marginTop: -2 }}>
-                  {(ecartsPublies[s.support] ?? []).map(l => <span key={l} style={{ color: "var(--warning)" }}>{l}</span>)}
-                  <button type="button" onClick={() => { setFormat(f); setSelection(null); document.querySelector("[data-apercu-studio]")?.scrollIntoView({ block: "center", behavior: "smooth" }) }}
-                    style={{ alignSelf: "flex-start", minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12.5, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-                    {ouvrirLaMiseAJour(s.support)}
-                  </button>
-                </span>
-              )}
-              {/* P1.6 : sur la ligne de l'affiche, le fond blanc à portée et le geste d'après. */}
-              {f === "a4" && !passee && (
-                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
-                  <button type="button" role="switch" aria-checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onClick={() => { setFormat("a4"); setSelection(null); photoEtQr({ papier: serveur.faits.papier === "clair" ? "" : "clair" }) }}
-                    style={{ minHeight: 28, padding: "0 8px", borderRadius: 99, cursor: "pointer", fontSize: 12, color: serveur.faits.papier === "clair" ? "var(--ink)" : MUTED, background: serveur.faits.papier === "clair" ? "rgba(201,168,76,0.14)" : "transparent", border: serveur.faits.papier === "clair" ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)" }}>
-                    {serveur.faits.papier === "clair" ? "✓ " : ""}Fond blanc
-                  </button>
-                  Imprimez en A4, puis testez le QR.
-                </span>
-              )}
-              {/* P2.2 : « Prévoir pour… » — le jour où publier la story d'annonce, choisi par le gérant. */}
-              {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {
-                const prevue = echeanceDeStoryValable(s.echeance, { usage: depart.usage, faits: serveur.faits, a_confirmer: serveur.a_confirmer, etat: serveur.etat as Projet["etat"] }, aujourdhui)
-                const lien = { minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, textDecoration: "underline", textUnderlineOffset: 3 } as const
-                if (prevoir) return (
-                  <span role="group" aria-label="Prévoir la story d'annonce" style={{ display: "flex", gap: 8, alignItems: "flex-end", flexWrap: "wrap" }}>
-                    <Input type="date" label="Prévoir pour le" value={jourPrevu} min={aujourdhui} max={serveur.faits.date} onChange={e => setJourPrevu(e.target.value)} />
-                    <Button size="sm" variant="secondary" disabled={!jourPrevu} loading={enCours === "prevoir"} onClick={() => prevoirStory(jourPrevu)}>Enregistrer</Button>
-                    <Button size="sm" variant="ghost" onClick={() => setPrevoir(false)}>Annuler</Button>
-                  </span>
-                )
-                return (
-                  <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
-                    {prevue ? <>{prevue === aujourdhui ? "À publier aujourd'hui" : `À publier le ${jourEcrit(prevue)}`}
-                      {prevue !== aujourdhui && <button type="button" onClick={() => rappelerDansLAgenda(prevue, "annonce")} style={{ ...lien, color: "var(--gold, #C9A84C)" }}>Ajouter à mon agenda</button>}
-                      <button type="button" onClick={() => { setJourPrevu(prevue); setPrevoir(true) }} style={{ ...lien, color: MUTED }}>Changer</button>
-                      <button type="button" disabled={enCours === "prevoir"} onClick={() => prevoirStory(null)} style={{ ...lien, color: MUTED }}>Retirer</button>
-                    </> : <>
-                      {s.echeance && <span style={{ color: "var(--warning)" }}>Le jour prévu ne convient plus.</span>}
-                      <button type="button" onClick={() => { setJourPrevu(echeanceDeLAnnonce(serveur.faits.date, aujourdhui) ?? aujourdhui); setPrevoir(true) }} style={{ ...lien, color: "var(--gold, #C9A84C)" }}>Prévoir pour…</button>
-                    </>}
-                  </span>
-                )
-              })()}
-              {/* L'échéance du rappel sur sa ligne, avec de quoi ne pas l'oublier. */}
-              {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && (
-                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
-                  À publier le {jourEcrit(s.echeance)}
-                  {!passee && !bloque && (
-                    <button type="button" onClick={() => rappelerDansLAgenda(s.echeance!)}
-                      style={{ minHeight: 28, padding: "0 2px", border: 0, background: "none", cursor: "pointer", fontSize: 12, color: "var(--gold, #C9A84C)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-                      Me le rappeler
-                    </button>
-                  )}
-                </span>
-              )}
-              {Array.from({ length: sur }, (_, k) => k + 1).map(n => {
-                const ex = exportDe(f, n)
-                const cle = `export-${f}-${n}`
-                const bloquants = bloquantsDe(f, n)
-                const primaire = primaireDe(n)
-                return (
-                  <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
-                    {ex?.statut === "pret" ? (
-                      <>
-                        {bloque
-                          ? blocage && !modifie
-                            ? <Button size="sm" variant="secondary" onClick={resoudre}>{blocage.action}</Button>
-                            : <Button size="sm" variant="secondary" disabled title="Fichiers fermés">Télécharger</Button>
-                          : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} {...principale(primaire === "telecharger")} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
-                        {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} {...principale(primaire === "partager")} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
-                        {repliPartage === `${f}-${n}` && !bloque && (
-                          <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
-                            Téléchargez l&apos;image, puis ouvrez Instagram.
-                            <ButtonLink size="sm" variant="ghost" onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger l&apos;image</ButtonLink>
-                          </span>
-                        )}
-                      </>
-                    ) : ex?.statut === "echec" ? (
-                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} {...principale(primaire === "reessayer")} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
-                    ) : ex?.statut === "en_cours" ? (
-                      <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Vérifier</Button></>
-                    ) : plusAnnoncee ? null : (
-                      <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} {...principale(primaire === "preparer")} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
-                    )}
-                    {sur === 1 && actionPublie(primaire === "publie")}
-                    {!ex && bloquants.length > 0 && !modifie && <p role="status" style={{ margin: 0, width: "100%", fontSize: 13, color: "var(--danger)" }}>À corriger d&apos;abord : {bloquants.join(" ")}</p>}
-                  </div>
-                )
-              })}
-              {sur > 1 && s && !passee && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{actionPublie(actif && toutRecupere && aDeclarer && !bloque && !modifie)}</div>}
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      {/* UX §4 : les gestes groupés, ensemble et sous le support actif — ils ne lui font plus concurrence. */}
-      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
-        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
-          {manquants.length > 0 && depart.actif && (
-            <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
-              {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
-            </Button>
-          )}
-          {enEchec.length > 1 && !plusAnnoncee && (
-            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
-          )}
-          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
-          {prets > 1 && !modifie && !bloque && (
-            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
-              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
-            </ButtonLink>
-          )}
-        </div>
-      )}
-      <LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />
-    </div>
-  )
+  const publier = <PanneauPublier {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (
@@ -635,7 +461,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div
         {...carteCliquable(() => setPanneau("mise_en_page"))}
         aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
-        onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } }}
+        onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } else if (!(e.target as HTMLElement).closest("[data-prise]")) setSelection(null) /* toucher à côté lâche l'élément (v528) */ }}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
         <ApercuTactile scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele ? [] : elementsEditables.map(x => x.id)}
@@ -650,11 +476,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog">Agrandir l&apos;aperçu</Button>
       {/* Sous l'aperçu, discret : parmi les formats, on le prenait pour un format de plus. */}
       {FORMATS[format].zoneHaut > 0 && (
-        <button type="button" aria-pressed={zones} onClick={() => setZones(z => !z)}
-          style={{ minHeight: 30, padding: "0 4px", border: 0, background: "none", cursor: "pointer", fontSize: 12.5, color: zones ? "var(--gold, #C9A84C)" : MUTED, textDecoration: "underline", textUnderlineOffset: 3 }}>
+        <LienGeste style={{ color: zones ? undefined : MUTED }} aria-pressed={zones} onClick={() => setZones(z => !z)}>
           {zones ? "Masquer les zones Instagram" : "Voir les zones Instagram"}
-        </button>
+        </LienGeste>
       )}
+      {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 12.5, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
@@ -684,9 +510,9 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const actions = (modifie || passe.length > 0 || futur.length > 0) ? (
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
       <span role="status" data-sauvegarde style={{ fontSize: 13, color: nonEnregistre ? "var(--danger)" : MUTED }}>{!modifie ? "Enregistré" : sauvegarde ? "Enregistrement…" : nonEnregistre ? "Non enregistré" : "Modifié"}</span>
-      <Button size="sm" variant="ghost" onClick={annuler} disabled={!passe.length} aria-label="Annuler la dernière modification">Annuler</Button>
-      <Button size="sm" variant="ghost" onClick={retablir} disabled={!futur.length} aria-label="Rétablir">Rétablir</Button>
-      <Button size="sm" onClick={() => enregistrer()} loading={enCours === "enregistrer"} disabled={!modifie || !depart.actif}>{modifie ? "Enregistrer" : "Enregistré"}</Button>
+      <Button size="sm" variant="ghost" onClick={annuler} disabled={!passe.length} aria-label="Annuler la dernière modification" aria-keyshortcuts="Control+Z Meta+Z" title="Annuler (Ctrl+Z)">Annuler</Button>
+      <Button size="sm" variant="ghost" onClick={retablir} disabled={!futur.length} aria-label="Rétablir" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" title="Rétablir (Ctrl+Maj+Z)">Rétablir</Button>
+      <Button size="sm" onClick={() => enregistrer()} loading={enCours === "enregistrer"} disabled={!modifie || !depart.actif} aria-keyshortcuts="Control+S Meta+S" title="Enregistrer (Ctrl+S)">{modifie ? "Enregistrer" : "Enregistré"}</Button>
     </div>
   ) : null
 
@@ -721,7 +547,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const entete = (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-      <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED, textDecoration: "none" }}>← Studio</Link>
+      <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>← Studio</Link>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>

@@ -112,3 +112,62 @@ describe("toucher l'image", () => {
     expect(parseFloat(image()), "glisser à droite montre la gauche de la photo").toBeLessThan(50)
   })
 })
+
+// Étape 2, point 7 — le clavier, dans l'éditeur monté. La table des touches est
+// testée dans lib/studio/raccourcis ; ici, ce que l'éditeur en fait.
+describe("le clavier", () => {
+  const touche = async (key: string, o: KeyboardEventInit = {}, cible: EventTarget = document.body) => {
+    const ev = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...o })
+    await act(async () => { cible.dispatchEvent(ev) }); await attendre()
+    return ev
+  }
+  const choisir = async (id: string) => { await act(async () => { element(id).click() }); await attendre() }
+
+  it("sans élément choisi, les flèches restent à la page ; avec, elles le déplacent — et plusieurs appuis font UN cran d'annulation", async () => {
+    await monter("pret")
+    const depart = place("titre")
+    expect((await touche("ArrowDown")).defaultPrevented, "la page garde ses flèches").toBe(false)
+    expect(place("titre")).toEqual(depart)
+    await choisir("titre")
+    expect(hote.querySelector("[data-aide-clavier]"), "l'aide du clavier se montre avec l'élément choisi").toBeTruthy()
+    const ev = await touche("ArrowDown")
+    expect(ev.defaultPrevented, "la page ne défile pas pendant qu'on déplace").toBe(true)
+    await touche("ArrowDown"); await touche("ArrowDown", { shiftKey: true })
+    expect(place("titre").top).toBeGreaterThan(depart.top)
+    expect(place("titre").left).toBe(depart.left)
+    await touche("z", { ctrlKey: true })
+    expect(place("titre"), "Ctrl+Z défait les trois appuis d'un coup").toEqual(depart)
+    expect(annuler()!.disabled).toBe(true)
+    await touche("z", { ctrlKey: true, shiftKey: true })
+    expect(place("titre").top, "Ctrl+Maj+Z rétablit").toBeGreaterThan(depart.top)
+  })
+
+  it("Échap lâche l'élément, un toucher à côté aussi ; + agrandit", async () => {
+    await monter("pret")
+    await choisir("titre")
+    expect(hote.querySelector("[data-prise]")).toBeTruthy()
+    const taille = () => { const p = hote.querySelector<HTMLElement>("[data-prise]")!; return parseFloat(p.style.width) * parseFloat(p.style.height) }
+    const avant = taille()
+    await touche("+")
+    expect(taille()).toBeGreaterThan(avant)
+    await touche("Escape")
+    expect(hote.querySelector("[data-prise]"), "Échap lâche").toBeNull()
+    await choisir("titre")
+    expect(hote.querySelector("[data-prise]")).toBeTruthy()
+    // Un clic sur l'aperçu, hors de tout élément modifiable.
+    await act(async () => { hote.querySelector<HTMLElement>("[data-apercu-studio] [aria-label^='Aperçu']")!.click() }); await attendre()
+    expect(hote.querySelector("[data-prise]"), "toucher à côté lâche").toBeNull()
+  })
+
+  it("dans un champ de saisie, les flèches et Ctrl+Z restent au champ", async () => {
+    await monter("pret")
+    await choisir("titre")
+    const depart = place("titre")
+    const champ = document.createElement("input"); hote.appendChild(champ); champ.focus()
+    expect((await touche("ArrowDown", {}, champ)).defaultPrevented).toBe(false)
+    expect((await touche("z", { ctrlKey: true }, champ)).defaultPrevented).toBe(false)
+    expect(place("titre")).toEqual(depart)
+    // Ctrl+S, lui, n'ouvre jamais « Enregistrer la page » du navigateur.
+    expect((await touche("s", { ctrlKey: true }, champ)).defaultPrevented).toBe(true)
+  })
+})

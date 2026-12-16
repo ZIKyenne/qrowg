@@ -12,7 +12,7 @@ import { useToast } from "@/components/Toast"
 import type { Usage } from "@/lib/studio/changements"
 import { aLeMotDiese, basculerMotDiese, faitsAvecLegende, legendeFinale, LEGENDE_MAX, motsDiese, variantes } from "@/lib/studio/legendePerso"
 
-const PASTILLE = { minHeight: 32, padding: "4px 10px", borderRadius: 999, borderWidth: 1, borderStyle: "solid", borderColor: "var(--line)", background: "transparent", color: "inherit", fontSize: 13, cursor: "pointer" } as const
+const PASTILLE = { minHeight: 44, padding: "4px 14px", borderRadius: 999, borderWidth: 1, borderStyle: "solid", borderColor: "var(--line)", background: "transparent", color: "inherit", fontSize: 13, cursor: "pointer" } as const
 
 export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, onChange }: {
   usage: Usage; faits: Record<string, string>; aConfirmer: readonly string[]; alcool: boolean

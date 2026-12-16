@@ -22,7 +22,7 @@ import { IDENTITE_DEMO } from "./demo"
 import { Triptyque } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { limite } from "@/lib/limitesDeSaisie"
-import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee } from "./actions"
+import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee } from "./actionsDuCompte"
 
 const MUTED = "var(--muted)"
 
@@ -83,8 +83,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         const actif = (p.formats[u] ?? []).includes(f)
         const seul = actif && (p.formats[u] ?? []).length === 1
         return (
-          <button key={f} type="button" role="checkbox" aria-checked={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
-            style={{ minHeight: 30, padding: "0 10px", borderRadius: 99, fontSize: 12.5, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)", textDecoration: actif ? "none" : "line-through" }}>
+          <button key={f} type="button" aria-pressed={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
+            style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)", textDecoration: actif ? "none" : "line-through" }}>
             {actif ? "✓ " : ""}{FORMATS[f].libelle}
           </button>
         )

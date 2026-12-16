@@ -27,7 +27,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { FAITS_DEMO } from "./demo"
-import { enregistrerPreferences } from "./actions"
+import { enregistrerPreferences } from "./actionsDuCompte"
 
 const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
@@ -114,7 +114,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const actif = filtre === a
           return (
             <button key={a} type="button" aria-pressed={actif} onClick={() => setFiltre(a)}
-              style={{ flexShrink: 0, minHeight: 30, padding: "0 10px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
+              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
               {a} <span style={{ opacity: 0.6, fontWeight: 400 }}>{n}</span>
             </button>
           )

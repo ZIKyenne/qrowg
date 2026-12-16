@@ -142,6 +142,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v525 — Studio : la légende modifiable** (étape 2, point 4) : légende écrite par le gérant, trois départs, mots-dièse, périmée dès que l'annonce change, mention sanitaire gardée, pas de nouvelle version pour la seule légende.
    **v526 — Studio : les libertés de base** (étape 2, point 5) : un texte libre par annonce, la police du titre parmi celles du style, une couleur d'accent (teintes proposées ou roue, jamais confondue avec le fond).
    **v527 — Studio : gérer ses créations** (étape 2, point 6) : fenêtre « Gérer cette création » depuis la liste (⋯) et l'éditeur — renommer (`faits.intitule`, sans nouvelle version), dupliquer (copie nommée), supprimer (deux temps, propriétaire ou administrateur, fichiers d'abord), revenir à une version préparée (nouvelle version, validation de `restaurerEtat`). `lib/studio/gestion.ts` (pur), `GererLaCreation.tsx`, quatre actions. Aucune migration.
+   **v528 — Studio : finition de l'éditeur** (étape 2, point 7) : raccourcis clavier (`lib/studio/raccourcis.ts`, pur), cibles tactiles de 44 px mesurées à 390 px, `LienGeste` et `Switch` à la place des liens et de l'interrupteur faits main, découpage des trois gros fichiers (`PanneauPublier.tsx`, `CreerUneAnnonce.tsx`, `actionsDuCompte.ts`). Étape 2 codée en entier ; reste son critère de fin (essai réel sur téléphone).
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
