@@ -114,6 +114,8 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
   { table: "studio_exports",       quoi: "Les fichiers produits par le Studio",   rattachement: { par: "user_id" } },
   { table: "studio_supports",      quoi: "Ce que vous avez publié",               rattachement: { par: "user_id" } },
   { table: "studio_envois",        quoi: "Les récapitulatifs envoyés",            rattachement: { par: "user_id" } },
+  // v539 : quelle affiche porte quel QR (les scans eux-mêmes sont déjà rendus avec vos QR).
+  { table: "studio_tirages",       quoi: "Les QR de vos affiches",                rattachement: { par: "user_id" } },
   { table: "studio_jobs",          quoi: "Les préparations du Studio",            rattachement: { par: "user_id" } },
   { table: "studio_sources",       quoi: "Ce que le Studio a lu de vos pages",    rattachement: { par: "user_id" } },
   { table: "studio_evenements",    quoi: "Les mesures d'usage du Studio (sans contenu)", rattachement: { par: "user_id" } },
@@ -224,7 +226,7 @@ export const FAMILLES: { nom: string; tables: string[] }[] = [
   { nom: "impressions",        tables: ["print_presets", "print_brand_kit"] },
   { nom: "rapports et API",    tables: ["report_subscriptions", "api_keys", "api_usage", "activity_logs"] },
   { nom: "abonnement et équipe", tables: ["subscriptions", "team_members"] },
-  { nom: "Studio",             tables: ["studio_preferences", "studio_projets", "studio_versions", "studio_exports", "studio_supports", "studio_envois", "studio_jobs", "studio_sources", "studio_evenements"] },
+  { nom: "Studio",             tables: ["studio_preferences", "studio_projets", "studio_versions", "studio_exports", "studio_supports", "studio_envois", "studio_tirages", "studio_jobs", "studio_sources", "studio_evenements"] },
 ]
 
 /** La phrase de l'écran : ce que le fichier contient, sans rien promettre de plus. */

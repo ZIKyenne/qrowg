@@ -16,6 +16,7 @@ vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: strin
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
 import { couperLeRecap, lireLeLien } from "./desabonnement"
+import { qrVectoriel } from "./qr"
 import { recapsGroupes, TENTATIVES_DU_GROUPE, programmesDuCalendrier, observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
 import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
@@ -31,6 +32,8 @@ const UNIQUES: Record<string, string[][]> = {
   studio_exports: [["projet_id", "version", "format", "ecran"]],
   studio_supports: [["projet_id", "support"]],
   studio_envois: [["cle"]],
+  studio_tirages: [["projet_id", "emplacement"]],
+  qr_codes: [["short_code"]],
   studio_preferences: [["user_id"]],
   studio_evenements: [["cle"]],
 }
@@ -38,12 +41,15 @@ const UNIQUES: Record<string, string[][]> = {
 let base: Record<string, Record<string, any>[]>
 let fichiers: Map<string, Buffer>
 let seq = 0
+/** Une table que la base n'a pas (migration non appliquée) : toute requête y rend une erreur. */
+let tableAbsente: string | null = null
 
 function requete(table: string) {
   const filtres: ((l: Record<string, any>) => boolean)[] = []
   let op: "select" | "update" | "insert" | "delete" = "select", patch: any = null, retour = false, tri: [string, boolean] | null = null, limite: number | null = null
   const t = () => (base[table] ??= [])
   const executer = () => {
+    if (table === tableAbsente) return { data: null, error: { code: "42P01", message: "relation does not exist" } }
     if (op === "insert") {
       const lignes = (Array.isArray(patch) ? patch : [patch]).map((p: any) => ({ id: `${table}-${++seq}`, ...(table === "studio_envois" ? { cree_le: new Date().toISOString() } : {}), ...p }))
       for (const l of lignes) for (const cols of UNIQUES[table] ?? []) {
@@ -85,6 +91,7 @@ function requete(table: string) {
 
 const admin = {
   from: (t: string) => requete(t),
+  rpc: async (_nom: string, a: { p_code: string }) => ({ data: !(base.qr_codes ?? []).some(q => q.short_code === a.p_code), error: null }),
   storage: {
     from: () => ({
       upload: async (chemin: string, octets: Buffer) => { fichiers.set(chemin, octets); return { error: null } },
@@ -129,7 +136,7 @@ beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(NOW)
 afterEach(() => { vi.useRealTimers() })
 
 beforeEach(() => {
-  seq = 0; rendus = []; envois = []; panneA4 = false; inscriptionRefusee = false
+  seq = 0; rendus = []; envois = []; panneA4 = false; inscriptionRefusee = false; tableAbsente = null
   fichiers = new Map()
   base = {
     pages: [{ id: PAGE, user_id: PROPRIO, slug: "the-red-fish", title: "The Red Fish", status: "published", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }],
@@ -1396,3 +1403,114 @@ describe("Studio — le récapitulatif regroupé et désabonnable (v538)", () =>
     expect(base.studio_preferences[0].destinataire).toBe("associe@example.com")
   })
 })
+
+describe("Studio — un QR par affiche (v539)", () => {
+  const QR_DE_LA_PAGE = "https://qrowg.com/q/pageRF"
+  afterEach(() => { vi.unstubAllEnvs() })
+  // La scène ne garde pas l'adresse, seulement le dessin du QR : on reconnaît une adresse à son dessin.
+  const qrDe = (scene: any) => {
+    const e = scene.elements.find((x: any) => x.genre === "qr")
+    if (!e) return undefined
+    const adresses = [QR_DE_LA_PAGE, ...(base.qr_codes ?? []).map(q => `https://qrowg.com/q/${q.short_code}`)]
+    return adresses.find(a => qrVectoriel(a)?.chemin === e.qr.chemin) ?? "inconnu"
+  }
+  /** Une fermeture préparée, dont l'affiche porte le QR de la page ; rend les scènes dessinées ensuite. */
+  async function afficheAvecQr() {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const p = base.studio_projets[0]
+    p.faits = { ...p.faits, qr: QR_DE_LA_PAGE }; p.version = 2
+    const scenes: any[] = []
+    const espion = { ...deps, rendre: async (sc: any) => { scenes.push(sc); return deps.rendre(sc) } }
+    return { p, scenes, espion }
+  }
+
+  it("sans le drapeau : l'affiche garde le QR de la page, aucun QR n'est créé", async () => {
+    const { p, scenes, espion } = await afficheAvecQr()
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(qrDe(scenes.at(-1))).toBe(QR_DE_LA_PAGE)
+    expect(base.qr_codes ?? []).toEqual([])
+    expect(base.studio_tirages ?? []).toEqual([])
+  })
+
+  it("avec le drapeau : l'A4 porte SON QR, créé une fois, actif, nommé, sur la même page", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, scenes, espion } = await afficheAvecQr()
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(base.qr_codes).toHaveLength(1)
+    const qr = base.qr_codes[0]
+    expect(qr).toMatchObject({ page_id: PAGE, user_id: PROPRIO, status: "active" })
+    expect(qr.label).toMatch(/^Affiche · /)
+    expect(qr.label.length).toBeLessThanOrEqual(60)
+    expect(qrDe(scenes.at(-1))).toBe(`https://qrowg.com/q/${qr.short_code}`)
+    expect(base.studio_tirages).toEqual([expect.objectContaining({ projet_id: p.id, qr_code_id: qr.id, version: 2, emplacement: "affiche" })])
+    // Le post et la story ne portent pas le QR de l'affiche.
+    await assurerExport(admin, p.id, "post", espion)
+    expect(qrDe(scenes.at(-1))).not.toBe(`https://qrowg.com/q/${qr.short_code}`)
+  })
+
+  it("une correction (version suivante), puis l'A5 : le MÊME QR — celui qui est déjà imprimé", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, scenes, espion } = await afficheAvecQr()
+    await assurerExport(admin, p.id, "a4", espion)
+    const code = base.qr_codes[0].short_code
+    p.version = 3
+    await assurerExport(admin, p.id, "a4", espion)
+    await assurerExport(admin, p.id, "a5", espion)
+    expect(base.qr_codes).toHaveLength(1)
+    expect(base.studio_tirages).toHaveLength(1)
+    expect(base.studio_tirages[0].version).toBe(3)
+    expect(scenes.slice(-2).map(qrDe)).toEqual([`https://qrowg.com/q/${code}`, `https://qrowg.com/q/${code}`])
+  })
+
+  it("une affiche SANS QR n'en reçoit pas", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, scenes, espion } = await afficheAvecQr()
+    p.faits = { ...p.faits, qr: "" }
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(qrDe(scenes.at(-1))).toBeUndefined()
+    expect(base.qr_codes ?? []).toEqual([])
+  })
+
+  it("migration non appliquée : le fichier sort quand même, avec le QR de la page, et aucun QR orphelin ne reste", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    tableAbsente = "studio_tirages"
+    const { p, scenes, espion } = await afficheAvecQr()
+    expect(await assurerExport(admin, p.id, "a4", espion)).toMatchObject({ statut: "pret" })
+    expect(qrDe(scenes.at(-1))).toBe(QR_DE_LA_PAGE)
+    expect(base.qr_codes).toEqual([])
+  })
+
+  it("QR de l'affiche mis en pause, redirigé ailleurs, ou page dépubliée : l'affiche suivante reprend le QR de la page", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, scenes, espion } = await afficheAvecQr()
+    await assurerExport(admin, p.id, "a4", espion)
+    const qr = base.qr_codes[0]
+    for (const casser of [() => { qr.status = "paused" }, () => { qr.status = "active"; qr.dest_override = { type: "url", value: "https://ailleurs.test" } }, () => { qr.dest_override = null; base.pages[0].status = "draft" }]) {
+      casser(); p.version++
+      await assurerExport(admin, p.id, "a4", espion)
+      expect(qrDe(scenes.at(-1))).toBe(QR_DE_LA_PAGE)
+    }
+    expect(base.qr_codes).toHaveLength(1)
+  })
+
+  it("formule au plafond de QR actifs : pas de QR de plus, l'affiche garde celui de la page", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, scenes, espion } = await afficheAvecQr()
+    base.profiles[0].plan = "free"
+    await assurerExport(admin, p.id, "a4", espion)
+    expect(qrDe(scenes.at(-1))).toBe(QR_DE_LA_PAGE)
+    expect((base.studio_tirages ?? [])).toEqual([])
+  })
+
+  it("deux fichiers demandés en même temps : un seul QR reste", async () => {
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const { p, espion } = await afficheAvecQr()
+    await Promise.all([assurerExport(admin, p.id, "a4", espion), assurerExport(admin, p.id, "a5", espion)])
+    expect(base.studio_tirages).toHaveLength(1)
+    expect(base.qr_codes).toHaveLength(1)
+    expect(base.qr_codes[0].id).toBe(base.studio_tirages[0].qr_code_id)
+  })
+})
+

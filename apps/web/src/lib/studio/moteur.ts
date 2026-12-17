@@ -41,18 +41,20 @@ import { declenchement, estPilote, preferencesLues, USAGES_ACTIFS, type Preferen
 import { FORMATS, FORMAT_IDS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
+import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { signalerErreur } from "@/lib/erreursProd"
 
 type Base = any
 export const BUCKET = "studio-exports"
 
 /** `secret` : signe le lien de désabonnement (STUDIO_SECRET). Sans lui, aucun récapitulatif ne part. */
-export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; appUrl: string; from: string }
+export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; /** `STUDIO_QR_TIRAGE` : « 1 » donne à chaque affiche son QR (tirages.ts). */ tirages?: string; appUrl: string; from: string }
 export const envDuServeur = (): Env => ({
   pilote: process.env.STUDIO_PILOTE,
   envoi: process.env.STUDIO_ENVOI,
   resendKey: process.env.RESEND_API_KEY,
   secret: process.env.STUDIO_SECRET,
+  tirages: process.env.STUDIO_QR_TIRAGE,
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com",
   from: EMAIL_FROM,
 })
@@ -380,7 +382,14 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
     evenement(nom, `export:${id}:${tentative}`, p.user_id, { projet_id: p.id, usage: p.usage, format, duree_ms: Date.now() - debut, octets })
   try {
     // Le QR imprimé ne mène que chez QRowg, quoi que contienne la ligne.
-    const faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, envDuServeur().appUrl) ? { ...p.faits, qr: "" } : p.faits
+    const env = envDuServeur()
+    let faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, env.appUrl) ? { ...p.faits, qr: "" } : p.faits
+    // v539 : l'affiche (A4 et ses autres papiers) porte SON QR, pour compter ses scans à part.
+    // Sans drapeau, ou si le tirage ne peut pas être fait, elle garde le QR de la page.
+    if (deScene === "a4" && faits?.qr && tiragesOuverts(env.tirages)) {
+      const duTirage = await qrDuTirage(admin, p, env.appUrl, await planDe(admin, p.user_id))
+      if (duTirage && qrDeConfiance(duTirage, env.appUrl)) faits = { ...faits, qr: duTirage }
+    }
     const scene = sceneDuProjet(m, deScene, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
     const f = await (deps.rendre ?? rendreParDefaut)(scene, papier)
     const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)

@@ -7,6 +7,7 @@ import { ecartsEntre, resumeDesEcarts } from "@/lib/studio/parcours"
 import { supportsAttendus } from "@/lib/studio/projets"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { qrAutorise } from "@/lib/studio/destination"
+import { phraseDeLAffiche, scansDeLAffiche, tiragesOuverts } from "@/lib/studio/tirages"
 import { isoDuJour } from "@/lib/studio/faits"
 import { FORMAT_IDS } from "@/lib/studio/scene"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
@@ -30,6 +31,8 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
     contexteDeLaPage(e, p.page_id),
   ])
   const m = modele(p.modele_id, p.usage)!
+  // v539 : le QR propre à l'affiche et ses scans (rien sans STUDIO_QR_TIRAGE, ni avant le premier fichier A4).
+  const affiche = tiragesOuverts(process.env.STUDIO_QR_TIRAGE) ? await scansDeLAffiche(e.supabase, id) : null
   const lus = (supports ?? []) as SupportVu[]
   // Les supports suivis sont ceux des formats retenus à la création ; à défaut, ceux du modèle.
   const ordre = supportsAttendus(m.formats)
@@ -53,6 +56,7 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
         aujourdhui={isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))}
         supports={tous}
         ecartsPublies={ecartsPublies}
+        affiche={affiche ? phraseDeLAffiche(affiche, jourCourt) : null}
         page={ctx ? {
           titre: ctx.titre, photos: ctx.photos, lien: ctx.destination?.lien ?? null, publiee: !!ctx.destination, suivi: !!ctx.destination?.suivi,
           // Le QR enregistré mène-t-il toujours là où le serveur le placerait aujourd'hui ?

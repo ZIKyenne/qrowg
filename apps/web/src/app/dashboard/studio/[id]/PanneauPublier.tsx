@@ -48,6 +48,8 @@ export type PublierProps = {
   prevoir: boolean; setPrevoir: (v: boolean) => void; jourPrevu: string; setJourPrevu: (v: string) => void; prevoirStory: (jour: string | null) => unknown
   rappelerDansLAgenda: (jour: string, quoi?: "rappel" | "annonce") => void
   ecartsPublies: Record<string, string[]>
+  /** v539 : les scans du QR propre à l'affiche, phrase écrite par le serveur. */
+  affiche?: string | null
   /** La légende, montée par l'éditeur (elle écrit dans son état). */
   legende: ReactNode
 }
@@ -147,6 +149,7 @@ export function PanneauPublier(c: PublierProps) {
                   Imprimez en A4, puis testez le QR.
                 </span>
               )}
+              {f === "a4" && sur === 1 && c.affiche && <p data-scans-affiche style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.affiche}</p>}
               {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
               {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
                 <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} />
