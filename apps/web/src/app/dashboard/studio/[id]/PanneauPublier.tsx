@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/Switch"
 import { LienGeste } from "./LienGeste"
 import { AutresPapiers } from "./AutresPapiers"
 import { RenduScene } from "@/lib/studio/RenduScene"
+import { avecFiligrane } from "@/lib/studio/filigrane"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
 import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet } from "@/lib/studio/projets"
@@ -119,7 +120,7 @@ export function PanneauPublier(c: PublierProps) {
               {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
               <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
                 style={{ flexShrink: 0, width: 56, minHeight: 44, display: "flex", justifyContent: "center", alignItems: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
-                <RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 40 : f === "paysage" ? 56 : 52} polices={POLICES_APERCU} />
+                <RenduScene scene={(sc => (depart.essai ? avecFiligrane(sc) : sc))(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer }))} largeur={f === "story" || f === "rappel" ? 40 : f === "paysage" ? 56 : 52} polices={POLICES_APERCU} />
               </button>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
