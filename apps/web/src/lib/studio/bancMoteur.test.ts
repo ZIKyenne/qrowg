@@ -15,7 +15,8 @@ const signalees: string[] = []
 vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: string }) => { signalees.push(e.message); return "comptee" } }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
-import { programmesDuCalendrier, observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
+import { couperLeRecap, lireLeLien } from "./desabonnement"
+import { recapsGroupes, TENTATIVES_DU_GROUPE, programmesDuCalendrier, observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
 import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
 import { comparer } from "./changements"
@@ -44,7 +45,7 @@ function requete(table: string) {
   const t = () => (base[table] ??= [])
   const executer = () => {
     if (op === "insert") {
-      const lignes = (Array.isArray(patch) ? patch : [patch]).map((p: any) => ({ id: `${table}-${++seq}`, ...p }))
+      const lignes = (Array.isArray(patch) ? patch : [patch]).map((p: any) => ({ id: `${table}-${++seq}`, ...(table === "studio_envois" ? { cree_le: new Date().toISOString() } : {}), ...p }))
       for (const l of lignes) for (const cols of UNIQUES[table] ?? []) {
         if (t().some(x => cols.every(c => x[c] === l[c]))) return { data: null, error: { code: "23505", message: "duplicate key" } }
       }
@@ -70,6 +71,7 @@ function requete(table: string) {
     delete() { op = "delete"; return q },
     lt(c: string, v: any) { filtres.push(l => (l[c] ?? 0) < v); return q },
     gt(c: string, v: any) { filtres.push(l => l[c] > v); return q },
+    gte(c: string, v: any) { filtres.push(l => l[c] >= v); return q },
     eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
     in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
@@ -96,7 +98,7 @@ const PROPRIO = "proprio-1"
 const PAGE = "page-1"
 const NOW = new Date("2026-12-01T09:00:00Z")
 const HORAIRES = { mode: "Jour par jour", mon: "❌", tue: "11h - 00h00", wed: "11h - 00h00", thu: "11h - 00h00", fri: "11h - 2h00", sat: "10h - 2h00", sun: "11h - 22h00", exception: "" }
-const env: Env = { pilote: PROPRIO, envoi: undefined, resendKey: undefined, appUrl: "https://qrowg.test", from: "test" }
+const env: Env = { pilote: PROPRIO, envoi: undefined, resendKey: undefined, secret: "secret-du-banc", appUrl: "https://qrowg.test", from: "test" }
 
 let rendus: string[]
 let envois: { payload: any; cle: string }[]
@@ -1236,5 +1238,161 @@ describe("Studio — lire la carte : nouveauté, prix changé, produit retiré (
     ajouter(5, "Fondant au chocolat", "8 €")
     expect(await publier()).toMatchObject({ statut: "tache" })
     expect(plats().map(p => p.faits.titre)).toEqual(["Fondant au chocolat"])
+  })
+})
+
+describe("Studio — le récapitulatif regroupé et désabonnable (v538)", () => {
+  const prodEnv = { ...env, envoi: "1", resendKey: "re_test" }
+  const MATIN = new Date("2026-12-02T06:45:00Z")
+  const publierEnProd = () => apresPublication(admin, PAGE, "publication", prodEnv, deps)
+  const statuts = () => base.studio_envois.map(e => e.statut)
+  /** Deux publications le 1er décembre : une fermeture, puis une seconde. */
+  async function deuxPublications() {
+    await publierEnProd()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publierEnProd()
+    vi.setSystemTime(new Date("2026-12-01T15:00:00Z"))
+    ecrireFermeture("2026-12-31", null)
+    await publierEnProd()
+  }
+  const lienDuMessage = (i = 0) => new URL(String(envois[i].payload.html).match(/href="([^"]*\/auth\/destinataire\/arret[^"]*)"/)![1].replace(/&amp;/g, "&"))
+
+  it("chaque message porte son lien d'arrêt et les en-têtes « un clic »", async () => {
+    await publierEnProd()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publierEnProd()
+    expect(envois).toHaveLength(1)
+    const u = lienDuMessage()
+    expect(u.searchParams.get("u")).toBe(PROPRIO)
+    expect(u.toString()).not.toContain("gerant")
+    expect(envois[0].payload.html).toContain("Ne plus recevoir ces e-mails")
+    expect(envois[0].payload.headers["List-Unsubscribe"]).toMatch(/^<https:\/\/qrowg\.test\/api\/studio\/desabonnement\?u=proprio-1&j=[\w-]+>$/)
+    expect(envois[0].payload.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click")
+  })
+
+  it("sans secret serveur, pas de lien d'arrêt : rien ne part, même demandé à la main", async () => {
+    const sansSecret = { ...prodEnv, secret: undefined }
+    await apresPublication(admin, PAGE, "publication", sansSecret, deps)
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await apresPublication(admin, PAGE, "publication", sansSecret, deps)
+    expect(envois).toHaveLength(0)
+    expect(statuts()).toEqual(["prepare"])
+    expect(await preparerRecap(admin, base.studio_jobs[0].id, sansSecret, deps, true)).toEqual({ statut: "prepare", raison: "sans_desabonnement" })
+    expect(envois).toHaveLength(0)
+  })
+
+  it("deux publications le même jour : un seul message, le second attend le lendemain matin", async () => {
+    await deuxPublications()
+    expect(envois).toHaveLength(1)
+    expect(statuts()).toEqual(["envoye", "regroupe"])
+    // La tâche du matin repasse le jour même : rien ne part encore.
+    expect(await recapsGroupes(admin, new Date("2026-12-01T22:00:00Z"), prodEnv, {}, deps)).toEqual({ envoyes: 0, remis: 0 })
+    expect(envois).toHaveLength(1)
+    // Le lendemain matin : un message groupé.
+    expect(await recapsGroupes(admin, MATIN, prodEnv, {}, deps)).toEqual({ envoyes: 1, remis: 0 })
+    expect(envois).toHaveLength(2)
+    expect(envois[1].cle).toBe(`studio-groupe-${PROPRIO}-2026-12-02`)
+    expect(envois[1].payload.html).toContain("en un seul message")
+    expect(envois[1].payload.html).toContain("Ne plus recevoir ces e-mails")
+    expect(envois[1].payload.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click")
+    expect(statuts()).toEqual(["envoye", "envoye"])
+    // Rejouée : rien ne repart.
+    expect(await recapsGroupes(admin, MATIN, prodEnv, {}, deps)).toEqual({ envoyes: 0, remis: 0 })
+    expect(envois).toHaveLength(2)
+  })
+
+  it("trois publications retenues : un seul message groupé, chaque création une fois", async () => {
+    await deuxPublications()
+    vi.setSystemTime(new Date("2026-12-01T18:00:00Z"))
+    ecrireFermeture("2026-12-31", "2027-01-02")
+    await publierEnProd()
+    expect(envois).toHaveLength(1)
+    expect(statuts().filter(x => x === "regroupe").length).toBeGreaterThanOrEqual(1)
+    await recapsGroupes(admin, MATIN, prodEnv, {}, deps)
+    expect(envois).toHaveLength(2)
+    const titres = String(envois[1].payload.html).match(/<h2/g) ?? []
+    expect(titres.length).toBe(new Set(base.studio_envois.filter(e => e.fournisseur_id === "re_2").flatMap(e => e.projets.map((p: any) => p.id))).size)
+    expect(statuts()).not.toContain("regroupe")
+  })
+
+  it("le lendemain, la première publication repart tout de suite", async () => {
+    await deuxPublications()
+    await recapsGroupes(admin, MATIN, prodEnv, {}, deps)
+    vi.setSystemTime(new Date("2026-12-02T10:00:00Z"))
+    ecrireFermeture("2027-01-05", null)
+    await publierEnProd()
+    expect(envois).toHaveLength(3)
+    expect(envois[2].cle).toMatch(/^studio-page-1:\d+:gerant@example\.com$/)
+    // … et la suivante du même jour attend à son tour.
+    vi.setSystemTime(new Date("2026-12-02T16:00:00Z"))
+    ecrireFermeture("2027-01-05", "2027-01-07")
+    await publierEnProd()
+    expect(envois).toHaveLength(3)
+    expect(statuts().at(-1)).toBe("regroupe")
+  })
+
+  it("« Envoyer maintenant » n'attend pas le lendemain", async () => {
+    await deuxPublications()
+    const retenu = base.studio_envois.find(e => e.statut === "regroupe")!
+    const tache = base.studio_jobs.find(j => j.revision === retenu.revision)!
+    expect(await preparerRecap(admin, tache.id, prodEnv, deps, true)).toEqual({ statut: "envoye" })
+    expect(envois).toHaveLength(2)
+    expect(await recapsGroupes(admin, MATIN, prodEnv, {}, deps)).toEqual({ envoyes: 0, remis: 0 })
+  })
+
+  it("envoi coupé, réglage retiré, adresse changée ou formule perdue : le message retenu ne part pas, il redevient « préparé »", async () => {
+    for (const casser of [
+      () => recapsGroupes(admin, MATIN, { ...prodEnv, envoi: undefined }, {}, deps),
+      () => { base.studio_preferences[0].envoi_auto = false; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
+      () => { base.studio_preferences[0].destinataire = "autre@example.com"; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
+      () => { base.profiles[0].plan = "pro"; return recapsGroupes(admin, MATIN, prodEnv, {}, deps) },
+    ]) {
+      vi.setSystemTime(NOW); seq = 0; envois = []
+      for (const t of ["studio_envois", "studio_jobs", "studio_projets", "studio_sources", "studio_exports", "studio_supports", "studio_versions", "studio_evenements"]) base[t] = []
+      Object.assign(base.studio_preferences[0], { destinataire: "gerant@example.com", envoi_auto: true }); base.profiles[0].plan = "business"
+      base.blocks.find(b => b.type === "opening_hours")!.content = { ...HORAIRES }
+      await deuxPublications()
+      expect(statuts()).toEqual(["envoye", "regroupe"])
+      expect(await casser()).toEqual({ envoyes: 0, remis: 1 })
+      expect(envois).toHaveLength(1)
+      expect(statuts()).toEqual(["envoye", "prepare"])
+    }
+  })
+
+  it("un message groupé refusé par le fournisseur est retenté le lendemain, trois fois au plus", async () => {
+    await deuxPublications()
+    const refus = { ...deps, envoyer: async () => ({ erreur: "fournisseur indisponible" }) }
+    for (let j = 0; j < TENTATIVES_DU_GROUPE; j++) {
+      expect(statuts()).toEqual(["envoye", "regroupe"])
+      await recapsGroupes(admin, new Date(MATIN.getTime() + j * 86_400_000), prodEnv, {}, refus)
+    }
+    expect(statuts()).toEqual(["envoye", "echec"])
+    expect(envois).toHaveLength(1)
+  })
+
+  it("le lien d'arrêt retire l'adresse : plus rien ne part, ni groupé ni à la publication", async () => {
+    await deuxPublications()
+    const u = lienDuMessage()
+    const l = lireLeLien(Object.fromEntries(u.searchParams))!
+    // Un lien trafiqué ne désabonne personne.
+    expect(await couperLeRecap(admin, { ...l, jeton: l.jeton.replace(/.$/, c => (c === "A" ? "B" : "A")) }, "secret-du-banc")).toBe("introuvable")
+    expect(base.studio_preferences[0].destinataire).toBe("gerant@example.com")
+    expect(await couperLeRecap(admin, l, "secret-du-banc")).toBe("fait")
+    expect(base.studio_preferences[0]).toMatchObject({ destinataire: null, destinataire_confirme_le: null, envoi_auto: false })
+    expect(statuts()).toEqual(["envoye", "prepare"])
+    expect(await couperLeRecap(admin, l, "secret-du-banc")).toBe("introuvable")
+    expect(await recapsGroupes(admin, MATIN, prodEnv, {}, deps)).toEqual({ envoyes: 0, remis: 0 })
+    vi.setSystemTime(new Date("2026-12-02T10:00:00Z"))
+    ecrireFermeture("2027-01-05", null)
+    await publierEnProd()
+    expect(envois).toHaveLength(1)
+  })
+
+  it("une adresse changée depuis l'envoi : l'ancien lien ne désabonne pas la nouvelle", async () => {
+    await deuxPublications()
+    const l = lireLeLien(Object.fromEntries(lienDuMessage().searchParams))!
+    base.studio_preferences[0].destinataire = "associe@example.com"
+    expect(await couperLeRecap(admin, l, "secret-du-banc")).toBe("introuvable")
+    expect(base.studio_preferences[0].destinataire).toBe("associe@example.com")
   })
 })

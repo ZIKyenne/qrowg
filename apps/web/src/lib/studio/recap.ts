@@ -1,7 +1,10 @@
 // recap.ts — le récapitulatif envoyé après une publication.
 //
 // UN mail par révision et par destinataire, quel que soit le nombre de
-// créations préparées. Il dit ce qui a été préparé, la version, les formats
+// créations préparées — et UN mail automatique par jour au plus (v538) : les
+// publications suivantes du même jour partent groupées le lendemain matin
+// (`groupe`). Chaque message porte son lien « Ne plus recevoir ces e-mails »
+// (`desabonnement`, règle dans desabonnement.ts). Il dit ce qui a été préparé, la version, les formats
 // obtenus, la légende prête à copier, et ce qui reste à faire. Les fichiers
 // sont joints quand la taille le permet ; sinon, et toujours, un lien mène au
 // projet dans le Studio — authentifié, il ne périme pas.
@@ -39,7 +42,7 @@ export function sujetDuRecap(nom: string, projets: readonly ProjetDuRecap[]): st
 
 export { titreDuProjet }
 
-export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]; appUrl: string; joints: boolean }): { sujet: string; html: string } {
+export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]; appUrl: string; joints: boolean; groupe?: boolean; desabonnement?: string | null }): { sujet: string; html: string } {
   const sujet = sujetDuRecap(args.nom, args.projets)
   const blocs = args.projets.map(p => {
     const prets = p.formats.filter(f => f.statut === "pret").map(f => FORMATS[f.format].libelle)
@@ -61,11 +64,13 @@ export function recapHtml(args: { nom: string; projets: readonly ProjetDuRecap[]
   const html = emailShell({
     preheader: sujet,
     content: [
-      emailH1("Votre page a changé, vos visuels suivent"),
+      emailH1(args.groupe ? "Vos autres visuels d'hier, en un seul message" : "Votre page a changé, vos visuels suivent"),
+      args.groupe ? emailP("Vous avez publié plusieurs fois : pour ne pas vous écrire à chaque changement, QRowg regroupe ici ce qui a été préparé depuis son dernier message. Chaque création est dans sa dernière version.") : "",
       emailP("QRowg a préparé ce qu'il faut publier et imprimer. Vérifiez, retouchez si besoin, puis publiez vous-même sur Instagram : rien n'est publié à votre place."),
       ...blocs,
       emailP("Une fois publié, cochez chaque support dans le Studio : le rappel reste visible tant qu'il est à faire."),
     ].join(""),
+    ...(args.desabonnement ? { footer: `QRowg · envoyé à la demande ${args.nom ? "de " + escapeHtml(args.nom) : "d'un commerce utilisateur de QRowg"} · <a href="${escapeHtml(args.desabonnement)}" style="color:#8A8478;text-decoration:underline;">Ne plus recevoir ces e-mails</a>` } : {}),
   })
   return { sujet, html }
 }

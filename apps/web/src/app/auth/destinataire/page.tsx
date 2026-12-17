@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Confirmer votre adresse", robots: { 
 export const dynamic = "force-dynamic"
 
 const ISSUES: Record<string, { titre: string; texte: string }> = {
-  ok: { titre: "Adresse confirmée", texte: "Vous recevrez les visuels préparés par QRowg Studio quand ce commerce publiera une fermeture, des horaires ou une soirée (s'il a choisi l'envoi automatique). Pour ne plus les recevoir, demandez-lui de changer l'adresse dans ses réglages." },
+  ok: { titre: "Adresse confirmée", texte: "Vous recevrez les visuels préparés par QRowg Studio quand ce commerce publiera une fermeture, des horaires ou une soirée (s'il a choisi l'envoi automatique). Chaque message porte un lien pour ne plus les recevoir." },
   deja: { titre: "Adresse déjà confirmée", texte: "Il n'y a rien d'autre à faire : les prochains visuels vous parviendront à cette adresse." },
   expire: { titre: "Lien expiré", texte: "Ce lien était valable sept jours. Demandez au commerce de renvoyer le lien depuis les réglages de son Studio." },
   invalide: { titre: "Lien invalide", texte: "Ce lien ne correspond plus à l'adresse enregistrée (elle a peut-être changé depuis). Demandez au commerce de renvoyer le lien." },

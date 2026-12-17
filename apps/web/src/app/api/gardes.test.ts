@@ -39,6 +39,7 @@ const EXEMPTIONS: Record<string, string> = {
   "domains/resolve": "résolution publique domaine → page vérifiée, lecture seule",
   "subdomain/resolve": "résolution publique sous-domaine → page, lecture seule",
   "reports/unsubscribe": "lien de désabonnement : jeton dérivé de l'abonnement, vérifié avant écriture",
+  "studio/desabonnement": "lien de désabonnement du récapitulatif Studio : empreinte signée de (compte, adresse), vérifiée avant écriture",
 }
 
 describe("la clé d'administration n'est jamais exposée sans garde", () => {
@@ -70,7 +71,7 @@ describe("la clé d'administration n'est jamais exposée sans garde", () => {
       const f = fichiers.find(x => x.includes(nom.replace("/", "/")))
       if (!f) continue                       // route supprimée : l'exemption devient inutile
       const src = readFileSync(f, "utf8")
-      if (nom === "reports/unsubscribe") continue   // écrit, mais après vérification du jeton
+      if (nom === "reports/unsubscribe" || nom === "studio/desabonnement") continue   // écrivent, mais après vérification du jeton
       expect(src, `${nom} (${raison}) écrit en base`).not.toMatch(/\.insert\(|\.upsert\(|\.delete\(/)
     }
   })

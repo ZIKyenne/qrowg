@@ -7,6 +7,7 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 //   executerTache        tâche → projets créés/actualisés → exports → récap
 //   assurerExport        (projet, version, format) → fichier privé, une fois
 //   preparerRecap        (page, révision, destinataire) → un mail, une fois
+//   recapsGroupes        les récapitulatifs retenus la veille → un seul mail
 //   reprendre            filet : tâches restées en file ou interrompues
 //
 // Idempotence, à chaque niveau :
@@ -17,6 +18,9 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 //               refait, un export en échec se relance SEUL ;
 //   · envoi   : unique (page, révision, destinataire) + clé d'idempotence chez
 //               le fournisseur — un retry d'export ne renvoie pas un mail parti.
+//               Un seul mail automatique par jour civil du commerce (v538) :
+//               les suivants sont « regroupe », le cron du matin les envoie en
+//               un message. Aucun mail ne part sans son lien de désabonnement.
 // La photo des faits avance par comparaison-échange sur la révision : une
 // publication traitée en retard ne réécrit pas une photo plus récente.
 //
@@ -33,8 +37,7 @@ import { LIGNES_DE_MENU } from "./champs"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
 import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
 import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
-import { declenchement, decisionEnvoi, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
-import { recapHtml, PIECES_JOINTES_MAX_OCTETS, type ProjetDuRecap } from "./recap"
+import { declenchement, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
 import { FORMATS, FORMAT_IDS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
@@ -43,11 +46,13 @@ import { signalerErreur } from "@/lib/erreursProd"
 type Base = any
 export const BUCKET = "studio-exports"
 
-export type Env = { pilote?: string; envoi?: string; resendKey?: string; appUrl: string; from: string }
+/** `secret` : signe le lien de désabonnement (STUDIO_SECRET). Sans lui, aucun récapitulatif ne part. */
+export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; appUrl: string; from: string }
 export const envDuServeur = (): Env => ({
   pilote: process.env.STUDIO_PILOTE,
   envoi: process.env.STUDIO_ENVOI,
   resendKey: process.env.RESEND_API_KEY,
+  secret: process.env.STUDIO_SECRET,
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com",
   from: EMAIL_FROM,
 })
@@ -70,11 +75,11 @@ export async function envoyerParDefaut(env: Env, payload: Record<string, unknown
   return { id: (r as any)?.data?.id ?? null, erreur: (r as any)?.error?.message ?? null }
 }
 
-const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/\s+/g, " ").slice(0, 200)
+export const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/\s+/g, " ").slice(0, 200)
 
 /** Une panne du Studio rejoint le suivi des erreurs (v513) : elle restait dans une
  *  colonne que personne ne lit. Une alerte par panne et par jour, sans contenu du commerce. */
-const signaler = (admin: Base, ou: string, e: unknown) =>
+export const signaler = (admin: Base, ou: string, e: unknown) =>
   signalerErreur({ origine: "serveur", message: `Studio — ${ou} : ${court(e)}`, lieu: "lib/studio/moteur", genre: "studio" }, admin).catch(() => {})
 
 // ── Lecture ──────────────────────────────────────────────────────────────────
@@ -93,12 +98,12 @@ async function lirePage(admin: Base, pageId: string): Promise<{ page: PageLue; b
   return { page, blocs: blocs ?? [] }
 }
 
-async function planDe(admin: Base, userId: string): Promise<string | null> {
+export async function planDe(admin: Base, userId: string): Promise<string | null> {
   const { data } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle()
   return data?.plan ?? null
 }
 
-async function preferencesDe(admin: Base, userId: string): Promise<{ prefs: Preferences; brut: any }> {
+export async function preferencesDe(admin: Base, userId: string): Promise<{ prefs: Preferences; brut: any }> {
   const { data } = await admin.from("studio_preferences").select("*").eq("user_id", userId).maybeSingle()
   return { prefs: preferencesLues(data), brut: data }
 }
@@ -479,7 +484,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const ko = etats.filter(e => e.statut === "echec")
     const statut = !etats.length || !ko.length ? "termine" : ko.length === etats.length ? "echec" : "partiel"
     await admin.from("studio_jobs").update({ statut, erreur: ko[0]?.erreur ?? null, maj_le: new Date().toISOString() }).eq("id", tacheId)
-    if (projets.length) await preparerRecap(admin, tacheId, env, deps, false)
+    if (projets.length) await preparerRecap(admin, tacheId, env, deps, false, now)
     // Le reste de la tâche redevient une proposition, une fois sa part automatique réussie.
     if (statut === "termine" && enAttente.length) {
       await admin.from("studio_jobs").update({ statut: "a_confirmer", changements: enAttente, maj_le: new Date().toISOString() }).eq("id", tacheId)
@@ -494,96 +499,10 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
 }
 
 // ── 5. Le récapitulatif ──────────────────────────────────────────────────────
-
-export type EtatEnvoi = { statut: "prepare" | "envoye" | "echec" | "remplace" | "aucun"; raison?: string }
-
-export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps: Dependances = {}, demande = false): Promise<EtatEnvoi> {
-  const { data: t } = await admin.from("studio_jobs").select("id, user_id, page_id, revision, changements").eq("id", tacheId).maybeSingle()
-  if (!t) return { statut: "aucun", raison: "tache_absente" }
-  const { prefs } = await preferencesDe(admin, t.user_id)
-  if (!prefs.destinataire) return { statut: "aucun", raison: "pas_de_destinataire" }
-
-  const cles = ((t.changements ?? []) as Changement[]).map(c => cleDansLaPage(t.page_id, c.cle))
-  const { data: lignes } = await admin.from("studio_projets").select("id, usage, version, faits, etat, source_cle, identite, a_confirmer, alcool, relu_version").eq("user_id", t.user_id).in("source_cle", cles.length ? cles : ["-"])
-  const projetsLus = (lignes ?? []).filter((p: any) => p.etat !== "source_annulee" && p.etat !== "ecarte")
-  const projets: ProjetDuRecap[] = []
-  // Pendant le pilote, une annonce liée à l'alcool non relue ne part pas en pièce jointe.
-  const enAttente = (p: any) => !!p.alcool && p.relu_version !== p.version
-  for (const p of projetsLus) {
-    const { data: ex } = await admin.from("studio_exports").select("format, statut, fichier, chemin, octets").eq("projet_id", p.id).eq("version", p.version)
-    const { data: rappel } = await admin.from("studio_supports").select("statut, echeance").eq("projet_id", p.id).eq("support", "rappel").maybeSingle()
-    projets.push({
-      id: p.id, usage: p.usage, version: p.version, faits: p.faits, etat: p.etat,
-      // Les papiers tirés à la demande (A5, A3, chevalet) ne sont pas des formats du récapitulatif.
-      formats: (ex ?? []).filter((e: any) => FORMAT_IDS.includes(e.format)).map((e: any) => ({ format: e.format, statut: e.statut, fichier: e.fichier })),
-      enAttenteDeRelecture: enAttente(p), aConfirmer: p.a_confirmer ?? [],
-      rappelLe: rappel?.statut === "a_faire" ? rappel.echeance ?? null : null,
-    })
-  }
-  const cle = `${t.page_id}:${t.revision}:${prefs.destinataire.toLowerCase()}`
-  const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives, cree_le").eq("cle", cle).maybeSingle()
-  if (existant?.statut === "envoye") return { statut: "envoye" }
-  const nom = (projetsLus[0]?.identite?.nom as string) ?? ""
-  const { sujet, html } = recapHtml({ nom, projets, appUrl: env.appUrl, joints: false })
-  let envoiId = existant?.id as string | undefined
-  if (!envoiId) {
-    const { data: cree } = await admin.from("studio_envois").insert({ user_id: t.user_id, page_id: t.page_id, revision: t.revision, destinataire: prefs.destinataire, cle, statut: "prepare", sujet, projets: projets.map(p => ({ id: p.id, version: p.version })) }).select("id").maybeSingle()
-    if (!cree) return { statut: "prepare" } // inscrit entre-temps par un autre traitement
-    envoiId = cree.id
-  }
-
-  // Ce pack est remplacé quand des révisions plus récentes, qui seront
-  // préparées (pas une simple proposition, pas un échec), couvrent TOUTES ses
-  // créations : leur récapitulatif dira la même chose, en plus à jour.
-  const { data: suivantes } = await admin.from("studio_jobs").select("revision, statut, changements").eq("page_id", t.page_id).neq("statut", "ignore")
-  const couvertes = new Set<string>()
-  for (const j of suivantes ?? []) {
-    if (j.revision <= t.revision || j.statut === "a_confirmer" || j.statut === "echec") continue
-    for (const c of (j.changements ?? []) as Changement[]) if (c.declenche !== "proposer") couvertes.add(cleDansLaPage(t.page_id, c.cle))
-  }
-  if (cles.length && cles.every(k => couvertes.has(k))) {
-    await admin.from("studio_envois").update({ statut: "remplace" }).eq("id", envoiId).neq("statut", "envoye")
-    return { statut: "remplace" }
-  }
-  const d = decisionEnvoi(prefs, demande, env.envoi)
-  if (!d.envoyer) return { statut: "prepare", raison: d.raison }
-  if (!env.resendKey) return { statut: "prepare", raison: "envoi_desactive" }
-
-  // Réclamation de l'envoi : un seul envoi à la fois. Un envoi resté « en
-  // cours » (instance arrêtée en plein envoi) ne se débloque que sur demande
-  // du gérant, après 10 minutes ; la clé d'idempotence du fournisseur garde
-  // de tout doublon si le premier était parti.
-  const bloque = demande && existant?.statut === "envoi_en_cours" && Date.now() - Date.parse(existant.cree_le ?? "") > 600_000
-  const { data: pris } = await admin.from("studio_envois").update({ statut: "envoi_en_cours", tentatives: (existant?.tentatives ?? 0) + 1 })
-    .eq("id", envoiId).in("statut", bloque ? ["prepare", "echec", "envoi_en_cours"] : ["prepare", "echec"]).select("id")
-  if (!pris?.length) return { statut: "prepare", raison: "deja_en_cours" }
-
-  // Pièces jointes : seulement les fichiers prêts, et sous la limite.
-  const joints: { filename: string; content: Buffer }[] = []
-  let total = 0
-  for (const p of projetsLus.filter((x: any) => !enAttente(x))) {
-    const { data: ex } = await admin.from("studio_exports").select("fichier, chemin, octets, statut, format").eq("projet_id", p.id).eq("version", p.version).eq("statut", "pret")
-    for (const e of ex ?? []) {
-      if (!e.chemin || !FORMAT_IDS.includes(e.format) || total + (e.octets ?? 0) > PIECES_JOINTES_MAX_OCTETS) continue
-      const { data: blob } = await admin.storage.from(BUCKET).download(e.chemin)
-      if (!blob) continue
-      const octets = Buffer.from(await blob.arrayBuffer())
-      total += octets.length
-      joints.push({ filename: e.fichier, content: octets })
-    }
-  }
-  const final = recapHtml({ nom, projets, appUrl: env.appUrl, joints: joints.length > 0 })
-  try {
-    const envoyer = deps.envoyer ?? ((pl, o) => envoyerParDefaut(env, pl, o))
-    const r = await envoyer({ from: env.from, to: prefs.destinataire, subject: final.sujet, html: final.html, text: texteDeLEmail(final.html), attachments: joints }, { idempotencyKey: `studio-${cle}` })
-    if (r.erreur) throw new Error(r.erreur)
-    await admin.from("studio_envois").update({ statut: "envoye", fournisseur_id: r.id ?? null, envoye_le: new Date().toISOString(), erreur: null }).eq("id", envoiId)
-    return { statut: "envoye" }
-  } catch (e) {
-    await admin.from("studio_envois").update({ statut: "echec", erreur: court(e) }).eq("id", envoiId)
-    return { statut: "echec", raison: court(e) }
-  }
-}
+// Sorti en v538 dans `envoiDuRecap.ts` (préparation, regroupement, message
+// groupé du matin) ; réexporté ici pour ses appelants.
+export { preparerRecap, recapsGroupes, TENTATIVES_DU_GROUPE, type EtatEnvoi } from "./envoiDuRecap"
+import { preparerRecap } from "./envoiDuRecap"
 
 // ── 5 bis. À la demande ──────────────────────────────────────────────────────
 

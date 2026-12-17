@@ -209,7 +209,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
 
       {envoiDisponible && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">
         <h2 id="r-recap" style={titre}>Récapitulatif par e-mail</h2>
-        <Input type="email" label="Adresse" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Une autre adresse que la vôtre reçoit d'abord un lien à confirmer : rien n'y part avant." : "Un seul e-mail par publication, avec les fichiers et la légende."} />
+        <Input type="email" label="Adresse" value={destinataire} onChange={e => setDestinataire(e.target.value)} hint={destinataire && destinataire.toLowerCase() !== emailDuCompte.toLowerCase() ? "Une autre adresse que la vôtre reçoit d'abord un lien à confirmer : rien n'y part avant." : "Un e-mail par jour au plus quand vous publiez, avec les fichiers et la légende ; vos autres publications du jour partent groupées le lendemain matin. Chaque message porte un lien pour ne plus les recevoir."} />
         {enregistree && (
           <p role="status" style={{ margin: 0, fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             {enAttente ? <Badge tone="warning">En attente de confirmation</Badge> : <Badge tone="success">Adresse confirmée</Badge>}
