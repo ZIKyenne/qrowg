@@ -126,6 +126,8 @@ export async function changerPrix(blocId: string, identite: string, prix: string
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
 
   if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
+  // v537 : l'annonce déjà faite pour ce produit suit son prix.
+  await signalerPublication((bloc as any).page_id, "ma-carte")
   return { ok: true }
 }
 
@@ -136,7 +138,7 @@ export async function changerPrix(blocId: string, identite: string, prix: string
  */
 export async function ajouterProduit(
   blocId: string, section: number | null, nom: string, prix: string, desc: string,
-): Promise<{ ok: true; produit: { nom: string; prix: string; desc: string } } | { ok: false; phrase: string }> {
+): Promise<{ ok: true; produit: { nom: string; prix: string; desc: string }; studio?: string | null } | { ok: false; phrase: string }> {
   if (!UUID_RE.test(blocId) || [nom, prix, desc].some(v => typeof v !== "string") || (section !== null && !Number.isInteger(section))) return { ok: false, phrase: "Rubrique introuvable." }
   const supabase = await createServerSupabaseClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -152,7 +154,8 @@ export async function ajouterProduit(
   if (e2 || !fait?.length) return { ok: false, phrase: REFUS }
 
   if (!(await enLigne(supabase, (bloc as any).page_id, slugDe(bloc), [blocId]))) return { ok: false, phrase: REFUS }
-  return { ok: true, produit: r.produit }
+  // v537 : un produit ajouté à la carte est une nouveauté que le Studio peut annoncer.
+  return { ok: true, produit: r.produit, studio: await signalerPublication((bloc as any).page_id, "ma-carte") }
 }
 
 /**
@@ -366,7 +369,10 @@ async function blocDeCarte(blocId: string): Promise<{ refus: string } | { supaba
 async function ecrire(supabase: any, bloc: any, content: Record<string, any>): Promise<string | null> {
   const { data: fait, error } = await supabase.from("blocks").update({ content }).eq("id", bloc.id).select("id")
   if (error || !fait?.length) return REFUS
-  return (await enLigne(supabase, bloc.page_id, slugDe(bloc), [bloc.id])) ? null : REFUS
+  if (!(await enLigne(supabase, bloc.page_id, slugDe(bloc), [bloc.id]))) return REFUS
+  // v537 : nom, description, retrait — l'annonce déjà faite pour ce produit suit.
+  await signalerPublication(bloc.page_id, "ma-carte")
+  return null
 }
 const valide = (blocId: string, section: number | null) => UUID_RE.test(blocId) && (section === null || Number.isInteger(section))
 

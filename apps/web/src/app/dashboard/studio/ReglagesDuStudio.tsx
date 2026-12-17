@@ -15,7 +15,7 @@ import { useToast } from "@/components/Toast"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modelesDeLUsage, collectionDes } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
-import { LIBELLE_MODE, LIBELLE_USAGE, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
+import { LIBELLE_MODE, LIBELLE_USAGE, libelleDuDeclencheur, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { IDENTITE_DEMO } from "./demo"
@@ -139,7 +139,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         <h2 id="r-quand" style={titre}>Quand vous publiez votre page</h2>
         {(() => {
           const choixDuMode = (u: Usage, plein = false) => (
-            <select aria-label={`Quand vous publiez · ${LIBELLE_USAGE[u]}`} className={plein ? "ui-select" : "ui-select ui-select--ajuste"} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })}>
+            <select aria-label={`Quand vous publiez · ${libelleDuDeclencheur(u)}`} className={plein ? "ui-select" : "ui-select ui-select--ajuste"} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })}>
               {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
             </select>
           )
@@ -153,7 +153,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
                     {/* Cahier §5 : une ligne qui s'ouvre se reconnaît (chevron, toute la ligne au doigt). */}
                     <summary className="studio-depliable__ligne">
                       <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-                        <strong>{LIBELLE_USAGE[u]}</strong>
+                        <strong>{libelleDuDeclencheur(u)}</strong>
                         <span style={{ color: MUTED, fontSize: 13 }}>{LIBELLE_MODE[p.modes[u] ?? "demande"]} · {n} format{n > 1 ? "s" : ""}</span>
                       </span>
                       <ChevronDown aria-hidden size={18} className="studio-depliable__chevron" />
@@ -176,7 +176,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
               </div>
               {USAGES_ACTIFS.map(u => (
                 <div key={u} role="row" style={{ display: "grid", gridTemplateColumns: colonnes, gap: 12, alignItems: "center", padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-                  <span role="rowheader" style={{ fontSize: 14, fontWeight: 600 }}>{LIBELLE_USAGE[u]}</span>
+                  <span role="rowheader" style={{ fontSize: 14, fontWeight: 600 }}>{libelleDuDeclencheur(u)}</span>
                   <span role="cell">{choixDuMode(u)}</span>
                   <span role="cell">{formats(u)}</span>
                 </div>

@@ -147,7 +147,7 @@ describe("épuiser, changer un prix, ajouter : sur sa carte", () => {
 
   it("ajouter un produit au bout de la rubrique ; un doublon est refusé", async () => {
     const r = await ajouterProduit(COCKTAILS, null, "  Negroni ", "10€", "")
-    expect(r).toEqual({ ok: true, produit: { nom: "Negroni", prix: "10€", desc: "" } })
+    expect(r).toMatchObject({ ok: true, produit: { nom: "Negroni", prix: "10€", desc: "" } })
     expect(bloc(COCKTAILS).content).toMatchObject({ item3_name: "Negroni", item3_price: "10€" })
     expect((await ajouterProduit(COCKTAILS, null, "negroni", "11€", "")).ok).toBe(false)
     expect(bloc(COCKTAILS).content.item4_name).toBeUndefined()

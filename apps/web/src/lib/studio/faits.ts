@@ -21,6 +21,8 @@ import { FERME, modeJourParJour } from "@/app/dashboard/builder/shared-renderer/
 import { soireesDeLaPage, type Soiree } from "./soirees"
 import { TYPE_ARDOISE, VALIDITE_PERMANENTE, etatArdoise, jourDuCommerce, platsDuJour } from "@/app/dashboard/builder/shared-renderer/models/platDuJour"
 
+import { carteDesFaits, type PlatDeCarte } from "./nouveautes"
+
 export const TYPE_HORAIRES = "opening_hours"
 const JOUR_MS = 86_400_000
 
@@ -68,6 +70,11 @@ export type FaitsPublies = {
    * Studio ne la connaissait pas, sa première lecture n'annonce rien.
    */
   ardoise?: FaitsArdoise | null
+  /**
+   * La carte en ligne (v537), produit par produit. ABSENTE (undefined) d'une photo prise avant la v537 :
+   * sa première lecture n'annonce rien. null : pas de carte, ou trop longue pour être suivie.
+   */
+  carte?: PlatDeCarte[] | null
   /** Soirées à venir retirées de la page récemment : reconnues si elles reviennent (voir `apparier`). */
   retirees?: Soiree[]
 }
@@ -157,5 +164,6 @@ export function faitsDeLaPage(blocs: readonly BlocLu[], now: Date): FaitsPublies
     horaires: horairesDuBloc(c),
     soirees: soireesDeLaPage(blocs, now),
     ardoise: ardoiseDesFaits(blocs, now),
+    carte: carteDesFaits(blocs),
   }
 }

@@ -82,6 +82,8 @@ export function champsDuSite(usage: Usage): string[] {
     return ["periode_type", "periode_debut", "periode_fin", "nombre", ...entrees, ...CHAMPS_IDENTITE]
   }
   if (usage === "horaires") return ["nombre", ...Array.from({ length: 7 }, (_, i) => [`h${i + 1}_jours`, `h${i + 1}_heures`]).flat(), "note", ...CHAMPS_IDENTITE]
+  // Le produit de la carte (v537) : son nom, sa description, son prix. L'étiquette, le « quand », le message restent au Studio.
+  if (usage === "plat") return ["titre", "description", "prix", ...CHAMPS_IDENTITE]
   // Le menu tiré de l'ardoise (v534) : son titre, son jour, ses lignes. La formule, le message restent au Studio.
   if (usage === "menu") return ["surtitre", "quand", ...Array.from({ length: LIGNES_DE_MENU }, (_, i) => [`p${i + 1}_nom`, `p${i + 1}_prix`]).flat(), ...CHAMPS_IDENTITE]
   return CHAMPS_IDENTITE
@@ -225,8 +227,15 @@ export function faitsDArdoise(a: FaitsArdoise, identite: Identite): FaitsProjet 
   return f
 }
 
+/** Un produit ajouté à la carte en « Nouveau à la carte » (v537) : son nom, sa description, son prix. */
+export const ETIQUETTE_NOUVEAUTE = "Nouveau à la carte"
+export function faitsDeNouveaute(p: { nom: string; prix: string; desc: string }, identite: Identite): FaitsProjet {
+  return { surtitre: ETIQUETTE_NOUVEAUTE, titre: p.nom, description: p.desc, prix: p.prix, quand: "", message: "", mention: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram, logo: identite.logo }
+}
+
 /** Les faits repris du site pour un changement (ce que la page dit maintenant). */
 export function faitsDuChangement(ch: Changement, identite: Identite): FaitsProjet | null {
+  if (ch.usage === "plat" && ch.apres) return ch.apres.nom ? faitsDeNouveaute(ch.apres, identite) : null
   if (ch.usage === "menu" && ch.apres) return ch.apres.plats.length ? faitsDArdoise(ch.apres, identite) : null
   if (ch.usage === "fermeture" && ch.apres) return faitsDeFermeture(ch.apres, identite)
   if (ch.usage === "soiree" && ch.apres) return faitsDeSoiree(ch.apres, identite, ch.avant)
@@ -368,7 +377,9 @@ export function appliquerChangement(
   if (ch.genre === "suppression") {
     if (!existant) return { action: "ignorer", raison: "suppression_sans_projet" }
     if (existant.etat === "ecarte") return { action: "ignorer", raison: "sans_effet" }
-    const phrase = ch.usage === "programme"
+    const phrase = ch.usage === "plat"
+      ? `${RETIREE} Ce produit n'est plus sur votre carte : rien n'a été envoyé. Mettez l'annonce de côté, ou remettez le produit sur la carte.`
+      : ch.usage === "programme"
       ? `${RETIREE} Plus aucune soirée de cette période n'y figure : rien n'a été envoyé.`
       : `${RETIREE} Rien n'a été envoyé : choisissez s'il faut prévenir vos clients (annulation, report) ou ne rien annoncer.`
     return {

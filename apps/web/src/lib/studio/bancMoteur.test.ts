@@ -1135,3 +1135,106 @@ describe("Studio — le programme du mois suivant, sans publication (v536)", () 
     expect(base.studio_jobs.map(j => j.revision).sort()).toEqual([2, 3])
   })
 })
+
+describe("Studio — lire la carte : nouveauté, prix changé, produit retiré (v537)", () => {
+  const plats = () => (base.studio_projets ?? []).filter(p => p.usage === "plat")
+  const carte = () => base.blocks.find(b => b.id === "b-carte")!
+  const taches = () => base.studio_jobs ?? []
+
+  /** Une carte de trois produits déjà en ligne quand le Studio découvre la page : la première lecture n'annonce rien. */
+  async function pageAvecCarte(mode = "auto") {
+    base.studio_preferences[0].modes = { fermeture: "auto", plat: mode }
+    base.blocks.push({ id: "b-carte", page_id: PAGE, type: "menu_section", position: 5, is_visible: true, content: {
+      category: "Plats", item1_name: "Burger maison", item1_price: "12 €", item1_desc: "", item2_name: "Salade César", item2_price: "11 €", item2_desc: "", item3_name: "Tiramisu", item3_price: "7 €", item3_desc: "",
+    } })
+    expect(await publier()).toMatchObject({ statut: "premiere" })
+    expect(taches()).toHaveLength(0)
+  }
+  const ajouter = (n: number, nom: string, prix: string, desc = "") => Object.assign(carte().content, { [`item${n}_name`]: nom, [`item${n}_price`]: prix, [`item${n}_desc`]: desc })
+
+  it("un produit ajouté → l'annonce « Nouveau à la carte », post et story prêts", async () => {
+    await pageAvecCarte()
+    ajouter(4, "Risotto aux cèpes", "16 €", "Cèpes frais, parmesan")
+    expect(await publier()).toMatchObject({ statut: "tache", etat: "en_file" })
+    expect(plats()).toHaveLength(1)
+    expect(plats()[0]).toMatchObject({ source_type: "page", source_cle: `${PAGE}:plat-risotto aux cèpes`, version: 1, etat: "pret" })
+    expect(plats()[0].faits).toMatchObject({ surtitre: "Nouveau à la carte", titre: "Risotto aux cèpes", prix: "16 €", description: "Cèpes frais, parmesan", nom: "The Red Fish" })
+    expect(base.studio_exports.filter(e => e.projet_id === plats()[0].id && e.statut === "pret").map(e => e.format).sort()).toEqual(["post", "story"])
+  })
+
+  it("mode « me proposer » (par défaut) : une proposition, rien n'est créé avant l'accord", async () => {
+    await pageAvecCarte("proposer")
+    ajouter(4, "Risotto aux cèpes", "16 €")
+    expect(await publier()).toMatchObject({ statut: "tache", etat: "a_confirmer" })
+    expect(plats()).toHaveLength(0)
+    // Entre-temps le prix est corrigé : aucune annonce n'existe encore, donc aucune tâche de plus…
+    ajouter(4, "Risotto aux cèpes", "17 €")
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(taches()).toHaveLength(1)
+    // …et l'annonce confirmée porte le prix que la carte affiche MAINTENANT.
+    expect(await executerTache(admin, taches()[0].id, NOW, env, deps, { confirmee: true })).toMatchObject({ statut: "termine" })
+    expect(plats()[0].faits).toMatchObject({ titre: "Risotto aux cèpes", prix: "17 €" })
+  })
+
+  it("le prix d'un produit SANS annonce change : rien (personne n'affiche une hausse de prix)", async () => {
+    await pageAvecCarte()
+    ajouter(1, "Burger maison", "13 €")
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(taches()).toHaveLength(0)
+    expect(plats()).toHaveLength(0)
+    // La photo, elle, a retenu le nouveau prix : il ne reviendra pas comme un changement.
+    expect(base.studio_sources[0].faits.carte.find((p: any) => p.nom === "Burger maison").prix).toBe("13 €")
+  })
+
+  it("le prix d'un produit DÉJÀ annoncé change : la même annonce, version 2, sans doublon", async () => {
+    await pageAvecCarte()
+    ajouter(4, "Risotto aux cèpes", "16 €")
+    await publier()
+    ajouter(4, "Risotto aux cèpes", "18 €")
+    expect(await publier()).toMatchObject({ statut: "tache" })
+    expect(plats()).toHaveLength(1)
+    expect(plats()[0]).toMatchObject({ version: 2, faits: { prix: "18 €", surtitre: "Nouveau à la carte" } })
+    expect(base.studio_versions.filter(v => v.projet_id === plats()[0].id).map(v => v.version).sort()).toEqual([1, 2])
+  })
+
+  it("le produit annoncé quitte la carte : l'annonce attend une décision ; un produit sans annonce part en silence", async () => {
+    await pageAvecCarte()
+    ajouter(4, "Risotto aux cèpes", "16 €")
+    await publier()
+    ajouter(4, "", "")
+    ajouter(3, "", "")
+    expect(await publier()).toMatchObject({ statut: "tache" })
+    expect(base.studio_jobs.at(-1)!.changements.map((c: any) => `${c.genre}:${c.cle}`)).toEqual(["suppression:plat-risotto aux cèpes"])
+    expect(plats()[0]).toMatchObject({ etat: "source_annulee" })
+    expect(plats()[0].alertes.join(" ")).toMatch(/n'est plus sur votre carte/)
+  })
+
+  it("une carte refaite d'un coup (plus de trois ajouts), ou un produit renommé : aucune proposition", async () => {
+    await pageAvecCarte()
+    for (let i = 4; i <= 7; i++) ajouter(i, `Nouveau ${i}`, "10 €")
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    ajouter(1, "Burger de la maison", "12 €")
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(plats()).toHaveLength(0)
+    expect(taches()).toHaveLength(0)
+  })
+
+  it("réglé « à la demande » : un ajout ne laisse rien", async () => {
+    await pageAvecCarte("demande")
+    ajouter(4, "Risotto aux cèpes", "16 €")
+    await publier()
+    expect(plats()).toHaveLength(0)
+    expect(taches().filter(t => t.statut !== "ignore")).toHaveLength(0)
+  })
+
+  it("une page suivie avant la v537 (photo sans carte) : la première publication retient la carte sans rien annoncer", async () => {
+    await pageAvecCarte()
+    delete base.studio_sources[0].faits.carte
+    ajouter(4, "Risotto aux cèpes", "16 €")
+    expect(await publier()).toMatchObject({ statut: "sans_changement" })
+    expect(base.studio_sources[0].faits.carte).toHaveLength(4)
+    ajouter(5, "Fondant au chocolat", "8 €")
+    expect(await publier()).toMatchObject({ statut: "tache" })
+    expect(plats().map(p => p.faits.titre)).toEqual(["Fondant au chocolat"])
+  })
+})

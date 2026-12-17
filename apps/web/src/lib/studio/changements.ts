@@ -22,6 +22,7 @@
 // Module PUR.
 
 import { isoDuJour, type FaitsArdoise, type FaitsFermeture, type FaitsHoraires, type FaitsPublies } from "./faits"
+import { comparerCarte, type PlatDeCarte } from "./nouveautes"
 import { apparier, type Soiree } from "./soirees"
 import { empreinteDesHoraires, empreinteDuJour } from "./horaires"
 
@@ -49,7 +50,9 @@ export type Changement = { declenche?: "preparer" | "proposer" } & (
   | { usage: "horaires"; cle: string; genre: Genre; avant: FaitsHoraires | null; apres: FaitsHoraires | null; champs: string[] }
   | { usage: "soiree"; cle: string; genre: Genre; avant: Soiree | null; apres: Soiree | null; champs: string[]; ambigu?: boolean }
   | { usage: "programme"; cle: string; genre: Genre; avant: null; apres: FaitsProgramme | null; champs: string[] }
-  | { usage: "menu"; cle: string; genre: Genre; avant: FaitsArdoise | null; apres: FaitsArdoise | null; champs: string[] })
+  | { usage: "menu"; cle: string; genre: Genre; avant: FaitsArdoise | null; apres: FaitsArdoise | null; champs: string[] }
+  // v537 : un produit de la carte — ajouté (une nouveauté), modifié ou retiré (l'annonce déjà faite suit).
+  | { usage: "plat"; cle: string; genre: Genre; avant: PlatDeCarte | null; apres: PlatDeCarte | null; champs: string[] })
 
 export type Comparaison = { faits: FaitsPublies; changements: Changement[]; premiere: boolean }
 
@@ -271,7 +274,9 @@ export function comparer(precedents: FaitsPublies | null, actuels: FaitsPublies,
   const s = comparerSoirees(precedents.soirees ?? [], actuels.soirees, revision, aujourdhui, precedents.retirees ?? [])
   // L'ardoise : une photo prise avant la v534 ne la connaissait pas — sa première lecture n'annonce rien.
   const ardoise = precedents.ardoise === undefined ? [] : comparerArdoise(precedents.ardoise, actuels.ardoise ?? null)
-  const changements = [...f.changements, ...comparerHoraires(precedents.horaires, actuels.horaires), ...s.changements, ...ardoise]
+  // La carte : une photo prise avant la v537 ne la connaissait pas — sa première lecture n'annonce rien.
+  const carte: Changement[] = precedents.carte === undefined ? [] : comparerCarte(precedents.carte, actuels.carte).map(c => ({ usage: "plat" as const, cle: (c.apres ?? c.avant).cle, ...c }))
+  const changements = [...f.changements, ...comparerHoraires(precedents.horaires, actuels.horaires), ...s.changements, ...ardoise, ...carte]
     // Une fermeture « supprimée » parce qu'elle est terminée n'est pas un changement.
     .filter(c => !(c.usage === "fermeture" && c.genre === "suppression" && c.avant && c.avant.fin < aujourdhui))
     .filter(c => !(c.usage === "soiree" && c.genre === "suppression" && c.avant?.date && c.avant.date < aujourdhui))

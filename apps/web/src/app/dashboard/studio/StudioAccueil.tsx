@@ -429,6 +429,10 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       const n = c.apres?.plats.length ?? 0
       return `Ardoise du jour ${c.genre === "ajout" ? "écrite" : "réécrite"} : ${n} plat${n > 1 ? "s" : ""}`
     }
+    if (c.usage === "plat") {
+      const nom = (c.apres ?? c.avant)?.nom || "Produit"
+      return c.genre === "ajout" ? `Nouveau à la carte : ${nom}` : c.genre === "suppression" ? `Retiré de la carte : ${nom}` : c.champs.includes("prix") ? `Prix changé : ${nom}` : `Produit corrigé : ${nom}`
+    }
     if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
     if (c.usage === "programme" && c.genre === "ajout" && c.apres?.periode.type === "mois") {
       const n = c.apres.soirees.filter(s => s.statut !== "annulee").length

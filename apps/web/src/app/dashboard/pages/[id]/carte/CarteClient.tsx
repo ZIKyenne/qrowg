@@ -50,7 +50,7 @@ type Actions = {
   basculer: (blocId: string, nom: string, epuise: boolean) => Promise<{ ok: boolean; phrase?: string }>
   toutRemettre: (pageId: string) => Promise<{ ok: boolean; phrase?: string }>
   prix: (blocId: string, identite: string, prix: string) => Promise<{ ok: boolean; phrase?: string }>
-  ajouter: (blocId: string, section: number | null, nom: string, prix: string, desc: string) => Promise<{ ok: true; produit: { nom: string; prix: string; desc: string } } | { ok: false; phrase: string }>
+  ajouter: (blocId: string, section: number | null, nom: string, prix: string, desc: string) => Promise<{ ok: true; produit: { nom: string; prix: string; desc: string }; studio?: string | null } | { ok: false; phrase: string }>
   modifier: (blocId: string, section: number | null, identite: string, nom: string, desc: string) => Promise<{ ok: true; produit: { nom: string; desc: string } } | { ok: false; phrase: string }>
   retirer: (blocId: string, section: number | null, identite: string) => Promise<{ ok: true; retire: Retire } | { ok: false; phrase: string }>
   remettre: (blocId: string, section: number | null, retire: Retire) => Promise<{ ok: true } | { ok: false; phrase: string }>
@@ -140,6 +140,9 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
     setRubriques(rs => rs.map(x => x.blocId === r.blocId && x.section === r.section
       ? { ...x, plats: [...x.plats, { nom, prix: p, desc, identite: identiteDuPlat(nom, desc), epuise: false, allergenes: null }] } : x))
     setAnnonce(`${nom} ajouté à ${r.titre}`)
+    // v537 : une nouveauté — le Studio peut en préparer l'annonce (il la propose dans « Après votre publication »).
+    const studio = issue.studio
+    if (studio) toast.info(`« ${nom} » est sur votre carte. Le Studio peut en préparer l'annonce.`, { action: { label: "Voir", onClick: () => { window.location.assign(studio) } } })
     return null
   }
 

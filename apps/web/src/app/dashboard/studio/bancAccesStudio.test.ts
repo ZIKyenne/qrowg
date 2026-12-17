@@ -853,7 +853,9 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await enregistrerPreferences({ modeles: { plat: "directe-plat", cocktail: "directe-cocktail", recrutement: "directe-recrutement", programme: "directe-programme" } })).toMatchObject({ ok: true })
     expect(banc.base.studio_preferences[0].modeles).toMatchObject({ plat: "directe-plat", programme: "directe-programme" })
     expect(await enregistrerPreferences({ modeles: { plat: "directe-cocktail" } })).toMatchObject({ ok: false })
-    expect(await enregistrerPreferences({ modes: { plat: "auto" } })).toMatchObject({ ok: false })
+    // v537 : le plat se règle (un produit ajouté à la carte le déclenche) ; le cocktail reste à la demande.
+    expect(await enregistrerPreferences({ modes: { plat: "auto" } })).toMatchObject({ ok: true })
+    expect(await enregistrerPreferences({ modes: { cocktail: "auto" } })).toMatchObject({ ok: false })
   })
 })
 

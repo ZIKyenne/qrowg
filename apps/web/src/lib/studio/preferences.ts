@@ -23,7 +23,8 @@ export const LIBELLE_MODE: Record<Mode, string> = { auto: "Préparer à la publi
 
 /** Usages qu'une PUBLICATION peut déclencher (une source structurée existe sur la page). */
 // `menu` (v534) : l'ardoise du jour écrite dans Ma carte en est la source ; il reste aussi créable à la main.
-export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "horaires", "soiree", "programme", "menu"]
+// `plat` (v537) : un produit ajouté à la carte en est la source (« Nouveau à la carte ») ; lui aussi reste créable à la main.
+export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "horaires", "soiree", "programme", "menu", "plat"]
 /** Usages créés à la demande seulement : la page n'en donne aucune source structurée. */
 export const USAGES_A_LA_MAIN: readonly Usage[] = ["plat", "cocktail", "recrutement", "promo", "menu", "match", "avis", "concours", "privatisation", "annonce"]
 /** Tout ce que le Studio sait composer. */
@@ -34,6 +35,9 @@ export const LIBELLE_USAGE: Record<Usage, string> = {
   promo: "Promotion ou happy hour", menu: "Menu du jour", match: "Match retransmis", avis: "Avis client",
   concours: "Jeu concours", privatisation: "Privatisation", annonce: "Annonce libre",
 }
+
+/** Ce qui, sur la PAGE, déclenche l'usage — quand ce n'est pas le nom de l'annonce (v537 : un produit ajouté donne un « plat »). */
+export const libelleDuDeclencheur = (u: Usage): string => (u === "plat" ? "Nouveau produit à la carte" : LIBELLE_USAGE[u])
 
 export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = {
   fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"],

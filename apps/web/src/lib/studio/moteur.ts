@@ -155,6 +155,14 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
       const existants = await programmesExistants(admin, lu.page.user_id, pageId)
       cmp.changements.push(...programmesDeLaRevision(existants, cmp.faits.soirees, cmp.changements, aujourdhui))
     }
+    // v537 — la carte : un prix corrigé ou un produit retiré ne concernent que l'annonce DÉJÀ faite pour ce produit.
+    // Sans annonce, il n'y a rien à mettre à jour (et surtout rien à proposer : personne n'affiche une hausse de prix).
+    const suivis = cmp.changements.filter(c => c.usage === "plat" && c.genre !== "ajout")
+    if (suivis.length) {
+      const { data: annonces } = await admin.from("studio_projets").select("source_cle, etat").eq("user_id", lu.page.user_id).eq("usage", "plat").in("source_cle", suivis.map(c => cleDansLaPage(pageId, c.cle)))
+      const connues = new Set(((annonces ?? []) as { source_cle: string; etat: string }[]).filter(a => a.etat !== "ecarte").map(a => a.source_cle))
+      cmp.changements = cmp.changements.filter(c => !(c.usage === "plat" && c.genre !== "ajout") || connues.has(cleDansLaPage(pageId, c.cle)))
+    }
     if (!cmp.changements.length) return { statut: "sans_changement", revision }
 
     const { prefs } = await preferencesDe(admin, lu.page.user_id)
@@ -416,6 +424,7 @@ export function toujoursVrai(ch: Changement, faits: FaitsPublies | null): boolea
   // L'ardoise : celle de la tâche doit être CELLE que la page montre encore (confirmer mardi
   // la proposition de lundi ne ressort pas le menu de lundi).
   if (ch.usage === "menu") return ch.cle === CLE_ARDOISE && !!ch.apres && empreinteDeLArdoise(faits.ardoise) === empreinteDeLArdoise(ch.apres)
+  if (ch.usage === "plat") { const la = (faits.carte ?? []).some(p => p.cle === ch.cle); return ch.genre === "suppression" ? !la : la }
   const present = ch.usage === "fermeture" ? faits.fermeture?.cle === ch.cle
     : ch.usage === "horaires" ? !!faits.horaires
     : (faits.soirees ?? []).some(s => s.cle === ch.cle)
@@ -452,9 +461,12 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const projets: string[] = []
     // Ce qui attend encore l'accord du gérant reste une proposition.
     const enAttente = changements.filter(c => c.declenche === "proposer")
-    for (const ch of changements) {
-      if (!USAGES_ACTIFS.includes(ch.usage) || ch.declenche === "proposer") continue
-      if (!toujoursVrai(ch, (src?.faits as FaitsPublies | null) ?? null)) continue
+    for (const lu0 of changements) {
+      if (!USAGES_ACTIFS.includes(lu0.usage) || lu0.declenche === "proposer") continue
+      if (!toujoursVrai(lu0, (src?.faits as FaitsPublies | null) ?? null)) continue
+      // Un produit proposé lundi, confirmé mercredi : l'annonce porte le prix que la carte affiche MAINTENANT.
+      const frais = lu0.usage === "plat" && lu0.apres ? ((src?.faits as FaitsPublies | null)?.carte ?? []).find(p => p.cle === lu0.cle) : undefined
+      const ch: Changement = lu0.usage === "plat" && frais ? { ...lu0, apres: frais } : lu0
       const id = await materialiser(admin, t.user_id, t.page_id, ch, t.revision, identite, prefs, src?.faits ?? null)
       if (id && !projets.includes(id)) projets.push(id)
     }
