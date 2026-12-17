@@ -516,3 +516,24 @@ export async function revenirALaVersion(projetId: string, versionAttendue: numbe
   if (r.ok) revalidatePath("/dashboard/studio")
   return r
 }
+
+// ── Publication directe (v543) ───────────────────────────────────────────────
+
+/**
+ * Publier CE support sur Instagram, sur un clic confirmé du gérant. Éteint sans
+ * `STUDIO_PUBLICATION=1`. Tous les verrous (formule, relecture, version vue,
+ * doublon) sont dans `lib/studio/publication` : cette action n'ajoute que la
+ * session, le rôle (via `ouvrir`) et un plafond par compte.
+ */
+export async function publierSurInstagram(projetId: string, support: string, ecran = 1, versionVue?: number): Promise<{ ok: true; statut: "publie" | "deja" | "en_cours" } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  if (!o.p.actif || o.p.essai) return REFUS_FORMULE
+  if (typeof support !== "string" || !Number.isInteger(ecran) || (versionVue !== undefined && !Number.isInteger(versionVue))) return REFUS_ACCES
+  const { envDeLaPublication, publier } = await import("@/lib/studio/publication")
+  if (!(await dansLeDebit("publication", o.p.user_id, 20))) return REFUS_DEBIT
+  const r = await publier(o.e.admin, { projetId, support, ecran, par: o.e.userId, versionVue }, envDeLaPublication())
+  revalidatePath(`/dashboard/studio/${projetId}`)
+  revalidatePath("/dashboard/studio")
+  return r.statut === "refus" ? { ok: false, phrase: r.phrase } : { ok: true, statut: r.statut }
+}

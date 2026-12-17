@@ -6,7 +6,7 @@
 
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Select } from "@/components/ui/Input"
@@ -22,7 +22,7 @@ import { IDENTITE_DEMO } from "./demo"
 import { Triptyque } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { limite } from "@/lib/limitesDeSaisie"
-import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee } from "./actionsDuCompte"
+import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee, delierInstagram } from "./actionsDuCompte"
 
 const MUTED = "var(--muted)"
 
@@ -37,13 +37,22 @@ const PHRASE_CONFIRMATION: Record<ConfirmationDemandee, string> = {
 
 /** Ce que fait chaque mode, dit là où on le choisit. */
 // Dit UNE fois sous le tableau (elle se répétait sous chaque annonce).
+const RETOUR_INSTAGRAM: Record<string, string> = {
+  relie: "Compte Instagram relié.",
+  refuse: "Vous avez refusé l'accès chez Instagram : rien n'a été relié.",
+  echec: "La connexion à Instagram n'a pas abouti. Vérifiez que le compte est un compte professionnel, puis réessayez.",
+  formule: "La publication directe fait partie de la formule Multi-sites.",
+  role: "Relier un compte se fait par le propriétaire du compte ou un administrateur de l'équipe.",
+  debit: "Beaucoup de tentatives en peu de temps. Réessayez dans une heure.",
+}
+
 const AIDE_MODE: Record<Mode, string> = {
   auto: "prépare dès la publication (pendant le pilote, seulement si activé pour vous)",
   proposer: "vous le propose, rien sans votre accord",
   demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
-export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, ecran = null, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
+export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, ecran = null, instagram = null, delier = delierInstagram, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; /** v543 : publication directe ouverte, et le compte relié s'il y en a un. */ instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null; /** Double du retrait, au banc d'essai. */ delier?: () => Promise<{ ok: true } | { ok: false; phrase: string }>; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -52,6 +61,9 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   const [refus, setRefus] = useState("")
   const [etatConfirmation, setEtatConfirmation] = useState("")
   const [renvoi, setRenvoi] = useState(false)
+  const [retrait, setRetrait] = useState(false)
+  // v543 : ce qu'a donné le retour d'Instagram (« ?instagram=relie », « refuse »…).
+  const retourInstagram = useSearchParams()?.get("instagram")
   // UX §5 : téléphone = un résumé par annonce qui s'ouvre ; bureau = un tableau aligné.
   const etroit = useIsMobile("md")
   const modifie = JSON.stringify(p) !== JSON.stringify(preferences) || destinataire !== destinataireBrut
@@ -206,6 +218,31 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         {/* P0.1 : plus d'interrupteur — la mention ne se retire pas. */}
         <p style={aide}>La mention sanitaire est ajoutée d&apos;office, et chaque version attend votre relecture avant téléchargement. QRowg signale ; il ne vérifie pas la conformité à la loi.</p>
       </div>
+
+      {instagram && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-instagram" data-instagram-reglage={instagram.compte ? (instagram.compte.expire ? "expire" : "relie") : "aucun"}>
+        <h2 id="r-instagram" style={titre}>Instagram</h2>
+        {RETOUR_INSTAGRAM[retourInstagram ?? ""] && <p role="status" style={{ ...aide, color: retourInstagram === "relie" ? "var(--success)" : "var(--warning)" }}>{RETOUR_INSTAGRAM[retourInstagram ?? ""]}</p>}
+        {!instagram.compte && <>
+          <p style={aide}>Reliez le compte Instagram professionnel de votre commerce : un bouton « Publier sur Instagram » apparaîtra à côté de vos fichiers prêts. Rien ne part sans votre clic, et vous voyez l&apos;image et la légende avant de confirmer.</p>
+          <div><ButtonLink href="/api/studio/instagram/connexion" size="sm" variant="secondary">Relier mon compte Instagram</ButtonLink></div>
+        </>}
+        {instagram.compte && <>
+          <p style={aide}>
+            {instagram.compte.expire
+              ? <>La connexion au compte <strong>@{instagram.compte.nom}</strong> a expiré : reliez-le de nouveau pour publier.</>
+              : <>Compte relié : <strong>@{instagram.compte.nom}</strong>. Le Studio publie seulement quand vous le demandez, depuis une création. Connexion valable jusqu&apos;au {new Date(instagram.compte.expireLe).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}, prolongée toute seule.</>}
+          </p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {instagram.compte.expire && <ButtonLink href="/api/studio/instagram/connexion" size="sm" variant="secondary">Relier de nouveau</ButtonLink>}
+            <Button type="button" size="sm" variant="ghost" loading={retrait} onClick={async () => {
+              setRetrait(true)
+              const r = await Promise.resolve().then(() => delier()).catch(() => null)
+              setRetrait(false)
+              if (r?.ok) { toast.success("Compte Instagram retiré"); router.refresh() } else toast.error(r && !r.ok ? r.phrase : "Le retrait n'a pas abouti. Réessayez.")
+            }}>Retirer ce compte</Button>
+          </div>
+        </>}
+      </div>}
 
       {ecran && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-ecran">
         <h2 id="r-ecran" style={titre}>Écran du bar</h2>

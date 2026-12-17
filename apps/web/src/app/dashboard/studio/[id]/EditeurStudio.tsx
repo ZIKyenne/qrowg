@@ -60,6 +60,8 @@ export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
   conflits: { champ: string; studio: string; site: string }[]; alertes: string[]; retouches: Retouches
   version: number; etat: string; source_type: string; actif: boolean; /** v541 : essai — aperçu et fichiers en filigrane (lib/studio/acces). */ essai?: boolean
+  /** v543 : le compte Instagram relié et ce qui est déjà parti pour cette version (« support-écran ») ; null = publication directe fermée ou aucun compte. */
+  instagram?: { nom: string; publiees: string[] } | null
   a_confirmer: string[]; alcool: boolean; relu_version: number | null
 }
 export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null; telecharge_le?: string | null }
@@ -72,7 +74,7 @@ type Etat = { faits: Record<string, string>; retouches: Retouches; modele_id?: s
 const etatDe = (p: { faits: Record<string, string>; retouches: Retouches; modele_id: string }): Etat => ({ faits: p.faits, retouches: p.retouches, modele_id: p.modele_id })
 
 const MUTED = "var(--muted)"
-export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, affiche = null, importDePhoto, gestesDeGestion }: { /** v539 : « Cette affiche a son propre QR : N scans… », écrit par le serveur. */ affiche?: string | null; /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; /** Double des gestes de gestion (renommer, supprimer, versions), au banc d'essai. */ gestesDeGestion?: GestesDeGestion; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
+export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, affiche = null, importDePhoto, gestesDeGestion, gesteInstagram }: { /** v543 : double du geste de publication, au banc d'essai. */ gesteInstagram?: import("./PublierSurInstagram").GesteDePublication; /** v539 : « Cette affiche a son propre QR : N scans… », écrit par le serveur. */ affiche?: string | null; /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; /** Double des gestes de gestion (renommer, supprimer, versions), au banc d'essai. */ gestesDeGestion?: GestesDeGestion; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
   const toast = useToast()
   const router = useRouter()
   const mobile = useIsMobile(860)
@@ -444,7 +446,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     toast.success(quoi === "annonce" ? `Ouvrez le fichier : l'agenda vous préviendra le ${jourEcrit(jour)} à 11 h` : "Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
   }
-  const publier = <PanneauPublier affiche={affiche} {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
+  const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (

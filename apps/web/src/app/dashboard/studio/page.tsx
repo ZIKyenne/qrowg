@@ -14,6 +14,7 @@ import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { lienDeLEcran } from "@/lib/studio/ecran"
 import { fichierDEssai } from "@/lib/studio/filigrane"
+import { compteRelie, envDeLaPublication, publicationOuverte } from "@/lib/studio/publication"
 import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
@@ -98,6 +99,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const photos = toutesLesPhotos.filter(s => encorePubliees.has(s.page_id))
   const clesDesProjets = new Set(((projets.data ?? []) as any[]).filter(p => p.source_type !== "manuel" && p.source_cle).map(p => String(p.source_cle)))
   const manques = evenementsSansAnnonce(photos.map(s => ({ pageId: s.page_id, faits: s.faits })), clesDesProjets, aujourdhui)
+  // v543 : la carte « Instagram » des réglages — seulement si la publication directe est ouverte, en formule complète.
+  const instagram = publicationOuverte(envDeLaPublication()) && !e.essai ? { compte: await compteRelie(e.admin, proprio, new Date()).catch(() => null) } : null
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur, origine: t.origine ?? undefined }))
 
   return (
@@ -109,6 +112,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         destinataireBrut={prefs.data?.destinataire ?? ""}
         emailDuCompte={e.email}
         essai={e.essai}
+        instagram={instagram}
         envoiDisponible={!e.essai && process.env.STUDIO_ENVOI === "1"}
         ecran={e.essai ? null : lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}

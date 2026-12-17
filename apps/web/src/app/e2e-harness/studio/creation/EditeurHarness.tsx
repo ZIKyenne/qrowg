@@ -34,12 +34,18 @@ const gestionDuBanc = (p: { modele_id: string; faits: Record<string, string>; re
   revenir: async () => ({ ok: false, phrase: "Au banc d'essai, rien n'est enregistré." }),
 })
 
-export default function EditeurHarness({ cas, jour, essai = false }: { cas: string; jour: string; essai?: boolean }) {
+// Double de la publication (v543) : aucun appel — « refus » rejoue un refus du serveur.
+const publicationDuBanc = (mode: string): import("@/app/dashboard/studio/[id]/PublierSurInstagram").GesteDePublication => async () => {
+  await new Promise(ok => setTimeout(ok, 400))
+  return mode === "refus" ? { ok: false, phrase: "Cette annonce parle d'alcool : relisez cette version et confirmez-le avant de la publier." } : { ok: true, statut: "publie" }
+}
+
+export default function EditeurHarness({ cas, jour, essai = false, instagram = "" }: { cas: string; jour: string; essai?: boolean; /** « 1 » : compte relié ; « refus » : le serveur refuse ; « fait » : le post est déjà parti. */ instagram?: string }) {
   const c = casDeLEditeur(cas)
   return (
     <ToastProvider>
       <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
-        <EditeurStudio projet={essai ? { ...c.projet, essai: true } : c.projet} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} gestesDeGestion={gestionDuBanc(c.projet)} />
+        <EditeurStudio gesteInstagram={publicationDuBanc(instagram)} projet={{ ...c.projet, ...(essai ? { essai: true } : {}), ...(instagram ? { instagram: { nom: "lecomptoirdessai", publiees: instagram === "fait" ? ["post-1"] : [] } } : {}) }} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} gestesDeGestion={gestionDuBanc(c.projet)} />
       </div>
     </ToastProvider>
   )

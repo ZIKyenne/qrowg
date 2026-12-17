@@ -262,3 +262,15 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   revalidatePath("/dashboard/studio")
   return { ok: true, destinataireConfirme: !!confirme, ...(confirmation ? { confirmation } : {}) }
 }
+
+// ── Publication directe (v543) : retirer le compte Instagram relié ───────────
+
+export async function delierInstagram(): Promise<{ ok: true } | Refus> {
+  const e = await espaceStudio()
+  if (!e) return REFUS_SESSION
+  if (!roleAtLeast(await roleSur(e, e.proprietaire), "admin")) return REFUS_REGLAGES
+  const { delierLeCompte } = await import("@/lib/studio/publication")
+  if (!(await delierLeCompte(e.admin, e.proprietaire))) return REFUS_RESEAU
+  revalidatePath("/dashboard/studio")
+  return { ok: true }
+}

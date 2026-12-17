@@ -76,6 +76,36 @@ Trois points à confirmer sur la documentation en ligne le jour où on code, par
 | Lancer la vérification de l'entreprise chez Meta (Kbis, justificatif d'adresse) | Dès que possible si tu veux ouvrir aux autres commerces : c'est le délai le plus long, et il ne dépend pas du code |
 | Appliquer la migration des comptes connectés | À la livraison du lot A |
 
+## 7. Lot A : fait en v543, éteint
+
+Construit le 17 décembre, après ton accord. **Aucun appel réel à Meta n'a été fait** : tout est joué contre un double de l'API. Les adresses de l'API viennent de la documentation relue ce jour-là ; elles restent à confirmer au premier appel réel (lot B).
+
+Ce qui existe :
+
+- **Réglages du Studio**, carte « Instagram » : relier le compte, voir lequel est relié et jusqu'à quand, le retirer. Réservé au propriétaire et aux administrateurs.
+- **Éditeur**, à côté de « Télécharger » : « Publier sur Instagram » sur le post, le carré, la story et la story rappel. Une fenêtre montre l'image, la légende et le compte ; rien ne part sans « Publier maintenant ».
+- **Jamais deux fois** : une ligne par création, version, support et écran, inscrite avant tout appel. Une publication interrompue est vérifiée chez Instagram avant d'être rejouée.
+- **Les verrous de « C'est publié »** s'appliquent : date à confirmer, conflit, alcool non relu, photo sans attestation, création modifiée depuis l'ouverture.
+- **Multi-sites seulement** ; un fichier d'essai à filigrane ne part jamais.
+- **Le jeton** est chiffré avant d'être écrit, lisible par le serveur seul, retiré de l'export des données, prolongé par le cron du Studio.
+- **Le JPEG** : un encodeur écrit pour le Studio (`lib/studio/jpeg.ts`), sans dépendance ajoutée. Vérifié en faisant décoder ses fichiers par un navigateur.
+
+Pour l'allumer (lot B), dans cet ordre :
+
+1. Appliquer la migration `supabase/migrations/20261219090000_studio_publication_directe.sql`.
+2. Créer l'application Meta, lui ajouter le produit Instagram, et y déclarer l'adresse de retour : `https://qrowg.com/api/studio/instagram/retour`.
+3. Y ajouter le compte Instagram du bar comme compte d'essai.
+4. Poser trois variables sur Vercel : `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET`, `STUDIO_PUBLICATION=1`. `STUDIO_SECRET` y est déjà.
+
+Sans les quatre, rien n'apparaît à l'écran et les deux routes répondent 404.
+
+Limites connues :
+
+- Aucun essai réel : ni la connexion chez Instagram, ni un envoi, ni l'acceptation de nos JPEG par Meta n'ont été vus.
+- L'adresse signée de l'image vit dix minutes ; si Instagram met plus longtemps à la télécharger, la publication échoue et se rejoue.
+- Le Studio ne sait pas retirer une publication ni voir qu'elle a été supprimée depuis Instagram : le support reste « publié ».
+- Si le secret du Studio change, les comptes reliés doivent l'être de nouveau.
+
 ## Sources
 
 - [Meta — publier du contenu sur Instagram](https://developers.facebook.com/docs/instagram-platform/content-publishing/)

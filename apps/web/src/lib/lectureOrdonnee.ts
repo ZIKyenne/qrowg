@@ -89,6 +89,8 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   studio_envois: { colonne: "cree_le", ascendant: false },
   studio_evenements: { colonne: "cree_le", ascendant: false },
   studio_exports: { colonne: "version", ascendant: false },
+  // Les jetons à prolonger : celui qui expire le plus tôt d'abord (v543).
+  studio_comptes_sociaux: { colonne: "expire_le", ascendant: true },
   // Les versions figées d'une création : la plus récente d'abord (v527).
   studio_versions: { colonne: "version", ascendant: false },
 }

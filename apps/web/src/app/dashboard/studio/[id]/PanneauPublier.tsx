@@ -14,9 +14,12 @@ import { LienGeste } from "./LienGeste"
 import { AutresPapiers } from "./AutresPapiers"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { avecFiligrane } from "@/lib/studio/filigrane"
+import { SUPPORTS_INSTAGRAM, STORIES_INSTAGRAM } from "@/lib/studio/instagram"
+import { legendeFinale } from "@/lib/studio/legendePerso"
+import { PublierSurInstagram, type GesteDePublication } from "./PublierSurInstagram"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
-import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet } from "@/lib/studio/projets"
+import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { blocageDeLaCreation, echeanceDeLAnnonce, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { POLICES_APERCU } from "../polices"
 import type { EtatProjetVu } from "../actions"
@@ -51,6 +54,8 @@ export type PublierProps = {
   ecartsPublies: Record<string, string[]>
   /** v539 : les scans du QR propre à l'affiche, phrase écrite par le serveur. */
   affiche?: string | null
+  /** v543 : double du geste de publication, au banc d'essai. */
+  gesteInstagram?: GesteDePublication
   /** La légende, montée par l'éditeur (elle écrit dans son état). */
   legende: ReactNode
 }
@@ -210,6 +215,13 @@ export function PanneauPublier(c: PublierProps) {
                             : <Button size="sm" variant="secondary" disabled title="Fichiers fermés">Télécharger</Button>
                           : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} {...principale(primaire === "telecharger")} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
                         {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} {...principale(primaire === "partager")} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
+                        {/* v543 : publication directe — compte relié, formule complète, rien à enregistrer ni à vérifier. */}
+                        {depart.instagram && !depart.essai && depart.actif && !bloque && !modifie && !passee && !plusAnnoncee && SUPPORTS_INSTAGRAM[SUPPORTS_PAR_FORMAT[f]] === f && (
+                          <PublierSurInstagram key={`ig-${f}-${n}-${serveur.version}`} projetId={depart.id} support={SUPPORTS_PAR_FORMAT[f]} ecran={n} version={serveur.version} compte={depart.instagram.nom}
+                            story={STORIES_INSTAGRAM.has(SUPPORTS_PAR_FORMAT[f])} legende={legendeFinale(depart.usage, serveur.faits, serveur.a_confirmer).texte} geste={c.gesteInstagram}
+                            dejaPublie={depart.instagram.publiees.includes(`${SUPPORTS_PAR_FORMAT[f]}-${n}`)}
+                            apercu={<RenduScene scene={sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: n, aConfirmer: serveur.a_confirmer })} largeur={f === "story" || f === "rappel" ? 150 : 220} polices={POLICES_APERCU} />} />
+                        )}
                         {repliPartage === `${f}-${n}` && !bloque && (
                           <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
                             Téléchargez l&apos;image, puis ouvrez Instagram.

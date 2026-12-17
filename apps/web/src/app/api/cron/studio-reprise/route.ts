@@ -10,6 +10,7 @@ import { createAdminClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 import { gardeCron } from "@/lib/gardeCron"
 import { noterPassage } from "@/lib/journalCron"
+import { envDeLaPublication, prolongerLesJetons } from "@/lib/studio/publication"
 import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre } from "@/lib/studio/moteur"
 
 const TACHE = "cron/studio-reprise" as const
@@ -27,6 +28,8 @@ export async function GET(req: NextRequest) {
     // v538 : les récapitulatifs retenus la veille partent en un message par compte (rien si STUDIO_ENVOI est éteint).
     const groupes = await recapsGroupes(admin, new Date(), envDuServeur(), { max: 10 }).catch(() => ({ envoyes: 0, remis: 0 }))
     const purges = await purgerAnciensFichiers(admin, new Date()).catch(() => 0)
+    // v543 : les connexions Instagram qui approchent de leur échéance sont prolongées (rien si STUDIO_PUBLICATION est éteint).
+    await prolongerLesJetons(admin, new Date(), envDeLaPublication()).catch(() => null)
     await noterPassage(admin, TACHE, n > 0 || purges > 0 || cal.proposes + cal.prepares > 0 || groupes.envoyes > 0 ? "ok" : "rien", `${n} préparation(s) reprise(s), ${purges} ancien(s) fichier(s) retiré(s), ${cal.proposes + cal.prepares} programme(s) du mois suivant, ${groupes.envoyes} récapitulatif(s) groupé(s)`, Date.now() - debut)
     return NextResponse.json({ ok: true, reprises: n })
   } catch (e: unknown) {
