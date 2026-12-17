@@ -7,7 +7,7 @@
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/Button"
+import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Select } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
@@ -43,7 +43,7 @@ const AIDE_MODE: Record<Mode, string> = {
   demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
-export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
+export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, ecran = null, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -206,6 +206,16 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         {/* P0.1 : plus d'interrupteur — la mention ne se retire pas. */}
         <p style={aide}>La mention sanitaire est ajoutée d&apos;office, et chaque version attend votre relecture avant téléchargement. QRowg signale ; il ne vérifie pas la conformité à la loi.</p>
       </div>
+
+      {ecran && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-ecran">
+        <h2 id="r-ecran" style={titre}>Écran du bar</h2>
+        <p style={aide}>Ouvrez cette adresse dans le navigateur de la télé : vos annonces en cours y défilent en plein écran et se mettent à jour toutes seules. Seules les annonces que vous avez marquées « publiées » s&apos;y affichent ; une soirée passée en sort le lendemain.</p>
+        <Input label="Adresse de l'écran" readOnly value={ecran} onFocus={e => e.currentTarget.select()} hint="Gardez-la pour vous : qui a cette adresse voit vos annonces publiées, sans compte." />
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <Button type="button" size="sm" variant="secondary" onClick={async () => { try { await navigator.clipboard.writeText(ecran); toast.success("Adresse copiée") } catch { toast.error("La copie n'a pas abouti : sélectionnez l'adresse et copiez-la.") } }}>Copier l&apos;adresse</Button>
+          <ButtonLink href={ecran} target="_blank" rel="noopener noreferrer" size="sm" variant="ghost">Voir l&apos;écran</ButtonLink>
+        </div>
+      </div>}
 
       {envoiDisponible && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">
         <h2 id="r-recap" style={titre}>Récapitulatif par e-mail</h2>

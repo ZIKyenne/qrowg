@@ -11,6 +11,7 @@ import { after } from "next/server"
 import { redirect } from "next/navigation"
 import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
+import { lienDeLEcran } from "@/lib/studio/ecran"
 import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
@@ -105,6 +106,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         destinataireBrut={prefs.data?.destinataire ?? ""}
         emailDuCompte={e.email}
         envoiDisponible={process.env.STUDIO_ENVOI === "1"}
+        ecran={lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}
