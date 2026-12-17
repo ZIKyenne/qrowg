@@ -28,7 +28,7 @@ export const REVISIONS = {
   security: "2026-11-22",
   legal: "2026-06-15",
   terms: "2026-11-23",
-  privacy: "2026-12-17",
+  privacy: "2026-12-18",
 } as const
 
 export type CleRevision = keyof typeof REVISIONS
