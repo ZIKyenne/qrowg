@@ -15,7 +15,7 @@ import { AutresPapiers } from "./AutresPapiers"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
-import { echeanceDeStoryValable, type Projet } from "@/lib/studio/projets"
+import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet } from "@/lib/studio/projets"
 import { blocageDeLaCreation, echeanceDeLAnnonce, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { POLICES_APERCU } from "../polices"
 import type { EtatProjetVu } from "../actions"
@@ -169,6 +169,11 @@ export function PanneauPublier(c: PublierProps) {
                       <LienGeste discret disabled={enCours === "prevoir"} onClick={() => prevoirStory(null)}>Retirer</LienGeste>
                     </> : <>
                       {s.echeance && <span style={{ color: "var(--warning)" }}>Le jour prévu ne convient plus.</span>}
+                      {/* v536 : sans jour choisi, le calendrier en donne un — trois jours avant la soirée. */}
+                      {(() => {
+                        const conseille = echeanceDAnnonceDuCalendrier({ usage: depart.usage, faits: serveur.faits, a_confirmer: serveur.a_confirmer, etat: serveur.etat as Projet["etat"] }, aujourdhui)
+                        return conseille ? <span data-annonce-conseillee={conseille}>{conseille === aujourdhui ? "À publier aujourd'hui : la soirée approche." : `Conseillé : à publier le ${jourEcrit(conseille)}, trois jours avant.`}</span> : null
+                      })()}
                       <LienGeste onClick={() => { setJourPrevu(echeanceDeLAnnonce(serveur.faits.date, aujourdhui) ?? aujourdhui); setPrevoir(true) }}>Prévoir pour…</LienGeste>
                     </>}
                   </span>

@@ -342,9 +342,11 @@ describe("P2.2 — échéance de la story d'annonce (jour civil du commerce)", a
       { projet_id: "d", support: "story", statut: "publie", echeance: "2026-12-12" },
       { projet_id: "a", support: "rappel", statut: "a_faire", echeance: "2026-12-19" },
     ]
-    expect(fileDesAnnonces(lignes, projets, "2026-12-11")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: false }])
-    expect(fileDesAnnonces(lignes, projets, "2026-12-16")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: true }])
-    expect(fileDesAnnonces(lignes, projets, "2026-12-17")).toEqual([])
+    // v536 : un jour choisi qui ne convient plus laisse la place à celui du calendrier (`auto`) — voir rappelsDuCalendrier.test.ts.
+    const choisies = (j: string) => fileDesAnnonces(lignes, projets, j).filter(a => !a.auto)
+    expect(choisies("2026-12-11")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: false }])
+    expect(choisies("2026-12-16")).toEqual([{ projetId: "a", echeance: "2026-12-16", aujourdhui: true }])
+    expect(choisies("2026-12-17")).toEqual([])
   })
   it("minuit et changement d'heure : le jour est celui de Paris, pas de l'UTC", () => {
     expect(isoDuJour(dateChezLeCommerce(new Date("2026-12-15T23:30:00Z"), "Europe/Paris"))).toBe("2026-12-16")

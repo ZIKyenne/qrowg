@@ -28,7 +28,7 @@ import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { texteDeLEmail } from "@/lib/emailLayout"
 import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
-import { CLE_ARDOISE, comparer, empreinteDeLArdoise, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
+import { CLE_ARDOISE, JOURS_AVANT_LE_MOIS, comparer, empreinteDeLArdoise, programmeDuMoisSuivant, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
 import { LIGNES_DE_MENU } from "./champs"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
 import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
@@ -198,10 +198,10 @@ const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, r
 const ISO_JOUR = /^\d{4}-\d{2}-\d{2}$/
 
 /** Les programmes déjà créés pour cette page, avec leur période (fixée à leur création). */
-async function programmesExistants(admin: Base, userId: string, pageId: string): Promise<{ cle: string; periode: Periode }[]> {
+async function programmesExistants(admin: Base, userId: string, pageId: string, avecLesEcartes = false): Promise<{ cle: string; periode: Periode }[]> {
   const { data } = await admin.from("studio_projets").select("source_cle, faits, etat").eq("user_id", userId).eq("page_id", pageId).eq("usage", "programme")
   return (data ?? [])
-    .filter((p: any) => p.etat !== "ecarte" && ISO_JOUR.test(p.faits?.periode_debut ?? "") && ISO_JOUR.test(p.faits?.periode_fin ?? ""))
+    .filter((p: any) => (avecLesEcartes || p.etat !== "ecarte") && ISO_JOUR.test(p.faits?.periode_debut ?? "") && ISO_JOUR.test(p.faits?.periode_fin ?? ""))
     .map((p: any) => ({ cle: String(p.source_cle).replace(`${pageId}:`, ""), periode: { type: p.faits.periode_type === "semaine" ? "semaine" : "mois", debut: p.faits.periode_debut, fin: p.faits.periode_fin } }))
 }
 
@@ -624,6 +624,65 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
     await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps)
   }
   return { projets }
+}
+
+// ── 5 bis. Le calendrier ─────────────────────────────────────────────────────
+
+/**
+ * v536 — le programme du mois suivant, SANS attendre une publication. Chaque
+ * jour, pour chaque page suivie : si la fin du mois approche et que la page
+ * annonce au moins deux soirées pour le mois qui vient, une tâche naît (origine
+ * « calendrier ») — préparée ou proposée selon le réglage du programme, comme
+ * après une publication. Une seule fois par page et par mois : un programme
+ * déjà créé, mis de côté, proposé ou refusé n'est jamais reproposé.
+ * La décision se prend en JOURS CIVILS du commerce (un cron dérive).
+ */
+export async function programmesDuCalendrier(admin: Base, now: Date, env: Env, opts: { max?: number } = {}, deps: Dependances = {}): Promise<{ proposes: number; prepares: number }> {
+  const bilan = { proposes: 0, prepares: 0 }
+  // Loin de la fin du mois (à deux jours près, pour tous les fuseaux) : rien à lire.
+  const prochainMois = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)
+  if (prochainMois - now.getTime() > (JOURS_AVANT_LE_MOIS + 2) * 86_400_000) return bilan
+  let executees = 0
+  for (let apres = "", tour = 0; tour < 50; tour++) {
+    let q = admin.from("studio_sources").select("page_id, user_id, revision, faits")
+    if (apres) q = q.gt("page_id", apres)
+    const { data } = await q.order("page_id", { ascending: true }).limit(200)
+    const lot = (data ?? []) as { page_id: string; user_id: string; revision: number; faits: FaitsPublies | null }[]
+    for (const src of lot) {
+      try {
+        const faits = src.faits
+        if (!faits?.soirees?.length) continue
+        const aujourdhui = isoDuJour(dateChezLeCommerce(now, faits.fuseau ?? "Europe/Paris"))
+        // D'abord le calcul seul (aucune lecture) : presque toutes les pages s'arrêtent ici.
+        if (!programmeDuMoisSuivant(faits.soirees, [], aujourdhui)) continue
+        const lu = await lirePage(admin, src.page_id)
+        if (!lu || lu.page.status !== "published" || !canStudio(await planDe(admin, lu.page.user_id))) continue
+        const ch = programmeDuMoisSuivant(faits.soirees, await programmesExistants(admin, lu.page.user_id, src.page_id, true), aujourdhui)
+        if (!ch) continue
+        // Déjà proposé (en attente, refusé, en cours) : la clé figure dans une tâche de la page.
+        const { data: taches } = await admin.from("studio_jobs").select("changements").eq("page_id", src.page_id).order("revision", { ascending: false }).limit(200)
+        if ((taches ?? []).some((t: { changements: Changement[] | null }) => (t.changements ?? []).some(c => c.usage === "programme" && c.cle === ch.cle))) continue
+        const { prefs } = await preferencesDe(admin, lu.page.user_id)
+        const d = declenchement(prefs, "programme", estPilote(lu.page.user_id, env.pilote))
+        if (d === "rien") continue
+        // La révision avance d'un cran (photo inchangée) : c'est la clé d'unicité de la tâche,
+        // et une publication qui s'intercale fait échouer l'échange — on repassera demain.
+        const revision = src.revision + 1
+        const { data: avance } = await admin.from("studio_sources").update({ revision }).eq("page_id", src.page_id).eq("revision", src.revision).select("page_id")
+        if (!avance?.length) continue
+        const statut = d === "preparer" ? "en_file" : "a_confirmer"
+        const { data: tache, error } = await admin.from("studio_jobs").insert({ user_id: lu.page.user_id, page_id: src.page_id, revision, origine: "calendrier", changements: [{ ...ch, declenche: d }], statut }).select("id").maybeSingle()
+        if (error || !tache) { await admin.from("studio_sources").update({ revision: src.revision }).eq("page_id", src.page_id).eq("revision", revision); continue }
+        if (d === "proposer") { bilan.proposes++; continue }
+        bilan.prepares++
+        // Le rendu est borné par passage : le reste attend le filet (ou l'ouverture du Studio).
+        if (executees++ < (opts.max ?? 3)) await executerTache(admin, tache.id, now, env, deps)
+      } catch (e) { await signaler(admin, "programme du calendrier", e) }
+    }
+    if (lot.length < 200) break
+    apres = lot[lot.length - 1].page_id
+  }
+  return bilan
 }
 
 // ── 6. Le filet ──────────────────────────────────────────────────────────────

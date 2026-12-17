@@ -45,7 +45,7 @@ export type CreationVue = {
   aRelire?: string[]
   changementDeDate?: string | null
 }
-export type TacheVue = { id: string; pageId: string; statut: string; changements: Changement[]; majLe: string; erreur: string | null }
+export type TacheVue = { id: string; pageId: string; statut: string; changements: Changement[]; majLe: string; erreur: string | null; /** « calendrier » : née de la date, pas d'une publication (v536). */ origine?: string }
 
 const MUTED = "var(--muted)"
 
@@ -210,7 +210,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const annonceDe = (id: string) => annonces.find(r => r.projetId === id)
   const passee = (c: CreationVue) => estPassee(c.usage, c.faits, aujourdhui)
   const etapes = creations
-    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, prets: c.prets, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
+    .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, prets: c.prets, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, annonceDuCalendrier: !!annonceDe(c.id)?.auto, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
   // Les créations mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
@@ -430,6 +430,10 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       return `Ardoise du jour ${c.genre === "ajout" ? "écrite" : "réécrite"} : ${n} plat${n > 1 ? "s" : ""}`
     }
     if (c.usage === "horaires") return c.genre === "suppression" ? "Horaires retirés de la page" : c.genre === "ajout" ? "Horaires ajoutés" : "Horaires modifiés"
+    if (c.usage === "programme" && c.genre === "ajout" && c.apres?.periode.type === "mois") {
+      const n = c.apres.soirees.filter(s => s.statut !== "annulee").length
+      return `Programme de ${jourEcrit(c.apres.periode.debut).split(" ").slice(2).join(" ")} : ${n} soirée${n > 1 ? "s" : ""}`
+    }
     return c.genre === "suppression" ? "Programme vidé de ses soirées" : c.genre === "ajout" ? "Nouveau programme" : "Programme actualisé"
   }
   // Ce qui demande un geste passe devant ce qui tourne tout seul.
@@ -442,7 +446,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       : { phrase: "La préparation a échoué. Relancez : rien n'a été envoyé.", ton: "var(--warning)" }
   return (
     <div role="region" aria-labelledby="apres-publication" className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
-      <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>Après votre publication</h2>
+      <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>{pertinentes.length > 0 && pertinentes.every(t => t.origine === "calendrier") && !suivieEnAttente ? "Le mois prochain approche" : "Après votre publication"}</h2>
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, padding: "6px 12px 10px", fontSize: 13, color: MUTED }}>
           Publication prise en compte : si elle touche une fermeture, vos horaires ou une soirée, la préparation apparaît ici.

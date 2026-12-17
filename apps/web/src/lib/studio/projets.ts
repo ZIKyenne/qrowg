@@ -35,7 +35,7 @@ import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
 import type { FichierId, FormatId, Retouches } from "./scene"
-import { jourDepuisIso } from "./jours"
+import { jourDecale, jourDepuisIso } from "./jours"
 import { CHAMPS_DE, LIGNES_DE_MENU } from "./champs"
 import { jourLisible } from "@/app/dashboard/builder/shared-renderer/models/platDuJour"
 
@@ -514,7 +514,8 @@ export function echeanceDuRappel(p: Pick<Projet, "usage" | "faits" | "a_confirme
 }
 
 export type LigneRappel = { projet_id: string; support: string; statut: string; echeance: string | null }
-export type RappelActif = { projetId: string; echeance: string; aujourdhui: boolean }
+/** `auto` : le jour vient du calendrier (trois jours avant la soirée), pas d'un choix du gérant. */
+export type RappelActif = { projetId: string; echeance: string; aujourdhui: boolean; auto?: true }
 
 /**
  * La file active des rappels : à faire, datés, pas passés, et dont la soirée a
@@ -552,12 +553,40 @@ export function refusDeLEcheanceDeStory(jour: string, p: Pick<Projet, "usage" | 
 export const echeanceDeStoryValable = (jour: string | null | undefined, p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">, aujourdhui: string): string | null =>
   jour && !refusDeLEcheanceDeStory(jour, p, aujourdhui) ? jour : null
 
-/** La file des stories d'annonce prévues : à faire, valables, la plus proche d'abord. */
+/** v536 : combien de jours avant la soirée le calendrier demande la story d'annonce. */
+export const JOURS_AVANT_LANNONCE = 3
+
+/**
+ * v536 — le jour d'annonce que donne le CALENDRIER quand le gérant n'en a pas
+ * choisi : trois jours avant la soirée ; si ce jour est déjà passé, aujourd'hui
+ * (la soirée approche, la story n'est pas partie). Jamais le jour même : ce
+ * jour-là, c'est le rappel du jour J qui se publie. null si la soirée n'a plus
+ * lieu, attend sa date, ou est passée. Rien n'est écrit en base : le jour se
+ * recalcule, donc une soirée déplacée déplace son annonce.
+ */
+export function echeanceDAnnonceDuCalendrier(p: Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">, aujourdhui: string): string | null {
+  const soiree = echeanceDuRappel(p)
+  if (!soiree || !jourDepuisIso(aujourdhui) || soiree <= aujourdhui) return null
+  const j = jourDecale(soiree, -JOURS_AVANT_LANNONCE)
+  return !j ? null : j < aujourdhui ? aujourdhui : j
+}
+
+/**
+ * La file des stories d'annonce : à faire, la plus proche d'abord. Le jour
+ * choisi par le gérant fait foi tant qu'il est valable ; sinon, celui du
+ * calendrier (`auto`).
+ */
 export function fileDesAnnonces(lignes: readonly LigneRappel[], projets: ReadonlyMap<string, Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">>, aujourdhui: string): RappelActif[] {
   return lignes
-    .filter(l => l.support === "story" && l.statut === "a_faire" && l.echeance)
-    .filter(l => { const p = projets.get(l.projet_id); return !!p && echeanceDeStoryValable(l.echeance, p, aujourdhui) === l.echeance })
-    .map(l => ({ projetId: l.projet_id, echeance: l.echeance!, aujourdhui: l.echeance === aujourdhui }))
+    .filter(l => l.support === "story" && l.statut === "a_faire")
+    .flatMap((l): RappelActif[] => {
+      const p = projets.get(l.projet_id)
+      if (!p) return []
+      const choisie = echeanceDeStoryValable(l.echeance, p, aujourdhui)
+      if (choisie) return [{ projetId: l.projet_id, echeance: choisie, aujourdhui: choisie === aujourdhui }]
+      const auto = echeanceDAnnonceDuCalendrier(p, aujourdhui)
+      return auto ? [{ projetId: l.projet_id, echeance: auto, aujourdhui: auto === aujourdhui, auto: true }] : []
+    })
     .sort((a, b) => (a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : 0))
 }
 

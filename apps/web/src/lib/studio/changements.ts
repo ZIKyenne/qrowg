@@ -233,6 +233,29 @@ export function programmesDeLaRevision(existants: readonly { cle: string; period
   return [...actualises, ...nouveauxProgrammes(soirees, chs, aujourdhui).filter(p => !cles.has(p.cle))]
 }
 
+/** v536 : à partir de combien de jours avant le 1er le programme du mois suivant se prépare. */
+export const JOURS_AVANT_LE_MOIS = 7
+
+/**
+ * v536 — le programme du MOIS SUIVANT, décidé par le calendrier et non par une
+ * publication : dans les sept derniers jours du mois, si la page annonce au
+ * moins deux soirées (pas annulées) pour le mois qui vient et qu'aucun
+ * programme ne les couvre déjà toutes (le même mois, ou une semaine qui les
+ * contient). null sinon. `aujourdhui` est le jour civil DU COMMERCE.
+ */
+export function programmeDuMoisSuivant(soirees: readonly Soiree[], existants: readonly { cle: string; periode: Periode }[], aujourdhui: string): Changement | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(aujourdhui)
+  if (!m) return null
+  const debut = iso(Date.UTC(+m[1], +m[2], 1))
+  if (ms(debut) - ms(aujourdhui) > JOURS_AVANT_LE_MOIS * JOUR_MS) return null
+  const periode: Periode = { type: "mois", debut, fin: finDuMois(debut) }
+  const duMois = soireesDeLaPeriode(periode, soirees)
+  const prevues = duMois.filter(s => s.statut !== "annulee")
+  if (prevues.length < 2) return null
+  if (existants.some(p => p.cle === cleDeProgramme(periode) || prevues.every(s => s.date! >= p.periode.debut && s.date! <= p.periode.fin))) return null
+  return { usage: "programme", cle: cleDeProgramme(periode), genre: "ajout", avant: null, apres: { periode, soirees: duMois }, champs: [] }
+}
+
 /**
  * Compare la révision traitée précédemment (`precedents`, null à la première
  * observation) à la page publiée maintenant. Les programmes ne sont PAS ici :

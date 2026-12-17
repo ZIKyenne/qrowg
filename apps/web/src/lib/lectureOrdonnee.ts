@@ -65,6 +65,10 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   // Pilotage (audit F) : une ligne par compte, lue en entier ; l'ordre ne sert
   // qu'à rendre la coupe déterministe si le plafond était un jour atteint.
   subscriptions:      { colonne: "created_at", ascendant: true },
+  // Une ligne par page suivie par le Studio, parcourue EN ENTIER par lots (v536,
+  // `programmesDuCalendrier`) : l'ordre par clé est ce qui permet de reprendre
+  // après la dernière page lue, sans en sauter ni en relire.
+  studio_sources:     { colonne: "page_id", ascendant: true },
   // Un bloc n'a pas d'heure : son ordre est celui que le commerçant a composé.
   blocks:       { colonne: "position",   ascendant: true },
   // Les propositions du moteur de croissance, lues par la purge quotidienne.

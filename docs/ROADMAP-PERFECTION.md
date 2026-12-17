@@ -150,6 +150,7 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
    **v533 — Studio : le fichier d'imprimeur en CMJN** : image, textes et QR convertis par une table tirée du profil ISO Coated v2 300 % / FOGRA39 (`cmjn.ts`, `tableCmjn.ts`, `scripts/table-cmjn.py`) ; QR sombre au noir seul, traits de coupe en repérage ; pas de PDF/X.
    **v534 — Studio : l'ardoise du jour propose « Menu du jour »** (étape 4, premier point) : `ardoiseDesFaits`, `comparerArdoise`, `faitsDArdoise` ; une annonce par page, réécrite chaque jour ; `menu` devient un usage déclenché par la page ET créable à la main ; `ecrireArdoise` prévient le Studio.
    **v535 — Studio : le calendrier éditorial** (étape 4, deuxième point) : la vue du mois sur l'accueil du Studio, quatre états par jour (sans annonce, à vérifier, à publier, publiée), « Préparer l'annonce » pour ce que la page annonce et que le Studio n'a pas ; `lib/studio/calendrier.ts` (pur), `CalendrierDuMois.tsx` ; aucune migration.
+   **v536 — Studio : les rappels pilotés par le calendrier** (étape 4, troisième point) : story d'annonce datée d'office trois jours avant la soirée (`echeanceDAnnonceDuCalendrier`, recalculée, jamais écrite) ; programme du mois suivant proposé ou préparé par la tâche quotidienne dans les sept derniers jours du mois (`programmeDuMoisSuivant`, `programmesDuCalendrier`, origine « calendrier ») ; aucune migration.
 
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 

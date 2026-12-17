@@ -131,6 +131,8 @@ export type CreationPourEtape = {
   rappelAujourdhui?: boolean
   /** P2.2 : la story d'annonce est prévue pour aujourd'hui. */
   annonceAujourdhui?: boolean
+  /** v536 : ce jour vient du calendrier (la soirée est dans trois jours ou moins), pas d'un choix du gérant. */
+  annonceDuCalendrier?: boolean
   /** Son dernier jour est passé (voir `estPassee`). */
   passee?: boolean
 }
@@ -169,7 +171,7 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "a_relire") return { action: "Relire l'annonce", detail: "Parle d'alcool : relecture", ton: "warning", rang: 3, cible: "alcool" }
   if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Droits sur la photo à confirmer", ton: "warning", rang: 3, cible: "photo" }
   if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: c.echecs > 1 ? "Fichiers en échec" : "Un fichier en échec", ton: "warning", rang: 4, cible: "echec" }
-  if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: "Story prévue aujourd'hui", ton: "success", rang: 5, cible: "format:story" }
+  if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: c.annonceDuCalendrier ? "La soirée approche : story d'annonce à publier" : "Story prévue aujourd'hui", ton: "success", rang: 5, cible: "format:story" }
   if (c.rappelAujourdhui && c.aFaire.includes("rappel")) return { action: OUVRIR.rappel, detail: "Rappel à publier aujourd'hui", ton: "success", rang: 5, cible: "format:rappel" }
   // Un visuel déjà diffusé est devenu ancien : la différence de date d'abord, si elle existe.
   const perime = ORDRE_DE_PUBLICATION.find(x => (c.aRelire ?? []).includes(x))

@@ -15,7 +15,7 @@ const signalees: string[] = []
 vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async (e: { message: string }) => { signalees.push(e.message); return "comptee" } }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
-import { observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
+import { programmesDuCalendrier, observerPublication, executerTache, apresPublication, assurerExport, preparerRecap, reprendre, preparerALaDemande, purgerAnciensFichiers, TENTATIVES_MAX, type Env } from "./moteur"
 import { avecFermeture } from "@/app/dashboard/builder/shared-renderer/models/fermetureDuCommerce"
 import { fileDesRappels, MENTION_ALCOOL, programmeRealigne, deciderRetrait, appliquerChangement, ENTREES_MAX } from "./projets"
 import { comparer } from "./changements"
@@ -69,6 +69,7 @@ function requete(table: string) {
     update(p: any) { op = "update"; patch = p; return q },
     delete() { op = "delete"; return q },
     lt(c: string, v: any) { filtres.push(l => (l[c] ?? 0) < v); return q },
+    gt(c: string, v: any) { filtres.push(l => l[c] > v); return q },
     eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
     in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
@@ -1043,5 +1044,94 @@ describe("Studio — relecture du moteur", () => {
     Object.assign(base.studio_jobs.find(j => j.id === o.tacheId)!, { statut: "en_cours", maj_le: "2026-11-30T08:00:00Z" })
     const r = await Promise.all([executerTache(admin, o.tacheId, NOW, env, deps), executerTache(admin, o.tacheId, NOW, env, deps)])
     expect(r.map(x => x.statut).sort()).toEqual(["deja_pris", "termine"])
+  })
+})
+
+describe("Studio — le programme du mois suivant, sans publication (v536)", () => {
+  const evenement = (id: string, position: number, content: Record<string, string>) => ({ id, page_id: PAGE, type: "event_info", position, is_visible: true, content })
+  const LE_20 = new Date("2026-12-20T06:45:00Z"), LE_26 = new Date("2026-12-26T06:45:00Z"), LE_27 = new Date("2026-12-27T07:30:00Z")
+  const programmes = () => base.studio_projets.filter(p => p.usage === "programme")
+
+  /** Deux soirées de janvier déjà en ligne quand le Studio découvre la page : la première lecture n'annonce rien. */
+  async function pageAvecJanvier(mode?: string) {
+    base.studio_preferences[0].modes = { fermeture: "auto", soiree: "auto", ...(mode ? { programme: mode } : {}) }
+    base.studio_preferences[0].formats = { fermeture: ["story", "post", "a4"], soiree: ["post", "story", "rappel"], programme: ["story", "post"] }
+    base.blocks.push(
+      evenement("b-j1", 2, { name: "Galette des rois", date: "2027-01-09", time: "20h", price: "" }),
+      evenement("b-j2", 3, { name: "Blind test", date: "2027-01-23", time: "21h", price: "" }),
+    )
+    expect(await publier()).toMatchObject({ statut: "premiere" })
+    expect(base.studio_jobs ?? []).toHaveLength(0)
+  }
+
+  it("loin de la fin du mois : rien ; dans la dernière semaine : une proposition, une seule", async () => {
+    await pageAvecJanvier()
+    expect(await programmesDuCalendrier(admin, LE_20, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(base.studio_jobs ?? []).toHaveLength(0)
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 1, prepares: 0 })
+    expect(base.studio_jobs).toHaveLength(1)
+    expect(base.studio_jobs[0]).toMatchObject({ origine: "calendrier", statut: "a_confirmer", page_id: PAGE, revision: 2 })
+    expect(base.studio_jobs[0].changements).toMatchObject([{ usage: "programme", cle: "programme-mois-2027-01-01", declenche: "proposer" }])
+    expect(base.studio_sources[0].revision).toBe(2)
+    expect(programmes()).toHaveLength(0)
+    // Le lendemain (et le cron rejoué) : la proposition existe, rien ne s'ajoute.
+    expect(await programmesDuCalendrier(admin, LE_27, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(base.studio_jobs).toHaveLength(1)
+    // Le gérant accepte : le programme de janvier est préparé.
+    expect(await executerTache(admin, base.studio_jobs[0].id, LE_27, env, deps, { confirmee: true })).toMatchObject({ statut: "termine" })
+    expect(programmes()).toHaveLength(1)
+    expect(programmes()[0].faits).toMatchObject({ titre: "Programme de janvier", nombre: "2", periode_debut: "2027-01-01", periode_fin: "2027-01-31", e1_titre: "Galette des rois", e2_titre: "Blind test" })
+    expect(await programmesDuCalendrier(admin, new Date("2026-12-28T06:45:00Z"), env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(base.studio_jobs).toHaveLength(1)
+  })
+
+  it("réglage « automatique » (compte pilote) : préparé sans un geste, fichiers compris, une seule fois", async () => {
+    await pageAvecJanvier("auto")
+    rendus = []
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 0, prepares: 1 })
+    expect(base.studio_jobs[0]).toMatchObject({ origine: "calendrier", statut: "termine" })
+    expect(programmes()).toHaveLength(1)
+    expect(base.studio_exports.filter(e => e.projet_id === programmes()[0].id && e.statut === "pret")).toHaveLength(2)
+    expect(await programmesDuCalendrier(admin, LE_27, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(programmes()).toHaveLength(1)
+    // Aucun e-mail ne part (STUDIO_ENVOI absent).
+    expect(envois).toHaveLength(0)
+  })
+
+  it("une proposition refusée, ou un programme mis de côté, n'est jamais reproposé", async () => {
+    await pageAvecJanvier()
+    await programmesDuCalendrier(admin, LE_26, env, {}, deps)
+    Object.assign(base.studio_jobs[0], { statut: "ignore" })
+    expect(await programmesDuCalendrier(admin, LE_27, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    // Même sans trace de la tâche : un programme de janvier mis de côté suffit à ne pas revenir.
+    base.studio_jobs = []
+    base.studio_projets = [{ id: "p-ecarte", user_id: PROPRIO, page_id: PAGE, usage: "programme", source_cle: `${PAGE}:programme-mois-2027-01-01`, etat: "ecarte", faits: { periode_type: "mois", periode_debut: "2027-01-01", periode_fin: "2027-01-31" } }]
+    expect(await programmesDuCalendrier(admin, LE_27, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(base.studio_jobs).toHaveLength(0)
+  })
+
+  it("rien pour : un programme réglé « à la demande », une page dépubliée, une formule sans Studio, une seule soirée", async () => {
+    await pageAvecJanvier("demande")
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    base.studio_preferences[0].modes.programme = "proposer"
+    base.pages[0].status = "draft"
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    base.pages[0].status = "published"
+    base.profiles[0].plan = "free"
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    base.profiles[0].plan = "business"
+    base.studio_sources[0].faits.soirees = base.studio_sources[0].faits.soirees.slice(0, 1)
+    expect(await programmesDuCalendrier(admin, LE_26, env, {}, deps)).toEqual({ proposes: 0, prepares: 0 })
+    expect(base.studio_jobs ?? []).toHaveLength(0)
+    expect(base.studio_sources[0].revision).toBe(1)
+  })
+
+  it("une publication après la proposition repart de la bonne révision, sans doublon", async () => {
+    await pageAvecJanvier()
+    await programmesDuCalendrier(admin, LE_26, env, {}, deps)
+    base.blocks.push(evenement("b-j3", 4, { name: "Soirée jeux", date: "2027-01-30", time: "20h", price: "" }))
+    const o = await apresPublication(admin, PAGE, "publication", env, deps)
+    expect(o).toMatchObject({ statut: "tache", revision: 3 })
+    expect(base.studio_jobs.map(j => j.revision).sort()).toEqual([2, 3])
   })
 })
