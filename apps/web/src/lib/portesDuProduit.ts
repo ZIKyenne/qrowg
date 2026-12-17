@@ -45,6 +45,16 @@ export type PorteDuDehors = {
 
 export const PORTES_DU_DEHORS: PorteDuDehors[] = [
   {
+    route: "api/studio/instagram/retrait",
+    qui: "Meta (Instagram)",
+    raison: "Le gérant a retiré QRowg depuis Instagram : Meta le dit ici, et le jeton est effacé. Demande signée par le secret de l'application (lib/studio/retraitInstagram) ; 404 tant que la publication directe est éteinte. Jouée par rappels.test.",
+  },
+  {
+    route: "api/studio/instagram/suppression",
+    qui: "Meta (Instagram)",
+    raison: "Demande de suppression des données, exigée par Meta pour valider l'application : même signature, effacement immédiat, adresse de suivi et code rendus. 404 tant que la publication directe est éteinte.",
+  },
+  {
     route: "api/webhooks/stripe",
     qui: "Stripe",
     raison: "Stripe appelle cette adresse à chaque paiement, échec ou fin d'abonnement. Signature vérifiée (STRIPE_WEBHOOK_SECRET) ; jouée par bancWebhook.",

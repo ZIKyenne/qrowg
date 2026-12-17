@@ -37,6 +37,9 @@ export default function PrivacyPage() {
           <li>une <strong>empreinte pseudonymisée</strong> du visiteur (hachage SHA-256 de l’adresse IP, du navigateur et d’un sel secret), qui sert uniquement à compter les visiteurs uniques. L’adresse IP elle-même n’est pas stockée en clair et ne peut pas être reconstituée à partir de l’empreinte.</li>
         </ul>
         <p>Ces données sont pseudonymisées : elles ne comportent ni nom, ni adresse e-mail, ni identifiant de compte du visiteur. Elles constituent néanmoins des données à caractère personnel au sens du RGPD, et sont traitées à ce titre (base légale : intérêt légitime du titulaire de la page à mesurer l’usage de son support).</p>
+        <h3 id="instagram">Compte Instagram relié au Studio</h3>
+        <p>Si vous reliez un compte Instagram professionnel au Studio, nous conservons l’identifiant de ce compte, son nom d’utilisateur et le jeton d’accès remis par Instagram. Ce jeton est chiffré, n’est lisible que par nos serveurs et n’est jamais transmis à votre navigateur. Il sert uniquement à publier, sur votre compte, le visuel et la légende que vous avez sous les yeux quand vous appuyez sur « Publier » : rien n’est publié sans ce geste, et nous ne lisons ni vos messages, ni vos abonnés, ni vos autres publications.</p>
+        <p>Pour retirer cet accès et effacer ces données, trois moyens : le bouton de retrait dans les réglages du Studio ; le retrait de QRowg depuis les réglages d’Instagram (applications et sites web) ; ou un message à <a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a>. Dans les deux premiers cas l’effacement est immédiat : une demande de suppression reçue d’Instagram est traitée dès sa réception, sans délai ni étape supplémentaire. La suppression de votre compte QRowg efface aussi ces données. Les publications déjà parues restent sur Instagram, où vous seul pouvez les retirer.</p>
         <h3>Données techniques</h3>
         <p>Votre adresse IP est en outre utilisée de façon <strong>transitoire</strong> pour la sécurité et la limitation des abus (rate-limit), sans être conservée à cette fin. Des journaux d’accès techniques sont tenus par notre hébergeur pour une durée courte.</p>
       </div>
@@ -64,6 +67,7 @@ export default function PrivacyPage() {
           <li><strong>Supabase</strong> — base de données, fichiers et authentification (infrastructure AWS).</li>
           <li><strong>Vercel</strong> — hébergement et diffusion de l’application, ainsi que la mesure d’audience technique du site qrowg.com (Vercel Analytics, sans cookie).</li>
           <li><strong>Stripe</strong> — paiements, certifié PCI DSS. QRowg ne stocke aucune information bancaire.</li>
+          <li><strong>Meta (Instagram)</strong> — uniquement si vous reliez un compte Instagram au Studio : le visuel et la légende que vous choisissez de publier lui sont transmis à ce moment-là.</li>
           <li><strong>Resend</strong> — envoi des e-mails transactionnels (confirmation, notifications de messages, rapports).</li>
         </ul>
       </div>

@@ -106,6 +106,10 @@ Limites connues :
 - Le Studio ne sait pas retirer une publication ni voir qu'elle a été supprimée depuis Instagram : le support reste « publié ».
 - Si le secret du Studio change, les comptes reliés doivent l'être de nouveau.
 
+## 8. Lot C : préparé en v544, éteint
+
+Le dossier est dans `docs/STUDIO-DOSSIER-META.md`. Côté code : `/api/studio/instagram/retrait` et `/api/studio/instagram/suppression` reçoivent la demande signée de Meta quand le gérant retire QRowg depuis Instagram, et effacent le jeton tout de suite (`lib/studio/retraitInstagram.ts`, 14 tests). La politique de confidentialité dit ce qui est gardé et comment le faire effacer (`/privacy#instagram`). Aucune demande réelle n'a été reçue ; le dépôt chez Meta vient après le lot B.
+
 ## Sources
 
 - [Meta — publier du contenu sur Instagram](https://developers.facebook.com/docs/instagram-platform/content-publishing/)
