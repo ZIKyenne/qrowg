@@ -3,7 +3,8 @@
 //
 // Page serveur : session, espace (le propriétaire, comme pour les pages), puis
 // tout est lu SOUS RLS. Sans la formule Multi-sites : galerie et aperçu de
-// démonstration seulement — rien n'est enregistré.
+// démonstration seulement — rien n'est enregistré. Avec `STUDIO_ESSAI=1` (v541),
+// ces comptes ont le vrai Studio en ESSAI : leurs annonces, fichiers en filigrane.
 // À l'ouverture, le filet reprend en arrière-plan les préparations de CET
 // espace restées en file (instance arrêtée pendant une publication).
 
@@ -12,6 +13,7 @@ import { redirect } from "next/navigation"
 import { espaceStudio } from "@/lib/studio/espace"
 import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { lienDeLEcran } from "@/lib/studio/ecran"
+import { fichierDEssai } from "@/lib/studio/filigrane"
 import { preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
@@ -44,7 +46,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     e.supabase.from("pages").select("id, title, slug, status").eq("user_id", proprio).eq("status", "published").order("created_at", { ascending: false }).limit(50),
     e.supabase.from("studio_envois").select("id, revision, page_id, statut, destinataire, cree_le").eq("user_id", proprio).order("cree_le", { ascending: false }).limit(5),
     // Échecs ET fichiers prêts : « À faire » dit combien de supports sont à publier ou encore à préparer.
-    e.supabase.from("studio_exports").select("projet_id, version, statut, format").eq("user_id", proprio).in("statut", ["echec", "pret"]).order("maj_le", { ascending: false }).limit(1000),
+    e.supabase.from("studio_exports").select("projet_id, version, statut, format, chemin").eq("user_id", proprio).in("statut", ["echec", "pret"]).order("maj_le", { ascending: false }).limit(1000),
   ])
 
   const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean; version_publiee: number | null })[]
@@ -54,7 +56,8 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     ? (((await e.supabase.from("studio_versions").select("projet_id, version, faits").in("projet_id", [...new Set(perimes.map(s => s.projet_id))]).in("version", [...new Set(perimes.map(s => s.version_publiee as number))])).data ?? []) as { projet_id: string; version: number; faits: Record<string, string> }[])
     : []
   // Les papiers tirés de l'affiche (A5, A3, chevalet) sont des tirages à la demande : ils ne comptent ni en échec ni en « prêt ».
-  const fichiers = ((echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId }[]).filter(x => FORMAT_IDS.includes(x.format))
+  // v541 : un fichier d'essai resté là après le passage à la formule n'est pas « prêt » — il sera refait sans filigrane.
+  const fichiers = ((echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId; chemin: string | null }[]).filter(x => FORMAT_IDS.includes(x.format) && (e.essai || !(x.statut === "pret" && fichierDEssai(x.chemin))))
   const echecsDe = (id: string, version: number) => fichiers.filter(x => x.statut === "echec" && x.projet_id === id && x.version === version).length
   const pretsDe = (id: string, version: number) => [...new Set(fichiers.filter(x => x.statut === "pret" && x.projet_id === id && x.version === version).map(x => SUPPORTS_PAR_FORMAT[x.format]).filter(Boolean))]
   const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
@@ -105,8 +108,9 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         preferences={preferencesLues(prefs.data)}
         destinataireBrut={prefs.data?.destinataire ?? ""}
         emailDuCompte={e.email}
-        envoiDisponible={process.env.STUDIO_ENVOI === "1"}
-        ecran={lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
+        essai={e.essai}
+        envoiDisponible={!e.essai && process.env.STUDIO_ENVOI === "1"}
+        ecran={e.essai ? null : lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
         envois={(envois.data ?? []) as any[]}
         pageSuivie={pageSuivie ?? null}

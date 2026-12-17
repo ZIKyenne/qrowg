@@ -31,6 +31,8 @@ import { carteCliquable } from "@/lib/useFermetureModale"
 import { ApercuTactile } from "./ApercuTactile"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
+import { avecFiligrane } from "@/lib/studio/filigrane"
+import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
@@ -57,7 +59,7 @@ import { useFichiers, usePreparationAuto } from "./useFichiers"
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
   conflits: { champ: string; studio: string; site: string }[]; alertes: string[]; retouches: Retouches
-  version: number; etat: string; source_type: string; actif: boolean
+  version: number; etat: string; source_type: string; actif: boolean; /** v541 : essai — aperçu et fichiers en filigrane (lib/studio/acces). */ essai?: boolean
   a_confirmer: string[]; alcool: boolean; relu_version: number | null
 }
 export type ExportVu = { format: FormatId; ecran: number; version: number; statut: string; fichier: string | null; erreur: string | null; telecharge_le?: string | null }
@@ -172,6 +174,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const ecrans = ecransDu(modeleVu, format, local.faits)
   const ecranCourant = Math.min(ecranVu, ecrans)
   const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
+  // v541 : en essai, l'aperçu porte le filigrane du fichier (même fonction que le serveur).
+  const sceneVue = useMemo(() => (depart.essai ? avecFiligrane(scene) : scene), [scene, depart.essai])
   const alertes = useMemo(() => controlesDeScene(scene), [scene])
   const texteLegende = legendeFinale(depart.usage, local.faits, serveur.a_confirmer).texte
 
@@ -467,7 +471,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } else if (!(e.target as HTMLElement).closest("[data-prise]")) setSelection(null) /* toucher à côté lâche l'élément (v528) */ }}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
-        <ApercuTactile scene={scene} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele ? [] : elementsEditables.map(x => x.id)}
+        <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele ? [] : elementsEditables.map(x => x.id)}
           retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} />
         {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
           <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>
@@ -501,7 +505,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         </div>
       )}
       <div style={{ display: "flex", justifyContent: "center" }}>
-        <RenduScene scene={scene} largeur={largeurAgrandie} polices={POLICES_APERCU} />
+        <RenduScene scene={sceneVue} largeur={largeurAgrandie} polices={POLICES_APERCU} />
       </div>
     </Modal>
   )
@@ -521,6 +525,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const bandeaux = (
     <>
+      {depart.essai && depart.actif && <p role="note" data-essai style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{PHRASE_DE_L_ESSAI} <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit.</p>}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
       {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (

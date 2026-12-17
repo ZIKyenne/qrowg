@@ -22,6 +22,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Changement, Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { IDENTITE_DEMO } from "./demo"
+import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { GalerieDesStyles, Apercu } from "./GalerieDesStyles"
 import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
@@ -63,6 +64,8 @@ const titreCreation = (c: { usage: Usage; faits: Record<string, string> }) => ti
 
 export function StudioAccueil(props: {
   demo?: boolean
+  /** v541 : le compte est en essai — ses annonces à lui, fichiers en filigrane. */
+  essai?: boolean
   creations?: CreationVue[]
   taches?: TacheVue[]
   preferences?: Preferences
@@ -165,6 +168,12 @@ export function StudioAccueil(props: {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {entete}
+      {props.essai && (
+        <div className="qd-carte" data-essai style={{ padding: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>{PHRASE_DE_L_ESSAI}</p>
+          <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
+        </div>
+      )}
       <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
       {onglet === "creations" && ailleurs.length > 0 && (
         <p role="note" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>

@@ -12,6 +12,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
+import { fichierDEssai } from "@/lib/studio/filigrane"
 import { legendeFinale } from "@/lib/studio/legendePerso"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { slugifyBase } from "@/lib/slug"
@@ -34,6 +35,8 @@ export async function GET(req: NextRequest) {
     .eq("projet_id", projet).eq("version", p.version).eq("statut", "pret")
   type Ligne = { id: string; chemin: string | null; fichier: string | null; format: string; ecran: number }
   const prets = ((lignes ?? []) as Ligne[]).filter((x): x is Ligne & { chemin: string } => !!x.chemin)
+    // v541 : un fichier d'essai (filigrane) ne part pas dans le pack d'un compte passé à la formule — il se refait d'abord.
+    .filter(x => p.essai || !fichierDEssai(x.chemin))
   if (!prets.length) return NextResponse.json({ error: "Aucun fichier prêt pour cette version." }, { status: 404 })
 
   const JSZip = (await import("jszip")).default

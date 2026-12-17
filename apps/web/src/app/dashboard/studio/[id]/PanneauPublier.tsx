@@ -152,7 +152,7 @@ export function PanneauPublier(c: PublierProps) {
               {f === "a4" && sur === 1 && c.affiche && <p data-scans-affiche style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.affiche}</p>}
               {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
               {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
-                <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} />
+                <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} essai={!!depart.essai} />
               )}
               {/* P2.2 : « Prévoir pour… » — le jour où publier la story d'annonce, choisi par le gérant. */}
               {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {

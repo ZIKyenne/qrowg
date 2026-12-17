@@ -14,8 +14,11 @@ import { useState } from "react"
 import { LienGeste } from "./LienGeste"
 import { genererExport } from "../actions"
 import { PAPIERS, PAPIER_IDS, type PapierId } from "@/lib/studio/scene"
+import { REFUS_IMPRIMEUR_EN_ESSAI } from "@/lib/studio/acces"
 
-export function AutresPapiers({ projetId, version, depuis, ferme }: {
+export function AutresPapiers({ projetId, version, depuis, ferme, essai = false }: {
+  /** v541 : en essai, le fichier pour l'imprimeur reste à la formule (le serveur le refuse aussi). */
+  essai?: boolean
   projetId: string; version: number; depuis: string
   /** Rien ne se tire tant que la création change, attend une vérification ou n'est plus annoncée. */
   ferme: boolean
@@ -50,7 +53,9 @@ export function AutresPapiers({ projetId, version, depuis, ferme }: {
   return (
     <>
       {rangee("Autres papiers :", "L'affiche sur un autre papier", PAPIER_IDS.filter(p => !PAPIERS[p].imprimeur), { "data-autres-papiers": "" })}
-      {rangee("Pour l'imprimeur :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
+      {essai
+        ? <span data-imprimeur-en-essai style={{ fontSize: 12, color: "var(--muted)", marginTop: -4 }}>{REFUS_IMPRIMEUR_EN_ESSAI}</span>
+        : rangee("Pour l'imprimeur :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
     </>
   )
 }

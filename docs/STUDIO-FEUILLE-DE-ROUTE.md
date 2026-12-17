@@ -179,8 +179,18 @@ Le cœur du chantier. C'est ici que le « croquis » disparaît.
 
 Avec un seul compte en Multi-sites, le Studio n'a pas de public. Deux pistes à trancher :
 
-- **L'essai sur sa propre page** : tout compte voit ses annonces à lui, avec un filigrane tant qu'il n'a pas la formule.
-- **Un accès partiel plus bas dans la grille** : par exemple deux créations par mois en Établissement.
+- **L'essai sur sa propre page** : tout compte voit ses annonces à lui, avec un filigrane tant qu'il n'a pas la formule. **Retenu le 17 décembre, fait en v541, ÉTEINT** (`STUDIO_ESSAI` absent : rien ne change tant que la variable n'est pas posée à `1`).
+- **Un accès partiel plus bas dans la grille** : par exemple deux créations par mois en Établissement. Écarté pour l'instant : la grille tarifaire ne bouge pas.
+
+Ce que fait l'essai (v541) — la règle est à un seul endroit, `lib/studio/acces.ts` (complet, essai, aucun) :
+
+- Un compte sans Multi-sites entre dans le vrai Studio : ses annonces naissent de **sa** page à chaque publication, il peut en créer à la main, les corriger, changer de style.
+- Chaque fichier préparé porte trois mentions « ESSAI · QROWG » en travers (`lib/studio/filigrane.ts`). L'aperçu de l'éditeur porte le même filigrane, par la même fonction. Les mentions s'écartent du QR : l'affiche d'essai garde un QR qui se scanne.
+- Restent à la formule : le fichier pour l'imprimeur, le QR par affiche, l'écran du bar, le récapitulatif par e-mail, le programme du mois proposé par le calendrier, et la préparation des fichiers dès la publication. En essai un fichier ne se rend que lorsqu'on ouvre la création : aucun rendu pour un compte qui ne regarde pas.
+- Un fichier d'essai se range dans un dossier `essai/` du stockage. Le jour où le compte prend la formule, il n'est plus servi : l'éditeur le refait sans filigrane et l'ancien est retiré. Aucune migration.
+- Un membre d'équipe garde le Studio complet de son propriétaire : l'essai de son propre compte ne le cache pas.
+
+Avant d'allumer : le coût. Chaque publication de chaque compte inscrira une photo des faits et, s'il y a un changement, une création (quelques lignes en base, aucun rendu). Les rendus restent plafonnés par compte (60 demandés et 40 automatiques par heure). Pas encore mesuré sur de vrais comptes.
 
 ## 7. L'ordre que je recommande
 

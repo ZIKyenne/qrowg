@@ -348,6 +348,8 @@ export const canApi = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id]
 // Studio QRowg (projets persistants, préparation après publication, packs,
 // récapitulatif) : réservé au palier le plus haut, « Multi-sites » (`business`).
 // La galerie et l'aperçu de démonstration restent visibles de tous.
+// v541 : avec `STUDIO_ESSAI=1`, les autres formules ont un ESSAI à filigrane —
+// la règle complète est dans `lib/studio/acces.ts` ; `canStudio` reste « le Studio complet ».
 export const canStudio = (id?: string | null): boolean => PLAN_RANK[getPlan(id).id] >= PLAN_RANK.business
 // Plafond mensuel d'appels API du plan (null = pas d'accès API).
 export const apiQuotaMensuel = (id?: string | null): number | null => getPlan(id).caps.apiAppelsMois

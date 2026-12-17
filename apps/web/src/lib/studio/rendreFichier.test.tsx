@@ -13,6 +13,7 @@ vi.mock("server-only", () => ({}))
 import { inflateSync, deflateSync } from "node:zlib"
 import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline, tracesDesTextes } from "./rendreFichier"
 import { pngRetourne } from "./pngTourne"
+import { avecFiligrane, estUnFiligrane } from "./filigrane"
 import { avecFondsPerdus, modulesDuQr, sceneDesTextes } from "./impression"
 import { versCmjn } from "./cmjn"
 import { FORMATS } from "./scene"
@@ -171,6 +172,37 @@ describe("banque de styles : un vrai fichier par style", () => {
       expect(jsQR(zone, c, c)?.data, t.id).toBe(QR)
     }, 120_000)
   }
+})
+
+// ── Le filigrane d'essai (v541) : dessiné par le moteur du fichier ───────────
+describe("filigrane d'essai : peint dans le fichier, QR intact", () => {
+  it("l'affiche A4 d'essai est barrée — sur fond sombre comme sur fond blanc — et son QR se relit", async () => {
+    const prog = MODELES.find(x => x.usage === "programme" && x.formats.includes("a4"))!
+    for (const [id, papier] of [[RF, ""], [BOUL, "clair"]] as const) {
+      const nue = sceneDuProjet(prog, "a4", { ...faitsDe("programme", id, "a4"), papier }, id)
+      const marquee = avecFiligrane(nue)
+      const a = lirePng(await rendrePng(nue, 827, chargeur)), b = lirePng(await rendrePng(marquee, 827, chargeur))
+      const k = 827 / nue.w
+      // Autour du centre de chaque mention, des pixels ont changé : le moteur l'a peinte.
+      for (const e of marquee.elements.filter(estUnFiligrane)) {
+        const cx = Math.round((e.x + e.w / 2) * k), cy = Math.round((e.y + e.h / 2) * k)
+        let changes = 0
+        for (let y = Math.max(0, cy - 30); y < Math.min(a.h, cy + 30); y++) for (let x = cx - 120; x < cx + 120; x++) {
+          const i = (y * a.w + x) * 4
+          if (Math.abs(a.rgba[i] - b.rgba[i]) + Math.abs(a.rgba[i + 1] - b.rgba[i + 1]) + Math.abs(a.rgba[i + 2] - b.rgba[i + 2]) > 24) changes++
+        }
+        expect(changes, `${papier || "sombre"}/${e.id}`).toBeGreaterThan(300)
+      }
+      const qr = marquee.elements.find(e => e.genre === "qr")!
+      const K = 1654 / marquee.w
+      const { w, rgba } = lirePng(await rendrePng(marquee, 1654, chargeur))
+      const x0 = Math.floor(qr.x * K) - 4, y0 = Math.floor(qr.y * K) - 4, c = Math.ceil(qr.w * K) + 8
+      const zone = new Uint8ClampedArray(c * c * 4)
+      for (let y = 0; y < c; y++) zone.set(rgba.subarray(((y0 + y) * w + x0) * 4, ((y0 + y) * w + x0 + c) * 4), y * c * 4)
+      const { default: jsQR } = await import("jsqr")
+      expect(jsQR(zone, c, c)?.data, papier || "sombre").toBe(QR)
+    }
+  }, 120_000)
 })
 
 // ── Les dessins (v516) : tracés vectoriels dans le fichier produit ───────────

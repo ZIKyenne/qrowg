@@ -34,12 +34,12 @@ const gestionDuBanc = (p: { modele_id: string; faits: Record<string, string>; re
   revenir: async () => ({ ok: false, phrase: "Au banc d'essai, rien n'est enregistré." }),
 })
 
-export default function EditeurHarness({ cas, jour }: { cas: string; jour: string }) {
+export default function EditeurHarness({ cas, jour, essai = false }: { cas: string; jour: string; essai?: boolean }) {
   const c = casDeLEditeur(cas)
   return (
     <ToastProvider>
       <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
-        <EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} gestesDeGestion={gestionDuBanc(c.projet)} />
+        <EditeurStudio projet={essai ? { ...c.projet, essai: true } : c.projet} exports={c.exports} supports={c.supports} page={c.page} ecartsPublies={c.ecartsPublies} aujourdhui={jour} importDePhoto={IMPORT_DU_BANC} gestesDeGestion={gestionDuBanc(c.projet)} />
       </div>
     </ToastProvider>
   )

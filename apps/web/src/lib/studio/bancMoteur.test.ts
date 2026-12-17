@@ -1514,3 +1514,142 @@ describe("Studio — un QR par affiche (v539)", () => {
   })
 })
 
+
+describe("Studio — l'essai avec filigrane (v541)", () => {
+  afterEach(() => { vi.unstubAllEnvs() })
+  const enEssai: Env = { ...env, essai: "1" }
+  const gratuit = () => { base.profiles[0].plan = "free" }
+  const marquee = (sc: any) => sc.elements.some((e: any) => String(e.id).startsWith("filigrane-"))
+  const espionner = () => { const scenes: any[] = []; return { scenes, espion: { ...deps, rendre: async (sc: any, papier?: any) => { scenes.push(sc); return deps.rendre(sc) } } } }
+  /** Une fermeture publiée par un compte gratuit, drapeau allumé. */
+  async function fermetureEnEssai() {
+    gratuit()
+    vi.stubEnv("STUDIO_ESSAI", "1")
+    await apresPublication(admin, PAGE, "publication", enEssai, deps)
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    return apresPublication(admin, PAGE, "publication", enEssai, deps)
+  }
+
+  it("sans le drapeau, un compte gratuit reste ignoré : rien ne naît", async () => {
+    gratuit()
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const o = await publier()
+    expect(o).toMatchObject({ statut: "ignore", raison: "formule" })
+    expect(base.studio_projets ?? []).toEqual([])
+    expect(base.studio_sources ?? []).toEqual([])
+  })
+
+  it("avec le drapeau, la création naît de la page — sans fichier rendu, sans récapitulatif", async () => {
+    await fermetureEnEssai()
+    expect(base.studio_projets).toHaveLength(1)
+    expect(base.studio_projets[0]).toMatchObject({ usage: "fermeture", user_id: PROPRIO })
+    expect(rendus).toEqual([])
+    expect(base.studio_exports ?? []).toEqual([])
+    expect(base.studio_envois ?? []).toEqual([])
+    expect(envois).toEqual([])
+    expect(base.studio_jobs.at(-1)!.statut).toBe("termine")
+  })
+
+  it("le fichier demandé porte le filigrane et se range dans le dossier d'essai", async () => {
+    await fermetureEnEssai()
+    const p = base.studio_projets[0]
+    const { scenes, espion } = espionner()
+    const r = await assurerExport(admin, p.id, "story", espion)
+    expect(r.statut).toBe("pret")
+    expect(marquee(scenes[0])).toBe(true)
+    const ex = base.studio_exports[0]
+    expect(ex.chemin).toBe(`${PROPRIO}/${p.id}/v${p.version}/essai/${ex.fichier}`)
+    expect(fichiers.has(ex.chemin)).toBe(true)
+    // Demandé de nouveau : le même fichier, pas un second rendu.
+    await assurerExport(admin, p.id, "story", espion)
+    expect(scenes).toHaveLength(1)
+  })
+
+  it("la formule Multi-sites ne reçoit jamais de filigrane, drapeau allumé ou non", async () => {
+    vi.stubEnv("STUDIO_ESSAI", "1")
+    await apresPublication(admin, PAGE, "publication", enEssai, deps)
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const { scenes, espion } = espionner()
+    await apresPublication(admin, PAGE, "publication", enEssai, espion)
+    expect(scenes.length).toBeGreaterThan(0)
+    expect(scenes.some(marquee)).toBe(false)
+    expect(base.studio_exports.every((x: any) => !String(x.chemin).includes("/essai/"))).toBe(true)
+  })
+
+  it("en essai, le fichier pour l'imprimeur est refusé sans rien rendre ni rien inscrire", async () => {
+    await fermetureEnEssai()
+    const p = base.studio_projets[0]
+    const { scenes, espion } = espionner()
+    const r = await assurerExport(admin, p.id, "imp_a4", espion)
+    expect(r.statut).toBe("echec")
+    expect(r.erreur).toMatch(/Multi-sites/)
+    expect(scenes).toEqual([])
+    expect(base.studio_exports ?? []).toEqual([])
+    // Les autres papiers (A5, chevalet) restent permis, en filigrane.
+    const a5 = await assurerExport(admin, p.id, "a5", espion)
+    expect(a5.statut).toBe("pret")
+    expect(marquee(scenes[0])).toBe(true)
+  })
+
+  it("en essai, l'affiche garde le QR de la page même si le QR par affiche est allumé", async () => {
+    await fermetureEnEssai()
+    vi.stubEnv("STUDIO_QR_TIRAGE", "1")
+    const p = base.studio_projets[0]
+    p.faits = { ...p.faits, qr: "https://qrowg.com/q/pageRF" }
+    await assurerExport(admin, p.id, "a4", deps)
+    expect(base.qr_codes ?? []).toEqual([])
+    expect(base.studio_tirages ?? []).toEqual([])
+  })
+
+  it("passé à la formule, le fichier d'essai est refait sans filigrane et l'ancien quitte le stockage", async () => {
+    await fermetureEnEssai()
+    const p = base.studio_projets[0]
+    await assurerExport(admin, p.id, "story", deps)
+    const ancien = base.studio_exports[0].chemin as string
+    expect(fichiers.has(ancien)).toBe(true)
+    base.profiles[0].plan = "business"
+    const { scenes, espion } = espionner()
+    const r = await assurerExport(admin, p.id, "story", espion)
+    expect(r.statut).toBe("pret")
+    expect(scenes).toHaveLength(1)
+    expect(marquee(scenes[0])).toBe(false)
+    expect(base.studio_exports).toHaveLength(1)
+    expect(base.studio_exports[0].chemin).not.toContain("/essai/")
+    expect(fichiers.has(ancien)).toBe(false)
+    expect(fichiers.has(base.studio_exports[0].chemin)).toBe(true)
+  })
+
+  it("revenu à une formule sans Studio, un fichier net déjà rendu reste servi tel quel", async () => {
+    vi.stubEnv("STUDIO_ESSAI", "1")
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const p = base.studio_projets[0]
+    gratuit()
+    const { scenes, espion } = espionner()
+    const r = await assurerExport(admin, p.id, "story", espion)
+    expect(r.statut).toBe("pret")
+    expect(scenes).toEqual([])
+  })
+
+  it("le drapeau éteint après coup : la tâche d'un compte gratuit est ignorée, pas exécutée", async () => {
+    gratuit()
+    await apresPublication(admin, PAGE, "publication", enEssai, deps)
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const o = await observerPublication(admin, PAGE, "publication", NOW, enEssai)
+    expect(o.statut).toBe("tache")
+    const r = await executerTache(admin, (o as any).tacheId, NOW, env, deps, { confirmee: true })
+    expect(r.statut).toBe("ignore")
+    expect(base.studio_projets ?? []).toEqual([])
+  })
+
+  it("à la demande, en essai : la création naît, aucun fichier n'est rendu d'avance", async () => {
+    gratuit()
+    vi.stubEnv("STUDIO_ESSAI", "1")
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    const r = await preparerALaDemande(admin, PAGE, NOW, enEssai, deps, "fermeture")
+    expect(r.projets).toHaveLength(1)
+    expect(rendus).toEqual([])
+  })
+})

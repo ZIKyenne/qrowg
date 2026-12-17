@@ -80,8 +80,8 @@ export async function confirmerProposition(tacheId: string): Promise<{ ok: true;
   if (!(await peutEcrire(e, t.user_id))) return REFUS_ROLE
   if (!(await dansLeDebit("preparation", t.user_id, 20))) return REFUS_DEBIT
   const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", t.user_id).maybeSingle()
-  const { canStudio } = await import("@/lib/plans")
-  if (!canStudio(prof?.plan)) return REFUS_FORMULE
+  const { studioPermis } = await import("@/lib/studio/acces")
+  if (!studioPermis(prof?.plan, process.env.STUDIO_ESSAI)) return REFUS_FORMULE
   const r = await executerTache(e.admin, tacheId, new Date(), envDuServeur(), {}, { confirmee: true })
   revalidatePath("/dashboard/studio")
   return { ok: true, statut: r.statut }
@@ -190,7 +190,7 @@ async function demanderConfirmation(e: Espace, adresse: string): Promise<Confirm
 export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: ConfirmationDemandee } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
-  if (!e.acces) return REFUS_FORMULE
+  if (!e.acces || e.essai) return REFUS_FORMULE // le récapitulatif par e-mail reste à la formule
   if (!roleAtLeast(await roleSur(e, e.proprietaire), "admin")) return REFUS_REGLAGES
   const { data } = await e.supabase.from("studio_preferences").select("destinataire, destinataire_confirme_le").eq("user_id", e.proprietaire).maybeSingle()
   if (!data?.destinataire || !emailValide(data.destinataire)) return { ok: false, phrase: "Aucune adresse à confirmer." }
@@ -202,6 +202,8 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
+  // v541 : en essai, aucun réglage d'envoi ne s'enregistre (le récapitulatif reste à la formule).
+  if (e.essai) entree = { ...entree, destinataire: undefined, envoiAuto: undefined }
   const role = await roleSur(e, e.proprietaire)
   if (!roleAtLeast(role, "editor")) return REFUS_ROLE
   const { data: actuel } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()

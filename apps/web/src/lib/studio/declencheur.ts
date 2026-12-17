@@ -13,7 +13,7 @@ import "server-only"
 
 import { after } from "next/server"
 import { createAdminClient } from "@/lib/supabase/server"
-import { canStudio } from "@/lib/plans"
+import { studioPermis } from "./acces"
 import { apresPublication } from "./moteur"
 
 /** Programme le traitement Studio ; renvoie le lien de suivi quand le compte a le Studio. */
@@ -23,7 +23,7 @@ export async function signalerPublication(pageId: string, origine: "publication"
     const { data: page } = await admin.from("pages").select("user_id").eq("id", pageId).maybeSingle()
     if (!page) return null
     const { data: prof } = await admin.from("profiles").select("plan").eq("id", page.user_id).maybeSingle()
-    if (!canStudio(prof?.plan)) return null
+    if (!studioPermis(prof?.plan, process.env.STUDIO_ESSAI)) return null
     after(async () => { await apresPublication(createAdminClient(), pageId, origine) })
     return `/dashboard/studio?page=${encodeURIComponent(pageId)}`
   } catch {

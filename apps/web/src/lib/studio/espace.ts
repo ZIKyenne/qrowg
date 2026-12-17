@@ -11,7 +11,7 @@ import "server-only"
 
 import { createAdminClient, createServerSupabaseClient } from "@/lib/supabase/server"
 import { accessibleOwnerIds } from "@/lib/team"
-import { canStudio } from "@/lib/plans"
+import { accesAuStudio, type Acces } from "./acces"
 
 export type Espace = {
   userId: string
@@ -20,8 +20,10 @@ export type Espace = {
   admin: any
   /** Le compte propriétaire dont on ouvre le Studio. */
   proprietaire: string
-  /** La formule du propriétaire donne-t-elle accès aux projets persistants ? */
+  /** Le propriétaire a-t-il des projets persistants (formule, ou essai avec filigrane) ? */
   acces: boolean
+  /** v541 : l'accès est un essai — fichiers en filigrane, sans les services de la formule (acces.ts). */
+  essai: boolean
 }
 
 export async function espaceStudio(proprietaireDemande?: string | null): Promise<Espace | null> {
@@ -31,11 +33,15 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
   const admin = createAdminClient()
   const ids = await accessibleOwnerIds(supabase as any, user.id)
   const { data: plans } = await admin.from("profiles").select("id, plan").in("id", ids)
-  const avecStudio = (plans ?? []).filter((p: any) => canStudio(p.plan)).map((p: any) => p.id as string)
+  const accesDe = new Map<string, Acces>((plans ?? []).map((p: any) => [p.id as string, accesAuStudio(p.plan, process.env.STUDIO_ESSAI)]))
+  // Le Studio COMPLET d'abord (le sien, sinon celui d'un propriétaire dont on est membre) : l'essai de son
+  // propre compte ne doit pas cacher à un membre d'équipe le Studio de son propriétaire.
+  const avecStudio = [...accesDe].filter(([, a]) => a === "complet").map(([id]) => id)
   let proprietaire = user.id
   if (proprietaireDemande && ids.includes(proprietaireDemande)) proprietaire = proprietaireDemande
   else if (!avecStudio.includes(user.id) && avecStudio.length) proprietaire = avecStudio[0]
-  return { userId: user.id, email: user.email ?? "", supabase, admin, proprietaire, acces: avecStudio.includes(proprietaire) }
+  const acces = accesDe.get(proprietaire) ?? accesAuStudio(null, process.env.STUDIO_ESSAI)
+  return { userId: user.id, email: user.email ?? "", supabase, admin, proprietaire, acces: acces !== "aucun", essai: acces === "essai" }
 }
 
 /**
@@ -44,10 +50,11 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
  * passage à une formule inférieure, les projets restent consultables et leurs
  * fichiers téléchargeables ; seules les nouvelles générations s'arrêtent.
  */
-export async function projetAccessible(e: Espace, projetId: string): Promise<(Record<string, any> & { actif: boolean }) | null> {
+export async function projetAccessible(e: Espace, projetId: string): Promise<(Record<string, any> & { actif: boolean; essai: boolean }) | null> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projetId)) return null
   const { data } = await e.supabase.from("studio_projets").select("*").eq("id", projetId).maybeSingle()
   if (!data) return null
   const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", data.user_id).maybeSingle()
-  return { ...data, actif: canStudio(prof?.plan) }
+  const acces = accesAuStudio(prof?.plan, process.env.STUDIO_ESSAI)
+  return { ...data, actif: acces !== "aucun", essai: acces === "essai" }
 }

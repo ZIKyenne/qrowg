@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
+import { fichierDEssai } from "@/lib/studio/filigrane"
 import { FORMAT_IDS, estUnPapier, type FormatId } from "@/lib/studio/scene"
 import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
 
@@ -41,7 +42,8 @@ export async function GET(req: NextRequest) {
   q = q.eq("version", voulue)
   const { data: lignes } = await q.order("version", { ascending: false }).limit(1)
   const ex = lignes?.[0]
-  if (!ex?.chemin) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
+  // v541 : un fichier d'essai (filigrane) n'est plus servi à un compte passé à la formule — l'éditeur le refait.
+  if (!ex?.chemin || (!p.essai && fichierDEssai(ex.chemin))) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
 
   const { data: blob, error } = await e.admin.storage.from(BUCKET).download(ex.chemin)
   if (error || !blob) return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Relancez l'export depuis le Studio." }, { status: 502 })

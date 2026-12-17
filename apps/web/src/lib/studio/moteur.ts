@@ -28,6 +28,8 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 // ne doit jamais échouer, ni attendre, à cause du Studio.
 
 import { canStudio } from "@/lib/plans"
+import { accesAuStudio, studioPermis, REFUS_IMPRIMEUR_EN_ESSAI } from "./acces"
+import { avecFiligrane, cheminDuFichier, fichierDEssai } from "./filigrane"
 import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { texteDeLEmail } from "@/lib/emailLayout"
@@ -38,7 +40,7 @@ import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identit
 import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
 import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
 import { declenchement, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
-import { FORMATS, FORMAT_IDS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
+import { FORMATS, FORMAT_IDS, PAPIERS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
 import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
@@ -48,13 +50,14 @@ type Base = any
 export const BUCKET = "studio-exports"
 
 /** `secret` : signe le lien de désabonnement (STUDIO_SECRET). Sans lui, aucun récapitulatif ne part. */
-export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; /** `STUDIO_QR_TIRAGE` : « 1 » donne à chaque affiche son QR (tirages.ts). */ tirages?: string; appUrl: string; from: string }
+export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; /** `STUDIO_QR_TIRAGE` : « 1 » donne à chaque affiche son QR (tirages.ts). */ tirages?: string; /** `STUDIO_ESSAI` : « 1 » ouvre l'essai avec filigrane aux autres formules (acces.ts). */ essai?: string; appUrl: string; from: string }
 export const envDuServeur = (): Env => ({
   pilote: process.env.STUDIO_PILOTE,
   envoi: process.env.STUDIO_ENVOI,
   resendKey: process.env.RESEND_API_KEY,
   secret: process.env.STUDIO_SECRET,
   tirages: process.env.STUDIO_QR_TIRAGE,
+  essai: process.env.STUDIO_ESSAI,
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com",
   from: EMAIL_FROM,
 })
@@ -138,7 +141,7 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
     const lu = await lirePage(admin, pageId)
     if (!lu) return { statut: "ignore", raison: "page_absente" }
     if (lu.page.status !== "published") return { statut: "ignore", raison: "non_publiee" }
-    if (!canStudio(await planDe(admin, lu.page.user_id))) return { statut: "ignore", raison: "formule" }
+    if (!studioPermis(await planDe(admin, lu.page.user_id), env.essai)) return { statut: "ignore", raison: "formule" }
     const actuels = faitsDeLaPage(lu.blocs, now)
     const aujourdhui = isoDuJour(dateChezLeCommerce(now, actuels.fuseau))
 
@@ -361,8 +364,14 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecrans) return { format, ecran, statut: "echec", fichier: null, erreur: "Cet écran n'existe pas pour cette version." }
   await figerVersion(admin, p)
 
-  const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).eq("ecran", ecran).maybeSingle()
-  if (ex?.statut === "pret") return { format, ecran, statut: "pret", fichier: ex.fichier }
+  // v541 : en essai, le fichier porte un filigrane et le fichier d'imprimeur reste à la formule.
+  const env = envDuServeur()
+  const essai = accesAuStudio(await planDe(admin, p.user_id), env.essai) !== "complet"
+  if (essai && papier && PAPIERS[papier].imprimeur) return { format, ecran, statut: "echec", fichier: null, erreur: REFUS_IMPRIMEUR_EN_ESSAI }
+  const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, chemin, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).eq("ecran", ecran).maybeSingle()
+  // Un fichier rendu en essai, pour un compte passé à la formule depuis : il se refait, sans filigrane.
+  const aRefaire = ex?.statut === "pret" && !essai && fichierDEssai(ex.chemin) ? (ex.chemin as string) : null
+  if (ex?.statut === "pret" && !aRefaire) return { format, ecran, statut: "pret", fichier: ex.fichier }
   // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement —
   // « relancer » compris : relancer reprend un échec, il ne double pas un rendu en cours.
   if (ex?.statut === "en_cours" && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
@@ -382,23 +391,23 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
     evenement(nom, `export:${id}:${tentative}`, p.user_id, { projet_id: p.id, usage: p.usage, format, duree_ms: Date.now() - debut, octets })
   try {
     // Le QR imprimé ne mène que chez QRowg, quoi que contienne la ligne.
-    const env = envDuServeur()
     let faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, env.appUrl) ? { ...p.faits, qr: "" } : p.faits
     // v539 : l'affiche (A4 et ses autres papiers) porte SON QR, pour compter ses scans à part.
     // Sans drapeau, ou si le tirage ne peut pas être fait, elle garde le QR de la page.
-    if (deScene === "a4" && faits?.qr && tiragesOuverts(env.tirages)) {
+    if (deScene === "a4" && faits?.qr && !essai && tiragesOuverts(env.tirages)) {
       const duTirage = await qrDuTirage(admin, p, env.appUrl, await planDe(admin, p.user_id))
       if (duTirage && qrDeConfiance(duTirage, env.appUrl)) faits = { ...faits, qr: duTirage }
     }
-    const scene = sceneDuProjet(m, deScene, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
-    const f = await (deps.rendre ?? rendreParDefaut)(scene, papier)
+    const composee = sceneDuProjet(m, deScene, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
+    const f = await (deps.rendre ?? rendreParDefaut)(essai ? avecFiligrane(composee) : composee, papier)
     const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)
-    const chemin = `${p.user_id}/${p.id}/v${p.version}/${fichier}`
+    const chemin = cheminDuFichier(p.user_id, p.id, p.version, fichier, essai)
     const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
     if (error) throw new Error(error.message)
     // Non inscrit, le visuel n'est pas téléchargeable : il n'est pas « prêt » (v507).
     const { error: inscription } = await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
     if (inscription) throw new Error(inscription.message)
+    if (aRefaire && aRefaire !== chemin) await admin.storage.from(BUCKET).remove([aRefaire]).catch(() => {})
     await noterExportReussi(admin, mesure("export_reussi", f.octets.length), new Date())
     return { format, ecran, statut: "pret", fichier }
   } catch (e) {
@@ -465,7 +474,8 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
 
   try {
     const lu = await lirePage(admin, t.page_id)
-    if (!lu || !canStudio(await planDe(admin, t.user_id))) {
+    const acces = accesAuStudio(await planDe(admin, t.user_id), env.essai)
+    if (!lu || acces === "aucun") {
       await admin.from("studio_jobs").update({ statut: "ignore", erreur: lu ? "Formule sans Studio." : "Page supprimée.", maj_le: now.toISOString() }).eq("id", tacheId)
       return { statut: "ignore", projets: [] }
     }
@@ -485,7 +495,8 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
       if (id && !projets.includes(id)) projets.push(id)
     }
     const etats: EtatExport[] = []
-    for (const id of projets) {
+    // v541 : en essai, la création naît mais ses fichiers ne se rendent qu'à l'ouverture (jamais pour un compte qui ne regarde pas).
+    for (const id of acces === "complet" ? projets : []) {
       const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
       if (!p) continue
       etats.push(...await assurerExportsDuProjet(admin, id, prefs.formats[p.usage as keyof Preferences["formats"]] ?? [], deps))
@@ -493,7 +504,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const ko = etats.filter(e => e.statut === "echec")
     const statut = !etats.length || !ko.length ? "termine" : ko.length === etats.length ? "echec" : "partiel"
     await admin.from("studio_jobs").update({ statut, erreur: ko[0]?.erreur ?? null, maj_le: new Date().toISOString() }).eq("id", tacheId)
-    if (projets.length) await preparerRecap(admin, tacheId, env, deps, false, now)
+    if (projets.length && acces === "complet") await preparerRecap(admin, tacheId, env, deps, false, now)
     // Le reste de la tâche redevient une proposition, une fois sa part automatique réussie.
     if (statut === "termine" && enAttente.length) {
       await admin.from("studio_jobs").update({ statut: "a_confirmer", changements: enAttente, maj_le: new Date().toISOString() }).eq("id", tacheId)
@@ -556,10 +567,12 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
     changements = opts.cle ? parSoiree : [...parSoiree, ...programmesDeLaRevision(await programmesExistants(admin, lu.page.user_id, pageId), faits.soirees, parSoiree, aujourdhui)]
   }
   const projets: string[] = []
+  const complet = canStudio(await planDe(admin, lu.page.user_id))
   for (const ch of changements) {
     const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits)
     if (!id || projets.includes(id)) continue
     projets.push(id)
+    if (!complet) continue // essai : les fichiers se rendent à l'ouverture de la création
     const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
     await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps)
   }
