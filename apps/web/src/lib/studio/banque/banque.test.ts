@@ -638,3 +638,50 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
     expect(el(s, "l3_tuile")).toBeTruthy()
   })
 })
+
+// LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
+// Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
+describe("le pictogramme dans les lignes d'un programme (v550)", () => {
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack"]
+  const prog = (noms: string[]) => {
+    const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
+    noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
+    return f
+  }
+  const scene = (id: string, f: FormatId, noms: string[]) => sceneDuProjet(modele(`${id}-programme`, "programme")!, f, faits("programme", f, prog(noms)), RF)
+  const pictos = (s: ReturnType<typeof scene>) => s.elements.filter(x => /^l\d+_picto$/.test(x.id))
+  const taille = (s: ReturnType<typeof scene>, id: string) => { const e = s.elements.find(x => x.id === id); return e && e.genre === "texte" ? e.taille : 0 }
+
+  it("les styles à pictogramme le posent au bout des lignes reconnues, sans toucher au nom ; les autres jamais", () => {
+    expect(THEMES.filter(t => t.picto && t.liste === "colonnes").map(t => t.id).sort()).toEqual([...AVEC].sort())
+    for (const id of AVEC) for (const f of ["story", "post", "carre", "a4"] as const) {
+      const s = scene(id, f, ["Concert", "Karaoké", "Loto"])
+      const p = pictos(s)
+      expect(p.map(x => x.id), `${id} ${f}`).toEqual(["l1_picto", "l2_picto"])
+      for (const e of p) {
+        const i = e.id.slice(1, 2), nom = s.elements.find(x => x.id === `l${i}_titre`)!
+        expect(nom.x + nom.w, `${id} ${f}`).toBeLessThanOrEqual(e.x + 0.5)
+        expect(e.x + e.w, `${id} ${f}`).toBeLessThanOrEqual(s.w)
+      }
+      expect(new Set(p.map(x => Math.round(x.w))).size, `${id} ${f}`).toBe(1)
+      // Le même programme sans mot reconnu : aucun pictogramme, et le nom à la même taille.
+      const sans = scene(id, f, ["Loto du mardi", "Soirée jeux", "Loto"])
+      expect(pictos(sans), `${id} ${f}`).toHaveLength(0)
+      expect(taille(s, "l3_titre"), `${id} ${f}`).toBe(taille(sans, "l3_titre"))
+    }
+    for (const t of THEMES.filter(t => !AVEC.includes(t.id))) expect(pictos(scene(t.id, "post", ["Concert", "Karaoké", "Loto"])), t.id).toHaveLength(0)
+  })
+
+  it("tout ou rien : un nom reconnu trop long pour recevoir le sien, et aucune ligne n'en porte", () => {
+    let vus = 0
+    for (const id of AVEC) for (const f of ["story", "post", "a4"] as const) {
+      const court = scene(id, f, ["Concert", "Quiz", "Loto"]), long = scene(id, f, ["Concert", "Grande soirée karaoké des années quatre-vingt et quatre-vingt-dix avec tous nos amis", "Loto"])
+      expect(pictos(court).map(x => x.id), `${id} ${f}`).toEqual(["l1_picto"])
+      const n = pictos(long).length
+      expect([0, 2], `${id} ${f}`).toContain(n)
+      if (n === 0) vus++
+    }
+    // Le cas « rien » se produit vraiment : sans lui, la règle ne serait pas éprouvée.
+    expect(vus).toBeGreaterThan(0)
+  })
+})

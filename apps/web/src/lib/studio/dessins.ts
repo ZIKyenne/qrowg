@@ -132,6 +132,16 @@ const DEFAUT: Record<Usage, PictoId> = {
  * « Le Café des Sports » n'annonce pas un café à chaque soirée. Horaires,
  * fermeture et recrutement gardent le pictogramme de leur genre.
  */
+/**
+ * Le pictogramme d'UNE LIGNE de programme (v550), d'après le nom de la soirée. Aucun mot reconnu :
+ * aucun pictogramme — une étoile par défaut sur chaque ligne ne dirait rien.
+ */
+export function pictoDeLigne(nom: string | undefined): PictoId | null {
+  const lu = " " + sansAccents(nom ?? "").split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " "
+  for (const [id, mots] of MOTS) if (mots.some(m => lu.includes(` ${m} `))) return id
+  return null
+}
+
 export function pictoPour(usage: Usage, textes: Record<string, string> | undefined): PictoId {
   if (usage === "horaires" || usage === "fermeture" || usage === "recrutement" || usage === "programme" || usage === "menu" || usage === "avis" || usage === "privatisation") return DEFAUT[usage]
   const lu = " " + sansAccents([textes?.titre, textes?.surtitre, textes?.etiquette, textes?.description].filter(Boolean).join(" ")).split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " "

@@ -16,7 +16,7 @@ import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "../typo"
 import { largeurDe } from "../chasse"
-import { pictoPour } from "../dessins"
+import { pictoPour, pictoDeLigne } from "../dessins"
 import { jeuChoisi } from "../libertes"
 import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
@@ -558,6 +558,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
     // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
     const colA = carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    // Pictogrammes de ligne : TOUT OU RIEN (propriétaire, 18 déc.). Une seule ligne reconnue qui ne peut pas
+    // recevoir le sien, et aucune ligne de l'écran n'en porte — pas de lignes inégales.
+    let pictosPermis = true
     const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
       const libA = prog ? `Soirée ${i} — date` : carte ? `Ligne ${i} — plat` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : carte ? `Ligne ${i} — prix` : `Ligne ${i} — heures`
@@ -591,12 +594,24 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
           }
         }
         const h = Math.max(mA.h / H, hB) * 1.04
+        // LE PICTOGRAMME D'UNE LIGNE (v550) : au bout de la ligne, d'après le nom de la soirée (concert, karaoké, match…).
+        // Posé seulement si le nom garde sa taille et ses lignes dans la largeur qui reste : il ne coûte rien, ou il n'est pas là.
+        const pL = prog && t.picto ? (textes ? pictoDeLigne(tB) : "note") : null
+        // Même côté sur toutes les lignes : il suit le corps du nom, pas la hauteur de la ligne.
+        const cP = Math.min(0.075, stB.taille * kB * 1.45), wP = wB - cP - 0.02
+        // Mesure d'essai : elle ne doit pas compter comme une coupe de la composition.
+        const avantEssai = coupes
+        const mP = pL ? mesurer(tB, stB, t.polices, wP * W, stB.taille * W * kB, 2) : null
+        coupes = avantEssai
+        const tient = pL && mP && mP.h <= mB.h && mP.taille >= mB.taille && (cP * W) / H <= h ? pL : null
+        if (pL && !tient) pictosPermis = false
         return {
-          h, poser: y => [
+          h, poser: y => { const picto = pictosPermis ? tient : null; return [
             { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: 2, align: "left" },
-            { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: x + w * colA, y, w: wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: prog ? "left" : "right" },
+            { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: x + w * colA, y, w: picto ? wP : wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: prog ? "left" : "right" },
+            ...(picto ? [{ id: `l${i}_picto`, libelle: `Soirée ${i} — pictogramme`, genre: "dessin" as const, dessin: `picto:${picto}`, couleur: t.picto!.couleur, x: x + w - cP, y: y + (h - (cP * W) / H) / 2, w: cP, h: (cP * W) / H }] : []),
             ...(c ? [{ id: c, libelle: `Soirée ${i} — heure`, genre: "texte" as const, champ: c, siVide: "masquer" as const, x: x + w * colA, y: y + (mB.h / H) * 1.04, w: wB, h: ((mC?.h ?? stC.taille * W * kC) / H) * 1.04, ...style(stC, kC), lignes: 1, align: "left" as const }] : []),
-          ],
+          ] },
         }
       }
       // Empilé : la date en petites capitales au-dessus, le nom dessous, l'heure à droite.

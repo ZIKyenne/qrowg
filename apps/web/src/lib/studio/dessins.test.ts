@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest"
 // Les éléments graphiques (v516) : un dessin ne vient que de la bibliothèque,
 // et le pictogramme d'une annonce se choisit sur ses mots à elle.
 
-import { dessinDe, pictoPour, PICTO_IDS } from "./dessins"
+import { dessinDe, pictoPour, pictoDeLigne, PICTO_IDS } from "./dessins"
 import { composer } from "./scene"
 import { identiteDeLaPage } from "./identite"
 
@@ -72,5 +72,19 @@ describe("le pictogramme d'une annonce", () => {
     expect(pictoPour("soiree", { titre: "Un moment divin" })).toBe("etoile")
     expect(pictoPour("soiree", { titre: "Soirée jeux", nom: "Le Café des Sports", signature: "Le Café des Sports" })).toBe("etoile")
     expect(pictoPour("plat", { titre: "Pizzaïolo d'un soir" })).toBe("couverts")
+  })
+})
+
+describe("le pictogramme d'une ligne de programme (v550)", () => {
+  it("se lit dans le nom de la soirée ; aucun mot reconnu, aucun pictogramme", () => {
+    expect(pictoDeLigne("Concert acoustique")).toBe("note")
+    expect(pictoDeLigne("Soirée KARAOKÉ")).toBe("micro")
+    expect(pictoDeLigne("Match : la finale")).toBe("ballon")
+    expect(pictoDeLigne("Dégustation de vins")).toBe("vin")
+    expect(pictoDeLigne("Soirée années 80-90")).toBeNull()
+    // Un mot entier, pas un morceau de mot.
+    expect(pictoDeLigne("Soirée divine")).toBeNull()
+    expect(pictoDeLigne("")).toBeNull()
+    expect(pictoDeLigne(undefined)).toBeNull()
   })
 })
