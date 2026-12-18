@@ -1,9 +1,10 @@
-// saison.ts — le style de saison du moment (v565).
+// saison.ts — le style de saison du moment (v565, dates mobiles en v567).
 //
-// Les six styles de `themesDeSaison.ts` ne se devinent pas au nom du lieu : ils
-// vont avec une DATE. Ce module dit lequel proposer un jour donné, et pourquoi,
-// pour que la galerie et l'éditeur le mettent en tête pendant sa période.
-// Décide en JOUR CIVIL (mois, jour) du commerce, jamais sur un délai entre instants. Module PUR.
+// Les styles de `themesDeSaison.ts` et de `themesDuCalendrier.ts` ne se devinent
+// pas au nom du lieu : ils vont avec une DATE. Ce module dit lequel proposer un
+// jour donné, et pourquoi, pour que la galerie et l'éditeur le mettent en tête
+// pendant sa période.
+// Décide en JOUR CIVIL (année, mois, jour) du commerce, jamais sur un délai entre instants. Module PUR.
 
 import { champsDuCommerce } from "@/lib/jourDuCommerce"
 import type { Conseil } from "./conseil"
@@ -11,28 +12,64 @@ import type { Conseil } from "./conseil"
 type JourDeLAn = readonly [mois: number, jour: number]
 export type Saison = { id: string; raison: string; du: JourDeLAn; au: JourDeLAn }
 
-/** Les périodes, dans l'ordre de l'année. Aucune ne chevauche l'autre. */
-export const SAISONS: readonly Saison[] = [
-  { id: "reveillon", raison: "De saison : bonne année", du: [1, 1], au: [1, 1] },
-  { id: "billetdoux", raison: "De saison : la Saint-Valentin approche", du: [2, 1], au: [2, 14] },
-  { id: "trefle", raison: "De saison : la Saint-Patrick approche", du: [3, 3], au: [3, 17] },
-  { id: "plage", raison: "De saison : c'est l'été", du: [6, 21], au: [8, 31] },
-  { id: "frisson", raison: "De saison : Halloween approche", du: [10, 15], au: [10, 31] },
-  { id: "noel", raison: "De saison : Noël approche", du: [12, 1], au: [12, 25] },
-  { id: "reveillon", raison: "De saison : le réveillon approche", du: [12, 26], au: [12, 31] },
-]
+const JOUR = 86_400_000
+/** Un jour civil décalé de `n` jours, calculé en UTC pour ne dépendre d'aucun fuseau. */
+function decale(annee: number, [mois, jour]: JourDeLAn, n: number): JourDeLAn {
+  const d = new Date(Date.UTC(annee, mois - 1, jour) + n * JOUR)
+  return [d.getUTCMonth() + 1, d.getUTCDate()]
+}
+
+/** Le dimanche de Pâques (calendrier grégorien, algorithme de Meeus). */
+export function paquesDe(annee: number): JourDeLAn {
+  const a = annee % 19, b = Math.floor(annee / 100), c = annee % 100
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3)
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451)
+  const n = h + l - 7 * m + 114
+  return [Math.floor(n / 31), (n % 31) + 1]
+}
+
+/** Le troisième jeudi de novembre : le beaujolais nouveau. */
+export function troisiemeJeudiDeNovembre(annee: number): JourDeLAn {
+  const premier = new Date(Date.UTC(annee, 10, 1)).getUTCDay() // 0 = dimanche, 4 = jeudi
+  return [11, 1 + ((4 - premier + 7) % 7) + 14]
+}
+
+/**
+ * Les périodes d'une année. L'ORDRE DÉCIDE : la première qui contient le jour l'emporte,
+ * les rendez-vous d'un jour ou d'une semaine passent donc avant les longues saisons
+ * (le 14 Juillet avant l'été, la Saint-Valentin avant le carnaval).
+ */
+export function saisonsDe(annee: number): readonly Saison[] {
+  const paques = paquesDe(annee), mardiGras = decale(annee, paques, -47), beaujolais = troisiemeJeudiDeNovembre(annee)
+  return [
+    { id: "reveillon", raison: "De saison : bonne année", du: [1, 1], au: [1, 1] },
+    { id: "billetdoux", raison: "De saison : la Saint-Valentin approche", du: [2, 1], au: [2, 14] },
+    { id: "carnaval", raison: "De saison : Mardi gras approche", du: decale(annee, mardiGras, -10), au: mardiGras },
+    { id: "trefle", raison: "De saison : la Saint-Patrick approche", du: [3, 3], au: [3, 17] },
+    { id: "paques", raison: "De saison : Pâques approche", du: decale(annee, paques, -14), au: decale(annee, paques, 1) },
+    { id: "fanfare", raison: "De saison : la Fête de la musique approche", du: [6, 10], au: [6, 21] },
+    { id: "tricolore", raison: "De saison : le 14 Juillet approche", du: [7, 4], au: [7, 14] },
+    { id: "plage", raison: "De saison : c'est l'été", du: [6, 22], au: [8, 31] },
+    { id: "baviere", raison: "De saison : la fête de la bière", du: [9, 15], au: [10, 5] },
+    { id: "frisson", raison: "De saison : Halloween approche", du: [10, 15], au: [10, 31] },
+    { id: "primeur", raison: "De saison : le beaujolais nouveau arrive", du: decale(annee, beaujolais, -10), au: decale(annee, beaujolais, 3) },
+    { id: "noel", raison: "De saison : Noël approche", du: [12, 1], au: [12, 25] },
+    { id: "reveillon", raison: "De saison : le réveillon approche", du: [12, 26], au: [12, 31] },
+  ]
+}
 
 const rang = ([mois, jour]: JourDeLAn) => mois * 100 + jour
 
 /** Le style de saison d'un jour civil (mois de 1 à 12), ou `null` hors période. */
-export function styleDeSaison(mois: number, jour: number): Conseil | null {
+export function styleDeSaison(annee: number, mois: number, jour: number): Conseil | null {
   const r = rang([mois, jour])
-  const s = SAISONS.find(x => r >= rang(x.du) && r <= rang(x.au))
+  const s = saisonsDe(annee).find(x => r >= rang(x.du) && r <= rang(x.au))
   return s ? { id: s.id, raison: s.raison } : null
 }
 
 /** Le même, pour un instant : le jour est celui du COMMERCE (son fuseau), pas celui de la machine qui calcule. */
 export function styleDeSaisonLe(instant: number, fuseau?: string | null): Conseil | null {
   const c = champsDuCommerce(instant, fuseau)
-  return c ? styleDeSaison(c.mois, c.jour) : null
+  return c ? styleDeSaison(c.annee, c.mois, c.jour) : null
 }

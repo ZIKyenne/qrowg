@@ -7,10 +7,9 @@ import { THEMES_DE_SORTIE } from "./themesDeSortie"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles de sortie (v566)", () => {
   const SORTIE = ["disco", "jazz", "breizh", "arcade", "barbier", "forain"]
-  it("ferment la banque : cinquante-six styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("sont dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DE_SORTIE.map(t => t.id)).toEqual(SORTIE)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(SORTIE)
-    expect(THEMES).toHaveLength(56)
+    expect(THEMES.map(t => t.id).slice(50, 56)).toEqual(SORTIE)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of SORTIE) {

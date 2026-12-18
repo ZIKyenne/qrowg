@@ -1,31 +1,61 @@
 import { describe, it, expect } from "vitest"
-import { SAISONS, styleDeSaison, styleDeSaisonLe } from "./saison"
+import { saisonsDe, styleDeSaison, styleDeSaisonLe, paquesDe, troisiemeJeudiDeNovembre } from "./saison"
 import { themeDe } from "./index"
 import { THEMES_DE_SAISON } from "./themesDeSaison"
+import { THEMES_DU_CALENDRIER } from "./themesDuCalendrier"
 
-describe("le style de saison (v565)", () => {
+describe("le style de saison (v565, dates mobiles en v567)", () => {
+  const r = ([m, j]: readonly [number, number]) => m * 100 + j
   it("chaque période nomme un style qui existe, et chaque style de saison a sa période", () => {
-    for (const s of SAISONS) expect(themeDe(s.id), s.id).toBeTruthy()
-    expect([...new Set(SAISONS.map(s => s.id))].sort()).toEqual(THEMES_DE_SAISON.map(t => t.id).sort())
-    for (const s of SAISONS) expect(s.raison.startsWith("De saison"), s.id).toBe(true)
+    for (const annee of [2026, 2027, 2030]) {
+      const S = saisonsDe(annee)
+      for (const s of S) expect(themeDe(s.id), s.id).toBeTruthy()
+      expect([...new Set(S.map(s => s.id))].sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER].map(t => t.id).sort())
+      for (const s of S) { expect(s.raison.startsWith("De saison"), s.id).toBe(true); expect(r(s.du), `${annee} ${s.id}`).toBeLessThanOrEqual(r(s.au)) }
+    }
   })
-  it("les périodes se suivent dans l'année sans se chevaucher", () => {
-    const r = ([m, j]: readonly [number, number]) => m * 100 + j
-    for (const s of SAISONS) expect(r(s.du), s.id).toBeLessThanOrEqual(r(s.au))
-    for (let i = 1; i < SAISONS.length; i++) expect(r(SAISONS[i].du), SAISONS[i].id).toBeGreaterThan(r(SAISONS[i - 1].au))
+  it("Pâques et le beaujolais nouveau tombent le bon jour", () => {
+    expect(paquesDe(2026)).toEqual([4, 5])
+    expect(paquesDe(2027)).toEqual([3, 28])
+    expect(paquesDe(2028)).toEqual([4, 16])
+    expect(paquesDe(2038)).toEqual([4, 25])
+    expect(troisiemeJeudiDeNovembre(2026)).toEqual([11, 19])
+    expect(troisiemeJeudiDeNovembre(2027)).toEqual([11, 18])
+    expect(troisiemeJeudiDeNovembre(2029)).toEqual([11, 15])
   })
   it("le bon style, le bon jour — bornes comprises", () => {
-    expect(styleDeSaison(12, 1)?.id).toBe("noel")
-    expect(styleDeSaison(12, 25)?.id).toBe("noel")
-    expect(styleDeSaison(12, 26)?.id).toBe("reveillon")
-    expect(styleDeSaison(1, 1)?.id).toBe("reveillon")
-    expect(styleDeSaison(2, 14)?.id).toBe("billetdoux")
-    expect(styleDeSaison(3, 17)?.id).toBe("trefle")
-    expect(styleDeSaison(7, 14)?.id).toBe("plage")
-    expect(styleDeSaison(10, 31)?.id).toBe("frisson")
+    expect(styleDeSaison(2026, 12, 1)?.id).toBe("noel")
+    expect(styleDeSaison(2026, 12, 25)?.id).toBe("noel")
+    expect(styleDeSaison(2026, 12, 26)?.id).toBe("reveillon")
+    expect(styleDeSaison(2027, 1, 1)?.id).toBe("reveillon")
+    expect(styleDeSaison(2027, 2, 14)?.id).toBe("billetdoux")
+    expect(styleDeSaison(2027, 3, 17)?.id).toBe("trefle")
+    expect(styleDeSaison(2027, 6, 21)?.id).toBe("fanfare")
+    expect(styleDeSaison(2027, 6, 22)?.id).toBe("plage")
+    expect(styleDeSaison(2027, 9, 20)?.id).toBe("baviere")
+    expect(styleDeSaison(2027, 10, 31)?.id).toBe("frisson")
+    // 2027 : Pâques le 28 mars, Mardi gras le 9 février, beaujolais le 18 novembre.
+    expect(styleDeSaison(2027, 3, 28)?.id).toBe("paques")
+    expect(styleDeSaison(2027, 3, 29)?.id).toBe("paques")
+    expect(styleDeSaison(2027, 3, 30)).toBeNull()
+    expect(styleDeSaison(2027, 11, 18)?.id).toBe("primeur")
+    expect(styleDeSaison(2027, 11, 22)).toBeNull()
+  })
+  it("le rendez-vous d'un jour passe avant la longue saison", () => {
+    // Le 14 Juillet tombe en plein été : Tricolore du 4 au 14, Plage avant et après.
+    expect(styleDeSaison(2027, 7, 3)?.id).toBe("plage")
+    expect(styleDeSaison(2027, 7, 14)?.id).toBe("tricolore")
+    expect(styleDeSaison(2027, 7, 15)?.id).toBe("plage")
+    // 2027 : Mardi gras le 9 février, en pleine quinzaine de la Saint-Valentin, qui garde la main.
+    expect(styleDeSaison(2027, 2, 9)?.id).toBe("billetdoux")
+    // 2026 : Mardi gras le 17 février — le carnaval reprend après la Saint-Valentin.
+    expect(styleDeSaison(2026, 2, 16)?.id).toBe("carnaval")
+    // 2027 : Pâques tôt (28 mars) — la Saint-Patrick garde ses jours, Pâques prend la suite.
+    expect(styleDeSaison(2027, 3, 16)?.id).toBe("trefle")
+    expect(styleDeSaison(2027, 3, 18)?.id).toBe("paques")
   })
   it("hors période, rien : la galerie garde son ordre", () => {
-    for (const [m, j] of [[1, 2], [2, 15], [3, 18], [5, 1], [6, 20], [9, 1], [11, 30]] as const) expect(styleDeSaison(m, j), `${j}/${m}`).toBeNull()
+    for (const [m, j] of [[1, 2], [1, 20], [5, 1], [6, 9], [9, 1], [10, 10], [11, 1]] as const) expect(styleDeSaison(2027, m, j), `${j}/${m}`).toBeNull()
   })
   it("lu sur un instant : le jour civil du commerce, pas celui de la machine", () => {
     // 25 décembre, 23 h 30 à Paris (22 h 30 UTC) : encore Noël. Une demi-heure plus tard : le réveillon.
@@ -33,6 +63,6 @@ describe("le style de saison (v565)", () => {
     expect(styleDeSaisonLe(Date.UTC(2026, 11, 25, 23, 0))?.id).toBe("reveillon")
     // Le même instant, vu d'un commerce à Montréal : encore le 25.
     expect(styleDeSaisonLe(Date.UTC(2026, 11, 25, 23, 0), "America/Toronto")?.id).toBe("noel")
-    expect(styleDeSaisonLe(Date.UTC(2027, 3, 10, 12, 0))).toBeNull()
+    expect(styleDeSaisonLe(Date.UTC(2027, 4, 10, 12, 0))).toBeNull()
   })
 })

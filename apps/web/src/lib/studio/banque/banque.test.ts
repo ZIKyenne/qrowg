@@ -643,7 +643,7 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
 // LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
 // Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
 describe("le pictogramme dans les lignes d'un programme (v550)", () => {
-  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta", "trattoria", "pub", "guinguette", "zellige", "cinema", "jardin", "noel", "reveillon", "billetdoux", "trefle", "frisson", "plage", "disco", "breizh", "arcade", "forain"]
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta", "trattoria", "pub", "guinguette", "zellige", "cinema", "jardin", "noel", "reveillon", "billetdoux", "trefle", "frisson", "plage", "disco", "breizh", "arcade", "forain", "carnaval", "paques", "fanfare", "tricolore", "baviere", "primeur"]
   const prog = (noms: string[]) => {
     const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
     noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
