@@ -19,7 +19,7 @@ const CONFETTIS: Semis = [
   [0.05, 0.94, 0.028, "accent", 0.9], [0.15, 0.88, 0.016, "primaire", 0.9], [0.27, 0.97, 0.02, "texte", 0.7], [0.74, 0.96, 0.022, "primaire", 0.95], [0.86, 0.89, 0.016, "texte", 0.7], [0.95, 0.95, 0.03, "accent", 0.9],
 ]
 const carnaval: Theme = {
-  id: "carnaval", nom: "Carnaval", ambiance: "Festif",
+  id: "carnaval", nom: "Carnaval", ambiance: "De saison",
   description: "Mardi gras : un violet de velours, des confettis jaunes et verts dans les coins, un titre qui danse.",
   pourQui: "Carnavals, Mardi gras, soirées déguisées, bals masqués, fêtes d'école",
   palette: { fond: "#4E2380", surface: "#3B1963", texte: "#FFFFFF", primaire: "#FFD23F", accent: "#3DDC97", discret: "#D9C9EE" },
@@ -50,7 +50,7 @@ const carnaval: Theme = {
 
 // ── 58. Pâques ───────────────────────────────────────────────────────────────
 const paques: Theme = {
-  id: "paques", nom: "Pâques", ambiance: "Chaleureux",
+  id: "paques", nom: "Pâques", ambiance: "De saison",
   description: "Un matin de printemps : vert tendre, des œufs jaunes, lilas et orangés posés au pied de la page.",
   pourQui: "Pâques, chasses aux œufs, brunchs de printemps, chocolatiers, menus de fête",
   palette: { fond: "#EEF4DC", surface: "#F6D25E", texte: "#263A2B", primaire: "#6C3F99", accent: "#B4501A", discret: "#56695A" },
@@ -86,7 +86,7 @@ const paques: Theme = {
 
 // ── 59. Fanfare ──────────────────────────────────────────────────────────────
 const fanfare: Theme = {
-  id: "fanfare", nom: "Fanfare", ambiance: "Festif",
+  id: "fanfare", nom: "Fanfare", ambiance: "De saison",
   description: "La rue le soir du 21 juin : un orange vif, des notes qui s'envolent, des capitales qui portent loin.",
   pourQui: "Fête de la musique, scènes ouvertes, fanfares, concerts en terrasse, bœufs",
   palette: { fond: "#F47A1F", surface: "#D9620C", texte: "#1A1440", primaire: "#1A1440", accent: "#FFF3D6", discret: "#3E2A20" },
@@ -118,7 +118,7 @@ const fanfare: Theme = {
 
 // ── 60. Tricolore ────────────────────────────────────────────────────────────
 const tricolore: Theme = {
-  id: "tricolore", nom: "Tricolore", ambiance: "Festif",
+  id: "tricolore", nom: "Tricolore", ambiance: "De saison",
   description: "Le bal du 14 Juillet : un blanc de papier entre une bande bleue et une bande rouge, des bouquets de feu d'artifice.",
   pourQui: "14 Juillet, bals populaires, feux d'artifice, soirs de match de l'équipe de France",
   palette: { fond: "#F9F7F0", surface: "#E9E6DB", texte: "#14213D", primaire: "#1D3F8F", accent: "#C8102E", discret: "#5A6070" },
@@ -153,7 +153,7 @@ const tricolore: Theme = {
 
 // ── 61. Bavière ──────────────────────────────────────────────────────────────
 const baviere: Theme = {
-  id: "baviere", nom: "Bavière", ambiance: "Rétro",
+  id: "baviere", nom: "Bavière", ambiance: "De saison",
   description: "La fête de la bière : des losanges bleus et blancs en tête et au pied, un brun de bretzel, des capitales de chope.",
   pourQui: "Fêtes de la bière, Oktoberfest, brasseries, soirées choucroute, bars à bières",
   palette: { fond: "#F1F5FB", surface: "#DCE7F5", texte: "#12233D", primaire: "#1E5BAA", accent: "#8F4313", discret: "#4E5E75" },
@@ -186,7 +186,7 @@ const baviere: Theme = {
 
 // ── 62. Primeur ──────────────────────────────────────────────────────────────
 const primeur: Theme = {
-  id: "primeur", nom: "Primeur", ambiance: "Chaleureux",
+  id: "primeur", nom: "Primeur", ambiance: "De saison",
   description: "Le troisième jeudi de novembre : un violet de vin jeune, deux grappes dans les coins, une italique de comptoir.",
   pourQui: "Beaujolais nouveau, vendanges, soirées vin et fromage, caves, bars à vin",
   palette: { fond: "#5E1238", surface: "#7C1D4C", texte: "#FCEEE4", primaire: "#F4B8C8", accent: "#F4B8C8", discret: "#DDB9C6" },

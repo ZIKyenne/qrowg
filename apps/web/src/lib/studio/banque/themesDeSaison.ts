@@ -17,7 +17,7 @@ type Grain = readonly [x: number, y: number, taille: number, opacite: number]
 // ── 45. Noël ─────────────────────────────────────────────────────────────────
 const NEIGE: readonly Grain[] = [[0.08, 0.04, 0.009, 0.8], [0.2, 0.12, 0.006, 0.55], [0.33, 0.03, 0.007, 0.6], [0.46, 0.09, 0.005, 0.5], [0.6, 0.02, 0.008, 0.7], [0.72, 0.1, 0.006, 0.55], [0.85, 0.05, 0.009, 0.8], [0.94, 0.14, 0.006, 0.5], [0.04, 0.2, 0.006, 0.45], [0.96, 0.27, 0.005, 0.4]]
 const noel: Theme = {
-  id: "noel", nom: "Noël", ambiance: "Festif",
+  id: "noel", nom: "Noël", ambiance: "De saison",
   description: "Un rouge de fête, des sapins au pied de l'image, quelques flocons et un doré de guirlande.",
   pourQui: "Fêtes de fin d'année, marchés de Noël, menus de fête, vin chaud, fermetures des fêtes",
   palette: { fond: "#7A1622", surface: "#5E0F19", texte: "#FFF6E5", primaire: "#F2C96B", accent: "#F2C96B", discret: "#E8C9C3" },
@@ -51,7 +51,7 @@ const noel: Theme = {
 // ── 46. Réveillon ────────────────────────────────────────────────────────────
 const CONFETTIS: readonly Grain[] = [[0.07, 0.05, 0.05, 0.9], [0.19, 0.13, 0.024, 0.6], [0.3, 0.04, 0.03, 0.7], [0.44, 0.1, 0.018, 0.5], [0.58, 0.03, 0.036, 0.8], [0.7, 0.12, 0.022, 0.55], [0.83, 0.06, 0.044, 0.9], [0.94, 0.15, 0.02, 0.5], [0.05, 0.92, 0.03, 0.6], [0.16, 0.97, 0.02, 0.45], [0.86, 0.95, 0.034, 0.7], [0.95, 0.88, 0.02, 0.5]]
 const reveillon: Theme = {
-  id: "reveillon", nom: "Réveillon", ambiance: "Élégant",
+  id: "reveillon", nom: "Réveillon", ambiance: "De saison",
   description: "Minuit moins une : un noir bleuté, une pluie d'étincelles dorées, un titre fin et de grandes capitales.",
   pourQui: "Réveillons, soirées du Nouvel An, anniversaires du lieu, soirées de gala, cotillons",
   palette: { fond: "#0A0C16", surface: "#161A2B", texte: "#F7F1E3", primaire: "#E3C16F", accent: "#E3C16F", discret: "#A9A7B8" },
@@ -80,7 +80,7 @@ const reveillon: Theme = {
 
 // ── 47. Billet doux ──────────────────────────────────────────────────────────
 const billetDoux: Theme = {
-  id: "billetdoux", nom: "Billet doux", ambiance: "Chaleureux",
+  id: "billetdoux", nom: "Billet doux", ambiance: "De saison",
   description: "Un rose poudré, des cœurs qui s'échappent des coins, une écriture ronde et un rouge framboise.",
   pourQui: "Saint-Valentin, dîners à deux, fête des mères, salons de thé, pâtisseries, fleuristes",
   palette: { fond: "#FBE3E8", surface: "#F6C9D3", texte: "#4A0E1E", primaire: "#B0143F", accent: "#B0143F", discret: "#7A4A56" },
@@ -112,7 +112,7 @@ const billetDoux: Theme = {
 
 // ── 48. Trèfle ───────────────────────────────────────────────────────────────
 const trefle: Theme = {
-  id: "trefle", nom: "Trèfle", ambiance: "Festif",
+  id: "trefle", nom: "Trèfle", ambiance: "De saison",
   description: "Un vert tendre semé de trèfles, des capitales grasses et un orangé de bière ambrée.",
   pourQui: "Saint-Patrick, soirées irlandaises, concerts folk, bières de printemps, jeux et quiz",
   palette: { fond: "#E6F2DC", surface: "#CFE5BF", texte: "#12301F", primaire: "#176B3A", accent: "#A8500A", discret: "#4F6654" },
@@ -144,7 +144,7 @@ const trefle: Theme = {
 
 // ── 49. Frisson ──────────────────────────────────────────────────────────────
 const frisson: Theme = {
-  id: "frisson", nom: "Frisson", ambiance: "Festif",
+  id: "frisson", nom: "Frisson", ambiance: "De saison",
   description: "Une nuit violette, une lune orange, deux fantômes au pied de l'image : la soirée qui fait peur pour rire.",
   pourQui: "Halloween, soirées déguisées, escape games, soirées jeux, nuits du film d'horreur",
   palette: { fond: "#170F22", surface: "#2A1B3D", texte: "#F6EEFF", primaire: "#FF8A1F", accent: "#C4A1FF", discret: "#B3A6C6" },
@@ -178,7 +178,7 @@ const frisson: Theme = {
 
 // ── 50. Plage ────────────────────────────────────────────────────────────────
 const plage: Theme = {
-  id: "plage", nom: "Plage", ambiance: "Chaleureux",
+  id: "plage", nom: "Plage", ambiance: "De saison",
   description: "Un bleu de ciel d'août, un grand soleil dans le coin, des vagues au pied et un corail de parasol.",
   pourQui: "Soirées d'été, terrasses, bars de plage, glaciers, campings, fêtes de village",
   palette: { fond: "#D4ECF7", surface: "#FFD45E", texte: "#0E3A5B", primaire: "#B8321A", accent: "#0B5F8F", discret: "#3F6178" },

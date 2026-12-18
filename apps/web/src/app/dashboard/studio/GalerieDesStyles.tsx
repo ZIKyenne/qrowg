@@ -157,7 +157,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                 </span>
               </button>
             </li>
@@ -177,7 +177,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}

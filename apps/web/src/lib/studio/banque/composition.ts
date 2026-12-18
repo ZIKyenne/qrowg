@@ -53,7 +53,7 @@ export type Boite = { x: number; y: number; w: number; h: number }
 /** `plein` : en story, les bornes d'un cadre qui va de bord à bord (absent ailleurs). */
 export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number; plein?: { y0: number; y1: number } }
 
-export type Ambiance = "Vos couleurs" | "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo"
+export type Ambiance = "Vos couleurs" | "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo" | "De saison"
 
 export type Theme = {
   id: string

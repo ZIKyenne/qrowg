@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { saisonsDe, styleDeSaison, styleDeSaisonLe, paquesDe, troisiemeJeudiDeNovembre } from "./saison"
-import { themeDe } from "./index"
+import { THEMES, themeDe } from "./index"
+import { stylesTrouves } from "./recherche"
 import { THEMES_DE_SAISON } from "./themesDeSaison"
 import { THEMES_DU_CALENDRIER } from "./themesDuCalendrier"
 
@@ -13,6 +14,10 @@ describe("le style de saison (v565, dates mobiles en v567)", () => {
       expect([...new Set(S.map(s => s.id))].sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER].map(t => t.id).sort())
       for (const s of S) { expect(s.raison.startsWith("De saison"), s.id).toBe(true); expect(r(s.du), `${annee} ${s.id}`).toBeLessThanOrEqual(r(s.au)) }
     }
+  })
+  it("les douze se rangent sous une même ambiance, « De saison » : un filtre de la galerie rien que pour eux (v568)", () => {
+    expect(THEMES.filter(t => t.ambiance === "De saison").map(t => t.id).sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER].map(t => t.id).sort())
+    expect(stylesTrouves("de saison", THEMES)).toHaveLength(12)
   })
   it("Pâques et le beaujolais nouveau tombent le bon jour", () => {
     expect(paquesDe(2026)).toEqual([4, 5])
