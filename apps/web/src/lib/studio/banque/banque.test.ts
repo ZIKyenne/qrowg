@@ -212,6 +212,35 @@ describe("les mises en page", () => {
     }
   })
 
+  it("v545 : Néon, Palace et Plein cadre ne sont plus empilés ; Coucher de soleil met sa date en bloc ; Salon reste empilé", () => {
+    for (const f of ["story", "post", "a4"] as const) {
+      // Écartés sous le titre : le bloc de la date est calé en bas, loin du titre.
+      for (const id of ["neon", "palace"]) {
+        const s = scene(id, "soiree", f, CREUX)
+        expect(el(s, "cle_fond").y - basDuTexte(el(s, "titre")), `${id}/${f}`).toBeGreaterThan(0.05 * s.h)
+      }
+      // Plein cadre : l'étiquette seule en haut, le titre descend avec la suite.
+      const p = scene("plein-cadre", "soiree", f, DENSE)
+      expect(el(p, "titre").y - basDuTexte(el(p, "etiquette")), `plein-cadre/${f}`).toBeGreaterThan(0.03 * p.h)
+      // Salon reste empilé, à la demande du propriétaire (18 déc.) : pas de colonnes.
+      expect(scene("salon", "soiree", f).elements.some(x => x.id === "col_filet"), `salon/${f}`).toBe(false)
+      expect(el(scene("soleil", "soiree", f), "cle_fond"), `soleil/${f}`).toBeDefined()
+    }
+  })
+
+  it("v545 : écartée en story, un style peut remplir davantage — le titre n'y rapetisse pas pour faire du vide", () => {
+    // Néon demande 0,94 en story ; sans cela (0,84 pour toute composition écartée), le titre est plus petit.
+    const avec = el(scene("neon", "soiree", "story", CREUX), "titre").taille
+    const t = THEMES.find(x => x.id === "neon")!
+    const garde = t.remplissageStory
+    try {
+      ;(t as { remplissageStory?: number }).remplissageStory = undefined
+      expect(avec).toBeGreaterThan(el(scene("neon", "soiree", "story", CREUX), "titre").taille)
+    } finally { (t as { remplissageStory?: number }).remplissageStory = garde }
+    // Les styles écartés d'avant ne demandent rien : ils ne changent pas.
+    for (const id of ["affiche", "suisse", "galerie", "riviera"]) expect(THEMES.find(x => x.id === id)!.remplissageStory, id).toBeUndefined()
+  })
+
   it("deux colonnes : la date à gauche, le texte à droite, un filet entre les deux ; une liste reste empilée", () => {
     for (const f of ["story", "post", "a4"] as const) {
       const s = scene("editorial", "soiree", f)
@@ -241,7 +270,7 @@ describe("les mises en page", () => {
       }
     }
     // Un style sans bloc n'en pose pas.
-    expect(scene("palace", "plat", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
+    expect(scene("grand-cru", "plat", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
   })
 
   it("le titre sur sa bande : de bord à bord, le titre dedans et lisible", () => {

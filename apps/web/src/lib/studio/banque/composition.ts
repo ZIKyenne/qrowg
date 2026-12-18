@@ -109,6 +109,8 @@ export type Theme = {
    * droite (une annonce à liste, ou le rappel, reste empilée).
    */
   miseEnPage?: "pile" | "ecarte" | "colonnes"
+  /** `ecarte`, en story : la part de la hauteur à remplir, quand le vide de l'affiche y ferait des titres trop petits (v545). */
+  remplissageStory?: number
   /** `ecarte` : où la composition se sépare — sous le titre (défaut) ou au-dessus. */
   coupure?: "apres-titre" | "avant-titre"
   /** La date, l'heure ou le prix dans un bloc : aplat (`plein`) ou filet autour (`encadre`). */
@@ -642,7 +644,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   // d'air pour lui, le contenu peut la remplir — c'est là que les titres grandissent.
   const story = F.zoneHaut > 0
   // Écartée, la composition garde du vide entre sa tête et son pied : c'est lui qui fait l'affiche.
-  const cible = mep === "ecarte" ? REMPLISSAGE_ECARTE : story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
+  const cible = mep === "ecarte" ? Math.max(REMPLISSAGE_ECARTE, story ? t.remplissageStory ?? 0 : 0) : story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
   let s = 1
   let c = construire(1)
   if (c.besoin > c.dispo || c.coupe) {

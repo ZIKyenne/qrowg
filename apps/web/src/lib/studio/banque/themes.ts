@@ -106,6 +106,8 @@ const neon: Theme = {
   photoEffet: "teinte",
   photosPossibles: ["plein", "bord"],
   picto: { couleur: "accent" },
+  // v545 : l'enseigne en haut, les informations en bas ; la date ou le prix dans un tube.
+  miseEnPage: "ecarte", remplissageStory: 0.94, cle: { forme: "encadre", trait: "accent", pilule: true },
   marge: { x: 0.14, y: 0.03 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -176,6 +178,8 @@ const palace: Theme = {
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
   filet: { couleur: "primaire", largeur: 0.14, epaisseur: 0.002 },
+  // v545 : le titre en haut du cadre doré, le reste en pied ; la date dans un cartouche.
+  miseEnPage: "ecarte", remplissageStory: 0.94, cle: { forme: "encadre", trait: "primaire" },
   marge: { x: 0.15, y: 0.045 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -384,6 +388,8 @@ const soleil: Theme = {
   etiquette: { forme: "contour", trait: "texte" },
   align: "center", vertical: "bas", liste: "colonnes", separateur: "discret", photo: "plein",
   photosPossibles: ["bord"],
+  // v545 : le soleil tient le haut, la composition reste en bas ; la date ou le prix en pilule pleine.
+  cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   marge: { x: 0.11, y: 0.03 },
   decor: (f, c) => {
     // En story, le soleil plus petit et plus haut : à la taille du post, il descendait sur l'étiquette.
@@ -491,6 +497,8 @@ const pleinCadre: Theme = {
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "plein",
   photosPossibles: ["bord"],
   cle: { forme: "bandeau", fond: "primaire", texte: "fond" },
+  // v545 : l'étiquette en haut de la photo, le titre et le reste en pied.
+  miseEnPage: "ecarte", coupure: "avant-titre", remplissageStory: 0.94,
   marge: { x: 0.09, y: 0.03 },
   decor: (f, c) => c.photo ? [] : [
     D({ id: "d_fond", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "surface", degrade: { de: "surface", vers: "fond", angle: 160 } }),
