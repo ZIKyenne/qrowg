@@ -557,10 +557,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
     const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
     const stA = carte ? enCorps : stCle
-    // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus
-    // petit que le nom. Une voix écrite pour un aplat (couleur du fond) prend ici la couleur de cet aplat.
-    const stPrix = { ...t.textes.cle, couleur: t.textes.cle.couleur === "fond" ? t.cle?.fond ?? "primaire" : t.textes.cle.couleur }
-    const stB = prog ? t.textes.titre : carte ? stPrix : enCorps
+    // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus petit que le nom.
+    const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
     const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 : 0.78)
     let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * Math.max(1, stA.taille / stB.taille) : 0.72)

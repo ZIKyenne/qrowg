@@ -32,6 +32,14 @@ describe("les six styles du monde (v555)", () => {
     expect(premier("La Guinguette du lac")).toBe("guinguette")
     expect(premier("Restaurant libanais Byblos")).toBe("zellige")
   })
+  // v558 : une voix sert AUSSI hors de son aplat (les jours des horaires, les dates d'un programme, le prix d'un plat).
+  // Écrite dans la couleur du fond, elle n'y tient que par un gris de rattrapage : c'est `cle.texte` qui colore l'aplat.
+  it("aucune voix d'aucun style n'est écrite dans la couleur du fond", () => {
+    for (const t of THEMES) for (const [role, st] of Object.entries(t.textes)) {
+      if (role === "etiquette" && t.etiquette.forme === "pastille") continue // l'étiquette en pastille vit toujours sur son aplat
+      expect(st.couleur, `${t.id} ${role}`).not.toBe("fond")
+    }
+  })
   it("un métier voisin garde son conseil d'avant", () => {
     const COULEURS = { fond: "#FFFFFF", surface: "#F2F2F2", texte: "#111111", primaire: "#777777", accent: "#777777", discret: "#666666" }
     const premier = (nom: string) => stylesConseilles({ nom, couleurs: COULEURS, photo: "" }, [])[0]?.id
