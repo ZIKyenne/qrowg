@@ -60,7 +60,7 @@ describe("le pictogramme d'une annonce", () => {
   it("sans mot reconnu, celui du genre ; jamais un verre pour une nouveauté qui n'en est pas un", () => {
     expect(pictoPour("plat", { titre: "Blanquette de veau" })).toBe("couverts")
     expect(pictoPour("cocktail", { titre: "Tarte aux pralines", surtitre: "Nouveauté" })).toBe("etoile")
-    expect(pictoPour("soiree", { titre: "Quiz" })).toBe("etoile")
+    expect(pictoPour("soiree", { titre: "Vernissage" })).toBe("etoile")
     expect(pictoPour("soiree", undefined)).toBe("etoile")
     expect(pictoPour("horaires", { surtitre: "Nos horaires du café" })).toBe("horloge")
     expect(pictoPour("fermeture", { message: "Concert reporté" })).toBe("lune")
@@ -70,7 +70,7 @@ describe("le pictogramme d'une annonce", () => {
 
   it("un mot se lit en entier, et le nom du commerce n'est pas lu", () => {
     expect(pictoPour("soiree", { titre: "Un moment divin" })).toBe("etoile")
-    expect(pictoPour("soiree", { titre: "Soirée jeux", nom: "Le Café des Sports", signature: "Le Café des Sports" })).toBe("etoile")
+    expect(pictoPour("soiree", { titre: "Soirée des habitués", nom: "Le Café des Sports", signature: "Le Café des Sports" })).toBe("etoile")
     expect(pictoPour("plat", { titre: "Pizzaïolo d'un soir" })).toBe("couverts")
   })
 })
@@ -86,5 +86,25 @@ describe("le pictogramme d'une ligne de programme (v550)", () => {
     expect(pictoDeLigne("Soirée divine")).toBeNull()
     expect(pictoDeLigne("")).toBeNull()
     expect(pictoDeLigne(undefined)).toBeNull()
+  })
+})
+
+describe("les huit pictogrammes de plus (v554)", () => {
+  it("chacun répond à ses mots, sans prendre ceux des premiers", () => {
+    expect(pictoDeLigne("Grand quiz du jeudi")).toBe("trophee")
+    expect(pictoDeLigne("Loto de Noël")).toBe("trophee")
+    expect(pictoDeLigne("Tournoi de fléchettes")).toBe("trophee")
+    expect(pictoDeLigne("Soirée fléchettes")).toBe("cible")
+    expect(pictoDeLigne("Soirée jeux de société")).toBe("de")
+    expect(pictoDeLigne("Anniversaire du bar")).toBe("gateau")
+    expect(pictoDeLigne("Dîner de la Saint-Valentin")).toBe("coeur")
+    expect(pictoDeLigne("Arrivage d'huîtres")).toBe("poisson")
+    expect(pictoDeLigne("Menu végétarien")).toBe("feuille")
+    expect(pictoDeLigne("Marché de Noël")).toBe("sapin")
+    // Les premiers gardent la main : la musique et le vin passent avant.
+    expect(pictoDeLigne("Quiz musical")).toBe("note")
+    expect(pictoDeLigne("Soirée champagne et huîtres")).toBe("vin")
+    // Un jeu concours sans autre mot prend le trophée de son genre.
+    expect(pictoPour("concours", { titre: "Un dîner pour deux" })).toBe("trophee")
   })
 })

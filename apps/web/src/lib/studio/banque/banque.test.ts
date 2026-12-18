@@ -643,7 +643,7 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
 // LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
 // Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
 describe("le pictogramme dans les lignes d'un programme (v550)", () => {
-  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune"]
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta"]
   const prog = (noms: string[]) => {
     const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
     noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
@@ -656,7 +656,7 @@ describe("le pictogramme dans les lignes d'un programme (v550)", () => {
   it("les styles à pictogramme le posent au bout des lignes reconnues, sans toucher au nom ; les autres jamais", () => {
     expect(THEMES.filter(t => t.picto && t.liste === "colonnes").map(t => t.id).sort()).toEqual([...AVEC].sort())
     for (const id of AVEC) for (const f of ["story", "post", "carre", "a4"] as const) {
-      const s = scene(id, f, ["Concert", "Karaoké", "Loto"])
+      const s = scene(id, f, ["Concert", "Karaoké", "Vernissage"])
       const p = pictos(s)
       expect(p.map(x => x.id), `${id} ${f}`).toEqual(["l1_picto", "l2_picto"])
       for (const e of p) {
@@ -666,17 +666,17 @@ describe("le pictogramme dans les lignes d'un programme (v550)", () => {
       }
       expect(new Set(p.map(x => Math.round(x.w))).size, `${id} ${f}`).toBe(1)
       // Le même programme sans mot reconnu : aucun pictogramme, et le nom à la même taille.
-      const sans = scene(id, f, ["Loto du mardi", "Soirée jeux", "Loto"])
+      const sans = scene(id, f, ["Atelier", "Lecture", "Vernissage"])
       expect(pictos(sans), `${id} ${f}`).toHaveLength(0)
       expect(taille(s, "l3_titre"), `${id} ${f}`).toBe(taille(sans, "l3_titre"))
     }
-    for (const t of THEMES.filter(t => !AVEC.includes(t.id))) expect(pictos(scene(t.id, "post", ["Concert", "Karaoké", "Loto"])), t.id).toHaveLength(0)
+    for (const t of THEMES.filter(t => !AVEC.includes(t.id))) expect(pictos(scene(t.id, "post", ["Concert", "Karaoké", "Vernissage"])), t.id).toHaveLength(0)
   })
 
   it("tout ou rien : un nom reconnu trop long pour recevoir le sien, et aucune ligne n'en porte", () => {
     let vus = 0
     for (const id of AVEC) for (const f of ["story", "post", "a4"] as const) {
-      const court = scene(id, f, ["Concert", "Quiz", "Loto"]), long = scene(id, f, ["Concert", "Grande soirée karaoké des années quatre-vingt et quatre-vingt-dix avec tous nos amis", "Loto"])
+      const court = scene(id, f, ["Concert", "Atelier", "Vernissage"]), long = scene(id, f, ["Concert", "Grande soirée karaoké des années quatre-vingt et quatre-vingt-dix avec tous nos amis", "Vernissage"])
       expect(pictos(court).map(x => x.id), `${id} ${f}`).toEqual(["l1_picto"])
       const n = pictos(long).length
       expect([0, 2], `${id} ${f}`).toContain(n)
@@ -724,8 +724,8 @@ describe("la photo en fond de la story de rappel (v551)", () => {
 // tenant au lieu d'un carré collé entre deux bandes. Pop (son bandeau s'arrête au bord du carré) et
 // Coucher de soleil (fond en dégradé) gardent leurs marges d'avant (propriétaire, 18 déc.).
 describe("les marges de l'écran 16:9 sans photo (v552)", () => {
-  const AUTREMENT = ["pop", "soleil", "tropique"]
-  it("tous les styles sauf deux : des marges à la couleur du fond ; Pop, Coucher de soleil et Tropique : leur surface", () => {
+  const AUTREMENT = ["dragee", "pop", "soleil", "tropique", "vinyle"]
+  it("tous les styles sauf deux : des marges à la couleur du fond ; cinq styles au décor débordant : leur surface", () => {
     expect(THEMES.filter(t => t.ecran).map(t => t.id).sort()).toEqual(AUTREMENT)
     for (const t of THEMES) for (const usage of ["soiree", "programme"] as const) {
       const s = sceneDuProjet(modele(`${t.id}-${usage}`, usage)!, "paysage", faits(usage, "paysage", DENSE[usage]), RF)
@@ -745,11 +745,11 @@ describe("les marges de l'écran 16:9 sans photo (v552)", () => {
 
 // LA SUITE DE LA BANQUE (v553) : six styles de plus. Le banc du haut les éprouve comme les autres
 // (chaque annonce, chaque format, faits denses et creux) ; ici, ce qui les distingue.
-describe("les six styles de la suite (v553)", () => {
-  const SUITE = ["bistrot", "kraft", "minuit", "tropique", "tribune", "gazette"]
+describe("les douze styles de la suite (v553, v554)", () => {
+  const SUITE = ["bistrot", "kraft", "minuit", "tropique", "tribune", "gazette", "mariniere", "vinyle", "dragee", "chalet", "cuivre", "fiesta"]
   it("sont dans la banque, après les vingt premiers, chacun avec sa palette, son public et un nom unique", () => {
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(SUITE)
-    expect(THEMES).toHaveLength(26)
+    expect(THEMES.map(t => t.id).slice(-12)).toEqual(SUITE)
+    expect(THEMES).toHaveLength(32)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of SUITE) {
       const t = themeDe(id)!
@@ -761,7 +761,29 @@ describe("les six styles de la suite (v553)", () => {
     }
   })
   it("chacun est conseillé à au moins un métier", () => {
-    const lus = ["Bistrot du coin", "Épicerie fine", "Bar à cocktails", "Rhumerie", "Le Bar des Sports", "Librairie"].map(n => stylesConseilles({ nom: n, couleurs: RF.couleurs, photo: null } as never, [n]).map(c => c.id))
+    const lus = ["Bistrot du coin", "Épicerie fine", "Bar à cocktails", "Rhumerie", "Le Bar des Sports", "Librairie", "Crêperie du port", "Disquaire", "Glacier", "Raclette et fondue", "Brasserie artisanale", "Bar à tapas"].map(n => stylesConseilles({ nom: n, couleurs: RF.couleurs, photo: null } as never, [n]).map(c => c.id))
     SUITE.forEach((id, i) => expect(lus[i], id).toContain(id))
+  })
+})
+
+// LE DÉCOR DE L'ÉCRAN 16:9 EST CELUI DU CARRÉ (v554). Le plancher de largeur (2 % du format) élargissait
+// en ovales les points, rivets et confettis du carré posé dans l'écran : il se compte sur le carré.
+describe("le décor de l'écran 16:9 garde les proportions du carré (v554)", () => {
+  it("chaque élément de décor a, sur l'écran, la largeur et la hauteur qu'il a sur le carré", () => {
+    let petits = 0
+    for (const t of THEMES) {
+      const de = (f: FormatId) => sceneDuProjet(modele(`${t.id}-soiree`, "soiree")!, f, faits("soiree", f, CREUX.soiree), RF)
+      const carre = de("carre"), ecran = de("paysage")
+      for (const e of carre.elements.filter(x => x.id.startsWith("d_"))) {
+        const p = ecran.elements.find(x => x.id === e.id)
+        // Un décor plus large que le carré y est rogné au bord : ce plafond-là n'est pas l'objet de la règle.
+        if (!p || e.w >= carre.w) continue
+        expect(p.w, `${t.id} ${e.id}`).toBeCloseTo(e.w, 3)
+        expect(p.h, `${t.id} ${e.id}`).toBeCloseTo(e.h, 3)
+        if (e.w < 0.03 * carre.w) petits++
+      }
+    }
+    // La règle est éprouvée : la banque a bien de petits décors (points de Pop, rivets de Cuivre…).
+    expect(petits).toBeGreaterThan(10)
   })
 })

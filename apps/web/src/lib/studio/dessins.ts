@@ -28,6 +28,15 @@ const PICTOS = {
   lune: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z",
   equipe: "M12 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z M5 20c0-4 3-6 7-6s7 2 7 6",
   etoile: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z",
+  // v554 : huit de plus, pour les soirées qu'un programme annonce le plus souvent sans musique ni verre.
+  trophee: "M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8.5 20h7",
+  de: "M5 5h14v14H5z M9 9h.01 M15 9h.01 M12 12h.01 M9 15h.01 M15 15h.01",
+  cible: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 12h.01",
+  gateau: "M5 12h14v8H5z M5 16c2.3 1.6 4.7 1.6 7 0s4.7-1.6 7 0 M12 12V8.5 M12 4.5c1 1 1 2 0 2.5c-1-.5-1-1.5 0-2.5z",
+  coeur: "M12 20s-7-4.6-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4c0 5-7 9.6-7 9.6z",
+  poisson: "M3 12c3-4.5 9-5.5 13 0c-4 5.5-10 4.5-13 0z M16 12l5-4v8z M7.5 11h.01",
+  feuille: "M5 19C5 10 10 5 19 5c0 9-5 14-14 14z M5 19L14 10",
+  sapin: "M12 3l5 6h-3l4 5h-4l4 5H6l4-5H6l4-5H7z M12 19v2",
 } as const
 export type PictoId = keyof typeof PICTOS
 export const PICTO_IDS = Object.keys(PICTOS) as PictoId[]
@@ -120,10 +129,19 @@ const MOTS: [PictoId, string[]][] = [
   ["cafe", ["cafe", "brunch", "petit dejeuner", "gouter", "expresso"]],
   ["pizza", ["pizza", "pizzas"]],
   ["burger", ["burger", "burgers", "tacos", "kebab", "frites"]],
+  // v554 — après les premiers : « quiz musical » garde sa note, « champagne et huîtres » son verre de vin.
+  ["trophee", ["quiz", "quizz", "tournoi", "concours", "loto", "bingo", "championnat"]],
+  ["cible", ["flechettes", "billard", "petanque"]],
+  ["de", ["jeux", "belote", "poker", "tarot"]],
+  ["gateau", ["anniversaire", "anniversaires"]],
+  ["coeur", ["saint valentin", "valentin", "speed dating", "amoureux"]],
+  ["poisson", ["huitres", "huitre", "moules", "poisson", "poissons", "fruits de mer", "crevettes"]],
+  ["feuille", ["vegetarien", "vegetarienne", "vegan", "vegetal", "salade", "salades"]],
+  ["sapin", ["noel"]],
 ]
 const DEFAUT: Record<Usage, PictoId> = {
   soiree: "etoile", plat: "couverts", cocktail: "etoile", programme: "calendrier", horaires: "horloge", fermeture: "lune", recrutement: "equipe",
-  promo: "etoile", menu: "couverts", match: "ballon", avis: "etoile", concours: "etoile", privatisation: "equipe", annonce: "etoile",
+  promo: "etoile", menu: "couverts", match: "ballon", avis: "etoile", concours: "trophee", privatisation: "equipe", annonce: "etoile",
 }
 
 /**

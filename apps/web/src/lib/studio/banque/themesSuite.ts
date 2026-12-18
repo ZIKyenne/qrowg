@@ -120,7 +120,7 @@ const minuit: Theme = {
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
     // Le ciel : une lueur en haut, le croissant (un disque d'or mordu par un disque de nuit), des étoiles.
-    const etoiles: [number, number, number, number][] = [[0.14, 0.07, 0.022, 0.9], [0.3, 0.16, 0.012, 0.6], [0.62, 0.05, 0.014, 0.7], [0.9, 0.2, 0.018, 0.8], [0.1, 0.3, 0.01, 0.5], [0.88, 0.86, 0.016, 0.7], [0.12, 0.9, 0.02, 0.8], [0.5, 0.95, 0.01, 0.5]]
+    const etoiles: [number, number, number, number][] = [[0.14, 0.07, 0.03, 0.9], [0.3, 0.16, 0.02, 0.6], [0.62, 0.05, 0.022, 0.7], [0.9, 0.2, 0.026, 0.8], [0.1, 0.3, 0.02, 0.5], [0.88, 0.86, 0.024, 0.7], [0.12, 0.9, 0.028, 0.8], [0.5, 0.95, 0.02, 0.5]]
     return [
       rond("d_lueur", f, 0.86, y0 + 0.06, 0.5, { fond: "surface", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
       rond("d_lune", f, 0.86, y0 + 0.05 * A(f) + 0.012, 0.045, { fond: "primaire" }),
@@ -242,4 +242,226 @@ const gazette: Theme = {
   },
 }
 
-export const THEMES_SUITE: readonly Theme[] = [bistrot, kraft, minuit, tropique, tribune, gazette]
+// ── 25. Marinière ────────────────────────────────────────────────────────────
+const mariniere: Theme = {
+  id: "mariniere", nom: "Marinière", ambiance: "Chaleureux",
+  description: "Le tricot rayé et la bouée du port : blanc d'écume, bleu marine, une touche de rouge.",
+  pourQui: "Restaurants de bord de mer, crêperies, poissonneries, bars de plage",
+  palette: { fond: "#FAF8F1", surface: "#E9EEF5", texte: "#14274A", primaire: "#17305C", accent: "#C8372B", discret: "#55627C" },
+  polices: { titre: "dmsans-noir", corps: "dmsans", accent: "caveat" },
+  textes: {
+    etiquette: ST("accent", 0.052, "accent"),
+    hero: ST("titre", 0.092, "primaire", { majuscules: true, interligne: 1.02, bloc: 1.4 }),
+    titre: ST("titre", 0.048, "texte", { majuscules: true }),
+    cle: ST("titre", 0.036, "accent", { majuscules: true, espacement: 0.03 }),
+    sous: ST("accent", 0.048, "primaire"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.028, "primaire", { majuscules: true, espacement: 0.08 }),
+  } satisfies Textes,
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "accent" },
+  cle: { forme: "plein", fond: "accent", texte: "fond", pilule: true },
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  decor: (f, c) => {
+    // Les rayures du tricot : quatre en haut, trois en bas, de bord à bord.
+    const e = 0.011 * A(f) + 0.004, pas = e * 2
+    const yH = enStory(f) ? Math.max(0, c.haut - 4 * pas) : 0.012
+    const yB = enStory(f) ? Math.min(1 - 3 * pas, c.bas + 0.012) : 1 - 3 * pas - 0.004
+    return [
+      ...[0, 1, 2, 3].map(i => D({ id: `d_rh${i}`, genre: "pastille", x: 0, y: yH + i * pas, w: 1, h: e, fond: "primaire" })),
+      ...[0, 1, 2].map(i => D({ id: `d_rb${i}`, genre: "pastille", x: 0, y: yB + i * pas, w: 1, h: e, fond: "primaire" })),
+    ]
+  },
+}
+
+// ── 26. Vinyle ───────────────────────────────────────────────────────────────
+const vinyle: Theme = {
+  id: "vinyle", nom: "Vinyle", ambiance: "Rétro",
+  description: "Un trente-trois tours qui dépasse de sa pochette : noir chaud, orange vif, des lettres larges.",
+  pourQui: "Concerts, DJ sets, bars musicaux, disquaires, soirées dansantes",
+  palette: { fond: "#16120E", surface: "#241D17", texte: "#F6EEDF", primaire: "#FF6B2C", accent: "#F2C14E", discret: "#B9AC9A" },
+  polices: { titre: "archivo", corps: "dmsans", accent: "spacemono" },
+  textes: {
+    etiquette: ST("accent", 0.022, "accent", { majuscules: true, espacement: 0.14 }),
+    hero: ST("titre", 0.086, "texte", { majuscules: true, interligne: 1.02, bloc: 1.4 }),
+    titre: ST("titre", 0.046, "texte", { majuscules: true }),
+    cle: ST("accent", 0.034, "primaire", { majuscules: true }),
+    sous: ST("corps", 0.036, "accent", { poids: 600 }),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("accent", 0.021, "discret"),
+    signature: ST("accent", 0.024, "primaire", { majuscules: true, espacement: 0.1 }),
+  } satisfies Textes,
+  etiquette: { forme: "texte" },
+  align: "left", vertical: "haut", liste: "empile", separateur: "discret", photo: "haut",
+  miseEnPage: "ecarte", remplissageStory: 0.94,
+  cle: { forme: "plein", fond: "primaire", texte: "fond" },
+  // Le disque déborde du carré : sur l'écran 16:9, des marges d'une autre teinte en font un panneau.
+  ecran: "surface",
+  marge: { x: 0.1, y: 0.035 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    // Le disque, à droite, à mi-hauteur, aux trois quarts hors du cadre : sillons, étiquette, trou.
+    const cy = (y0 + y1) / 2, cx = 1.12
+    return [
+      rond("d_disque", f, cx, cy, 0.42, { fond: "surface" }),
+      ...[0.37, 0.32, 0.27, 0.22].map((r, i) => rond(`d_sillon${i}`, f, cx, cy, r, { bordure: "discret", epaisseur: 0.0012, opacite: 0.35 })),
+      rond("d_etiquette", f, cx, cy, 0.15, { fond: "primaire" }),
+      D({ id: "d_barre", genre: "pastille", x: 0.1, y: y0 + 0.004, w: 0.16, h: 0.006, fond: "primaire" }),
+    ]
+  },
+}
+
+// ── 27. Dragée ───────────────────────────────────────────────────────────────
+const dragee: Theme = {
+  id: "dragee", nom: "Dragée", ambiance: "Minimal",
+  description: "Une vitrine de pâtissier : rose poudré, menthe, framboise, des bulles toutes rondes.",
+  pourQui: "Glaciers, pâtisseries, salons de thé, brunchs, confiseries",
+  palette: { fond: "#FCEAE6", surface: "#CDE9DB", texte: "#43203B", primaire: "#B52C63", accent: "#1F6F5C", discret: "#7A5670" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "dmsans" },
+  textes: {
+    etiquette: ST("accent", 0.023, "fond", { majuscules: true, espacement: 0.12, poids: 600 }),
+    hero: ST("titre", 0.104, "primaire", { accentue: { police: "dmserif-i", ligne: "premiere" } }),
+    titre: ST("titre", 0.056, "texte"),
+    cle: ST("corps", 0.038, "accent", { poids: 600 }),
+    sous: ST("corps", 0.036, "texte", { poids: 600 }),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.038, "primaire"),
+  } satisfies Textes,
+  etiquette: { forme: "pastille", fond: "primaire" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
+  cle: { forme: "plein", fond: "surface", texte: "accent", pilule: true },
+  // Les bulles débordent du carré : même parti que Vinyle sur l'écran 16:9.
+  ecran: "surface",
+  marge: { x: 0.13, y: 0.04 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    return [
+      // Les bulles : menthe en haut à gauche, framboise pâle en bas à droite, deux petites pour l'équilibre.
+      rond("d_b1", f, 0.02, y0 + 0.02, 0.2, { fond: "surface" }),
+      rond("d_b2", f, 0.98, y1 - 0.02, 0.24, { fond: "primaire", opacite: 0.14 }),
+      rond("d_b3", f, 0.9, y0 + 0.07, 0.045, { fond: "primaire", opacite: 0.3 }),
+      rond("d_b4", f, 0.1, y1 - 0.075, 0.035, { fond: "surface" }),
+      rond("d_b5", f, 0.82, y0 + 0.035, 0.02, { fond: "accent", opacite: 0.5 }),
+    ]
+  },
+}
+
+// ── 28. Chalet ───────────────────────────────────────────────────────────────
+const chalet: Theme = {
+  id: "chalet", nom: "Chalet", ambiance: "Chaleureux",
+  description: "Les sommets derrière la fenêtre : crème, rouge d'alpage, brun de vieux bois, une main d'écriture.",
+  pourQui: "Restaurants de montagne, raclettes et fondues, marchés de Noël, bars d'altitude",
+  palette: { fond: "#F5EEE1", surface: "#E4D8C2", texte: "#33231A", primaire: "#A8261D", accent: "#33231A", discret: "#6C5A4C" },
+  polices: { titre: "dmserif", corps: "dmsans", accent: "caveat" },
+  textes: {
+    etiquette: ST("accent", 0.052, "primaire"),
+    hero: ST("titre", 0.1, "texte"),
+    titre: ST("titre", 0.054, "texte"),
+    cle: ST("titre", 0.046, "primaire"),
+    sous: ST("accent", 0.048, "primaire"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.036, "texte"),
+  } satisfies Textes,
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.003 },
+  picto: { couleur: "primaire" },
+  cle: { forme: "plein", fond: "primaire", texte: "fond" },
+  marge: { x: 0.13, y: 0.035 },
+  reserve: f => ({ bas: enStory(f) ? 0.06 : 0.11 }),
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    // La chaîne : des carrés posés sur la pointe, à demi sous le bord — il n'en reste que les sommets.
+    const pic = (id: string, cx: number, cote: number, fond: "surface" | "primaire", o = 1): Element =>
+      D({ id, genre: "pastille", x: cx - cote / 2, y: y1 - (cote / 2) * A(f), w: cote, h: cote * A(f), fond, rotation: 45, opacite: o })
+    return [
+      pic("d_pic1", 0.16, 0.2, "surface"), pic("d_pic2", 0.4, 0.3, "surface"), pic("d_pic3", 0.66, 0.22, "surface"), pic("d_pic4", 0.88, 0.28, "surface"),
+      pic("d_pic5", 0.28, 0.12, "primaire", 0.85), pic("d_pic6", 0.78, 0.1, "primaire", 0.85),
+      D({ id: "d_filet_h", genre: "trait", x: 0.08, y: y0 + 0.006, w: 0.84, h: 0.003, fond: "primaire" }),
+      D({ id: "d_filet_h2", genre: "trait", x: 0.08, y: y0 + 0.014, w: 0.84, h: 0.0012, fond: "primaire" }),
+    ]
+  },
+}
+
+// ── 29. Cuivre ───────────────────────────────────────────────────────────────
+const cuivre: Theme = {
+  id: "cuivre", nom: "Cuivre", ambiance: "Brut",
+  description: "La plaque rivetée d'une cuve de brasseur : anthracite, cuivre, des capitales de fonderie.",
+  pourQui: "Brasseries artisanales, bars et caves à bières, distilleries, ateliers",
+  palette: { fond: "#1C1E20", surface: "#2A2D30", texte: "#F3EEE6", primaire: "#D0844A", accent: "#E9C9A6", discret: "#B4ADA3" },
+  polices: { titre: "anton", corps: "dmsans", accent: "spacemono" },
+  textes: {
+    etiquette: ST("accent", 0.023, "primaire", { majuscules: true, espacement: 0.14 }),
+    hero: ST("titre", 0.125, "texte", { majuscules: true, interligne: 1.0, bloc: 1.5 }),
+    titre: ST("titre", 0.06, "texte", { majuscules: true }),
+    cle: ST("accent", 0.034, "primaire", { majuscules: true }),
+    sous: ST("corps", 0.036, "accent", { poids: 600 }),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("accent", 0.021, "discret"),
+    signature: ST("accent", 0.024, "primaire", { majuscules: true, espacement: 0.1 }),
+  } satisfies Textes,
+  etiquette: { forme: "filet", trait: "primaire" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  photoEffet: "nb",
+  picto: { couleur: "primaire" },
+  cle: { forme: "encadre", trait: "primaire" },
+  marge: { x: 0.14, y: 0.045 },
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02)
+    const m = 0.03, dy = m * A(f)
+    return [
+      // La plaque : un panneau à peine plus clair, son liseré de cuivre, un rivet à chaque coin.
+      D({ id: "d_plaque", genre: "pastille", x: 0.06, y: y0, w: 0.88, h: y1 - y0, fond: "surface", rayon: 0.012 }),
+      cadre("d_lisere", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.004, rayon: 0.012 }),
+      ...[[0.06 + m, y0 + dy], [0.94 - m, y0 + dy], [0.06 + m, y1 - dy], [0.94 - m, y1 - dy]].map(([x, y], i) => rond(`d_rivet${i}`, f, x, y, 0.011, { fond: "primaire" })),
+    ]
+  },
+}
+
+// ── 30. Fiesta ───────────────────────────────────────────────────────────────
+const fiesta: Theme = {
+  id: "fiesta", nom: "Fiesta", ambiance: "Festif",
+  description: "Une guirlande de fanions au-dessus de la table : crème, fuchsia, turquoise, un titre qui claque.",
+  pourQui: "Bars à tapas, restaurants mexicains et espagnols, anniversaires, fêtes de quartier",
+  palette: { fond: "#FFF4DA", surface: "#FFE2A8", texte: "#2B1B3D", primaire: "#C2185B", accent: "#0B7A75", discret: "#6B5A72" },
+  polices: { titre: "archivo", corps: "dmsans", accent: "pacifico" },
+  textes: {
+    etiquette: ST("accent", 0.04, "accent"),
+    hero: ST("titre", 0.088, "primaire", { majuscules: true, interligne: 1.02, bloc: 1.4 }),
+    titre: ST("titre", 0.046, "texte", { majuscules: true }),
+    cle: ST("titre", 0.036, "accent", { majuscules: true }),
+    sous: ST("accent", 0.04, "accent"),
+    texte: ST("corps", 0.032, "texte"),
+    discret: ST("corps", 0.026, "discret"),
+    signature: ST("titre", 0.027, "primaire", { majuscules: true, espacement: 0.06 }),
+  } satisfies Textes,
+  etiquette: { forme: "texte" },
+  align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
+  picto: { couleur: "accent" },
+  cle: { forme: "plein", fond: "accent", texte: "fond", pilule: true },
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  decor: (f, c) => {
+    // La guirlande : neuf carrés sur la pointe, à demi cachés par le haut — il en reste des fanions.
+    const n = 9, pas = 1 / n, cote = pas * 0.62
+    const yH = enStory(f) ? Math.max(0, c.haut - 0.045) : 0
+    const roles = ["primaire", "accent", "surface"] as const
+    const fanions: Element[] = []
+    for (let i = 0; i < n; i++) fanions.push(D({ id: `d_fanion${i}`, genre: "pastille", x: (i + 0.5) * pas - cote / 2, y: yH + 0.012 - (cote / 2) * A(f), w: cote, h: cote * A(f), fond: roles[i % 3], rotation: 45 }))
+    return [
+      ...fanions,
+      // Le cache et le fil : ce qui dépasse au-dessus du fil disparaît sous le fond.
+      D({ id: "d_cache", genre: "pastille", x: 0, y: Math.max(0, yH - 0.1), w: 1, h: yH + 0.012 - Math.max(0, yH - 0.1), fond: "fond" }),
+      D({ id: "d_fil", genre: "trait", x: 0, y: yH + 0.01, w: 1, h: 0.003, fond: "texte" }),
+      rond("d_confetti1", f, 0.1, 0.93, 0.012, { fond: "accent" }),
+      rond("d_confetti2", f, 0.9, 0.9, 0.016, { fond: "primaire" }),
+      rond("d_confetti3", f, 0.84, 0.95, 0.011, { fond: "accent" }),
+    ]
+  },
+}
+
+export const THEMES_SUITE: readonly Theme[] = [bistrot, kraft, minuit, tropique, tribune, gazette, mariniere, vinyle, dragee, chalet, cuivre, fiesta]
+
