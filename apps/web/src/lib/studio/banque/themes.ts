@@ -251,7 +251,9 @@ const editorial: Theme = {
   etiquette: { forme: "filet", trait: "primaire" },
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "bord",
   photosPossibles: ["plein", "bord"],
-  miseEnPage: "colonnes",
+  // v548 : la soirée à date ferme pose sa tuile calendrier dans la colonne de gauche — sur le post et
+  // l'affiche seulement : en story, sur le carré et à l'écran, elle coûtait près d'un cinquième du titre.
+  miseEnPage: "colonnes", calendrier: { formats: ["post", "a4"] },
   marge: { x: 0.09, y: 0.06 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0)

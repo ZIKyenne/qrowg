@@ -243,8 +243,9 @@ describe("les mises en page", () => {
 
   it("deux colonnes : la date à gauche, le texte à droite, un filet entre les deux ; une liste reste empilée", () => {
     for (const f of ["story", "post", "a4"] as const) {
-      const s = scene("editorial", "soiree", f)
-      const date = el(s, "date_phrase"), texte = el(s, "description"), filet = el(s, "col_filet")
+      // v548 : la soirée à date ferme pose sa tuile dans la colonne ; le plat y garde son prix en texte.
+      const s = scene("editorial", "plat", f)
+      const date = el(s, "prix"), texte = el(s, "description"), filet = el(s, "col_filet")
       expect(date.x + date.w, f).toBeLessThanOrEqual(filet.x)
       expect(filet.x + filet.w, f).toBeLessThanOrEqual(texte.x)
       expect(Math.abs(date.y - texte.y), f).toBeLessThan(2)
@@ -253,6 +254,25 @@ describe("les mises en page", () => {
       expect(el(s, "titre").w, f).toBeGreaterThan(date.w * 2)
     }
     expect(scene("editorial", "programme", "post").elements.some(x => x.id === "col_filet")).toBe(false)
+    // Ailleurs que sur le post et l'affiche, Éditorial garde la date en phrase (choix du propriétaire, 18 déc.).
+    for (const f of ["story", "carre", "paysage"] as const) {
+      const s = scene("editorial", "soiree", f)
+      expect(s.elements.some(x => x.id === "cal_fond"), f).toBe(false)
+      expect(el(s, "date_phrase").x + el(s, "date_phrase").w, f).toBeLessThanOrEqual(el(s, "col_filet").x)
+    }
+    for (const f of ["post", "a4"] as const) {
+      // LA TUILE DANS LA COLONNE (v548) : à gauche du filet, pas plus large que la colonne, l'heure dessous, la date dite une seule fois.
+      const s = scene("editorial", "soiree", f)
+      const tuile = el(s, "cal_fond"), filet = el(s, "col_filet"), heure = el(s, "cal_heure"), texte = el(s, "description")
+      expect(tuile.x + tuile.w, f).toBeLessThanOrEqual(filet.x)
+      expect(heure.x + heure.w, f).toBeLessThanOrEqual(filet.x)
+      expect(heure.y, f).toBeGreaterThanOrEqual(tuile.y + tuile.h)
+      expect(filet.x + filet.w, f).toBeLessThanOrEqual(texte.x)
+      expect(filet.y + filet.h, f).toBeGreaterThanOrEqual(heure.y + heure.h - 1)
+      expect(s.elements.some(x => x.id === "date_phrase"), f).toBe(false)
+    }
+    // Une soirée dont la date n'est pas ferme garde sa phrase, en texte, dans la colonne.
+    expect(scene("editorial", "soiree", "post", { ...DENSE, soiree: { ...DENSE.soiree, date: "" , date_phrase: "Tous les jeudis" } }).elements.some(x => x.id === "cal_fond")).toBe(false)
     // Sans texte à mettre en face de la date, pas de colonne vide.
     expect(scene("editorial", "soiree", "post", CREUX).elements.some(x => x.id === "col_filet")).toBe(false)
   })
@@ -384,8 +404,10 @@ describe("le prix et la date en vedette", () => {
   })
 
   it("tuile calendrier : mois, jour et jour de la semaine dans la tuile, l'heure dessous — à la place de la phrase", () => {
-    for (const id of THEMES.filter(t => t.calendrier).map(t => t.id)) for (const f of ["story", "post", "a4"] as const) {
-      const ctx = `${id}/${f}`
+    for (const th of THEMES.filter(t => t.calendrier)) for (const f of ["story", "post", "a4"] as const) {
+      // Un style peut réserver la tuile à certains formats (v548 : Éditorial, post et affiche).
+      if (th.calendrier!.formats && !th.calendrier!.formats.includes(f)) continue
+      const id = th.id, ctx = `${id}/${f}`
       const s = scene(id, "soiree", f, DENSE.soiree)
       const tuile = el(s, "cal_fond")!
       expect(Math.abs(tuile.w - tuile.h), ctx).toBeLessThan(1.5)

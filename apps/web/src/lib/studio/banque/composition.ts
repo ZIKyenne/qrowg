@@ -127,7 +127,7 @@ export type Theme = {
     /** Macaron : nombre de dents (0 ou absent : disque lisse). */ dents?: number
   }
   /** Soirée à date ferme (v517) : la date devient une tuile de calendrier (mois, jour, jour de la semaine), l'heure dessous. */
-  calendrier?: { fond?: Role; bande?: Role }
+  calendrier?: { fond?: Role; bande?: Role; /** Les seuls formats où la tuile se pose (absent : tous). Ailleurs, la date reste une phrase. */ formats?: readonly FormatId[] }
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
@@ -480,15 +480,20 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     return { h, corps: l.role === "hero" ? m.taille : undefined, poser: y => [{ id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y, w, h, ...style(st, k), lignes: nMax, align }] }
   }
 
+  /** Soirée à date ferme : la tuile remplace la phrase de date (les faits `cal_*` sont vides sinon). */
+  const tuile = (l: Ligne) => !!t.calendrier && (!t.calendrier.formats || t.calendrier.formats.includes(format)) && l.id === "date_phrase" && usage === "soiree" && !rappel && (!textes || !!(textes.cal_num ?? "").trim())
+
   /**
    * LA TUILE CALENDRIER (v517) : le mois sur une bande, le jour en grand, le jour de la
    * semaine dessous ; l'heure sous la tuile. Les quatre textes viennent des faits
    * (`cal_*`, `textesDesFaits`) : corriger la date corrige la tuile.
    */
-  function blocCalendrier(s: number): Bloc {
+  function blocCalendrier(s: number, o: Place = {}): Bloc {
     const c = t.calendrier ?? {}
-    const u = 0.25 * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s)), uH = (u * W) / H
-    const xT = t.align === "left" ? x : x + (w - u) / 2
+    // Dans une colonne (v548), la tuile ne dépasse pas sa largeur et s'aligne comme elle.
+    const x = o.x ?? zone.x, w = o.w ?? zone.w, align = o.align ?? t.align
+    const u = Math.min(w, (o.w === undefined ? 0.25 : 0.19) * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s))), uH = (u * W) / H
+    const xT = align === "left" ? x : x + (w - u) / 2
     const heure = !textes || !!(textes.cal_heure ?? "").trim()
     const stH = t.textes.cle, kH = s * echelleTheme * 1.25
     const mH = heure ? mesurer(textes?.cal_heure ?? "21h", stH, t.polices, w * W, stH.taille * W * kH, 1) : null
@@ -502,7 +507,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         T("cal_mois", "Mois", { y, h: uH * 0.27, police: "corps", poids: 600, taille: u * 0.11, majuscules: true, espacement: 0.08, couleur: "fond" }),
         T("cal_num", "Jour du mois", { y: y + uH * 0.27, h: uH * 0.51, police: "titre", poids: t.textes.hero.poids ?? 400, taille: u * 0.42, couleur: "texte", interligne: 1 }),
         T("cal_jour", "Jour de la semaine", { y: y + uH * 0.77, h: uH * 0.2, police: "corps", poids: 600, taille: u * 0.095, majuscules: true, espacement: 0.1, couleur: "texte" }),
-        ...(mH ? [{ id: "cal_heure", libelle: "Heure", genre: "texte" as const, champ: "cal_heure", siVide: "masquer" as const, x, y: y + uH + ecart, w, h: hHeure, ...style(stH, kH), lignes: 1, align: t.align }] : []),
+        ...(mH ? [{ id: "cal_heure", libelle: "Heure", genre: "texte" as const, champ: "cal_heure", siVide: "masquer" as const, x, y: y + uH + ecart, w, h: hHeure, ...style(stH, kH), lignes: 1, align }] : []),
       ],
     }
   }
@@ -513,7 +518,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // Les colonnes ne suivent pas tout l'agrandissement : étroites, elles brideraient le titre.
     const sc = Math.min(s, ECHELLE_MAX_COLONNES)
     const pile = (ls: Ligne[], o: Place) => {
-      const bs = ls.map(l => blocDeTexte(l, sc, 1, o))
+      const bs = ls.map(l => tuile(l) ? blocCalendrier(sc, o) : blocDeTexte(l, sc, 1, o))
       return { bs, h: bs.reduce((a, b, i) => a + b.h + (i ? g * 0.8 : 0), 0) }
     }
     const G = pile(cles, { x, w: wG, align: "left", lignes: 4 }), D = pile(autres, { x: xD, w: wD, align: "left" })
@@ -629,8 +634,6 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const suite = lignes.slice(iH + 1)
     const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")
     const colonnes = mep === "colonnes" && !rappel && !EN_LISTE.includes(usage) && iH >= 0 && cles.length > 0 && autres.length > 0
-    // Soirée à date ferme : la tuile remplace la phrase de date (les faits `cal_*` sont vides sinon).
-    const tuile = (l: Ligne) => !!t.calendrier && l.id === "date_phrase" && usage === "soiree" && !rappel && (!textes || !!(textes.cal_num ?? "").trim())
     for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: tuile(l) ? blocCalendrier(s) : blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
     if (colonnes) b.push({ b: blocEnColonnes(cles, autres, s, g), gap: g, apresHero: false })
     const liste = blocDeListe(s)
