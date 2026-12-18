@@ -24,6 +24,7 @@ import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, typ
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
 import { stylesConseilles } from "@/lib/studio/banque/conseil"
 import { stylesTrouves } from "@/lib/studio/banque/recherche"
+import { styleDeSaisonLe } from "@/lib/studio/banque/saison"
 import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
@@ -70,6 +71,16 @@ export function Triptyque({ c, identite, echelle = 1 }: { c: Collection; identit
 }
 
 /**
+ * Le style de saison du jour (v565), au jour du commerce, calculé APRÈS le montage :
+ * le rendu du serveur et celui du navigateur peuvent tomber de part et d'autre de minuit, et le premier rendu doit être le même des deux côtés.
+ */
+function useStyleDeSaison() {
+  const [saison, setSaison] = useState<ReturnType<typeof styleDeSaisonLe>>(null)
+  useEffect(() => { setSaison(styleDeSaisonLe(Date.now())) }, [])
+  return saison
+}
+
+/**
  * `conseiller` : l'identité est celle d'une VRAIE page (pas la démo) — les
  * styles qui lui vont passent en tête, avec leur raison. `indices` : ce qui
  * nomme le commerce en plus de son nom (le titre de la page).
@@ -94,7 +105,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const ambiances = ["Tous", ...new Set(COLLECTIONS.map(ambianceDe))]
   const conseils = conseiller ? stylesConseilles(identite, indices) : []
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
-  const rangConseil = (c: Collection) => { const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
+  // v565 : le style de la fête qui approche passe devant tout le monde, le temps de sa période.
+  const saison = useStyleDeSaison()
+  const rangConseil = (c: Collection) => { if (c.id === saison?.id) return -1; const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
   // Tri stable : les conseillés d'abord (dans l'ordre du conseil), le reste dans l'ordre de la banque.
   // Une recherche parcourt TOUTE la banque (le filtre d'ambiance s'efface le temps qu'elle dure) et donne son propre ordre.
   const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
@@ -144,7 +157,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                  {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                 </span>
               </button>
             </li>
@@ -164,7 +177,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
@@ -176,7 +189,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         })}
       </ul>
       {ouvert && (
-        <DetailDuStyle c={ouvert} identite={identite} raison={raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
+        <DetailDuStyle c={ouvert} identite={identite} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           action={peutChoisir && actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : actuel?.id === ouvert.id ? <Badge tone="accent">Votre style actuel</Badge> : undefined} />
       )}
     </div>
@@ -197,7 +210,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
   return (
     <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>Conseillé pour votre page · {raison}</p>}
+        {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>{raison.startsWith("De saison") ? raison : `Conseillé pour votre page · ${raison}`}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
           {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "secondary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
@@ -242,7 +255,8 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desacti
     if (b) b.scrollLeft = el ? Math.max(0, el.offsetLeft - b.offsetLeft - 8) : 0
   }, [valeur, usage, cherche])
   // Les styles qui vont avec la page d'abord ; le style en cours garde sa place dans la liste.
-  const ordre = stylesConseilles(identite).map(c => c.id)
+  const saison = useStyleDeSaison()
+  const ordre = [...(saison ? [saison.id] : []), ...stylesConseilles(identite).map(c => c.id).filter(id => id !== saison?.id)]
   const rang = (theme?: string) => { const i = theme ? ordre.indexOf(theme) : -1; return i < 0 ? ordre.length : i }
   const tous = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
   // v559 : trente-huit vignettes à faire défiler — on cherche un nom, un métier, une ambiance (même moteur que la galerie).
