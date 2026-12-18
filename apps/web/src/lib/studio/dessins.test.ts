@@ -108,3 +108,31 @@ describe("les huit pictogrammes de plus (v554)", () => {
     expect(pictoPour("concours", { titre: "Un dîner pour deux" })).toBe("trophee")
   })
 })
+
+describe("les sept pictogrammes de plus (v560)", () => {
+  it("chacun répond à ses mots", () => {
+    expect(pictoDeLigne("Soirée sushis")).toBe("bol")
+    expect(pictoDeLigne("Ramen du jeudi")).toBe("bol")
+    expect(pictoDeLigne("Saint-Patrick")).toBe("trefle")
+    expect(pictoDeLigne("Nouvelles glaces artisanales")).toBe("glace")
+    expect(pictoDeLigne("Grande tombola")).toBe("cadeau")
+    expect(pictoDeLigne("Soirée Halloween")).toBe("fantome")
+    expect(pictoDeLigne("Réveillon du Nouvel An")).toBe("feu")
+    expect(pictoDeLigne("Bal du 14 juillet")).toBe("feu")
+    expect(pictoDeLigne("Ouverture de la terrasse")).toBe("soleil")
+    expect(pictoDeLigne("Soirée d'été")).toBe("soleil")
+  })
+  it("les premiers gardent la main, et un mot voisin ne suffit pas", () => {
+    expect(pictoDeLigne("Concert en terrasse")).toBe("note")
+    expect(pictoDeLigne("Loto de la Saint-Patrick")).toBe("trophee")
+    expect(pictoDeLigne("Réveillon de Noël")).toBe("sapin")
+    // « a été », « glacée » : ni le soleil ni la glace.
+    expect(pictoDeLigne("La salle a été rénovée")).toBeNull()
+    expect(pictoDeLigne("Citronnade glacée")).toBeNull()
+  })
+  it("une annonce de plat ou de soirée prend le sien d'après son titre", () => {
+    expect(pictoPour("plat", { titre: "Ramen au miso" })).toBe("bol")
+    expect(pictoPour("soiree", { titre: "Halloween au comptoir" })).toBe("fantome")
+    expect(pictoPour("annonce", { titre: "La terrasse est ouverte" })).toBe("soleil")
+  })
+})

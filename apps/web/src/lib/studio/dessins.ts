@@ -37,6 +37,14 @@ const PICTOS = {
   poisson: "M3 12c3-4.5 9-5.5 13 0c-4 5.5-10 4.5-13 0z M16 12l5-4v8z M7.5 11h.01",
   feuille: "M5 19C5 10 10 5 19 5c0 9-5 14-14 14z M5 19L14 10",
   sapin: "M12 3l5 6h-3l4 5h-4l4 5H6l4-5H6l4-5H7z M12 19v2",
+  // v560 : sept de plus, pour les tables des styles de la v555 et les fêtes du calendrier.
+  bol: "M4 12h16a8 8 0 0 1-16 0z M9 20.5h6 M8 9l7-6 M11.5 9l7-5",
+  trefle: "M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M7.5 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M16.5 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M12 13v8",
+  soleil: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4",
+  glace: "M8 10a4 4 0 1 1 8 0z M7 10h10l-5 11z",
+  cadeau: "M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-4 0z M12 7c2-4 6-3 4 0z",
+  fantome: "M6 20V10a6 6 0 0 1 12 0v10l-2-2-2 2-2-2-2 2-2-2z M9.5 10h.01 M14.5 10h.01",
+  feu: "M12 3v5 M12 16v5 M3 12h5 M16 12h5 M5.6 5.6l3.5 3.5 M14.9 14.9l3.5 3.5 M5.6 18.4l3.5-3.5 M14.9 9.1l3.5-3.5",
 } as const
 export type PictoId = keyof typeof PICTOS
 export const PICTO_IDS = Object.keys(PICTOS) as PictoId[]
@@ -138,6 +146,14 @@ const MOTS: [PictoId, string[]][] = [
   ["poisson", ["huitres", "huitre", "moules", "poisson", "poissons", "fruits de mer", "crevettes"]],
   ["feuille", ["vegetarien", "vegetarienne", "vegan", "vegetal", "salade", "salades"]],
   ["sapin", ["noel"]],
+  // v560 — toujours après : « soirée sushis et saké » garde son bol, « concert en terrasse » sa note.
+  ["bol", ["sushi", "sushis", "ramen", "ramens", "wok", "nems", "soupe", "bo bun", "pho", "poke"]],
+  ["trefle", ["saint patrick", "st patrick", "irlandaise", "irlandais"]],
+  ["glace", ["glace", "glaces", "sorbet", "sorbets", "milkshake", "milkshakes"]],
+  ["cadeau", ["cadeau", "cadeaux", "tombola"]],
+  ["fantome", ["halloween"]],
+  ["feu", ["nouvel an", "reveillon", "saint sylvestre", "feu d artifice", "14 juillet", "fete nationale"]],
+  ["soleil", ["terrasse", "d ete", "estivale", "plage", "barbecue", "guinguette"]],
 ]
 const DEFAUT: Record<Usage, PictoId> = {
   soiree: "etoile", plat: "couverts", cocktail: "etoile", programme: "calendrier", horaires: "horloge", fermeture: "lune", recrutement: "equipe",
