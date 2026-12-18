@@ -557,10 +557,13 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
     const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
     const stA = carte ? enCorps : stCle
-    const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
+    // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus
+    // petit que le nom. Une voix écrite pour un aplat (couleur du fond) prend ici la couleur de cet aplat.
+    const stPrix = { ...t.textes.cle, couleur: t.textes.cle.couleur === "fond" ? t.cle?.fond ?? "primaire" : t.textes.cle.couleur }
+    const stB = prog ? t.textes.titre : carte ? stPrix : enCorps
     const stC = t.textes.discret
     const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 : 0.78)
-    const kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 : 0.72)
+    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * Math.max(1, stA.taille / stB.taille) : 0.72)
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
@@ -570,6 +573,13 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // Pictogrammes de ligne : TOUT OU RIEN (propriétaire, 18 déc.). Une seule ligne reconnue qui ne peut pas
     // recevoir le sien, et aucune ligne de l'écran n'en porte — pas de lignes inégales.
     let pictosPermis = true
+    // Tous les prix d'un menu au même corps : celui du plus long (« 14,50 € »), sans descendre sous l'ancien.
+    if (carte) {
+      const avant = coupes, plein = stB.taille * W * kB, wPrix = (w - w * colA) * W
+      const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "12 €", stB, t.polices, wPrix, plein, 1).taille))
+      coupes = avant
+      kB = Math.max(s * echelleTheme * 0.6, kB * Math.min(1, tenu / plein))
+    }
     const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
       const libA = prog ? `Soirée ${i} — date` : carte ? `Ligne ${i} — plat` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : carte ? `Ligne ${i} — prix` : `Ligne ${i} — heures`
