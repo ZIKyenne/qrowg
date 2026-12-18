@@ -17,9 +17,12 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
   { pour: "les bars à cocktails", motif: /\b(cocktails?|speakeasy|mixolog\w*)\b/, styles: ["palace", "minuit", "neon"] },
   { pour: "les bars de nuit", motif: /\b(club|boite|discotheque|karaoke|lounge|nightclub)\b/, styles: ["neon", "billet", "soleil"] },
   { pour: "les caves et bars à vin", motif: /\b(cave|caviste|vins?|wine|oenoth\w*)\b/, styles: ["grand-cru", "palace", "galerie"] },
+  { pour: "les tables végétales et les fleuristes", motif: /\b(vegetarien\w*|vegan|vegetal\w*|salad\w*|fleuris\w*|jardin\w*|herboris\w*)\b/, styles: ["jardin", "kraft", "terroir"] },
+  { pour: "les friperies et dépôts-ventes", motif: /\b(friperie|fripes?|depot ?vente|brocante|vide ?grenier|destockage)\b/, styles: ["ticket", "kraft", "affiche"] },
   { pour: "les tables asiatiques", motif: /\b(sushis?|ramen|japonais\w*|asiatique|thai\w*|vietnamien\w*|chinois\w*|coreen\w*|izakaya|sake|bao|pho|wok)\b/, styles: ["zen", "suisse", "editorial"] },
   { pour: "les tables orientales", motif: /\b(oriental\w*|libanais\w*|marocain\w*|couscous|tajines?|mezzes?|falafels?|turc|turque|syrien\w*)\b/, styles: ["zellige", "riviera", "terroir"] },
   { pour: "les pubs", motif: /\b(pub|irish|irlandais\w*|whisk\w*|ecossais\w*|saint patrick)\b/, styles: ["pub", "ardoise", "cuivre"] },
@@ -48,6 +51,10 @@ const SECTEURS: readonly Secteur[] = [
   { pour: "les coiffeurs et instituts", motif: /\b(coiff\w*|barbier|barber\w*|onglerie|esthetique|institut|spa)\b/, styles: ["salon", "suisse", "galerie"] },
   { pour: "les librairies", motif: /\b(librairie|bouquin\w*|presse|journaux)\b/, styles: ["gazette", "editorial", "suisse"] },
   { pour: "les boutiques", motif: /\b(boutique|concept ?store|fleuris\w*)\b/, styles: ["editorial", "suisse", "galerie"] },
+  // v561 — des mots très communs (« atelier », « gare ») : après les métiers, pour ne leur prendre aucun conseil.
+  { pour: "les tiers-lieux et ateliers", motif: /\b(tiers ?lieu\w*|atelier\w*|friche|coworking|fablab|makers?|cafe ?velo)\b/, styles: ["atelier", "metro", "suisse"] },
+  { pour: "les cantines", motif: /\b(cantine|refectoire)\b/, styles: ["calepin", "ardoise", "bistrot"] },
+  { pour: "les buffets de gare et food courts", motif: /\b(gare|station|food ?court|halle\w*|metro)\b/, styles: ["metro", "affiche", "suisse"] },
   { pour: "les restaurants", motif: /\b(restaurant|resto|cuisine|table)\b/, styles: ["plein-cadre", "riviera", "ardoise"] },
 ]
 

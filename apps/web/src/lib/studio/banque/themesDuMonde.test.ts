@@ -7,10 +7,9 @@ import { THEMES_DU_MONDE } from "./themesDuMonde"
 // contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles du monde (v555)", () => {
   const MONDE = ["trattoria", "zen", "pub", "moka", "guinguette", "zellige"]
-  it("ferment la banque : trente-huit styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("suivent les trente-deux premiers, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DU_MONDE.map(t => t.id)).toEqual(MONDE)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(MONDE)
-    expect(THEMES).toHaveLength(38)
+    expect(THEMES.map(t => t.id).slice(32, 38)).toEqual(MONDE)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of MONDE) {
