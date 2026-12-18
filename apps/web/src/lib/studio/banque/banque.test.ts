@@ -643,7 +643,7 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
 // LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
 // Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
 describe("le pictogramme dans les lignes d'un programme (v550)", () => {
-  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta"]
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta", "trattoria", "pub", "guinguette", "zellige"]
   const prog = (noms: string[]) => {
     const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
     noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
@@ -724,8 +724,8 @@ describe("la photo en fond de la story de rappel (v551)", () => {
 // tenant au lieu d'un carré collé entre deux bandes. Pop (son bandeau s'arrête au bord du carré) et
 // Coucher de soleil (fond en dégradé) gardent leurs marges d'avant (propriétaire, 18 déc.).
 describe("les marges de l'écran 16:9 sans photo (v552)", () => {
-  const AUTREMENT = ["dragee", "pop", "soleil", "tropique", "vinyle"]
-  it("tous les styles sauf deux : des marges à la couleur du fond ; cinq styles au décor débordant : leur surface", () => {
+  const AUTREMENT = ["dragee", "moka", "pop", "soleil", "tropique", "vinyle"]
+  it("tous les styles sauf deux : des marges à la couleur du fond ; six styles au décor débordant : leur surface", () => {
     expect(THEMES.filter(t => t.ecran).map(t => t.id).sort()).toEqual(AUTREMENT)
     for (const t of THEMES) for (const usage of ["soiree", "programme"] as const) {
       const s = sceneDuProjet(modele(`${t.id}-${usage}`, usage)!, "paysage", faits(usage, "paysage", DENSE[usage]), RF)
@@ -748,8 +748,7 @@ describe("les marges de l'écran 16:9 sans photo (v552)", () => {
 describe("les douze styles de la suite (v553, v554)", () => {
   const SUITE = ["bistrot", "kraft", "minuit", "tropique", "tribune", "gazette", "mariniere", "vinyle", "dragee", "chalet", "cuivre", "fiesta"]
   it("sont dans la banque, après les vingt premiers, chacun avec sa palette, son public et un nom unique", () => {
-    expect(THEMES.map(t => t.id).slice(-12)).toEqual(SUITE)
-    expect(THEMES).toHaveLength(32)
+    expect(THEMES.map(t => t.id).slice(20, 32)).toEqual(SUITE)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of SUITE) {
       const t = themeDe(id)!
