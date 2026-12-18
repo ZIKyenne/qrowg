@@ -18,6 +18,12 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
   { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
+  { pour: "les clubs de jazz et piano-bars", motif: /\b(jazz|blues|swing|piano ?bar|caveau)\b/, styles: ["jazz", "vinyle", "minuit"] },
+  { pour: "les bars à jeux et salles d'arcade", motif: /\b(jeux|ludotheque|arcade|gaming|e-?sport|flippers?|retrogaming)\b/, styles: ["arcade", "neon", "pop"] },
+  { pour: "les pistes de danse", motif: /\b(disco|discotheque|dancing|dancefloor|dansant\w*)\b/, styles: ["disco", "neon", "billet"] },
+  { pour: "les crêperies et tables bretonnes", motif: /\b(creperie|crepes?|galettes?|breton\w*|bretagne|breizh|cidre\w*|fest ?noz)\b/, styles: ["breizh", "mariniere", "terroir"] },
+  { pour: "les barbiers et tatoueurs", motif: /\b(barbier|barber\w*|tatou\w*|tattoo|cordonn\w*|tailleur)\b/, styles: ["barbier", "salon", "affiche"] },
+  { pour: "les kermesses et fêtes foraines", motif: /\b(kermesse|fete foraine|forain\w*|manege|loto|tombola|comite des fetes)\b/, styles: ["forain", "fiesta", "guinguette"] },
   { pour: "les bars à cocktails", motif: /\b(cocktails?|speakeasy|mixolog\w*)\b/, styles: ["palace", "minuit", "neon"] },
   { pour: "les bars de nuit", motif: /\b(club|boite|discotheque|karaoke|lounge|nightclub)\b/, styles: ["neon", "billet", "soleil"] },
   { pour: "les caves et bars à vin", motif: /\b(cave|caviste|vins?|wine|oenoth\w*)\b/, styles: ["grand-cru", "palace", "galerie"] },

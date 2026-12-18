@@ -7,10 +7,9 @@ import { THEMES_DE_SAISON } from "./themesDeSaison"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles de saison (v564)", () => {
   const SAISON = ["noel", "reveillon", "billetdoux", "trefle", "frisson", "plage"]
-  it("ferment la banque : cinquante styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("sont dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DE_SAISON.map(t => t.id)).toEqual(SAISON)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(SAISON)
-    expect(THEMES).toHaveLength(50)
+    expect(THEMES.map(t => t.id).slice(44, 50)).toEqual(SAISON)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of SAISON) {
