@@ -18,6 +18,12 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
   { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
+  { pour: "les diners et tables américaines", motif: /\b(diner|american\w*|americain\w*|milkshakes?|hot ?dogs?|pancakes?)\b/, styles: ["diner", "snack", "pop"] },
+  { pour: "les tables indiennes", motif: /\b(indien\w*|curry|tandoori|naans?|pakistanais\w*|sri ?lankais\w*|masala|thali)\b/, styles: ["curry", "zellige", "soleil"] },
+  { pour: "les tavernes grecques", motif: /\b(grec|grecque|gyros|souvlaki|taverna|ouzo)\b/, styles: ["egee", "riviera", "mariniere"] },
+  { pour: "les tables basques et du Sud-Ouest", motif: /\b(basque|pintxos|bayonne|sud[ -]ouest|landais\w*|gascon\w*)\b/, styles: ["basque", "terroir", "fiesta"] },
+  { pour: "les bubble teas et bars à desserts", motif: /\b(bubble ?tea|bubble|boba|mochis?|tapioca|smoothies?|milk ?tea)\b/, styles: ["bubble", "dragee", "pop"] },
+  { pour: "les tables africaines", motif: /\b(africain\w*|senegalais\w*|ivoirien\w*|camerounais\w*|maquis|yassa|mafe|ethiopien\w*|afro\w*)\b/, styles: ["wax", "soleil", "tropique"] },
   { pour: "les clubs de jazz et piano-bars", motif: /\b(jazz|blues|swing|piano ?bar|caveau)\b/, styles: ["jazz", "vinyle", "minuit"] },
   { pour: "les bars à jeux et salles d'arcade", motif: /\b(jeux|ludotheque|arcade|gaming|e-?sport|flippers?|retrogaming)\b/, styles: ["arcade", "neon", "pop"] },
   { pour: "les pistes de danse", motif: /\b(disco|discotheque|dancing|dancefloor|dansant\w*)\b/, styles: ["disco", "neon", "billet"] },

@@ -7,10 +7,9 @@ import { THEMES_DU_CALENDRIER } from "./themesDuCalendrier"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles du calendrier (v567)", () => {
   const CALENDRIER = ["carnaval", "paques", "fanfare", "tricolore", "baviere", "primeur"]
-  it("ferment la banque : soixante-deux styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("sont dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DU_CALENDRIER.map(t => t.id)).toEqual(CALENDRIER)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(CALENDRIER)
-    expect(THEMES).toHaveLength(62)
+    expect(THEMES.map(t => t.id).slice(56, 62)).toEqual(CALENDRIER)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of CALENDRIER) {
