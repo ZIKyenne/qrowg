@@ -130,9 +130,9 @@ export type Theme = {
   calendrier?: { fond?: Role; bande?: Role; /** Les seuls formats où la tuile se pose (absent : tous). Ailleurs, la date reste une phrase. */ formats?: readonly FormatId[]; /** Les formats où chaque ligne d'un programme porte sa petite tuile (absent : aucun), jusqu'à trois lignes. */ lignes?: readonly FormatId[] }
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
-  /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
   /** La couleur des deux marges de l'écran 16:9 sans photo. Par défaut le FOND du style : l'écran se lit d'un seul tenant (v552). */
   ecran?: Role
+  /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
   picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
   /** Soirée : la date passe au-dessus du titre. */
   dateEnTete?: boolean

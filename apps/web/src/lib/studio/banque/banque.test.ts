@@ -14,6 +14,7 @@ import { MENTION_ALCOOL } from "../projets"
 import { USAGES_STUDIO } from "../preferences"
 import { DENSE_V529, CREUX_V529 } from "../annoncesDEssai.test-aide"
 import { rapportContraste } from "@/lib/contrasteQr"
+import { stylesConseilles } from "./conseil"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
 const NOM = "Le Comptoir des Amis de la Place du Marché"
@@ -292,7 +293,7 @@ describe("les mises en page", () => {
     // Un style sans bloc n'en pose pas.
     expect(scene("editorial", "programme", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
     // v546 : restent sans bloc, par choix du propriétaire (18 déc.) ou parce que la date vit dans une colonne.
-    expect(THEMES.filter(t => !t.cle).map(t => t.id).sort()).toEqual(["directe", "editorial", "galerie", "grand-cru"])
+    expect(THEMES.filter(t => !t.cle).map(t => t.id).sort()).toEqual(["directe", "editorial", "galerie", "gazette", "grand-cru"])
   })
 
   it("le titre sur sa bande : de bord à bord, le titre dedans et lisible", () => {
@@ -642,7 +643,7 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
 // LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
 // Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
 describe("le pictogramme dans les lignes d'un programme (v550)", () => {
-  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack"]
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune"]
   const prog = (noms: string[]) => {
     const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
     noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
@@ -690,12 +691,12 @@ describe("le pictogramme dans les lignes d'un programme (v550)", () => {
 // (mesuré, 20 styles × 4 places). Elle passe donc EN FOND, sous un voile épais, sans rien prendre au
 // texte — dans les seuls styles qui savent porter une photo plein cadre (propriétaire, 18 déc.).
 describe("la photo en fond de la story de rappel (v551)", () => {
-  const EN_FOND = ["affiche", "editorial", "galerie", "neon", "plein-cadre", "salon", "soleil", "suisse"]
+  const EN_FOND = ["affiche", "editorial", "galerie", "minuit", "neon", "plein-cadre", "salon", "soleil", "suisse"]
   const rappel = (id: string, plus: Record<string, string> = {}) => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, "rappel", { ...faits("soiree", "rappel", DENSE.soiree), ...plus }, RF)
   const PHOTO = "https://exemple.test/photo.jpg"
   const texte = (s: ReturnType<typeof rappel>, id: string) => { const e = s.elements.find(x => x.id === id); return e && e.genre === "texte" ? `${e.taille}/${e.couleur}/${e.x}/${e.y}` : "" }
 
-  it("huit styles la portent en fond, sous le voile, et le texte ne bouge pas d'un pixel", () => {
+  it("neuf styles la portent en fond, sous le voile, et le texte ne bouge pas d'un pixel", () => {
     for (const id of EN_FOND) for (const place of ["", "haut", "medaillon", "bord"]) {
       const sans = rappel(id), avec = rappel(id, { photo: PHOTO, ...(place ? { photo_place: place } : {}) })
       const iP = avec.elements.findIndex(x => x.id === "photo"), iV = avec.elements.findIndex(x => x.id === "d_voile")
@@ -723,8 +724,8 @@ describe("la photo en fond de la story de rappel (v551)", () => {
 // tenant au lieu d'un carré collé entre deux bandes. Pop (son bandeau s'arrête au bord du carré) et
 // Coucher de soleil (fond en dégradé) gardent leurs marges d'avant (propriétaire, 18 déc.).
 describe("les marges de l'écran 16:9 sans photo (v552)", () => {
-  const AUTREMENT = ["pop", "soleil"]
-  it("dix-huit styles : des marges à la couleur du fond ; Pop et Coucher de soleil : leur surface", () => {
+  const AUTREMENT = ["pop", "soleil", "tropique"]
+  it("tous les styles sauf deux : des marges à la couleur du fond ; Pop, Coucher de soleil et Tropique : leur surface", () => {
     expect(THEMES.filter(t => t.ecran).map(t => t.id).sort()).toEqual(AUTREMENT)
     for (const t of THEMES) for (const usage of ["soiree", "programme"] as const) {
       const s = sceneDuProjet(modele(`${t.id}-${usage}`, usage)!, "paysage", faits(usage, "paysage", DENSE[usage]), RF)
@@ -739,5 +740,28 @@ describe("les marges de l'écran 16:9 sans photo (v552)", () => {
       expect([g.x, g.y, g.h, Math.round(d.x + d.w), d.h], t.id).toEqual([0, 0, s.h, s.w, s.h])
       expect(Math.round(d.x - (g.x + g.w)), t.id).toBe(s.h)
     }
+  })
+})
+
+// LA SUITE DE LA BANQUE (v553) : six styles de plus. Le banc du haut les éprouve comme les autres
+// (chaque annonce, chaque format, faits denses et creux) ; ici, ce qui les distingue.
+describe("les six styles de la suite (v553)", () => {
+  const SUITE = ["bistrot", "kraft", "minuit", "tropique", "tribune", "gazette"]
+  it("sont dans la banque, après les vingt premiers, chacun avec sa palette, son public et un nom unique", () => {
+    expect(THEMES.map(t => t.id).slice(-6)).toEqual(SUITE)
+    expect(THEMES).toHaveLength(26)
+    expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
+    for (const id of SUITE) {
+      const t = themeDe(id)!
+      expect(t.palette, id).toBeTruthy()
+      expect(t.pourQui.length, id).toBeGreaterThan(10)
+      expect(t.description.length, id).toBeGreaterThan(30)
+      // Aucune palette de la suite ne répète le fond d'un style existant : ce sont des directions nouvelles.
+      expect(THEMES.filter(x => x.palette?.fond === t.palette!.fond).map(x => x.id), id).toEqual([id])
+    }
+  })
+  it("chacun est conseillé à au moins un métier", () => {
+    const lus = ["Bistrot du coin", "Épicerie fine", "Bar à cocktails", "Rhumerie", "Le Bar des Sports", "Librairie"].map(n => stylesConseilles({ nom: n, couleurs: RF.couleurs, photo: null } as never, [n]).map(c => c.id))
+    SUITE.forEach((id, i) => expect(lus[i], id).toContain(id))
   })
 })

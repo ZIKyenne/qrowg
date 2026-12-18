@@ -17,22 +17,26 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
-  { pour: "les bars à cocktails", motif: /\b(cocktails?|speakeasy|mixolog\w*)\b/, styles: ["palace", "neon", "galerie"] },
+  { pour: "les bars à cocktails", motif: /\b(cocktails?|speakeasy|mixolog\w*)\b/, styles: ["palace", "minuit", "neon"] },
   { pour: "les bars de nuit", motif: /\b(club|boite|discotheque|karaoke|lounge|nightclub)\b/, styles: ["neon", "billet", "soleil"] },
   { pour: "les caves et bars à vin", motif: /\b(cave|caviste|vins?|wine|oenoth\w*)\b/, styles: ["grand-cru", "palace", "galerie"] },
-  { pour: "les rooftops et bars d'été", motif: /\b(rooftop|plage|beach|paillote|guinguette)\b/, styles: ["soleil", "riviera", "neon"] },
+  { pour: "les bars à rhum et tiki bars", motif: /\b(rhum\w*|tiki|tropic\w*|caraib\w*|creole|antillais\w*)\b/, styles: ["tropique", "soleil", "pop"] },
+  { pour: "les rooftops et bars d'été", motif: /\b(rooftop|plage|beach|paillote|guinguette)\b/, styles: ["soleil", "tropique", "minuit"] },
+  { pour: "les bars sportifs", motif: /\b(sport\w*|match\w*|foot\w*|rugby|supporters?|stade|tribune)\b/, styles: ["tribune", "billet", "affiche"] },
   { pour: "les concerts et soirées", motif: /\b(concerts?|live|theatre|spectacles?|quiz|blind ?test)\b/, styles: ["billet", "affiche", "neon"] },
   { pour: "les bars et pubs", motif: /\b(bar|pub|tavern\w*|bieres?|beer|brewpub)\b/, styles: ["ardoise", "neon", "billet"] },
-  { pour: "les bistrots et brasseries", motif: /\b(bistrots?|bistro|brasserie|bouchon|estaminet|comptoir)\b/, styles: ["ardoise", "terroir", "editorial"] },
+  { pour: "les bistrots et brasseries", motif: /\b(bistrots?|bistro|brasserie|bouchon|estaminet|comptoir)\b/, styles: ["bistrot", "ardoise", "terroir"] },
   { pour: "les burgers et la street-food", motif: /\b(burgers?|smash|kebab|tacos|food ?truck|street ?food|snack|fast ?food|friterie)\b/, styles: ["snack", "affiche", "pop"] },
   { pour: "les pizzerias et la cuisine italienne", motif: /\b(pizz\w*|trattoria|osteria|italien\w*|pasta)\b/, styles: ["riviera", "affiche", "terroir"] },
-  { pour: "les boulangeries et épiceries fines", motif: /\b(boulang\w*|patisser\w*|fournil|epicerie|fromag\w*|primeur|traiteur|boucherie)\b/, styles: ["fournil", "terroir", "editorial"] },
+  { pour: "les épiceries et torréfacteurs", motif: /\b(epicerie|torref\w*|vrac|primeur|fromag\w*)\b/, styles: ["kraft", "terroir", "fournil"] },
+  { pour: "les boulangeries et traiteurs", motif: /\b(boulang\w*|patisser\w*|fournil|traiteur|boucherie)\b/, styles: ["fournil", "terroir", "editorial"] },
   { pour: "les brunchs et glaciers", motif: /\b(brunch|glac\w*|crepe\w*|creperie|gaufres?|bubble|donuts?)\b/, styles: ["pop", "retro", "soleil"] },
-  { pour: "les cafés", motif: /\b(cafe|coffee|torref\w*|salon de the|tea ?room)\b/, styles: ["editorial", "fournil", "suisse"] },
+  { pour: "les cafés", motif: /\b(cafe|coffee|salon de the|tea ?room)\b/, styles: ["editorial", "gazette", "fournil"] },
   { pour: "les tables gastronomiques", motif: /\b(gastronom\w*|bistronom\w*|fine dining)\b/, styles: ["galerie", "palace", "editorial"] },
   { pour: "les hôtels", motif: /\b(hotel|resort)\b/, styles: ["palace", "galerie", "editorial"] },
   { pour: "les coiffeurs et instituts", motif: /\b(coiff\w*|barbier|barber\w*|onglerie|esthetique|institut|spa)\b/, styles: ["salon", "suisse", "galerie"] },
-  { pour: "les boutiques", motif: /\b(boutique|concept ?store|librairie|fleuris\w*)\b/, styles: ["editorial", "suisse", "galerie"] },
+  { pour: "les librairies", motif: /\b(librairie|bouquin\w*|presse|journaux)\b/, styles: ["gazette", "editorial", "suisse"] },
+  { pour: "les boutiques", motif: /\b(boutique|concept ?store|fleuris\w*)\b/, styles: ["editorial", "suisse", "galerie"] },
   { pour: "les restaurants", motif: /\b(restaurant|resto|cuisine|table)\b/, styles: ["plein-cadre", "riviera", "ardoise"] },
 ]
 

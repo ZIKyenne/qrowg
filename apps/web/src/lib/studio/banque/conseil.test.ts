@@ -9,7 +9,14 @@ describe("conseil de styles", () => {
   it("lit le métier dans le nom, accents et majuscules compris, du plus précis au plus général", () => {
     expect(secteurLu(["Le Bar à Cocktails"])?.pour).toBe("les bars à cocktails")
     expect(secteurLu(["Boîte de nuit Le Moulin"])?.pour).toBe("les bars de nuit")
-    expect(secteurLu(["Boulangerie Dupont"])?.pour).toBe("les boulangeries et épiceries fines")
+    expect(secteurLu(["Boulangerie Dupont"])?.pour).toBe("les boulangeries et traiteurs")
+    // v553 : les métiers des six styles de la suite.
+    expect(secteurLu(["Épicerie fine Chez Lulu"])?.pour).toBe("les épiceries et torréfacteurs")
+    expect(secteurLu(["Le Bar des Sports"])?.pour).toBe("les bars sportifs")
+    expect(secteurLu(["Rhumerie La Case"])?.pour).toBe("les bars à rhum et tiki bars")
+    expect(secteurLu(["Librairie du Passage"])?.pour).toBe("les librairies")
+    // Un restaurant « du Marché » reste un restaurant : le mot seul ne fait pas une épicerie.
+    expect(secteurLu(["Restaurant du Marché"])?.pour).toBe("les restaurants")
     expect(secteurLu(["Pizzeria Da Marco"])?.pour).toBe("les pizzerias et la cuisine italienne")
     expect(secteurLu(["Le Café des Arts"])?.pour).toBe("les cafés")
     expect(secteurLu(["The Red Fish"])).toBeNull()

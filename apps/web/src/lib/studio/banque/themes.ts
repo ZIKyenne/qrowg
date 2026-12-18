@@ -5,33 +5,14 @@
 // les couleurs et la police de la PAGE (« Encadrée », « Directe » : les modèles
 // d'origine, refaits ici en v520). Un thème se décline seul sur les
 // sept annonces et les quatre formats (composition.ts) : pour en ajouter un,
-// il suffit d'une entrée ici. Les décors n'emploient que des rôles de couleur
+// il suffit d'une entrée ici — ou dans themesSuite.ts (v553), où la banque continue. Les décors n'emploient que des rôles de couleur
 // (jamais une valeur libre) et restent dans le cadre. Module PUR.
 
 import { FORMATS, type Element, type FormatId, type Role } from "../scene"
 import type { CtxDecor, StyleTexte, Theme, RoleTexte } from "./composition"
 
-const A = (f: FormatId) => FORMATS[f].w / FORMATS[f].h
-type Deco = Omit<Element, "libelle" | "decor" | "verrouille"> & { libelle?: string }
-const D = (e: Deco): Element => ({ libelle: "Décor", ...e, decor: true, verrouille: true })
-/** Un disque : centre (cx, cy) et rayon en fraction de la LARGEUR. */
-const rond = (id: string, f: FormatId, cx: number, cy: number, r: number, o: Partial<Element>): Element =>
-  D({ id, genre: "cadre", x: cx - r, y: cy - r * A(f), w: 2 * r, h: 2 * r * A(f), rayon: r, ...o })
-/** Un losange (carré tourné), côté en fraction de la largeur. */
-const losange = (id: string, f: FormatId, cx: number, cy: number, c: number, fond: Role): Element =>
-  D({ id, genre: "pastille", x: cx - c / 2, y: cy - (c / 2) * A(f), w: c, h: c * A(f), fond, rotation: 45 })
-/** Un dessin de la bibliothèque (`dessins.ts`), dans un carré : centre (cx, cy), côté en fraction de la LARGEUR. */
-const dessin = (id: string, f: FormatId, cx: number, cy: number, cote: number, designation: string, couleur: Role, o: Partial<Element> = {}): Element =>
-  D({ id, genre: "dessin", dessin: designation, couleur, x: cx - cote / 2, y: cy - (cote / 2) * A(f), w: cote, h: cote * A(f), ...o })
-/** Un cadre rectangulaire entre les bornes verticales données. */
-const cadre = (id: string, x: number, y0: number, y1: number, o: Partial<Element>): Element =>
-  D({ id, genre: "cadre", x, y: y0, w: 1 - 2 * x, h: y1 - y0, ...o })
-
-const ST = (police: StyleTexte["police"], taille: number, couleur: Role, o: Partial<StyleTexte> = {}): StyleTexte => ({ police, taille, couleur, ...o })
-type Textes = Record<RoleTexte, StyleTexte>
-
-/** Les bornes d'un cadre plein format : la story garde ses bandeaux, l'A4 et le post leurs marges. */
-const bornes = (c: CtxDecor, marge: number) => c.plein ?? ({ y0: Math.max(0.025, c.haut - marge), y1: Math.min(0.975, c.bas + marge) })
+import { A, D, rond, losange, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
+import { THEMES_SUITE } from "./themesSuite"
 
 // ── Aux couleurs de la page : Encadrée ───────────────────────────────────────
 // Ni palette ni polices : la page les donne. Les couleurs d'une page sont libres ;
@@ -732,4 +713,4 @@ const salon: Theme = {
   },
 }
 
-export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon]
+export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon, ...THEMES_SUITE]
