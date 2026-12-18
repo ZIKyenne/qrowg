@@ -718,3 +718,26 @@ describe("la photo en fond de la story de rappel (v551)", () => {
     }
   })
 })
+
+// L'ÉCRAN 16:9 SANS PHOTO (v552) : les deux marges prennent le FOND du style, l'écran se lit d'un seul
+// tenant au lieu d'un carré collé entre deux bandes. Pop (son bandeau s'arrête au bord du carré) et
+// Coucher de soleil (fond en dégradé) gardent leurs marges d'avant (propriétaire, 18 déc.).
+describe("les marges de l'écran 16:9 sans photo (v552)", () => {
+  const AUTREMENT = ["pop", "soleil"]
+  it("dix-huit styles : des marges à la couleur du fond ; Pop et Coucher de soleil : leur surface", () => {
+    expect(THEMES.filter(t => t.ecran).map(t => t.id).sort()).toEqual(AUTREMENT)
+    for (const t of THEMES) for (const usage of ["soiree", "programme"] as const) {
+      const s = sceneDuProjet(modele(`${t.id}-${usage}`, usage)!, "paysage", faits(usage, "paysage", DENSE[usage]), RF)
+      const marges = s.elements.filter(x => x.id === "d_marge_g" || x.id === "d_marge_d")
+      expect(marges, `${t.id} ${usage}`).toHaveLength(2)
+      for (const m of marges) {
+        if (AUTREMENT.includes(t.id)) expect(m.fond, `${t.id} ${usage}`).not.toBe(s.fond)
+        else expect(m.fond, `${t.id} ${usage}`).toBe(s.fond)
+      }
+      // Les deux marges encadrent le carré, sans le recouvrir : de bord à bord, la hauteur entière.
+      const [g, d] = marges
+      expect([g.x, g.y, g.h, Math.round(d.x + d.w), d.h], t.id).toEqual([0, 0, s.h, s.w, s.h])
+      expect(Math.round(d.x - (g.x + g.w)), t.id).toBe(s.h)
+    }
+  })
+})

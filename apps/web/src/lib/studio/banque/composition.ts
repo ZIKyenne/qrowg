@@ -131,6 +131,8 @@ export type Theme = {
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
+  /** La couleur des deux marges de l'écran 16:9 sans photo. Par défaut le FOND du style : l'écran se lit d'un seul tenant (v552). */
+  ecran?: Role
   picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
   /** Soirée : la date passe au-dessus du titre. */
   dateEnTete?: boolean
@@ -239,7 +241,7 @@ const effetDeLaPhoto = (t: Pick<Theme, "photoEffet">, opts: OptionsDeDisposition
  * L'ÉCRAN 16:9 (v530) : l'annonce est composée comme le carré — mêmes règles, mêmes
  * tailles relatives, même décor — puis posée dans l'écran. Avec une photo, elle la
  * laisse prendre toute la gauche, de bord à bord ; sans photo (ou en médaillon),
- * elle se tient au centre, entre deux marges de la couleur de surface du style.
+ * elle se tient au centre, entre deux marges à la couleur du fond du style (`ecran` pour en changer).
  * Tout ce qui se mesure en fraction de la largeur (abscisses, corps, traits,
  * arrondis) est remis à l'échelle du carré.
  */
@@ -259,7 +261,7 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
     // Posée APRÈS l'annonce : un décor qui déborde du carré s'arrête au bord de la photo, comme au bord du carré.
     return [...carre, { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: x0, h: 1, ...(effet ? { effet } : {}) }]
   }
-  const marge = (id: string, x: number): Element => ({ id, libelle: "Marge de l'écran", genre: "cadre", x, y: 0, w: x0, h: 1, fond: "surface", decor: true, verrouille: true })
+  const marge = (id: string, x: number): Element => ({ id, libelle: "Marge de l'écran", genre: "cadre", x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true })
   // Les marges viennent APRÈS : elles coupent net le décor qui déborde du carré.
   return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
 }

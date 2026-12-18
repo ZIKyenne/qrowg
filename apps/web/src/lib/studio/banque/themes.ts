@@ -283,7 +283,7 @@ const pop: Theme = {
   },
   etiquette: { forme: "pastille", fond: "accent" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "accent", photo: "haut",
-  cle: { forme: "macaron", dents: 14, fond: "accent", texte: "fond" }, calendrier: { bande: "accent" },
+  cle: { forme: "macaron", dents: 14, fond: "accent", texte: "fond" }, calendrier: { bande: "accent" }, ecran: "surface",
   picto: { couleur: "accent" },
   bandeau: { fond: "primaire", texte: "fond" },
   marge: { x: 0.12, y: 0.04 },
@@ -393,7 +393,7 @@ const soleil: Theme = {
   },
   etiquette: { forme: "contour", trait: "texte" },
   align: "center", vertical: "bas", liste: "colonnes", separateur: "discret", photo: "plein",
-  photosPossibles: ["bord"],
+  photosPossibles: ["bord"], ecran: "surface",
   // v545 : le soleil tient le haut, la composition reste en bas ; la date ou le prix en pilule pleine.
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   marge: { x: 0.11, y: 0.03 },
