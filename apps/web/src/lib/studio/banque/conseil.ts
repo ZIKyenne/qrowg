@@ -18,6 +18,12 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
   { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
+  { pour: "les salles de billard", motif: /\b(billards?|pool|snooker|flechettes?)\b/, styles: ["billard", "pub", "cuivre"] },
+  { pour: "les bowlings", motif: /\b(bowlings?|quilles|laser ?game)\b/, styles: ["bowling", "retro", "arcade"] },
+  { pour: "les karaokés", motif: /\b(karaokes?|micro ouvert|scene ouverte)\b/, styles: ["karaoke", "neon", "billet"] },
+  { pour: "les salles de sport", motif: /\b(fitness|musculation|crossfit|yoga|pilates|salle de sport|gym\w*|coach\w*)\b/, styles: ["tonus", "suisse", "affiche"] },
+  { pour: "les soirées quiz", motif: /\b(quiz|quizz|blind ?tests?|culture generale)\b/, styles: ["quiz", "billet", "affiche"] },
+  { pour: "les brunchs", motif: /\b(brunchs?|petits?[ -]dejeuners?|breakfast)\b/, styles: ["brunch", "pop", "retro"] },
   { pour: "les diners et tables américaines", motif: /\b(diner|american\w*|americain\w*|milkshakes?|hot ?dogs?|pancakes?)\b/, styles: ["diner", "snack", "pop"] },
   { pour: "les tables indiennes", motif: /\b(indien\w*|curry|tandoori|naans?|pakistanais\w*|sri ?lankais\w*|masala|thali)\b/, styles: ["curry", "zellige", "soleil"] },
   { pour: "les tavernes grecques", motif: /\b(grec|grecque|gyros|souvlaki|taverna|ouzo)\b/, styles: ["egee", "riviera", "mariniere"] },

@@ -7,10 +7,9 @@ import { THEMES_DE_TABLE } from "./themesDeTable"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles de table (v570)", () => {
   const TABLE = ["diner", "curry", "egee", "basque", "bubble", "wax"]
-  it("ferment la banque : soixante-huit styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("entrent dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DE_TABLE.map(t => t.id)).toEqual(TABLE)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(TABLE)
-    expect(THEMES).toHaveLength(68)
+    expect(THEMES.map(t => t.id).slice(62, 68)).toEqual(TABLE)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of TABLE) {
