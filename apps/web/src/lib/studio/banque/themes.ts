@@ -54,6 +54,8 @@ const encadree: Theme = {
   etiquette: { forme: "texte" },
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   filet: { couleur: "primaire", largeur: 0.16, epaisseur: 0.003 },
+  // v546 : la date ou le prix dans un cartouche, comme le cadre du style.
+  cle: { forme: "encadre", trait: "primaire" },
   marge: { x: 0.13, y: 0.04 },
   decor: (_f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -321,6 +323,8 @@ const suisse: Theme = {
   photosPossibles: ["plein", "bord"],
   calendrier: {},
   miseEnPage: "ecarte", coupure: "avant-titre",
+  // v546 : le prix, ou la date hors soirée, sur un aplat franc.
+  cle: { forme: "plein", fond: "primaire", texte: "fond" },
   marge: { x: 0.08, y: 0.03 },
   // Hors story, le carré et son filet occupent le haut : l'étiquette commence dessous.
   reserve: f => (f === "story" || f === "rappel" ? {} : { haut: 0.16 * A(f) + 0.02 }),
@@ -712,6 +716,8 @@ const salon: Theme = {
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "medaillon",
   photosPossibles: ["plein", "bord"],
   filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.002 },
+  // v546 : la date ou le prix dans une pilule au filet fin.
+  cle: { forme: "encadre", trait: "primaire", pilule: true },
   marge: { x: 0.12, y: 0.05 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)

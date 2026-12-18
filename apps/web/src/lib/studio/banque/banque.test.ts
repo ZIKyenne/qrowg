@@ -258,7 +258,7 @@ describe("les mises en page", () => {
   })
 
   it("la date ou le prix en bloc : le texte est dans sa boîte et s'y lit à 4,5:1", () => {
-    for (const [id, usage, champ] of [["fournil", "plat", "prix"], ["retro", "soiree", "date_phrase"], ["snack", "cocktail", "prix"], ["ardoise", "plat", "prix"], ["terroir", "fermeture", "reouverture"], ["billet", "fermeture", "reouverture"]] as const) {
+    for (const [id, usage, champ] of [["encadree", "plat", "prix"], ["suisse", "plat", "prix"], ["salon", "soiree", "date_phrase"], ["fournil", "plat", "prix"], ["retro", "soiree", "date_phrase"], ["snack", "cocktail", "prix"], ["ardoise", "plat", "prix"], ["terroir", "fermeture", "reouverture"], ["billet", "fermeture", "reouverture"]] as const) {
       for (const f of ["story", "post", "a4"] as const) {
         const s = scene(id, usage, f)
         const boite = el(s, "cle_fond"), t = el(s, champ)
@@ -270,7 +270,9 @@ describe("les mises en page", () => {
       }
     }
     // Un style sans bloc n'en pose pas.
-    expect(scene("grand-cru", "plat", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
+    expect(scene("editorial", "programme", "post").elements.some(x => x.id === "cle_fond")).toBe(false)
+    // v546 : restent sans bloc, par choix du propriétaire (18 déc.) ou parce que la date vit dans une colonne.
+    expect(THEMES.filter(t => !t.cle).map(t => t.id).sort()).toEqual(["directe", "editorial", "galerie", "grand-cru"])
   })
 
   it("le titre sur sa bande : de bord à bord, le titre dedans et lisible", () => {
