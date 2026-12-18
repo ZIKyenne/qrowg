@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Modal } from "@/components/ui/Modal"
+import { Input } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
@@ -22,6 +23,7 @@ import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { COLLECTIONS, collectionDes, modele, modelesDeLUsage, sceneDuProjet, type Collection } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
 import { stylesConseilles } from "@/lib/studio/banque/conseil"
+import { stylesTrouves } from "@/lib/studio/banque/recherche"
 import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
@@ -80,6 +82,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   // Seulement une ambiance qui existe encore : un filtre d'avant un déploiement viderait la grille.
   useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && COLLECTIONS.some(c => ambianceDe(c) === f)) setFiltreBrut(f) }, [])
   const setFiltre = (f: string) => { setFiltreBrut(f); ecrire("studio:filtre-styles", f, "onglet") }
+  // v556 : trente-huit styles ne se parcourent plus d'un coup d'œil — on cherche un nom, un métier, une ambiance.
+  const [cherche, setCherche] = useState("")
+  const enRecherche = cherche.trim() !== ""
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
   // Téléphone : deux colonnes, une miniature par style (16 cartes empilées
@@ -91,7 +96,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
   const rangConseil = (c: Collection) => { const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
   // Tri stable : les conseillés d'abord (dans l'ordre du conseil), le reste dans l'ordre de la banque.
-  const visibles = COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
+  // Une recherche parcourt TOUTE la banque (le filtre d'ambiance s'efface le temps qu'elle dure) et donne son propre ordre.
+  const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
     .map((c, i) => ({ c, i })).sort((a, b) => rangConseil(a.c) - rangConseil(b.c) || a.i - b.i).map(x => x.c)
 
   async function choisir(c: Collection) {
@@ -108,7 +114,14 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {/* Pas de paragraphe d'introduction : les cartes parlent d'elles-mêmes, les
           conseillés sont en tête et portent leur badge. Une seule ligne de filtres, petits. */}
-      <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
+      <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" />
+      {enRecherche && (
+        <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          {visibles.length === 0 ? "Aucun style ne correspond. Essayez un métier (pizzeria, pub, glacier) ou une ambiance (festif, élégant)." : visibles.length === 1 ? "1 style trouvé" : `${visibles.length} styles trouvés`}
+          <Button size="sm" variant="ghost" onClick={() => setCherche("")}>Voir tous les styles</Button>
+        </p>
+      )}
+      {!enRecherche && <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
         {ambiances.map(a => {
           const n = a === "Tous" ? COLLECTIONS.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
           const actif = filtre === a
@@ -119,7 +132,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
             </button>
           )
         })}
-      </div>
+      </div>}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(100%, 240px), 1fr))", gap: compact ? 8 : 10 }}>
         {visibles.map(c => {
           const estActuel = actuel?.id === c.id
@@ -146,8 +159,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />
                 </div>
               </button>
-              <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0 }}>
-                <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: 1 }}>
+              <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0, flexWrap: "wrap" }}>
+                {/* Un badge long (« Chaleureux ») passait sous les boutons : le nom a sa ligne, les boutons la leur. */}
+                <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                     {estActuel ? <Badge tone="accent">Votre style</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
