@@ -7,10 +7,9 @@ import { THEMES_DE_LOISIR } from "./themesDeLoisir"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles de loisir (v571)", () => {
   const LOISIR = ["billard", "bowling", "brunch", "karaoke", "tonus", "quiz"]
-  it("ferment la banque : soixante-quatorze styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("entrent dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DE_LOISIR.map(t => t.id)).toEqual(LOISIR)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(LOISIR)
-    expect(THEMES).toHaveLength(74)
+    expect(THEMES.map(t => t.id).slice(68, 74)).toEqual(LOISIR)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of LOISIR) {

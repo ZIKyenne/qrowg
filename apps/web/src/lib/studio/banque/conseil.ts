@@ -18,6 +18,12 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
   { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
+  { pour: "les poissonneries", motif: /\b(poissonn\w*|ecaill\w*|maree|crustaces?|coquillages?)\b/, styles: ["maree", "mariniere", "riviera"] },
+  { pour: "les boucheries et rôtisseries", motif: /\b(boucher\w*|charcut\w*|rotisser\w*|viandes?|grillades?)\b/, styles: ["boucher", "bistrot", "terroir"] },
+  { pour: "les chocolatiers", motif: /\b(chocolat\w*|cacao|pralin\w*)\b/, styles: ["cacao", "dragee", "palace"] },
+  { pour: "les primeurs et maraîchers", motif: /\b(primeurs?|maraicher\w*|fruits et legumes|amap|producteurs?)\b/, styles: ["cagette", "kraft", "terroir"] },
+  { pour: "les fleuristes", motif: /\b(fleuris\w*|fleurs?|bouquets?|pepinier\w*)\b/, styles: ["petale", "jardin", "dragee"] },
+  { pour: "les fromagers", motif: /\b(fromag\w*|cremer\w*|affineurs?)\b/, styles: ["fromager", "terroir", "kraft"] },
   { pour: "les salles de billard", motif: /\b(billards?|pool|snooker|flechettes?)\b/, styles: ["billard", "pub", "cuivre"] },
   { pour: "les bowlings", motif: /\b(bowlings?|quilles|laser ?game)\b/, styles: ["bowling", "retro", "arcade"] },
   { pour: "les karaokés", motif: /\b(karaokes?|micro ouvert|scene ouverte)\b/, styles: ["karaoke", "neon", "billet"] },
