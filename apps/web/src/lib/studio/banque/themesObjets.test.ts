@@ -7,10 +7,9 @@ import { THEMES_OBJETS } from "./themesObjets"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles partis d'un objet (v561)", () => {
   const OBJETS = ["ticket", "cinema", "jardin", "calepin", "metro", "atelier"]
-  it("ferment la banque : quarante-quatre styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("sont dans la banque, chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_OBJETS.map(t => t.id)).toEqual(OBJETS)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(OBJETS)
-    expect(THEMES).toHaveLength(44)
+    expect(THEMES.map(t => t.id).slice(38, 44)).toEqual(OBJETS)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of OBJETS) {

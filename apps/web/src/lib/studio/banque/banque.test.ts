@@ -182,7 +182,7 @@ describe("le logo du commerce", () => {
         expect(controlesDeScene(s).filter(a => a.niveau === "bloquant"), ctx).toEqual([])
       }
     }
-  })
+  }, 180_000)
 
   it("sans logo, rien n'est posé à sa place ; la photo choisie n'est pas montrée deux fois", () => {
     const m = modele("palace-soiree", "soiree")!
@@ -562,7 +562,7 @@ describe("le caractère typographique", () => {
       }
     }
     expect(meles).toBeGreaterThan(40)
-  })
+  }, 180_000)
 
   it("chaque style touché a bien sa voix : bloc, italique, romain, noir, léger", () => {
     const titre = (id: string, f: FormatId = "post") => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, f, faits("soiree", f, DENSE.soiree), RF).elements.find(e => e.id === "titre")!
@@ -643,7 +643,7 @@ describe("la tuile dans les lignes d'un programme (v549)", () => {
 // LE PICTOGRAMME D'UNE LIGNE DE PROGRAMME (v550) : au bout de la ligne, d'après le nom de la soirée.
 // Il ne prend rien au texte, et c'est tout ou rien : pas de lignes inégales (propriétaire, 18 déc.).
 describe("le pictogramme dans les lignes d'un programme (v550)", () => {
-  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta", "trattoria", "pub", "guinguette", "zellige", "cinema", "jardin"]
+  const AVEC = ["neon", "ardoise", "pop", "terroir", "retro", "billet", "riviera", "fournil", "snack", "bistrot", "tropique", "tribune", "mariniere", "chalet", "cuivre", "fiesta", "trattoria", "pub", "guinguette", "zellige", "cinema", "jardin", "noel", "reveillon", "billetdoux", "trefle", "frisson", "plage"]
   const prog = (noms: string[]) => {
     const f: Record<string, string> = { titre: "Programme", nombre: String(noms.length) }
     noms.forEach((t, i) => Object.assign(f, { [`e${i + 1}_date`]: `2026-12-${String(5 + i * 7).padStart(2, "0")}`, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))

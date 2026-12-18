@@ -15,6 +15,7 @@ import { A, D, rond, losange, dessin, cadre, ST, bornes, type Textes } from "./o
 import { THEMES_SUITE } from "./themesSuite"
 import { THEMES_DU_MONDE } from "./themesDuMonde"
 import { THEMES_OBJETS } from "./themesObjets"
+import { THEMES_DE_SAISON } from "./themesDeSaison"
 
 // ── Aux couleurs de la page : Encadrée ───────────────────────────────────────
 // Ni palette ni polices : la page les donne. Les couleurs d'une page sont libres ;
@@ -715,4 +716,4 @@ const salon: Theme = {
   },
 }
 
-export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon, ...THEMES_SUITE, ...THEMES_DU_MONDE, ...THEMES_OBJETS]
+export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon, ...THEMES_SUITE, ...THEMES_DU_MONDE, ...THEMES_OBJETS, ...THEMES_DE_SAISON]
