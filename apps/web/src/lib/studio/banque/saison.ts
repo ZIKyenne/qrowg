@@ -59,6 +59,23 @@ export function saisonsDe(annee: number): readonly Saison[] {
   ]
 }
 
+/** Un rendez-vous du calendrier : son jour (AAAA-MM-JJ), son nom, et le style de saison qui va avec. */
+export type RendezVous = { jour: string; nom: string; style: string }
+
+/** Les rendez-vous d'un mois (« 2026-12 »), dans l'ordre des jours (v569). Vide si le mois est illisible. */
+export function rendezVousDuMois(mois: string): RendezVous[] {
+  const m = /^(\d{4})-(\d{2})$/.exec(mois)
+  if (!m) return []
+  const annee = +m[1], paques = paquesDe(annee)
+  const tous: readonly (readonly [JourDeLAn, string, string])[] = [
+    [[1, 1], "Nouvel An", "reveillon"], [[2, 14], "Saint-Valentin", "billetdoux"], [decale(annee, paques, -47), "Mardi gras", "carnaval"],
+    [[3, 17], "Saint-Patrick", "trefle"], [paques, "Pâques", "paques"], [[6, 21], "Fête de la musique", "fanfare"], [[7, 14], "14 Juillet", "tricolore"],
+    [[10, 31], "Halloween", "frisson"], [troisiemeJeudiDeNovembre(annee), "Beaujolais nouveau", "primeur"], [[12, 25], "Noël", "noel"], [[12, 31], "Réveillon du Nouvel An", "reveillon"],
+  ]
+  const deux = (n: number) => String(n).padStart(2, "0")
+  return tous.filter(([[mm]]) => mm === +m[2]).map(([[mm, jj], nom, style]) => ({ jour: `${annee}-${deux(mm)}-${deux(jj)}`, nom, style })).sort((a, b) => a.jour.localeCompare(b.jour))
+}
+
 const rang = ([mois, jour]: JourDeLAn) => mois * 100 + jour
 
 /** Le style de saison d'un jour civil (mois de 1 à 12), ou `null` hors période. */

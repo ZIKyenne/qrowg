@@ -5,7 +5,7 @@
 // StudioAccueil en v528 (finition), sans changement de comportement.
 
 import { useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input, Textarea, Select } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
@@ -80,11 +80,15 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
   const [usage, setUsage] = useState<Usage>("soiree")
   const annonce = ANNONCES.find(a => a.usage === usage)!
   // Depuis la page quand elle sait le faire (les vraies dates, tenues à jour) ; sinon à la main.
-  const [source, setSource] = useState<"page" | "main">(pages.length ? "page" : "main")
+  // v569 : un lien du calendrier (« Noël — créer l'annonce ») arrive avec son style, qui passe avant le style habituel.
+  // Il ouvre la saisie à la main : c'est là que le style se choisit (une annonce tirée de la page prend le style des réglages).
+  const styleDemande = useSearchParams()?.get("style") ?? null
+  const [source, setSource] = useState<"page" | "main">(pages.length && !styleDemande ? "page" : "main")
   const sourceEffective: "page" | "main" = !annonce.page || !pages.length ? "main" : !annonce.main ? "page" : source
   const modeleDe = (u: Usage) => {
+    const demande = styleDemande ? modelesDeLUsage(u).find(x => x.theme === styleDemande)?.id : undefined
     const prefere = modelesParDefaut?.[u]
-    return prefere && modele(prefere, u) ? prefere : modelesDeLUsage(u)[0].id
+    return demande ?? (prefere && modele(prefere, u) ? prefere : modelesDeLUsage(u)[0].id)
   }
   const [modeleId, setModeleId] = useState(modeleDe("soiree"))
   const [avecQr, setAvecQr] = useState(false)
@@ -96,6 +100,13 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
   // le temps de la visite, et revient si l'on y retourne.
   const saisies = useRef<Partial<Record<Usage, Record<string, string>>>>({})
   const [styleOuvert, setStyleOuvert] = useState(false)
+  // Le lien est suivi alors que l'onglet est déjà ouvert : le style demandé est pris sans recharger.
+  useEffect(() => {
+    if (!styleDemande) return
+    const id = modelesDeLUsage(usage).find(x => x.theme === styleDemande)?.id
+    if (id) { setModeleId(id); setSource("main") }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [styleDemande])
   const choisir = (u: Usage) => {
     if (u === usage) return
     saisies.current[usage] = faits

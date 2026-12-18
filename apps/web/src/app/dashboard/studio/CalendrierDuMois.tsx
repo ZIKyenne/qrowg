@@ -13,6 +13,8 @@ import { Button, ButtonLink } from "@/components/ui/Button"
 import { useToast } from "@/components/Toast"
 import { jourEcrit } from "@/lib/studio/modeles"
 import { moisDuCalendrier, moisVoisin, resumeDuMois, ORDRE_DES_ETATS, type CreationDuCalendrier, type EcheanceDuCalendrier, type EtatDuJour, type JourDuMois, type Manque } from "@/lib/studio/calendrier"
+import { rendezVousDuMois } from "@/lib/studio/banque/saison"
+import { themeDe } from "@/lib/studio/banque"
 import { preparerDepuisLaPage } from "./actionsDuCompte"
 
 const MOT: Record<EtatDuJour, string> = { manque: "Sans annonce", bloque: "À vérifier", a_publier: "À publier", publie: "Publiée" }
@@ -44,6 +46,8 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
   const porteurs = jours.filter(j => j.entrees.length)
   const montre = porteurs.find(j => j.jour === choisi) ?? porteurs.find(j => !j.passe) ?? porteurs[0] ?? null
   const resume = resumeDuMois(vue.compte)
+  // v569 : les fêtes du mois encore à venir, chacune avec le style de saison qui va avec.
+  const rendezVous = rendezVousDuMois(vue.mois).filter(r => r.jour >= aujourdhui)
   const aller = (pas: number) => { const m = moisVoisin(mois, pas); if (m) { setMois(m); setChoisi(null) } }
 
   const preparer = async (m: Manque) => {
@@ -111,6 +115,23 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
           </div>
         )}
       </div>
+
+      {rendezVous.length > 0 && (
+        <div className="qd-carte studio-cal__carte" data-rendez-vous={vue.mois}>
+          <h3 style={{ margin: 0, fontSize: 14 }}>Rendez-vous du mois</h3>
+          <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+            {rendezVous.map((r, i) => (
+              <li key={r.jour + r.style} className="studio-cal__ligne" style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
+                <span style={{ flex: "1 1 150px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>{r.nom}</span>
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{majuscule(jourEcrit(r.jour))} · style « {themeDe(r.style)?.nom ?? r.style} »</span>
+                </span>
+                <ButtonLink href={`/dashboard/studio?onglet=creer&style=${r.style}`} size="sm" variant="secondary">Créer l'annonce</ButtonLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <ul className="studio-cal__legende" aria-label="Légende">
         {ORDRE_DES_ETATS.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}

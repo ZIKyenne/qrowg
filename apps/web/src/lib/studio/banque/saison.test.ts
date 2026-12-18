@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { saisonsDe, styleDeSaison, styleDeSaisonLe, paquesDe, troisiemeJeudiDeNovembre } from "./saison"
+import { saisonsDe, rendezVousDuMois, styleDeSaison, styleDeSaisonLe, paquesDe, troisiemeJeudiDeNovembre } from "./saison"
 import { THEMES, themeDe } from "./index"
 import { stylesTrouves } from "./recherche"
 import { THEMES_DE_SAISON } from "./themesDeSaison"
@@ -58,6 +58,21 @@ describe("le style de saison (v565, dates mobiles en v567)", () => {
     // 2027 : Pâques tôt (28 mars) — la Saint-Patrick garde ses jours, Pâques prend la suite.
     expect(styleDeSaison(2027, 3, 16)?.id).toBe("trefle")
     expect(styleDeSaison(2027, 3, 18)?.id).toBe("paques")
+  })
+  it("les rendez-vous d'un mois : le bon jour, le bon style, dans l'ordre (v569)", () => {
+    expect(rendezVousDuMois("2026-12")).toEqual([{ jour: "2026-12-25", nom: "Noël", style: "noel" }, { jour: "2026-12-31", nom: "Réveillon du Nouvel An", style: "reveillon" }])
+    expect(rendezVousDuMois("2027-02").map(r => r.jour + " " + r.style)).toEqual(["2027-02-09 carnaval", "2027-02-14 billetdoux"])
+    expect(rendezVousDuMois("2027-03").map(r => r.jour + " " + r.style)).toEqual(["2027-03-17 trefle", "2027-03-28 paques"])
+    expect(rendezVousDuMois("2027-11").map(r => r.jour)).toEqual(["2027-11-18"])
+    expect(rendezVousDuMois("2027-05")).toEqual([])
+    expect(rendezVousDuMois("n'importe quoi")).toEqual([])
+    // Chaque rendez-vous nomme un style qui existe, et tombe dans la période où ce style est proposé.
+    for (let mm = 1; mm <= 12; mm++) for (const r0 of rendezVousDuMois(`2027-${String(mm).padStart(2, "0")}`)) {
+      expect(themeDe(r0.style), r0.nom).toBeTruthy()
+      // (Une période, pas forcément celle qui l'emporte ce jour-là : en 2027, Mardi gras tombe pendant la quinzaine de la Saint-Valentin.)
+      const j = r(([+r0.jour.slice(5, 7), +r0.jour.slice(8, 10)]))
+      expect(saisonsDe(2027).some(x => x.id === r0.style && j >= r(x.du) && j <= r(x.au)), r0.nom).toBe(true)
+    }
   })
   it("hors période, rien : la galerie garde son ordre", () => {
     for (const [m, j] of [[1, 2], [1, 20], [5, 1], [6, 9], [9, 1], [10, 10], [11, 1]] as const) expect(styleDeSaison(2027, m, j), `${j}/${m}`).toBeNull()
