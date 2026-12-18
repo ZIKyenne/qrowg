@@ -685,3 +685,36 @@ describe("le pictogramme dans les lignes d'un programme (v550)", () => {
     expect(vus).toBeGreaterThan(0)
   })
 })
+
+// LA PHOTO SUR LA STORY DE RAPPEL (v551). À sa place habituelle, elle prenait 15 à 43 % à « Ce soir »
+// (mesuré, 20 styles × 4 places). Elle passe donc EN FOND, sous un voile épais, sans rien prendre au
+// texte — dans les seuls styles qui savent porter une photo plein cadre (propriétaire, 18 déc.).
+describe("la photo en fond de la story de rappel (v551)", () => {
+  const EN_FOND = ["affiche", "editorial", "galerie", "neon", "plein-cadre", "salon", "soleil", "suisse"]
+  const rappel = (id: string, plus: Record<string, string> = {}) => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, "rappel", { ...faits("soiree", "rappel", DENSE.soiree), ...plus }, RF)
+  const PHOTO = "https://exemple.test/photo.jpg"
+  const texte = (s: ReturnType<typeof rappel>, id: string) => { const e = s.elements.find(x => x.id === id); return e && e.genre === "texte" ? `${e.taille}/${e.couleur}/${e.x}/${e.y}` : "" }
+
+  it("huit styles la portent en fond, sous le voile, et le texte ne bouge pas d'un pixel", () => {
+    for (const id of EN_FOND) for (const place of ["", "haut", "medaillon", "bord"]) {
+      const sans = rappel(id), avec = rappel(id, { photo: PHOTO, ...(place ? { photo_place: place } : {}) })
+      const iP = avec.elements.findIndex(x => x.id === "photo"), iV = avec.elements.findIndex(x => x.id === "d_voile")
+      const photo = avec.elements[iP]
+      expect(photo, `${id} ${place}`).toBeTruthy()
+      // Plein cadre, tout au fond, le voile juste au-dessus.
+      expect([photo.x, photo.y, photo.w, photo.h], id).toEqual([0, 0, avec.w, avec.h])
+      expect(iP, id).toBe(0)
+      expect(iV, id).toBe(1)
+      for (const t of ["rappel_titre", "titre", "rappel_heure", "infos"]) expect(texte(avec, t), `${id} ${t}`).toBe(texte(sans, t))
+      expect(controlesDeScene(avec), id).toEqual([])
+    }
+  })
+
+  it("les autres styles gardent un rappel sans photo", () => {
+    expect(THEMES.filter(t => t.photo === "plein" || (t.photosPossibles ?? []).includes("plein")).map(t => t.id).sort()).toEqual(EN_FOND)
+    for (const t of THEMES.filter(t => !EN_FOND.includes(t.id))) {
+      const s = rappel(t.id, { photo: PHOTO })
+      expect(s.elements.some(x => x.id === "photo" || x.id === "d_voile"), t.id).toBe(false)
+    }
+  })
+})

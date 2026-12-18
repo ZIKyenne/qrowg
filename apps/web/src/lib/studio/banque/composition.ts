@@ -280,6 +280,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   // déjà l'écart, la zone sûre est rendue entière au contenu.
   const marge = F.zoneHaut > 0 ? { x: marge0.x, y: Math.min(marge0.y, MARGE_Y_STORY) } : marge0
   const photo = !!opts.photo && !rappel && AVEC_PHOTO.includes(usage)
+  // LE RAPPEL (v551) : « Ce soir » doit rester géant. La photo n'y prend donc aucune place : elle passe
+  // en fond, sous un voile épais, dans les styles qui savent porter une photo plein cadre. Ailleurs, pas de photo.
+  const fondDuRappel = rappel && !!opts.photo && AVEC_PHOTO.includes(usage) && placesDePhoto(t).includes("plein")
   const place: PlaceDePhoto = placesDePhoto(t).includes(opts.photoPlace as PlaceDePhoto) ? opts.photoPlace as PlaceDePhoto : t.photo
   const effetPhoto = effetDeLaPhoto(t, opts)
   const laPhoto = (o: { x: number; y: number; w: number; h: number; rayon?: number }): Element => ({ id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", ...o, ...(effetPhoto ? { effet: effetPhoto } : {}) })
@@ -291,7 +294,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   const reserve0 = typeof t.reserve === "function" ? t.reserve(format) : t.reserve
   const reserve = { haut: reserve0?.haut ?? 0, bas: reserve0?.bas ?? 0 }
   let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
-  const decor = t.decor(format, { photo, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
+  const decor = t.decor(format, { photo: photo || fondDuRappel, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
   let vertical = t.vertical
   if (photo && place === "haut") {
     const ph = zone.h * (format === "post" ? 0.4 : 0.38)
@@ -318,6 +321,10 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     zone = { ...zone, y: zone.y + zone.h * 0.4, h: zone.h * 0.6 }
     vertical = "bas"
   }
+  if (fondDuRappel) decor.unshift(
+    laPhoto({ x: 0, y: 0, w: 1, h: 1 }),
+    { id: "d_voile", libelle: "Voile", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "fond", degrade: { vers: "fond", angle: 180, deOpacite: 0.76, versOpacite: 0.94 }, decor: true, verrouille: true },
+  )
 
   const echelleTheme = t.echelle ?? 1
   const align = t.align
