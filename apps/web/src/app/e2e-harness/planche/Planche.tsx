@@ -7,6 +7,7 @@ import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import { Apercu, faitsDExemple } from "@/app/dashboard/studio/GalerieDesStyles"
 import { IDENTITE, IDENTITE_2 } from "../studio/fixtures"
+import { FAITS_DENSES, SIGNATURE_DENSE } from "./faitsDenses"
 
 const LARGEUR: Record<FormatId, number> = { story: 96, rappel: 96, post: 150, a4: 120, carre: 150, paysage: 267 }
 
@@ -29,7 +30,7 @@ function photoDEssai(): string {
   return c.toDataURL("image/png")
 }
 
-export default function Planche({ style, logo, zoom = 1, photo, place, effet, claire, formats }: { style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string; /** L'autre page d'essai : fond clair. */ claire?: boolean; /** Seulement ces formats (« carre,paysage »). */ formats?: string }) {
+export default function Planche({ style, logo, zoom = 1, photo, place, effet, claire, formats, dense }: { /** Chaque annonce remplie au plus long (v563). */ dense?: boolean; style: string; logo?: boolean; zoom?: number; photo?: boolean; place?: string; effet?: string; /** L'autre page d'essai : fond clair. */ claire?: boolean; /** Seulement ces formats (« carre,paysage »). */ formats?: string }) {
   const [src, setSrc] = useState("")
   useEffect(() => { if (photo) setSrc(photoDEssai()) }, [photo])
   const avecPhoto = (f: Record<string, string>) => (src ? { ...f, photo: src, ...(place ? { photo_place: place } : {}), ...(effet ? { photo_effet: effet } : {}) } : f)
@@ -46,7 +47,7 @@ export default function Planche({ style, logo, zoom = 1, photo, place, effet, cl
               <span style={{ width: 90, fontSize: 11, flexShrink: 0 }}>{LIBELLE_USAGE[u]}</span>
               {formatsDansLOrdre(m.formats).filter(f => !formats || formats.split(",").includes(f)).map(f => (
                 <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={avecPhoto(faitsDExemple(u, identite))} largeur={(LARGEUR[f] ?? 120) * zoom} />
+                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={avecPhoto(dense ? { ...FAITS_DENSES[u], ...SIGNATURE_DENSE, logo: identite.logo } : faitsDExemple(u, identite))} largeur={(LARGEUR[f] ?? 120) * zoom} />
                   <figcaption style={{ fontSize: 9 }}>{FORMATS[f].libelle}</figcaption>
                 </figure>
               ))}

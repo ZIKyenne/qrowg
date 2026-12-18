@@ -8,8 +8,8 @@ import Planche from "./Planche"
 
 export const dynamic = "force-dynamic"
 
-export default async function E2EPlanche({ searchParams }: { searchParams?: Promise<{ style?: string; logo?: string; zoom?: string; photo?: string; place?: string; effet?: string; page?: string; formats?: string }> }) {
+export default async function E2EPlanche({ searchParams }: { searchParams?: Promise<{ style?: string; logo?: string; zoom?: string; photo?: string; place?: string; effet?: string; page?: string; formats?: string; dense?: string }> }) {
   if (!harnessAutorise()) notFound()
-  const { style, logo, zoom, photo, place, effet, page, formats } = (await searchParams) ?? {}
-  return <Planche style={style ?? ""} logo={logo === "1"} zoom={Math.min(4, Math.max(1, Number(zoom) || 1))} photo={photo === "1"} place={place} effet={effet} claire={page === "claire"} formats={formats} />
+  const { style, logo, zoom, photo, place, effet, page, formats, dense } = (await searchParams) ?? {}
+  return <Planche style={style ?? ""} logo={logo === "1"} zoom={Math.min(4, Math.max(1, Number(zoom) || 1))} photo={photo === "1"} place={place} effet={effet} claire={page === "claire"} formats={formats} dense={dense === "1"} />
 }
