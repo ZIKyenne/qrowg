@@ -233,19 +233,30 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
  */
 export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style", largeur = 60, titreMasque = false }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
   // Le style en cours reste sous les yeux : rangé loin dans le bandeau, on ne voyait pas lequel était pris.
+  const [cherche, setCherche] = useState("")
   const bandeau = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = bandeau.current?.querySelector<HTMLElement>('[aria-checked="true"]')
     const b = bandeau.current
-    if (el && b) b.scrollLeft = Math.max(0, el.offsetLeft - b.offsetLeft - 8)
-  }, [valeur, usage])
+    // Le style en cours n'est pas parmi les trouvés : la liste se relit depuis son début.
+    if (b) b.scrollLeft = el ? Math.max(0, el.offsetLeft - b.offsetLeft - 8) : 0
+  }, [valeur, usage, cherche])
   // Les styles qui vont avec la page d'abord ; le style en cours garde sa place dans la liste.
   const ordre = stylesConseilles(identite).map(c => c.id)
   const rang = (theme?: string) => { const i = theme ? ordre.indexOf(theme) : -1; return i < 0 ? ordre.length : i }
-  const modeles = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
+  const tous = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
+  // v559 : trente-huit vignettes à faire défiler — on cherche un nom, un métier, une ambiance (même moteur que la galerie).
+  const trouves = cherche.trim() ? stylesTrouves(cherche, COLLECTIONS).map(c => c.id) : null
+  const modeles = trouves ? trouves.map(id => tous.find(m => m.theme === id)).filter((m): m is (typeof tous)[number] => !!m) : tous
   return (
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <legend style={titreMasque ? { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } : { fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>
+      {tous.length > 12 && (
+        <div style={{ marginBottom: 8 }}>
+          <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" disabled={desactive} />
+          {trouves && modeles.length === 0 && <p role="status" style={{ margin: "6px 0 0", fontSize: 13, color: MUTED }}>Aucun style ne correspond. Essayez un métier (pizzeria, pub) ou une ambiance (festif, élégant).</p>}
+        </div>
+      )}
       <div ref={bandeau} role="radiogroup" aria-label={libelle} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
         {modeles.map(m => {
           const actif = m.id === valeur
