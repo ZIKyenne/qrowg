@@ -323,7 +323,7 @@ const suisse: Theme = {
   align: "left", vertical: "bas", liste: "colonnes", separateur: "texte", photo: "haut",
   photoEffet: "nb",
   photosPossibles: ["plein", "bord"],
-  calendrier: {},
+  calendrier: { lignes: ["story", "a4"] },
   miseEnPage: "ecarte", coupure: "avant-titre",
   // v546 : le prix, ou la date hors soirée, sur un aplat franc.
   cle: { forme: "plein", fond: "primaire", texte: "fond" },

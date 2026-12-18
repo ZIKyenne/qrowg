@@ -582,3 +582,59 @@ describe("le caractère typographique", () => {
     for (const id of ["neon", "terroir", "ardoise", "fournil"]) { const e = titre(id); expect(e.tailles, id).toBeUndefined(); expect(e.accent, id).toBeUndefined() }
   })
 })
+
+// LA PETITE TUILE D'UNE LIGNE DE PROGRAMME (v549). Mesurée sur Pop, Suisse et Billet : plus haute qu'une
+// ligne de texte, elle prenait 11 à 24 % au titre presque partout. Elle ne reste que là où elle ne coûte
+// rien (propriétaire, 18 déc.) : Suisse, en story et sur l'affiche, jusqu'à trois soirées.
+describe("la tuile dans les lignes d'un programme (v549)", () => {
+  const SOIREES = [["2026-12-05", "Concert acoustique"], ["2026-12-12", "Quiz musical"], ["2026-12-19", "Soirée années 80-90"], ["2026-12-26", "Blind test"]]
+  const prog = (n: number, plus: Record<string, string> = {}) => {
+    const f: Record<string, string> = { titre: "Programme de décembre", nombre: String(n) }
+    SOIREES.slice(0, n).forEach(([d, t], i) => Object.assign(f, { [`e${i + 1}_date`]: d, [`e${i + 1}_titre`]: t, [`e${i + 1}_heure`]: "21h", [`e${i + 1}_statut`]: "prevue" }))
+    return { ...f, ...plus }
+  }
+  const scene = (id: string, f: FormatId, n = 3, plus: Record<string, string> = {}) => sceneDuProjet(modele(`${id}-programme`, "programme")!, f, faits("programme", f, prog(n, plus)), RF)
+  const el = (s: ReturnType<typeof scene>, id: string) => s.elements.find(x => x.id === id)
+  const texte = (s: ReturnType<typeof scene>, id: string) => { const e = el(s, id); return e && e.genre === "texte" ? e.lignes.join(" ") : "" }
+
+  it("Suisse, story et affiche : la date de chaque ligne est une tuile, dite une seule fois, à gauche du nom", () => {
+    for (const f of ["story", "a4"] as const) {
+      const s = scene("suisse", f)
+      for (const i of [1, 2, 3]) {
+        const tuile = el(s, `l${i}_tuile`)!, nom = el(s, `l${i}_titre`)!
+        expect(tuile, `${f} ligne ${i}`).toBeTruthy()
+        expect(el(s, `l${i}_date`), `${f} ligne ${i}`).toBeUndefined()
+        expect(tuile.x + tuile.w, f).toBeLessThan(nom.x)
+        // Les trois morceaux de la date tiennent dans la tuile.
+        for (const m of ["sem", "num", "mois"]) {
+          const e = el(s, `l${i}_${m}`)!
+          expect(e.x, `${f} ${m}`).toBeGreaterThanOrEqual(tuile.x)
+          expect(e.x + e.w, `${f} ${m}`).toBeLessThanOrEqual(tuile.x + tuile.w + 0.01)
+          expect(e.y, `${f} ${m}`).toBeGreaterThanOrEqual(tuile.y - 0.01)
+          expect(e.y + e.h, `${f} ${m}`).toBeLessThanOrEqual(tuile.y + tuile.h + 0.01)
+        }
+      }
+      expect([texte(s, "l1_sem"), texte(s, "l1_num"), texte(s, "l1_mois")].map(x => x.toLowerCase()), f).toEqual(["sam.", "5", "déc."])
+      expect(texte(s, "l3_num"), f).toBe("19")
+    }
+  })
+
+  it("ne coûte rien au titre : au-delà de trois lignes, et sur les autres formats, la date reste écrite", () => {
+    for (const f of ["story", "a4"] as const) {
+      const s = scene("suisse", f, 4)
+      expect(s.elements.some(x => /^l\d+_tuile$/.test(x.id)), f).toBe(false)
+      expect(texte(s, "l1_date"), f).toMatch(/5/)
+    }
+    for (const f of ["post", "carre", "paysage"] as const) expect(scene("suisse", f).elements.some(x => /^l\d+_tuile$/.test(x.id)), f).toBe(false)
+    // Les autres styles à tuile calendrier ne la posent pas dans leurs lignes (Pop et Billet essayés puis retirés).
+    for (const id of ["pop", "billet", "affiche", "editorial"]) for (const f of ["story", "post", "a4"] as const)
+      expect(scene(id, f).elements.some(x => /^l\d+_tuile$/.test(x.id)), `${id} ${f}`).toBe(false)
+  })
+
+  it("une date qu'on ne sait pas lire reste un texte, sur sa ligne seulement", () => {
+    const s = scene("suisse", "story", 3, { e2_date: "bientôt" })
+    expect(el(s, "l2_tuile")).toBeUndefined()
+    expect(el(s, "l1_tuile")).toBeTruthy()
+    expect(el(s, "l3_tuile")).toBeTruthy()
+  })
+})

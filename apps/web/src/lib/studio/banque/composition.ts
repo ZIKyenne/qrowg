@@ -127,7 +127,7 @@ export type Theme = {
     /** Macaron : nombre de dents (0 ou absent : disque lisse). */ dents?: number
   }
   /** Soirée à date ferme (v517) : la date devient une tuile de calendrier (mois, jour, jour de la semaine), l'heure dessous. */
-  calendrier?: { fond?: Role; bande?: Role; /** Les seuls formats où la tuile se pose (absent : tous). Ailleurs, la date reste une phrase. */ formats?: readonly FormatId[] }
+  calendrier?: { fond?: Role; bande?: Role; /** Les seuls formats où la tuile se pose (absent : tous). Ailleurs, la date reste une phrase. */ formats?: readonly FormatId[]; /** Les formats où chaque ligne d'un programme porte sa petite tuile (absent : aucun), jusqu'à trois lignes. */ lignes?: readonly FormatId[] }
   /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
   bandeau?: { fond: Role; texte: Role; retrait?: number }
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
@@ -554,6 +554,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 : 0.72)
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
+    // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
+    const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
     // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
     const colA = carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
     const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
@@ -565,6 +567,29 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         const mB = mesurer(tB, stB, t.polices, wB * W, stB.taille * W * kB, 2)
         const mC = c && (!textes || tC.trim()) ? mesurer(tC || "21h", stC, t.polices, wB * W, stC.taille * W * kC, 1) : null
         const hB = (mB.h + (mC?.h ?? 0)) / H
+        // LA PETITE TUILE (v549) : dans un programme, la date de la ligne devient une tuile — le jour
+        // de la semaine sur la bande, le quantième en grand, le mois dessous. Une date illisible reste un texte.
+        if (prog && tuileDeLigne && (!textes || (textes[`l${i}_num`] ?? "").trim())) {
+          const cal = t.calendrier ?? {}
+          // Petite, pour ne rien prendre au titre ; le nom de la soirée récupère la largeur qu'elle libère.
+          const u = Math.min(wA, 0.11 * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s))), uH = (u * W) / H
+          const xB = x + u + 0.035, wT = w - u - 0.035
+          const mB = mesurer(tB, stB, t.polices, wT * W, stB.taille * W * kB, 2)
+          const hB = (mB.h + (mC?.h ?? 0)) / H
+          const h = Math.max(uH, hB * 1.04), dB = (h - hB * 1.04) / 2, dT = (h - uH) / 2
+          const T = (suffixe: string, libelle: string, o: Partial<Element>): Element => ({ id: `l${i}_${suffixe}`, libelle: `Soirée ${i} — ${libelle}`, genre: "texte", champ: `l${i}_${suffixe}`, siVide: "masquer", x: x + u * 0.05, w: u * 0.9, y: 0, h: 0, lignes: 1, align: "center", ...o })
+          return {
+            h, poser: y => [
+              { id: `l${i}_tuile`, libelle: `Soirée ${i} — tuile`, genre: "pastille", x, y: y + dT, w: u, h: uH, fond: cal.fond ?? "surface", bordure: cal.bande ?? "primaire", epaisseur: 0.003, rayon: 0.006, verrouille: true },
+              { id: `l${i}_bande`, libelle: `Soirée ${i} — bande`, genre: "pastille", x, y: y + dT, w: u, h: uH * 0.3, fond: cal.bande ?? "primaire", rayon: 0.006, verrouille: true },
+              T("sem", "jour de la semaine", { y: y + dT, h: uH * 0.3, police: "corps", poids: 600, taille: u * 0.18, majuscules: true, espacement: 0.06, couleur: "fond" }),
+              T("num", "jour du mois", { y: y + dT + uH * 0.3, h: uH * 0.44, police: "titre", poids: t.textes.hero.poids ?? 400, taille: u * 0.42, couleur: "texte", interligne: 1 }),
+              T("mois", "mois", { y: y + dT + uH * 0.74, h: uH * 0.22, police: "corps", poids: 600, taille: u * 0.18, couleur: "texte" }),
+              { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: xB, y: y + dB, w: wT, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: "left" },
+              ...(c ? [{ id: c, libelle: `Soirée ${i} — heure`, genre: "texte" as const, champ: c, siVide: "masquer" as const, x: xB, y: y + dB + (mB.h / H) * 1.04, w: wT, h: ((mC?.h ?? stC.taille * W * kC) / H) * 1.04, ...style(stC, kC), lignes: 1, align: "left" as const }] : []),
+            ],
+          }
+        }
         const h = Math.max(mA.h / H, hB) * 1.04
         return {
           h, poser: y => [

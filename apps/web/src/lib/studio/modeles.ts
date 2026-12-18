@@ -119,6 +119,11 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
       const date = f[`e${k}_date`] ?? ""
       const statut = f[`e${k}_statut`] ?? ""
       t[`l${i}_date`] = k <= n ? jourCourt(date) : ""
+      // La même date en trois morceaux, pour la petite tuile d'une ligne de programme (v549).
+      const j = k <= n ? jourIso(date) : null
+      t[`l${i}_sem`] = j ? JOURS_COURTS[j.getUTCDay()] : ""
+      t[`l${i}_num`] = j ? String(j.getUTCDate()) : ""
+      t[`l${i}_mois`] = j ? MOIS_COURTS[j.getUTCMonth()] : ""
       t[`l${i}_titre`] = k <= n ? f[`e${k}_titre`] ?? "" : ""
       t[`l${i}_info`] = k > n ? "" : statut === "annulee" ? "Annulée" : statut === "reportee" ? "Reportée" : f[`e${k}_heure`] ?? ""
     }
