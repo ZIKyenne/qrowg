@@ -169,7 +169,7 @@ const palace: Theme = {
   polices: { titre: "dmserif", corps: "dmsans", accent: "cormorant" },
   textes: {
     etiquette: ST("corps", 0.024, "accent", { majuscules: true, espacement: 0.32, poids: 600 }),
-    hero: ST("titre", 0.092, "texte"),
+    hero: ST("titre", 0.092, "texte", { accentue: { police: "dmserif-i", ligne: "derniere" } }),
     titre: ST("titre", 0.054, "texte"),
     cle: ST("accent", 0.05, "primaire", { poids: 600 }),
     sous: ST("accent", 0.042, "discret", { poids: 600 }),
@@ -240,7 +240,7 @@ const editorial: Theme = {
   polices: { titre: "dmserif", corps: "dmsans", accent: "dmserif-i" },
   textes: {
     etiquette: ST("corps", 0.023, "primaire", { majuscules: true, espacement: 0.22, poids: 600 }),
-    hero: ST("titre", 0.112, "texte", { interligne: 1.02 }),
+    hero: ST("titre", 0.112, "texte", { interligne: 1.02, accentue: { police: "dmserif-i", ligne: "derniere" } }),
     titre: ST("titre", 0.056, "texte"),
     cle: ST("accent", 0.05, "primaire"),
     sous: ST("accent", 0.042, "discret"),
@@ -271,7 +271,7 @@ const pop: Theme = {
   polices: { titre: "unbounded", corps: "dmsans", accent: "unbounded" },
   textes: {
     etiquette: ST("accent", 0.022, "fond", { majuscules: true, espacement: 0.06 }),
-    hero: ST("titre", 0.082, "texte", { ombre: "primaire" }),
+    hero: ST("titre", 0.082, "texte", { ombre: "primaire", bloc: 1.4 }),
     titre: ST("titre", 0.044, "texte"),
     cle: ST("accent", 0.038, "primaire"),
     sous: ST("corps", 0.038, "texte", { poids: 600 }),
@@ -381,7 +381,7 @@ const soleil: Theme = {
   polices: { titre: "dmserif-i", corps: "dmsans", accent: "unbounded" },
   textes: {
     etiquette: ST("accent", 0.021, "texte", { majuscules: true, espacement: 0.14 }),
-    hero: ST("titre", 0.118, "texte"),
+    hero: ST("titre", 0.118, "texte", { accentue: { police: "dmserif", ligne: "premiere" } }),
     titre: ST("titre", 0.06, "texte"),
     cle: ST("accent", 0.032, "primaire", { majuscules: true, espacement: 0.03 }),
     sous: ST("corps", 0.036, "texte", { poids: 600 }),
@@ -421,7 +421,7 @@ const retro: Theme = {
   polices: { titre: "archivo", corps: "dmsans", accent: "pacifico" },
   textes: {
     etiquette: ST("accent", 0.042, "accent"),
-    hero: ST("titre", 0.088, "texte", { ombre: "primaire" }),
+    hero: ST("titre", 0.088, "texte", { ombre: "primaire", bloc: 1.5 }),
     titre: ST("titre", 0.048, "texte"),
     cle: ST("accent", 0.05, "primaire"),
     sous: ST("corps", 0.036, "texte", { poids: 600 }),
@@ -558,7 +558,7 @@ const riviera: Theme = {
   polices: { titre: "dmserif", corps: "dmsans", accent: "caveat" },
   textes: {
     etiquette: ST("accent", 0.052, "accent"),
-    hero: ST("titre", 0.098, "primaire"),
+    hero: ST("titre", 0.098, "primaire", { accentue: { police: "dmserif-i", ligne: "derniere" } }),
     titre: ST("titre", 0.054, "texte"),
     cle: ST("titre", 0.05, "accent"),
     sous: ST("accent", 0.048, "discret"),

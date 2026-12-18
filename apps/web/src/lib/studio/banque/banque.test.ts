@@ -543,7 +543,7 @@ describe("le caractère typographique", () => {
 
   it("chaque style touché a bien sa voix : bloc, italique, romain, noir, léger", () => {
     const titre = (id: string, f: FormatId = "post") => sceneDuProjet(modele(`${id}-soiree`, "soiree")!, f, faits("soiree", f, DENSE.soiree), RF).elements.find(e => e.id === "titre")!
-    for (const id of ["affiche", "billet", "snack"]) {
+    for (const id of ["affiche", "billet", "snack", "pop", "retro"]) {
       const e = titre(id)
       expect(e.tailles, id).toBeDefined()
       expect(Math.max(...e.tailles!) / e.taille, id).toBeLessThanOrEqual(2.001)
@@ -553,7 +553,10 @@ describe("le caractère typographique", () => {
     expect(titre("salon").policeId).toBe("cormorant-leger")
     expect(titre("galerie").accent).toEqual({ ligne: 0, policeId: "dmserif" })
     expect(titre("suisse").policeId).toBe("dmsans-noir")
-    // Les autres styles ne sont pas touchés.
-    for (const id of ["neon", "palace", "pop", "terroir"]) { const e = titre(id); expect(e.tailles, id).toBeUndefined(); expect(e.accent, id).toBeUndefined() }
+    // v547 : une ligne en italique (Palace, Éditorial, Riviera), la première en romain (Coucher de soleil).
+    for (const id of ["palace", "editorial", "riviera"]) expect(titre(id).accent, id).toMatchObject({ policeId: "dmserif-i" })
+    expect(titre("soleil").accent).toEqual({ ligne: 0, policeId: "dmserif" })
+    // Les autres styles ne sont pas touchés — Terroir essayé en manuscrit puis remis tel quel (propriétaire, 18 déc.).
+    for (const id of ["neon", "terroir", "ardoise", "fournil"]) { const e = titre(id); expect(e.tailles, id).toBeUndefined(); expect(e.accent, id).toBeUndefined() }
   })
 })
