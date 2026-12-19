@@ -227,17 +227,18 @@ const gazette: Theme = {
   align: "left", vertical: "haut", liste: "empile", separateur: "texte", photo: "haut",
   photoEffet: "nb",
   miseEnPage: "colonnes", calendrier: { formats: ["post", "a4"] },
-  marge: { x: 0.09, y: 0.03 },
+  marge: { x: 0.09, y: 0.03 }, decorEcran: true,
   reserve: { haut: 0.035, bas: 0.02 },
-  decor: (_f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), x = 0.09 * u, w = 1 - 0.18 * u
     return [
       // La manchette : un filet gras, un filet maigre ; le même, inversé, au pied de page.
-      D({ id: "d_gras_h", genre: "trait", x: 0.09, y: y0 + 0.004, w: 0.82, h: 0.007, fond: "primaire" }),
-      D({ id: "d_maigre_h", genre: "trait", x: 0.09, y: y0 + 0.018, w: 0.82, h: 0.0016, fond: "primaire" }),
-      D({ id: "d_maigre_b", genre: "trait", x: 0.09, y: y1 - 0.02, w: 0.82, h: 0.0016, fond: "primaire" }),
-      D({ id: "d_gras_b", genre: "trait", x: 0.09, y: y1 - 0.011, w: 0.82, h: 0.007, fond: "primaire" }),
-      D({ id: "d_puce", genre: "pastille", x: 0.09, y: y0 + 0.004, w: 0.12, h: 0.007, fond: "accent" }),
+      // Sur l'écran, les filets vont d'un bord à l'autre ; la puce rouge reste à l'aplomb du texte.
+      D({ id: "d_gras_h", genre: "trait", x, y: y0 + 0.004, w, h: 0.007, fond: "primaire" }),
+      D({ id: "d_maigre_h", genre: "trait", x, y: y0 + 0.018, w, h: 0.0016, fond: "primaire" }),
+      D({ id: "d_maigre_b", genre: "trait", x, y: y1 - 0.02, w, h: 0.0016, fond: "primaire" }),
+      D({ id: "d_gras_b", genre: "trait", x, y: y1 - 0.011, w, h: 0.007, fond: "primaire" }),
+      D({ id: "d_puce", genre: "pastille", x: c.zone.x, y: y0 + 0.004, w: 0.12 * u, h: 0.007, fond: "accent" }),
     ]
   },
 }
@@ -412,15 +413,15 @@ const cuivre: Theme = {
   photoEffet: "nb",
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.14, y: 0.045 },
+  marge: { x: 0.14, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const m = 0.03, dy = m * A(f)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const b = 0.06 * u, m = 0.03 * u, dy = m * A(f)
     return [
       // La plaque : un panneau à peine plus clair, son liseré de cuivre, un rivet à chaque coin.
-      D({ id: "d_plaque", genre: "pastille", x: 0.06, y: y0, w: 0.88, h: y1 - y0, fond: "surface", rayon: 0.012 }),
-      cadre("d_lisere", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.004, rayon: 0.012 }),
-      ...[[0.06 + m, y0 + dy], [0.94 - m, y0 + dy], [0.06 + m, y1 - dy], [0.94 - m, y1 - dy]].map(([x, y], i) => rond(`d_rivet${i}`, f, x, y, 0.011, { fond: "primaire" })),
+      D({ id: "d_plaque", genre: "pastille", x: b, y: y0, w: 1 - 2 * b, h: y1 - y0, fond: "surface", rayon: 0.012 * u }),
+      cadre("d_lisere", b, y0, y1, { bordure: "primaire", epaisseur: 0.004 * u, rayon: 0.012 * u }),
+      ...[[b + m, y0 + dy], [1 - b - m, y0 + dy], [b + m, y1 - dy], [1 - b - m, y1 - dy]].map(([x, y], i) => rond(`d_rivet${i}`, f, x, y, 0.011 * u, { fond: "primaire" })),
     ]
   },
 }

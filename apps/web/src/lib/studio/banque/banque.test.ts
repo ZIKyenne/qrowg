@@ -772,10 +772,13 @@ describe("les douze styles de la suite (v553, v554)", () => {
 describe("le décor de l'écran 16:9 garde les proportions du carré (v554)", () => {
   it("chaque élément de décor a, sur l'écran, la largeur et la hauteur qu'il a sur le carré", () => {
     let petits = 0
-    // Un style au vrai décor d'écran (v573) redessine son décor pour l'écran : la règle du carré ne le concerne pas.
-    for (const t of THEMES.filter(x => !x.decorEcran)) {
-      const de = (f: FormatId) => sceneDuProjet(modele(`${t.id}-soiree`, "soiree")!, f, faits("soiree", f, CREUX.soiree), RF)
-      const carre = de("carre"), ecran = de("paysage")
+    // Depuis v578, tous les styles à décor redessinent le leur pour l'écran sans photo : la règle du carré
+    // vaut là où le carré est encore posé tel quel, à côté d'une photo qui prend la gauche de l'écran.
+    const PHOTO = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/photo.jpg"
+    for (const t of THEMES) {
+      const de = (f: FormatId, plus: Record<string, string> = {}) => sceneDuProjet(modele(`${t.id}-soiree`, "soiree")!, f, { ...faits("soiree", f, CREUX.soiree), ...plus }, RF)
+      const carre = de("carre"), ecran = de("paysage", { photo: PHOTO, photo_place: "haut" })
+      expect(ecran.elements.some(x => x.id === "photo" && x.x === 0), t.id).toBe(true)
       for (const e of carre.elements.filter(x => x.id.startsWith("d_"))) {
         const p = ecran.elements.find(x => x.id === e.id)
         // Un décor plus large que le carré y est rogné au bord : ce plafond-là n'est pas l'objet de la règle.

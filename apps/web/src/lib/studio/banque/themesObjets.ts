@@ -33,16 +33,17 @@ const ticket: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   photoEffet: "nb",
   cle: { forme: "plein", fond: "texte", texte: "fond" },
-  marge: { x: 0.13, y: 0.04 },
+  marge: { x: 0.13, y: 0.04 }, decorEcran: true,
   reserve: f => ({ haut: 0.02, bas: enStory(f) ? 0.07 : 0.085 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
     // Les pointillés de découpe, en haut et au-dessus du code-barres.
-    const n = 26, pas = 0.84 / n
-    const tirets = (p: string, y: number): Element[] => Array.from({ length: n }, (_, i) => D({ id: `d_${p}${i}`, genre: "trait", x: 0.08 + i * pas, y, w: pas * 0.55, h: 0.0022, fond: "texte" }))
+    // Sur l'écran, ils vont d'un bord à l'autre : plus de tirets, à la même taille.
+    const e = U(f), n = Math.round((1 - 0.16 * e) / (0.84 / 26 * e)), pas = (1 - 0.16 * e) / n
+    const tirets = (p: string, y: number): Element[] => Array.from({ length: n }, (_, i) => D({ id: `d_${p}${i}`, genre: "trait", x: 0.08 * e + i * pas, y, w: pas * 0.55, h: 0.0022, fond: "texte" }))
     // Le code-barres : des barres d'épaisseurs inégales, toujours les mêmes.
     const barres = [3, 1, 2, 1, 1, 3, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3]
-    const u = 0.0045, hB = 0.034 * A(f) + 0.012, yB = y1 - hB - 0.006
+    const u = 0.0045 * e, hB = 0.034 * e * A(f) + 0.012, yB = y1 - hB - 0.006
     let x = 0.5 - (barres.reduce((a, b) => a + b + 1.4, 0) * u) / 2
     const code: Element[] = barres.map((b, i) => { const e = D({ id: `d_barre${i}`, genre: "trait", x, y: yB, w: b * u, h: hB, fond: "texte" }); x += (b + 1.4) * u; return e })
     return [...tirets("h", y0 + 0.008), ...tirets("b", yB - 0.014), ...code]
@@ -70,12 +71,13 @@ const cinema: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.17, y: 0.06 },
+  marge: { x: 0.17, y: 0.06 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    // Le cadre d'ampoules : une rangée par côté, espacées pareil dans les deux sens.
-    const r = 0.011, x0 = 0.075, x1 = 0.925, nx = 12, pas = (x1 - x0) / nx
-    const ya = y0 + 0.02 * A(f), yb = y1 - 0.02 * A(f), ny = Math.max(2, Math.round((yb - ya) / (pas * A(f)))), pasY = (yb - ya) / ny
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    // Le cadre d'ampoules : une rangée par côté, espacées pareil dans les deux sens. Sur l'écran, le fronton
+    // prend toute la largeur : plus d'ampoules, au même écart.
+    const r = 0.011 * u, x0 = 0.075 * u, x1 = 1 - 0.075 * u, nx = Math.round((x1 - x0) / (0.85 / 12 * u)), pas = (x1 - x0) / nx
+    const ya = y0 + 0.02 * u * A(f), yb = y1 - 0.02 * u * A(f), ny = Math.max(2, Math.round((yb - ya) / (pas * A(f)))), pasY = (yb - ya) / ny
     const els: Element[] = [D({ id: "d_panneau", genre: "pastille", x: x0, y: ya, w: x1 - x0, h: yb - ya, fond: "surface", opacite: 0.55 })]
     for (let i = 0; i <= nx; i++) els.push(rond(`d_ah${i}`, f, x0 + i * pas, ya, r, { fond: "primaire" }), rond(`d_ab${i}`, f, x0 + i * pas, yb, r, { fond: "primaire" }))
     for (let j = 1; j < ny; j++) els.push(rond(`d_ag${j}`, f, x0, ya + j * pasY, r, { fond: "primaire" }), rond(`d_ad${j}`, f, x1, ya + j * pasY, r, { fond: "primaire" }))
@@ -168,12 +170,12 @@ const metro: Theme = {
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "left", vertical: "centre", liste: "empile", separateur: "discret", photo: "haut",
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.15, y: 0.045 },
+  marge: { x: 0.15, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // La ligne, à gauche, de haut en bas ; quatre stations, le terminus en plein.
-    const x = 0.065, e = 0.02, ya = y0 + 0.03, yb = y1 - 0.03
-    const stations = [0, 0.3, 0.62, 1].map((t, i) => rond(`d_station${i}`, f, x, ya + (yb - ya) * t, 0.021, i === 3 ? { fond: "primaire" } : { fond: "fond", bordure: "primaire", epaisseur: 0.007 }))
+    const x = 0.065 * u, e = 0.02 * u, ya = y0 + 0.03, yb = y1 - 0.03
+    const stations = [0, 0.3, 0.62, 1].map((t, i) => rond(`d_station${i}`, f, x, ya + (yb - ya) * t, 0.021 * u, i === 3 ? { fond: "primaire" } : { fond: "fond", bordure: "primaire", epaisseur: 0.007 * u }))
     return [D({ id: "d_ligne", genre: "pastille", x: x - e / 2, y: ya, w: e, h: yb - ya, fond: "primaire" }), ...stations]
   },
 }

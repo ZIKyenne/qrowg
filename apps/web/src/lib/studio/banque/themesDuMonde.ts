@@ -70,15 +70,15 @@ const zen: Theme = {
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "medaillon",
   filet: { couleur: "primaire", largeur: 0.08, epaisseur: 0.004 },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.07 : 0.15 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
       // Le soleil, en haut à droite ; le trait d'encre le long de la marge ; le sceau en bas.
-      ...(c.photo ? [] : [rond("d_soleil", f, 0.81, y0 + 0.03 + 0.1 * A(f), 0.1, { fond: "primaire" })]),
-      D({ id: "d_encre", genre: "pastille", x: 0.06, y: y0 + 0.02, w: 0.004, h: y1 - y0 - 0.04, fond: "texte" }),
-      D({ id: "d_sceau", genre: "pastille", x: 0.86, y: y1 - 0.02 - 0.05 * A(f), w: 0.05, h: 0.05 * A(f), fond: "primaire", rayon: 0.008 }),
+      ...(c.photo ? [] : [rond("d_soleil", f, X(f, 0.81), y0 + 0.03 + 0.1 * u * A(f), 0.1 * u, { fond: "primaire" })]),
+      D({ id: "d_encre", genre: "pastille", x: 0.06 * u, y: y0 + 0.02, w: 0.004 * u, h: y1 - y0 - 0.04, fond: "texte" }),
+      D({ id: "d_sceau", genre: "pastille", x: 1 - 0.14 * u, y: y1 - 0.02 - 0.05 * u * A(f), w: 0.05 * u, h: 0.05 * u * A(f), fond: "primaire", rayon: 0.008 * u }),
     ]
   },
 }

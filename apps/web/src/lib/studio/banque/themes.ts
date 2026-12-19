@@ -243,12 +243,13 @@ const editorial: Theme = {
   // v548 : la soirée à date ferme pose sa tuile calendrier dans la colonne de gauche — sur le post et
   // l'affiche seulement : en story, sur le carré et à l'écran, elle coûtait près d'un cinquième du titre.
   miseEnPage: "colonnes", calendrier: { formats: ["post", "a4"] },
-  marge: { x: 0.09, y: 0.06 },
+  marge: { x: 0.09, y: 0.06 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0)
+    const { y0, y1 } = bornes(c, 0), u = U(f)
     return [
-      D({ id: "d_regle_h", genre: "trait", x: 0.09, y: y0 + 0.015, w: 0.82, h: 0.0016, fond: "texte" }),
-      D({ id: "d_bloc", genre: "pastille", x: 0.09, y: y0 + 0.024, w: 0.07, h: 0.007, fond: "primaire" }),
+      // Le filet court d'un bord à l'autre ; le bloc reste à l'aplomb du texte.
+      D({ id: "d_regle_h", genre: "trait", x: 0.09 * u, y: y0 + 0.015, w: 1 - 0.18 * u, h: 0.0016, fond: "texte" }),
+      D({ id: "d_bloc", genre: "pastille", x: c.zone.x, y: y0 + 0.024, w: 0.07 * u, h: 0.007, fond: "primaire" }),
     ]
   },
 }
@@ -316,15 +317,16 @@ const suisse: Theme = {
   miseEnPage: "ecarte", coupure: "avant-titre",
   // v546 : le prix, ou la date hors soirée, sur un aplat franc.
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.08, y: 0.03 },
+  marge: { x: 0.08, y: 0.03 }, decorEcran: true,
   // Hors story, le carré et son filet occupent le haut : l'étiquette commence dessous.
   reserve: f => (f === "story" || f === "rappel" ? {} : { haut: 0.16 * A(f) + 0.02 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0)
+    const { y0, y1 } = bornes(c, 0), u = U(f), cote = 0.16 * u
     return [
-      D({ id: "d_carre", genre: "pastille", x: 0.08, y: y0, w: 0.16, h: 0.16 * A(f), fond: "primaire" }),
-      D({ id: "d_trame", genre: "dessin", dessin: "points:8x4", couleur: "texte", x: 0.6, y: y0, w: 0.32, h: 0.16 * A(f), opacite: 0.55 }),
-      D({ id: "d_lig", genre: "trait", x: 0.08, y: y0 + 0.16 * A(f) + 0.02, w: 0.84, h: 0.0012, fond: "discret", opacite: 0.25 }),
+      // Le carré reste à l'aplomb du texte (la grille) ; la trame tient le bord droit, le filet va d'un bord à l'autre.
+      D({ id: "d_carre", genre: "pastille", x: c.zone.x, y: y0, w: cote, h: cote * A(f), fond: "primaire" }),
+      D({ id: "d_trame", genre: "dessin", dessin: "points:8x4", couleur: "texte", x: 1 - 0.4 * u, y: y0, w: 0.32 * u, h: cote * A(f), opacite: 0.55 }),
+      D({ id: "d_lig", genre: "trait", x: 0.08 * u, y: y0 + cote * A(f) + 0.02, w: 1 - 0.16 * u, h: 0.0012, fond: "discret", opacite: 0.25 }),
     ]
   },
 }
@@ -460,13 +462,13 @@ const galerie: Theme = {
   photosPossibles: ["plein", "bord"],
   miseEnPage: "ecarte", coupure: "avant-titre",
   filet: { couleur: "texte", largeur: 0.08, epaisseur: 0.0015 },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0)
+    const { y0, y1 } = bornes(c, 0), u = U(f)
     return [
-      D({ id: "d_h", genre: "trait", x: 0.08, y: y0 + 0.01, w: 0.84, h: 0.0012, fond: "texte", opacite: 0.6 }),
-      D({ id: "d_b", genre: "trait", x: 0.08, y: y1 - 0.01, w: 0.84, h: 0.0012, fond: "texte", opacite: 0.6 }),
-      D({ id: "d_v", genre: "trait", x: 0.4994, y: y0 + 0.01, w: 0.0012, h: 0.035, fond: "texte", opacite: 0.6 }),
+      D({ id: "d_h", genre: "trait", x: 0.08 * u, y: y0 + 0.01, w: 1 - 0.16 * u, h: 0.0012, fond: "texte", opacite: 0.6 }),
+      D({ id: "d_b", genre: "trait", x: 0.08 * u, y: y1 - 0.01, w: 1 - 0.16 * u, h: 0.0012, fond: "texte", opacite: 0.6 }),
+      D({ id: "d_v", genre: "trait", x: 0.5 - 0.0006 * u, y: y0 + 0.01, w: 0.0012 * u, h: 0.035, fond: "texte", opacite: 0.6 }),
     ]
   },
 }
@@ -523,19 +525,20 @@ const billet: Theme = {
   calendrier: {},
   picto: { couleur: "primaire" },
   dateEnTete: true, cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.15, y: 0.04 },
+  marge: { x: 0.15, y: 0.04 }, decorEcran: true,
   reserve: { haut: 0.08 },
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     const yP = y0 + 0.08
-    const tirets: Element[] = []
-    for (let i = 0; i < 16; i++) tirets.push(D({ id: `d_t${i}`, genre: "trait", x: 0.1 + i * 0.05, y: yP, w: 0.025, h: 0.0025, fond: "discret", opacite: 0.5 }))
+    // Sur l'écran, le billet prend toute la largeur : plus de tirets, à la même taille.
+    const tirets: Element[] = [], n = Math.round((1 - 0.2 * u) / (0.05 * u))
+    for (let i = 0; i < n; i++) tirets.push(D({ id: `d_t${i}`, genre: "trait", x: (0.1 + i * 0.05) * u, y: yP, w: 0.025 * u, h: 0.0025, fond: "discret", opacite: 0.5 }))
     return [
-      D({ id: "d_billet", genre: "pastille", x: 0.07, y: y0, w: 0.86, h: y1 - y0, fond: "surface", rayon: 0.03 }),
-      rond("d_encoche1", f, 0.07, yP, 0.035, { fond: "fond" }),
-      rond("d_encoche2", f, 0.93, yP, 0.035, { fond: "fond" }),
+      D({ id: "d_billet", genre: "pastille", x: 0.07 * u, y: y0, w: 1 - 0.14 * u, h: y1 - y0, fond: "surface", rayon: 0.03 * u }),
+      rond("d_encoche1", f, 0.07 * u, yP, 0.035 * u, { fond: "fond" }),
+      rond("d_encoche2", f, 1 - 0.07 * u, yP, 0.035 * u, { fond: "fond" }),
       ...tirets,
-      D({ id: "d_liseré", genre: "cadre", x: 0.095, y: y0 + 0.012 * A(f), w: 0.81, h: y1 - y0 - 0.024 * A(f), bordure: "primaire", epaisseur: 0.0015, rayon: 0.02, opacite: 0.6 }),
+      D({ id: "d_liseré", genre: "cadre", x: 0.095 * u, y: y0 + 0.012 * u * A(f), w: 1 - 0.19 * u, h: y1 - y0 - 0.024 * u * A(f), bordure: "primaire", epaisseur: 0.0015 * u, rayon: 0.02 * u, opacite: 0.6 }),
     ]
   },
 }
@@ -711,14 +714,14 @@ const salon: Theme = {
   filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.002 },
   // v546 : la date ou le prix dans une pilule au filet fin.
   cle: { forme: "encadre", trait: "primaire", pilule: true },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
       // En haut à droite, assez petit pour ne jamais toucher le titre (même la story de rappel, plus haute).
-      rond("d_soleil", f, 0.8, y0 + 0.06, 0.17, { fond: "surface" }),
-      rond("d_arche", f, 0.8, y0 + 0.06, 0.2, { bordure: "primaire", epaisseur: 0.0016, opacite: 0.7 }),
-      D({ id: "d_ligne", genre: "trait", x: 0.07, y: y0 + 0.02, w: 0.0016, h: y1 - y0 - 0.04, fond: "primaire", opacite: 0.45 }),
+      rond("d_soleil", f, X(f, 0.8), y0 + 0.06, 0.17 * u, { fond: "surface" }),
+      rond("d_arche", f, X(f, 0.8), y0 + 0.06, 0.2 * u, { bordure: "primaire", epaisseur: 0.0016 * u, opacite: 0.7 }),
+      D({ id: "d_ligne", genre: "trait", x: 0.07 * u, y: y0 + 0.02, w: 0.0016 * u, h: y1 - y0 - 0.04, fond: "primaire", opacite: 0.45 }),
     ]
   },
 }
