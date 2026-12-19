@@ -503,11 +503,12 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
     const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
     const stA = carte ? enCorps : stCle
+    const kPlat = opts.platLisible ? Math.max(0.6, t.textes.texte.taille / enCorps.taille) : 0.6 // v586, platLisible.ts
     // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus petit que le nom.
     const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
-    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
-    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
+    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
+    let kB = s * echelleTheme * (prog ? 0.7 : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
@@ -548,7 +549,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       const avant = coupes, plein = stB.taille * W * kB, wPrix = (wL - wL * colA) * W
       const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "12 €", stB, t.polices, wPrix, plein, 1).taille))
       coupes = avant
-      kB = Math.max(s * echelleTheme * 0.6 * (deux ? ELAN_DU_MENU : 1), kB * Math.min(1, tenu / plein))
+      kB = Math.max(s * echelleTheme * kPlat * (deux ? ELAN_DU_MENU : 1), kB * Math.min(1, tenu / plein))
     }
     // Sur deux colonnes, toutes les heures au même corps : celui de la plage la plus longue (« 11h30 – 14h30, 18h30 – 23h30 »).
     // Sur une colonne aussi (v585) quand une plage simple ne tiendrait pas sur sa ligne : « 9h30 – 19h » se coupait en

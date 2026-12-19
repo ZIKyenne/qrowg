@@ -13,7 +13,7 @@ export type Champ = { id: string; libelle: string; type: "texte" | "long" | "dat
  * réserver une case vide pour chaque fait absent. Sans textes (liste des
  * éléments d'un modèle), ils posent tout.
  */
-export type OptionsDeDisposition = { /** La voix que le gérant donne au titre (v526, libertes.ts) : ignorée si elle ne vaut pas. */ policeTitre?: string; photo?: boolean; textes?: Record<string, string>; qr?: boolean; /** Le commerce a un logo affichable. */ logo?: boolean; /** Où le gérant veut sa photo, et dans quel rendu (v518) : ignorés s'ils ne valent pas pour le style. */ photoPlace?: string; photoEffet?: string; /** La police des titres de la page, pour un style qui la prend (« Encadrée », « Directe »). */ police?: "serif" | "sans" }
+export type OptionsDeDisposition = { /** La voix que le gérant donne au titre (v526, libertes.ts) : ignorée si elle ne vaut pas. */ policeTitre?: string; photo?: boolean; textes?: Record<string, string>; qr?: boolean; /** Le commerce a un logo affichable. */ logo?: boolean; /** Où le gérant veut sa photo, et dans quel rendu (v518) : ignorés s'ils ne valent pas pour le style. */ photoPlace?: string; photoEffet?: string; /** La police des titres de la page, pour un style qui la prend (« Encadrée », « Directe »). */ police?: "serif" | "sans"; /** Interne (v586, banque/platLisible.ts) : les plats d'un menu au moins au corps du texte courant. */ platLisible?: boolean }
 
 export type Modele = {
   /** Le style d'origine ; sa palette et ses polices (absentes = couleurs et police de la page). */

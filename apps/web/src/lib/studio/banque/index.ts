@@ -6,7 +6,8 @@
 import type { FormatId } from "../scene"
 import type { Champ, Modele } from "../gabarit"
 import type { Usage } from "../changements"
-import { composerTheme, PAR_ECRAN, type Theme } from "./composition"
+import { PAR_ECRAN, type Theme } from "./composition"
+import { composerLeStyle } from "./platLisible"
 import { THEMES } from "./themes"
 
 export { THEMES } from "./themes"
@@ -43,7 +44,7 @@ export function modelesDesThemes(champs: Record<Usage, Champ[]>): Modele[] {
         ...(t.palette ? { palette: t.palette } : {}),
         ...(t.polices !== "page" ? { polices: t.polices } : {}),
         ...(usage === "programme" ? { parEcran: PAR_ECRAN } : {}),
-        disposition: (format, lignes, opts) => composerTheme(t, usage, format, lignes, opts),
+        disposition: (format, lignes, opts) => composerLeStyle(t, usage, format, lignes, opts),
       })
     }
   }
