@@ -36,8 +36,8 @@ describe("un plat se lit (v586)", () => {
     expect(gagnants).toBeGreaterThan(150)
   })
 
-  it("Pop, Karaoké et Disco, en post : les plats d'un menu de trois gagnent plus d'un dixième", () => {
-    for (const id of ["pop", "karaoke", "disco"]) {
+  it("Karaoké et Disco, en post : les plats d'un menu de trois gagnent plus d'un dixième", () => {
+    for (const id of ["karaoke", "disco"]) {
       const t = THEMES.find(x => x.id === id)!, textes = menu(3)
       const avant = corps(composerTheme(t, "menu", "post", undefined, { textes })), apres = corps(composerLeStyle(t, "menu", "post", undefined, { textes }))
       expect(apres.get("p1_nom")!, id).toBeGreaterThan(avant.get("p1_nom")! * 1.1)

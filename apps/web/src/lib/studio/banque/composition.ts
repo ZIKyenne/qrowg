@@ -359,8 +359,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // LA DATE OU LE PRIX EN BLOC (v515) : la boîte épouse le texte mesuré.
     if (l.role === "cle" && t.cle && o.w === undefined) {
       const c = t.cle
-      // LE MACARON (v517) : le texte doit tenir sur deux lignes dans le disque, à un corps qui se lit.
-      if (c.forme === "macaron") {
+      // LE MACARON (v517) : le texte doit tenir sur deux lignes dans le disque, à un corps qui se lit. Pas sur un menu (v587) : « Ce midi » n'est pas un prix.
+      if (c.forme === "macaron" && usage !== "menu") {
         const p = POLICES[t.polices[st.police]]
         const D = 0.29 * W * Math.max(PLANCHER_DES_BLOCS, Math.min(1.3, s)), corps = D * 0.25
         const esp = (st.espacement ?? 0) * corps
