@@ -8,7 +8,7 @@
 
 import type { Element } from "../scene"
 import type { Theme } from "./composition"
-import { A, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 /** Un semis : des points toujours aux mêmes places, entre deux hauteurs. */
@@ -36,13 +36,13 @@ const noel: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.03 : 0.05, bas: enStory(f) ? 0.09 : 0.11 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const sapin = (id: string, cx: number, cote: number, o: number): Element => dessin(id, f, cx, y1 - (cote / 2) * A(f) * 0.86, cote, "picto:sapin", "surface", { opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const sapin = (id: string, cx: number, cote: number, o: number): Element => dessin(id, f, X(f, cx), y1 - (cote / 2) * u * A(f) * 0.86, cote * u, "picto:sapin", "surface", { opacite: o })
     return [
-      ...NEIGE.map(([x, y, r, o], i) => rond(`d_n${i}`, f, x, y0 + (y1 - y0) * y, r, { fond: "texte", opacite: o })),
+      ...NEIGE.map(([x, y, r, o], i) => rond(`d_n${i}`, f, x, y0 + (y1 - y0) * y, r * u, { fond: "texte", opacite: o })),
       sapin("d_s1", 0.1, 0.24, 1), sapin("d_s2", 0.27, 0.15, 0.8), sapin("d_s3", 0.9, 0.24, 1), sapin("d_s4", 0.73, 0.15, 0.8), sapin("d_s5", 0.5, 0.11, 0.6),
     ]
   },
@@ -70,11 +70,11 @@ const reveillon: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.04 : 0.07, bas: 0.03 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
-    return CONFETTIS.map(([x, y, cote, o], i) => dessin(`d_c${i}`, f, x, y0 + (y1 - y0) * y, cote, "forme:etincelle", "primaire", { opacite: o }))
+    return CONFETTIS.map(([x, y, cote, o], i) => dessin(`d_c${i}`, f, x, y0 + (y1 - y0) * y, cote * U(f), "forme:etincelle", "primaire", { opacite: o }))
   },
 }
 
@@ -99,13 +99,13 @@ const billetDoux: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.14, y: 0.05 },
+  marge: { x: 0.14, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const coeur = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, cx, cy, cote, "picto:coeur", "primaire", { rotation, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
+    const coeur = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, X(f, cx), cy, cote * u, "picto:coeur", "primaire", { rotation, opacite: o })
     return [
-      coeur("d_k1", 0.07, y0 + 0.06 * A(f), 0.2, -18, 0.28), coeur("d_k2", 0.22, y0 + 0.02, 0.1, 12, 0.2), coeur("d_k3", 0.05, y0 + 0.2 * A(f), 0.08, 20, 0.18),
-      coeur("d_k4", 0.93, y1 - 0.06 * A(f), 0.2, 16, 0.28), coeur("d_k5", 0.78, y1 - 0.02, 0.1, -14, 0.2), coeur("d_k6", 0.95, y1 - 0.2 * A(f), 0.08, -22, 0.18),
+      coeur("d_k1", 0.07, y0 + 0.06 * a, 0.2, -18, 0.28), coeur("d_k2", 0.22, y0 + 0.02, 0.1, 12, 0.2), coeur("d_k3", 0.05, y0 + 0.2 * a, 0.08, 20, 0.18),
+      coeur("d_k4", 0.93, y1 - 0.06 * a, 0.2, 16, 0.28), coeur("d_k5", 0.78, y1 - 0.02, 0.1, -14, 0.2), coeur("d_k6", 0.95, y1 - 0.2 * a, 0.08, -22, 0.18),
     ]
   },
 }
@@ -131,13 +131,13 @@ const trefle: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const t = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, cx, cy, cote, "picto:trefle", "primaire", { rotation, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
+    const t = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, X(f, cx), cy, cote * u, "picto:trefle", "primaire", { rotation, opacite: o })
     return [
-      t("d_t1", 0.08, y0 + 0.06 * A(f), 0.2, -20, 0.3), t("d_t2", 0.9, y0 + 0.04 * A(f), 0.12, 25, 0.22), t("d_t3", 0.25, y0 + 0.02, 0.08, 10, 0.18),
-      t("d_t4", 0.92, y1 - 0.07 * A(f), 0.2, 15, 0.3), t("d_t5", 0.1, y1 - 0.04 * A(f), 0.12, -30, 0.22), t("d_t6", 0.75, y1 - 0.02, 0.08, -10, 0.18),
+      t("d_t1", 0.08, y0 + 0.06 * a, 0.2, -20, 0.3), t("d_t2", 0.9, y0 + 0.04 * a, 0.12, 25, 0.22), t("d_t3", 0.25, y0 + 0.02, 0.08, 10, 0.18),
+      t("d_t4", 0.92, y1 - 0.07 * a, 0.2, 15, 0.3), t("d_t5", 0.1, y1 - 0.04 * a, 0.12, -30, 0.22), t("d_t6", 0.75, y1 - 0.02, 0.08, -10, 0.18),
     ]
   },
 }
@@ -163,14 +163,14 @@ const frisson: Theme = {
   align: "left", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.11, y: 0.05 },
+  marge: { x: 0.11, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.05 : 0.09, bas: enStory(f) ? 0.07 : 0.09 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const fantome = (id: string, cx: number, cote: number, rotation: number, o: number): Element => dessin(id, f, cx, y1 - (cote / 2) * A(f) * 0.8, cote, "picto:fantome", "accent", { rotation, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
+    const fantome = (id: string, cx: number, cote: number, rotation: number, o: number): Element => dessin(id, f, X(f, cx), y1 - (cote / 2) * a * 0.8, cote * u, "picto:fantome", "accent", { rotation, opacite: o })
     return [
       // La lune, en haut à droite, et son halo ; une photo prend sa place.
-      ...(c.photo ? [] : [rond("d_halo", f, 0.86, y0 + 0.07 * A(f) + 0.02, 0.13, { fond: "primaire", opacite: 0.14 }), rond("d_lune", f, 0.86, y0 + 0.07 * A(f) + 0.02, 0.075, { fond: "primaire" })]),
+      ...(c.photo ? [] : [rond("d_halo", f, X(f, 0.86), y0 + 0.07 * a + 0.02, 0.13 * u, { fond: "primaire", opacite: 0.14 }), rond("d_lune", f, X(f, 0.86), y0 + 0.07 * a + 0.02, 0.075 * u, { fond: "primaire" })]),
       fantome("d_f1", 0.86, 0.17, 8, 0.55), fantome("d_f2", 0.7, 0.1, -10, 0.35),
     ]
   },
@@ -197,16 +197,16 @@ const plage: Theme = {
   align: "left", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.11, y: 0.05 },
+  marge: { x: 0.11, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.05 : 0.1, bas: enStory(f) ? 0.05 : 0.07 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), rangs = f === "paysage" ? 4 : 2
     return [
       // Le soleil sort du coin haut droit ; une photo prend sa place.
-      ...(c.photo ? [] : [rond("d_halo", f, 0.93, y0 + 0.02, 0.24, { fond: "surface", opacite: 0.4 }), rond("d_soleil", f, 0.93, y0 + 0.02, 0.16, { fond: "surface" })]),
+      ...(c.photo ? [] : [rond("d_halo", f, X(f, 0.93), y0 + 0.02, 0.24 * u, { fond: "surface", opacite: 0.4 }), rond("d_soleil", f, X(f, 0.93), y0 + 0.02, 0.16 * u, { fond: "surface" })]),
       // Deux rangs de vagues au pied.
-      dessin("d_v1", f, 0.25, y1 - 0.045 * A(f), 0.5, "vague:5", "accent", { opacite: 0.55 }),
-      dessin("d_v2", f, 0.75, y1 - 0.045 * A(f), 0.5, "vague:5", "accent", { opacite: 0.55 }),
+      // Sur l'écran, quatre longueurs de vague au lieu de deux : la houle garde sa taille.
+      ...Array.from({ length: rangs }, (_, i) => dessin(`d_v${i + 1}`, f, (i + 0.5) / rangs, y1 - 0.045 * u * A(f), 1 / rangs, "vague:5", "accent", { opacite: 0.55 })),
     ]
   },
 }

@@ -8,7 +8,7 @@
 
 import type { Element, Role } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, losange, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, losange, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 type Semis = readonly (readonly [x: number, y: number, taille: number, couleur: Role, o: number])[]
@@ -38,13 +38,13 @@ const carnaval: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Un confetti sur deux est rond, l'autre carré sur la pointe.
     return CONFETTIS.map(([x, y, t, couleur, o], i) => i % 2 === 0
-      ? rond(`d_c${i}`, f, x, y0 + (y1 - y0) * y, t / 2, { fond: couleur, opacite: o })
-      : { ...losange(`d_c${i}`, f, x, y0 + (y1 - y0) * y, t, couleur), opacite: o })
+      ? rond(`d_c${i}`, f, X(f, x), y0 + (y1 - y0) * y, (t / 2) * u, { fond: couleur, opacite: o })
+      : { ...losange(`d_c${i}`, f, X(f, x), y0 + (y1 - y0) * y, t * u, couleur), opacite: o })
   },
 }
 
@@ -69,13 +69,13 @@ const paques: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   reserve: f => ({ bas: enStory(f) ? 0.07 : 0.1 }),
   decor: (f, c) => {
     const { y1 } = bornes(c, 0.02)
     // Un œuf : un ovale plus haut que large, légèrement penché, à moitié sorti de la page.
-    const oeuf = (id: string, cx: number, w: number, fond: Role, rotation: number, o: number): Element => {
-      const h = w * 1.3 * A(f)
+    const oeuf = (id: string, cx0: number, w0: number, fond: Role, rotation: number, o: number): Element => {
+      const cx = X(f, cx0), w = w0 * U(f), h = w * 1.3 * A(f)
       return D({ id, genre: "cadre", x: cx - w / 2, y: y1 - h * 0.62, w, h, rayon: w / 2, fond, rotation, opacite: o })
     }
     return [
@@ -105,13 +105,13 @@ const fanfare: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "texte" },
   cle: { forme: "plein", fond: "texte", texte: "fond" },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const note = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, cx, cy, cote, "picto:note", "surface", { rotation, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
+    const note = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, X(f, cx), cy, cote * u, "picto:note", "surface", { rotation, opacite: o })
     return [
-      note("d_n1", 0.09, y0 + 0.07 * A(f), 0.2, -18, 1), note("d_n2", 0.9, y0 + 0.05 * A(f), 0.13, 16, 0.9), note("d_n3", 0.26, y0 + 0.02, 0.08, 10, 0.8),
-      note("d_n4", 0.91, y1 - 0.08 * A(f), 0.2, 14, 1), note("d_n5", 0.1, y1 - 0.05 * A(f), 0.13, -22, 0.9), note("d_n6", 0.74, y1 - 0.02, 0.08, -8, 0.8),
+      note("d_n1", 0.09, y0 + 0.07 * a, 0.2, -18, 1), note("d_n2", 0.9, y0 + 0.05 * a, 0.13, 16, 0.9), note("d_n3", 0.26, y0 + 0.02, 0.08, 10, 0.8),
+      note("d_n4", 0.91, y1 - 0.08 * a, 0.2, 14, 1), note("d_n5", 0.1, y1 - 0.05 * a, 0.13, -22, 0.9), note("d_n6", 0.74, y1 - 0.02, 0.08, -8, 0.8),
     ]
   },
 }
@@ -137,16 +137,16 @@ const tricolore: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "accent", texte: "fond" },
-  marge: { x: 0.15, y: 0.05 },
+  marge: { x: 0.15, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const feu = (id: string, cx: number, cy: number, cote: number, couleur: Role, o: number): Element => dessin(id, f, cx, cy, cote, "picto:feu", couleur, { opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
+    const feu = (id: string, cx: number, cy: number, cote: number, couleur: Role, o: number): Element => dessin(id, f, X(f, cx), cy, cote * u, "picto:feu", couleur, { opacite: o })
     return [
-      D({ id: "d_bleu", genre: "pastille", x: 0, y: y0, w: 0.045, h: y1 - y0, fond: "primaire" }),
-      D({ id: "d_rouge", genre: "pastille", x: 0.955, y: y0, w: 0.045, h: y1 - y0, fond: "accent" }),
+      D({ id: "d_bleu", genre: "pastille", x: 0, y: y0, w: 0.045 * u, h: y1 - y0, fond: "primaire" }),
+      D({ id: "d_rouge", genre: "pastille", x: 1 - 0.045 * u, y: y0, w: 0.045 * u, h: y1 - y0, fond: "accent" }),
       // Une photo prend la place des deux bouquets du haut.
-      ...(c.photo ? [] : [feu("d_f1", 0.17, y0 + 0.07 * A(f), 0.14, "accent", 0.5), feu("d_f2", 0.83, y0 + 0.06 * A(f), 0.1, "primaire", 0.45)]),
-      feu("d_f3", 0.83, y1 - 0.07 * A(f), 0.14, "primaire", 0.45), feu("d_f4", 0.17, y1 - 0.06 * A(f), 0.1, "accent", 0.5),
+      ...(c.photo ? [] : [feu("d_f1", 0.17, y0 + 0.07 * a, 0.14, "accent", 0.5), feu("d_f2", 0.83, y0 + 0.06 * a, 0.1, "primaire", 0.45)]),
+      feu("d_f3", 0.83, y1 - 0.07 * a, 0.14, "primaire", 0.45), feu("d_f4", 0.17, y1 - 0.06 * a, 0.1, "accent", 0.5),
     ]
   },
 }
@@ -172,12 +172,13 @@ const baviere: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   reserve: f => { const r = Math.min(0.1, 0.07 * A(f) + 0.015); return { haut: r, bas: r } },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
     // Une frise : douze losanges bleus pointe contre pointe, le blanc de la page entre eux.
-    const n = 12, pas = 1 / n, cote = pas * 0.7071
+    // Sur l'écran, la frise aligne davantage de losanges : ils gardent leur taille.
+    const n = Math.round(12 / U(f)), pas = 1 / n, cote = pas * 0.7071
     const frise = (p: string, cy: number): Element[] => Array.from({ length: n }, (_, i) => losange(`d_${p}${i}`, f, (i + 0.5) * pas, cy, cote, "primaire"))
     const demi = (pas / 2) * A(f)
     return [...frise("h", y0 + demi), ...frise("b", y1 - demi)]
@@ -205,9 +206,9 @@ const primeur: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.14, y: 0.05 },
+  marge: { x: 0.14, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
     // Une grappe : quatre rangs de grains, de quatre à un, serrés en triangle. `sens` : pointe en bas (1) ou en haut (-1).
     const grappe = (p: string, cx: number, cy: number, r: number, sens: 1 | -1): Element[] => {
       const els: Element[] = []
@@ -215,7 +216,7 @@ const primeur: Theme = {
         els.push(rond(`d_${p}${rang}${i}`, f, cx + (i - (3 - rang) / 2) * r * 2.1, cy + sens * rang * r * 1.85 * A(f), r, { fond: "surface", opacite: (rang + i) % 2 === 0 ? 1 : 0.7 }))
       return els
     }
-    return [...grappe("g", 0.09, y0 + 0.03 * A(f), 0.03, 1), ...grappe("h", 0.91, y1 - 0.03 * A(f), 0.03, -1)]
+    return [...grappe("g", X(f, 0.09), y0 + 0.03 * a, 0.03 * u, 1), ...grappe("h", X(f, 0.91), y1 - 0.03 * a, 0.03 * u, -1)]
   },
 }
 

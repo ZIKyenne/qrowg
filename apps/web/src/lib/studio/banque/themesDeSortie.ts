@@ -8,7 +8,7 @@
 
 import type { Element, Role } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 
@@ -37,12 +37,14 @@ const disco: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      dessin("d_faisceaux", f, 0.5, y0, 1.5, "rayons:18", "texte", { opacite: 0.08 }),
-      ...LUMIERES.map(([x, y, r, couleur, o], i) => rond(`d_l${i}`, f, x, y0 + (y1 - y0) * y, r, { fond: couleur, opacite: o })),
+      // Sur l'écran, les faisceaux partent du milieu et couvrent toute la largeur.
+      f === "paysage" ? D({ id: "d_faisceaux", genre: "dessin", dessin: "rayons:18", couleur: "texte", x: 0, y: -0.2, w: 1, h: 1.4, opacite: 0.08 })
+        : dessin("d_faisceaux", f, 0.5, y0, 1.5, "rayons:18", "texte", { opacite: 0.08 }),
+      ...LUMIERES.map(([x, y, r, couleur, o], i) => rond(`d_l${i}`, f, X(f, x), y0 + (y1 - y0) * y, r * u, { fond: couleur, opacite: o })),
     ]
   },
 }
@@ -67,16 +69,16 @@ const jazz: Theme = {
   etiquette: { forme: "texte" },
   align: "left", vertical: "bas", liste: "empile", separateur: "discret", photo: "haut",
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.1, y: 0.06 },
+  marge: { x: 0.1, y: 0.06 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.05 : 0.1 }),
   decor: (f, c) => {
-    const { y0 } = bornes(c, 0.02)
+    const { y0 } = bornes(c, 0.02), u = U(f), a = u * A(f)
     // Une photo prend la place des disques.
-    if (c.photo) return [D({ id: "d_filet", genre: "trait", x: 0.1, y: y0 + 0.012, w: 0.8, h: 0.004, fond: "primaire" })]
+    if (c.photo) return [D({ id: "d_filet", genre: "trait", x: c.zone.x, y: y0 + 0.012, w: c.zone.w, h: 0.004, fond: "primaire" })]
     return [
-      rond("d_grand", f, 0.86, y0 + 0.04 * A(f), 0.2, { fond: "surface" }),
-      rond("d_disque", f, 0.7, y0 + 0.05 * A(f) + 0.02, 0.085, { fond: "primaire" }),
-      rond("d_petit", f, 0.9, y0 + 0.17 * A(f) + 0.02, 0.04, { fond: "texte" }),
+      rond("d_grand", f, X(f, 0.86), y0 + 0.04 * a, 0.2 * u, { fond: "surface" }),
+      rond("d_disque", f, X(f, 0.7), y0 + 0.05 * a + 0.02, 0.085 * u, { fond: "primaire" }),
+      rond("d_petit", f, X(f, 0.9), y0 + 0.17 * a + 0.02, 0.04 * u, { fond: "texte" }),
     ]
   },
 }
@@ -102,12 +104,12 @@ const breizh: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "texte", texte: "fond" },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.05 : 0.07, bas: enStory(f) ? 0.05 : 0.07 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
     // Quatre bandes noires en tête, quatre au pied : les neuf bandes du drapeau, coupées par la page.
-    const e = 0.007 * A(f) + 0.002, pas = e * 2
+    const e = 0.007 * U(f) * A(f) + 0.002, pas = e * 2
     const bandes = (p: string, y: number, sens: 1 | -1): Element[] => Array.from({ length: 4 }, (_, i) => D({ id: `d_${p}${i}`, genre: "trait", x: 0, y: y + sens * i * pas - (sens < 0 ? e : 0), w: 1, h: e, fond: "texte" }))
     return [...bandes("h", y0, 1), ...bandes("b", y1, -1)]
   },
@@ -134,11 +136,11 @@ const arcade: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "encadre", trait: "accent" },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
     // Deux escaliers de pixels, en haut à gauche et en bas à droite.
-    const u = 0.034, uy = u * A(f), els: Element[] = []
+    const u = 0.034 * U(f), uy = u * A(f), els: Element[] = []
     for (let i = 0; i < 4; i++) for (let j = 0; i + j < 4; j++) {
       const fond: Role = (i + j) % 2 === 0 ? "primaire" : "accent", opacite = 0.9 - 0.2 * (i + j)
       els.push(D({ id: `d_p${i}${j}`, genre: "pastille", x: i * u, y: y0 + j * uy, w: u * 0.86, h: uy * 0.86, fond, opacite }))
@@ -168,15 +170,15 @@ const barbier: Theme = {
   etiquette: { forme: "texte" },
   align: "left", vertical: "centre", liste: "empile", separateur: "discret", photo: "haut",
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.16, y: 0.05 },
+  marge: { x: 0.16, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f), a = u * A(f)
     // L'enseigne : une colonne de bandes rouge, crème, bleue, entre deux boules de laiton.
-    const x = 0.06, w = 0.036, ya = y0 + 0.05 * A(f), yb = y1 - 0.05 * A(f), n = Math.max(6, Math.round((yb - ya) / (0.05 * A(f)))), h = (yb - ya) / n
+    const x = 0.06 * u, w = 0.036 * u, ya = y0 + 0.05 * a, yb = y1 - 0.05 * a, n = Math.max(6, Math.round((yb - ya) / (0.05 * a))), h = (yb - ya) / n
     const couleurs: Role[] = ["accent", "texte", "surface"]
     return [
       ...Array.from({ length: n }, (_, i) => D({ id: `d_b${i}`, genre: "pastille", x, y: ya + i * h, w, h: h * 1.01, fond: couleurs[i % 3] })),
-      rond("d_haut", f, x + w / 2, ya, 0.026, { fond: "primaire" }), rond("d_bas", f, x + w / 2, yb, 0.026, { fond: "primaire" }),
+      rond("d_haut", f, x + w / 2, ya, 0.026 * u, { fond: "primaire" }), rond("d_bas", f, x + w / 2, yb, 0.026 * u, { fond: "primaire" }),
     ]
   },
 }
@@ -202,13 +204,14 @@ const forain: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   // L'auvent et ses festons font un dixième de la LARGEUR : la réserve suit le format.
   reserve: f => ({ haut: Math.min(0.13, 0.1 * A(f) + 0.02) }),
   decor: (f, c) => {
     const { y0 } = bornes(c, 0.02)
     // L'auvent : dix bandes, une sur deux rouge, chacune finie par un feston rond.
-    const n = 10, w = 1 / n, h = 0.05 * A(f) + 0.012
+    // Sur l'écran, l'auvent aligne davantage de bandes : les festons gardent leur taille.
+    const u = U(f), n = 2 * Math.round(5 / u), w = 1 / n, h = 0.05 * u * A(f) + 0.012
     return Array.from({ length: n }, (_, i) => i).flatMap(i => {
       const fond: Role = i % 2 === 0 ? "primaire" : "surface"
       return [D({ id: `d_a${i}`, genre: "pastille", x: i * w, y: y0, w: w * 1.01, h, fond }), rond(`d_f${i}`, f, (i + 0.5) * w, y0 + h, w / 2, { fond })]
