@@ -222,7 +222,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
 
   // La zone de contenu : marges du thème, bandeaux Instagram exclus.
   const reserve0 = typeof t.reserve === "function" ? t.reserve(format) : t.reserve
-  const reserve = { haut: reserve0?.haut ?? 0, bas: reserve0?.bas ?? 0 }
+  // EN STORY, LE DÉCOR EST DÉJÀ SOUS LES BANDEAUX (v586) : il se dessine de bord à bord, dans les bandes qu'Instagram
+  // recouvre. La place qu'un style lui réserve n'est retirée au texte que pour ce qui dépasse de ces bandes — le damier
+  // de Diner y tient en entier, et le texte n'avait plus que 41 % de la hauteur.
+  const cadre = F.zoneHaut > 0 && !t.reserveEnStory ? bornesDuCadre(format) : null
+  const reserve = { haut: Math.max(0, (reserve0?.haut ?? 0) - (cadre ? haut - cadre.y0 : 0)), bas: Math.max(0, (reserve0?.bas ?? 0) - (cadre ? cadre.y1 - bas : 0)) }
   let zone: Boite = { x: marge.x, y: haut + marge.y + reserve.haut, w: 1 - 2 * marge.x, h: bas - haut - 2 * marge.y - reserve.haut - reserve.bas }
   const decor = t.decor(format, { photo: photo || fondDuRappel, zone, haut, bas, ...(F.zoneHaut > 0 ? { plein: bornesDuCadre(format) } : {}) })
   let vertical = t.vertical
@@ -547,7 +551,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       kB = Math.max(s * echelleTheme * 0.6 * (deux ? ELAN_DU_MENU : 1), kB * Math.min(1, tenu / plein))
     }
     // Sur deux colonnes, toutes les heures au même corps : celui de la plage la plus longue (« 11h30 – 14h30, 18h30 – 23h30 »).
-    if (deux && !carte) {
+    // Sur une colonne aussi (v585) quand une plage simple ne tiendrait pas sur sa ligne : « 9h30 – 19h » se coupait en
+    // story chez Barbier. Toutes les heures prennent alors le corps auquel elle tient.
+    if (!carte && !prog && (deux || !!textes && ids.some(({ b }) => !plageDouble(textes[b] ?? "") && surUneLigne(textes[b] ?? "", stB, (wL - wL * colA) * W, stB.taille * W * kB) < stB.taille * W * kB))) {
       const avant = coupes, plein = stB.taille * W * kB, wHeures = (wL - wL * colA) * W
       const tenu = Math.min(...ids.map(({ b }) => { const txt = textes?.[b] ?? "8h – 20h"; return plageDouble(txt) ? mesurer(txt, stB, t.polices, wHeures, plein, 2).taille : surUneLigne(txt, stB, wHeures, plein) }))
       coupes = avant

@@ -178,7 +178,7 @@ const guinguette: Theme = {
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }), decorEcran: true,
-  reserve: f => ({ haut: enStory(f) ? 0.05 : 0.02 }),
+  reserve: f => ({ haut: enStory(f) ? 0.05 : 0.02 }), reserveEnStory: true,
   decor: (f, c) => {
     // Le fil et ses ampoules : sept, d'un bord à l'autre, chacune dans son halo.
     const u = U(f), n = Math.round(7 / u), pas = 1 / n, r = 0.021 * u

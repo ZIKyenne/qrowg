@@ -127,6 +127,11 @@ export type Theme = {
    * Grand cru) ou tient la droite de l'écran (le soleil de Salon, le disque de Vinyle), deux colonnes le traverseraient.
    */
   menuEnColonne?: true
+  /**
+   * En story, le décor de ce style reste DANS la zone sûre (la guirlande de Guinguette, juste sous le bandeau
+   * d'Instagram) : sa réserve vaut donc aussi en story (v586). Ailleurs, le décor de story vit sous les bandeaux.
+   */
+  reserveEnStory?: true
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
   picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
   /** Soirée : la date passe au-dessus du titre. */

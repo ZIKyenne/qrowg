@@ -73,6 +73,16 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
     }
   })
 
+  // … ET SUR TOUS LES FORMATS (v585) : en story, sur une seule colonne, « 9h30 – 19h » se coupait aussi chez Barbier.
+  it("une plage simple tient sur une ligne dans chaque format, et toutes les heures ont alors le même corps", () => {
+    const BOUTIQUE = { surtitre: "Nos horaires", nombre: "4", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "9h30 - 19h", h3_jours: "Samedi", h3_heures: "9h30 - 18h", h4_jours: "Dimanche", h4_heures: "Fermé" }
+    for (const t of THEMES) for (const f of ["story", "post", "a4", "carre", "paysage"] as const) {
+      const h = heures(scene(t.id, f, BOUTIQUE))
+      for (const e of h) expect(e.h, `${t.id} ${f} ${e.id}`).toBeLessThan(e.taille! * 1.9)
+      expect(new Set(h.map(e => Math.round(e.taille! * 10))).size, `${t.id} ${f}`).toBe(1)
+    }
+  })
+
   it("trois lignes, les autres formats et les trois styles à colonne : une seule colonne", () => {
     const trois = horaires(3, () => "9h – 19h")
     for (const t of THEMES) {
