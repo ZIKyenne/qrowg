@@ -8,7 +8,7 @@
 
 import type { Element } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 
@@ -34,10 +34,10 @@ const bistrot: Theme = {
   filet: { couleur: "primaire", largeur: 0.14, epaisseur: 0.003 },
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.085 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.085 }), decorEcran: true,
   decor: (f, c) => {
     // La nappe vichy : deux rangées de carreaux en haut, une en bas, puis un double filet.
-    const n = 16, cote = 1 / n, h = cote * A(f)
+    const u = U(f), n = 2 * Math.round(8 / u), cote = 1 / n, h = cote * A(f)
     const yH = enStory(f) ? Math.max(0, c.haut - 2 * h - 0.008) : 0
     const yB = enStory(f) ? Math.min(1 - h, c.bas + 0.008) : 1 - h
     const els: Element[] = [
@@ -49,8 +49,8 @@ const bistrot: Theme = {
       if (i % 2 === 0) els.push(D({ id: `d_w${i}`, genre: "pastille", x: i * cote, y: yB, w: cote, h, fond: "primaire", opacite: 0.55 }))
     }
     els.push(
-      D({ id: "d_filet_h", genre: "trait", x: 0.08, y: yH + 2 * h + 0.012, w: 0.84, h: 0.0022, fond: "primaire" }),
-      D({ id: "d_filet_b", genre: "trait", x: 0.08, y: yB - 0.014, w: 0.84, h: 0.0022, fond: "primaire" }),
+      D({ id: "d_filet_h", genre: "trait", x: 0.08 * u, y: yH + 2 * h + 0.012, w: 1 - 0.16 * u, h: 0.0022, fond: "primaire" }),
+      D({ id: "d_filet_b", genre: "trait", x: 0.08 * u, y: yB - 0.014, w: 1 - 0.16 * u, h: 0.0022, fond: "primaire" }),
     )
     return els
   },
@@ -78,15 +78,15 @@ const kraft: Theme = {
   photoEffet: "nb",
   miseEnPage: "ecarte", remplissageStory: 0.94,
   cle: { forme: "encadre", trait: "accent" },
-  marge: { x: 0.11, y: 0.035 },
+  marge: { x: 0.11, y: 0.035 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
       // Le cadre du colis : un trait épais, un trait fin, quatre agrafes aux coins. (Un tampon encreur a été
       // essayé : en haut il passait sous le titre, en bas sous l'heure d'une ligne de programme.)
-      cadre("d_cadre", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.007 }),
-      cadre("d_cadre2", 0.066, y0 + 0.016 * A(f), y1 - 0.016 * A(f), { bordure: "primaire", epaisseur: 0.0014, opacite: 0.7 }),
-      ...[[0.05, y0], [0.95, y0], [0.05, y1], [0.95, y1]].map(([x, y], i) => D({ id: `d_agrafe${i}`, genre: "pastille", x: x - 0.011, y: y - 0.011 * A(f), w: 0.022, h: 0.022 * A(f), fond: "accent" })),
+      cadre("d_cadre", 0.05 * u, y0, y1, { bordure: "primaire", epaisseur: 0.007 * u }),
+      cadre("d_cadre2", 0.066 * u, y0 + 0.016 * u * A(f), y1 - 0.016 * u * A(f), { bordure: "primaire", epaisseur: 0.0014 * u, opacite: 0.7 }),
+      ...[[0.05, y0], [0.95, y0], [0.05, y1], [0.95, y1]].map(([x, y], i) => D({ id: `d_agrafe${i}`, genre: "pastille", x: X(f, x) - 0.011 * u, y: y - 0.011 * u * A(f), w: 0.022 * u, h: 0.022 * u * A(f), fond: "accent" })),
     ]
   },
 }
@@ -114,19 +114,19 @@ const minuit: Theme = {
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0018 },
   miseEnPage: "ecarte", remplissageStory: 0.94,
   cle: { forme: "encadre", trait: "primaire", pilule: true },
-  marge: { x: 0.13, y: 0.035 },
+  marge: { x: 0.13, y: 0.035 }, decorEcran: true,
   // Le titre commence sous la lune.
   reserve: f => (enStory(f) ? {} : { haut: 0.06 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Le ciel : une lueur en haut, le croissant (un disque d'or mordu par un disque de nuit), des étoiles.
     const etoiles: [number, number, number, number][] = [[0.14, 0.07, 0.03, 0.9], [0.3, 0.16, 0.02, 0.6], [0.62, 0.05, 0.022, 0.7], [0.9, 0.2, 0.026, 0.8], [0.1, 0.3, 0.02, 0.5], [0.88, 0.86, 0.024, 0.7], [0.12, 0.9, 0.028, 0.8], [0.5, 0.95, 0.02, 0.5]]
     return [
-      rond("d_lueur", f, 0.86, y0 + 0.06, 0.5, { fond: "surface", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
-      rond("d_lune", f, 0.86, y0 + 0.05 * A(f) + 0.012, 0.045, { fond: "primaire" }),
-      rond("d_ombre", f, 0.841, y0 + 0.043 * A(f) + 0.012, 0.039, { fond: "fond" }),
-      ...etoiles.map(([x, y, cote, o], i) => dessin(`d_e${i}`, f, x, y0 + (y1 - y0) * y, cote, "forme:etincelle", i % 3 === 0 ? "primaire" : "accent", { opacite: o })),
-      D({ id: "d_horizon", genre: "trait", x: 0.2, y: y1 - 0.012, w: 0.6, h: 0.0014, fond: "primaire", opacite: 0.6 }),
+      rond("d_lueur", f, X(f, 0.86), y0 + 0.06, 0.5 * u, { fond: "surface", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
+      rond("d_lune", f, X(f, 0.86), y0 + 0.05 * u * A(f) + 0.012, 0.045 * u, { fond: "primaire" }),
+      rond("d_ombre", f, X(f, 0.86) - 0.019 * u, y0 + 0.043 * u * A(f) + 0.012, 0.039 * u, { fond: "fond" }),
+      ...etoiles.map(([x, y, cote, o], i) => dessin(`d_e${i}`, f, x, y0 + (y1 - y0) * y, cote * u, "forme:etincelle", i % 3 === 0 ? "primaire" : "accent", { opacite: o })),
+      D({ id: "d_horizon", genre: "trait", x: 0.5 - 0.3 * u, y: y1 - 0.012, w: 0.6 * u, h: 0.0014, fond: "primaire", opacite: 0.6 }),
     ]
   },
 }
@@ -155,17 +155,17 @@ const tropique: Theme = {
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   // Le soleil déborde du carré : sur l'écran 16:9, des marges d'une autre teinte en font un panneau (comme Pop).
   ecran: "surface",
-  marge: { x: 0.12, y: 0.035 },
+  marge: { x: 0.12, y: 0.035 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
       // Le soleil couchant en haut à droite, ses anneaux, et les collines de feuillage en bas.
-      rond("d_soleil", f, 0.86, y0 + 0.03, 0.2, { fond: "primaire", opacite: 0.9 }),
-      rond("d_anneau1", f, 0.86, y0 + 0.03, 0.26, { bordure: "accent", epaisseur: 0.002, opacite: 0.55 }),
-      rond("d_anneau2", f, 0.86, y0 + 0.03, 0.32, { bordure: "accent", epaisseur: 0.0014, opacite: 0.3 }),
-      rond("d_colline1", f, 0.08, y1 + 0.02, 0.26, { fond: "surface" }),
-      rond("d_colline2", f, 0.9, y1 + 0.05, 0.22, { fond: "surface" }),
-      dessin("d_vague", f, 0.18, y0 + 0.05, 0.2, "vague:4", "accent", { opacite: 0.7 }),
+      rond("d_soleil", f, X(f, 0.86), y0 + 0.03, 0.2 * u, { fond: "primaire", opacite: 0.9 }),
+      rond("d_anneau1", f, X(f, 0.86), y0 + 0.03, 0.26 * u, { bordure: "accent", epaisseur: 0.002 * u, opacite: 0.55 }),
+      rond("d_anneau2", f, X(f, 0.86), y0 + 0.03, 0.32 * u, { bordure: "accent", epaisseur: 0.0014 * u, opacite: 0.3 }),
+      rond("d_colline1", f, X(f, 0.08), y1 + 0.02, 0.26 * u, { fond: "surface" }),
+      rond("d_colline2", f, X(f, 0.9), y1 + 0.05, 0.22 * u, { fond: "surface" }),
+      dessin("d_vague", f, X(f, 0.18), y0 + 0.05, 0.2 * u, "vague:4", "accent", { opacite: 0.7 }),
     ]
   },
 }
@@ -192,16 +192,16 @@ const tribune: Theme = {
   picto: { couleur: "primaire" },
   dateEnTete: true,
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.12, y: 0.04 },
+  marge: { x: 0.12, y: 0.04 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     const milieu = (y0 + y1) / 2
     return [
       // Les bandes de tonte, puis le tracé du terrain : la touche, la ligne médiane, le rond central.
       ...[0, 1, 2, 3].map(i => D({ id: `d_tonte${i}`, genre: "pastille", x: 0, y: y0 + ((y1 - y0) / 4) * i, w: 1, h: (y1 - y0) / 8, fond: "surface", opacite: 0.7 })),
-      cadre("d_touche", 0.055, y0, y1, { bordure: "accent", epaisseur: 0.004, opacite: 0.5 }),
-      D({ id: "d_mediane", genre: "trait", x: 0.055, y: milieu, w: 0.89, h: 0.0028, fond: "accent", opacite: 0.22 }),
-      rond("d_rond", f, 0.5, milieu, 0.2, { bordure: "accent", epaisseur: 0.004, opacite: 0.22 }),
+      cadre("d_touche", 0.055 * u, y0, y1, { bordure: "accent", epaisseur: 0.004 * u, opacite: 0.5 }),
+      D({ id: "d_mediane", genre: "trait", x: 0.055 * u, y: milieu, w: 1 - 0.11 * u, h: 0.0028, fond: "accent", opacite: 0.22 }),
+      rond("d_rond", f, 0.5, milieu, 0.2 * u, { bordure: "accent", epaisseur: 0.004 * u, opacite: 0.22 }),
     ]
   },
 }
@@ -263,10 +263,10 @@ const mariniere: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "accent", texte: "fond", pilule: true },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }), decorEcran: true,
   decor: (f, c) => {
     // Les rayures du tricot : quatre en haut, trois en bas, de bord à bord.
-    const e = 0.011 * A(f) + 0.004, pas = e * 2
+    const e = 0.011 * U(f) * A(f) + 0.004, pas = e * 2
     const yH = enStory(f) ? Math.max(0, c.haut - 4 * pas) : 0.012
     const yB = enStory(f) ? Math.min(1 - 3 * pas, c.bas + 0.012) : 1 - 3 * pas - 0.004
     return [
@@ -299,16 +299,16 @@ const vinyle: Theme = {
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
   // Le disque déborde du carré : sur l'écran 16:9, des marges d'une autre teinte en font un panneau.
   ecran: "surface",
-  marge: { x: 0.1, y: 0.035 },
+  marge: { x: 0.1, y: 0.035 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Le disque, à droite, à mi-hauteur, aux trois quarts hors du cadre : sillons, étiquette, trou.
-    const cy = (y0 + y1) / 2, cx = 1.12
+    const cy = (y0 + y1) / 2, cx = 1 + 0.12 * u
     return [
-      rond("d_disque", f, cx, cy, 0.42, { fond: "surface" }),
-      ...[0.37, 0.32, 0.27, 0.22].map((r, i) => rond(`d_sillon${i}`, f, cx, cy, r, { bordure: "discret", epaisseur: 0.0012, opacite: 0.35 })),
-      rond("d_etiquette", f, cx, cy, 0.15, { fond: "primaire" }),
-      D({ id: "d_barre", genre: "pastille", x: 0.1, y: y0 + 0.004, w: 0.16, h: 0.006, fond: "primaire" }),
+      rond("d_disque", f, cx, cy, 0.42 * u, { fond: "surface" }),
+      ...[0.37, 0.32, 0.27, 0.22].map((r, i) => rond(`d_sillon${i}`, f, cx, cy, r * u, { bordure: "discret", epaisseur: 0.0012 * u, opacite: 0.35 })),
+      rond("d_etiquette", f, cx, cy, 0.15 * u, { fond: "primaire" }),
+      D({ id: "d_barre", genre: "pastille", x: c.zone.x, y: y0 + 0.004, w: 0.16 * u, h: 0.006, fond: "primaire" }),
     ]
   },
 }
@@ -335,16 +335,16 @@ const dragee: Theme = {
   cle: { forme: "plein", fond: "surface", texte: "accent", pilule: true },
   // Les bulles débordent du carré : même parti que Vinyle sur l'écran 16:9.
   ecran: "surface",
-  marge: { x: 0.13, y: 0.04 },
+  marge: { x: 0.13, y: 0.04 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
       // Les bulles : menthe en haut à gauche, framboise pâle en bas à droite, deux petites pour l'équilibre.
-      rond("d_b1", f, 0.02, y0 + 0.02, 0.2, { fond: "surface" }),
-      rond("d_b2", f, 0.98, y1 - 0.02, 0.24, { fond: "primaire", opacite: 0.14 }),
-      rond("d_b3", f, 0.9, y0 + 0.07, 0.045, { fond: "primaire", opacite: 0.3 }),
-      rond("d_b4", f, 0.1, y1 - 0.075, 0.035, { fond: "surface" }),
-      rond("d_b5", f, 0.82, y0 + 0.035, 0.02, { fond: "accent", opacite: 0.5 }),
+      rond("d_b1", f, X(f, 0.02), y0 + 0.02, 0.2 * u, { fond: "surface" }),
+      rond("d_b2", f, X(f, 0.98), y1 - 0.02, 0.24 * u, { fond: "primaire", opacite: 0.14 }),
+      rond("d_b3", f, X(f, 0.9), y0 + 0.07, 0.045 * u, { fond: "primaire", opacite: 0.3 }),
+      rond("d_b4", f, X(f, 0.1), y1 - 0.075, 0.035 * u, { fond: "surface" }),
+      rond("d_b5", f, X(f, 0.82), y0 + 0.035, 0.02 * u, { fond: "accent", opacite: 0.5 }),
     ]
   },
 }
@@ -371,18 +371,21 @@ const chalet: Theme = {
   filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.003 },
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: { x: 0.13, y: 0.035 },
+  marge: { x: 0.13, y: 0.035 }, decorEcran: true,
   reserve: f => ({ bas: enStory(f) ? 0.06 : 0.11 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // La chaîne : des carrés posés sur la pointe, à demi sous le bord — il n'en reste que les sommets.
     const pic = (id: string, cx: number, cote: number, fond: "surface" | "primaire", o = 1): Element =>
-      D({ id, genre: "pastille", x: cx - cote / 2, y: y1 - (cote / 2) * A(f), w: cote, h: cote * A(f), fond, rotation: 45, opacite: o })
+      D({ id, genre: "pastille", x: (cx - cote / 2) * u, y: y1 - (cote / 2) * u * A(f), w: cote * u, h: cote * u * A(f), fond, rotation: 45, opacite: o })
     return [
-      pic("d_pic1", 0.16, 0.2, "surface"), pic("d_pic2", 0.4, 0.3, "surface"), pic("d_pic3", 0.66, 0.22, "surface"), pic("d_pic4", 0.88, 0.28, "surface"),
-      pic("d_pic5", 0.28, 0.12, "primaire", 0.85), pic("d_pic6", 0.78, 0.1, "primaire", 0.85),
-      D({ id: "d_filet_h", genre: "trait", x: 0.08, y: y0 + 0.006, w: 0.84, h: 0.003, fond: "primaire" }),
-      D({ id: "d_filet_h2", genre: "trait", x: 0.08, y: y0 + 0.014, w: 0.84, h: 0.0012, fond: "primaire" }),
+      // Sur l'écran, la chaîne se répète une fois : elle va d'un bord à l'autre.
+      ...(f === "paysage" ? [0, 1] : [0]).flatMap(k => [
+        pic(`d_pic1${k}`, k + 0.16, 0.2, "surface"), pic(`d_pic2${k}`, k + 0.4, 0.3, "surface"), pic(`d_pic3${k}`, k + 0.66, 0.22, "surface"), pic(`d_pic4${k}`, k + 0.88, 0.28, "surface"),
+        pic(`d_pic5${k}`, k + 0.28, 0.12, "primaire", 0.85), pic(`d_pic6${k}`, k + 0.78, 0.1, "primaire", 0.85),
+      ]),
+      D({ id: "d_filet_h", genre: "trait", x: 0.08 * u, y: y0 + 0.006, w: 1 - 0.16 * u, h: 0.003, fond: "primaire" }),
+      D({ id: "d_filet_h2", genre: "trait", x: 0.08 * u, y: y0 + 0.014, w: 1 - 0.16 * u, h: 0.0012, fond: "primaire" }),
     ]
   },
 }
@@ -443,10 +446,10 @@ const fiesta: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "accent", texte: "fond", pilule: true },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }), decorEcran: true,
   decor: (f, c) => {
     // La guirlande : neuf carrés sur la pointe, à demi cachés par le haut — il en reste des fanions.
-    const n = 9, pas = 1 / n, cote = pas * 0.62
+    const u = U(f), n = Math.round(9 / u), pas = 1 / n, cote = pas * 0.62
     const yH = enStory(f) ? Math.max(0, c.haut - 0.045) : 0
     const roles = ["primaire", "accent", "surface"] as const
     const fanions: Element[] = []
@@ -456,9 +459,9 @@ const fiesta: Theme = {
       // Le cache et le fil : ce qui dépasse au-dessus du fil disparaît sous le fond.
       D({ id: "d_cache", genre: "pastille", x: 0, y: Math.max(0, yH - 0.1), w: 1, h: yH + 0.012 - Math.max(0, yH - 0.1), fond: "fond" }),
       D({ id: "d_fil", genre: "trait", x: 0, y: yH + 0.01, w: 1, h: 0.003, fond: "texte" }),
-      rond("d_confetti1", f, 0.1, 0.93, 0.012, { fond: "accent" }),
-      rond("d_confetti2", f, 0.9, 0.9, 0.016, { fond: "primaire" }),
-      rond("d_confetti3", f, 0.84, 0.95, 0.011, { fond: "accent" }),
+      rond("d_confetti1", f, X(f, 0.1), 0.93, 0.012 * u, { fond: "accent" }),
+      rond("d_confetti2", f, X(f, 0.9), 0.9, 0.016 * u, { fond: "primaire" }),
+      rond("d_confetti3", f, X(f, 0.84), 0.95, 0.011 * u, { fond: "accent" }),
     ]
   },
 }

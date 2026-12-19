@@ -8,7 +8,7 @@
 
 import type { Element } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 
@@ -105,14 +105,14 @@ const jardin: Theme = {
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   ecran: "surface",
-  marge: { x: 0.14, y: 0.05 },
+  marge: { x: 0.14, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const feuille = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, cx, cy, cote, "picto:feuille", "primaire", { rotation, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const feuille = (id: string, cx: number, cy: number, cote: number, rotation: number, o: number): Element => dessin(id, f, X(f, cx), cy, cote * u, "picto:feuille", "primaire", { rotation, opacite: o })
     return [
       // Deux bouquets, en haut à gauche et en bas à droite, qui sortent de la page.
-      feuille("d_f1", 0.06, y0 + 0.05 * A(f), 0.26, 100, 0.5), feuille("d_f2", 0.2, y0 + 0.01, 0.16, 150, 0.32), feuille("d_f3", 0.02, y0 + 0.17 * A(f), 0.14, 60, 0.32),
-      feuille("d_f4", 0.94, y1 - 0.05 * A(f), 0.26, -80, 0.5), feuille("d_f5", 0.8, y1 - 0.01, 0.16, -30, 0.32), feuille("d_f6", 0.98, y1 - 0.17 * A(f), 0.14, -120, 0.32),
+      feuille("d_f1", 0.06, y0 + 0.05 * u * A(f), 0.26, 100, 0.5), feuille("d_f2", 0.2, y0 + 0.01, 0.16, 150, 0.32), feuille("d_f3", 0.02, y0 + 0.17 * u * A(f), 0.14, 60, 0.32),
+      feuille("d_f4", 0.94, y1 - 0.05 * u * A(f), 0.26, -80, 0.5), feuille("d_f5", 0.8, y1 - 0.01, 0.16, -30, 0.32), feuille("d_f6", 0.98, y1 - 0.17 * u * A(f), 0.14, -120, 0.32),
     ]
   },
 }
@@ -137,14 +137,14 @@ const calepin: Theme = {
   etiquette: { forme: "texte" },
   align: "left", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   cle: { forme: "encadre", trait: "accent" },
-  marge: { x: 0.11, y: 0.045 },
+  marge: { x: 0.11, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Les lignes du carnet, la marge rouge, les trous de la reliure.
-    const pas = 0.046 * A(f) + 0.012, n = Math.floor((y1 - y0 - 0.02) / pas)
+    const pas = 0.046 * u * A(f) + 0.012, n = Math.floor((y1 - y0 - 0.02) / pas)
     const lignes: Element[] = Array.from({ length: n }, (_, i) => D({ id: `d_l${i}`, genre: "trait", x: 0, y: y0 + 0.02 + i * pas, w: 1, h: 0.0016, fond: "surface" }))
-    const trous = [0.2, 0.5, 0.8].map((t, i) => rond(`d_trou${i}`, f, 0.04, y0 + (y1 - y0) * t, 0.013, { fond: "surface" }))
-    return [...lignes, D({ id: "d_marge", genre: "trait", x: 0.082, y: y0, w: 0.0025, h: y1 - y0, fond: "accent", opacite: 0.7 }), ...trous]
+    const trous = [0.2, 0.5, 0.8].map((t, i) => rond(`d_trou${i}`, f, 0.04 * u, y0 + (y1 - y0) * t, 0.013 * u, { fond: "surface" }))
+    return [...lignes, D({ id: "d_marge", genre: "trait", x: 0.082 * u, y: y0, w: 0.0025 * u, h: y1 - y0, fond: "accent", opacite: 0.7 }), ...trous]
   },
 }
 
@@ -199,20 +199,20 @@ const atelier: Theme = {
   align: "left", vertical: "centre", liste: "empile", separateur: "discret", photo: "haut",
   photoEffet: "teinte",
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.12, y: 0.05 },
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Le quadrillage : douze colonnes, des lignes au même pas ; un cadre fin et quatre repères en croix.
-    const n = 12, pas = 1 / n, pasY = pas * A(f)
+    const n = Math.round(12 / u), pas = 1 / n, pasY = pas * A(f)
     const els: Element[] = []
     for (let i = 1; i < n; i++) els.push(D({ id: `d_v${i}`, genre: "trait", x: i * pas, y: y0, w: 0.0012, h: y1 - y0, fond: "texte", opacite: 0.1 }))
     for (let j = 1; y0 + j * pasY < y1; j++) els.push(D({ id: `d_h${j}`, genre: "trait", x: 0, y: y0 + j * pasY, w: 1, h: 0.0012, fond: "texte", opacite: 0.1 }))
-    const m = 0.05, my = m * A(f), b = 0.03
+    const m = 0.05 * u, my = m * A(f), b = 0.03 * u
     const croix = (id: string, cx: number, cy: number): Element[] => [
       D({ id: `${id}h`, genre: "trait", x: cx - b / 2, y: cy, w: b, h: 0.0025, fond: "primaire" }),
       D({ id: `${id}v`, genre: "trait", x: cx, y: cy - (b / 2) * A(f), w: 0.0025, h: b * A(f), fond: "primaire" }),
     ]
-    return [...els, cadre("d_cadre", m, y0 + my, y1 - my, { bordure: "texte", epaisseur: 0.002, opacite: 0.5 }),
+    return [...els, cadre("d_cadre", m, y0 + my, y1 - my, { bordure: "texte", epaisseur: 0.002 * u, opacite: 0.5 }),
       ...croix("d_c1", m, y0 + my), ...croix("d_c2", 1 - m, y0 + my), ...croix("d_c3", m, y1 - my), ...croix("d_c4", 1 - m, y1 - my)]
   },
 }

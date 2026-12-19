@@ -7,7 +7,7 @@
 
 import type { Element } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, losange, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, losange, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 
@@ -33,10 +33,10 @@ const trattoria: Theme = {
   filet: { couleur: "accent", largeur: 0.1, epaisseur: 0.003 },
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.035 } : { x: 0.12, y: 0.085 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.035 } : { x: 0.12, y: 0.085 }), decorEcran: true,
   decor: (f, c) => {
     // Le ruban : vert, crème, rouge, de bord à bord, en haut et en bas.
-    const e = 0.008 * A(f) + 0.004
+    const e = 0.008 * U(f) * A(f) + 0.004
     const yH = enStory(f) ? Math.max(0, c.haut - 3 * e - 0.01) : 0.02
     const yB = enStory(f) ? Math.min(1 - 3 * e, c.bas + 0.01) : 0.98 - 3 * e
     const ruban = (p: string, y: number): Element[] => [
@@ -104,18 +104,18 @@ const pub: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.15, y: 0.05 },
+  marge: { x: 0.15, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const g = 0.014, gy = g * A(f)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const g = 0.014 * u, gy = g * A(f)
     return [
       // Le double filet de l'enseigne, un losange au milieu de chaque côté court.
-      cadre("d_cadre1", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.005 }),
-      cadre("d_cadre2", 0.05 + g, y0 + gy, y1 - gy, { bordure: "primaire", epaisseur: 0.0015 }),
-      D({ id: "d_cache_h", genre: "pastille", x: 0.46, y: y0 - 0.004, w: 0.08, h: gy + 0.008, fond: "fond" }),
-      D({ id: "d_cache_b", genre: "pastille", x: 0.46, y: y1 - gy - 0.004, w: 0.08, h: gy + 0.008, fond: "fond" }),
-      losange("d_los_h", f, 0.5, y0 + gy / 2, 0.022, "primaire"),
-      losange("d_los_b", f, 0.5, y1 - gy / 2, 0.022, "primaire"),
+      cadre("d_cadre1", 0.05 * u, y0, y1, { bordure: "primaire", epaisseur: 0.005 * u }),
+      cadre("d_cadre2", 0.05 * u + g, y0 + gy, y1 - gy, { bordure: "primaire", epaisseur: 0.0015 * u }),
+      D({ id: "d_cache_h", genre: "pastille", x: 0.5 - 0.04 * u, y: y0 - 0.004, w: 0.08 * u, h: gy + 0.008, fond: "fond" }),
+      D({ id: "d_cache_b", genre: "pastille", x: 0.5 - 0.04 * u, y: y1 - gy - 0.004, w: 0.08 * u, h: gy + 0.008, fond: "fond" }),
+      losange("d_los_h", f, 0.5, y0 + gy / 2, 0.022 * u, "primaire"),
+      losange("d_los_b", f, 0.5, y1 - gy / 2, 0.022 * u, "primaire"),
     ]
   },
 }
@@ -142,16 +142,16 @@ const moka: Theme = {
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
   ecran: "surface",
-  marge: { x: 0.11, y: 0.045 },
+  marge: { x: 0.11, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const anneau = (id: string, cx: number, cy: number, r: number, o: number): Element => rond(id, f, cx, cy, r, { bordure: "primaire", epaisseur: 0.007, opacite: o })
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const anneau = (id: string, cx: number, cy: number, r: number, o: number): Element => rond(id, f, X(f, cx), cy, r * u, { bordure: "primaire", epaisseur: 0.007 * u, opacite: o })
     return [
       // Les ronds de tasse : deux qui se chevauchent en haut à droite, un en bas, à moitié hors de la feuille.
       anneau("d_rond1", 0.93, y0 + 0.04, 0.15, 0.2),
       anneau("d_rond2", 0.76, y0 + 0.015, 0.1, 0.14),
       anneau("d_rond3", 0.9, y1 - 0.01, 0.12, 0.16),
-      rond("d_grain1", f, 0.11 + 0.012, y0 + 0.012 * A(f) + 0.004, 0.012, { fond: "accent" }),
+      rond("d_grain1", f, c.zone.x + 0.012 * u, y0 + 0.012 * u * A(f) + 0.004, 0.012 * u, { fond: "accent" }),
     ]
   },
 }
@@ -177,16 +177,16 @@ const guinguette: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }), decorEcran: true,
   reserve: f => ({ haut: enStory(f) ? 0.05 : 0.02 }),
   decor: (f, c) => {
     // Le fil et ses ampoules : sept, d'un bord à l'autre, chacune dans son halo.
-    const n = 7, pas = 1 / n, r = 0.021
+    const u = U(f), n = Math.round(7 / u), pas = 1 / n, r = 0.021 * u
     const yF = enStory(f) ? c.haut + 0.006 : 0.032
     const roles = ["primaire", "accent", "texte"] as const
     const els: Element[] = [D({ id: "d_fil", genre: "trait", x: 0, y: yF, w: 1, h: 0.0022, fond: "discret" })]
     for (let i = 0; i < n; i++) {
-      const cx = (i + 0.5) * pas, cy = yF + (0.006 + r) * A(f) + (i % 2) * 0.006
+      const cx = (i + 0.5) * pas, cy = yF + (0.006 * u + r) * A(f) + (i % 2) * 0.006
       els.push(
         rond(`d_halo${i}`, f, cx, cy, r * 2.1, { fond: roles[i % 3], opacite: 0.13 }),
         rond(`d_ampoule${i}`, f, cx, cy, r, { fond: roles[i % 3] }),
@@ -217,10 +217,10 @@ const zellige: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
-  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }),
+  marge: f => (enStory(f) ? { x: 0.12, y: 0.03 } : { x: 0.12, y: 0.1 }), decorEcran: true,
   decor: (f, c) => {
     // La frise : neuf étoiles (un carré, le même sur la pointe), entre deux filets, en haut et en bas.
-    const n = 9, pas = 1 / n, cote = pas * 0.44, h = pas * 0.78 * A(f)
+    const n = Math.round(9 / U(f)), pas = 1 / n, cote = pas * 0.44, h = pas * 0.78 * A(f)
     const yH = enStory(f) ? Math.max(0, c.haut - h - 0.006) : 0.012
     const yB = enStory(f) ? Math.min(1 - h, c.bas + 0.006) : 0.988 - h
     const frise = (p: string, y: number): Element[] => {

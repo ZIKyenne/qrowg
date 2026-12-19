@@ -11,7 +11,7 @@
 import { FORMATS, type Element, type FormatId, type Role } from "../scene"
 import type { CtxDecor, StyleTexte, Theme, RoleTexte } from "./composition"
 
-import { A, D, rond, losange, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, X, D, rond, losange, dessin, cadre, ST, bornes, type Textes } from "./outilsDeDecor"
 import { THEMES_SUITE } from "./themesSuite"
 import { THEMES_DU_MONDE } from "./themesDuMonde"
 import { THEMES_OBJETS } from "./themesObjets"
@@ -45,10 +45,10 @@ const encadree: Theme = {
   filet: { couleur: "primaire", largeur: 0.16, epaisseur: 0.003 },
   // v546 : la date ou le prix dans un cartouche, comme le cadre du style.
   cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.13, y: 0.04 },
-  decor: (_f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    return [cadre("d_cadre", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.006, rayon: 0.01 })]
+  marge: { x: 0.13, y: 0.04 }, decorEcran: true,
+  decor: (f, c) => {
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    return [cadre("d_cadre", 0.06 * u, y0, y1, { bordure: "primaire", epaisseur: 0.006 * u, rayon: 0.01 * u })]
   },
 }
 
@@ -70,9 +70,9 @@ const directe: Theme = {
   },
   etiquette: { forme: "pastille", fond: "primaire" },
   align: "left", vertical: "haut", liste: "empile", separateur: "discret", photo: "haut",
-  marge: { x: 0.1, y: 0.03 },
+  marge: { x: 0.1, y: 0.03 }, decorEcran: true,
   // Un seul signe : une barre de la couleur de la page, sur toute la hauteur du bord gauche.
-  decor: () => [D({ id: "d_barre", genre: "pastille", x: 0, y: 0, w: 0.024, h: 1, fond: "primaire" })],
+  decor: f => [D({ id: "d_barre", genre: "pastille", x: 0, y: 0, w: 0.024 * U(f), h: 1, fond: "primaire" })],
 }
 
 // ── 1. Néon ──────────────────────────────────────────────────────────────────
@@ -99,17 +99,17 @@ const neon: Theme = {
   picto: { couleur: "accent" },
   // v545 : l'enseigne en haut, les informations en bas ; la date ou le prix dans un tube.
   miseEnPage: "ecarte", remplissageStory: 0.94, cle: { forme: "encadre", trait: "accent", pilule: true },
-  marge: { x: 0.14, y: 0.03 },
+  marge: { x: 0.14, y: 0.03 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      rond("d_halo1", f, 0.15, y0 + 0.08, 0.42, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.38, versOpacite: 0 } }),
-      rond("d_halo2", f, 0.88, y1 - 0.1, 0.45, { fond: "accent", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.26, versOpacite: 0 } }),
-      cadre("d_tube", 0.06, y0, y1, { bordure: "primaire", epaisseur: 0.005, rayon: 0.04, lueur: "primaire" }),
-      cadre("d_tube2", 0.085, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "accent", epaisseur: 0.0018, rayon: 0.03, opacite: 0.7 }),
-      dessin("d_et1", f, 0.875, y0 + 0.075, 0.045, "forme:etincelle", "accent"),
-      dessin("d_et2", f, 0.125, y1 - 0.085, 0.036, "forme:etincelle", "primaire"),
-      dessin("d_et3", f, 0.845, y1 - 0.05, 0.022, "forme:etincelle", "accent", { opacite: 0.8 }),
+      rond("d_halo1", f, X(f, 0.15), y0 + 0.08, 0.42 * u, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.38, versOpacite: 0 } }),
+      rond("d_halo2", f, X(f, 0.88), y1 - 0.1, 0.45 * u, { fond: "accent", degrade: { de: "accent", vers: "fond", radial: true, deOpacite: 0.26, versOpacite: 0 } }),
+      cadre("d_tube", 0.06 * u, y0, y1, { bordure: "primaire", epaisseur: 0.005 * u, rayon: 0.04 * u, lueur: "primaire" }),
+      cadre("d_tube2", 0.085 * u, y0 + 0.012 * u * A(f), y1 - 0.012 * u * A(f), { bordure: "accent", epaisseur: 0.0018 * u, rayon: 0.03 * u, opacite: 0.7 }),
+      dessin("d_et1", f, X(f, 0.875), y0 + 0.075, 0.045 * u, "forme:etincelle", "accent"),
+      dessin("d_et2", f, X(f, 0.125), y1 - 0.085, 0.036 * u, "forme:etincelle", "primaire"),
+      dessin("d_et3", f, X(f, 0.845), y1 - 0.05, 0.022 * u, "forme:etincelle", "accent", { opacite: 0.8 }),
     ]
   },
 }
@@ -137,14 +137,14 @@ const affiche: Theme = {
   cle: { forme: "macaron", dents: 16, fond: "primaire", texte: "fond" }, calendrier: {},
   miseEnPage: "ecarte",
   filet: { couleur: "primaire", largeur: 0.3, epaisseur: 0.008 },
-  marge: { x: 0.08, y: 0.05 },
+  marge: { x: 0.08, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.01)
+    const { y0, y1 } = bornes(c, 0.01), u = U(f)
     return [
       // Dans le coin, hors de la ligne des titres : à 0,24 il mordait sur « SOIRÉE » et « PROGRAMME ».
-      rond("d_soleil", f, 0.95, y0 + 0.04, 0.14, { fond: "primaire" }),
-      D({ id: "d_barre_h", genre: "trait", x: 0.08, y: y0, w: 0.84, h: 0.01, fond: "texte" }),
-      D({ id: "d_barre_b", genre: "trait", x: 0.08, y: y1 - 0.004, w: 0.84, h: 0.004, fond: "texte" }),
+      rond("d_soleil", f, X(f, 0.95), y0 + 0.04, 0.14 * u, { fond: "primaire" }),
+      D({ id: "d_barre_h", genre: "trait", x: 0.08 * u, y: y0, w: 1 - 0.16 * u, h: 0.01, fond: "texte" }),
+      D({ id: "d_barre_b", genre: "trait", x: 0.08 * u, y: y1 - 0.004, w: 1 - 0.16 * u, h: 0.004, fond: "texte" }),
     ]
   },
 }
@@ -171,17 +171,17 @@ const palace: Theme = {
   filet: { couleur: "primaire", largeur: 0.14, epaisseur: 0.002 },
   // v545 : le titre en haut du cadre doré, le reste en pied ; la date dans un cartouche.
   miseEnPage: "ecarte", remplissageStory: 0.94, cle: { forme: "encadre", trait: "primaire" },
-  marge: { x: 0.15, y: 0.045 },
+  marge: { x: 0.15, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
-    const i = 0.014 * A(f)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
+    const i = 0.014 * u * A(f)
     return [
-      cadre("d_or1", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.003 }),
-      cadre("d_or2", 0.068, y0 + i, y1 - i, { bordure: "primaire", epaisseur: 0.0012 }),
-      losange("d_l1", f, 0.05, y0, 0.026, "primaire"), losange("d_l2", f, 0.95, y0, 0.026, "primaire"),
-      losange("d_l3", f, 0.05, y1, 0.026, "primaire"), losange("d_l4", f, 0.95, y1, 0.026, "primaire"),
-      losange("d_c1", f, 0.5, y0, 0.03, "fond"), losange("d_c2", f, 0.5, y0, 0.018, "primaire"),
-      losange("d_c3", f, 0.5, y1, 0.03, "fond"), losange("d_c4", f, 0.5, y1, 0.018, "primaire"),
+      cadre("d_or1", 0.05 * u, y0, y1, { bordure: "primaire", epaisseur: 0.003 * u }),
+      cadre("d_or2", 0.068 * u, y0 + i, y1 - i, { bordure: "primaire", epaisseur: 0.0012 * u }),
+      losange("d_l1", f, X(f, 0.05), y0, 0.026 * u, "primaire"), losange("d_l2", f, X(f, 0.95), y0, 0.026 * u, "primaire"),
+      losange("d_l3", f, X(f, 0.05), y1, 0.026 * u, "primaire"), losange("d_l4", f, X(f, 0.95), y1, 0.026 * u, "primaire"),
+      losange("d_c1", f, X(f, 0.5), y0, 0.03 * u, "fond"), losange("d_c2", f, X(f, 0.5), y0, 0.018 * u, "primaire"),
+      losange("d_c3", f, X(f, 0.5), y1, 0.03 * u, "fond"), losange("d_c4", f, X(f, 0.5), y1, 0.018 * u, "primaire"),
     ]
   },
 }
@@ -208,14 +208,14 @@ const ardoise: Theme = {
   picto: { couleur: "primaire" },
   cle: { forme: "encadre", trait: "primaire" },
   filet: { couleur: "primaire", largeur: 0.2, epaisseur: 0.004 },
-  marge: { x: 0.13, y: 0.04 },
+  marge: { x: 0.13, y: 0.04 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      rond("d_poussiere1", f, 0.25, (y0 + y1) / 2 - 0.1, 0.5, { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.07, versOpacite: 0 } }),
-      rond("d_poussiere2", f, 0.8, y1 - 0.12, 0.4, { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.05, versOpacite: 0 } }),
-      cadre("d_craie1", 0.05, y0, y1, { bordure: "texte", epaisseur: 0.004, rayon: 0.012, opacite: 0.55 }),
-      cadre("d_craie2", 0.068, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "texte", epaisseur: 0.0016, rayon: 0.01, opacite: 0.35 }),
+      rond("d_poussiere1", f, 0.25, (y0 + y1) / 2 - 0.1, 0.5 * (f === "paysage" ? 0.8 : 1), { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.07, versOpacite: 0 } }),
+      rond("d_poussiere2", f, 0.8, y1 - 0.12, 0.4 * (f === "paysage" ? 0.8 : 1), { fond: "texte", degrade: { de: "texte", vers: "fond", radial: true, deOpacite: 0.05, versOpacite: 0 } }),
+      cadre("d_craie1", 0.05 * u, y0, y1, { bordure: "texte", epaisseur: 0.004 * u, rayon: 0.012 * u, opacite: 0.55 }),
+      cadre("d_craie2", 0.068 * u, y0 + 0.012 * u * A(f), y1 - 0.012 * u * A(f), { bordure: "texte", epaisseur: 0.0016 * u, rayon: 0.01 * u, opacite: 0.35 }),
     ]
   },
 }
@@ -275,17 +275,17 @@ const pop: Theme = {
   cle: { forme: "macaron", dents: 14, fond: "accent", texte: "fond" }, calendrier: { bande: "accent" }, ecran: "surface",
   picto: { couleur: "accent" },
   bandeau: { fond: "primaire", texte: "fond" },
-  marge: { x: 0.12, y: 0.04 },
+  marge: { x: 0.12, y: 0.04 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     const points: Element[] = []
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) points.push(rond(`d_pt${i}${j}`, f, 0.07 + i * 0.045, y0 + 0.02 + j * 0.045 * A(f), 0.008, { fond: "accent", opacite: 0.35 }))
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) points.push(rond(`d_pt${i}${j}`, f, (0.07 + i * 0.045) * u, y0 + 0.02 + j * 0.045 * u * A(f), 0.008 * u, { fond: "accent", opacite: 0.35 }))
     return [
       // Rentré dans l'angle : plus grand et plus bas, il passait sous les titres courts (« Nos horaires », « Ce soir »).
-      rond("d_rose", f, 1.0, y0 - 0.03, 0.25, { fond: "primaire" }),
+      rond("d_rose", f, 1.0, y0 - 0.03, 0.25 * u, { fond: "primaire" }),
       // Rentré dans l'angle (v516) : plus large, il avalait le début du nom du commerce quand celui-ci tient sur une ligne.
-      rond("d_bleu", f, 0.0, y1 + 0.005, 0.15, { fond: "accent" }),
-      D({ id: "d_bande", genre: "pastille", x: 0.62, y: y1 - 0.05, w: 0.5, h: 0.04, fond: "surface", rayon: 0.02, rotation: -14 }),
+      rond("d_bleu", f, 0.0, y1 + 0.005, 0.15 * u, { fond: "accent" }),
+      D({ id: "d_bande", genre: "pastille", x: 1 - 0.38 * u, y: y1 - 0.05, w: 0.5 * u, h: 0.04, fond: "surface", rayon: 0.02 * u, rotation: -14 }),
       ...points,
     ]
   },
@@ -351,14 +351,14 @@ const terroir: Theme = {
   picto: { couleur: "accent" },
   cle: { forme: "encadre", trait: "primaire", pilule: true },
   filet: { couleur: "accent", largeur: 0.16, epaisseur: 0.003 },
-  marge: { x: 0.13, y: 0.045 },
+  marge: { x: 0.13, y: 0.045 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      cadre("d_k1", 0.05, y0, y1, { bordure: "primaire", epaisseur: 0.003, rayon: 0.025 }),
-      cadre("d_k2", 0.064, y0 + 0.011 * A(f), y1 - 0.011 * A(f), { bordure: "primaire", epaisseur: 0.0012, rayon: 0.02, opacite: 0.7 }),
-      rond("d_tampon", f, 0.84, y0 + 0.07, 0.085, { bordure: "primaire", epaisseur: 0.003, opacite: 0.35, rotation: -12 }),
-      rond("d_tampon2", f, 0.84, y0 + 0.07, 0.068, { bordure: "primaire", epaisseur: 0.0012, opacite: 0.35 }),
+      cadre("d_k1", 0.05 * u, y0, y1, { bordure: "primaire", epaisseur: 0.003 * u, rayon: 0.025 * u }),
+      cadre("d_k2", 0.064 * u, y0 + 0.011 * u * A(f), y1 - 0.011 * u * A(f), { bordure: "primaire", epaisseur: 0.0012 * u, rayon: 0.02 * u, opacite: 0.7 }),
+      rond("d_tampon", f, X(f, 0.84), y0 + 0.07, 0.085 * u, { bordure: "primaire", epaisseur: 0.003 * u, opacite: 0.35, rotation: -12 }),
+      rond("d_tampon2", f, X(f, 0.84), y0 + 0.07, 0.068 * u, { bordure: "primaire", epaisseur: 0.0012 * u, opacite: 0.35 }),
     ]
   },
 }
@@ -385,12 +385,12 @@ const soleil: Theme = {
   photosPossibles: ["bord"], ecran: "surface",
   // v545 : le soleil tient le haut, la composition reste en bas ; la date ou le prix en pilule pleine.
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.11, y: 0.03 },
+  marge: { x: 0.11, y: 0.03 }, decorEcran: true,
   decor: (f, c) => {
     // En story, le soleil plus petit et plus haut : à la taille du post, il descendait sur l'étiquette.
     const story = f === "story" || f === "rappel"
     const cy = story ? c.haut - 0.01 : c.haut + 0.02
-    const r = story ? 0.17 : 0.24
+    const r = (story ? 0.17 : 0.24) * U(f)
     return [
       // Avec une photo, le ciel devient un voile : opaque, il la recouvrait entièrement — la photo
       // choisie n'apparaissait jamais dans ce style (vu sur planche, v518).
@@ -424,7 +424,7 @@ const retro: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "macaron", dents: 12, fond: "primaire", texte: "fond", pilule: true },
-  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }),
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.075 }), decorEcran: true,
   decor: f => {
     const y = f === "story" || f === "rappel" ? 0.86 : 0.915
     const e = f === "story" || f === "rappel" ? 0.022 : 0.016
@@ -432,8 +432,8 @@ const retro: Theme = {
       D({ id: "d_r1", genre: "pastille", x: 0, y, w: 1, h: e, fond: "primaire" }),
       D({ id: "d_r2", genre: "pastille", x: 0, y: y + e * 1.3, w: 1, h: e, fond: "accent" }),
       D({ id: "d_r3", genre: "pastille", x: 0, y: y + e * 2.6, w: 1, h: e, fond: "texte" }),
-      dessin("d_rayons", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.78, "rayons:18", "primaire", { opacite: 0.1 }),
-      rond("d_disque", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.2, { fond: "primaire", opacite: 0.18 }),
+      dessin("d_rayons", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.78 * U(f), "rayons:18", "primaire", { opacite: 0.1 }),
+      rond("d_disque", f, 0.5, f === "story" || f === "rappel" ? 0.06 : 0.0, 0.2 * U(f), { fond: "primaire", opacite: 0.18 }),
     ]
   },
 }
@@ -494,10 +494,10 @@ const pleinCadre: Theme = {
   cle: { forme: "bandeau", fond: "primaire", texte: "fond" },
   // v545 : l'étiquette en haut de la photo, le titre et le reste en pied.
   miseEnPage: "ecarte", coupure: "avant-titre", remplissageStory: 0.94,
-  marge: { x: 0.09, y: 0.03 },
+  marge: { x: 0.09, y: 0.03 }, decorEcran: true,
   decor: (f, c) => c.photo ? [] : [
     D({ id: "d_fond", genre: "cadre", x: 0, y: 0, w: 1, h: 1, fond: "surface", degrade: { de: "surface", vers: "fond", angle: 160 } }),
-    rond("d_lumiere", f, 0.8, c.haut + 0.05, 0.5, { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
+    rond("d_lumiere", f, X(f, 0.8), c.haut + 0.05, 0.5 * U(f), { fond: "primaire", degrade: { de: "primaire", vers: "fond", radial: true, deOpacite: 0.22, versOpacite: 0 } }),
   ],
 }
 
@@ -563,13 +563,15 @@ const riviera: Theme = {
   picto: { couleur: "primaire" },
   miseEnPage: "ecarte",
   filet: { couleur: "accent", largeur: 0.14, epaisseur: 0.003 },
-  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.1 }),
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.11, y: 0.02 } : { x: 0.11, y: 0.1 }), decorEcran: true,
   decor: f => {
     const store = f === "story" || f === "rappel" ? 0.07 : 0.045
+    // Sur l'écran, le store aligne davantage de festons : ils gardent leur taille.
+    const n = 2 * Math.round(5 / U(f)), pas = 1 / n
     const els: Element[] = [D({ id: "d_store", genre: "pastille", x: 0, y: 0, w: 1, h: store, fond: "primaire" })]
-    for (let i = 0; i < 10; i++) {
-      els.push(rond(`d_feston${i}`, f, 0.05 + i * 0.1, store, 0.05, { fond: i % 2 ? "primaire" : "surface" }))
-      if (i % 2 === 0) els.push(D({ id: `d_raie${i}`, genre: "pastille", x: i * 0.1, y: 0, w: 0.1, h: store, fond: "surface" }))
+    for (let i = 0; i < n; i++) {
+      els.push(rond(`d_feston${i}`, f, (i + 0.5) * pas, store, pas / 2, { fond: i % 2 ? "primaire" : "surface" }))
+      if (i % 2 === 0) els.push(D({ id: `d_raie${i}`, genre: "pastille", x: i * pas, y: 0, w: pas, h: store, fond: "surface" }))
     }
     els.push(D({ id: "d_pied", genre: "pastille", x: 0, y: 1 - store * 0.4, w: 1, h: store * 0.4, fond: "primaire" }))
     return els
@@ -598,16 +600,16 @@ const fournil: Theme = {
   picto: { couleur: "primaire" },
   cle: { forme: "macaron", fond: "primaire", texte: "fond", pilule: true },
   filet: { couleur: "primaire", largeur: 0.1, epaisseur: 0.0025 },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     const grains: Element[] = []
-    for (let i = -2; i <= 2; i++) grains.push(D({ id: `d_grain${i + 2}`, genre: "pastille", x: 0.5 + i * 0.045 - 0.009, y: y1 - 0.012 - 0.009 * A(f), w: 0.018, h: 0.03 * A(f), fond: "primaire", rayon: 0.009, rotation: i * 14, opacite: 0.75 }))
+    for (let i = -2; i <= 2; i++) grains.push(D({ id: `d_grain${i + 2}`, genre: "pastille", x: 0.5 + (i * 0.045 - 0.009) * u, y: y1 - 0.012 - 0.009 * u * A(f), w: 0.018 * u, h: 0.03 * u * A(f), fond: "primaire", rayon: 0.009 * u, rotation: i * 14, opacite: 0.75 }))
     return [
       // La chaleur du four : un halo sans bord (un disque net coupait le titre).
-      rond("d_four", f, 0.5, (y0 + y1) / 2 - 0.04, 0.62, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 1, versOpacite: 0 } }),
-      D({ id: "d_ciel", genre: "trait", x: 0.1, y: y0 + 0.012, w: 0.8, h: 0.0016, fond: "primaire", opacite: 0.6 }),
-      D({ id: "d_sol", genre: "trait", x: 0.1, y: y1 - 0.03, w: 0.8, h: 0.0016, fond: "primaire", opacite: 0.6 }),
+      rond("d_four", f, 0.5, (y0 + y1) / 2 - 0.04, 0.62 * u, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 1, versOpacite: 0 } }),
+      D({ id: "d_ciel", genre: "trait", x: 0.1 * u, y: y0 + 0.012, w: 1 - 0.2 * u, h: 0.0016, fond: "primaire", opacite: 0.6 }),
+      D({ id: "d_sol", genre: "trait", x: 0.1 * u, y: y1 - 0.03, w: 1 - 0.2 * u, h: 0.0016, fond: "primaire", opacite: 0.6 }),
       ...grains,
     ]
   },
@@ -634,17 +636,17 @@ const grandCru: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "medaillon",
   dateEnTete: true,
   filet: { couleur: "primaire", largeur: 0.06, epaisseur: 0.002 },
-  marge: { x: 0.17, y: 0.05 },
+  marge: { x: 0.17, y: 0.05 }, decorEcran: true,
   reserve: { haut: 0.05, bas: 0.03 },
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      rond("d_lueur", f, 0.5, (y0 + y1) / 2, 0.55, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 0.9, versOpacite: 0 } }),
+      rond("d_lueur", f, 0.5, (y0 + y1) / 2, 0.55 * u, { fond: "surface", degrade: { de: "surface", vers: "fond", radial: true, deOpacite: 0.9, versOpacite: 0 } }),
       // L'arche de la cave : un cadre aux angles très arrondis, doublé d'un filet.
-      cadre("d_arche", 0.08, y0, y1, { bordure: "primaire", epaisseur: 0.0028, rayon: 0.42 }),
-      cadre("d_arche2", 0.1, y0 + 0.012 * A(f), y1 - 0.012 * A(f), { bordure: "primaire", epaisseur: 0.001, rayon: 0.4, opacite: 0.55 }),
-      rond("d_cachet", f, 0.5, y1, 0.026, { fond: "fond", bordure: "primaire", epaisseur: 0.0022 }),
-      losange("d_cachet_l", f, 0.5, y1, 0.016, "primaire"),
+      cadre("d_arche", 0.5 - 0.42 * u, y0, y1, { bordure: "primaire", epaisseur: 0.0028 * u, rayon: 0.42 * u }),
+      cadre("d_arche2", 0.5 - 0.4 * u, y0 + 0.012 * u * A(f), y1 - 0.012 * u * A(f), { bordure: "primaire", epaisseur: 0.001 * u, rayon: 0.4 * u, opacite: 0.55 }),
+      rond("d_cachet", f, 0.5, y1, 0.026 * u, { fond: "fond", bordure: "primaire", epaisseur: 0.0022 * u }),
+      losange("d_cachet_l", f, 0.5, y1, 0.016 * u, "primaire"),
     ]
   },
 }
@@ -670,10 +672,10 @@ const snack: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "macaron", dents: 18, fond: "primaire", texte: "accent" },
-  marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }),
+  marge: f => (f === "story" || f === "rappel" ? { x: 0.1, y: 0.03 } : { x: 0.1, y: 0.1 }), decorEcran: true,
   decor: (f, c) => {
     // Le damier du diner, en haut et en bas : douze carreaux par rangée.
-    const n = 12, cote = 1 / n, h = cote * A(f)
+    const n = 2 * Math.round(6 / U(f)), cote = 1 / n, h = cote * A(f)
     const yH = f === "story" || f === "rappel" ? Math.max(0, c.haut - h - 0.01) : 0
     const yB = f === "story" || f === "rappel" ? Math.min(1 - h, c.bas + 0.01) : 1 - h
     const els: Element[] = []
