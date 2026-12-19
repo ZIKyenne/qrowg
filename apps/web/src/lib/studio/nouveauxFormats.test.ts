@@ -52,8 +52,10 @@ describe("le carré et l'écran 16:9", () => {
         }
         // Les deux marges ferment l'écran, de part et d'autre, par-dessus le décor qui dépasse.
         const marges = p.elements.filter(x => x.id.startsWith("d_marge_"))
-        expect(marges.map(x => [Math.round(x.x), Math.round(x.w), Math.round(x.h)]), ctx).toEqual([[0, 420, 1080], [1500, 420, 1080]])
-        expect(p.elements.slice(-2).map(x => x.id), ctx).toEqual(["d_marge_g", "d_marge_d"])
+        // Un style au vrai décor d'écran (v573) n'a pas de marges : son décor se dessine de bord à bord, le texte reste celui du carré.
+        const natif = !!THEMES.find(t => m.id === `${t.id}-${m.usage}`)?.decorEcran
+        expect(marges.map(x => [Math.round(x.x), Math.round(x.w), Math.round(x.h)]), ctx).toEqual(natif ? [] : [[0, 420, 1080], [1500, 420, 1080]])
+        if (!natif) expect(p.elements.slice(-2).map(x => x.id), ctx).toEqual(["d_marge_g", "d_marge_d"])
         expect(controlesDeScene(p).filter(a => a.niveau === "bloquant"), ctx).toEqual([])
       }
     }
@@ -69,7 +71,7 @@ describe("le carré et l'écran 16:9", () => {
       if (place === "medaillon") {
         // Le médaillon reste dans l'annonce, au centre de l'écran.
         expect(ph[0].x >= 420 && ph[0].x + ph[0].w <= 1500, ctx).toBe(true)
-        expect(s.elements.some(x => x.id === "d_marge_g"), ctx).toBe(true)
+        expect(s.elements.some(x => x.id === "d_marge_g"), ctx).toBe(!t.decorEcran)
         continue
       }
       expect([Math.round(ph[0].x), Math.round(ph[0].y), Math.round(ph[0].w), Math.round(ph[0].h)], ctx).toEqual([0, 0, 840, 1080])

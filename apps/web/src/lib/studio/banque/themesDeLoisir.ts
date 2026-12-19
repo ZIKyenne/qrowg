@@ -7,7 +7,7 @@
 
 import type { Element, Role } from "../scene"
 import type { Theme } from "./composition"
-import { A, D, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
+import { A, U, D, rond, dessin, ST, bornes, type Textes } from "./outilsDeDecor"
 
 const enStory = (f: string) => f === "story" || f === "rappel"
 
@@ -33,15 +33,16 @@ const billard: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.14, y: 0.05 },
+  marge: { x: 0.14, y: 0.05 }, decorEcran: true,
   // Le triangle fait trois rangs de billes d'un rayon proportionnel à la LARGEUR.
   reserve: f => ({ haut: 0.03, bas: Math.min(0.17, 0.16 * A(f) + 0.02) }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
-    const r = 0.026, pas = r * 2.05
+    const u = U(f), r = 0.026 * u, pas = r * 2.05
     const base = y1 - 0.012 - r * A(f)
     return [
-      D({ id: "d_bande", genre: "cadre", x: 0.045, y: y0, w: 0.91, h: y1 - y0, bordure: "primaire", epaisseur: 0.003, rayon: 0.02, opacite: 0.8 }),
+      // Sur l'écran, la bande fait le tour de l'écran entier.
+      D({ id: "d_bande", genre: "cadre", x: 0.045 * u, y: y0, w: 1 - 0.09 * u, h: y1 - y0, bordure: "primaire", epaisseur: 0.003 * u, rayon: 0.02 * u, opacite: 0.8 }),
       // La pointe du triangle en haut, la base posée sur le bas de la page.
       ...BILLES.map(([dx, rang, couleur], i) => rond(`d_b${i}`, f, 0.5 + dx * pas, base - (2 - rang) * pas * 0.88 * A(f), r, { fond: couleur })),
     ]
@@ -69,19 +70,19 @@ const bowling: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "accent" },
   cle: { forme: "plein", fond: "accent", texte: "fond", pilule: true },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: 0.045, bas: enStory(f) ? 0.05 : 0.07 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
-    const cx = 0.9, cy = y1 - 0.03 * A(f), r = 0.15
+    const u = U(f), a = u * A(f), cx = 1 - 0.1 * u, cy = y1 - 0.03 * a, r = 0.15 * u
     return [
       D({ id: "d_piste1", genre: "pastille", x: 0, y: y0, w: 1, h: 0.012, fond: "primaire" }),
       D({ id: "d_piste2", genre: "pastille", x: 0, y: y0 + 0.017, w: 1, h: 0.005, fond: "accent" }),
       // La boule : un disque rouge et ses trois trous.
       rond("d_boule", f, cx, cy, r, { fond: "primaire" }),
-      rond("d_t1", f, cx - 0.055, cy - 0.075 * A(f), 0.016, { fond: "fond" }),
-      rond("d_t2", f, cx - 0.005, cy - 0.095 * A(f), 0.016, { fond: "fond" }),
-      rond("d_t3", f, cx - 0.015, cy - 0.04 * A(f), 0.016, { fond: "fond" }),
+      rond("d_t1", f, cx - 0.055 * u, cy - 0.075 * a, 0.016 * u, { fond: "fond" }),
+      rond("d_t2", f, cx - 0.005 * u, cy - 0.095 * a, 0.016 * u, { fond: "fond" }),
+      rond("d_t3", f, cx - 0.015 * u, cy - 0.04 * a, 0.016 * u, { fond: "fond" }),
     ]
   },
 }
@@ -106,7 +107,7 @@ const brunch: Theme = {
   etiquette: { forme: "texte" },
   align: "left", vertical: "centre", liste: "empile", separateur: "discret", photo: "haut",
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.11, y: 0.05 },
+  marge: { x: 0.11, y: 0.05 }, decorEcran: true,
   reserve: f => ({ bas: enStory(f) ? 0.07 : 0.1 }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
@@ -116,7 +117,8 @@ const brunch: Theme = {
       rond(`d_${p}b2`, f, cx - r * 0.55, cy + r * 0.35 * A(f), r * 0.72, { fond: "surface" }),
       rond(`d_${p}j`, f, cx - r * 0.12, cy + r * 0.05 * A(f), r * 0.42, { fond: "primaire" }),
     ]
-    return [...oeuf("b", 0.93, y1 - 0.02 * A(f), 0.15), ...(c.photo ? [] : oeuf("h", 0.96, y0 + 0.02 * A(f), 0.07))]
+    const u = U(f), a = u * A(f)
+    return [...oeuf("b", 1 - 0.07 * u, y1 - 0.02 * a, 0.15 * u), ...(c.photo ? [] : oeuf("h", 1 - 0.04 * u, y0 + 0.02 * a, 0.07 * u))]
   },
 }
 
@@ -142,13 +144,17 @@ const karaoke: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "haut",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   // L'égaliseur monte jusqu'à un huitième de la LARGEUR : la réserve suit le format.
   reserve: f => ({ bas: Math.min(0.15, 0.125 * A(f) + 0.025) }),
   decor: (f, c) => {
     const { y1 } = bornes(c, 0.02)
-    const n = BARRES.length, pas = 0.84 / n, w = pas * 0.6, max = 0.125 * A(f)
-    return BARRES.map((h, i) => D({ id: `d_e${i}`, genre: "pastille", x: 0.08 + i * pas + (pas - w) / 2, y: y1 - h * max, w, h: h * max, fond: i % 3 === 1 ? "accent" : "primaire", rayon: w / 2, opacite: 0.9 }))
+    // Sur l'écran, l'égaliseur garde ses barres et en aligne davantage, d'un bord à l'autre.
+    const u = U(f), pas = (0.84 / BARRES.length) * u, n = Math.floor((1 - 0.16 * u) / pas), x0 = (1 - n * pas) / 2, w = pas * 0.6, max = 0.125 * u * A(f)
+    return Array.from({ length: n }, (_, i) => {
+      const h = BARRES[i % BARRES.length]
+      return D({ id: `d_e${i}`, genre: "pastille", x: x0 + i * pas + (pas - w) / 2, y: y1 - h * max, w, h: h * max, fond: i % 3 === 1 ? "accent" : "primaire", rayon: w / 2, opacite: 0.9 })
+    })
   },
 }
 
@@ -172,16 +178,17 @@ const tonus: Theme = {
   etiquette: { forme: "texte" },
   align: "left", vertical: "centre", liste: "empile", separateur: "discret", photo: "haut",
   cle: { forme: "plein", fond: "texte", texte: "fond" },
-  marge: { x: 0.1, y: 0.05 },
+  marge: { x: 0.1, y: 0.05 }, decorEcran: true,
   reserve: f => ({ haut: 0.04, bas: enStory(f) ? 0.06 : 0.09 }),
   decor: (f, c) => {
-    const { y0, y1 } = bornes(c, 0.02)
+    const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
-      D({ id: "d_biais1", genre: "pastille", x: 0.58, y: y1 - 0.035, w: 0.6, h: 0.022, fond: "texte", rotation: -18 }),
-      D({ id: "d_biais2", genre: "pastille", x: 0.66, y: y1 - 0.008, w: 0.6, h: 0.01, fond: "accent", rotation: -18 }),
-      D({ id: "d_barre", genre: "pastille", x: 0.1, y: y0 + 0.004, w: 0.14, h: 0.008, fond: "texte" }),
+      D({ id: "d_biais1", genre: "pastille", x: 1 - 0.42 * u, y: y1 - 0.035, w: 0.6 * u, h: 0.022, fond: "texte", rotation: -18 }),
+      D({ id: "d_biais2", genre: "pastille", x: 1 - 0.34 * u, y: y1 - 0.008, w: 0.6 * u, h: 0.01, fond: "accent", rotation: -18 }),
+      // La barre s'aligne sur le texte ; la trame et les biais tiennent les coins de la page.
+      D({ id: "d_barre", genre: "pastille", x: c.zone.x, y: y0 + 0.004, w: 0.14 * u, h: 0.008, fond: "texte" }),
       // Une photo prend la place de la trame.
-      ...(c.photo ? [] : [dessin("d_trame", f, 0.85, y0 + 0.055 * A(f), 0.1, "points:5x5", "texte", { opacite: 0.5 })]),
+      ...(c.photo ? [] : [dessin("d_trame", f, 1 - 0.15 * u, y0 + 0.055 * u * A(f), 0.1 * u, "points:5x5", "texte", { opacite: 0.5 })]),
     ]
   },
 }
@@ -207,17 +214,19 @@ const quiz: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "discret", photo: "medaillon",
   picto: { couleur: "primaire" },
   cle: { forme: "plein", fond: "primaire", texte: "fond", pilule: true },
-  marge: { x: 0.13, y: 0.05 },
+  marge: { x: 0.13, y: 0.05 }, decorEcran: true,
   reserve: f => ({ bas: Math.min(0.1, 0.07 * A(f) + 0.025) }),
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02)
-    const r = 0.03, couleurs: readonly Role[] = ["primaire", "accent", "texte", "primaire"]
+    const u = U(f), r = 0.03 * u, couleurs: readonly Role[] = ["primaire", "accent", "texte", "primaire"]
     return [
-      dessin("d_rayons", f, 0.5, y0, 1.5, "rayons:16", "surface", { opacite: 0.55 }),
+      // Sur l'écran, les rayons partent du milieu et couvrent toute la largeur (un élément ne dépasse ni la largeur ni 20 % au-dessus).
+      f === "paysage" ? D({ id: "d_rayons", genre: "dessin", dessin: "rayons:16", couleur: "surface", x: 0, y: -0.2, w: 1, h: 1.4, opacite: 0.55 })
+        : dessin("d_rayons", f, 0.5, y0, 1.5, "rayons:16", "surface", { opacite: 0.55 }),
       // Un buzzer : un socle clair, un bouton de couleur.
       ...couleurs.flatMap((couleur, i) => {
-        const cx = 0.32 + i * 0.12, cy = y1 - 0.012 - r * A(f)
-        return [rond(`d_s${i}`, f, cx, cy, r, { bordure: "texte", epaisseur: 0.004, opacite: 0.7 }), rond(`d_z${i}`, f, cx, cy, r * 0.62, { fond: couleur })]
+        const cx = 0.5 + (i - 1.5) * 0.12 * u, cy = y1 - 0.012 - r * A(f)
+        return [rond(`d_s${i}`, f, cx, cy, r, { bordure: "texte", epaisseur: 0.004 * u, opacite: 0.7 }), rond(`d_z${i}`, f, cx, cy, r * 0.62, { fond: couleur })]
       }),
     ]
   },

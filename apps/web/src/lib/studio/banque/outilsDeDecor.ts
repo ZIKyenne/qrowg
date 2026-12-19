@@ -5,6 +5,14 @@ import { FORMATS, type Element, type FormatId, type Role } from "../scene"
 import type { CtxDecor, StyleTexte, RoleTexte } from "./composition"
 
 export const A = (f: FormatId) => FORMATS[f].w / FORMATS[f].h
+/**
+ * L'unité de l'écran (v573) : sur le 16:9, une fraction de la largeur vaut 16/9 de plus qu'au carré.
+ * Un décor qui se dessine sur l'écran entier multiplie par `U(f)` ses mesures en largeur (rayons, côtés,
+ * écarts au bord, épaisseurs) : elles gardent la taille qu'elles ont sur le carré. Vaut 1 ailleurs.
+ */
+export const U = (f: FormatId) => f === "paysage" ? FORMATS.paysage.h / FORMATS.paysage.w : 1
+/** Une abscisse qui garde, sur l'écran, son écart au bord le plus proche : un motif de coin reste dans son coin. */
+export const X = (f: FormatId, x: number) => x < 0.5 ? x * U(f) : 1 - (1 - x) * U(f)
 export type Deco = Omit<Element, "libelle" | "decor" | "verrouille"> & { libelle?: string }
 export const D = (e: Deco): Element => ({ libelle: "Décor", ...e, decor: true, verrouille: true })
 /** Un disque : centre (cx, cy) et rayon en fraction de la LARGEUR. */

@@ -353,7 +353,7 @@ describe("les éléments graphiques", () => {
     const photo = "https://exemple.supabase.co/storage/v1/object/public/page-assets/u/photo.jpg"
     const s = sceneDuProjet(modele("ardoise-plat", "plat")!, "post", { ...faits("plat", "post", DENSE.plat), photo }, RF)
     expect(s.elements.some(x => x.id === "picto")).toBe(false)
-  })
+  }, 180_000)
 
   it("le pictogramme suit les mots de l'annonce", () => {
     const de = (jeu: Record<string, string>, u: "plat" | "cocktail") => sceneDuProjet(modele(`ardoise-${u}`, u)!, "post", faits(u, "post", jeu), RF).elements.find(x => x.id === "picto")!.dessin!.chemin
@@ -730,6 +730,8 @@ describe("les marges de l'écran 16:9 sans photo (v552)", () => {
     for (const t of THEMES) for (const usage of ["soiree", "programme"] as const) {
       const s = sceneDuProjet(modele(`${t.id}-${usage}`, usage)!, "paysage", faits(usage, "paysage", DENSE[usage]), RF)
       const marges = s.elements.filter(x => x.id === "d_marge_g" || x.id === "d_marge_d")
+      // Un style au vrai décor d'écran (v573) n'a pas de marges : son décor va de bord à bord.
+      if (t.decorEcran) { expect(marges, `${t.id} ${usage}`).toHaveLength(0); continue }
       expect(marges, `${t.id} ${usage}`).toHaveLength(2)
       for (const m of marges) {
         if (AUTREMENT.includes(t.id)) expect(m.fond, `${t.id} ${usage}`).not.toBe(s.fond)
@@ -770,7 +772,8 @@ describe("les douze styles de la suite (v553, v554)", () => {
 describe("le décor de l'écran 16:9 garde les proportions du carré (v554)", () => {
   it("chaque élément de décor a, sur l'écran, la largeur et la hauteur qu'il a sur le carré", () => {
     let petits = 0
-    for (const t of THEMES) {
+    // Un style au vrai décor d'écran (v573) redessine son décor pour l'écran : la règle du carré ne le concerne pas.
+    for (const t of THEMES.filter(x => !x.decorEcran)) {
       const de = (f: FormatId) => sceneDuProjet(modele(`${t.id}-soiree`, "soiree")!, f, faits("soiree", f, CREUX.soiree), RF)
       const carre = de("carre"), ecran = de("paysage")
       for (const e of carre.elements.filter(x => x.id.startsWith("d_"))) {

@@ -132,6 +132,12 @@ export type Theme = {
   bandeau?: { fond: Role; texte: Role; retrait?: number }
   /** La couleur des deux marges de l'écran 16:9 sans photo. Par défaut le FOND du style : l'écran se lit d'un seul tenant (v552). */
   ecran?: Role
+  /**
+   * Le décor sait se dessiner sur l'ÉCRAN 16:9 entier (v573) : sans photo, il est appelé avec le format
+   * « paysage » et va de bord à bord, au lieu d'être coupé aux bords du carré. Le texte garde sa colonne
+   * au centre. Dans le décor, toute mesure en fraction de la largeur se multiplie par `U(f)`.
+   */
+  decorEcran?: true
   /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
   picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
   /** Soirée : la date passe au-dessus du titre. */
@@ -250,7 +256,15 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   const place = placesDePhoto(t).includes(opts.photoPlace as PlaceDePhoto) ? opts.photoPlace as PlaceDePhoto : t.photo
   const aCote = !!opts.photo && AVEC_PHOTO.includes(usage) && place !== "medaillon"
   const x0 = aCote ? 1 - k : (1 - k) / 2
-  const carre = composerTheme(t, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts).map(e => ({
+  // LE VRAI DÉCOR D'ÉCRAN (v573) : le style dessine son décor sur l'écran entier ; la zone du texte lui est
+  // donnée dans les mesures de l'écran. Ces éléments-là sont déjà à l'échelle : on ne les réduit pas.
+  const natif = !aCote && !!t.decorEcran, natifs = new Set<string>()
+  const tc: Theme = !natif ? t : { ...t, decor: (_f, c) => {
+    const els = t.decor("paysage", { photo: c.photo, haut: c.haut, bas: c.bas, zone: { ...c.zone, x: x0 + c.zone.x * k, w: c.zone.w * k } })
+    for (const e of els) natifs.add(e.id)
+    return els
+  } }
+  const carre = composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts).map(e => natifs.has(e.id) ? e : ({
     ...e, x: x0 + e.x * k, w: e.w * k,
     ...(e.taille !== undefined ? { taille: e.taille * k } : {}),
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
@@ -262,6 +276,7 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
     return [...carre, { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: x0, h: 1, ...(effet ? { effet } : {}) }]
   }
   const marge = (id: string, x: number): Element => ({ id, libelle: "Marge de l'écran", genre: "cadre", x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true })
+  if (natif) return carre
   // Les marges viennent APRÈS : elles coupent net le décor qui déborde du carré.
   return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
 }
