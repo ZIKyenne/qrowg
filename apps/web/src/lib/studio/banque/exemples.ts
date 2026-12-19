@@ -1,0 +1,129 @@
+// exemples.ts — le contenu d'exemple de chaque style de la banque (v576).
+//
+// Un nouveau venu qui parcourt la galerie lisait « Soirée années 80-90 » sur les quatre-vingts styles :
+// un style de crêperie, de barbier ou de fromager montrait la même soirée dansante. Chaque style porte
+// maintenant un exemple qui parle de son métier : une soirée, un plat, trois dates, une offre.
+// Ce ne sont que des EXEMPLES d'aperçu : rien n'est enregistré, et ce que le gérant saisit passe devant.
+// Module PUR.
+
+/**
+ * s : le rendez-vous (titre, phrase, heure si ce n’est pas 21h, `true` si ce n’est pas une soirée) · p : le plat ou le
+ * produit (nom, phrase, prix) · d : deux autres dates du programme · o : l’offre (titre, phrase).
+ */
+type Rdv = readonly [titre: string, phrase: string, heure?: string, deJour?: boolean]
+type Exemple = { s: Rdv; p: readonly [string, string, string]; d: readonly [string, string]; o: readonly [string, string] }
+
+const E = (s: Rdv, p: Exemple["p"], d: Exemple["d"], o: Exemple["o"]): Exemple => ({ s, p, d, o })
+
+export const EXEMPLES: Record<string, Exemple> = {
+  // ── Les styles d'origine
+  neon: E(["Nuit électro", "Deux DJ jusqu'à la fermeture."], ["Burger de minuit", "Servi jusqu'à 1h.", "12 €"], ["Soirée karaoké", "Blind test géant"], ["Deux pour un", "Sur les softs, avant 22h."]),
+  affiche: E(["Concert rock", "Trois groupes de la région."], ["Hot-dog maison", "Oignons frits, moutarde douce.", "8 €"], ["Scène ouverte", "Soirée tribute"], ["Prévente à 8 €", "Au comptoir jusqu'à vendredi."]),
+  palace: E(["Soirée piano-bar", "Standards et tenue de soirée."], ["Tartare au couteau", "Préparé devant vous.", "24 €"], ["Dîner aux chandelles", "Soirée dégustation"], ["L'heure dorée", "Planche offerte pour deux verres."]),
+  ardoise: E(["Soirée jeux de société", "Cinquante jeux sur les tables."], ["Bœuf bourguignon", "Mijoté depuis ce matin.", "15 €"], ["Quiz du mardi", "Concert acoustique"], ["Formule du midi", "Plat et café, du lundi au vendredi."]),
+  editorial: E(["Rencontre d'auteur", "Lecture, puis dédicace.", "18h30"], ["Tartine avocat, œuf mollet", "Pain au levain du matin.", "11 €"], ["Atelier d'écriture", "Club de lecture"], ["Café gourmand", "Trois douceurs, un café."]),
+  pop: E(["Soirée bonbons", "Musique des années 2000."], ["Gaufre de Liège", "Chantilly et fruits rouges.", "6 €"], ["Karaoké géant", "Soirée déguisée"], ["Goûter à 5 €", "Une gaufre, une boisson."]),
+  suisse: E(["Vernissage", "Les artistes seront présents.", "18h30"], ["Quiche du jour", "Salade de saison.", "9,50 €"], ["Projection-débat", "Atelier affiche"], ["Carte de fidélité", "Le dixième café offert."]),
+  terroir: E(["Dîner des producteurs", "Cinq fermes à la table."], ["Poulet fermier rôti", "Pommes grenaille au thym.", "17 €"], ["Marché du soir", "Veillée contes"], ["Panier de saison", "Sept légumes du coin."]),
+  soleil: E(["Terrasse au couchant", "Transats et musique douce.", "19h"], ["Salade de la mer", "Poulpe, agrumes, fenouil.", "16 €"], ["Soirée guitare", "Barbecue du dimanche"], ["Formule terrasse", "Planche et deux boissons."]),
+  retro: E(["Bal des années 60", "Twist, rock et jupes à pois."], ["Œufs mimosa", "Comme chez mamie.", "6 €"], ["Ciné-club", "Soirée vinyles"], ["Menu d'antan", "Entrée, plat, dessert."]),
+  galerie: E(["Dîner à quatre mains", "Deux chefs, sept assiettes."], ["Saint-Jacques snackées", "Topinambour et noisette.", "28 €"], ["Accords mets et thés", "Soirée truffe"], ["Menu découverte", "Cinq services, au gré du marché."]),
+  billet: E(["Concert de printemps", "Places limitées, prévente ouverte."], ["Assiette du concert", "Servie avant le lever de rideau.", "13 €"], ["Soirée stand-up", "Scène ouverte"], ["Deux places, un prix", "Le jeudi, en prévente."]),
+  riviera: E(["Soirée italienne", "Antipasti et chansons de Naples."], ["Linguine aux palourdes", "Ail, persil, citron.", "18 €"], ["Aperitivo du jeudi", "Dîner sur la terrasse"], ["Aperitivo", "Une boisson, le buffet offert."]),
+  fournil: E(["Atelier pain au levain", "Repartez avec votre miche.", "10h", true], ["Fougasse aux olives", "Sortie du four à 11h.", "4,50 €"], ["Galette des rois", "Matinée viennoiseries"], ["La fournée du soir", "Deux baguettes, la troisième offerte."]),
+  "grand-cru": E(["Soirée accords", "Cinq assiettes, cinq cuvées."], ["Planche du caviste", "Fromages affinés, charcuterie.", "18 €"], ["Rencontre vigneron", "Atelier dégustation"], ["Coffret découverte", "Trois bouteilles choisies."]),
+  snack: E(["Soirée burgers", "Le géant à partager."], ["Smash burger", "Double steak, cheddar fondu.", "11,90 €"], ["Défi piment", "Soirée frites à volonté"], ["Menu étudiant", "Burger, frites, boisson."]),
+  salon: E(["Soirée bien-être", "Soins découverte et conseils.", "18h"], ["Coupe et brushing", "Sur rendez-vous.", "38 €"], ["Atelier coiffure", "Journée des mariées"], ["Offre duo", "Venez à deux, le second soin à moitié prix."]),
+  // ── La suite
+  bistrot: E(["Soirée chansons françaises", "On pousse les tables à 21h."], ["Œuf mayo, poireaux vinaigrette", "Le classique du comptoir.", "7 €"], ["Dîner du marché", "Soirée belote"], ["Plat du jour et café", "Du lundi au vendredi."]),
+  kraft: E(["Atelier zéro déchet", "Fabriquez vos produits maison.", "14h", true], ["Soupe du marché", "Légumes de la semaine.", "7,50 €"], ["Troc de graines", "Dégustation de thés"], ["Vrac du mois", "Moins 10 % sur les fruits secs."]),
+  minuit: E(["Nuit du jazz", "Trio sur scène dès 22h."], ["Assiette de minuit", "Fromages, fruits secs, pain chaud.", "14 €"], ["Soirée soul", "Session acoustique"], ["Avant minuit", "L'assiette offerte pour deux verres."]),
+  tropique: E(["Soirée des îles", "Colliers de fleurs et ukulélé."], ["Poisson coco-citron vert", "Riz parfumé, mangue fraîche.", "16 €"], ["Cours de salsa", "Soirée tiki"], ["Jus pressés", "Le second à moitié prix."]),
+  tribune: E(["Soirée des supporters", "Écran géant et pronostics."], ["Planche du match", "Frites, wings, sauces maison.", "15 €"], ["Finale sur grand écran", "Quiz sport"], ["Mi-temps gourmande", "La planche à prix doux."]),
+  gazette: E(["Café des lecteurs", "On commente l'actualité du quartier.", "9h", true], ["Croque-monsieur", "Jambon à l'os, comté.", "9 €"], ["Revue de presse", "Soirée mots croisés"], ["Le journal et le café", "Le matin, jusqu'à 10h."]),
+  mariniere: E(["Soirée fruits de mer", "Plateaux à partager."], ["Moules marinières, frites", "Arrivage du matin.", "14,50 €"], ["Retour de pêche", "Chants de marins"], ["Plateau du vendredi", "Huîtres, bulots, crevettes."]),
+  vinyle: E(["Soirée vinyles", "Apportez vos 33 tours."], ["Croque du disquaire", "Servi jusqu'à minuit.", "9 €"], ["Écoute d'album", "Bourse aux disques"], ["Jour du disque", "Moins 10 % sur l'occasion."]),
+  dragee: E(["Goûter d'anniversaire", "Bougies, ballons et gâteau.", "15h", true], ["Tarte au citron meringuée", "Faite ce matin.", "5,50 €"], ["Atelier macarons", "Tea time du dimanche"], ["Boîte de six", "Six macarons au prix de cinq."]),
+  chalet: E(["Soirée raclette", "Fromage à volonté."], ["Tartiflette au reblochon", "Salade verte, charcuterie.", "16 €"], ["Soirée fondue", "Veillée au coin du feu"], ["Menu montagnard", "Soupe, plat, tarte aux myrtilles."]),
+  cuivre: E(["Visite de la brasserie", "Du grain au verre, avec le brasseur.", "18h"], ["Flammekueche", "Lardons, oignons, crème.", "12 €"], ["Soirée brassage", "Quiz des brasseurs"], ["Planche du brasseur", "Bretzel, fromages, charcuterie."]),
+  fiesta: E(["Noche latina", "Initiation salsa à 20h."], ["Tacos al pastor", "Ananas rôti, coriandre.", "11 €"], ["Soirée tapas", "Fête des couleurs"], ["Mardi tacos", "Trois tacos au prix de deux."]),
+  // ── Du monde
+  trattoria: E(["Soirée pâtes fraîches", "Façonnées devant vous."], ["Lasagnes de la nonna", "Gratinées au four.", "14 €"], ["Pizza à quatre mains", "Dîner sicilien"], ["Menu pizza", "Pizza, dessert, café."]),
+  zen: E(["Soirée ramen", "Bouillon mijoté douze heures."], ["Ramen au porc chashu", "Œuf mariné, nori.", "14,50 €"], ["Atelier sushi", "Cérémonie du thé"], ["Bento du midi", "Plat, riz, soupe miso."]),
+  pub: E(["Soirée irlandaise", "Violons et danses jusqu'à minuit."], ["Fish and chips", "Sauce tartare maison.", "14 €"], ["Quiz du jeudi", "Session folk"], ["Menu du pub", "Plat et dessert du jour."]),
+  moka: E(["Atelier barista", "Apprenez le cœur dans la mousse.", "10h", true], ["Cookie tout chocolat", "Encore tiède.", "3,50 €"], ["Dégustation de cafés", "Matinée latte art"], ["Café et cookie", "Le duo du goûter."]),
+  guinguette: E(["Bal musette", "Accordéon au bord de l'eau."], ["Friture de la rivière", "Citron, sauce tartare.", "13 €"], ["Bal du samedi", "Pique-nique géant"], ["Formule guinguette", "Friture, frites, dessert."]),
+  zellige: E(["Soirée orientale", "Musique et thé à la menthe."], ["Tajine d'agneau aux pruneaux", "Amandes grillées, semoule.", "17 €"], ["Couscous royal", "Soirée contes"], ["Couscous du vendredi", "À partager, thé offert."]),
+  // ── Objets
+  ticket: E(["Braderie d'hiver", "Tout doit partir avant samedi.", "10h", true], ["Formule casse-croûte", "Sandwich, boisson, café.", "8 €"], ["Vide-dressing", "Vente au kilo"], ["Moins 30 %", "Sur tout le rayon vestes."]),
+  cinema: E(["Ciné-club du jeudi", "Un classique, puis on en parle."], ["Assiette de l'entracte", "Servie avant la séance.", "11 €"], ["Nuit du court métrage", "Séance en plein air"], ["Séance à deux", "La seconde place à moitié prix."]),
+  jardin: E(["Atelier bouquets", "Fleurs de saison, à emporter.", "10h", true], ["Bol de légumes rôtis", "Houmous, graines, herbes.", "12,50 €"], ["Troc de plantes", "Brunch végétal"], ["Bouquet du samedi", "Composé le matin même."]),
+  calepin: E(["Repas de quartier", "Chacun apporte un plat.", "12h", true], ["Hachis parmentier", "Salade verte.", "9,50 €"], ["Atelier cuisine", "Goûter partagé"], ["Menu de la semaine", "Entrée, plat, dessert."]),
+  metro: E(["Soirée afterwork", "Dès la sortie des bureaux.", "18h"], ["Sandwich du quai", "Prêt en deux minutes.", "7,50 €"], ["Marché de créateurs", "Petit-déjeuner express"], ["Formule express", "Sandwich, boisson, à emporter."]),
+  atelier: E(["Atelier réparation", "Apportez ce qui ne marche plus.", "14h", true], ["Plat du jour de la cantine", "Fait maison, à partager.", "10 €"], ["Initiation sérigraphie", "Soirée des adhérents"], ["Journée découverte", "Un poste de travail offert."]),
+  // ── De saison
+  noel: E(["Marché de Noël", "Créateurs, chocolat chaud et marrons.", "14h", true], ["Bûche pralinée", "Sur commande jusqu'au 22.", "24 €"], ["Goûter du père Noël", "Concert de chorale"], ["Coffret de fêtes", "Prêt à glisser sous le sapin."]),
+  reveillon: E(["Réveillon du 31", "Dîner, cotillons et piste de danse."], ["Menu de la Saint-Sylvestre", "Six services.", "89 €"], ["Dîner de gala", "Brunch du 1er janvier"], ["Réservez tôt", "Votre table avant le 20 décembre."]),
+  billetdoux: E(["Dîner de la Saint-Valentin", "Menu à deux, aux chandelles."], ["Cœur coulant chocolat", "À partager.", "9 €"], ["Atelier chocolat à deux", "Soirée slow"], ["Menu duo", "Deux menus, un dessert offert."]),
+  trefle: E(["Saint-Patrick", "Musique irlandaise toute la soirée."], ["Irish stew", "Agneau, pommes de terre, carottes.", "15 €"], ["Concert folk", "Quiz irlandais"], ["Tout en vert", "Venez en vert, le dessert est offert."]),
+  frisson: E(["Nuit d'Halloween", "Concours du meilleur costume."], ["Velouté de la sorcière", "Potimarron, châtaignes.", "8 €"], ["Soirée film d'horreur", "Escape game géant"], ["Bonbons ou un sort", "Un sachet offert aux déguisés."]),
+  plage: E(["Soirée les pieds dans le sable", "DJ au coucher du soleil."], ["Glace deux boules", "Douze parfums maison.", "4,50 €"], ["Tournoi de beach-volley", "Feu d'artifice"], ["Formule transat", "Transat, boisson fraîche, glace."]),
+  // ── De sortie
+  disco: E(["Nuit disco", "Paillettes et boule à facettes."], ["Assiette du danseur", "Servie jusqu'à 2h.", "12 €"], ["Soirée années 80", "Bal des célibataires"], ["Entrée offerte", "Avant 23h, en tenue disco."]),
+  jazz: E(["Quartet de jazz", "Deux sets, 21h et 22h30."], ["Assiette du caveau", "Rillettes, pain grillé.", "13 €"], ["Jam session", "Soirée piano solo"], ["Concert et dîner", "La formule du jeudi."]),
+  breizh: E(["Fest-noz", "Sonneurs et danses bretonnes."], ["Galette complète", "Œuf, jambon, emmental.", "9,50 €"], ["Soirée crêpes", "Contes de Bretagne"], ["Formule crêperie", "Une galette, une crêpe, une bolée."]),
+  arcade: E(["Tournoi de jeux vidéo", "Inscription sur place, lots à gagner."], ["Menu du joueur", "Burger, frites, soda.", "13 €"], ["Soirée flipper", "Nuit rétro-gaming"], ["Heure de jeu offerte", "Pour deux heures achetées."]),
+  barbier: E(["Journée des barbus", "Taille de barbe sans rendez-vous.", "10h", true], ["Coupe et barbe", "Serviette chaude comprise.", "35 €"], ["Journée flash tattoo", "Soirée rasage à l'ancienne"], ["Père et fils", "Deux coupes, le prix d'une et demie."]),
+  forain: E(["Grande kermesse", "Jeux, tombola et barbe à papa.", "14h", true], ["Barquette de frites", "Sauce au choix.", "3,50 €"], ["Loto du comité", "Concours de pétanque"], ["Carnet de dix tickets", "Le onzième offert."]),
+  // ── Du calendrier
+  carnaval: E(["Bal masqué", "Venez déguisés, on s'occupe du reste.", "20h"], ["Beignets de carnaval", "Sucre glace, faits ce matin.", "4 €"], ["Défilé des enfants", "Soirée cotillons"], ["Le plus beau costume", "Un dîner pour deux à gagner."]),
+  paques: E(["Chasse aux œufs", "Dans le jardin, pour petits et grands.", "11h", true], ["Agneau de sept heures", "Flageolets, jus au thym.", "19 €"], ["Brunch de Pâques", "Atelier chocolat"], ["Menu de Pâques", "Entrée, agneau, nid en chocolat."]),
+  fanfare: E(["Fête de la musique", "Quatre groupes en terrasse.", "18h"], ["Sandwich de la fête", "À emporter devant la scène.", "7 €"], ["Scène ouverte", "Fanfare du quartier"], ["Scène libre", "Inscrivez votre groupe au comptoir."]),
+  tricolore: E(["Bal du 14 Juillet", "Lampions, orchestre et feu d'artifice.", "20h"], ["Moules-frites du bal", "Servies sur la place.", "12 €"], ["Retraite aux flambeaux", "Concours de pétanque"], ["Table sur la place", "Réservez la vôtre pour le feu."]),
+  baviere: E(["Soirée bavaroise", "Orchestre, bretzels et grandes tablées."], ["Choucroute garnie", "Cinq viandes, moutarde douce.", "17 €"], ["Concours de bretzels", "Soirée fanfare"], ["Tablée de huit", "Le plateau de bretzels offert."]),
+  primeur: E(["Soirée des vendanges", "Les vignerons viennent raconter l'année."], ["Saucisson chaud, pommes vapeur", "Le plat du troisième jeudi.", "14 €"], ["Rencontre vigneron", "Dîner d'automne"], ["Mâchon du matin", "Charcuterie, fromage, pain frais."]),
+  // ── De table
+  diner: E(["Soirée rock'n'roll", "Juke-box et piste de danse."], ["Pancakes au sirop d'érable", "Trois étages, beurre salé.", "9 €"], ["Concours de milkshakes", "Soirée voitures anciennes"], ["Menu du diner", "Burger, frites, milkshake."]),
+  curry: E(["Soirée Bollywood", "Danse et cuisine du Nord de l'Inde."], ["Poulet tikka masala", "Riz basmati, naan au fromage.", "14,50 €"], ["Thali du dimanche", "Fête des lumières"], ["Thali complet", "Cinq currys, riz, naan."]),
+  egee: E(["Soirée grecque", "Bouzouki et assiettes à partager."], ["Moussaka maison", "Aubergines, agneau, béchamel.", "15 €"], ["Mezzés à volonté", "Danse sirtaki"], ["Assiette de mezzés", "Six mezzés, pain pita chaud."]),
+  basque: E(["Soirée pintxos", "Le comptoir se couvre à 19h.", "19h"], ["Axoa de veau", "Piment d'Espelette, riz.", "16 €"], ["Chants basques", "Finale de pelote"], ["Cinq pintxos", "Au prix de quatre, le jeudi."]),
+  bubble: E(["Atelier bubble tea", "Composez le vôtre.", "15h", true], ["Mochi glacé", "Mangue, matcha ou sésame.", "4,50 €"], ["Nouveaux parfums", "Goûter kawaii"], ["Le second à moitié prix", "Le mercredi après 16h."]),
+  wax: E(["Soirée afrobeat", "DJ et piste de danse."], ["Poulet yassa", "Oignons confits, citron, riz.", "14 €"], ["Dîner sénégalais", "Défilé de créateurs"], ["Assiette découverte", "Trois plats à goûter."]),
+  // ── De loisir
+  billard: E(["Tournoi de billard", "Inscription au comptoir, seize joueurs.", "20h"], ["Croque du joueur", "Servi à la table.", "8,50 €"], ["Initiation snooker", "Soirée fléchettes"], ["Heure creuse", "La table à moitié prix avant 18h."]),
+  bowling: E(["Soirée strike", "Musique, lumières et pistes ouvertes."], ["Hot-dog de la piste", "Oignons frits, cornichons.", "6,50 €"], ["Tournoi par équipes", "Anniversaire des enfants"], ["Deux parties", "La troisième offerte."]),
+  brunch: E(["Brunch du dimanche", "Buffet salé et sucré, de 11h à 15h.", "11h", true], ["Œufs Bénédicte", "Saumon fumé, sauce hollandaise.", "13,50 €"], ["Brunch en musique", "Atelier pancakes"], ["Formule brunch", "Boisson chaude, jus, assiette."]),
+  karaoke: E(["Soirée karaoké", "Dix mille titres, un seul micro."], ["Planche des chanteurs", "À partager entre deux chansons.", "15 €"], ["Battle de chansons", "Spécial années 90"], ["Salle privée", "La première heure offerte."]),
+  tonus: E(["Portes ouvertes", "Cours d'essai toute la journée.", "9h", true], ["Séance d'essai", "Avec un coach.", "Offerte"], ["Défi 30 jours", "Stage de yoga"], ["Parrainage", "Un mois offert pour vous deux."]),
+  quiz: E(["Grand quiz du jeudi", "Équipes de quatre, lots à gagner."], ["Planche des champions", "À partager en équipe.", "16 €"], ["Blind test", "Quiz cinéma"], ["Équipe complète", "La planche offerte à quatre."]),
+  // ── De commerce
+  maree: E(["Arrivage du jour", "Du bateau à l'étal.", "9h", true], ["Bar de ligne", "Pêché cette nuit.", "32 € le kilo"], ["Dégustation d'huîtres", "Atelier filets"], ["Plateau de fruits de mer", "Sur commande, la veille."]),
+  boucher: E(["Soirée côte de bœuf", "Maturée quarante jours.", "19h30"], ["Rôti de bœuf", "Prêt à cuire.", "29 € le kilo"], ["Atelier découpe", "Journée du terroir"], ["Colis barbecue", "Saucisses, brochettes, côtes."]),
+  cacao: E(["Atelier chocolat", "Tempérez, moulez, repartez avec.", "15h", true], ["Tablette noire 70 %", "Fèves du Pérou.", "6,50 €"], ["Dégustation de crus", "Atelier truffes"], ["Ballotin de fêtes", "Vingt-quatre chocolats choisis."]),
+  cagette: E(["Marché des producteurs", "Douze fermes sur la place.", "8h", true], ["Panier de saison", "Sept légumes, deux fruits.", "15 €"], ["Fête de la courge", "Atelier conserves"], ["Fraises du matin", "Deux barquettes, la troisième offerte."]),
+  petale: E(["Atelier couronnes", "Fleurs séchées, à emporter.", "14h", true], ["Bouquet du jour", "Composé ce matin.", "25 €"], ["Fête des mères", "Atelier terrarium"], ["Abonnement fleurs", "Un bouquet chaque vendredi."]),
+  fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
+}
+
+/** Un prix de carte (« 14,50 € ») : « 32 € le kilo » ou « Offerte » n’ont pas leur place dans la colonne d’un menu. */
+const PRIX_DE_CARTE = /^\d+(,\d+)? €$/
+/** Ce que ces styles mettent en avant ne se mange pas à midi : une coupe, un bouquet, une tablette, un menu de réveillon. */
+const HORS_CARTE = new Set(["salon", "barbier", "petale", "cacao", "cagette", "noel", "reveillon"])
+
+/**
+ * Ce que l’exemple d’un style change aux faits d’exemple d’une annonce. Le modèle se nomme « style-annonce » ;
+ * un modèle hors de la banque, un style sans exemple ou une annonce qui ne dépend pas du métier : rien.
+ */
+export function exempleDuStyle(modeleId: string, usage: string): Record<string, string> {
+  const id = modeleId.endsWith("-" + usage) ? modeleId.slice(0, -usage.length - 1) : ""
+  const e = EXEMPLES[id]
+  if (!e) return {}
+  const aLaCarte = PRIX_DE_CARTE.test(e.p[2]) && !HORS_CARTE.has(id)
+  const [titre, phrase, heure, deJour] = e.s
+  if (usage === "soiree") return { titre, description: phrase, ...(heure ? { heure } : {}), ...(deJour ? { surtitre: "Rendez-vous" } : {}) }
+  if (usage === "programme") return { e1_titre: e.d[0], e2_titre: e.d[1], e3_titre: titre, ...(heure ? { e3_heure: heure } : {}) }
+  if (usage === "plat") return { titre: e.p[0], description: e.p[1], prix: e.p[2], ...(aLaCarte ? {} : { surtitre: "À la une", quand: "" }) }
+  if (usage === "menu") return aLaCarte ? { p2_nom: e.p[0], p2_prix: e.p[2] } : {}
+  if (usage === "promo") return { surtitre: "Offre du moment", titre: e.o[0], description: e.o[1], quand: "En ce moment" }
+  return {}
+}

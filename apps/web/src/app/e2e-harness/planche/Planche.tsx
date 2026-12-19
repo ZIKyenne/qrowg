@@ -47,7 +47,7 @@ export default function Planche({ style, logo, zoom = 1, photo, place, effet, cl
               <span style={{ width: 90, fontSize: 11, flexShrink: 0 }}>{LIBELLE_USAGE[u]}</span>
               {formatsDansLOrdre(m.formats).filter(f => !formats || formats.split(",").includes(f)).map(f => (
                 <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={avecPhoto(dense ? { ...FAITS_DENSES[u], ...SIGNATURE_DENSE, logo: identite.logo } : faitsDExemple(u, identite))} largeur={(LARGEUR[f] ?? 120) * zoom} />
+                  <Apercu modeleId={m.id} usage={u} format={f} identite={identite} faits={avecPhoto(dense ? { ...FAITS_DENSES[u], ...SIGNATURE_DENSE, logo: identite.logo } : faitsDExemple(u, identite, m.id))} largeur={(LARGEUR[f] ?? 120) * zoom} />
                   <figcaption style={{ fontSize: 9 }}>{FORMATS[f].libelle}</figcaption>
                 </figure>
               ))}

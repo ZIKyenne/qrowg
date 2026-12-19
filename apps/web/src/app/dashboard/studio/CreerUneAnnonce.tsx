@@ -17,7 +17,7 @@ import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { rangees } from "@/lib/studio/champs"
-import { ChoixDuStyle, Apercu, faitsDExemple } from "./GalerieDesStyles"
+import { ChoixDuStyle, Apercu } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
 import { creerManuellement, preparerDepuisLaPage, soireesDeMaPage } from "./actionsDuCompte"
@@ -175,8 +175,8 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
     return <Input key={c.id} {...commun} />
   }
-  // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple.
-  const faitsVus = { ...faitsDExemple(usage, identite), ...Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim())) }
+  // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple — celui du style regardé (v576).
+  const saisie = Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim()))
   // Les deux sections sont visibles ensemble : des pastilles 1 et 2 n'y disaient rien (cahier §4).
   const titreEtape = (texte: string) => <h2 style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
 
@@ -192,7 +192,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
       <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
-      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} faits={faitsVus} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
+      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
       <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
         {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : "Aperçu exact du fichier. Un champ vide garde son exemple."}
       </p>
@@ -297,7 +297,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
                     <span style={{ fontSize: 14 }}>Style : <strong>{m.nom}</strong></span>
                     <Button type="button" size="sm" variant="secondary" aria-expanded={styleOuvert} aria-controls="creer-styles" onClick={() => setStyleOuvert(o => !o)}>{styleOuvert ? "Fermer les styles" : "Changer de style"}</Button>
                   </div>
-                  {styleOuvert && <div id="creer-styles"><ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} faits={faitsVus} largeur={68} /></div>}
+                  {styleOuvert && <div id="creer-styles"><ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} saisie={saisie} largeur={68} /></div>}
                 </div>
               )}
               {/* Sans page, la signature se tape ; elle passe après l'annonce, repliée une fois remplie. */}

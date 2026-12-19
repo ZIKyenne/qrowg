@@ -29,6 +29,7 @@ import { LIBELLE_USAGE, USAGES_STUDIO } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
+import { exempleDuStyle } from "@/lib/studio/banque/exemples"
 import { FAITS_DEMO } from "./demo"
 import { enregistrerPreferences } from "./actionsDuCompte"
 
@@ -36,9 +37,10 @@ const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
 const ambianceDe = (c: Collection) => c.ambiance ?? VOS_COULEURS
 
-/** Les faits d'exemple d'une annonce, signés du nom du commerce quand on le connaît. */
-export const faitsDExemple = (usage: Usage, identite: Identite): Record<string, string> => ({
+/** Les faits d'exemple d'une annonce, signés du nom du commerce quand on le connaît ; avec un modèle, l'exemple parle du métier de son style (v576). */
+export const faitsDExemple = (usage: Usage, identite: Identite, modeleId = ""): Record<string, string> => ({
   ...FAITS_DEMO[usage],
+  ...exempleDuStyle(modeleId, usage),
   nom: identite.nom || FAITS_DEMO[usage].nom,
   instagram: identite.instagram || FAITS_DEMO[usage].instagram,
   logo: identite.logo,
@@ -47,13 +49,13 @@ export const faitsDExemple = (usage: Usage, identite: Identite): Record<string, 
 })
 
 /** Un aperçu exact (même scène que le fichier), à la largeur donnée. */
-export function Apercu({ modeleId, usage, format, identite, faits, largeur }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; largeur: number }) {
+export function Apercu({ modeleId, usage, format, identite, faits, saisie, largeur }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; /** Ce qui est déjà écrit : posé sur l'exemple du style, champ par champ. */ saisie?: Record<string, string>; largeur: number }) {
   const m = modele(modeleId, usage)
   if (!m) return null
   const f = m.formats.includes(format) ? format : m.formats[0]
   return (
     <div aria-hidden style={{ borderRadius: 4, overflow: "hidden", boxShadow: "0 4px 18px rgba(0,0,0,0.35)", width: largeur, flexShrink: 0 }}>
-      <RenduScene scene={sceneDuProjet(m, f, faits ?? faitsDExemple(usage, identite), identite)} largeur={largeur} polices={POLICES_APERCU} />
+      <RenduScene scene={sceneDuProjet(m, f, faits ?? { ...faitsDExemple(usage, identite, m.id), ...saisie }, identite)} largeur={largeur} polices={POLICES_APERCU} />
     </div>
   )
 }
@@ -244,7 +246,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
  * Choisir le style d'UNE annonce, en voyant chaque style avec ce contenu-là :
  * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
  */
-export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desactive, libelle = "Style", largeur = 60, titreMasque = false }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
+export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie, desactive, libelle = "Style", largeur = 60, titreMasque = false }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; saisie?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
   // Le style en cours reste sous les yeux : rangé loin dans le bandeau, on ne voyait pas lequel était pris.
   const [cherche, setCherche] = useState("")
   const bandeau = useRef<HTMLDivElement>(null)
@@ -277,7 +279,7 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, desacti
           return (
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
-              <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} largeur={largeur} />
+              <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} saisie={saisie} largeur={largeur} />
               <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>
           )
