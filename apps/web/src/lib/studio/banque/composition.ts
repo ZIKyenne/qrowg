@@ -149,7 +149,20 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   } }
   // LE MENU À L'ÉCRAN (v579) : sans photo à côté, l'écran a de la largeur libre de part et d'autre de la colonne ;
   // un menu long s'y pose sur deux colonnes, et ses lignes s'écrivent plus gros.
-  const carre = composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts, aCote ? 0 : DEBORD_DU_MENU).map(e => natifs.has(e.id) ? e : ({
+  const poser = (debord: number) => composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts, debord)
+  // LES HORAIRES GARDENT LA MEILLEURE DES DEUX (v582) : quatre lignes aux jours longs (« Du mardi au vendredi »)
+  // s'écrivaient jusqu'à 20 % plus petit sur deux colonnes que dans le carré. Les deux sont composées, la plus lisible reste.
+  const corps = (els: Element[], re: RegExp) => Math.min(Infinity, ...els.filter(e => re.test(e.id) && e.taille !== undefined).map(e => e.taille!))
+  let pose = poser(aCote ? 0 : DEBORD_DU_MENU)
+  if (!aCote && usage === "horaires") {
+    const large = pose
+    natifs.clear()
+    const etroit = poser(0)
+    const perd = [/^h\d_heures$/, /^h\d_jours$/].some(re => corps(large, re) < corps(etroit, re) * 0.999)
+    if (perd) pose = etroit
+    else { natifs.clear(); pose = poser(DEBORD_DU_MENU) }
+  }
+  const carre = pose.map(e => natifs.has(e.id) ? e : ({
     ...e, x: x0 + e.x * k, w: e.w * k,
     ...(e.taille !== undefined ? { taille: e.taille * k } : {}),
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
@@ -470,7 +483,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // Les horaires (v581) y passent aussi : sept jours sur une colonne étroite s'écrivaient encore plus petit qu'un menu.
     // Sauf des plages doubles (« 11h30 – 14h30, 18h30 – 23h30 ») dans un style calé à gauche : la liste n'y déborde
     // que d'un côté, les jours y perdaient jusqu'à un cinquième de leur corps (mesuré sur six styles).
-    const plagesDoubles = !carte && !prog && t.align === "left" && rangs.some(i => (textes?.[`h${i}_heures`] ?? "").trim().length > 16)
+    const plageDouble = (txt: string) => txt.trim().length > 16
+    // Le corps EXACT auquel un texte tient sur une ligne (v582) : une plage simple (« 9h30 – 19h ») ou un jour d'un
+    // seul mot ne passe jamais à la ligne, et ne descend pas d'un cran entier pour un pixel de trop.
+    const surUneLigne = (txt: string, st: StyleTexte, wPx: number, plein: number) => plein * Math.min(1, (wPx * 0.98) / Math.max(1, mesurer(txt, st, t.polices, 4 * W, plein, 1).largeur))
+    const plagesDoubles = !carte && !prog && t.align === "left" && rangs.some(i => plageDouble(textes?.[`h${i}_heures`] ?? ""))
     const deux = !prog && debord > 0 && !t.menuEnColonne && !plagesDoubles && n >= MENU_EN_DEUX, gout = 0.06
     const xL = deux && t.align !== "left" ? x - debord : x
     const wT = !deux ? w : t.align === "left" ? Math.min(w + 2 * debord, 1.24 - x) : w + 2 * debord
@@ -495,8 +512,13 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const partDesJours = (() => {
       if (!textes || !deux || carte) return 0.44
       const avant = coupes
-      const large = (cle: "a" | "b", st: StyleTexte, k: number) => Math.max(1, ...ids.map(i => mesurer(textes[i[cle]] ?? "", st, t.polices, 4 * W, st.taille * W * k, 1).largeur))
-      const lA = large("a", stA, kA), lB0 = large("b", stB, kB), lB = lB0 > lA * 2 ? lB0 * 0.56 : lB0
+      // Ce qui passera sur deux lignes ne demande qu'un peu plus de la moitié de sa largeur : des jours de trois mots
+      // et plus (« Du mardi au vendredi »), une plage double. Une plage simple (« 9h30 – 19h ») tient sur UNE ligne (v582).
+      const large = (cle: "a" | "b", st: StyleTexte, k: number) => Math.max(1, ...ids.map(i => {
+        const txt = (textes[i[cle]] ?? "").trim(), plie = cle === "a" ? txt.split(/\s+/).length >= 3 : plageDouble(txt)
+        return mesurer(txt, st, t.polices, 4 * W, st.taille * W * k, 1).largeur * (plie ? (cle === "a" ? 0.7 : 0.56) : 1)
+      }))
+      const lA = large("a", stA, kA), lB = large("b", stB, kB)
       coupes = avant
       return Math.max(0.3, Math.min(0.62, (lA + 0.02 * W) / (lA + 0.02 * W + lB)))
     })()
@@ -514,14 +536,14 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // Sur deux colonnes, toutes les heures au même corps : celui de la plage la plus longue (« 11h30 – 14h30, 18h30 – 23h30 »).
     if (deux && !carte) {
       const avant = coupes, plein = stB.taille * W * kB, wHeures = (wL - wL * colA) * W
-      const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "8h – 20h", stB, t.polices, wHeures, plein, 2).taille))
+      const tenu = Math.min(...ids.map(({ b }) => { const txt = textes?.[b] ?? "8h – 20h"; return plageDouble(txt) ? mesurer(txt, stB, t.polices, wHeures, plein, 2).taille : surUneLigne(txt, stB, wHeures, plein) }))
       coupes = avant
       kB *= Math.min(1, tenu / plein)
     }
     // Sur deux colonnes, tous les plats au même corps : celui du nom le plus long, pour que les deux colonnes se répondent.
     if (deux) {
       const avant = coupes, plein = stA.taille * W * kA, wNom = (wL * colA - 0.02) * W
-      const tenu = Math.min(...ids.map(({ a }) => mesurer(textes?.[a] ?? "Plat du jour", stA, t.polices, wNom, plein, deux ? LIGNES_DU_PLAT : 2).taille))
+      const tenu = Math.min(...ids.map(({ a }) => { const txt = (textes?.[a] ?? "Plat du jour").trim(); return !carte && !/\s/.test(txt) ? surUneLigne(txt, stA, wNom, plein) : mesurer(txt, stA, t.polices, wNom, plein, deux ? LIGNES_DU_PLAT : 2).taille }))
       coupes = avant
       kA *= Math.min(1, tenu / plein)
     }

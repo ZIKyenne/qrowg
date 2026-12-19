@@ -59,6 +59,20 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
     }
   })
 
+  // UNE PLAGE SIMPLE NE SE COUPE PAS (v582) : « 9h30 – 19h » passait sur deux lignes chez Barbier et Tonus,
+  // dès que les jours (« Du mardi au vendredi ») prenaient la place. Elle tient sur une ligne, à son corps exact.
+  it("une plage simple et un jour d'un seul mot tiennent sur une ligne, sans rien perdre sur le carré", () => {
+    const BOUTIQUE = { surtitre: "Nos horaires", nombre: "4", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au vendredi", h2_heures: "9h30 - 19h", h3_jours: "Samedi", h3_heures: "9h30 - 18h", h4_jours: "Dimanche", h4_heures: "Fermé" }
+    const SALLE = { surtitre: "Nos horaires", nombre: "4", h1_jours: "Du lundi au jeudi", h1_heures: "7h - 22h", h2_jours: "Vendredi", h2_heures: "7h - 20h", h3_jours: "Samedi", h3_heures: "9h - 18h", h4_jours: "Dimanche", h4_heures: "9h - 13h" }
+    for (const t of LARGES) for (const jeu of [BOUTIQUE, SALLE, SIMPLES]) {
+      const e = scene(t.id, "paysage", jeu), c = scene(t.id, "carre", jeu)
+      for (const h of heures(e)) expect(h.h, `${t.id} ${h.id} sur une ligne`).toBeLessThan(h.taille! * 1.9)
+      for (const j of jours(e)) if (!/\s/.test(jeu[j.id as keyof typeof jeu] ?? "")) expect(j.h, `${t.id} ${j.id} sur une ligne`).toBeLessThan(j.taille! * 1.9)
+      expect(heures(e)[0].taille! / Math.min(...heures(c).map(x => x.taille!)), `${t.id} heures`).toBeGreaterThanOrEqual(0.999)
+      expect(jours(e)[0].taille! / Math.min(...jours(c).map(x => x.taille!)), `${t.id} jours`).toBeGreaterThanOrEqual(0.999)
+    }
+  })
+
   it("trois lignes, les autres formats et les trois styles à colonne : une seule colonne", () => {
     const trois = horaires(3, () => "9h – 19h")
     for (const t of THEMES) {
