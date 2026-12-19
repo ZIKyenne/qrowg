@@ -6,6 +6,8 @@
 // Ce ne sont que des EXEMPLES d'aperçu : rien n'est enregistré, et ce que le gérant saisit passe devant.
 // Module PUR.
 
+import { exempleDuMetier } from "./exemplesDeMetier"
+
 /**
  * s : le rendez-vous (titre, phrase, heure si ce n’est pas 21h, `true` si ce n’est pas une soirée) · p : le plat ou le
  * produit (nom, phrase, prix) · d : deux autres dates du programme · o : l’offre (titre, phrase).
@@ -88,7 +90,7 @@ export const EXEMPLES: Record<string, Exemple> = {
   egee: E(["Soirée grecque", "Bouzouki et assiettes à partager."], ["Moussaka maison", "Aubergines, agneau, béchamel.", "15 €"], ["Mezzés à volonté", "Danse sirtaki"], ["Assiette de mezzés", "Six mezzés, pain pita chaud."]),
   basque: E(["Soirée pintxos", "Le comptoir se couvre à 19h.", "19h"], ["Axoa de veau", "Piment d'Espelette, riz.", "16 €"], ["Chants basques", "Finale de pelote"], ["Cinq pintxos", "Au prix de quatre, le jeudi."]),
   bubble: E(["Atelier bubble tea", "Composez le vôtre.", "15h", true], ["Mochi glacé", "Mangue, matcha ou sésame.", "4,50 €"], ["Nouveaux parfums", "Goûter kawaii"], ["Le second à moitié prix", "Le mercredi après 16h."]),
-  wax: E(["Soirée afrobeat", "DJ et piste de danse."], ["Poulet yassa", "Oignons confits, citron, riz.", "14 €"], ["Dîner sénégalais", "Défilé de créateurs"], ["Assiette découverte", "Trois plats à goûter."]),
+  wax: E(["Soirée afrobeat", "DJ et piste de danse."], ["Poulet yassa", "Oignons confits, citron, riz.", "14 €"], ["Dîner sénégalais", "Défilé de créateurs"], ["Assiette découverte", "Trois plats à partager."]),
   // ── De loisir
   billard: E(["Tournoi de billard", "Inscription au comptoir, seize joueurs.", "20h"], ["Croque du joueur", "Servi à la table.", "8,50 €"], ["Initiation snooker", "Soirée fléchettes"], ["Heure creuse", "La table à moitié prix avant 18h."]),
   bowling: E(["Soirée strike", "Musique, lumières et pistes ouvertes."], ["Hot-dog de la piste", "Oignons frits, cornichons.", "6,50 €"], ["Tournoi par équipes", "Anniversaire des enfants"], ["Deux parties", "La troisième offerte."]),
@@ -148,5 +150,6 @@ export function exempleDuStyle(modeleId: string, usage: string): Record<string, 
     return { surtitre: l[0], quand: l[1], ...Object.fromEntries(l[2].flatMap(([nom, prix], i) => [[`p${i + 1}_nom`, nom], [`p${i + 1}_prix`, prix]])), formule: l[3] }
   }
   if (usage === "promo") return { surtitre: "Offre du moment", titre: e.o[0], description: e.o[1], quand: "En ce moment" }
-  return {}
+  // Horaires, nouveauté, recrutement, concours, privatisation : seuls les métiers sans cuisine ni comptoir (v582).
+  return exempleDuMetier(id, usage)
 }
