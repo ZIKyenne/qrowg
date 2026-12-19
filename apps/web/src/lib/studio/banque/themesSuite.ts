@@ -300,7 +300,7 @@ const vinyle: Theme = {
   cle: { forme: "plein", fond: "primaire", texte: "fond" },
   // Le disque déborde du carré : sur l'écran 16:9, des marges d'une autre teinte en font un panneau.
   ecran: "surface",
-  marge: { x: 0.1, y: 0.035 }, decorEcran: true,
+  marge: { x: 0.1, y: 0.035 }, decorEcran: true, menuEnColonne: true,
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02), u = U(f)
     // Le disque, à droite, à mi-hauteur, aux trois quarts hors du cadre : sillons, étiquette, trou.

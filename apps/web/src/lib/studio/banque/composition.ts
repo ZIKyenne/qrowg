@@ -14,135 +14,18 @@
 import { FORMATS, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
-import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "../typo"
+import { POLICES, jeuDeLaPage, type JeuDePolices } from "../typo"
 import { largeurDe } from "../chasse"
 import { pictoPour, pictoDeLigne } from "../dessins"
 import { jeuChoisi } from "../libertes"
-import type { Couleurs } from "../identite"
 import type { Usage } from "../changements"
 import { LIGNES_DE_MENU } from "../champs"
 
-/** Où un style peut poser la photo du commerce (v518). */
-export const PLACES_DE_PHOTO = ["haut", "medaillon", "plein", "bord"] as const
-export type PlaceDePhoto = (typeof PLACES_DE_PHOTO)[number]
-/** Le rendu de la photo choisi par le gérant : en couleurs, en noir et blanc, ou teintée à la couleur du style. */
-export const EFFETS_DE_PHOTO = ["couleur", "nb", "teinte"] as const
+// Le vocabulaire d'un style (ses types, les places et les rendus de la photo) vit dans theme.ts depuis v579.
+import { PLACES_DE_PHOTO, type PlaceDePhoto, type RoleTexte, type StyleTexte, type Boite, type Theme } from "./theme"
+export { PLACES_DE_PHOTO, EFFETS_DE_PHOTO } from "./theme"
+export type { PlaceDePhoto, RoleTexte, StyleTexte, Boite, CtxDecor, Ambiance, Theme } from "./theme"
 
-export type RoleTexte = "etiquette" | "hero" | "titre" | "cle" | "sous" | "texte" | "discret" | "signature"
-
-export type StyleTexte = {
-  police: "titre" | "corps" | "accent"
-  /** Corps en fraction de la largeur du format. */
-  taille: number
-  poids?: 400 | 600
-  couleur: Role
-  majuscules?: boolean
-  espacement?: number
-  interligne?: number
-  lueur?: Role
-  ombre?: Role
-  /** Titre en bloc (v519) : les lignes courtes grossissent jusqu'à la largeur de la plus longue (rapport maximal). */
-  bloc?: number
-  /** Une ligne du titre dans une autre police. */
-  accentue?: { police: PoliceId; ligne: "premiere" | "derniere" }
-}
-
-/** Une zone en fractions du format. */
-export type Boite = { x: number; y: number; w: number; h: number }
-
-/** `plein` : en story, les bornes d'un cadre qui va de bord à bord (absent ailleurs). */
-export type CtxDecor = { photo: boolean; zone: Boite; haut: number; bas: number; plein?: { y0: number; y1: number } }
-
-export type Ambiance = "Vos couleurs" | "Élégant" | "Festif" | "Brut" | "Chaleureux" | "Minimal" | "Rétro" | "Photo" | "De saison"
-
-export type Theme = {
-  id: string
-  nom: string
-  ambiance: Ambiance
-  /** Une phrase : le ton du style. */
-  description: string
-  /** Pour quels commerces il est pensé (affiché dans la galerie). */
-  pourQui: string
-  /** La palette du style. Absente : le style prend les couleurs de la page. */
-  palette?: Couleurs
-  /** Les polices du style, ou `page` : la police des titres de la page, DM Sans pour le reste. */
-  polices: JeuDePolices | "page"
-  textes: Record<RoleTexte, StyleTexte>
-  /** Traitement de l'étiquette (« Soirée », « Plat du jour »…). */
-  etiquette: { forme: "texte" | "pastille" | "contour" | "filet"; fond?: Role; trait?: Role }
-  align: "center" | "left"
-  vertical: "centre" | "haut" | "bas"
-  /** Filet sous le titre principal. */
-  filet?: { couleur: Role; largeur: number; epaisseur?: number }
-  /** Lignes de programme et d'horaires : en deux colonnes, ou la date au-dessus. */
-  liste: "colonnes" | "empile"
-  /** Séparateur entre les lignes d'une liste. */
-  separateur?: Role
-  /**
-   * Ce que devient la photo du commerce. `haut` : un bandeau dans les marges ; `medaillon` : un
-   * disque en tête de l'annonce ; `plein` : en grand derrière le texte, sous un voile ; `bord` :
-   * de bord à bord en haut, fondue dans le fond.
-   */
-  photo: PlaceDePhoto
-  /**
-   * Les places qu'on peut choisir EN PLUS de celle du style, du bandeau et du médaillon (toujours
-   * permis : ils restent dans les marges). `plein` et `bord` passent SOUS le décor : ne les
-   * ouvrir qu'à un style dont le décor ne couvre pas la photo.
-   */
-  photosPossibles?: readonly PlaceDePhoto[]
-  /** Le rendu de la photo propre au style (absent : en couleurs). */
-  photoEffet?: "nb" | "teinte"
-  /** Marges intérieures (fractions de la largeur et de la hauteur), éventuellement par format. */
-  marge?: { x: number; y: number } | ((f: FormatId) => { x: number; y: number })
-  /** Le fond et les ornements. Toujours `decor: true` et verrouillés. */
-  decor: (f: FormatId, c: CtxDecor) => Element[]
-  /** Échelle générale des corps (thèmes à police très large ou très étroite). */
-  echelle?: number
-  /** Part de la hauteur libre que la composition cherche à remplir (0,8 par défaut). */
-  remplissage?: number
-  /** Marge supplémentaire en haut et en bas de la zone de texte (talon d'un billet…). */
-  reserve?: { haut?: number; bas?: number } | ((f: FormatId) => { haut?: number; bas?: number })
-  /**
-   * La STRUCTURE de l'affiche (v515). `pile` : tout s'empile (défaut). `ecarte` :
-   * la tête en haut, le reste calé en bas, le vide entre les deux. `colonnes` :
-   * le titre sur toute la largeur, puis la date ou le prix à gauche et le texte à
-   * droite (une annonce à liste, ou le rappel, reste empilée).
-   */
-  miseEnPage?: "pile" | "ecarte" | "colonnes"
-  /** `ecarte`, en story : la part de la hauteur à remplir, quand le vide de l'affiche y ferait des titres trop petits (v545). */
-  remplissageStory?: number
-  /** `ecarte` : où la composition se sépare — sous le titre (défaut) ou au-dessus. */
-  coupure?: "apres-titre" | "avant-titre"
-  /** La date, l'heure ou le prix dans un bloc : aplat (`plein`) ou filet autour (`encadre`). */
-  cle?: {
-    /**
-     * `plein` : un aplat ; `encadre` : un filet autour ; `bandeau` : une bande de bord à bord ;
-     * `macaron` (v517) : un disque, dentelé ou non, pour un prix ou une heure COURTS — un texte
-     * qui n'y tient pas retombe sur l'aplat.
-     */
-    forme: "plein" | "encadre" | "bandeau" | "macaron"
-    fond?: Role; trait?: Role; texte?: Role
-    /** Coins : arrondi complet. */ pilule?: boolean
-    /** Sur toute la largeur du texte. */ large?: boolean
-    /** Macaron : nombre de dents (0 ou absent : disque lisse). */ dents?: number
-  }
-  /** Soirée à date ferme (v517) : la date devient une tuile de calendrier (mois, jour, jour de la semaine), l'heure dessous. */
-  calendrier?: { fond?: Role; bande?: Role; /** Les seuls formats où la tuile se pose (absent : tous). Ailleurs, la date reste une phrase. */ formats?: readonly FormatId[]; /** Les formats où chaque ligne d'un programme porte sa petite tuile (absent : aucun), jusqu'à trois lignes. */ lignes?: readonly FormatId[] }
-  /** Le titre posé sur une bande de couleur, de bord à bord (ou en retrait des bords). */
-  bandeau?: { fond: Role; texte: Role; retrait?: number }
-  /** La couleur des deux marges de l'écran 16:9 sans photo. Par défaut le FOND du style : l'écran se lit d'un seul tenant (v552). */
-  ecran?: Role
-  /**
-   * Le décor sait se dessiner sur l'ÉCRAN 16:9 entier (v573) : sans photo, il est appelé avec le format
-   * « paysage » et va de bord à bord, au lieu d'être coupé aux bords du carré. Le texte garde sa colonne
-   * au centre. Dans le décor, toute mesure en fraction de la largeur se multiplie par `U(f)`.
-   */
-  decorEcran?: true
-  /** Un pictogramme en tête de l'annonce, choisi d'après ses mots (`pictoPour`). Absent quand une photo est posée. */
-  picto?: { couleur: Role; /** Côté, en fraction de la largeur (0,11 par défaut). */ cote?: number }
-  /** Soirée : la date passe au-dessus du titre. */
-  dateEnTete?: boolean
-}
 
 /** Agrandissement maximal d'une composition courte. */
 const ECHELLE_MAX = 1.55
@@ -264,7 +147,9 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
     for (const e of els) natifs.add(e.id)
     return els
   } }
-  const carre = composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts).map(e => natifs.has(e.id) ? e : ({
+  // LE MENU À L'ÉCRAN (v579) : sans photo à côté, l'écran a de la largeur libre de part et d'autre de la colonne ;
+  // un menu long s'y pose sur deux colonnes, et ses lignes s'écrivent plus gros.
+  const carre = composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts, aCote ? 0 : DEBORD_DU_MENU).map(e => natifs.has(e.id) ? e : ({
     ...e, x: x0 + e.x * k, w: e.w * k,
     ...(e.taille !== undefined ? { taille: e.taille * k } : {}),
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
@@ -281,7 +166,19 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
 }
 
-export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}): Element[] {
+/** De combien la liste d'un menu déborde de chaque côté du carré posé dans l'écran 16:9, en fraction du carré. */
+const DEBORD_DU_MENU = 0.3
+/** À partir de combien de plats le menu de l'écran passe sur deux colonnes. */
+const MENU_EN_DEUX = 4
+/**
+ * Sur deux colonnes, les plats prennent un peu plus que leur part : c'est eux qu'on lit depuis la salle. Mesuré sur
+ * les 80 styles : à 1,15, un plat gagne près d'un quart de son corps et le titre grandit aussi ; au-delà, le titre recule.
+ */
+const ELAN_DU_MENU = 1.15
+/** Sur deux colonnes, un nom de plat peut tenir sur trois lignes : la hauteur ne manque plus, la largeur si. */
+const LIGNES_DU_PLAT = 3
+
+export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}, debord = 0): Element[] {
   if (format === "paysage") return composerEnPaysage(t0, usage, lignesListe, opts)
   // Un style « aux couleurs de la page » en prend aussi la police : celle qui sera posée est celle qu'on mesure.
   // … et le titre peut prendre une autre voix du style (v526) : c'est avec elle qu'on mesure.
@@ -568,6 +465,12 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const remplis = textes ? tous.filter(i => (textes[tete(i)] ?? "").trim()) : tous
     const rangs = prog ? tous.slice(0, Math.max(1, Math.min(lignesListe ?? max, max))) : carte ? (remplis.length ? remplis : [1]) : tous.slice(0, Math.max(1, remplis.length))
     const n = rangs.length
+    // DEUX COLONNES À L'ÉCRAN (v579) : la liste déborde du carré (des deux côtés, ou vers la droite pour un style
+    // calé à gauche) ; chaque moitié du menu a sa colonne, les rangées restent alignées.
+    const deux = carte && debord > 0 && !t.menuEnColonne && n >= MENU_EN_DEUX, gout = 0.06
+    const xL = deux && t.align !== "left" ? x - debord : x
+    const wT = !deux ? w : t.align === "left" ? Math.min(w + 2 * debord, 1.24 - x) : w + 2 * debord
+    const wL = deux ? (wT - gout) / 2 : w
     const ids = rangs.map(i => prog ? { a: `l${i}_date`, b: `l${i}_titre`, c: `l${i}_info`, i } : carte ? { a: `p${i}_nom`, b: `p${i}_prix`, c: "", i } : { a: `h${i}_jours`, b: `h${i}_heures`, c: "", i })
     const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
     const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
@@ -575,30 +478,39 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus petit que le nom.
     const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
-    const kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 : 0.78)
-    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * Math.max(1, stA.taille / stB.taille) : 0.72)
+    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) : 0.78)
+    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72)
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
     const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
     // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
-    const colA = carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    const colA = deux ? 0.8 : carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
     // Pictogrammes de ligne : TOUT OU RIEN (propriétaire, 18 déc.). Une seule ligne reconnue qui ne peut pas
     // recevoir le sien, et aucune ligne de l'écran n'en porte — pas de lignes inégales.
     let pictosPermis = true
     // Tous les prix d'un menu au même corps : celui du plus long (« 14,50 € »), sans descendre sous l'ancien.
     if (carte) {
-      const avant = coupes, plein = stB.taille * W * kB, wPrix = (w - w * colA) * W
+      const avant = coupes, plein = stB.taille * W * kB, wPrix = (wL - wL * colA) * W
       const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "12 €", stB, t.polices, wPrix, plein, 1).taille))
       coupes = avant
-      kB = Math.max(s * echelleTheme * 0.6, kB * Math.min(1, tenu / plein))
+      kB = Math.max(s * echelleTheme * 0.6 * (deux ? ELAN_DU_MENU : 1), kB * Math.min(1, tenu / plein))
     }
-    const lignesPosees: { h: number; poser: (y: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
+    // Sur deux colonnes, tous les plats au même corps : celui du nom le plus long, pour que les deux colonnes se répondent.
+    if (deux) {
+      const avant = coupes, plein = stA.taille * W * kA, wNom = (wL * colA - 0.02) * W
+      const tenu = Math.min(...ids.map(({ a }) => mesurer(textes?.[a] ?? "Plat du jour", stA, t.polices, wNom, plein, deux ? LIGNES_DU_PLAT : 2).taille))
+      coupes = avant
+      kA *= Math.min(1, tenu / plein)
+    }
+    const lignesPosees: { h: number; poser: (y: number, x0?: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
+      // La largeur d'une ligne : celle de sa colonne quand le menu en a deux.
+      const w = wL
       const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
       const libA = prog ? `Soirée ${i} — date` : carte ? `Ligne ${i} — plat` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : carte ? `Ligne ${i} — prix` : `Ligne ${i} — heures`
       if (t.liste === "colonnes" || !prog) {
         const wA = w * colA - 0.02, wB = w - w * colA
-        const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, 2)
+        const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, deux ? LIGNES_DU_PLAT : 2)
         const mB = mesurer(tB, stB, t.polices, wB * W, stB.taille * W * kB, 2)
         const mC = c && (!textes || tC.trim()) ? mesurer(tC || "21h", stC, t.polices, wB * W, stC.taille * W * kC, 1) : null
         const hB = (mB.h + (mC?.h ?? 0)) / H
@@ -638,8 +550,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         const tient = pL && mP && mP.h <= mB.h && mP.taille >= mB.taille && (cP * W) / H <= h ? pL : null
         if (pL && !tient) pictosPermis = false
         return {
-          h, poser: y => { const picto = pictosPermis ? tient : null; return [
-            { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: 2, align: "left" },
+          h, poser: (y, x0) => { const x = x0 ?? xL; const picto = pictosPermis ? tient : null; return [
+            { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: deux ? LIGNES_DU_PLAT : 2, align: "left" },
             { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: x + w * colA, y, w: picto ? wP : wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: prog ? "left" : "right" },
             ...(picto ? [{ id: `l${i}_picto`, libelle: `Soirée ${i} — pictogramme`, genre: "dessin" as const, dessin: `picto:${picto}`, couleur: t.picto!.couleur, x: x + w - cP, y: y + (h - (cP * W) / H) / 2, w: cP, h: (cP * W) / H }] : []),
             ...(c ? [{ id: c, libelle: `Soirée ${i} — heure`, genre: "texte" as const, champ: c, siVide: "masquer" as const, x: x + w * colA, y: y + (mB.h / H) * 1.04, w: wB, h: ((mC?.h ?? stC.taille * W * kC) / H) * 1.04, ...style(stC, kC), lignes: 1, align: "left" as const }] : []),
@@ -660,6 +572,28 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         ],
       }
     })
+    if (deux) {
+      // La première moitié à gauche, la suite à droite ; une rangée a la hauteur de sa ligne la plus haute.
+      const m = Math.ceil(n / 2), xs = [xL, xL + wL + gout]
+      const hs = Array.from({ length: m }, (_, r) => Math.max(lignesPosees[r].h, lignesPosees[r + m]?.h ?? 0))
+      return {
+        h: hs.reduce((a, h) => a + h, 0) + gapLigne * (m - 1),
+        poser: y0 => {
+          const els: Element[] = []
+          let y = y0
+          hs.forEach((h, r) => {
+            for (const k of [0, 1]) {
+              const j = r + k * m
+              if (j >= n) continue
+              els.push(...lignesPosees[j].poser(y, xs[k]))
+              if (t.separateur && j + 1 < (k ? n : m)) els.push({ id: `sep${j + 1}`, libelle: "Séparateur", genre: "trait", x: xs[k], y: y + h + gapLigne / 2, w: wL, h: 0.0015, fond: t.separateur, opacite: 0.5, verrouille: true })
+            }
+            y += h + gapLigne
+          })
+          return els
+        },
+      }
+    }
     const total = lignesPosees.reduce((a, l) => a + l.h, 0) + gapLigne * (n - 1)
     return {
       h: total,

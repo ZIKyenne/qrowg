@@ -639,7 +639,7 @@ const grandCru: Theme = {
   align: "center", vertical: "centre", liste: "colonnes", separateur: "primaire", photo: "medaillon",
   dateEnTete: true,
   filet: { couleur: "primaire", largeur: 0.06, epaisseur: 0.002 },
-  marge: { x: 0.17, y: 0.05 }, decorEcran: true,
+  marge: { x: 0.17, y: 0.05 }, decorEcran: true, menuEnColonne: true,
   reserve: { haut: 0.05, bas: 0.03 },
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02), u = U(f)
@@ -714,7 +714,7 @@ const salon: Theme = {
   filet: { couleur: "primaire", largeur: 0.12, epaisseur: 0.002 },
   // v546 : la date ou le prix dans une pilule au filet fin.
   cle: { forme: "encadre", trait: "primaire", pilule: true },
-  marge: { x: 0.12, y: 0.05 }, decorEcran: true,
+  marge: { x: 0.12, y: 0.05 }, decorEcran: true, menuEnColonne: true,
   decor: (f, c) => {
     const { y0, y1 } = bornes(c, 0.02), u = U(f)
     return [
