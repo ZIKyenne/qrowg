@@ -41,8 +41,16 @@ describe("le carré et l'écran 16:9", () => {
         const ctx = `${m.id}/écran ${e}`
         expect({ w: p.w, h: p.h }, ctx).toEqual({ w: 1920, h: 1080 })
         const tc = c.elements.filter(x => x.genre === "texte"), tp = p.elements.filter(x => x.genre === "texte")
-        expect(tp.map(x => x.id), ctx).toEqual(tc.map(x => x.id))
-        for (const [i, a] of tc.entries()) {
+        // Une liste longue (menu v579, horaires v581) passe sur deux colonnes qui débordent du carré : l'écran n'est
+        // plus le carré posé tel quel. Mêmes textes, tous dans l'écran ; le détail est gardé par menuEcran et horairesEcran.
+        const enDeux = new Set(tp.filter(x => /^(h\d_jours|p\d_nom)$/.test(x.id)).map(x => Math.round(x.x))).size > 1
+        if (enDeux) {
+          expect(tp.map(x => x.id).sort(), ctx).toEqual(tc.map(x => x.id).sort())
+          for (const b of tp) expect(b.x >= 0 && b.x + b.w <= 1920, `${ctx}/${b.id} dans l'écran`).toBe(true)
+        } else {
+          expect(tp.map(x => x.id), ctx).toEqual(tc.map(x => x.id))
+        }
+        for (const [i, a] of enDeux ? [] : tc.entries()) {
           const b = tp[i]
           expect(b.lignes, `${ctx}/${a.id}`).toEqual(a.lignes)
           expect(Math.abs(b.taille - a.taille), `${ctx}/${a.id} corps`).toBeLessThanOrEqual(0.2)

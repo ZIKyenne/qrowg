@@ -467,7 +467,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const n = rangs.length
     // DEUX COLONNES À L'ÉCRAN (v579) : la liste déborde du carré (des deux côtés, ou vers la droite pour un style
     // calé à gauche) ; chaque moitié du menu a sa colonne, les rangées restent alignées.
-    const deux = carte && debord > 0 && !t.menuEnColonne && n >= MENU_EN_DEUX, gout = 0.06
+    // Les horaires (v581) y passent aussi : sept jours sur une colonne étroite s'écrivaient encore plus petit qu'un menu.
+    // Sauf des plages doubles (« 11h30 – 14h30, 18h30 – 23h30 ») dans un style calé à gauche : la liste n'y déborde
+    // que d'un côté, les jours y perdaient jusqu'à un cinquième de leur corps (mesuré sur six styles).
+    const plagesDoubles = !carte && !prog && t.align === "left" && rangs.some(i => (textes?.[`h${i}_heures`] ?? "").trim().length > 16)
+    const deux = !prog && debord > 0 && !t.menuEnColonne && !plagesDoubles && n >= MENU_EN_DEUX, gout = 0.06
     const xL = deux && t.align !== "left" ? x - debord : x
     const wT = !deux ? w : t.align === "left" ? Math.min(w + 2 * debord, 1.24 - x) : w + 2 * debord
     const wL = deux ? (wT - gout) / 2 : w
@@ -478,14 +482,25 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus petit que le nom.
     const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
-    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) : 0.78)
-    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72)
+    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
+    let kB = s * echelleTheme * (prog ? 0.7 : carte ? 0.6 * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
     const kC = s * echelleTheme * 0.8
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
     const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
     // Horaires : toujours deux colonnes (jours | heures), quel que soit le thème.
-    const colA = deux ? 0.8 : carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    // Sur deux colonnes, les horaires partagent la ligne d'après ce qu'ils disent : « Du lundi au vendredi | 9h – 19h »
+    // donne la place aux jours, « Lundi | 11h30 – 14h30, 18h30 – 23h30 » aux heures (qui passent sur deux lignes).
+    // Mesuré sur les vraies chasses : des jours en capitales espacées prennent plus de place que leur nombre de lettres.
+    const partDesJours = (() => {
+      if (!textes || !deux || carte) return 0.44
+      const avant = coupes
+      const large = (cle: "a" | "b", st: StyleTexte, k: number) => Math.max(1, ...ids.map(i => mesurer(textes[i[cle]] ?? "", st, t.polices, 4 * W, st.taille * W * k, 1).largeur))
+      const lA = large("a", stA, kA), lB0 = large("b", stB, kB), lB = lB0 > lA * 2 ? lB0 * 0.56 : lB0
+      coupes = avant
+      return Math.max(0.3, Math.min(0.62, (lA + 0.02 * W) / (lA + 0.02 * W + lB)))
+    })()
+    const colA = deux ? (carte ? 0.8 : partDesJours) : carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
     // Pictogrammes de ligne : TOUT OU RIEN (propriétaire, 18 déc.). Une seule ligne reconnue qui ne peut pas
     // recevoir le sien, et aucune ligne de l'écran n'en porte — pas de lignes inégales.
     let pictosPermis = true
@@ -495,6 +510,13 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "12 €", stB, t.polices, wPrix, plein, 1).taille))
       coupes = avant
       kB = Math.max(s * echelleTheme * 0.6 * (deux ? ELAN_DU_MENU : 1), kB * Math.min(1, tenu / plein))
+    }
+    // Sur deux colonnes, toutes les heures au même corps : celui de la plage la plus longue (« 11h30 – 14h30, 18h30 – 23h30 »).
+    if (deux && !carte) {
+      const avant = coupes, plein = stB.taille * W * kB, wHeures = (wL - wL * colA) * W
+      const tenu = Math.min(...ids.map(({ b }) => mesurer(textes?.[b] ?? "8h – 20h", stB, t.polices, wHeures, plein, 2).taille))
+      coupes = avant
+      kB *= Math.min(1, tenu / plein)
     }
     // Sur deux colonnes, tous les plats au même corps : celui du nom le plus long, pour que les deux colonnes se répondent.
     if (deux) {
