@@ -111,6 +111,25 @@ const PRIX_DE_CARTE = /^\d+(,\d+)? €$/
 const HORS_CARTE = new Set(["salon", "barbier", "petale", "cacao", "cagette", "noel", "reveillon"])
 
 /**
+ * LA LISTE D'UN MÉTIER SANS CUISINE (v580). L'annonce « menu » est une liste à prix : chez un barbier, un fleuriste
+ * ou un poissonnier, l'exemple commun (velouté, blanquette, tarte) n'a rien à faire. Titre, moment, trois lignes
+ * (nom, prix), et la ligne de formule.
+ */
+type Liste = readonly [titre: string, quand: string, lignes: readonly [readonly [string, string], readonly [string, string], readonly [string, string]], formule: string]
+export const LISTES: Record<string, Liste> = {
+  salon: ["Nos prestations", "Sur rendez-vous", [["Coupe et brushing", "38 €"], ["Couleur et soin", "62 €"], ["Soin du visage", "45 €"]], "Coupe + soin : 55 €"],
+  barbier: ["Nos tarifs", "Sans rendez-vous", [["Coupe", "22 €"], ["Taille de barbe", "15 €"], ["Coupe et barbe", "35 €"]], "Étudiants : la coupe à 18 €"],
+  petale: ["Nos bouquets", "Cette semaine", [["Bouquet du jour", "25 €"], ["Bouquet champêtre", "35 €"], ["Couronne séchée", "42 €"]], "Livraison en ville : 5 €"],
+  cacao: ["Nos chocolats", "En boutique", [["Tablette noire 70 %", "6,50 €"], ["Truffes maison", "12 €"], ["Ballotin de vingt-quatre", "28 €"]], "Coffret découverte : 19 €"],
+  cagette: ["Au marché", "Cette semaine", [["Panier de saison", "15 €"], ["Œufs fermiers, la douzaine", "4,50 €"], ["Miel de la vallée", "9 €"]], "Panier + œufs : 18 €"],
+  noel: ["Carte de Noël", "Jusqu'au 24", [["Bûche pralinée", "24 €"], ["Chocolat chaud maison", "4 €"], ["Pain d'épices", "9 €"]], "Bûche sur commande jusqu'au 22"],
+  reveillon: ["Menu du réveillon", "Le 31 décembre", [["Velouté de châtaignes", ""], ["Chapon rôti, gratin dauphinois", ""], ["Bûche glacée", ""]], "Six services : 89 €"],
+  tonus: ["Nos formules", "Sans engagement", [["Séance à l'unité", "12 €"], ["Carnet de dix séances", "95 €"], ["Abonnement au mois", "39 €"]], "La séance d'essai est offerte"],
+  maree: ["L'étal du jour", "Arrivage du matin", [["Bar de ligne", "32 €/kg"], ["Moules de bouchot", "6 €/kg"], ["Douzaine d'huîtres", "14 €"]], "Plateau de fruits de mer : 39 €"],
+  boucher: ["À l'étal", "Cette semaine", [["Rôti de bœuf", "29 €/kg"], ["Saucisses maison", "16 €/kg"], ["Poulet fermier", "12 €/kg"]], "Colis barbecue : 35 €"],
+}
+
+/**
  * Ce que l’exemple d’un style change aux faits d’exemple d’une annonce. Le modèle se nomme « style-annonce » ;
  * un modèle hors de la banque, un style sans exemple ou une annonce qui ne dépend pas du métier : rien.
  */
@@ -123,7 +142,11 @@ export function exempleDuStyle(modeleId: string, usage: string): Record<string, 
   if (usage === "soiree") return { titre, description: phrase, ...(heure ? { heure } : {}), ...(deJour ? { surtitre: "Rendez-vous" } : {}) }
   if (usage === "programme") return { e1_titre: e.d[0], e2_titre: e.d[1], e3_titre: titre, ...(heure ? { e3_heure: heure } : {}) }
   if (usage === "plat") return { titre: e.p[0], description: e.p[1], prix: e.p[2], ...(aLaCarte ? {} : { surtitre: "À la une", quand: "" }) }
-  if (usage === "menu") return aLaCarte ? { p2_nom: e.p[0], p2_prix: e.p[2] } : {}
+  if (usage === "menu") {
+    const l = LISTES[id]
+    if (!l) return aLaCarte ? { p2_nom: e.p[0], p2_prix: e.p[2] } : {}
+    return { surtitre: l[0], quand: l[1], ...Object.fromEntries(l[2].flatMap(([nom, prix], i) => [[`p${i + 1}_nom`, nom], [`p${i + 1}_prix`, prix]])), formule: l[3] }
+  }
   if (usage === "promo") return { surtitre: "Offre du moment", titre: e.o[0], description: e.o[1], quand: "En ce moment" }
   return {}
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 import { THEMES } from "./index"
-import { EXEMPLES, exempleDuStyle } from "./exemples"
+import { EXEMPLES, LISTES, exempleDuStyle } from "./exemples"
 import { concerneLAlcool } from "../projets"
 import { FAITS_DEMO } from "@/app/dashboard/studio/demo"
 
@@ -53,12 +53,35 @@ describe("le contenu d'exemple de chaque style (v576)", () => {
     }
   })
 
+  // LA LISTE D'UN MÉTIER SANS CUISINE (v580) : un barbier ne montre plus « velouté, blanquette, tarte ».
+  it("tout style dont l'exemple n'entre pas dans un menu a sa propre liste, à la mesure de l'exemple commun", () => {
+    const sansMenu = Object.keys(EXEMPLES).filter(id => Object.keys(exempleDuStyle(`${id}-menu`, "menu")).length === 0)
+    expect(sansMenu).toEqual([])
+    expect(Object.keys(LISTES).filter(id => !EXEMPLES[id])).toEqual([])
+    const plusLong = Math.max(FAITS_DEMO.menu.p1_nom.length, FAITS_DEMO.menu.p2_nom.length, FAITS_DEMO.menu.p3_nom.length)
+    for (const [id, [titre, quand, lignes, formule]] of Object.entries(LISTES)) {
+      expect(titre.length, `${id} : ${titre}`).toBeLessThanOrEqual(18)
+      expect(quand.length, `${id} : ${quand}`).toBeLessThanOrEqual(18)
+      expect(formule.length, `${id} : ${formule}`).toBeLessThanOrEqual(32)
+      for (const [nom, prix] of lignes) {
+        expect(nom.length, `${id} : ${nom}`).toBeGreaterThan(0)
+        expect(nom.length, `${id} : ${nom}`).toBeLessThanOrEqual(plusLong + 2)
+        expect(prix.length, `${id} : ${prix}`).toBeLessThanOrEqual(FAITS_DEMO.menu.p2_prix.length)
+        expect(concerneLAlcool(nom), `${id} : ${nom}`).toBe(false)
+      }
+      for (const texte of [titre, quand, formule]) expect(concerneLAlcool(texte), `${id} : ${texte}`).toBe(false)
+      // La liste remplace tout l'exemple commun : aucun plat du menu de bistrot ne reste dessous.
+      const posés = exempleDuStyle(`${id}-menu`, "menu")
+      for (const champ of ["surtitre", "quand", "p1_nom", "p1_prix", "p2_nom", "p2_prix", "p3_nom", "p3_prix", "formule"]) expect(posés, `${id} ${champ}`).toHaveProperty(champ)
+    }
+  })
+
   it("un rendez-vous de jour ne s'annonce pas « Soirée » à 21h, un prix au kilo n'entre pas dans un menu", () => {
     expect(exempleDuStyle("maree-soiree", "soiree")).toMatchObject({ surtitre: "Rendez-vous", heure: "9h" })
-    expect(exempleDuStyle("maree-menu", "menu")).toEqual({})
+    expect(exempleDuStyle("maree-menu", "menu")).toMatchObject({ surtitre: "L'étal du jour", p1_nom: "Bar de ligne", p1_prix: "32 €/kg" })
     expect(exempleDuStyle("maree-plat", "plat")).toMatchObject({ prix: "32 € le kilo", surtitre: "À la une", quand: "" })
     expect(exempleDuStyle("barbier-plat", "plat")).toMatchObject({ titre: "Coupe et barbe", surtitre: "À la une" })
-    expect(exempleDuStyle("barbier-menu", "menu")).toEqual({})
+    expect(exempleDuStyle("barbier-menu", "menu")).toMatchObject({ surtitre: "Nos tarifs", p3_nom: "Coupe et barbe", p3_prix: "35 €" })
     expect(exempleDuStyle("bistrot-plat", "plat")).toEqual({ titre: "Œuf mayo, poireaux vinaigrette", description: "Le classique du comptoir.", prix: "7 €" })
     expect(exempleDuStyle("bistrot-menu", "menu")).toEqual({ p2_nom: "Œuf mayo, poireaux vinaigrette", p2_prix: "7 €" })
   })

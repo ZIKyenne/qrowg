@@ -135,4 +135,19 @@ describe("les sept pictogrammes de plus (v560)", () => {
     expect(pictoPour("soiree", { titre: "Halloween au comptoir" })).toBe("fantome")
     expect(pictoPour("annonce", { titre: "La terrasse est ouverte" })).toBe("soleil")
   })
+
+  // UNE LISTE QUI NE SE MANGE PAS (v580) : l'annonce « menu » sert aussi de grille de tarifs.
+  it("le menu garde ses couverts tant que son titre parle de table ; sinon le mot reconnu, sinon une étoile", () => {
+    expect(pictoPour("menu", undefined)).toBe("couverts")
+    expect(pictoPour("menu", {})).toBe("couverts")
+    expect(pictoPour("menu", { surtitre: "Menu du jour" })).toBe("couverts")
+    expect(pictoPour("menu", { surtitre: "La carte du midi" })).toBe("couverts")
+    expect(pictoPour("menu", { surtitre: "Menu du réveillon" })).toBe("couverts")
+    expect(pictoPour("menu", { surtitre: "L'étal du jour" })).toBe("couverts")
+    expect(pictoPour("menu", { surtitre: "Nos tarifs" })).toBe("etoile")
+    expect(pictoPour("menu", { surtitre: "Nos bouquets" })).toBe("etoile")
+    expect(pictoPour("menu", { surtitre: "Nos glaces" })).toBe("glace")
+    // Seul le titre décide : un plat de la liste ne change pas le pictogramme de l'annonce.
+    expect(pictoPour("menu", { surtitre: "Nos tarifs", p1_nom: "Burger" })).toBe("etoile")
+  })
 })

@@ -176,8 +176,19 @@ export function pictoDeLigne(nom: string | undefined): PictoId | null {
   return null
 }
 
+/** Les mots qui disent qu'une liste à prix se mange : sans eux, « Nos tarifs » ou « Nos bouquets » ne portent pas de couverts. */
+const A_TABLE = ["menu", "menus", "carte", "plat", "plats", "midi", "dejeuner", "diner", "ardoise", "brunch", "gouter", "cuisine", "etal"]
+
 export function pictoPour(usage: Usage, textes: Record<string, string> | undefined): PictoId {
-  if (usage === "horaires" || usage === "fermeture" || usage === "recrutement" || usage === "programme" || usage === "menu" || usage === "avis" || usage === "privatisation") return DEFAUT[usage]
+  // UNE LISTE QUI NE SE MANGE PAS (v580) : l'annonce « menu » sert aussi de grille de tarifs. Son titre décide :
+  // un mot de table garde les couverts, un mot reconnu donne son pictogramme, sinon une étoile.
+  if (usage === "menu") {
+    const titre = " " + sansAccents(textes?.surtitre ?? "").split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " "
+    if (titre.trim() === "" || A_TABLE.some(m => titre.includes(` ${m} `))) return "couverts"
+    for (const [id, mots] of MOTS) if (mots.some(m => titre.includes(` ${m} `))) return id
+    return "etoile"
+  }
+  if (usage === "horaires" || usage === "fermeture" || usage === "recrutement" || usage === "programme" || usage === "avis" || usage === "privatisation") return DEFAUT[usage]
   const lu = " " + sansAccents([textes?.titre, textes?.surtitre, textes?.etiquette, textes?.description].filter(Boolean).join(" ")).split(/[^a-z0-9]+/).filter(Boolean).join(" ") + " "
   for (const [id, mots] of MOTS) if (mots.some(m => lu.includes(` ${m} `))) return id
   return DEFAUT[usage]
