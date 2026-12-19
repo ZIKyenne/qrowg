@@ -150,15 +150,16 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   // LE MENU À L'ÉCRAN (v579) : sans photo à côté, l'écran a de la largeur libre de part et d'autre de la colonne ;
   // un menu long s'y pose sur deux colonnes, et ses lignes s'écrivent plus gros.
   const poser = (debord: number) => composerTheme(tc, usage, "carre", lignesListe, aCote ? { ...opts, photo: false } : opts, debord)
-  // LES HORAIRES GARDENT LA MEILLEURE DES DEUX (v582) : quatre lignes aux jours longs (« Du mardi au vendredi »)
-  // s'écrivaient jusqu'à 20 % plus petit sur deux colonnes que dans le carré. Les deux sont composées, la plus lisible reste.
+  // LA LISTE GARDE LA MEILLEURE DES DEUX (v582, v584) : quatre lignes aux jours longs (« Du mardi au vendredi »)
+  // s'écrivaient jusqu'à 20 % plus petit sur deux colonnes que dans le carré. Les deux sont composées ; les deux
+  // colonnes restent si aucune ligne n'y perd et si le titre n'y laisse pas plus d'un dixième, sinon c'est le carré.
   const corps = (els: Element[], re: RegExp) => Math.min(Infinity, ...els.filter(e => re.test(e.id) && e.taille !== undefined).map(e => e.taille!))
   let pose = poser(aCote ? 0 : DEBORD_DU_MENU)
-  if (!aCote && usage === "horaires") {
+  if (!aCote && (usage === "horaires" || usage === "menu")) {
     const large = pose
     natifs.clear()
     const etroit = poser(0)
-    const perd = [/^h\d_heures$/, /^h\d_jours$/].some(re => corps(large, re) < corps(etroit, re) * 0.999)
+    const perd = [/^h\d_heures$/, /^h\d_jours$/, /^p\d_nom$/, /^p\d_prix$/].some(re => corps(large, re) < corps(etroit, re) * 0.999) || corps(large, /^surtitre$/) < corps(etroit, /^surtitre$/) * 0.9
     if (perd) pose = etroit
     else { natifs.clear(); pose = poser(DEBORD_DU_MENU) }
   }
@@ -183,6 +184,8 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
 const DEBORD_DU_MENU = 0.3
 /** À partir de combien de plats le menu de l'écran passe sur deux colonnes. */
 const MENU_EN_DEUX = 4
+/** Sur deux colonnes, la part de la ligne que les noms des plats gardent au moins, quel que soit le prix. */
+const PART_MIN_DES_PLATS = 0.62
 /**
  * Sur deux colonnes, les plats prennent un peu plus que leur part : c'est eux qu'on lit depuis la salle. Mesuré sur
  * les 80 styles : à 1,15, un plat gagne près d'un quart de son corps et le titre grandit aussi ; au-delà, le titre recule.
@@ -522,7 +525,17 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       coupes = avant
       return Math.max(0.3, Math.min(0.62, (lA + 0.02 * W) / (lA + 0.02 * W + lB)))
     })()
-    const colA = deux ? (carte ? 0.8 : partDesJours) : carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
+    // LE PRIX GARDE SA PLACE (v584) : sur deux colonnes, un cinquième de la ligne ne suffisait pas à « 14,50 € » dans la
+    // voix du style — il s'écrivait jusqu'à 45 % plus petit que dans le carré. La colonne des prix prend la largeur
+    // du plus long, mesurée ; les noms ont le reste (trois lignes au plus).
+    const partDesPlats = (() => {
+      if (!textes || !deux || !carte) return 0.8
+      const avant = coupes
+      const lB = Math.max(1, ...ids.map(i => mesurer((textes[i.b] ?? "").trim(), stB, t.polices, 4 * W, stB.taille * W * kB, 1).largeur))
+      coupes = avant
+      return Math.max(PART_MIN_DES_PLATS, Math.min(0.86, 1 - (lB * 1.04) / (wL * W)))
+    })()
+    const colA = deux ? (carte ? partDesPlats : partDesJours) : carte ? 0.72 : !prog ? 0.46 : t.liste === "colonnes" ? 0.3 : 1
     // Pictogrammes de ligne : TOUT OU RIEN (propriétaire, 18 déc.). Une seule ligne reconnue qui ne peut pas
     // recevoir le sien, et aucune ligne de l'écran n'en porte — pas de lignes inégales.
     let pictosPermis = true
