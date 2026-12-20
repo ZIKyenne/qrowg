@@ -24,14 +24,15 @@ import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast, ROLE_RANK, type TeamRole } from "@/lib/team"
 import { canTeam } from "@/lib/plans"
 
-export type Refus = { ok: false; phrase: string }
+/** `pause` : refus du plafond horaire — rien n'est cassé, il suffit d'attendre (v607). */
+export type Refus = { ok: false; phrase: string; pause?: true }
 export const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
 export const REFUS_ACCES: Refus = { ok: false, phrase: "Cette création est introuvable, ou votre compte n'y a pas accès." }
 export const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos créations restent consultables, mais aucune nouvelle n'est générée." }
 export const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
 export const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
 export const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs et l'envoi automatique se règlent par le propriétaire du compte ou un administrateur de l'équipe." }
-export const REFUS_DEBIT: Refus = { ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes." }
+export const REFUS_DEBIT: Refus = { ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes.", pause: true }
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** Le rôle de la personne connectée sur ce compte : « owner », son rôle d'équipe, ou null. */

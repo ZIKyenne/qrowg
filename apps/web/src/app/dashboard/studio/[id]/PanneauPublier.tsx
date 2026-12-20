@@ -38,6 +38,8 @@ export type PublierProps = {
   blocage: ReturnType<typeof blocageDeLaCreation>; resoudre: () => void
   /** Le geste en cours (« export-story-1 », « partage-post-1 », « prevoir »…). */
   enCours: string | null
+  /** La préparation automatique a buté sur le plafond horaire (v607). */
+  pause?: boolean
   prepa: { fait: number; total: number; auto: boolean } | null
   format: FormatId; setFormat: (f: FormatId) => void; setSelection: (id: string | null) => void
   formatsVus: FormatId[]; supports: SupportVu[]; supportDe: (f: FormatId) => SupportVu | undefined
@@ -61,7 +63,7 @@ export type PublierProps = {
 }
 
 export function PanneauPublier(c: PublierProps) {
-  const { serveur, depart, enCours, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, legende, formatsVus, ecartsPublies, attendus, exports } = c
+  const { serveur, depart, enCours, pause, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, legende, formatsVus, ecartsPublies, attendus, exports } = c
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vos changements s&apos;enregistrent : les fichiers suivront cette nouvelle version.</p>}
@@ -251,6 +253,9 @@ export function PanneauPublier(c: PublierProps) {
       {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
         <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
           <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
+          {pause && manquants.length > 0 && depart.actif && (
+            <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
+          )}
           {manquants.length > 0 && depart.actif && (
             <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
               {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}

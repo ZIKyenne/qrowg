@@ -250,7 +250,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   useEffect(() => { const f = (e: KeyboardEvent) => surTouche.current(e); window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f) }, [])
 
   // Les fichiers : un par un, tous d'un coup, ou tout seuls (v524) — voir useFichiers.
-  const { exports, prepa, produire, preparer } = useFichiers({ projetId: depart.id, exportsDepart, version: serveur.version, toast, onEnCours: setEnCours })
+  const { exports, prepa, pause, produire, preparer } = useFichiers({ projetId: depart.id, exportsDepart, version: serveur.version, toast, onEnCours: setEnCours })
   const relancerTout = () => preparer(exports.filter(x => x.statut === "echec" && x.version === serveur.version).map(x => ({ f: x.format, n: x.ecran ?? 1 })), { relancer: true })
 
   // UN GESTE À LA FOIS (v604) : sans attente, deux touchers envoyaient deux fois la même décision.
@@ -294,12 +294,18 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   }
 
   async function confirmerModele() {
-    if (!versModele) return
+    if (!versModele || gesteEnVol.current) return
+    // LE TEXTE EN ATTENTE SURVIT AU STYLE (v609). Pendant l'essai d'un style l'enregistrement est suspendu, mais
+    // l'onglet Texte reste ouvert : ce qu'on y tapait était remplacé par l'état du serveur au moment de prendre le
+    // style. Le texte modifié est gardé ; il part à l'enregistrement suivant, sur la nouvelle version.
+    const texteEnAttente = JSON.stringify(local.faits) !== JSON.stringify(serveur.faits)
+    gesteEnVol.current = true; setEnCours("modele")
     const r = await changerModeleDuProjet(depart.id, serveur.version, versModele).catch(() => null)
+    gesteEnVol.current = false; setEnCours(null)
     setVersModele(null)
     if (!r || !r.ok) { toast.error(r?.phrase ?? PHRASE_SANS_REPONSE); return }
     dansLHistoire()
-    setServeur(r.projet); setLocal(etatDe(r.projet))
+    setServeur(r.projet); setLocal(l => (texteEnAttente ? { ...etatDe(r.projet), faits: l.faits } : etatDe(r.projet)))
   }
 
   // UNE COPIE PAR GESTE (v597) : sans état d'attente, deux touchers faisaient deux copies.
@@ -388,7 +394,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
 
   const miseEnPage = (
     <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={modeleCourant.id} modeleCourant={modeleCourant} modifie={modifie}
-      format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele}
+      format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele} modeleEnCours={enCours === "modele"}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} importDePhoto={importDePhoto} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
       retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} copieEnCours={copieEnCours} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
@@ -461,7 +467,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     toast.success(quoi === "annonce" ? `Ouvrez le fichier : l'agenda vous préviendra le ${jourEcrit(jour)} à 11 h` : "Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
   }
-  const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
+  const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, pause, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (

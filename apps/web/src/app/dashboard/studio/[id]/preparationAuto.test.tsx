@@ -84,6 +84,7 @@ describe("les fichiers se préparent tout seuls", () => {
     await patienter(DELAI_PREPARATION * 2 + 500)
     expect(actions.exporter, "pas de nouvelle tentative automatique").toHaveBeenCalledTimes(1)
     expect(texte(), "aucun message pour un geste que personne n'a fait").not.toMatch(/Beaucoup de demandes/)
+    expect(hote.querySelector("[data-pause]"), "un refus ordinaire n'est pas une pause").toBeNull()
     expect(bouton("Préparer le fichier"), "le geste manuel reste offert").toBeTruthy()
     // À la main, la demande part sans le drapeau automatique, et son refus, lui, se dit.
     await act(async () => { bouton("Préparer le fichier")!.click() }); await images()
@@ -120,4 +121,17 @@ describe("« en cours ailleurs » n'est pas un échec (v601)", () => {
     expect(bilanDeLaPreparation(1, 2, false)).toEqual({ ton: "error", phrase: "1 fichier n'a pas pu être préparé. Réessayez dans un instant." })
     expect(bilanDeLaPreparation(2, 0, true).phrase).toBe("2 fichiers n'ont pas pu être produits. Réessayez dans un instant.")
   })
+})
+
+describe("le plafond de préparation se dit (v607)", () => {
+  it("refusée par le plafond horaire, la préparation automatique l'écrit sous les fichiers ; une préparation réussie l'efface", async () => {
+    actions.exporter.mockResolvedValue({ ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes.", pause: true })
+    await monter()
+    await patienter(DELAI_PREPARATION + 300)
+    expect(hote.querySelector("[data-pause]")?.textContent).toMatch(/en pause.*reprend dans l'heure/)
+    actions.exporter.mockResolvedValue(PRET)
+    await act(async () => { bouton("Préparer le fichier")!.click() }); await images()
+    await patienter(300)
+    expect(hote.querySelector("[data-pause]")).toBeNull()
+  }, 30000)
 })

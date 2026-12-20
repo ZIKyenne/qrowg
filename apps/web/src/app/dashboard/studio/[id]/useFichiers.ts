@@ -35,6 +35,8 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
   useEffect(() => { setExports(exportsDepart) }, [exportsDepart])
   /** La préparation groupée en route : combien de fichiers faits, sur combien. */
   const [prepa, setPrepa] = useState<{ fait: number; total: number; auto: boolean } | null>(null)
+  /** LE PLAFOND SE DIT (v607) : la préparation automatique refusée par le plafond horaire s'arrêtait sans un mot. */
+  const [pause, setPause] = useState(false)
   const occupe = useRef(false)
   const tentes = useRef(new Set<string>())
   const versionCourante = useRef(version)
@@ -50,6 +52,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     const r = (await demander(f, relancer, n)) ?? { ok: false as const, phrase: "Le fichier n'a pas pu être produit. Réessayez." }
     onEnCours(null)
     if (!r.ok) { toast.error(r.phrase); return }
+    setPause(false)
     poser(f, n, version, r.export)
     if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
   }
@@ -73,10 +76,12 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
         if (!o.relancer) retirer(f, n, v)
         ko++
         if (r && !r.ok && !auto) toast.error(r.phrase)
+        if (r && !r.ok && auto && r.pause) setPause(true)
         if (auto || r) break
         continue
       }
       // « En cours » : un autre traitement rend déjà ce fichier (v601) — ce n'est pas un échec.
+      setPause(false)
       if (r.export.statut === "en_cours") ailleurs++
       else if (r.export.statut !== "pret") ko++
       poser(f, n, v, r.export)
@@ -90,7 +95,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     toast[b.ton](b.phrase)
   }
 
-  return { exports, prepa, produire, preparer }
+  return { exports, prepa, pause, produire, preparer }
 }
 
 /** Ce que l'on dit à la fin d'une préparation demandée : un échec d'abord, puis ce qui se rend encore ailleurs (v601). */
