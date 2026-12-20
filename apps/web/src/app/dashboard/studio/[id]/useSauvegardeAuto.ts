@@ -63,6 +63,12 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
     document.addEventListener("visibilitychange", cache)
     return () => document.removeEventListener("visibilitychange", cache)
   }, [])
+  // EN QUITTANT L'ÉDITEUR (v590) : « ← Studio » est une navigation interne — ni `beforeunload` ni `visibilitychange`.
+  // Le minuteur s'effaçait avec l'écran : ce qui venait d'être tapé restait hors du serveur (seul le brouillon du
+  // navigateur le gardait). Ce qui attend part donc au démontage ; un essai de style ou un refus n'y changent rien.
+  const aEnvoyer = useRef(false)
+  aEnvoyer.current = modifie && actif && !suspendu && echec !== cleLocale
+  useEffect(() => () => { if (aEnvoyer.current) void dernier.current(true) }, [])
 
   return { enregistrer, modifie, sauvegarde, enEchec: modifie && echec === cleLocale }
 }

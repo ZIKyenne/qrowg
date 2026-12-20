@@ -85,6 +85,35 @@ describe("l'éditeur enregistre tout seul", () => {
     expect(actions.enregistrer, "rien à renvoyer une fois enregistré").toHaveBeenCalledTimes(1)
   }, 30000)
 
+  it("quitter l'éditeur avant le délai envoie ce qui attend (v590) ; sans modification, rien ne part", async () => {
+    await monter()
+    actions.enregistrer.mockImplementation(async (_id: string, v: number, c: { retouches: Record<string, unknown> }) => accepte(v + 1, { retouches: c.retouches }))
+    // Rien de modifié : quitter n'envoie rien.
+    act(() => racine.unmount())
+    expect(actions.enregistrer).not.toHaveBeenCalled()
+    // Une modification, puis « ← Studio » dans la seconde : le minuteur n'a pas sonné, l'envoi part quand même.
+    racine = createRoot(hote)
+    await monter()
+    await glisser(60)
+    expect(etat()).toBe("Modifié")
+    await patienter(300)
+    expect(actions.enregistrer).not.toHaveBeenCalled()
+    act(() => racine.unmount())
+    await new Promise(r => setTimeout(r, 0)) // l'envoi part dans la foulée du démontage
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(actions.enregistrer.mock.calls[0][1], "sur la version connue").toBe(depart.version)
+    expect(JSON.stringify(actions.enregistrer.mock.calls[0][2].retouches), "avec la modification").not.toBe(JSON.stringify(depart.retouches))
+    // Déjà enregistré : quitter ne renvoie rien.
+    racine = createRoot(hote)
+    await monter()
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(2)
+    act(() => racine.unmount())
+    expect(actions.enregistrer).toHaveBeenCalledTimes(2)
+    racine = createRoot(hote)
+  }, 30000)
+
   it("ce qu'on modifie PENDANT l'envoi n'est pas écrasé par la réponse, et part à l'envoi suivant", async () => {
     await monter()
     let rendre: (v: unknown) => void = () => {}
