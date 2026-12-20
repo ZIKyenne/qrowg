@@ -80,6 +80,12 @@ export function annoncesDeLEcran<T extends CreationDEcran>(projets: readonly T[]
   return [...datees, ...sansDate].slice(0, max)
 }
 
+/**
+ * Ce que l'écran montre après une relecture (v592) : ce qui vient d'être lu — sauf en PANNE, où il garde ce qu'il
+ * montrait. Une télé allumée dans une salle ne passe pas à « Aucune annonce » parce qu'une lecture a raté.
+ */
+export const scenesAGarder = <T,>(montrees: T[], lues: T[], panne: boolean): T[] => (panne ? montrees : lues)
+
 // ── Lecture (base injectée) ──────────────────────────────────────────────────
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -91,12 +97,16 @@ export type LigneDEcran = CreationDEcran & { modele_id: string; identite: Record
  * du compte n'inclut plus le Studio (l'écran le dit au lieu de rester noir).
  */
 export async function creationsDeLEcran(admin: Base, compte: string, aujourdhui: string): Promise<LigneDEcran[] | null> {
-  const { data: profil } = await admin.from("profiles").select("plan").eq("id", compte).maybeSingle()
+  // Une lecture ratée LÈVE (v592) : la base ne lève pas d'elle-même, et `data ?? []` rendait « aucune annonce » —
+  // ou « formule sans Studio » — sur une panne d'une seconde. L'écran garde alors ce qu'il montrait.
+  const { data: profil, error: e0 } = await admin.from("profiles").select("plan").eq("id", compte).maybeSingle()
+  if (e0) throw new Error("lecture de la formule")
   if (!canStudio(profil?.plan)) return null
-  const [{ data: projets }, { data: supports }] = await Promise.all([
+  const [{ data: projets, error: e1 }, { data: supports, error: e2 }] = await Promise.all([
     admin.from("studio_projets").select("id, usage, faits, etat, version, conflits, a_confirmer, alcool, relu_version, modele_id, identite, retouches, maj_le").eq("user_id", compte).order("maj_le", { ascending: false }).limit(60),
     admin.from("studio_supports").select("projet_id").eq("user_id", compte).eq("statut", "publie"),
   ])
+  if (e1 || e2) throw new Error("lecture des annonces")
   const publies = new Set(((supports ?? []) as { projet_id: string }[]).map(s => s.projet_id))
   return annoncesDeLEcran((projets ?? []) as LigneDEcran[], publies, aujourdhui)
 }

@@ -4,16 +4,21 @@
 // puis la suivante. Aucun réglage, aucun bouton : une télé n'a ni souris ni
 // clavier. La page se relit seule (une soirée passée sort, une nouvelle entre).
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import type { Scene } from "@/lib/studio/scene"
+import { scenesAGarder } from "@/lib/studio/ecran"
 import { POLICES_APERCU } from "@/app/dashboard/studio/polices"
 
 const FOND = "#0B0B0B"
 
-export function BoucleEcran({ scenes, nom, secondes, minutes }: { scenes: Scene[]; nom: string; secondes: number; minutes: number }) {
+export function BoucleEcran({ scenes: lues, panne = false, nom: nomLu, secondes, minutes }: { scenes: Scene[]; /** La relecture a raté : garder ce qui était montré. */ panne?: boolean; nom: string; secondes: number; minutes: number }) {
   const router = useRouter()
+  // EN PANNE, L'ÉCRAN NE SE VIDE PAS (v592) : la dernière lecture réussie reste à l'écran jusqu'à la suivante.
+  const montre = useRef({ scenes: lues, nom: nomLu })
+  if (!panne) montre.current = { scenes: lues, nom: nomLu }
+  const scenes = scenesAGarder(montre.current.scenes, lues, panne), nom = panne ? montre.current.nom : nomLu
   const [rang, setRang] = useState(0)
   const [ecran, setEcran] = useState<{ w: number; h: number } | null>(null)
 

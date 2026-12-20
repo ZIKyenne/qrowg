@@ -23,6 +23,7 @@ export default async function PageEcran({ searchParams }: { searchParams: Promis
 
   let scenes: Scene[] = []
   let nom = ""
+  let panne = false
   try {
     const annonces = await creationsDeLEcran(createAdminClient(), l.compte, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)))
     if (!annonces) return <Message titre="Cet écran n'est plus disponible" texte="Le Studio n'est plus inclus dans la formule de ce commerce." />
@@ -37,9 +38,11 @@ export default async function PageEcran({ searchParams }: { searchParams: Promis
       try { scenes.push(sceneDuProjet(m, format, faits, p.identite as never, (p.retouches ?? {}) as never, { aConfirmer: [] })) } catch { /* une annonce illisible ne vide pas l'écran */ }
     }
   } catch {
+    // La lecture a raté : l'écran garde ce qu'il montrait (BoucleEcran), et relira dans dix minutes.
     scenes = []
+    panne = true
   }
-  return <Cadre><BoucleEcran scenes={scenes} nom={nom} secondes={SECONDES_PAR_ANNONCE} minutes={MINUTES_ENTRE_DEUX_LECTURES} /></Cadre>
+  return <Cadre><BoucleEcran scenes={scenes} panne={panne} nom={nom} secondes={SECONDES_PAR_ANNONCE} minutes={MINUTES_ENTRE_DEUX_LECTURES} /></Cadre>
 }
 
 /** La région principale de la page, une seule : la boucle comme le message s'y posent. */

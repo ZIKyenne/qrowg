@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ANNONCES_MAX, annoncesDeLEcran, creationsDeLEcran, empreinteDeLEcran, lienDeLEcran, lienReconnu, lireLeLien, type CreationDEcran } from "./ecran"
+import { ANNONCES_MAX, annoncesDeLEcran, creationsDeLEcran, empreinteDeLEcran, lienDeLEcran, lienReconnu, lireLeLien, scenesAGarder, type CreationDEcran } from "./ecran"
 
 // La boucle pour l'écran du bar (v540) : qui ouvre l'adresse, et ce qui défile.
 
@@ -78,7 +78,7 @@ describe("ce qui défile sur l'écran", () => {
 })
 
 describe("la lecture pour un compte", () => {
-  const base = (plan: string) => {
+  const base = (plan: string, enPanne: string[] = []) => {
     const tables: Record<string, Record<string, unknown>[]> = {
       profiles: [{ id: COMPTE, plan }, { id: "autre", plan: "business" }],
       studio_projets: [
@@ -92,8 +92,9 @@ describe("la lecture pour un compte", () => {
       const q: Record<string, unknown> = {
         select: () => q, order: () => q, limit: () => q,
         eq: (k: string, v: unknown) => { filtres.push(l => l[k] === v); return q },
-        maybeSingle: async () => ({ data: tables[t].filter(l => filtres.every(f => f(l)))[0] ?? null }),
-        then: (ok: (r: unknown) => unknown) => Promise.resolve({ data: tables[t].filter(l => filtres.every(f => f(l))) }).then(ok),
+        // Comme la vraie base : une lecture ratée ne lève pas, elle rend `data: null` et une erreur.
+        maybeSingle: async () => enPanne.includes(t) ? { data: null, error: { message: "panne" } } : { data: tables[t].filter(l => filtres.every(f => f(l)))[0] ?? null, error: null },
+        then: (ok: (r: unknown) => unknown) => Promise.resolve(enPanne.includes(t) ? { data: null, error: { message: "panne" } } : { data: tables[t].filter(l => filtres.every(f => f(l))), error: null }).then(ok),
       }
       return q
     } }
@@ -105,5 +106,18 @@ describe("la lecture pour un compte", () => {
 
   it("formule sans Studio : null, l'écran le dit", async () => {
     expect(await creationsDeLEcran(base("pro"), COMPTE, AUJOURDHUI)).toBeNull()
+  })
+
+  it("une lecture ratée LÈVE (v592) : ni « aucune annonce », ni « formule sans Studio » sur une panne", async () => {
+    for (const table of ["profiles", "studio_projets", "studio_supports"]) await expect(creationsDeLEcran(base("business", [table]), COMPTE, AUJOURDHUI), table).rejects.toThrow(/lecture/)
+  })
+
+  it("en panne, l'écran garde ce qu'il montrait ; une lecture réussie le remplace, même vide", () => {
+    expect(scenesAGarder(["a", "b"], [], true)).toEqual(["a", "b"])
+    expect(scenesAGarder(["a", "b"], ["c"], false)).toEqual(["c"])
+    // Une soirée passée sort bien de l'écran quand la lecture a réussi.
+    expect(scenesAGarder(["a", "b"], [], false)).toEqual([])
+    // Première ouverture en panne : rien à garder, l'écran d'attente.
+    expect(scenesAGarder([], [], true)).toEqual([])
   })
 })
