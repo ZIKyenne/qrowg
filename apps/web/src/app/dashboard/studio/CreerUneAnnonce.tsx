@@ -20,6 +20,7 @@ import { rangees } from "@/lib/studio/champs"
 import { ChoixDuStyle, Apercu } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
+import { ecrire } from "@/lib/memoireDuNavigateur"
 import { creerManuellement, preparerDepuisLaPage, soireesDeMaPage } from "./actionsDuCompte"
 import type { CreationVue } from "./StudioAccueil"
 
@@ -134,12 +135,18 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     soireesDeMaPage(page).then(a.siEncoreLa(r => { setSoirees(r && r.ok ? r.soirees : []); setLectureSoirees(false); listeVueA.current = Date.now() }), a.siEncoreLa(() => { setSoirees([]); setLectureSoirees(false) }))
     return a.abandonner
   }, [voirSoirees, page])
+  // APRÈS UNE CRÉATION (v595) : l'onglet retenu devient « Créations ». « ← Studio » ramenait sur ce formulaire,
+  // vide, et la nouvelle annonce n'était pas à l'écran.
+  function ouvrirLAnnonce(id: string) {
+    if (!demo) ecrire("studio:onglet", "creations", "onglet")
+    router.push(`/dashboard/studio/${id}`)
+  }
   async function cetteSoiree(cle: string) {
     setEnCours(`soiree-${cle}`); setRefus("")
     const r = await preparerDepuisLaPage(page, "soirees", cle, listeVueA.current ? Date.now() - listeVueA.current : undefined).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
-    if (r.projets[0]) router.push(`/dashboard/studio/${r.projets[0]}`)
+    if (r.projets[0]) ouvrirLAnnonce(r.projets[0])
   }
   async function depuisLaPage() {
     if (!annonce.page) return
@@ -147,7 +154,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     const r = await preparerDepuisLaPage(page, annonce.page).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
-    if (r.projets.length === 1) router.push(`/dashboard/studio/${r.projets[0]}`)
+    if (r.projets.length === 1) ouvrirLAnnonce(r.projets[0])
     else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh() }
   }
   async function aLaMain(e: React.FormEvent) {
@@ -158,7 +165,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
-    router.push(`/dashboard/studio/${r.id}`)
+    ouvrirLAnnonce(r.id)
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
   const repris = (id: string) => !!page && (id === "nom" || id === "adresse" || id === "instagram")
