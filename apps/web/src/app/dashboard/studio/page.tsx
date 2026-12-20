@@ -29,6 +29,11 @@ import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
 import { LectureDuStudioRatee } from "./LectureDuStudioRatee"
 import { uneLectureARate } from "@/lib/studio/lectures"
 
+// UNE DURÉE DÉCLARÉE (v608). Les actions serveur héritent de la durée de LEUR page : « Préparer depuis ma page »
+// part d'ici et rend jusqu'à une vingtaine de fichiers ; sans durée déclarée, c'est le réglage par défaut de
+// l'hébergeur qui coupait, et la tâche restait « en cours » sans un mot. Même valeur que la page d'une annonce.
+export const maxDuration = 60
+
 export const metadata = { title: "Studio" }
 
 export default async function PageStudio({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

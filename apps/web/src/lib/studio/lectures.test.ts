@@ -41,3 +41,11 @@ describe("une panne de réseau se dit d'une seule voix (v603)", () => {
     expect(vus.filter(f => readFileSync(f, "utf8").includes('"Réessayez."'))).toEqual([])
   })
 })
+
+describe("une durée déclarée partout où l'on rend des fichiers (v608)", () => {
+  it("l'accueil du Studio, la page d'une annonce et la reprise planifiée déclarent leur durée", () => {
+    for (const f of ["app/dashboard/studio/page.tsx", "app/dashboard/studio/[id]/page.tsx", "app/api/cron/studio-reprise/route.ts"]) {
+      expect(readFileSync(join(process.cwd(), "apps/web/src", f), "utf8"), f).toMatch(/^export const maxDuration = 60$/m)
+    }
+  })
+})
