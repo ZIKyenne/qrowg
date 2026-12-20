@@ -365,10 +365,10 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G4 — Le plafond de préparation se dit.** *(S, seul)*
 - `actions.ts:314`, `useFichiers.ts:72-76` : 40 rendus par heure ; au-delà, plus rien ne se prépare, sans message. « Préparation en pause, reprise à 14 h 20. »
 
-**G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 pour « Dupliquer » ; les trois autres restent à faire**
+**G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 (« Dupliquer ») et v604 (« C'est publié », « Annuler », « Garder le texte de la page », « Garder ma correction ») ; « Je n'utilise pas ce visuel » est gardé contre le double envoi mais ne montre pas d'attente**
 - « Marquer comme publié », « Je n'utilise pas ce visuel », « Garder le texte de la page », « Dupliquer » (deux touchers font deux copies) : `EditeurStudio.tsx:255-266, 296-300`, `PanneauPublier.tsx:120-137`.
 
-**G6 — Un message de panne réseau unique et utile.** *(S, seul)*
+**G6 — Un message de panne réseau unique et utile.** *(S, seul)* — **fait, v603** (phrase retenue : « La connexion n'a pas répondu. Vérifiez qu'elle est revenue, puis réessayez. » — elle ne promet pas que rien n'a été enregistré, la réponse ayant pu se perdre après l'écriture)
 - Sept endroits disent « Réessayez. » seul. Une constante : « Connexion interrompue : rien n'a été enregistré. Réessayez. »
 
 **G7 — L'import de photo montre où il en est.** *(S, seul)*

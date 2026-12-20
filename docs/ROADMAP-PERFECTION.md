@@ -258,6 +258,10 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v602 — Studio : au retour du réseau, l'enregistrement repart seul** (fait en autonomie ; première part du chantier B5). Un envoi tombé pendant une coupure n'était jamais retenté tant que le gérant ne modifiait rien. L'éditeur écoute le retour de la connexion et renvoie ce qui attendait ; un refus du serveur (texte trop long…) n'est pas renvoyé. Banc : envoi rejeté, rien ne repart sans signal, l'événement « online » relance, un refus ne relance pas. Restent du chantier : la reprise à délai croissant quand le réseau est là mais le serveur en panne, et les cinq phrases qui affirment « vos changements s'enregistrent ». Non essayé sur un vrai téléphone.
 
+**v603 — Studio : une panne de réseau se dit d'une seule voix** (fait en autonomie ; chantier G6). Quatorze endroits de cinq écrans répondaient « Réessayez. » tout court quand l'appel ne rendait rien. Une seule phrase, `PHRASE_SANS_REPONSE` : « La connexion n'a pas répondu. Vérifiez qu'elle est revenue, puis réessayez. » La feuille de route proposait « rien n'a été enregistré » : écarté, parce que la réponse peut se perdre APRÈS l'écriture et que la phrase aurait alors menti. Un refus du serveur garde sa propre phrase. Garde : un banc balaie le dossier du Studio et refuse tout « Réessayez. » nu. Texte de ma main, à relire.
+
+**v604 — Studio : un geste à la fois sur « C'est publié » et sur les conflits** (fait en autonomie ; suite du chantier G5). « C'est publié », son « Annuler », « Garder le texte de la page » et « Garder ma correction » partaient sans état d'attente : deux touchers envoyaient deux fois la décision. Une garde commune refuse le second envoi tant que le premier n'est pas revenu, et le bouton touché montre qu'il attend. Banc : deux touchers pendant l'envoi = une déclaration, un refus rend le bouton. Non vu à l'écran.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
