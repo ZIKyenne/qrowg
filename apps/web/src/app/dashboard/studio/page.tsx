@@ -26,6 +26,8 @@ import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { evenementsSansAnnonce } from "@/lib/studio/calendrier"
 import type { FaitsPublies } from "@/lib/studio/faits"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
+import { LectureDuStudioRatee } from "./LectureDuStudioRatee"
+import { uneLectureARate } from "@/lib/studio/lectures"
 
 export const metadata = { title: "Studio" }
 
@@ -49,6 +51,10 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     // Échecs ET fichiers prêts : « À faire » dit combien de supports sont à publier ou encore à préparer.
     e.supabase.from("studio_exports").select("projet_id, version, statut, format, chemin").eq("user_id", proprio).in("statut", ["echec", "pret"]).order("maj_le", { ascending: false }).limit(1000),
   ])
+
+  // Une lecture ratée n'est pas une liste vide (v591) : sans les annonces, leurs états ou les réglages, l'écran le dit
+  // au lieu d'ouvrir « Vos premières annonces arrivent ici » — et de laisser enregistrer des réglages remis à zéro.
+  if (uneLectureARate(projets, supports, prefs)) return <LectureDuStudioRatee />
 
   const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean; version_publiee: number | null })[]
   // Un visuel diffusé devenu ancien : les faits de la version publiée, pour dire ce qui a changé (la date d'abord).
