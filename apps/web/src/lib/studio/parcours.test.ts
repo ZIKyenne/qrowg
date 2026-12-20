@@ -282,3 +282,23 @@ describe("combienDeSupports : un nombre, selon l'état réel des fichiers", () =
     expect(prochaineEtape({ etat: "pret", aFaire: ["rappel"], rappelAujourdhui: true })?.detail).toBe("Rappel à publier aujourd'hui")
   })
 })
+
+// ── v596 : le partage dit vrai hors d'Instagram ──────────────────────────────
+import { motsDuPartage, POUR_INSTAGRAM } from "./parcours"
+import { FORMAT_IDS } from "./scene"
+
+describe("les mots du partage (v596)", () => {
+  it("story, story du jour J, post et carré partent sur Instagram : la légende se copie, et on le dit", () => {
+    expect([...POUR_INSTAGRAM].sort()).toEqual(["carre", "post", "rappel", "story"])
+    for (const f of POUR_INSTAGRAM) expect(motsDuPartage(f)).toMatchObject({ legende: true, reussi: expect.stringMatching(/Légende copiée/), repli: expect.stringMatching(/Instagram/) })
+  })
+
+  it("l'affiche et l'écran de la salle ne parlent ni d'Instagram ni de légende, et ne touchent pas au presse-papiers", () => {
+    for (const f of FORMAT_IDS.filter(f => !POUR_INSTAGRAM.includes(f))) {
+      const m = motsDuPartage(f)
+      expect(m.legende, f).toBe(false)
+      expect(`${m.reussi} ${m.repli} ${m.bouton}`, f).not.toMatch(/Instagram|légende|publication|image/i)
+    }
+    expect(FORMAT_IDS.filter(f => !POUR_INSTAGRAM.includes(f)).sort()).toEqual(["a4", "paysage"])
+  })
+})

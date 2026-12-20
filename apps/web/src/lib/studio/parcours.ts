@@ -83,6 +83,16 @@ export const echeanceCourte = (dans: number) => (dans <= 0 ? "Aujourd'hui" : dan
 const ORDRE: FormatId[] = ["story", "post", "carre", "rappel", "paysage", "a4"]
 export const formatsDansLOrdre = (formats: readonly FormatId[]): FormatId[] => ORDRE.filter(f => formats.includes(f))
 
+/** Les visuels qui partent sur Instagram : eux seuls ont une légende à coller sous la publication. */
+export const POUR_INSTAGRAM: readonly FormatId[] = ["story", "rappel", "post", "carre"]
+/**
+ * Ce que dit le partage d'un visuel (v596). Une affiche ou l'écran de la salle ne se publient pas sur Instagram :
+ * « collez la légende sous la publication » y était faux, et la légende écrasait le presse-papiers pour rien.
+ */
+export const motsDuPartage = (f: FormatId) => POUR_INSTAGRAM.includes(f)
+  ? { legende: true, reussi: "Légende copiée : collez-la sous la publication", repli: "Téléchargez l'image, puis ouvrez Instagram.", bouton: "Télécharger l'image" }
+  : { legende: false, reussi: "Fichier partagé", repli: "Le partage n'a pas abouti sur cet appareil : téléchargez le fichier.", bouton: "Télécharger le fichier" }
+
 /** Le nom d'un format pour le gérant : celui du support qu'il publie. */
 export const nomDuFormat = (f: FormatId): string => LIBELLE_SUPPORT[SUPPORTS_PAR_FORMAT[f]] ?? f
 

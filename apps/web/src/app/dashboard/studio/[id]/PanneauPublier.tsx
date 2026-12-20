@@ -20,7 +20,7 @@ import { PublierSurInstagram, type GesteDePublication } from "./PublierSurInstag
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
 import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
-import { blocageDeLaCreation, echeanceDeLAnnonce, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
+import { blocageDeLaCreation, echeanceDeLAnnonce, motsDuPartage, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
 import { POLICES_APERCU } from "../polices"
 import type { EtatProjetVu } from "../actions"
 import type { ExportVu, ProjetInitial, SupportVu } from "./EditeurStudio"
@@ -224,8 +224,8 @@ export function PanneauPublier(c: PublierProps) {
                         )}
                         {repliPartage === `${f}-${n}` && !bloque && (
                           <span role="status" style={{ width: "100%", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
-                            Téléchargez l&apos;image, puis ouvrez Instagram.
-                            <ButtonLink size="sm" variant="ghost" onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger l&apos;image</ButtonLink>
+                            {motsDuPartage(f).repli}
+                            <ButtonLink size="sm" variant="ghost" onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>{motsDuPartage(f).bouton}</ButtonLink>
                           </span>
                         )}
                       </>

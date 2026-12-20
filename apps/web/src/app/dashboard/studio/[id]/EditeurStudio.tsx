@@ -36,7 +36,7 @@ import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
-import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, nomDuFormat } from "@/lib/studio/parcours"
+import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, motsDuPartage, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { faitsRenommes } from "@/lib/studio/gestion"
 import { commandeDe, estUnChamp, memeGeste, retoucheApres } from "@/lib/studio/raccourcis"
@@ -293,9 +293,14 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setServeur(r.projet); setLocal(etatDe(r.projet))
   }
 
+  // UNE COPIE PAR GESTE (v597) : sans état d'attente, deux touchers faisaient deux copies.
+  const copieEnVol = useRef(false)
+  const [copieEnCours, setCopieEnCours] = useState(false)
   async function dupliquer() {
+    if (copieEnVol.current) return
+    copieEnVol.current = true; setCopieEnCours(true)
     const r = await dupliquerProjet(depart.id).catch(() => null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { copieEnVol.current = false; setCopieEnCours(false); toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
     router.push(`/dashboard/studio/${r.id}`)
   }
 
@@ -377,7 +382,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} importDePhoto={importDePhoto} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
-      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
+      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} copieEnCours={copieEnCours} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
   )
 
   // Publier : une ligne par support, son fichier dessous — télécharger puis dire « c'est publié ».
@@ -425,11 +430,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       const b = await r.blob()
       const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"
       const fichier = new File([b], `${nomDuFormat(f).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`, { type: b.type || (ext === "pdf" ? "application/pdf" : "image/png") })
-      await navigator.clipboard?.writeText(texteLegende).catch(() => {})
+      const mots = motsDuPartage(f)
+      if (mots.legende) await navigator.clipboard?.writeText(texteLegende).catch(() => {})
       if (navigator.canShare && !navigator.canShare({ files: [fichier] })) throw new Error("fichiers")
       await navigator.share({ files: [fichier], title: titre })
       recuperer(f, n)
-      toast.success("Légende copiée : collez-la sous la publication")
+      toast.success(mots.reussi)
     } catch (e) {
       // Annulé par la personne : rien à dire. Sinon, le geste qui marche partout.
       if (!(e instanceof DOMException && e.name === "AbortError")) setRepliPartage(`${f}-${n}`)
