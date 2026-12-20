@@ -29,6 +29,18 @@ export const USAGES_ACTIFS: readonly Usage[] = ["fermeture", "horaires", "soiree
 export const USAGES_A_LA_MAIN: readonly Usage[] = ["plat", "cocktail", "recrutement", "promo", "menu", "match", "avis", "concours", "privatisation", "annonce"]
 /** Tout ce que le Studio sait composer. */
 export const USAGES_STUDIO: readonly Usage[] = [...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])]
+/** Un compte Instagram tel que le serveur le garde : sans espaces autour, sans « @ » devant. */
+export const compteInstagram = (v: string | null | undefined): string => (v ?? "").trim().replace(/^@/, "")
+/**
+ * Les réglages à l'écran diffèrent-ils de ceux qui sont enregistrés ? (v599) Comparés comme le serveur les garde : il
+ * retire le « @ » que le champ invite à taper, et ne distingue pas la casse d'une adresse. Sans cela, la barre
+ * « Modifications non enregistrées » restait affichée après un enregistrement réussi, et réenregistrer n'y changeait rien.
+ */
+export function reglagesModifies(local: Preferences, enregistres: Preferences, destinataire: string, destinataireEnregistre: string): boolean {
+  const cle = (p: Preferences) => JSON.stringify({ ...p, instagram: compteInstagram(p.instagram) })
+  return cle(local) !== cle(enregistres) || destinataire.trim().toLowerCase() !== destinataireEnregistre.trim().toLowerCase()
+}
+
 export const LIBELLE_USAGE: Record<Usage, string> = {
   fermeture: "Fermeture exceptionnelle", horaires: "Horaires", soiree: "Soirée", programme: "Programme",
   plat: "Plat du jour ou formule", cocktail: "Cocktail ou nouveauté", recrutement: "Recrutement",

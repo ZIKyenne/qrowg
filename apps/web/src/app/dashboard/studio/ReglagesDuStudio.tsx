@@ -15,7 +15,7 @@ import { useToast } from "@/components/Toast"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modelesDeLUsage, collectionDes } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
-import { LIBELLE_MODE, LIBELLE_USAGE, libelleDuDeclencheur, MODES, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
+import { LIBELLE_MODE, LIBELLE_USAGE, libelleDuDeclencheur, MODES, reglagesModifies, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { IDENTITE_DEMO } from "./demo"
@@ -66,7 +66,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   const retourInstagram = useSearchParams()?.get("instagram")
   // UX §5 : téléphone = un résumé par annonce qui s'ouvre ; bureau = un tableau aligné.
   const etroit = useIsMobile("md")
-  const modifie = JSON.stringify(p) !== JSON.stringify(preferences) || destinataire !== destinataireBrut
+  const modifie = reglagesModifies(p, preferences, destinataire, destinataireBrut)
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
     setEnCours(true); setRefus("")
