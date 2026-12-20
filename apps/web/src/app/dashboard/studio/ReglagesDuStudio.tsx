@@ -4,6 +4,7 @@
 // Studio quand vous publiez, et l'envoi du récapitulatif. Sorti de
 // StudioAccueil.tsx (cliquet de taille des fichiers).
 
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -72,7 +73,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
     setEnCours(true); setRefus("")
     const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, mentionAlcool: p.mentionAlcool }).catch(() => null)
     setEnCours(false)
-    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.confirmation) { setEtatConfirmation(PHRASE_CONFIRMATION[r.confirmation]); toast.success("Réglages enregistrés") }
     else toast.success(r.destinataireConfirme || !destinataire ? "Réglages enregistrés" : "Réglages enregistrés. Cette adresse n'est pas encore confirmée : aucun récapitulatif n'y partira.")
     router.refresh()
@@ -81,7 +82,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
     setRenvoi(true)
     const r = await renvoyerConfirmation().catch(() => null)
     setRenvoi(false)
-    setEtatConfirmation(!r ? "Réessayez." : r.ok ? PHRASE_CONFIRMATION[r.confirmation] : r.phrase)
+    setEtatConfirmation(!r ? PHRASE_SANS_REPONSE : r.ok ? PHRASE_CONFIRMATION[r.confirmation] : r.phrase)
   }
   const enregistree = destinataireBrut.trim() !== "" && destinataire.trim().toLowerCase() === destinataireBrut.trim().toLowerCase()
   const enAttente = enregistree && !preferences.destinataireConfirme

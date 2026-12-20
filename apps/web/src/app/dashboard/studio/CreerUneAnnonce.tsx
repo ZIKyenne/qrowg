@@ -4,6 +4,7 @@
 // dans la page publiée ou l'écrire à la main, avec l'aperçu à côté. Sorti de
 // StudioAccueil en v528 (finition), sans changement de comportement.
 
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
@@ -145,7 +146,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     setEnCours(`soiree-${cle}`); setRefus("")
     const r = await preparerDepuisLaPage(page, "soirees", cle, listeVueA.current ? Date.now() - listeVueA.current : undefined).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.projets[0]) ouvrirLAnnonce(r.projets[0])
   }
   async function depuisLaPage() {
@@ -153,7 +154,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     setEnCours("page"); setRefus("")
     const r = await preparerDepuisLaPage(page, annonce.page).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.projets.length === 1) ouvrirLAnnonce(r.projets[0])
     else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh() }
   }
@@ -164,7 +165,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     const envoi = usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits
     const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page }).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     ouvrirLAnnonce(r.id)
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })

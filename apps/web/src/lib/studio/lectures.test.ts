@@ -27,3 +27,17 @@ describe("une lecture ratée n'est pas une liste vide (v591)", () => {
     for (const lecture of ["supports.data ??", "projets.data ??", "preferencesLues(prefs.data)"]) expect(s.indexOf(lecture), lecture).toBeGreaterThan(garde)
   })
 })
+
+import { readdirSync, statSync } from "node:fs"
+import { PHRASE_SANS_REPONSE } from "./lectures"
+
+describe("une panne de réseau se dit d'une seule voix (v603)", () => {
+  it("plus aucun « Réessayez. » tout seul dans le Studio : la phrase dit ce qui s'est passé", () => {
+    expect(PHRASE_SANS_REPONSE).toMatch(/connexion/)
+    const racine = join(process.cwd(), "apps/web/src/app/dashboard/studio")
+    const fichiers = (d: string): string[] => readdirSync(d).sort().flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? fichiers(p) : /\.tsx?$/.test(n) && !/\.test\./.test(n) ? [p] : [] })
+    const vus = fichiers(racine)
+    expect(vus.length, "le balayage voit bien des fichiers").toBeGreaterThan(20)
+    expect(vus.filter(f => readFileSync(f, "utf8").includes('"Réessayez."'))).toEqual([])
+  })
+})

@@ -9,3 +9,9 @@ export const uneLectureARate = (...lectures: ({ error?: unknown; data?: unknown 
 
 /** La phrase qu'on montre alors — elle dit d'abord que rien n'est perdu. */
 export const PHRASE_LECTURE_RATEE = "Vos annonces n'ont pas pu être lues. Elles ne sont pas perdues : réessayez dans un instant."
+
+/**
+ * L'appel n'a rien rendu (v603) : le réseau est tombé, ou le serveur n'a pas répondu. Douze endroits disaient
+ * « Réessayez. » tout court, sans dire quoi. La phrase ne promet pas que rien n'est passé (la réponse a pu se perdre après l'écriture). Un refus du serveur garde SA phrase.
+ */
+export const PHRASE_SANS_REPONSE = "La connexion n'a pas répondu. Vérifiez qu'elle est revenue, puis réessayez."

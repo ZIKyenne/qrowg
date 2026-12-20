@@ -9,6 +9,7 @@
 // en petit ; « Voir » ouvre le style sur chacune des sept annonces ; « Choisir »
 // règle d'un geste le modèle de toutes les annonces.
 
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
@@ -119,7 +120,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     setEnCours(c.id)
     const r = await enregistrerPreferences({ modeles: c.modeles }).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces`)
     setOuvert(null)
     router.refresh()

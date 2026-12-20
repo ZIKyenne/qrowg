@@ -4,6 +4,7 @@
 // En démonstration (formule sans Studio) : la galerie et un aperçu sur un
 // commerce fictif, rien n'est enregistré.
 
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -431,7 +432,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     setEnCours(id)
     const r = await confirmerProposition(id).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     router.refresh()
   }
   const decrire = (c: Changement) => {
