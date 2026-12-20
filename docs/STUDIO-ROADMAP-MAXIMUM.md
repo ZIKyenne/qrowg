@@ -130,11 +130,11 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Correction : sur un échec de lecture, passer la ligne en échec ; brancher `_relancer`.
 - Fait quand : un banc retire l'objet du stockage, télécharge, relance, et obtient le fichier.
 
-**A5 — Les réglages cessent de dire « modifié » après un enregistrement réussi.** *(S, seul)*
+**A5 — Les réglages cessent de dire « modifié » après un enregistrement réussi.** *(S, seul)* — **fait, v599**
 - Constat : `ReglagesDuStudio.tsx:58-59, 69, 128` et `actionsDuCompte.ts:250` — le serveur retire le « @ » du compte Instagram que le champ invite à taper ; l'état local n'est pas resynchronisé.
 - Correction : normaliser avant de comparer et resynchroniser après succès.
 
-**A6 — Une copie d'annonce ne s'affiche plus « prête » quand elle ne l'est pas.** *(S, seul)*
+**A6 — Une copie d'annonce ne s'affiche plus « prête » quand elle ne l'est pas.** *(S, seul)* — **fait, v593**
 - Constat : `actions.ts:419-438` écrit l'état « prêt » en dur alors que la date à confirmer et la mention alcool sont recopiées ; pas de plafond de débit.
 - Correction : état recalculé, plafond comme pour la création.
 
@@ -146,10 +146,10 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `CreerUneAnnonce.tsx:178-179, 197` — un champ facultatif vide garde son exemple (« Entrée libre ») dans l'aperçu, mais pas dans le fichier.
 - Correction : l'exemple ne reste que pour les champs obligatoires ; les textes d'exemple sont estompés, et la légende le dit.
 
-**A9 — Les trois textes sur la mention sanitaire disent la même chose.** *(S, seul)*
+**A9 — Les trois textes sur la mention sanitaire disent la même chose.** *(S, seul)* — **fait, v594 (texte à relire)**
 - Constat : `champs.ts:16, 79`, `ecriture.ts:33`, `ReglagesDuStudio.tsx:216-220` se contredisent (« réglable dans les Réglages » contre « ne se retire pas »).
 
-**A10 — Les messages faux hors Instagram.** *(S, seul)*
+**A10 — Les messages faux hors Instagram.** *(S, seul)* — **fait, v596**
 - Constat : `EditeurStudio.tsx:428-432`, `PanneauPublier.tsx:227` — pour l'affiche et l'écran, le partage dit « collez la légende sous la publication » et « ouvrez Instagram ». Le presse-papiers est remplacé avant que le partage réussisse.
 - Correction : message selon le visuel ; la légende n'est copiée que pour story, post et carré, et après succès.
 
@@ -303,13 +303,13 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `CalendrierDuMois.tsx:84` — un jour libre est inerte ; « Rendez-vous du mois → Créer l'annonce » ne transmet que le style (`:129`), ni le nom de la fête ni sa date, et le style reste imposé à tous les types choisis ensuite.
 - Correction : toucher un jour à venir ouvre « Créer » avec la date ; un rendez-vous préremplit titre, date et style, puis le paramètre est consommé.
 
-**E4 — Revenir de l'éditeur ramène sur ses annonces.** *(S, seul)*
+**E4 — Revenir de l'éditeur ramène sur ses annonces.** *(S, seul)* — **fait, v595**
 - Constat : `StudioAccueil.tsx:110-123` — après une création, « ← Studio » ramène sur l'onglet Créer, vide.
 
 **E5 — Un seul sélecteur de page.** *(S, seul)*
 - Constat : `StudioAccueil.tsx:137`, `CreerUneAnnonce.tsx:73, 183-188` — deux sélecteurs qui ne se suivent pas.
 
-**E6 — Les états qui durent disent qu'ils durent.** *(S, seul)*
+**E6 — Les états qui durent disent qu'ils durent.** *(S, seul)* — **fait, v598 pour la relecture qui s'arrête ; la cause d'un échec reste à faire**
 - `StudioAccueil.tsx:416-421` : la relecture automatique s'arrête après deux minutes sans rien dire, « En cours… » reste affiché. Après le délai : « Plus long que prévu — Actualiser ».
 - `StudioAccueil.tsx:463` : un échec dit « La préparation a échoué. Relancez » sans cause, même répété. Au deuxième échec, une issue : « Écrivez-nous ».
 
@@ -365,7 +365,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G4 — Le plafond de préparation se dit.** *(S, seul)*
 - `actions.ts:314`, `useFichiers.ts:72-76` : 40 rendus par heure ; au-delà, plus rien ne se prépare, sans message. « Préparation en pause, reprise à 14 h 20. »
 
-**G5 — Les actions ont un état d'attente.** *(S, seul)*
+**G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 pour « Dupliquer » ; les trois autres restent à faire**
 - « Marquer comme publié », « Je n'utilise pas ce visuel », « Garder le texte de la page », « Dupliquer » (deux touchers font deux copies) : `EditeurStudio.tsx:255-266, 296-300`, `PanneauPublier.tsx:120-137`.
 
 **G6 — Un message de panne réseau unique et utile.** *(S, seul)*
