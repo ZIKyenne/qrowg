@@ -24,7 +24,7 @@ import { POST as retrait } from "./retrait/route"
 import { POST as suppression } from "./suppression/route"
 
 const signer = (secret: string) => {
-  const corps = Buffer.from(JSON.stringify({ algorithm: "HMAC-SHA256", issued_at: Math.floor(Date.now() / 1000), user_id: "111" })).toString("base64url")
+  const corps = Buffer.from(JSON.stringify({ algorithm: "HMAC-SHA256", issued_at: Math.floor(Date.now() / 1000), user_id: "17841400000000017" })).toString("base64url")
   return `${createHmac("sha256", secret).update(corps).digest("base64url")}.${corps}`
 }
 const appel = (chemin: string, signee?: string) => {
@@ -65,7 +65,7 @@ describe("les rappels de Meta", () => {
     const j = await r.json()
     expect(j.url).toBe("https://qrowg.test/privacy#instagram")
     expect(j.confirmation_code).toMatch(/^[0-9a-f]{20}$/)
-    expect(JSON.stringify(j)).not.toContain("111")
+    expect(JSON.stringify(j)).not.toContain("17841400000000017")
     expect(touchee).toContain("studio_publications")
     expect(touchee).toContain("studio_comptes_sociaux:delete")
   })
