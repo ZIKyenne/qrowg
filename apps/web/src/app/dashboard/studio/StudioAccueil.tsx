@@ -5,7 +5,7 @@
 // commerce fictif, rien n'est enregistré.
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
@@ -94,6 +94,12 @@ export function StudioAccueil(props: {
   identitesDesPages?: { id: string; titre: string; identite: Identite }[]
 }) {
   const [onglet, setOnglet] = useState(props.demo ? "creer" : "creations")
+  // LES ONGLETS GARDENT LEUR ÉTAT (v605). Chaque onglet se montait sous condition : aller voir un style depuis
+  // « Créer » vidait le formulaire, « Changer de style » depuis les Réglages jetait les réglages non enregistrés.
+  // Un onglet de saisie reste donc monté une fois ouvert, simplement masqué (jamais monté avant sa première visite).
+  const ouverts = useRef(new Set<string>())
+  ouverts.current.add(onglet)
+  const garde = (id: string) => ouverts.current.has(id)
   const pagesId = props.identitesDesPages ?? []
   const [pageVue, setPageVue] = useState(pagesId[0]?.id ?? "")
   // Retour depuis l'éditeur : l'onglet et la page choisie sont retrouvés (le temps de l'onglet du navigateur),
@@ -152,7 +158,8 @@ export function StudioAccueil(props: {
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
         <Tabs fill={false} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
-        {onglet === "creer" ? <Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /> : <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />}
+        {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /></div>}
+        {onglet !== "creer" && <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />}
       </div>
     )
   }
@@ -185,9 +192,9 @@ export function StudioAccueil(props: {
         </p>
       )}
       {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
-      {onglet === "creer" && <Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} />}
+      {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
-      {onglet === "identite" && props.preferences && <ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} />}
+      {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
     </div>
   )
 }
