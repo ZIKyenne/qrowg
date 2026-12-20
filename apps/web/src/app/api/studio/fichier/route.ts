@@ -49,7 +49,13 @@ export async function GET(req: NextRequest) {
   if (!ex?.chemin || (!p.essai && fichierDEssai(ex.chemin))) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
 
   const { data: blob, error } = await e.admin.storage.from(BUCKET).download(ex.chemin)
-  if (error || !blob) return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Relancez l'export depuis le Studio." }, { status: 502 })
+  if (error || !blob) {
+    // v600 : la ligne disait « prêt » pour un objet que le stockage ne rend pas — et `assurerExport` rend la main sur
+    // « prêt » : l'erreur revenait à chaque clic, jusqu'à une modification de l'annonce. La ligne passe en échec :
+    // l'éditeur propose de refaire le fichier, et la prochaine demande le rend vraiment.
+    await e.admin.from("studio_exports").update({ statut: "echec", erreur: "Fichier absent du stockage.", maj_le: new Date().toISOString() }).eq("id", ex.id)
+    return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Rouvrez l'annonce dans le Studio : il s'y refait." }, { status: 502 })
+  }
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).eq("id", ex.id)
   // Le premier téléchargement d'une version = un pack récupéré (la clé l'empêche de compter deux fois).
   await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${ex.version}`, ex.user_id, { projet_id: projet, format }))

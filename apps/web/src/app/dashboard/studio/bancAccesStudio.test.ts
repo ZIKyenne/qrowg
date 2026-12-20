@@ -986,3 +986,19 @@ describe("Studio — gérer ses créations (v527)", () => {
     expect(projet()!.version).toBe(2)
   })
 })
+
+describe("un fichier « prêt » dont l'objet a disparu se refait (v600)", () => {
+  it("le téléchargement échoue une fois, la ligne passe en échec, la demande suivante rend vraiment le fichier", async () => {
+    banc.session = ALICE
+    banc.fichiers.clear()
+    const r = await telecharger(url(`projet=${P}&format=story`))
+    expect(r.status).toBe(502)
+    expect((await r.json()).error).toMatch(/s'y refait/)
+    expect(banc.base.studio_exports[0]).toMatchObject({ statut: "echec", erreur: "Fichier absent du stockage." })
+    // Avant : « prêt » rendait la main sans rien rendre, et l'erreur revenait à chaque clic.
+    const avant = banc.rendus
+    expect(await genererExport(P, "story")).toMatchObject({ ok: true, export: { statut: "pret" } })
+    expect(banc.rendus).toBe(avant + 1)
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+  })
+})
