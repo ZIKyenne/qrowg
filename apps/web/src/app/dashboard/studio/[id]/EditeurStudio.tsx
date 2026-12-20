@@ -16,6 +16,7 @@
 // L'aperçu est calculé par `composer` (lib/studio/scene), comme les fichiers :
 // ce qu'on voit ici est ce que le serveur produira.
 
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -252,16 +253,24 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const { exports, prepa, produire, preparer } = useFichiers({ projetId: depart.id, exportsDepart, version: serveur.version, toast, onEnCours: setEnCours })
   const relancerTout = () => preparer(exports.filter(x => x.statut === "echec" && x.version === serveur.version).map(x => ({ f: x.format, n: x.ecran ?? 1 })), { relancer: true })
 
+  // UN GESTE À LA FOIS (v604) : sans attente, deux touchers envoyaient deux fois la même décision.
+  const gesteEnVol = useRef(false)
   async function trancher(champ: string, choix: "studio" | "site") {
+    if (gesteEnVol.current) return
+    gesteEnVol.current = true; setEnCours(`conflit-${champ}-${choix}`)
     const r = await trancherConflit(depart.id, serveur.version, champ, choix).catch(() => null)
-    if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
+    gesteEnVol.current = false; setEnCours(null)
+    if (!r || !r.ok) { toast.error(r?.phrase ?? PHRASE_SANS_REPONSE); return }
     setServeur(r.projet); setLocal(etatDe(r.projet))
   }
 
   async function support(s: string, statut: "publie" | "ecarte" | "a_faire") {
     // La version VUE part avec la déclaration : si la création a changé entre-temps, le serveur refuse.
+    if (gesteEnVol.current) return
+    gesteEnVol.current = true; setEnCours(`support-${s}-${statut}`)
     const r = await marquerSupport(depart.id, s, statut, statut === "publie" ? serveur.version : undefined).catch(() => null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    gesteEnVol.current = false; setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     router.refresh()
   }
 
@@ -269,7 +278,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setEnCours("prevoir")
     const r = await prevoirLaStory(depart.id, jour).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     setPrevoir(false)
     toast.success(jour ? `Story prévue le ${jourEcrit(jour)}` : "Jour retiré")
     router.refresh()
@@ -279,7 +288,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setEnCours("alcool")
     const r = await declarerAlcool(depart.id, serveur.version).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     maj(r.projet)
     toast.success("Mention sanitaire ajoutée : relisez cette version")
   }
@@ -288,7 +297,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (!versModele) return
     const r = await changerModeleDuProjet(depart.id, serveur.version, versModele).catch(() => null)
     setVersModele(null)
-    if (!r || !r.ok) { toast.error(r?.phrase ?? "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r?.phrase ?? PHRASE_SANS_REPONSE); return }
     dansLHistoire()
     setServeur(r.projet); setLocal(etatDe(r.projet))
   }
@@ -300,7 +309,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     if (copieEnVol.current) return
     copieEnVol.current = true; setCopieEnCours(true)
     const r = await dupliquerProjet(depart.id).catch(() => null)
-    if (!r || !r.ok) { copieEnVol.current = false; setCopieEnCours(false); toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { copieEnVol.current = false; setCopieEnCours(false); toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     router.push(`/dashboard/studio/${r.id}`)
   }
 
@@ -337,7 +346,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setEnCours("photo-qr")
     const r = await choisirPhotoEtQr(depart.id, serveur.version, choix).catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : "Réessayez."); return }
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (choix.photo !== undefined) setPhotoProposee(null)
     dansLHistoire()
     maj(r.projet)
@@ -549,8 +558,8 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
           <div key={c.champ} role="alert" data-cible={i === 0 ? "conflit" : undefined} className="qd-carte" style={{ padding: "10px 12px", fontSize: 13, display: "flex", flexDirection: "column", gap: 8 }}>
             <span><strong>Choisir quel texte garder · {ch?.libelle ?? c.champ}</strong> : votre page dit « {c.site || "vide"} », votre correction dit « {c.studio || "vide"} ».</span>
             <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "site")}>Garder le texte de la page</Button>
-              <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => trancher(c.champ, "studio")}>Garder ma correction</Button>
+              <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} loading={enCours === `conflit-${c.champ}-site`} onClick={() => trancher(c.champ, "site")}>Garder le texte de la page</Button>
+              <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} loading={enCours === `conflit-${c.champ}-studio`} onClick={() => trancher(c.champ, "studio")}>Garder ma correction</Button>
             </span>
             {modifie && <span style={{ color: MUTED, fontSize: 13 }}>Un instant : vos changements s&apos;enregistrent.</span>}
           </div>

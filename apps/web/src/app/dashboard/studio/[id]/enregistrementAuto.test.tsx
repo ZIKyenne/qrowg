@@ -10,13 +10,13 @@ import { createRoot, type Root } from "react-dom/client"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn() }))
+const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn(), support: vi.fn() }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
 vi.mock("@/app/dashboard/studio/actions", () => ({
   enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
-  marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: vi.fn(),
+  marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: actions.support,
   trancherConflit: vi.fn(), dupliquerProjet: actions.dupliquer, choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
 
@@ -220,5 +220,25 @@ describe("au retour du réseau, l'enregistrement repart seul (v602)", () => {
     await act(async () => { window.dispatchEvent(new Event("online")) })
     await patienter(DELAI_AUTO + 600)
     expect(actions.enregistrer).toHaveBeenCalledTimes(n)
+  }, 30000)
+})
+
+describe("un geste à la fois (v604)", () => {
+  it("deux touchers sur « C'est publié » pendant l'envoi : une seule déclaration, et le bouton attend", async () => {
+    await monter()
+    let rendre: (v: unknown) => void = () => {}
+    actions.support.mockImplementationOnce(() => new Promise(r => { rendre = r }))
+    const publie = () => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => /^C'est (publié|affiché|à l'écran)$/.test(b.textContent?.trim() ?? ""))
+    const b = publie()
+    expect(b, "un bouton « C'est publié » est à l'écran").toBeTruthy()
+    await cliquer(b)
+    const attend = [...hote.querySelectorAll<HTMLButtonElement>("button")].filter(x => x.getAttribute("aria-busy") === "true")
+    expect(attend.length, "le bouton touché attend").toBe(1)
+    await act(async () => { attend[0].click(); publie()?.click() }); await images()
+    expect(actions.support).toHaveBeenCalledTimes(1)
+    await act(async () => { rendre({ ok: false, phrase: "Refusé." }) }); await images()
+    actions.support.mockResolvedValueOnce({ ok: false, phrase: "Refusé." })
+    await cliquer(publie())
+    expect(actions.support).toHaveBeenCalledTimes(2)
   }, 30000)
 })
