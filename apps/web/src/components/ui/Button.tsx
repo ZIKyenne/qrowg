@@ -24,6 +24,7 @@
 // l'autre — c'est la règle que cette série applique depuis le lot v151.
 
 import Link from "next/link"
+import { horsDuRouteur } from "@/lib/prechargement"
 import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react"
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger"
@@ -123,7 +124,8 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
   const contenu = <>{leftIcon}{children}{rightIcon}</>
   // Une adresse absolue est externe, qu'on l'ait dit ou non : l'oublier
   // laisserait Next tenter de précharger un site qu'il ne sert pas.
-  const dehors = externe || /^(https?:)?\/\//.test(href) || href.startsWith("mailto:") || href.startsWith("tel:")
+  // Une route d'API non plus (v589) : la précharger, c'est l'exécuter — un téléchargement se notait sans clic.
+  const dehors = externe || horsDuRouteur(href)
   const relSur = rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)
 
   if (dehors) {

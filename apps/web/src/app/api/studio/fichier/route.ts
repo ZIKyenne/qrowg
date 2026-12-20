@@ -8,6 +8,7 @@
 // connexion : il ne périme pas, et ne donne rien à qui le trouverait.
 
 import { NextRequest, NextResponse } from "next/server"
+import { estUnPrechargement, REPONSE_AU_PRECHARGEMENT } from "@/lib/prechargement"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
 import { diffusionPossible, type Projet } from "@/lib/studio/projets"
 import { BUCKET } from "@/lib/studio/moteur"
@@ -18,6 +19,8 @@ import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } fro
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export async function GET(req: NextRequest) {
+  // Un préchargement n'est pas un téléchargement (v589) : rien n'est lu, rien n'est noté.
+  if (estUnPrechargement(req.headers)) return new NextResponse(null, REPONSE_AU_PRECHARGEMENT)
   const u = new URL(req.url)
   const projet = u.searchParams.get("projet") ?? ""
   const format = u.searchParams.get("format") ?? ""
