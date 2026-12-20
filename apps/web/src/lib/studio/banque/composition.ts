@@ -22,6 +22,8 @@ import type { Usage } from "../changements"
 import { LIGNES_DE_MENU } from "../champs"
 
 // Le vocabulaire d'un style (ses types, les places et les rendus de la photo) vit dans theme.ts depuis v579.
+import { LIBELLES, LIBELLES_DE } from "./libelles"
+import { DEBORD_DU_MENU, MENU_EN_DEUX, PART_MIN_DES_PLATS, ELAN_DU_MENU, LIGNES_DU_PLAT, HEURE_COTE_A_COTE } from "./listeALEcran"
 import { PLACES_DE_PHOTO, type PlaceDePhoto, type RoleTexte, type StyleTexte, type Boite, type Theme } from "./theme"
 export { PLACES_DE_PHOTO, EFFETS_DE_PHOTO } from "./theme"
 export type { PlaceDePhoto, RoleTexte, StyleTexte, Boite, CtxDecor, Ambiance, Theme } from "./theme"
@@ -155,11 +157,11 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   // colonnes restent si aucune ligne n'y perd et si le titre n'y laisse pas plus d'un dixième, sinon c'est le carré.
   const corps = (els: Element[], re: RegExp) => Math.min(Infinity, ...els.filter(e => re.test(e.id) && e.taille !== undefined).map(e => e.taille!))
   let pose = poser(aCote ? 0 : DEBORD_DU_MENU)
-  if (!aCote && (usage === "horaires" || usage === "menu")) {
+  if (!aCote && EN_LISTE.includes(usage)) {
     const large = pose
     natifs.clear()
     const etroit = poser(0)
-    const perd = [/^h\d_heures$/, /^h\d_jours$/, /^p\d_nom$/, /^p\d_prix$/].some(re => corps(large, re) < corps(etroit, re) * 0.999) || corps(large, /^surtitre$/) < corps(etroit, /^surtitre$/) * 0.9
+    const perd = [/^h\d_heures$/, /^h\d_jours$/, /^p\d_nom$/, /^p\d_prix$/, /^l\d_titre$/, /^l\d_date$/, /^l\d_info$/].some(re => corps(large, re) < corps(etroit, re) * 0.999) || corps(large, /^(sur)?titre$/) < corps(etroit, /^(sur)?titre$/) * 0.9
     if (perd) pose = etroit
     else { natifs.clear(); pose = poser(DEBORD_DU_MENU) }
   }
@@ -179,20 +181,6 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   // Les marges viennent APRÈS : elles coupent net le décor qui déborde du carré.
   return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
 }
-
-/** De combien la liste d'un menu déborde de chaque côté du carré posé dans l'écran 16:9, en fraction du carré. */
-const DEBORD_DU_MENU = 0.3
-/** À partir de combien de plats le menu de l'écran passe sur deux colonnes. */
-const MENU_EN_DEUX = 4
-/** Sur deux colonnes, la part de la ligne que les noms des plats gardent au moins, quel que soit le prix. */
-const PART_MIN_DES_PLATS = 0.62
-/**
- * Sur deux colonnes, les plats prennent un peu plus que leur part : c'est eux qu'on lit depuis la salle. Mesuré sur
- * les 80 styles : à 1,15, un plat gagne près d'un quart de son corps et le titre grandit aussi ; au-delà, le titre recule.
- */
-const ELAN_DU_MENU = 1.15
-/** Sur deux colonnes, un nom de plat peut tenir sur trois lignes : la hauteur ne manque plus, la largeur si. */
-const LIGNES_DU_PLAT = 3
 
 export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}, debord = 0): Element[] {
   if (format === "paysage") return composerEnPaysage(t0, usage, lignesListe, opts)
@@ -496,9 +484,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const surUneLigne = (txt: string, st: StyleTexte, wPx: number, plein: number) => plein * Math.min(1, (wPx * 0.98) / Math.max(1, mesurer(txt, st, t.polices, 4 * W, plein, 1).largeur))
     const plagesDoubles = !carte && !prog && t.align === "left" && rangs.some(i => plageDouble(textes?.[`h${i}_heures`] ?? ""))
     const deux = !prog && debord > 0 && !t.menuEnColonne && !plagesDoubles && n >= MENU_EN_DEUX, gout = 0.06
-    const xL = deux && t.align !== "left" ? x - debord : x
-    const wT = !deux ? w : t.align === "left" ? Math.min(w + 2 * debord, 1.24 - x) : w + 2 * debord
-    const wL = deux ? (wT - gout) / 2 : w
+    // LE PROGRAMME À L'ÉCRAN (v588) : les soirées côte à côte, une colonne chacune — la date, le nom dessous, l'heure.
+    const cote = prog && debord > 0 && !t.menuEnColonne && n >= 2, etale = deux || cote, nc = cote ? n : 2
+    const xL = etale && t.align !== "left" ? x - debord : x
+    const wT = !etale ? w : t.align === "left" ? Math.min(w + 2 * debord, 1.24 - x) : w + 2 * debord
+    const wL = etale ? (wT - gout * (nc - 1)) / nc : w
     const ids = rangs.map(i => prog ? { a: `l${i}_date`, b: `l${i}_titre`, c: `l${i}_info`, i } : carte ? { a: `p${i}_nom`, b: `p${i}_prix`, c: "", i } : { a: `h${i}_jours`, b: `h${i}_heures`, c: "", i })
     const enCorps = { ...t.textes.titre, police: "corps" as const, poids: 600 as const }
     const stCle = { ...t.textes.cle, majuscules: t.liste === "empile" ? true : t.textes.cle.majuscules, espacement: t.liste === "empile" ? 0.06 : t.textes.cle.espacement }
@@ -507,9 +497,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // LE PRIX D'UN PLAT (v557) se lit comme le plat : dans la voix du style (celle de la date ou du prix), jamais plus petit que le nom.
     const stB = prog ? t.textes.titre : carte ? t.textes.cle : enCorps
     const stC = t.textes.discret
-    let kA = s * echelleTheme * (prog ? (t.liste === "empile" ? 0.62 : 0.72) : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
-    let kB = s * echelleTheme * (prog ? 0.7 : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
-    const kC = s * echelleTheme * 0.8
+    let kA = s * echelleTheme * (prog ? (cote ? ELAN_DU_MENU : 1) * (t.liste === "empile" ? 0.62 : 0.72) : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
+    let kB = s * echelleTheme * (prog ? (cote ? ELAN_DU_MENU : 1) * 0.7 : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
+    const kC = s * echelleTheme * (cote ? HEURE_COTE_A_COTE : 0.8)
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
     const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
@@ -567,11 +557,26 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       coupes = avant
       kA *= Math.min(1, tenu / plein)
     }
+    // Côte à côte, toutes les dates au même corps et tous les noms au même corps : celui du plus long, les colonnes se répondent.
+    if (cote) {
+      const avant = coupes, tenu = (cle: "a" | "b", st: StyleTexte, k: number, l: number) => Math.min(1, ...ids.map(i => mesurer(textes?.[i[cle]] ?? "Sam. 12 déc.", st, t.polices, wL * W, st.taille * W * k, l).taille / (st.taille * W * k)))
+      kA *= tenu("a", stA, kA, 1); kB *= tenu("b", stB, kB, LIGNES_DU_PLAT); coupes = avant
+    }
     const lignesPosees: { h: number; poser: (y: number, x0?: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       // La largeur d'une ligne : celle de sa colonne quand le menu en a deux.
       const w = wL
       const tA = textes?.[a] ?? "Ven. 12 déc.", tB = textes?.[b] ?? "Nom de la soirée", tC = c ? textes?.[c] ?? "" : ""
       const libA = prog ? `Soirée ${i} — date` : carte ? `Ligne ${i} — plat` : `Ligne ${i} — jours`, libB = prog ? `Soirée ${i} — nom` : carte ? `Ligne ${i} — prix` : `Ligne ${i} — heures`
+      if (cote) {
+        const al = t.align === "left" ? "left" as const : "center" as const, stH = { ...stC, couleur: t.textes.cle.couleur, poids: 600 as const }
+        const mA = mesurer(tA, stA, t.polices, w * W, stA.taille * W * kA, 1), mB = mesurer(tB, stB, t.polices, w * W, stB.taille * W * kB, LIGNES_DU_PLAT)
+        const hA = (mA.h / H) * 1.04 + 0.006, hB = (mB.h / H) * 1.04 + 0.004, hC = (mesurer(tC || "21h", stH, t.polices, w * W, stH.taille * W * kC, 1).h / H) * 1.04
+        return { h: hA + hB + hC, poser: (y, xc = xL) => [
+          { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x: xc, y, w, h: hA, ...style(stA, kA), lignes: 1, align: al },
+          { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: xc, y: y + hA, w, h: hB, ...style(stB, kB), lignes: LIGNES_DU_PLAT, align: al },
+          { id: c, libelle: `Soirée ${i} — heure`, genre: "texte", champ: c, siVide: "masquer", x: xc, y: y + hA + hB, w, h: hC, ...style(stH, kC), lignes: 1, align: al },
+        ] }
+      }
       if (t.liste === "colonnes" || !prog) {
         const wA = w * colA - 0.02, wB = w - w * colA
         const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, deux ? LIGNES_DU_PLAT : 2)
@@ -636,9 +641,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         ],
       }
     })
-    if (deux) {
+    if (etale) {
       // La première moitié à gauche, la suite à droite ; une rangée a la hauteur de sa ligne la plus haute.
-      const m = Math.ceil(n / 2), xs = [xL, xL + wL + gout]
+      const m = Math.ceil(n / nc), xs = Array.from({ length: nc }, (_, k) => xL + k * (wL + gout))
       const hs = Array.from({ length: m }, (_, r) => Math.max(lignesPosees[r].h, lignesPosees[r + m]?.h ?? 0))
       return {
         h: hs.reduce((a, h) => a + h, 0) + gapLigne * (m - 1),
@@ -646,11 +651,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
           const els: Element[] = []
           let y = y0
           hs.forEach((h, r) => {
-            for (const k of [0, 1]) {
+            for (const k of xs.keys()) {
               const j = r + k * m
               if (j >= n) continue
               els.push(...lignesPosees[j].poser(y, xs[k]))
-              if (t.separateur && j + 1 < (k ? n : m)) els.push({ id: `sep${j + 1}`, libelle: "Séparateur", genre: "trait", x: xs[k], y: y + h + gapLigne / 2, w: wL, h: 0.0015, fond: t.separateur, opacite: 0.5, verrouille: true })
+              if (t.separateur && !cote && j + 1 < (k ? n : m)) els.push({ id: `sep${j + 1}`, libelle: "Séparateur", genre: "trait", x: xs[k], y: y + h + gapLigne / 2, w: wL, h: 0.0015, fond: t.separateur, opacite: 0.5, verrouille: true })
             }
             y += h + gapLigne
           })
@@ -780,18 +785,4 @@ function style(st: StyleTexte, k: number): Partial<Element> {
     ...(st.interligne ? { interligne: st.interligne } : {}), ...(st.lueur ? { lueur: st.lueur } : {}), ...(st.ombre ? { ombre: st.ombre } : {}),
     ...(st.bloc ? { bloc: st.bloc } : {}), ...(st.accentue ? { accentue: st.accentue } : {}),
   }
-}
-
-const LIBELLES: Record<string, string> = {
-  surtitre: "Titre", etiquette: "Étiquette", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
-  titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
-  prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
-  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Texte libre",
-  citation: "Avis", auteur: "Signé", source: "Où il a été laissé", conditions: "Conditions", pratique: "Infos pratiques",
-  fin: "Jusqu'à quand", reglement: "Tirage et règlement", capacite: "Capacité", important: "Ligne mise en avant", precision: "Précision", formule: "Formule",
-}
-/** Un même fait ne porte pas le même nom dans toutes les annonces. */
-const LIBELLES_DE: Partial<Record<Usage, Record<string, string>>> = {
-  match: { description: "Compétition", titre: "L'affiche" }, privatisation: { contact: "Comment réserver", description: "Occasions" },
-  promo: { titre: "L'offre" }, concours: { titre: "Ce qu'on gagne", description: "Comment participer" },
 }

@@ -43,7 +43,8 @@ describe("le carré et l'écran 16:9", () => {
         const tc = c.elements.filter(x => x.genre === "texte"), tp = p.elements.filter(x => x.genre === "texte")
         // Une liste longue (menu v579, horaires v581) passe sur deux colonnes qui débordent du carré : l'écran n'est
         // plus le carré posé tel quel. Mêmes textes, tous dans l'écran ; le détail est gardé par menuEcran et horairesEcran.
-        const enDeux = new Set(tp.filter(x => /^(h\d_jours|p\d_nom)$/.test(x.id)).map(x => Math.round(x.x))).size > 1
+        // Un programme (v588) pose ses soirées côte à côte : même règle, détail gardé par programmeEcran.
+        const enDeux = new Set(tp.filter(x => /^(h\d_jours|p\d_nom|l\d_titre)$/.test(x.id)).map(x => Math.round(x.x))).size > 1
         if (enDeux) {
           expect(tp.map(x => x.id).sort(), ctx).toEqual(tc.map(x => x.id).sort())
           for (const b of tp) expect(b.x >= 0 && b.x + b.w <= 1920, `${ctx}/${b.id} dans l'écran`).toBe(true)

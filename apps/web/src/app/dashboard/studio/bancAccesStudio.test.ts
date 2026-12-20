@@ -511,7 +511,8 @@ describe("Studio — décisions du gérant sur une soirée (étape 2)", () => {
     // v480 : la confirmation et la DÉCLARATION se mesurent, sans contenu.
     const evts = banc.base.studio_evenements.map((x: any) => [x.nom, x.cle, x.origine, x.format ?? null])
     expect(evts).toEqual([["date_confirmee", `confirme:${S}:2`, "bouton", null], ["publication_declaree", `declare:${S}:post:2`, "premiere", "post"]])
-    expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/titre|2026-12-2|Red Fish/)
+    // Sans l'horodatage de la mesure : du 20 au 29 décembre 2026, il contient lui-même « 2026-12-2 » (vu le 20 déc.).
+    expect(JSON.stringify(banc.base.studio_evenements.map(({ cree_le: _, ...reste }: any) => reste))).not.toMatch(/titre|2026-12-2|Red Fish/)
     // Une date corrigée après confirmation : comptée comme correction.
     const p2 = banc.base.studio_projets.find((x: any) => x.id === S)
     const r2 = await enregistrerProjet(S, p2!.version, { faits: { heure: "22:30" } })
