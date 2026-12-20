@@ -10,14 +10,14 @@ import { createRoot, type Root } from "react-dom/client"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn() }))
+const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn() }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
 vi.mock("@/app/dashboard/studio/actions", () => ({
   enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
   marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: vi.fn(),
-  trancherConflit: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
+  trancherConflit: vi.fn(), dupliquerProjet: actions.dupliquer, choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
 
 import { EditeurStudio } from "./EditeurStudio"
@@ -177,5 +177,24 @@ describe("l'éditeur enregistre tout seul", () => {
     await patienter(200)
     expect(actions.restaurer).toHaveBeenCalledTimes(2)
     expect(actions.restaurer.mock.calls[1][2]).toMatchObject({ modele_id: choisi })
+  }, 30000)
+})
+
+describe("une copie par geste (v597)", () => {
+  it("deux touchers sur « Dupliquer » pendant que la copie se fait : une seule copie ; un refus rend le bouton", async () => {
+    await monter()
+    await cliquer(bouton(/^\s*Style\s*$/))
+    let rendre: (v: unknown) => void = () => {}
+    actions.dupliquer.mockImplementationOnce(() => new Promise(r => { rendre = r }))
+    const dupliquer = () => bouton("Dupliquer cette création")!
+    await cliquer(dupliquer())
+    await cliquer(dupliquer())
+    expect(actions.dupliquer).toHaveBeenCalledTimes(1)
+    expect(dupliquer().disabled || dupliquer().getAttribute("aria-busy") === "true", "le bouton attend").toBe(true)
+    // Refusée : le bouton revient, on peut réessayer.
+    await act(async () => { rendre({ ok: false, phrase: "Trop de créations." }) }); await images()
+    actions.dupliquer.mockResolvedValueOnce({ ok: true, id: "copie" })
+    await cliquer(dupliquer())
+    expect(actions.dupliquer).toHaveBeenCalledTimes(2)
   }, 30000)
 })
