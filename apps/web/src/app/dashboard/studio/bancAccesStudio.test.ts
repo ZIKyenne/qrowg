@@ -898,6 +898,22 @@ describe("Studio — gérer ses créations (v527)", () => {
     expect(projet()!.faits.intitule).toBeUndefined()
   })
 
+  it("dupliquer (v593) : la copie d'une annonce à confirmer ou qui parle d'alcool n'est pas « prête »", async () => {
+    banc.session = ALICE
+    const copieDe = async () => { const r = await dupliquerProjet(P); expect(r).toMatchObject({ ok: true }); return banc.base.studio_projets.find(x => x.id === (r as { id: string }).id)! }
+    // Rien à confirmer, pas d'alcool : prête.
+    expect((await copieDe()).etat).toBe("pret")
+    // Une date lue sur la page reste à confirmer sur la copie.
+    Object.assign(projet()!, { a_confirmer: ["date"], etat: "a_confirmer" })
+    expect(await copieDe()).toMatchObject({ etat: "a_confirmer", a_confirmer: ["date"], version: 1 })
+    // Une annonce qui parle d'alcool, déjà relue : la copie est une nouvelle version 1, à relire.
+    Object.assign(projet()!, { a_confirmer: [], alcool: true, relu_version: projet()!.version, etat: "pret" })
+    expect(await copieDe()).toMatchObject({ etat: "a_relire", alcool: true, relu_version: null })
+    // Un conflit de l'original ne suit pas la copie : elle repart de ses propres faits.
+    Object.assign(projet()!, { alcool: false, conflits: [{ champ: "titre", page: "A", studio: "B" }], etat: "conflit" })
+    expect(await copieDe()).toMatchObject({ etat: "pret", conflits: [] })
+  })
+
   it("supprimer : propriétaire ou administrateur seulement ; les fichiers partent d'abord, puis la création et tout ce qui la suit — elle seule", async () => {
     const AUTRE = "44444444-4444-4444-8444-444444444444", CHEZ_BOB = "55555555-5555-4555-8555-555555555555"
     banc.base.studio_projets.push({ ...projet()!, id: AUTRE, source_cle: "fermeture-y" }, { ...projet()!, id: CHEZ_BOB, user_id: "bob" })

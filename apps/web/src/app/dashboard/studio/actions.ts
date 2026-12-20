@@ -421,10 +421,15 @@ export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id:
   if ("ok" in o) return o
   const { e, p } = o
   if (!p.actif) return REFUS_FORMULE
+  // Le même plafond que la création à la main (v593) : une copie EST une création.
+  if (!(await dansLeDebit("creation", p.user_id, 30))) return REFUS_DEBIT
+  // L'ÉTAT SE CALCULE (v593) : la copie garde la date à confirmer et la déclaration d'alcool de l'original. Écrit
+  // « prêt » en dur, elle s'affichait prête dans la liste alors que son téléchargement était refusé.
+  const base = { ...(p as unknown as Projet), conflits: [], version: 1, relu_version: null, etat: "pret" as const }
   const copie: Projet = {
-    ...(p as unknown as Projet),
+    ...base,
     source_type: "manuel", source_cle: `manuel-${crypto.randomUUID()}`, revision_source: 0,
-    faits_origine: { ...p.faits }, conflits: [], alertes: [], version: 1, etat: "pret", relu_version: null,
+    faits_origine: { ...p.faits }, alertes: [], etat: etatDuProjet(base),
     // La copie se distingue de l'original dans la liste (v527).
     faits: faitsRenommes(p.faits, nomDeLaCopie(titreDuProjet({ usage: p.usage, faits: p.faits }))),
   }
