@@ -346,3 +346,18 @@ export function blocageDeLaCreation(c: { etat: string; aConfirmer?: readonly str
   if (c.photoAAttester) return { cible: "photo", action: "Confirmer la photo" }
   return null
 }
+
+/**
+ * Ce que l'aperçu de « Créer » montre (v606). Tant que rien n'est écrit, l'exemple entier : on voit le style.
+ * Dès qu'on écrit, un champ FACULTATIF laissé vide disparaît de l'aperçu, comme il sera absent du fichier —
+ * avant, « Entrée libre » restait à l'image et manquait au téléchargement. Un champ obligatoire encore vide garde
+ * son exemple : il faudra de toute façon le remplir.
+ */
+export function saisiePourLApercu(faits: Record<string, string>, champs: readonly { id: string; facultatif?: boolean }[]): { saisie: Record<string, string>; commence: boolean } {
+  const ecrit = (id: string) => !!(faits[id] ?? "").trim()
+  const commence = champs.some(c => ecrit(c.id))
+  const saisie: Record<string, string> = {}
+  if (commence) for (const c of champs) if (c.facultatif && !ecrit(c.id)) saisie[c.id] = ""
+  for (const [k, v] of Object.entries(faits)) if (v.trim()) saisie[k] = v
+  return { saisie, commence }
+}

@@ -302,3 +302,18 @@ describe("les mots du partage (v596)", () => {
     expect(FORMAT_IDS.filter(f => !POUR_INSTAGRAM.includes(f)).sort()).toEqual(["a4", "paysage"])
   })
 })
+
+import { saisiePourLApercu } from "./parcours"
+
+describe("l'aperçu de « Créer » ne montre pas ce qui manquera au fichier (v606)", () => {
+  const champs = [{ id: "titre" }, { id: "date" }, { id: "info", facultatif: true }, { id: "prix", facultatif: true }]
+  it("rien d'écrit : l'exemple entier (aucun champ n'est vidé)", () => {
+    expect(saisiePourLApercu({ surtitre: "Soirée", titre: "  " }, champs)).toEqual({ saisie: { surtitre: "Soirée" }, commence: false })
+  })
+  it("dès qu'on écrit : le facultatif vide est retiré, l'obligatoire vide garde son exemple, l'écrit passe", () => {
+    const r = saisiePourLApercu({ titre: "Blind test", info: "", prix: "5 €" }, champs)
+    expect(r.commence).toBe(true)
+    expect(r.saisie).toEqual({ info: "", titre: "Blind test", prix: "5 €" })
+    expect("date" in r.saisie, "obligatoire vide : l'exemple reste").toBe(false)
+  })
+})

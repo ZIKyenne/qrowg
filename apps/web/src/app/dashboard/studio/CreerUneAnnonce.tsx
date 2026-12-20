@@ -4,6 +4,7 @@
 // dans la page publiée ou l'écrire à la main, avec l'aperçu à côté. Sorti de
 // StudioAccueil en v528 (finition), sans changement de comportement.
 
+import { saisiePourLApercu } from "@/lib/studio/parcours"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -184,7 +185,8 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     return <Input key={c.id} {...commun} />
   }
   // L'aperçu montre ce qu'on écrit ; un champ encore vide garde son exemple — celui du style regardé (v576).
-  const saisie = Object.fromEntries(Object.entries(faits).filter(([, v]) => v.trim()))
+  // v606 : dès qu'on écrit, un champ facultatif laissé vide quitte l'aperçu — il ne sera pas dans le fichier.
+  const { saisie, commence } = saisiePourLApercu(faits, annonceVisible)
   // Les deux sections sont visibles ensemble : des pastilles 1 et 2 n'y disaient rien (cahier §4).
   const titreEtape = (texte: string) => <h2 style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
 
@@ -202,7 +204,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
       </div>
       <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
       <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
-        {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : "Aperçu exact du fichier. Un champ vide garde son exemple."}
+        {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : commence ? "Aperçu de votre annonce. Un champ obligatoire encore vide garde son exemple." : "Exemple du style : écrivez, l'aperçu suit."}
       </p>
     </div>
   )
