@@ -29,6 +29,8 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
   const nature = natureDuChangement(local, serveur)
   const modifie = nature !== "rien"
   const enVol = useRef(false)
+  /** Le dernier échec vient-il du réseau (l'appel n'a pas abouti), et non d'un refus du serveur ? */
+  const panneReseau = useRef(false)
   const courant = useRef({ local, serveur })
   courant.current = { local, serveur }
 
@@ -44,7 +46,7 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
       ? restaurerEtat(projetId, base.version, { modele_id: envoye.modele_id ?? base.modele_id, faits: envoye.faits, retouches: envoye.retouches, attestation: photoAttestee(envoye.faits) })
       : enregistrerProjet(projetId, base.version, { faits: envoye.faits, retouches: envoye.retouches })).catch(() => ECHEC)) ?? ECHEC
     enVol.current = false; setSauvegarde(false); onEnvoi(false, !auto)
-    if (!r.ok) { setEchec(cleEnvoyee); onRefus(r.phrase, envoye, "conflit" in r ? r.conflit : undefined); return }
+    if (!r.ok) { panneReseau.current = r === ECHEC; setEchec(cleEnvoyee); onRefus(r.phrase, envoye, "conflit" in r ? r.conflit : undefined); return }
     setEchec(null)
     onAccepte(r.projet, cleEnvoyee, !auto)
   }
@@ -62,6 +64,13 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
     const cache = () => { if (document.visibilityState === "hidden") void dernier.current(true) }
     document.addEventListener("visibilitychange", cache)
     return () => document.removeEventListener("visibilitychange", cache)
+  }, [])
+  // AU RETOUR DU RÉSEAU (v602) : un envoi tombé pendant une coupure n'était jamais retenté tant que rien ne changeait.
+  // Un refus du serveur (texte trop long…) n'est pas concerné : le renvoyer tel quel ne servirait à rien.
+  useEffect(() => {
+    const retour = () => { if (panneReseau.current) { panneReseau.current = false; setEchec(null) } }
+    window.addEventListener("online", retour)
+    return () => window.removeEventListener("online", retour)
   }, [])
   // EN QUITTANT L'ÉDITEUR (v590) : « ← Studio » est une navigation interne — ni `beforeunload` ni `visibilitychange`.
   // Le minuteur s'effaçait avec l'écran : ce qui venait d'être tapé restait hors du serveur (seul le brouillon du

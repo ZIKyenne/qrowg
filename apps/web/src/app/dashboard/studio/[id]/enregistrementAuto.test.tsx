@@ -198,3 +198,27 @@ describe("une copie par geste (v597)", () => {
     expect(actions.dupliquer).toHaveBeenCalledTimes(2)
   }, 30000)
 })
+
+describe("au retour du réseau, l'enregistrement repart seul (v602)", () => {
+  it("un envoi tombé pendant une coupure est retenté quand la connexion revient ; un refus du serveur, lui, ne l'est pas", async () => {
+    await monter()
+    actions.enregistrer.mockRejectedValueOnce(new Error("Failed to fetch"))
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(etat()).toBe("Non enregistré")
+    await patienter(DELAI_AUTO + 600)
+    expect(actions.enregistrer, "rien ne repart sans signal").toHaveBeenCalledTimes(1)
+    await act(async () => { window.dispatchEvent(new Event("online")) })
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer, "la connexion revenue, l'envoi repart").toHaveBeenCalledTimes(2)
+    // Un refus du serveur : renvoyer le même texte ne servirait à rien.
+    actions.enregistrer.mockResolvedValue({ ok: false, phrase: "« Titre » : obligatoire, 60 signes au plus." })
+    await glisser(30)
+    await patienter(DELAI_AUTO + 300)
+    const n = actions.enregistrer.mock.calls.length
+    await act(async () => { window.dispatchEvent(new Event("online")) })
+    await patienter(DELAI_AUTO + 600)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(n)
+  }, 30000)
+})
