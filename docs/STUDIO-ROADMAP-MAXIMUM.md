@@ -167,7 +167,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Correction : envoyer au démontage, et faire attendre le lien de retour tant qu'il reste une modification.
 - Fait quand : un banc tape, quitte aussitôt, et trouve le texte en base.
 
-**B3 — Changer de style n'écrase plus un texte en attente.** *(S, seul)*
+**B3 — Changer de style n'écrase plus un texte en attente.** *(S, seul)* — **fait, v609**
 - Constat : `EditeurStudio.tsx:165, 287-294`, `PanneauStyle.tsx:75` — pendant l'essai d'un style l'enregistrement est suspendu mais l'onglet Texte reste ouvert ; « Prendre ce style » remet l'état du serveur. Le bouton n'a ni attente ni désactivation.
 - Correction : enregistrer avant de changer de style ; état d'attente sur le bouton.
 
@@ -362,7 +362,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G3 — « En cours ailleurs » n'est plus compté comme un échec.** *(S, seul)* — **fait, v601**
 - `moteur.ts:377`, `useFichiers.ts:79` : après un rendu coupé, « Préparer » ne fait rien pendant trois minutes et affiche « n'ont pas pu être préparés ».
 
-**G4 — Le plafond de préparation se dit.** *(S, seul)*
+**G4 — Le plafond de préparation se dit.** *(S, seul)* — **fait, v607** (« reprend dans l'heure » : l'heure exacte de reprise n'est pas connue du navigateur)
 - `actions.ts:314`, `useFichiers.ts:72-76` : 40 rendus par heure ; au-delà, plus rien ne se prépare, sans message. « Préparation en pause, reprise à 14 h 20. »
 
 **G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 (« Dupliquer ») et v604 (« C'est publié », « Annuler », « Garder le texte de la page », « Garder ma correction ») ; « Je n'utilise pas ce visuel » est gardé contre le double envoi mais ne montre pas d'attente**
@@ -437,7 +437,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 ### Étape J — Performance et robustesse du serveur
 
-**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* **[à vérifier : la durée par défaut dépend du réglage du projet chez Vercel]**
+**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée ; borner le nombre de rendus par appel reste à faire** **[à vérifier : la durée par défaut dépend du réglage du projet chez Vercel]**
 - `maxDuration = 60` n'existe que sur la page d'une annonce et le cron. « Préparer depuis ma page » (cinq soirées × quatre formats = vingt rendus) part de l'accueil, sans durée déclarée. Une coupure laisse la tâche « en cours » dix minutes, sans message.
 - Correction : déclarer la durée ; borner le nombre de rendus par appel et laisser la suite à la reprise.
 
