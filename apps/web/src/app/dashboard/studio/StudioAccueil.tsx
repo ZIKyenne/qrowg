@@ -404,6 +404,9 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   )
 }
 
+/** Combien de fois l'accueil se relit seul (toutes les 5 s) avant de rendre la main : deux minutes. */
+const RELECTURES_MAX = 24
+
 function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string | null }) {
   const router = useRouter()
   const toast = useToast()
@@ -413,12 +416,16 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   // Tant qu'une préparation tourne (ou qu'une publication vient d'arriver), la page se
   // relit seule toutes les 5 s, deux minutes au plus : plus de bouton « Actualiser ».
   const attendre = !!suivieEnAttente || pertinentes.some(t => t.statut === "en_file" || t.statut === "en_cours")
+  // PLUS LONG QUE PRÉVU (v598) : passé ce délai la relecture s'arrête — l'écran le dit et rend la main, au lieu de
+  // laisser « En cours… » affiché sans fin et sans bouton.
+  const [tropLong, setTropLong] = useState(false)
+  const [tour, setTour] = useState(0) // « Actualiser » rouvre deux minutes de relecture
   useEffect(() => {
-    if (!attendre) return
+    if (!attendre) { setTropLong(false); return }
     let n = 0
-    const id = window.setInterval(() => { if (++n > 24) window.clearInterval(id); else router.refresh() }, 5000)
+    const id = window.setInterval(() => { if (++n > RELECTURES_MAX) { window.clearInterval(id); setTropLong(true) } else router.refresh() }, 5000)
     return () => window.clearInterval(id)
-  }, [attendre, router])
+  }, [attendre, router, tour])
   if (!pertinentes.length && !suivieEnAttente) return null
   async function confirmer(id: string) {
     setEnCours(id)
@@ -467,6 +474,12 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, padding: "6px 12px 10px", fontSize: 13, color: MUTED }}>
           Publication prise en compte : si elle touche une fermeture, vos horaires ou une soirée, la préparation apparaît ici.
+        </p>
+      )}
+      {tropLong && attendre && (
+        <p role="status" data-trop-long style={{ margin: 0, padding: "6px 12px 10px", fontSize: 13, color: MUTED, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          C&apos;est plus long que prévu. La préparation continue de son côté : rien n&apos;est perdu.
+          <Button size="sm" variant="secondary" onClick={() => { setTropLong(false); setTour(t => t + 1); router.refresh() }}>Actualiser</Button>
         </p>
       )}
       <ul style={{ margin: "6px 0 0", padding: 0, listStyle: "none" }}>
