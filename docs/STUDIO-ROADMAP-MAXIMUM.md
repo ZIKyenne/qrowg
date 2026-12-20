@@ -124,7 +124,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Correction : signaler la panne au composant ; `BoucleEcran` garde sa dernière liste.
 - Fait quand : un banc simule l'erreur à la relecture et retrouve les annonces précédentes.
 
-**A4 — Un fichier « prêt » dont l'objet a disparu se refait.** *(S, seul)*
+**A4 — Un fichier « prêt » dont l'objet a disparu se refait.** *(S, seul)* — **fait, v600** (la ligne passe en échec à la lecture ratée ; `_relancer` reste sans lecteur, il n'en a plus besoin)
 - Constat : `api/studio/fichier/route.ts:49` répond « Relancez l'export », mais `assurerExport` rend la main dès que la ligne est « prêt » et son paramètre `_relancer` n'est lu nulle part (`moteur.ts:356, 374`).
 - Ce que subit le gérant : une erreur à chaque téléchargement, jusqu'à ce qu'il modifie l'annonce.
 - Correction : sur un échec de lecture, passer la ligne en échec ; brancher `_relancer`.
@@ -175,7 +175,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `EditeurStudio.tsx:162, 176-178` contre `PanneauPublier.tsx:128, 216` — avec un essai ouvert, on peut aller sur Publier : grand aperçu dans le style essayé, fichiers dans l'ancien.
 - Correction : quitter l'onglet Style clôt l'essai (avec la question « Garder ce style ? »).
 
-**B5 — L'enregistrement retente seul, et l'interface dit la vérité.** *(M, seul)*
+**B5 — L'enregistrement retente seul, et l'interface dit la vérité.** *(M, seul)* — **fait, v602 pour la reprise au retour du réseau ; le délai croissant et les cinq phrases restent à faire**
 - Constat : `useSauvegardeAuto.ts:8, 57` — après une coupure réseau, rien n'est retenté tant que le gérant ne modifie rien ; cinq phrases continuent d'affirmer « vos changements s'enregistrent » (`PanneauPublier.tsx:67`, `PanneauStyle.tsx:66, 121`, `DecisionsDuProjet.tsx:40`, `EditeurStudio.tsx:549`).
 - Correction : retenter au retour du réseau puis avec un délai croissant ; ces phrases lisent l'état réel ; un indicateur permanent dans l'en-tête (« Enregistré » / « Enregistrement… » / « Non enregistré — Réessayer »).
 - Fait quand : un banc coupe le réseau, le rétablit, et voit l'enregistrement partir seul.
@@ -359,7 +359,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `rendreFichier.tsx:48-62, 71` — photo de plus de 6 Mo ou stockage lent : l'aperçu la montre, le fichier sort sans elle, marqué « prêt ».
 - Correction : échec avec la phrase « La photo n'a pas pu être chargée » ; contrôle du poids à l'import, côté serveur aussi.
 
-**G3 — « En cours ailleurs » n'est plus compté comme un échec.** *(S, seul)*
+**G3 — « En cours ailleurs » n'est plus compté comme un échec.** *(S, seul)* — **fait, v601**
 - `moteur.ts:377`, `useFichiers.ts:79` : après un rendu coupé, « Préparer » ne fait rien pendant trois minutes et affiche « n'ont pas pu être préparés ».
 
 **G4 — Le plafond de préparation se dit.** *(S, seul)*
