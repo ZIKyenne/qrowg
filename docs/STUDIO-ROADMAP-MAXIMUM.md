@@ -142,7 +142,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `actions.ts:468-481`, `moteur.ts:292-333` — supprimer une soirée venue de la page, puis corriger l'heure sur la page, recrée l'annonce.
 - Décision attendue : pour une annonce venue de la page, « Supprimer » devient-il « Ne plus suivre cette soirée » (trace gardée), ou la suppression reste-t-elle définitive avec la trace d'une clé supprimée ? Je recommande la première : elle dit ce qui se passe.
 
-**A8 — L'aperçu de « Créer » ne montre plus ce qui ne sera pas dans le fichier.** *(S, seul)*
+**A8 — L'aperçu de « Créer » ne montre plus ce qui ne sera pas dans le fichier.** *(S, seul)* — **fait, v606** (les textes d'exemple ne sont pas estompés : cela demanderait de toucher au rendu)
 - Constat : `CreerUneAnnonce.tsx:178-179, 197` — un champ facultatif vide garde son exemple (« Entrée libre ») dans l'aperçu, mais pas dans le fichier.
 - Correction : l'exemple ne reste que pour les champs obligatoires ; les textes d'exemple sont estompés, et la légende le dit.
 
@@ -157,7 +157,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 
 ### Étape B — Ne plus rien perdre
 
-**B1 — Les onglets de l'accueil gardent leur état.** *(M, seul)*
+**B1 — Les onglets de l'accueil gardent leur état.** *(M, seul)* — **fait, v605** (onglets gardés montés et masqués ; l'avertissement avant de quitter des réglages modifiés n'a plus d'objet, rien n'étant jeté)
 - Constat : `StudioAccueil.tsx:186-189` monte chaque onglet sous condition. Passer de Créer à Styles pour regarder un style, puis revenir, vide le formulaire. Le bouton « Changer de style » des Réglages change d'onglet et jette donc les réglages non enregistrés.
 - Correction : remonter la saisie de Créer et l'état des Réglages dans `StudioAccueil` (ou garder les onglets montés et masqués) ; avertir avant de quitter des réglages modifiés.
 - Fait quand : un banc saisit, change d'onglet, revient, et retrouve la saisie.

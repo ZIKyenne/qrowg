@@ -262,6 +262,10 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v604 — Studio : un geste à la fois sur « C'est publié » et sur les conflits** (fait en autonomie ; suite du chantier G5). « C'est publié », son « Annuler », « Garder le texte de la page » et « Garder ma correction » partaient sans état d'attente : deux touchers envoyaient deux fois la décision. Une garde commune refuse le second envoi tant que le premier n'est pas revenu, et le bouton touché montre qu'il attend. Banc : deux touchers pendant l'envoi = une déclaration, un refus rend le bouton. Non vu à l'écran.
 
+**v605 — Studio : les onglets de l'accueil gardent leur état** (fait en autonomie ; chantier B1). Chaque onglet se montait sous condition : passer de « Créer » à « Modèles » pour regarder un style, puis revenir, vidait le formulaire ; « Changer de style » depuis les Réglages jetait les réglages non enregistrés. « Créer » et « Réglages » restent maintenant montés une fois ouverts, simplement masqués (rien n'est monté avant la première visite, la démonstration comprise). Banc `ongletsQuiGardent` : saisie, détour par « Modèles », retour, la saisie est là — pour « Créer » et pour « Réglages ». Non vu à l'écran ; un rechargement de la page vide toujours la saisie (chantier B6).
+
+**v606 — Studio : l'aperçu de « Créer » ne montre plus ce qui manquera au fichier** (fait en autonomie ; chantier A8). Un champ facultatif laissé vide gardait son exemple (« Entrée libre ») dans l'aperçu, sous la légende « Aperçu exact du fichier », alors que le fichier ne le portait pas. Tant que rien n'est écrit, l'exemple entier reste (on voit le style) ; dès qu'on écrit, les facultatifs vides quittent l'aperçu et seuls les obligatoires encore vides gardent leur exemple. La légende dit lequel des deux cas on regarde. Banc : `saisiePourLApercu`, deux cas. Non vu à l'écran ; légendes de ma main, à relire.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
