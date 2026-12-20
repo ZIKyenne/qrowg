@@ -21,7 +21,7 @@ vi.mock("@/app/dashboard/studio/actions", () => ({
 }))
 
 import { EditeurStudio } from "./EditeurStudio"
-import { DELAI_PREPARATION } from "./useFichiers"
+import { DELAI_PREPARATION, bilanDeLaPreparation } from "./useFichiers"
 import { ToastProvider } from "@/components/Toast"
 import { casDeLEditeur, JOUR_DU_BANC } from "@/app/e2e-harness/studio/fixtures"
 
@@ -110,4 +110,14 @@ describe("les fichiers se préparent tout seuls", () => {
     await patienter(DELAI_PREPARATION + 600)
     expect(actions.exporter).not.toHaveBeenCalled()
   }, 30000)
+})
+
+describe("« en cours ailleurs » n'est pas un échec (v601)", () => {
+  it("le bilan d'une préparation : l'échec d'abord, puis ce qui se rend encore, sinon « tout est prêt »", () => {
+    expect(bilanDeLaPreparation(0, 0, false)).toEqual({ ton: "success", phrase: "Tous les fichiers sont prêts" })
+    expect(bilanDeLaPreparation(0, 1, false)).toEqual({ ton: "success", phrase: "1 fichier est encore en préparation : il arrive d'ici quelques minutes." })
+    expect(bilanDeLaPreparation(0, 3, true).phrase).toBe("3 fichiers sont encore en préparation : ils arrivent d'ici quelques minutes.")
+    expect(bilanDeLaPreparation(1, 2, false)).toEqual({ ton: "error", phrase: "1 fichier n'a pas pu être préparé. Réessayez dans un instant." })
+    expect(bilanDeLaPreparation(2, 0, true).phrase).toBe("2 fichiers n'ont pas pu être produits. Réessayez dans un instant.")
+  })
 })

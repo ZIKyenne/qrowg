@@ -62,7 +62,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     occupe.current = true
     if (!auto) onEnCours(o.relancer ? "tout" : "manquants")
     setPrepa({ fait: 0, total: aFaire.length, auto })
-    let ko = 0, fait = 0
+    let ko = 0, fait = 0, ailleurs = 0
     for (const { f, n } of aFaire) {
       // La création a changé pendant qu'on préparait : ces fichiers-là ne serviraient plus.
       if (versionCourante.current !== v) break
@@ -76,7 +76,9 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
         if (auto || r) break
         continue
       }
-      if (r.export.statut !== "pret") ko++
+      // « En cours » : un autre traitement rend déjà ce fichier (v601) — ce n'est pas un échec.
+      if (r.export.statut === "en_cours") ailleurs++
+      else if (r.export.statut !== "pret") ko++
       poser(f, n, v, r.export)
       setPrepa({ fait: ++fait, total: aFaire.length, auto })
     }
@@ -84,11 +86,19 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     setPrepa(null)
     if (auto) return
     onEnCours(null)
-    if (ko) toast.error(`${ko} fichier(s) n'ont pas pu être ${o.relancer ? "produits" : "préparés"}. Réessayez dans un instant.`)
-    else toast.success("Tous les fichiers sont prêts")
+    const b = bilanDeLaPreparation(ko, ailleurs, !!o.relancer)
+    toast[b.ton](b.phrase)
   }
 
   return { exports, prepa, produire, preparer }
+}
+
+/** Ce que l'on dit à la fin d'une préparation demandée : un échec d'abord, puis ce qui se rend encore ailleurs (v601). */
+export function bilanDeLaPreparation(ko: number, ailleurs: number, relancer: boolean): { ton: "error" | "success"; phrase: string } {
+  const n = (k: number) => (k > 1 ? `${k} fichiers` : "1 fichier")
+  if (ko) return { ton: "error", phrase: `${n(ko)} ${ko > 1 ? "n'ont" : "n'a"} pas pu être ${relancer ? (ko > 1 ? "produits" : "produit") : ko > 1 ? "préparés" : "préparé"}. Réessayez dans un instant.` }
+  if (ailleurs) return { ton: "success", phrase: `${n(ailleurs)} ${ailleurs > 1 ? "sont" : "est"} encore en préparation : ${ailleurs > 1 ? "ils arrivent" : "il arrive"} d'ici quelques minutes.` }
+  return { ton: "success", phrase: "Tous les fichiers sont prêts" }
 }
 
 /** Le déclencheur : dès que c'est permis et qu'il manque des fichiers, après un court calme. */
