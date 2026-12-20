@@ -41,6 +41,8 @@ export function PanneauStyle(p: {
   dupliquer: () => void
   /** La copie est en route : le bouton attend (v597). */
   copieEnCours?: boolean
+  /** « Prendre ce style » est parti (v609). */
+  modeleEnCours?: boolean
   /** Les faits tels que l'éditeur les a en main, et de quoi les changer (libertés : enregistrées et annulables comme un texte). */
   faitsLocaux: Record<string, string>; onFaits: (faits: Record<string, string>) => void
 }) {
@@ -74,7 +76,7 @@ export function PanneauStyle(p: {
               <div role="status" style={{ fontSize: 13 }}>
                 <p style={{ margin: "0 0 8px" }}>Essai du style « {essai.nom} ». Le texte est repris tel quel. {perdues.length ? `${perdues.length} retouche(s) de mise en page seront à refaire.` : "Aucune retouche ne sera perdue."}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <Button size="sm" onClick={() => { p.confirmerModele(); setStyles(false) }}>Prendre ce style</Button>
+                  <Button size="sm" loading={!!p.modeleEnCours} onClick={() => { p.confirmerModele(); setStyles(false) }}>Prendre ce style</Button>
                   <Button size="sm" variant="ghost" onClick={() => p.onVersModele(null)}>Garder l&apos;actuel</Button>
                 </div>
               </div>
