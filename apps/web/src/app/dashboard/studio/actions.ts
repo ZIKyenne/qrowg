@@ -35,6 +35,7 @@ import { BUCKET } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
 import { type Refus, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
+import { surLaLigneLue } from "@/lib/studio/verrou"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 export type { EtatProjetVu } from "./ecriture"
 
@@ -455,8 +456,9 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
   const { e, p } = o
   const intitule = nettoyerIntitule(nom)
   if (intitule === null) return { ok: false, phrase: `Le nom : ${INTITULE_MAX} signes au plus.` }
-  // Verrou de version : des faits écrits entre la lecture et ici ne sont pas écrasés.
-  const { data, error } = await e.admin.from("studio_projets").update({ faits: faitsRenommes(p.faits ?? {}, intitule) }).eq("id", p.id).eq("version", p.version).select("id")
+  // Verrou de la ligne lue (v616) : des faits écrits entre la lecture et ici ne sont pas écrasés — même une légende,
+  // qui ne change pas de version. Et le renommage remet `maj_le` à l'heure, pour que l'inverse tienne aussi.
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ faits: faitsRenommes(p.faits ?? {}, intitule), maj_le: new Date().toISOString() }), p).select("id")
   if (error) return REFUS_RESEAU
   if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
   revalidatePath("/dashboard/studio")

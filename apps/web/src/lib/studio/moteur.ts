@@ -45,6 +45,7 @@ import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { signalerErreur } from "@/lib/erreursProd"
+import { surLaLigneLue } from "./verrou"
 
 type Base = any
 export const BUCKET = "studio-exports"
@@ -211,7 +212,7 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
 
 // ── 2. Les projets ───────────────────────────────────────────────────────────
 
-const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat, a_confirmer, alcool, relu_version"
+const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat, a_confirmer, alcool, relu_version, maj_le"
 
 const ISO_JOUR = /^\d{4}-\d{2}-\d{2}$/
 
@@ -332,8 +333,8 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
       await assurerSupports(admin, cree.id, userId, formats, projet.version, projet)
       return cree.id
     }
-    const { data: maj } = await admin.from("studio_projets").update({ ...versLigne(projet), maj_le: new Date().toISOString() })
-      .eq("id", ligne.id).eq("version", ligne.version).select("id")
+    // v616 : la ligne telle que lue — une légende écrite entre-temps (sans changer de version) n'est pas effacée.
+    const { data: maj } = await surLaLigneLue(admin.from("studio_projets").update({ ...versLigne(projet), maj_le: new Date().toISOString() }), ligne).select("id")
     if (!maj?.length) continue // modifié entre-temps (Studio ou autre tâche) : on relit
     await assurerSupports(admin, ligne.id, userId, formats, projet.version, projet)
     return ligne.id

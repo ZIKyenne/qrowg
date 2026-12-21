@@ -889,6 +889,29 @@ describe("Studio — gérer ses créations (v527)", () => {
     expect(projet()!.faits.intitule).toBeUndefined()
   })
 
+  // B10 (v616) : la légende et le nom s'écrivent SANS changer de version ; le verrou de version seul les laissait s'écraser.
+  it("renommer pendant qu'une légende s'écrit (même version) : refusé, la légende reste ; le renommage remet maj_le à l'heure", async () => {
+    banc.session = ALICE
+    Object.assign(projet()!, { maj_le: "2026-12-20T10:00:00.000Z" })
+    banc.avantMaj = { table: "studio_projets", faire: () => { Object.assign(projet()!, { faits: { ...projet()!.faits, legende: "Écrite ailleurs" }, maj_le: "2026-12-20T10:00:01.000Z" }) } }
+    expect(await renommerProjet(P, "Noël")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Réessayez/) })
+    expect(projet()).toMatchObject({ version: 1, faits: { legende: "Écrite ailleurs" } })
+    expect(projet()!.faits.intitule).toBeUndefined()
+    expect(await renommerProjet(P, "Noël")).toMatchObject({ ok: true })
+    expect(projet()!.maj_le).not.toBe("2026-12-20T10:00:01.000Z")
+  })
+
+  it("enregistrer une légende pendant qu'on renomme depuis la liste (même version) : refusé avec la version distante, le nom reste", async () => {
+    banc.session = ALICE
+    Object.assign(projet()!, { maj_le: "2026-12-20T10:00:00.000Z" })
+    const avecLegende = faitsAvecLegende("fermeture", projet()!.faits, "Ma légende à moi", [])
+    banc.avantMaj = { table: "studio_projets", faire: () => { Object.assign(projet()!, { faits: { ...projet()!.faits, intitule: "Noël" }, maj_le: "2026-12-20T10:00:01.000Z" }) } }
+    const r = await enregistrerProjet(P, 1, { faits: avecLegende })
+    expect(r).toMatchObject({ ok: false, conflit: { faits: { intitule: "Noël" } } })
+    expect(projet()).toMatchObject({ version: 1, faits: { intitule: "Noël" } })
+    expect(projet()!.faits.legende).toBeUndefined()
+  })
+
   it("dupliquer : la copie porte le nom de l'original suivi de « (copie) »", async () => {
     banc.session = ALICE
     const r = await dupliquerProjet(P)

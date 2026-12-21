@@ -12,6 +12,7 @@ import "server-only"
 
 import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
 import { assurerSupports } from "@/lib/studio/moteur"
+import { surLaLigneLue } from "@/lib/studio/verrou"
 import { modele, faitValide, idsDesElements } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, etatDuProjet, type Projet } from "@/lib/studio/projets"
 import { LEGENDE_MAX, rangerLaLegende } from "@/lib/studio/legendePerso"
@@ -134,7 +135,7 @@ export async function noterCorrectionDeDate(e: Espace, p: Record<string, any>, v
  * L'écriture garde le verrou de version (rien n'est écrasé à l'aveugle).
  */
 export async function ecrireLaLegende(e: Espace, p: Record<string, any>, versionAttendue: number, faits: Record<string, unknown>): Promise<ReponseProjet> {
-  const { data, error } = await e.admin.from("studio_projets").update({ faits, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ faits, maj_le: new Date().toISOString() }), p, versionAttendue).select("*")
   if (error) return REFUS_RESEAU
   if (data?.length) return { ok: true, projet: vue(data[0]) }
   const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
@@ -145,8 +146,7 @@ export async function ecrireProjet(e: Espace, p: Record<string, any>, versionAtt
   // L'état n'est jamais saisi : il se calcule (conflit, retrait, date à confirmer, relecture).
   const fusion = { conflits: [], a_confirmer: [], ...p, ...patch, version: versionAttendue + 1 } as unknown as Projet
   patch = { ...patch, etat: etatDuProjet(fusion) }
-  const { data, error } = await e.admin.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() })
-    .eq("id", p.id).eq("version", versionAttendue).select("*")
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ ...patch, version: versionAttendue + 1, maj_le: new Date().toISOString() }), p, versionAttendue).select("*")
   if (error) return REFUS_RESEAU
   if (!data?.length) {
     const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
