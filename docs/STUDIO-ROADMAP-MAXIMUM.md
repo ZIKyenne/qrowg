@@ -443,7 +443,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J2 — Deux ou trois rendus à la fois.** *(M, seul)* `moteur.ts:428-430`, `useFichiers.ts:66` : tout est en série. Six formats attendent l'un derrière l'autre.
 
-**J3 — Un seul rechargement par lot.** *(S, seul)* `actions.ts:316` : chaque fichier préparé recharge toute la page (six formats = six rechargements d'une dizaine de requêtes).
+**J3 — Un seul rechargement par lot.** *(S, seul)* — **fait, v629** (gain non mesuré en conditions réelles) `actions.ts:316` : chaque fichier préparé recharge toute la page (six formats = six rechargements d'une dizaine de requêtes).
 
 **J4 — Un enregistrement automatique léger.** *(M, seul)* Dix à douze allers-retours en base toutes les 2,5 s de frappe (`espace.ts:31-57`, `ecriture.ts:42-157`) ; la formule du compte est lue jusqu'à trois fois par action.
 
