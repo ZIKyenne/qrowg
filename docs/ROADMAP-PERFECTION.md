@@ -314,6 +314,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v630 — Studio : les raccourcis ne restent pas actifs hors de vue** (fait en autonomie ; chantier I7). Un élément choisi dans l'onglet « Style » le restait quand on passait à « Texte » ou « Publier » : les flèches le déplaçaient sans qu'on le voie, et la page ne défilait plus au clavier. Quitter l'onglet lâche l'élément, et les raccourcis de déplacement ne valent que dans cet onglet. Banc : élément choisi, changement d'onglet, flèche — rien ne bouge et la page garde ses flèches ; contre-épreuve faite (sans le correctif, le test échoue). Non vu à l'écran.
 
+**v631 — Studio : un échec de préparation dit sa cause, et ouvre une issue s'il revient** (fait en autonomie ; chantier E6, fin). Sur l'accueil, « La préparation a échoué. Relancez » ne disait jamais pourquoi, même répété. La cause enregistrée avec la tâche est maintenant dite en clair, par la même traduction que les fichiers (v623 : délai, stockage, poids, photo illisible, sinon « erreur inattendue ») — jamais le message brut. Relancée depuis cet écran et toujours en échec, la ligne ajoute « Toujours en échec ? Écrivez-nous » vers /contact. Le compte des relances vit dans l'écran (pas de colonne de plus) : il repart de zéro à l'ouverture suivante. Banc : la cause traduite, pas d'issue au premier échec, l'issue après une relance ; les doubles des actions de ce banc passent par l'alias (un `Proxy` rendait un double neuf à chaque accès). Non vu à l'écran.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.

@@ -309,7 +309,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **E5 — Un seul sélecteur de page.** *(S, seul)* — **fait, v626** (en saisie à la main, « Aux couleurs de » reste pour offrir « Aucune page », synchronisé avec l'en-tête)
 - Constat : `StudioAccueil.tsx:137`, `CreerUneAnnonce.tsx:73, 183-188` — deux sélecteurs qui ne se suivent pas.
 
-**E6 — Les états qui durent disent qu'ils durent.** *(S, seul)* — **fait, v598 pour la relecture qui s'arrête ; la cause d'un échec reste à faire**
+**E6 — Les états qui durent disent qu'ils durent.** *(S, seul)* — **fait, v598 (relecture qui s'arrête) et v631 (cause d'un échec, « Écrivez-nous » après une relance)**
 - `StudioAccueil.tsx:416-421` : la relecture automatique s'arrête après deux minutes sans rien dire, « En cours… » reste affiché. Après le délai : « Plus long que prévu — Actualiser ».
 - `StudioAccueil.tsx:463` : un échec dit « La préparation a échoué. Relancez » sans cause, même répété. Au deuxième échec, une issue : « Écrivez-nous ».
 
