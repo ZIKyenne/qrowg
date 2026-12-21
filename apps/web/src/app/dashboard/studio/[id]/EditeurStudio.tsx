@@ -239,7 +239,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const dernierGeste = useRef<{ id: string; quoi: string; t: number } | null>(null)
   const surTouche = useRef<(e: KeyboardEvent) => void>(() => {})
   surTouche.current = e => {
-    const c = commandeDe({ key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, shift: e.shiftKey, alt: e.altKey, dansUnChamp: estUnChamp(document.activeElement), fenetreOuverte: uneFenetreEstOuverte(), selection: !!selection && !versModele })
+    const c = commandeDe({ key: e.key, ctrl: e.ctrlKey, meta: e.metaKey, shift: e.shiftKey, alt: e.altKey, dansUnChamp: estUnChamp(document.activeElement), fenetreOuverte: uneFenetreEstOuverte(), selection: !!selection && !versModele && panneau === "mise_en_page" })
     if (!c) return
     e.preventDefault()
     if (c.quoi === "enregistrer") { if (modifie && depart.actif) void enregistrer() }
@@ -333,7 +333,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     if (!prendre) setVersModele(null)
     setQuestionDuStyle(null); setPanneau(vers)
   }
-  useEffect(() => { if (panneau !== "mise_en_page") setVersModele(null) }, [panneau])
+  // I7 : la sélection ne survit pas à l'onglet — les flèches déplaçaient un élément qu'on ne voyait plus.
+  useEffect(() => { if (panneau !== "mise_en_page") { setVersModele(null); setSelection(null) } }, [panneau])
 
   // UNE COPIE PAR GESTE (v597) : sans état d'attente, deux touchers faisaient deux copies.
   const copieEnVol = useRef(false)

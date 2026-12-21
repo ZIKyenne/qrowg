@@ -142,6 +142,19 @@ describe("le clavier", () => {
     expect(place("titre").top, "Ctrl+Maj+Z rétablit").toBeGreaterThan(depart.top)
   })
 
+  it("I7 : changer d'onglet lâche l'élément — les flèches ne déplacent plus ce qu'on ne voit pas", async () => {
+    await monter("pret")
+    await choisir("titre")
+    expect(hote.querySelector("[data-prise]")).toBeTruthy()
+    const depart = place("titre")
+    const onglet = (nom: string) => [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === nom)!
+    await act(async () => { onglet("Texte").click() }); await attendre()
+    expect(hote.querySelector("[data-prise]"), "plus rien de choisi").toBeNull()
+    const ev = await touche("ArrowDown")
+    expect(ev.defaultPrevented, "la page garde ses flèches").toBe(false)
+    expect(place("titre"), "le titre n'a pas bougé").toEqual(depart)
+  })
+
   it("Échap lâche l'élément, un toucher à côté aussi ; + agrandit", async () => {
     await monter("pret")
     await choisir("titre")
