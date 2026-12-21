@@ -351,11 +351,11 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 ### Étape G — Fichiers et états
 
-**G1 — Un échec de fichier dit sa raison.** *(S, seul)*
+**G1 — Un échec de fichier dit sa raison.** *(S, seul)* — **fait, v623** (traduction par familles : les phrases réelles d'erreur restent à relire sur des échecs de production)
 - Constat : `PanneauPublier.tsx:232-233`, `useFichiers.ts:15-16, 72-76` — la cause est chargée mais jamais affichée ; un échec de la préparation automatique est muet.
 - Correction : la cause en clair sous la ligne, traduite (photo illisible, délai dépassé, plafond atteint).
 
-**G2 — Une photo que le serveur ne peut pas lire fait échouer le fichier, pas disparaître la photo.** *(M, seul)*
+**G2 — Une photo que le serveur ne peut pas lire fait échouer le fichier, pas disparaître la photo.** *(M, seul)* — **fait, v623 pour l'échec ; le contrôle du poids côté serveur à l'import reste à faire**
 - Constat : `rendreFichier.tsx:48-62, 71` — photo de plus de 6 Mo ou stockage lent : l'aperçu la montre, le fichier sort sans elle, marqué « prêt ».
 - Correction : échec avec la phrase « La photo n'a pas pu être chargée » ; contrôle du poids à l'import, côté serveur aussi.
 
