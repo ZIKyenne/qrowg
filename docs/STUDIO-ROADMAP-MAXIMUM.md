@@ -425,7 +425,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **I3 — Le focus visible dans la galerie.** *(S, seul)* — **fait, v632** **[à confirmer au clavier]** `GalerieDesStyles.tsx:156, 171` : `all: unset` efface le contour de focus sur toutes les cartes.
 
-**I4 — Les annonces d'état.** *(S, seul)* Un `role="status"` par ligne de tâche relu toutes les cinq secondes (`StudioAccueil.tsx:480`) ; des `role="alert"` dans un volet fermé (`DecisionsDuProjet.tsx:61-127`) ; la confirmation de suppression qui perd le focus (`GererLaCreation.tsx:128-130`).
+**I4 — Les annonces d'état.** *(S, seul)* — **fait, v633** Un `role="status"` par ligne de tâche relu toutes les cinq secondes (`StudioAccueil.tsx:480`) ; des `role="alert"` dans un volet fermé (`DecisionsDuProjet.tsx:61-127`) ; la confirmation de suppression qui perd le focus (`GererLaCreation.tsx:128-130`).
 
 **I5 — Les contrastes.** *(S, seul)* Cartes passées à 60 % d'opacité avec un texte de 12 px (environ 3,5:1) : estomper la vignette, pas le texte. Couleurs en dur de la sélection et des repères (`ApercuTactile.tsx:128, 135`) à vérifier sur un style doré ou clair : contour à double trait clair et sombre.
 
