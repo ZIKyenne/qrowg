@@ -5,6 +5,7 @@
 // commerce fictif, rien n'est enregistré.
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
+import { causeDeLEchec } from "@/lib/studio/causeDEchec"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -426,6 +427,8 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
+  /** E6 : les tâches relancées depuis cet écran — un échec qui revient après une relance ouvre une issue. */
+  const [relancees, setRelancees] = useState<ReadonlySet<string>>(() => new Set())
   const pertinentes = taches.filter(t => t.changements.some(c => USAGES_ACTIFS.includes(c.usage)))
   const suivieEnAttente = pageSuivie && !pertinentes.some(t => t.pageId === pageSuivie)
   // Tant qu'une préparation tourne (ou qu'une publication vient d'arriver), la page se
@@ -442,7 +445,8 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     return () => window.clearInterval(id)
   }, [attendre, router, tour])
   if (!pertinentes.length && !suivieEnAttente) return null
-  async function confirmer(id: string) {
+  async function confirmer(id: string, relance = false) {
+    if (relance) setRelancees(r => new Set(r).add(id))
     setEnCours(id)
     const r = await confirmerProposition(id).catch(() => null)
     setEnCours(null)
@@ -481,8 +485,8 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   const etatDe = (t: TacheVue): { phrase: string; ton: string } =>
     t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
       : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
-      : t.statut === "partiel" ? { phrase: "Une partie des visuels n'a pas pu être préparée. Relancez pour compléter.", ton: "var(--warning)" }
-      : { phrase: "La préparation a échoué. Relancez : rien n'a été envoyé.", ton: "var(--warning)" }
+      : t.statut === "partiel" ? { phrase: `Une partie des visuels n'a pas pu être préparée. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
+      : { phrase: `La préparation a échoué, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
   return (
     <div role="region" aria-labelledby="apres-publication" className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
       <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>{pertinentes.length > 0 && pertinentes.every(t => t.origine === "calendrier") && !suivieEnAttente ? "Le mois prochain approche" : "Après votre publication"}</h2>
@@ -515,7 +519,11 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
               ) : t.statut === "en_file" || t.statut === "en_cours" ? (
                 <Badge tone="neutral">En cours…</Badge>
               ) : (
-                <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Relancer</Button>
+                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  {/* E6 : relancé puis encore en échec — le même bouton ne suffit plus, une personne répond. */}
+                  {relancees.has(t.id) && enCours !== t.id && <a data-ecrivez-nous className="da-btn-link" href="/contact" style={{ fontSize: 13 }}>Toujours en échec ? Écrivez-nous</a>}
+                  <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id, true)}>Relancer</Button>
+                </span>
               )}
             </li>
           )

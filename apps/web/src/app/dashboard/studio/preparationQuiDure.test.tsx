@@ -13,11 +13,16 @@ const routeur = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn(), replace: vi
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => routeur, useSearchParams: () => new URLSearchParams(), usePathname: () => "/dashboard/studio" }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
-vi.mock("./actions", () => new Proxy({}, { get: (_c, k) => (k === "then" ? undefined : vi.fn()) }))
-vi.mock("./actionsDuCompte", () => new Proxy({}, { get: (_c, k) => (k === "then" ? undefined : vi.fn()) }))
+vi.mock("@/app/dashboard/studio/actions", () => new Proxy({}, { get: (_c, k) => (k === "then" ? undefined : vi.fn()) }))
+const compteDouble = vi.hoisted(() => ({ confirmerProposition: vi.fn() }))
+vi.mock("@/app/dashboard/studio/actionsDuCompte", () => {
+  const rien = () => vi.fn(async () => ({ ok: false as const, phrase: "banc" }))
+  return { confirmerProposition: compteDouble.confirmerProposition, creerManuellement: rien(), preparerDepuisLaPage: rien(), soireesDeMaPage: vi.fn(async () => ({ ok: true as const, soirees: [] })), envoyerLeRecap: rien(), renvoyerConfirmation: rien(), enregistrerPreferences: rien(), delierInstagram: rien() }
+})
 
 import { StudioAccueil } from "./StudioAccueil"
 import { ToastProvider } from "@/components/Toast"
+import { CAUSE_INCONNUE } from "@/lib/studio/causeDEchec"
 import { CREATIONS, IDENTITE, JOUR_DU_BANC, PAGES, PREFERENCES, TACHES_EXEMPLE } from "@/app/e2e-harness/studio/fixtures"
 
 let racine: Root, hote: HTMLDivElement
@@ -62,5 +67,23 @@ describe("une préparation qui dure le dit (v598)", () => {
     await avancer(30 * 5000)
     expect(routeur.refresh).not.toHaveBeenCalled()
     expect(message()).toBeNull()
+  })
+})
+
+describe("un échec de préparation dit sa cause, et ouvre une issue s'il revient (E6)", () => {
+  it("la cause en clair sous l'échec ; relancé et toujours en échec : « Écrivez-nous »", async () => {
+    // TACHES_EXEMPLE porte une préparation en échec, au message brut « Rendu interrompu ».
+    await monter()
+    expect(hote.textContent).toContain(`La préparation a échoué, rien n'a été envoyé. ${CAUSE_INCONNUE}`)
+    expect(hote.textContent).not.toMatch(/Rendu interrompu/)
+    expect(hote.querySelector("[data-ecrivez-nous]"), "pas au premier échec").toBeNull()
+    compteDouble.confirmerProposition.mockResolvedValue({ ok: true })
+    const relancer = [...hote.querySelectorAll("button")].find(b => b.textContent === "Relancer")!
+    await act(async () => { relancer.click() })
+    expect(compteDouble.confirmerProposition).toHaveBeenCalledWith("t3")
+    // La relecture rend la même tâche, toujours en échec : une issue s'ajoute au bouton.
+    const lien = hote.querySelector<HTMLAnchorElement>("[data-ecrivez-nous]")
+    expect(lien?.getAttribute("href")).toBe("/contact")
+    expect(lien?.textContent).toMatch(/Écrivez-nous/)
   })
 })
