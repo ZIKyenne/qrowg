@@ -306,7 +306,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **E4 — Revenir de l'éditeur ramène sur ses annonces.** *(S, seul)* — **fait, v595**
 - Constat : `StudioAccueil.tsx:110-123` — après une création, « ← Studio » ramène sur l'onglet Créer, vide.
 
-**E5 — Un seul sélecteur de page.** *(S, seul)*
+**E5 — Un seul sélecteur de page.** *(S, seul)* — **fait, v626** (en saisie à la main, « Aux couleurs de » reste pour offrir « Aucune page », synchronisé avec l'en-tête)
 - Constat : `StudioAccueil.tsx:137`, `CreerUneAnnonce.tsx:73, 183-188` — deux sélecteurs qui ne se suivent pas.
 
 **E6 — Les états qui durent disent qu'ils durent.** *(S, seul)* — **fait, v598 pour la relecture qui s'arrête ; la cause d'un échec reste à faire**
