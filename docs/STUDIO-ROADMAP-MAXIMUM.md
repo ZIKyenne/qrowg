@@ -374,7 +374,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G7 — L'import de photo montre où il en est.** *(S, seul)* — **en partie, v627** (étapes et annulation ; retirer une photo importée de la liste attend une vérification serveur : aucune création ne doit la porter)
 - `ChoixDeLaPhoto.tsx:44-52` : « Préparation de la photo… » puis « Envoi… », annulable ; une photo importée peut être retirée de la liste.
 
-**G8 — Le conflit entre deux écrans dit ce qui diffère.** *(M, seul)*
+**G8 — Le conflit entre deux écrans dit ce qui diffère.** *(M, seul)* — **fait, v628** (les écarts sont nommés ; ils ne sont pas montrés valeur par valeur)
 - `EditeurStudio.tsx:168, 533-538` : « Des changements non enregistrés existent » ne dit ni lesquels ni ce que « reprendre » écrase. `ecartsEntre` (`parcours.ts`) sait nommer les champs.
 
 **G9 — Les papiers se téléchargent comme le reste.** *(S, seul)* — **fait, v617**
