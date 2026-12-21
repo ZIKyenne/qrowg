@@ -10,13 +10,13 @@ import { createRoot, type Root } from "react-dom/client"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn(), support: vi.fn() }))
+const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn(), support: vi.fn(), alcool: vi.fn() }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
 vi.mock("@/app/dashboard/studio/actions", () => ({
   enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
-  marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: actions.support,
+  marquerRelu: vi.fn(), declarerAlcool: actions.alcool, prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: actions.support,
   trancherConflit: vi.fn(), dupliquerProjet: actions.dupliquer, choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
 
@@ -244,28 +244,29 @@ describe("un geste à la fois (v604)", () => {
 })
 
 describe("le texte en attente survit au changement de style (v609)", () => {
-  it("un texte tapé pendant l'essai d'un style n'est pas écrasé quand on prend le style : il part ensuite, sur la nouvelle version", async () => {
+  it("un texte tapé avant l'essai d'un style part d'abord (le choix des styles attend), et prendre le style ne l'efface pas", async () => {
     await monter()
-    actions.modele.mockImplementation(async (_id: string, v: number, mid: string) => accepte(v + 1, { modele_id: mid }))
+    actions.enregistrer.mockImplementation(async (_id: string, v: number, c: { faits: Record<string, string> }) => accepte(v + 1, { faits: c.faits }))
+    actions.modele.mockImplementation(async (_id: string, v: number, mid: string) => accepte(v + 1, { modele_id: mid, faits: { ...depart.faits, titre: "Titre tapé avant l'essai" } }))
     const tab = (nom: string) => [...hote.querySelectorAll<HTMLElement>('[role="tab"], button')].find(b => b.textContent?.trim() === nom)
-    await cliquer(tab("Style"))
-    await cliquer(bouton("Changer de style"))
-    await cliquer([...hote.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(b => b.getAttribute("aria-checked") === "false"))
-    // L'essai est ouvert : on passe sur « Texte » et on écrit.
     await cliquer(tab("Texte"))
     const champ = () => [...hote.querySelectorAll<HTMLInputElement>('input[type="text"], input:not([type])')].find(e => !e.disabled && !e.readOnly && e.value === depart.faits.titre)
     const c = champ()
     expect(c, "le champ du titre").toBeTruthy()
-    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(c, "Titre tapé pendant l'essai"); c!.dispatchEvent(new Event("input", { bubbles: true })) })
-    await patienter(DELAI_AUTO + 300)
-    expect(actions.enregistrer, "suspendu pendant l'essai").not.toHaveBeenCalled()
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(c, "Titre tapé avant l'essai"); c!.dispatchEvent(new Event("input", { bubbles: true })) })
     await cliquer(tab("Style"))
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer, "le texte part d'abord").toHaveBeenCalledTimes(1)
+    expect(actions.enregistrer.mock.calls[0][2].faits.titre).toBe("Titre tapé avant l'essai")
+    await cliquer(bouton("Changer de style"))
+    await cliquer([...hote.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(b => b.getAttribute("aria-checked") === "false"))
     await cliquer(bouton("Prendre ce style"))
     expect(actions.modele).toHaveBeenCalledTimes(1)
+    expect(actions.modele.mock.calls[0][1], "sur la version qui porte le texte").toBe(depart.version + 1)
+    await cliquer(tab("Texte"))
+    expect([...hote.querySelectorAll<HTMLInputElement>("input")].some(e => e.value === "Titre tapé avant l'essai"), "le texte est toujours là").toBe(true)
     await patienter(DELAI_AUTO + 300)
-    expect(actions.enregistrer, "le texte part après le style").toHaveBeenCalledTimes(1)
-    expect(actions.enregistrer.mock.calls[0][1], "sur la nouvelle version").toBe(depart.version + 1)
-    expect(actions.enregistrer.mock.calls[0][2].faits.titre).toBe("Titre tapé pendant l'essai")
+    expect(actions.enregistrer, "rien à renvoyer").toHaveBeenCalledTimes(1)
   }, 30000)
 })
 
@@ -312,5 +313,69 @@ describe("un compte sans Studio ne tape plus dans le vide (v612)", () => {
     for (const e of champs) expect(e.readOnly).toBe(true)
     await patienter(DELAI_AUTO + 300)
     expect(actions.enregistrer).not.toHaveBeenCalled()
+  }, 30000)
+})
+
+describe("l'essai d'un style ne quitte pas l'onglet Style (v613)", () => {
+  it("aller sur Texte ou Publier pendant l'essai pose la question : fermer la garde, « Garder l'actuel » la clôt, « Prendre ce style » le prend", async () => {
+    await monter()
+    actions.modele.mockImplementation(async (_id: string, v: number, mid: string) => accepte(v + 1, { modele_id: mid }))
+    const tab = (nom: string) => [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(b => b.textContent?.trim() === nom)
+    const ouvert = () => tab("Style")?.getAttribute("aria-selected") === "true"
+    const question = () => document.querySelector("[data-question-style]")
+    const essai = () => [...hote.querySelectorAll('[role="status"]')].some(p => p.textContent?.startsWith("Essai du style"))
+    const essayer = async () => {
+      await cliquer(bouton("Changer de style"))
+      await cliquer([...hote.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(b => b.getAttribute("aria-checked") === "false"))
+      expect(essai(), "l'essai est ouvert").toBe(true)
+    }
+    await cliquer(tab("Style"))
+    await essayer()
+
+    // Fermer la question : on reste sur Style, l'essai continue.
+    await cliquer(tab("Texte"))
+    expect(question(), "la question est posée").toBeTruthy()
+    expect(ouvert()).toBe(true)
+    await act(async () => { document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })) }); await images()
+    expect(question(), "fermée").toBeFalsy()
+    expect(ouvert() && essai()).toBe(true)
+
+    // « Garder l'actuel » : l'essai est clos, on arrive sur Texte, rien n'est écrit.
+    await cliquer(tab("Texte"))
+    await cliquer([...document.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent?.includes("Garder l'actuel") && b.closest('[role="dialog"]')))
+    expect(tab("Texte")?.getAttribute("aria-selected")).toBe("true")
+    expect(essai()).toBe(false)
+    expect(actions.modele).not.toHaveBeenCalled()
+
+    // « Prendre ce style » : le style est pris, puis on arrive sur Publier.
+    await cliquer(tab("Style"))
+    await essayer()
+    await cliquer(tab("Publier"))
+    await cliquer(document.querySelector<HTMLButtonElement>("[data-prendre-le-style]")!)
+    expect(actions.modele).toHaveBeenCalledTimes(1)
+    expect(tab("Publier")?.getAttribute("aria-selected")).toBe("true")
+    expect(essai()).toBe(false)
+  }, 30000)
+})
+
+describe("la déclaration « alcool » dit ce qu'elle entraîne (v614)", () => {
+  it("le bouton ouvre une question qui nomme les trois suites ; « Annuler » ne déclare rien, « Oui » déclare une fois, sur la version vue", async () => {
+    await monter()
+    actions.alcool.mockImplementation(async (_id: string, v: number) => accepte(v + 1, { alcool: true } as Partial<Vu>))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(b => b.textContent?.trim() === "Texte"))
+    await cliquer(bouton("Cette annonce concerne de l'alcool"))
+    const question = () => document.querySelector("[data-question-alcool]")
+    expect(question()?.textContent).toMatch(/mention sanitaire/)
+    expect(question()?.textContent).toMatch(/relirez/)
+    expect(question()?.textContent).toMatch(/ne se retire pas/)
+    expect(actions.alcool, "rien au premier clic").not.toHaveBeenCalled()
+    await cliquer([...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(b => b.textContent?.trim() === "Annuler"))
+    expect(question()).toBeFalsy()
+    expect(actions.alcool).not.toHaveBeenCalled()
+    await cliquer(bouton("Cette annonce concerne de l'alcool"))
+    await cliquer(document.querySelector<HTMLButtonElement>("[data-declarer-alcool]")!)
+    expect(actions.alcool).toHaveBeenCalledTimes(1)
+    expect(actions.alcool.mock.calls[0][1]).toBe(depart.version)
+    expect(question(), "fermée une fois déclarée").toBeFalsy()
   }, 30000)
 })

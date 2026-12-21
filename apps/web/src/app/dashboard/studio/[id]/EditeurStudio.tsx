@@ -290,17 +290,20 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     router.refresh()
   }
 
+  // DIRE CE QUE LA DÉCLARATION ENTRAÎNE (v614) : elle agissait au premier clic et ne se retire pas.
+  const [questionAlcool, setQuestionAlcool] = useState(false)
   async function declarer() {
     setEnCours("alcool")
     const r = await declarerAlcool(depart.id, serveur.version).catch(() => null)
     setEnCours(null)
+    setQuestionAlcool(false)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     maj(r.projet)
     toast.success("Mention sanitaire ajoutée : relisez cette version")
   }
 
-  async function confirmerModele() {
-    if (!versModele || gesteEnVol.current) return
+  async function confirmerModele(): Promise<boolean> {
+    if (!versModele || gesteEnVol.current) return false
     // LE TEXTE EN ATTENTE SURVIT AU STYLE (v609). Pendant l'essai d'un style l'enregistrement est suspendu, mais
     // l'onglet Texte reste ouvert : ce qu'on y tapait était remplacé par l'état du serveur au moment de prendre le
     // style. Le texte modifié est gardé ; il part à l'enregistrement suivant, sur la nouvelle version.
@@ -309,10 +312,28 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     const r = await changerModeleDuProjet(depart.id, serveur.version, versModele).catch(() => null)
     gesteEnVol.current = false; setEnCours(null)
     setVersModele(null)
-    if (!r || !r.ok) { toast.error(r?.phrase ?? PHRASE_SANS_REPONSE); return }
+    if (!r || !r.ok) { toast.error(r?.phrase ?? PHRASE_SANS_REPONSE); return false }
     dansLHistoire()
     setServeur(r.projet); setLocal(l => (texteEnAttente ? { ...etatDe(r.projet), faits: l.faits } : etatDe(r.projet)))
+    return true
   }
+
+  // L'ESSAI D'UN STYLE NE QUITTE PAS L'ONGLET STYLE (v613). Ouvert, il colorait le grand aperçu de « Publier »
+  // pendant que les fichiers restaient dans l'ancien style. Quitter l'onglet pose la question ; tout autre
+  // chemin vers un autre onglet (« Corriger », « Résoudre ») clôt l'essai sans rien changer.
+  const [questionDuStyle, setQuestionDuStyle] = useState<"publier" | "texte" | null>(null)
+  function changerDOnglet(v: typeof panneau) {
+    if (versModele && v !== "mise_en_page") { setQuestionDuStyle(v); return }
+    setPanneau(v)
+  }
+  async function trancherLeStyle(prendre: boolean) {
+    const vers = questionDuStyle
+    if (!vers) return
+    if (prendre && !(await confirmerModele())) { setQuestionDuStyle(null); return }
+    if (!prendre) setVersModele(null)
+    setQuestionDuStyle(null); setPanneau(vers)
+  }
+  useEffect(() => { if (panneau !== "mise_en_page") setVersModele(null) }, [panneau])
 
   // UNE COPIE PAR GESTE (v597) : sans état d'attente, deux touchers faisaient deux copies.
   const copieEnVol = useRef(false)
@@ -387,7 +408,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         : champ(r))}
       {/* P0.1 : le repérage peut manquer (photo de bouteilles, nom de cocktail inconnu) ; la déclaration ne se retire pas. */}
       {!serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
-        <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} loading={enCours === "alcool"} onClick={declarer}>Cette annonce concerne de l&apos;alcool</Button>
+        <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => setQuestionAlcool(true)} aria-haspopup="dialog">Cette annonce concerne de l&apos;alcool</Button>
       )}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
@@ -539,6 +560,29 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     </Modal>
   )
 
+  const nomEssaye = versModele ? (modele(versModele, depart.usage)?.nom ?? "") : ""
+  const fenetreDuStyle = (
+    <Modal open={!!questionDuStyle} onClose={() => { if (enCours !== "modele") setQuestionDuStyle(null) }} title={`Garder le style « ${nomEssaye} » ?`}
+      footer={<>
+        <Button variant="ghost" disabled={enCours === "modele"} onClick={() => trancherLeStyle(false)}>Garder l&apos;actuel</Button>
+        <Button data-prendre-le-style loading={enCours === "modele"} onClick={() => trancherLeStyle(true)}>Prendre ce style</Button>
+      </>}>
+      <p data-question-style style={{ margin: 0 }}>Vous essayez « {nomEssaye} » : les fichiers sont encore dans le style « {modeleCourant.nom} ». Prenez-le pour qu&apos;ils suivent, ou gardez l&apos;actuel. Fermez cette fenêtre pour continuer l&apos;essai.</p>
+    </Modal>
+  )
+  const fenetreAlcool = (
+    <Modal open={questionAlcool} onClose={() => { if (enCours !== "alcool") setQuestionAlcool(false) }} title="Cette annonce concerne de l'alcool ?"
+      footer={<>
+        <Button variant="ghost" disabled={enCours === "alcool"} onClick={() => setQuestionAlcool(false)}>Annuler</Button>
+        <Button data-declarer-alcool loading={enCours === "alcool"} onClick={declarer}>Oui, elle en parle</Button>
+      </>}>
+      <ul data-question-alcool style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
+        <li>La mention sanitaire obligatoire s&apos;ajoute sur le visuel.</li>
+        <li>Après chaque modification, vous relirez l&apos;annonce avant de pouvoir la publier.</li>
+        <li>Cette déclaration ne se retire pas.</li>
+      </ul>
+    </Modal>
+  )
   const onglets = [{ id: "publier", label: "Publier" }, { id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }]
   const contenuPanneau = panneau === "publier" ? publier : panneau === "texte" ? texte : miseEnPage
 
@@ -602,10 +646,12 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         {entete}
         {bandeaux}
         {/* UX §4 : onglets, puis le format actif (aperçu compact), puis la liste des supports. */}
-        <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
+        <Tabs items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         {apercu}
         <div data-panneau-studio>{contenuPanneau}</div>
         {fenetreAgrandie}
+        {fenetreDuStyle}
+        {fenetreAlcool}
         {actions && !clavier && (
           <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "var(--surface-2, #121110)", borderTop: "1px solid var(--line)" }}>
             {actions}
@@ -623,11 +669,13 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
       <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 11fr) minmax(400px, 9fr)" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         {apercu}
         <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-          <Tabs items={onglets} value={panneau} onChange={v => setPanneau(v as typeof panneau)} />
+          <Tabs items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
           {contenuPanneau}
         </div>
       </div>
       {fenetreAgrandie}
+      {fenetreDuStyle}
+      {fenetreAlcool}
     </div>
   )
 }
