@@ -56,7 +56,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
         <>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, opacity: 0.75 }}>
             <span>{f.personnalisee ? "Votre légende." : "Légende proposée : modifiez-la librement."}{faits.mention && f.personnalisee && !f.perimee && !saisie.includes(faits.mention.trim()) ? " La mention sanitaire est ajoutée à la fin." : ""}</span>
-            <span style={{ whiteSpace: "nowrap" }} aria-label={`${saisie.length} signes sur ${LEGENDE_MAX}`}>{saisie.length} / {LEGENDE_MAX}</span>
+            <span style={{ whiteSpace: "nowrap" }}><span aria-hidden>{saisie.length} / {LEGENDE_MAX}</span><span className="sr-only">{saisie.length} signes sur {LEGENDE_MAX}</span></span>
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ fontSize: 12, opacity: 0.75 }}>Repartir de :</span>

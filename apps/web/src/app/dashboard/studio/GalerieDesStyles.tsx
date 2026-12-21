@@ -50,6 +50,13 @@ export const faitsDExemple = (usage: Usage, identite: Identite, modeleId = ""): 
 })
 
 /** Un aperçu exact (même scène que le fichier), à la largeur donnée. */
+
+/**
+ * I3 : un bouton sans habit, qui garde son contour de focus. `all: "unset"` en style en ligne remettait aussi
+ * `outline` à zéro — la règle globale `:focus-visible` ne pouvait plus le rendre : au clavier, aucune carte ne se voyait choisie.
+ */
+const SANS_HABIT = { appearance: "none", background: "none", border: "none", margin: 0, padding: 0, font: "inherit", lineHeight: "inherit", letterSpacing: "inherit", color: "inherit", textAlign: "left" } as const
+
 export function Apercu({ modeleId, usage, format, identite, faits, saisie, largeur }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; /** Ce qui est déjà écrit : posé sur l'exemple du style, champ par champ. */ saisie?: Record<string, string>; largeur: number }) {
   const m = modele(modeleId, usage)
   if (!m) return null
@@ -156,7 +163,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const estActuel = actuel?.id === c.id
           if (compact) return (
             <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ ...SANS_HABIT, cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
                 <span style={{ display: "flex", justifyContent: "center", padding: "6px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} />
                 </span>
@@ -171,7 +178,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
             <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
               {/* Toute l'image ouvre le détail : plus de bouton « Voir en grand » à côté. */}
               {/* UX §5 : un format principal, le même sur toutes les cartes (le post), en grand ; les autres dans le détail. */}
-              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ all: "unset", cursor: "zoom-in", display: "block", borderRadius: 10 }}>
+              <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ ...SANS_HABIT, cursor: "zoom-in", display: "block", borderRadius: 10 }}>
                 {/* La tuile : la vignette est une carte cliquable, pas un bouton dessiné. */}
                 <div style={{ display: "flex", justifyContent: "center", padding: "10px 0", background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />

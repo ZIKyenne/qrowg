@@ -59,6 +59,13 @@ describe("les libertés de base (étape 2, point 5)", () => {
     await cliquer(q('[data-accent="style"]'))
     expect(faits).toEqual({ titre: "Soirée" })
   })
+  it("les pastilles d'accent se nomment par leur couleur, jamais par leur code (I6)", async () => {
+    await monter("suisse")
+    const noms = [...hote.querySelectorAll("[data-accent^='#']")].map(b => b.getAttribute("aria-label") ?? "")
+    expect(noms.length).toBeGreaterThan(0)
+    for (const n of noms) expect(n).toMatch(/^[a-zéè]+( (foncé|clair))?( \d)?$/)
+    expect(new Set(noms).size).toBe(noms.length)
+  })
   it("une couleur gardée d'un autre style et qui se confond avec ce fond : c'est dit", async () => {
     await monter("suisse", { titre: "Soirée", accent: "#FFE39A" })
     expect(hote.querySelector('[role="status"]')!.textContent).toMatch(/se confond avec le fond/)

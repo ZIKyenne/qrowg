@@ -216,7 +216,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   // v606 : dès qu'on écrit, un champ facultatif laissé vide quitte l'aperçu — il ne sera pas dans le fichier.
   const { saisie, commence } = saisiePourLApercu(faits, annonceVisible)
   // Les deux sections sont visibles ensemble : des pastilles 1 et 2 n'y disaient rien (cahier §4).
-  const titreEtape = (texte: string) => <h2 style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
+  const titreEtape = (texte: string, id?: string) => <h2 id={id} style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
 
   // Depuis la page, l'en-tête choisit déjà : pas de second sélecteur, la page est dite. À la main, « Aux couleurs de »
   // garde « Aucune page » et change aussi l'en-tête — les deux ne divergent plus.
@@ -242,7 +242,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <span id="creer-quoi">{titreEtape("Que voulez-vous annoncer ?")}</span>
+        {titreEtape("Que voulez-vous annoncer ?", "creer-quoi")}
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
             Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
         <div role="radiogroup" aria-label="Annonce" style={{ display: "flex", flexDirection: "column", gap: 10 }}>

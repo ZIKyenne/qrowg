@@ -12,6 +12,7 @@ import type { Identite } from "@/lib/studio/identite"
 import { couleursSures } from "@/lib/studio/scene"
 import { jeuDeLaPage } from "@/lib/studio/typo"
 import { accentPossible, couleurPropre, nuancesProposees, policesDuTitre } from "@/lib/studio/libertes"
+import { nomsDesPastilles } from "@/lib/studio/nomDeCouleur"
 import { POLICES_APERCU } from "../polices"
 
 const MUTED = "var(--muted)"
@@ -28,6 +29,7 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
   // Le fond sur lequel l'accent doit se détacher : celui du style, ou celui de la page s'il en prend les couleurs.
   const base = couleursSures(m.palette && faits.couleurs !== "page" ? m.palette : identite.couleurs)
   const nuances = nuancesProposees(base.fond, identite.couleurs)
+  const noms = nomsDesPastilles(nuances)
   const accent = couleurPropre(faits.accent)
   const ignoree = !!accent && !accentPossible(accent, base.fond)
   // Une couleur de la roue trop proche du fond : elle n'est pas prise, et on le dit.
@@ -58,7 +60,7 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
           <button type="button" aria-pressed={!accent} disabled={fige} data-accent="style" onClick={() => regler("accent", "")} style={{ ...choix(!accent), display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
             <span aria-hidden style={{ width: 18, height: 18, borderRadius: 999, background: base.primaire, border: "1px solid var(--line)" }} />Celle du style
           </button>
-          {nuances.map(c => <button key={c} type="button" aria-pressed={accent === c} aria-label={`Couleur ${c}`} disabled={fige} data-accent={c} onClick={() => regler("accent", c)} style={pastille(c, accent === c)} />)}
+          {nuances.map((c, i) => <button key={c} type="button" aria-pressed={accent === c} aria-label={noms[i]} disabled={fige} data-accent={c} onClick={() => regler("accent", c)} style={pastille(c, accent === c)} />)}
           <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, fontSize: 14 }}>
             <input type="color" aria-label="Une autre couleur" disabled={fige} value={accent ?? base.primaire} data-accent="autre"
               onChange={e => { const c = couleurPropre(e.target.value); if (c && accentPossible(c, base.fond)) regler("accent", c); else setRefusee(true) }} style={{ width: 44, height: 44, padding: 0, border: "none", background: "transparent", cursor: "pointer" }} />

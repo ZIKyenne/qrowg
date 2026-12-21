@@ -23,6 +23,7 @@ import { IDENTITE_DEMO } from "./demo"
 import { Triptyque } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { limite } from "@/lib/limitesDeSaisie"
+import { nomDeCouleur } from "@/lib/studio/nomDeCouleur"
 import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee, delierInstagram } from "./actionsDuCompte"
 
 const MUTED = "var(--muted)"
@@ -119,8 +120,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
             {commerces.map(({ cle, identite: id }) => (
               <li key={cle} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                <span style={{ display: "flex", gap: 3 }} aria-label="Couleurs de la page">
-                  {Object.entries(id.couleurs).map(([k, v]) => <span key={k} title={k} style={{ width: 16, height: 16, borderRadius: 4, background: v, border: "1px solid var(--line)" }} />)}
+                <span role="img" style={{ display: "flex", gap: 3 }} aria-label={`Couleurs de la page : ${[...new Set(Object.values(id.couleurs).map(nomDeCouleur))].join(", ")}`}>
+                  {Object.entries(id.couleurs).map(([k, v]) => <span key={k} aria-hidden title={k} style={{ width: 16, height: 16, borderRadius: 4, background: v, border: "1px solid var(--line)" }} />)}
                 </span>
                 <span style={{ fontSize: 14 }}>{id.nom || "Nom à compléter dans le bloc profil"}{id.adresse ? <span style={{ color: MUTED }}> · {id.adresse}</span> : null}</span>
               </li>

@@ -49,6 +49,13 @@ describe("la légende modifiable (étape 2, point 4)", () => {
     expect(region()).toBe("proposee")
     expect(faits).toEqual(SOIREE)
   })
+  it("le compteur se lit en phrase (I6) : « 12 signes sur 2200 », jamais « 12 barre oblique 2200 »", async () => {
+    await monter()
+    await taper("Ce soir, DJ")
+    const lu = hote.querySelector(".sr-only")!
+    expect(lu.textContent).toMatch(/^11 signes sur \d+$/)
+    expect(lu.previousElementSibling!.getAttribute("aria-hidden")).toBe("true")
+  })
   it("ce qu'il tape devient un fait de la création, et c'est ce qui est copié", async () => {
     await monter()
     await taper("Ce samedi, on ressort les vinyles.")
