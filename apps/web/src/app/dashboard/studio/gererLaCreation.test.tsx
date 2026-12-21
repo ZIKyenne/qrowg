@@ -165,4 +165,25 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect(q('[data-geste="dupliquer"]')).toBeTruthy()
     expect(q('[data-geste="renommer"]')).toBeTruthy()
   })
+
+  it("E7 : une soirée se duplique pour une autre date ; une annonce sans date unique ne le propose pas", async () => {
+    await monter()
+    expect(q("[data-date-copie]"), "fermeture : pas de champ").toBeNull()
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    const SOIREE: CreationGeree = { ...CREATION, usage: "soiree", modele_id: "encadree-soiree", faits: { titre: "Quiz", date: "2026-12-05", heure: "21h", nom: "The Red Fish" } }
+    await monter({ creation: SOIREE })
+    const champ = q("[data-date-copie]") as HTMLInputElement
+    expect(champ.type).toBe("date")
+    const bouton = () => q('[data-geste="dupliquer"]')
+    expect(bouton().textContent).toBe("Dupliquer cette création")
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(champ, "2027-01-09")
+      champ.dispatchEvent(new Event("input", { bubbles: true }))
+    })
+    expect(bouton().textContent).toMatch(/^Dupliquer pour le .*9 janv/)
+    gestes.dupliquer.mockResolvedValue({ ok: true, id: "p2" })
+    await cliquer(bouton())
+    expect(gestes.dupliquer).toHaveBeenCalledWith("p1", "2027-01-09")
+    expect(suites.duplique).toHaveBeenCalledWith("p2")
+  })
 })

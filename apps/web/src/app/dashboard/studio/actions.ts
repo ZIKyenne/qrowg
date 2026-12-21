@@ -29,8 +29,7 @@ import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee } from "@/lib/studio/photoImportee"
 import { FAITS_DU_SERVEUR, photoAttestee } from "@/lib/studio/sauvegarde"
-import { faitsDeLaVersion, faitsRenommes, nettoyerIntitule, nomDeLaCopie, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
-import { titreDuProjet } from "@/lib/studio/titres"
+import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
 import { BUCKET } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
@@ -417,22 +416,26 @@ export async function prevoirLaStory(projetId: string, jour: string | null): Pro
 
 // ── Création manuelle et duplication ─────────────────────────────────────────
 
-export async function dupliquerProjet(projetId: string): Promise<{ ok: true; id: string } | Refus> {
+/** `date` (E7) : une copie pour une autre date — « la même soirée, vendredi prochain ». */
+export async function dupliquerProjet(projetId: string, date?: string): Promise<{ ok: true; id: string } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
   if (!p.actif) return REFUS_FORMULE
+  const faits = faitsDeLaCopie(p.usage, p.faits ?? {}, date)
+  if (!faits) return { ok: false, phrase: "Cette date n'est pas valide. Choisissez un jour dans le calendrier." }
   // Le même plafond que la création à la main (v593) : une copie EST une création.
   if (!(await dansLeDebit("creation", p.user_id, 30))) return REFUS_DEBIT
   // L'ÉTAT SE CALCULE (v593) : la copie garde la date à confirmer et la déclaration d'alcool de l'original. Écrit
   // « prêt » en dur, elle s'affichait prête dans la liste alors que son téléchargement était refusé.
-  const base = { ...(p as unknown as Projet), conflits: [], version: 1, relu_version: null, etat: "pret" as const }
+  // Une date choisie à la main n'est plus à confirmer.
+  const base = { ...(p as unknown as Projet), conflits: [], version: 1, relu_version: null, etat: "pret" as const, ...(date !== undefined ? { a_confirmer: (p.a_confirmer ?? []).filter((c: string) => c !== "date") } : {}) }
   const copie: Projet = {
     ...base,
     source_type: "manuel", source_cle: `manuel-${crypto.randomUUID()}`, revision_source: 0,
     faits_origine: { ...p.faits }, alertes: [], etat: etatDuProjet(base),
-    // La copie se distingue de l'original dans la liste (v527).
-    faits: faitsRenommes(p.faits, nomDeLaCopie(titreDuProjet({ usage: p.usage, faits: p.faits }))),
+    // La copie se distingue de l'original dans la liste (v527) : par « (copie) », ou par sa nouvelle date (E7).
+    faits,
   }
   const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne(copie), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { dateDeVersion, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, nomDeLaCopie, resumeDeVersion, INTITULE_MAX } from "./gestion"
+import { aUneDate, dateValide, faitsDeLaCopie, dateDeVersion, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, nomDeLaCopie, resumeDeVersion, INTITULE_MAX } from "./gestion"
 import { titreDuProjet } from "./titres"
 
 const FAITS = { surtitre: "Fermeture exceptionnelle", debut: "2026-12-24", fin: "2026-12-26", reouverture: "2026-12-27", message: "", nom: "The Red Fish", adresse: "", instagram: "" }
@@ -69,5 +69,36 @@ describe("gérer ses créations — les versions", () => {
   it("la date d'une version se lit à l'heure du commerce", () => {
     expect(dateDeVersion("2026-12-12T17:04:00Z")).toBe("12 déc. à 18 h 04")
     expect(dateDeVersion("n'importe quoi")).toBe("")
+  })
+})
+
+describe("gérer ses créations — dupliquer pour une autre date (E7)", () => {
+  it("seules les annonces à date unique (soirée, match) la proposent", () => {
+    expect(aUneDate("soiree")).toBe(true)
+    expect(aUneDate("match")).toBe(true)
+    for (const u of ["fermeture", "programme", "horaires", "plat", "menu"] as const) expect(aUneDate(u), u).toBe(false)
+  })
+
+  it("une date du calendrier, qui existe", () => {
+    expect(dateValide("2027-01-09")).toBe(true)
+    expect(dateValide("2028-02-29")).toBe(true)
+    for (const v of ["2027-02-29", "2027-13-01", "09/01/2027", "2027-1-9", "", null, 20270109]) expect(dateValide(v), String(v)).toBe(false)
+  })
+
+  it("la copie datée prend la date et laisse ce qui appartenait à l'ancienne", () => {
+    const faits = { titre: "Quiz", date: "2026-12-05", heure: "21h", statut: "annulee", date_initiale: "2026-11-28", date_source: "samedi" }
+    const c = faitsDeLaCopie("soiree", faits, "2027-01-09")!
+    expect(c).toEqual({ titre: "Quiz", date: "2027-01-09", heure: "21h" })
+    // Le nom automatique porte la nouvelle date : pas de « (copie) ».
+    expect(titreDuProjet({ usage: "soiree", faits: c })).toBe("Quiz · " + titreDuProjet({ usage: "soiree", faits: { date: "2027-01-09" } }).split(" · ")[1])
+    // Un nom donné à la main : la copie le garde, marqué « (copie) ».
+    expect(faitsDeLaCopie("soiree", { ...faits, intitule: "Quiz du mois" }, "2027-01-09")!.intitule).toBe("Quiz du mois (copie)")
+    expect(faits.date).toBe("2026-12-05")
+  })
+
+  it("sans date : la copie de toujours ; date invalide ou annonce sans date : refus", () => {
+    expect(faitsDeLaCopie("fermeture", { debut: "2026-12-24" })!.intitule).toMatch(/\(copie\)$/)
+    expect(faitsDeLaCopie("fermeture", { debut: "2026-12-24" }, "2027-01-09")).toBeNull()
+    expect(faitsDeLaCopie("soiree", { titre: "Quiz" }, "2027-02-30")).toBeNull()
   })
 })

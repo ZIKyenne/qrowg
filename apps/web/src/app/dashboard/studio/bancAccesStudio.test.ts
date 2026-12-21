@@ -937,6 +937,31 @@ describe("Studio — gérer ses créations (v527)", () => {
     expect(await copieDe()).toMatchObject({ etat: "pret", conflits: [] })
   })
 
+  it("dupliquer pour une autre date (E7) : la copie prend la date, perd l'annulation ou le report de l'original, et n'a plus de date à confirmer", async () => {
+    banc.session = ALICE
+    // Une annonce sans date unique (fermeture) : refusé, rien n'est créé.
+    const avant = banc.base.studio_projets.length
+    expect(await dupliquerProjet(P, "2027-01-09")).toMatchObject({ ok: false, phrase: expect.stringMatching(/date/) })
+    expect(banc.base.studio_projets.length).toBe(avant)
+    Object.assign(projet()!, {
+      usage: "soiree", modele_id: "encadree-soiree", etat: "a_confirmer", a_confirmer: ["date", "heure"],
+      faits: { titre: "Quiz", date: "2026-12-05", heure: "21h", statut: "reportee", date_initiale: "2026-11-28", date_source: "samedi 5", nom: "Le Comptoir" },
+    })
+    // Une date qui n'existe pas : refusé.
+    expect(await dupliquerProjet(P, "2027-02-30")).toMatchObject({ ok: false })
+    expect(banc.base.studio_projets.length).toBe(avant)
+    const r = await dupliquerProjet(P, "2027-01-09")
+    expect(r).toMatchObject({ ok: true })
+    const copie = banc.base.studio_projets.find(x => x.id === (r as { id: string }).id)!
+    expect(copie.faits).toMatchObject({ titre: "Quiz", date: "2027-01-09", heure: "21h", nom: "Le Comptoir" })
+    for (const parti of ["statut", "date_initiale", "date_source", "intitule"]) expect(copie.faits[parti], parti).toBeUndefined()
+    // La date est choisie à la main : plus à confirmer ; l'heure, lue sur la page, le reste.
+    expect(copie.a_confirmer).toEqual(["heure"])
+    expect(copie.version).toBe(1)
+    // L'original n'a pas bougé.
+    expect(projet()!.faits).toMatchObject({ date: "2026-12-05", statut: "reportee" })
+  })
+
   it("supprimer : propriétaire ou administrateur seulement ; les fichiers partent d'abord, puis la création et tout ce qui la suit — elle seule", async () => {
     const AUTRE = "44444444-4444-4444-8444-444444444444", CHEZ_BOB = "55555555-5555-4555-8555-555555555555"
     banc.base.studio_projets.push({ ...projet()!, id: AUTRE, source_cle: "fermeture-y" }, { ...projet()!, id: CHEZ_BOB, user_id: "bob" })

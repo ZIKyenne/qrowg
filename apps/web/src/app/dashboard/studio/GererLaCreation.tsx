@@ -12,9 +12,9 @@ import { Modal } from "@/components/ui/Modal"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
 import { RenduScene } from "@/lib/studio/RenduScene"
-import { modele, sceneDuProjet } from "@/lib/studio/modeles"
+import { jourEcrit, modele, sceneDuProjet } from "@/lib/studio/modeles"
 import { titreDuProjet } from "@/lib/studio/titres"
-import { dateDeVersion, faitsRenommes, resumeDeVersion, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
+import { aUneDate, dateDeVersion, dateValide, faitsRenommes, resumeDeVersion, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
 import type { Identite } from "@/lib/studio/identite"
 import type { Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
@@ -53,6 +53,9 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const [refus, setRefus] = useState<{ quoi: string; phrase: string } | null>(null)
   const refusDe = (...quois: string[]) => refus && quois.some(q => refus.quoi.startsWith(q)) ? <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus.phrase}</p> : null
   const [aSupprimer, setASupprimer] = useState(false)
+  /** E7 : la date d'une copie « pour une autre date » ; vide, la copie garde celle de l'original. */
+  const [dateCopie, setDateCopie] = useState("")
+  const datee = aUneDate(c.usage) && dateValide(dateCopie)
   const [versions, setVersions] = useState<VersionVue[] | null>(null)
   useEffect(() => { setNom(c.faits.intitule ?? "") }, [c.faits.intitule])
 
@@ -64,7 +67,7 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
     return r as R & { ok: true }
   }
   const renommer = async () => { const r = await faire("renommer", () => gestes.renommer(c.id, nom)); if (r) { setNom(r.intitule); onRenomme(r.intitule) } }
-  const dupliquer = async () => { const r = await faire("dupliquer", () => gestes.dupliquer(c.id)); if (r) onDuplique(r.id) }
+  const dupliquer = async () => { const r = await faire("dupliquer", () => (datee ? gestes.dupliquer(c.id, dateCopie) : gestes.dupliquer(c.id))); if (r) onDuplique(r.id) }
   const supprimer = async () => { const r = await faire("supprimer", () => gestes.supprimer(c.id)); if (r) onSupprime() }
   const voirLesVersions = async () => { const r = await faire("versions", () => gestes.versions(c.id)); if (r) setVersions(r.versions) }
   const revenir = async (v: number) => { const r = await faire(`revenir-${v}`, () => gestes.revenir(c.id, c.version, v)); if (r && retour) { retour.onRevenu(r.projet); onFermer() } }
@@ -86,7 +89,11 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
         <div style={section}>
           <h3 style={titreDeSection}>Dupliquer</h3>
           <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Une copie indépendante, au même style et avec les mêmes textes. Rien n'y est marqué comme publié.</p>
-          <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>Dupliquer cette création</Button></div>
+          {aUneDate(c.usage) && (
+            <Input type="date" label="Pour une autre date (facultatif)" value={dateCopie} disabled={!actif} data-date-copie onChange={e => setDateCopie(e.target.value)}
+              hint={datee ? "La copie prend cette date ; une annulation ou un report de l'original ne la suit pas." : "Laissez vide pour garder la date de l'original."} />
+          )}
+          <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>{datee ? `Dupliquer pour le ${jourEcrit(dateCopie)}` : "Dupliquer cette création"}</Button></div>
           {refusDe("dupliquer")}
         </div>
 

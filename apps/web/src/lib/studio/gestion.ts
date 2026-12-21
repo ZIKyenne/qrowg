@@ -7,6 +7,8 @@
 
 import type { Usage } from "./changements"
 import { jourEcrit, modele, type FaitsProjet } from "./modeles"
+import { CHAMPS_DE } from "./champs"
+import { titreDuProjet } from "./titres"
 
 export const INTITULE_MAX = 60
 
@@ -29,6 +31,35 @@ export function nomDeLaCopie(titre: string): string {
   const base = titre.trim().replace(/( \(copie\))+$/, "")
   const place = INTITULE_MAX - suffixe.length
   return `${base.length > place ? `${base.slice(0, place - 1).trimEnd()}…` : base}${suffixe}`
+}
+
+/** E7 : l'annonce porte UNE date (soirée, match) — elle peut être refaite pour une autre. */
+export function aUneDate(usage: Usage): boolean {
+  return (CHAMPS_DE[usage] ?? []).some(c => c.id === "date" && c.type === "date")
+}
+
+/** Une date du calendrier, écrite AAAA-MM-JJ, qui existe (pas de 31 février). */
+export function dateValide(v: unknown): v is string {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
+  // Le jour existe si le calendrier le rend tel quel (le 30 février deviendrait le 2 mars).
+  const [a, m, j] = v.split("-").map(Number)
+  const d = new Date(Date.UTC(a, m - 1, j))
+  return d.getUTCFullYear() === a && d.getUTCMonth() === m - 1 && d.getUTCDate() === j
+}
+
+/**
+ * Les faits d'une copie (v527), ou — E7 — d'une copie pour une autre date : « la même soirée, vendredi
+ * prochain ». La date choisie remplace l'ancienne, et ce qui appartenait à l'ancienne s'en va : l'état
+ * « annulée » ou « reportée », la date initiale d'un report, la date telle que la page l'écrivait.
+ * Le nom automatique porte déjà la date : la copie datée n'a pas de « (copie) », sauf nom donné à la main.
+ * null : date invalide, ou annonce sans date unique.
+ */
+export function faitsDeLaCopie(usage: Usage, faits: FaitsProjet, date?: string): FaitsProjet | null {
+  if (date === undefined) return faitsRenommes(faits, nomDeLaCopie(titreDuProjet({ usage, faits })))
+  if (!aUneDate(usage) || !dateValide(date)) return null
+  const { statut: _s, date_initiale: _i, date_source: _d, ...reste } = faits
+  const datee = { ...reste, date }
+  return faits.intitule?.trim() ? faitsRenommes(datee, nomDeLaCopie(faits.intitule)) : faitsRenommes(datee, "")
 }
 
 /** Une version figée (celle dont des fichiers ont été préparés), telle que l'éditeur la montre. */
