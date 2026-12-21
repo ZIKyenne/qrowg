@@ -171,7 +171,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `EditeurStudio.tsx:165, 287-294`, `PanneauStyle.tsx:75` — pendant l'essai d'un style l'enregistrement est suspendu mais l'onglet Texte reste ouvert ; « Prendre ce style » remet l'état du serveur. Le bouton n'a ni attente ni désactivation.
 - Correction : enregistrer avant de changer de style ; état d'attente sur le bouton.
 
-**B4 — Essayer un style ne laisse plus l'aperçu et les fichiers en désaccord.** *(S, seul)*
+**B4 — Essayer un style ne laisse plus l'aperçu et les fichiers en désaccord.** *(S, seul)* — **fait, v613**
 - Constat : `EditeurStudio.tsx:162, 176-178` contre `PanneauPublier.tsx:128, 216` — avec un essai ouvert, on peut aller sur Publier : grand aperçu dans le style essayé, fichiers dans l'ancien.
 - Correction : quitter l'onglet Style clôt l'essai (avec la question « Garder ce style ? »).
 
@@ -180,7 +180,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Correction : retenter au retour du réseau puis avec un délai croissant ; ces phrases lisent l'état réel ; un indicateur permanent dans l'en-tête (« Enregistré » / « Enregistrement… » / « Non enregistré — Réessayer »).
 - Fait quand : un banc coupe le réseau, le rétablit, et voit l'enregistrement partir seul.
 
-**B6 — Trois gestes destructeurs demandent confirmation ou offrent « Annuler ».** *(S, seul)*
+**B6 — Trois gestes destructeurs demandent confirmation ou offrent « Annuler ».** *(S, seul)* — **fait, v615**
 - `LegendeDuProjet.tsx:41, 54` : une pastille remplace toute la légende écrite à la main.
 - `ChoixDeLaPhoto.tsx:97` : refuser une photo proposée retire aussi la photo en place.
 - `CreerUneAnnonce.tsx:285-286` : « Reprendre votre dernière annonce » écrase ce qui est tapé.
@@ -188,7 +188,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - `ReglagesDuStudio.tsx:237-242` : « Retirer ce compte » agit au premier toucher.
 - Correction : un toast avec « Annuler » (geste réversible) ou une confirmation en deux temps (geste irréversible), la même partout.
 
-**B7 — « Cette annonce concerne de l'alcool » explique ce qu'elle entraîne.** *(S, seul)*
+**B7 — « Cette annonce concerne de l'alcool » explique ce qu'elle entraîne.** *(S, seul)* — **fait, v614**
 - Constat : `EditeurStudio.tsx:362-364` — irréversible, agit au premier clic.
 - Correction : une confirmation qui dit : mention ajoutée sur le visuel, relecture à chaque modification, ne se retire pas.
 
@@ -200,7 +200,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `EditeurStudio.tsx:204-208` — chaque frappe empile un état (50 au plus) : une phrase tapée chasse de l'historique le changement de style.
 - Correction : regrouper les frappes d'un même champ, comme les gestes le sont déjà (`memeGeste`).
 
-**B10 — Les écritures sans numéro de version ne s'écrasent plus.** *(S, seul)*
+**B10 — Les écritures sans numéro de version ne s'écrasent plus.** *(S, seul)* — **fait, v616** (second verrou sur `maj_le`, sans migration)
 - Constat : renommer depuis la liste pendant l'enregistrement d'une légende perd l'un des deux (`actions.ts:454`, `ecriture.ts:136`).
 
 ---
@@ -338,7 +338,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **F3 — Sans page en ligne, les annonces « depuis votre page » mènent quelque part.** *(S, seul)*
 - `CreerUneAnnonce.tsx:250-256, 288` : tuiles grisées avec la raison, et un bouton vers « Mes pages ».
 
-**F4 — Une date passée prévient.** *(S, seul)*
+**F4 — Une date passée prévient.** *(S, seul)* — **fait, v618**
 - `CreerUneAnnonce.tsx:175` : une soirée saisie hier part aussitôt dans le tiroir « Passées ».
 
 **F5 — Choisir le style en créant.** *(M, vous)*
@@ -377,7 +377,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G8 — Le conflit entre deux écrans dit ce qui diffère.** *(M, seul)*
 - `EditeurStudio.tsx:168, 533-538` : « Des changements non enregistrés existent » ne dit ni lesquels ni ce que « reprendre » écrase. `ecartsEntre` (`parcours.ts`) sait nommer les champs.
 
-**G9 — Les papiers se téléchargent comme le reste.** *(S, seul)*
+**G9 — Les papiers se téléchargent comme le reste.** *(S, seul)* — **fait, v617**
 - `AutresPapiers.tsx:38` : `window.location.assign` vers le PDF peut remplacer l'éditeur sur téléphone, et le fichier n'est pas compté.
 
 ---
