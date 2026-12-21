@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { natureDuChangement, photoAttestee } from "./sauvegarde"
+import { ceQuiDiffere, natureDuChangement, phraseDuBrouillon, photoAttestee } from "./sauvegarde"
 
 const serveur = { faits: { titre: "Soirée", photo: "", qr: "" }, retouches: {}, modele_id: "encadree-soiree" }
 
@@ -42,5 +42,26 @@ describe("ce qu'on dit pendant qu'un changement attend (v611)", () => {
   })
   it("la reprise s'espace : 8 s, 20 s, puis chaque minute", () => {
     expect([0, 1, 2, 3, 9].map(delaiDeReprise)).toEqual([8000, 20000, 60000, 60000, 60000])
+  })
+})
+
+describe("le brouillon retrouvé dit ce qui diffère (G8)", () => {
+  const ecran = { faits: { titre: "Quiz", prix: "5 €", photo: "a.jpg", photo_droits: "a.jpg", intitule: "" }, retouches: {}, modele_id: "encadree-soiree" }
+  const libelles = { titre: "Nom de la soirée", prix: "Tarif" }
+
+  it("chaque écart nommé : champs par leur libellé, ce que le serveur écrit en mots, une fois chacun", () => {
+    const b = { faits: { ...ecran.faits, titre: "Blind test", prix: "", photo: "b.jpg", photo_droits: "b.jpg", intitule: "Mon quiz" }, retouches: { titre: { x: 4 } }, modele_id: "marée-soiree" }
+    expect(ceQuiDiffere(b, ecran, libelles)).toEqual(["le style", "« Nom de la soirée »", "« Tarif »", "la photo", "le nom de la création", "la mise en page"])
+  })
+
+  it("rien de nommable : aucune liste — et jamais un identifiant de champ", () => {
+    expect(ceQuiDiffere({ ...ecran, faits: { ...ecran.faits, champ_interne: "x" } }, ecran, libelles)).toEqual([])
+    expect(ceQuiDiffere(ecran, ecran, libelles)).toEqual([])
+  })
+
+  it("la phrase : la liste, puis ce que « Les reprendre » fait de l'écran", () => {
+    expect(phraseDuBrouillon([])).toBe("Des changements non enregistrés existent pour cette création.")
+    expect(phraseDuBrouillon(["« Tarif »"])).toBe("Des changements non enregistrés existent pour cette création : « Tarif ». « Les reprendre » remplace ce qui est à l'écran.")
+    expect(phraseDuBrouillon(["le style", "« Tarif »", "la photo"])).toMatch(/: le style, « Tarif » et la photo\./)
   })
 })

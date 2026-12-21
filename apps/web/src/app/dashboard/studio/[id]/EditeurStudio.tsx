@@ -17,7 +17,7 @@
 // ce qu'on voit ici est ce que le serveur produira.
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
-import { attenteDeLEnregistrement } from "@/lib/studio/sauvegarde"
+import { attenteDeLEnregistrement, ceQuiDiffere, phraseDuBrouillon } from "@/lib/studio/sauvegarde"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -603,7 +603,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
       {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (
         <p role="status" style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
-          Des changements non enregistrés existent pour cette création.
+          <span data-brouillon>{phraseDuBrouillon(ceQuiDiffere({ ...brouillon, modele_id: brouillon.modele_id ?? serveur.modele_id }, { ...local, modele_id: local.modele_id ?? serveur.modele_id }, Object.fromEntries(modeleCourant.champs.map(c => [c.id, c.libelle]))))}</span>
           <Button size="sm" variant="secondary" onClick={() => { changer({ ...brouillon, modele_id: brouillon.modele_id ?? serveur.modele_id }); setBrouillon(null) }}>Les reprendre</Button>
           <Button size="sm" variant="ghost" onClick={() => { setBrouillon(null); oublier(cleBrouillon) }}>Les oublier</Button>
         </p>

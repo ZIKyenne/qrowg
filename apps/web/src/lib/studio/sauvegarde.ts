@@ -22,6 +22,35 @@ export function natureDuChangement(local: EtatEditable, serveur: Required<EtatEd
   return memes ? "rien" : "saisie"
 }
 
+/** Ce que seul le serveur écrit, dit au gérant (les attestations suivent la photo, sans être nommées). */
+const NOMS_DU_SERVEUR: Record<string, string> = { photo: "la photo", photo_place: "la photo", photo_effet: "la photo", qr: "le QR", logo: "le logo", papier: "le fond", couleurs: "les couleurs" }
+const NOMS_HORS_CHAMPS: Record<string, string> = { intitule: "le nom de la création", legende: "la légende" }
+
+/**
+ * G8 — ce qui sépare un brouillon retrouvé (autre onglet, enregistrement refusé) de ce qui est à l'écran, nommé :
+ * « Des changements non enregistrés existent » ne disait ni lesquels, ni ce que « Les reprendre » écrase.
+ * `libelles` : le libellé de chaque champ du style. Une clé sans nom connu n'est pas montrée (jamais d'identifiant).
+ */
+export function ceQuiDiffere(brouillon: EtatEditable, ecran: EtatEditable, libelles: Readonly<Record<string, string>>): string[] {
+  const noms: string[] = []
+  const ajouter = (n: string | undefined) => { if (n && !noms.includes(n)) noms.push(n) }
+  if (brouillon.modele_id && ecran.modele_id && brouillon.modele_id !== ecran.modele_id) ajouter("le style")
+  const cles = [...new Set([...Object.keys(brouillon.faits), ...Object.keys(ecran.faits)])]
+  for (const k of cles) {
+    if ((brouillon.faits[k] ?? "") === (ecran.faits[k] ?? "")) continue
+    ajouter(libelles[k] ? `« ${libelles[k]} »` : NOMS_HORS_CHAMPS[k] ?? NOMS_DU_SERVEUR[k])
+  }
+  if (JSON.stringify(brouillon.retouches ?? {}) !== JSON.stringify(ecran.retouches ?? {})) ajouter("la mise en page")
+  return noms
+}
+
+/** La phrase du bandeau : ce qui diffère, et ce que « Les reprendre » fait de l'écran. */
+export function phraseDuBrouillon(noms: readonly string[]): string {
+  if (!noms.length) return "Des changements non enregistrés existent pour cette création."
+  const liste = noms.length === 1 ? noms[0] : `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`
+  return `Des changements non enregistrés existent pour cette création : ${liste}. « Les reprendre » remplace ce qui est à l'écran.`
+}
+
 /** La photo de cet état était-elle attestée ? (Annuler un retrait de photo la ramène avec son attestation.) */
 export const photoAttestee = (faits: Record<string, string>) => !!faits.photo && faits.photo_droits === faits.photo
 
