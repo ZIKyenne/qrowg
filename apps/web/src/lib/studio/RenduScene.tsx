@@ -43,7 +43,7 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
     <div aria-hidden="true" style={{ width: largeur, height: hauteur, display: "flex", position: "relative", backgroundColor: scene.fond, overflow: "hidden" }}>
       {scene.elements.map(e => {
         const base = { position: "absolute" as const, left: e.x * k, top: e.y * k, width: e.w * k, height: e.h * k, display: "flex" }
-        const contour = selection === e.id ? { outline: `${Math.max(1, 2 * k * 2)}px dashed #C9A84C`, outlineOffset: 2 } : {}
+        const contour = selection === e.id ? { outline: `${Math.max(1, 2 * k * 2)}px dashed #C9A84C`, outlineOffset: 2, boxShadow: "0 0 0 2px rgba(17,17,17,0.85)" } : {}
         if (e.genre === "photo" && e.photo) {
           return (
             <div key={e.id} data-element={e.id} style={{ ...base, ...contour, backgroundColor: e.fond ?? "transparent", borderRadius: e.rayon * k, overflow: "hidden" }}>

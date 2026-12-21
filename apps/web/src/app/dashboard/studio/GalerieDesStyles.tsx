@@ -153,7 +153,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           return (
             <button key={a} type="button" aria-pressed={actif} onClick={() => setFiltre(a)}
               style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
-              {a} <span style={{ opacity: 0.6, fontWeight: 400 }}>{n}</span>
+              {a} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
           )
         })}

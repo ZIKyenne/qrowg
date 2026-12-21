@@ -131,7 +131,7 @@ export function ApercuTactile({ scene, largeur, polices, selection, editables, r
         </div>
       )}
       {reperes.map(r => (
-        <span key={r.axe} data-repere={r.axe} aria-hidden style={{ position: "absolute", background: "#35D0FF", pointerEvents: "none", ...(r.axe === "x" ? { left: r.pos * k, top: 0, bottom: 0, width: 1 } : { top: r.pos * k, left: 0, right: 0, height: 1 }) }} />
+        <span key={r.axe} data-repere={r.axe} aria-hidden style={{ position: "absolute", background: "#35D0FF", boxShadow: "0 0 0 1px rgba(17,17,17,0.7)", pointerEvents: "none", ...(r.axe === "x" ? { left: r.pos * k, top: 0, bottom: 0, width: 1 } : { top: r.pos * k, left: 0, right: 0, height: 1 }) }} />
       ))}
     </div>
   )

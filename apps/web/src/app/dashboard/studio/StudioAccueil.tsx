@@ -255,8 +255,9 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     const rappel = estPasse ? undefined : rappelDe(c.id)
     return (
       <li key={c.id} style={{ position: "relative" }}>
-        <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: "8px 44px 8px 8px", display: "flex", gap: 10, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%", opacity: c.etat === "ecarte" || estPasse ? 0.6 : 1 }}>
-          <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={52} />
+        <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ padding: "8px 44px 8px 8px", display: "flex", gap: 10, alignItems: "center", color: "var(--ink)", textDecoration: "none", height: "100%" }}>
+          {/* I5 : passée ou mise de côté, seule la vignette s'estompe — le texte garde son contraste. */}
+          <span data-estompee={c.etat === "ecarte" || estPasse || undefined} style={{ display: "flex", opacity: c.etat === "ecarte" || estPasse ? 0.5 : 1 }}><Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={52} /></span>
           <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
             <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
             <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>

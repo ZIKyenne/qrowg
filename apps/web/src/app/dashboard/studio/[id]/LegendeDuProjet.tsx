@@ -54,12 +54,12 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
       <Textarea aria-labelledby="legende" value={saisie} readOnly={!modifiable} rows={6} maxLength={LEGENDE_MAX} onChange={e => ecrire(e.target.value)} />
       {modifiable && (
         <>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, opacity: 0.75 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, color: "var(--muted)" }}>
             <span>{f.personnalisee ? "Votre légende." : "Légende proposée : modifiez-la librement."}{faits.mention && f.personnalisee && !f.perimee && !saisie.includes(faits.mention.trim()) ? " La mention sanitaire est ajoutée à la fin." : ""}</span>
             <span style={{ whiteSpace: "nowrap" }}><span aria-hidden>{saisie.length} / {LEGENDE_MAX}</span><span className="sr-only">{saisie.length} signes sur {LEGENDE_MAX}</span></span>
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontSize: 12, opacity: 0.75 }}>Repartir de :</span>
+            <span style={{ fontSize: 12, color: "var(--muted)" }}>Repartir de :</span>
             {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => remplacer(v.texte)}>{v.nom}</button>)}
           </div>
           <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
