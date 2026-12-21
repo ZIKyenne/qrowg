@@ -14,7 +14,7 @@ const compte = vi.hoisted(() => ({ preferences: vi.fn() }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {}, replace() {} }), useSearchParams: () => new URLSearchParams(), usePathname: () => "/dashboard/studio" }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
-vi.mock("./actionsDuCompte", () => ({ enregistrerPreferences: compte.preferences, renvoyerConfirmation: vi.fn(), delierInstagram: vi.fn() }))
+vi.mock("@/app/dashboard/studio/actionsDuCompte", () => ({ enregistrerPreferences: compte.preferences, renvoyerConfirmation: vi.fn(), delierInstagram: vi.fn() }))
 
 import { ToastProvider } from "@/components/Toast"
 import { ReglagesDuStudio } from "./ReglagesDuStudio"

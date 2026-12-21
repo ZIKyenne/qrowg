@@ -11,7 +11,7 @@ import { createRoot, type Root } from "react-dom/client"
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const actions = vi.hoisted(() => ({ generer: vi.fn() }))
-vi.mock("../actions", () => ({ genererExport: actions.generer }))
+vi.mock("@/app/dashboard/studio/actions", () => ({ genererExport: actions.generer }))
 
 import { AutresPapiers } from "./AutresPapiers"
 
