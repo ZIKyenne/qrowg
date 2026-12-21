@@ -13,13 +13,15 @@ import { createRoot, type Root } from "react-dom/client"
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {}, replace() {} }), useSearchParams: () => new URLSearchParams(), usePathname: () => "/dashboard/studio" }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
-vi.mock("./actions", () => new Proxy({}, { get: (_c, k) => (k === "then" ? undefined : vi.fn()) }))
-vi.mock("./actionsDuCompte", () => {
+vi.mock("@/app/dashboard/studio/actions", () => new Proxy({}, { get: (_c, k) => (k === "then" ? undefined : vi.fn()) }))
+vi.mock("@/app/dashboard/studio/actionsDuCompte", () => {
   const rien = () => vi.fn(async () => ({ ok: false as const, phrase: "banc" }))
   return { creerManuellement: rien(), confirmerProposition: rien(), preparerDepuisLaPage: rien(), soireesDeMaPage: vi.fn(async () => ({ ok: true as const, soirees: [] })), envoyerLeRecap: rien(), renvoyerConfirmation: rien(), enregistrerPreferences: rien(), delierInstagram: rien() }
 })
 
 import { StudioAccueil } from "./StudioAccueil"
+import * as compte from "@/app/dashboard/studio/actionsDuCompte"
+import { phraseDeToutesLesSoirees } from "./CreerUneAnnonce"
 import { ToastProvider } from "@/components/Toast"
 import { CREATIONS, IDENTITE, JOUR_DU_BANC, PAGES, PREFERENCES } from "@/app/e2e-harness/studio/fixtures"
 
@@ -88,5 +90,81 @@ describe("une date passée prévient avant de créer (v618)", () => {
     expect(zone("creer")!.querySelector("[data-date-passee]")?.textContent).toMatch(/déjà passée/)
     await saisir(date!, decale(3))
     expect(zone("creer")!.querySelector("[data-date-passee]")).toBeNull()
+  }, 30000)
+})
+
+/** Attend qu'une condition soit vraie (2 s au plus). */
+async function attendre(cond: () => boolean) { for (let i = 0; i < 100 && !cond(); i++) await act(async () => { await new Promise(r => setTimeout(r, 20)) }) }
+const boutonDe = (id: string, texte: string) => [...zone(id)!.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent?.trim() === texte)
+const SOIREES = [1, 2, 3].map(i => ({ cle: `s${i}`, titre: `Soirée ${i}`, date: "2026-12-2" + (5 + i), projetId: i === 1 ? "deja" : null }))
+
+describe("« Depuis ma page » dit ce qu'elle a trouvé (v619, F1)", () => {
+  it("aucune soirée datée : la phrase et « Saisir l'annonce » remplacent le bouton qui échouait", async () => {
+    vi.mocked(compte.soireesDeMaPage).mockResolvedValueOnce({ ok: true, soirees: [] })
+    await monter()
+    await onglet("Créer")
+    await attendre(() => !!zone("creer")!.querySelector("[data-aucune-soiree]"))
+    expect(zone("creer")!.querySelector("[data-aucune-soiree]")?.textContent).toMatch(/Aucune soirée datée/)
+    expect(boutonDe("creer", "Préparer depuis ma page"), "plus de bouton voué à l'échec").toBeUndefined()
+    await act(async () => { zone("creer")!.querySelector<HTMLButtonElement>("[data-aucune-soiree] button")!.click() })
+    expect(zone("creer")!.querySelector("form"), "la saisie à la main s'ouvre").toBeTruthy()
+  }, 30000)
+
+  it("une lecture ratée est dite, et « Relire » relit", async () => {
+    vi.mocked(compte.soireesDeMaPage).mockRejectedValueOnce(new Error("Failed to fetch")).mockResolvedValueOnce({ ok: true, soirees: SOIREES })
+    await monter()
+    await onglet("Créer")
+    await attendre(() => !!zone("creer")!.querySelector("[data-lecture-ratee]"))
+    expect(zone("creer")!.querySelector("[data-lecture-ratee]")?.textContent).toMatch(/n'a pas abouti/)
+    await act(async () => { boutonDe("creer", "Relire")!.click() })
+    await attendre(() => !zone("creer")!.querySelector("[data-lecture-ratee]") && !!boutonDe("creer", "Préparer toutes les soirées"))
+    expect(compte.soireesDeMaPage).toHaveBeenCalledTimes(2)
+  }, 30000)
+})
+
+describe("« Préparer toutes les soirées » annonce ce qu'elle va faire (v619, F2)", () => {
+  it("le premier toucher dit le nombre ; « Annuler » ne prépare rien ; la confirmation prépare, puis la liste est relue", async () => {
+    vi.mocked(compte.soireesDeMaPage).mockResolvedValue({ ok: true, soirees: SOIREES })
+    vi.mocked(compte.preparerDepuisLaPage).mockResolvedValueOnce({ ok: true, projets: ["a", "b", "c"] })
+    await monter()
+    await onglet("Créer")
+    await attendre(() => !!boutonDe("creer", "Préparer toutes les soirées"))
+    await act(async () => { boutonDe("creer", "Préparer toutes les soirées")!.click() })
+    expect(compte.preparerDepuisLaPage, "rien au premier toucher").not.toHaveBeenCalled()
+    expect(zone("creer")!.querySelector("[data-toutes-les-soirees]")?.textContent).toContain(phraseDeToutesLesSoirees(3, 1))
+    await act(async () => { boutonDe("creer", "Annuler")!.click() })
+    expect(zone("creer")!.querySelector("[data-toutes-les-soirees]")).toBeNull()
+    await act(async () => { boutonDe("creer", "Préparer toutes les soirées")!.click() })
+    const lectures = vi.mocked(compte.soireesDeMaPage).mock.calls.length
+    await act(async () => { boutonDe("creer", "Préparer les 3 soirées")!.click() })
+    await attendre(() => vi.mocked(compte.soireesDeMaPage).mock.calls.length > lectures)
+    expect(compte.preparerDepuisLaPage).toHaveBeenCalledTimes(1)
+    expect(vi.mocked(compte.soireesDeMaPage).mock.calls.length, "la liste est relue").toBeGreaterThan(lectures)
+  }, 30000)
+
+  it("la phrase : le nombre, ce qui est déjà préparé, et le programme", () => {
+    expect(phraseDeToutesLesSoirees(5, 0)).toBe("Le Studio va préparer une annonce pour chacune des 5 soirées de votre page, et le programme du mois quand un mois en compte plusieurs.")
+    expect(phraseDeToutesLesSoirees(5, 1)).toContain("(dont 1 déjà préparée)")
+    expect(phraseDeToutesLesSoirees(5, 2)).toContain("(dont 2 déjà préparées)")
+    expect(phraseDeToutesLesSoirees(2, 2)).toContain("(toutes ont déjà leur création)")
+  })
+})
+
+describe("sans page publiée, les annonces « depuis votre page » mènent quelque part (v620, F3)", () => {
+  it("leurs tuiles sont grisées avec la raison ; en choisir une montre « Aller à Mes pages »", async () => {
+    await monter([])
+    await onglet("Créer")
+    const grises = [...zone("creer")!.querySelectorAll<HTMLButtonElement>("[data-sans-page]")]
+    expect(grises.length, "au moins une tuile qui ne vit que de la page").toBeGreaterThan(0)
+    expect(grises[0].textContent).toMatch(/Demande une page publiée/)
+    expect(zone("creer")!.textContent).toMatch(/une page publiée d'abord/)
+    await act(async () => { grises[0].click() })
+    expect(zone("creer")!.querySelector('a[href="/dashboard/pages"]')?.textContent).toMatch(/Mes pages/)
+  }, 30000)
+
+  it("avec une page, rien n'est grisé", async () => {
+    await monter()
+    await onglet("Créer")
+    expect(zone("creer")!.querySelectorAll("[data-sans-page]")).toHaveLength(0)
   }, 30000)
 })

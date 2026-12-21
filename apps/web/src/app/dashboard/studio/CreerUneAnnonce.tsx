@@ -69,6 +69,12 @@ const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
   horaires: "Les horaires affichés sur votre page, en visuel et en affiche de porte.",
 }
 
+/** F2 (v619) : ce que « Préparer toutes les soirées » va faire, dit avant de le faire. */
+export function phraseDeToutesLesSoirees(n: number, deja: number): string {
+  const dont = deja === 0 ? "" : deja === n ? " (toutes ont déjà leur création)" : ` (dont ${deja} déjà ${deja > 1 ? "préparées" : "préparée"})`
+  return `Le Studio va préparer une annonce pour chacune des ${n} soirées de votre page${dont}, et le programme du mois quand un mois en compte plusieurs.`
+}
+
 export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
   const toast = useToast()
@@ -118,6 +124,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     if (compact) requestAnimationFrame(() => document.getElementById("creer-annonce")?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
   }
   const m = modele(modeleId, usage)
+  const sansPage = !demo && !pages.length
   const formats = m ? formatsDansLOrdre(m.formats) : []
   const formatVu = formats.includes(format) ? format : formats[0]
 
@@ -127,16 +134,21 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
   const listeVueA = useRef<number | null>(null)
   const voirSoirees = !demo && usage === "soiree" && sourceEffective === "page" && !!page
   const [lectureSoirees, setLectureSoirees] = useState(false)
+  // v619 (F1) : ce que la lecture a donné — « ok » (liste, même vide) ou « echec » (dit, au lieu d'être avalé).
+  const [soireesLues, setSoireesLues] = useState<"ok" | "echec" | null>(null)
+  const [relire, setRelire] = useState(0)
+  // v619 (F2) : « Préparer toutes les soirées » dit d'abord ce qu'elle va faire.
+  const [toutesDemandees, setToutesDemandees] = useState(false)
   useEffect(() => {
     // Page changée : la liste de l'ancienne page disparaît tout de suite (on ne lit jamais
     // les soirées de l'une sous le nom de l'autre) ; une réponse en retard se tait.
-    setSoirees([])
+    setSoirees([]); setSoireesLues(null); setToutesDemandees(false)
     if (!voirSoirees) { setLectureSoirees(false); return }
     setLectureSoirees(true)
     const a = attente()
-    soireesDeMaPage(page).then(a.siEncoreLa(r => { setSoirees(r && r.ok ? r.soirees : []); setLectureSoirees(false); listeVueA.current = Date.now() }), a.siEncoreLa(() => { setSoirees([]); setLectureSoirees(false) }))
+    soireesDeMaPage(page).then(a.siEncoreLa(r => { setSoirees(r && r.ok ? r.soirees : []); setSoireesLues(r && r.ok ? "ok" : "echec"); setLectureSoirees(false); listeVueA.current = Date.now() }), a.siEncoreLa(() => { setSoirees([]); setSoireesLues("echec"); setLectureSoirees(false) }))
     return a.abandonner
-  }, [voirSoirees, page])
+  }, [voirSoirees, page, relire])
   // APRÈS UNE CRÉATION (v595) : l'onglet retenu devient « Créations ». « ← Studio » ramenait sur ce formulaire,
   // vide, et la nouvelle annonce n'était pas à l'écran.
   function ouvrirLAnnonce(id: string) {
@@ -156,8 +168,9 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
     const r = await preparerDepuisLaPage(page, annonce.page).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
+    setToutesDemandees(false)
     if (r.projets.length === 1) ouvrirLAnnonce(r.projets[0])
-    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh() }
+    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh(); if (voirSoirees) setRelire(n => n + 1) }
   }
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
@@ -218,15 +231,18 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
         <div role="radiogroup" aria-label="Annonce" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {([["Depuis votre page", ANNONCES.filter(a => a.page)], ["À saisir", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
           <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 12.5, color: MUTED, fontWeight: 600 }}>{groupe}</span>
+          <span style={{ fontSize: 12.5, color: MUTED, fontWeight: 600 }}>{groupe}{sansPage && groupe === "Depuis votre page" ? " · une page publiée d'abord" : ""}</span>
           <div style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))", gap: 8 }}>
           {liste.map(a => {
             const actif = a.usage === usage
+            // F3 (v620) : sans page publiée, ce qui ne vit que de la page est grisé, avec la raison (toujours touchable : l'explication s'ouvre).
+            const grise = sansPage && !a.main
             return (
               <button key={a.usage} type="button" role="radio" aria-checked={actif} onClick={() => choisir(a.usage)}
-                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}>
+                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3, opacity: grise && !actif ? 0.55 : 1 }}
+                data-sans-page={grise || undefined}>
                 <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25 }}>{LIBELLE_USAGE[a.usage]}</strong>
-                {!compact && <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{a.dit}</span>}
+                {!compact && <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{grise ? "Demande une page publiée." : a.dit}</span>}
               </button>
             )
           })}
@@ -262,7 +278,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
             <>
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{demo ? "Avec Multi-sites, le Studio les reprend de votre page publiée et les tient à jour à chaque publication." : "Publiez d'abord votre page : le Studio les reprendra et les tiendra à jour à chaque publication."}</p>
-              {demo && <div><ButtonLink href="/upgrade?reason=studio">Voir la formule Multi-sites</ButtonLink></div>}
+              {demo ? <div><ButtonLink href="/upgrade?reason=studio">Voir la formule Multi-sites</ButtonLink></div> : <div><ButtonLink href="/dashboard/pages" variant="secondary">Aller à Mes pages</ButtonLink></div>}
             </>
           ) : sourceEffective === "page" ? (
             <>
@@ -283,8 +299,31 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
                   ))}
                 </ul>
               )}
+              {voirSoirees && soireesLues === "echec" && (
+                <p role="alert" data-lecture-ratee style={{ margin: 0, color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  La lecture des soirées de votre page n&apos;a pas abouti.
+                  <Button size="sm" variant="ghost" onClick={() => setRelire(n => n + 1)}>Relire</Button>
+                </p>
+              )}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
-              <div><Button onClick={depuisLaPage} loading={enCours === "page"} disabled={!page}>{soirees.length > 1 ? "Préparer toutes les soirées" : "Préparer depuis ma page"}</Button></div>
+              {voirSoirees && soireesLues === "ok" && soirees.length === 0 ? (
+                // F1 : rien à préparer — le bouton doré échouait avec un long message.
+                <div role="status" data-aucune-soiree style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14 }}>
+                  <span>Aucune soirée datée à venir sur votre page.</span>
+                  <span style={{ fontSize: 13, color: MUTED }}>Ajoutez-la avec sa date dans votre page puis publiez, ou écrivez l&apos;annonce ici.</span>
+                  <div><Button onClick={() => { setSource("main"); setRefus("") }}>Saisir l&apos;annonce</Button></div>
+                </div>
+              ) : voirSoirees && soirees.length > 1 && toutesDemandees ? (
+                <div role="group" aria-label="Préparer toutes les soirées" data-toutes-les-soirees className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
+                  <span>{phraseDeToutesLesSoirees(soirees.length, soirees.filter(x => x.projetId).length)}</span>
+                  <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <Button size="sm" onClick={depuisLaPage} loading={enCours === "page"}>{`Préparer les ${soirees.length} soirées`}</Button>
+                    <Button size="sm" variant="ghost" disabled={enCours === "page"} onClick={() => setToutesDemandees(false)}>Annuler</Button>
+                  </span>
+                </div>
+              ) : (
+                <div><Button onClick={soirees.length > 1 && voirSoirees ? () => setToutesDemandees(true) : depuisLaPage} loading={enCours === "page"} disabled={!page || !!enCours}>{soirees.length > 1 ? "Préparer toutes les soirées" : "Préparer depuis ma page"}</Button></div>
+              )}
             </>
           ) : (
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
