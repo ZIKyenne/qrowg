@@ -76,7 +76,7 @@ type Etat = { faits: Record<string, string>; retouches: Retouches; modele_id?: s
 const etatDe = (p: { faits: Record<string, string>; retouches: Retouches; modele_id: string }): Etat => ({ faits: p.faits, retouches: p.retouches, modele_id: p.modele_id })
 
 const MUTED = "var(--muted)"
-export function EditeurStudio({ projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, affiche = null, importDePhoto, gestesDeGestion, gesteInstagram }: { /** v543 : double du geste de publication, au banc d'essai. */ gesteInstagram?: import("./PublierSurInstagram").GesteDePublication; /** v539 : « Cette affiche a son propre QR : N scans… », écrit par le serveur. */ affiche?: string | null; /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; /** Double des gestes de gestion (renommer, supprimer, versions), au banc d'essai. */ gestesDeGestion?: GestesDeGestion; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
+export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: exportsDepart, supports, page = null, aujourdhui = "", ecartsPublies = {}, affiche = null, importDePhoto, gestesDeGestion, gesteInstagram }: { /** v622 (E7) : propriétaire ou administrateur — le seul qui voit « Supprimer ». */ peutSupprimer?: boolean; /** v543 : double du geste de publication, au banc d'essai. */ gesteInstagram?: import("./PublierSurInstagram").GesteDePublication; /** v539 : « Cette affiche a son propre QR : N scans… », écrit par le serveur. */ affiche?: string | null; /** Double de l'import de photo, au banc d'essai. */ importDePhoto?: import("./importerPhoto").ImportDePhoto; /** Double des gestes de gestion (renommer, supprimer, versions), au banc d'essai. */ gestesDeGestion?: GestesDeGestion; projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page?: PageVue | null; /** P1.4 : par support diffusé puis changé, ce qui a bougé depuis. */ ecartsPublies?: Record<string, string[]>; /** Jour du commerce, décidé au rendu serveur. */ aujourdhui?: string }) {
   const toast = useToast()
   const router = useRouter()
   const mobile = useIsMobile(860)
@@ -352,7 +352,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // Gérer la création (v527) : le nom ne passe pas par l'enregistrement — il se pose des deux côtés à la fois.
   const [gestion, setGestion] = useState(false)
   const fenetreDeGestion = gestion && (
-    <GererLaCreation gestes={gestesDeGestion} actif={depart.actif} onFermer={() => setGestion(false)}
+    <GererLaCreation gestes={gestesDeGestion} actif={depart.actif} peutSupprimer={peutSupprimer} onFermer={() => setGestion(false)}
       creation={{ id: depart.id, usage: depart.usage, faits: serveur.faits, version: serveur.version, modele_id: serveur.modele_id, retouches: serveur.retouches, identite: depart.identite, sourceType: depart.source_type }}
       onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Création renommée" : "Nom automatique repris"); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}

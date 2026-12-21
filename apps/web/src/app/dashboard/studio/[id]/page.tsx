@@ -14,6 +14,8 @@ import { isoDuJour } from "@/lib/studio/faits"
 import { FORMAT_IDS } from "@/lib/studio/scene"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { EditeurStudio, type ExportVu, type SupportVu } from "./EditeurStudio"
+import { roleSur } from "../ecriture"
+import { roleAtLeast } from "@/lib/team"
 
 // Un fichier d'imprimeur (v531) est rendu à 300 points par pouce : jusqu'à une vingtaine de secondes.
 // Les actions lancées depuis cette page (préparer un fichier) héritent de cette durée.
@@ -58,6 +60,7 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
   return (
     <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
       <EditeurStudio
+        peutSupprimer={roleAtLeast(await roleSur(e, p.user_id), "admin")}
         projet={{ id: p.id, usage: p.usage, modele_id: p.modele_id, identite: p.identite, faits: p.faits, conflits: p.conflits ?? [], alertes: p.alertes ?? [], retouches: p.retouches ?? {}, version: p.version, etat: p.etat, source_type: p.source_type, actif: p.actif, essai: p.essai, instagram: relie && !relie.expire ? { nom: relie.nom, publiees: parties } : null, a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null }}
         // v541 : un fichier d'essai, pour un compte passé à la formule, n'est plus « prêt » : l'éditeur le refait sans filigrane.
         exports={((exports ?? []) as (ExportVu & { chemin?: string | null })[]).filter(x => FORMAT_IDS.includes(x.format) && (p.essai || !(x.statut === "pret" && fichierDEssai(x.chemin)))).map(({ chemin: _chemin, ...x }) => x)}

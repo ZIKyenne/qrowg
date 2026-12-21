@@ -28,9 +28,9 @@ let racine: Root, hote: HTMLDivElement
 let gestes: { [K in keyof GestesDeGestion]: ReturnType<typeof vi.fn> }
 const suites = { renomme: vi.fn(), duplique: vi.fn(), supprime: vi.fn(), revenu: vi.fn(), ferme: vi.fn() }
 
-const monter = async (o: { creation?: CreationGeree; actif?: boolean; retour?: boolean; empeche?: string } = {}) => {
+const monter = async (o: { creation?: CreationGeree; actif?: boolean; retour?: boolean; empeche?: string; peutSupprimer?: boolean } = {}) => {
   await act(async () => {
-    racine.render(<GererLaCreation creation={o.creation ?? CREATION} actif={o.actif ?? true} gestes={gestes as unknown as GestesDeGestion}
+    racine.render(<GererLaCreation creation={o.creation ?? CREATION} actif={o.actif ?? true} peutSupprimer={o.peutSupprimer} gestes={gestes as unknown as GestesDeGestion}
       onFermer={suites.ferme} onRenomme={suites.renomme} onDuplique={suites.duplique} onSupprime={suites.supprime}
       retour={o.retour ? { empeche: o.empeche, onRevenu: suites.revenu } : undefined} />)
   })
@@ -75,11 +75,14 @@ describe("gérer une création (étape 2, point 6)", () => {
     gestes.renommer.mockResolvedValue({ ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." })
     await cliquer('[data-geste="renommer"]')
     expect(q('[role="alert"]').textContent).toMatch(/Réessayez/)
+    // v622 : sous le bouton qui l'a provoqué.
+    expect(q('[data-geste="renommer"]').closest("form")!.querySelector('[role="alert"]')).toBeTruthy()
     expect(suites.renomme).not.toHaveBeenCalled()
-    // Le réseau qui tombe : une phrase, pas une fenêtre figée.
+    // Le réseau qui tombe : une phrase, pas une fenêtre figée — et elle quitte « Renommer » pour « Dupliquer ».
     gestes.dupliquer.mockRejectedValue(new Error("réseau"))
     await cliquer('[data-geste="dupliquer"]')
-    expect(q('[role="alert"]').textContent).toMatch(/réseau/i)
+    expect(document.body.querySelectorAll('[role="alert"]')).toHaveLength(1)
+    expect(q('[data-geste="dupliquer"]').parentElement!.parentElement!.querySelector('[role="alert"]')?.textContent).toMatch(/connexion n'a pas répondu/)
     expect((q('[data-geste="dupliquer"]') as HTMLButtonElement).disabled).toBe(false)
   })
 
@@ -154,5 +157,12 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect((q("[data-gestion] input") as HTMLInputElement).disabled).toBe(true)
     expect((q('[data-geste="dupliquer"]') as HTMLButtonElement).disabled).toBe(true)
     expect((q('[data-geste="supprimer"]') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it("v622 : qui ne peut pas supprimer ne voit pas « Supprimer » ; le reste de la fenêtre est là", async () => {
+    await monter({ peutSupprimer: false })
+    expect(q('[data-geste="supprimer"]')).toBeNull()
+    expect(q('[data-geste="dupliquer"]')).toBeTruthy()
+    expect(q('[data-geste="renommer"]')).toBeTruthy()
   })
 })

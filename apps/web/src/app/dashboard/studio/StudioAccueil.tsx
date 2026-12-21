@@ -65,6 +65,8 @@ const titreCreation = (c: { usage: Usage; faits: Record<string, string> }) => ti
 
 export function StudioAccueil(props: {
   demo?: boolean
+  /** v622 (E7) : propriétaire ou administrateur — le seul qui voit « Supprimer ». */
+  peutSupprimer?: boolean
   /** v543 : publication directe ouverte — le compte Instagram relié (null = aucun) ; absent = fermée. */
   instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null
   /** v541 : le compte est en essai — ses annonces à lui, fichiers en filigrane. */
@@ -191,7 +193,7 @@ export function StudioAccueil(props: {
           {ailleurs.map(x => <button key={x.id} type="button" className="da-btn-link" style={{ minHeight: 44 }} onClick={() => choisirPage(x.id)}>{x.titre} · {x.n}</button>)}
         </p>
       )}
-      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} />}
+      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
       {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
@@ -204,7 +206,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false }: { suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false, peutSupprimer = true }: { peutSupprimer?: boolean; suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -220,7 +222,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     </button>
   )
   const fenetreDeGestion = geree && (
-    <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType }}
+    <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType }} peutSupprimer={peutSupprimer}
       onFermer={() => setGeree(null)}
       onRenomme={n => { toast.success(n ? "Création renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}

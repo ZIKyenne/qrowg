@@ -19,6 +19,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
+import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { dupliquerProjet, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
 
 const MUTED = "var(--muted)"
@@ -30,10 +31,12 @@ const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupl
 
 export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string }
 
-export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme, onDuplique, onSupprime, retour, gestes: gestesRecus }: {
+export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, retour, gestes: gestesRecus }: {
   creation: CreationGeree
   /** Formule sans Studio : on peut encore supprimer, rien d'autre. */
   actif?: boolean
+  /** v622 (E7) : seuls le propriétaire et les administrateurs suppriment (le serveur le refuse aussi) — sinon, le geste n'est pas montré. */
+  peutSupprimer?: boolean
   onFermer: () => void
   onRenomme: (intitule: string) => void
   onDuplique: (id: string) => void
@@ -46,16 +49,18 @@ export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme
   const automatique = titreDuProjet({ usage: c.usage, faits: faitsRenommes(c.faits, "") })
   const [nom, setNom] = useState(c.faits.intitule ?? "")
   const [enCours, setEnCours] = useState<string | null>(null)
-  const [refus, setRefus] = useState("")
+  // v622 (E7) : le refus s'affiche SOUS le bouton qui l'a provoqué, pas en bas de la fenêtre.
+  const [refus, setRefus] = useState<{ quoi: string; phrase: string } | null>(null)
+  const refusDe = (...quois: string[]) => refus && quois.some(q => refus.quoi.startsWith(q)) ? <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus.phrase}</p> : null
   const [aSupprimer, setASupprimer] = useState(false)
   const [versions, setVersions] = useState<VersionVue[] | null>(null)
   useEffect(() => { setNom(c.faits.intitule ?? "") }, [c.faits.intitule])
 
   async function faire<R extends { ok: boolean; phrase?: string }>(quoi: string, geste: () => Promise<R>): Promise<(R & { ok: true }) | null> {
-    setEnCours(quoi); setRefus("")
+    setEnCours(quoi); setRefus(null)
     const r = await geste().catch(() => null)
     setEnCours(null)
-    if (!r || !r.ok) { setRefus(r?.phrase ?? "Le réseau n'a pas répondu. Réessayez."); return null }
+    if (!r || !r.ok) { setRefus({ quoi, phrase: r?.phrase ?? PHRASE_SANS_REPONSE }); return null }
     return r as R & { ok: true }
   }
   const renommer = async () => { const r = await faire("renommer", () => gestes.renommer(c.id, nom)); if (r) { setNom(r.intitule); onRenomme(r.intitule) } }
@@ -75,12 +80,14 @@ export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme
           <Input label="Nom de la création" value={nom} maxLength={INTITULE_MAX} disabled={!actif} placeholder={automatique} onChange={e => setNom(e.target.value)}
             hint={`Pour vous y retrouver dans la liste : il n'apparaît pas sur le visuel. Vide, le nom automatique revient : « ${automatique} ».`} />
           <div><Button type="submit" size="sm" variant="secondary" data-geste="renommer" disabled={!actif || !nomChange || !!enCours} loading={enCours === "renommer"}>Renommer</Button></div>
+          {refusDe("renommer")}
         </form>
 
         <div style={section}>
           <h3 style={titreDeSection}>Dupliquer</h3>
           <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Une copie indépendante, au même style et avec les mêmes textes. Rien n'y est marqué comme publié.</p>
           <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>Dupliquer cette création</Button></div>
+          {refusDe("dupliquer")}
         </div>
 
         {retour && (
@@ -119,13 +126,14 @@ export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme
                 </ol>
               </>
             )}
+            {refusDe("versions", "revenir")}
           </div>
         )}
 
-        <div style={section}>
+        {peutSupprimer && <div style={section}>
           <h3 style={titreDeSection}>Supprimer</h3>
           {!aSupprimer ? (
-            <div><Button size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus("") }} disabled={!!enCours}>Supprimer cette création…</Button></div>
+            <div><Button size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette création…</Button></div>
           ) : (
             <div role="alertdialog" aria-label="Confirmer la suppression" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
@@ -138,9 +146,8 @@ export function GererLaCreation({ creation: c, actif = true, onFermer, onRenomme
               </div>
             </div>
           )}
-        </div>
-
-        {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
+          {refusDe("supprimer")}
+        </div>}
       </div>
     </Modal>
   )

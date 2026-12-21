@@ -28,6 +28,8 @@ import type { FaitsPublies } from "@/lib/studio/faits"
 import { StudioAccueil, type CreationVue, type TacheVue } from "./StudioAccueil"
 import { LectureDuStudioRatee } from "./LectureDuStudioRatee"
 import { uneLectureARate } from "@/lib/studio/lectures"
+import { roleSur } from "./ecriture"
+import { roleAtLeast } from "@/lib/team"
 
 // UNE DURÉE DÉCLARÉE (v608). Les actions serveur héritent de la durée de LEUR page : « Préparer depuis ma page »
 // part d'ici et rend jusqu'à une vingtaine de fichiers ; sans durée déclarée, c'est le réglage par défaut de
@@ -117,6 +119,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   return (
     <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
       <StudioAccueil
+        peutSupprimer={roleAtLeast(await roleSur(e, proprio), "admin")}
         creations={creations}
         taches={tachesVues}
         preferences={preferencesLues(prefs.data)}
