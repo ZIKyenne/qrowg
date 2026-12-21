@@ -175,7 +175,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `EditeurStudio.tsx:162, 176-178` contre `PanneauPublier.tsx:128, 216` — avec un essai ouvert, on peut aller sur Publier : grand aperçu dans le style essayé, fichiers dans l'ancien.
 - Correction : quitter l'onglet Style clôt l'essai (avec la question « Garder ce style ? »).
 
-**B5 — L'enregistrement retente seul, et l'interface dit la vérité.** *(M, seul)* — **fait, v602 pour la reprise au retour du réseau ; le délai croissant et les cinq phrases restent à faire**
+**B5 — L'enregistrement retente seul, et l'interface dit la vérité.** *(M, seul)* — **fait, v602 (retour du réseau) et v611 (délai croissant, cinq phrases) ; l'en-tête n'a pas de bouton « Réessayer » à côté de « Non enregistré » : le bouton « Enregistrer » en tient lieu**
 - Constat : `useSauvegardeAuto.ts:8, 57` — après une coupure réseau, rien n'est retenté tant que le gérant ne modifie rien ; cinq phrases continuent d'affirmer « vos changements s'enregistrent » (`PanneauPublier.tsx:67`, `PanneauStyle.tsx:66, 121`, `DecisionsDuProjet.tsx:40`, `EditeurStudio.tsx:549`).
 - Correction : retenter au retour du réseau puis avec un délai croissant ; ces phrases lisent l'état réel ; un indicateur permanent dans l'en-tête (« Enregistré » / « Enregistrement… » / « Non enregistré — Réessayer »).
 - Fait quand : un banc coupe le réseau, le rétablit, et voit l'enregistrement partir seul.
@@ -192,11 +192,11 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `EditeurStudio.tsx:362-364` — irréversible, agit au premier clic.
 - Correction : une confirmation qui dit : mention ajoutée sur le visuel, relecture à chaque modification, ne se retire pas.
 
-**B8 — Un compte sans Studio ne tape plus dans le vide.** *(S, seul)*
+**B8 — Un compte sans Studio ne tape plus dans le vide.** *(S, seul)* — **fait, v612** (textes et aperçu ; les réglages de l'onglet Style étaient déjà figés)
 - Constat : `EditeurStudio.tsx:347-348, 524` — champs modifiables, rien ne s'enregistre, et l'écran dit le contraire.
 - Correction : lecture seule, avec la raison et le lien vers la formule.
 
-**B9 — « Annuler » ne défait plus lettre par lettre.** *(S, seul)*
+**B9 — « Annuler » ne défait plus lettre par lettre.** *(S, seul)* — **fait, v610**
 - Constat : `EditeurStudio.tsx:204-208` — chaque frappe empile un état (50 au plus) : une phrase tapée chasse de l'historique le changement de style.
 - Correction : regrouper les frappes d'un même champ, comme les gestes le sont déjà (`memeGeste`).
 
