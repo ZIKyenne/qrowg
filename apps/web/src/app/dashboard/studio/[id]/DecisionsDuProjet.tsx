@@ -67,7 +67,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
         <div>
 
       {serveur.etat === "source_annulee" && usage === "soiree" && (
-        <div role="alert" data-cible="retrait" style={carte}>
+        <div role="group" aria-label="Soirée retirée de votre page" data-cible="retrait" style={carte}>
           <span><strong>Cette soirée n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé. Que s&apos;est-il passé ?</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "annuler"} onClick={() => agir("annuler", () => trancherLeRetrait(projetId, serveur.version, { choix: "annuler" }))}>Annoncer l&apos;annulation</Button>
@@ -85,7 +85,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
       )}
 
       {serveur.etat === "source_annulee" && usage !== "soiree" && (
-        <div role="alert" data-cible="retrait" style={carte}>
+        <div role="group" aria-label="Retirée de votre page" data-cible="retrait" style={carte}>
           <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
@@ -95,7 +95,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
       )}
 
       {(dateAConfirmer || heureAConfirmer) && serveur.etat !== "source_annulee" && (
-        <div role="alert" data-cible="date" style={carte}>
+        <div role="group" aria-label={dateAConfirmer && heureAConfirmer ? "Date et heure à confirmer" : heureAConfirmer ? "Heure à confirmer" : "Date à confirmer"} data-cible="date" style={carte}>
           <span>
             {/* P1.3 : le texte de la page d'où la date a été lue, sous les yeux de qui confirme. */}
             {serveur.faits.date_source ? (<>Dans votre page : « <strong>{serveur.faits.date_source}</strong> »</>) : dateAConfirmer && (<>
@@ -115,7 +115,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
       )}
 
       {relecture && serveur.etat !== "source_annulee" && serveur.etat !== "ecarte" && (
-        <div role="alert" data-cible="alcool" style={carte}>
+        <div role="group" aria-label="Relecture (alcool)" data-cible="alcool" style={carte}>
           <span><strong>Alcool</strong> : relisez texte, mention sanitaire et visuel. <span style={{ color: "var(--muted)" }}>QRowg ne vérifie pas la conformité à la loi.</span></span>
           <span style={ligne}>
             {onVoir && <Button size="sm" variant="ghost" onClick={onVoir} aria-haspopup="dialog">Voir les visuels</Button>}
@@ -125,7 +125,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
         </div>
       )}
       {photo && (
-        <div role="alert" data-cible="photo" style={carte}>
+        <div role="group" aria-label="Droits sur la photo" data-cible="photo" style={carte}>
           <span><strong>Photo</strong> : {ATTESTATION_PHOTO.charAt(0).toLowerCase() + ATTESTATION_PHOTO.slice(1)} <span style={{ color: "var(--muted)" }}>Vos justificatifs restent chez vous.</span></span>
           <span style={ligne}>
             <Button size="sm" variant="secondary" disabled={!actif || modifie} loading={enCours === "photo"} onClick={() => agir("photo", () => attesterPhoto(projetId, serveur.version, "droits"))}>J&apos;ai les droits</Button>

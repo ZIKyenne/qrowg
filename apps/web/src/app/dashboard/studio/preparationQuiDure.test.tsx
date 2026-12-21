@@ -87,3 +87,15 @@ describe("un échec de préparation dit sa cause, et ouvre une issue s'il revien
     expect(lien?.textContent).toMatch(/Écrivez-nous/)
   })
 })
+
+describe("les annonces d'état (I4)", () => {
+  it("une seule annonce pour toute la liste, qui compte ; aucune ligne ne parle seule", async () => {
+    await monter()
+    const liste = hote.querySelector('[aria-labelledby="apres-publication"]')!
+    expect(liste.querySelectorAll('li [role="status"]')).toHaveLength(0)
+    const resume = liste.querySelector('[data-resume-taches]')!
+    expect(resume.getAttribute("role")).toBe("status")
+    expect(resume.textContent).toMatch(/\d en préparation/)
+    expect(resume.textContent).toMatch(/\d en échec/)
+  })
+})

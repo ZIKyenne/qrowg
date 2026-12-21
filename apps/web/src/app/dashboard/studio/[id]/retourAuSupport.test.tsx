@@ -66,6 +66,10 @@ describe("le geste qui débloque, puis le retour au support", () => {
     const ligne = hote.querySelector('[data-cible="format:post"]')!
     await cliquer([...ligne.querySelectorAll<HTMLElement>("button")].find(b => b.textContent === "Relire la version 1"))
     expect((hote.querySelector('[data-cible="alcool"]')!.closest("details") as HTMLDetailsElement).open).toBe(true)
+    // I4 : un point à trancher est un groupe nommé, pas une alerte criée depuis un volet fermé.
+    expect(hote.querySelector('[data-cible="alcool"]')!.getAttribute("role")).toBe("group")
+    expect(hote.querySelector('[data-cible="alcool"]')!.getAttribute("aria-label")).toBe("Relecture (alcool)")
+    expect(hote.querySelectorAll('details [role="alert"]')).toHaveLength(0)
     expect(document.activeElement?.textContent).toBe("Voir les visuels")
     expect(actions.relu).not.toHaveBeenCalled()              // regarder n'est pas relire
 

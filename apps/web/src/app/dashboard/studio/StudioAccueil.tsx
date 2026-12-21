@@ -487,9 +487,18 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
       : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
       : t.statut === "partiel" ? { phrase: `Une partie des visuels n'a pas pu être préparée. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
       : { phrase: `La préparation a échoué, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
+  // I4 : une seule annonce pour toute la liste, et elle ne parle que si le compte change —
+  // pas une par ligne, relue à chaque actualisation.
+  const compte = (f: (t: TacheVue) => boolean) => pertinentes.filter(f).length
+  const resume = [
+    [compte(t => t.statut === "a_confirmer"), "à confirmer"] as const,
+    [compte(t => t.statut === "en_file" || t.statut === "en_cours"), "en préparation"] as const,
+    [compte(t => t.statut !== "a_confirmer" && t.statut !== "en_file" && t.statut !== "en_cours"), "en échec"] as const,
+  ].filter(([n]) => n > 0).map(([n, etat]) => `${n} ${etat}`).join(" · ")
   return (
     <div role="region" aria-labelledby="apres-publication" className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
       <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>{pertinentes.length > 0 && pertinentes.every(t => t.origine === "calendrier") && !suivieEnAttente ? "Le mois prochain approche" : "Après votre publication"}</h2>
+      <p role="status" className="sr-only" data-resume-taches>{resume}</p>
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, padding: "6px 12px 10px", fontSize: 13, color: MUTED }}>
           Publication prise en compte : si elle touche une fermeture, vos horaires ou une soirée, la préparation apparaît ici.
@@ -509,7 +518,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
             <li key={t.id} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", padding: "8px 12px", borderTop: "1px solid var(--line)" }}>
               <span style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{t.changements.filter(c => USAGES_ACTIFS.includes(c.usage)).map(decrire).join(" · ")}</span>
-                <span role="status" style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
+                <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
                   <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e.ton }} />
                   {e.phrase}
                 </span>

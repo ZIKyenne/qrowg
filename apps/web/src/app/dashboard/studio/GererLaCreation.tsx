@@ -7,7 +7,7 @@
 // Supprimer est le seul geste sans retour : il se confirme dans la fenêtre,
 // en disant ce qui part avec la création.
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Modal } from "@/components/ui/Modal"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -53,6 +53,15 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const [refus, setRefus] = useState<{ quoi: string; phrase: string } | null>(null)
   const refusDe = (...quois: string[]) => refus && quois.some(q => refus.quoi.startsWith(q)) ? <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus.phrase}</p> : null
   const [aSupprimer, setASupprimer] = useState(false)
+  // I4 : le bouton touché disparaît à l'ouverture de la confirmation — le focus va sur « Garder »
+  // (le geste sans risque), et revient sur « Supprimer… » si l'on garde.
+  const garder = useRef<HTMLButtonElement>(null)
+  const ouvrirSuppression = useRef<HTMLButtonElement>(null)
+  const ouverteUneFois = useRef(false)
+  useEffect(() => {
+    if (aSupprimer) { ouverteUneFois.current = true; garder.current?.focus() }
+    else if (ouverteUneFois.current) ouvrirSuppression.current?.focus()
+  }, [aSupprimer])
   /** E7 : la date d'une copie « pour une autre date » ; vide, la copie garde celle de l'original. */
   const [dateCopie, setDateCopie] = useState("")
   const datee = aUneDate(c.usage) && dateValide(dateCopie)
@@ -140,16 +149,16 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
         {peutSupprimer && <div style={section}>
           <h3 style={titreDeSection}>Supprimer</h3>
           {!aSupprimer ? (
-            <div><Button size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette création…</Button></div>
+            <div><Button ref={ouvrirSuppression} size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette création…</Button></div>
           ) : (
-            <div role="alertdialog" aria-label="Confirmer la suppression" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+            <div role="alertdialog" aria-label="Confirmer la suppression" aria-describedby="suppression-portee" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <p id="suppression-portee" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
                 « {titreDuProjet(c)} » sera supprimée pour de bon, avec ses fichiers, ses versions et son suivi de publication. Ce qui est déjà publié sur vos réseaux n'est pas touché.
                 {c.sourceType !== "manuel" ? " Si cette annonce change à nouveau sur votre page, le Studio en préparera une nouvelle." : ""}
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <Button size="sm" variant="danger" data-geste="confirmer-suppression" onClick={supprimer} disabled={!!enCours} loading={enCours === "supprimer"}>Supprimer définitivement</Button>
-                <Button size="sm" variant="ghost" onClick={() => setASupprimer(false)} disabled={!!enCours}>Garder</Button>
+                <Button ref={garder} size="sm" variant="ghost" data-geste="garder" onClick={() => setASupprimer(false)} disabled={!!enCours}>Garder</Button>
               </div>
             </div>
           )}

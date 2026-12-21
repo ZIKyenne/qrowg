@@ -102,8 +102,12 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect(texte).toMatch(/fichiers, ses versions et son suivi/)
     // Née de la page : elle peut revenir si la page change.
     expect(texte).toMatch(/en préparera une nouvelle/)
+    // I4 : le bouton touché a disparu — le focus est sur « Garder », pas perdu dans la page.
+    expect(document.activeElement).toBe(q('[data-geste="garder"]'))
+    expect(q('[role="alertdialog"]').getAttribute("aria-describedby")).toBe("suppression-portee")
     await cliquer([...document.body.querySelectorAll("[data-gestion] button")].find(b => b.textContent === "Garder")!)
     expect(q('[role="alertdialog"]')).toBeNull()
+    expect(document.activeElement, "il revient sur le bouton qui l'a ouverte").toBe(q('[data-geste="supprimer"]'))
     await cliquer('[data-geste="supprimer"]')
     gestes.supprimer.mockResolvedValue({ ok: true })
     await cliquer('[data-geste="confirmer-suppression"]')
