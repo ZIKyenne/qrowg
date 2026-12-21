@@ -11,7 +11,7 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
-import { Tabs } from "@/components/ui/Tabs"
+import { Tabs, proprietesDuPanneau } from "@/components/ui/Tabs"
 import { useToast } from "@/components/Toast"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { type FormatId, type Retouches } from "@/lib/studio/scene"
@@ -34,6 +34,9 @@ import { confirmerProposition } from "./actionsDuCompte"
 import { Creer } from "./CreerUneAnnonce"
 import { CalendrierDuMois } from "./CalendrierDuMois"
 import { joursDeLaCreation, type Manque } from "@/lib/studio/calendrier"
+
+/** I1 : le panneau que commandent les onglets. */
+const PANNEAU_ACCUEIL = "studio-accueil-panneau"
 
 export type CreationVue = {
   id: string; usage: Usage; faits: Record<string, string>; version: number; etat: string; majLe: string; identite: Identite
@@ -163,9 +166,11 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
-        <Tabs fill={false} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
+        <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
+        <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet === "creer" ? "creer" : "modeles")} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /></div>}
         {onglet !== "creer" && <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />}
+        </div>
       </div>
     )
   }
@@ -192,7 +197,8 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}
-      <Tabs fill={false} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
+      <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
+      <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {onglet === "creations" && ailleurs.length > 0 && (
         <p role="note" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           Créations de « {choisie?.titre} » seulement. Ailleurs :
@@ -203,6 +209,7 @@ export function StudioAccueil(props: {
       {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
+      </div>
     </div>
   )
 }

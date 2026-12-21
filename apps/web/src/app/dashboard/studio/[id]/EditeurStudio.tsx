@@ -24,7 +24,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea } from "@/components/ui/Input"
-import { Tabs } from "@/components/ui/Tabs"
+import { Tabs, auClavierDesOnglets, proprietesDuPanneau } from "@/components/ui/Tabs"
 import { Modal } from "@/components/ui/Modal"
 import { uneFenetreEstOuverte } from "@/components/ui/fenetreOuverte"
 import { useToast } from "@/components/Toast"
@@ -57,6 +57,9 @@ import { POLICES_APERCU } from "../polices"
 import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
 import { useFichiers, usePreparationAuto } from "./useFichiers"
+
+/** I1 : le panneau que commandent les onglets. */
+const PANNEAU_STUDIO = "studio-panneau"
 
 export type ProjetInitial = {
   id: string; usage: Usage; modele_id: string; identite: Identite; faits: Record<string, string>
@@ -500,9 +503,9 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center", maxWidth: "100%" }}>
-      <div role="tablist" aria-label="Format" style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
+      <div role="tablist" aria-label="Format" onKeyDown={auClavierDesOnglets(formatsVus, format, f => { setFormat(f as typeof format); setSelection(null) })} style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
         {formatsVus.map(f => (
-          <Button key={f} role="tab" aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
+          <Button key={f} role="tab" data-onglet-id={f} tabIndex={format === f || !formatsVus.includes(format) && f === formatsVus[0] ? 0 : -1} aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
       </div>
       {ecrans > 1 && (
@@ -647,9 +650,9 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         {entete}
         {bandeaux}
         {/* UX §4 : onglets, puis le format actif (aperçu compact), puis la liste des supports. */}
-        <Tabs items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
+        <Tabs label="Réglages de la création" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         {apercu}
-        <div data-panneau-studio>{contenuPanneau}</div>
+        <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}</div>
         {fenetreAgrandie}
         {fenetreDuStyle}
         {fenetreAlcool}
@@ -670,8 +673,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 11fr) minmax(400px, 9fr)" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         {apercu}
         <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-          <Tabs items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
-          {contenuPanneau}
+          <Tabs label="Réglages de la création" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
+          <div {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)} style={{ display: "flex", flexDirection: "column", gap: 10 }}>{contenuPanneau}</div>
         </div>
       </div>
       {fenetreAgrandie}
