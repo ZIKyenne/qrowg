@@ -11,9 +11,15 @@ import { createClient } from "@/lib/supabase/client"
 import { PHOTO_MAX_OCTETS } from "@/lib/studio/photo"
 import { cheminDImport, estUnNomDImport, IMPORT_QUALITE, raisonDeRefus, tailleDImport } from "@/lib/studio/photoImportee"
 
-export type ResultatImport = { ok: true; url: string } | { ok: false; phrase: string }
+/** `annule` (G7) : le gérant a annulé — rien à dire, rien n'est gardé. */
+export type ResultatImport = { ok: true; url: string } | { ok: false; phrase: string; annule?: boolean }
+/** G7 : où en est l'import — le décodage et la réduction (quelques secondes sur un vieux téléphone), puis l'envoi. */
+export type EtapeDImport = "preparation" | "envoi"
+export type SuiviDImport = { etape?: (e: EtapeDImport) => void; signal?: AbortSignal }
 /** Ce dont le choix de photo a besoin — remplaçable par un double au banc d'essai. */
-export type ImportDePhoto = { importer: (f: File) => Promise<ResultatImport>; precedentes: () => Promise<string[]> }
+export type ImportDePhoto = { importer: (f: File, suivi?: SuiviDImport) => Promise<ResultatImport>; precedentes: () => Promise<string[]> }
+
+const ANNULE: ResultatImport = { ok: false, phrase: "", annule: true }
 
 const ILLISIBLE = "Cette photo n'a pas pu être lue. Essayez-en une autre, ou enregistrez-la en JPEG."
 const ECHEC = "L'envoi n'a pas abouti. Vérifiez votre connexion, puis réessayez."
@@ -67,18 +73,24 @@ export async function reduireEnJpeg(file: File): Promise<Blob | null> {
 
 const alea = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), o => o.toString(16).padStart(2, "0")).join("")
 
-async function importer(file: File): Promise<ResultatImport> {
+async function importer(file: File, suivi: SuiviDImport = {}): Promise<ResultatImport> {
   const refus = raisonDeRefus(file)
   if (refus) return { ok: false, phrase: refus }
+  const annule = () => !!suivi.signal?.aborted
   try {
+    suivi.etape?.("preparation")
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return { ok: false, phrase: "Votre session a expiré : reconnectez-vous, puis réessayez." }
     const jpeg = await reduireEnJpeg(file)
+    if (annule()) return ANNULE
     if (!jpeg) return { ok: false, phrase: ILLISIBLE }
     const chemin = cheminDImport(user.id, Date.now(), alea())
     if (!chemin) return { ok: false, phrase: ECHEC }
+    suivi.etape?.("envoi")
     const { error } = await supabase.storage.from("page-assets").upload(chemin, jpeg, { contentType: "image/jpeg", upsert: false, cacheControl: "31536000" })
+    // Annulé pendant l'envoi : le fichier arrivé quand même est retiré — il n'apparaîtra pas dans la liste.
+    if (annule()) { if (!error) await supabase.storage.from("page-assets").remove([chemin]).catch(() => {}); return ANNULE }
     if (error) return { ok: false, phrase: ECHEC }
     return { ok: true, url: supabase.storage.from("page-assets").getPublicUrl(chemin).data.publicUrl }
   } catch {

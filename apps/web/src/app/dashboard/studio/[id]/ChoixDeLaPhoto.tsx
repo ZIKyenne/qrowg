@@ -11,7 +11,7 @@ import Vignette from "@/components/Vignette"
 import { ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import type { PageVue } from "./EditeurStudio"
 import type { PlaceDePhoto } from "@/lib/studio/banque/composition"
-import { IMPORT_REEL, type ImportDePhoto } from "./importerPhoto"
+import { IMPORT_REEL, type EtapeDImport, type ImportDePhoto } from "./importerPhoto"
 import { attente } from "@/lib/reponseAttendue"
 
 const PLACES: Record<PlaceDePhoto, string> = { haut: "En bandeau", medaillon: "En médaillon", bord: "En tête, bord à bord", plein: "En fond" }
@@ -31,6 +31,9 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
   const fichier = useRef<HTMLInputElement>(null)
   const [importees, setImportees] = useState<string[]>([])
   const [envoi, setEnvoi] = useState(false)
+  /** G7 : l'étape en cours, dite à l'écran ; et de quoi annuler. */
+  const [etape, setEtape] = useState<EtapeDImport | null>(null)
+  const arret = useRef<AbortController | null>(null)
   const [refus, setRefus] = useState<string | null>(null)
   useEffect(() => {
     const a = attente()
@@ -43,9 +46,15 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
   const vignettes = [...dePage.map((src, i) => ({ src, nom: `Photo ${i + 1} de votre page` })), ...autres.map((src, i) => ({ src, nom: `Photo importée ${i + 1}` }))]
   async function importer(f: File | undefined) {
     if (!f || envoi) return
-    setEnvoi(true); setRefus(null)
-    const r = await importDePhoto.importer(f).catch(() => null)
-    setEnvoi(false)
+    setEnvoi(true); setRefus(null); setEtape("preparation")
+    const c = new AbortController()
+    arret.current = c
+    const r = await importDePhoto.importer(f, { etape: e => { if (!c.signal.aborted) setEtape(e) }, signal: c.signal }).catch(() => null)
+    // Annulé : un autre import a pu commencer depuis — la fin de celui-ci ne touche plus à l'écran.
+    if (arret.current !== c) return
+    arret.current = null
+    setEnvoi(false); setEtape(null)
+    if (r && !r.ok && r.annule) return
     if (!r || !r.ok) { setRefus(r ? r.phrase : "L'envoi n'a pas abouti. Réessayez."); return }
     setImportees(d => [r.url, ...d.filter(s => s !== r.url)])
     onProposee(r.url)
@@ -64,6 +73,12 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
             <Button size="sm" variant="secondary" loading={envoi} disabled={fige || enCours} onClick={() => fichier.current?.click()}>Importer une photo</Button>
             <input ref={fichier} type="file" accept="image/*" hidden aria-label="Importer une photo depuis cet appareil" onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ""; importer(f) }} />
       </div>
+      {etape && (
+        <p role="status" data-etape-import={etape} style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          {etape === "preparation" ? "Préparation de la photo…" : "Envoi de la photo…"}
+          <Button size="sm" variant="ghost" onClick={() => { arret.current?.abort(); arret.current = null; setEtape(null); setEnvoi(false) }}>Annuler</Button>
+        </p>
+      )}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger, #c0392b)" }}>{refus}</p>}
       {!faits.photo && !proposee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{dePage.length ? "Une photo de votre page, ou une photo de votre téléphone (galerie ou appareil photo)." : "Depuis votre téléphone : galerie ou appareil photo. Sans photo, l'annonce garde une mise en page complète."}</p>}
       {faits.photo && !proposee && (() => {
