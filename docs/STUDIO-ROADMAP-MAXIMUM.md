@@ -313,7 +313,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - `StudioAccueil.tsx:416-421` : la relecture automatique s'arrête après deux minutes sans rien dire, « En cours… » reste affiché. Après le délai : « Plus long que prévu — Actualiser ».
 - `StudioAccueil.tsx:463` : un échec dit « La préparation a échoué. Relancez » sans cause, même répété. Au deuxième échec, une issue : « Écrivez-nous ».
 
-**E7 — Gérer une annonce depuis la liste.** *(S, seul)*
+**E7 — Gérer une annonce depuis la liste.** *(S, seul)* — **en partie, v622** (refus sous son bouton, « Supprimer » masqué sans le droit ; restent « mettre de côté / reprendre », qui demande une règle pour le moteur, et « dupliquer pour une autre date »)
 - Ajouter à la fenêtre « ⋯ » : mettre de côté / reprendre, et « Dupliquer pour une autre date » (la copie garde aujourd'hui l'ancienne date).
 - Masquer « Supprimer » à qui n'en a pas le droit (`GererLaCreation.tsx:128`, `actions.ts:472`) ; afficher un refus sous le bouton qui l'a provoqué.
 
