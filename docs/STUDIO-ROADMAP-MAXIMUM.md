@@ -313,7 +313,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - `StudioAccueil.tsx:416-421` : la relecture automatique s'arrête après deux minutes sans rien dire, « En cours… » reste affiché. Après le délai : « Plus long que prévu — Actualiser ».
 - `StudioAccueil.tsx:463` : un échec dit « La préparation a échoué. Relancez » sans cause, même répété. Au deuxième échec, une issue : « Écrivez-nous ».
 
-**E7 — Gérer une annonce depuis la liste.** *(S, seul)* — **en partie, v622** (refus sous son bouton, « Supprimer » masqué sans le droit ; restent « mettre de côté / reprendre », qui demande une règle pour le moteur, et « dupliquer pour une autre date »)
+**E7 — Gérer une annonce depuis la liste.** *(S, seul)* — **en partie, v622 et v625** (refus sous son bouton, « Supprimer » masqué sans le droit ; « dupliquer pour une autre date » fait en v625 ; reste « mettre de côté / reprendre », qui demande une règle pour le moteur)
 - Ajouter à la fenêtre « ⋯ » : mettre de côté / reprendre, et « Dupliquer pour une autre date » (la copie garde aujourd'hui l'ancienne date).
 - Masquer « Supprimer » à qui n'en a pas le droit (`GererLaCreation.tsx:128`, `actions.ts:472`) ; afficher un refus sous le bouton qui l'a provoqué.
 
@@ -491,7 +491,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 **L3 — Comparer deux styles.** *(M)* Avant/après en glissant, ou deux styles côte à côte sur la même annonce.
 
-**L4 — Refaire une annonce pour une autre date.** *(S)* « La même soirée, vendredi prochain » : un toucher depuis la liste (voir E7).
+**L4 — Refaire une annonce pour une autre date.** *(S)* — **fait, v625** (depuis « Gérer » ; le toucher direct depuis la liste n'est pas fait) « La même soirée, vendredi prochain » : un toucher depuis la liste (voir E7).
 
 **L5 — Une série.** *(L)* « Tous les jeudis, soirée quiz » : l'annonce se prépare seule chaque semaine, à valider d'un toucher. Le calendrier et les rappels existent ; il manque la récurrence.
 
