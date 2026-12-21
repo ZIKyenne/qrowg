@@ -431,7 +431,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **I6 — Les noms.** *(S, seul)* Pastilles de couleur lues « Couleur #a1b2c3 » ; `aria-label` sur un `span` sans rôle ; un titre dans un `span`.
 
-**I7 — Les raccourcis ne restent pas actifs hors de vue.** *(S, seul)* `EditeurStudio.tsx:234-248` : la sélection survit au changement d'onglet ; les flèches déplacent un élément qu'on ne voit plus.
+**I7 — Les raccourcis ne restent pas actifs hors de vue.** *(S, seul)* — **fait, v630** `EditeurStudio.tsx:234-248` : la sélection survit au changement d'onglet ; les flèches déplacent un élément qu'on ne voit plus.
 
 ---
 

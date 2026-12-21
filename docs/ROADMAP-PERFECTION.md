@@ -312,6 +312,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v629 — Studio : un seul rechargement par lot de fichiers** (fait en autonomie ; chantier J3). Appelé depuis une action, `revalidatePath` recharge la page à l'écran (documentation de Next 16.3, « Updates the UI immediately ») : chaque fichier préparé relançait la dizaine de lectures de la page de l'éditeur, six fois pour six formats. Une préparation groupée (automatique, « Préparer les fichiers manquants », « Réessayer les fichiers en échec ») ne recharge plus par fichier et appelle une seule fois, à la fin, la nouvelle action `fichiersPrepares` (même contrôle d'accès que les autres) ; rien de fait, rien à recharger. Un fichier préparé seul se comporte comme avant. L'écran n'attendait pas ces rechargements : chaque fichier y est posé dès sa réponse. Banc : un fichier seul recharge une fois, un lot zéro puis une, refusé à qui n'a pas accès ; la préparation automatique appelle la fin une fois. Gain non mesuré en conditions réelles.
 
+**v630 — Studio : les raccourcis ne restent pas actifs hors de vue** (fait en autonomie ; chantier I7). Un élément choisi dans l'onglet « Style » le restait quand on passait à « Texte » ou « Publier » : les flèches le déplaçaient sans qu'on le voie, et la page ne défilait plus au clavier. Quitter l'onglet lâche l'élément, et les raccourcis de déplacement ne valent que dans cet onglet. Banc : élément choisi, changement d'onglet, flèche — rien ne bouge et la page garde ses flèches ; contre-épreuve faite (sans le correctif, le test échoue). Non vu à l'écran.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
