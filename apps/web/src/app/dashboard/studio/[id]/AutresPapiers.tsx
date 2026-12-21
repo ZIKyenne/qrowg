@@ -35,7 +35,11 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
     if (r.export.statut === "en_cours") { setDit({ papier, phrase: "Ce fichier est déjà en préparation. Réessayez dans un instant.", erreur: false }); return }
     if (r.export.statut !== "pret") { setDit({ papier, phrase: "Le fichier n'a pas pu être préparé. Réessayez.", erreur: true }); return }
     setDit({ papier, phrase: PAPIERS[papier].aide, erreur: false })
-    window.location.assign(`/api/studio/fichier?projet=${projetId}&format=${papier}&version=${version}${depuis}`)
+    // v617 : un lien de téléchargement, pas une navigation — sur téléphone, le PDF ouvert à la place de
+    // l'éditeur faisait quitter la création (le serveur compte le fichier de la même façon).
+    const a = document.createElement("a")
+    a.href = `/api/studio/fichier?projet=${projetId}&format=${papier}&version=${version}${depuis}`; a.download = ""
+    document.body.appendChild(a); a.click(); a.remove()
   }
 
   const rangee = (titre: string, nom: string, ids: PapierId[], attr: Record<string, string>) => (
