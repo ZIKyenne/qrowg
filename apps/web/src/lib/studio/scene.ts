@@ -217,7 +217,7 @@ export function ajuster(texte: string, wPx: number, hPx: number, taillePx: numbe
   const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car.bloc ?? 0, car.accent?.police ?? "", car.accent?.ligne ?? ""].join("|#|")
   const connu = AJUSTEMENTS.get(cle)
   if (connu) return copie(connu)
-  if (AJUSTEMENTS.size > 4000) AJUSTEMENTS.clear()
+  if (AJUSTEMENTS.size > 20_000) AJUSTEMENTS.clear()
   const r = ajusterVraiment(texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car)
   AJUSTEMENTS.set(cle, r)
   return copie(r)

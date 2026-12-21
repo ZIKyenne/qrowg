@@ -35,7 +35,7 @@ describe("les informations clés se lisent sur le fond réel", () => {
     })
     expect(n).toBeGreaterThan(200)
     expect(faibles).toEqual([])
-  })
+  }, 120_000)
 
   it("un dégradé sous une date : la couleur suit la teinte réelle à cet endroit", () => {
     const base: Omit<ElementPose, "id" | "genre" | "x" | "y" | "w" | "h"> = { libelle: "", lignes: [], taille: 0, interligne: 1.2, couleur: "#000", fond: null, bordure: null, epaisseur: 0, rayon: 0, align: "center", police: "corps", policeId: "inter" as ElementPose["policeId"], poids: 600, espacement: 0, verrouille: false, deborde: false }
@@ -70,5 +70,5 @@ describe("le nom du commerce et la mention sanitaire se lisent sur un téléphon
       }
     }
     expect(petits).toEqual([])
-  })
+  }, 120_000)
 })

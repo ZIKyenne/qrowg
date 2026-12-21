@@ -82,16 +82,20 @@ describe("banque de styles", () => {
   // mention sanitaire entre 2,75 et 4,4 ; l'heure d'un programme « Affiche » en
   // rouge sur son soleil rouge (1,0). La scène partagée corrige ; ici, on vérifie
   // que plus rien ne reste à corriger, palette du style comme couleurs de la page.
-  it("lisibilité : chaque texte tient son seuil sur ce qui est sous lui, dans tous les modèles", () => {
-    const SNACK = identiteDeLaPage({ title: "Snack", theme: { bg: "#C8102E", text: "#FFFFFF", primary: "#FFD23F", accent: "#FFD23F", muted: "#FFD6D6" } }, [])
-    for (const m of MODELES) for (const f of m.formats as FormatId[]) for (const id of [RF, SNACK]) for (const couleurs of [undefined, "page"]) {
-      const fx = { ...faits(m.usage, f, DENSE[m.usage] ?? {}), ...(couleurs ? { couleurs } : {}) }
-      for (let e = 1; e <= ecransDu(m, f, fx); e++) {
-        const s = sceneDuProjet(m, f, fx, id, {}, { ecran: e } as never)
-        expect(lisibles(s.elements, s.fond, s.w), `${m.id}/${f}/${couleurs ?? "style"}`).toEqual(s.elements)
+  // Découpé par identité et par couleurs (21 déc.) : un seul test dépassait son délai sous la charge
+  // de la suite complète. Même couverture, un délai par quart.
+  const SNACK = identiteDeLaPage({ title: "Snack", theme: { bg: "#C8102E", text: "#FFFFFF", primary: "#FFD23F", accent: "#FFD23F", muted: "#FFD6D6" } }, [])
+  for (const [nomId, id] of [["The Red Fish", RF], ["Snack", SNACK]] as const) for (const couleurs of [undefined, "page"]) {
+    it(`lisibilité : chaque texte tient son seuil sur ce qui est sous lui, dans tous les modèles — ${nomId}, couleurs ${couleurs ?? "du style"}`, () => {
+      for (const m of MODELES) for (const f of m.formats as FormatId[]) {
+        const fx = { ...faits(m.usage, f, DENSE[m.usage] ?? {}), ...(couleurs ? { couleurs } : {}) }
+        for (let e = 1; e <= ecransDu(m, f, fx); e++) {
+          const s = sceneDuProjet(m, f, fx, id, {}, { ecran: e } as never)
+          expect(lisibles(s.elements, s.fond, s.w), `${m.id}/${f}/${couleurs ?? "style"}`).toEqual(s.elements)
+        }
       }
-    }
-  }, 180_000)
+    }, 180_000)
+  }
 
   it("lisibilité : l'heure d'un programme « Affiche » ne se perd plus dans le soleil ; la mention sanitaire se lit comme un petit texte", () => {
     const m = modele("affiche-programme", "programme")!

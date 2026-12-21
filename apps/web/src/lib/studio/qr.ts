@@ -26,6 +26,17 @@ export type QrVectoriel = { modules: number; chemin: string }
 export function qrVectoriel(texte: string, correction: "L" | "M" | "Q" | "H" = "M"): QrVectoriel | null {
   const t = (texte ?? "").trim()
   if (!t || t.length > 600) return null
+  // Le même QR est redessiné à chaque scène d'une création (formats, écrans, aperçu) : la matrice est gardée.
+  const cle = `${correction}|${t}`
+  const connu = MATRICES.get(cle)
+  if (connu !== undefined) return connu && { ...connu }
+  if (MATRICES.size >= 200) MATRICES.clear()
+  const r = matrice(t, correction)
+  MATRICES.set(cle, r)
+  return r && { ...r }
+}
+const MATRICES = new Map<string, QrVectoriel | null>()
+function matrice(t: string, correction: "L" | "M" | "Q" | "H"): QrVectoriel | null {
   let q
   try {
     q = qrcode(0, correction)

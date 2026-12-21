@@ -70,17 +70,19 @@ describe("galerie : un modèle par style et par annonce", () => {
     expect(collectionDes({ ...COLLECTIONS[0].modeles, plat: "directe-plat" })).toBeNull()
   })
 
-  it("texte long, prix absent, densité maximale : rien ne sort du cadre, rien sous l'interface Instagram — deux identités", () => {
-    for (const id of [RF, BOUL]) for (const m of MODELES.filter(x => USAGES_A_LA_MAIN.includes(x.usage))) {
-      for (const photo of ["", `${STOCK}a/b.jpg`]) for (const f of m.formats) {
+  // Découpé par identité et par photo (21 déc.) : un seul test composait 45 000 scènes et dépassait
+  // son délai sous la charge de la suite complète. Même couverture, un délai par quart.
+  for (const id of [RF, BOUL]) for (const photo of ["", `${STOCK}a/b.jpg`]) {
+    it(`texte long, prix absent, densité maximale : rien ne sort du cadre, rien sous l'interface Instagram — ${id.nom}, ${photo ? "avec" : "sans"} photo`, () => {
+      for (const m of MODELES.filter(x => USAGES_A_LA_MAIN.includes(x.usage))) for (const f of m.formats) {
         for (const faits of [DENSE[m.usage], { ...DENSE[m.usage], prix: "", contrat: "", quand: "" }]) {
           const s = sceneDuProjet(m, f, { ...faits, photo, qr: f === "a4" ? "https://qrowg.com/q/abc" : "" }, id)
           const graves = controlesDeScene(s).filter(a => a.niveau === "bloquant" || f === "story")
           expect(graves, `${id.nom}/${m.id}/${f}/${photo ? "photo" : "sans"}`).toEqual([])
         }
       }
-    }
-  }, 180_000)
+    }, 180_000)
+  }
 
   it("un fait absent n'apparaît pas : pas de prix inventé, pas de contrat, pas d'horaire", () => {
     // Les trois annonces d'origine ; celles de la v529 ont le même contrôle, champ par champ, dans nouvellesAnnonces.test.ts.
@@ -165,7 +167,7 @@ describe("QR de la page", () => {
       const sans = sceneDuProjet(m, "a4" as any, { nom: "x" }, RF)
       if (m.formats.includes("a4")) expect(sans.elements.some(e => e.genre === "qr" || e.id === "qr_phrase"), m.id).toBe(false)
     }
-  })
+  }, 120_000)
 
   const page = { id: "p1", slug: "the-red-fish", status: "published" }
   it("destination : le QR actif de la page (scans comptés), sinon la page ; jamais vers une page non publiée", () => {
@@ -252,7 +254,7 @@ describe("le rendu ne fait appeler aucune adresse", () => {
       const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "x" }, PIEGE as Identite)
       expect(JSON.stringify(s), `${m.id}/${f}`).not.toMatch(/url\(/)
     }
-  })
+  }, 120_000)
 
   it("aperçu : ni url() dans les styles, ni photo hors du stockage de QRowg", () => {
     const m = modele("directe-plat", "plat")!

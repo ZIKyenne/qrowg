@@ -34,7 +34,7 @@ describe("le texte libre", () => {
   it("chaque annonce a son champ, facultatif ; vide, rien n'est posé", () => {
     for (const u of USAGES_STUDIO) expect(CHAMPS_DE[u].find(c => c.id === "libre"), u).toMatchObject({ facultatif: true, type: "texte" })
     partout((ctx, m, f, faits) => expect(sceneDuProjet(m, f, faits, RF).elements.some(e => e.id === "libre"), ctx).toBe(false))
-  })
+  }, 120_000)
   it("écrit, il est posé dans tous les styles, entier, dans le cadre — et il se retouche comme un autre élément", () => {
     partout((ctx, m, f, faits) => {
       const s = sceneDuProjet(m, f, { ...faits, libre: "Entrée libre · sur réservation" }, RF)

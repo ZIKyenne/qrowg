@@ -34,11 +34,30 @@ function fichierDe(id: PoliceId, poids: number): keyof typeof METRIQUES {
   return POLICES[id].fichier as keyof typeof METRIQUES
 }
 
-/** Largeur d'une ligne, en px. `espacementPx` : interlettrage ajouté après chaque signe. */
-export function largeurDe(texte: string, police: PoliceId, poids: number, taillePx: number, espacementPx = 0): number {
-  const f = fichierDe(police, poids), m = METRIQUES[f], t = table(f, m)
+/**
+ * La chasse d'un texte dans un fichier de police, en millièmes de corps, et son nombre de signes.
+ * Elle ne dépend pas du corps : une composition qui cherche son échelle remesure les mêmes
+ * mots à dix corps différents — gardée, bornée (un cache plein repart de zéro).
+ */
+const CHASSES = new Map<string, Map<string, readonly [number, number]>>()
+const CHASSES_MAX = 20_000
+function chasseDe(f: keyof typeof METRIQUES, texte: string): readonly [number, number] {
+  let parFichier = CHASSES.get(f)
+  if (!parFichier) { parFichier = new Map(); CHASSES.set(f, parFichier) }
+  const connue = parFichier.get(texte)
+  if (connue) return connue
+  const m = METRIQUES[f], t = table(f, m)
   let milliemes = 0, n = 0
   for (const s of texte) { milliemes += t.get(s === INSECABLE || s === FINE ? " " : s) ?? m.defaut; n++ }
+  if (parFichier.size >= CHASSES_MAX) parFichier.clear()
+  const r = [milliemes, n] as const
+  parFichier.set(texte, r)
+  return r
+}
+
+/** Largeur d'une ligne, en px. `espacementPx` : interlettrage ajouté après chaque signe. */
+export function largeurDe(texte: string, police: PoliceId, poids: number, taillePx: number, espacementPx = 0): number {
+  const [milliemes, n] = chasseDe(fichierDe(police, poids), texte)
   return ((milliemes * taillePx) / 1000) * MARGE_DE_MESURE + n * espacementPx
 }
 
@@ -47,6 +66,15 @@ export function largeurDe(texte: string, police: PoliceId, poids: number, taille
  * lecteur : `couper` rend des espaces ordinaires, ceux-ci ne servent qu'à la coupe.
  */
 export function lierLesEspaces(texte: string): string {
+  const connu = LIES.get(texte)
+  if (connu !== undefined) return connu
+  if (LIES.size >= 5_000) LIES.clear()
+  const r = lierVraiment(texte)
+  LIES.set(texte, r)
+  return r
+}
+const LIES = new Map<string, string>()
+function lierVraiment(texte: string): string {
   return texte
     .replace(/ +([:;!?»%€])/g, `${INSECABLE}$1`)
     .replace(/« +/g, `«${INSECABLE}`)
@@ -75,6 +103,23 @@ function remplir(paragraphes: Mot[][], espace: number, max: number): string[] {
   return lignes.filter((l, i, t) => l || (i > 0 && i < t.length - 1))
 }
 
+/** Le nombre de lignes que `remplir` rendrait, sans fabriquer les lignes : la recherche de l'équilibre l'appelle jusqu'à douze fois. */
+function compter(paragraphes: Mot[][], espace: number, max: number): number {
+  const vides: boolean[] = []
+  for (const mots of paragraphes) {
+    let w = -1
+    for (const m of mots) {
+      if (w < 0) { w = m.w; continue }
+      if (w + espace + m.w <= max) w += espace + m.w
+      else { vides.push(false); w = m.w }
+    }
+    vides.push(w < 0)
+  }
+  let n = 0
+  vides.forEach((v, i) => { if (!v || (i > 0 && i < vides.length - 1)) n++ })
+  return n
+}
+
 export type Coupe = { lignes: string[]; /** La ligne la plus large, en px. */ largeur: number; tient: boolean }
 
 /**
@@ -91,7 +136,7 @@ export function couperALaLargeur(texte: string, wPx: number, mesure: (ligne: str
     let bas = Math.max(...paragraphes[0].map(m => m.w)), haut = wPx
     for (let i = 0; i < 12 && haut - bas > 1; i++) {
       const milieu = (bas + haut) / 2
-      if (remplir(paragraphes, espace, milieu).length <= lignes.length) haut = milieu
+      if (compter(paragraphes, espace, milieu) <= lignes.length) haut = milieu
       else bas = milieu
     }
     const equilibre = remplir(paragraphes, espace, haut)

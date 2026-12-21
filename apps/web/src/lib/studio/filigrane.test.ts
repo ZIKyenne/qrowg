@@ -62,7 +62,7 @@ describe("Studio — le filigrane d'essai", () => {
       }
     }
     expect(vus).toBeGreaterThan(10)
-  })
+  }, 120_000)
 
   it("un fichier d'essai se reconnaît à son dossier, et à lui seul", () => {
     const essai = cheminDuFichier("u", "p", 3, "fermeture-story-v3.png", true)
