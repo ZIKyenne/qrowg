@@ -317,7 +317,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Ajouter à la fenêtre « ⋯ » : mettre de côté / reprendre, et « Dupliquer pour une autre date » (la copie garde aujourd'hui l'ancienne date).
 - Masquer « Supprimer » à qui n'en a pas le droit (`GererLaCreation.tsx:128`, `actions.ts:472`) ; afficher un refus sous le bouton qui l'a provoqué.
 
-**E8 — Un squelette à la forme du Studio.** *(S, seul)*
+**E8 — Un squelette à la forme du Studio.** *(S, seul)* — **fait, v621** (non vu à l'écran)
 - Le Studio hérite du squelette du tableau de bord (deux grandes cartes). Un `loading` propre : onglets et lignes.
 
 **E9 — La démonstration ne finit pas en cul-de-sac.** *(S, vous)*
@@ -327,15 +327,15 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 ### Étape F — Créer une annonce
 
-**F1 — « Depuis ma page » dit ce qu'elle a trouvé.** *(S, seul)*
+**F1 — « Depuis ma page » dit ce qu'elle a trouvé.** *(S, seul)* — **fait, v619**
 - Constat : `CreerUneAnnonce.tsx:86, 134, 263-277` — si la page n'annonce aucune soirée, il reste un bouton doré qui échoue avec un long message ; une erreur de lecture est avalée.
 - Correction : après lecture, « Aucune soirée datée sur votre page » avec « Saisir l'annonce » ; l'échec de lecture est dit.
 
-**F2 — « Préparer toutes les soirées » annonce ce qu'elle va faire.** *(S, seul)*
+**F2 — « Préparer toutes les soirées » annonce ce qu'elle va faire.** *(S, seul)* — **fait, v619**
 - Constat : `CreerUneAnnonce.tsx:277` — jusqu'à 30 annonces créées sans confirmation ; la liste n'est pas relue ensuite.
 - Correction : « Préparer les 5 soirées et le programme ? », liste relue après succès.
 
-**F3 — Sans page en ligne, les annonces « depuis votre page » mènent quelque part.** *(S, seul)*
+**F3 — Sans page en ligne, les annonces « depuis votre page » mènent quelque part.** *(S, seul)* — **fait, v620**
 - `CreerUneAnnonce.tsx:250-256, 288` : tuiles grisées avec la raison, et un bouton vers « Mes pages ».
 
 **F4 — Une date passée prévient.** *(S, seul)* — **fait, v618**
