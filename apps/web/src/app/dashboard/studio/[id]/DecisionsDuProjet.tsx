@@ -5,6 +5,7 @@
 // page (annulation ? report ? rien ?), une annonce liée à l'alcool à relire.
 // Aucune de ces décisions ne modifie la page publique.
 
+import { attenteDeLEnregistrement } from "@/lib/studio/sauvegarde"
 import { useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -15,7 +16,7 @@ import type { Usage } from "@/lib/studio/changements"
 import { photoAAttester, ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import { attesterPhoto, confirmerLaDate, marquerRelu, trancherLeRetrait, type EtatProjetVu } from "../actions"
 
-type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void; /** Voir les visuels de cette version (aperçu agrandi) : regarder n'est pas relire. */ onVoir?: () => void }
+type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: boolean; nonEnregistre?: boolean; actif: boolean; onMaj: (p: EtatProjetVu) => void; onCorriger?: () => void; /** Voir les visuels de cette version (aperçu agrandi) : regarder n'est pas relire. */ onVoir?: () => void }
 
 // Chaque décision est une rangée compacte d'un même volet repliable « Avant de
 // publier » : replié, il dit en une ligne ce qui reste à régler, sans manger la page.
@@ -23,7 +24,7 @@ type Props = { projetId: string; usage: Usage; serveur: EtatProjetVu; modifie: b
 const carte = { padding: "8px 12px", fontSize: 13, display: "flex", flexWrap: "wrap" as const, alignItems: "center", justifyContent: "space-between", gap: "6px 12px", borderTop: "1px solid var(--line)" }
 const ligne = { display: "flex", gap: 8, flexWrap: "wrap" as const, alignItems: "center" }
 
-export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, onMaj, onCorriger, onVoir }: Props) {
+export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregistre = false, actif, onMaj, onCorriger, onVoir }: Props) {
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
   const [nouvelleDate, setNouvelleDate] = useState("")
@@ -37,7 +38,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, actif, on
     onMaj(r.projet)
   }
 
-  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13, width: "100%" }}>Un instant : vos changements s&apos;enregistrent.</span> : null
+  const attendre = modifie ? <span style={{ color: "var(--muted)", fontSize: 13, width: "100%" }}>{attenteDeLEnregistrement(nonEnregistre)}</span> : null
   const dateAConfirmer = serveur.a_confirmer.includes("date")
   const heureAConfirmer = serveur.a_confirmer.includes("heure")
   const relecture = serveur.alcool && serveur.relu_version !== serveur.version

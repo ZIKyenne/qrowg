@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { enregistrerProjet, restaurerEtat, type EtatProjetVu } from "../actions"
-import { DELAI_AUTO, natureDuChangement, photoAttestee, type EtatEditable } from "@/lib/studio/sauvegarde"
+import { DELAI_AUTO, delaiDeReprise, natureDuChangement, photoAttestee, type EtatEditable } from "@/lib/studio/sauvegarde"
 
 const ECHEC = { ok: false as const, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
 
@@ -31,6 +31,8 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
   const enVol = useRef(false)
   /** Le dernier échec vient-il du réseau (l'appel n'a pas abouti), et non d'un refus du serveur ? */
   const panneReseau = useRef(false)
+  /** Reprise seule, à délai croissant (v611) : le réseau peut être là et le serveur indisponible — aucun signal « online ». */
+  const reprise = useRef<{ essais: number; minuteur: ReturnType<typeof setTimeout> | null }>({ essais: 0, minuteur: null })
   const courant = useRef({ local, serveur })
   courant.current = { local, serveur }
 
@@ -46,6 +48,10 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
       ? restaurerEtat(projetId, base.version, { modele_id: envoye.modele_id ?? base.modele_id, faits: envoye.faits, retouches: envoye.retouches, attestation: photoAttestee(envoye.faits) })
       : enregistrerProjet(projetId, base.version, { faits: envoye.faits, retouches: envoye.retouches })).catch(() => ECHEC)) ?? ECHEC
     enVol.current = false; setSauvegarde(false); onEnvoi(false, !auto)
+    if (reprise.current.minuteur) clearTimeout(reprise.current.minuteur)
+    reprise.current.minuteur = null
+    if (!r.ok && r === ECHEC) reprise.current.minuteur = setTimeout(() => { if (panneReseau.current) { panneReseau.current = false; setEchec(null) } }, delaiDeReprise(reprise.current.essais++))
+    if (r.ok || r !== ECHEC) reprise.current.essais = 0
     if (!r.ok) { panneReseau.current = r === ECHEC; setEchec(cleEnvoyee); onRefus(r.phrase, envoye, "conflit" in r ? r.conflit : undefined); return }
     setEchec(null)
     onAccepte(r.projet, cleEnvoyee, !auto)
@@ -70,7 +76,8 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
   useEffect(() => {
     const retour = () => { if (panneReseau.current) { panneReseau.current = false; setEchec(null) } }
     window.addEventListener("online", retour)
-    return () => window.removeEventListener("online", retour)
+    const r = reprise.current
+    return () => { window.removeEventListener("online", retour); if (r.minuteur) clearTimeout(r.minuteur) }
   }, [])
   // EN QUITTANT L'ÉDITEUR (v590) : « ← Studio » est une navigation interne — ni `beforeunload` ni `visibilitychange`.
   // Le minuteur s'effaçait avec l'écran : ce qui venait d'être tapé restait hors du serveur (seul le brouillon du

@@ -5,6 +5,7 @@
 // EditeurStudio en v528 (finition) : l'éditeur garde l'état et les gestes,
 // ce fichier ne fait que les montrer.
 
+import { attenteDeLEnregistrement } from "@/lib/studio/sauvegarde"
 import type { ReactNode } from "react"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
@@ -34,7 +35,7 @@ export type PublierProps = {
   depart: ProjetInitial; serveur: EtatProjetVu; modeleCourant: NonNullable<ReturnType<typeof modele>>
   aujourdhui: string; depuis: string
   /** Des changements attendent d'être enregistrés : rien ne se prépare ni ne se déclare. */
-  modifie: boolean; passee: boolean; bloque: boolean; plusAnnoncee: boolean; partageable: boolean
+  modifie: boolean; nonEnregistre?: boolean; passee: boolean; bloque: boolean; plusAnnoncee: boolean; partageable: boolean
   blocage: ReturnType<typeof blocageDeLaCreation>; resoudre: () => void
   /** Le geste en cours (« export-story-1 », « partage-post-1 », « prevoir »…). */
   enCours: string | null
@@ -63,10 +64,10 @@ export type PublierProps = {
 }
 
 export function PanneauPublier(c: PublierProps) {
-  const { serveur, depart, enCours, pause, modifie, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, legende, formatsVus, ecartsPublies, attendus, exports } = c
+  const { serveur, depart, enCours, pause, modifie, nonEnregistre, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, legende, formatsVus, ecartsPublies, attendus, exports } = c
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vos changements s&apos;enregistrent : les fichiers suivront cette nouvelle version.</p>}
+      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{attenteDeLEnregistrement(!!nonEnregistre, "les fichiers suivront cette nouvelle version")}</p>}
       {prepa && (
         <p role="status" data-preparation style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", flexDirection: "column", gap: 4 }}>
           <span>Préparation des fichiers… {prepa.fait} sur {prepa.total}</span>

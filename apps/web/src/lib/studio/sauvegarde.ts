@@ -24,3 +24,16 @@ export function natureDuChangement(local: EtatEditable, serveur: Required<EtatEd
 
 /** La photo de cet état était-elle attestée ? (Annuler un retrait de photo la ramène avec son attestation.) */
 export const photoAttestee = (faits: Record<string, string>) => !!faits.photo && faits.photo_droits === faits.photo
+
+/**
+ * Ce que l'on dit pendant qu'un changement attend (v611). Cinq phrases affirmaient « vos changements s'enregistrent »
+ * même quand l'envoi venait d'échouer : on attendait alors quelque chose qui n'arrivait pas.
+ * `suite` : ce qui se débloque une fois l'enregistrement fait.
+ */
+export function attenteDeLEnregistrement(enEchec: boolean, suite = ""): string {
+  if (enEchec) return `Vos changements ne sont pas enregistrés${suite ? ` : une fois enregistrés, ${suite}` : ""}.`
+  return `Un instant : vos changements s'enregistrent${suite ? `, puis ${suite}` : ""}.`
+}
+
+/** Après une panne de réseau, la reprise s'essaie seule, de plus en plus rarement (v611) : 8 s, 20 s, puis chaque minute. */
+export const delaiDeReprise = (essai: number): number => [8000, 20000][essai] ?? 60000

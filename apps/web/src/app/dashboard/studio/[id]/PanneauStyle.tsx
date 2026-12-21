@@ -7,6 +7,7 @@
 // story, ses réglages laissaient croire qu'ils changeaient la story), puis les
 // retouches, repliées. L'état reste chez l'éditeur.
 
+import { attenteDeLEnregistrement } from "@/lib/studio/sauvegarde"
 import { useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { Switch } from "@/components/ui/Switch"
@@ -31,7 +32,7 @@ type ChoixPhotoEtQr = { photo?: string; qr?: boolean; papier?: "clair" | ""; cou
 
 export function PanneauStyle(p: {
   usage: Usage; actif: boolean; identite: Identite; page: PageVue | null
-  faits: Record<string, string>; modeleId: string; modeleCourant: Modele; modifie: boolean
+  faits: Record<string, string>; modeleId: string; modeleCourant: Modele; modifie: boolean; /** L'enregistrement a échoué : rien ne « s'enregistre » (v611). */ nonEnregistre?: boolean
   format: FormatId; onFormat: (f: FormatId) => void
   versModele: string | null; onVersModele: (id: string | null) => void; confirmerModele: () => void
   enCoursPhotoQr: boolean; photoEtQr: (choix: ChoixPhotoEtQr) => void
@@ -67,7 +68,7 @@ export function PanneauStyle(p: {
           {(styles || p.versModele) && (
             <div id="mp-styles" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <ChoixDuStyle libelle="Styles" titreMasque largeur={64} usage={p.usage} valeur={p.versModele ?? p.modeleId} onChange={id => p.onVersModele(id === p.modeleId ? null : id)} identite={p.identite} faits={p.faits} desactive={p.modifie} />
-              {p.modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un instant : vos changements s&apos;enregistrent.</p>}
+              {p.modifie && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{attenteDeLEnregistrement(!!p.nonEnregistre)}</p>}
             </div>
           )}
           {essai && (() => {
@@ -122,7 +123,7 @@ export function PanneauStyle(p: {
           </button>
         </div>
       ))}
-      {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Un instant : vos changements s&apos;enregistrent, puis la photo, le QR et le fond se débloquent.</p>}
+      {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{attenteDeLEnregistrement(!!p.nonEnregistre, "la photo, le QR et le fond se débloquent")}</p>}
 
       <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
         retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />

@@ -29,3 +29,18 @@ describe("ce que l'éditeur doit envoyer", () => {
     expect(photoAttestee({ photo: "" })).toBe(false)
   })
 })
+
+import { attenteDeLEnregistrement, delaiDeReprise } from "./sauvegarde"
+
+describe("ce qu'on dit pendant qu'un changement attend (v611)", () => {
+  it("en cours : « s'enregistrent » ; en échec : jamais", () => {
+    expect(attenteDeLEnregistrement(false)).toBe("Un instant : vos changements s'enregistrent.")
+    expect(attenteDeLEnregistrement(false, "les fichiers suivront cette nouvelle version")).toBe("Un instant : vos changements s'enregistrent, puis les fichiers suivront cette nouvelle version.")
+    expect(attenteDeLEnregistrement(true)).toBe("Vos changements ne sont pas enregistrés.")
+    expect(attenteDeLEnregistrement(true, "la photo, le QR et le fond se débloquent")).toBe("Vos changements ne sont pas enregistrés : une fois enregistrés, la photo, le QR et le fond se débloquent.")
+    expect(attenteDeLEnregistrement(true, "x")).not.toMatch(/s'enregistrent/)
+  })
+  it("la reprise s'espace : 8 s, 20 s, puis chaque minute", () => {
+    expect([0, 1, 2, 3, 9].map(delaiDeReprise)).toEqual([8000, 20000, 60000, 60000, 60000])
+  })
+})
