@@ -419,7 +419,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 ### Étape I — Accessibilité
 
-**I1 — Les onglets complets.** *(M, seul)* `components/ui/Tabs.tsx:17-27` : pas de panneau lié, pas de flèches, pas de focus tournant. Corriger la primitive profite à toute l'application. Les formats de l'éditeur l'utilisent aussi (aujourd'hui « onglets » d'un côté, boutons pressés de l'autre).
+**I1 — Les onglets complets.** *(M, seul)* — **fait, v635** `components/ui/Tabs.tsx:17-27` : pas de panneau lié, pas de flèches, pas de focus tournant. Corriger la primitive profite à toute l'application. Les formats de l'éditeur l'utilisent aussi (aujourd'hui « onglets » d'un côté, boutons pressés de l'autre).
 
 **I2 — Les groupes de choix au clavier.** *(M, seul)* Les 14 tuiles de « Créer », les pastilles de la galerie et celles de `LibertesDuStyle.tsx:43-48` sont 14 arrêts de tabulation sans flèches. Une primitive « choix unique » partagée (elle manque au système : tuiles, pastilles et « ⋯ » sont faits main à quatre endroits).
 
