@@ -10,12 +10,12 @@ import { createRoot, type Root } from "react-dom/client"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const actions = vi.hoisted(() => ({ exporter: vi.fn(), enregistrer: vi.fn() }))
+const actions = vi.hoisted(() => ({ exporter: vi.fn(), enregistrer: vi.fn(), fin: vi.fn(async () => ({ ok: true })) }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
 vi.mock("@/app/dashboard/studio/actions", () => ({
-  genererExport: actions.exporter, enregistrerProjet: actions.enregistrer, restaurerEtat: vi.fn(), changerModeleDuProjet: vi.fn(),
+  genererExport: actions.exporter, fichiersPrepares: actions.fin, enregistrerProjet: actions.enregistrer, restaurerEtat: vi.fn(), changerModeleDuProjet: vi.fn(),
   marquerRelu: vi.fn(), declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), marquerSupport: vi.fn(),
   trancherConflit: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
@@ -60,20 +60,23 @@ describe("les fichiers se préparent tout seuls", () => {
     await patienter(DELAI_PREPARATION + 300)
     // Trois fichiers manquent depuis la v530 : le carré, l'écran 16:9 et l'affiche — dans l'ordre de l'éditeur, un seul à la fois.
     expect(actions.exporter).toHaveBeenCalledTimes(1)
-    expect(actions.exporter.mock.calls[0]).toEqual([c.projet.id, "carre", false, 1, true]) // `true` : le plafond des préparations automatiques
+    expect(actions.exporter.mock.calls[0]).toEqual([c.projet.id, "carre", false, 1, true, false]) // `true` : le plafond des préparations automatiques ; `false` : pas de rechargement par fichier (J3)
     expect(hote.querySelector("[data-preparation]")?.textContent).toMatch(/0 sur 3/)
     expect(texte()).toMatch(/En cours…/)
     await act(async () => { rendre() }); await images()
-    expect(actions.exporter.mock.calls[1]).toEqual([c.projet.id, "paysage", false, 1, true])
+    expect(actions.exporter.mock.calls[1]).toEqual([c.projet.id, "paysage", false, 1, true, false])
     expect(hote.querySelector("[data-preparation]")?.textContent).toMatch(/1 sur 3/)
     await act(async () => { rendre() }); await images()
-    expect(actions.exporter.mock.calls[2]).toEqual([c.projet.id, "a4", false, 1, true])
+    expect(actions.exporter.mock.calls[2]).toEqual([c.projet.id, "a4", false, 1, true, false])
     expect(lienA4(), "pas encore").toBeUndefined()
     await act(async () => { rendre() }); await images()
     expect(hote.querySelector("[data-preparation]"), "la progression s'efface une fois fini").toBeNull()
     expect(lienA4(), "l'affiche se télécharge, sans avoir rafraîchi la page").toBeTruthy()
     await patienter(DELAI_PREPARATION + 500)
     expect(actions.exporter, "rien à refaire").toHaveBeenCalledTimes(3)
+    // J3 : un seul rechargement pour le lot, à la fin.
+    expect(actions.fin).toHaveBeenCalledTimes(1)
+    expect(actions.fin).toHaveBeenCalledWith(c.projet.id)
   }, 30000)
 
   it("un échec ne boucle pas et ne dit rien : une seule tentative par version, le bouton reste pour réessayer", async () => {

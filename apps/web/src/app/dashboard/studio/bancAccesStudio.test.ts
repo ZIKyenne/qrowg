@@ -22,7 +22,8 @@ const banc = vi.hoisted(() => ({
 }))
 
 vi.mock("server-only", () => ({}))
-vi.mock("next/cache", () => ({ revalidatePath: () => {} }))
+const cache = vi.hoisted(() => ({ revalidatePath: vi.fn() }))
+vi.mock("next/cache", () => cache)
 vi.mock("next/server", async (orig) => ({ ...(await orig<any>()), after: () => {} }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "test" }))
 vi.mock("@/lib/studio/rendreFichier", () => ({
@@ -125,7 +126,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { fichiersPrepares, declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -282,6 +283,23 @@ describe("Studio — cloisonnement", () => {
     banc.session = BOB
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
     expect(banc.base.studio_evenements).toHaveLength(3)
+  })
+
+  it("J3 : une préparation groupée ne recharge la page qu'une fois, à la fin — et seulement pour qui a accès", async () => {
+    banc.session = ALICE
+    cache.revalidatePath.mockClear()
+    expect(await genererExport(P, "post")).toMatchObject({ ok: true })
+    expect(cache.revalidatePath, "un fichier seul : rechargé comme avant").toHaveBeenCalledTimes(1)
+    cache.revalidatePath.mockClear()
+    for (const f of ["story", "post", "a4"]) expect(await genererExport(P, f, true, 1, false, false)).toMatchObject({ ok: true })
+    expect(cache.revalidatePath, "dans le lot : aucun rechargement").not.toHaveBeenCalled()
+    expect(await fichiersPrepares(P)).toEqual({ ok: true })
+    expect(cache.revalidatePath).toHaveBeenCalledTimes(1)
+    expect(cache.revalidatePath).toHaveBeenCalledWith(`/dashboard/studio/${P}`)
+    cache.revalidatePath.mockClear()
+    banc.session = BOB
+    expect(await fichiersPrepares(P)).toMatchObject({ ok: false })
+    expect(cache.revalidatePath).not.toHaveBeenCalled()
   })
 
   it("préparation automatique (v524) : son propre plafond, qui ne mange pas celui des demandes du gérant", async () => {

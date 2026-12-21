@@ -16,7 +16,7 @@
 //     personne n'a fait.
 
 import { useEffect, useRef, useState } from "react"
-import { genererExport } from "../actions"
+import { fichiersPrepares, genererExport } from "../actions"
 import type { FormatId } from "@/lib/studio/scene"
 import type { ExportVu } from "./EditeurStudio"
 import { causeDeLEchec } from "@/lib/studio/causeDEchec"
@@ -46,7 +46,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
   const poser = (f: FormatId, n: number, v: number, e: { statut: string; fichier: string | null; erreur?: string | null }) =>
     setExports(xs => [...xs.filter(x => !(x.format === f && x.version === v && (x.ecran ?? 1) === n)), { format: f, ecran: n, version: v, statut: e.statut, fichier: e.fichier, erreur: e.erreur ?? null }])
   const retirer = (f: FormatId, n: number, v: number) => setExports(xs => xs.filter(x => !(x.format === f && x.version === v && (x.ecran ?? 1) === n && x.statut === "en_cours" && !x.fichier)))
-  const demander = (f: FormatId, relancer: boolean, n: number, auto = false) => Promise.resolve().then(() => genererExport(projetId, f, relancer, n, auto)).catch(() => null)
+  const demander = (f: FormatId, relancer: boolean, n: number, auto = false, rafraichir = true) => Promise.resolve().then(() => genererExport(projetId, f, relancer, n, auto, rafraichir)).catch(() => null)
 
   async function produire(f: FormatId, relancer: boolean, n = 1) {
     onEnCours(`export-${f}-${n}`)
@@ -72,7 +72,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
       if (versionCourante.current !== v) break
       tentes.current.add(`${v}:${f}-${n}`)
       if (!o.relancer) poser(f, n, v, { statut: "en_cours", fichier: null })
-      const r = await demander(f, !!o.relancer, n, auto)
+      const r = await demander(f, !!o.relancer, n, auto, false)
       if (!r || !r.ok) {
         if (!o.relancer) retirer(f, n, v)
         ko++
@@ -90,6 +90,8 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     }
     occupe.current = false
     setPrepa(null)
+    // J3 : un seul rechargement pour le lot (chaque fichier en déclenchait un) ; rien de fait, rien à recharger.
+    if (fait) void Promise.resolve().then(() => fichiersPrepares(projetId)).catch(() => {})
     if (auto) return
     onEnCours(null)
     const b = bilanDeLaPreparation(ko, ailleurs, !!o.relancer)

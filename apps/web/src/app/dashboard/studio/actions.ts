@@ -300,8 +300,13 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
 
 // ── Exports ──────────────────────────────────────────────────────────────────
 
-/** `auto` : la préparation que l'éditeur lance seul (v524) — son propre plafond, pour ne jamais manger celui des demandes du gérant. */
-export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1, auto = false): Promise<{ ok: true; export: EtatExport } | Refus> {
+/**
+ * `auto` : la préparation que l'éditeur lance seul (v524) — son propre plafond, pour ne jamais manger celui des demandes du gérant.
+ * `rafraichir` (J3) : appelé depuis une action, `revalidatePath` recharge la page À L'ÉCRAN (une dizaine de lectures) —
+ * six formats préparés d'affilée faisaient six rechargements. Une préparation groupée passe `false` et appelle
+ * `fichiersPrepares` une fois, à la fin.
+ */
+export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1, auto = false, rafraichir = true): Promise<{ ok: true; export: EtatExport } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   if (!o.p.actif) return REFUS_FORMULE
@@ -313,8 +318,16 @@ export async function genererExport(projetId: string, format: string, relancer =
   if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
   if (!(await (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60)))) return REFUS_DEBIT
   const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, relancer, ecran)
-  revalidatePath(`/dashboard/studio/${projetId}`)
+  if (rafraichir !== false) revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
+}
+
+/** J3 : la fin d'une préparation groupée — un seul rechargement pour tout le lot. */
+export async function fichiersPrepares(projetId: string): Promise<{ ok: true } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  revalidatePath(`/dashboard/studio/${projetId}`)
+  return { ok: true }
 }
 
 // ── Suivi par support ────────────────────────────────────────────────────────
