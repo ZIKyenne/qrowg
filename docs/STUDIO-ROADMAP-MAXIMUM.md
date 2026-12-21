@@ -427,7 +427,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **I4 — Les annonces d'état.** *(S, seul)* — **fait, v633** Un `role="status"` par ligne de tâche relu toutes les cinq secondes (`StudioAccueil.tsx:480`) ; des `role="alert"` dans un volet fermé (`DecisionsDuProjet.tsx:61-127`) ; la confirmation de suppression qui perd le focus (`GererLaCreation.tsx:128-130`).
 
-**I5 — Les contrastes.** *(S, seul)* Cartes passées à 60 % d'opacité avec un texte de 12 px (environ 3,5:1) : estomper la vignette, pas le texte. Couleurs en dur de la sélection et des repères (`ApercuTactile.tsx:128, 135`) à vérifier sur un style doré ou clair : contour à double trait clair et sombre.
+**I5 — Les contrastes.** *(S, seul)* — **fait, v634** Cartes passées à 60 % d'opacité avec un texte de 12 px (environ 3,5:1) : estomper la vignette, pas le texte. Couleurs en dur de la sélection et des repères (`ApercuTactile.tsx:128, 135`) à vérifier sur un style doré ou clair : contour à double trait clair et sombre.
 
 **I6 — Les noms.** *(S, seul)* — **fait, v632** Pastilles de couleur lues « Couleur #a1b2c3 » ; `aria-label` sur un `span` sans rôle ; un titre dans un `span`.
 
