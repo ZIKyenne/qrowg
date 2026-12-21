@@ -34,6 +34,8 @@ afterEach(() => { act(() => racine.unmount()); hote.remove(); vi.clearAllMocks()
 
 const monter = (n: ReactNode) => act(async () => { racine.render(<ToastProvider>{n}</ToastProvider>) })
 const bouton = (texte: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent?.trim() === texte)
+/** Attend qu'une condition soit vraie (2 s au plus) : sous charge, la suite d'un clic arrive après plusieurs tours. */
+async function attendre(cond: () => boolean) { for (let i = 0; i < 100 && !cond(); i++) await act(async () => { await new Promise(r => setTimeout(r, 20)) }) }
 const cliquer = async (b: HTMLElement | undefined) => { expect(b, "bouton introuvable").toBeTruthy(); await act(async () => { b!.click() }); await act(async () => {}) }
 
 describe("retirer le compte Instagram demande confirmation (v615)", () => {
@@ -74,9 +76,12 @@ describe("choisir un style pour toutes les annonces se rattrape (v615)", () => {
     const avant = PREFERENCES.modeles
     expect(Object.keys(avant).length, "des styles choisis avant").toBeGreaterThan(0)
     await monter(<GalerieDesStyles identite={IDENTITE} modelesActuels={avant} peutChoisir />)
+    await attendre(() => !!bouton("Choisir"))
     await cliquer(bouton("Choisir"))
+    await attendre(() => compte.preferences.mock.calls.length > 0 && !!bouton("Annuler"))
     expect(compte.preferences).toHaveBeenCalledTimes(1)
     await cliquer(bouton("Annuler"))
+    await attendre(() => compte.preferences.mock.calls.length > 1)
     expect(compte.preferences).toHaveBeenCalledTimes(2)
     expect(compte.preferences.mock.calls[1][0]).toEqual({ modeles: avant })
   }, 30000)

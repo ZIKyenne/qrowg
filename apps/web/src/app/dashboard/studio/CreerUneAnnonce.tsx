@@ -4,7 +4,7 @@
 // dans la page publiée ou l'écrire à la main, avec l'aperçu à côté. Sorti de
 // StudioAccueil en v528 (finition), sans changement de comportement.
 
-import { saisiePourLApercu } from "@/lib/studio/parcours"
+import { estPassee, saisiePourLApercu } from "@/lib/studio/parcours"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -69,7 +69,7 @@ const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
   horaires: "Les horaires affichés sur votre page, en visuel et en affiche de porte.",
 }
 
-export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [] }: { /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
+export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
   const toast = useToast()
   const compact = useIsMobile(900)
@@ -326,6 +326,8 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
               {choixDePage}
               {page && m?.formats.includes("a4") && <Switch label="QR de la page sur l'affiche A4" checked={avecQr} onChange={setAvecQr} />}
               {!demo && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Votre page publique ne change pas, et cette annonce ne suivra pas ses publications.</p>}
+              {/* v618 : une soirée datée d'hier partait sans un mot dans le tiroir « Passées ». */}
+              {!demo && estPassee(usage, faits, aujourdhui) && <p role="status" data-date-passee style={{ margin: 0, color: "var(--warning)", fontSize: 13 }}>Cette date est déjà passée : l&apos;annonce sera rangée avec les annonces passées. Vérifiez la date si elle est à venir.</p>}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
               {demo ? (
                 <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>

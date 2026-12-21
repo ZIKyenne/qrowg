@@ -76,3 +76,17 @@ describe("les onglets de l'accueil gardent leur état (v605)", () => {
     expect(champTexte("identite").value).toBe("banc-v605")
   }, 30000)
 })
+
+describe("une date passée prévient avant de créer (v618)", () => {
+  it("une date d'avant le jour du commerce : l'avertissement paraît ; une date à venir : il s'efface", async () => {
+    await monter([])
+    await onglet("Créer")
+    const date = zone("creer")!.querySelector<HTMLInputElement>('input[type="date"]')
+    expect(date, "un champ de date").toBeTruthy()
+    const decale = (n: number) => { const d = new Date(`${JOUR_DU_BANC}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
+    await saisir(date!, decale(-1))
+    expect(zone("creer")!.querySelector("[data-date-passee]")?.textContent).toMatch(/déjà passée/)
+    await saisir(date!, decale(3))
+    expect(zone("creer")!.querySelector("[data-date-passee]")).toBeNull()
+  }, 30000)
+})
