@@ -19,6 +19,7 @@ import { useEffect, useRef, useState } from "react"
 import { genererExport } from "../actions"
 import type { FormatId } from "@/lib/studio/scene"
 import type { ExportVu } from "./EditeurStudio"
+import { causeDeLEchec } from "@/lib/studio/causeDEchec"
 
 /** Après l'ouverture ou un enregistrement, le calme laissé avant de préparer (ms). */
 export const DELAI_PREPARATION = 1200
@@ -54,7 +55,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     if (!r.ok) { toast.error(r.phrase); return }
     setPause(false)
     poser(f, n, version, r.export)
-    if (r.export.statut === "echec") toast.error("Ce format n'a pas pu être produit. Les autres fichiers restent disponibles.")
+    if (r.export.statut === "echec") toast.error(`Ce format n'a pas pu être produit. ${causeDeLEchec(r.export.erreur)}`)
   }
 
   /** Une liste de fichiers, l'un après l'autre (le serveur borne les rendus). `relancer` : reprendre des échecs. */

@@ -11,6 +11,7 @@ import { describe, it, expect, vi } from "vitest"
 vi.mock("server-only", () => ({}))
 
 import { inflateSync, deflateSync } from "node:zlib"
+import { PHOTO_ILLISIBLE } from "./causeDEchec"
 import { rendrePng, rendrePdfA4, rendrePapier, rendreFichier, avecPhotosInline, tracesDesTextes } from "./rendreFichier"
 import { pngRetourne } from "./pngTourne"
 import { avecFiligrane, estUnFiligrane } from "./filigrane"
@@ -144,6 +145,17 @@ describe("rendu serveur", () => {
     expect((await avecPhotosInline(sAilleurs)).elements.some(e => e.genre === "photo")).toBe(false)
     expect(appels).not.toHaveBeenCalled()
     appels.mockRestore()
+    vi.unstubAllEnvs()
+  })
+  it("G2 : une photo QRowg que le serveur ne lit pas fait échouer le fichier — il ne sort plus sans elle", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://base.supabase.test")
+    const m = MODELES.find(x => x.id === "directe-plat")!
+    const s = sceneDuProjet(m, "post", faitsDe("plat", RF, "post"), RF)
+    const qrowg = { ...s, elements: s.elements.map(e => (e.photo ? { ...e, photo: { ...e.photo, src: "https://base.supabase.test/storage/v1/object/public/page-assets/u/plat.jpg" } } : e)) }
+    await expect(avecPhotosInline(qrowg, async () => null)).rejects.toThrow(PHOTO_ILLISIBLE)
+    await expect(rendrePng(qrowg, 540, async () => null)).rejects.toThrow(PHOTO_ILLISIBLE)
+    // Lue : elle passe en données inline, comme avant.
+    expect((await avecPhotosInline(qrowg, chargeur)).elements.find(e => e.genre === "photo")?.photo?.src).toMatch(/^data:image\/png;base64,/)
     vi.unstubAllEnvs()
   })
 })

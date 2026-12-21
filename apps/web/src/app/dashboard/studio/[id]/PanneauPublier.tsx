@@ -26,6 +26,7 @@ import { POLICES_APERCU } from "../polices"
 import type { EtatProjetVu } from "../actions"
 import type { ExportVu, ProjetInitial, SupportVu } from "./EditeurStudio"
 import type { AFaire } from "./useFichiers"
+import { causeDeLEchec } from "@/lib/studio/causeDEchec"
 
 const MUTED = "var(--muted)"
 /** Le bouton doré du support actif : repéré par les tests et par « ouvrir sur la cible ». */
@@ -233,7 +234,9 @@ export function PanneauPublier(c: PublierProps) {
                         )}
                       </>
                     ) : ex?.statut === "echec" ? (
-                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} {...principale(primaire === "reessayer")} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button></span>
+                      <span data-cible="echec" style={{ display: "contents" }}><Badge tone="warning">Échec</Badge><Button size="sm" variant={primaire === "reessayer" ? "primary" : "secondary"} {...principale(primaire === "reessayer")} loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Réessayer</Button>
+                        {/* G1 : la cause, en clair, sous la ligne — elle était chargée mais jamais montrée. */}
+                        <span data-cause-echec style={{ width: "100%", fontSize: 13, color: MUTED }}>{causeDeLEchec(ex.erreur)}</span></span>
                     ) : ex?.statut === "en_cours" ? (
                       <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Vérifier</Button></>
                     ) : plusAnnoncee ? null : (

@@ -45,6 +45,7 @@ import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { signalerErreur } from "@/lib/erreursProd"
+import { echecAttendu } from "./causeDEchec"
 import { surLaLigneLue } from "./verrou"
 
 type Base = any
@@ -414,7 +415,7 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   } catch (e) {
     await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
     await noterEvenement(admin, mesure("export_echoue"))
-    await signaler(admin, `rendu ${format}`, e)
+    if (!echecAttendu(court(e))) await signaler(admin, `rendu ${format}`, e)
     return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
   }
 }

@@ -20,6 +20,7 @@ import { RenduScene, POLICES_SERVEUR } from "./RenduScene"
 import { FORMATS, PAPIERS, type PapierId, type Scene } from "./scene"
 import { PHOTO_MAX_OCTETS, photoAutorisee, prefixeDesImages, typeDePhotoAccepte } from "./photo"
 import { fetchBorne } from "@/lib/appelQuiNAttendPas"
+import { PhotoIllisible } from "./causeDEchec"
 import { deflateSync } from "node:zlib"
 import { pngRetourne, pixelsDuPng } from "./pngTourne"
 import { encreDuQr, part, pixelsEnCmjn, versCmjn, type Cmjn } from "./cmjn"
@@ -61,14 +62,21 @@ export const chargerPhoto: ChargeurDePhoto = async url => {
   }
 }
 
-/** La scène prête pour le moteur : chaque photo en données inline, ou retirée. */
+/**
+ * La scène prête pour le moteur : chaque photo en données inline.
+ * Une adresse que l'aperçu non plus ne montre pas (hors du stockage QRowg) est retirée.
+ * G2 : une photo QRowg que le serveur ne peut pas lire (trop lourde, stockage lent,
+ * supprimée) fait ÉCHOUER le fichier — l'aperçu la montre, le fichier ne sort plus sans elle.
+ */
 export async function avecPhotosInline(scene: Scene, charger: ChargeurDePhoto = chargerPhoto): Promise<Scene> {
   if (!scene.elements.some(e => e.photo)) return scene
+  const prefixe = prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)
   const elements = []
   for (const e of scene.elements) {
     if (!e.photo) { elements.push(e); continue }
     const donnees = await charger(e.photo.src)
     if (donnees && /^data:image\/(png|jpeg);base64,/.test(donnees)) elements.push({ ...e, photo: { ...e.photo, src: donnees } })
+    else if (/^data:image\/(png|jpeg);base64,/.test(e.photo.src) || photoAutorisee(e.photo.src, prefixe)) throw new PhotoIllisible()
   }
   return { ...scene, elements }
 }
