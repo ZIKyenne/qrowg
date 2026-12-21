@@ -96,3 +96,15 @@ describe("raccourcis de l'éditeur — l'effet sur l'élément", () => {
     expect(memeGeste(avant, "titre", "agrandir", 1100)).toBe(false)
   })
 })
+
+import { memeSaisie, SAISIE_MS } from "./raccourcis"
+
+describe("les frappes d'un même champ font un seul cran d'« Annuler » (v610)", () => {
+  it("même champ et sans pause : la même saisie ; autre champ, ou une pause : une nouvelle", () => {
+    expect(memeSaisie(null, "titre", 1000)).toBe(false)
+    const avant = { id: "titre", t: 1000 }
+    expect(memeSaisie(avant, "titre", 1000 + SAISIE_MS - 1)).toBe(true)
+    expect(memeSaisie(avant, "titre", 1000 + SAISIE_MS)).toBe(false)
+    expect(memeSaisie(avant, "info", 1100)).toBe(false)
+  })
+})

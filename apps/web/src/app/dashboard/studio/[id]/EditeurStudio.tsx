@@ -17,6 +17,7 @@
 // ce qu'on voit ici est ce que le serveur produira.
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
+import { attenteDeLEnregistrement } from "@/lib/studio/sauvegarde"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -40,7 +41,7 @@ import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, motsDuPartage, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { faitsRenommes } from "@/lib/studio/gestion"
-import { commandeDe, estUnChamp, memeGeste, retoucheApres } from "@/lib/studio/raccourcis"
+import { commandeDe, estUnChamp, memeGeste, memeSaisie, retoucheApres } from "@/lib/studio/raccourcis"
 import { GererLaCreation, type GestesDeGestion } from "../GererLaCreation"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
@@ -202,15 +203,20 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     return () => window.removeEventListener("beforeunload", avant)
   }, [modifie])
 
-  function changer(suivant: Etat) {
-    setPasse(p => [...p.slice(-49), local])
+  /** La saisie en cours (v610) : les frappes d'un même champ, sans pause, font un seul cran d'« Annuler ». */
+  const derniereSaisie = useRef<{ id: string; t: number } | null>(null)
+  function changer(suivant: Etat, champ?: string) {
+    const t = Date.now()
+    const suite = !!champ && memeSaisie(derniereSaisie.current, champ, t)
+    derniereSaisie.current = champ ? { id: champ, t } : null
+    if (!suite) setPasse(p => [...p.slice(-49), local])
     setFutur([])
     setLocal(suivant)
   }
   /** Un changement que le serveur vient d'écrire (style, photo, QR, fond…) entre aussi dans l'historique. */
-  const dansLHistoire = () => { setPasse(p => [...p.slice(-49), local]); setFutur([]) }
-  const annuler = () => { const p = passe[passe.length - 1]; if (!p) return; setFutur(f => [local, ...f]); setPasse(passe.slice(0, -1)); setLocal(p) }
-  const retablir = () => { const f = futur[0]; if (!f) return; setPasse(p => [...p, local]); setFutur(futur.slice(1)); setLocal(f) }
+  const dansLHistoire = () => { derniereSaisie.current = null; setPasse(p => [...p.slice(-49), local]); setFutur([]) }
+  const annuler = () => { const p = passe[passe.length - 1]; if (!p) return; derniereSaisie.current = null; setFutur(f => [local, ...f]); setPasse(passe.slice(0, -1)); setLocal(p) }
+  const retablir = () => { const f = futur[0]; if (!f) return; derniereSaisie.current = null; setPasse(p => [...p, local]); setFutur(futur.slice(1)); setLocal(f) }
 
   const retoucheCourante: Retouche = (selection && local.retouches[format]?.[selection]) || {}
   function retoucher(r: Partial<Retouche> | null) {
@@ -364,7 +370,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   // la page et changent rarement. Les champs de l'annonce restent devant.
   const SECONDAIRES = new Set(["nom", "adresse", "instagram", "mention"])
   const champ = (c: (typeof modeleCourant.champs)[number]) => {
-    const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }) }
+    const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
     return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
   }
   const secondaires = modeleCourant.champs.filter(c => SECONDAIRES.has(c.id))
@@ -393,7 +399,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   )
 
   const miseEnPage = (
-    <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={modeleCourant.id} modeleCourant={modeleCourant} modifie={modifie}
+    <PanneauStyle usage={depart.usage} actif={depart.actif} identite={depart.identite} page={page} faits={serveur.faits} modeleId={modeleCourant.id} modeleCourant={modeleCourant} modifie={modifie} nonEnregistre={nonEnregistre}
       format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele} modeleEnCours={enCours === "modele"}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} importDePhoto={importDePhoto} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
@@ -467,7 +473,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     toast.success(quoi === "annonce" ? `Ouvrez le fichier : l'agenda vous préviendra le ${jourEcrit(jour)} à 11 h` : "Ouvrez le fichier : l'agenda vous préviendra le jour J à 11 h")
   }
-  const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, passee, bloque, prepa, pause, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
+  const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, nonEnregistre, passee, bloque, prepa, pause, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
   const choixFormat = (
@@ -494,7 +500,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
         onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } else if (!(e.target as HTMLElement).closest("[data-prise]")) setSelection(null) /* toucher à côté lâche l'élément (v528) */ }}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
-        <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele ? [] : elementsEditables.map(x => x.id)}
+        <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele || !depart.actif ? [] : elementsEditables.map(x => x.id)}
           retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} />
         {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
           <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>
@@ -549,7 +555,7 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
   const bandeaux = (
     <>
       {depart.essai && depart.actif && <p role="note" data-essai style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{PHRASE_DE_L_ESSAI} <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
-      {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit.</p>}
+      {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit et elle ne se modifie plus. <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
       {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (
         <p role="status" style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
@@ -567,11 +573,11 @@ export function EditeurStudio({ projet: depart, exports: exportsDepart, supports
               <Button size="sm" variant="secondary" disabled={modifie || !depart.actif} loading={enCours === `conflit-${c.champ}-site`} onClick={() => trancher(c.champ, "site")}>Garder le texte de la page</Button>
               <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} loading={enCours === `conflit-${c.champ}-studio`} onClick={() => trancher(c.champ, "studio")}>Garder ma correction</Button>
             </span>
-            {modifie && <span style={{ color: MUTED, fontSize: 13 }}>Un instant : vos changements s&apos;enregistrent.</span>}
+            {modifie && <span style={{ color: MUTED, fontSize: 13 }}>{attenteDeLEnregistrement(nonEnregistre)}</span>}
           </div>
         )
       })}
-      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} actif={depart.actif} onMaj={maj} onVoir={() => setAgrandi(true)} onCorriger={() => { setPanneau("texte"); requestAnimationFrame(() => (document.querySelector<HTMLInputElement>('[data-panneau-studio] input[type="date"]'))?.focus()) }} />}
+      {!passee && <DecisionsDuProjet projetId={depart.id} usage={depart.usage} serveur={serveur} modifie={modifie} nonEnregistre={nonEnregistre} actif={depart.actif} onMaj={maj} onVoir={() => setAgrandi(true)} onCorriger={() => { setPanneau("texte"); requestAnimationFrame(() => (document.querySelector<HTMLInputElement>('[data-panneau-studio] input[type="date"]'))?.focus()) }} />}
       {serveur.alertes.map(a => <p key={a} role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{a}</p>)}
     </>
   )

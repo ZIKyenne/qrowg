@@ -82,3 +82,12 @@ export const SUITE_MS = 800
 export function memeGeste(avant: { id: string; quoi: string; t: number } | null, id: string, quoi: string, t: number): boolean {
   return !!avant && avant.id === id && avant.quoi === quoi && t - avant.t < SUITE_MS
 }
+
+/**
+ * Les frappes d'un même champ, sans pause : un seul cran d'« Annuler » (v610). Chaque lettre empilait un état
+ * (50 au plus) : une phrase tapée chassait de l'historique le changement de style fait juste avant.
+ */
+export const SAISIE_MS = 2000
+export function memeSaisie(avant: { id: string; t: number } | null, id: string, t: number): boolean {
+  return !!avant && avant.id === id && t - avant.t < SAISIE_MS
+}

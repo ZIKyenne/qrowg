@@ -23,7 +23,7 @@ vi.mock("@/app/dashboard/studio/actions", () => ({
 import { EditeurStudio } from "./EditeurStudio"
 import { ToastProvider } from "@/components/Toast"
 import { casDeLEditeur, JOUR_DU_BANC } from "@/app/e2e-harness/studio/fixtures"
-import { DELAI_AUTO } from "@/lib/studio/sauvegarde"
+import { DELAI_AUTO, delaiDeReprise } from "@/lib/studio/sauvegarde"
 
 let racine: Root, hote: HTMLDivElement
 const images = async (n = 4) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise(r => requestAnimationFrame(() => r(null))) }) }
@@ -266,5 +266,51 @@ describe("le texte en attente survit au changement de style (v609)", () => {
     expect(actions.enregistrer, "le texte part après le style").toHaveBeenCalledTimes(1)
     expect(actions.enregistrer.mock.calls[0][1], "sur la nouvelle version").toBe(depart.version + 1)
     expect(actions.enregistrer.mock.calls[0][2].faits.titre).toBe("Titre tapé pendant l'essai")
+  }, 30000)
+})
+
+describe("l'interface dit la vérité, et la reprise s'essaie seule (v611)", () => {
+  it("après un envoi tombé : plus aucune phrase « s'enregistrent » ; sans signal du réseau, un nouvel essai part seul après le délai", async () => {
+    await monter()
+    actions.enregistrer.mockRejectedValueOnce(new Error("Failed to fetch"))
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(etat()).toBe("Non enregistré")
+    expect(hote.textContent).not.toMatch(/vos changements s.enregistrent/i)
+    expect(hote.textContent).toMatch(/Vos changements ne sont pas enregistrés/)
+    await patienter(delaiDeReprise(0)) // le minuteur de reprise tombe…
+    await patienter(DELAI_AUTO + 600) // … puis l'envoi automatique repart (deux attentes : un état posé dans une attente ne prend effet qu'à sa fin)
+    expect(actions.enregistrer, "repris seul, sans événement « online »").toHaveBeenCalledTimes(2)
+  }, 30000)
+})
+
+describe("« Annuler » ne défait plus lettre par lettre (v610)", () => {
+  it("six lettres tapées d'affilée dans le titre : un seul cran d'« Annuler » ramène le titre d'avant", async () => {
+    await monter()
+    const tab = [...hote.querySelectorAll<HTMLElement>('[role="tab"], button')].find(b => b.textContent?.trim() === "Texte")
+    await cliquer(tab)
+    const champ = () => [...hote.querySelectorAll<HTMLInputElement>('input[type="text"], input:not([type])')].find(e => !e.disabled && !e.readOnly && e.value.startsWith(depart.faits.titre))!
+    const pose = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!
+    for (const l of "abcdef") { const c = champ(); await act(async () => { pose.call(c, c.value + l); c.dispatchEvent(new Event("input", { bubbles: true })) }) }
+    expect(champ().value).toBe(depart.faits.titre + "abcdef")
+    await cliquer(bouton("Annuler la dernière modification"))
+    expect(champ().value, "tout le mot d'un coup").toBe(depart.faits.titre)
+  }, 30000)
+})
+
+describe("un compte sans Studio ne tape plus dans le vide (v612)", () => {
+  it("création d'un compte dont la formule n'inclut plus le Studio : champs en lecture seule, rien ne part, la raison et le lien", async () => {
+    const c = casDeLEditeur("pret")
+    await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={{ ...c.projet, actif: false }} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} importDePhoto={SANS_IMPORT} /></ToastProvider>) })
+    await images()
+    expect(hote.textContent).toMatch(/ne se modifie plus/)
+    expect(hote.querySelector('a[href="/upgrade?reason=studio"]')).toBeTruthy()
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"], button')].find(b => b.textContent?.trim() === "Texte"))
+    const champs = [...hote.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[type="text"], input:not([type]), textarea')].filter(e => e.value === c.projet.faits.titre)
+    expect(champs.length, "le champ du titre est à l'écran").toBeGreaterThan(0)
+    for (const e of champs) expect(e.readOnly).toBe(true)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).not.toHaveBeenCalled()
   }, 30000)
 })
