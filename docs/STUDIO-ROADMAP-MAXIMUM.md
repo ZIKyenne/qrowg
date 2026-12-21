@@ -423,13 +423,13 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **I2 — Les groupes de choix au clavier.** *(M, seul)* Les 14 tuiles de « Créer », les pastilles de la galerie et celles de `LibertesDuStyle.tsx:43-48` sont 14 arrêts de tabulation sans flèches. Une primitive « choix unique » partagée (elle manque au système : tuiles, pastilles et « ⋯ » sont faits main à quatre endroits).
 
-**I3 — Le focus visible dans la galerie.** *(S, seul)* **[à confirmer au clavier]** `GalerieDesStyles.tsx:156, 171` : `all: unset` efface le contour de focus sur toutes les cartes.
+**I3 — Le focus visible dans la galerie.** *(S, seul)* — **fait, v632** **[à confirmer au clavier]** `GalerieDesStyles.tsx:156, 171` : `all: unset` efface le contour de focus sur toutes les cartes.
 
 **I4 — Les annonces d'état.** *(S, seul)* Un `role="status"` par ligne de tâche relu toutes les cinq secondes (`StudioAccueil.tsx:480`) ; des `role="alert"` dans un volet fermé (`DecisionsDuProjet.tsx:61-127`) ; la confirmation de suppression qui perd le focus (`GererLaCreation.tsx:128-130`).
 
 **I5 — Les contrastes.** *(S, seul)* Cartes passées à 60 % d'opacité avec un texte de 12 px (environ 3,5:1) : estomper la vignette, pas le texte. Couleurs en dur de la sélection et des repères (`ApercuTactile.tsx:128, 135`) à vérifier sur un style doré ou clair : contour à double trait clair et sombre.
 
-**I6 — Les noms.** *(S, seul)* Pastilles de couleur lues « Couleur #a1b2c3 » ; `aria-label` sur un `span` sans rôle ; un titre dans un `span`.
+**I6 — Les noms.** *(S, seul)* — **fait, v632** Pastilles de couleur lues « Couleur #a1b2c3 » ; `aria-label` sur un `span` sans rôle ; un titre dans un `span`.
 
 **I7 — Les raccourcis ne restent pas actifs hors de vue.** *(S, seul)* — **fait, v630** `EditeurStudio.tsx:234-248` : la sélection survit au changement d'onglet ; les flèches déplacent un élément qu'on ne voit plus.
 
