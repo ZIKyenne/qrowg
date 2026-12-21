@@ -103,14 +103,17 @@ export function StudioAccueil(props: {
   ouverts.current.add(onglet)
   const garde = (id: string) => ouverts.current.has(id)
   const pagesId = props.identitesDesPages ?? []
-  const [pageVue, setPageVue] = useState(pagesId[0]?.id ?? "")
+  // E5 : le sélecteur de l'en-tête propose TOUTES les pages publiées (« Créer » en proposait jusqu'à 50, l'en-tête
+  // seulement les 6 dont les couleurs sont lues) — c'est désormais le seul, et « Créer » le suit.
+  const choixDePages: { id: string; titre: string }[] = props.pages?.length ? props.pages : pagesId
+  const [pageVue, setPageVue] = useState(pagesId[0]?.id ?? choixDePages[0]?.id ?? "")
   // Retour depuis l'éditeur : l'onglet et la page choisie sont retrouvés (le temps de l'onglet du navigateur),
   // seulement s'ils sont encore valables ; sinon, le départ sûr (Créations, première page).
   useEffect(() => {
     if (props.demo) return
     // Un lien explicite (?page=, posé après une publication) fait foi : sa page, sur Créations
     // où attend la tâche à valider — jamais la page ou l'onglet retenus d'une visite précédente.
-    if (props.pageSuivie && pagesId.some(x => x.id === props.pageSuivie)) {
+    if (props.pageSuivie && choixDePages.some(x => x.id === props.pageSuivie)) {
       ecrire("studio:page", props.pageSuivie, "onglet")
       ecrire("studio:onglet", "creations", "onglet")
       return
@@ -118,7 +121,7 @@ export function StudioAccueil(props: {
     // Stockage indisponible : `lire` rend null, départ par défaut.
     const o = lire("studio:onglet", "onglet"), pg = lire("studio:page", "onglet")
     if (o && ["creations", "creer", "modeles", "identite"].includes(o)) setOnglet(o)
-    if (pg && pagesId.some(x => x.id === pg)) setPageVue(pg)
+    if (pg && choixDePages.some(x => x.id === pg)) setPageVue(pg)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // Un lien explicite vers un onglet (« Une annonce (Studio) » de la feuille Créer) l'ouvre, même déjà sur place.
@@ -139,12 +142,12 @@ export function StudioAccueil(props: {
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Vos annonces prêtes à publier, à vos couleurs.</p>
       </div>
       {/* UX §3 : la page source se lit dès l'entrée (sélecteur s'il y en a plusieurs). */}
-      {pagesId.length <= 1 && (pagesId[0]?.titre ?? props.pageDeReference?.titre) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pagesId[0]?.titre ?? props.pageDeReference?.titre}</strong></p>}
-      {pagesId.length > 1 && (
+      {choixDePages.length <= 1 && (choixDePages[0]?.titre ?? props.pageDeReference?.titre) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{choixDePages[0]?.titre ?? props.pageDeReference?.titre}</strong></p>}
+      {choixDePages.length > 1 && (
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: MUTED }}>
           Page
           <select aria-label="Page" className="ui-select ui-select--ajuste" value={pageVue} onChange={e => choisirPage(e.target.value)}>
-            {pagesId.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
+            {choixDePages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
           </select>
         </label>
       )}
@@ -168,14 +171,16 @@ export function StudioAccueil(props: {
 
   // Cahier §5 : le choix « Page » vaut pour ce qu'on voit — les créations et préparations de CETTE page
   // (une création sans page, ou d'une page hors du choix, reste visible partout : rien ne disparaît).
-  const plusieursPages = pagesId.length > 1
-  const deLaPage = (id: string | null) => !plusieursPages || !id || id === pageVue || !pagesId.some(x => x.id === id)
+  const plusieursPages = choixDePages.length > 1
+  const deLaPage = (id: string | null) => !plusieursPages || !id || id === pageVue || !choixDePages.some(x => x.id === id)
   const toutes = props.creations ?? []
   const creations = toutes.filter(c => deLaPage(c.pageId))
-  const ailleurs = plusieursPages ? pagesId.filter(x => x.id !== pageVue).map(x => ({ ...x, n: toutes.filter(c => c.pageId === x.id).length })).filter(x => x.n) : []
+  const ailleurs = plusieursPages ? choixDePages.filter(x => x.id !== pageVue).map(x => ({ ...x, n: toutes.filter(c => c.pageId === x.id).length })).filter(x => x.n) : []
   const choisirPage = (id: string) => { setPageVue(id); retenir("studio:page", id) }
-  const choisie = pagesId.find(p => p.id === pageVue)
-  const ref = choisie ? { identite: choisie.identite, titre: choisie.titre } : props.pageDeReference ?? null
+  const choisie = choixDePages.find(p => p.id === pageVue)
+  // Une page dont les couleurs n'ont pas été lues (au-delà des six premières) : les couleurs de la page de référence.
+  const couleursChoisies = pagesId.find(p => p.id === pageVue)?.identite ?? props.pageDeReference?.identite ?? null
+  const ref = choisie && couleursChoisies ? { identite: couleursChoisies, titre: choisie.titre } : props.pageDeReference ?? null
   const identite = ref?.identite ?? creations[0]?.identite ?? null
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -194,7 +199,7 @@ export function StudioAccueil(props: {
         </p>
       )}
       {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
-      {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
+      {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
     </div>

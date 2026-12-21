@@ -23,7 +23,7 @@ import { StudioAccueil } from "./StudioAccueil"
 import * as compte from "@/app/dashboard/studio/actionsDuCompte"
 import { phraseDeToutesLesSoirees } from "./CreerUneAnnonce"
 import { ToastProvider } from "@/components/Toast"
-import { CREATIONS, IDENTITE, JOUR_DU_BANC, PAGES, PREFERENCES } from "@/app/e2e-harness/studio/fixtures"
+import { CREATIONS, IDENTITE, IDENTITES_DEUX, JOUR_DU_BANC, PAGES, PAGES_DEUX, PREFERENCES } from "@/app/e2e-harness/studio/fixtures"
 
 let racine: Root, hote: HTMLDivElement
 beforeEach(() => {
@@ -167,4 +167,34 @@ describe("sans page publiée, les annonces « depuis votre page » mènent quelq
     await onglet("Créer")
     expect(zone("creer")!.querySelectorAll("[data-sans-page]")).toHaveLength(0)
   }, 30000)
+
+describe("un seul sélecteur de page (E5)", () => {
+  it("« Créer » suit la page de l'en-tête ; à la main, « Aux couleurs de » change aussi l'en-tête", async () => {
+    await act(async () => {
+      racine.render(<ToastProvider><StudioAccueil creations={CREATIONS} taches={[]} preferences={PREFERENCES} pages={PAGES_DEUX} aujourdhui={JOUR_DU_BANC} pageDeReference={{ identite: IDENTITE, titre: PAGES[0].titre }} identitesDesPages={IDENTITES_DEUX} /></ToastProvider>)
+    })
+    await onglet("Créer")
+    const enTete = hote.querySelector<HTMLSelectElement>('select[aria-label="Page"]')!
+    expect(enTete.value).toBe("page-essai")
+    // Depuis la page : pas de second sélecteur, la page est dite.
+    expect(zone("creer")!.querySelector("select")).toBeNull()
+    expect(zone("creer")!.querySelector("[data-page-lue]")!.textContent).toMatch(/Le Comptoir d'essai/)
+    // L'en-tête change : « Créer » suit, et relit les soirées de cette page-là.
+    await act(async () => { enTete.value = "page-cave"; enTete.dispatchEvent(new Event("change", { bubbles: true })) })
+    await attendre(() => vi.mocked(compte.soireesDeMaPage).mock.calls.some(c => c[0] === "page-cave"))
+    expect(vi.mocked(compte.soireesDeMaPage).mock.calls.map(c => c[0])).toContain("page-cave")
+    expect(zone("creer")!.querySelector("[data-page-lue]")!.textContent).toMatch(/La Cave d'essai/)
+    // À la main : « Aux couleurs de », sur la même page ; le changer change l'en-tête.
+    const main = [...zone("creer")!.querySelectorAll<HTMLElement>('[role="radio"]')].find(b => b.textContent === "Saisir l'annonce")!
+    await act(async () => { main.click() })
+    const couleurs = zone("creer")!.querySelector<HTMLSelectElement>("select")!
+    expect(couleurs.value).toBe("page-cave")
+    await act(async () => { couleurs.value = "page-essai"; couleurs.dispatchEvent(new Event("change", { bubbles: true })) })
+    expect(hote.querySelector<HTMLSelectElement>('select[aria-label="Page"]')!.value).toBe("page-essai")
+    // « Aucune page » reste propre à la saisie : l'en-tête garde sa page.
+    await act(async () => { couleurs.value = ""; couleurs.dispatchEvent(new Event("change", { bubbles: true })) })
+    expect(zone("creer")!.querySelector<HTMLSelectElement>("select")!.value).toBe("")
+    expect(hote.querySelector<HTMLSelectElement>('select[aria-label="Page"]')!.value).toBe("page-essai")
+  }, 30000)
+})
 })

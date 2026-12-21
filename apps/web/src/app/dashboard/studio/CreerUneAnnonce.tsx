@@ -75,13 +75,19 @@ export function phraseDeToutesLesSoirees(n: number, deja: number): string {
   return `Le Studio va préparer une annonce pour chacune des ${n} soirées de votre page${dont}, et le programme du mois quand un mois en compte plusieurs.`
 }
 
-export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
+export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;
+  /** E5 : la page choisie dans l'en-tête du Studio, qui fait foi — « Créer » la suit, et la change avec elle. */
+  pageChoisie?: string; onChoisirPage?: (id: string) => void;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
   const toast = useToast()
   const compact = useIsMobile(900)
-  const [page, setPage] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
-  // L'aperçu prend les couleurs de la page choisie ici (il gardait celles de la première).
-  const identite = identitesDesPages.find(p => p.id === page)?.identite ?? identiteParDefaut
+  // E5 : UN SEUL SÉLECTEUR DE PAGE. Celui de l'en-tête fait foi quand il existe (`onChoisirPage`) : « Créer »
+  // gardait sa propre page, choisie au montage, et ne suivait plus l'en-tête (les deux pouvaient différer).
+  const pilotee = !!onChoisirPage
+  const [pageLocale, setPageLocale] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
+  /** « Aucune page », en saisie à la main seulement : l'annonce sans les couleurs d'une page. */
+  const [aucunePage, setAucunePage] = useState(false)
+  const pageDuHaut = pageChoisie && pages.some(p => p.id === pageChoisie) ? pageChoisie : pages[0]?.id ?? ""
   const [enCours, setEnCours] = useState<string | null>(null)
   // Un refus affiché SOUS le bouton qui l'a provoqué : ailleurs, on cliquait
   // « Préparer » et « rien ne changeait » (retour du 9 déc.).
@@ -94,6 +100,15 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
   const styleDemande = useSearchParams()?.get("style") ?? null
   const [source, setSource] = useState<"page" | "main">(pages.length && !styleDemande ? "page" : "main")
   const sourceEffective: "page" | "main" = !annonce.page || !pages.length ? "main" : !annonce.main ? "page" : source
+  const page = sourceEffective === "main" && aucunePage ? "" : pilotee ? pageDuHaut : pageLocale
+  const choisirPage = (v: string) => {
+    if (!v) { setAucunePage(true); return }
+    setAucunePage(false)
+    if (pilotee) onChoisirPage!(v)
+    else setPageLocale(v)
+  }
+  // L'aperçu prend les couleurs de la page choisie ici (il gardait celles de la première).
+  const identite = identitesDesPages.find(p => p.id === page)?.identite ?? identiteParDefaut
   const modeleDe = (u: Usage) => {
     const demande = styleDemande ? modelesDeLUsage(u).find(x => x.theme === styleDemande)?.id : undefined
     const prefere = modelesParDefaut?.[u]
@@ -203,8 +218,10 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
   // Les deux sections sont visibles ensemble : des pastilles 1 et 2 n'y disaient rien (cahier §4).
   const titreEtape = (texte: string) => <h2 style={{ margin: 0, fontSize: 16 }}>{texte}</h2>
 
-  const choixDePage = pages.length > 1 && (
-    <Select label={sourceEffective === "page" ? "Depuis la page" : "Aux couleurs de"} value={page} onChange={e => setPage(e.target.value)} hint={sourceEffective === "main" ? "Couleurs, police, nom et adresse viennent de cette page." : undefined}>
+  // Depuis la page, l'en-tête choisit déjà : pas de second sélecteur, la page est dite. À la main, « Aux couleurs de »
+  // garde « Aucune page » et change aussi l'en-tête — les deux ne divergent plus.
+  const choixDePage = pages.length > 1 && !(pilotee && sourceEffective === "page") && (
+    <Select label={sourceEffective === "page" ? "Depuis la page" : "Aux couleurs de"} value={page} onChange={e => choisirPage(e.target.value)} hint={sourceEffective === "main" ? "Couleurs, police, nom et adresse viennent de cette page." : undefined}>
       {pages.map(p => <option key={p.id} value={p.id}>{p.titre}</option>)}
       {sourceEffective === "main" && <option value="">Aucune page</option>}
     </Select>
@@ -285,7 +302,7 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
               <p style={{ margin: 0, fontSize: 14 }}>{CE_QUE_LA_PAGE_DONNE[annonce.page!]}</p>
               <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Elle suivra chaque publication de votre page.</p>
               {choixDePage}
-              {pages.length === 1 && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages[0].titre}</strong></p>}
+              {(pages.length === 1 || pilotee) && <p data-page-lue style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{pages.find(p => p.id === page)?.titre ?? pages[0]?.titre}</strong>{pilotee && pages.length > 1 ? " — à changer en haut du Studio" : ""}</p>}
               {lectureSoirees && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>Lecture des soirées de « {pages.find(p => p.id === page)?.titre ?? "votre page"} »…</p>}
               {soirees.length > 0 && (
                 <ul aria-label="Soirées de votre page" style={{ margin: 0, padding: 0, listStyle: "none", borderTop: "1px solid var(--line)" }}>
