@@ -6,6 +6,7 @@
 // l'e-mail récapitulatif et le partage. Les règles (périmée, mention sanitaire,
 // variantes) sont dans lib/studio/legendePerso.
 
+import { useRef } from "react"
 import { Button } from "@/components/ui/Button"
 import { Textarea } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
@@ -25,6 +26,14 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
   // Ce que le gérant a sous les doigts : sa légende (même périmée, pour la reprendre), sinon la proposée.
   const saisie = f.personnalisee ? faits.legende ?? "" : f.proposee
   const ecrire = (texte: string) => onChange(faitsAvecLegende(usage, faits, texte, aConfirmer))
+  // UNE LÉGENDE ÉCRITE À LA MAIN NE DISPARAÎT PAS D'UN TOUCHER (v615) : la remplacer offre « Annuler ».
+  // Le retour part de l'état du moment (la référence), pas de celui du toucher : rien d'autre n'est défait.
+  const derniers = useRef(faits); derniers.current = faits
+  function remplacer(texte: string) {
+    const avant = faits.legende ?? ""
+    ecrire(texte)
+    if (f.personnalisee && avant.trim() && avant !== texte) toast.info("Légende remplacée", { action: { label: "Annuler", onClick: () => onChange(faitsAvecLegende(usage, derniers.current, avant, aConfirmer)) } })
+  }
   const departs = variantes(usage, faits, aConfirmer, alcool)
   const mots = motsDiese(usage, faits)
   return (
@@ -38,7 +47,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
           L'annonce a changé depuis que vous avez écrit cette légende. Tant que vous ne l'avez pas reprise, c'est la légende proposée qui est copiée et envoyée.
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
             <Button size="sm" variant="secondary" onClick={() => ecrire(faits.legende ?? "")}>Ma légende est toujours juste</Button>
-            <Button size="sm" variant="secondary" onClick={() => ecrire("")}>Prendre la légende proposée</Button>
+            <Button size="sm" variant="secondary" onClick={() => remplacer("")}>Prendre la légende proposée</Button>
           </div>
         </div>
       )}
@@ -51,7 +60,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ fontSize: 12, opacity: 0.75 }}>Repartir de :</span>
-            {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => ecrire(v.texte)}>{v.nom}</button>)}
+            {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => remplacer(v.texte)}>{v.nom}</button>)}
           </div>
           <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             {mots.map(m => {

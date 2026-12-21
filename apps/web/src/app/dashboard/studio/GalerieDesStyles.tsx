@@ -121,7 +121,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     const r = await enregistrerPreferences({ modeles: c.modeles }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
-    toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces`)
+    // v615 : un choix fait annonce par annonce se retrouve par « Annuler ».
+    const avant = modelesActuels && Object.keys(modelesActuels).length ? modelesActuels : null
+    toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces`, avant ? { action: { label: "Annuler", onClick: () => { void enregistrerPreferences({ modeles: avant }).then(x => { if (x.ok) { toast.success("Styles d'avant repris"); router.refresh() } else toast.error(x.phrase) }, () => toast.error(PHRASE_SANS_REPONSE)) } } } : undefined)
     setOuvert(null)
     router.refresh()
   }

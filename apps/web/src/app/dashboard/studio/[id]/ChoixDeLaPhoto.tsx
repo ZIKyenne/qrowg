@@ -94,7 +94,8 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
           <p style={{ margin: 0 }}>{ATTESTATION_PHOTO}</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" loading={enCours} onClick={() => choisir({ photo: proposee, attestation: true })}>J&apos;ai les droits</Button>
-            <Button size="sm" variant="ghost" onClick={() => { onProposee(null); if (faits.photo) choisir({ photo: "" }) }}>Utiliser sans photo</Button>
+            {/* v615 : refuser la photo proposée ne retire plus celle qui est en place. */}
+            <Button size="sm" variant="ghost" onClick={() => onProposee(null)}>{faits.photo ? "Garder la photo actuelle" : "Utiliser sans photo"}</Button>
           </div>
         </div>
       )}

@@ -63,6 +63,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   const [etatConfirmation, setEtatConfirmation] = useState("")
   const [renvoi, setRenvoi] = useState(false)
   const [retrait, setRetrait] = useState(false)
+  // v615 : retirer le compte ne se défait pas (il faut repasser par Instagram) : deux temps.
+  const [retraitDemande, setRetraitDemande] = useState(false)
   // v543 : ce qu'a donné le retour d'Instagram (« ?instagram=relie », « refuse »…).
   const retourInstagram = useSearchParams()?.get("instagram")
   // UX §5 : téléphone = un résumé par annonce qui s'ouvre ; bureau = un tableau aligné.
@@ -235,12 +237,16 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {instagram.compte.expire && <ButtonLink href="/api/studio/instagram/connexion" size="sm" variant="secondary">Relier de nouveau</ButtonLink>}
-            <Button type="button" size="sm" variant="ghost" loading={retrait} onClick={async () => {
-              setRetrait(true)
-              const r = await Promise.resolve().then(() => delier()).catch(() => null)
-              setRetrait(false)
-              if (r?.ok) { toast.success("Compte Instagram retiré"); router.refresh() } else toast.error(r && !r.ok ? r.phrase : "Le retrait n'a pas abouti. Réessayez.")
-            }}>Retirer ce compte</Button>
+            {!retraitDemande ? <Button type="button" size="sm" variant="ghost" onClick={() => setRetraitDemande(true)}>Retirer ce compte</Button> : <>
+              <span role="status" data-retrait-demande style={{ flexBasis: "100%", fontSize: 13 }}>Le Studio ne pourra plus publier sur ce compte. Pour le remettre, il faudra le relier de nouveau depuis Instagram.</span>
+              <Button type="button" size="sm" variant="danger" loading={retrait} onClick={async () => {
+                setRetrait(true)
+                const r = await Promise.resolve().then(() => delier()).catch(() => null)
+                setRetrait(false); setRetraitDemande(false)
+                if (r?.ok) { toast.success("Compte Instagram retiré"); router.refresh() } else toast.error(r && !r.ok ? r.phrase : "Le retrait n'a pas abouti. Réessayez.")
+              }}>Oui, retirer le compte</Button>
+              <Button type="button" size="sm" variant="ghost" disabled={retrait} onClick={() => setRetraitDemande(false)}>Garder le compte</Button>
+            </>}
           </div>
         </>}
       </div>}

@@ -293,7 +293,13 @@ export function Creer({ pages, pageSuivie, identite: identiteParDefaut, identite
                 const brouillon = !demo && m ? dernierBrouillon(creations, usage, m.champs.map(c => c.id), page) : null
                 if (!brouillon) return null
                 if (Object.entries(brouillon).every(([k, v]) => faits[k] === v)) return <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Vérifiez le titre, le prix et la date.</p>
-                return <div><Button type="button" size="sm" variant="ghost" onClick={() => setFaits({ ...faits, ...brouillon })}>Reprendre votre dernière annonce</Button></div>
+                return <div><Button type="button" size="sm" variant="ghost" onClick={() => {
+                  // v615 : ce qui était déjà tapé se retrouve par « Annuler » (seuls les champs repris reviennent).
+                  const avant = Object.fromEntries(Object.keys(brouillon).map(k => [k, faits[k] ?? ""]))
+                  const tape = Object.values(avant).some(v => v.trim())
+                  setFaits({ ...faits, ...brouillon })
+                  if (tape) toast.info("Dernière annonce reprise", { action: { label: "Annuler", onClick: () => setFaits(f => ({ ...f, ...avant })) } })
+                }}>Reprendre votre dernière annonce</Button></div>
               })()}
               {!demo && !pages.length && annonce.page && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez une page pour que le Studio reprenne cette annonce tout seul. En attendant, écrivez-la ici.</p>}
               {/* Nom, adresse et Instagram viennent de la page choisie : on ne les redemande pas. */}
