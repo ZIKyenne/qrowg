@@ -295,7 +295,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
   3. **Calendrier** : replié par défaut sur téléphone, la frise « À venir » fondue dedans.
 - « Vérifier la date » répété sur trois lignes devient une action groupée : « Vérifier les 3 dates » ouvre les trois à la suite.
 
-**E2 — Retrouver une annonce.** *(M, seul)*
+**E2 — Retrouver une annonce.** *(M, seul)* — **fait, v648** (recherche dès 6 créations, pastilles type/état, « Tout afficher » au-delà de 60 ; non vu à l'écran)
 - Constat : `StudioAccueil.tsx:199-405` — ni recherche, ni tri, ni filtre ; 60 annonces au plus, sans mention (`page.tsx:43`).
 - Correction : un champ de recherche, des pastilles par type et par état, « Voir plus » au-delà de 60.
 
