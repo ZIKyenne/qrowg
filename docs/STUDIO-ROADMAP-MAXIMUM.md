@@ -437,7 +437,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 ### Étape J — Performance et robustesse du serveur
 
-**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée ; borner le nombre de rendus par appel reste à faire** **[à vérifier : la durée par défaut dépend du réglage du projet chez Vercel]**
+**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée, v643 pour les rendus par appel (budget de 40 s, le reste à l'ouverture)** **[à vérifier : la durée par défaut dépend du réglage du projet chez Vercel]**
 - `maxDuration = 60` n'existe que sur la page d'une annonce et le cron. « Préparer depuis ma page » (cinq soirées × quatre formats = vingt rendus) part de l'accueil, sans durée déclarée. Une coupure laisse la tâche « en cours » dix minutes, sans message.
 - Correction : déclarer la durée ; borner le nombre de rendus par appel et laisser la suite à la reprise.
 
