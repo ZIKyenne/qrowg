@@ -285,7 +285,7 @@ describe("aucun pictogramme ne part au rendu (le moteur irait le chercher sur un
       const s = sceneDuProjet(m, f, { ...faits }, { nom: "Le Bar 🍸", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#111111", texte: "#FFFFFF", primaire: "#C9A84C", accent: "#C9A84C", attenue: "#999999" } } as any)
       for (const e of s.elements) for (const l of e.lignes) expect(l, `${m.id}/${f}/${e.id}`).not.toMatch(/\p{Extended_Pictographic}/u)
     }
-  })
+  }, 180_000) // toutes les scènes : ~30 s sous la charge de la suite complète
 })
 
 describe("affiche de porte : la date d'effet tient sur sa ligne", () => {

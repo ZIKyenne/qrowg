@@ -26,6 +26,14 @@ describe("une lecture ratée n'est pas une liste vide (v591)", () => {
     expect(garde).toBeGreaterThan(0)
     for (const lecture of ["supports.data ??", "projets.data ??", "preferencesLues(prefs.data)"]) expect(s.indexOf(lecture), lecture).toBeGreaterThan(garde)
   })
+
+  it("J5 : l'accueil lit en DEUX vagues, et seulement les fichiers des annonces montrées", () => {
+    const s = readFileSync(join(process.cwd(), "apps/web/src/app/dashboard/studio/page.tsx"), "utf8")
+    // Aucune lecture attendue seule : tout passe par les deux Promise.all (le filet `after` mis à part).
+    expect(s.match(/await e\.(supabase|admin)\b/g) ?? []).toEqual([])
+    expect(s.match(/await Promise\.all\(/g)).toHaveLength(2)
+    expect(s).toMatch(/from\("studio_exports"\)[^\n]*\.in\("projet_id", idsMontres\)/)
+  })
 })
 
 import { readdirSync, statSync } from "node:fs"
