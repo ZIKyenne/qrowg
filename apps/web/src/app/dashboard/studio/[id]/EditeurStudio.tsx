@@ -388,7 +388,6 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     dansLHistoire()
     maj(r.projet)
   }
-  const copierLien = () => page?.lien && navigator.clipboard?.writeText(page.lien).then(() => toast.success("Lien copié"), () => toast.error("Copie impossible : sélectionnez le lien."))
 
   // ── Panneaux ───────────────────────────────────────────────────────────────
   // Les champs secondaires (signature, mention) se replient : ils sont repris de

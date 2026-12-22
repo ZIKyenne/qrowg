@@ -59,7 +59,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
     if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
-  const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits, mentionAlcool: preferencesLues(prefs).mentionAlcool })
+  const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits })
   const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU
   const formats = (preferencesLues(prefs).formats[usage as Usage] ?? []).filter(f => m.formats.includes(f))
@@ -198,7 +198,7 @@ export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: 
   return { ok: true, confirmation: await demanderConfirmation(e, data.destinataire) }
 }
 
-export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; mentionAlcool?: boolean }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
+export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; /** Ancien réglage, envoyé par un vieil onglet : ignoré. */ mentionAlcool?: unknown }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE

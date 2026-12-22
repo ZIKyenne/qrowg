@@ -28,6 +28,13 @@ const deBase64Url = (s: string): Buffer | null => (/^[A-Za-z0-9_-]+={0,2}$/.test
 export type Demande = { compteId: string; emiseLe: number | null }
 
 /** Lit une demande signée. `null` si la signature n'est d'aucun de nos secrets, si elle est trop vieille ou mal formée. */
+/** La demande signée de Meta (champ `signed_request` du formulaire), lue puis vérifiée. Partagée par les deux routes. */
+export async function demandeDeLaRequete(req: Request, secrets: (string | undefined)[], maintenant = new Date()): Promise<Demande | null> {
+  let signee: string | null = null
+  try { const v = (await req.formData()).get("signed_request"); signee = typeof v === "string" ? v : null } catch { signee = null }
+  return lireLaDemande(signee, secrets, maintenant)
+}
+
 export function lireLaDemande(signee: string | null | undefined, secrets: (string | undefined)[], maintenant: Date): Demande | null {
   if (!signee || signee.length > 4000) return null
   const coupe = signee.indexOf(".")

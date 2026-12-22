@@ -16,7 +16,7 @@ import { fichierDEssai } from "@/lib/studio/filigrane"
 import { FORMAT_IDS, estUnPapier, type FormatId } from "@/lib/studio/scene"
 import { evenement, noterEvenement, noterFichierRecupere, origineDuFichier } from "@/lib/studio/mesures"
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+import { UUID } from "@/lib/studio/identifiant"
 
 export async function GET(req: NextRequest) {
   // Un préchargement n'est pas un téléchargement (v589) : rien n'est lu, rien n'est noté.

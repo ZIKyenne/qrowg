@@ -88,8 +88,6 @@ export function champsDuSite(usage: Usage): string[] {
   if (usage === "menu") return ["surtitre", "quand", ...Array.from({ length: LIGNES_DE_MENU }, (_, i) => [`p${i + 1}_nom`, `p${i + 1}_prix`]).flat(), ...CHAMPS_IDENTITE]
   return CHAMPS_IDENTITE
 }
-/** Compatibilité : la liste fixe de l'étape 1. */
-export const CHAMPS_DU_SITE: Partial<Record<Usage, string[]>> = { fermeture: champsDuSite("fermeture"), soiree: champsDuSite("soiree") }
 
 export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche", carre: "carre", paysage: "ecran" }
 export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", carre: "Post carré", ecran: "Écran du bar (16:9)", legende: "Légende" }
@@ -310,7 +308,7 @@ export type Decision =
   | { action: "maj"; projet: Projet; faitsChanges: string[]; nouveauxConflits: Conflit[] }
   | { action: "ignorer"; raison: "obsolete" | "sans_effet" | "usage_non_gere" | "suppression_sans_projet" }
 
-export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet; mentionAlcool?: boolean }): Projet {
+export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet }): Projet {
   const faits = { ...args.faits }
   const alcool = concerneLAlcool(...textesALire(args.ch.usage, faits))
   // La mention est d'office : aucune préférence ne la retire (P0.1, l'ancien réglage est ignoré).
@@ -375,7 +373,6 @@ export function appliquerChangement(
   revision: number,
   identite: Identite,
   modele: { id: string; version: number },
-  opts: { mentionAlcool?: boolean } = {},
 ): Decision {
   if (existant && existant.revision_source >= revision) return { action: "ignorer", raison: "obsolete" }
   if (existant && ch.usage === "programme" && ch.apres) existant = programmeRealigne(existant, ch.apres.soirees.map(x => x.cle ?? ""))
@@ -397,7 +394,7 @@ export function appliquerChangement(
   const nouveaux = faitsDuChangement(ch, identite)
   if (!nouveaux) return { action: "ignorer", raison: "usage_non_gere" }
 
-  if (!existant) return { action: "creer", projet: projetNeuf({ ch, revision, identite, modeleId: modele.id, modeleVersion: modele.version, faits: nouveaux, mentionAlcool: opts.mentionAlcool }) }
+  if (!existant) return { action: "creer", projet: projetNeuf({ ch, revision, identite, modeleId: modele.id, modeleVersion: modele.version, faits: nouveaux }) }
 
   const champs = champsDuSite(ch.usage)
   // L'ardoise d'un AUTRE jour (v534) : ses lignes remplacent celles d'hier, corrections comprises —
@@ -511,11 +508,6 @@ export function supportsAttendus(formats: readonly FormatId[]): string[] {
 /** Après une nouvelle version : ce qui est déjà publié devient « à relire », rien n'est modifié. */
 export function supportsApresVersion(supports: readonly Support[], version: number): Support[] {
   return supports.map(s => (s.statut === "publie" && (s.version_publiee ?? 0) < version ? { ...s, a_relire: true } : s))
-}
-
-/** Un projet est terminé quand chaque support retenu est publié ou écarté. */
-export function projetTermine(supports: readonly Support[]): boolean {
-  return supports.length > 0 && supports.every(s => s.statut !== "a_faire")
 }
 
 /**

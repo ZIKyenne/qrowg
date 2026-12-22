@@ -292,7 +292,7 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
   if (!m) return null
   for (let essai = 0; essai < 3; essai++) {
     const { data: ligne } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("user_id", userId).eq("source_cle", ch.cle).eq("usage", ch.usage).maybeSingle()
-    const d = appliquerChangement(ligne ? (ligne as Projet) : null, ch, revision, identite, { id: m.id, version: m.version }, { mentionAlcool: prefs.mentionAlcool })
+    const d = appliquerChangement(ligne ? (ligne as Projet) : null, ch, revision, identite, { id: m.id, version: m.version })
     if (d.action === "ignorer") return ligne?.id ?? null
     const projet = d.projet
     // Une soirée qui tombe pendant la fermeture : le gérant tranche.
@@ -355,7 +355,7 @@ async function figerVersion(admin: Base, p: any) {
 }
 
 /** `format` : un format de l'éditeur, ou un papier tiré de l'affiche A4 (v530) — même scène, autre feuille. */
-export async function assurerExport(admin: Base, projetId: string, format: FichierId, deps: Dependances = {}, _relancer = false, ecran = 1): Promise<EtatExport> {
+export async function assurerExport(admin: Base, projetId: string, format: FichierId, deps: Dependances = {}, ecran = 1): Promise<EtatExport> {
   const papier = estUnPapier(format) ? format : undefined
   const deScene: FormatId = estUnPapier(format) ? "a4" : format
   const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
@@ -428,7 +428,7 @@ export async function assurerExportsDuProjet(admin: Base, projetId: string, form
   if (!m) return []
   const etats: EtatExport[] = []
   for (const f of formats.filter(x => m.formats.includes(x))) {
-    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) etats.push(await assurerExport(admin, projetId, f, deps, false, e))
+    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) etats.push(await assurerExport(admin, projetId, f, deps, e))
   }
   return etats
 }
@@ -688,7 +688,7 @@ export async function reprendreExports(admin: Base, now: Date, opts: { userId?: 
     // Une ancienne version ne se refait pas : sa ligne sans fichier ne sert plus à
     // rien, et resterait en tête de cette file à chaque passage.
     if (versions.get(x.projet_id) !== x.version) { await admin.from("studio_exports").delete().eq("id", x.id).neq("statut", "pret"); continue }
-    await assurerExport(admin, x.projet_id, x.format as FormatId, deps, true, x.ecran ?? 1)
+    await assurerExport(admin, x.projet_id, x.format as FormatId, deps, x.ecran ?? 1)
     n++
   }
   return n

@@ -34,7 +34,7 @@ export const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a éch
 export const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
 export const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs et l'envoi automatique se règlent par le propriétaire du compte ou un administrateur de l'équipe." }
 export const REFUS_DEBIT: Refus = { ok: false, phrase: "Beaucoup de demandes en peu de temps. Réessayez dans quelques minutes.", pause: true }
-export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+export { UUID } from "@/lib/studio/identifiant"
 
 /** Le rôle de la personne connectée sur ce compte : « owner », son rôle d'équipe, ou null. */
 export async function roleSur(e: Espace, proprietaire: string): Promise<TeamRole | null> {

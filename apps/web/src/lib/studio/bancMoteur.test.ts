@@ -267,7 +267,7 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(fichiers.has(ex("story").chemin)).toBe(true)
     panneA4 = false
     rendus = []
-    const r = await assurerExport(admin, base.studio_projets[0].id, "a4", deps, true)
+    const r = await assurerExport(admin, base.studio_projets[0].id, "a4", deps)
     expect(r.statut).toBe("pret")
     expect(rendus).toEqual(["a4"])
   })
@@ -280,9 +280,9 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     panneA4 = false
     inscriptionRefusee = true
     const id = base.studio_projets[0].id
-    expect(await assurerExport(admin, id, "a4", deps, true)).toMatchObject({ statut: "echec", fichier: null })
+    expect(await assurerExport(admin, id, "a4", deps)).toMatchObject({ statut: "echec", fichier: null })
     inscriptionRefusee = false
-    expect((await assurerExport(admin, id, "a4", deps, true)).statut).toBe("pret")
+    expect((await assurerExport(admin, id, "a4", deps)).statut).toBe("pret")
   })
 
   it("le filet relance un fichier en échec SANS tâche derrière (création à la demande), et lui seul", async () => {
@@ -382,7 +382,7 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(envois[0].payload.attachments.map((a: any) => a.filename).sort()).toEqual(["fermeture-24-decembre-affiche-a4-v1.pdf", "fermeture-24-decembre-post-v1.png", "fermeture-24-decembre-story-v1.png"])
     expect(envois[0].payload.text).toBeTruthy()
     // Relance d'un export, puis du récap : rien ne repart.
-    await assurerExport(admin, base.studio_projets[0].id, "a4", deps, true)
+    await assurerExport(admin, base.studio_projets[0].id, "a4", deps)
     await preparerRecap(admin, base.studio_jobs[0].id, prodEnv, deps, true)
     expect(envois).toHaveLength(1)
   })
@@ -657,7 +657,7 @@ describe("Studio — mesure de l'usage (événements invariants)", () => {
     await publier()
     expect(evts("export_echoue")).toEqual([expect.objectContaining({ format: "a4" })])
     panneA4 = false
-    await assurerExport(admin, base.studio_projets[0].id, "a4", deps, true)
+    await assurerExport(admin, base.studio_projets[0].id, "a4", deps)
     expect(evts("export_reussi").filter(e => e.format === "a4")).toHaveLength(1)
   })
 

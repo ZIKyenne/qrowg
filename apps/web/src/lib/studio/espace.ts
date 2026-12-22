@@ -12,6 +12,7 @@ import "server-only"
 import { createAdminClient, createServerSupabaseClient } from "@/lib/supabase/server"
 import { accessibleOwnerIds } from "@/lib/team"
 import { accesAuStudio, type Acces } from "./acces"
+import { UUID } from "./identifiant"
 
 export type Espace = {
   userId: string
@@ -51,7 +52,7 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
  * fichiers téléchargeables ; seules les nouvelles générations s'arrêtent.
  */
 export async function projetAccessible(e: Espace, projetId: string): Promise<(Record<string, any> & { actif: boolean; essai: boolean }) | null> {
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projetId)) return null
+  if (!UUID.test(projetId)) return null
   const { data } = await e.supabase.from("studio_projets").select("*").eq("id", projetId).maybeSingle()
   if (!data) return null
   const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", data.user_id).maybeSingle()

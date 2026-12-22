@@ -74,7 +74,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
     setEnCours(true); setRefus("")
-    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, mentionAlcool: p.mentionAlcool }).catch(() => null)
+    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram }).catch(() => null)
     setEnCours(false)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.confirmation) { setEtatConfirmation(PHRASE_CONFIRMATION[r.confirmation]); toast.success("Réglages enregistrés") }

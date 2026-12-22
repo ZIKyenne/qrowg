@@ -15,7 +15,7 @@ import { destinationDuStudio, type Destination } from "./destination"
 
 export type ContexteDePage = { pageId: string; titre: string; identite: Identite; photos: string[]; destination: Destination | null }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+import { UUID } from "./identifiant"
 
 export async function contexteDeLaPage(e: Espace, pageId: string | null | undefined, instagram?: string | null): Promise<ContexteDePage | null> {
   if (!pageId || !UUID.test(pageId)) return null

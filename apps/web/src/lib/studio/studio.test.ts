@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest"
 import { faitsDeLaPage, fermetureDuBloc, reouvertureApres, horairesDuBloc } from "./faits"
 import { comparer, soireesPendant } from "./changements"
 import { dateDeSoiree, apparier, soireesDeLaPage } from "./soirees"
-import { appliquerChangement, resoudreConflit, supportsApresVersion, projetTermine, nomDeFichier, baseDuNom, type Projet } from "./projets"
+import { appliquerChangement, resoudreConflit, supportsApresVersion, nomDeFichier, baseDuNom, type Projet } from "./projets"
 import { identiteDeLaPage, texteLisible } from "./identite"
 import { ajuster, composer, controlesDeScene, FORMATS } from "./scene"
 import { MODELES, sceneDuProjet, periodeEcrite, legende, changerDeModele, modele, faitValide } from "./modeles"
@@ -173,11 +173,10 @@ describe("projets — la vie d'une création", () => {
     expect((d as any).projet.etat).toBe("source_annulee")
   })
 
-  it("support publié + nouvelle version → « à relire », jamais modifié ; terminé quand tout est traité", () => {
+  it("support publié + nouvelle version → « à relire », jamais modifié", () => {
     const s = supportsApresVersion([{ support: "story", statut: "publie", version_publiee: 1, a_relire: false }, { support: "affiche", statut: "a_faire", version_publiee: null, a_relire: false }], 2)
     expect(s[0]).toMatchObject({ statut: "publie", version_publiee: 1, a_relire: true })
-    expect(projetTermine(s)).toBe(false)
-    expect(projetTermine([{ ...s[0] }, { ...s[1], statut: "ecarte" }])).toBe(true)
+    expect(s[1]).toMatchObject({ statut: "a_faire", a_relire: false })
   })
 
   it("noms de fichiers lisibles, versionnés", () => {

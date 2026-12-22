@@ -310,7 +310,8 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
  * six formats préparés d'affilée faisaient six rechargements. Une préparation groupée passe `false` et appelle
  * `fichiersPrepares` une fois, à la fin.
  */
-export async function genererExport(projetId: string, format: string, relancer = false, ecran = 1, auto = false, rafraichir = true): Promise<{ ok: true; export: EtatExport } | Refus> {
+// `_relancer` : gardé à sa place pour les appels de l'éditeur ; un fichier en échec se relance de lui-même depuis A4.
+export async function genererExport(projetId: string, format: string, _relancer = false, ecran = 1, auto = false, rafraichir = true): Promise<{ ok: true; export: EtatExport } | Refus> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   if (!o.p.actif) return REFUS_FORMULE
@@ -321,7 +322,7 @@ export async function genererExport(projetId: string, format: string, relancer =
   if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
   if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
   if (!(await (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60)))) return REFUS_DEBIT
-  const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, relancer, ecran)
+  const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, ecran)
   if (rafraichir !== false) revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
 }
