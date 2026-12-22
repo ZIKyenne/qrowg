@@ -71,6 +71,8 @@ export async function trancherConflit(projetId: string, versionAttendue: number,
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
+  // J10 : trancher fait une version ; sans formule, elle n'aurait jamais ses fichiers.
+  if (!p.actif) return REFUS_FORMULE
   if (choix !== "studio" && choix !== "site") return REFUS_ACCES
   const r = resoudreConflit(p as unknown as Projet, champ, choix)
   return ecrireProjet(e, p, versionAttendue, { faits: r.faits, conflits: r.conflits, etat: r.etat })
@@ -81,6 +83,7 @@ export async function confirmerLaDate(projetId: string, versionAttendue: number)
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
   if (!Number.isInteger(versionAttendue)) return REFUS_ACCES
   const lus = (p.a_confirmer ?? []) as string[]
   if (!lus.includes("date") && !lus.includes("heure")) return { ok: true, projet: vue(p) }
@@ -220,6 +223,7 @@ export async function attesterPhoto(projetId: string, versionAttendue: number, c
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
+  if (!p.actif) return REFUS_FORMULE
   if (!Number.isInteger(versionAttendue) || (choix !== "droits" && choix !== "sans")) return REFUS_ACCES
   if (!p.faits?.photo) return { ok: true, projet: vue(p) }
   const faits = { ...p.faits }

@@ -126,7 +126,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { fichiersPrepares, declarerAlcool, enregistrerProjet, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -370,6 +370,20 @@ describe("Studio — cloisonnement", () => {
     expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
     expect(await enregistrerPreferences({ envoiAuto: true })).toMatchObject({ ok: false })
     expect(banc.rendus).toBe(0)
+  })
+
+  it("J10 : sans formule, aucune action ne crée de version (elle resterait sans fichiers) ; les fichiers d'avant restent téléchargeables", async () => {
+    banc.base.profiles[0].plan = "pro"
+    banc.session = ALICE
+    const avant = banc.base.studio_projets[0].version
+    for (const [nom, r] of [
+      ["trancherConflit", await trancherConflit(P, avant, "message", "studio")],
+      ["confirmerLaDate", await confirmerLaDate(P, avant)],
+      ["attesterPhoto", await attesterPhoto(P, avant, "sans")],
+      ["enregistrerProjet", await enregistrerProjet(P, avant, { faits: { message: "x" } })],
+    ] as const) expect(r, nom).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
+    expect(banc.base.studio_projets[0].version).toBe(avant)
+    expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
   })
 
   it("annonce retirée de la page ou mise de côté : aucun fichier ne se prépare, même un à un", async () => {
