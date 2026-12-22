@@ -336,6 +336,21 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(vraie.statut).toBe("termine")
   })
 
+  it("J7 : passé sa limite, la reprise ne commence plus rien — ni tâche, ni fichier", async () => {
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const t = base.studio_jobs[base.studio_jobs.length - 1]
+    t.statut = "echec"; t.tentatives = 1
+    const rendusAvant = rendus.length
+    expect(await reprendre(admin, new Date(NOW.getTime() + 3600_000), env, { max: 15, jusqua: Date.now() - 1 }, deps)).toBe(0)
+    expect(t.statut).toBe("echec")
+    expect(rendus.length).toBe(rendusAvant)
+    // Sans limite, la même tâche est reprise.
+    await reprendre(admin, new Date(NOW.getTime() + 3600_000), env, { max: 15 }, deps)
+    expect(t.statut).toBe("termine")
+  })
+
   it("le fichier en échec d'une ancienne version quitte la file au lieu d'y rester en tête", async () => {
     await publier()
     panneA4 = true

@@ -505,7 +505,8 @@ export async function programmesDuCalendrier(admin: Base, now: Date, env: Env, o
 // ── 6. Le filet ──────────────────────────────────────────────────────────────
 
 /** Reprend les tâches restées en file, interrompues ou en échec récupérable. */
-export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId?: string; max?: number } = {}, deps: Dependances = {}): Promise<number> {
+/** `jusqua` (J7) : instant (horloge réelle, ms) après lequel on ne commence plus de tâche — la tâche en cours finit. */
+export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId?: string; max?: number; jusqua?: number } = {}, deps: Dependances = {}): Promise<number> {
   // Les tâches à bout d'essais sont écartées PAR LA REQUÊTE (v513) : triées en tête
   // (les plus anciennes) puis sautées ici, une quinzaine suffisait à masquer toutes
   // les suivantes, pour toujours.
@@ -514,12 +515,13 @@ export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId
   const { data } = await q.order("maj_le", { ascending: true }).limit(opts.max ?? 10)
   let n = 0
   for (const t of data ?? []) {
+    if (opts.jusqua !== undefined && Date.now() >= opts.jusqua) return n
     if (t.statut === "en_cours" && now.getTime() - Date.parse(t.maj_le) < 600_000) continue
     if (t.statut === "en_file" && t.tentatives === 0 && now.getTime() - Date.parse(t.maj_le) < 60_000) continue // laissé à after()
     await executerTache(admin, t.id, now, env, deps)
     n++
   }
-  return n + await reprendreExports(admin, now, { userId: opts.userId, max: opts.max ?? 10 }, deps)
+  return n + await reprendreExports(admin, now, { userId: opts.userId, max: opts.max ?? 10, jusqua: opts.jusqua }, deps)
 }
 
 /** Le point d'entrée appelé APRÈS une publication réussie (dans `after()`). */
