@@ -441,7 +441,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 - `maxDuration = 60` n'existe que sur la page d'une annonce et le cron. « Préparer depuis ma page » (cinq soirées × quatre formats = vingt rendus) part de l'accueil, sans durée déclarée. Une coupure laisse la tâche « en cours » dix minutes, sans message.
 - Correction : déclarer la durée ; borner le nombre de rendus par appel et laisser la suite à la reprise.
 
-**J2 — Deux ou trois rendus à la fois.** *(M, seul)* — **fait côté serveur, v645 (deux à la fois, `enParallele.ts`) ; l'éditeur reste en série [à vérifier : simultanéité des actions serveur]** `moteur.ts:428-430`, `useFichiers.ts:66` : tout est en série. Six formats attendent l'un derrière l'autre.
+**J2 — Deux ou trois rendus à la fois.** *(M, seul)* — **fait, v645 (serveur) et v650 (éditeur : deux fichiers par action — la doc de Next 16 confirme qu'un navigateur envoie ses actions une à la fois)** `moteur.ts:428-430`, `useFichiers.ts:66` : tout est en série. Six formats attendent l'un derrière l'autre.
 
 **J3 — Un seul rechargement par lot.** *(S, seul)* — **fait, v629** (gain non mesuré en conditions réelles) `actions.ts:316` : chaque fichier préparé recharge toute la page (six formats = six rechargements d'une dizaine de requêtes).
 
