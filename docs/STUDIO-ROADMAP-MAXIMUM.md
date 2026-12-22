@@ -402,7 +402,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 - Relevé : les textes secondaires descendent à 20-22 px sur un post de 1080 (« Entrée libre », heure d'un programme, étiquette). Fixer 24 px comme plancher pour toute information utile, par la règle « la meilleure des deux » (jamais au prix de plus de 5 % du titre, votre décision du 18 déc.).
 - Un banc sur 80 styles × 14 annonces × 5 formats qui échoue sous le plancher : le défaut ne peut plus revenir.
 
-**H6 — Alerte de lisibilité dans l'éditeur.** *(M, seul)*
+**H6 — Alerte de lisibilité dans l'éditeur.** *(M, seul)* — **fait, v649** (sous 20 px ramenés à 1080 ; conseil à part des contrôles ; seuil à revoir avec H5)
 - Le moteur connaît le corps réel de chaque texte. L'éditeur peut le dire : « Ce texte fera 18 px : trop petit pour une story. Raccourcissez-le. » C'est le conseil que donnerait un graphiste.
 
 **H7 — Les oddités relevées, à trancher une par une.** *(S chacune, vous à l'œil)*
