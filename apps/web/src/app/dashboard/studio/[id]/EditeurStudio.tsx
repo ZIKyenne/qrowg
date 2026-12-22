@@ -35,7 +35,7 @@ import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { avecFiligrane } from "@/lib/studio/filigrane"
 import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
-import { FORMATS, controlesDeScene, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
+import { FORMATS, controlesDeScene, conseilsDeLisibilite, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
 import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, motsDuPartage, nomDuFormat } from "@/lib/studio/parcours"
@@ -183,7 +183,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
   // v541 : en essai, l'aperçu porte le filigrane du fichier (même fonction que le serveur).
   const sceneVue = useMemo(() => (depart.essai ? avecFiligrane(scene) : scene), [scene, depart.essai])
-  const alertes = useMemo(() => controlesDeScene(scene), [scene])
+  // H6 : les conseils de lisibilité suivent les contrôles (ils ne bloquent rien).
+  const alertes = useMemo(() => [...controlesDeScene(scene), ...conseilsDeLisibilite(scene)], [scene])
   const texteLegende = legendeFinale(depart.usage, local.faits, serveur.a_confirmer).texte
 
   // Brouillon local récupérable (onglet fermé, conflit d'édition). Il est LU

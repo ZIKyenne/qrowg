@@ -519,6 +519,17 @@ export function teintesSous(couches: readonly ElementPose[], px: number, py: num
 
 export type Alerte = { element: string; niveau: "bloquant" | "attention"; phrase: string }
 
+/**
+ * H6 — le corps sous lequel un texte se lit mal, compté sur une largeur de 1080 (story, post).
+ * Les styles posent leurs textes secondaires à 20-22 au moins : seul un texte RÉDUIT pour tenir
+ * (trop long) descend dessous — c'est celui que le gérant peut raccourcir.
+ */
+export const CORPS_LISIBLE_MIN = 20
+const POUR: Partial<Record<FormatId, string>> = { story: "une story", rappel: "une story", post: "un post", carre: "un post carré", a4: "une affiche", paysage: "un écran" }
+
+/** Le plus petit corps d'un texte posé, ramené à une largeur de 1080 (le petit côté : l’écran 16:9 pose un carré de 1080). */
+export const corpsLu = (e: Pick<ElementPose, "taille" | "tailles">, largeur: number) => (Math.min(e.taille, ...(e.tailles ?? [])) * 1080) / largeur
+
 /** Ce qu'il faut regarder avant de publier : texte coupé, texte sous l'interface d'Instagram, hors cadre. */
 export function controlesDeScene(s: Scene): Alerte[] {
   const f = FORMATS[s.format]
@@ -538,4 +549,19 @@ export function controlesDeScene(s: Scene): Alerte[] {
     else if (f.zoneHaut && (haut < f.zoneHaut * s.h || haut + hTexte > (1 - f.zoneBas) * s.h)) alertes.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » passe sous l'interface d'Instagram (haut ou bas de la story).` })
   }
   return alertes
+}
+
+/**
+ * H6 — le conseil d'un graphiste, à part des contrôles : le corps réel de chaque texte est connu, on le dit.
+ * Ce n'est ni une panne ni un blocage (le visuel tient) : l'éditeur l'ajoute aux alertes, la publication l'ignore.
+ * Un texte déjà coupé a son alerte propre.
+ */
+export function conseilsDeLisibilite(s: Scene): Alerte[] {
+  const conseils: Alerte[] = []
+  for (const e of s.elements) {
+    if (e.genre !== "texte" || !e.lignes.length || e.deborde) continue
+    const lu = corpsLu(e, Math.min(s.w, s.h))
+    if (lu < CORPS_LISIBLE_MIN) conseils.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » fera ${Math.round(lu)} px : trop petit pour ${POUR[s.format] ?? "ce format"}. Raccourcissez-le.` })
+  }
+  return conseils
 }
