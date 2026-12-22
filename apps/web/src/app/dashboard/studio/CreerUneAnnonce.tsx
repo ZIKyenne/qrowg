@@ -25,6 +25,7 @@ import { attente } from "@/lib/reponseAttendue"
 import { ecrire } from "@/lib/memoireDuNavigateur"
 import { creerManuellement, preparerDepuisLaPage, soireesDeMaPage } from "./actionsDuCompte"
 import type { CreationVue } from "./StudioAccueil"
+import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
 
 const MUTED = "var(--muted)"
 
@@ -93,6 +94,9 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   // « Préparer » et « rien ne changeait » (retour du 9 déc.).
   const [refus, setRefus] = useState("")
   const [usage, setUsage] = useState<Usage>("soiree")
+  // I2 : l'ordre des tuiles à l'écran (celles de la page, puis celles à saisir), que suivent les flèches.
+  const ORDRE_DES_ANNONCES = [...ANNONCES.filter(a => a.page), ...ANNONCES.filter(a => !a.page)].map(a => a.usage as string)
+  const SOURCES = ["page", "main"]
   const annonce = ANNONCES.find(a => a.usage === usage)!
   // Depuis la page quand elle sait le faire (les vraies dates, tenues à jour) ; sinon à la main.
   // v569 : un lien du calendrier (« Noël — créer l'annonce ») arrive avec son style, qui passe avant le style habituel.
@@ -245,7 +249,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
         {titreEtape("Que voulez-vous annoncer ?", "creer-quoi")}
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
             Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
-        <div role="radiogroup" aria-label="Annonce" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div role="radiogroup" aria-label="Annonce" onKeyDown={auClavierDuChoix(ORDRE_DES_ANNONCES, usage, u => choisir(u as Usage))} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {([["Depuis votre page", ANNONCES.filter(a => a.page)], ["À saisir", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
           <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <span style={{ fontSize: 12.5, color: MUTED, fontWeight: 600 }}>{groupe}{sansPage && groupe === "Depuis votre page" ? " · une page publiée d'abord" : ""}</span>
@@ -255,7 +259,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
             // F3 (v620) : sans page publiée, ce qui ne vit que de la page est grisé, avec la raison (toujours touchable : l'explication s'ouvre).
             const grise = sansPage && !a.main
             return (
-              <button key={a.usage} type="button" role="radio" aria-checked={actif} onClick={() => choisir(a.usage)}
+              <button key={a.usage} type="button" role="radio" aria-checked={actif} data-choix-id={a.usage} tabIndex={arretDuChoix(ORDRE_DES_ANNONCES, usage, a.usage)} onClick={() => choisir(a.usage)}
                 style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
                 data-sans-page={grise || undefined}>
                 <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25, ...(grise && !actif ? { color: MUTED, fontWeight: 600 } : {}) }}>{LIBELLE_USAGE[a.usage]}</strong>
@@ -282,9 +286,9 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
             </button>
           )}
           {annonce.page && annonce.main && pages.length > 0 && (
-            <div role="radiogroup" aria-label="Source de l'annonce" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
+            <div role="radiogroup" aria-label="Source de l'annonce" onKeyDown={auClavierDuChoix(SOURCES, sourceEffective, v => { setSource(v as "page" | "main"); setRefus("") })} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
               {([["page", "Depuis ma page"], ["main", "Saisir l'annonce"]] as const).map(([v, l]) => (
-                <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} onClick={() => { setSource(v); setRefus("") }}
+                <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} data-choix-id={v} tabIndex={arretDuChoix(SOURCES, sourceEffective, v)} onClick={() => { setSource(v); setRefus("") }}
                   style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "rgba(201,168,76,0.16)" : "transparent", border: sourceEffective === v ? "1px solid rgba(201,168,76,0.7)" : "1px solid transparent" }}>{l}</button>
               ))}
             </div>

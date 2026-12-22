@@ -4,29 +4,15 @@
 // flèches gauche/droite, Début et Fin pour passer d'un onglet à l'autre (le choix
 // suit le focus), et un panneau lié quand l'appelant le nomme (`panneau`).
 
-import { useId, type KeyboardEvent, type ReactNode } from "react"
+import { useId, type ReactNode } from "react"
+import { auClavierDuChoix, toucheDuChoix } from "./choixUnique"
 
-/** L'onglet où mène une touche, ou null si la touche n'est pas un déplacement. Tourne aux deux bouts. */
-export function toucheDOnglet(ids: readonly string[], courant: string, touche: string): string | null {
-  const n = ids.length, i = ids.indexOf(courant)
-  if (!n) return null
-  if (touche === "Home") return ids[0]
-  if (touche === "End") return ids[n - 1]
-  if (touche === "ArrowRight") return ids[i < 0 ? 0 : (i + 1) % n]
-  if (touche === "ArrowLeft") return ids[i < 0 ? n - 1 : (i - 1 + n) % n]
-  return null
-}
+/** L'onglet où mène une touche (gauche/droite, Début, Fin), ou null. Tourne aux deux bouts. */
+export const toucheDOnglet = (ids: readonly string[], courant: string, touche: string) => toucheDuChoix(ids, courant, touche, "horizontal")
 
 /** À poser au clavier sur un `role="tablist"` fait main : déplace le choix et le focus (repère `data-onglet-id`). */
-export function auClavierDesOnglets(ids: readonly string[], courant: string, choisir: (id: string) => void) {
-  return (e: KeyboardEvent<HTMLElement>) => {
-    const suivant = toucheDOnglet(ids, courant, e.key)
-    if (!suivant) return
-    e.preventDefault()
-    choisir(suivant)
-    Array.from(e.currentTarget.querySelectorAll<HTMLElement>("[data-onglet-id]")).find(o => o.dataset.ongletId === suivant)?.focus()
-  }
-}
+export const auClavierDesOnglets = (ids: readonly string[], courant: string, choisir: (id: string) => void) =>
+  auClavierDuChoix(ids, courant, choisir, { sens: "horizontal", attribut: "data-onglet-id" })
 
 /** L'identifiant d'un onglet, pour qu'un panneau s'y rattache. */
 export const idDOnglet = (panneau: string, id: string) => `${panneau}-onglet-${id}`

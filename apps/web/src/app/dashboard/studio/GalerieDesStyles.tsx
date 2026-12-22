@@ -33,6 +33,7 @@ import { POLICES_APERCU } from "./polices"
 import { exempleDuStyle } from "@/lib/studio/banque/exemples"
 import { FAITS_DEMO } from "./demo"
 import { enregistrerPreferences } from "./actionsDuCompte"
+import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
 
 const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
@@ -146,12 +147,12 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           <Button size="sm" variant="ghost" onClick={() => setCherche("")}>Voir tous les styles</Button>
         </p>
       )}
-      {!enRecherche && <div role="group" aria-label="Filtrer par ambiance" style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
+      {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtre, setFiltre)} style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
         {ambiances.map(a => {
           const n = a === "Tous" ? COLLECTIONS.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
           const actif = filtre === a
           return (
-            <button key={a} type="button" aria-pressed={actif} onClick={() => setFiltre(a)}
+            <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtre, a)} onClick={() => setFiltre(a)}
               style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
               {a} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
@@ -283,11 +284,11 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
           {trouves && modeles.length === 0 && <p role="status" style={{ margin: "6px 0 0", fontSize: 13, color: MUTED }}>Aucun style ne correspond. Essayez un métier (pizzeria, pub) ou une ambiance (festif, élégant).</p>}
         </div>
       )}
-      <div ref={bandeau} role="radiogroup" aria-label={libelle} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
+      <div ref={bandeau} role="radiogroup" aria-label={libelle} onKeyDown={desactive ? undefined : auClavierDuChoix(modeles.map(m => m.id), valeur, onChange)} style={{ display: "flex", gap: 10, overflowX: "auto", padding: "2px 2px 8px" }}>
         {modeles.map(m => {
           const actif = m.id === valeur
           return (
-            <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} onClick={() => onChange(m.id)}
+            <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} data-choix-id={m.id} tabIndex={arretDuChoix(modeles.map(x => x.id), valeur, m.id)} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
               <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} saisie={saisie} largeur={largeur} />
               <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>

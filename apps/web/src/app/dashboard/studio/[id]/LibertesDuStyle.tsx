@@ -14,6 +14,7 @@ import { jeuDeLaPage } from "@/lib/studio/typo"
 import { accentPossible, couleurPropre, nuancesProposees, policesDuTitre } from "@/lib/studio/libertes"
 import { nomsDesPastilles } from "@/lib/studio/nomDeCouleur"
 import { POLICES_APERCU } from "../polices"
+import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
 
 const MUTED = "var(--muted)"
 const section = { display: "flex", flexDirection: "column" as const, gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }
@@ -42,12 +43,12 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
   return (
     <>
       {polices.length > 1 && (
-        <div role="radiogroup" aria-labelledby="mp-police" data-liberte="police" style={section}>
+        <div role="radiogroup" aria-labelledby="mp-police" data-liberte="police" onKeyDown={fige ? undefined : auClavierDuChoix(polices.map(p => p.voix), faits.police_titre ?? "", v => regler("police_titre", v))} style={section}>
           <h3 id="mp-police" style={{ margin: 0, fontSize: 14 }}>Police du titre <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {polices.map(p => {
               const mis = (faits.police_titre ?? "") === p.voix
-              return <button key={p.voix} type="button" role="radio" aria-checked={mis} disabled={fige} data-voix={p.voix || "style"} onClick={() => regler("police_titre", p.voix)}
+              return <button key={p.voix} type="button" role="radio" aria-checked={mis} disabled={fige} data-voix={p.voix || "style"} data-choix-id={p.voix} tabIndex={arretDuChoix(polices.map(x => x.voix), faits.police_titre ?? "", p.voix)} onClick={() => regler("police_titre", p.voix)}
                 style={{ ...choix(mis), fontFamily: POLICES_APERCU[p.police], fontSize: 18 }}>{p.nom}</button>
             })}
           </div>

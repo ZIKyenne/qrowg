@@ -42,6 +42,16 @@ describe("les libertés de base (étape 2, point 5)", () => {
     await cliquer(q('[data-voix="style"]'))
     expect(faits).toEqual({ titre: "Soirée" })
   })
+  it("I2 : les polices se parcourent aux flèches, un seul arrêt de tabulation", async () => {
+    await monter("neon")
+    const voix = () => [...hote.querySelectorAll<HTMLElement>("[data-voix]")]
+    expect(voix().map(b => b.tabIndex)).toEqual([0, -1, -1])
+    voix()[0].focus()
+    await act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })) })
+    expect(document.activeElement).toBe(voix()[1])
+    expect(faits.police_titre).toBe(voix()[1].getAttribute("data-voix"))
+    expect(voix().map(b => b.tabIndex)).toEqual([-1, 0, -1])
+  })
   it("un style à une seule voix (les polices d'une page sans empattements) n'offre pas de choix de police", async () => {
     await monter("directe")
     expect(hote.querySelector('[data-liberte="police"]')).toBeNull()
