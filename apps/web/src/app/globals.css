@@ -859,6 +859,9 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .studio-cal__jour { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
 button.studio-cal__jour { cursor: pointer; background: rgba(255,255,255,0.04); }
 button.studio-cal__jour:hover { border-color: rgba(232,200,119,.4); }
+/* E3 : un jour libre à venir se touche pour créer — sans fond (il ne porte rien), bordé au survol. */
+a.studio-cal__jour--libre { cursor: pointer; text-decoration: none; }
+a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
 .studio-cal__jour--hors { visibility: hidden; }
 .studio-cal__jour--passe .studio-cal__numero { color: var(--muted); }
 .studio-cal__jour--auj .studio-cal__numero { color: var(--gold, #C9A84C); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

@@ -8,6 +8,7 @@
 // dans le détail du jour.
 
 import { useMemo, useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { useToast } from "@/components/Toast"
@@ -15,6 +16,7 @@ import { jourEcrit } from "@/lib/studio/modeles"
 import { moisDuCalendrier, moisVoisin, resumeDuMois, ORDRE_DES_ETATS, type CreationDuCalendrier, type EcheanceDuCalendrier, type EtatDuJour, type JourDuMois, type Manque } from "@/lib/studio/calendrier"
 import { rendezVousDuMois } from "@/lib/studio/banque/saison"
 import { themeDe } from "@/lib/studio/banque"
+import { lienVersCreer } from "@/lib/studio/depuisLeCalendrier"
 import { preparerDepuisLaPage } from "./actionsDuCompte"
 
 const MOT: Record<EtatDuJour, string> = { manque: "Sans annonce", bloque: "À vérifier", a_publier: "À publier", publie: "Publiée" }
@@ -81,6 +83,8 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
         <div className="studio-cal__grille">
           {jours.map(j => {
             const classes = ["studio-cal__jour", j.dansLeMois ? "" : "studio-cal__jour--hors", j.passe ? "studio-cal__jour--passe" : "", j.aujourdhui ? "studio-cal__jour--auj" : "", montre?.jour === j.jour ? "studio-cal__jour--choisi" : ""].filter(Boolean).join(" ")
+            // E3 : un jour libre à venir ouvre « Créer » avec sa date ; un jour passé ou hors du mois reste inerte.
+            if (!j.entrees.length && j.dansLeMois && !j.passe) return <Link key={j.jour} href={lienVersCreer({ date: j.jour })} className={`${classes} studio-cal__jour--libre`} aria-label={`Créer une annonce pour le ${jourEcrit(j.jour)}`} data-jour-libre={j.jour}><span className="studio-cal__numero">{j.numero}</span></Link>
             if (!j.entrees.length) return <span key={j.jour} className={classes} aria-hidden={!j.dansLeMois || undefined}><span className="studio-cal__numero">{j.numero}</span></span>
             // Trois marques au plus, une par état présent (le plus pressant d'abord) : au-delà, la case ne se lit plus.
             const etats = ORDRE_DES_ETATS.filter(e => j.entrees.some(x => x.etat === e)).slice(0, 3)
@@ -95,7 +99,10 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
 
         {montre && (
           <div className="studio-cal__detail" data-jour-montre={montre.jour}>
-            <h3 style={{ margin: 0, fontSize: 14 }}>{majuscule(jourEcrit(montre.jour))}{montre.aujourdhui && <span style={{ color: "var(--muted)", fontWeight: 400 }}> · aujourd'hui</span>}</h3>
+            <span style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
+              <h3 style={{ margin: 0, fontSize: 14 }}>{majuscule(jourEcrit(montre.jour))}{montre.aujourdhui && <span style={{ color: "var(--muted)", fontWeight: 400 }}> · aujourd'hui</span>}</h3>
+              {!montre.passe && <ButtonLink href={lienVersCreer({ date: montre.jour })} size="sm" variant="ghost" data-creer-ce-jour={montre.jour}>Créer une annonce ce jour</ButtonLink>}
+            </span>
             <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
               {montre.entrees.map((e, i) => (
                 <li key={`${e.genre}:${e.id ?? e.manque?.cle}:${e.detail}`} className="studio-cal__ligne" style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
@@ -126,7 +133,7 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
                   <span style={{ fontSize: 14, fontWeight: 600 }}>{r.nom}</span>
                   <span style={{ fontSize: 13, color: "var(--muted)" }}>{majuscule(jourEcrit(r.jour))} · style « {themeDe(r.style)?.nom ?? r.style} »</span>
                 </span>
-                <ButtonLink href={`/dashboard/studio?onglet=creer&style=${r.style}`} size="sm" variant="secondary">Créer l'annonce</ButtonLink>
+                <ButtonLink href={lienVersCreer({ date: r.jour, nom: r.nom, style: r.style })} size="sm" variant="secondary">Créer l'annonce</ButtonLink>
               </li>
             ))}
           </ul>

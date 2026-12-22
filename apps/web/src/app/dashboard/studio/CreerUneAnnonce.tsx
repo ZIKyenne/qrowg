@@ -8,6 +8,7 @@ import { estPassee, saisiePourLApercu } from "@/lib/studio/parcours"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { champsPreremplis, demandeVide, lireLaDemande } from "@/lib/studio/depuisLeCalendrier"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input, Textarea, Select } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
@@ -99,10 +100,11 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   const SOURCES = ["page", "main"]
   const annonce = ANNONCES.find(a => a.usage === usage)!
   // Depuis la page quand elle sait le faire (les vraies dates, tenues à jour) ; sinon à la main.
-  // v569 : un lien du calendrier (« Noël — créer l'annonce ») arrive avec son style, qui passe avant le style habituel.
+  // v569 / E3 : un lien du calendrier (un jour libre, « Noël — créer l'annonce ») arrive avec sa date, son nom, son style.
   // Il ouvre la saisie à la main : c'est là que le style se choisit (une annonce tirée de la page prend le style des réglages).
-  const styleDemande = useSearchParams()?.get("style") ?? null
-  const [source, setSource] = useState<"page" | "main">(pages.length && !styleDemande ? "page" : "main")
+  const demande = lireLaDemande(useSearchParams(), aujourdhui)
+  const cleDemande = demandeVide(demande) ? "" : `${demande.date}|${demande.nom}|${demande.style}`
+  const [source, setSource] = useState<"page" | "main">(pages.length && !cleDemande ? "page" : "main")
   const sourceEffective: "page" | "main" = !annonce.page || !pages.length ? "main" : !annonce.main ? "page" : source
   const page = sourceEffective === "main" && aucunePage ? "" : pilotee ? pageDuHaut : pageLocale
   const choisirPage = (v: string) => {
@@ -113,10 +115,10 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   }
   // L'aperçu prend les couleurs de la page choisie ici (il gardait celles de la première).
   const identite = identitesDesPages.find(p => p.id === page)?.identite ?? identiteParDefaut
+  // Le style habituel du type ; celui d'un lien du calendrier ne vaut que pour le type ouvert avec lui (E3).
   const modeleDe = (u: Usage) => {
-    const demande = styleDemande ? modelesDeLUsage(u).find(x => x.theme === styleDemande)?.id : undefined
     const prefere = modelesParDefaut?.[u]
-    return demande ?? (prefere && modele(prefere, u) ? prefere : modelesDeLUsage(u)[0].id)
+    return prefere && modele(prefere, u) ? prefere : modelesDeLUsage(u)[0].id
   }
   const [modeleId, setModeleId] = useState(modeleDe("soiree"))
   const [avecQr, setAvecQr] = useState(false)
@@ -128,13 +130,19 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   // le temps de la visite, et revient si l'on y retourne.
   const saisies = useRef<Partial<Record<Usage, Record<string, string>>>>({})
   const [styleOuvert, setStyleOuvert] = useState(false)
-  // Le lien est suivi alors que l'onglet est déjà ouvert : le style demandé est pris sans recharger.
+  // E3 : la demande du calendrier est posée UNE fois dans le type en cours (date, nom, style ; rien de tapé n'est
+  // écrasé), puis retirée de l'adresse — le style d'une fête ne suit plus les types choisis ensuite. Suivie alors
+  // que l'onglet est déjà ouvert, elle est prise sans recharger.
   useEffect(() => {
-    if (!styleDemande) return
-    const id = modelesDeLUsage(usage).find(x => x.theme === styleDemande)?.id
-    if (id) { setModeleId(id); setSource("main") }
+    if (!cleDemande) return
+    const id = demande.style ? modelesDeLUsage(usage).find(x => x.theme === demande.style)?.id : undefined
+    if (id) setModeleId(id)
+    setSource("main")
+    const champs = modele(id ?? modeleId, usage)?.champs ?? []
+    setFaits(f => ({ ...f, ...champsPreremplis(champs, demande, f) }))
+    router.replace("/dashboard/studio?onglet=creer", { scroll: false })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleDemande])
+  }, [cleDemande])
   const choisir = (u: Usage) => {
     if (u === usage) return
     saisies.current[usage] = faits
