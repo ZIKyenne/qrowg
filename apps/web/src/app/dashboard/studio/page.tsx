@@ -38,8 +38,10 @@ export const maxDuration = 60
 
 export const metadata = { title: "Studio" }
 
-export default async function PageStudio({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-  const { page: pageSuivie } = await searchParams
+export default async function PageStudio({ searchParams }: { searchParams: Promise<{ page?: string; tout?: string }> }) {
+  const { page: pageSuivie, tout } = await searchParams
+  // E2 : 60 créations, les plus récentes ; « Tout afficher » (?tout=1) les lit toutes, 500 au plus.
+  const toutAfficher = tout === "1"
   const e = await espaceStudio()
   if (!e) redirect("/auth/login?redirect=/dashboard/studio")
 
@@ -51,7 +53,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // J5 : DEUX vagues de lectures au lieu de sept en série. La première : tout ce qui ne dépend de rien.
   const instagramOuvert = publicationOuverte(envDeLaPublication()) && !e.essai
   const [projets, supports, taches, prefs, pages, envois, sources, role, compteInstagram] = await Promise.all([
-    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, source_cle, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(60),
+    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, source_cle, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(toutAfficher ? 500 : 61),
     e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance, version_publiee").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur, origine").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
@@ -67,11 +69,14 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // Une lecture ratée n'est pas une liste vide (v591) : sans les annonces, leurs états ou les réglages, l'écran le dit
   // au lieu d'ouvrir « Vos premières annonces arrivent ici » — et de laisser enregistrer des réglages remis à zéro.
   if (uneLectureARate(projets, supports, prefs)) return <LectureDuStudioRatee />
+  // E2 : la 61ᵉ ligne ne se montre pas — elle dit seulement qu'il en existe d'autres (« Tout afficher »).
+  const plusAnciennes = !toutAfficher && (projets.data ?? []).length > 60
+  const projetsMontres = ((projets.data ?? []) as any[]).slice(0, toutAfficher ? 500 : 60)
 
   const sup = (supports.data ?? []) as (LigneRappel & { a_relire: boolean; version_publiee: number | null })[]
   // Un visuel diffusé devenu ancien : les faits de la version publiée, pour dire ce qui a changé (la date d'abord).
   const perimes = sup.filter(s => s.a_relire && s.version_publiee != null)
-  const idsMontres = ((projets.data ?? []) as { id: string }[]).map(p => p.id)
+  const idsMontres = projetsMontres.map(p => p.id)
   // L'identité de la page suivie (sinon de la dernière publiée) : la galerie
   // montre les styles avec SON nom et conseille ceux qui vont avec elle.
   const pagesPubliees = (pages.data ?? []) as { id: string; title: string | null }[]
@@ -101,7 +106,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const fichiers = ((echecs.data ?? []) as { projet_id: string; version: number; statut: string; format: FormatId; chemin: string | null }[]).filter(x => FORMAT_IDS.includes(x.format) && (e.essai || !(x.statut === "pret" && fichierDEssai(x.chemin))))
   const echecsDe = (id: string, version: number) => fichiers.filter(x => x.statut === "echec" && x.projet_id === id && x.version === version).length
   const pretsDe = (id: string, version: number) => [...new Set(fichiers.filter(x => x.statut === "pret" && x.projet_id === id && x.version === version).map(x => SUPPORTS_PAR_FORMAT[x.format]).filter(Boolean))]
-  const creations: CreationVue[] = ((projets.data ?? []) as any[]).map(p => ({
+  const creations: CreationVue[] = projetsMontres.map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
     modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
@@ -114,7 +119,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
     })(),
   }))
   // La file active des rappels du jour J : datés, à venir, soirée toujours prévue.
-  const parId = new Map(((projets.data ?? []) as any[]).map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
+  const parId = new Map(projetsMontres.map(p => [p.id as string, p as Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat">]))
   const aujourdhui = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))
   const rappels = fileDesRappels(sup, parId, aujourdhui)
   // P2.2 : les stories d'annonce que le gérant a prévues, encore valables.
@@ -124,7 +129,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // v535 — le calendrier : ce que les pages PUBLIÉES annoncent (leur dernière photo) et qui n'a pas de création.
   const encorePubliees = new Set(((publieesLues.data ?? []) as { id: string }[]).map(p => p.id))
   const photos = toutesLesPhotos.filter(s => encorePubliees.has(s.page_id))
-  const clesDesProjets = new Set(((projets.data ?? []) as any[]).filter(p => p.source_type !== "manuel" && p.source_cle).map(p => String(p.source_cle)))
+  const clesDesProjets = new Set(projetsMontres.filter(p => p.source_type !== "manuel" && p.source_cle).map(p => String(p.source_cle)))
   const manques = evenementsSansAnnonce(photos.map(s => ({ pageId: s.page_id, faits: s.faits })), clesDesProjets, aujourdhui)
   const instagram = instagramOuvert ? { compte: compteInstagram } : null
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur, origine: t.origine ?? undefined }))
@@ -134,6 +139,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
       <StudioAccueil
         peutSupprimer={roleAtLeast(role, "admin")}
         creations={creations}
+        plusAnciennes={plusAnciennes}
         taches={tachesVues}
         preferences={preferencesLues(prefs.data)}
         destinataireBrut={prefs.data?.destinataire ?? ""}

@@ -34,6 +34,7 @@ import { confirmerProposition } from "./actionsDuCompte"
 import { Creer } from "./CreerUneAnnonce"
 import { CalendrierDuMois } from "./CalendrierDuMois"
 import { joursDeLaCreation, type Manque } from "@/lib/studio/calendrier"
+import { pastilles, phraseDuResultat, rechercheActive, retrouver, RECHERCHE_VIDE, SEUIL_DE_RECHERCHE, type Recherche } from "@/lib/studio/retrouver"
 
 /** I1 : le panneau que commandent les onglets. */
 const PANNEAU_ACCUEIL = "studio-accueil-panneau"
@@ -76,6 +77,8 @@ export function StudioAccueil(props: {
   /** v541 : le compte est en essai — ses annonces à lui, fichiers en filigrane. */
   essai?: boolean
   creations?: CreationVue[]
+  /** E2 : d'autres créations, plus anciennes, existent au-delà des 60 montrées. */
+  plusAnciennes?: boolean
   taches?: TacheVue[]
   preferences?: Preferences
   destinataireBrut?: string
@@ -205,7 +208,7 @@ export function StudioAccueil(props: {
           {ailleurs.map(x => <button key={x.id} type="button" className="da-btn-link" style={{ minHeight: 44 }} onClick={() => choisirPage(x.id)}>{x.titre} · {x.n}</button>)}
         </p>
       )}
-      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
+      {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} plusAnciennes={!!props.plusAnciennes} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
       {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
@@ -219,7 +222,7 @@ const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé"
 /** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
-function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false, peutSupprimer = true }: { peutSupprimer?: boolean; suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
+function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false, peutSupprimer = true, plusAnciennes = false }: { plusAnciennes?: boolean; peutSupprimer?: boolean; suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -228,6 +231,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   // Le titre d'une ligne : le nom, puis la date courte qui distingue deux annonces.
   // Gérer une création depuis la liste (v527) : renommer, dupliquer, supprimer.
   const [geree, setGeree] = useState<CreationVue | null>(null)
+  // E2 : retrouver une création — un mot, un type, un état (lib/studio/retrouver, pur).
+  const [recherche, setRecherche] = useState<Recherche>(RECHERCHE_VIDE)
   const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
     <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, supprimer" onClick={() => setGeree(c)}
       style={{ width: 44, height: 44, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: MUTED, fontSize: 20, lineHeight: 1, cursor: "pointer", ...style }}>
@@ -401,14 +406,48 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
 
       {calendrierUtile && <CalendrierDuMois creations={duCalendrier} echeances={echeances} manques={manques} aujourdhui={aujourdhui} />}
 
-      {toutes.length > 0 && (
+      {creations.length >= SEUIL_DE_RECHERCHE && (() => {
+        const choix = pastilles(creations)
+        const pastille = (cle: string, actif: boolean, texte: string, n: number, basculer: () => void) => (
+          <button key={cle} type="button" className="studio-pastille" aria-pressed={actif} onClick={basculer}>{texte} · {n}</button>
+        )
+        return (
+          <div role="search" aria-label="Retrouver une création" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <input type="search" inputMode="search" enterKeyHint="search" className="studio-recherche" aria-label="Rechercher une création" placeholder="Rechercher : un nom, un mot de l'annonce…"
+              value={recherche.texte} onChange={ev => { const texte = ev.target.value; setRecherche(r => ({ ...r, texte })) }} />
+            {choix.types.length > 1 && <div role="group" aria-label="Filtrer par type" className="studio-pastilles">
+              {choix.types.map(t => pastille(t.usage, recherche.usage === t.usage, t.libelle, t.n, () => setRecherche(r => ({ ...r, usage: r.usage === t.usage ? null : t.usage }))))}
+            </div>}
+            {choix.etats.length > 1 && <div role="group" aria-label="Filtrer par état" className="studio-pastilles">
+              {choix.etats.map(e => pastille(e.etat, recherche.etat === e.etat, e.libelle, e.n, () => setRecherche(r => ({ ...r, etat: r.etat === e.etat ? null : e.etat }))))}
+            </div>}
+          </div>
+        )
+      })()}
+      {plusAnciennes && <p data-plus-anciennes style={{ margin: 0, fontSize: 13, color: MUTED }}>Les 60 créations les plus récentes sont affichées. <Link href="/dashboard/studio?tout=1" style={{ color: "var(--gold, #C9A84C)", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Tout afficher</Link></p>}
+
+      {rechercheActive(recherche) && (() => {
+        const trouvees = retrouver(creations, recherche)
+        return (
+          <div role="region" aria-labelledby="resultats" data-resultats style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <h2 id="resultats" style={{ margin: 0, fontSize: 15 }}>Résultats</h2>
+            <p style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <span role="status">{phraseDuResultat(trouvees.length, creations.length)}</span>
+              <Button size="sm" variant="ghost" onClick={() => setRecherche(RECHERCHE_VIDE)}>Tout revoir</Button>
+            </p>
+            {trouvees.length > 0 && <ul style={grille}>{trouvees.map(carteDe)}</ul>}
+          </div>
+        )
+      })()}
+
+      {!rechercheActive(recherche) && toutes.length > 0 && (
         <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <h2 id="toutes" style={{ margin: 0, fontSize: 15 }}>{aFaire.length ? "Prêtes ou publiées" : "Vos créations"}</h2>
           <ul style={grille}>{toutes.map(carteDe)}</ul>
         </div>
       )}
 
-      {passees.length > 0 && (
+      {!rechercheActive(recherche) && passees.length > 0 && (
         <details>
           <summary style={{ cursor: "pointer", fontSize: 14, padding: "4px 0" }}>Passées <span style={{ color: MUTED }}>· {passees.length}</span></summary>
           <ul style={{ ...grille, marginTop: 8 }}>{passees.map(carteDe)}</ul>
