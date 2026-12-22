@@ -593,6 +593,21 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     expect(base.studio_projets).toHaveLength(3)
   })
 
+  it("J2 : les fichiers d'une création se rendent deux par deux, la version n'est figée qu'une fois", async () => {
+    base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
+    base.studio_preferences[0].formats = { soiree: ["post", "story", "a4", "carre"], programme: [] }
+    base.blocks.push(evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12" }))
+    await publier()
+    let enCours = 0, maxi = 0
+    const espion = { ...deps, rendre: async (s: any) => { enCours++; maxi = Math.max(maxi, enCours); await new Promise(r => setTimeout(r, 5)); try { return await deps.rendre(s) } finally { enCours-- } } }
+    const r = await preparerALaDemande(admin, PAGE, NOW, env, espion, "soirees")
+    expect(maxi).toBe(2)
+    const id = r.projets.find(i => base.studio_projets.find(p => p.id === i)?.usage === "soiree")!
+    expect(base.studio_exports.filter(x => x.projet_id === id && x.statut === "pret").length).toBeGreaterThanOrEqual(3)
+    const versions = (base.studio_versions ?? []).filter(v => v.projet_id === id)
+    expect(versions.map(v => v.version)).toEqual([...new Set(versions.map(v => v.version))])
+  })
+
   it("J1 : passé le temps donné, toutes les créations sont faites mais aucun rendu ne commence — remis à l'ouverture", async () => {
     base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
     base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }

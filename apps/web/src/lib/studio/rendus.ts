@@ -18,7 +18,11 @@ import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { echecAttendu } from "./causeDEchec"
+import { enParallele } from "./enParallele"
 import { BUCKET, COLONNES_PROJET, TENTATIVES_MAX, court, envDuServeur, planDe, rendreParDefaut, signaler, type Base, type Dependances } from "./socle"
+
+/** J2 : deux rendus à la fois — chacun tient une image entière en mémoire. */
+export const RENDUS_SIMULTANES = 2
 
 export type EtatExport = { format: FichierId; ecran?: number; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
 
@@ -105,14 +109,12 @@ export async function assurerExportsDuProjet(admin: Base, projetId: string, form
   if (!p || p.etat === "source_annulee" || p.etat === "ecarte") return []
   const m = modele(p.modele_id, p.usage)
   if (!m) return []
-  const etats: EtatExport[] = []
-  for (const f of formats.filter(x => m.formats.includes(x))) {
-    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) {
-      if (opts.jusqua !== undefined && Date.now() >= opts.jusqua) return etats
-      etats.push(await assurerExport(admin, projetId, f, deps, e))
-    }
-  }
-  return etats
+  // J2 : deux rendus à la fois (ils se faisaient l'un derrière l'autre) ; la version est figée AVANT, une fois.
+  const aRendre = formats.filter(x => m.formats.includes(x)).flatMap(f => Array.from({ length: ecransDu(m, f, p.faits) }, (_, i) => ({ f, e: i + 1 })))
+  if (!aRendre.length) return []
+  const { data: complet } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
+  if (complet) await figerVersion(admin, complet)
+  return enParallele(aRendre, RENDUS_SIMULTANES, ({ f, e }) => assurerExport(admin, projetId, f, deps, e), () => opts.jusqua !== undefined && Date.now() >= opts.jusqua)
 }
 
 /** Délai avant qu'un fichier en échec soit relancé par le filet : laisse à
