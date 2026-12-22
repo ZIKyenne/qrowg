@@ -16,6 +16,7 @@ import { modele, faitValide } from "@/lib/studio/modeles"
 import { projetNeuf } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
+import { refusDesMedias } from "@/lib/studio/medias"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
@@ -56,8 +57,11 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
     if (ctx.identite.logo) faits.logo = ctx.identite.logo
-    if (opts.photo) { if (!ctx.photos.includes(opts.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }; if (opts.attestation !== true) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }; faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
-    if (opts.qr) { if (!ctx.destination) return { ok: false, phrase: "Publiez d'abord votre page : le QR mènerait à une page non publiée." }; faits.qr = ctx.destination.qr }
+    // Mêmes règles que partout (medias.ts) ; une création neuve n'a pas d'attestation déjà donnée.
+    const refus = refusDesMedias({ photo: opts.photo, qr: opts.qr }, ctx, { attestee: opts.attestation === true })
+    if (refus) return { ok: false, phrase: refus }
+    if (opts.photo) { faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
+    if (opts.qr && ctx.destination) faits.qr = ctx.destination.qr
   } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits })
   const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()

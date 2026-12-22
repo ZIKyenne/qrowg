@@ -36,6 +36,7 @@ import { roleAtLeast } from "@/lib/team"
 import { type Refus, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
+import { refusDesMedias } from "@/lib/studio/medias"
 export type { EtatProjetVu } from "./ecriture"
 
 export async function enregistrerProjet(projetId: string, versionAttendue: number, changements: { faits?: Record<string, unknown>; retouches?: unknown }): Promise<ReponseProjet> {
@@ -198,21 +199,19 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   const sansPage = choix.qr === undefined && choix.logo === undefined && (importee || choix.photo === "")
   const ctx = await contexteDeLaPage(e, p.page_id)
   if (!ctx && !sansPage) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : le QR et les photos de la page viennent de la page. Vous pouvez importer une photo." }
+  // Les règles d'entrée (photo publiée ou importée, droits attestés pour CE média — P0.1 —, page publiée pour le QR, image de profil pour le logo) : medias.ts.
+  const refus = refusDesMedias(choix, ctx, { importee, attestee: choix.attestation === true || faits.photo_droits === choix.photo })
+  if (refus) return { ok: false, phrase: refus }
   if (choix.photo !== undefined) {
-    if (choix.photo && !importee && !ctx?.photos.includes(choix.photo)) return { ok: false, phrase: "Cette photo n'est pas publiée sur votre page." }
-    // P0.1 : une photo n'entre qu'avec l'attestation de droits du gérant, pour CE média.
-    if (choix.photo && choix.attestation !== true && faits.photo_droits !== choix.photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
     faits.photo = choix.photo
     if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     else { delete faits.photo_droits; delete faits.photo_droits_le }
   }
   // Le logo (v514) : l'image de profil de la page, lue ICI — jamais une adresse reçue du navigateur.
   if (choix.logo !== undefined) {
-    if (choix.logo && !ctx?.identite.logo) return { ok: false, phrase: "Votre page n'a pas d'image de profil utilisable (JPEG ou PNG) : ajoutez-la dans votre page, puis revenez." }
     faits.logo = choix.logo ? ctx!.identite.logo : ""
   }
   if (choix.qr !== undefined) {
-    if (choix.qr && !ctx?.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
     faits.qr = choix.qr ? ctx!.destination!.qr : ""
   }
   return ecrireProjet(e, p, versionAttendue, { faits })
@@ -279,19 +278,17 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
   if (change.photo || change.qr || change.logo) {
     const importee = photoImportee(photo, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL), [e.proprietaire, e.userId])
     const ctx = await contexteDeLaPage(e, p.page_id)
+    const refus = refusDesMedias({ photo: change.photo ? photo : undefined, qr: change.qr && qr, logo: change.logo && logo }, ctx, { importee, attestee: cible.attestation === true || p.faits?.photo_droits === photo, retour: true })
+    if (refus) return { ok: false, phrase: refus }
     if (change.photo) {
-      if (photo && !importee && !ctx?.photos.includes(photo)) return { ok: false, phrase: "Cette photo n'est plus disponible : elle n'est plus publiée sur votre page." }
-      if (photo && cible.attestation !== true && p.faits?.photo_droits !== photo) return { ok: false, phrase: "Confirmez vos droits sur cette photo, ou utilisez l'annonce sans photo." }
       poser("photo", photo)
       if (photo) { faits.photo_droits = photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
       else { delete faits.photo_droits; delete faits.photo_droits_le }
     }
     if (change.qr) {
-      if (qr && !ctx?.destination) return { ok: false, phrase: "Publiez d'abord votre page : un QR imprimé vers une page non publiée ne mènerait nulle part." }
       poser("qr", qr ? ctx!.destination!.qr : "")
     }
     if (change.logo) {
-      if (logo && !ctx?.identite.logo) return { ok: false, phrase: "Votre page n'a plus d'image de profil utilisable." }
       poser("logo", logo ? ctx!.identite.logo : "")
     }
   }
