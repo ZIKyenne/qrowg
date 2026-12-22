@@ -199,8 +199,14 @@ export function alcoolApresCorrection(a: { usage: Usage; alcoolAvant: boolean; f
   return { ok: true, alcool, faits: String(a.faits.mention ?? "").trim() ? a.faits : { ...a.faits, mention: MENTION_ALCOOL } }
 }
 
-/** Les textes qui décident du repérage « alcool » pour un jeu de faits. */
+/**
+ * Les textes qui décident du repérage « alcool » pour un jeu de faits. J13 : la
+ * légende écrite par le gérant part sur Instagram, elle est lue comme le reste.
+ */
 export function textesALire(usage: Usage, f: FaitsProjet): string[] {
+  return [...textesDeLAnnonce(usage, f), f.legende ?? ""]
+}
+function textesDeLAnnonce(usage: Usage, f: FaitsProjet): string[] {
   if (usage === "soiree") return [f.titre, f.description, f.prix, f.message, f.libre].map(x => x ?? "")
   if (usage === "programme") return [f.titre, f.message, f.libre ?? "", ...Array.from({ length: ENTREES_MAX }, (_, i) => f[`e${i + 1}_titre`] ?? "")]
   if (usage === "plat" || usage === "cocktail") return [f.surtitre, f.titre, f.description, f.message, f.libre].map(x => x ?? "")

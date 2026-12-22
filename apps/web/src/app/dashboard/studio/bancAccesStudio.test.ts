@@ -725,6 +725,16 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(projet().faits.legende).toBeUndefined()
   })
 
+  it("J13 : une légende qui parle d'alcool est repérée comme le reste : nouvelle version, relecture demandée", async () => {
+    banc.session = ALICE
+    const faits = { ...projet().faits }
+    expect(projet().alcool).toBeFalsy()
+    const avec = faitsAvecLegende("fermeture", faits, "Fermé quelques jours : on rouvre avec un apéro offert !")
+    const r = await enregistrerProjet(P, 1, { faits: avec, retouches: {} })
+    expect(r).toMatchObject({ ok: true, projet: { version: 2, alcool: true, etat: "a_relire" } })
+    expect(projet().faits.legende).toBe(avec.legende)
+  })
+
   it("les libertés (v526) : texte libre, police du titre et accent sont rangés, bornés, et s'effacent quand l'éditeur ne les renvoie plus", async () => {
     banc.session = ALICE
     const faits = { ...projet().faits }

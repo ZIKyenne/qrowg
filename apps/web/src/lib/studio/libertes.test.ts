@@ -48,6 +48,12 @@ describe("le texte libre", () => {
   it("il compte dans le repérage de l'alcool", () => {
     for (const u of USAGES_STUDIO) expect(concerneLAlcool(...textesALire(u, { ...FAITS[u], libre: "Happy hour : la pinte de bière à 4 €" })), u).toBe(true)
   })
+  it("J13 : la légende du gérant compte aussi, pour tous les usages", () => {
+    for (const u of USAGES_STUDIO) {
+      expect(concerneLAlcool(...textesALire(u, { ...FAITS[u], legende: "On trinque au spritz ce soir" })), u).toBe(true)
+      expect(concerneLAlcool(...textesALire(u, { ...FAITS[u], legende: "À ce soir, mocktails maison" })), u).toBe(concerneLAlcool(...textesALire(u, FAITS[u])))
+    }
+  })
 })
 
 describe("la police du titre", () => {

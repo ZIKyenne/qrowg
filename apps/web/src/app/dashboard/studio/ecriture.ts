@@ -191,7 +191,9 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
     if (tapes.some(c => (p.a_confirmer ?? []).includes(c))) { patch.a_confirmer = (p.a_confirmer ?? []).filter((c: string) => !tapes.includes(c)); confirmeeEnTapant = true }
     else if (tapes.length) corrigee = true
     // P0.1 : un texte corrigé qui parle d'alcool est repéré ; la mention ne se vide pas.
-    const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in demandes })
+    // J13 : la légende lue est celle demandée (absente = retour à la proposée), pas l'ancienne.
+    const aLire = { ...faits, legende: typeof demandes.legende === "string" ? demandes.legende : "" }
+    const a = alcoolApresCorrection({ usage: p.usage, alcoolAvant: !!p.alcool, faits: aLire, porteMention: m.champs.some(c => c.id === "mention"), mentionVideeExpres: "mention" in demandes })
     if (!a.ok) return { ok: false, phrase: a.phrase }
     // Les libertés (v526) : la police du titre parmi celles du style, un accent qui se détache du fond du style.
     const fond = couleursSures(m.palette && a.faits.couleurs !== "page" ? m.palette : p.identite?.couleurs).fond
