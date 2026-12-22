@@ -5,7 +5,7 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 //
 //   observerPublication  page publiée → photo des faits, révision, tâche
 //   executerTache        tâche → projets créés/actualisés → exports → récap
-//   assurerExport        (projet, version, format) → fichier privé, une fois
+//   assurerExport        (projet, version, format) → fichier privé, une fois (rendus.ts)
 //   preparerRecap        (page, révision, destinataire) → un mail, une fois
 //   recapsGroupes        les récapitulatifs retenus la veille → un seul mail
 //   reprendre            filet : tâches restées en file ou interrompues
@@ -28,66 +28,23 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 // ne doit jamais échouer, ni attendre, à cause du Studio.
 
 import { canStudio } from "@/lib/plans"
-import { accesAuStudio, studioPermis, REFUS_IMPRIMEUR_EN_ESSAI } from "./acces"
-import { avecFiligrane, cheminDuFichier, fichierDEssai } from "./filigrane"
+import { accesAuStudio, studioPermis } from "./acces"
 import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
-import { EMAIL_FROM } from "@/lib/emailFrom"
-import { texteDeLEmail } from "@/lib/emailLayout"
 import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
 import { CLE_ARDOISE, JOURS_AVANT_LE_MOIS, comparer, empreinteDeLArdoise, programmeDuMoisSuivant, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
 import { LIGNES_DE_MENU } from "./champs"
 import { identiteAvecReglages, identiteDeLaPage, type Identite } from "./identite"
-import { modele, sceneDuProjet, jourEcrit, ecransDu } from "./modeles"
-import { appliquerChangement, baseDuNom, echeanceDuRappel, ENTREES_MAX, etatDuProjet, nomDeFichier, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
+import { modele, jourEcrit } from "./modeles"
+import { appliquerChangement, echeanceDuRappel, ENTREES_MAX, etatDuProjet, supportsApresVersion, supportsAttendus, type Projet, type Support } from "./projets"
 import { declenchement, estPilote, preferencesLues, USAGES_ACTIFS, type Preferences } from "./preferences"
-import { FORMATS, FORMAT_IDS, PAPIERS, estUnPapier, type FichierId, type FormatId, type PapierId } from "./scene"
-import { evenement, noterEvenement, noterExportReussi } from "./mesures"
-import { qrDeConfiance } from "./destination"
-import { qrDuTirage, tiragesOuverts } from "./tirages"
-import { signalerErreur } from "@/lib/erreursProd"
-import { echecAttendu } from "./causeDEchec"
+import { FORMATS, type FormatId } from "./scene"
+import { evenement, noterEvenement } from "./mesures"
 import { surLaLigneLue } from "./verrou"
-
-type Base = any
-export const BUCKET = "studio-exports"
-
-/** `secret` : signe le lien de désabonnement (STUDIO_SECRET). Sans lui, aucun récapitulatif ne part. */
-export type Env = { pilote?: string; envoi?: string; resendKey?: string; secret?: string; /** `STUDIO_QR_TIRAGE` : « 1 » donne à chaque affiche son QR (tirages.ts). */ tirages?: string; /** `STUDIO_ESSAI` : « 1 » ouvre l'essai avec filigrane aux autres formules (acces.ts). */ essai?: string; appUrl: string; from: string }
-export const envDuServeur = (): Env => ({
-  pilote: process.env.STUDIO_PILOTE,
-  envoi: process.env.STUDIO_ENVOI,
-  resendKey: process.env.RESEND_API_KEY,
-  secret: process.env.STUDIO_SECRET,
-  tirages: process.env.STUDIO_QR_TIRAGE,
-  essai: process.env.STUDIO_ESSAI,
-  appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com",
-  from: EMAIL_FROM,
-})
-
-type Fichier = { octets: Buffer; type: string; extension: "png" | "pdf" }
-export type Dependances = {
-  rendre?: (scene: ReturnType<typeof sceneDuProjet>, papier?: PapierId) => Promise<Fichier>
-  envoyer?: (payload: Record<string, unknown>, opts: { idempotencyKey: string }) => Promise<{ id?: string | null; erreur?: string | null }>
-}
-
-async function rendreParDefaut(scene: ReturnType<typeof sceneDuProjet>, papier?: PapierId): Promise<Fichier> {
-  const { rendreFichier } = await import("./rendreFichier")
-  return rendreFichier(scene, papier)
-}
-
-export async function envoyerParDefaut(env: Env, payload: Record<string, unknown>, opts: { idempotencyKey: string }) {
-  const { Resend } = await import("resend")
-  const html = String(payload.html ?? "")
-  const r = await new Resend(env.resendKey).emails.send({ ...(payload as any), html, text: texteDeLEmail(html) }, opts)
-  return { id: (r as any)?.data?.id ?? null, erreur: (r as any)?.error?.message ?? null }
-}
-
-export const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/\s+/g, " ").slice(0, 200)
-
-/** Une panne du Studio rejoint le suivi des erreurs (v513) : elle restait dans une
- *  colonne que personne ne lit. Une alerte par panne et par jour, sans contenu du commerce. */
-export const signaler = (admin: Base, ou: string, e: unknown) =>
-  signalerErreur({ origine: "serveur", message: `Studio — ${ou} : ${court(e)}`, lieu: "lib/studio/moteur", genre: "studio" }, admin).catch(() => {})
+import { COLONNES_PROJET, TENTATIVES_MAX, court, envDuServeur, planDe, signaler, type Base, type Dependances, type Env } from "./socle"
+import { assurerExportsDuProjet, reprendreExports, type EtatExport } from "./rendus"
+// Ses appelants importent toujours d'ici : le socle et les rendus (J12) sont relayés tels quels.
+export { BUCKET, TENTATIVES_MAX, court, envDuServeur, envoyerParDefaut, planDe, signaler, type Dependances, type Env } from "./socle"
+export { assurerExport, assurerExportsDuProjet, reprendreExports, purgerAnciensFichiers, EXPORT_REPRISE_APRES_MS, PURGE_APRES_JOURS, type EtatExport } from "./rendus"
 
 // ── Lecture ──────────────────────────────────────────────────────────────────
 
@@ -103,11 +60,6 @@ async function lirePage(admin: Base, pageId: string): Promise<{ page: PageLue; b
   if (version) return { page, blocs: [...(version.blocks ?? [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)) }
   const { data: blocs } = await admin.from("blocks").select("id, type, content, is_visible, position").eq("page_id", pageId).order("position", { ascending: true })
   return { page, blocs: blocs ?? [] }
-}
-
-export async function planDe(admin: Base, userId: string): Promise<string | null> {
-  const { data } = await admin.from("profiles").select("plan").eq("id", userId).maybeSingle()
-  return data?.plan ?? null
 }
 
 export async function preferencesDe(admin: Base, userId: string): Promise<{ prefs: Preferences; brut: any }> {
@@ -213,7 +165,6 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
 
 // ── 2. Les projets ───────────────────────────────────────────────────────────
 
-const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat, a_confirmer, alcool, relu_version, maj_le"
 
 const ISO_JOUR = /^\d{4}-\d{2}-\d{2}$/
 
@@ -343,100 +294,11 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
   return null
 }
 
-// ── 3. Les exports ───────────────────────────────────────────────────────────
-
-export type EtatExport = { format: FichierId; ecran?: number; statut: "pret" | "echec" | "en_cours"; fichier: string | null; erreur?: string | null }
-
-/** Fige la version courante du projet (immuable : un second appel ne la réécrit pas). */
-async function figerVersion(admin: Base, p: any) {
-  const { data } = await admin.from("studio_versions").select("version").eq("projet_id", p.id).eq("version", p.version).maybeSingle()
-  if (data) return
-  await admin.from("studio_versions").insert({ projet_id: p.id, version: p.version, user_id: p.user_id, modele_id: p.modele_id, modele_version: p.modele_version, faits: p.faits, retouches: p.retouches, identite: p.identite })
-}
-
-/** `format` : un format de l'éditeur, ou un papier tiré de l'affiche A4 (v530) — même scène, autre feuille. */
-export async function assurerExport(admin: Base, projetId: string, format: FichierId, deps: Dependances = {}, ecran = 1): Promise<EtatExport> {
-  const papier = estUnPapier(format) ? format : undefined
-  const deScene: FormatId = estUnPapier(format) ? "a4" : format
-  const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
-  if (!p) return { format, ecran, statut: "echec", fichier: null, erreur: "Projet introuvable." }
-  const m = modele(p.modele_id, p.usage)
-  if (!m || !m.formats.includes(deScene)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
-  const ecrans = ecransDu(m, deScene, p.faits)
-  if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecrans) return { format, ecran, statut: "echec", fichier: null, erreur: "Cet écran n'existe pas pour cette version." }
-  await figerVersion(admin, p)
-
-  // v541 : en essai, le fichier porte un filigrane et le fichier d'imprimeur reste à la formule.
-  const env = envDuServeur()
-  const essai = accesAuStudio(await planDe(admin, p.user_id), env.essai) !== "complet"
-  if (essai && papier && PAPIERS[papier].imprimeur) return { format, ecran, statut: "echec", fichier: null, erreur: REFUS_IMPRIMEUR_EN_ESSAI }
-  const { data: ex } = await admin.from("studio_exports").select("id, statut, fichier, chemin, tentatives, maj_le").eq("projet_id", projetId).eq("version", p.version).eq("format", format).eq("ecran", ecran).maybeSingle()
-  // Un fichier rendu en essai, pour un compte passé à la formule depuis : il se refait, sans filigrane.
-  const aRefaire = ex?.statut === "pret" && !essai && fichierDEssai(ex.chemin) ? (ex.chemin as string) : null
-  if (ex?.statut === "pret" && !aRefaire) return { format, ecran, statut: "pret", fichier: ex.fichier }
-  // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement —
-  // « relancer » compris : relancer reprend un échec, il ne double pas un rendu en cours.
-  if (ex?.statut === "en_cours" && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
-
-  let id = ex?.id as string | undefined
-  const tentative = (ex?.tentatives ?? 0) + 1
-  if (!id) {
-    const { data: cree, error } = await admin.from("studio_exports").insert({ projet_id: projetId, user_id: p.user_id, version: p.version, format, ecran, statut: "en_cours", tentatives: 1 }).select("id").maybeSingle()
-    if (error || !cree) return { format, ecran, statut: "en_cours", fichier: null }
-    id = cree.id
-  } else {
-    await admin.from("studio_exports").update({ statut: "en_cours", tentatives: (ex.tentatives ?? 0) + 1, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
-  }
-
-  const debut = Date.now()
-  const mesure = (nom: "export_reussi" | "export_echoue", octets?: number) =>
-    evenement(nom, `export:${id}:${tentative}`, p.user_id, { projet_id: p.id, usage: p.usage, format, duree_ms: Date.now() - debut, octets })
-  try {
-    // Le QR imprimé ne mène que chez QRowg, quoi que contienne la ligne.
-    let faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, env.appUrl) ? { ...p.faits, qr: "" } : p.faits
-    // v539 : l'affiche (A4 et ses autres papiers) porte SON QR, pour compter ses scans à part.
-    // Sans drapeau, ou si le tirage ne peut pas être fait, elle garde le QR de la page.
-    if (deScene === "a4" && faits?.qr && !essai && tiragesOuverts(env.tirages)) {
-      const duTirage = await qrDuTirage(admin, p, env.appUrl, await planDe(admin, p.user_id))
-      if (duTirage && qrDeConfiance(duTirage, env.appUrl)) faits = { ...faits, qr: duTirage }
-    }
-    const composee = sceneDuProjet(m, deScene, faits, p.identite, p.retouches, { ecran, aConfirmer: p.a_confirmer ?? [] })
-    const f = await (deps.rendre ?? rendreParDefaut)(essai ? avecFiligrane(composee) : composee, papier)
-    const fichier = nomDeFichier(baseDuNom(p), format, p.version, f.extension, ecran, ecrans)
-    const chemin = cheminDuFichier(p.user_id, p.id, p.version, fichier, essai)
-    const { error } = await admin.storage.from(BUCKET).upload(chemin, f.octets, { contentType: f.type, upsert: true })
-    if (error) throw new Error(error.message)
-    // Non inscrit, le visuel n'est pas téléchargeable : il n'est pas « prêt » (v507).
-    const { error: inscription } = await admin.from("studio_exports").update({ statut: "pret", chemin, fichier, octets: f.octets.length, erreur: null, maj_le: new Date().toISOString() }).eq("id", id)
-    if (inscription) throw new Error(inscription.message)
-    if (aRefaire && aRefaire !== chemin) await admin.storage.from(BUCKET).remove([aRefaire]).catch(() => {})
-    await noterExportReussi(admin, mesure("export_reussi", f.octets.length), new Date())
-    return { format, ecran, statut: "pret", fichier }
-  } catch (e) {
-    await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
-    await noterEvenement(admin, mesure("export_echoue"))
-    if (!echecAttendu(court(e))) await signaler(admin, `rendu ${format}`, e)
-    return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
-  }
-}
-
-/** Tous les fichiers d'une version : chaque format retenu, chaque écran. Un échec n'arrête pas les autres. */
-export async function assurerExportsDuProjet(admin: Base, projetId: string, formats: readonly FormatId[], deps: Dependances = {}): Promise<EtatExport[]> {
-  const { data: p } = await admin.from("studio_projets").select("usage, etat, modele_id, faits").eq("id", projetId).maybeSingle()
-  if (!p || p.etat === "source_annulee" || p.etat === "ecarte") return []
-  const m = modele(p.modele_id, p.usage)
-  if (!m) return []
-  const etats: EtatExport[] = []
-  for (const f of formats.filter(x => m.formats.includes(x))) {
-    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) etats.push(await assurerExport(admin, projetId, f, deps, e))
-  }
-  return etats
-}
+// ── 3. Les fichiers : voir rendus.ts ──────────────────────────────────────────
 
 // ── 4. La tâche ──────────────────────────────────────────────────────────────
 
 const REPRENABLES = ["en_file", "partiel", "echec", "a_confirmer"]
-export const TENTATIVES_MAX = 4
 
 /**
  * Un changement d'une tâche est-il toujours vrai sur la page ? Une proposition
@@ -658,65 +520,6 @@ export async function reprendre(admin: Base, now: Date, env: Env, opts: { userId
     n++
   }
   return n + await reprendreExports(admin, now, { userId: opts.userId, max: opts.max ?? 10 }, deps)
-}
-
-/** Délai avant qu'un fichier en échec soit relancé par le filet : laisse à
- *  l'utilisateur qui vient de cliquer « Relancer » le temps de voir le résultat. */
-export const EXPORT_REPRISE_APRES_MS = 5 * 60_000
-
-/**
- * Reprend les FICHIERS en échec ou abandonnés en cours de rendu, de la version
- * courante de leur création. Sans ça, une création faite à la demande (aucune
- * tâche de préparation derrière) gardait ses fichiers en échec pour toujours :
- * le filet ne connaissait que les tâches. Borné par `TENTATIVES_MAX`.
- */
-export async function reprendreExports(admin: Base, now: Date, opts: { userId?: string; max?: number } = {}, deps: Dependances = {}): Promise<number> {
-  let q = admin.from("studio_exports").select("id, projet_id, version, format, ecran, statut, tentatives, maj_le").in("statut", ["echec", "en_cours"]).lt("tentatives", TENTATIVES_MAX)
-  if (opts.userId) q = q.eq("user_id", opts.userId)
-  const { data } = await q.order("maj_le", { ascending: true }).limit(50)
-  const max = opts.max ?? 10
-  const versions = new Map<string, number | null>()
-  let n = 0
-  for (const x of data ?? []) {
-    if (n >= max) break
-    const age = now.getTime() - Date.parse(x.maj_le ?? 0)
-    if (age < (x.statut === "en_cours" ? 600_000 : EXPORT_REPRISE_APRES_MS)) continue
-    if (!versions.has(x.projet_id)) {
-      const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
-      versions.set(x.projet_id, p?.version ?? null)
-    }
-    // Une ancienne version ne se refait pas : sa ligne sans fichier ne sert plus à
-    // rien, et resterait en tête de cette file à chaque passage.
-    if (versions.get(x.projet_id) !== x.version) { await admin.from("studio_exports").delete().eq("id", x.id).neq("statut", "pret"); continue }
-    await assurerExport(admin, x.projet_id, x.format as FormatId, deps, x.ecran ?? 1)
-    n++
-  }
-  return n
-}
-
-/** Les fichiers d'une ancienne version ne se téléchargent plus (seule la version
- *  courante se diffuse) : passé ce délai, ils sont retirés du stockage. */
-export const PURGE_APRES_JOURS = 30
-
-/** Retire les fichiers des versions remplacées depuis plus de trente jours. Borné, et
- *  jamais la version courante : la ligne ne part que si le fichier est parti. */
-export async function purgerAnciensFichiers(admin: Base, now: Date, max = 40): Promise<number> {
-  const avant = new Date(now.getTime() - PURGE_APRES_JOURS * 86_400_000).toISOString()
-  const { data } = await admin.from("studio_exports").select("id, projet_id, version, chemin").eq("statut", "pret").lt("maj_le", avant).order("maj_le", { ascending: true }).limit(max)
-  const versions = new Map<string, number | null>()
-  let n = 0
-  for (const x of data ?? []) {
-    if (!versions.has(x.projet_id)) {
-      const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
-      versions.set(x.projet_id, p ? p.version : null)
-    }
-    const courante = versions.get(x.projet_id)
-    if (courante === null || courante === undefined || x.version >= courante) continue
-    if (x.chemin) { const { error } = await admin.storage.from(BUCKET).remove([x.chemin]); if (error) continue }
-    await admin.from("studio_exports").delete().eq("id", x.id)
-    n++
-  }
-  return n
 }
 
 /** Le point d'entrée appelé APRÈS une publication réussie (dans `after()`). */
