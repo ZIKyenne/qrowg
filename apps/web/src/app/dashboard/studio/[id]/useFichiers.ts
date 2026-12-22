@@ -16,13 +16,15 @@
 //     personne n'a fait.
 
 import { useEffect, useRef, useState } from "react"
-import { fichiersPrepares, genererExport } from "../actions"
+import { fichiersPrepares, genererDesExports, genererExport } from "../actions"
 import type { FormatId } from "@/lib/studio/scene"
 import type { ExportVu } from "./EditeurStudio"
 import { causeDeLEchec } from "@/lib/studio/causeDEchec"
 
 /** Après l'ouverture ou un enregistrement, le calme laissé avant de préparer (ms). */
 export const DELAI_PREPARATION = 1200
+/** J2 : les fichiers partent deux par deux, dans une seule action (le navigateur n'en envoie qu'une à la fois). */
+export const PAR_LOT = 2
 
 export type AFaire = { f: FormatId; n: number }
 type Messages = { error: (m: string) => void; success: (m: string) => void }
@@ -47,6 +49,15 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     setExports(xs => [...xs.filter(x => !(x.format === f && x.version === v && (x.ecran ?? 1) === n)), { format: f, ecran: n, version: v, statut: e.statut, fichier: e.fichier, erreur: e.erreur ?? null }])
   const retirer = (f: FormatId, n: number, v: number) => setExports(xs => xs.filter(x => !(x.format === f && x.version === v && (x.ecran ?? 1) === n && x.statut === "en_cours" && !x.fichier)))
   const demander = (f: FormatId, relancer: boolean, n: number, auto = false, rafraichir = true) => Promise.resolve().then(() => genererExport(projetId, f, relancer, n, auto, rafraichir)).catch(() => null)
+  type Reponse = Awaited<ReturnType<typeof demander>>
+  /** Un lot : un fichier seul par l'action d'un fichier ; deux par une seule action, rendus ensemble côté serveur. */
+  async function demanderLeLot(lot: readonly AFaire[], relancer: boolean, auto: boolean): Promise<Reponse[]> {
+    if (lot.length === 1) return [await demander(lot[0].f, relancer, lot[0].n, auto, false)]
+    const r = await Promise.resolve().then(() => genererDesExports(projetId, lot.map(x => ({ format: x.f, ecran: x.n })), auto)).catch(() => null)
+    if (!r) return lot.map(() => null)
+    if (!r.ok) return lot.map(() => r)
+    return lot.map((_, i) => { const e = r.exports[i]; return !e ? null : "ok" in e ? e : { ok: true as const, export: e } })
+  }
 
   async function produire(f: FormatId, relancer: boolean, n = 1) {
     onEnCours(`export-${f}-${n}`)
@@ -58,7 +69,7 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     if (r.export.statut === "echec") toast.error(`Ce format n'a pas pu être produit. ${causeDeLEchec(r.export.erreur)}`)
   }
 
-  /** Une liste de fichiers, l'un après l'autre (le serveur borne les rendus). `relancer` : reprendre des échecs. */
+  /** Une liste de fichiers, deux par deux (J2 ; le serveur borne les rendus). `relancer` : reprendre des échecs. */
   async function preparer(liste: readonly AFaire[], o: { auto?: boolean; relancer?: boolean } = {}) {
     const auto = !!o.auto, v = version
     const aFaire = auto ? liste.filter(x => !tentes.current.has(`${v}:${x.f}-${x.n}`)) : [...liste]
@@ -67,26 +78,35 @@ export function useFichiers({ projetId, exportsDepart, version, toast, onEnCours
     if (!auto) onEnCours(o.relancer ? "tout" : "manquants")
     setPrepa({ fait: 0, total: aFaire.length, auto })
     let ko = 0, fait = 0, ailleurs = 0
-    for (const { f, n } of aFaire) {
+    for (let i = 0; i < aFaire.length; i += PAR_LOT) {
       // La création a changé pendant qu'on préparait : ces fichiers-là ne serviraient plus.
       if (versionCourante.current !== v) break
-      tentes.current.add(`${v}:${f}-${n}`)
-      if (!o.relancer) poser(f, n, v, { statut: "en_cours", fichier: null })
-      const r = await demander(f, !!o.relancer, n, auto, false)
-      if (!r || !r.ok) {
-        if (!o.relancer) retirer(f, n, v)
-        ko++
-        if (r && !r.ok && !auto) toast.error(r.phrase)
-        if (r && !r.ok && auto && r.pause) setPause(true)
-        if (auto || r) break
-        continue
+      const lot = aFaire.slice(i, i + PAR_LOT)
+      for (const { f, n } of lot) {
+        tentes.current.add(`${v}:${f}-${n}`)
+        if (!o.relancer) poser(f, n, v, { statut: "en_cours", fichier: null })
       }
-      // « En cours » : un autre traitement rend déjà ce fichier (v601) — ce n'est pas un échec.
-      setPause(false)
-      if (r.export.statut === "en_cours") ailleurs++
-      else if (r.export.statut !== "pret") ko++
-      poser(f, n, v, r.export)
-      setPrepa({ fait: ++fait, total: aFaire.length, auto })
+      const reponses = await demanderLeLot(lot, !!o.relancer, auto)
+      let arreter = false, dit = ""
+      lot.forEach(({ f, n }, k) => {
+        const r = reponses[k]
+        if (!r || !r.ok) {
+          if (!o.relancer) retirer(f, n, v)
+          ko++
+          // Un refus du lot entier ne se dit qu'une fois.
+          if (r && !r.ok && !auto && r.phrase !== dit) { toast.error(r.phrase); dit = r.phrase }
+          if (r && !r.ok && auto && r.pause) setPause(true)
+          if (auto || r) arreter = true
+          return
+        }
+        // « En cours » : un autre traitement rend déjà ce fichier (v601) — ce n'est pas un échec.
+        setPause(false)
+        if (r.export.statut === "en_cours") ailleurs++
+        else if (r.export.statut !== "pret") ko++
+        poser(f, n, v, r.export)
+        setPrepa({ fait: ++fait, total: aFaire.length, auto })
+      })
+      if (arreter) break
     }
     occupe.current = false
     setPrepa(null)

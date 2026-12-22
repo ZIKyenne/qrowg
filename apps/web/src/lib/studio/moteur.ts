@@ -44,7 +44,7 @@ import { COLONNES_PROJET, TENTATIVES_MAX, court, envDuServeur, planDe, signaler,
 import { assurerExportsDuProjet, reprendreExports, type EtatExport } from "./rendus"
 // Ses appelants importent toujours d'ici : le socle et les rendus (J12) sont relayés tels quels.
 export { BUCKET, TENTATIVES_MAX, court, envDuServeur, envoyerParDefaut, planDe, signaler, type Dependances, type Env } from "./socle"
-export { assurerExport, assurerExportsDuProjet, reprendreExports, purgerAnciensFichiers, EXPORT_REPRISE_APRES_MS, PURGE_APRES_JOURS, type EtatExport } from "./rendus"
+export { assurerExport, assurerExportsDuProjet, assurerQuelquesExports, RENDUS_SIMULTANES, reprendreExports, purgerAnciensFichiers, EXPORT_REPRISE_APRES_MS, PURGE_APRES_JOURS, type EtatExport } from "./rendus"
 
 // ── Lecture ──────────────────────────────────────────────────────────────────
 

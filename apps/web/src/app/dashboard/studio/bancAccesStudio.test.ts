@@ -129,7 +129,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -373,6 +373,23 @@ describe("Studio — cloisonnement", () => {
     expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/Multi-sites/) })
     expect(await enregistrerPreferences({ envoiAuto: true })).toMatchObject({ ok: false })
     expect(banc.rendus).toBe(0)
+  })
+
+  it("J2 (éditeur) : deux fichiers dans une action, rendus et rangés ; jamais plus de deux, jamais un papier, jamais pour un autre espace", async () => {
+    banc.session = ALICE
+    const avant = banc.rendus
+    const r = await genererDesExports(P, [{ format: "post", ecran: 1 }, { format: "a4", ecran: 1 }])
+    expect(r).toMatchObject({ ok: true, exports: [{ format: "post", statut: "pret" }, { format: "a4", statut: "pret" }] })
+    // Un fichier déjà prêt n'est pas refait : au moins un rendu, au plus deux.
+    const apres = banc.rendus
+    expect(apres - avant).toBeGreaterThanOrEqual(1)
+    expect(apres - avant).toBeLessThanOrEqual(2)
+    expect(await genererDesExports(P, [{ format: "post", ecran: 1 }, { format: "a4", ecran: 1 }, { format: "story", ecran: 1 }])).toMatchObject({ ok: false })
+    expect(await genererDesExports(P, [{ format: "a5", ecran: 1 }])).toMatchObject({ ok: false, phrase: "Format inconnu." })
+    expect(await genererDesExports(P, [{ format: "post", ecran: 0 }])).toMatchObject({ ok: false, phrase: "Écran inconnu." })
+    banc.session = BOB
+    expect(await genererDesExports(P, [{ format: "post", ecran: 1 }])).toMatchObject({ ok: false })
+    expect(banc.rendus, "aucun rendu refusé ne part").toBe(apres)
   })
 
   it("J10 : sans formule, aucune action ne crée de version (elle resterait sans fichiers) ; les fichiers d'avant restent téléchargeables", async () => {

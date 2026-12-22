@@ -117,6 +117,17 @@ export async function assurerExportsDuProjet(admin: Base, projetId: string, form
   return enParallele(aRendre, RENDUS_SIMULTANES, ({ f, e }) => assurerExport(admin, projetId, f, deps, e), () => opts.jusqua !== undefined && Date.now() >= opts.jusqua)
 }
 
+/**
+ * J2 (éditeur) : quelques fichiers d'une même création, deux à la fois, la version figée UNE fois avant.
+ * Le navigateur envoie ses actions serveur une à la fois (doc de Next 16, « Sequential dispatch ») : le
+ * parallélisme ne peut se faire que dans une seule action. `permis` (le plafond) est consulté pour chacun.
+ */
+export async function assurerQuelquesExports<R>(admin: Base, projetId: string, demandes: readonly { format: FichierId; ecran: number }[], permis: () => Promise<boolean>, refus: R): Promise<(EtatExport | R)[]> {
+  const { data: complet } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
+  if (complet) await figerVersion(admin, complet)
+  return enParallele(demandes, RENDUS_SIMULTANES, async d => ((await permis()) ? assurerExport(admin, projetId, d.format, {}, d.ecran) : refus))
+}
+
 /** Délai avant qu'un fichier en échec soit relancé par le filet : laisse à
  *  l'utilisateur qui vient de cliquer « Relancer » le temps de voir le résultat. */
 export const EXPORT_REPRISE_APRES_MS = 5 * 60_000

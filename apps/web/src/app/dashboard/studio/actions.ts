@@ -18,7 +18,7 @@
 
 import { revalidatePath } from "next/cache"
 import { EFFETS_DE_PHOTO, PLACES_DE_PHOTO } from "@/lib/studio/banque/composition"
-import { assurerExport, assurerSupports, versLigne, type EtatExport } from "@/lib/studio/moteur"
+import { assurerExport, assurerQuelquesExports, assurerSupports, versLigne, RENDUS_SIMULTANES, type EtatExport } from "@/lib/studio/moteur"
 import { isoDuJour } from "@/lib/studio/faits"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { modele, changerDeModele } from "@/lib/studio/modeles"
@@ -322,6 +322,27 @@ export async function genererExport(projetId: string, format: string, _relancer 
   const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, ecran)
   if (rafraichir !== false) revalidatePath(`/dashboard/studio/${projetId}`)
   return { ok: true, export: r }
+}
+
+/**
+ * J2 (éditeur) : deux fichiers dans UNE action — le navigateur n'en envoie qu'une à la fois, deux rendus
+ * simultanés ne peuvent donc se faire qu'ici. Mêmes refus que `genererExport` ; un rendu = une unité du
+ * plafond ; jamais un papier (tirés à la demande, un par un) ; pas de rechargement (J3 : `fichiersPrepares`).
+ */
+export async function genererDesExports(projetId: string, demandes: { format: string; ecran: number }[], auto = false): Promise<{ ok: true; exports: (EtatExport | Refus)[] } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  if (!o.p.actif) return REFUS_FORMULE
+  if (!Array.isArray(demandes) || !demandes.length || demandes.length > RENDUS_SIMULTANES) return { ok: false, phrase: "Demande invalide." }
+  for (const d of demandes) {
+    if (!d || !FORMAT_IDS.includes(d.format as FormatId)) return { ok: false, phrase: "Format inconnu." }
+    if (!Number.isInteger(d.ecran) || d.ecran < 1 || d.ecran > 99) return { ok: false, phrase: "Écran inconnu." }
+  }
+  if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
+  if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
+  const permis = () => (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60))
+  const exports = await assurerQuelquesExports<Refus>(o.e.admin, projetId, demandes.map(d => ({ format: d.format as FichierId, ecran: d.ecran })), permis, REFUS_DEBIT)
+  return { ok: true, exports }
 }
 
 /** J3 : la fin d'une préparation groupée — un seul rechargement pour tout le lot. */
