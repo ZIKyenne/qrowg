@@ -299,7 +299,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `StudioAccueil.tsx:199-405` — ni recherche, ni tri, ni filtre ; 60 annonces au plus, sans mention (`page.tsx:43`).
 - Correction : un champ de recherche, des pastilles par type et par état, « Voir plus » au-delà de 60.
 
-**E3 — Le calendrier sert à créer.** *(M, seul)*
+**E3 — Le calendrier sert à créer.** *(M, seul)* — **fait, v647** (jour libre à venir → « Créer » avec sa date ; rendez-vous → nom, date, style ; paramètres consommés une fois ; non vu à l'écran)
 - Constat : `CalendrierDuMois.tsx:84` — un jour libre est inerte ; « Rendez-vous du mois → Créer l'annonce » ne transmet que le style (`:129`), ni le nom de la fête ni sa date, et le style reste imposé à tous les types choisis ensuite.
 - Correction : toucher un jour à venir ouvre « Créer » avec la date ; un rendez-vous préremplit titre, date et style, puis le paramètre est consommé.
 
