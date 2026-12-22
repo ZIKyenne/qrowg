@@ -593,6 +593,23 @@ describe("Studio — soirées et programme, de la publication au rappel", () => 
     expect(base.studio_projets).toHaveLength(3)
   })
 
+  it("J1 : passé le temps donné, toutes les créations sont faites mais aucun rendu ne commence — remis à l'ouverture", async () => {
+    base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
+    base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }
+    base.blocks.push(evenement("b-s1", 2, { name: "Soirée quiz", date: "2026-12-12" }), evenement("b-s2", 3, { name: "Années 80-90", date: "2026-12-19" }))
+    await publier()
+    const avant = rendus.length
+    const r = await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees", { jusqua: Date.now() - 1 })
+    expect(r.projets).toHaveLength(3)
+    expect(r.remis).toBe(3)
+    expect(rendus.length).toBe(avant)
+    // Sans limite, la même demande prépare les fichiers, sans refaire de création.
+    const r2 = await preparerALaDemande(admin, PAGE, NOW, env, deps, "soirees")
+    expect(r2.remis).toBeUndefined()
+    expect(rendus.length).toBeGreaterThan(avant)
+    expect(base.studio_projets).toHaveLength(3)
+  })
+
   it("P1.5 : UNE soirée choisie par sa clé — un seul projet, pas de programme, et la même clé rouvre le même", async () => {
     base.studio_preferences[0].modes = { soiree: "demande", programme: "demande" }
     base.studio_preferences[0].formats = { soiree: ["post"], programme: ["story"] }

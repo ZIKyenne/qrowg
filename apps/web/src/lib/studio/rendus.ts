@@ -95,15 +95,22 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   }
 }
 
-/** Tous les fichiers d'une version : chaque format retenu, chaque écran. Un échec n'arrête pas les autres. */
-export async function assurerExportsDuProjet(admin: Base, projetId: string, formats: readonly FormatId[], deps: Dependances = {}): Promise<EtatExport[]> {
+/**
+ * Tous les fichiers d'une version : chaque format retenu, chaque écran. Un échec n'arrête pas les autres.
+ * `jusqua` (J1) : instant (ms, horloge réelle) après lequel on ne commence plus de rendu — ce qui reste se
+ * prépare à l'ouverture de la création (l'éditeur le fait seul, v524) ou au passage suivant.
+ */
+export async function assurerExportsDuProjet(admin: Base, projetId: string, formats: readonly FormatId[], deps: Dependances = {}, opts: { jusqua?: number } = {}): Promise<EtatExport[]> {
   const { data: p } = await admin.from("studio_projets").select("usage, etat, modele_id, faits").eq("id", projetId).maybeSingle()
   if (!p || p.etat === "source_annulee" || p.etat === "ecarte") return []
   const m = modele(p.modele_id, p.usage)
   if (!m) return []
   const etats: EtatExport[] = []
   for (const f of formats.filter(x => m.formats.includes(x))) {
-    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) etats.push(await assurerExport(admin, projetId, f, deps, e))
+    for (let e = 1; e <= ecransDu(m, f, p.faits); e++) {
+      if (opts.jusqua !== undefined && Date.now() >= opts.jusqua) return etats
+      etats.push(await assurerExport(admin, projetId, f, deps, e))
+    }
   }
   return etats
 }

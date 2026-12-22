@@ -398,7 +398,7 @@ import { preparerRecap } from "./envoiDuRecap"
  */
 export type ALaDemande = "fermeture" | "soirees" | "horaires"
 
-export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture", opts: { cle?: string } = {}): Promise<{ projets: string[]; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
+export async function preparerALaDemande(admin: Base, pageId: string, now: Date, env: Env, deps: Dependances = {}, quoi: ALaDemande = "fermeture", opts: { cle?: string; jusqua?: number } = {}): Promise<{ projets: string[]; remis?: number; raison?: "page" | "aucune_fermeture" | "aucune_soiree" | "aucun_horaire" | "formule" }> {
   const o = await observerPublication(admin, pageId, "demande", now, env)
   if (o.statut === "ignore") return { projets: [], raison: o.raison === "formule" ? "formule" : "page" }
   if (o.statut === "tache" && o.tacheId && o.etat !== "ignore") await executerTache(admin, o.tacheId, now, env, deps, { confirmee: true, sansMesure: true })
@@ -432,15 +432,19 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
   }
   const projets: string[] = []
   const complet = canStudio(await planDe(admin, lu.page.user_id))
+  // J1 : toutes les créations sont faites (c'est léger) ; les fichiers, seulement dans le temps donné.
+  // Passé `jusqua`, les créations suivantes attendent leur ouverture pour se préparer (`remis`).
+  let remis = 0
   for (const ch of changements) {
     const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits)
     if (!id || projets.includes(id)) continue
     projets.push(id)
     if (!complet) continue // essai : les fichiers se rendent à l'ouverture de la création
+    if (opts.jusqua !== undefined && Date.now() >= opts.jusqua) { remis++; continue }
     const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
-    await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps)
+    await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps, { jusqua: opts.jusqua })
   }
-  return { projets }
+  return remis ? { projets, remis } : { projets }
 }
 
 // ── 5 bis. Le calendrier ─────────────────────────────────────────────────────

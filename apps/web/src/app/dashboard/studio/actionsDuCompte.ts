@@ -17,6 +17,9 @@ import { projetNeuf } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { refusDesMedias } from "@/lib/studio/medias"
+
+/** J1 : le temps donné aux rendus de « Préparer depuis ma page » (la page en déclare 60). */
+const BUDGET_DE_PREPARATION_MS = 40_000
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import type { Usage } from "@/lib/studio/changements"
 import { emailDeConfirmation, empreinteDuLien, lienDeConfirmation, secretDuStudio } from "@/lib/studio/confirmation"
@@ -110,7 +113,9 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
     const { data: deja } = await e.admin.from("studio_projets").select("id").eq("user_id", page.user_id).eq("page_id", pageId).eq("usage", "soiree").in("source_cle", [cle, cleDansLaPage(pageId, cle)]).order("maj_le", { ascending: false }).limit(1)
     existait = !!deja?.length
   }
-  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle })
+  // J1 : cinq soirées × quatre formats = vingt rendus ; la page déclare 60 s. Passé 40 s, plus aucun rendu ne
+  // commence : les créations sont toutes faites, leurs fichiers se préparent à l'ouverture.
+  const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle, jusqua: Date.now() + BUDGET_DE_PREPARATION_MS })
   if (cle && r.raison === "aucune_soiree") return { ok: false, phrase: "Cette soirée n'est plus annoncée sur votre page publiée." }
   if (r.raison === "formule") return REFUS_FORMULE
   if (r.raison === "aucune_fermeture") return { ok: false, phrase: "Votre page n'annonce aucune fermeture datée à venir. Annoncez-la depuis Ma carte ou l'éditeur, publiez, puis revenez ici." }
