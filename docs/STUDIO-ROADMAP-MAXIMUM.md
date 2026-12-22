@@ -460,7 +460,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J9 — Les échecs laissent une trace.** *(M, seul)* `declencheur.ts:29`, les quatre `catch` du cron, `publication.ts:249`, l'écran du bar : tout est avalé. Brancher `signalerErreur` (votre suivi maison, v498) ; une alerte quand une tâche atteint son nombre maximal de tentatives. **[à vérifier]** qu'une erreur du fournisseur d'e-mails ne recopie pas l'adresse du destinataire dans l'alerte (`envoiDuRecap.ts:159, 221`).
 
-**J10 — Les droits tiennent quand la formule change.** *(M, seul)* `actions.ts:70-92, 219-229` : trois actions créent une version sans vérifier la formule ; un compte repassé au gratuit peut ainsi rendre ses fichiers introuvables, contre la promesse écrite dans `espace.ts:49-51`.
+**J10 — Les droits tiennent quand la formule change.** *(M, seul)* — **fait, v638** `actions.ts:70-92, 219-229` : trois actions créent une version sans vérifier la formule ; un compte repassé au gratuit peut ainsi rendre ses fichiers introuvables, contre la promesse écrite dans `espace.ts:49-51`.
 
 **J11 — Le choix de l'espace pour un membre de plusieurs équipes.** *(M, vous)* `espace.ts:39-42` prend le premier. Décision : un sélecteur d'espace, ou une règle (la sienne d'abord).
 
