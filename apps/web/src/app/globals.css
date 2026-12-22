@@ -865,7 +865,7 @@ a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
 /* E2 : retrouver une création — 16 px dans le champ (iOS ne zoome pas), cibles de 44 px. */
 .studio-recherche { width: 100%; max-width: 440px; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--ink); font: inherit; font-size: 16px; }
 .studio-pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
-.studio-pastille { min-height: 44px; padding: 4px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.studio-pastille { min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .studio-pastille[aria-pressed="true"] { border-color: var(--gold, #C9A84C); background: rgba(232,200,119,.12); }
 .studio-recherche:focus-visible, .studio-pastille:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
 .studio-cal__jour--hors { visibility: hidden; }
