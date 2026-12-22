@@ -466,7 +466,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J12 — Le ménage du code.** *(S, seul)* Code mort (`_relancer` une fois branché en A4, `mentionAlcool`, `CHAMPS_DU_SITE`, `projetTermine`, `copierLien`) ; doublons (expression d'identifiant écrite quatre fois, `demandeDe` copié, contrôle photo/QR/logo écrit deux fois). `moteur.ts` est à 734 lignes sur 800 : sortir les exports avant le prochain ajout.
 
-**J13 — La légende est relue comme le reste.** *(S, seul)* `actions.ts:63-64`, `projets.ts:203-210` : la légende échappe au repérage alcool alors qu'elle part sur Instagram.
+**J13 — La légende est relue comme le reste.** *(S, seul)* — **fait, v637** `actions.ts:63-64`, `projets.ts:203-210` : la légende échappe au repérage alcool alors qu'elle part sur Instagram.
 
 ---
 
