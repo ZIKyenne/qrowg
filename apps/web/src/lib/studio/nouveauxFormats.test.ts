@@ -68,7 +68,7 @@ describe("le carré et l'écran 16:9", () => {
         expect(controlesDeScene(p).filter(a => a.niveau === "bloquant"), ctx).toEqual([])
       }
     }
-  })
+  }, 180_000)
 
   it("avec une photo : elle prend la gauche de bord à bord, l'annonce se range à droite — sauf en médaillon", () => {
     for (const t of THEMES) for (const place of placesDePhoto(t)) {

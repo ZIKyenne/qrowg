@@ -25,6 +25,18 @@ export type Espace = {
   acces: boolean
   /** v541 : l'accès est un essai — fichiers en filigrane, sans les services de la formule (acces.ts). */
   essai: boolean
+  /**
+   * J4 : la formule de chaque compte accessible, lue UNE fois à l'ouverture. Le projet
+   * et le rôle d'équipe la relisaient chacun : trois lectures par enregistrement automatique.
+   */
+  plans: ReadonlyMap<string, string | null>
+}
+
+/** La formule d'un compte : celle déjà lue à l'ouverture, sinon une lecture. */
+export async function planDuCompte(e: Espace, compte: string): Promise<string | null> {
+  if (e.plans.has(compte)) return e.plans.get(compte) ?? null
+  const { data } = await e.admin.from("profiles").select("plan").eq("id", compte).maybeSingle()
+  return (data as any)?.plan ?? null
 }
 
 export async function espaceStudio(proprietaireDemande?: string | null): Promise<Espace | null> {
@@ -34,7 +46,8 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
   const admin = createAdminClient()
   const ids = await accessibleOwnerIds(supabase as any, user.id)
   const { data: plans } = await admin.from("profiles").select("id, plan").in("id", ids)
-  const accesDe = new Map<string, Acces>((plans ?? []).map((p: any) => [p.id as string, accesAuStudio(p.plan, process.env.STUDIO_ESSAI)]))
+  const planDe = new Map<string, string | null>((plans ?? []).map((p: any) => [p.id as string, (p.plan ?? null) as string | null]))
+  const accesDe = new Map<string, Acces>([...planDe].map(([id, plan]) => [id, accesAuStudio(plan, process.env.STUDIO_ESSAI)]))
   // Le Studio COMPLET d'abord (le sien, sinon celui d'un propriétaire dont on est membre) : l'essai de son
   // propre compte ne doit pas cacher à un membre d'équipe le Studio de son propriétaire.
   const avecStudio = [...accesDe].filter(([, a]) => a === "complet").map(([id]) => id)
@@ -42,7 +55,7 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
   if (proprietaireDemande && ids.includes(proprietaireDemande)) proprietaire = proprietaireDemande
   else if (!avecStudio.includes(user.id) && avecStudio.length) proprietaire = avecStudio[0]
   const acces = accesDe.get(proprietaire) ?? accesAuStudio(null, process.env.STUDIO_ESSAI)
-  return { userId: user.id, email: user.email ?? "", supabase, admin, proprietaire, acces: acces !== "aucun", essai: acces === "essai" }
+  return { userId: user.id, email: user.email ?? "", supabase, admin, proprietaire, acces: acces !== "aucun", essai: acces === "essai", plans: planDe }
 }
 
 /**
@@ -55,7 +68,6 @@ export async function projetAccessible(e: Espace, projetId: string): Promise<(Re
   if (!UUID.test(projetId)) return null
   const { data } = await e.supabase.from("studio_projets").select("*").eq("id", projetId).maybeSingle()
   if (!data) return null
-  const { data: prof } = await e.admin.from("profiles").select("plan").eq("id", data.user_id).maybeSingle()
-  const acces = accesAuStudio(prof?.plan, process.env.STUDIO_ESSAI)
+  const acces = accesAuStudio(await planDuCompte(e, data.user_id), process.env.STUDIO_ESSAI)
   return { ...data, actif: acces !== "aucun", essai: acces === "essai" }
 }

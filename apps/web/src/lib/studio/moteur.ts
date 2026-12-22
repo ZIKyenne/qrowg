@@ -193,10 +193,14 @@ type ProjetPourSupports = Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat
  * échéance est sa date sûre ; une soirée annulée (ou une création écartée)
  * sort son rappel de la file active — avec une trace dans l'historique.
  */
-export async function assurerSupports(admin: Base, projetId: string, userId: string, formats: readonly FormatId[], version: number, projet?: ProjetPourSupports) {
+/** Les colonnes d'un support que `assurerSupports` compare (J4 : lues une fois par qui les a déjà). */
+export const COLONNES_SUPPORT = "support, statut, version_publiee, a_relire, echeance, historique"
+
+/** `dejaLus` : les supports que l'appelant vient de lire avec `COLONNES_SUPPORT` (J4), sinon une lecture. */
+export async function assurerSupports(admin: Base, projetId: string, userId: string, formats: readonly FormatId[], version: number, projet?: ProjetPourSupports, dejaLus?: readonly Record<string, any>[]) {
   const attendus = supportsAttendus(formats)
-  const { data: existants } = await admin.from("studio_supports").select("support, statut, version_publiee, a_relire, echeance, historique").eq("projet_id", projetId)
-  const lus: (Support & { historique?: unknown[] })[] = existants ?? []
+  const existants = dejaLus ?? (await admin.from("studio_supports").select(COLONNES_SUPPORT).eq("projet_id", projetId)).data
+  const lus: (Support & { historique?: unknown[] })[] = (existants ?? []) as any
   const echeance = projet ? echeanceDuRappel(projet) : null
   for (const s of attendus.filter(s => !lus.some(l => l.support === s))) {
     await admin.from("studio_supports").insert({ projet_id: projetId, support: s, user_id: userId, statut: "a_faire", ...(s === "rappel" ? { echeance } : {}) })

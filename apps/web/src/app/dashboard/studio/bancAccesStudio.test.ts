@@ -19,6 +19,8 @@ const banc = vi.hoisted(() => ({
   stockageEnPanne: false,
   /** Glisse une écriture concurrente juste avant la prochaine mise à jour de cette table (une fois). */
   avantMaj: null as null | { table: string; faire: () => void },
+  /** J4 : les tables lues, quand un test les compte (null : on ne compte pas). */
+  lectures: null as null | string[],
 }))
 
 vi.mock("server-only", () => ({}))
@@ -80,6 +82,7 @@ function requete(table: string, moi: string | null) {
       ls.forEach(l => Object.assign(l, JSON.parse(JSON.stringify(patch))))
       return { data: retour ? ls.map(l => ({ ...l })) : null, error: null }
     }
+    banc.lectures?.push(table)
     let ls = t().filter(l => lisible(l) && filtres.every(f => f(l)))
     if (tri) ls = [...ls].sort((a, b) => (a[tri!] > b[tri!] ? -1 : 1))
     if (limite !== null) ls = ls.slice(0, limite)
@@ -393,6 +396,20 @@ describe("Studio — cloisonnement", () => {
     banc.base.studio_projets[0].etat = "ecarte"
     expect(await genererExport(P, "post")).toMatchObject({ ok: false, phrase: expect.stringMatching(/mise de côté/) })
     expect(banc.rendus).toBe(0)
+  })
+
+  it("J4 : un enregistrement lit la formule une fois (propriétaire comme membre) et les supports une fois", async () => {
+    for (const [qui, version] of [[ALICE, 1], [EVE, 2]] as const) {
+      banc.session = qui
+      banc.lectures = []
+      const r = await enregistrerProjet(P, version, { faits: { message: `Texte ${version}` } })
+      expect(r).toMatchObject({ ok: true, projet: { version: version + 1 } })
+      const fois = (t: string) => banc.lectures!.filter(x => x === t).length
+      expect(fois("profiles")).toBe(1)
+      expect(fois("studio_supports")).toBe(1)
+      expect(fois("studio_projets")).toBe(1)
+    }
+    banc.lectures = null
   })
 
   it("deux onglets : le second reçoit la version distante, rien n'est écrasé", async () => {

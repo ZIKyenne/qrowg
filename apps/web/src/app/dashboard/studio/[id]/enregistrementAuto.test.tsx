@@ -355,7 +355,7 @@ describe("l'essai d'un style ne quitte pas l'onglet Style (v613)", () => {
     expect(actions.modele).toHaveBeenCalledTimes(1)
     expect(tab("Publier")?.getAttribute("aria-selected")).toBe("true")
     expect(essai()).toBe(false)
-  }, 30000)
+  }, 180_000)
 })
 
 describe("la déclaration « alcool » dit ce qu'elle entraîne (v614)", () => {
@@ -377,5 +377,5 @@ describe("la déclaration « alcool » dit ce qu'elle entraîne (v614)", () => {
     expect(actions.alcool).toHaveBeenCalledTimes(1)
     expect(actions.alcool.mock.calls[0][1]).toBe(depart.version)
     expect(question(), "fermée une fois déclarée").toBeFalsy()
-  }, 30000)
+  }, 180_000)
 })

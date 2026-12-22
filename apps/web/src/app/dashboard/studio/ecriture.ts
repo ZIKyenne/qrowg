@@ -10,8 +10,8 @@ import "server-only"
 // serveur, et les actions (actions.ts) sont les seules à l'appeler, après
 // leurs propres contrôles.
 
-import { espaceStudio, projetAccessible, type Espace } from "@/lib/studio/espace"
-import { assurerSupports } from "@/lib/studio/moteur"
+import { espaceStudio, projetAccessible, planDuCompte, type Espace } from "@/lib/studio/espace"
+import { assurerSupports, COLONNES_SUPPORT } from "@/lib/studio/moteur"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { modele, faitValide, idsDesElements } from "@/lib/studio/modeles"
 import { alcoolApresCorrection, etatDuProjet, type Projet } from "@/lib/studio/projets"
@@ -41,8 +41,7 @@ export async function roleSur(e: Espace, proprietaire: string): Promise<TeamRole
   if (proprietaire === e.userId) return "owner"
   // Une équipe ne vaut que si le plan du propriétaire la comprend (même règle que la
   // base, `equipe_ouverte`) : revenu au gratuit, ses membres n'y ont plus accès.
-  const { data: plan } = await e.admin.from("profiles").select("plan").eq("id", proprietaire).maybeSingle()
-  if (!canTeam((plan as any)?.plan)) return null
+  if (!canTeam(await planDuCompte(e, proprietaire))) return null
   const { data: equipes } = await e.admin.from("teams").select("id").eq("owner_id", proprietaire)
   const ids = (equipes ?? []).map((x: any) => x.id as string)
   if (!ids.length) return null
@@ -106,8 +105,18 @@ export type ReponseProjet = { ok: true; projet: EtatProjetVu } | { ok: false; ph
 
 /** Les formats dont le projet suit déjà les supports (ceux réglés à sa création), sinon ceux du modèle. */
 export async function formatsSuivis(e: Espace, projetId: string, formatsDuModele: readonly FormatId[]): Promise<FormatId[]> {
-  const { data } = await e.admin.from("studio_supports").select("support").eq("projet_id", projetId)
-  const suivis = new Set((data ?? []).map((s: any) => s.support))
+  return (await supportsEtFormats(e, projetId, formatsDuModele)).formats
+}
+
+/** J4 : les supports lus UNE fois, et les formats qui en découlent (assurerSupports les relisait). */
+export async function supportsEtFormats(e: Espace, projetId: string, formatsDuModele: readonly FormatId[]): Promise<{ lus: any[]; formats: FormatId[] }> {
+  const { data } = await e.admin.from("studio_supports").select(COLONNES_SUPPORT).eq("projet_id", projetId)
+  const lus = (data ?? []) as any[]
+  return { lus, formats: formatsDesSupports(lus, formatsDuModele) }
+}
+
+function formatsDesSupports(data: any[], formatsDuModele: readonly FormatId[]): FormatId[] {
+  const suivis = new Set(data.map((s: any) => s.support))
   const parFormat: Record<string, FormatId> = { story: "story", rappel: "rappel", post: "post", affiche: "a4" }
   const f = [...suivis].map(s => parFormat[s as string]).filter((x): x is FormatId => !!x && formatsDuModele.includes(x))
   return f.length ? f : [...formatsDuModele]
@@ -155,7 +164,7 @@ export async function ecrireProjet(e: Espace, p: Record<string, any>, versionAtt
   const neuf = data[0]
   // Les supports déjà publiés passent « à relire » : le fichier diffusé n'est pas touché.
   const m = modele(neuf.modele_id, neuf.usage)
-  if (m) await assurerSupports(e.admin, neuf.id, neuf.user_id, await formatsSuivis(e, neuf.id, m.formats), neuf.version, neuf)
+  if (m) { const s = await supportsEtFormats(e, neuf.id, m.formats); await assurerSupports(e.admin, neuf.id, neuf.user_id, s.formats, neuf.version, neuf, s.lus) }
   return { ok: true, projet: vue(neuf) }
 }
 
