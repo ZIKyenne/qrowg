@@ -445,7 +445,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J3 — Un seul rechargement par lot.** *(S, seul)* — **fait, v629** (gain non mesuré en conditions réelles) `actions.ts:316` : chaque fichier préparé recharge toute la page (six formats = six rechargements d'une dizaine de requêtes).
 
-**J4 — Un enregistrement automatique léger.** *(M, seul)* Dix à douze allers-retours en base toutes les 2,5 s de frappe (`espace.ts:31-57`, `ecriture.ts:42-157`) ; la formule du compte est lue jusqu'à trois fois par action.
+**J4 — Un enregistrement automatique léger.** *(M, seul)* — **fait, v646** (formule lue une fois au lieu de trois, supports une fois au lieu de deux ; gain non mesuré sur la vraie base) Dix à douze allers-retours en base toutes les 2,5 s de frappe (`espace.ts:31-57`, `ecriture.ts:42-157`) ; la formule du compte est lue jusqu'à trois fois par action.
 
 **J5 — Un accueil qui ne charge que ce qu'il montre.** *(M, seul)* — **fait, v644** (deux vagues de lectures, fichiers des seules annonces montrées ; gain non mesuré en conditions réelles) `page.tsx:42-97` : jusqu'à 1 000 lignes de fichiers, 60 annonces complètes, lectures en série.
 
