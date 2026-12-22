@@ -451,7 +451,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J6 — La reprise passe plus d'une fois par jour.** *(S, vous)* Le cron tourne à 6 h 45 ; une préparation coupée attend jusqu'à 24 h si personne n'ouvre le Studio. Décision : un passage par heure (coût Vercel à regarder).
 
-**J7 — Le cron ne perd plus sa fin.** *(M, seul)* `api/cron/studio-reprise/route.ts:26-33` : tout est en série dans 60 s ; un arriéré de rendus coupe avant les e-mails groupés, la purge et la trace. Un budget de temps par étape, les étapes légères d'abord.
+**J7 — Le cron ne perd plus sa fin.** *(M, seul)* — **fait, v642** `api/cron/studio-reprise/route.ts:26-33` : tout est en série dans 60 s ; un arriéré de rendus coupe avant les e-mails groupés, la purge et la trace. Un budget de temps par étape, les étapes légères d'abord.
 
 **J8 — Le stockage ne grossit plus sans fin.** *(M, seul)*
 - Chaque enregistrement fait une version ; la purge retire 40 fichiers par jour, tous comptes confondus (`ecriture.ts:147`, `moteur.ts:701`).
