@@ -464,7 +464,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J11 — Le choix de l'espace pour un membre de plusieurs équipes.** *(M, vous)* `espace.ts:39-42` prend le premier. Décision : un sélecteur d'espace, ou une règle (la sienne d'abord).
 
-**J12 — Le ménage du code.** *(S, seul)* Code mort (`_relancer` une fois branché en A4, `mentionAlcool`, `CHAMPS_DU_SITE`, `projetTermine`, `copierLien`) ; doublons (expression d'identifiant écrite quatre fois, `demandeDe` copié, contrôle photo/QR/logo écrit deux fois). `moteur.ts` est à 734 lignes sur 800 : sortir les exports avant le prochain ajout.
+**J12 — Le ménage du code.** *(S, seul)* — **fait en partie, v639 (code mort, identifiant, `demandeDe`) ; restent le contrôle photo/QR/logo et le découpage de `moteur.ts`** Code mort (`_relancer` une fois branché en A4, `mentionAlcool`, `CHAMPS_DU_SITE`, `projetTermine`, `copierLien`) ; doublons (expression d'identifiant écrite quatre fois, `demandeDe` copié, contrôle photo/QR/logo écrit deux fois). `moteur.ts` est à 734 lignes sur 800 : sortir les exports avant le prochain ajout.
 
 **J13 — La légende est relue comme le reste.** *(S, seul)* — **fait, v637** `actions.ts:63-64`, `projets.ts:203-210` : la légende échappe au repérage alcool alors qu'elle part sur Instagram.
 
