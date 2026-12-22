@@ -447,7 +447,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J4 — Un enregistrement automatique léger.** *(M, seul)* Dix à douze allers-retours en base toutes les 2,5 s de frappe (`espace.ts:31-57`, `ecriture.ts:42-157`) ; la formule du compte est lue jusqu'à trois fois par action.
 
-**J5 — Un accueil qui ne charge que ce qu'il montre.** *(M, seul)* `page.tsx:42-97` : jusqu'à 1 000 lignes de fichiers, 60 annonces complètes, lectures en série.
+**J5 — Un accueil qui ne charge que ce qu'il montre.** *(M, seul)* — **fait, v644** (deux vagues de lectures, fichiers des seules annonces montrées ; gain non mesuré en conditions réelles) `page.tsx:42-97` : jusqu'à 1 000 lignes de fichiers, 60 annonces complètes, lectures en série.
 
 **J6 — La reprise passe plus d'une fois par jour.** *(S, vous)* Le cron tourne à 6 h 45 ; une préparation coupée attend jusqu'à 24 h si personne n'ouvre le Studio. Décision : un passage par heure (coût Vercel à regarder).
 
