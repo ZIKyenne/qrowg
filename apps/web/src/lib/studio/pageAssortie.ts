@@ -10,6 +10,7 @@ const ASSORTIS = [
   "art-deco", "sceau", "chrome", "botanique", "lino", "constellation", "sorbet", "manifeste",
   "carte-postale", "memphis", "marbre", "faience", "vitrail", "origami", "contraste", "halo",
   "scrapbook", "neobrut", "plaque", "laureat", "instantane", "glitch", "bento", "relief",
+  "verre", "enquete", "pellicule", "cassette", "terminal", "aquarelle", "vichy", "indigo",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
