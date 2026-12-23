@@ -732,7 +732,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 (« Dupliquer ») et v604 (« C'est publié », « Annuler », « Garder le texte de la page », « Garder ma correction ») ; « Je n'utilise pas ce visuel » est gardé contre le double envoi mais ne montre pas d'attente**
+**G5 — Les actions ont un état d'attente.** *(S, seul)* — **fait, v597 (« Dupliquer ») et v604 (« C'est publié », « Annuler », « Garder le texte de la page », « Garder ma correction »)  ; « Je ne le publie pas » montre son attente en v692**
 
 - « Marquer comme publié », « Je n'utilise pas ce visuel », « Garder le texte de la page », « Dupliquer » (deux touchers font deux copies) : `EditeurStudio.tsx:255-266, 296-300`, `PanneauPublier.tsx:120-137`.
 
