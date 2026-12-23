@@ -91,7 +91,7 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   const projetsLus = (lignes ?? []).filter((p: any) => p.etat !== "source_annulee" && p.etat !== "ecarte")
   const projets = await projetsDuRecap(admin, projetsLus)
   const cle = `${t.page_id}:${t.revision}:${prefs.destinataire.toLowerCase()}`
-  const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives, cree_le").eq("cle", cle).maybeSingle()
+  const { data: existant } = await admin.from("studio_envois").select("id, statut, tentatives, cree_le, envoye_le").eq("cle", cle).maybeSingle()
   if (existant?.statut === "envoye") return { statut: "envoye" }
   const nom = (projetsLus[0]?.identite?.nom as string) ?? ""
   const { sujet, html } = recapHtml({ nom, projets, appUrl: env.appUrl, joints: false })
@@ -139,12 +139,18 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
   }
 
   // Réclamation de l'envoi : un seul envoi à la fois. Un envoi resté « en
-  // cours » (instance arrêtée en plein envoi) ne se débloque que sur demande
-  // du gérant, après 10 minutes ; la clé d'idempotence du fournisseur garde
-  // de tout doublon si le premier était parti.
-  const bloque = demande && existant?.statut === "envoi_en_cours" && Date.now() - Date.parse(existant.cree_le ?? "") > 600_000
-  const { data: pris } = await admin.from("studio_envois").update({ statut: "envoi_en_cours", tentatives: (existant?.tentatives ?? 0) + 1 })
-    .eq("id", envoiId).in("statut", bloque ? ["prepare", "echec", "regroupe", "envoi_en_cours"] : ["prepare", "echec", "regroupe"]).select("id")
+  // cours » (instance arrêtée en plein envoi) se débloque sur demande du
+  // gérant, 10 minutes après le DÉBUT de l'envoi (`envoye_le` le note pendant
+  // l'envoi — K1 : mesuré depuis la création de la ligne, un envoi commencé à
+  // l'instant pouvait être repris) ; sinon par la tâche du matin, après une
+  // heure (`recapsGroupes`). La reprise ne se réclame qu'une fois : deux
+  // touchers simultanés lisent le même nombre de tentatives, un seul l'écrit.
+  const debut = Date.parse(existant?.envoye_le ?? existant?.cree_le ?? "")
+  const bloque = demande && existant?.statut === "envoi_en_cours" && now.getTime() - debut > REPRISE_A_LA_DEMANDE
+  let prise = admin.from("studio_envois").update({ statut: "envoi_en_cours", tentatives: (existant?.tentatives ?? 0) + 1, envoye_le: now.toISOString() })
+    .eq("id", envoiId).in("statut", bloque ? ["prepare", "echec", "regroupe", "envoi_en_cours"] : ["prepare", "echec", "regroupe"])
+  if (bloque) prise = prise.eq("tentatives", existant?.tentatives ?? 0)
+  const { data: pris } = await prise.select("id")
   if (!pris?.length) return { statut: "prepare", raison: "deja_en_cours" }
 
   const joints = await piecesJointes(admin, projetsLus)
@@ -156,7 +162,7 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
     await admin.from("studio_envois").update({ statut: "envoye", fournisseur_id: r.id ?? null, envoye_le: now.toISOString(), erreur: null }).eq("id", envoiId)
     return { statut: "envoye" }
   } catch (e) {
-    await admin.from("studio_envois").update({ statut: "echec", erreur: court(e) }).eq("id", envoiId)
+    await admin.from("studio_envois").update({ statut: "echec", erreur: court(e), envoye_le: null }).eq("id", envoiId)
     return { statut: "echec", raison: court(e) }
   }
 }
@@ -165,6 +171,10 @@ export async function preparerRecap(admin: Base, tacheId: string, env: Env, deps
 
 /** Au-delà, un message groupé qui ne part pas cesse d'être retenté tout seul. */
 export const TENTATIVES_DU_GROUPE = 3
+/** K1 : un envoi « en cours » depuis plus longtemps a été coupé (instance arrêtée) — repris par la tâche du matin. */
+export const ENVOI_COUPE_APRES = 3600_000
+/** Le gérant peut relancer lui-même un envoi « en cours » depuis plus longtemps. */
+export const REPRISE_A_LA_DEMANDE = 600_000
 
 /**
  * Tâche du matin : les récapitulatifs retenus les jours précédents (« regroupe »)
@@ -175,6 +185,14 @@ export const TENTATIVES_DU_GROUPE = 3
  */
 export async function recapsGroupes(admin: Base, now: Date, env: Env, opts: { max?: number } = {}, deps: Dependances = {}): Promise<{ envoyes: number; remis: number }> {
   const bilan = { envoyes: 0, remis: 0 }
+  // K1 : un envoi coupé en route (instance arrêtée pendant l'appel au fournisseur) restait « en cours » pour
+  // toujours — rien ne relit ce statut. Passé une heure, il rejoint le message groupé, trois fois au plus.
+  // Si le premier était parti malgré tout, le gérant reçoit deux fois la même nouvelle : mieux que jamais.
+  const { data: coupes } = await admin.from("studio_envois").select("id, tentatives").eq("statut", "envoi_en_cours").lt("envoye_le", new Date(now.getTime() - ENVOI_COUPE_APRES).toISOString()).limit(200)
+  for (const l of coupes ?? []) {
+    const n = (l.tentatives ?? 0) + 1
+    await admin.from("studio_envois").update({ statut: n > TENTATIVES_DU_GROUPE ? "echec" : "regroupe", tentatives: n, envoye_le: null, erreur: "envoi interrompu" }).eq("id", l.id).eq("statut", "envoi_en_cours")
+  }
   const { data } = await admin.from("studio_envois").select("id, user_id, page_id, destinataire, projets, tentatives, cree_le").eq("statut", "regroupe").order("cree_le", { ascending: false }).limit(200)
   const parCompte = new Map<string, any[]>()
   for (const l of data ?? []) parCompte.set(l.user_id, [...(parCompte.get(l.user_id) ?? []), l])
@@ -194,7 +212,7 @@ export async function recapsGroupes(admin: Base, now: Date, env: Env, opts: { ma
       const jour = await jourCivilPour(admin, pourElle[0].page_id)
       const dus = pourElle.filter(l => jour(new Date(l.cree_le)) < jour(now))
       if (!dus.length) continue
-      const { data: pris } = await admin.from("studio_envois").update({ statut: "envoi_en_cours" }).in("id", dus.map(l => l.id)).eq("statut", "regroupe").select("id")
+      const { data: pris } = await admin.from("studio_envois").update({ statut: "envoi_en_cours", envoye_le: now.toISOString() }).in("id", dus.map(l => l.id)).eq("statut", "regroupe").select("id")
       const ids = (pris ?? []).map((x: any) => x.id as string)
       if (!ids.length) continue
       const retenus = dus.filter(l => ids.includes(l.id))
@@ -216,7 +234,7 @@ export async function recapsGroupes(admin: Base, now: Date, env: Env, opts: { ma
         // Retenté demain matin, trois fois au plus ; ensuite « en échec », à relancer depuis le Studio.
         for (const l of retenus) {
           const n = (l.tentatives ?? 0) + 1
-          await admin.from("studio_envois").update({ statut: n >= TENTATIVES_DU_GROUPE ? "echec" : "regroupe", tentatives: n, erreur: court(e) }).eq("id", l.id)
+          await admin.from("studio_envois").update({ statut: n >= TENTATIVES_DU_GROUPE ? "echec" : "regroupe", tentatives: n, erreur: court(e), envoye_le: null }).eq("id", l.id)
         }
         await signaler(admin, "récapitulatif groupé", e)
       }

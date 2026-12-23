@@ -1455,6 +1455,45 @@ describe("Studio — le récapitulatif regroupé et désabonnable (v538)", () =>
     expect(envois).toHaveLength(1)
   })
 
+  it("K1 : un message groupé coupé en route ne reste pas « en cours » : repris le matin suivant (après une heure seulement)", async () => {
+    await deuxPublications()
+    const retenu = base.studio_envois.find(e => e.statut === "regroupe")!
+    // L'instance s'arrête pendant l'appel au fournisseur : la ligne reste réclamée.
+    Object.assign(retenu, { statut: "envoi_en_cours", envoye_le: MATIN.toISOString() })
+    const unePeuApres = new Date(MATIN.getTime() + 30 * 60_000)
+    expect(await recapsGroupes(admin, unePeuApres, prodEnv, {}, deps), "moins d'une heure : peut-être encore en route").toEqual({ envoyes: 0, remis: 0 })
+    expect(retenu.statut).toBe("envoi_en_cours")
+    const lendemain = new Date(MATIN.getTime() + 86_400_000)
+    expect(await recapsGroupes(admin, lendemain, prodEnv, {}, deps)).toEqual({ envoyes: 1, remis: 0 })
+    expect(statuts()).toEqual(["envoye", "envoye"])
+    expect(envois).toHaveLength(2)
+  })
+
+  it("K1 : déjà repris trois fois, il finit « en échec » au lieu de tourner sans fin", async () => {
+    await deuxPublications()
+    const retenu = base.studio_envois.find(e => e.statut === "regroupe")!
+    Object.assign(retenu, { statut: "envoi_en_cours", envoye_le: MATIN.toISOString(), tentatives: TENTATIVES_DU_GROUPE })
+    expect(await recapsGroupes(admin, new Date(MATIN.getTime() + 86_400_000), prodEnv, {}, deps)).toEqual({ envoyes: 0, remis: 0 })
+    expect(retenu).toMatchObject({ statut: "echec", erreur: "envoi interrompu" })
+    expect(envois).toHaveLength(1)
+  })
+
+  it("K1 : « Envoyer maintenant » ne reprend pas un envoi commencé il y a moins de 10 minutes, même sur une ligne ancienne ; deux touchers simultanés n'envoient qu'une fois", async () => {
+    await deuxPublications()
+    const retenu = base.studio_envois.find(e => e.statut === "regroupe")!
+    const tache = base.studio_jobs.find(j => j.revision === retenu.revision)!
+    vi.setSystemTime(new Date("2026-12-03T10:00:00Z"))
+    // Ligne créée il y a deux jours, envoi commencé il y a 5 minutes : pas bloqué, en route.
+    Object.assign(retenu, { statut: "envoi_en_cours", envoye_le: new Date("2026-12-03T09:55:00Z").toISOString(), tentatives: 1 })
+    expect(await preparerRecap(admin, tache.id, prodEnv, deps, true, new Date())).toEqual({ statut: "prepare", raison: "deja_en_cours" })
+    expect(envois).toHaveLength(1)
+    // Commencé il y a 20 minutes : bloqué. Deux touchers en même temps : un seul envoi.
+    retenu.envoye_le = new Date("2026-12-03T09:40:00Z").toISOString()
+    const r = await Promise.all([preparerRecap(admin, tache.id, prodEnv, deps, true, new Date()), preparerRecap(admin, tache.id, prodEnv, deps, true, new Date())])
+    expect(r.filter(x => x.statut === "envoye")).toHaveLength(1)
+    expect(envois).toHaveLength(2)
+  })
+
   it("le lien d'arrêt retire l'adresse : plus rien ne part, ni groupé ni à la publication", async () => {
     await deuxPublications()
     const u = lienDuMessage()
