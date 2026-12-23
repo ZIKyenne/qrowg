@@ -175,7 +175,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     onAccepte: (projet, cleEnvoyee, manuel) => {
       setServeur(projet); setBrouillon(null)
       setLocal(l => JSON.stringify(l) === cleEnvoyee ? etatDe(projet) : l)
-      if (manuel) toast.success(`Version ${projet.version} enregistrée`)
+      if (manuel) toast.success("Enregistré") // C5 : le numéro de version reste dans « Versions… »
       router.refresh()
     },
   })
@@ -367,7 +367,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Création renommée" : "Nom automatique repris"); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
       onSupprime={() => { toast.success("Création supprimée"); router.push("/dashboard/studio") }}
-      retour={{ empeche: modifie || sauvegarde ? "Vos dernières modifications ne sont pas encore enregistrées : attendez un instant." : undefined, onRevenu: p => { maj(p); toast.success(`Version ${p.version} : l'ancienne version est reprise`) } }} />
+      retour={{ empeche: modifie || sauvegarde ? "Vos dernières modifications ne sont pas encore enregistrées : attendez un instant." : undefined, onRevenu: p => { maj(p); toast.success("L'ancienne version est reprise") } }} />
   )
   // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).
   // Plus rien à confirmer ni à publier ; les fichiers restent téléchargeables.
@@ -455,7 +455,6 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // Tout seuls : onglet « Publier » ouvert, création enregistrée, rien d'autre en route.
   usePreparationAuto({ manquants, version: serveur.version, preparer, permis: depart.actif && panneau === "publier" && !modifie && !sauvegarde && !enCours && !passee })
   // P1.7 : le numéro de version ne parle que s'il y a eu un avant (déjà publié, ou à relire).
-  const versionUtile = serveur.version > 1 && (supports.some(x => x.statut === "publie") || (serveur.alcool && serveur.relu_version !== serveur.version))
   const bloque = serveur.etat === "a_confirmer" || serveur.etat === "a_relire" || serveur.etat === "conflit" || serveur.etat === "source_annulee" || photoAAttester(serveur.faits)
   // Cahier du 11 déc. (§1) : le geste qui rouvre les fichiers, posé là où l'on voulait
   // télécharger. Réglé, on passe au point suivant ; plus rien, retour au support d'où l'on venait.
@@ -668,7 +667,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>
-        <span>{modeleCourant.nom}{versionUtile ? ` · version ${serveur.version}` : ""}{depart.source_type === "manuel" ? " · créée à la main" : ""}</span>
+        <span>{modeleCourant.nom}{depart.source_type === "manuel" ? " · créée à la main" : ""}</span>
       </span>
       {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
       <span><Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)}>Renommer, dupliquer, versions…</Button></span>
