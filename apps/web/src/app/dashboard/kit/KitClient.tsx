@@ -21,6 +21,8 @@ import { useIsMobile } from "@/lib/useIsMobile"
 
 const A5 = { l: 148, h: 210 }
 const OR = "#B08A2E", NOIR = "#111111", GRIS = "#555555"
+// v694 : l'or du décor (3,2:1 sur blanc) ne porte pas de texte ; le sur-titre prend un or foncé à 4,9:1.
+const OR_TEXTE = "#8C6C22"
 
 function QR({ valeur, mm }: { valeur: string; mm: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -37,7 +39,7 @@ function Fiche({ exemple, inscription }: { exemple: string; inscription: string 
     <div className="kit-fiche" style={{ width: p(A5.l), height: p(A5.h), overflow: "hidden", background: "#FFFFFF", color: NOIR, boxSizing: "border-box", padding: p(12), display: "flex", flexDirection: "column", fontFamily: "'DM Sans', system-ui, sans-serif" }}>
       <style>{".kit-qr svg{width:100%!important;height:100%!important}"}</style>
       <p style={{ margin: 0, fontSize: "11pt", fontWeight: 700, letterSpacing: "0.02em" }}>qrowg<span style={{ color: OR }}>.</span></p>
-      <p style={{ margin: `${p(8)} 0 ${p(3)}`, fontSize: "9pt", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: OR }}>Bars & restaurants</p>
+      <p style={{ margin: `${p(8)} 0 ${p(3)}`, fontSize: "9pt", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: OR_TEXTE }}>Bars & restaurants</p>
       <h1 style={{ margin: 0, fontSize: "22pt", lineHeight: 1.1, fontWeight: 700 }}>Votre carte, à jour depuis le comptoir.</h1>
       <p style={{ margin: `${p(4)} 0 0`, fontSize: "10.5pt", lineHeight: 1.45, color: GRIS }}>
         Un QR sur la table, votre carte sur le téléphone de vos clients. Un toucher, et c&apos;est en ligne — sans réimprimer.

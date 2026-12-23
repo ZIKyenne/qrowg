@@ -20,6 +20,12 @@ describe("contraste du tableau de bord (relevé v693)", () => {
     expect(lire("onboarding/OnboardingClient.tsx")).not.toContain('color: "#6E685E"')
   })
 
+  it("fiche A5 du kit (v694) : le sur-titre est en or foncé, l'or clair reste au décor", () => {
+    const src = lire("kit/KitClient.tsx")
+    expect(src).toContain('color: OR_TEXTE }}>Bars & restaurants')
+    expect(src).toContain('const OR_TEXTE = "#8C6C22"')
+  })
+
   it("réglages de bloc : le mode inactif est lu en --muted", () => {
     expect(lire("builder/BlockSettingsPanel.tsx")).toContain('color: mode === m ? "var(--ink-on-accent)" : "var(--muted)"')
   })
