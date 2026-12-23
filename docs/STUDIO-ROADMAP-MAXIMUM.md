@@ -398,7 +398,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 **H4 — Les plats au nom très long.** *(M, seul puis vous)*
 - Un plat long s'écrit plus petit que ses voisins. Deux essais abandonnés (même corps pour tous : 55 cas perdants ; trois lignes : 57 titres sous 95 %). Piste restante : tronquer proprement à deux lignes avec une alerte dans l'éditeur (« Ce nom est long : il s'écrit plus petit ») — le défaut devient un conseil.
 
-**H5 — Un plancher de lisibilité, vérifié par un banc.** *(M, seul)* — **fait en partie, v652** (textes d'information et heures des programmes ; colonnes de liste — dates, jours, plats — pas encore ; à valider à l'œil)
+**H5 — Un plancher de lisibilité, vérifié par un banc.** *(M, seul)* — **fait, v652 + v654** (informations v652 ; colonnes de liste — dates, jours, plats, heures, prix — v654 ; à valider à l'œil)
 - Relevé : les textes secondaires descendent à 20-22 px sur un post de 1080 (« Entrée libre », heure d'un programme, étiquette). Fixer 24 px comme plancher pour toute information utile, par la règle « la meilleure des deux » (jamais au prix de plus de 5 % du titre, votre décision du 18 déc.).
 - Un banc sur 80 styles × 14 annonces × 5 formats qui échoue sous le plancher : le défaut ne peut plus revenir.
 
