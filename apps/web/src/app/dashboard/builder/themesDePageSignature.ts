@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les vingt-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trente-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -261,5 +261,87 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     border: "rgba(17,17,17,0.9)",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
     bgMode: "solid",
+  },
+
+  // ── Collection Ateliers (v708) : une page pour chacun des huit styles d'affiche de v707.
+  sig_scrapbook: {
+    name: "Scrapbook", category: "QRowg Signature", emoji: "📎", tags: ["signature","carnet","collage","crème","assorti studio"],
+    bg: "#E9E2D3", surface: "#FBF8F1", primary: "#9E3A36", accent: "#2F6E7C",
+    text: "#2A2622", muted: "#514A42",
+    border: "rgba(42,38,34,0.14)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 6,
+  },
+
+  sig_neobrut: {
+    name: "Néo-brut", category: "QRowg Signature", emoji: "🟪", tags: ["signature","néo-brutal","crème","violet","assorti studio"],
+    bg: "#FFF1CC", surface: "#FFFFFF", primary: "#4B2FE0", accent: "#C43A1A",
+    text: "#111111", muted: "#45433D",
+    border: "rgba(17,17,17,0.9)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
+  sig_plaque: {
+    name: "Plaque", category: "QRowg Signature", emoji: "🪧", tags: ["signature","plaque émaillée","cobalt","rue","assorti studio"],
+    bg: "#1D3E8F", surface: "#27499C", primary: "#F2D16B", accent: "#FFFFFF",
+    text: "#FFFFFF", muted: "#D3DCF1",
+    border: "rgba(255,255,255,0.35)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_vignette: true, vignette_intensity: 30,
+  },
+
+  sig_laureat: {
+    name: "Lauréat", category: "QRowg Signature", emoji: "🏅", tags: ["signature","médaille","bleu nuit","or","assorti studio"],
+    bg: "#121F42", surface: "#1D2E52", primary: "#D9A93F", accent: "#E8D29B",
+    text: "#F5EFE0", muted: "#C3BEB0",
+    border: "rgba(217,169,63,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#121F42,#17264D)",
+    effect_glow: true, glow_color: "#D9A93F", glow_intensity: 14, glow_size: 300,
+    effect_vignette: true, vignette_intensity: 50,
+  },
+
+  sig_instantane: {
+    name: "Instantané", category: "QRowg Signature", emoji: "📸", tags: ["signature","photo","souvenirs","gris chaud","assorti studio"],
+    bg: "#E6E2DB", surface: "#FFFFFF", primary: "#A9351F", accent: "#24617F",
+    text: "#222222", muted: "#4A4641",
+    border: "rgba(34,34,34,0.12)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 5,
+  },
+
+  sig_glitch: {
+    name: "Glitch", category: "QRowg Signature", emoji: "📺", tags: ["signature","techno","noir","cyan","magenta","assorti studio"],
+    bg: "#0A0A0C", surface: "#17171C", primary: "#00E1F0", accent: "#FF3D93",
+    text: "#F5F5F7", muted: "#B8B8C0",
+    border: "rgba(0,225,240,0.25)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 6,
+    effect_glow: true, glow_color: "#FF3D93", glow_intensity: 18, glow_size: 280,
+  },
+
+  sig_bento: {
+    name: "Bento", category: "QRowg Signature", emoji: "🍱", tags: ["signature","tuiles","minimal","bleu","assorti studio"],
+    bg: "#ECEAE4", surface: "#FFFFFF", primary: "#3048C9", accent: "#9A5B00",
+    text: "#17171A", muted: "#4E4E55",
+    border: "rgba(23,23,26,0.08)",
+    fontDisplay: "Inter", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
+  sig_relief: {
+    name: "Relief", category: "QRowg Signature", emoji: "⛰️", tags: ["signature","randonnée","sauge","rouille","assorti studio"],
+    bg: "#E6ECE2", surface: "#F4F7F1", primary: "#2C5A43", accent: "#A84B24",
+    text: "#1B2A21", muted: "#435249",
+    border: "rgba(27,42,33,0.12)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 4,
   },
 }
