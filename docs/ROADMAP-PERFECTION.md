@@ -438,6 +438,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **Vérification après v695-696 :** suite complète verte (705 fichiers, 11 753 tests), build réussi, page publique à 183 Ko gzip (plafond 197).
 
+**v697 — Thèmes : une marge de contraste, et des couleurs lisibles sur leur propre teinte** (décision tranchée le 23 déc.). La sonde croisée (6 modèles × 25 thèmes) comptait 511 textes entre 3,7 et 4,49:1 : à 4,5 tout juste sur le fond nu, la couleur atténuée et l'accent passaient dessous dès qu'une carte teintait le fond. Les thèmes prédéfinis de l'éditeur portent maintenant `muted` (122 thèmes) et `primary` (36) à 5:1 sur fond et surface, même teinte (clarté seule, de 1 à 4 points) ; un test garde la marge. `couleurLisible` gagne `voile` et `teinteLisible`, branchés sur le titre de l'encadré (« Annulation » 3,8:1), la pastille des cartes empilées (« Le plus demandé » 4,0:1) et « Aujourd'hui » des horaires (4,47:1). Revérifié au navigateur : 511 → 0 hors emojis. Les couleurs choisies par le client restent les siennes : le produit l'avertit (`themeLisible`), il ne les corrige pas.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
