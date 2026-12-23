@@ -37,6 +37,7 @@ import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, RE
 import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
+import { qrDesTirages, mettreEnPauseLesTirages } from "@/lib/studio/tirages"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 import { refusDesMedias } from "@/lib/studio/medias"
 export type { EtatProjetVu } from "./ecriture"
@@ -589,6 +590,7 @@ export async function supprimerProjet(projetId: string): Promise<{ ok: true } | 
   const { data: ex, error: lecture } = await e.admin.from("studio_exports").select("chemin").eq("projet_id", p.id)
   if (lecture) return REFUS_RESEAU
   const chemins = [...new Set(((ex ?? []) as { chemin: string | null }[]).map(x => x.chemin).filter((c): c is string => !!c))]
+  const tirages = await qrDesTirages(e.admin, p.id)
   // J8 : la ligne d'abord. Si la base échoue, l'annonce reste entière (fichiers compris) ; si c'est le stockage,
   // il ne reste que des fichiers que plus personne ne voit — le suivi des erreurs le dit.
   const { data, error } = await e.admin.from("studio_projets").delete().eq("id", p.id).eq("user_id", p.user_id).select("id")
@@ -597,6 +599,8 @@ export async function supprimerProjet(projetId: string): Promise<{ ok: true } | 
     const { error: stockage } = await e.admin.storage.from(BUCKET).remove(chemins)
     if (stockage) await signaler(e.admin, "suppression : fichiers restés au stockage", `${chemins.length} fichier(s)`)
   }
+  // K2 : le QR de l'affiche ne sert plus — en pause, hors quota (après la suppression, jamais avant).
+  if (!(await mettreEnPauseLesTirages(e.admin, p.user_id, tirages))) await signaler(e.admin, "suppression : QR d'affiche resté actif", `${tirages.length} QR`)
   revalidatePath("/dashboard/studio")
   return { ok: true }
 }

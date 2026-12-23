@@ -119,3 +119,39 @@ export function phraseDeLAffiche(a: AfficheSuivie, jour: (iso: string) => string
   if (a.scans <= 0) return "Cette affiche a son propre QR. Aucun scan pour l'instant."
   return `Cette affiche a son propre QR : ${a.scans} scan${a.scans > 1 ? "s" : ""}${depuis}.`
 }
+
+/**
+ * K2 (décision 17) : une annonce supprimée n'a plus d'affiche à suivre — son QR passe EN PAUSE et sort du
+ * quota (seuls les QR actifs comptent). Lu AVANT la suppression (la ligne de tirage part avec l'annonce),
+ * mis en pause APRÈS : une suppression ratée ne coupe jamais une affiche vivante.
+ * Motif « manual » : la réconciliation de plan ne réveille jamais ce QR. Rien n'est supprimé : l'historique
+ * des scans reste, et le gérant peut le réactiver depuis la liste de ses QR.
+ */
+export const MESSAGE_AFFICHE_RETIREE = "Cette affiche n'est plus en service."
+
+/** Les QR d'affiche d'une création. Table absente ou erreur : aucun (jamais bloquant). */
+export async function qrDesTirages(admin: Base, projetId: string): Promise<string[]> {
+  try {
+    const { data, error } = await admin.from("studio_tirages").select("qr_code_id").eq("projet_id", projetId)
+    if (error || !Array.isArray(data)) return []
+    return [...new Set((data as { qr_code_id: string | null }[]).map(t => t.qr_code_id).filter((id): id is string => !!id))]
+  } catch {
+    return []
+  }
+}
+
+/** Met en pause les QR ACTIFS parmi `ids`. Rend true si la base a répondu sans erreur. */
+export async function mettreEnPauseLesTirages(admin: Base, userId: string, ids: readonly string[]): Promise<boolean> {
+  if (!ids.length) return true
+  try {
+    const viser = (patch: Record<string, unknown>) =>
+      admin.from("qr_codes").update(patch).in("id", [...ids]).eq("user_id", userId).eq("status", "active")
+    const { error } = await viser({ status: "paused", paused_reason: "manual", pause_message: MESSAGE_AFFICHE_RETIREE })
+    if (!error) return true
+    // Colonnes de motif absentes (migration ancienne) : la pause seule suffit à sortir du quota.
+    const { error: encore } = await viser({ status: "paused" })
+    return !encore
+  } catch {
+    return false
+  }
+}

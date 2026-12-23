@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest"
 
 vi.mock("server-only", () => ({}))
 
-import { AFFICHE_AU_QR_DE_LA_PAGE, nomDuTirage, phraseDeLAffiche, scansDeLAffiche, tiragesOuverts } from "./tirages"
+import { AFFICHE_AU_QR_DE_LA_PAGE, MESSAGE_AFFICHE_RETIREE, mettreEnPauseLesTirages, qrDesTirages, nomDuTirage, phraseDeLAffiche, scansDeLAffiche, tiragesOuverts } from "./tirages"
 
 // Un QR par affiche (v539) : ce qui se dit. La création du QR, son unicité et
 // ses replis se jouent au banc du moteur.
@@ -54,5 +54,61 @@ describe("K2 — le QR que l'aperçu de l'affiche doit montrer", () => {
 
   it("sans lieu demandé, rien n'est dit du QR (comportement d'avant)", async () => {
     expect(await scansDeLAffiche(base(QR), "proj")).toEqual({ scans: 3, depuis: "2026-12-03T10:00:00Z" })
+  })
+})
+
+describe("K2 — l'annonce supprimée : son QR d'affiche passe en pause, hors quota", () => {
+  type Appel = { table: string; patch?: Record<string, unknown>; filtres: [string, unknown][] }
+  /** Une base qui note chaque écriture et ses filtres ; `refus` = nombre de mises à jour refusées d'abord. */
+  const base = (lignes: unknown, refus = 0, erreurLecture = false) => {
+    const appels: Appel[] = []
+    return {
+      appels,
+      from: (table: string) => {
+        const a: Appel = { table, filtres: [] }
+        const q: Record<string, unknown> = {
+          select: () => q,
+          update: (patch: Record<string, unknown>) => { a.patch = patch; appels.push(a); return q },
+          eq: (c: string, v: unknown) => { a.filtres.push([c, v]); return q },
+          in: (c: string, v: unknown) => { a.filtres.push([c, v]); return q },
+          then: (ok: (r: unknown) => void) => {
+            if (a.patch) return ok({ error: refus-- > 0 ? { message: "colonne absente" } : null })
+            return ok(erreurLecture ? { data: null, error: { message: "relation absente" } } : { data: lignes, error: null })
+          },
+        }
+        return q
+      },
+    }
+  }
+
+  it("lit les QR d'affiche de la création, sans doublon ; table absente → aucun", async () => {
+    expect(await qrDesTirages(base([{ qr_code_id: "q1" }, { qr_code_id: "q1" }, { qr_code_id: null }, { qr_code_id: "q2" }]), "proj")).toEqual(["q1", "q2"])
+    expect(await qrDesTirages(base(null, 0, true), "proj")).toEqual([])
+  })
+
+  it("ne vise que les QR ACTIFS du propriétaire, en pause « manual » (la réconciliation de plan ne le réveille pas)", async () => {
+    const b = base([])
+    expect(await mettreEnPauseLesTirages(b, "u1", ["q1"])).toBe(true)
+    expect(b.appels).toEqual([{ table: "qr_codes", patch: { status: "paused", paused_reason: "manual", pause_message: MESSAGE_AFFICHE_RETIREE }, filtres: [["id", ["q1"]], ["user_id", "u1"], ["status", "active"]] }])
+  })
+
+  it("aucune affiche : aucune écriture ; colonnes de motif absentes : la pause seule", async () => {
+    const vide = base([])
+    expect(await mettreEnPauseLesTirages(vide, "u1", [])).toBe(true)
+    expect(vide.appels).toEqual([])
+    const ancienne = base([], 1)
+    expect(await mettreEnPauseLesTirages(ancienne, "u1", ["q1"])).toBe(true)
+    expect(ancienne.appels.map(a => a.patch)).toEqual([{ status: "paused", paused_reason: "manual", pause_message: MESSAGE_AFFICHE_RETIREE }, { status: "paused" }])
+    expect(await mettreEnPauseLesTirages(base([], 2), "u1", ["q1"])).toBe(false)
+  })
+
+  it("supprimerProjet lit les tirages AVANT de supprimer et les met en pause APRÈS", async () => {
+    const { readFileSync } = await import("node:fs")
+    const src = readFileSync(new URL("../../app/dashboard/studio/actions.ts", import.meta.url), "utf8")
+    const corps = src.slice(src.indexOf("export async function supprimerProjet"))
+    const lire = corps.indexOf("qrDesTirages("), supprimer = corps.indexOf('from("studio_projets").delete()'), pause = corps.indexOf("mettreEnPauseLesTirages(")
+    expect(lire).toBeGreaterThan(0)
+    expect(lire).toBeLessThan(supprimer)
+    expect(pause).toBeGreaterThan(supprimer)
   })
 })
