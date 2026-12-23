@@ -303,3 +303,25 @@ describe("affiche de porte : la date d'effet tient sur sa ligne", () => {
     }
   })
 })
+
+describe("un dessin garde ses proportions — le fichier dessine ce que montre l'aperçu", () => {
+  // Le navigateur garde les proportions d'un tracé (`preserveAspectRatio` par défaut) ; satori, qui fait le
+  // FICHIER, l'étirait : une vague de 18 × 1 devenait de hautes arches, sous le nom et la mention sanitaire
+  // (Marée, Plage, Égée). Le rendu pose donc lui-même la taille du tracé, à ses proportions.
+  it("tous les modèles, tous les formats : chaque tracé non carré est rendu à ses proportions", () => {
+    let vus = 0
+    for (const m of MODELES) for (const f of m.formats) {
+      const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "Le Comptoir" }, RF)
+      const ecrases = s.elements.filter(e => e.genre === "dessin" && e.dessin && e.dessin.vbW !== e.dessin.vbH)
+      if (!ecrases.length) continue
+      const html = renderToStaticMarkup(createElement(RenduScene, { scene: s, largeur: 400, polices: POLICES_SERVEUR }))
+      for (const e of ecrases) {
+        const bloc = html.split(`data-element="${e.id}"`)[1]!
+        const [, w, h] = bloc.match(/<svg width="([\d.]+)" height="([\d.]+)"/)!
+        expect(Number(w) / Number(h), `${m.id}/${f}/${e.id}`).toBeCloseTo(e.dessin!.vbW / e.dessin!.vbH, 2)
+        vus++
+      }
+    }
+    expect(vus, "des vagues et des grilles de points sont bien passées").toBeGreaterThan(20)
+  }, 120_000)
+})

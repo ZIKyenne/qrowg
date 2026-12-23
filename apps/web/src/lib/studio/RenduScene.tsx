@@ -76,9 +76,14 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
         }
         if (e.genre === "dessin" && e.dessin) {
           const d = e.dessin
+          // Le tracé garde SES proportions, centré dans son cadre. Le navigateur le fait de lui-même
+          // (`preserveAspectRatio` par défaut), satori non : il étirait une vague de 18 × 1 en hautes
+          // arches dans le FICHIER, alors que l'aperçu montrait une ligne au pied de l'image — et ces
+          // arches passaient sous le nom et la mention sanitaire. La taille est donc posée ici, pour les deux.
+          const t = Math.min((e.w * k) / d.vbW, (e.h * k) / d.vbH)
           return (
             <div key={e.id} data-element={e.id} style={{ ...base, ...contour, alignItems: "center", justifyContent: "center", ...(e.opacite !== undefined ? { opacity: e.opacite } : {}), ...(e.rotation ? { transform: `rotate(${e.rotation}deg)` } : {}) }}>
-              <svg width={e.w * k} height={e.h * k} viewBox={`0 0 ${d.vbW} ${d.vbH}`}>
+              <svg width={d.vbW * t} height={d.vbH * t} viewBox={`0 0 ${d.vbW} ${d.vbH}`}>
                 {d.plein
                   ? <path d={d.chemin} fill={e.couleur} />
                   : <path d={d.chemin} fill="none" stroke={e.couleur} strokeWidth={d.trait} strokeLinecap="round" strokeLinejoin="round" />}
