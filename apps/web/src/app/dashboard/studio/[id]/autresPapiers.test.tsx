@@ -45,3 +45,27 @@ describe("un autre papier se télécharge sans quitter l'éditeur (v617)", () =>
     expect(hote.querySelectorAll("a[download]"), "le lien ne reste pas dans la page").toHaveLength(0)
   })
 })
+
+describe("C4 — le fichier d'imprimeur sans jargon", () => {
+  const geste = (nom: string) => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent?.trim() === nom)
+  it("une question d'abord (« Qui imprime ? »), puis le papier ; la phrase avant le clic, le détail replié", async () => {
+    await act(async () => { racine.render(<AutresPapiers projetId="p-1" version={3} depuis="" ferme={false} />) })
+    expect(hote.querySelector("[data-qui-imprime]")?.textContent).toMatch(/^Qui imprime \?/)
+    expect(geste("Moi")?.getAttribute("aria-pressed")).toBe("true")
+    expect(hote.querySelector("[data-autres-papiers]"), "Moi : les autres papiers").toBeTruthy()
+    expect(hote.querySelector("[data-pour-l-imprimeur]"), "pas deux rangées aux mêmes libellés").toBeNull()
+    await act(async () => { geste("Un imprimeur")!.click() })
+    expect(hote.querySelector("[data-autres-papiers]")).toBeNull()
+    expect(hote.querySelector("[data-pour-l-imprimeur]")).toBeTruthy()
+    expect(hote.textContent).toContain("Fichier à envoyer tel quel à votre imprimeur.")
+    const detail = hote.querySelector<HTMLDetailsElement>("[data-contenu-imprimeur]")!
+    expect(detail.open, "le détail technique est replié").toBe(false)
+    expect(detail.textContent).toMatch(/Ce que contient ce fichier[^]*300 points par pouce[^]*CMJN/)
+  })
+  it("en essai, « Un imprimeur » dit que le fichier reste à la formule", async () => {
+    await act(async () => { racine.render(<AutresPapiers projetId="p-1" version={3} depuis="" ferme={false} essai />) })
+    await act(async () => { geste("Un imprimeur")!.click() })
+    expect(hote.querySelector("[data-imprimeur-en-essai]")).toBeTruthy()
+    expect(hote.querySelector("[data-pour-l-imprimeur]")).toBeNull()
+  })
+})

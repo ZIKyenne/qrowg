@@ -25,6 +25,8 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
 }) {
   const [enCours, setEnCours] = useState<PapierId | null>(null)
   const [dit, setDit] = useState<{ papier: PapierId; phrase: string; erreur: boolean } | null>(null)
+  // C4 (v665) : une question d'abord — qui imprime ? — puis le papier. Le détail technique est replié.
+  const [qui, setQui] = useState<"moi" | "imprimeur">("moi")
 
   async function tirer(papier: PapierId) {
     setEnCours(papier)
@@ -34,7 +36,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
     if (!r || !r.ok) { setDit({ papier, phrase: r && !r.ok ? r.phrase : "Le fichier n'a pas pu être préparé. Réessayez.", erreur: true }); return }
     if (r.export.statut === "en_cours") { setDit({ papier, phrase: "Ce fichier est déjà en préparation. Réessayez dans un instant.", erreur: false }); return }
     if (r.export.statut !== "pret") { setDit({ papier, phrase: "Le fichier n'a pas pu être préparé. Réessayez.", erreur: true }); return }
-    setDit({ papier, phrase: PAPIERS[papier].aide, erreur: false })
+    setDit({ papier, phrase: PAPIERS[papier].imprimeur ? "fichier prêt, à envoyer tel quel à votre imprimeur." : PAPIERS[papier].aide, erreur: false })
     // v617 : un lien de téléchargement, pas une navigation — sur téléphone, le PDF ouvert à la place de
     // l'éditeur faisait quitter la création (le serveur compte le fichier de la même façon).
     const a = document.createElement("a")
@@ -54,12 +56,28 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
       {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 12.5, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
     </span>
   )
+  const petit = { fontSize: 12, color: "var(--muted)", marginTop: -4 }
   return (
     <>
-      {rangee("Autres papiers :", "L'affiche sur un autre papier", PAPIER_IDS.filter(p => !PAPIERS[p].imprimeur), { "data-autres-papiers": "" })}
-      {essai
-        ? <span data-imprimeur-en-essai style={{ fontSize: 12, color: "var(--muted)", marginTop: -4 }}>{REFUS_IMPRIMEUR_EN_ESSAI}</span>
-        : rangee("Pour l'imprimeur :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
+      <span role="group" aria-label="Qui imprime ?" data-qui-imprime style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", ...petit }}>
+        Qui imprime ?
+        {(["moi", "imprimeur"] as const).map(q => (
+          <LienGeste key={q} aria-pressed={qui === q} disabled={enCours !== null} onClick={() => { setQui(q); setDit(null) }}
+            style={qui === q ? { color: "var(--ink)", fontWeight: 600, textDecoration: "none" } : { color: "var(--muted)", fontWeight: 400 }}>{q === "moi" ? "Moi" : "Un imprimeur"}</LienGeste>
+        ))}
+      </span>
+      {qui === "moi"
+        ? rangee("Autres papiers :", "L'affiche sur un autre papier", PAPIER_IDS.filter(p => !PAPIERS[p].imprimeur), { "data-autres-papiers": "" })
+        : essai
+          ? <span data-imprimeur-en-essai style={petit}>{REFUS_IMPRIMEUR_EN_ESSAI}</span>
+          : <>
+              <span style={petit}>Fichier à envoyer tel quel à votre imprimeur.</span>
+              {rangee("Papier :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
+              <details data-contenu-imprimeur style={petit}>
+                <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>Ce que contient ce fichier</summary>
+                <span style={{ display: "block", fontSize: 12.5 }}>{PAPIERS.imp_a4.aide.replace(/^Fichier pour l'imprimeur : t/, "T")} L&apos;A3 est à environ 210 points par pouce : une affiche se lit de loin.</span>
+              </details>
+            </>}
     </>
   )
 }
