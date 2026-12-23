@@ -229,7 +229,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 **C5 — Les numéros de version sortent de l'interface.** *(S, seul)* — **fait, v663** (sauf la relecture des annonces d'alcool, liée à la question J13)
 - `PanneauPublier.tsx:120`, `DecisionsDuProjet.tsx:121`, `EditeurStudio.tsx:172, 313`. Ils restent dans « Versions… ».
 
-**C6 — Les libellés obscurs, un par un.** *(S, seul)*
+**C6 — Les libellés obscurs, un par un.** *(S, seul)* — **en partie, v669** (« Mettre à jour le QR » fait ; les mots attendent le lexique C1)
 - « le titre peut prendre la voix d'une autre », « Teinte du style », « Vérifier » sans objet (`PanneauPublier.tsx:235`), « créée à la main » (`StudioAccueil.tsx:248`), « Prêtes ou publiées » qui couvre aussi les annonces mises de côté.
 - Le QR périmé demande un contournement manuel (`PanneauStyle.tsx:110`) : un bouton « Mettre à jour le QR ».
 
@@ -240,7 +240,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - `ReglagesDuStudio.tsx:32, 50` : le mode « Préparer à la publication (pendant le pilote, seulement si activé pour vous) » peut être choisi sans effet. Le griser avec « bientôt », ou le retirer tant que la fonction est éteinte.
 - Un format décoché est barré et en pointillés (`:99-100`) : se lit « en erreur ». Pastille neutre, coche seule.
 
-**C9 — Une aide en contexte, pas un manuel.** *(M, seul)*
+**C9 — Une aide en contexte, pas un manuel.** *(M, seul)* — **fait, v668**
 - Un « ? » par onglet de l'éditeur, qui ouvre trois lignes : à quoi sert l'onglet, le geste le plus courant, le raccourci. L'aide clavier n'existe aujourd'hui que sous l'aperçu.
 
 ---
