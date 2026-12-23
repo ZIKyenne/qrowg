@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const SIGNATURE = ["monogramme", "bauhaus", "riso", "velours", "beton", "aurore", "terrazzo", "ligne-claire"]
 
 describe("la collection Signature (v698)", () => {
-  it("ferme la banque : quatre-vingt-huit styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("suit le commerce : huit styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_SIGNATURE.map(t => t.id)).toEqual(SIGNATURE)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(SIGNATURE)
-    expect(THEMES).toHaveLength(88)
+    expect(THEMES.map(t => t.id).slice(80, 88)).toEqual(SIGNATURE)
+    expect(THEMES.length).toBeGreaterThanOrEqual(88)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of SIGNATURE) {
       const t = themeDe(id)!

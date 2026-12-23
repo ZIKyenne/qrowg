@@ -113,6 +113,15 @@ export const EXEMPLES: Record<string, Exemple> = {
   aurore: E(["Yoga au lever du jour", "Tapis fournis, thé offert.", "8h", true], ["Bol açaï", "Granola maison, fruits frais.", "10 €"], ["Atelier méditation", "Brunch détox"], ["Carte de dix cours", "La onzième séance offerte."]),
   terrazzo: E(["Soirée all'italiana", "Cicchetti et musique au comptoir.", "18h30"], ["Pizza burrata", "Tomates confites, basilic.", "15 €"], ["Soirée gelato", "Dégustation d'espressos"], ["Pause gelato", "Deux boules, la troisième offerte."]),
   "ligne-claire": E(["Lancement de la collection", "Les créateurs seront présents.", "19h"], ["Flat white", "Lait d'avoine possible.", "4,50 €"], ["Rencontre design", "Atelier typographie"], ["Carte membre", "10 % toute l'année."]),
+  // ── La collection Avant-garde (v700)
+  "art-deco": E(["Bal des années folles", "Orchestre swing et tenue de rigueur.", "21h"], ["Sole meunière", "Pommes vapeur, beurre citronné.", "34 €"], ["Thé dansant", "Soirée charleston"], ["Le dîner du paquebot", "Trois plats, le café au salon."]),
+  sceau: E(["Atelier calligraphie", "Pinceaux et encre fournis.", "15h"], ["Ramen tonkotsu", "Bouillon mijoté douze heures.", "16 €"], ["Atelier origami", "Initiation aux sushis"], ["Le bento du samedi", "Le thé vert offert."]),
+  chrome: E(["Nuit future", "Deux DJ, lumières argent.", "23h"], ["Bubble tea mangue", "Perles de tapioca, lait d'avoine.", "6 €"], ["Tournoi rétro-gaming", "Soirée paillettes"], ["Pose d'ongles chromés", "La seconde main à moitié prix."]),
+  botanique: E(["Dîner sous la verrière", "Cinq plats du potager.", "20h"], ["Risotto aux herbes du jardin", "Petits pois, menthe, parmesan.", "21 €"], ["Atelier bouturage", "Marché aux plantes"], ["La carte du jardin", "Une infusion maison offerte."]),
+  lino: E(["Fournée du samedi", "Le levain sort du four à 7h.", "7h", true], ["Pain au levain", "Farine de meule, cuisson au bois.", "5 €"], ["Atelier linogravure", "Torréfaction en direct"], ["La carte du boulanger", "Le dixième pain offert."]),
+  constellation: E(["Nuit des étoiles", "Télescopes sur la terrasse.", "22h"], ["Daurade rôtie aux agrumes", "Purée de panais, noisettes.", "29 €"], ["Observation de la lune", "Concert au clair de lune"], ["Dîner à la belle étoile", "Le dessert offert sur la terrasse."]),
+  sorbet: E(["Goûter des enfants", "Ateliers cornets et maquillage.", "15h30"], ["Coupe trois sorbets", "Framboise, mangue, citron vert.", "7 €"], ["Atelier pâte à choux", "Anniversaire gourmand"], ["Le cornet du mercredi", "Une boule offerte pour deux."]),
+  manifeste: E(["Débat citoyen", "Entrée libre, micro ouvert.", "19h"], ["Soupe du jour solidaire", "Le pain du quartier inclus.", "6 €"], ["Lecture publique", "Assemblée du quartier"], ["Le carnet du lecteur", "Un livre offert pour trois achetés."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 
