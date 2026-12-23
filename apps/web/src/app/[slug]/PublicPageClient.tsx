@@ -387,7 +387,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
         {/* « Signaler ce contenu » (vague 2, pt 6) : sur CHAQUE page, branding retiré
             ou non — c'est une obligation d'hébergeur, pas une publicité. */}
         <p style={{ margin: 0, padding: showBranding ? "0 24px 28px" : "22px 24px 28px", textAlign: "center", fontFamily: theme.fontBody }}>
-          <a href={lienDeSignalement("page", page.slug)} rel="nofollow" style={{ display: "inline-flex", alignItems: "center", minHeight: 32, fontSize: 12, color: theme.muted, textDecoration: "underline", textUnderlineOffset: 3 }}>Signaler ce contenu</a>
+          <a href={lienDeSignalement("page", page.slug)} rel="nofollow" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 12, color: theme.muted, textDecoration: "underline", textUnderlineOffset: 3 }}>Signaler ce contenu</a>
         </p>
       </div>
     </div>

@@ -80,7 +80,7 @@ export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, no
   const [company, setCompany] = useState("")
   const [hp, setHp] = useState("") // honeypot anti-spam
   const [status, setStatus] = useState<"idle" | "sending" | "enregistre" | "courrier" | "error">("idle")
-  const inputStyle: any = { width: "100%", background: champ.fond, border: `1px solid ${champ.bordure}`, borderRadius: 9, padding: "11px 13px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box", fontFamily: "inherit" }
+  const inputStyle: any = { width: "100%", background: champ.fond, border: `1px solid ${champ.bordure}`, borderRadius: 9, minHeight: 44, padding: "11px 13px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box", fontFamily: "inherit" }
   // Quels champs ce formulaire demande, et sous quel libellé : une seule liste,
   // celle que lit aussi l'aperçu du builder. Les états restent nommés un par un —
   // c'est l'AFFICHAGE qui est mis en commun, pas le chemin de soumission.
@@ -165,7 +165,7 @@ export function LeadFormPublic({ block, pageId, ownerEmail, leadType, title, des
   const emailVal = emailKey ? (vals[emailKey] || "").trim() : ""
   const emailOk = !emailVal || !!adresseEmailValide(emailVal)
   const ready = !apercu && required.every(k => (vals[k] || "").trim()) && emailOk
-  const inputStyle: any = { width: "100%", background: champ.fond, border: `1px solid ${champ.bordure}`, borderRadius: 9, padding: "11px 13px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box", fontFamily: "inherit" }
+  const inputStyle: any = { width: "100%", background: champ.fond, border: `1px solid ${champ.bordure}`, borderRadius: 9, minHeight: 44, padding: "11px 13px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box", fontFamily: "inherit" }
   const submit = async () => {
     if (apercu) return // l'aperçu de l'éditeur n'envoie jamais rien
     // Honeypot rempli = bot -> on simule un envoi reussi sans rien enregistrer.

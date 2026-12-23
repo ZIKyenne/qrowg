@@ -28,12 +28,12 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
   // Contenu (onglets + produits de la section active) — commun aux 2 modes.
   const body = (
     <>
-      <div role="tablist" style={{ display: "flex", gap: 7, overflowX: "auto", padding: "0 0 12px", WebkitOverflowScrolling: "touch", scrollSnapType: "x proximity" }}>
+      <div role="tablist" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "0 0 12px", WebkitOverflowScrolling: "touch", scrollSnapType: "x proximity" }}>
         {sections.map((s, i) => {
           const on = i === Math.min(active, sections.length - 1)
           return (
             <button key={s.i} role="tab" aria-selected={on} onClick={() => setActive(i)}
-              style={{ scrollSnapAlign: "start", flexShrink: 0, padding: "7px 14px", borderRadius: 999, cursor: "pointer", fontFamily: FONT_B, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", transition: "background .15s, color .15s",
+              style={{ scrollSnapAlign: "start", flexShrink: 0, minHeight: 44, display: "inline-flex", alignItems: "center", padding: "7px 14px", borderRadius: 999, cursor: "pointer", fontFamily: FONT_B, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", transition: "background .15s, color .15s",
                 background: on ? G : "rgba(255,255,255,0.05)", color: on ? "#080808" : TEXT, border: on ? `1px solid ${G}` : "1px solid rgba(255,255,255,0.1)" }}>
               {s.title}{s.items.length > 0 && <span style={{ opacity: 0.6, marginLeft: 6, fontWeight: 600 }}>{s.items.length}</span>}
             </button>

@@ -244,7 +244,7 @@ export function CarteIllustreeVue({ content: c, u, blockId }: { content: Record<
       )}
 
       {String(c.allergen_note || "Oui") !== "Non" && (
-        <p style={{ margin: `${px(u, 14)}px 0 0`, color: u.MUTED, fontSize: px(u, 12), fontFamily: u.FONT_B, textAlign: "center" }}>
+        <p style={{ margin: `${px(u, 14)}px 0 0`, color: u.MUTED, fontSize: px(u, 13), fontFamily: u.FONT_B, textAlign: "center" }}>
           {L.mention}
         </p>
       )}

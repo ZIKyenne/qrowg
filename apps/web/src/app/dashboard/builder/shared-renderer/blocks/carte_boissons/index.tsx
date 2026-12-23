@@ -79,7 +79,7 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
           </tbody>
         </table>
       ))}
-      {c.note && <p style={{ margin: `${s(12)}px 0 0`, color: u.MUTED, fontSize: s(12), fontFamily: u.FONT_B, textAlign: "center" }}>{c.note}</p>}
+      {c.note && <p style={{ margin: `${s(12)}px 0 0`, color: u.MUTED, fontSize: s(13), fontFamily: u.FONT_B, textAlign: "center" }}>{c.note}</p>}
     </section>
   )
 }
