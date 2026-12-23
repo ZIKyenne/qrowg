@@ -24,7 +24,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
       {/* Lot v156 : ce bloc EST une navigation — des liens vers les sections de
           la page. Le dire permet d'y sauter directement, et de la passer. */}
       <nav aria-label="Sections de la page" style={{
-        display: "flex", gap: Math.round(7 * u.scale), justifyContent: flexAlign(align),
+        display: "flex", gap: Math.round(8 * u.scale), justifyContent: flexAlign(align),
         flexWrap: scroll ? "nowrap" : "wrap", overflowX: scroll ? "auto" : undefined,
         paddingBottom: scroll ? Math.round(4 * u.scale) : undefined,
       }}>

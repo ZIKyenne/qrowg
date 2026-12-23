@@ -205,7 +205,7 @@ export function CarteIllustreeVue({ content: c, u, blockId }: { content: Record<
           : <div aria-hidden="true" className="carte-recherche" style={{ display: "flex", alignItems: "center", opacity: 0.7 }}>{L.rechercher}</div>
         )}
         {!enRecherche && categories.length > 1 && (
-          <nav aria-label={L.rubriques} style={{ display: "flex", gap: px(u, 6), overflowX: "auto", scrollbarWidth: "none", paddingTop: px(u, 2) }}>
+          <nav aria-label={L.rubriques} style={{ display: "flex", gap: px(u, 8), overflowX: "auto", scrollbarWidth: "none", paddingTop: px(u, 2) }}>
             {categories.map(cat => {
               const on = active === cat.nom
               const contenu = <>{cat.nom}<span className="carte-pastille__compte">{cat.compte}</span></>
