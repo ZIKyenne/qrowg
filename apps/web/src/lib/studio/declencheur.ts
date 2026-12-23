@@ -14,7 +14,7 @@ import "server-only"
 import { after } from "next/server"
 import { createAdminClient } from "@/lib/supabase/server"
 import { studioPermis } from "./acces"
-import { apresPublication } from "./moteur"
+import { apresPublication, signaler } from "./moteur"
 
 /** Programme le traitement Studio ; renvoie le lien de suivi quand le compte a le Studio. */
 export async function signalerPublication(pageId: string, origine: "publication" | "ma-carte"): Promise<string | null> {
@@ -26,7 +26,9 @@ export async function signalerPublication(pageId: string, origine: "publication"
     if (!studioPermis(prof?.plan, process.env.STUDIO_ESSAI)) return null
     after(async () => { await apresPublication(createAdminClient(), pageId, origine) })
     return `/dashboard/studio?page=${encodeURIComponent(pageId)}`
-  } catch {
+  } catch (e) {
+    // J9 : la publication réussit quand même ; le suivi des erreurs, lui, l'apprend.
+    await signaler(undefined, "déclencheur", e)
     return null
   }
 }

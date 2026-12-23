@@ -247,7 +247,8 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
     }
     return await reussite(pub.mediaId)
   } catch (e) {
-    return await echec("La publication a été interrompue. Réessayez : le Studio vérifiera d'abord qu'elle n'est pas déjà partie.")
+    await signaler(admin, "publication Instagram interrompue", e)
+    return await echec("La publication a été interrompue. Réessayez : le Studio vérifiera d'abord qu'elle n'est pas déjà partie.", false)
   } finally {
     // L'adresse signée meurt dans dix minutes ; la copie, elle, part tout de suite.
     try { await admin.storage.from(BUCKET).remove([copie]) } catch { /* le filet de purge la retirera avec sa version */ }

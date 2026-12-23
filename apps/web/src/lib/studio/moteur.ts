@@ -40,7 +40,7 @@ import { declenchement, estPilote, preferencesLues, USAGES_ACTIFS, type Preferen
 import { FORMATS, type FormatId } from "./scene"
 import { evenement, noterEvenement } from "./mesures"
 import { surLaLigneLue } from "./verrou"
-import { COLONNES_PROJET, TENTATIVES_MAX, court, envDuServeur, planDe, signaler, type Base, type Dependances, type Env } from "./socle"
+import { COLONNES_PROJET, TENTATIVES_MAX, abandonne, court, envDuServeur, planDe, signaler, type Base, type Dependances, type Env } from "./socle"
 import { assurerExportsDuProjet, reprendreExports, type EtatExport } from "./rendus"
 // Ses appelants importent toujours d'ici : le socle et les rendus (J12) sont relayés tels quels.
 export { BUCKET, TENTATIVES_MAX, court, envDuServeur, envoyerParDefaut, planDe, signaler, type Dependances, type Env } from "./socle"
@@ -372,6 +372,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const ko = etats.filter(e => e.statut === "echec")
     const statut = !etats.length || !ko.length ? "termine" : ko.length === etats.length ? "echec" : "partiel"
     await admin.from("studio_jobs").update({ statut, erreur: ko[0]?.erreur ?? null, maj_le: new Date().toISOString() }).eq("id", tacheId)
+    if (statut !== "termine" && abandonne((t.tentatives ?? 0) + 1)) await signaler(admin, "préparation abandonnée", `${statut}, ${TENTATIVES_MAX} tentatives`)
     if (projets.length && acces === "complet") await preparerRecap(admin, tacheId, env, deps, false, now)
     // Le reste de la tâche redevient une proposition, une fois sa part automatique réussie.
     if (statut === "termine" && enAttente.length) {
@@ -382,6 +383,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
   } catch (e) {
     await admin.from("studio_jobs").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", tacheId)
     await signaler(admin, "préparation", e)
+    if (abandonne((t.tentatives ?? 0) + 1)) await signaler(admin, "préparation abandonnée", `échec, ${TENTATIVES_MAX} tentatives`)
     return { statut: "echec", projets: [] }
   }
 }

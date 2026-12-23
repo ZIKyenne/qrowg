@@ -23,6 +23,8 @@ export type EtapesDuPassage = {
   calendrier: () => Promise<{ proposes: number; prepares: number }>
   /** `jusqua` : instant (ms, horloge réelle) après lequel la reprise ne commence plus de tâche. */
   reprise: (jusqua: number) => Promise<number>
+  /** J9 : une étape en panne rejoint le suivi des erreurs (le nom de l'étape, jamais le contenu d'un commerce). */
+  signaler?: (etape: string, e: unknown) => Promise<unknown>
 }
 
 export type BilanDuPassage = {
@@ -40,7 +42,7 @@ export async function passerLeCron(etapes: EtapesDuPassage, debut: number, horlo
   const limite = debut + budget
   const b: BilanDuPassage = { groupes: 0, purges: 0, programmes: 0, reprises: 0, pannes: [], remises: [] }
   const tenter = async <T>(nom: string, f: () => Promise<T>): Promise<T | null> => {
-    try { return await f() } catch { b.pannes.push(nom); return null }
+    try { return await f() } catch (e) { b.pannes.push(nom); await etapes.signaler?.(nom, e).catch(() => {}); return null }
   }
   b.groupes = (await tenter("récapitulatifs", etapes.recaps))?.envoyes ?? 0
   b.purges = (await tenter("purge", etapes.purge)) ?? 0

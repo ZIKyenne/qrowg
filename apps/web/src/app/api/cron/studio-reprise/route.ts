@@ -13,7 +13,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { gardeCron } from "@/lib/gardeCron"
 import { noterPassage } from "@/lib/journalCron"
 import { envDeLaPublication, prolongerLesJetons } from "@/lib/studio/publication"
-import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre } from "@/lib/studio/moteur"
+import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre, signaler } from "@/lib/studio/moteur"
 import { passerLeCron, resumeDuPassage } from "@/lib/studio/passageDuCron"
 
 const TACHE = "cron/studio-reprise" as const
@@ -35,12 +35,14 @@ export async function GET(req: NextRequest) {
       // v536 : le programme du mois suivant.
       calendrier: () => programmesDuCalendrier(admin, new Date(), env, { max: 3 }),
       reprise: jusqua => reprendre(admin, new Date(), env, { max: 15, jusqua }),
+      signaler: (etape, e) => signaler(admin, `cron, ${etape}`, e),
     }, debut)
     const r = resumeDuPassage(b)
     await noterPassage(admin, TACHE, r.statut, r.detail, Date.now() - debut)
     return NextResponse.json({ ok: !b.pannes.length, reprises: b.reprises }, { status: b.pannes.length ? 500 : 200 })
   } catch (e: unknown) {
     // Chaque étape est déjà isolée (passageDuCron) : ici, ce qui entoure — l'environnement, la trace elle-même.
+    await signaler(admin, "cron", e)
     await noterPassage(admin, TACHE, "erreur", e instanceof Error ? e.message.slice(0, 200) : "erreur inconnue", Date.now() - debut)
     return NextResponse.json({ ok: false }, { status: 500 })
   }

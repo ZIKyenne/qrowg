@@ -44,11 +44,12 @@ export async function envoyerParDefaut(env: Env, payload: Record<string, unknown
   return { id: (r as any)?.data?.id ?? null, erreur: (r as any)?.error?.message ?? null }
 }
 
-export const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/\s+/g, " ").slice(0, 200)
+/** Une erreur en une ligne, pour une colonne `erreur` : J9 — une adresse e-mail (un refus du fournisseur cite souvent le destinataire) n'y est jamais recopiée. */
+export const court = (e: unknown) => String((e as any)?.message ?? e ?? "erreur").replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "<email>").replace(/\s+/g, " ").slice(0, 200)
 
 /** Une panne du Studio rejoint le suivi des erreurs (v513) : elle restait dans une
  *  colonne que personne ne lit. Une alerte par panne et par jour, sans contenu du commerce. */
-export const signaler = (admin: Base, ou: string, e: unknown) =>
+export const signaler = (admin: Base | undefined, ou: string, e: unknown) =>
   signalerErreur({ origine: "serveur", message: `Studio — ${ou} : ${court(e)}`, lieu: "lib/studio/moteur", genre: "studio" }, admin).catch(() => {})
 
 export async function planDe(admin: Base, userId: string): Promise<string | null> {
@@ -59,3 +60,5 @@ export async function planDe(admin: Base, userId: string): Promise<string | null
 export const COLONNES_PROJET = "id, user_id, page_id, usage, source_type, source_cle, revision_source, modele_id, modele_version, identite, faits_origine, faits, conflits, alertes, retouches, version, etat, a_confirmer, alcool, relu_version, maj_le"
 
 export const TENTATIVES_MAX = 4
+/** J9 : la dernière tentative a échoué — plus aucun filet ne reprendra ce travail. Le suivi le dit, une fois. */
+export const abandonne = (tentatives: number | null | undefined) => (tentatives ?? 0) >= TENTATIVES_MAX

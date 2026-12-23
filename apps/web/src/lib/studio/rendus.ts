@@ -19,7 +19,7 @@ import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { echecAttendu } from "./causeDEchec"
 import { enParallele } from "./enParallele"
-import { BUCKET, COLONNES_PROJET, TENTATIVES_MAX, court, envDuServeur, planDe, rendreParDefaut, signaler, type Base, type Dependances } from "./socle"
+import { BUCKET, COLONNES_PROJET, TENTATIVES_MAX, abandonne, court, envDuServeur, planDe, rendreParDefaut, signaler, type Base, type Dependances } from "./socle"
 
 /** J2 : deux rendus à la fois — chacun tient une image entière en mémoire. */
 export const RENDUS_SIMULTANES = 2
@@ -94,7 +94,10 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   } catch (e) {
     await admin.from("studio_exports").update({ statut: "echec", erreur: court(e), maj_le: new Date().toISOString() }).eq("id", id)
     await noterEvenement(admin, mesure("export_echoue"))
-    if (!echecAttendu(court(e))) await signaler(admin, `rendu ${format}`, e)
+    if (!echecAttendu(court(e))) {
+      await signaler(admin, `rendu ${format}`, e)
+      if (abandonne(tentative)) await signaler(admin, `rendu ${format} abandonné`, `${tentative} tentatives, plus de reprise`)
+    }
     return { format, ecran, statut: "echec", fichier: null, erreur: court(e) }
   }
 }

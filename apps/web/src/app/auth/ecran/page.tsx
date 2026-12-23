@@ -6,6 +6,7 @@ import { qrDeConfiance } from "@/lib/studio/destination"
 import { creationsDeLEcran, lienReconnu, lireLeLien, MINUTES_ENTRE_DEUX_LECTURES, SECONDES_PAR_ANNONCE } from "@/lib/studio/ecran"
 import { isoDuJour } from "@/lib/studio/faits"
 import { modele, sceneDuProjet } from "@/lib/studio/modeles"
+import { signaler } from "@/lib/studio/socle"
 import type { Scene } from "@/lib/studio/scene"
 import { BoucleEcran } from "./BoucleEcran"
 
@@ -37,7 +38,8 @@ export default async function PageEcran({ searchParams }: { searchParams: Promis
       const faits = p.faits?.qr && !qrDeConfiance(p.faits.qr, appUrl) ? { ...p.faits, qr: "" } : p.faits
       try { scenes.push(sceneDuProjet(m, format, faits, p.identite as never, (p.retouches ?? {}) as never, { aConfirmer: [] })) } catch { /* une annonce illisible ne vide pas l'écran */ }
     }
-  } catch {
+  } catch (e) {
+    await signaler(undefined, "écran du bar", e)
     // La lecture a raté : l'écran garde ce qu'il montrait (BoucleEcran), et relira dans dix minutes.
     scenes = []
     panne = true

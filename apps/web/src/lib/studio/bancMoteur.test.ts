@@ -387,6 +387,23 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(signalees.some(m => m.includes("Studio") && m.includes("rendu A4 indisponible"))).toBe(true)
   })
 
+  it("J9 : un rendu qui échoue à sa dernière tentative est dit abandonné, une fois", async () => {
+    await publier()
+    panneA4 = true
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    const id = base.studio_projets[0].id
+    const abandons = () => signalees.filter(m => m.includes("rendu a4 abandonné")).length
+    for (let i = 0; i < 6 && !abandons(); i++) {
+      const ex = base.studio_exports.find((x: any) => x.format === "a4")
+      if (ex) ex.maj_le = new Date(0).toISOString()
+      await assurerExport(admin, id, "a4", deps)
+    }
+    expect(base.studio_exports.find((x: any) => x.format === "a4")?.tentatives).toBe(4)
+    expect(abandons()).toBe(1)
+    expect(signalees.find(m => m.includes("abandonné"))).not.toMatch(/Comptoir|fermeture|24/i)
+  })
+
   it("le récapitulatif ne part qu'une fois, même relancé, et la clé d'idempotence est transmise", async () => {
     const prodEnv = { ...env, envoi: "1", resendKey: "re_test" }
     await apresPublication(admin, PAGE, "publication", prodEnv, deps)

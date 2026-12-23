@@ -22,6 +22,14 @@ function banc(couts: Partial<Record<keyof EtapesDuPassage, number>> = {}, pannes
 }
 
 describe("J7 : le passage quotidien du Studio ne perd plus sa fin", () => {
+  it("J9 : chaque étape en panne rejoint le suivi des erreurs, sous son nom ; un suivi en panne ne casse pas le passage", async () => {
+    const b = banc({}, ["purge", "reprise"])
+    const vues: string[] = []
+    const r = await passerLeCron({ ...b.etapes, signaler: async (etape, e) => { vues.push(`${etape} — ${(e as Error).message}`); throw new Error("suivi en panne") } }, 0, b.horloge)
+    expect(vues).toEqual(["purge — panne", "reprise — panne"])
+    expect(r.pannes).toEqual(["purge", "reprise"])
+    expect(r.groupes).toBe(2)
+  })
   it("le léger d'abord, le lourd ensuite ; la reprise reçoit la limite du budget", async () => {
     const b = banc()
     const r = await passerLeCron(b.etapes, 0, b.horloge)

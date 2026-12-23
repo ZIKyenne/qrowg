@@ -34,4 +34,8 @@ describe("causeDeLEchec (G1) : la cause d'un échec, en clair", () => {
     expect(echecAttendu("fetch failed")).toBe(false)
     expect(echecAttendu(null)).toBe(false)
   })
+
+it("J9 : une erreur notée ne recopie jamais une adresse e-mail (refus du fournisseur d'e-mails)", () => {
+  expect(court(new Error("Invalid `to` field: gerant.bar+essai@exemple.fr is not allowed"))).toBe("Invalid `to` field: <email> is not allowed")
+})
 })
