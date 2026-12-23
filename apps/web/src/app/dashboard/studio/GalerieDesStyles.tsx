@@ -13,6 +13,7 @@ import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
+import { phraseDeLaPageAssortie } from "@/lib/studio/pageAssortie"
 import { Badge } from "@/components/ui/Badge"
 import { Modal } from "@/components/ui/Modal"
 import { Input } from "@/components/ui/Input"
@@ -225,6 +226,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>{raison.startsWith("De saison") ? raison : `Conseillé pour votre page · ${raison}`}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
+        {phraseDeLaPageAssortie(c.id, c.nom) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{phraseDeLaPageAssortie(c.id, c.nom)}</p>}
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
           {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "secondary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>

@@ -1,0 +1,24 @@
+// pageAssortie.ts — le thème de page assorti à un style d'affiche (v706).
+//
+// Les trois collections du Studio (Signature, Avant-garde, Éditions) ont chacune leur thème de page dans
+// l'éditeur (catégorie « Signature QRowg », clés `sig_…`) : mêmes couleurs, même ton. La fiche d'un style le
+// dit, pour qu'un commerce ait une page et des affiches qui se répondent. Module PUR, sans le registre des
+// thèmes de page (trop lourd pour la galerie) : la correspondance est vérifiée par un test.
+
+const ASSORTIS = [
+  "monogramme", "bauhaus", "riso", "velours", "beton", "aurore", "terrazzo", "ligne-claire",
+  "art-deco", "sceau", "chrome", "botanique", "lino", "constellation", "sorbet", "manifeste",
+  "carte-postale", "memphis", "marbre", "faience", "vitrail", "origami", "contraste", "halo",
+] as const
+
+/** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
+export function themeDePageAssorti(styleId: string): string | null {
+  return (ASSORTIS as readonly string[]).includes(styleId) ? `sig_${styleId.replace(/-/g, "_")}` : null
+}
+
+/** La phrase de la fiche : où trouver le thème assorti dans l'éditeur. */
+export function phraseDeLaPageAssortie(styleId: string, nom: string): string | null {
+  return themeDePageAssorti(styleId) ? `Votre page peut porter le même style : dans l'éditeur, Thème → Signature QRowg → « ${nom} ».` : null
+}
+
+export const STYLES_ASSORTIS: readonly string[] = ASSORTIS
