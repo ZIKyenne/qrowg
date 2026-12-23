@@ -563,5 +563,22 @@ export function conseilsDeLisibilite(s: Scene): Alerte[] {
     const lu = corpsLu(e, Math.min(s.w, s.h))
     if (lu < CORPS_LISIBLE_MIN) conseils.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » fera ${Math.round(lu)} px : trop petit pour ${POUR[s.format] ?? "ce format"}. Raccourcissez-le.` })
   }
+  // H4 — dans une liste, une ligne trop longue s'écrit plus petit que ses voisines : le défaut devient un conseil.
+  const colonnes = new Map<string, { e: Scene["elements"][number]; lu: number }[]>()
+  for (const e of s.elements) {
+    const cle = e.genre === "texte" && e.lignes.length && !e.deborde ? /^(Ligne|Soirée) \d+ — (.+)$/.exec(e.libelle) : null
+    if (cle) colonnes.set(`${cle[1]} ${cle[2]}`, [...(colonnes.get(`${cle[1]} ${cle[2]}`) ?? []), { e, lu: corpsLu(e, Math.min(s.w, s.h)) }])
+  }
+  for (const lignes of colonnes.values()) {
+    if (lignes.length < 2) continue
+    const plusGrand = Math.max(...lignes.map(l => l.lu))
+    for (const { e, lu } of lignes) {
+      if (lu >= plusGrand * ECART_DES_VOISINES || conseils.some(c => c.element === e.id)) continue
+      conseils.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » s'écrit plus petit que les autres lignes (${Math.round(lu)} px contre ${Math.round(plusGrand)}) : son texte est long. Raccourcissez-le.` })
+    }
+  }
   return conseils
 }
+
+/** H4 — en dessous de 85 % du corps de ses voisines, une ligne de liste se voit plus petite. */
+export const ECART_DES_VOISINES = 0.85

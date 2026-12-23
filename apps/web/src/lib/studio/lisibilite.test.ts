@@ -33,3 +33,18 @@ describe("H6 — un conseil, pas un contrôle", () => {
     expect(controlesDeScene(scene("story", 1080, 1920, [texte("i", 14)]))).toEqual([])
   })
 })
+
+describe("H4 — la ligne au texte long, signalée", () => {
+  const ligne = (i: number, taille: number) => texte(`p${i}_nom`, taille, { libelle: `Ligne ${i} — plat` })
+  it("une ligne nettement plus petite que ses voisines est signalée, avec les deux corps ; un léger écart, rien", () => {
+    const a = petits(scene("post", 1080, 1350, [ligne(1, 40), ligne(2, 40), ligne(3, 30), texte("p1_prix", 30, { libelle: "Ligne 1 — prix" })]))
+    expect(a).toEqual([{ element: "p3_nom", niveau: "attention", phrase: "« Ligne 3 — plat » s'écrit plus petit que les autres lignes (30 px contre 40) : son texte est long. Raccourcissez-le." }])
+    expect(petits(scene("post", 1080, 1350, [ligne(1, 40), ligne(2, 36)]))).toEqual([])
+  })
+  it("une ligne déjà sous le plancher n'a qu'un conseil ; une ligne seule n'a pas de voisines", () => {
+    const a = petits(scene("post", 1080, 1350, [ligne(1, 40), ligne(2, 16)]))
+    expect(a).toHaveLength(1)
+    expect(a[0].phrase).toMatch(/fera 16 px/)
+    expect(petits(scene("post", 1080, 1350, [ligne(1, 30)]))).toEqual([])
+  })
+})
