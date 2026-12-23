@@ -259,7 +259,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
   - l'action dorée dans une barre fixe, toujours visible, au-dessus de la zone sûre.
 - Fait quand : sur 390 × 844 et 360 × 640, l'aperçu fait au moins 55 % de la hauteur et l'action dorée est entièrement visible sans défilement (mesuré par le relevé mobile instrumenté).
 
-**D2 — Toucher l'aperçu ne fait plus sauter la page.** *(S, seul)*
+**D2 — Toucher l'aperçu ne fait plus sauter la page.** *(S, seul)* — **fait, v658** (à essayer au doigt)
 - Constat : `EditeurStudio.tsx:471-473, 324` — depuis Publier ou Texte, un toucher bascule sur Style, ouvre « Retouches fines » et change la hauteur de l'aperçu.
 - Correction : hors de l'onglet Style, un toucher agrandit ; un toucher sur un texte, dans l'onglet Texte, met le focus dans son champ (c'est le geste attendu : « je touche ce que je veux changer »).
 
