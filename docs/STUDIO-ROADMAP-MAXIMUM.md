@@ -406,8 +406,8 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 - Le moteur connaît le corps réel de chaque texte. L'éditeur peut le dire : « Ce texte fera 18 px : trop petit pour une story. Raccourcissez-le. » C'est le conseil que donnerait un graphiste.
 
 **H7 — Les oddités relevées, à trancher une par une.** *(S chacune, vous à l'œil)* — **une corrigée, v685** : les vagues de Marée, Plage et Égée passaient sous le nom et la mention sanitaire, dans le FICHIER seulement (Tropique et les grilles de points étaient étirés aussi) (le rendu du fichier étirait tout tracé non carré ; l'aperçu, non). Le fichier dessine maintenant ce que montre l'aperçu, et un banc le vérifie sur tous les modèles.
-- Kraft en A4 : grand vide entre la tête et la liste.
-- Affiche brute en A4 : le titre touche le disque rouge du coin.
+- Kraft en A4 : grand vide entre la tête et la liste. *(revu le 23 déc. : pas reproduit avec un menu de six plats ; à revoir avec un menu court.)*
+- Affiche brute en A4 : le titre touche le disque rouge du coin. *(revu le 23 déc. : la fin de la première ligne du titre vient au ras du disque, sans le chevaucher ; à trancher sur l'image.)*
 - L'exemple « Match en direct » montré aux métiers sans bar.
 - Les textes et prix d'exemple des métiers (v580, v582) sont de ma main : à relire.
 
@@ -437,7 +437,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 ### Étape J — Performance et robustesse du serveur
 
-**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée, v643 pour les rendus par appel (budget de 40 s, le reste à l'ouverture)** **[à vérifier : la durée par défaut dépend du réglage du projet chez Vercel]**
+**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée, v643 pour les rendus par appel (budget de 40 s, le reste à l'ouverture)** **vérifié le 23 déc.** : les neuf points d'entrée qui fabriquent des fichiers déclarent 60 s (pages du Studio, actions, cron de reprise) ; `/api/studio/fichier` ne fait que servir un fichier déjà fait. Le réglage par défaut du projet ne s'applique donc à aucun rendu.
 - `maxDuration = 60` n'existe que sur la page d'une annonce et le cron. « Préparer depuis ma page » (cinq soirées × quatre formats = vingt rendus) part de l'accueil, sans durée déclarée. Une coupure laisse la tâche « en cours » dix minutes, sans message.
 - Correction : déclarer la durée ; borner le nombre de rendus par appel et laisser la suite à la reprise.
 
