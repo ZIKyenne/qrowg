@@ -453,7 +453,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 **J7 — Le cron ne perd plus sa fin.** *(M, seul)* — **fait, v642** `api/cron/studio-reprise/route.ts:26-33` : tout est en série dans 60 s ; un arriéré de rendus coupe avant les e-mails groupés, la purge et la trace. Un budget de temps par étape, les étapes légères d'abord.
 
-**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)*
+**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)* — **en partie, v656** (purge qui avance, suppression ligne d'abord ; restent les photos importées — règle à fixer — et les copies de publication, éteinte)
 - Chaque enregistrement fait une version ; la purge retire 40 fichiers par jour, tous comptes confondus (`ecriture.ts:147`, `moteur.ts:701`).
 - Les photos importées ne sont jamais supprimées ; les copies JPEG de publication échappent à la purge (`importerPhoto.ts:81`, `publication.ts:206, 253`).
 - La suppression d'une annonce retire les fichiers avant la ligne : si la base échoue, il reste une annonce sans fichiers (`actions.ts:476-478`).
