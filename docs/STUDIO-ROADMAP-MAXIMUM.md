@@ -792,7 +792,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**H4 — Les plats au nom très long.** *(M, seul puis vous)* — **conseil fait, v657** (la troncature à deux lignes reste à décider)
+**H4 — Les plats au nom très long.** *(M, seul puis vous)* — **fait, v657 (conseil) et v702 (coupe au corps des voisins, décision du 23 déc.)**
 
 - Un plat long s'écrit plus petit que ses voisins. Deux essais abandonnés (même corps pour tous : 55 cas perdants ; trois lignes : 57 titres sous 95 %). Piste restante : tronquer proprement à deux lignes avec une alerte dans l'éditeur (« Ce nom est long : il s'écrit plus petit ») — le défaut devient un conseil.
 
@@ -1048,7 +1048,7 @@ Sans cela, « parfait » reste mon avis.
 
 
 
-**M6 — Le banc de lisibilité des visuels.** *(M, seul)* Voir H5. — **fait, v677** (cliquet par format sur les 6 formats ; le carré porte 447 informations sous 24 px, dont 312 noms et prix de plats d'un menu dense : combien de plats un carré peut montrer est à décider)
+**M6 — Le banc de lisibilité des visuels.** *(M, seul)* Voir H5. — **fait, v677** (cliquet par format sur les 6 formats ; le carré porte 447 informations sous 24 px, dont 312 noms et prix de plats d'un menu dense : combien de plats un carré peut montrer : tranché le 23 déc., v702 — l'affiche en porte 6 au plus, le reste de l'ardoise est écrit sous le menu)
 
 
 
