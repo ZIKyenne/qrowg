@@ -4,6 +4,7 @@ import { PLANS } from "@/lib/plans"
 import type { Pilotage } from "@/lib/pilotage"
 import { dureeLisible, type Mediane, type MesuresParcours, type MesuresStudio, type Part } from "@/lib/studio/mesures"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
+import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
 
 const MUTED = "var(--muted)"
 const LIBELLE_SUPPORT: Record<string, string> = { story: "story", post: "post", rappel: "rappel", a4: "affiche A4", affiche: "affiche" }
@@ -34,7 +35,31 @@ function Parcours({ p }: { p: MesuresParcours }) {
 
 const cellule = { padding: "10px 12px", borderBottom: "1px solid var(--line)", fontSize: 14, textAlign: "left" as const }
 
-export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours }) | "absente" | "erreur" | null }) {
+/** M3 (v670) : les créations de chaque semaine — préparées, puis téléchargées, puis déclarées publiées. */
+function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
+  const part = (a: number, sur: number) => (sur ? ` (${Math.round((a / sur) * 100)} %)` : "")
+  return (
+    <>
+      <h3 style={{ fontSize: 14, margin: "12px 0 4px", color: "var(--ink)" }}>Semaine par semaine</h3>
+      <table data-par-semaine style={{ borderCollapse: "collapse", width: "100%", maxWidth: 640 }}>
+        <thead><tr>{["Semaine du", "Visuels préparés", "Téléchargés", "Déclarés publiés"].map(t => <th key={t} scope="col" style={{ ...cellule, color: MUTED, fontWeight: 600 }}>{t}</th>)}</tr></thead>
+        <tbody>
+          {semaines.map(s => (
+            <tr key={s.semaine}>
+              <th scope="row" style={{ ...cellule, fontWeight: 600 }}>{new Date(`${s.semaine}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}</th>
+              <td style={cellule}>{s.preparees}</td>
+              <td style={cellule}>{s.telechargees}{part(s.telechargees, s.preparees)}</td>
+              <td style={cellule}>{s.publiees}{part(s.publiees, s.preparees)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>Une création compte dans la semaine de son premier visuel préparé ; la dernière semaine est encore incomplète.</p>
+    </>
+  )
+}
+
+export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours; semaines?: SemaineDuParcours[] }) | "absente" | "erreur" | null }) {
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
@@ -109,6 +134,7 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
               </ul>
             )}
             {studio && typeof studio === "object" && studio.parcours && <Parcours p={studio.parcours} />}
+            {studio && typeof studio === "object" && studio.semaines && <ParSemaine semaines={studio.semaines} />}
             <p style={{ margin: "8px 0 0", fontSize: 12.5, color: MUTED }}>Le coût est donné en ressources, pas en euros : multipliez par le tarif d&apos;hébergement du moment. Aucun contenu d&apos;annonce n&apos;est enregistré.</p>
           </section>
 
