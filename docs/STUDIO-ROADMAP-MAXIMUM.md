@@ -371,7 +371,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **G6 — Un message de panne réseau unique et utile.** *(S, seul)* — **fait, v603** (phrase retenue : « La connexion n'a pas répondu. Vérifiez qu'elle est revenue, puis réessayez. » — elle ne promet pas que rien n'a été enregistré, la réponse ayant pu se perdre après l'écriture)
 - Sept endroits disent « Réessayez. » seul. Une constante : « Connexion interrompue : rien n'a été enregistré. Réessayez. »
 
-**G7 — L'import de photo montre où il en est.** *(S, seul)* — **en partie, v627** (étapes et annulation ; retirer une photo importée de la liste attend une vérification serveur : aucune création ne doit la porter)
+**G7 — L'import de photo montre où il en est.** *(S, seul)* — **fait, v627 + v676** (étapes et annulation ; « Retirer de mes photos » en v676, refusé au serveur si une création ou une version la porte)
 - `ChoixDeLaPhoto.tsx:44-52` : « Préparation de la photo… » puis « Envoi… », annulable ; une photo importée peut être retirée de la liste.
 
 **G8 — Le conflit entre deux écrans dit ce qui diffère.** *(M, seul)* — **fait, v628** (les écarts sont nommés ; ils ne sont pas montrés valeur par valeur)
