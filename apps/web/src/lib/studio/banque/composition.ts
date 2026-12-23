@@ -547,6 +547,12 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // égaux restent égaux. Une passe à part : si elle coupe un texte ou coûte trop au titre, les infos seules montent.
     if (plancherListes) { kA = auPlancher(kA, stA.taille * W); kB = auPlancher(kB, stB.taille * W) }
     plusPetiteInfo = Math.min(plusPetiteInfo, stA.taille * W * kA, stB.taille * W * kB)
+    // H1 : côte à côte, les heures se posent toutes à la même hauteur — sous le nom le plus haut de la rangée, pas
+    // sous le sien : un nom sur trois lignes ne fait plus descendre son heure plus bas que celles des autres colonnes.
+    // Mesure d'essai (déjà faite ligne à ligne plus bas) : elle ne compte pas comme une coupe de plus.
+    const avantRangee = coupes
+    const hauteurDesNoms = cote ? Math.max(...ids.map(({ b }) => (mesurer(textes?.[b] ?? "Nom de la soirée", stB, t.polices, wL * W, stB.taille * W * kB, LIGNES_DU_PLAT).h / H) * 1.04 + 0.004)) : 0
+    coupes = avantRangee
     const lignesPosees: { h: number; poser: (y: number, x0?: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       // La largeur d'une ligne : celle de sa colonne quand le menu en a deux.
       const w = wL
@@ -556,10 +562,11 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         const al = t.align === "left" ? "left" as const : "center" as const, stH = { ...stC, couleur: t.textes.cle.couleur, poids: 600 as const }
         const mA = mesurer(tA, stA, t.polices, w * W, stA.taille * W * kA, 1), mB = mesurer(tB, stB, t.polices, w * W, stB.taille * W * kB, LIGNES_DU_PLAT)
         const hA = (mA.h / H) * 1.04 + 0.006, hB = (mB.h / H) * 1.04 + 0.004, hC = (mesurer(tC || "21h", stH, t.polices, w * W, stH.taille * W * kC, 1).h / H) * 1.04
-        return { h: hA + hB + hC, poser: (y, xc = xL) => [
+        const hN = Math.max(hB, hauteurDesNoms)
+        return { h: hA + hN + hC, poser: (y, xc = xL) => [
           { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x: xc, y, w, h: hA, ...style(stA, kA), lignes: 1, align: al },
           { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: xc, y: y + hA, w, h: hB, ...style(stB, kB), lignes: LIGNES_DU_PLAT, align: al },
-          { id: c, libelle: `Soirée ${i} — heure`, genre: "texte", champ: c, siVide: "masquer", x: xc, y: y + hA + hB, w, h: hC, ...style(stH, kC), lignes: 1, align: al },
+          { id: c, libelle: `Soirée ${i} — heure`, genre: "texte", champ: c, siVide: "masquer", x: xc, y: y + hA + hN, w, h: hC, ...style(stH, kC), lignes: 1, align: al },
         ] }
       }
       if (t.liste === "colonnes" || !prog) {

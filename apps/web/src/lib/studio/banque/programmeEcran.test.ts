@@ -27,6 +27,22 @@ const chevauche = (a: { x: number; y: number; w: number; h: number }, b: typeof 
 const LARGES = THEMES.filter(t => !t.menuEnColonne)
 
 describe("le programme sur l'écran 16:9 (v588)", () => {
+  // H1 (v687) : un nom sur trois lignes à côté de noms courts ne fait plus descendre son heure plus bas que les autres.
+  it("côte à côte, toutes les heures à la même hauteur, quel que soit le nombre de lignes des noms", () => {
+    const MIXTE = ev([["2026-12-04", "Quiz", "20h"], ["2026-12-11", "Concert acoustique des Voisins du dessus et leurs invités surprise", "20h30"], ["2026-12-19", "Karaoké", "21h"]])
+    let vus = 0
+    for (const t of LARGES) for (const jeu of [MIXTE, LONG]) {
+      const s = scene(t.id, "paysage", jeu)
+      if (!coteACote(s)) continue
+      vus++
+      const heures = de(s, /^l\d_info$/), noms = de(s, /^l\d_titre$/)
+      for (const h of heures) expect(Math.abs(h.y - heures[0].y), t.id).toBeLessThan(0.5)
+      // L'heure reste sous son nom, jamais dessus.
+      for (const [i, h] of heures.entries()) expect(h.y, t.id).toBeGreaterThanOrEqual(noms[i].y + noms[i].h - 0.5)
+    }
+    expect(vus).toBeGreaterThan(10)
+  })
+
   it("les soirées côte à côte : alignées, de même largeur, dans l'écran, rien qui se chevauche", () => {
     let enColonnes = 0
     for (const t of LARGES) for (const jeu of [COURT, LONG, DEUX]) {
