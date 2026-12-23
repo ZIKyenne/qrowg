@@ -519,7 +519,7 @@ Sans cela, « parfait » reste mon avis.
 
 **M3 — Le parcours mesuré.** *(M, seul)* — **fait, v670** (sans événement « éditeur ouvert » : la naissance de la création → premier fichier en tient lieu) Les mesures existent (`mesures.ts`, v480). Après A1 (qui les fausse peut-être), un tableau : annonces créées → visuels préparés → téléchargés → marqués publiés, par semaine, et le temps entre l'ouverture de l'éditeur et le premier téléchargement.
 
-**M4 — Le relevé mobile instrumenté étendu au Studio.** *(M, seul)* — **fait, v671** (mesure, pas garde : D1 n'est pas fait ; aperçu à 30 % sur 390 × 844, 11 % sur 360 × 640, action dorée coupée sur le programme ; voisins < 8 px relevés sur l'accueil et les réglages) Votre commande de relevé mobile mesure les cibles, les débordements et les corps : y ajouter l'accueil, Créer et les trois onglets de l'éditeur, avec les seuils de D1 et D5.
+**M4 — Le relevé mobile instrumenté étendu au Studio.** *(M, seul)* — **fait, v671** (mesure, pas garde : D1 n'est pas fait ; aperçu à 30 % sur 390 × 844, 11 % sur 360 × 640, action dorée coupée sur le programme ; voisins < 8 px relevés sur l'accueil et les réglages — corrigés en v672, sauf les cases du calendrier) Votre commande de relevé mobile mesure les cibles, les débordements et les corps : y ajouter l'accueil, Créer et les trois onglets de l'éditeur, avec les seuils de D1 et D5.
 
 **M5 — Le banc des mots.** *(S, seul)* Voir C1.
 
