@@ -402,6 +402,10 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **Contrôle des v673 à v678, et v679** : la suite complète a trouvé une faute, dans v675 (D4). Le préchargement du partage abandonnait sa réponse par un drapeau écrit à la main, que la garde « réponse encore attendue » interdit. **v679** le fait passer par `attente()` (`lib/reponseAttendue`). Le reste est au vert : 698 fichiers sur 699, 11 711 tests sur 11 712, puis les tests du Studio et la garde après correction. Build passé, page publique à 182 Ko gzip.
 
+**v680 — Studio G2, fin : le serveur relit le poids d'une photo importée** (fait en autonomie). Le navigateur réduit la photo avant de l'envoyer, mais rien n'obligeait un client à passer par lui : une photo trop lourde entrait dans la création, et le fichier sortait sans elle. Le serveur lit maintenant le poids réel dans le stockage avant d'accepter la photo, au choix comme au retour à une version. Trop lourde, vide, ou retirée entre-temps : refusée, la phrase dit pourquoi et propose de l'importer de nouveau. Si le stockage ne répond pas, la saisie passe : le fichier dira sa raison à la fabrication.
+
+**v681 — Studio B2, fin : « ← Studio » attend que tout soit enregistré** (fait en autonomie). Depuis v590, ce qui attendait partait au moment de quitter l'éditeur. Mais si un envoi était déjà en route, ce qu'on avait tapé pendant ce temps restait hors du serveur. Le lien de retour attend maintenant : il affiche « Enregistrement, puis retour au Studio… », laisse finir l'envoi en cours, envoie le reste, puis part. Si le serveur refuse, le gérant reste sur l'éditeur pour lire pourquoi ; un second toucher part quand même. Au bout de 8 secondes sans réponse, on part (le brouillon du navigateur garde le texte).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.

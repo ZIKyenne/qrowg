@@ -162,7 +162,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Correction : remonter la saisie de Créer et l'état des Réglages dans `StudioAccueil` (ou garder les onglets montés et masqués) ; avertir avant de quitter des réglages modifiés.
 - Fait quand : un banc saisit, change d'onglet, revient, et retrouve la saisie.
 
-**B2 — Quitter l'éditeur envoie ce qui reste.** *(S, seul)* — **fait, v590 (le lien de retour n'attend pas encore la fin de l'envoi)**
+**B2 — Quitter l'éditeur envoie ce qui reste.** *(S, seul)* — **fait, v590 + v681** (le lien de retour attend la fin de l'envoi, ce qui a été tapé pendant un envoi en vol compris)
 - Constat : `useSauvegardeAuto.ts:56-65` — le minuteur de 2,5 s est effacé au démontage sans envoi ; la navigation interne (« ← Studio ») ne déclenche ni `beforeunload` ni `visibilitychange`.
 - Correction : envoyer au démontage, et faire attendre le lien de retour tant qu'il reste une modification.
 - Fait quand : un banc tape, quitte aussitôt, et trouve le texte en base.
@@ -355,7 +355,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `PanneauPublier.tsx:232-233`, `useFichiers.ts:15-16, 72-76` — la cause est chargée mais jamais affichée ; un échec de la préparation automatique est muet.
 - Correction : la cause en clair sous la ligne, traduite (photo illisible, délai dépassé, plafond atteint).
 
-**G2 — Une photo que le serveur ne peut pas lire fait échouer le fichier, pas disparaître la photo.** *(M, seul)* — **fait, v623 pour l'échec ; le contrôle du poids côté serveur à l'import reste à faire**
+**G2 — Une photo que le serveur ne peut pas lire fait échouer le fichier, pas disparaître la photo.** *(M, seul)* — **fait, v623 pour l'échec + v680 pour le poids relu par le serveur à l'import**
 - Constat : `rendreFichier.tsx:48-62, 71` — photo de plus de 6 Mo ou stockage lent : l'aperçu la montre, le fichier sort sans elle, marqué « prêt ».
 - Correction : échec avec la phrase « La photo n'a pas pu être chargée » ; contrôle du poids à l'import, côté serveur aussi.
 
