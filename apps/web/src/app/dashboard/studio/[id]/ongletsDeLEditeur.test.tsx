@@ -97,6 +97,22 @@ describe("C3 — un premier usage guidé, en trois phrases", () => {
   })
 })
 
+describe("C9 — une aide en contexte, par onglet", () => {
+  it("le « ? » ouvre trois lignes sur l'onglet ouvert, et suit l'onglet choisi", async () => {
+    await monter("programme")
+    const aide = () => hote.querySelector<HTMLElement>("[data-aide-onglet] [role=note]")
+    const q = () => hote.querySelector<HTMLButtonElement>("[data-aide-onglet] button")!
+    expect(aide()).toBeNull()
+    expect(q().getAttribute("aria-label")).toBe("Aide : onglet Publier")
+    await cliquer(q())
+    expect(q().getAttribute("aria-expanded")).toBe("true")
+    expect(aide()!.querySelectorAll("li")).toHaveLength(3)
+    expect(aide()!.textContent).toMatch(/Télécharger/)
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
+    expect(aide()!.textContent).toMatch(/Échap le lâche/)
+  })
+})
+
 describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
   const apercu = () => hote.querySelector<HTMLElement>("[data-geste-apercu]")!
   const onglet = () => hote.querySelector('[role="tablist"][aria-label="Réglages de la création"] [aria-selected="true"]')!.textContent
