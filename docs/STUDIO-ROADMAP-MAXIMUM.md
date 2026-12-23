@@ -395,7 +395,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 **H3 — Les stories calées en haut.** *(M, vous à l'œil)*
 - Certains styles (Marée…) laissent le tiers bas vide en story. Mesurer les 80 styles, puis centrer ou étirer ceux qui laissent plus d'un quart de la zone utile vide.
 
-**H4 — Les plats au nom très long.** *(M, seul puis vous)*
+**H4 — Les plats au nom très long.** *(M, seul puis vous)* — **conseil fait, v657** (la troncature à deux lignes reste à décider)
 - Un plat long s'écrit plus petit que ses voisins. Deux essais abandonnés (même corps pour tous : 55 cas perdants ; trois lignes : 57 titres sous 95 %). Piste restante : tronquer proprement à deux lignes avec une alerte dans l'éditeur (« Ce nom est long : il s'écrit plus petit ») — le défaut devient un conseil.
 
 **H5 — Un plancher de lisibilité, vérifié par un banc.** *(M, seul)* — **fait, v652 + v654** (informations v652 ; colonnes de liste — dates, jours, plats, heures, prix — v654 ; à valider à l'œil)
