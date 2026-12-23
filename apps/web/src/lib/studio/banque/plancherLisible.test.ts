@@ -9,6 +9,7 @@ import { USAGES_STUDIO } from "../preferences"
 import { MENTION_ALCOOL } from "../projets"
 import { DENSE_V529 } from "../annoncesDEssai.test-aide"
 import { PERTE_DU_TITRE_MAX, PLANCHER_INFO } from "./composition"
+import { FORMAT_IDS } from "../scene"
 
 // H5 — UN PLANCHER DE LISIBILITÉ, VÉRIFIÉ PAR UN BANC. Chaque composition est faite avec et sans le plancher
 // (24 px ramenés à 1080, hors titre) : celle qui a le plancher n'est gardée que si le titre n'y perd pas plus de 5 %.
@@ -78,5 +79,27 @@ describe("H5 — le plancher de lisibilité", () => {
     // Mesuré le 23 déc. (v654) : programme 404 → 0, menu 241 → 60 (168 avec les informations seules).
     expect(compte.programme.avec, JSON.stringify(compte)).toBe(0)
     expect(compte.menu.avec, JSON.stringify(compte)).toBeLessThan(compte.menu.sans * 0.4)
+  }, 600_000)
+
+  // M6 (v677) — LE BANC DE LISIBILITÉ DES VISUELS, en cliquet : tous les formats (pas seulement post et story),
+  // 80 styles × annonces denses ; par format, le nombre d'informations utiles sous 24 px (ramenés à 1080) ne
+  // peut que BAISSER. Mesuré le 23 déc. 2026. Ne jamais relever un plafond pour faire passer : s'il remonte,
+  // une composition a rétréci une information, et c'est ce que ce banc existe pour dire. Le carré est le
+  // gisement (le plus petit côté, le plus de texte par pixel).
+  it("cliquet par format : les informations sous 24 px ne remontent jamais", () => {
+    const PLAFONDS: Record<string, number> = { story: 88, rappel: 0, post: 62, a4: 82, carre: 447, paysage: 122 }
+    const compte: Record<string, number> = {}
+    for (const t of THEMES) for (const u of USAGES_STUDIO) {
+      const m = modele(`${t.id}-${u}`, u), jeu = DENSE[u]
+      if (!m || !jeu) continue
+      const fx = { ...jeu, nom: "Le Comptoir des Amis", adresse: "12 rue de Vesle, Reims" }
+      const textes = textesDesFaits(u, fx)
+      const encre = couleursDuModele(m, fx, RF), polices = jeuChoisi(m.polices ?? jeuDeLaPage(RF.police), undefined)
+      for (const f of FORMAT_IDS.filter(x => m.formats.includes(x))) {
+        compte[f] = (compte[f] ?? 0) + mesure(composer(f, m.disposition(f, undefined, { textes, police: RF.police }), textes, encre, {}, polices)).sous
+      }
+    }
+    expect(Object.keys(compte).sort(), "un format nouveau doit recevoir son plafond ici").toEqual(Object.keys(PLAFONDS).sort())
+    for (const [f, n] of Object.entries(compte)) expect(n, `${f} : ${n} informations sous 24 px (plafond ${PLAFONDS[f]})`).toBeLessThanOrEqual(PLAFONDS[f])
   }, 600_000)
 })
