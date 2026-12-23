@@ -523,7 +523,7 @@ Sans cela, « parfait » reste mon avis.
 
 **M5 — Le banc des mots.** *(S, seul)* Voir C1.
 
-**M6 — Le banc de lisibilité des visuels.** *(M, seul)* Voir H5.
+**M6 — Le banc de lisibilité des visuels.** *(M, seul)* Voir H5. — **fait, v677** (cliquet par format sur les 6 formats ; le carré porte 447 informations sous 24 px, dont 312 noms et prix de plats d'un menu dense : combien de plats un carré peut montrer est à décider)
 
 ---
 
