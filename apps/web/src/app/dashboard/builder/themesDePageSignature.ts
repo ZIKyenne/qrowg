@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les quarante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les quarante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -430,5 +430,81 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
     bgMode: "solid",
     effect_noise: true, noise_opacity: 5,
+  },
+  // La collection Escales (v718).
+  sig_bon: {
+    name: "Bon cadeau", category: "QRowg Signature", emoji: "🎁", tags: ["signature","cadeau","framboise","ruban","assorti studio"],
+    bg: "#FBEFE8", surface: "#FFFFFF", primary: "#A81F45", accent: "#D49A2A",
+    text: "#2B1B24", muted: "#5E4A55",
+    border: "rgba(168,31,69,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_solari: {
+    name: "Tableau des départs", category: "QRowg Signature", emoji: "🚉", tags: ["signature","voyage","gare","jaune","noir","assorti studio"],
+    bg: "#121417", surface: "#23272C", primary: "#FFC629", accent: "#5EC8F2",
+    text: "#F5F5F0", muted: "#B9BDC2",
+    border: "rgba(255,198,41,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.03, pattern_size: 22,
+  },
+  sig_apothicaire: {
+    name: "Apothicaire", category: "QRowg Signature", emoji: "🌿", tags: ["signature","savon","tisane","vert","parchemin","assorti studio"],
+    bg: "#EFE6D2", surface: "#F8F1E1", primary: "#2C5A41", accent: "#8E5F27",
+    text: "#1F2B23", muted: "#4B564D",
+    border: "rgba(44,90,65,0.26)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 4,
+  },
+  sig_tarot: {
+    name: "Tarot", category: "QRowg Signature", emoji: "🔮", tags: ["signature","voyance","astrologie","or","violet","assorti studio"],
+    bg: "#15123A", surface: "#211D4F", primary: "#E2B65A", accent: "#C9A2F0",
+    text: "#F6EEDC", muted: "#CFC7E3",
+    border: "rgba(226,182,90,0.3)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "stars",
+    pattern_color: "#E2B65A", pattern_opacity: 0.06, pattern_size: 40,
+  },
+  sig_partition: {
+    name: "Partition", category: "QRowg Signature", emoji: "🎼", tags: ["signature","musique","conservatoire","bordeaux","ivoire","assorti studio"],
+    bg: "#FAF7F0", surface: "#FFFFFF", primary: "#8C1C2B", accent: "#1F3A68",
+    text: "#1A1A1A", muted: "#55524C",
+    border: "rgba(26,26,26,0.16)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#1A1A1A", pattern_opacity: 0.04, pattern_size: 12,
+  },
+  sig_ballons: {
+    name: "Ballons", category: "QRowg Signature", emoji: "🎈", tags: ["signature","anniversaire","enfants","fuchsia","jaune","assorti studio"],
+    bg: "#FFF4D6", surface: "#FFFFFF", primary: "#C2255C", accent: "#1F7FB8",
+    text: "#2A1F3D", muted: "#5E5470",
+    border: "rgba(194,37,92,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "circles",
+    pattern_color: "#C2255C", pattern_opacity: 0.05, pattern_size: 46,
+  },
+  sig_noren: {
+    name: "Noren", category: "QRowg Signature", emoji: "🍜", tags: ["signature","japonais","udon","indigo","vermillon","assorti studio"],
+    bg: "#F2ECDF", surface: "#FFFFFF", primary: "#1E3A5F", accent: "#C23A2B",
+    text: "#1B1B1B", muted: "#57534A",
+    border: "rgba(30,58,95,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 4,
+  },
+  sig_egaliseur: {
+    name: "Égaliseur", category: "QRowg Signature", emoji: "🎚️", tags: ["signature","dj","électro","podcast","menthe","rose","assorti studio"],
+    bg: "#0D0B1E", surface: "#1A1733", primary: "#39E5B3", accent: "#FF4FA3",
+    text: "#F4F2FF", muted: "#B7B3D6",
+    border: "rgba(57,229,179,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+    effect_glow: true, glow_color: "#FF4FA3", glow_intensity: 10, glow_size: 320,
   },
 }
