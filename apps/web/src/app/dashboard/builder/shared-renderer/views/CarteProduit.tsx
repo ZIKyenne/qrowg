@@ -26,7 +26,7 @@ export function LignePrix({ u, prix, ancienPrix, remise, taille, marge }: { u: U
     <div style={{ display: "flex", alignItems: "center", gap: sz(u, 9), marginBottom: sz(u, marge) }}>
       {prix && <span style={{ color: u.G, fontSize: sz(u, taille), fontWeight: 700, fontFamily: u.FONT_D }}>{prix}</span>}
       {ancienPrix && <span style={{ color: u.MUTED, fontSize: sz(u, 13), textDecoration: "line-through", fontFamily: u.FONT_B }}>{ancienPrix}</span>}
-      {remise && <span style={{ background: "#EF4444", color: "#fff", borderRadius: 5, padding: `${sz(u, 2)}px ${sz(u, 7)}px`, fontSize: sz(u, 11), fontWeight: 800, fontFamily: u.FONT_B }}>{remise.label}</span>}
+      {remise && <span style={{ background: "#DC2626", color: "#fff", borderRadius: 5, padding: `${sz(u, 2)}px ${sz(u, 7)}px`, fontSize: sz(u, 11), fontWeight: 800, fontFamily: u.FONT_B }}>{remise.label}</span>}
     </div>
   )
 }

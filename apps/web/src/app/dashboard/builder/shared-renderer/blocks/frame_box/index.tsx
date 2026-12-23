@@ -2,7 +2,7 @@
 // frame_box — Cadre décoratif autour d'un titre et d'un texte. Quatre styles de bordure
 // (or, fine, double, coins) pour donner du relief à une information sans créer un bloc
 // métier dédié : mention légale, engagement, note du chef, promesse de la maison.
-import { alignOf, safeColor, textOnSurface } from "../../models/layoutStyle"
+import { alignOf, safeColor, textOnSurface, mutedOnSurface } from "../../models/layoutStyle"
 import { LayoutSurface } from "../../primitives/LayoutSurface"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -20,7 +20,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   const align = alignOf(c.align)
   const color = safeColor(c.frame_color, u.G)
   const text = textOnSurface(c, u.TEXT)
-  const muted = text === "#FFFFFF" ? "rgba(255,255,255,0.9)" : u.MUTED
+  const muted = mutedOnSurface(c, u.TEXT, u.MUTED)
   return (
     <LayoutSurface content={c} u={u} defaultPad="none" defaultRadius={0}>
       <div style={{ ...frameStyle(String(c.frame_style || "Or"), color, u), borderRadius: Math.round(14 * u.scale), padding: `${Math.round(20 * u.scale)}px ${Math.round(18 * u.scale)}px`, textAlign: align }}>

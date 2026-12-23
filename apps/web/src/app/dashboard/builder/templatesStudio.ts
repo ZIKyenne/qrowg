@@ -585,7 +585,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         cta_label: "Séance d'essai gratuite", cta_url: "#", height: "300", position: "Bas", align: "Gauche",
         overlay: "46", radius: "Aucun", edge: "Bord à bord",
       } },
-      marquee("Séance d'essai offerte, Sans engagement, Coach sur le plateau", "#6366F1"),
+      marquee("Séance d'essai offerte, Sans engagement, Coach sur le plateau", "#4F46E5"),
       { type: "big_statement", content: {
         text: "Venez essayer.\nOn en reparle après.", size: "Très grande", align: "Centre", fill: "Dégradé",
         weight: "Très gras", uppercase: "Oui", spacing: "Serré", pad: "Aéré", bg_type: "Aucun",

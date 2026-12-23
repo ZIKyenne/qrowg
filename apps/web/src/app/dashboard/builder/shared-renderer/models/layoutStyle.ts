@@ -1,4 +1,4 @@
-import { encreSur, ENCRE_CLAIRE } from "../../couleurLisible"
+import { encreSur, surFond, ENCRE_CLAIRE } from "../../couleurLisible"
 import { nombreLu, entierDuContenu } from "@/lib/nombreDuContenu"
 // layoutStyle.ts — Modèle PUR des réglages de mise en page partagés par les blocs « libres »
 // (vague Layout). Traduit des libellés utilisateur (français, tels qu'ils apparaissent dans
@@ -150,7 +150,28 @@ export function textOnSurface(c: Record<string, any> | null | undefined, themeTe
   const forced = safeColor((c || {}).text_color, "")
   if (forced) return forced
   if (kind === "image" || kind === "dégradé" || kind === "degrade" || kind === "gradient") return "#FFFFFF"
+  // v690 : sur une couleur unie choisie, le texte du thème pouvait disparaître (gîte : brun #8A7355 sous un texte
+  // brun, 1,23 : 1). L'encre suit le fond, en gardant sa teinte ; déjà lisible, elle ne bouge pas.
+  const fond = fondUni(c)
+  if (fond) return surFond(themeText, fond)
   return themeText
+}
+
+/** La couleur unie posée sous la section, quand c'en est une (« Couleur » avec une couleur valable). */
+function fondUni(c: Record<string, any> | null | undefined): string {
+  const kind = String((c || {}).bg_type ?? "").trim().toLowerCase()
+  return kind === "couleur" || kind === "color" ? safeColor((c || {}).bg_color, "") : ""
+}
+
+/**
+ * Le texte atténué d'une section, lisible sur son fond (v690). Blanc à 90 % sur une image ou un dégradé, comme
+ * avant ; sur une couleur unie, l'atténué du thème rendu lisible sur cette couleur — même quand le commerçant a
+ * choisi la couleur du texte : l'atténué, lui, reste un choix du produit.
+ */
+export function mutedOnSurface(c: Record<string, any> | null | undefined, themeText: string, themeMuted: string): string {
+  const fond = fondUni(c)
+  if (fond) return surFond(themeMuted, fond)
+  return textOnSurface(c, themeText) === "#FFFFFF" ? "rgba(255,255,255,0.9)" : themeMuted
 }
 
 // ── Liste d'items séparés par virgule ou retour à la ligne ───────────────────

@@ -28,7 +28,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         <p style={{ color: gradient ? "#FFFFFF" : fg, fontSize: Math.round(13.5 * u.scale), fontWeight: 700, margin: 0, fontFamily: u.FONT_B, textAlign: "center" }}>{c.text}</p>
         {c.cta_label && <SmartCta u={u} href={href} label={c.cta_label} style={{
           padding: `${Math.round(5 * u.scale)}px ${Math.round(12 * u.scale)}px`, borderRadius: 20,
-          background: outline ? color : fg === "#FFFFFF" ? "rgba(255,255,255,0.18)" : "rgba(0,0,0,0.14)", color: outline ? textOn(color) : gradient ? "#FFFFFF" : fg,
+          background: outline ? color : gradient ? "rgba(255,255,255,0.18)" : fg === "#FFFFFF" ? "rgba(0,0,0,0.2)" : "rgba(0,0,0,0.14)", color: outline ? textOn(color) : gradient ? "#FFFFFF" : fg,
           fontSize: Math.round(11.5 * u.scale), fontWeight: 700, textDecoration: "none", fontFamily: u.FONT_B, whiteSpace: "nowrap",
         }} />}
       </div>

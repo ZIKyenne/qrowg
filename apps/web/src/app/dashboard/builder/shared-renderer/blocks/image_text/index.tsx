@@ -3,7 +3,7 @@
 // réglable. Sur un écran étroit (< 380 px de conteneur) la mise en page reste lisible
 // grâce à un ratio minimum ; c'est la brique de base des présentations « à propos ».
 import { destinationUtile } from "../../../types"
-import { alignOf, safeImageUrl, textOnSurface, textOn } from "../../models/layoutStyle"
+import { alignOf, safeImageUrl, textOnSurface, mutedOnSurface, textOn } from "../../models/layoutStyle"
 import { LayoutSurface, SmartCta, SurfaceHeading } from "../../primitives/LayoutSurface"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -18,7 +18,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   const w = WIDTHS[String(c.image_width || "Moyenne")] || "44%"
   const align = alignOf(c.align, "left")
   const color = textOnSurface(c, u.TEXT)
-  const muted = color === "#FFFFFF" ? "rgba(255,255,255,0.9)" : u.MUTED
+  const muted = mutedOnSurface(c, u.TEXT, u.MUTED)
   const href = destinationUtile(String(c.cta_url || ""))
 
   return (

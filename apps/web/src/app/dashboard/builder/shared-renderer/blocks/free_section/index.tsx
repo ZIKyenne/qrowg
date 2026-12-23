@@ -4,7 +4,7 @@
 // C'est le bloc « couteau suisse » : il permet de composer une page entière sans
 // dépendre d'un bloc métier figé. Vue unique → parité éditeur/public par construction.
 import { destinationUtile } from "../../../types"
-import { alignOf, textOnSurface, clampInt, textOn } from "../../models/layoutStyle"
+import { alignOf, textOnSurface, mutedOnSurface, clampInt, textOn } from "../../models/layoutStyle"
 import { LayoutSurface, SmartCta, SurfaceHeading } from "../../primitives/LayoutSurface"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -13,7 +13,7 @@ import { porteQuelqueChose } from "../../models/misesEnPage"
 function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }) {
   const align = alignOf(c.align)
   const color = textOnSurface(c, u.TEXT)
-  const muted = color === "#FFFFFF" ? "rgba(255,255,255,0.9)" : u.MUTED
+  const muted = mutedOnSurface(c, u.TEXT, u.MUTED)
   const minH = clampInt(c.min_height, 0, 600, 0)
   const ctas: { label: string; href: string | null; primary: boolean }[] = []
   if (c.cta_label) ctas.push({ label: String(c.cta_label), href: destinationUtile(String(c.cta_url || "")), primary: true })
