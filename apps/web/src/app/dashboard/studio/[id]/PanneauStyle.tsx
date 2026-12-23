@@ -112,7 +112,13 @@ export function PanneauStyle(p: {
           <Switch label="Fond blanc (imprimante de bureau)" checked={p.faits.papier === "clair"} disabled={fige} onChange={v => p.photoEtQr({ papier: v ? "clair" : "" })} />
           <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
           {p.page && <Switch label="QR de votre page en bas de l'affiche" checked={!!p.faits.qr} disabled={fige || (!p.faits.qr && !p.page.publiee)} onChange={v => p.photoEtQr({ qr: v })} />}
-          {p.page && p.faits.qr && !p.page.qrAJour && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Ce QR ne mène plus à votre page telle qu&apos;elle est publiée. Désactivez-le puis réactivez-le pour le mettre à jour.</p>}
+          {/* C6 (v669) : un geste au lieu d'un contournement (désactiver puis réactiver). */}
+          {p.page && p.faits.qr && !p.page.qrAJour && (
+            <p role="alert" data-qr-perime style={{ margin: 0, fontSize: 13, color: "var(--warning)", display: "flex", gap: "4px 10px", alignItems: "center", flexWrap: "wrap" }}>
+              Ce QR ne mène plus à votre page telle qu&apos;elle est publiée.
+              <Button size="sm" variant="secondary" disabled={fige} onClick={() => p.photoEtQr({ qr: true })}>Mettre à jour le QR</Button>
+            </p>
+          )}
           {p.page && p.faits.qr && p.page.qrAJour && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{p.page.suivi ? "Le QR passe par QRowg : ses scans sont comptés dans vos statistiques." : "Le QR mène directement à votre page. Créez un QR de page pour compter les scans."}</p>}
           {p.page && !p.page.publiee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Publiez votre page pour pouvoir y ajouter le QR.</p>}
         </div>

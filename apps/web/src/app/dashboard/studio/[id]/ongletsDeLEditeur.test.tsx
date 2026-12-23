@@ -9,7 +9,7 @@ import { createRoot, type Root } from "react-dom/client"
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const actions = vi.hoisted(() => ({ relu: vi.fn() }))
+const actions = vi.hoisted(() => ({ relu: vi.fn(), photoEtQr: vi.fn(async () => null) }))
 // next/font n'existe qu'à la compilation Next : une police vide suffit ici.
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
@@ -17,7 +17,7 @@ vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string
 vi.mock("@/app/dashboard/studio/actions", () => ({
   marquerRelu: actions.relu,
   declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), enregistrerProjet: vi.fn(), genererExport: vi.fn(), marquerSupport: vi.fn(),
-  trancherConflit: vi.fn(), changerModeleDuProjet: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: vi.fn(),
+  trancherConflit: vi.fn(), changerModeleDuProjet: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: actions.photoEtQr,
   attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
 
@@ -110,6 +110,23 @@ describe("C9 — une aide en contexte, par onglet", () => {
     expect(aide()!.textContent).toMatch(/Télécharger/)
     await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
     expect(aide()!.textContent).toMatch(/Échap le lâche/)
+  })
+})
+
+describe("C6 — le QR périmé se met à jour d'un geste", () => {
+  it("« Mettre à jour le QR » redemande le QR de la page, sans passer par le désactiver", async () => {
+    const c = casDeLEditeur("pret")
+    const projet = { ...c.projet, faits: { ...c.projet.faits, qr: "https://qrowg.com/ancienne-adresse" } }
+    await act(async () => {
+      racine.render(<ToastProvider><EditeurStudio projet={projet} exports={c.exports} supports={c.supports} page={{ ...c.page, qrAJour: false }} aujourdhui={JOUR_DU_BANC} /></ToastProvider>)
+    })
+    await attendre()
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
+    await cliquer(bouton("Régler l'affiche A4 (fond, QR)"))
+    const alerte = hote.querySelector("[data-qr-perime]")
+    expect(alerte?.textContent).toMatch(/ne mène plus/)
+    await cliquer(bouton("Mettre à jour le QR"))
+    expect(actions.photoEtQr).toHaveBeenCalledWith(c.projet.id, expect.any(Number), { qr: true })
   })
 })
 
