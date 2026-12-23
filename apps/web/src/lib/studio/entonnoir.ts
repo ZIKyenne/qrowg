@@ -6,7 +6,7 @@
 // ont eu moins de temps). « Publié » reste une déclaration du gérant, pas une preuve.
 // Le temps entre l'ouverture de l'éditeur et le premier téléchargement n'a pas d'événement : la naissance de
 // la création → premier fichier (« Parcours ») en tient lieu. Module PUR.
-import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
+import { jourDuCommerce } from "@/lib/jourDuCommerce"
 import type { LigneEvenement } from "./mesures"
 
 export type SemaineDuParcours = { /** Le lundi de la semaine, jour français (AAAA-MM-JJ). */ semaine: string; preparees: number; telechargees: number; publiees: number }
@@ -15,8 +15,11 @@ const JOUR = 864e5
 
 /** Le lundi de la semaine française de cet instant. */
 export function lundiDe(d: Date): string {
-  const j = dateChezLeCommerce(d, FUSEAU_DEFAUT)
-  return new Date(j.getTime() - ((j.getUTCDay() + 6) % 7) * JOUR).toISOString().slice(0, 10)
+  // Le jour du commerce d'abord (jamais l'horloge UTC), puis on recule jusqu'au lundi sur le calendrier seul.
+  const [a, m, j] = jourDuCommerce(d).split("-").map(Number)
+  const l = new Date(Date.UTC(a, m - 1, j) - ((new Date(Date.UTC(a, m - 1, j)).getUTCDay() + 6) % 7) * JOUR)
+  const deux = (n: number) => String(n).padStart(2, "0")
+  return `${l.getUTCFullYear()}-${deux(l.getUTCMonth() + 1)}-${deux(l.getUTCDate())}`
 }
 
 export function entonnoirParSemaine(lignes: readonly LigneEvenement[], maintenant: Date, semaines = 4): SemaineDuParcours[] {

@@ -5,6 +5,8 @@ import type { Pilotage } from "@/lib/pilotage"
 import { dureeLisible, type Mediane, type MesuresParcours, type MesuresStudio, type Part } from "@/lib/studio/mesures"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
+import { pourcentage } from "@/lib/chiffresLisibles"
+import { dateLisible } from "@/lib/jourDuCommerce"
 
 const MUTED = "var(--muted)"
 const LIBELLE_SUPPORT: Record<string, string> = { story: "story", post: "post", rappel: "rappel", a4: "affiche A4", affiche: "affiche" }
@@ -37,7 +39,7 @@ const cellule = { padding: "10px 12px", borderBottom: "1px solid var(--line)", f
 
 /** M3 (v670) : les créations de chaque semaine — préparées, puis téléchargées, puis déclarées publiées. */
 function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
-  const part = (a: number, sur: number) => (sur ? ` (${Math.round((a / sur) * 100)} %)` : "")
+  const part = (a: number, sur: number) => (sur ? ` (${pourcentage(a, sur)})` : "")
   return (
     <>
       <h3 style={{ fontSize: 14, margin: "12px 0 4px", color: "var(--ink)" }}>Semaine par semaine</h3>
@@ -46,7 +48,7 @@ function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
         <tbody>
           {semaines.map(s => (
             <tr key={s.semaine}>
-              <th scope="row" style={{ ...cellule, fontWeight: 600 }}>{new Date(`${s.semaine}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}</th>
+              <th scope="row" style={{ ...cellule, fontWeight: 600 }}>{dateLisible(`${s.semaine}T12:00:00Z`)}</th>
               <td style={cellule}>{s.preparees}</td>
               <td style={cellule}>{s.telechargees}{part(s.telechargees, s.preparees)}</td>
               <td style={cellule}>{s.publiees}{part(s.publiees, s.preparees)}</td>
