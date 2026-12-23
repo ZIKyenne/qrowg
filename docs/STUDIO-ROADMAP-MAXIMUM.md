@@ -565,6 +565,21 @@ Les tailles sont des estimations de travail en autonomie, pas des engagements : 
 8. **Étape L** : quelles fonctions, dans quel ordre ? Ma recommandation : L1, L4, L2, L9, L7.
 9. Toujours en attente : les deux migrations, les drapeaux `STUDIO_*`, l'application Meta, l'accord pour le lot B, les trois affiches de référence, le compte d'essai Multi-sites.
 
+**Apparues depuis le 20 décembre** (mise à jour du 23) — chacune avec ma recommandation :
+
+10. **J13 — Légende seule sur une annonce d'alcool déjà relue** : faut-il relire de nouveau ? *Aujourd'hui : non.* Je recommande de garder « non » tant que la légende ne contient pas elle-même un mot d'alcool repéré (le repérage la lit déjà, v637).
+11. **M6 — Combien de plats un carré peut montrer.** Le carré porte 447 informations sous 24 px, dont 312 noms et prix d'un menu dense. *Je recommande* : au-delà de 8 plats, le carré montre les 8 premiers et « … et N autres sur la carte » ; l'affiche et la story gardent tout.
+12. **Cases du calendrier à 4 px l'une de l'autre** (seul écart sous 8 px du Studio). Les écarter ferait passer les cases sous 44 px à 360 px. *Je recommande* de les laisser, et de trancher avec la maquette E1.
+13. **D5 — Le `Badge` partagé à 11 px** touche toute l'application. *Je recommande* 12 px partout (13 px casse des pastilles étroites hors Studio) : un lot à part, avec relevé mobile de toute l'application.
+14. **H4 — Plats au nom très long** : tronquer à deux lignes (avec le conseil déjà affiché), ou laisser le corps baisser ? *Je recommande* la troncature, le nom entier restant dans l'éditeur.
+15. **E7 — « Mettre de côté / reprendre » une annonce** : une annonce mise de côté sort-elle des rappels et de l'écran de la salle ? *Je recommande* oui pour les deux, sans rien supprimer.
+16. **J8 — Les photos importées** : les retirer seules au bout de combien de temps sans usage ? *Je recommande* 90 jours sans création ni version qui les porte (le gérant peut déjà les retirer à la main, v676).
+17. **K2 — Un QR d'affiche compte-t-il dans le quota** après suppression de l'annonce ? *Je recommande* non : il passe en pause et ne compte plus.
+18. **K3 — L'essai avec filigrane** : durée et nombre d'annonces offertes. *Je recommande* 14 jours et 3 annonces.
+19. **J11 — Un membre de plusieurs équipes** : sélecteur d'espace, ou « son espace d'abord » ? *Je recommande* la règle (simple), le sélecteur seulement si un vrai cas se présente.
+20. **E9 — Fin de la démonstration** : quel texte et quelle formule sous un style ? *Je recommande* « Créer avec ce style — formule Multi-sites » vers la page des tarifs.
+21. **À essayer sur appareils** (fiche M1, sections 9 à 14) et **cinq séances avec des gérants** (protocole M2) : prêts.
+
 ---
 
 ## Annexe — d'où viennent les constats
