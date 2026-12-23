@@ -140,6 +140,15 @@ export const EXEMPLES: Record<string, Exemple> = {
   glitch: E(["Nuit techno", "Trois DJ, lumières stroboscopiques.", "23h"], ["Bao de minuit", "Porc laqué, pickles, coriandre.", "7 €"], ["Rave du dimanche", "Tournoi rétrogaming"], ["Entrée réduite", "Avant minuit, sur présentation."]),
   bento: E(["Démo des nouveautés", "Essayez avant d'acheter.", "14h"], ["Bento de la semaine", "Riz, saumon, légumes croquants.", "13 €"], ["Lancement nouveauté", "Conférence tech"], ["Diagnostic gratuit", "Sur tous les appareils."]),
   relief: E(["Rando au lever du jour", "Départ du parking du col.", "6h"], ["Sandwich du randonneur", "Pain de campagne, tomme, noix.", "8 €"], ["Sortie trail", "Nuit en bivouac"], ["Carte des sentiers", "Offerte avec le pique-nique."]),
+  // ── La collection Nuancier (v709)
+  verre: E(["Journée bien-être", "Soins express et thé offert.", "10h"], ["Bowl détox", "Quinoa, avocat, grenade.", "12 €"], ["Atelier soin du visage", "Masterclass maquillage"], ["Premier soin offert", "Pour toute nouvelle cliente."]),
+  enquete: E(["Murder party", "Qui a volé la recette ?", "20h"], ["Assiette de l'inspecteur", "Terrine, pickles, pain grillé.", "11 €"], ["Escape game géant", "Soirée polar"], ["Indice offert", "Une enquête gratuite pour six."]),
+  pellicule: E(["Nuit du court métrage", "Douze films, un seul vote.", "20h30"], ["Popcorn maison", "Caramel au beurre salé.", "4 €"], ["Ciné-débat", "Cycle noir et blanc"], ["Place à 5 €", "Le mardi, pour tous les films."]),
+  cassette: E(["Soirée mixtape", "Apportez vos cassettes.", "21h"], ["Hot-dog des années 80", "Saucisse fumée, oignons.", "7 €"], ["Roller disco", "Blind test des années 80"], ["Face B offerte", "Un deuxième jeu pour un acheté."]),
+  terminal: E(["Hackathon du week-end", "48 heures pour coder.", "9h"], ["Pizza du développeur", "Tomate, mozzarella, basilic.", "10 €"], ["Atelier Python", "LAN party"], ["Café à volonté", "Pour les inscrits au hackathon."]),
+  aquarelle: E(["Cours de peinture", "Pinceaux et papier fournis.", "14h"], ["Tarte aux fruits rouges", "Crème vanille, fraises.", "6 €"], ["Vernissage", "Atelier bouquet"], ["Le carnet offert", "Dès trois cours réservés."]),
+  vichy: E(["Grand pique-nique", "Apportez votre panier.", "12h"], ["Quiche de la ferme", "Lardons, comté, salade.", "9 €"], ["Marché fermier", "Concours de confitures"], ["Pot de confiture offert", "Dès 30 € d'achat."]),
+  indigo: E(["Atelier sashiko", "Broderie japonaise, fil fourni.", "15h"], ["Thé et wagashi", "Douceur de haricot rouge.", "7 €"], ["Expo textile", "Marché des créateurs"], ["Kit de broderie", "Offert au deuxième atelier."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 

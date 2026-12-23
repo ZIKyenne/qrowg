@@ -265,7 +265,7 @@ const bento: Theme = {
     etiquette: ST("corps", 0.028, "primaire", { majuscules: true, espacement: 0.06, poids: 600 }),
     hero: ST("titre", 0.094, "texte", { interligne: 1.0 }),
     titre: ST("titre", 0.054, "texte"),
-    cle: ST("corps", 0.036, "surface", { poids: 600 }),
+    cle: ST("corps", 0.036, "primaire", { poids: 600 }),
     sous: ST("corps", 0.04, "primaire", { poids: 600 }),
     texte: ST("corps", 0.033, "texte"),
     discret: ST("corps", 0.03, "discret"),

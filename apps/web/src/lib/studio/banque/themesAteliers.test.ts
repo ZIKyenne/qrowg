@@ -12,8 +12,8 @@ const ATELIERS = ["scrapbook", "neobrut", "plaque", "laureat", "instantane", "gl
 describe("la collection Ateliers (v707)", () => {
   it("ferme la banque : cent douze styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_ATELIERS.map(t => t.id)).toEqual(ATELIERS)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(ATELIERS)
-    expect(THEMES).toHaveLength(112)
+    expect(THEMES.map(t => t.id).slice(104, 112)).toEqual(ATELIERS)
+    expect(THEMES.length).toBeGreaterThanOrEqual(112)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of ATELIERS) {
       const t = themeDe(id)!
