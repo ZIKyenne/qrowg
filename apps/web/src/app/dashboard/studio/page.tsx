@@ -15,7 +15,7 @@ import { envDuServeur, reprendre } from "@/lib/studio/moteur"
 import { lienDeLEcran } from "@/lib/studio/ecran"
 import { fichierDEssai } from "@/lib/studio/filigrane"
 import { compteRelie, envDeLaPublication, publicationOuverte } from "@/lib/studio/publication"
-import { preferencesLues } from "@/lib/studio/preferences"
+import { estPilote, preferencesLues } from "@/lib/studio/preferences"
 import { fileDesAnnonces, fileDesRappels, SUPPORTS_PAR_FORMAT, type LigneRappel, type Projet } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { isoDuJour } from "@/lib/studio/faits"
@@ -147,6 +147,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         essai={e.essai}
         instagram={instagram}
         envoiDisponible={!e.essai && process.env.STUDIO_ENVOI === "1"}
+        autoOuvert={estPilote(proprio, process.env.STUDIO_PILOTE)}
         ecran={e.essai ? null : lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}
         envois={(envois.data ?? []) as any[]}

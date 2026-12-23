@@ -1,0 +1,61 @@
+// @vitest-environment jsdom
+//
+// C8 (v664) — LES RÉGLAGES NE PROPOSENT QUE CE QUI FONCTIONNE. « Préparer à la publication » n'agit que pour le pilote :
+// ailleurs il se dit « bientôt » et ne se choisit pas ; un format décoché n'a plus l'air d'une erreur.
+
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
+import { act, type ReactNode } from "react"
+import { createRoot, type Root } from "react-dom/client"
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+const compte = vi.hoisted(() => ({ preferences: vi.fn() }))
+vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {}, replace() {} }), useSearchParams: () => new URLSearchParams(), usePathname: () => "/dashboard/studio" }))
+vi.mock("@/app/dashboard/studio/actionsDuCompte", () => ({ enregistrerPreferences: compte.preferences, renvoyerConfirmation: vi.fn(), delierInstagram: vi.fn() }))
+vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
+
+import { ToastProvider } from "@/components/Toast"
+import { ReglagesDuStudio } from "./ReglagesDuStudio"
+import { IDENTITE, PREFERENCES } from "@/app/e2e-harness/studio/fixtures"
+
+let racine: Root, hote: HTMLDivElement
+beforeEach(() => {
+  Element.prototype.scrollIntoView = () => {}
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia
+  localStorage.clear(); sessionStorage.clear()
+  hote = document.createElement("div"); document.body.appendChild(hote)
+  racine = createRoot(hote)
+})
+afterEach(() => { act(() => racine.unmount()); hote.remove(); vi.clearAllMocks() })
+
+const monter = (n: ReactNode) => act(async () => { racine.render(<ToastProvider>{n}</ToastProvider>) })
+
+const mode = () => hote.querySelector<HTMLSelectElement>("select[aria-label^='Quand vous publiez']")!
+const auto = () => [...mode().options].find(o => o.value === "auto")!
+const regler = (o: { autoOuvert?: boolean; modes?: Record<string, string> } = {}) =>
+  monter(<ReglagesDuStudio preferences={{ ...PREFERENCES, modes: { ...PREFERENCES.modes, ...(o.modes ?? {}) } } as typeof PREFERENCES} destinataireBrut="" emailDuCompte="" envoiDisponible={false} autoOuvert={o.autoOuvert} identite={IDENTITE} onVoirStyles={() => {}} />)
+
+describe("C8 — les réglages ne proposent que ce qui fonctionne", () => {
+  it("hors du pilote : « Préparer à la publication » se dit « bientôt » et ne se choisit pas ; l'aide dit ce qui se passe d'ici là", async () => {
+    await regler({ modes: { fermeture: "proposer" } })
+    expect(auto().textContent).toBe("Préparer à la publication (bientôt)")
+    expect(auto().disabled).toBe(true)
+    expect(hote.textContent).toMatch(/bientôt ; d'ici là, le Studio vous propose les visuels/)
+  })
+  it("un choix « auto » déjà enregistré reste lisible ; au pilote, le mode s'ouvre sans « bientôt »", async () => {
+    await regler({ modes: { fermeture: "auto" } })
+    expect(auto().disabled, "le choix déjà fait reste affiché").toBe(false)
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    await regler({ autoOuvert: true, modes: { fermeture: "proposer" } })
+    expect(auto().textContent).toBe("Préparer à la publication")
+    expect(auto().disabled).toBe(false)
+  })
+  it("un format décoché n'est ni barré ni en pointillés", async () => {
+    await regler()
+    const decoche = [...hote.querySelectorAll<HTMLButtonElement>('button[aria-pressed="false"]')][0]
+    expect(decoche, "un format décoché au départ").toBeTruthy()
+    expect(decoche.style.textDecoration).not.toMatch(/line-through/)
+    expect(decoche.style.border).not.toMatch(/dashed/)
+  })
+})

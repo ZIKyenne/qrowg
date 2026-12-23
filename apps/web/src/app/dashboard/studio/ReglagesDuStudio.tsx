@@ -49,12 +49,12 @@ const RETOUR_INSTAGRAM: Record<string, string> = {
 }
 
 const AIDE_MODE: Record<Mode, string> = {
-  auto: "prépare dès la publication (pendant le pilote, seulement si activé pour vous)",
+  auto: "prépare dès la publication",
   proposer: "vous le propose, rien sans votre accord",
   demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
-export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, ecran = null, instagram = null, delier = delierInstagram, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; /** v543 : publication directe ouverte, et le compte relié s'il y en a un. */ instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null; /** Double du retrait, au banc d'essai. */ delier?: () => Promise<{ ok: true } | { ok: false; phrase: string }>; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
+export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, autoOuvert = false, ecran = null, instagram = null, delier = delierInstagram, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** C8 : « Préparer à la publication » agit pour ce compte (pilote). */ autoOuvert?: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; /** v543 : publication directe ouverte, et le compte relié s'il y en a un. */ instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null; /** Double du retrait, au banc d'essai. */ delier?: () => Promise<{ ok: true } | { ok: false; phrase: string }>; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -101,7 +101,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         const seul = actif && (p.formats[u] ?? []).length === 1
         return (
           <button key={f} type="button" aria-pressed={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
-            style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px dashed var(--line)", textDecoration: actif ? "none" : "line-through" }}>
+            style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px solid var(--line)" }}>
             {actif ? "✓ " : ""}{FORMATS[f].libelle}
           </button>
         )
@@ -157,7 +157,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         {(() => {
           const choixDuMode = (u: Usage, plein = false) => (
             <select aria-label={`Quand vous publiez · ${libelleDuDeclencheur(u)}`} className={plein ? "ui-select" : "ui-select ui-select--ajuste"} value={p.modes[u]} onChange={e => setP({ ...p, modes: { ...p.modes, [u]: e.target.value as Mode } })}>
-              {MODES.map(m => <option key={m} value={m}>{LIBELLE_MODE[m]}</option>)}
+              {/* C8 : un mode qui n'agit pas encore se dit « bientôt » et ne se choisit pas (un choix ancien reste lisible). */}
+              {MODES.map(m => <option key={m} value={m} disabled={m === "auto" && !autoOuvert && p.modes[u] !== "auto"}>{LIBELLE_MODE[m]}{m === "auto" && !autoOuvert ? " (bientôt)" : ""}</option>)}
             </select>
           )
           // Téléphone : un résumé par annonce (« Soirée · Me proposer les visuels · 3 formats ») qui s'ouvre sur le mode et les formats.
@@ -201,7 +202,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             </div>
           )
         })()}
-        <p style={aide}>{MODES.map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}. </span>)}</p>
+        <p style={aide}>{MODES.map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}{m === "auto" && !autoOuvert ? " — bientôt ; d'ici là, le Studio vous propose les visuels" : ""}. </span>)}</p>
       </div>
 
       <details className="qd-carte" style={{ padding: 14 }}>
