@@ -269,7 +269,7 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
       const n = ch.apres.plats.length
       const debut = "Votre ardoise compte "
       projet.alertes = projet.alertes.filter(x => !x.startsWith(debut))
-      if (n > LIGNES_DE_MENU) projet.alertes = [...projet.alertes, `${debut}${n} plats : l'annonce en montre ${LIGNES_DE_MENU}, les premiers. Les autres restent sur votre page.`]
+      if (n > LIGNES_DE_MENU) projet.alertes = [...projet.alertes, `${debut}${n} plats : l'annonce en montre ${LIGNES_DE_MENU}, les premiers, et dit en bas combien il en reste sur votre carte.`]
     }
     // Une soirée DÉJÀ annoncée dont la date change : correction ou report ?
     // L'ancienne annonce n'est pas touchée ; la nouvelle date attend l'accord du gérant.

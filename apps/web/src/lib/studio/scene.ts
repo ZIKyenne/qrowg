@@ -131,6 +131,12 @@ export type Element = {
   bloc?: number
   /** Une ligne du titre dans une autre police (l'italique d'une famille, le romain d'une italique). */
   accentue?: { police: PoliceId; ligne: "premiere" | "derniere" }
+  /**
+   * H4 (décision du 23 déc.) : le texte ne descend pas sous cette part de son corps — au-delà, il est COUPÉ
+   * proprement (points de suspension) au lieu de s'écrire plus petit que ses voisins. Le texte entier reste
+   * dans l'éditeur ; la coupe est un conseil, pas un blocage.
+   */
+  reductionMin?: number
   /** Décor de fond : ne bouge jamais avec la composition (pied QR compris). */
   decor?: boolean
 }
@@ -169,6 +175,8 @@ export type ElementPose = {
   verrouille: boolean
   /** Le texte n'a pas tenu, même réduit : il a été coupé. */
   deborde: boolean
+  /** H4 : coupé exprès à son nombre de lignes, au corps de ses voisins (`reductionMin`) — un conseil, pas un blocage. */
+  tronque?: boolean
   /** Photo : son adresse et le point gardé visible. */
   photo?: { src: string; x: number; y: number; /** Agrandissement (1 = la photo remplit juste son cadre). */ zoom?: number; nb?: boolean; /** Voile de couleur posé sur la photo (rgba). */ voile?: string }
   /** Dessin : son tracé, plein ou au trait, déjà résolu (jamais une saisie). */
@@ -214,7 +222,7 @@ export function couper(texte: string, max: number): string[] {
 export function ajuster(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement = 0, interligne = INTERLIGNE, poids = 400, car: Caractere = {}): Ajustement {
   // Fonction pure, appelée des dizaines de fois avec les mêmes arguments pendant
   // qu'une composition cherche son échelle : le résultat est gardé.
-  const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car.bloc ?? 0, car.accent?.police ?? "", car.accent?.ligne ?? ""].join("|#|")
+  const cle = [texte, wPx, hPx, taillePx, lignesMax, famille, majuscules, espacement, interligne, poids, car.bloc ?? 0, car.accent?.police ?? "", car.accent?.ligne ?? "", car.reduction ?? 0].join("|#|")
   const connu = AJUSTEMENTS.get(cle)
   if (connu) return copie(connu)
   if (AJUSTEMENTS.size > 20_000) AJUSTEMENTS.clear()
@@ -223,9 +231,9 @@ export function ajuster(texte: string, wPx: number, hPx: number, taillePx: numbe
   return copie(r)
 }
 /** Ce qui donne une voix à un titre de plusieurs lignes : voir `Element.bloc` et `Element.accentue`. */
-export type Caractere = { bloc?: number; accent?: { police: PoliceId; ligne: "premiere" | "derniere" } }
+export type Caractere = { bloc?: number; accent?: { police: PoliceId; ligne: "premiere" | "derniere" }; /** H4 : la part du corps sous laquelle on coupe au lieu de réduire. */ reduction?: number }
 /** `tailles` : le corps de chaque ligne quand elles diffèrent ; `accent` : le rang de la ligne posée dans l'autre police. */
-export type Ajustement = { lignes: string[]; taille: number; deborde: boolean; tailles?: number[]; accent?: number }
+export type Ajustement = { lignes: string[]; taille: number; deborde: boolean; tailles?: number[]; accent?: number; tronque?: boolean }
 const copie = (r: Ajustement): Ajustement => ({ ...r, lignes: [...r.lignes], ...(r.tailles ? { tailles: [...r.tailles] } : {}) })
 
 /** La hauteur des lignes d'un texte, en corps cumulés (à multiplier par l'interligne). */
@@ -259,7 +267,7 @@ function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: numb
   if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
   const police = policeDe(famille)
   let taille = taillePx
-  const plancher = taillePx * REDUCTION_MIN
+  const plancher = taillePx * Math.max(REDUCTION_MIN, car.reduction ?? 0)
   for (;;) {
     const mesure = (l: string) => largeurDe(l, police, poids, taille, espacement)
     const c = couperALaLargeur(t, wPx, mesure)
@@ -272,7 +280,8 @@ function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: numb
       // Les points de suspension remplacent ce qui dépasse : la ligne coupée tient, elle aussi.
       do { fin = fin.slice(0, -1).trimEnd() } while (fin.length > 1 && mesure(fin + "…") > wPx)
       garde[der] = fin + "…"
-      return { lignes: garde, taille, deborde: true }
+      // H4 : une coupe demandée (le texte garde le corps de ses voisins) n'est pas un débordement.
+      return car.reduction ? { lignes: garde, taille, deborde: false, tronque: true } : { lignes: garde, taille, deborde: true }
     }
     taille *= 0.92
   }
@@ -381,6 +390,7 @@ export function composer(
     const car: Caractere = {
       ...(e.bloc ? { bloc: e.bloc } : {}),
       ...(e.accentue && Object.hasOwn(POLICES, e.accentue.police) && e.accentue.police !== policeId ? { accent: e.accentue } : {}),
+      ...(e.reductionMin ? { reduction: e.reductionMin } : {}),
     }
     const fit: Ajustement = e.genre === "texte"
       ? ajuster(brut, w, h, taille0, e.lignes ?? 3, policeId, !!e.majuscules, e.espacement ? e.espacement * taille0 : 0, interligne, e.poids ?? 400, car)
@@ -394,7 +404,7 @@ export function composer(
       epaisseur: (e.epaisseur ?? 0) * f.w, rayon: (e.rayon ?? 0) * f.w,
       align: r.align ?? e.align ?? "center", police, policeId, poids: e.poids ?? 400, ...effets(e),
       espacement: e.espacement ? Math.round(e.espacement * fit.taille * 10) / 10 : 0,
-      verrouille: !!e.verrouille, deborde: fit.deborde,
+      verrouille: !!e.verrouille, deborde: fit.deborde, ...(fit.tronque ? { tronque: true } : {}),
       ...(trace ? { dessin: trace } : {}),
       ...(e.genre === "photo" ? { photo: {
         src: brut, x: borne(r.cadrage?.x ?? 0.5, 0, 1), y: borne(r.cadrage?.y ?? 0.5, 0, 1),
@@ -562,6 +572,11 @@ export function conseilsDeLisibilite(s: Scene): Alerte[] {
     if (e.genre !== "texte" || !e.lignes.length || e.deborde) continue
     const lu = corpsLu(e, Math.min(s.w, s.h))
     if (lu < CORPS_LISIBLE_MIN) conseils.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » fera ${Math.round(lu)} px : trop petit pour ${POUR[s.format] ?? "ce format"}. Raccourcissez-le.` })
+  }
+  // H4 (23 déc.) — un nom de plat coupé à deux lignes : il garde le corps de ses voisins, le gérant le sait.
+  for (const e of s.elements) {
+    if (e.genre === "texte" && e.tronque && !conseils.some(c => c.element === e.id))
+      conseils.push({ element: e.id, niveau: "attention", phrase: `« ${e.libelle} » est coupé sur l'image : son nom est long. Il reste entier ici ; raccourcissez-le pour qu'il se lise en entier.` })
   }
   // H4 — dans une liste, une ligne trop longue s'écrit plus petit que ses voisines : le défaut devient un conseil.
   const colonnes = new Map<string, { e: Scene["elements"][number]; lu: number }[]>()

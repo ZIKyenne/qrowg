@@ -218,7 +218,7 @@ const HORS_LECTURE = new Set(["nom", "adresse", "instagram", "mention"])
 /**
  * L'ardoise du jour en « Menu du jour » (v534) : une ligne par plat, son prix à
  * côté. L'affiche porte `LIGNES_DE_MENU` lignes ; une ardoise plus longue garde les
- * premières (le moteur le dit au gérant). Datée, elle porte son jour ; permanente,
+ * premières (le moteur le dit au gérant, l'affiche le dit à ses lecteurs). Datée, elle porte son jour ; permanente,
  * elle n'en porte pas.
  */
 export function faitsDArdoise(a: FaitsArdoise, identite: Identite): FaitsProjet {
@@ -228,7 +228,16 @@ export function faitsDArdoise(a: FaitsArdoise, identite: Identite): FaitsProjet 
     formule: "", message: "", mention: "", nom: identite.nom, adresse: identite.adresse, instagram: identite.instagram, logo: identite.logo,
   }
   for (let i = 0; i < LIGNES_DE_MENU; i++) { f[`p${i + 1}_nom`] = a.plats[i]?.nom ?? ""; f[`p${i + 1}_prix`] = a.plats[i]?.prix ?? "" }
+  // M6 (décision du 23 déc.) : une ardoise plus longue que l'affiche ne se coupe pas en silence sur l'affiche non plus —
+  // le message dit ce qui reste à lire sur la carte. Le gérant peut le réécrire.
+  f.message = resteDeLArdoise(a.plats.filter(p => (p.nom ?? "").trim()).length)
   return f
+}
+
+/** La phrase posée sous un menu plus long que l'affiche : « … et 3 autres plats sur la carte. » ; vide sinon. */
+export function resteDeLArdoise(n: number): string {
+  const reste = n - LIGNES_DE_MENU
+  return reste <= 0 ? "" : reste === 1 ? "… et un autre plat sur la carte." : `… et ${reste} autres plats sur la carte.`
 }
 
 /** Un produit ajouté à la carte en « Nouveau à la carte » (v537) : son nom, sa description, son prix. */

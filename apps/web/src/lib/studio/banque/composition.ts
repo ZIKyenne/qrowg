@@ -11,7 +11,7 @@
 // Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
-import { FORMATS, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { FORMATS, ECART_DES_VOISINES, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices } from "../typo"
@@ -72,6 +72,13 @@ export const placesDePhoto = (t: Pick<Theme, "photo" | "photosPossibles">): Plac
 
 type Mesure = { taille: number; lignes: number; h: number; /** La ligne la plus large, en px. */ largeur: number }
 
+/**
+ * H4 (décision du 23 déc.) : le nom d'un plat de menu ne descend pas sous 85 % de son corps — au-delà, il est
+ * coupé à ses lignes, au corps de ses voisins, et l'éditeur le dit (le nom entier y reste). Même seuil que
+ * `ECART_DES_VOISINES` : à 85 %, une ligne ne se voit pas plus petite que les autres.
+ */
+export const PLAT_TRONQUE = ECART_DES_VOISINES
+
 /** Les textes qu'`ajuster` devrait couper à l'échelle en cours (remis à zéro par `construire`). */
 let coupes = 0
 
@@ -80,12 +87,13 @@ let coupes = 0
  * et les lignes que le rendu posera, au pixel. Un texte qui ne tient pas même au
  * plancher est compté dans `coupes` : la composition entière se réduit alors.
  */
-function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, taillePx: number, lignesMax: number): Mesure {
+function mesurer(texte: string, st: StyleTexte, jeu: JeuDePolices, wPx: number, taillePx: number, lignesMax: number, reduction?: number): Mesure {
   const p = POLICES[jeu[st.police]]
   const interligne = st.interligne ?? p.interligne
   const police = jeu[st.police], poids = st.poids ?? 400, esp = (st.espacement ?? 0) * taillePx
-  const car = { ...(st.bloc ? { bloc: st.bloc } : {}), ...(st.accentue && st.accentue.police !== police ? { accent: st.accentue } : {}) }
+  const car = { ...(st.bloc ? { bloc: st.bloc } : {}), ...(st.accentue && st.accentue.police !== police ? { accent: st.accentue } : {}), ...(reduction ? { reduction } : {}) }
   const r = ajuster(sansPictogrammes(texte), wPx, Infinity, taillePx, lignesMax, police, !!st.majuscules, esp, interligne, poids, car)
+  // Une coupe demandée (H4) ne réduit pas la composition : elle est voulue.
   if (r.deborde) coupes++
   const n = Math.max(1, r.lignes.length)
   // Un titre mêlé : chaque ligne a son corps (et l'une, sa police) — hauteur et largeur le suivent.
@@ -534,7 +542,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     // Sur deux colonnes, tous les plats au même corps : celui du nom le plus long, pour que les deux colonnes se répondent.
     if (deux) {
       const avant = coupes, plein = stA.taille * W * kA, wNom = (wL * colA - 0.02) * W
-      const tenu = Math.min(...ids.map(({ a }) => { const txt = (textes?.[a] ?? "Plat du jour").trim(); return !carte && !/\s/.test(txt) ? surUneLigne(txt, stA, wNom, plein) : mesurer(txt, stA, t.polices, wNom, plein, deux ? LIGNES_DU_PLAT : 2).taille }))
+      const tenu = Math.min(...ids.map(({ a }) => { const txt = (textes?.[a] ?? "Plat du jour").trim(); return !carte && !/\s/.test(txt) ? surUneLigne(txt, stA, wNom, plein) : mesurer(txt, stA, t.polices, wNom, plein, deux ? LIGNES_DU_PLAT : 2, carte ? PLAT_TRONQUE : undefined).taille }))
       coupes = avant
       kA *= Math.min(1, tenu / plein)
     }
@@ -571,7 +579,9 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       }
       if (t.liste === "colonnes" || !prog) {
         const wA = w * colA - 0.02, wB = w - w * colA
-        const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, deux ? LIGNES_DU_PLAT : 2)
+        // Sur deux colonnes, les noms ont déjà le même corps (celui que le plus long tient, au plus 15 % sous les
+        // autres) : celui qui ne tient pas s'y coupe, il ne rétrécit pas une seconde fois.
+        const mA = mesurer(tA, stA, t.polices, wA * W, stA.taille * W * kA, deux ? LIGNES_DU_PLAT : 2, carte ? (deux ? 1 : PLAT_TRONQUE) : undefined)
         const mB = mesurer(tB, stB, t.polices, wB * W, stB.taille * W * kB, 2)
         const mC = c && (!textes || tC.trim()) ? mesurer(tC || "21h", stC, t.polices, wB * W, stC.taille * W * kC, 1) : null
         const hB = (mB.h + (mC?.h ?? 0)) / H
@@ -612,7 +622,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         if (pL && !tient) pictosPermis = false
         return {
           h, poser: (y, x0) => { const x = x0 ?? xL; const picto = pictosPermis ? tient : null; return [
-            { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: deux ? LIGNES_DU_PLAT : 2, align: "left" },
+            { id: a, libelle: libA, genre: "texte", champ: a, siVide: "masquer", x, y, w: wA, h: (mA.h / H) * 1.04, ...style(stA, kA), lignes: deux ? LIGNES_DU_PLAT : 2, align: "left", ...(carte ? { reductionMin: deux ? 1 : PLAT_TRONQUE } : {}) },
             { id: b, libelle: libB, genre: "texte", champ: b, siVide: "masquer", x: x + w * colA, y, w: picto ? wP : wB, h: (mB.h / H) * 1.04, ...style(stB, kB), lignes: 2, align: prog ? "left" : "right" },
             ...(picto ? [{ id: `l${i}_picto`, libelle: `Soirée ${i} — pictogramme`, genre: "dessin" as const, dessin: `picto:${picto}`, couleur: t.picto!.couleur, x: x + w - cP, y: y + (h - (cP * W) / H) / 2, w: cP, h: (cP * W) / H }] : []),
             ...(c ? [{ id: c, libelle: `Soirée ${i} — heure`, genre: "texte" as const, champ: c, siVide: "masquer" as const, x: x + w * colA, y: y + (mB.h / H) * 1.04, w: wB, h: ((mC?.h ?? stC.taille * W * kC) / H) * 1.04, ...style(stC, kC), lignes: 1, align: "left" as const }] : []),
