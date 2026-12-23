@@ -138,7 +138,7 @@ export function PanneauPublier(c: PublierProps) {
                 {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
                 {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
                 {s && !passee && s.statut === "a_faire" && (
-                  <LienGeste discret style={{ marginLeft: "auto" }} onClick={() => support(s.support, "ecarte")}>
+                  <LienGeste discret style={{ marginLeft: "auto" }} attente={enCours === `support-${s.support}-ecarte`} onClick={() => support(s.support, "ecarte")}>
                     Je ne le publie pas
                   </LienGeste>
                 )}
