@@ -2,6 +2,7 @@
 import { discographyViewModel } from "../../models/discography"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import type { PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicDiscography({ content, ctx }: PublicAdapterProps) {
   const { title, items } = discographyViewModel(content)
@@ -9,7 +10,7 @@ export function PublicDiscography({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {items.map((a, i) => {
           const inner = <>

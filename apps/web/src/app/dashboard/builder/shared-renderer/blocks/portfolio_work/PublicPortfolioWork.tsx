@@ -3,6 +3,7 @@ import { portfolioWorkViewModel } from "../../models/portfolioWork"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicPortfolioWork({ content, ctx }: PublicAdapterProps) {
   const { visible, title, items, ctaLabel, link } = portfolioWorkViewModel(content)
@@ -10,7 +11,7 @@ export function PublicPortfolioWork({ content, ctx }: PublicAdapterProps) {
   const { G, TEXT, MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9 }}>
         {items.map((w, i) => (
           <li key={i} style={{ borderRadius: 11, overflow: "hidden", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>

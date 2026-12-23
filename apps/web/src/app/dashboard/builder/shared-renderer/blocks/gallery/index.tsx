@@ -20,6 +20,7 @@ import { altGalerie } from "@/lib/texteAlternatif"
 import SmartImage from "@/components/SmartImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const g = galerie(c)!
@@ -41,7 +42,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const fermerVisionneuse = useCallback(() => setOuverte(null), [])
   const { ref: refVisionneuse, props: propsVisionneuse } = useDialogue(ouverte !== null, fermerVisionneuse, { label: g.titre || "Photo agrandie" })
 
-  const titre = g.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B }}>{g.titre}</h2>
+  const titre = g.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B, ...surTitreLong(g.titre, u.scale) }}>{g.titre}</h2>
   const alt = (i: number) => altGalerie(g.photos[i].legende, g.titre, i, total)
   const ouvrir = (i: number) => () => { if (agrandissable) setOuverte(i) }
 

@@ -2,6 +2,7 @@
 import { timelineViewModel } from "../../models/timeline"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
   const { title, horizontal, items } = timelineViewModel(content)
@@ -20,7 +21,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
   )
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 16px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 16px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       {horizontal ? (
         <ol style={{ listStyle: "none", margin: 0, display: "flex", gap: 11, overflowX: "auto", padding: "2px 0 8px", WebkitOverflowScrolling: "touch", scrollSnapType: "x mandatory" }}>
           {items.map((e, i) => (

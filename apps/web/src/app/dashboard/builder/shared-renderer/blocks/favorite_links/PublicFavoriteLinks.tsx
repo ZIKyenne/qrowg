@@ -2,6 +2,7 @@
 import { ExternalLink } from "lucide-react"
 import { favoriteLinksViewModel } from "../../models/favoriteLinks"
 import type { PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicFavoriteLinks({ content, ctx }: PublicAdapterProps) {
   const { visible, title, items } = favoriteLinksViewModel(content)
@@ -9,7 +10,7 @@ export function PublicFavoriteLinks({ content, ctx }: PublicAdapterProps) {
   const { G, TEXT, MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {/* Lot v174 : le filtre est parti dans le modèle — c'est lui qui décide
             si un lien favori existe, et l'éditeur pose la même question. Filtrer

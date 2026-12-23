@@ -13,6 +13,7 @@ import { faq, filtrer, type Question } from "../../models/informationsEtAnnonces
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 function Item({ u, it, compact, cartes }: { u: UnifiedCtx; it: Question; compact: boolean; cartes: boolean }) {
   const [ouvert, setOuvert] = useState(false)
@@ -59,7 +60,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   })
   return (
     <div style={{ padding: `${sz(u, 6)}px ${sz(u, 24)}px ${sz(u, 16)}px`, fontFamily: u.FONT_B }}>
-      {f.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B }}>{f.titre}</h2>}
+      {f.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B, ...surTitreLong(f.titre, u.scale) }}>{f.titre}</h2>}
       {f.sousTitre && <p style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 600, margin: `0 0 ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>{f.sousTitre}</p>}
       {/* Le MEME champ des deux cotes, inerte dans le canvas : un <div> portant
           le texte en clair aurait donne un aperçu qui ne ressemble pas a la

@@ -1,6 +1,7 @@
 "use client"
 import { lineupViewModel } from "../../models/lineup"
 import type { PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicLineup({ content, ctx }: PublicAdapterProps) {
   const { title, items } = lineupViewModel(content)
@@ -8,7 +9,7 @@ export function PublicLineup({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, FONT_B } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((a, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, background: a.headliner === "yes" ? "rgba(236,72,153,0.1)" : "rgba(255,255,255,0.03)", border: `1.5px solid ${a.headliner === "yes" ? "rgba(236,72,153,0.4)" : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "12px 15px" }}>

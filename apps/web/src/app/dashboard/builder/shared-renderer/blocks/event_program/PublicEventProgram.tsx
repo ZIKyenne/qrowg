@@ -1,6 +1,7 @@
 "use client"
 import { eventProgramViewModel } from "../../models/eventProgram"
 import type { PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicEventProgram({ content, ctx }: PublicAdapterProps) {
   const { title, items } = eventProgramViewModel(content)
@@ -8,7 +9,7 @@ export function PublicEventProgram({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, FONT_B } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column" }}>
         {items.map((st, i, arr) => (
           <li key={i} style={{ display: "flex", gap: 15, paddingBottom: i < arr.length - 1 ? 15 : 0 }}>

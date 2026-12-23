@@ -3,6 +3,7 @@ import { merchViewModel } from "../../models/merch"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
+import { surTitreLong } from "../../surTitre"
 
 export function PublicMerch({ content, ctx }: PublicAdapterProps) {
   const { items, title, description, ctaLabel, link } = merchViewModel(content)
@@ -10,7 +11,7 @@ export function PublicMerch({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       {description && <p style={{ color: MUTED, fontSize: 13.5, margin: "0 0 12px" }}>{description}</p>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 9, marginBottom: ctaLabel ? 13 : 0 }}>
         {items.map((p, i) => (

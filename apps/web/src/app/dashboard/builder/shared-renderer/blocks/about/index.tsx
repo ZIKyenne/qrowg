@@ -8,13 +8,14 @@ import { texteFige } from "../../primitives/TexteInline"
 import { texteEditable } from "../../primitives/EditorTexte"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type RenduTexte, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 function Vue({ u, c, Texte }: { u: UnifiedCtx; c: Record<string, any>; Texte: RenduTexte }) {
   const a = apropos(c)!
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 16)}px`, fontFamily: u.FONT_B }}>
       {a.emoji && <span aria-hidden style={{ fontSize: sz(u, 22), display: "block", marginBottom: sz(u, 6) }}>{a.emoji}</span>}
-      {a.titre && <h2 style={{ color: u.G, fontSize: sz(u, 11), fontWeight: 700, margin: `0 0 ${sz(u, 6)}px`, textTransform: "uppercase", letterSpacing: 1.5, fontFamily: u.FONT_B }}>{a.titre}</h2>}
+      {a.titre && <h2 style={{ color: u.G, fontSize: sz(u, 11), fontWeight: 700, margin: `0 0 ${sz(u, 6)}px`, textTransform: "uppercase", letterSpacing: 1.5, fontFamily: u.FONT_B, ...surTitreLong(a.titre, u.scale) }}>{a.titre}</h2>}
       {a.texte && <Texte valeur={a.texte} cle="text" balise="p" multiligne placeholder="Racontez votre histoire…"
         style={{ color: u.TEXT, fontSize: sz(u, 15), lineHeight: 1.75, margin: 0, fontFamily: u.FONT_B, whiteSpace: "pre-wrap" }} />}
     </div>

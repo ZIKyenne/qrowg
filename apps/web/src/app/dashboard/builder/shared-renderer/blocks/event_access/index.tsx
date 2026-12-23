@@ -5,6 +5,7 @@
 import { acces } from "../../models/evenement"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 const ROSE = "#EC4899"
 
@@ -12,7 +13,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const a = acces(c)!
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 14)}px`, fontFamily: u.FONT_B }}>
-      {a.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B }}>{a.titre}</h2>}
+      {a.titre && <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B, ...surTitreLong(a.titre, u.scale) }}>{a.titre}</h2>}
       {a.plan
         ? <iframe src={a.plan} title={a.titre || "Plan d’accès"} width="100%" height={sz(u, 180)} style={{ border: "none", borderRadius: 13, display: "block", marginBottom: sz(u, 11) }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         : a.adresse

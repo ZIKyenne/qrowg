@@ -16,6 +16,7 @@ import { chezLeCommerce, dateChezLeCommerce, fuseauDuBloc, fuseauDuVisiteur, mem
 import { etatDesConges } from "@/lib/congesDates"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { surTitreLong } from "../../surTitre"
 
 /** Le badge « Ouvert / Fermé ». L'heure ne se lit qu'APRES le montage : le
  *  serveur rend la page puis la met en cache, son heure serait fausse. */
@@ -67,7 +68,7 @@ function Vue({ u, c, sansEntete }: { u: UnifiedCtx; c: Record<string, any>; sans
     <div style={{ padding: sansEntete ? `${sz(u, 10)}px 0 0` : `${sz(u, 6)}px ${sz(u, 24)}px ${sz(u, 16)}px`, fontFamily: u.FONT_B }}>
       {!sansEntete && (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: sz(u, 10), margin: `0 0 ${sz(u, 10)}px`, flexWrap: "wrap" }}>
-          {h.titre ? <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: 0, fontFamily: u.FONT_B }}>{h.titre}</h2> : <span />}
+          {h.titre ? <h2 style={{ color: u.MUTED, fontSize: sz(u, 11), textTransform: "uppercase", letterSpacing: 2, margin: 0, fontFamily: u.FONT_B, ...surTitreLong(h.titre, u.scale) }}>{h.titre}</h2> : <span />}
           <Badge u={u} c={c} />
         </div>
       )}
