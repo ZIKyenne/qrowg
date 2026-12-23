@@ -89,6 +89,8 @@ export function StudioAccueil(props: {
   emailDuCompte?: string
   /** P1.7 : sans `STUDIO_ENVOI=1`, aucun e-mail ne part — ses réglages se cachent. */
   envoiDisponible?: boolean
+  /** F5 (v721) : six styles conseillés sous l'annonce, derrière `STUDIO_STYLE_EN_CREANT=1`. */
+  styleEnCreant?: boolean
   /** v540 : l'adresse de la boucle pour l'écran du bar (null sans secret serveur). */
   ecran?: string | null
   /** C8 : « Préparer à la publication » n'agit que pour les comptes du pilote. */
@@ -215,7 +217,7 @@ export function StudioAccueil(props: {
         </p>
       )}
       {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} plusAnciennes={!!props.plusAnciennes} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
-      {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} /></div>}
+      {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} styleEnCreant={!!props.styleEnCreant} /></div>}
       {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} autoOuvert={!!props.autoOuvert} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
       </div>

@@ -259,7 +259,15 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
  * Choisir le style d'UNE annonce, en voyant chaque style avec ce contenu-là :
  * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
  */
-export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie, desactive, libelle = "Style", largeur = 60, titreMasque = false }: { usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; saisie?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
+/** F5 (v721) : les `n` premiers styles d'une liste déjà classée ; le style en cours, s'il n'y est pas, prend la dernière place. */
+export function premiersConseilles<T extends { id: string }>(classes: readonly T[], valeur: string, n: number): T[] {
+  const tete = classes.slice(0, n)
+  if (tete.some(m => m.id === valeur)) return tete
+  const actuel = classes.find(m => m.id === valeur)
+  return actuel ? [...tete.slice(0, Math.max(0, n - 1)), actuel] : tete
+}
+
+export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie, desactive, libelle = "Style", largeur = 60, titreMasque = false, limite }: { /** F5 (v721) : seulement les N premiers conseillés, sans recherche — le style en cours y reste. */ limite?: number; usage: Usage; valeur: string; onChange: (id: string) => void; identite: Identite; faits?: Record<string, string>; saisie?: Record<string, string>; desactive?: boolean; libelle?: string; largeur?: number; /** Le titre est déjà donné au-dessus : la légende reste pour les lecteurs d'écran. */ titreMasque?: boolean }) {
   // Le style en cours reste sous les yeux : rangé loin dans le bandeau, on ne voyait pas lequel était pris.
   const [cherche, setCherche] = useState("")
   const bandeau = useRef<HTMLDivElement>(null)
@@ -276,11 +284,11 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
   const tous = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
   // v559 : trente-huit vignettes à faire défiler — on cherche un nom, un métier, une ambiance (même moteur que la galerie).
   const trouves = cherche.trim() ? stylesTrouves(cherche, COLLECTIONS).map(c => c.id) : null
-  const modeles = trouves ? trouves.map(id => tous.find(m => m.theme === id)).filter((m): m is (typeof tous)[number] => !!m) : tous
+  const modeles = limite ? premiersConseilles(tous, valeur, limite) : trouves ? trouves.map(id => tous.find(m => m.theme === id)).filter((m): m is (typeof tous)[number] => !!m) : tous
   return (
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <legend style={titreMasque ? { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } : { fontSize: 13, fontWeight: 600, marginBottom: 8 }}>{libelle}</legend>
-      {tous.length > 12 && (
+      {!limite && tous.length > 12 && (
         <div style={{ marginBottom: 8 }}>
           <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" disabled={desactive} />
           {trouves && modeles.length === 0 && <p role="status" style={{ margin: "6px 0 0", fontSize: 13, color: MUTED }}>Aucun style ne correspond. Essayez un métier (pizzeria, pub) ou une ambiance (festif, élégant).</p>}

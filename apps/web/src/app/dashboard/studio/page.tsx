@@ -153,6 +153,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         decompteEssai={decompteEssai}
         instagram={instagram}
         envoiDisponible={!e.essai && process.env.STUDIO_ENVOI === "1"}
+        styleEnCreant={process.env.STUDIO_STYLE_EN_CREANT === "1"}
         autoOuvert={estPilote(proprio, process.env.STUDIO_PILOTE)}
         ecran={e.essai ? null : lienDeLEcran(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", proprio, process.env.STUDIO_SECRET)}
         pages={((pages.data ?? []) as any[]).map(p => ({ id: p.id, titre: p.title || p.slug }))}

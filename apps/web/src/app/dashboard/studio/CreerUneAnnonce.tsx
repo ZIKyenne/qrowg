@@ -78,7 +78,7 @@ export function phraseDeToutesLesSoirees(n: number, deja: number): string {
   return `Le Studio va préparer une annonce pour chacune des ${n} soirées de votre page${dont}, et le programme du mois quand un mois en compte plusieurs.`
 }
 
-export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;
+export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, onChoisirPage, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** F5 (v721, drapeau `STUDIO_STYLE_EN_CREANT`) : six styles conseillés visibles sans rien ouvrir. */ styleEnCreant?: boolean; /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;
   /** E5 : la page choisie dans l'en-tête du Studio, qui fait foi — « Créer » la suit, et la change avec elle. */
   pageChoisie?: string; onChoisirPage?: (id: string) => void;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
@@ -393,8 +393,9 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
                   <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
                     <span style={{ fontSize: 14 }}>Style : <strong>{m.nom}</strong></span>
-                    <Button type="button" size="sm" variant="secondary" aria-expanded={styleOuvert} aria-controls="creer-styles" onClick={() => setStyleOuvert(o => !o)}>{styleOuvert ? "Fermer les styles" : "Changer de style"}</Button>
+                    <Button type="button" size="sm" variant="secondary" aria-expanded={styleOuvert} aria-controls="creer-styles" onClick={() => setStyleOuvert(o => !o)}>{styleOuvert ? "Fermer les styles" : styleEnCreant ? "Tous les styles" : "Changer de style"}</Button>
                   </div>
+                  {styleEnCreant && !styleOuvert && <div data-styles-conseilles><ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} saisie={saisie} largeur={60} limite={6} libelle="Styles conseillés" titreMasque /></div>}
                   {styleOuvert && <div id="creer-styles"><ChoixDuStyle usage={usage} valeur={modeleId} onChange={setModeleId} identite={identite} saisie={saisie} largeur={68} /></div>}
                 </div>
               )}
