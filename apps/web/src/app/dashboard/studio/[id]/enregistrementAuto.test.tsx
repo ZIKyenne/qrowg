@@ -12,7 +12,8 @@ import { createRoot, type Root } from "react-dom/client"
 
 const actions = vi.hoisted(() => ({ enregistrer: vi.fn(), restaurer: vi.fn(), modele: vi.fn(), dupliquer: vi.fn(), support: vi.fn(), alcool: vi.fn() }))
 vi.mock("next/font/local", () => ({ default: () => ({ style: { fontFamily: "serif" }, className: "", variable: "" }) }))
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} }) }))
+const nav = vi.hoisted(() => ({ push: vi.fn() }))
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push: nav.push }) }))
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: ReactNode }) => <a href={href} {...p}>{children}</a> }))
 vi.mock("@/app/dashboard/studio/actions", () => ({
   enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
@@ -114,6 +115,42 @@ describe("l'éditeur enregistre tout seul", () => {
     act(() => racine.unmount())
     expect(actions.enregistrer).toHaveBeenCalledTimes(2)
     racine = createRoot(hote)
+  }, 30000)
+
+  it("B2 : « ← Studio » attend que tout soit parti — même ce qui a été tapé pendant un envoi en vol", async () => {
+    await monter()
+    const retour = () => hote.querySelector<HTMLAnchorElement>("[data-retour-studio]")!
+    // Rien de modifié : le retour part tout de suite.
+    await cliquer(retour())
+    expect(nav.push).toHaveBeenCalledTimes(1)
+    nav.push.mockClear()
+    let rendre: () => void = () => {}
+    actions.enregistrer.mockImplementationOnce((_id: string, v: number, c: { retouches: Record<string, unknown> }) => new Promise(r => { rendre = () => r(accepte(v + 1, { retouches: c.retouches })) }))
+    actions.enregistrer.mockImplementation(async (_id: string, v: number, c: { retouches: Record<string, unknown> }) => accepte(v + 1, { retouches: c.retouches }))
+    await glisser(60)
+    await patienter(DELAI_AUTO + 300)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1) // en vol
+    await glisser(40) // tapé PENDANT le vol
+    await cliquer(retour())
+    expect(nav.push, "on attend la réponse").not.toHaveBeenCalled()
+    expect(retour().textContent).toMatch(/Enregistrement, puis retour/)
+    await act(async () => { rendre() }); await patienter(50)
+    expect(actions.enregistrer, "ce qui a été tapé pendant le vol part aussitôt").toHaveBeenCalledTimes(2)
+    expect(actions.enregistrer.mock.calls[1][1], "sur la version rendue par le premier envoi").toBe(depart.version + 1)
+    expect(nav.push, "puis on s'en va").toHaveBeenCalledTimes(1)
+  }, 30000)
+
+  it("B2 : un refus garde le gérant sur place (il le lit) ; un second toucher part quand même", async () => {
+    await monter()
+    actions.enregistrer.mockResolvedValue({ ok: false, phrase: "Texte trop long." })
+    const retour = () => hote.querySelector<HTMLAnchorElement>("[data-retour-studio]")!
+    await glisser(60)
+    await cliquer(retour()); await patienter(50)
+    expect(actions.enregistrer).toHaveBeenCalledTimes(1)
+    expect(nav.push, "refusé : on reste").not.toHaveBeenCalled()
+    expect(retour().textContent).toBe("← Studio")
+    await cliquer(retour())
+    expect(nav.push).toHaveBeenCalledTimes(1)
   }, 30000)
 
   it("ce qu'on modifie PENDANT l'envoi n'est pas écrasé par la réponse, et part à l'envoi suivant", async () => {

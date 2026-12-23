@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from "react"
 import { enregistrerProjet, restaurerEtat, type EtatProjetVu } from "../actions"
 import { DELAI_AUTO, delaiDeReprise, natureDuChangement, photoAttestee, type EtatEditable } from "@/lib/studio/sauvegarde"
 
+/** B2 : au-delà, « ← Studio » part sans attendre la réponse (le brouillon du navigateur garde le texte). */
+export const DEPART_MAX = 8000
+
 const ECHEC = { ok: false as const, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
 
 export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, serveur, actif, suspendu, onEnvoi, onRefus, onAccepte }: {
@@ -86,5 +89,27 @@ export function useSauvegardeAuto<E extends EtatEditable>({ projetId, local, ser
   aEnvoyer.current = modifie && actif && !suspendu && echec !== cleLocale
   useEffect(() => () => { if (aEnvoyer.current) void dernier.current(true) }, [])
 
-  return { enregistrer, modifie, sauvegarde, enEchec: modifie && echec === cleLocale }
+  // B2 (fin) : « ← Studio » ATTEND que tout soit parti. L'envoi au démontage ne suffisait pas : un envoi déjà
+  // en vol le faisait ignorer, et ce qui avait été tapé pendant ce vol restait hors du serveur. Le départ suit
+  // donc l'état : un envoi en vol, on attend ; il reste une modification, elle part ; tout est parti, on s'en va.
+  // Un refus s'affiche et l'on reste (le gérant le lit) ; un second toucher part quand même. Plafond : 8 s.
+  const [depart, setDepart] = useState<{ partir: () => void } | null>(null)
+  const enEchec = modifie && echec === cleLocale
+  function partirApres(partir: () => void) {
+    if (enEchec || !(modifie || sauvegarde)) { partir(); return }
+    setDepart({ partir })
+  }
+  useEffect(() => {
+    if (!depart) return
+    const plafond = setTimeout(() => { setDepart(null); depart.partir() }, DEPART_MAX)
+    return () => clearTimeout(plafond)
+  }, [depart])
+  useEffect(() => {
+    if (!depart || sauvegarde) return
+    if (enEchec) { setDepart(null); return }
+    if (modifie && actif && !suspendu) { void dernier.current(true); return }
+    setDepart(null); depart.partir()
+  }, [depart, sauvegarde, enEchec, modifie, actif, suspendu, cleLocale, serveur.version])
+
+  return { enregistrer, modifie, sauvegarde, enEchec, partirApres, enDepart: depart !== null }
 }

@@ -176,7 +176,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // Un style essayé se voit tout de suite dans l'aperçu, avant de le prendre.
   const modeleVu = (versModele && modele(versModele, depart.usage)) || modeleCourant
   // Enregistrement automatique (v523) : voir useSauvegardeAuto.
-  const { enregistrer, modifie, sauvegarde, enEchec: nonEnregistre } = useSauvegardeAuto({
+  const { enregistrer, modifie, sauvegarde, enEchec: nonEnregistre, partirApres, enDepart } = useSauvegardeAuto({
     projetId: depart.id, local, serveur, actif: depart.actif, suspendu: !!versModele,
     onEnvoi: (enCoursMaintenant, manuel) => { if (enCoursMaintenant) setRefus(""); if (manuel) setEnCours(enCoursMaintenant ? "enregistrer" : null) },
     // Conflit : la version distante est restituée ; le travail local reste récupérable.
@@ -709,7 +709,10 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
 
   const entete = (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-      <Link href="/dashboard/studio" style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>← Studio</Link>
+      {/* B2 : le retour attend que tout soit enregistré (useSauvegardeAuto.partirApres). */}
+      <Link href="/dashboard/studio" data-retour-studio aria-busy={enDepart || undefined}
+        onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}
+        style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : "← Studio"}</Link>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>
