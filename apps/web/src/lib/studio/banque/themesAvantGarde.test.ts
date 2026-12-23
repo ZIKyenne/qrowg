@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const AVANT_GARDE = ["art-deco", "sceau", "chrome", "botanique", "lino", "constellation", "sorbet", "manifeste"]
 
 describe("la collection Avant-garde (v700)", () => {
-  it("ferme la banque : quatre-vingt-seize styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("suit Signature : huit styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_AVANT_GARDE.map(t => t.id)).toEqual(AVANT_GARDE)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(AVANT_GARDE)
-    expect(THEMES).toHaveLength(96)
+    expect(THEMES.map(t => t.id).slice(88, 96)).toEqual(AVANT_GARDE)
+    expect(THEMES.length).toBeGreaterThanOrEqual(96)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of AVANT_GARDE) {
       const t = themeDe(id)!

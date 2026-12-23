@@ -122,6 +122,15 @@ export const EXEMPLES: Record<string, Exemple> = {
   constellation: E(["Nuit des étoiles", "Télescopes sur la terrasse.", "22h"], ["Daurade rôtie aux agrumes", "Purée de panais, noisettes.", "29 €"], ["Observation de la lune", "Concert au clair de lune"], ["Dîner à la belle étoile", "Le dessert offert sur la terrasse."]),
   sorbet: E(["Goûter des enfants", "Ateliers cornets et maquillage.", "15h30"], ["Coupe trois sorbets", "Framboise, mangue, citron vert.", "7 €"], ["Atelier pâte à choux", "Anniversaire gourmand"], ["Le cornet du mercredi", "Une boule offerte pour deux."]),
   manifeste: E(["Débat citoyen", "Entrée libre, micro ouvert.", "19h"], ["Soupe du jour solidaire", "Le pain du quartier inclus.", "6 €"], ["Lecture publique", "Assemblée du quartier"], ["Le carnet du lecteur", "Un livre offert pour trois achetés."]),
+  // ── La collection Éditions (v703)
+  "carte-postale": E(["Soirée des voyageurs", "Récits et diaporama au salon.", "19h"], ["Galette du voyageur", "Jambon, œuf, comté affiné.", "11 €"], ["Carnets de voyage", "Atelier aquarelle"], ["La carte du voyageur", "Le café offert au troisième passage."]),
+  memphis: E(["Nuit Memphis", "Tubes, jeux et paillettes.", "21h"], ["Croque arc-en-ciel", "Pain de mie, trois fromages.", "9 €"], ["Tournoi de flipper", "Atelier bracelets"], ["Le jeu du mercredi", "Une partie offerte pour deux."]),
+  marbre: E(["Dégustation de macarons", "Douze parfums, un thé offert.", "16h"], ["Saint-Honoré vanille", "Crème légère, caramel craquant.", "8 €"], ["Atelier entremets", "Vitrine de Noël"], ["Coffret du pâtissier", "Un macaron offert par coffret."]),
+  faience: E(["Marché du port", "Poissons du matin, coquillages.", "8h", true], ["Sardines grillées", "Pain de campagne, citron.", "13 €"], ["Fête de la sardine", "Atelier azulejos"], ["Le pastel de nata", "Le second à moitié prix."]),
+  vitrail: E(["Concert d'orgue", "Bach et improvisations.", "20h30"], ["Potée du monastère", "Chou, lard fumé, saucisse.", "17 €"], ["Veillée des contes", "Nuit des chandelles"], ["Le dîner des moines", "La soupe offerte aux groupes."]),
+  origami: E(["Atelier pliage", "Papiers fournis, tous âges.", "14h"], ["Gyozas du chef", "Porc, ciboule, sauce ponzu.", "9 €"], ["Calligraphie du dimanche", "Exposition de papiers"], ["Le carnet plié", "Offert dès 20 € d'achat."]),
+  contraste: E(["Lancement du burger", "Le premier servi à 19h pile.", "19h"], ["Burger double cheddar", "Pain brioché, sauce maison.", "13 €"], ["Bloc de nuit", "Vente de friperie"], ["Frites à volonté", "Le mardi, avec tout burger."]),
+  halo: E(["Nuit gaming", "Écrans géants et tournois.", "20h"], ["Nachos néon", "Cheddar fondu, guacamole.", "8 €"], ["Battle de danse", "Soirée lumière noire"], ["Partie offerte", "Pour toute réservation de groupe."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 
