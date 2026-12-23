@@ -39,6 +39,8 @@ afterEach(() => { act(() => racine.unmount()); hote.remove(); vi.clearAllMocks()
 async function monter(cas: string) {
   const c = casDeLEditeur(cas)
   await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} importDePhoto={SANS_IMPORT} /></ToastProvider>) })
+  // D2 (v658) : la retouche au doigt appartient à l'onglet Style — ailleurs, toucher l'aperçu agrandit ou mène au champ.
+  await act(async () => { [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Style")!.click() })
   await attendre()
 }
 

@@ -81,3 +81,28 @@ describe("les onglets de l'éditeur (I1)", () => {
     expect(formats()[0].getAttribute("aria-selected")).toBe("true")
   })
 })
+
+describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
+  const apercu = () => hote.querySelector<HTMLElement>("[data-geste-apercu]")!
+  const onglet = () => hote.querySelector('[role="tablist"][aria-label="Réglages de la création"] [aria-selected="true"]')!.textContent
+  it("depuis Publier, un toucher agrandit — on reste sur Publier", async () => {
+    await monter("programme")
+    const avant = onglet()
+    expect(apercu().dataset.gesteApercu).toBe("agrandir")
+    await cliquer(apercu().querySelector<HTMLElement>("[data-element]") ?? apercu())
+    expect(onglet()).toBe(avant)
+    expect(document.querySelector('[role="dialog"]')).toBeTruthy()
+  })
+  it("depuis Texte, toucher un texte met le curseur dans son champ, sans changer d'onglet", async () => {
+    await monter("programme")
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => /texte/i.test(b.textContent ?? "")))
+    expect(apercu().dataset.gesteApercu).toBe("aller-au-champ")
+    const champs = [...hote.querySelectorAll<HTMLElement>("[data-panneau-studio] [data-champ]")].map(c => c.dataset.champ)
+    const texte = [...apercu().querySelectorAll<HTMLElement>("[data-element]")].find(e => champs.includes(e.dataset.element))
+    expect(texte, "un texte de l'aperçu qui a son champ").toBeTruthy()
+    const avant = onglet()
+    await cliquer(texte)
+    expect(onglet()).toBe(avant)
+    expect((document.activeElement as HTMLElement | null)?.dataset.champ).toBe(texte!.dataset.element)
+  })
+})

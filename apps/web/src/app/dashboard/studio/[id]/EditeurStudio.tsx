@@ -395,7 +395,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // la page et changent rarement. Les champs de l'annonce restent devant.
   const SECONDAIRES = new Set(["nom", "adresse", "instagram", "mention"])
   const champ = (c: (typeof modeleCourant.champs)[number]) => {
-    const props = { label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
+    const props = { "data-champ": c.id, label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
     return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
   }
   const secondaires = modeleCourant.champs.filter(c => SECONDAIRES.has(c.id))
@@ -516,16 +516,31 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     </div>
   )
 
+  // D2 : toucher l'aperçu fait ce que promet l'onglet ouvert — Style retouche l'élément, Texte va à son champ,
+  // Publier agrandit. Avant, tout toucher basculait sur Style et ouvrait les retouches : la page sautait.
+  const toucherLApercu = (cible: HTMLElement | null) => {
+    const el = cible?.closest("[data-element]")?.getAttribute("data-element") ?? null
+    if (panneau === "mise_en_page") {
+      if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } else if (!cible?.closest("[data-prise]")) setSelection(null) /* toucher à côté lâche l'élément (v528) */
+      return
+    }
+    const id = panneau === "texte" && el ? (scene.elements.find(x => x.id === el) as { champ?: string } | undefined)?.champ ?? el : undefined
+    const saisie = id ? document.querySelector<HTMLElement>(`[data-panneau-studio] [data-champ="${CSS.escape(id)}"]`) : null
+    if (saisie) { const replie = saisie.closest("details"); if (replie) replie.open = true; saisie.focus(); return }
+    setAgrandi(true)
+  }
+
   const apercu = (
     <div data-apercu-studio style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: mobile ? undefined : "sticky", top: 16 }}>
       {choixFormat}
       <div
-        {...carteCliquable(() => setPanneau("mise_en_page"))}
-        aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. Retoucher ce format`}
-        onClick={e => { setPanneau("mise_en_page"); const el = (e.target as HTMLElement).closest("[data-element]")?.getAttribute("data-element"); if (el && elementsEditables.some(x => x.id === el)) { setSelection(el); setFines(true) } else if (!(e.target as HTMLElement).closest("[data-prise]")) setSelection(null) /* toucher à côté lâche l'élément (v528) */ }}
+        {...carteCliquable(() => { if (panneau !== "mise_en_page") setAgrandi(true) })}
+        aria-label={`Aperçu ${FORMATS[format].libelle} : ${titre}. ${panneau === "mise_en_page" ? "Retoucher ce format" : "Agrandir"}`}
+        data-geste-apercu={panneau === "mise_en_page" ? "retoucher" : panneau === "texte" ? "aller-au-champ" : "agrandir"}
+        onClick={e => toucherLApercu(e.target as HTMLElement)}
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
-        <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele || !depart.actif ? [] : elementsEditables.map(x => x.id)}
+        <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele || !depart.actif || panneau !== "mise_en_page" ? [] : elementsEditables.map(x => x.id)}
           retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} />
         {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
           <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>

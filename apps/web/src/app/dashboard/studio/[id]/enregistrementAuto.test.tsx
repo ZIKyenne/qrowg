@@ -48,6 +48,8 @@ async function monter() {
   const c = casDeLEditeur("pret")
   depart = { version: c.projet.version, faits: c.projet.faits, retouches: c.projet.retouches, modele_id: c.projet.modele_id }
   await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} importDePhoto={SANS_IMPORT} /></ToastProvider>) })
+  // D2 (v658) : la retouche au doigt appartient à l'onglet Style — ailleurs, toucher l'aperçu agrandit ou mène au champ.
+  await act(async () => { [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Style")!.click() })
   await images()
 }
 async function pointeur(el: Element, type: string, x: number, y: number) {
@@ -226,6 +228,7 @@ describe("au retour du réseau, l'enregistrement repart seul (v602)", () => {
 describe("un geste à la fois (v604)", () => {
   it("deux touchers sur « C'est publié » pendant l'envoi : une seule déclaration, et le bouton attend", async () => {
     await monter()
+    await act(async () => { [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier")!.click() }); await images()
     let rendre: (v: unknown) => void = () => {}
     actions.support.mockImplementationOnce(() => new Promise(r => { rendre = r }))
     const publie = () => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => /^C'est (publié|affiché|à l'écran)$/.test(b.textContent?.trim() ?? ""))
