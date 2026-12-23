@@ -862,6 +862,10 @@ button.studio-cal__jour:hover { border-color: rgba(232,200,119,.4); }
 /* E3 : un jour libre à venir se touche pour créer — sans fond (il ne porte rien), bordé au survol. */
 a.studio-cal__jour--libre { cursor: pointer; text-decoration: none; }
 a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
+/* D5 (v659) : la rangée des formats de l'éditeur estompe le bord qui cache encore des formats. */
+.studio-formats[data-bord-droite] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.studio-formats[data-bord-gauche] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+.studio-formats[data-bord-gauche][data-bord-droite] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 /* E2 : retrouver une création — 16 px dans le champ (iOS ne zoome pas), cibles de 44 px. */
 .studio-recherche { width: 100%; max-width: 440px; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--ink); font: inherit; font-size: 16px; }
 .studio-pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
