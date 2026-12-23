@@ -104,6 +104,15 @@ export const EXEMPLES: Record<string, Exemple> = {
   cacao: E(["Atelier chocolat", "Tempérez, moulez, repartez avec.", "15h", true], ["Tablette noire 70 %", "Fèves du Pérou.", "6,50 €"], ["Dégustation de crus", "Atelier truffes"], ["Ballotin de fêtes", "Vingt-quatre chocolats choisis."]),
   cagette: E(["Marché des producteurs", "Douze fermes sur la place.", "8h", true], ["Panier de saison", "Sept légumes, deux fruits.", "15 €"], ["Fête de la courge", "Atelier conserves"], ["Fraises du matin", "Deux barquettes, la troisième offerte."]),
   petale: E(["Atelier couronnes", "Fleurs séchées, à emporter.", "14h", true], ["Bouquet du jour", "Composé ce matin.", "25 €"], ["Fête des mères", "Atelier terrarium"], ["Abonnement fleurs", "Un bouquet chaque vendredi."]),
+  // ── La collection Signature (v698)
+  monogramme: E(["Dîner de gala", "Tenue de soirée, sept services.", "20h"], ["Homard bleu rôti", "Beurre noisette, agrumes.", "48 €"], ["Soirée piano", "Bal du réveillon"], ["Le menu du chef", "Mignardises offertes au salon."]),
+  bauhaus: E(["Nuit de l'affiche", "Vingt affiches, un artiste présent.", "18h30"], ["Tartine de la galerie", "Ricotta, figues, noisettes.", "11 €"], ["Atelier sérigraphie", "Projection architecture"], ["Le carnet de l'expo", "Offert dès deux entrées."]),
+  riso: E(["Concert dans la cour", "Trois groupes, un fanzine offert."], ["Bagel du disquaire", "Pastrami, cornichons, moutarde.", "9 €"], ["Bourse aux vinyles", "Atelier fanzine"], ["Le vinyle du mois", "À 15 € tout le mois."]),
+  velours: E(["Nuit des amoureux", "Bougies, jazz et dîner à deux.", "20h30"], ["Pavé de bœuf aux morilles", "Purée au beurre fumé.", "26 €"], ["Dîner aux bougies", "Soirée cabaret"], ["Dessert à deux", "Le second dessert offert."]),
+  beton: E(["Soirée électro", "Un DJ, des murs bruts, jusqu'à 2h.", "22h"], ["Smash burger du dépôt", "Double steak, oignons grillés.", "12 €"], ["Battle de skate", "Marché des créateurs"], ["Burger du lundi", "Le menu à 10 € tout le soir."]),
+  aurore: E(["Yoga au lever du jour", "Tapis fournis, thé offert.", "8h", true], ["Bol açaï", "Granola maison, fruits frais.", "10 €"], ["Atelier méditation", "Brunch détox"], ["Carte de dix cours", "La onzième séance offerte."]),
+  terrazzo: E(["Soirée all'italiana", "Cicchetti et musique au comptoir.", "18h30"], ["Pizza burrata", "Tomates confites, basilic.", "15 €"], ["Soirée gelato", "Dégustation d'espressos"], ["Pause gelato", "Deux boules, la troisième offerte."]),
+  "ligne-claire": E(["Lancement de la collection", "Les créateurs seront présents.", "19h"], ["Flat white", "Lait d'avoine possible.", "4,50 €"], ["Rencontre design", "Atelier typographie"], ["Carte membre", "10 % toute l'année."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 

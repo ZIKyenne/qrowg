@@ -9,10 +9,10 @@ import { THEMES_DE_COMMERCE } from "./themesDeCommerce"
 // leurs contrastes et leur tenue sur chaque format sont éprouvés par banque.test.ts, qui parcourt toute la banque.
 describe("les six styles de commerce (v572)", () => {
   const COMMERCE = ["maree", "boucher", "cacao", "cagette", "petale", "fromager"]
-  it("ferment la banque : quatre-vingts styles, chacun avec sa palette, son public et un nom unique", () => {
+  it("closent les quatre-vingts premiers styles (la collection Signature suit, v698), chacun avec sa palette, son public et un nom unique", () => {
     expect(THEMES_DE_COMMERCE.map(t => t.id)).toEqual(COMMERCE)
-    expect(THEMES.map(t => t.id).slice(-6)).toEqual(COMMERCE)
-    expect(THEMES).toHaveLength(80)
+    expect(THEMES.map(t => t.id).slice(74, 80)).toEqual(COMMERCE)
+    expect(THEMES).toHaveLength(88)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     expect(new Set(THEMES.map(t => t.id)).size).toBe(THEMES.length)
     for (const id of COMMERCE) {

@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Signature (v698) : des métiers précis, qu'aucun secteur plus large ne lisait.
+  { pour: "les galas et grandes réceptions", motif: /\b(gala|grand hotel|receptions?|mariages?|traiteur de prestige)\b/, styles: ["monogramme", "palace", "galerie"] },
+  { pour: "les galeries et lieux d'exposition", motif: /\b(galerie|expositions?|musee|vernissages?|design)\b/, styles: ["bauhaus", "ligne-claire", "galerie"] },
+  { pour: "les festivals et fanzines", motif: /\b(festivals?|fanzines?|risograph\w*|serigraph\w*)\b/, styles: ["riso", "affiche", "billet"] },
+  { pour: "les tables romantiques", motif: /\b(romanti\w*|amoureux|tete a tete)\b/, styles: ["velours", "billetdoux", "minuit"] },
+  { pour: "les skateshops et lieux bruts", motif: /\b(skate\w*|streetwear|entrepot|warehouse|hangar)\b/, styles: ["beton", "metro", "affiche"] },
+  { pour: "le bien-être", motif: /\b(meditation|bien[ -]etre|sophrolog\w*|naturopath\w*|reiki)\b/, styles: ["aurore", "zen", "salon"] },
+  { pour: "les gelaterias et bars italiens", motif: /\b(gelat\w*|cicchetti|aperitivo|espresso bar|terrazzo)\b/, styles: ["terrazzo", "trattoria", "riviera"] },
+  { pour: "les agences et créateurs", motif: /\b(agence|createurs?|showroom|studio graphique)\b/, styles: ["ligne-claire", "suisse", "editorial"] },
   { pour: "les cinémas et salles de spectacle", motif: /\b(cinema|cine[ -]?club|cabaret|projection|comedy club)\b/, styles: ["cinema", "billet", "neon"] },
   { pour: "les poissonneries", motif: /\b(poissonn\w*|ecaill\w*|maree|crustaces?|coquillages?)\b/, styles: ["maree", "mariniere", "riviera"] },
   { pour: "les boucheries et rôtisseries", motif: /\b(boucher\w*|charcut\w*|rotisser\w*|viandes?|grillades?)\b/, styles: ["boucher", "bistrot", "terroir"] },

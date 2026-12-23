@@ -15,8 +15,8 @@ const PLAT = { titre: "Smash burger", description: "Double steak, cheddar fondu.
 const macaron = (els: { libelle?: string }[]) => els.some(e => e.libelle === "Fond du macaron")
 
 describe("le macaron sur un menu (v587)", () => {
-  it("cinq styles ont un macaron", () => {
-    expect(A_MACARON.map(t => t.id).sort()).toEqual(["affiche", "fournil", "pop", "retro", "snack"])
+  it("six styles ont un macaron (Terrazzo, v698)", () => {
+    expect(A_MACARON.map(t => t.id).sort()).toEqual(["affiche", "fournil", "pop", "retro", "snack", "terrazzo"])
   })
   it("sur un menu, pas de macaron : « Ce midi » reste écrit, dans une pastille, sous le corps des plats ou guère plus", () => {
     for (const t of A_MACARON) for (const f of FORMATS) {
