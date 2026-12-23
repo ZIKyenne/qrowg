@@ -430,6 +430,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v694 — Kit d'installation : sur-titre de la fiche A5 lisible.** Seconde passe de la sonde sur 16 bancs que le relevé ne couvre pas (éditeur, Ma carte, Mes pages, pilotage, kit, recadrage, import…) : une seule faute réelle, « Bars & restaurants » en or #B08A2E sur blanc à 3,22:1 sur une fiche imprimée. Le texte prend un or foncé à 4,9:1 (`OR_TEXTE`), l'or clair reste au décor. Les trois autres relevés viennent du décor des bancs. Au total, 63 vues mesurées : plus aucun texte du produit sous le seuil, hors palettes de thèmes à décider.
 
+**Vérification après v692-694 :** suite complète verte (704 fichiers, 11 747 tests), build réussi, page publique à 183 Ko gzip (plafond 197).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
