@@ -400,6 +400,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v678 — Studio D5, suite : les textes du Studio à 13 px au moins** (fait en autonomie). 28 textes de l'interface du Studio étaient à 12 ou 12,5 px : aides sous les champs, compteurs, choix des papiers, galerie des styles, réglages, panneau Publier. Ils passent à 13 px. Le relevé mobile des 48 vues du Studio reste propre : aucun débordement, aucune cible ni texte trop petit. Deux choses restent : le `Badge` partagé, à 11 px, qui se décide pour toute l'application et pas pour le Studio seul ; et la légende des zones Instagram posée sur l'aperçu, qui n'est lue par aucun lecteur d'écran.
 
+**Contrôle des v673 à v678, et v679** : la suite complète a trouvé une faute, dans v675 (D4). Le préchargement du partage abandonnait sa réponse par un drapeau écrit à la main, que la garde « réponse encore attendue » interdit. **v679** le fait passer par `attente()` (`lib/reponseAttendue`). Le reste est au vert : 698 fichiers sur 699, 11 711 tests sur 11 712, puis les tests du Studio et la garde après correction. Build passé, page publique à 182 Ko gzip.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
