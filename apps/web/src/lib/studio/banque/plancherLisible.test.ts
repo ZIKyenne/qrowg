@@ -59,4 +59,24 @@ describe("H5 — le plancher de lisibilité", () => {
     expect(changees, "le plancher agit").toBeGreaterThan(100)
     expect(sousApres, `${sousApres} informations sous 24 px avec le plancher, ${sousAvant} sans`).toBeLessThan(sousAvant * 0.6)
   }, 600_000)
+
+  it("listes (programme, menu) : les colonnes montent au plancher elles aussi, sans rien coûter au titre", () => {
+    const compte: Record<string, { avec: number; sans: number }> = {}
+    for (const t of THEMES) for (const u of ["programme", "menu"] as const) {
+      const m = modele(`${t.id}-${u}`, u), jeu = DENSE[u]
+      if (!m || !jeu) continue
+      const fx = { ...jeu, nom: "Le Comptoir des Amis" }
+      const textes = textesDesFaits(u, fx)
+      const encre = couleursDuModele(m, fx, RF), polices = jeuChoisi(m.polices ?? jeuDeLaPage(RF.police), undefined)
+      const scene = (f: FormatId, sansPlancher: boolean) => composer(f, m.disposition(f, undefined, { textes, police: RF.police, sansPlancher }), textes, encre, {}, polices)
+      for (const f of FORMATS_DU_BANC.filter(x => m.formats.includes(x))) {
+        const avec = mesure(scene(f, false)), sans = mesure(scene(f, true))
+        const c = (compte[u] ??= { avec: 0, sans: 0 }); c.avec += avec.sous; c.sans += sans.sous
+        if (avec.titre !== null && sans.titre !== null) expect(avec.titre, `${m.id}/${f}`).toBeGreaterThanOrEqual(sans.titre * (1 - PERTE_DU_TITRE_MAX) - 0.01)
+      }
+    }
+    // Mesuré le 23 déc. (v654) : programme 404 → 0, menu 241 → 60 (168 avec les informations seules).
+    expect(compte.programme.avec, JSON.stringify(compte)).toBe(0)
+    expect(compte.menu.avec, JSON.stringify(compte)).toBeLessThan(compte.menu.sans * 0.4)
+  }, 600_000)
 })

@@ -296,7 +296,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   type Place = { x?: number; w?: number; align?: "left" | "center"; lignes?: number }
   // H5 : le plancher en cours (0 = aucun) et le plus petit corps d'information posé par la composition en cours.
   const plancherDuFormat = (PLANCHER_INFO * Math.min(W, H)) / 1080
-  let plancherPx = 0, plusPetiteInfo = Infinity
+  let plancherPx = 0, plusPetiteInfo = Infinity, plancherListes = false
   const auPlancher = (k: number, taillePlein: number) => (plancherPx > taillePlein * k ? plancherPx / taillePlein : k)
   function blocDeTexte(l: Ligne, s: number, elan = 1, o: Place = {}): Bloc {
     const x = o.x ?? zone.x, w = o.w ?? zone.w, align = o.align ?? t.align, nMax = o.lignes ?? l.lignes
@@ -543,6 +543,10 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       const avant = coupes, tenu = (cle: "a" | "b", st: StyleTexte, k: number, l: number) => Math.min(1, ...ids.map(i => mesurer(textes?.[i[cle]] ?? "Sam. 12 déc.", st, t.polices, wL * W, st.taille * W * k, l).taille / (st.taille * W * k)))
       kA *= tenu("a", stA, kA, 1); kB *= tenu("b", stB, kB, LIGNES_DU_PLAT); coupes = avant
     }
+    // H5 : les colonnes (dates, jours, plats, heures, prix) montent aussi au plancher, d'un même pas — des corps
+    // égaux restent égaux. Une passe à part : si elle coupe un texte ou coûte trop au titre, les infos seules montent.
+    if (plancherListes) { kA = auPlancher(kA, stA.taille * W); kB = auPlancher(kB, stB.taille * W) }
+    plusPetiteInfo = Math.min(plusPetiteInfo, stA.taille * W * kA, stB.taille * W * kB)
     const lignesPosees: { h: number; poser: (y: number, x0?: number) => Element[] }[] = ids.map(({ a, b, c, i }) => {
       // La largeur d'une ligne : celle de sa colonne quand le menu en a deux.
       const w = wL
@@ -741,9 +745,13 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   let c = sans.c
   if (!opts.sansPlancher && sans.c.petite < plancherDuFormat - 0.5) {
     plancherPx = plancherDuFormat
-    const avec = resoudre()
-    plancherPx = 0
-    if (avec.tient && avec.c.titre >= sans.c.titre * (1 - PERTE_DU_TITRE_MAX)) c = avec.c
+    // D'abord tout au plancher, listes comprises ; sinon les informations seules ; sinon rien.
+    for (const listes of [true, false]) {
+      plancherListes = listes
+      const avec = resoudre()
+      if (avec.tient && avec.c.titre >= sans.c.titre * (1 - PERTE_DU_TITRE_MAX)) { c = avec.c; break }
+    }
+    plancherPx = 0; plancherListes = false
   }
   const { blocs, pied, dispo } = c
 
