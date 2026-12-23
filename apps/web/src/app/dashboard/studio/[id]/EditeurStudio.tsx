@@ -481,16 +481,45 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   }, [cibleDuBlocage, serveur.version])
   // Feuille de partage du téléphone, fichier joint ; la légende part dans le presse-papiers
   // (Instagram n'accepte pas de texte avec une image partagée).
+  const fichierDe = (f: FormatId, b: Blob) => {
+    const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"
+    return new File([b], `${nomDuFormat(f).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`, { type: b.type || (ext === "pdf" ? "application/pdf" : "image/png") })
+  }
+  // D4 : les fichiers prêts du format affiché, pris d'avance (sans être comptés) quand on peut partager. Sur iPhone,
+  // la feuille de partage n'accepte que l'autorisation d'un toucher RÉCENT : télécharger d'abord la faisait expirer.
+  const prepartage = useRef(new Map<string, File>())
+  const cleDuPartage = (f: FormatId, n: number) => `${f}-${n}-${serveur.version}`
+  const ecransPrets = exports.filter(x => x.format === format && x.version === serveur.version && x.statut === "pret").map(x => x.ecran ?? 1).join(",")
+  useEffect(() => {
+    if (!partageable || panneau !== "publier" || bloque || !ecransPrets) return
+    let fini = false
+    for (const n of ecransPrets.split(",").map(Number)) {
+      const cle = cleDuPartage(format, n)
+      if (prepartage.current.has(cle)) continue
+      fetch(`/api/studio/fichier?projet=${depart.id}&format=${format}&version=${serveur.version}&ecran=${n}&precharge=1`)
+        .then(r => (r.ok ? r.blob() : null)).then(b => { if (b && !fini) prepartage.current.set(cle, fichierDe(format, b)) }).catch(() => {})
+    }
+    return () => { fini = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [partageable, panneau, bloque, format, ecransPrets, serveur.version])
   async function partager(f: FormatId, n: number) {
     setEnCours(`partage-${f}-${n}`); setRepliPartage(null)
     try {
-      const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage${depuis}`)
-      if (!r.ok) throw new Error()
-      const b = await r.blob()
-      const ext = FORMATS[f].sortie === "pdf" ? "pdf" : "png"
-      const fichier = new File([b], `${nomDuFormat(f).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`, { type: b.type || (ext === "pdf" ? "application/pdf" : "image/png") })
+      const pret = prepartage.current.get(cleDuPartage(f, n))
       const mots = motsDuPartage(f)
-      if (mots.legende) await navigator.clipboard?.writeText(texteLegende).catch(() => {})
+      let fichier: File
+      if (pret) {
+        // Rien n'est attendu avant la feuille : la légende part au presse-papiers en même temps, et le partage est
+        // compté à part (sans renvoyer le fichier).
+        fichier = pret
+        if (mots.legende) navigator.clipboard?.writeText(texteLegende).catch(() => {})
+        fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage&noter=1${depuis}`).catch(() => {})
+      } else {
+        const r = await fetch(`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}&via=partage${depuis}`)
+        if (!r.ok) throw new Error()
+        fichier = fichierDe(f, await r.blob())
+        if (mots.legende) await navigator.clipboard?.writeText(texteLegende).catch(() => {})
+      }
       if (navigator.canShare && !navigator.canShare({ files: [fichier] })) throw new Error("fichiers")
       await navigator.share({ files: [fichier], title: titre })
       recuperer(f, n)

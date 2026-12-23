@@ -288,6 +288,22 @@ describe("Studio — cloisonnement", () => {
     expect(banc.base.studio_evenements).toHaveLength(3)
   })
 
+  it("D4 : le fichier pris d'avance n'est pas compté ; le partage parti de lui l'est, sans renvoyer le fichier", async () => {
+    banc.session = ALICE
+    const avance = await telecharger(url(`projet=${P}&format=story&precharge=1`))
+    expect(avance.status).toBe(200)
+    expect(Buffer.from(await avance.arrayBuffer()).toString()).toBe("PNG-ALICE")
+    expect(banc.base.studio_evenements ?? [], "préchargé : ni pack, ni fichier récupéré").toHaveLength(0)
+    expect(banc.base.studio_exports[0].telecharge_le, "ni « téléchargé le »").toBeUndefined()
+    const note = await telecharger(url(`projet=${P}&format=story&via=partage&noter=1`))
+    expect(note.status).toBe(204)
+    expect(banc.base.studio_evenements.filter((x: any) => x.nom === "fichier_recupere").map((x: any) => x.origine)).toEqual(["partage"])
+    // Le cloisonnement ne change pas : un autre espace n'obtient ni le fichier, ni la note.
+    banc.session = BOB
+    expect((await telecharger(url(`projet=${P}&format=story&precharge=1`))).status).toBe(404)
+    expect((await telecharger(url(`projet=${P}&format=story&noter=1`))).status).toBe(404)
+  })
+
   it("J3 : une préparation groupée ne recharge la page qu'une fois, à la fin — et seulement pour qui a accès", async () => {
     banc.session = ALICE
     cache.revalidatePath.mockClear()

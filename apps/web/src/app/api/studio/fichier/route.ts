@@ -48,14 +48,20 @@ export async function GET(req: NextRequest) {
   // v541 : un fichier d'essai (filigrane) n'est plus servi à un compte passé à la formule — l'éditeur le refait.
   if (!ex?.chemin || (!p.essai && fichierDEssai(ex.chemin))) return NextResponse.json({ error: "Fichier introuvable, ou pas encore prêt." }, { status: 404 })
 
-  const { data: blob, error } = await e.admin.storage.from(BUCKET).download(ex.chemin)
-  if (error || !blob) {
+  // D4 : `precharge=1` — l'éditeur prend le fichier d'avance pour que « Partager » ouvre la feuille dès le toucher
+  // (sur iPhone, l'autorisation du geste expire pendant un téléchargement) ; rien n'est compté : ce n'est pas un
+  // téléchargement. `noter=1` — le partage parti du fichier préchargé : on compte, sans renvoyer le fichier.
+  const precharge = u.searchParams.get("precharge") === "1"
+  const seulementNoter = !precharge && u.searchParams.get("noter") === "1"
+  const { data: blob, error } = seulementNoter ? { data: null, error: null } : await e.admin.storage.from(BUCKET).download(ex.chemin)
+  if (!seulementNoter && (error || !blob)) {
     // v600 : la ligne disait « prêt » pour un objet que le stockage ne rend pas — et `assurerExport` rend la main sur
     // « prêt » : l'erreur revenait à chaque clic, jusqu'à une modification de l'annonce. La ligne passe en échec :
     // l'éditeur propose de refaire le fichier, et la prochaine demande le rend vraiment.
     await e.admin.from("studio_exports").update({ statut: "echec", erreur: "Fichier absent du stockage.", maj_le: new Date().toISOString() }).eq("id", ex.id)
     return NextResponse.json({ error: "Le fichier n'a pas pu être lu. Rouvrez l'annonce dans le Studio : il s'y refait." }, { status: 502 })
   }
+  if (!precharge) {
   await e.admin.from("studio_exports").update({ telecharge_le: new Date().toISOString() }).eq("id", ex.id)
   // Le premier téléchargement d'une version = un pack récupéré (la clé l'empêche de compter deux fois).
   await noterEvenement(e.admin, evenement("pack_recupere", `recup:${projet}:${ex.version}`, ex.user_id, { projet_id: projet, format }))
@@ -63,6 +69,8 @@ export async function GET(req: NextRequest) {
   // a été demandée (un signal technique : ce n'est PAS une publication) ; `depuis=afaire` = arrivé par le raccourci.
   await noterFichierRecupere(e.admin, { projet, version: ex.version, format, userId: ex.user_id, usage: p.usage, creeLe: p.cree_le,
     origine: origineDuFichier(u.searchParams.get("via"), u.searchParams.get("depuis")) })
+  }
+  if (seulementNoter) return new NextResponse(null, { status: 204, headers: { "cache-control": "private, no-store" } })
 
   const type = ex.fichier?.endsWith(".pdf") ? "application/pdf" : "image/png"
   const nom = String(ex.fichier ?? `creation.${type === "application/pdf" ? "pdf" : "png"}`).replace(/[^a-z0-9.-]/gi, "-")
