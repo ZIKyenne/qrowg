@@ -684,7 +684,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**F5 — Choisir le style en créant.** *(M, vous)*
+**F5 — Choisir le style en créant.** *(M, vous)* — **fait, v721, derrière `STUDIO_STYLE_EN_CREANT=1`** (six styles conseillés visibles, « Tous les styles » ouvre le choix entier ; reste à mesurer)
 
 - Aujourd'hui l'annonce naît dans le style par défaut ; on le change ensuite dans l'éditeur. Proposition : sous l'aperçu de « Créer », une rangée de six styles conseillés pour ce type d'annonce et ce métier (le moteur `conseil.ts` existe). Décision : est-ce un choix de plus qui ralentit, ou celui qui donne envie ? Je recommande de l'essayer derrière un drapeau et de mesurer.
 
