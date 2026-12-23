@@ -458,7 +458,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 - Les photos importées ne sont jamais supprimées ; les copies JPEG de publication échappent à la purge (`importerPhoto.ts:81`, `publication.ts:206, 253`).
 - La suppression d'une annonce retire les fichiers avant la ligne : si la base échoue, il reste une annonce sans fichiers (`actions.ts:476-478`).
 
-**J9 — Les échecs laissent une trace.** *(M, seul)* `declencheur.ts:29`, les quatre `catch` du cron, `publication.ts:249`, l'écran du bar : tout est avalé. Brancher `signalerErreur` (votre suivi maison, v498) ; une alerte quand une tâche atteint son nombre maximal de tentatives. **[à vérifier]** qu'une erreur du fournisseur d'e-mails ne recopie pas l'adresse du destinataire dans l'alerte (`envoiDuRecap.ts:159, 221`).
+**J9 — Les échecs laissent une trace.** *(M, seul)* — **fait, v655** `declencheur.ts:29`, les quatre `catch` du cron, `publication.ts:249`, l'écran du bar : tout est avalé. Brancher `signalerErreur` (votre suivi maison, v498) ; une alerte quand une tâche atteint son nombre maximal de tentatives. **[à vérifier]** qu'une erreur du fournisseur d'e-mails ne recopie pas l'adresse du destinataire dans l'alerte (`envoiDuRecap.ts:159, 221`).
 
 **J10 — Les droits tiennent quand la formule change.** *(M, seul)* — **fait, v638** `actions.ts:70-92, 219-229` : trois actions créent une version sans vérifier la formule ; un compte repassé au gratuit peut ainsi rendre ses fichiers introuvables, contre la promesse écrite dans `espace.ts:49-51`.
 
