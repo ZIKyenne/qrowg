@@ -1946,6 +1946,100 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
     effect_vignette: true, vignette_intensity: 55,
   },
 
+  // ── Assortis aux styles d'affiche du Studio (v701) : la page et l'affiche d'un commerce se répondent.
+  sig_monogramme: {
+    name: "Monogramme", category: "QRowg Signature", emoji: "◆", tags: ["signature","or","hôtel","gala","assorti studio"],
+    bg: "#0E0D0B", surface: "#1A1814", primary: "#D4B26A", accent: "#E9D3A0",
+    text: "#F4ECDC", muted: "#B5AC9A",
+    border: "rgba(212,178,106,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#0E0D0B,#15130F)",
+    effect_noise: true, noise_opacity: 4,
+    effect_glow: true, glow_color: "#D4B26A", glow_intensity: 16, glow_size: 320,
+    effect_vignette: true, vignette_intensity: 55,
+  },
+
+  sig_art_deco: {
+    name: "Art déco", category: "QRowg Signature", emoji: "🎺", tags: ["signature","années folles","bleu nuit","or","assorti studio"],
+    bg: "#0F1B2D", surface: "#172740", primary: "#D6B25E", accent: "#E8CF96",
+    text: "#F3E9D2", muted: "#BDB6A6",
+    border: "rgba(214,178,94,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#D6B25E", pattern_opacity: 0.05, pattern_size: 28,
+    effect_vignette: true, vignette_intensity: 45,
+  },
+
+  sig_bauhaus: {
+    name: "Bauhaus", category: "QRowg Signature", emoji: "🔴", tags: ["signature","galerie","design","crème","assorti studio"],
+    bg: "#F1EBDD", surface: "#FBF7EE", primary: "#1F4E9A", accent: "#B8301D",
+    text: "#141414", muted: "#4F4A40",
+    border: "rgba(20,20,20,0.12)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 5,
+  },
+
+  sig_velours: {
+    name: "Velours", category: "QRowg Signature", emoji: "🥀", tags: ["signature","bordeaux","romantique","nuit","assorti studio"],
+    bg: "#3B0A1A", surface: "#4A1022", primary: "#E8B98A", accent: "#F2C6C2",
+    text: "#F8E9DE", muted: "#D9BFB6",
+    border: "rgba(232,185,138,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(170deg,#3B0A1A,#4C1022,#3B0A1A)",
+    effect_noise: true, noise_opacity: 5,
+    effect_glow: true, glow_color: "#E8B98A", glow_intensity: 14, glow_size: 340,
+    effect_vignette: true, vignette_intensity: 60,
+  },
+
+  sig_botanique: {
+    name: "Botanique", category: "QRowg Signature", emoji: "🌿", tags: ["signature","vert","jardin","végétal","assorti studio"],
+    bg: "#1E3A2C", surface: "#264733", primary: "#E3C77E", accent: "#F2BFA8",
+    text: "#F2EBDA", muted: "#CBC5B2",
+    border: "rgba(227,199,126,0.2)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(165deg,#1E3A2C,#22402F)",
+    effect_noise: true, noise_opacity: 4,
+    effect_vignette: true, vignette_intensity: 45,
+  },
+
+  sig_constellation: {
+    name: "Constellation", category: "QRowg Signature", emoji: "✨", tags: ["signature","nuit","étoiles","rooftop","assorti studio"],
+    bg: "#0A0F24", surface: "#131B36", primary: "#E9C46A", accent: "#A9BDFF",
+    text: "#EEF0F8", muted: "#B3B8CC",
+    border: "rgba(169,189,255,0.16)",
+    fontDisplay: "Fraunces", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "dots",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.06, pattern_size: 34,
+    effect_glow: true, glow_color: "#A9BDFF", glow_intensity: 12, glow_size: 360,
+    effect_vignette: true, vignette_intensity: 50,
+  },
+
+  sig_sorbet: {
+    name: "Sorbet", category: "QRowg Signature", emoji: "🍧", tags: ["signature","pastel","glacier","goûter","assorti studio"],
+    bg: "#FFF0EA", surface: "#FFFFFF", primary: "#B4235A", accent: "#1F6E5E",
+    text: "#2D1B2E", muted: "#5E4A5C",
+    border: "rgba(180,35,90,0.14)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_manifeste: {
+    name: "Manifeste", category: "QRowg Signature", emoji: "📣", tags: ["signature","rouge","affiche","engagé","assorti studio"],
+    bg: "#A81F18", surface: "#8E1A14", primary: "#FBF3E6", accent: "#FFD9A8",
+    text: "#FBF3E6", muted: "#F8DCD3",
+    border: "rgba(251,243,230,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#000000", pattern_opacity: 0.06, pattern_size: 22,
+  },
+
 }
 
 // ── Reseaux sociaux ───────────────────────────────────────────────────────────
