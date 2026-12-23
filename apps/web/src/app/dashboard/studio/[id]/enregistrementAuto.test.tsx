@@ -138,6 +138,21 @@ describe("l'éditeur enregistre tout seul", () => {
     expect(etat()).toBe("Enregistré")
   }, 30000)
 
+  it("D6 : clavier ouvert, un refus se dit aussi par un toast — la barre du bas est effacée, l'alerte est hors de vue", async () => {
+    const avant = Object.getOwnPropertyDescriptor(window, "visualViewport")
+    Object.defineProperty(window, "visualViewport", { configurable: true, value: { height: window.innerHeight * 0.4, addEventListener() {}, removeEventListener() {} } })
+    try {
+      await monter()
+      actions.enregistrer.mockResolvedValue({ ok: false, phrase: "« Titre » : obligatoire, 60 signes au plus." })
+      await glisser(60)
+      await patienter(DELAI_AUTO + 300)
+      const fois = (document.body.textContent ?? "").split("obligatoire, 60 signes").length - 1
+      expect(fois, "l'alerte du haut et le toast").toBe(2)
+    } finally {
+      if (avant) Object.defineProperty(window, "visualViewport", avant); else delete (window as { visualViewport?: unknown }).visualViewport
+    }
+  }, 30000)
+
   it("un refus s'affiche et n'est pas retenté en boucle ; une nouvelle modification relance l'envoi", async () => {
     await monter()
     actions.enregistrer.mockResolvedValue({ ok: false, phrase: "« Titre » : obligatoire, 60 signes au plus." })

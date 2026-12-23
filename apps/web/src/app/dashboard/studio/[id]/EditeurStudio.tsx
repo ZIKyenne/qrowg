@@ -31,6 +31,7 @@ import { useToast } from "@/components/Toast"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { carteCliquable } from "@/lib/useFermetureModale"
 import { ApercuTactile } from "./ApercuTactile"
+import { bordsCaches } from "@/lib/studio/defilement"
 import { ecrireJson, lireJson, oublier } from "@/lib/memoireDuNavigateur"
 import { RenduScene } from "@/lib/studio/RenduScene"
 import { avecFiligrane } from "@/lib/studio/filigrane"
@@ -178,6 +179,10 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       router.refresh()
     },
   })
+  // D6 : clavier ouvert, la barre du bas — où se lit l'état — est effacée, et l'alerte de refus est en haut, hors
+  // de vue. Un refus ou un échec d'enregistrement se dit alors aussi par un toast, lisible par-dessus le clavier.
+  useEffect(() => { if (clavier && refus) toast.error(refus) }, [clavier, refus]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (clavier && nonEnregistre && !refus) toast.error("Non enregistré : le Studio réessaie seul dès que le réseau répond.") }, [clavier && nonEnregistre]) // eslint-disable-line react-hooks/exhaustive-deps
   const ecrans = ecransDu(modeleVu, format, local.faits)
   const ecranCourant = Math.min(ecranVu, ecrans)
   const scene = useMemo(() => sceneDuProjet(modeleVu, format, local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }), [modeleVu, versModele, format, local, depart.identite, ecranCourant, serveur.a_confirmer])
@@ -501,9 +506,20 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const publier = <PanneauPublier affiche={affiche} gesteInstagram={gesteInstagram} {...{ serveur, depart, enCours, modifie, nonEnregistre, passee, bloque, prepa, pause, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, formatsVus, ecartsPublies, attendus, exports }} legende={<LegendeDuProjet usage={depart.usage} faits={local.faits} aConfirmer={serveur.a_confirmer} alcool={serveur.alcool} modifiable={depart.actif && !passee} onChange={faits => changer({ ...local, faits })} />} />
 
   // Les formats, toujours dans le même ordre ; les écrans d'un programme à côté, pas dedans.
+  // D5 : le format choisi est ramené en vue, et le bord qui cache encore des formats s'estompe.
+  const rangeeDesFormats = useRef<HTMLDivElement>(null)
+  const [bords, setBords] = useState({ gauche: false, droite: false })
+  const mesurerLesBords = () => { const r = rangeeDesFormats.current; if (r) setBords(b => { const n = bordsCaches(r.scrollLeft, r.clientWidth, r.scrollWidth); return n.gauche === b.gauche && n.droite === b.droite ? b : n }) }
+  useEffect(() => {
+    rangeeDesFormats.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+    mesurerLesBords()
+    window.addEventListener("resize", mesurerLesBords)
+    return () => window.removeEventListener("resize", mesurerLesBords)
+  }, [format, formatsVus.length]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const choixFormat = (
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center", maxWidth: "100%" }}>
-      <div role="tablist" aria-label="Format" onKeyDown={auClavierDesOnglets(formatsVus, format, f => { setFormat(f as typeof format); setSelection(null) })} style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
+      <div role="tablist" aria-label="Format" ref={rangeeDesFormats} className="studio-formats" data-bord-gauche={bords.gauche || undefined} data-bord-droite={bords.droite || undefined} onScroll={mesurerLesBords} onKeyDown={auClavierDesOnglets(formatsVus, format, f => { setFormat(f as typeof format); setSelection(null) })} style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
         {formatsVus.map(f => (
           <Button key={f} role="tab" data-onglet-id={f} tabIndex={format === f || !formatsVus.includes(format) && f === formatsVus[0] ? 0 : -1} aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
