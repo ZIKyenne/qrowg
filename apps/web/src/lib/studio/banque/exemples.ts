@@ -149,6 +149,14 @@ export const EXEMPLES: Record<string, Exemple> = {
   aquarelle: E(["Cours de peinture", "Pinceaux et papier fournis.", "14h"], ["Tarte aux fruits rouges", "Crème vanille, fraises.", "6 €"], ["Vernissage", "Atelier bouquet"], ["Le carnet offert", "Dès trois cours réservés."]),
   vichy: E(["Grand pique-nique", "Apportez votre panier.", "12h"], ["Quiche de la ferme", "Lardons, comté, salade.", "9 €"], ["Marché fermier", "Concours de confitures"], ["Pot de confiture offert", "Dès 30 € d'achat."]),
   indigo: E(["Atelier sashiko", "Broderie japonaise, fil fourni.", "15h"], ["Thé et wagashi", "Douceur de haricot rouge.", "7 €"], ["Expo textile", "Marché des créateurs"], ["Kit de broderie", "Offert au deuxième atelier."]),
+  bon: E(["Atelier paquets cadeaux", "Papier, ruban et bolduc fournis.", "16h"], ["Coffret gourmand", "Thé, biscuits et confiture.", "29 €"], ["Bons à offrir", "Du montant de votre choix"], ["Emballage offert", "Pour tout bon cadeau acheté."]),
+  solari: E(["Soirée destination Lisbonne", "Fado, pasteis et cartes postales.", "20h"], ["Assiette du voyageur", "Trois spécialités du monde.", "16 €"], ["Départs de printemps", "Séjours à prix doux"], ["Valise à gagner", "Tirage au sort à la fin du mois."]),
+  apothicaire: E(["Atelier savon à froid", "Huiles, moules et recettes.", "14h"], ["Tisane du soir", "Tilleul, verveine, fleur d'oranger.", "5 €"], ["Savons de saison", "Lavande et miel du pays"], ["Échantillon offert", "Pour tout coffret de trois savons."]),
+  tarot: E(["Soirée tarot", "Tirages et thé aux épices.", "19h"], ["Infusion des astres", "Hibiscus, cannelle, orange.", "6 €"], ["Pleine lune", "Lectures en tête à tête"], ["Bougie offerte", "Pour toute lecture du mois."]),
+  partition: E(["Récital de piano", "Chopin, Satie et Debussy.", "18h"], ["Goûter de l'entracte", "Brioche et chocolat chaud.", "6 €"], ["Portes ouvertes", "Inscriptions de la rentrée"], ["Cours d'essai", "Offert pour toute inscription."]),
+  ballons: E(["Anniversaire des enfants", "Jeux, gâteau et maquillage.", "15h"], ["Gâteau arc-en-ciel", "Six étages de couleurs.", "24 €"], ["Fête du mercredi", "Goûter et grands jeux"], ["Ballon offert", "À chaque enfant de la fête."]),
+  noren: E(["Atelier onigiri", "Riz, nori et garnitures.", "11h"], ["Udon au bouillon", "Bouillon dashi, poireau, tempura.", "13 €"], ["Midi au comptoir", "Bols chauds du jour"], ["Thé vert offert", "Avec chaque bol de udon."]),
+  egaliseur: E(["Nuit des platines", "Trois DJ jusqu'à l'aube.", "23h"], ["Bol énergie", "Avocat, quinoa, graines.", "11 €"], ["Enregistrement live", "Podcast en public"], ["Vestiaire offert", "Avant minuit, sur présentation."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 

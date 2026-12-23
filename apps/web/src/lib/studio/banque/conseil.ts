@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Escales (v717) : en tête, des motifs étroits — « agence » ou « gare » seuls restent aux voisins.
+  { pour: "les bons et idées cadeaux", motif: /\b(bons? cadeaux?|cartes? cadeaux?|idees? cadeaux?|paquets? cadeaux?)\b/, styles: ["bon", "dragee", "kraft"] },
+  { pour: "les agences de voyages", motif: /\b(agences? de voyages?|voyagistes?|tour-?operat\w*|auberges? de jeunesse)\b/, styles: ["solari", "carte-postale", "metro"] },
+  { pour: "les savonneries et tisaneries", motif: /\b(apothicair\w*|savonneri\w*|savons? a froid|drogueri\w*|tisaneri\w*)\b/, styles: ["apothicaire", "kraft", "botanique"] },
+  { pour: "la voyance et l'astrologie", motif: /\b(tarots?|voyan\w*|astrolog\w*|esoteri\w*|cartomanc\w*)\b/, styles: ["tarot", "constellation", "minuit"] },
+  { pour: "les écoles de musique", motif: /\b(ecoles? de musique|conservatoires?|chorales?|luthi\w*|solfege|recitals?)\b/, styles: ["partition", "jazz", "editorial"] },
+  { pour: "les anniversaires et fêtes d'enfants", motif: /\b(anniversaires?|fetes? d.enfants|ballons|cotillons)\b/, styles: ["ballons", "fiesta", "pop"] },
+  { pour: "les cantines japonaises", motif: /\b(udon|onigiri|donburi|cantines? japonaises?|noren)\b/, styles: ["noren", "zen", "sceau"] },
+  { pour: "les podcasts et soirées électro", motif: /\b(podcasts?|studios? d.enregistrement|radios? associatives?|beatmak\w*|electro)\b/, styles: ["egaliseur", "halo", "neon"] },
   // La collection Signature (v698) : des métiers précis, qu'aucun secteur plus large ne lisait.
   { pour: "les galas et grandes réceptions", motif: /\b(gala|grand hotel|receptions?|mariages?|traiteur de prestige)\b/, styles: ["monogramme", "palace", "galerie"] },
   { pour: "les galeries et lieux d'exposition", motif: /\b(galerie|expositions?|musee|vernissages?|design)\b/, styles: ["bauhaus", "ligne-claire", "galerie"] },

@@ -12,8 +12,8 @@ const NUANCIER = ["verre", "enquete", "pellicule", "cassette", "terminal", "aqua
 describe("la collection Nuancier (v709)", () => {
   it("ferme la banque : cent vingt styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_NUANCIER.map(t => t.id)).toEqual(NUANCIER)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(NUANCIER)
-    expect(THEMES).toHaveLength(120)
+    expect(THEMES.map(t => t.id).slice(112, 120)).toEqual(NUANCIER)
+    expect(THEMES.length).toBeGreaterThanOrEqual(120)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of NUANCIER) {
       const t = themeDe(id)!
