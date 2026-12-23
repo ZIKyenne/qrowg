@@ -226,17 +226,17 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : `AutresPapiers.tsx:45-58` — deux rangées aux mêmes libellés (« Autres papiers : A5 A3 Chevalet », « Pour l'imprimeur : A5 A4 A3 ») ; l'explication (tracés, 300 points par pouce, fonds perdus, CMJN) est dans une infobulle, invisible au doigt, et n'arrive qu'après le geste.
 - Correction : une question d'abord — « Qui imprime ? Moi / Un imprimeur » — puis le papier. Une phrase avant le clic : « Fichier à envoyer tel quel à votre imprimeur. » Le détail technique replié sous « Ce que contient ce fichier ».
 
-**C5 — Les numéros de version sortent de l'interface.** *(S, seul)*
+**C5 — Les numéros de version sortent de l'interface.** *(S, seul)* — **fait, v663** (sauf la relecture des annonces d'alcool, liée à la question J13)
 - `PanneauPublier.tsx:120`, `DecisionsDuProjet.tsx:121`, `EditeurStudio.tsx:172, 313`. Ils restent dans « Versions… ».
 
 **C6 — Les libellés obscurs, un par un.** *(S, seul)*
 - « le titre peut prendre la voix d'une autre », « Teinte du style », « Vérifier » sans objet (`PanneauPublier.tsx:235`), « créée à la main » (`StudioAccueil.tsx:248`), « Prêtes ou publiées » qui couvre aussi les annonces mises de côté.
 - Le QR périmé demande un contournement manuel (`PanneauStyle.tsx:110`) : un bouton « Mettre à jour le QR ».
 
-**C7 — Les champs disent s'ils sont facultatifs et combien il reste.** *(S, seul)*
+**C7 — Les champs disent s'ils sont facultatifs et combien il reste.** *(S, seul)* — **fait, v662**
 - `EditeurStudio.tsx:347-348` : `facultatif` existe dans `champs.ts` mais n'est pas affiché ; `maxLength` coupe sans rien dire.
 
-**C8 — Les réglages ne proposent que ce qui fonctionne.** *(S, seul)*
+**C8 — Les réglages ne proposent que ce qui fonctionne.** *(S, seul)* — **fait, v664**
 - `ReglagesDuStudio.tsx:32, 50` : le mode « Préparer à la publication (pendant le pilote, seulement si activé pour vous) » peut être choisi sans effet. Le griser avec « bientôt », ou le retirer tant que la fonction est éteinte.
 - Un format décoché est barré et en pointillés (`:99-100`) : se lit « en erreur ». Pastille neutre, coche seule.
 
