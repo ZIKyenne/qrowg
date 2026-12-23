@@ -2124,6 +2124,86 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
     effect_noise: true, noise_opacity: 3,
     effect_vignette: true, vignette_intensity: 55,
   },
+  sig_chrome: {
+    name: "Chrome", category: "QRowg Signature", emoji: "💿", tags: ["signature","argent","y2k","violet","assorti studio"],
+    bg: "#E4E7EC", surface: "#F4F5F8", primary: "#4B2BD9", accent: "#A8106C",
+    text: "#14151A", muted: "#40444E",
+    border: "rgba(20,21,26,0.12)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(135deg,#E4E7EC,#CDD2DB)",
+  },
+
+  sig_riso: {
+    name: "Riso", category: "QRowg Signature", emoji: "🖨️", tags: ["signature","rose","bleu","fanzine","assorti studio"],
+    bg: "#F6F1E7", surface: "#FFFCF6", primary: "#B0154F", accent: "#08706B",
+    text: "#1D2A6B", muted: "#4A4F66",
+    border: "rgba(29,42,107,0.14)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "dots",
+    pattern_color: "#C2185B", pattern_opacity: 0.08, pattern_size: 18,
+  },
+
+  sig_beton: {
+    name: "Béton", category: "QRowg Signature", emoji: "🧱", tags: ["signature","brut","noir","rouge","assorti studio"],
+    bg: "#F2F2EC", surface: "#FFFFFF", primary: "#0A0A0A", accent: "#C8231B",
+    text: "#0A0A0A", muted: "#45453F",
+    border: "rgba(10,10,10,0.2)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#0A0A0A", pattern_opacity: 0.05, pattern_size: 48,
+  },
+
+  sig_lino: {
+    name: "Lino", category: "QRowg Signature", emoji: "🍞", tags: ["signature","kraft","artisan","orange","assorti studio"],
+    bg: "#ECE1CB", surface: "#F6EEDD", primary: "#9A3511", accent: "#1B1916",
+    text: "#1B1916", muted: "#4D463C",
+    border: "rgba(27,25,22,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 7,
+  },
+
+  sig_ligne_claire: {
+    name: "Ligne claire", category: "QRowg Signature", emoji: "📐", tags: ["signature","magazine","bleu","design","assorti studio"],
+    bg: "#F7F7F2", surface: "#FFFFFF", primary: "#0040E0", accent: "#111111",
+    text: "#111111", muted: "#55554F",
+    border: "rgba(17,17,17,0.12)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_memphis: {
+    name: "Memphis", category: "QRowg Signature", emoji: "🌀", tags: ["signature","années 80","festif","couleurs","assorti studio"],
+    bg: "#FBF8F1", surface: "#FFFFFF", primary: "#B0146F", accent: "#0F6FB0",
+    text: "#16161D", muted: "#4A4858",
+    border: "rgba(22,22,29,0.14)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#0F6FB0", pattern_opacity: 0.05, pattern_size: 26,
+  },
+
+  sig_origami: {
+    name: "Origami", category: "QRowg Signature", emoji: "🦢", tags: ["signature","papier","corail","sauge","assorti studio"],
+    bg: "#EFEFEA", surface: "#FAFAF7", primary: "#A63B28", accent: "#3D6B5A",
+    text: "#1B1D24", muted: "#4E515A",
+    border: "rgba(27,29,36,0.12)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_contraste: {
+    name: "Contraste", category: "QRowg Signature", emoji: "⚡", tags: ["signature","néo-brutal","jaune","noir","assorti studio"],
+    bg: "#FFE04B", surface: "#FFF4B8", primary: "#111111", accent: "#5B2BD9",
+    text: "#111111", muted: "#3A3420",
+    border: "rgba(17,17,17,0.9)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
 
 
 }
