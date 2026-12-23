@@ -8,6 +8,7 @@
 // Navigateur uniquement.
 
 import { createClient } from "@/lib/supabase/client"
+import { retirerPhotoImportee } from "../actions"
 import { PHOTO_MAX_OCTETS } from "@/lib/studio/photo"
 import { cheminDImport, estUnNomDImport, IMPORT_QUALITE, raisonDeRefus, tailleDImport } from "@/lib/studio/photoImportee"
 
@@ -17,7 +18,9 @@ export type ResultatImport = { ok: true; url: string } | { ok: false; phrase: st
 export type EtapeDImport = "preparation" | "envoi"
 export type SuiviDImport = { etape?: (e: EtapeDImport) => void; signal?: AbortSignal }
 /** Ce dont le choix de photo a besoin — remplaçable par un double au banc d'essai. */
-export type ImportDePhoto = { importer: (f: File, suivi?: SuiviDImport) => Promise<ResultatImport>; precedentes: () => Promise<string[]> }
+export type ImportDePhoto = { importer: (f: File, suivi?: SuiviDImport) => Promise<ResultatImport>; precedentes: () => Promise<string[]>
+  /** G7 : retirer une photo importée de la liste — le serveur refuse si une création ou une version la porte. */
+  retirer?: (url: string) => Promise<{ ok: true } | { ok: false; phrase: string }> }
 
 const ANNULE: ResultatImport = { ok: false, phrase: "", annule: true }
 
@@ -111,4 +114,4 @@ async function precedentes(): Promise<string[]> {
   }
 }
 
-export const IMPORT_REEL: ImportDePhoto = { importer, precedentes }
+export const IMPORT_REEL: ImportDePhoto = { importer, precedentes, retirer: url => retirerPhotoImportee(url).catch(() => ({ ok: false as const, phrase: "Le retrait a échoué. Vérifiez votre connexion puis réessayez." })) }

@@ -35,6 +35,16 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
   const [etape, setEtape] = useState<EtapeDImport | null>(null)
   const arret = useRef<AbortController | null>(null)
   const [refus, setRefus] = useState<string | null>(null)
+  const [retrait, setRetrait] = useState(false)
+  async function retirer(url: string) {
+    if (!importDePhoto.retirer || retrait) return
+    setRetrait(true); setRefus(null)
+    const r = await importDePhoto.retirer(url).catch(() => null)
+    setRetrait(false)
+    if (!r || !r.ok) { setRefus(r ? r.phrase : "Le retrait a échoué. Réessayez."); return }
+    setImportees(d => d.filter(s => s !== url))
+    onProposee(null)
+  }
   useEffect(() => {
     const a = attente()
     importDePhoto.precedentes().then(a.siEncoreLa((l: string[]) => setImportees(d => [...new Set([...d, ...l])])), () => {})
@@ -111,6 +121,8 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
             <Button size="sm" loading={enCours} onClick={() => choisir({ photo: proposee, attestation: true })}>J&apos;ai les droits</Button>
             {/* v615 : refuser la photo proposée ne retire plus celle qui est en place. */}
             <Button size="sm" variant="ghost" onClick={() => onProposee(null)}>{faits.photo ? "Garder la photo actuelle" : "Utiliser sans photo"}</Button>
+            {/* G7 : une photo importée par soi peut quitter la liste (le serveur vérifie qu'aucune création ne la porte). */}
+            {importDePhoto.retirer && importees.includes(proposee) && <Button size="sm" variant="ghost" data-retirer-photo loading={retrait} onClick={() => retirer(proposee)}>Retirer de mes photos</Button>}
           </div>
         </div>
       )}

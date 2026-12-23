@@ -33,7 +33,8 @@ import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTI
 import { BUCKET, signaler } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
-import { type Refus, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
+import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
+import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 import { refusDesMedias } from "@/lib/studio/medias"
@@ -502,6 +503,28 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
   if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
   revalidatePath("/dashboard/studio")
   return { ok: true, intitule }
+}
+
+/**
+ * G7 : retirer une photo importée de sa liste. Seulement la sienne (son dossier — un membre ne retire pas celle
+ * d'un autre), et seulement si aucune création ni aucune version ne la porte encore : sinon l'annonce, ou la
+ * version qu'on rouvrirait, perdrait sa photo sans le dire. Le fichier part du stockage, pour de bon.
+ */
+export async function retirerPhotoImportee(url: string): Promise<{ ok: true } | Refus> {
+  const e = await espaceStudio()
+  if (!e) return REFUS_SESSION
+  const prefixe = prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  if (!prefixe || !photoImportee(url, prefixe, [e.userId])) return { ok: false, phrase: "Seules les photos que vous avez importées peuvent être retirées." }
+  for (const table of ["studio_projets", "studio_versions"] as const) {
+    const { data, error } = await e.admin.from(table).select("user_id").eq("faits->>photo", url).limit(1)
+    if (error) return REFUS_RESEAU
+    if (data?.length) return { ok: false, phrase: table === "studio_projets"
+      ? "Cette photo sert encore à une création : choisissez-en une autre (ou « Sans photo ») avant de la retirer."
+      : "Une version précédente d'une création porte encore cette photo : elle reste, pour qu'un retour à cette version la retrouve." }
+  }
+  const { error } = await e.admin.storage.from("page-assets").remove([url.slice(prefixe.length)])
+  if (error) { await signaler(e.admin, "photo importée : retrait refusé par le stockage", "1 fichier"); return REFUS_RESEAU }
+  return { ok: true }
 }
 
 /**

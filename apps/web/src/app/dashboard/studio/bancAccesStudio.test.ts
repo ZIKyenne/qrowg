@@ -95,7 +95,8 @@ function requete(table: string, moi: string | null) {
     insert(p: any) { op = "insert"; patch = p; return q },
     update(p: any) { op = "update"; patch = p; return q },
     delete() { op = "delete"; return q },
-    eq(c: string, v: unknown) { filtres.push(l => l[c] === v); return q },
+    // `faits->>photo` : le filtre JSON de PostgREST (G7).
+    eq(c: string, v: unknown) { const [col, cle] = c.split("->>"); filtres.push(l => (cle ? l[col]?.[cle] : l[c]) === v); return q },
     neq(c: string, v: unknown) { filtres.push(l => l[c] !== v); return q },
     is(c: string, v: unknown) { filtres.push(l => (l[c] ?? null) === v); return q },
     in(c: string, vs: unknown[]) { filtres.push(l => vs.includes(l[c])); return q },
@@ -129,7 +130,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { retirerPhotoImportee, fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -1146,5 +1147,43 @@ describe("un fichier « prêt » dont l'objet a disparu se refait (v600)", () =>
     expect(await genererExport(P, "story")).toMatchObject({ ok: true, export: { statut: "pret" } })
     expect(banc.rendus).toBe(avant + 1)
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+  })
+})
+
+describe("Studio — G7 : retirer une photo importée", () => {
+  const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
+  const NOM = "studio-1765000000000-a1b2c3.jpg"
+  const URL_ALICE = `${STOCK}alice/${NOM}`
+  beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://base.supabase.test")
+    banc.fichiers.set(`alice/${NOM}`, Buffer.from("JPEG"))
+  })
+
+  it("libre : le fichier part ; portée par une création ou une version : elle reste, la phrase dit pourquoi", async () => {
+    banc.session = ALICE
+    banc.base.studio_projets[0].faits = { ...banc.base.studio_projets[0].faits, photo: URL_ALICE }
+    const porte = await retirerPhotoImportee(URL_ALICE)
+    expect(porte).toMatchObject({ ok: false, phrase: expect.stringContaining("sert encore à une création") })
+    expect(banc.fichiers.has(`alice/${NOM}`)).toBe(true)
+
+    banc.base.studio_projets[0].faits = { ...banc.base.studio_projets[0].faits, photo: "" }
+    banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", faits: { photo: URL_ALICE } }]
+    expect(await retirerPhotoImportee(URL_ALICE)).toMatchObject({ ok: false, phrase: expect.stringContaining("version précédente") })
+    expect(banc.fichiers.has(`alice/${NOM}`)).toBe(true)
+
+    banc.base.studio_versions = []
+    expect(await retirerPhotoImportee(URL_ALICE)).toEqual({ ok: true })
+    expect(banc.fichiers.has(`alice/${NOM}`), "le fichier a quitté le stockage").toBe(false)
+  })
+
+  it("jamais la photo d'un autre : ni d'un autre espace, ni d'un autre membre, ni une adresse qui n'est pas un import", async () => {
+    banc.session = BOB
+    expect(await retirerPhotoImportee(URL_ALICE)).toMatchObject({ ok: false })
+    banc.session = EVE
+    expect(await retirerPhotoImportee(URL_ALICE), "membre de l'équipe : pas son dossier").toMatchObject({ ok: false })
+    banc.session = ALICE
+    expect(await retirerPhotoImportee(`${STOCK}alice/burger.jpg`), "une photo de page n'est pas un import").toMatchObject({ ok: false })
+    expect(await retirerPhotoImportee(`${STOCK}alice/../bob/${NOM}`)).toMatchObject({ ok: false })
+    expect(banc.fichiers.has(`alice/${NOM}`)).toBe(true)
   })
 })

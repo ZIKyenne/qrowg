@@ -82,3 +82,34 @@ describe("l'import de photo montre où il en est (G7)", () => {
     expect(onProposee).toHaveBeenCalledTimes(1)
   })
 })
+
+describe("retirer une photo importée de la liste (G7)", () => {
+  const PHOTO = "https://stock.test/alice/studio-1765000000000-a1b2c3.jpg"
+  async function monterAvec(retirer: ImportDePhoto["retirer"], onProposee = vi.fn()) {
+    const double: ImportDePhoto = { importer: async () => ({ ok: false, phrase: "" }), precedentes: async () => [PHOTO], retirer }
+    await act(async () => {
+      racine.render(<ChoixDeLaPhoto page={null} faits={{}} fige={false} enCours={false} proposee={PHOTO} onProposee={onProposee} choisir={vi.fn()}
+        places={[]} placeDuStyle={null} effetDuStyle={null} importDePhoto={double} />)
+    })
+    await act(async () => { await Promise.resolve() })
+    return onProposee
+  }
+  const bouton = () => hote.querySelector<HTMLButtonElement>("[data-retirer-photo]")
+
+  it("retirée : elle quitte la liste et n'est plus proposée", async () => {
+    const retirer = vi.fn(async () => ({ ok: true as const }))
+    const onProposee = await monterAvec(retirer)
+    await act(async () => { bouton()!.click() })
+    expect(retirer).toHaveBeenCalledWith(PHOTO)
+    expect(onProposee).toHaveBeenCalledWith(null)
+    expect(hote.querySelector('[aria-label="Photo importée 1"]'), "plus dans la liste").toBeNull()
+  })
+
+  it("refusée par le serveur (une création la porte) : la phrase s'affiche, la photo reste", async () => {
+    const onProposee = await monterAvec(async () => ({ ok: false, phrase: "Cette photo sert encore à une création." }))
+    await act(async () => { bouton()!.click() })
+    expect(hote.querySelector('[role="alert"]')?.textContent).toContain("sert encore à une création")
+    expect(onProposee).not.toHaveBeenCalled()
+    expect(hote.querySelector('[aria-label="Photo importée 1"]')).not.toBeNull()
+  })
+})
