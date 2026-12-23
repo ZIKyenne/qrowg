@@ -28,7 +28,12 @@ type Geste = {
 
 const ecart = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 
-export function ApercuTactile({ scene, largeur, polices, selection, editables, retouches, onSelection, onGeste }: {
+/** D3 : la poignée déborde de 22 px sur le coin du bloc — sauf là où elle sortirait de l'aperçu (rognée). */
+export function placeDeLaPoignee(b: { x: number; y: number; w: number; h: number }, k: number, largeur: number, hauteur: number): { right: number; bottom: number } {
+  return { right: (b.x + b.w) * k + 22 > largeur ? 0 : -22, bottom: (b.y + b.h) * k + 22 > hauteur ? 0 : -22 }
+}
+
+export function ApercuTactile({ scene, largeur, polices, selection, editables, retouches, onSelection, onGeste, onTerminer }: {
   scene: Scene; largeur: number; polices: PolicesDuRendu; selection: string | null
   /** Les éléments qu'on peut retoucher ; vide = aperçu inerte. */
   editables: readonly string[]
@@ -37,6 +42,9 @@ export function ApercuTactile({ scene, largeur, polices, selection, editables, r
   onSelection: (id: string) => void
   /** `debut` : premier mouvement du geste — c'est lui qui entre dans l'historique d'annulation. */
   onGeste: (id: string, retouche: Retouche, debut: boolean) => void
+  /** D3 : lâcher l'élément choisi. La photo choisie couvre tout l'aperçu et capte le doigt : sans ce bouton,
+   *  rien ne disait comment en sortir (ni défiler). */
+  onTerminer?: () => void
 }) {
   const k = largeur / scene.w
   const geste = useRef<Geste | null>(null)
@@ -118,17 +126,25 @@ export function ApercuTactile({ scene, largeur, polices, selection, editables, r
   }
 
   const photo = pose?.genre === "photo"
+  // D3 : la poignée, posée à cheval sur le coin, était rognée pour un bloc au bord de l'image — elle rentre dans le cadre.
+  const poignee = pose ? placeDeLaPoignee(pose, k, largeur, scene.h * k) : null
   return (
     <div onPointerDown={appui} onPointerMove={mouvement} onPointerUp={relache} onPointerCancel={relache} style={{ position: "relative", lineHeight: 0 }}>
       <RenduScene scene={scene} largeur={largeur} polices={polices} selection={selection} />
       {pose && (
         <div data-prise={pose.id} style={{ position: "absolute", left: pose.x * k, top: pose.y * k, width: pose.w * k, height: pose.h * k, touchAction: "none", cursor: photo ? "grab" : "move" }}>
           {!photo && (
-            <span data-poignee style={{ position: "absolute", right: -22, bottom: -22, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", touchAction: "none", cursor: "nwse-resize" }}>
+            <span data-poignee style={{ position: "absolute", right: poignee!.right, bottom: poignee!.bottom, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", touchAction: "none", cursor: "nwse-resize" }}>
               <span style={{ width: 16, height: 16, borderRadius: 8, background: "#C9A84C", border: "2px solid #111", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
             </span>
           )}
         </div>
+      )}
+      {pose && onTerminer && (
+        <button type="button" data-terminer onPointerDown={e => e.stopPropagation()} onClick={onTerminer}
+          style={{ position: "absolute", top: 8, right: 8, zIndex: 2, minHeight: 44, padding: "0 16px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.3)", background: "rgba(17,17,17,0.88)", color: "#fff", fontSize: 14, fontWeight: 600, lineHeight: 1, cursor: "pointer" }}>
+          Terminé
+        </button>
       )}
       {reperes.map(r => (
         <span key={r.axe} data-repere={r.axe} aria-hidden style={{ position: "absolute", background: "#35D0FF", boxShadow: "0 0 0 1px rgba(17,17,17,0.7)", pointerEvents: "none", ...(r.axe === "x" ? { left: r.pos * k, top: 0, bottom: 0, width: 1 } : { top: r.pos * k, left: 0, right: 0, height: 1 }) }} />

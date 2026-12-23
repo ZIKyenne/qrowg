@@ -20,6 +20,7 @@ vi.mock("@/app/dashboard/studio/actions", () => ({
 }))
 
 import { EditeurStudio } from "./EditeurStudio"
+import { placeDeLaPoignee } from "./ApercuTactile"
 import { ToastProvider } from "@/components/Toast"
 import { casDeLEditeur, JOUR_DU_BANC } from "@/app/e2e-harness/studio/fixtures"
 
@@ -184,5 +185,27 @@ describe("le clavier", () => {
     expect(place("titre")).toEqual(depart)
     // Ctrl+S, lui, n'ouvre jamais « Enregistrer la page » du navigateur.
     expect((await touche("s", { ctrlKey: true }, champ)).defaultPrevented).toBe(true)
+  })
+})
+
+describe("D3 — une sortie visible quand un élément est choisi", () => {
+  it("la poignée déborde du bloc, sauf au bord de l'aperçu", () => {
+    expect(placeDeLaPoignee({ x: 10, y: 10, w: 100, h: 50 }, 1, 300, 500)).toEqual({ right: -22, bottom: -22 })
+    expect(placeDeLaPoignee({ x: 200, y: 10, w: 100, h: 50 }, 1, 300, 500), "bloc au bord droit").toEqual({ right: 0, bottom: -22 })
+    expect(placeDeLaPoignee({ x: 0, y: 0, w: 1080, h: 1920 }, 0.3, 324, 576), "photo de fond : tout le cadre").toEqual({ right: 0, bottom: 0 })
+  })
+
+  it("« Terminé » apparaît avec l'élément choisi et le lâche", async () => {
+    await monter("pret")
+    expect(hote.querySelector("[data-terminer]"), "rien de choisi : pas de bouton").toBeNull()
+    await pointeur(element("titre"), "pointerdown", 100, 100)
+    await pointeur(element("titre"), "pointerup", 100, 100)
+    await attendre()
+    expect(hote.querySelector("[data-prise]")?.getAttribute("data-prise")).toBe("titre")
+    const t = hote.querySelector<HTMLButtonElement>("[data-terminer]")!
+    expect(t.textContent).toContain("Terminé")
+    await act(async () => { t.click() }); await attendre()
+    expect(hote.querySelector("[data-prise]"), "l'élément est lâché").toBeNull()
+    expect(hote.querySelector("[data-terminer]")).toBeNull()
   })
 })

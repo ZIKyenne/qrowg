@@ -565,7 +565,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         style={{ boxShadow: "0 10px 40px rgba(0,0,0,0.35)", borderRadius: 6, overflow: "hidden", cursor: "pointer", position: "relative" }}
       >
         <ApercuTactile scene={sceneVue} largeur={largeurApercu} polices={POLICES_APERCU} selection={selection} editables={versModele || !depart.actif || panneau !== "mise_en_page" ? [] : elementsEditables.map(x => x.id)}
-          retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} />
+          retouches={local.retouches[format] ?? {}} onSelection={setSelection} onGeste={retoucherDuDoigt} onTerminer={() => setSelection(null)} />
         {zones && FORMATS[format].zoneHaut > 0 && (["haut", "bas"] as const).map(z => (
           <span key={z} aria-hidden style={{ position: "absolute", left: 0, right: 0, [z === "haut" ? "top" : "bottom"]: 0, height: `${(z === "haut" ? FORMATS[format].zoneHaut : FORMATS[format].zoneBas) * 100}%`, background: "repeating-linear-gradient(45deg, rgba(220,60,60,0.28) 0 8px, rgba(220,60,60,0.12) 8px 16px)", borderTop: z === "bas" ? "1px dashed rgba(255,120,120,0.9)" : undefined, borderBottom: z === "haut" ? "1px dashed rgba(255,120,120,0.9)" : undefined, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textShadow: "0 1px 2px #000", pointerEvents: "none" }}>
             {z === "haut" ? "Pseudo, barre de progression" : "Barre de réponse"}
