@@ -2039,6 +2039,92 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
     bgPattern: "diagonals",
     pattern_color: "#000000", pattern_opacity: 0.06, pattern_size: 22,
   },
+  sig_sceau: {
+    name: "Sceau", category: "QRowg Signature", emoji: "🀄", tags: ["signature","japonais","papier","encre","assorti studio"],
+    bg: "#F4EFE4", surface: "#FBF8F1", primary: "#A3221B", accent: "#1A1916",
+    text: "#1A1916", muted: "#55524B",
+    border: "rgba(26,25,22,0.12)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 5,
+  },
+
+  sig_terrazzo: {
+    name: "Terrazzo", category: "QRowg Signature", emoji: "🍨", tags: ["signature","italien","crème","terracotta","assorti studio"],
+    bg: "#F5EFE6", surface: "#FFFBF5", primary: "#A3402A", accent: "#2F6A64",
+    text: "#2B2420", muted: "#5D544C",
+    border: "rgba(43,36,32,0.1)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "dots",
+    pattern_color: "#A3402A", pattern_opacity: 0.08, pattern_size: 30,
+  },
+
+  sig_aurore: {
+    name: "Aurore", category: "QRowg Signature", emoji: "🌅", tags: ["signature","pêche","lilas","bien-être","assorti studio"],
+    bg: "#FBE9E1", surface: "#FFF7F3", primary: "#6B3FA0", accent: "#A63D39",
+    text: "#2A1E3A", muted: "#574B66",
+    border: "rgba(107,63,160,0.14)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(160deg,#FBE9E1,#F1E2F4)",
+  },
+
+  sig_carte_postale: {
+    name: "Carte postale", category: "QRowg Signature", emoji: "✉️", tags: ["signature","voyage","rétro","par avion","assorti studio"],
+    bg: "#F7F1E3", surface: "#FFFBF1", primary: "#1F4C8F", accent: "#B3282D",
+    text: "#1F2A44", muted: "#545A66",
+    border: "rgba(31,76,143,0.16)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 5,
+  },
+
+  sig_marbre: {
+    name: "Marbre", category: "QRowg Signature", emoji: "🤍", tags: ["signature","marbre","or","luxe","assorti studio"],
+    bg: "#F6F4F0", surface: "#FFFFFF", primary: "#7E6020", accent: "#5E5A55",
+    text: "#1E1C1A", muted: "#5A5650",
+    border: "rgba(126,96,32,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(150deg,#F6F4F0,#ECE8E1)",
+  },
+
+  sig_faience: {
+    name: "Faïence", category: "QRowg Signature", emoji: "💠", tags: ["signature","bleu","carreaux","bord de mer","assorti studio"],
+    bg: "#F8F7F2", surface: "#FFFFFF", primary: "#1D4E8F", accent: "#B5532C",
+    text: "#13294B", muted: "#4A5568",
+    border: "rgba(29,78,143,0.16)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#1D4E8F", pattern_opacity: 0.05, pattern_size: 36,
+  },
+
+  sig_vitrail: {
+    name: "Vitrail", category: "QRowg Signature", emoji: "⛪", tags: ["signature","nuit","or","médiéval","assorti studio"],
+    bg: "#0D0F17", surface: "#171A26", primary: "#E0B354", accent: "#E06A7A",
+    text: "#F3EEE2", muted: "#BDB6A8",
+    border: "rgba(224,179,84,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#0D0F17,#131626)",
+    effect_glow: true, glow_color: "#A9283C", glow_intensity: 14, glow_size: 340,
+    effect_vignette: true, vignette_intensity: 55,
+  },
+
+  sig_halo: {
+    name: "Halo", category: "QRowg Signature", emoji: "🔮", tags: ["signature","violet","néon","gaming","assorti studio"],
+    bg: "#120A2A", surface: "#1C1240", primary: "#5CE1E6", accent: "#FF6AD5",
+    text: "#F4F1FF", muted: "#BDB5DA",
+    border: "rgba(92,225,230,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "mesh",
+    mesh_c1: "#6A1F63", mesh_c2: "#120A2A", mesh_c3: "#24154F", mesh_blur: 120,
+    effect_noise: true, noise_opacity: 3,
+    effect_vignette: true, vignette_intensity: 55,
+  },
+
 
 }
 
