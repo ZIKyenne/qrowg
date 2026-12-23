@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Fabrique (v719).
+  { pour: "la voile et les chasses au trésor", motif: /\b(ecoles? de voile|clubs? nautiques?|capitaineri\w*|chasses? au tresor)\b/, styles: ["boussole", "maree", "breizh"] },
+  { pour: "les peintres en bâtiment", motif: /\b(peintres? en batiment|peintures? et decoration|magasins? de peinture|architectes? d.interieur|decorat\w*)\b/, styles: ["echantillon", "bauhaus", "suisse"] },
+  { pour: "les bars à fléchettes", motif: /\b(flechettes?|darts|lancer de haches?|tir a l.arc)\b/, styles: ["flechettes", "billard", "pub"] },
+  { pour: "les retoucheries et la menuiserie", motif: /\b(retouch\w*|menuisi\w*|bricolage|tailleurs?|cordonni\w*)\b/, styles: ["metre", "kraft", "atelier"] },
+  { pour: "les bars étudiants", motif: /\b(etudiants?|bde|campus|universit\w*|college)\b/, styles: ["varsity", "tribune", "pop"] },
+  { pour: "le bâtiment", motif: /\b(chantiers?|btp|macon\w*|gros oeuvre|travaux publics|renovation)\b/, styles: ["chantier", "beton", "suisse"] },
+  { pour: "le patchwork et les tissus", motif: /\b(patchwork|quilt\w*|courtepointes?|boutiques? de tissus)\b/, styles: ["patchwork", "indigo", "kraft"] },
+  { pour: "les salons de thé raffinés", motif: /\b(regence|tapissi\w*|antiquai\w*|hotels? particuliers?|the de l.apres-midi)\b/, styles: ["regence", "salon", "palace"] },
   // La collection Escales (v717) : en tête, des motifs étroits — « agence » ou « gare » seuls restent aux voisins.
   { pour: "les bons et idées cadeaux", motif: /\b(bons? cadeaux?|cartes? cadeaux?|idees? cadeaux?|paquets? cadeaux?)\b/, styles: ["bon", "dragee", "kraft"] },
   { pour: "les agences de voyages", motif: /\b(agences? de voyages?|voyagistes?|tour-?operat\w*|auberges? de jeunesse)\b/, styles: ["solari", "carte-postale", "metro"] },

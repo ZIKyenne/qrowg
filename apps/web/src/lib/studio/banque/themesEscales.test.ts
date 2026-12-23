@@ -12,8 +12,8 @@ const ESCALES = ["bon", "solari", "apothicaire", "tarot", "partition", "ballons"
 describe("la collection Escales (v717)", () => {
   it("ferme la banque : cent vingt-huit styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_ESCALES.map(t => t.id)).toEqual(ESCALES)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(ESCALES)
-    expect(THEMES).toHaveLength(128)
+    expect(THEMES.map(t => t.id).slice(120, 128)).toEqual(ESCALES)
+    expect(THEMES.length).toBeGreaterThanOrEqual(128)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of ESCALES) {
       const t = themeDe(id)!
