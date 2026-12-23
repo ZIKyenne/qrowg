@@ -436,6 +436,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v696 — Builder : les champs des panneaux de blocs à 44 px.** Le panneau du bloc Menu (le vrai `EditPanel`) avait quatre champs à 40 px. Les six styles de champ de `builderPanels.tsx` (répéteurs : menu, horaires, liens… ; galerie, compétences, disponibilité, inspecteur) reçoivent `minHeight: 44`, et les boutons Monter / Descendre / Supprimer d'une ligne passent à 8 px l'un de l'autre. Revérifié : 0 cible basse. Laissés : le contrôle segmenté (segments à 3 px, un seul contrôle) et l'éditeur de CSS à chasse fixe. Tests du builder 159 fichiers / 3 310 verts.
 
+**Vérification après v695-696 :** suite complète verte (705 fichiers, 11 753 tests), build réussi, page publique à 183 Ko gzip (plafond 197).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
