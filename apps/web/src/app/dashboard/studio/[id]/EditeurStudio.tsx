@@ -18,6 +18,7 @@
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { attenteDeLEnregistrement, ceQuiDiffere, phraseDuBrouillon } from "@/lib/studio/sauvegarde"
+import { attente } from "@/lib/reponseAttendue"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -492,14 +493,14 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const ecransPrets = exports.filter(x => x.format === format && x.version === serveur.version && x.statut === "pret").map(x => x.ecran ?? 1).join(",")
   useEffect(() => {
     if (!partageable || panneau !== "publier" || bloque || !ecransPrets) return
-    let fini = false
+    const a = attente()
     for (const n of ecransPrets.split(",").map(Number)) {
       const cle = cleDuPartage(format, n)
       if (prepartage.current.has(cle)) continue
       fetch(`/api/studio/fichier?projet=${depart.id}&format=${format}&version=${serveur.version}&ecran=${n}&precharge=1`)
-        .then(r => (r.ok ? r.blob() : null)).then(b => { if (b && !fini) prepartage.current.set(cle, fichierDe(format, b)) }).catch(() => {})
+        .then(r => (r.ok ? r.blob() : null)).then(a.siEncoreLa((b: Blob | null) => { if (b) prepartage.current.set(cle, fichierDe(format, b)) })).catch(() => {})
     }
-    return () => { fini = true }
+    return a.abandonner
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [partageable, panneau, bloque, format, ecransPrets, serveur.version])
   async function partager(f: FormatId, n: number) {
