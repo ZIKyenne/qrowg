@@ -59,6 +59,10 @@ type Releve = {
   defilementsImbriques: number
   fixesSansSafeArea: number
   voisinsTropProches: number
+  /** M4 : la part de la hauteur d'écran que l'aperçu du Studio occupe (null hors de l'éditeur). Cible D1 : 0,55. */
+  partApercu?: number | null
+  /** M4 : l'action dorée de l'éditeur est-elle entière à l'écran sans défiler ? (null sans action). Cible D1 : oui. */
+  actionVisible?: boolean | null
   soucis: Souci[]
 }
 
@@ -75,6 +79,13 @@ const VUES_PUBLIQUES = [
   "/outils/testeur-qr-code", "/contact", "/auth/login", "/auth/signup",
 ]
 
+/** Une vue peut demander un onglet : `adresse ▸ Nom de l'onglet`, touché après le chargement. */
+const A = " ▸"
+function lireVue(vue: string): { adresse: string; onglet: string | null } {
+  const i = vue.indexOf(A)
+  return i < 0 ? { adresse: vue, onglet: null } : { adresse: vue.slice(0, i), onglet: vue.slice(i + A.length).trim() }
+}
+
 const VUES_CONNECTEES = [
   "/e2e-harness/accueil", "/e2e-harness/statistiques", "/e2e-harness/statistiques?debut=1",
   "/e2e-harness/qr-studio", "/e2e-harness/print-studio", "/e2e-harness/templates",
@@ -84,6 +95,12 @@ const VUES_CONNECTEES = [
   "/e2e-harness/onboarding", "/e2e-harness/publication", "/e2e-harness/wizard",
   "/e2e-harness/primitives-ui",
   "/e2e-harness/studio", "/e2e-harness/studio/creation?cas=confirmer", "/e2e-harness/studio/creation?cas=programme",
+  // M4 (v671) : le Studio écran par écran — l'accueil vide, Créer, les réglages, et les trois onglets de
+  // l'éditeur (une adresse ne les ouvre pas : « ▸ Onglet » le touche avant de mesurer).
+  "/e2e-harness/studio?vide=1", "/e2e-harness/studio?calendrier=1",
+  `/e2e-harness/studio${A} Créer`, `/e2e-harness/studio${A} Réglages`, `/e2e-harness/studio${A} Modèles`,
+  `/e2e-harness/studio/creation?cas=confirmer${A} Publier`, `/e2e-harness/studio/creation?cas=confirmer${A} Texte`,
+  `/e2e-harness/studio/creation?cas=confirmer${A} Style`, `/e2e-harness/studio/creation?cas=programme${A} Style`,
 ]
 
 // 320 = le plus petit encore en circulation (iPhone SE 1re gén., et le pire cas
@@ -92,9 +109,12 @@ const LARGEURS = [
   { w: 320, h: 568, nom: "320-petit" },
   { w: 390, h: 844, nom: "390-reference" },
   { w: 430, h: 932, nom: "430-grand" },
+  // M4 : la seconde mesure de D1 (« 390 × 844 et 360 × 640 »), sur l'éditeur du Studio seulement.
+  { w: 360, h: 640, nom: "360-android" },
 ]
 
-const DOSSIER = "audit-mobile"
+// RELEVE_DOSSIER : un relevé partiel (--grep) s'écrit ailleurs, sans écraser le relevé complet.
+const DOSSIER = process.env.RELEVE_DOSSIER || "audit-mobile"
 
 /** Le relevé, exécuté DANS la page. Tout est mesuré, rien n'est deviné. */
 async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "hauteur" | "statut">> {
@@ -284,7 +304,23 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
       }
     }
 
+    // ── M4 : l'éditeur du Studio, aux seuils de D1 ─────────────────────────
+    const vh = window.innerHeight
+    const apercu = document.querySelector("[data-geste-apercu]")
+    let partApercu: number | null = null
+    if (apercu && visible(apercu)) {
+      const r = apercu.getBoundingClientRect()
+      partApercu = Math.round(Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh * 100) / 100
+    }
+    const action = Array.from(document.querySelectorAll("[data-action-principale]")).find(visible)
+    let actionVisible: boolean | null = null
+    if (action) {
+      const r = action.getBoundingClientRect()
+      actionVisible = r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw
+    }
+
     return {
+      partApercu, actionVisible,
       debordement, coupables, ciblesBasses, pireCible: pire.nom,
       textesPetits, textesMinuscules, textesCourts, corpsTropPetit,
       defilementsImbriques, fixesSansSafeArea, voisinsTropProches, soucis,
@@ -298,10 +334,12 @@ test.describe("audit mobile — relevé instrumenté", () => {
   test.describe.configure({ mode: "serial", timeout: 180_000 })
 
   for (const { w, h, nom } of LARGEURS) {
-    for (const route of [...VUES_PUBLIQUES, ...VUES_CONNECTEES]) {
+    const vues = nom === "360-android" ? VUES_CONNECTEES.filter(v => v.startsWith("/e2e-harness/studio/creation")) : [...VUES_PUBLIQUES, ...VUES_CONNECTEES]
+    for (const route of vues) {
       test(`${nom} · ${route}`, async ({ page }) => {
         await page.setViewportSize({ width: w, height: h })
-        const rep = await page.goto(route, { waitUntil: "domcontentloaded" })
+        const { adresse, onglet } = lireVue(route)
+        const rep = await page.goto(adresse, { waitUntil: "domcontentloaded" })
         const statut = rep?.status() ?? 0
         // Un harnais gaté ou une route absente se note, elle ne fait pas échouer
         // le relevé : c'est une information sur l'environnement, pas un défaut.
@@ -310,6 +348,11 @@ test.describe("audit mobile — relevé instrumenté", () => {
           return
         }
         await page.waitForTimeout(900) // laisser l'hydratation poser la mise en page
+        if (onglet) {
+          // Un onglet introuvable est un défaut du relevé, pas une vue mesurée à tort : on échoue.
+          await page.getByRole("tab", { name: onglet, exact: true }).first().click()
+          await page.waitForTimeout(400)
+        }
         const m = await mesurer(page)
         releves.push({ route, largeur: w, hauteur: h, statut, ...m })
 
@@ -341,6 +384,18 @@ test.describe("audit mobile — relevé instrumenté", () => {
       "barre d'URL de Safari qui mange la hauteur, ni le clavier natif, ni l'encoche.",
       "Les colonnes « safe-area » sont des indices, pas une mesure sur iPhone.",
     ]
+    // M4 : l'éditeur du Studio face aux seuils de D1 (aperçu ≥ 55 % de l'écran, action dorée entière).
+    const studio = releves.filter(r => r.partApercu != null || r.actionVisible != null)
+    if (studio.length) lignes.push(
+      "",
+      "## Éditeur du Studio — seuils de D1",
+      "",
+      "Aperçu ≥ 55 % de la hauteur d'écran, action dorée entière sans défiler. Mesure, pas garde : D1 n'est pas fait.",
+      "",
+      "| Vue | Largeur | Aperçu | Action dorée |",
+      "| --- | --- | --- | --- |",
+      ...studio.map(r => `| \`${r.route}\` | ${r.largeur}×${r.hauteur} | ${r.partApercu == null ? "—" : `${Math.round(r.partApercu * 100)} %${r.partApercu < 0.55 ? " ✗" : ""}`} | ${r.actionVisible == null ? "—" : r.actionVisible ? "entière" : "**coupée**"} |`),
+    )
     writeFileSync(join(DOSSIER, "RELEVE.md"), lignes.join("\n") + "\n")
     // Le relevé est une mesure, pas une garde : il ne fait pas échouer la suite.
     // La garde des cibles tactiles existe déjà et c'est `ciblesAuPouce.spec.ts`.
