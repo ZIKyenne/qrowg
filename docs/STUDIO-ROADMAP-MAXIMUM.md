@@ -217,12 +217,12 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 - Constat : il prépare des fichiers et note ce que le gérant déclare avoir publié.
 - Proposition : trois temps écrits en clair pour chaque visuel — **1. Préparé · 2. Téléchargé · 3. Publié** — avec une seule action dorée, celle du temps en cours. « Marquer comme publié » devient une case que l'on coche, pas un bouton doré. Un visuel écarté peut être repris (« Remettre à publier » manque aujourd'hui, `PanneauPublier.tsx:118-134`).
 
-**C3 — Un premier usage guidé, en trois phrases.** *(M, seul)*
+**C3 — Un premier usage guidé, en trois phrases.** *(M, seul)* — **fait, v666-667**
 - Constat : ni l'accueil ni l'éditeur ne disent quoi faire à la première visite (`EditeurStudio.tsx:515, 572-588`).
 - Correction : un bandeau refermable, mémorisé : « 1. Vérifiez le texte · 2. Choisissez un style · 3. Récupérez vos visuels ». Sur l'accueil vide, proposer d'abord les soirées que la page annonce déjà (`StudioAccueil.tsx:260-302` n'utilise pas `manques`).
 - Fait quand : un banc ouvre l'éditeur pour la première fois, voit le bandeau, le ferme, ne le revoit plus.
 
-**C4 — Le fichier d'imprimeur sans jargon.** *(S, seul)*
+**C4 — Le fichier d'imprimeur sans jargon.** *(S, seul)* — **fait, v665**
 - Constat : `AutresPapiers.tsx:45-58` — deux rangées aux mêmes libellés (« Autres papiers : A5 A3 Chevalet », « Pour l'imprimeur : A5 A4 A3 ») ; l'explication (tracés, 300 points par pouce, fonds perdus, CMJN) est dans une infobulle, invisible au doigt, et n'arrive qu'après le geste.
 - Correction : une question d'abord — « Qui imprime ? Moi / Un imprimeur » — puis le papier. Une phrase avant le clic : « Fichier à envoyer tel quel à votre imprimeur. » Le détail technique replié sous « Ce que contient ce fichier ».
 
