@@ -271,10 +271,10 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `EditeurStudio.tsx:420-436` — la feuille de partage est appelée après un téléchargement et une écriture au presse-papiers ; l'autorisation du geste peut avoir expiré.
 - Correction : précharger le fichier dès qu'il est prêt, pour que le toucher appelle le partage directement.
 
-**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)*
+**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)* — **en partie, v659-660** (fondu de bord, format ramené en vue ; les textes à 13 px au moins — `Badge` compris — touchent toute l'application : non faits)
 - `EditeurStudio.tsx:454-457` : fondu de bord, format actif ramené en vue. Textes de l'interface à 13 px au moins (aujourd'hui 11 et 12 px à plusieurs endroits, badges compris : `Badge.tsx:19`).
 
-**D6 — Le clavier ne cache plus l'état.** *(S, seul)*
+**D6 — Le clavier ne cache plus l'état.** *(S, seul)* — **fait, v660** (à essayer sur téléphone)
 - `EditeurStudio.tsx:519-521, 532, 582` : la barre du bas, seul endroit où l'on lit « Enregistré », disparaît quand le clavier est ouvert ; l'alerte de refus est en haut, hors écran. Réglé par l'indicateur de B5 et par des toasts.
 
 **D7 — Les réglages et « Créer » sur téléphone.** *(M, seul)*
