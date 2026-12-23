@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les quarante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cinquante-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -506,5 +506,81 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     fontDisplay: "Space Grotesk", fontBody: "Inter",
     bgMode: "solid",
     effect_glow: true, glow_color: "#FF4FA3", glow_intensity: 10, glow_size: 320,
+  },
+  // La collection Fabrique (v720).
+  sig_boussole: {
+    name: "Rose des vents", category: "QRowg Signature", emoji: "🧭", tags: ["signature","voile","trésor","parchemin","marine","assorti studio"],
+    bg: "#F1E4C8", surface: "#FAF1DD", primary: "#1F4E6B", accent: "#B5432A",
+    text: "#2A2118", muted: "#5A4C3B",
+    border: "rgba(31,78,107,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 5,
+  },
+  sig_echantillon: {
+    name: "Échantillon", category: "QRowg Signature", emoji: "🎨", tags: ["signature","peinture","décoration","vert","ocre","assorti studio"],
+    bg: "#2E5E4E", surface: "#264F42", primary: "#FCE3A3", accent: "#E07A5F",
+    text: "#F7F4EC", muted: "#E1ECE6",
+    border: "rgba(242,193,78,0.28)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_flechettes: {
+    name: "Fléchettes", category: "QRowg Signature", emoji: "🎯", tags: ["signature","pub","fléchettes","rouge","vert","assorti studio"],
+    bg: "#1B1F1A", surface: "#262B24", primary: "#4DBA74", accent: "#E0483C",
+    text: "#F3EEDF", muted: "#BDB8A6",
+    border: "rgba(77,186,116,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "circles",
+    pattern_color: "#E0483C", pattern_opacity: 0.05, pattern_size: 52,
+  },
+  sig_metre: {
+    name: "Mètre ruban", category: "QRowg Signature", emoji: "📏", tags: ["signature","couture","menuiserie","jaune","craie","assorti studio"],
+    bg: "#F4F1E8", surface: "#FFFFFF", primary: "#8A4B12", accent: "#B98A14",
+    text: "#1C1C1C", muted: "#555149",
+    border: "rgba(28,28,28,0.16)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#8A4B12", pattern_opacity: 0.04, pattern_size: 24,
+  },
+  sig_varsity: {
+    name: "Université", category: "QRowg Signature", emoji: "🎓", tags: ["signature","étudiant","campus","bordeaux","or","assorti studio"],
+    bg: "#5B1A1F", surface: "#6E2429", primary: "#E9B949", accent: "#F5ECD7",
+    text: "#F5ECD7", muted: "#E6D3B8",
+    border: "rgba(233,185,73,0.3)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chantier: {
+    name: "Chantier", category: "QRowg Signature", emoji: "🚧", tags: ["signature","bâtiment","travaux","jaune","noir","assorti studio"],
+    bg: "#FFCE1F", surface: "#FFE27A", primary: "#111111", accent: "#A8360B",
+    text: "#111111", muted: "#3B3420",
+    border: "rgba(17,17,17,0.3)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#111111", pattern_opacity: 0.05, pattern_size: 26,
+  },
+  sig_patchwork: {
+    name: "Patchwork", category: "QRowg Signature", emoji: "🧶", tags: ["signature","tissu","cosy","rouille","sarcelle","assorti studio"],
+    bg: "#F5EBDD", surface: "#FFFAF2", primary: "#9E3D22", accent: "#3E6B6A",
+    text: "#2D2A26", muted: "#5B544B",
+    border: "rgba(158,61,34,0.22)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "squares",
+    pattern_color: "#3E6B6A", pattern_opacity: 0.04, pattern_size: 36,
+  },
+  sig_regence: {
+    name: "Régence", category: "QRowg Signature", emoji: "🫖", tags: ["signature","salon de thé","antiquaire","vert d'eau","bronze","assorti studio"],
+    bg: "#DDEBE3", surface: "#FBF8F1", primary: "#6B4F1D", accent: "#8A6A22",
+    text: "#22302A", muted: "#44514A",
+    border: "rgba(107,79,29,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.18, pattern_size: 40,
   },
 }
