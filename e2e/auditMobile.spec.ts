@@ -94,6 +94,9 @@ const VUES_CONNECTEES = [
   "/e2e-harness/domaines", "/e2e-harness/redirections", "/e2e-harness/equipe",
   "/e2e-harness/onboarding", "/e2e-harness/publication", "/e2e-harness/wizard",
   "/e2e-harness/primitives-ui",
+  // v695 : écrans du produit que la liste ne couvrait pas.
+  "/e2e-harness/mes-pages", "/e2e-harness/ma-carte", "/e2e-harness/coller-carte",
+  "/e2e-harness/image-crop", "/e2e-harness/pilotage", "/e2e-harness/coquille/nav",
   "/e2e-harness/studio", "/e2e-harness/studio/creation?cas=confirmer", "/e2e-harness/studio/creation?cas=programme",
   // M4 (v671) : le Studio écran par écran — l'accueil vide, Créer, les réglages, et les trois onglets de
   // l'éditeur (une adresse ne les ouvre pas : « ▸ Onglet » le touche avant de mesurer).
@@ -279,8 +282,14 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
       const r = el.getBoundingClientRect()
       const colleEnBas = Math.abs(r.bottom - window.innerHeight) < 2
       if (!colleEnBas) continue
-      const pb = parseFloat(s.paddingBottom) || 0
+      let pb = parseFloat(s.paddingBottom) || 0
       const mb = parseFloat(s.marginBottom) || 0
+      // v695 : la réserve peut être portée par un enfant qui touche lui aussi le bas
+      // (la barre du bas pose `max(8px, env(safe-area-inset-bottom))` sur son contenu).
+      for (let c = el.lastElementChild; c && pb + mb < 8; c = c.lastElementChild) {
+        if (Math.abs(c.getBoundingClientRect().bottom - r.bottom) >= 2) break
+        pb += parseFloat(getComputedStyle(c).paddingBottom) || 0
+      }
       if (pb + mb < 8) {
         fixesSansSafeArea++
         soucis.push({ quoi: "safe-area", ou: nommer(el), detail: `collé en bas, rembourrage ${pb + mb}px` })
