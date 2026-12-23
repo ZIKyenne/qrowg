@@ -236,7 +236,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   // E2 : retrouver une création — un mot, un type, un état (lib/studio/retrouver, pur).
   const [recherche, setRecherche] = useState<Recherche>(RECHERCHE_VIDE)
   const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
-    <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, supprimer" onClick={() => setGeree(c)}
+    <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, mettre de côté, supprimer" onClick={() => setGeree(c)}
       style={{ width: 44, height: 44, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: MUTED, fontSize: 20, lineHeight: 1, cursor: "pointer", ...style }}>
       <span aria-hidden>⋯</span>
     </button>
@@ -246,7 +246,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       onFermer={() => setGeree(null)}
       onRenomme={n => { toast.success(n ? "Création renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
-      onSupprime={() => { toast.success("Création supprimée"); setGeree(null); router.refresh() }} />
+      onSupprime={() => { toast.success("Création supprimée"); setGeree(null); router.refresh() }}
+      miseDeCote={{ deCote: geree.etat === "ecarte", onChange: d => { toast.success(d ? "Création mise de côté" : "Création reprise"); setGeree(null); router.refresh() } }} />
   )
   const titreCourt = (c: CreationVue) => c.faits.intitule?.trim() ? titreCreation(c) : c.usage === "soiree" && c.faits.date ? `${c.faits.titre || "Soirée"} · ${jourCourt(c.faits.date)}` : titreCreation(c)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)

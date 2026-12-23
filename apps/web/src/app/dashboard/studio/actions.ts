@@ -36,6 +36,7 @@ import { roleAtLeast } from "@/lib/team"
 import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
 import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
+import { etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 import { refusDesMedias } from "@/lib/studio/medias"
 export type { EtatProjetVu } from "./ecriture"
@@ -511,6 +512,27 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
   if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
   revalidatePath("/dashboard/studio")
   return { ok: true, intitule }
+}
+
+/**
+ * E7 (décision du 23 déc.) : mettre une création de côté — hors des rappels, de l'écran de la salle et du
+ * calendrier, sans rien supprimer — ou la reprendre. Pas de nouvelle version : ses fichiers prêts le restent.
+ * Ses supports « à faire » sont écartés, puis reviennent à la reprise (miseDeCote.ts, moteur.ts).
+ */
+export async function mettreDeCote(projetId: string, deCote: boolean): Promise<ReponseProjet> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  // Reprendre relance les rappels : il faut la formule. Mettre de côté reste permis sans elle.
+  if (!deCote && !p.actif) return REFUS_FORMULE
+  const etat = etatApresMiseDeCote(p as unknown as Projet, deCote)
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ etat, maj_le: new Date().toISOString() }), p).select("*")
+  if (error) return REFUS_RESEAU
+  if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
+  const m = modele(p.modele_id, p.usage)
+  if (m) await assurerSupports(e.admin, p.id, p.user_id, await formatsSuivis(e, p.id, m.formats), p.version, data[0])
+  revalidatePath("/dashboard/studio")
+  return { ok: true, projet: vue(data[0]) }
 }
 
 /**

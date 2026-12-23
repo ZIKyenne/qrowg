@@ -25,14 +25,15 @@ const VERSIONS = [
 ]
 
 let racine: Root, hote: HTMLDivElement
-let gestes: { [K in keyof GestesDeGestion]: ReturnType<typeof vi.fn> }
-const suites = { renomme: vi.fn(), duplique: vi.fn(), supprime: vi.fn(), revenu: vi.fn(), ferme: vi.fn() }
+let gestes: { [K in keyof Required<GestesDeGestion>]: ReturnType<typeof vi.fn> }
+const suites = { renomme: vi.fn(), duplique: vi.fn(), supprime: vi.fn(), revenu: vi.fn(), ferme: vi.fn(), deCote: vi.fn() }
 
-const monter = async (o: { creation?: CreationGeree; actif?: boolean; retour?: boolean; empeche?: string; peutSupprimer?: boolean } = {}) => {
+const monter = async (o: { creation?: CreationGeree; actif?: boolean; retour?: boolean; empeche?: string; peutSupprimer?: boolean; deCote?: boolean } = {}) => {
   await act(async () => {
     racine.render(<GererLaCreation creation={o.creation ?? CREATION} actif={o.actif ?? true} peutSupprimer={o.peutSupprimer} gestes={gestes as unknown as GestesDeGestion}
       onFermer={suites.ferme} onRenomme={suites.renomme} onDuplique={suites.duplique} onSupprime={suites.supprime}
-      retour={o.retour ? { empeche: o.empeche, onRevenu: suites.revenu } : undefined} />)
+      retour={o.retour ? { empeche: o.empeche, onRevenu: suites.revenu } : undefined}
+      miseDeCote={o.deCote === undefined ? undefined : { deCote: o.deCote, onChange: suites.deCote }} />)
   })
 }
 const q = (s: string) => document.body.querySelector(s) as HTMLElement
@@ -49,7 +50,7 @@ beforeEach(() => {
   // jsdom n'a pas de matchMedia : un écran large, donc la fenêtre centrée.
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia
   hote = document.createElement("div"); document.body.appendChild(hote); racine = createRoot(hote)
-  gestes = { renommer: vi.fn(), dupliquer: vi.fn(), supprimer: vi.fn(), versions: vi.fn(), revenir: vi.fn() }
+  gestes = { renommer: vi.fn(), dupliquer: vi.fn(), supprimer: vi.fn(), versions: vi.fn(), revenir: vi.fn(), mettreDeCote: vi.fn() }
   Object.values(suites).forEach(f => f.mockReset())
 })
 afterEach(() => { act(() => racine.unmount()); hote.remove() })
@@ -189,5 +190,36 @@ describe("gérer une création (étape 2, point 6)", () => {
     await cliquer(bouton())
     expect(gestes.dupliquer).toHaveBeenCalledWith("p1", "2027-01-09")
     expect(suites.duplique).toHaveBeenCalledWith("p2")
+  })
+
+  it("E7 — mettre de côté puis reprendre, depuis la liste : le geste dit ce qu'il fait, l'écran appelant est prévenu", async () => {
+    await monter({ deCote: false })
+    expect(q("[data-mise-de-cote]").textContent).toMatch(/sort de vos rappels, de l'écran de la salle et du calendrier/)
+    gestes.mettreDeCote.mockResolvedValue({ ok: true, projet: {} })
+    await cliquer('[data-geste="mettre-de-cote"]')
+    expect(gestes.mettreDeCote).toHaveBeenCalledWith("p1", true)
+    expect(suites.deCote).toHaveBeenCalledWith(true)
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    await monter({ deCote: true })
+    expect(q("[data-mise-de-cote]").textContent).toMatch(/revient dans vos rappels/)
+    await cliquer('[data-geste="reprendre"]')
+    expect(gestes.mettreDeCote).toHaveBeenLastCalledWith("p1", false)
+    expect(suites.deCote).toHaveBeenLastCalledWith(false)
+  })
+
+  it("E7 — sans formule, on peut mettre de côté mais pas reprendre ; un refus se lit sous le bouton", async () => {
+    await monter({ deCote: true, actif: false })
+    expect((q('[data-geste="reprendre"]') as HTMLButtonElement).disabled).toBe(true)
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    await monter({ deCote: false, actif: false })
+    gestes.mettreDeCote.mockResolvedValue({ ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." })
+    await cliquer('[data-geste="mettre-de-cote"]')
+    expect(q("[data-mise-de-cote] [role=\"alert\"]").textContent).toMatch(/Réessayez/)
+    expect(suites.deCote).not.toHaveBeenCalled()
+  })
+
+  it("E7 — sans `miseDeCote` (dans l'éditeur), la section n'apparaît pas", async () => {
+    await monter()
+    expect(q("[data-mise-de-cote]")).toBeNull()
   })
 })

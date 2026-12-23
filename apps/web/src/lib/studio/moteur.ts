@@ -42,6 +42,7 @@ import { evenement, noterEvenement } from "./mesures"
 import { surLaLigneLue } from "./verrou"
 import { COLONNES_PROJET, TENTATIVES_MAX, abandonne, court, envDuServeur, planDe, signaler, type Base, type Dependances, type Env } from "./socle"
 import { assurerExportsDuProjet, reprendreExports, type EtatExport } from "./rendus"
+import { RAISON_MISE_DE_COTE, RAISON_REPRISE, supportRevient } from "./miseDeCote"
 // Ses appelants importent toujours d'ici : le socle et les rendus (J12) sont relayés tels quels.
 export { BUCKET, TENTATIVES_MAX, court, envDuServeur, envoyerParDefaut, planDe, signaler, type Dependances, type Env } from "./socle"
 export { assurerExport, assurerExportsDuProjet, assurerQuelquesExports, RENDUS_SIMULTANES, reprendreExports, purgerAnciensFichiers, EXPORT_REPRISE_APRES_MS, PURGE_APRES_JOURS, type EtatExport } from "./rendus"
@@ -224,9 +225,14 @@ export async function assurerSupports(admin: Base, projetId: string, userId: str
       await admin.from("studio_supports").update({ statut: "a_faire", historique: [...(l.historique ?? []), { statut: "a_faire", raison: "soiree_maintenue", version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", "rappel")
       continue
     }
+    // E7 : une création reprise — ses supports écartés par la mise de côté reviennent « à faire ».
+    if (supportRevient(derniere?.raison, l.statut, projet.etat, annulee && l.support === "rappel")) {
+      await admin.from("studio_supports").update({ statut: "a_faire", historique: [...(l.historique ?? []), { statut: "a_faire", raison: RAISON_REPRISE, version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", l.support)
+      continue
+    }
     const retirer = l.statut === "a_faire" && (projet.etat === "ecarte" || (annulee && l.support === "rappel"))
     if (retirer) {
-      const raison = projet.etat === "ecarte" ? "creation_ecartee" : "soiree_annulee"
+      const raison = projet.etat === "ecarte" ? RAISON_MISE_DE_COTE : "soiree_annulee"
       await admin.from("studio_supports").update({ statut: "ecarte", historique: [...(l.historique ?? []), { statut: "ecarte", raison, version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", l.support)
     }
   }

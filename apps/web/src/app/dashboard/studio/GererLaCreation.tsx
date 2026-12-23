@@ -1,7 +1,7 @@
 "use client"
 
-// Gérer une création (v527) : la renommer, la copier, revenir à une version
-// précédente, la supprimer. Une seule fenêtre, ouverte depuis la liste (⋯) et
+// Gérer une création (v527) : la renommer, la copier, la mettre de côté (E7, depuis la liste), revenir à une
+// version précédente, la supprimer. Une seule fenêtre, ouverte depuis la liste (⋯) et
 // depuis l'éditeur — les mêmes gestes aux deux endroits.
 //
 // Supprimer est le seul geste sans retour : il se confirme dans la fenêtre,
@@ -20,18 +20,18 @@ import type { Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
-import { dupliquerProjet, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
+import { dupliquerProjet, mettreDeCote, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
 
 const MUTED = "var(--muted)"
 
 /** Les gestes du serveur ; doublés au banc d'essai. */
-export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: typeof dupliquerProjet; supprimer: typeof supprimerProjet; versions: typeof versionsDuProjet; revenir: typeof revenirALaVersion }
+export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: typeof dupliquerProjet; supprimer: typeof supprimerProjet; versions: typeof versionsDuProjet; revenir: typeof revenirALaVersion; mettreDeCote?: typeof mettreDeCote }
 // Lus à l'ouverture de la fenêtre, pas au chargement du module : un écran qui ne l'ouvre jamais ne les touche pas.
-const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion })
+const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion, mettreDeCote })
 
 export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string }
 
-export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, retour, gestes: gestesRecus }: {
+export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, retour, miseDeCote, gestes: gestesRecus }: {
   creation: CreationGeree
   /** Formule sans Studio : on peut encore supprimer, rien d'autre. */
   actif?: boolean
@@ -43,6 +43,8 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   onSupprime: () => void
   /** Dans l'éditeur seulement : revenir à une version. `empeche` dit pourquoi ce n'est pas possible maintenant. */
   retour?: { empeche?: string; onRevenu: (projet: EtatProjetVu) => void }
+  /** E7 (depuis la liste) : la création est-elle de côté, et que faire une fois le geste fait. */
+  miseDeCote?: { deCote: boolean; onChange: (deCote: boolean) => void }
   gestes?: GestesDeGestion
 }) {
   const [gestes] = useState(() => gestesRecus ?? gestesDuServeur())
@@ -79,6 +81,12 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const dupliquer = async () => { const r = await faire("dupliquer", () => (datee ? gestes.dupliquer(c.id, dateCopie) : gestes.dupliquer(c.id))); if (r) onDuplique(r.id) }
   const supprimer = async () => { const r = await faire("supprimer", () => gestes.supprimer(c.id)); if (r) onSupprime() }
   const voirLesVersions = async () => { const r = await faire("versions", () => gestes.versions(c.id)); if (r) setVersions(r.versions) }
+  const basculer = async () => {
+    if (!miseDeCote || !gestes.mettreDeCote) return
+    const vers = !miseDeCote.deCote
+    const r = await faire("de-cote", () => gestes.mettreDeCote!(c.id, vers))
+    if (r) miseDeCote.onChange(vers)
+  }
   const revenir = async (v: number) => { const r = await faire(`revenir-${v}`, () => gestes.revenir(c.id, c.version, v)); if (r && retour) { retour.onRevenu(r.projet); onFermer() } }
 
   const nomChange = nom.trim() !== (c.faits.intitule ?? "")
@@ -105,6 +113,19 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
           <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>{datee ? `Dupliquer pour le ${jourEcrit(dateCopie)}` : "Dupliquer cette création"}</Button></div>
           {refusDe("dupliquer")}
         </div>
+
+        {miseDeCote && (
+          <div style={section} data-mise-de-cote>
+            <h3 style={titreDeSection}>{miseDeCote.deCote ? "Reprendre" : "Mettre de côté"}</h3>
+            <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>
+              {miseDeCote.deCote
+                ? "Elle revient dans vos rappels, sur l'écran de la salle et dans le calendrier, là où elle en était."
+                : "Elle sort de vos rappels, de l'écran de la salle et du calendrier. Rien n'est supprimé : vous la reprenez quand vous voulez."}
+            </p>
+            <div><Button size="sm" variant="secondary" data-geste={miseDeCote.deCote ? "reprendre" : "mettre-de-cote"} onClick={basculer} disabled={(!actif && miseDeCote.deCote) || !!enCours} loading={enCours === "de-cote"}>{miseDeCote.deCote ? "Reprendre cette création" : "Mettre de côté"}</Button></div>
+            {refusDe("de-cote")}
+          </div>
+        )}
 
         {retour && (
           <div style={section} data-versions>
