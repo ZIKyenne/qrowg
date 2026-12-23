@@ -432,6 +432,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **Vérification après v692-694 :** suite complète verte (704 fichiers, 11 747 tests), build réussi, page publique à 183 Ko gzip (plafond 197).
 
+**v695 — Tableau de bord au pouce : 14 écrans non couverts relevés.** Relevé instrumenté (320 et 390) sur les bancs absents de la liste. Corrigés : filtres et actions de Mes pages, modes de Ma carte, formats du recadrage et onglets de la barre du bas à 8 px de leurs voisins (4 à 6 avant) ; curseur de zoom du recadrage à 44 px de haut (16) ; deux textes longs à 13 px (coller sa carte, pilotage). Revérifié : 0 partout. Le relevé lit désormais la réserve safe-area sur l'enfant qui touche le bas (fausse alerte de la barre du bas) et compte ces six écrans. Laissés : l'éditeur ordinateur (`builder-canvas`, `builder-redesign`) et le panneau du bloc Menu monté hors mode mobile (champs de 40 px), à revoir avec l'éditeur. Garde `pouceDuTableauDeBord.test.ts`.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
