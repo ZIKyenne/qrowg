@@ -16,7 +16,7 @@ describe("le sur-titre qui s'allonge (v689)", () => {
   })
   it("tous les sur-titres en capitales des blocs publics passent par la règle", () => {
     const fichiers: string[] = []
-    const parcourir = (d: string) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) parcourir(p); else if (/\.tsx$/.test(n) && !/Editor|\.test\./.test(n)) fichiers.push(p) } }
+    const parcourir = (d: string) => { for (const n of fs.readdirSync(d).sort()) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) parcourir(p); else if (/\.tsx$/.test(n) && !/Editor|\.test\./.test(n)) fichiers.push(p) } }
     parcourir(path.join(__dirname, "blocks"))
     const sans: string[] = [], avec: string[] = []
     for (const f of fichiers) for (const l of fs.readFileSync(f, "utf8").split("\n")) {
