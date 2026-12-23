@@ -513,9 +513,9 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 Sans cela, « parfait » reste mon avis.
 
-**M1 — La recette terrain, en une heure.** *(vous, je prépare la fiche)* Un téléphone Android, un iPhone, une vraie story avec les bandeaux, une affiche A4 imprimée au bureau, un fichier envoyé à un imprimeur, la télé d'une salle. Une fiche à cocher par appareil (`docs/STUDIO-FICHE-RECETTE.md` existe : à mettre à jour).
+**M1 — La recette terrain, en une heure.** *(vous, je prépare la fiche)* — **fiche prête, 23 déc.** (`docs/STUDIO-FICHE-RECETTE.md`, sections 9 à 14 ajoutées, minutage) Un téléphone Android, un iPhone, une vraie story avec les bandeaux, une affiche A4 imprimée au bureau, un fichier envoyé à un imprimeur, la télé d'une salle. Une fiche à cocher par appareil (`docs/STUDIO-FICHE-RECETTE.md` existe : à mettre à jour).
 
-**M2 — Cinq gérants, vingt minutes chacun.** *(vous)* Leur demander de faire une annonce sans rien expliquer ; noter où ils hésitent. C'est la seule façon de valider l'étape C. Je prépare le scénario et la grille d'observation.
+**M2 — Cinq gérants, vingt minutes chacun.** *(vous)* — **protocole prêt, 23 déc.** (`docs/STUDIO-SEANCES-GERANTS.md` : consignes, cinq tâches, grille, test des mots, synthèse) Leur demander de faire une annonce sans rien expliquer ; noter où ils hésitent. C'est la seule façon de valider l'étape C. Je prépare le scénario et la grille d'observation.
 
 **M3 — Le parcours mesuré.** *(M, seul)* — **fait, v670** (sans événement « éditeur ouvert » : la naissance de la création → premier fichier en tient lieu) Les mesures existent (`mesures.ts`, v480). Après A1 (qui les fausse peut-être), un tableau : annonces créées → visuels préparés → téléchargés → marqués publiés, par semaine, et le temps entre l'ouverture de l'éditeur et le premier téléchargement.
 
