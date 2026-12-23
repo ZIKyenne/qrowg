@@ -9,7 +9,7 @@ import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { qrAutorise } from "@/lib/studio/destination"
 import { fichierDEssai } from "@/lib/studio/filigrane"
 import { compteRelie, envDeLaPublication, publicationOuverte } from "@/lib/studio/publication"
-import { phraseDeLAffiche, scansDeLAffiche, tiragesOuverts } from "@/lib/studio/tirages"
+import { AFFICHE_AU_QR_DE_LA_PAGE, phraseDeLAffiche, scansDeLAffiche, tiragesOuverts } from "@/lib/studio/tirages"
 import { isoDuJour } from "@/lib/studio/faits"
 import { FORMAT_IDS } from "@/lib/studio/scene"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
@@ -36,7 +36,11 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
   ])
   const m = modele(p.modele_id, p.usage)!
   // v539 : le QR propre à l'affiche et ses scans (rien sans STUDIO_QR_TIRAGE, ni avant le premier fichier A4).
-  const affiche = !p.essai && tiragesOuverts(process.env.STUDIO_QR_TIRAGE) ? await scansDeLAffiche(e.supabase, id) : null
+  const tirages = !p.essai && tiragesOuverts(process.env.STUDIO_QR_TIRAGE)
+  const affiche = tirages ? await scansDeLAffiche(e.supabase, id, { appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", pageId: p.page_id }) : null
+  // K2 : une affiche prête qui porte un QR mais n'a pas le sien (plafond de QR atteint…) le dit.
+  const a4Pret = (exports ?? []).some((x: { format: string; statut: string }) => x.format === "a4" && x.statut === "pret")
+  const phraseAffiche = affiche ? phraseDeLAffiche(affiche, jourCourt) : tirages && p.faits?.qr && a4Pret ? AFFICHE_AU_QR_DE_LA_PAGE : null
   // v543 : le compte Instagram relié (son nom seulement) et ce qui est déjà parti pour cette version. Rien sans STUDIO_PUBLICATION.
   const relie = publicationOuverte(envDeLaPublication()) && p.actif && !p.essai ? await compteRelie(e.admin, p.user_id, new Date()).catch(() => null) : null
   const parties = relie && !relie.expire
@@ -67,7 +71,8 @@ export default async function PageCreation({ params }: { params: Promise<{ id: s
         aujourdhui={isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))}
         supports={tous}
         ecartsPublies={ecartsPublies}
-        affiche={affiche ? phraseDeLAffiche(affiche, jourCourt) : null}
+        affiche={phraseAffiche}
+        qrAffiche={affiche?.qr ?? null}
         page={ctx ? {
           titre: ctx.titre, photos: ctx.photos, lien: ctx.destination?.lien ?? null, publiee: !!ctx.destination, suivi: !!ctx.destination?.suivi,
           // Le QR enregistré mène-t-il toujours là où le serveur le placerait aujourd'hui ?

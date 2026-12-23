@@ -76,26 +76,45 @@ export async function qrDuTirage(admin: Base, p: ProjetTire, appUrl: string, pla
   }
 }
 
-export type AfficheSuivie = { scans: number; depuis: string }
+/**
+ * `qr` (K2) : l'adresse que porte AUJOURD'HUI le fichier de l'affiche — celle du tirage s'il mène encore à
+ * la page (mêmes conditions que `qrDuTirage`), null sinon (le fichier reprend alors le QR de la page).
+ * Absente quand on ne l'a pas demandée.
+ */
+export type AfficheSuivie = { scans: number; depuis: string; qr?: string | null }
 
 /**
  * « N scans de cette affiche ». Lu avec le client de la SESSION (RLS). Des
  * scans, jamais des personnes : un même téléphone peut scanner deux fois.
+ * Avec `page` et `appUrl` (K2), dit aussi quel QR l'affiche imprime : l'aperçu montre le même que le fichier.
  */
-export async function scansDeLAffiche(supabase: Base, projetId: string): Promise<AfficheSuivie | null> {
+export async function scansDeLAffiche(supabase: Base, projetId: string, lieu?: { appUrl: string; pageId: string | null }, maintenant = new Date()): Promise<AfficheSuivie | null> {
   try {
     const { data: t, error } = await supabase.from("studio_tirages").select("qr_code_id, cree_le").eq("projet_id", projetId).eq("emplacement", EMPLACEMENT).maybeSingle()
     if (error || !t) return null
-    const { data: qr } = await supabase.from("qr_codes").select("total_scans").eq("id", t.qr_code_id).maybeSingle()
+    const { data: qr } = await supabase.from("qr_codes").select("total_scans, short_code, status, expires_at, dest_override, page_id").eq("id", t.qr_code_id).maybeSingle()
     if (!qr) return null
-    return { scans: Math.max(0, Number(qr.total_scans) || 0), depuis: String(t.cree_le ?? "") }
+    const suivie: AfficheSuivie = { scans: Math.max(0, Number(qr.total_scans) || 0), depuis: String(t.cree_le ?? "") }
+    if (lieu) {
+      suivie.qr = null
+      if (lieu.pageId && qr.page_id === lieu.pageId && !qr.dest_override) {
+        const { data: page } = await supabase.from("pages").select("id, slug, status").eq("id", lieu.pageId).maybeSingle()
+        const d = page ? destinationDuStudio(lieu.appUrl, page, [qr], maintenant) : null
+        if (d?.suivi) suivie.qr = d.qr
+      }
+    }
+    return suivie
   } catch {
     return null
   }
 }
 
+/** K2 : une affiche prête sans QR propre (plafond de QR atteint, QR du tirage en pause…) — dit, pas tu. */
+export const AFFICHE_AU_QR_DE_LA_PAGE = "Cette affiche porte le QR de votre page : ses scans se comptent avec ceux de la page."
+
 /** La phrase de l'éditeur. Pure. */
 export function phraseDeLAffiche(a: AfficheSuivie, jour: (iso: string) => string): string {
+  if (a.qr === null) return AFFICHE_AU_QR_DE_LA_PAGE
   const depuis = /^\d{4}-\d{2}-\d{2}/.test(a.depuis) ? ` depuis le ${jour(a.depuis.slice(0, 10))}` : ""
   if (a.scans <= 0) return "Cette affiche a son propre QR. Aucun scan pour l'instant."
   return `Cette affiche a son propre QR : ${a.scans} scan${a.scans > 1 ? "s" : ""}${depuis}.`

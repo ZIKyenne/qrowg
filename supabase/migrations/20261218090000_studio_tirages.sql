@@ -8,8 +8,10 @@
 --
 -- · Une clé stable par création et par emplacement, pas par version : le QR
 --   imprimé survit à une correction (seul `version` avance).
--- · `on delete restrict` sur le QR : un QR imprimé ne se supprime pas tant que
---   son tirage existe ; on le met en pause.
+-- · `on delete cascade` sur le QR (K2, 23 déc. — était `restrict`) : supprimer
+--   une page supprime ses QR, et un tirage bloquait alors la suppression de la
+--   page et du compte. Ne pas supprimer un QR imprimé par erreur est une règle
+--   de l'application (le mettre en pause), pas de la base.
 -- · Lecture sous RLS (propriétaire et équipe) ; écriture par la clé de service
 --   seule, comme toutes les tables du Studio depuis le 10 décembre.
 --
@@ -23,7 +25,7 @@ create table if not exists public.studio_tirages (
   projet_id uuid not null references public.studio_projets(id) on delete cascade,
   -- version du dernier fichier tiré avec ce QR
   version integer not null,
-  qr_code_id uuid not null references public.qr_codes(id) on delete restrict,
+  qr_code_id uuid not null references public.qr_codes(id) on delete cascade,
   emplacement text not null default 'affiche' check (emplacement in ('affiche', 'vitrine', 'tables')),
   exemplaires integer check (exemplaires is null or exemplaires > 0),
   -- déclaré par le gérant, sinon null
