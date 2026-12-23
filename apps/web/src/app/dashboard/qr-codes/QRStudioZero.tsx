@@ -569,7 +569,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: q.background_color || "#fff", border: `1px solid ${LINE}`, display: "flex", alignItems: "center", justifyContent: "center" }}><QrCode size={16} color={q.foreground_color || "var(--field)"} /></span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontSize: 12.5, fontWeight: 600, color: on ? INK : "#D9D3C7", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nomDeLigneQr(q)}</span>
-                    <span style={{ display: "block", fontSize: 11.5, color: FAINT, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <span style={{ display: "block", fontSize: 12, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {q.status === "paused" ? <span style={{ color: "#F5B74A" }}>En pause · </span> : q.status === "draft" ? <span style={{ color: "var(--accent)" }}>Brouillon · </span> : null}
                       {q.dest_override ? "Redirigé" : q.pages ? "Page" : "Lien"} · {q.short_code}
                     </span>
@@ -580,7 +580,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                 </div>
               )
             })}
-            {list.length === 0 && <p style={{ color: FAINT, fontSize: 12, textAlign: "center", padding: "16px 8px" }}>{archives ? "Aucun QR archivé." : "Aucun QR."}</p>}
+            {list.length === 0 && <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "16px 8px" }}>{archives ? "Aucun QR archivé." : "Aucun QR."}</p>}
           </div>
         </aside>
 

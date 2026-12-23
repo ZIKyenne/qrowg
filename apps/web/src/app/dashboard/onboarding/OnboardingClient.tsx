@@ -176,7 +176,7 @@ export default function OnboardingClient() {
             départ pour qui n'a jamais fait de site — il n'a pas plus sa place
             ici. Reste la galerie, avec une vraie cible tactile. */}
         {!chosen && (
-          <p style={{ textAlign: "center", color: "#6E685E", fontSize: 12.5, marginTop: 26 }}>
+          <p style={{ textAlign: "center", color: MUT, fontSize: 13, marginTop: 26 }}>
             Vous préférez partir d'un modèle ?{" "}
             <Link href="/dashboard/templates" style={{ color: G, textDecoration: "none", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 6px" }}>Voir la galerie</Link>
           </p>

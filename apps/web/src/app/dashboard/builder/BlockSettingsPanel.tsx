@@ -159,7 +159,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
               <button key={m} type="button" data-mode-btn={m} aria-pressed={mode === m}
                 onClick={() => setModePersist(m)}
                 title={m === "simple" ? "L’essentiel pour aller vite" : "Tous les réglages"}
-                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 11.5, fontWeight: mode === m ? 800 : 600, background: mode === m ? "var(--accent)" : "transparent", color: mode === m ? "var(--ink-on-accent)" : MUTED }}>
+                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 11.5, fontWeight: mode === m ? 800 : 600, background: mode === m ? "var(--accent)" : "transparent", color: mode === m ? "var(--ink-on-accent)" : "var(--muted)" }}>
                 {m === "simple" ? "Simple" : "Avancé"}
               </button>
             ))}
