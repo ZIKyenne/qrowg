@@ -169,23 +169,37 @@ export async function reprendreExports(admin: Base, now: Date, opts: { userId?: 
  *  courante se diffuse) : passé ce délai, ils sont retirés du stockage. */
 export const PURGE_APRES_JOURS = 30
 
+/** J8 : combien de fichiers un passage peut retirer, et combien de lignes il peut parcourir pour les trouver. */
+export const PURGE_PAR_PASSAGE = 200
+const PAGE_DE_PURGE = 100, PAGES_DE_PURGE = 10
+
 /** Retire les fichiers des versions remplacées depuis plus de trente jours. Borné, et
- *  jamais la version courante : la ligne ne part que si le fichier est parti. */
-export async function purgerAnciensFichiers(admin: Base, now: Date, max = 40): Promise<number> {
+ *  jamais la version courante : la ligne ne part que si le fichier est parti.
+ *  J8 : la lecture avance page par page. Avant, elle relisait chaque jour les 40 plus anciens ;
+ *  s'ils étaient tous de versions courantes (des annonces stables), plus rien ne partait. */
+export async function purgerAnciensFichiers(admin: Base, now: Date, max = PURGE_PAR_PASSAGE): Promise<number> {
   const avant = new Date(now.getTime() - PURGE_APRES_JOURS * 86_400_000).toISOString()
-  const { data } = await admin.from("studio_exports").select("id, projet_id, version, chemin").eq("statut", "pret").lt("maj_le", avant).order("maj_le", { ascending: true }).limit(max)
   const versions = new Map<string, number | null>()
-  let n = 0
-  for (const x of data ?? []) {
-    if (!versions.has(x.projet_id)) {
-      const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
-      versions.set(x.projet_id, p ? p.version : null)
+  let n = 0, curseur: string | null = null
+  for (let page = 0; page < PAGES_DE_PURGE && n < max; page++) {
+    let q = admin.from("studio_exports").select("id, projet_id, version, chemin, maj_le").eq("statut", "pret").lt("maj_le", avant)
+    if (curseur) q = q.gt("maj_le", curseur)
+    const { data } = await q.order("maj_le", { ascending: true }).limit(PAGE_DE_PURGE)
+    const lignes = (data ?? []) as { id: string; projet_id: string; version: number; chemin: string | null; maj_le: string }[]
+    for (const x of lignes) {
+      if (n >= max) break
+      if (!versions.has(x.projet_id)) {
+        const { data: p } = await admin.from("studio_projets").select("version").eq("id", x.projet_id).maybeSingle()
+        versions.set(x.projet_id, p ? p.version : null)
+      }
+      const courante = versions.get(x.projet_id)
+      if (courante === null || courante === undefined || x.version >= courante) continue
+      if (x.chemin) { const { error } = await admin.storage.from(BUCKET).remove([x.chemin]); if (error) continue }
+      await admin.from("studio_exports").delete().eq("id", x.id)
+      n++
     }
-    const courante = versions.get(x.projet_id)
-    if (courante === null || courante === undefined || x.version >= courante) continue
-    if (x.chemin) { const { error } = await admin.storage.from(BUCKET).remove([x.chemin]); if (error) continue }
-    await admin.from("studio_exports").delete().eq("id", x.id)
-    n++
+    if (lignes.length < PAGE_DE_PURGE) break
+    curseur = lignes[lignes.length - 1].maj_le
   }
   return n
 }

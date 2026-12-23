@@ -30,7 +30,7 @@ import { prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee } from "@/lib/studio/photoImportee"
 import { FAITS_DU_SERVEUR, photoAttestee } from "@/lib/studio/sauvegarde"
 import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
-import { BUCKET } from "@/lib/studio/moteur"
+import { BUCKET, signaler } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
 import { type Refus, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
@@ -519,9 +519,14 @@ export async function supprimerProjet(projetId: string): Promise<{ ok: true } | 
   const { data: ex, error: lecture } = await e.admin.from("studio_exports").select("chemin").eq("projet_id", p.id)
   if (lecture) return REFUS_RESEAU
   const chemins = [...new Set(((ex ?? []) as { chemin: string | null }[]).map(x => x.chemin).filter((c): c is string => !!c))]
-  if (chemins.length) { const { error } = await e.admin.storage.from(BUCKET).remove(chemins); if (error) return REFUS_RESEAU }
+  // J8 : la ligne d'abord. Si la base échoue, l'annonce reste entière (fichiers compris) ; si c'est le stockage,
+  // il ne reste que des fichiers que plus personne ne voit — le suivi des erreurs le dit.
   const { data, error } = await e.admin.from("studio_projets").delete().eq("id", p.id).eq("user_id", p.user_id).select("id")
   if (error || !data?.length) return REFUS_RESEAU
+  if (chemins.length) {
+    const { error: stockage } = await e.admin.storage.from(BUCKET).remove(chemins)
+    if (stockage) await signaler(e.admin, "suppression : fichiers restés au stockage", `${chemins.length} fichier(s)`)
+  }
   revalidatePath("/dashboard/studio")
   return { ok: true }
 }

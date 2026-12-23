@@ -379,6 +379,20 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(fichiers.size).toBe(0)
   })
 
+  it("J8 : cent cinquante fichiers anciens mais courants ne bloquent plus la purge — elle avance jusqu'aux remplacés", async () => {
+    const vieux = new Date(NOW.getTime() - 90 * 86_400_000)
+    const date = (i: number) => new Date(vieux.getTime() + i * 60_000).toISOString()
+    base.studio_projets = [{ id: "stable", version: 1 }, { id: "change", version: 3 }]
+    base.studio_exports = [
+      ...Array.from({ length: 150 }, (_, i) => ({ id: `s${i}`, projet_id: "stable", version: 1, statut: "pret", chemin: `u/stable/v1/${i}.png`, maj_le: date(i) })),
+      ...Array.from({ length: 5 }, (_, i) => ({ id: `c${i}`, projet_id: "change", version: 2, statut: "pret", chemin: `u/change/v2/${i}.png`, maj_le: date(200 + i) })),
+    ]
+    for (const x of base.studio_exports) fichiers.set(x.chemin, Buffer.from("x"))
+    expect(await purgerAnciensFichiers(admin, NOW)).toBe(5)
+    expect(base.studio_exports).toHaveLength(150)
+    expect([...fichiers.keys()].some(c => c.includes("change"))).toBe(false)
+  })
+
   it("une panne de rendu rejoint le suivi des erreurs", async () => {
     await publier()
     panneA4 = true

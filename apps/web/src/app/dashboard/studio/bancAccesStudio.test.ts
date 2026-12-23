@@ -1038,7 +1038,7 @@ describe("Studio — gérer ses créations (v527)", () => {
     expect(projet()!.faits).toMatchObject({ date: "2026-12-05", statut: "reportee" })
   })
 
-  it("supprimer : propriétaire ou administrateur seulement ; les fichiers partent d'abord, puis la création et tout ce qui la suit — elle seule", async () => {
+  it("supprimer : propriétaire ou administrateur seulement ; la création d'abord et tout ce qui la suit, puis ses fichiers — elle seule", async () => {
     const AUTRE = "44444444-4444-4444-8444-444444444444", CHEZ_BOB = "55555555-5555-4555-8555-555555555555"
     banc.base.studio_projets.push({ ...projet()!, id: AUTRE, source_cle: "fermeture-y" }, { ...projet()!, id: CHEZ_BOB, user_id: "bob" })
     banc.base.studio_exports.push({ id: "e2", projet_id: AUTRE, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: "alice/autre.png", fichier: "autre.png", tentatives: 1 })
@@ -1049,11 +1049,17 @@ describe("Studio — gérer ses créations (v527)", () => {
     banc.session = EVE
     expect(await supprimerProjet(P)).toMatchObject({ phrase: expect.stringMatching(/propriétaire.*administrateur/) })
     expect(banc.base.studio_projets).toHaveLength(3)
-    // Le stockage ne répond pas : rien ne part.
+    // J8 : le stockage ne répond pas — la création part quand même (la ligne d'abord, jamais une annonce sans
+    // ses fichiers) ; ses fichiers restent, que plus personne ne voit, et le suivi des erreurs le dit.
     banc.session = ADA
+    const PANNE = "66666666-6666-4666-8666-666666666666"
+    banc.base.studio_projets.push({ ...projet()!, id: PANNE, source_cle: "fermeture-z" })
+    banc.base.studio_exports.push({ id: "e3", projet_id: PANNE, user_id: "alice", version: 1, format: "story", ecran: 1, statut: "pret", chemin: "alice/panne.png", fichier: "panne.png", tentatives: 1 })
+    banc.fichiers.set("alice/panne.png", Buffer.from("PANNE"))
     banc.stockageEnPanne = true
-    expect(await supprimerProjet(P)).toMatchObject({ ok: false })
-    expect(projet()).toBeTruthy()
+    expect(await supprimerProjet(PANNE)).toEqual({ ok: true })
+    expect(banc.base.studio_projets.some(x => x.id === PANNE)).toBe(false)
+    expect(banc.fichiers.has("alice/panne.png")).toBe(true)
     banc.stockageEnPanne = false
     expect(await supprimerProjet(P)).toEqual({ ok: true })
     expect(projet()).toBeUndefined()
