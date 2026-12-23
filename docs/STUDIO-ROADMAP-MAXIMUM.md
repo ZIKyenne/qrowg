@@ -263,11 +263,11 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `EditeurStudio.tsx:471-473, 324` — depuis Publier ou Texte, un toucher bascule sur Style, ouvre « Retouches fines » et change la hauteur de l'aperçu.
 - Correction : hors de l'onglet Style, un toucher agrandit ; un toucher sur un texte, dans l'onglet Texte, met le focus dans son champ (c'est le geste attendu : « je touche ce que je veux changer »).
 
-**D3 — Une sortie visible quand un élément est choisi.** *(S, seul)* **[à vérifier sur téléphone]**
+**D3 — Une sortie visible quand un élément est choisi.** *(S, seul)* **[à vérifier sur téléphone]** — **fait, v674**
 - Constat : `ApercuTactile.tsx:125-127` — quand la photo de fond est choisie, la prise couvre tout l'aperçu : on ne peut plus faire défiler, et il n'y a pas de bouton « Terminé ». La poignée d'agrandissement, posée à −22 px, est rognée par le conteneur pour un bloc en bord d'image.
 - Correction : un bouton « Terminé » dès qu'un élément est choisi ; la poignée reste dans le cadre.
 
-**D4 — « Partager » fonctionne sur iPhone.** *(S, seul)* **[à vérifier sur iPhone]**
+**D4 — « Partager » fonctionne sur iPhone.** *(S, seul)* **[à vérifier sur iPhone]** — **fait, v675** (préchargement non compté, partage noté à part)
 - Constat : `EditeurStudio.tsx:420-436` — la feuille de partage est appelée après un téléchargement et une écriture au presse-papiers ; l'autorisation du geste peut avoir expiré.
 - Correction : précharger le fichier dès qu'il est prêt, pour que le toucher appelle le partage directement.
 
