@@ -434,6 +434,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v695 — Tableau de bord au pouce : 14 écrans non couverts relevés.** Relevé instrumenté (320 et 390) sur les bancs absents de la liste. Corrigés : filtres et actions de Mes pages, modes de Ma carte, formats du recadrage et onglets de la barre du bas à 8 px de leurs voisins (4 à 6 avant) ; curseur de zoom du recadrage à 44 px de haut (16) ; deux textes longs à 13 px (coller sa carte, pilotage). Revérifié : 0 partout. Le relevé lit désormais la réserve safe-area sur l'enfant qui touche le bas (fausse alerte de la barre du bas) et compte ces six écrans. Laissés : l'éditeur ordinateur (`builder-canvas`, `builder-redesign`) et le panneau du bloc Menu monté hors mode mobile (champs de 40 px), à revoir avec l'éditeur. Garde `pouceDuTableauDeBord.test.ts`.
 
+**v696 — Builder : les champs des panneaux de blocs à 44 px.** Le panneau du bloc Menu (le vrai `EditPanel`) avait quatre champs à 40 px. Les six styles de champ de `builderPanels.tsx` (répéteurs : menu, horaires, liens… ; galerie, compétences, disponibilité, inspecteur) reçoivent `minHeight: 44`, et les boutons Monter / Descendre / Supprimer d'une ligne passent à 8 px l'un de l'autre. Revérifié : 0 cible basse. Laissés : le contrôle segmenté (segments à 3 px, un seul contrôle) et l'éditeur de CSS à chasse fixe. Tests du builder 159 fichiers / 3 310 verts.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
