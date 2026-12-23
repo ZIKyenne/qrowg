@@ -69,7 +69,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   // v543 : ce qu'a donné le retour d'Instagram (« ?instagram=relie », « refuse »…).
   const retourInstagram = useSearchParams()?.get("instagram")
   // UX §5 : téléphone = un résumé par annonce qui s'ouvre ; bureau = un tableau aligné.
-  const etroit = useIsMobile("md")
+  // D7 (v661) : le tableau demande 900 px — entre 640 et 900 (tablette, petite fenêtre), ses colonnes se serraient.
+  const etroit = useIsMobile("lg")
   const modifie = reglagesModifies(p, preferences, destinataire, destinataireBrut)
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()

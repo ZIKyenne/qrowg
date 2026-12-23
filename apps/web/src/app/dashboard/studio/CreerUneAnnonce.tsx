@@ -6,12 +6,13 @@
 
 import { estPassee, saisiePourLApercu } from "@/lib/studio/parcours"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { champsPreremplis, demandeVide, lireLaDemande } from "@/lib/studio/depuisLeCalendrier"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input, Textarea, Select } from "@/components/ui/Input"
 import { Switch } from "@/components/ui/Switch"
+import { Modal } from "@/components/ui/Modal"
 import { useToast } from "@/components/Toast"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, modelesDeLUsage, jourCourt } from "@/lib/studio/modeles"
@@ -89,6 +90,17 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   const [pageLocale, setPageLocale] = useState(pageSuivie && pages.some(p => p.id === pageSuivie) ? pageSuivie : pages[0]?.id ?? "")
   /** « Aucune page », en saisie à la main seulement : l'annonce sans les couleurs d'une page. */
   const [aucunePage, setAucunePage] = useState(false)
+  // D7 : sur téléphone, l'aperçu est sous tout le formulaire — on tapait sans voir. Une vignette collante le montre
+  // et s'ouvre en feuille ; elle s'efface quand l'aperçu lui-même est à l'écran.
+  const [feuille, setFeuille] = useState(false)
+  const [apercuEnVue, setApercuEnVue] = useState(false)
+  const observateur = useRef<IntersectionObserver | null>(null)
+  const refApercu = useCallback((el: HTMLDivElement | null) => {
+    observateur.current?.disconnect(); observateur.current = null
+    if (!el || typeof IntersectionObserver === "undefined") return
+    observateur.current = new IntersectionObserver(([e]) => setApercuEnVue(!!e?.isIntersecting), { threshold: 0.3 })
+    observateur.current.observe(el)
+  }, [])
   const pageDuHaut = pageChoisie && pages.some(p => p.id === pageChoisie) ? pageChoisie : pages[0]?.id ?? ""
   const [enCours, setEnCours] = useState<string | null>(null)
   // Un refus affiché SOUS le bouton qui l'a provoqué : ailleurs, on cliquait
@@ -239,17 +251,19 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
     </Select>
   )
 
-  const apercu = m && formatVu && (
-    <div id="apercu-creer" tabIndex={-1} aria-label="Aperçu" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16, outline: "none" }}>
+  const haute = formatVu === "story" || formatVu === "rappel"
+  const vueApercu = (dansLaFeuille: boolean) => m && formatVu && (
+    <div {...(dansLaFeuille ? {} : { id: "apercu-creer", tabIndex: -1, "aria-label": "Aperçu", ref: refApercu })} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16, outline: "none" }}>
       <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
-      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={compact ? (formatVu === "story" || formatVu === "rappel" ? 150 : 220) : (formatVu === "story" || formatVu === "rappel" ? 250 : 320)} />
+      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={dansLaFeuille ? (haute ? 220 : 300) : compact ? (haute ? 150 : 220) : (haute ? 250 : 320)} />
       <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
         {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : commence ? "Aperçu de votre annonce. Un champ obligatoire encore vide garde son exemple." : "Exemple du style : écrivez, l'aperçu suit."}
       </p>
     </div>
   )
+  const apercu = vueApercu(false)
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -408,6 +422,13 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
         </div>
         {apercu}
       </div>
+      {compact && apercu && !apercuEnVue && !feuille && (
+        <button type="button" data-vignette-apercu aria-label="Agrandir l'aperçu" aria-haspopup="dialog" onClick={() => setFeuille(true)}
+          style={{ position: "fixed", right: 12, bottom: "calc(12px + env(safe-area-inset-bottom))", zIndex: 30, padding: 4, minWidth: 44, minHeight: 44, border: "1px solid var(--line)", borderRadius: 9, background: "var(--surface-2, #121110)", boxShadow: "0 6px 24px rgba(0,0,0,.45)", cursor: "pointer" }}>
+          <span aria-hidden style={{ display: "block", pointerEvents: "none" }}><Apercu modeleId={m!.id} usage={usage} format={formatVu!} identite={identite} saisie={saisie} largeur={haute ? 56 : 76} /></span>
+        </button>
+      )}
+      {compact && <Modal open={feuille && !!apercu} onClose={() => setFeuille(false)} title="Aperçu">{vueApercu(true)}</Modal>}
     </div>
   )
 }
