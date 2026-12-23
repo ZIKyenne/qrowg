@@ -31,6 +31,7 @@ import { uneLectureARate } from "@/lib/studio/lectures"
 import { roleSur } from "./ecriture"
 import { roleAtLeast } from "@/lib/team"
 import { bilanDeLEssai, lireLEssai, phraseDuDecompte } from "@/lib/studio/essai"
+import { nonSuivie } from "@/lib/studio/miseDeCote"
 
 // UNE DURÉE DÉCLARÉE (v608). Les actions serveur héritent de la durée de LEUR page : « Préparer depuis ma page »
 // part d'ici et rend jusqu'à une vingtaine de fichiers ; sans durée déclarée, c'est le réglage par défaut de
@@ -57,7 +58,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   // J5 : DEUX vagues de lectures au lieu de sept en série. La première : tout ce qui ne dépend de rien.
   const instagramOuvert = publicationOuverte(envDeLaPublication()) && !e.essai
   const [projets, supports, taches, prefs, pages, envois, sources, role, compteInstagram] = await Promise.all([
-    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, source_cle, page_id, a_confirmer").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(toutAfficher ? 500 : 61),
+    e.supabase.from("studio_projets").select("id, usage, faits, version, etat, maj_le, identite, modele_id, retouches, source_type, source_cle, page_id, a_confirmer, alertes").eq("user_id", proprio).order("maj_le", { ascending: false }).limit(toutAfficher ? 500 : 61),
     e.supabase.from("studio_supports").select("projet_id, support, statut, a_relire, echeance, version_publiee").eq("user_id", proprio),
     e.supabase.from("studio_jobs").select("id, page_id, revision, statut, changements, maj_le, erreur, origine").eq("user_id", proprio).in("statut", ["a_confirmer", "en_file", "en_cours", "partiel", "echec"]).order("maj_le", { ascending: false }).limit(10),
     e.supabase.from("studio_preferences").select("*").eq("user_id", proprio).maybeSingle(),
@@ -112,7 +113,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const pretsDe = (id: string, version: number) => [...new Set(fichiers.filter(x => x.statut === "pret" && x.projet_id === id && x.version === version).map(x => SUPPORTS_PAR_FORMAT[x.format]).filter(Boolean))]
   const creations: CreationVue[] = projetsMontres.map(p => ({
     id: p.id, usage: p.usage, faits: p.faits, version: p.version, etat: p.etat, majLe: p.maj_le, identite: p.identite,
-    modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id,
+    modeleId: p.modele_id, retouches: p.retouches ?? {}, sourceType: p.source_type, pageId: p.page_id, nonSuivie: nonSuivie(p.alertes),
     aFaire: sup.filter(s => s.projet_id === p.id && (s.statut === "a_faire" || s.a_relire)).map(s => s.support),
     aConfirmer: p.a_confirmer ?? [], echecs: echecsDe(p.id, p.version), prets: pretsDe(p.id, p.version),
     ...(() => {

@@ -51,6 +51,8 @@ export type CreationVue = {
   /** Supports publiés dont le visuel est devenu ancien, et la différence de date si elle existe. */
   aRelire?: string[]
   changementDeDate?: string | null
+  /** A7 : le gérant ne suit plus cette annonce venue de la page. */
+  nonSuivie?: boolean
 }
 export type TacheVue = { id: string; pageId: string; statut: string; changements: Changement[]; majLe: string; erreur: string | null; /** « calendrier » : née de la date, pas d'une publication (v536). */ origine?: string }
 
@@ -244,7 +246,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     </button>
   )
   const fenetreDeGestion = geree && (
-    <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType }} peutSupprimer={peutSupprimer}
+    <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType, nonSuivie: geree.nonSuivie }} peutSupprimer={peutSupprimer}
       onFermer={() => setGeree(null)}
       onRenomme={n => { toast.success(n ? "Création renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}

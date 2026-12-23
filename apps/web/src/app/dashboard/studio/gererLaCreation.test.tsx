@@ -218,6 +218,29 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect(suites.deCote).not.toHaveBeenCalled()
   })
 
+  it("A7 — venue de la page : « Ne plus suivre » remplace « Supprimer », et appelle la mise de côté détachée", async () => {
+    await monter({ deCote: false, creation: { ...CREATION, usage: "soiree", sourceType: "page" } })
+    expect(q("[data-ne-plus-suivre]").textContent).toMatch(/ne la modifient plus et ne la recréent plus/)
+    expect(q('[data-geste="ne-plus-suivre"]').textContent).toBe("Ne plus suivre cette soirée")
+    expect(q('[data-geste="supprimer"]')).toBeNull()
+    gestes.mettreDeCote.mockResolvedValue({ ok: true, projet: {} })
+    await cliquer('[data-geste="ne-plus-suivre"]')
+    expect(gestes.mettreDeCote).toHaveBeenCalledWith("p1", true, { nePlusSuivre: true })
+    expect(suites.deCote).toHaveBeenCalledWith(true)
+  })
+
+  it("A7 — déjà détachée, à la main, ou dans l'éditeur : « Supprimer » reste", async () => {
+    for (const creation of [{ ...CREATION, nonSuivie: true }, { ...CREATION, sourceType: "manuel" }]) {
+      await monter({ deCote: true, creation })
+      expect(q("[data-ne-plus-suivre]")).toBeNull()
+      expect(q('[data-geste="supprimer"]')).not.toBeNull()
+      await act(async () => racine.unmount()); racine = createRoot(hote)
+    }
+    await monter()
+    expect(q("[data-ne-plus-suivre]")).toBeNull()
+    expect(q('[data-geste="supprimer"]')).not.toBeNull()
+  })
+
   it("E7 — sans `miseDeCote` (dans l'éditeur), la section n'apparaît pas", async () => {
     await monter()
     expect(q("[data-mise-de-cote]")).toBeNull()

@@ -36,7 +36,7 @@ import { roleAtLeast } from "@/lib/team"
 import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
 import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
-import { etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
+import { alertesDuSuivi, etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
 import { qrDesTirages, mettreEnPauseLesTirages } from "@/lib/studio/tirages"
 import { bilanDeLEssai, lireLEssai, refusDeCreationEnEssai } from "@/lib/studio/essai"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
@@ -523,14 +523,16 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
  * calendrier, sans rien supprimer — ou la reprendre. Pas de nouvelle version : ses fichiers prêts le restent.
  * Ses supports « à faire » sont écartés, puis reviennent à la reprise (miseDeCote.ts, moteur.ts).
  */
-export async function mettreDeCote(projetId: string, deCote: boolean): Promise<ReponseProjet> {
+/** `nePlusSuivre` (A7) : mettre de côté ET détacher de la page ; reprendre rattache toujours. */
+export async function mettreDeCote(projetId: string, deCote: boolean, opts: { nePlusSuivre?: boolean } = {}): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
   // Reprendre relance les rappels : il faut la formule. Mettre de côté reste permis sans elle.
   if (!deCote && !p.actif) return REFUS_FORMULE
   const etat = etatApresMiseDeCote(p as unknown as Projet, deCote)
-  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ etat, maj_le: new Date().toISOString() }), p).select("*")
+  const suivi = !deCote ? { alertes: alertesDuSuivi(p.alertes, true) } : opts.nePlusSuivre === true && p.source_type === "page" ? { alertes: alertesDuSuivi(p.alertes, false) } : {}
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ etat, ...suivi, maj_le: new Date().toISOString() }), p).select("*")
   if (error) return REFUS_RESEAU
   if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
   const m = modele(p.modele_id, p.usage)

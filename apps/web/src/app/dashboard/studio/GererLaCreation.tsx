@@ -20,6 +20,7 @@ import type { Retouches } from "@/lib/studio/scene"
 import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
+import { libelleNePlusSuivre } from "@/lib/studio/miseDeCote"
 import { dupliquerProjet, mettreDeCote, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
 
 const MUTED = "var(--muted)"
@@ -29,7 +30,7 @@ export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: type
 // Lus à l'ouverture de la fenêtre, pas au chargement du module : un écran qui ne l'ouvre jamais ne les touche pas.
 const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion, mettreDeCote })
 
-export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string }
+export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string; nonSuivie?: boolean }
 
 export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, retour, miseDeCote, gestes: gestesRecus }: {
   creation: CreationGeree
@@ -86,6 +87,13 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
     const vers = !miseDeCote.deCote
     const r = await faire("de-cote", () => gestes.mettreDeCote!(c.id, vers))
     if (r) miseDeCote.onChange(vers)
+  }
+  // A7 : pour une annonce venue de la page, « Supprimer » devient « Ne plus suivre » (la trace reste, rien ne renaît).
+  const nePlusSuivre = miseDeCote && gestes.mettreDeCote && !c.nonSuivie ? libelleNePlusSuivre(c.usage, c.sourceType) : null
+  const cesserDeSuivre = async () => {
+    if (!miseDeCote || !gestes.mettreDeCote) return
+    const r = await faire("suivi", () => gestes.mettreDeCote!(c.id, true, { nePlusSuivre: true }))
+    if (r) miseDeCote.onChange(true)
   }
   const revenir = async (v: number) => { const r = await faire(`revenir-${v}`, () => gestes.revenir(c.id, c.version, v)); if (r && retour) { retour.onRevenu(r.projet); onFermer() } }
 
@@ -167,7 +175,16 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
           </div>
         )}
 
-        {peutSupprimer && <div style={section}>
+        {nePlusSuivre && (
+          <div style={section} data-ne-plus-suivre>
+            <h3 style={titreDeSection}>Ne plus suivre</h3>
+            <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Elle reste dans votre liste, mise de côté. Les changements de votre page ne la modifient plus et ne la recréent plus. Vous pouvez la reprendre quand vous voulez.</p>
+            <div><Button size="sm" variant="secondary" data-geste="ne-plus-suivre" onClick={cesserDeSuivre} disabled={!!enCours} loading={enCours === "suivi"}>{nePlusSuivre}</Button></div>
+            {refusDe("suivi")}
+          </div>
+        )}
+
+        {peutSupprimer && !nePlusSuivre && <div style={section}>
           <h3 style={titreDeSection}>Supprimer</h3>
           {!aSupprimer ? (
             <div><Button ref={ouvrirSuppression} size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette création…</Button></div>

@@ -315,7 +315,7 @@ export function diffusionPossible(p: Pick<Projet, "etat" | "conflits" | "a_confi
 export type Decision =
   | { action: "creer"; projet: Projet }
   | { action: "maj"; projet: Projet; faitsChanges: string[]; nouveauxConflits: Conflit[] }
-  | { action: "ignorer"; raison: "obsolete" | "sans_effet" | "usage_non_gere" | "suppression_sans_projet" }
+  | { action: "ignorer"; raison: "obsolete" | "sans_effet" | "usage_non_gere" | "suppression_sans_projet" | "non_suivie" }
 
 export function projetNeuf(args: { ch: Changement; revision: number; identite: Identite; modeleId: string; modeleVersion: number; faits: FaitsProjet }): Projet {
   const faits = { ...args.faits }
@@ -348,6 +348,8 @@ export function projetNeuf(args: { ch: Changement; revision: number; identite: I
 }
 
 const RETIREE = "Cette annonce a été retirée de votre page."
+/** A7 : le gérant ne suit plus cette annonce — sa page ne la modifie plus, et ne la recrée plus. Dit dans ses alertes. */
+export const NON_SUIVIE = "Vous ne suivez plus cette annonce : les changements de votre page ne la modifient plus."
 const sans = (alertes: readonly string[], debut: string) => alertes.filter(a => !a.startsWith(debut))
 
 /**
@@ -384,6 +386,8 @@ export function appliquerChangement(
   modele: { id: string; version: number },
 ): Decision {
   if (existant && existant.revision_source >= revision) return { action: "ignorer", raison: "obsolete" }
+  // A7 : une annonce que le gérant ne suit plus garde sa trace, et la page n'y touche plus (ni mise à jour, ni renaissance).
+  if (existant && (existant.alertes ?? []).includes(NON_SUIVIE)) return { action: "ignorer", raison: "non_suivie" }
   if (existant && ch.usage === "programme" && ch.apres) existant = programmeRealigne(existant, ch.apres.soirees.map(x => x.cle ?? ""))
 
   if (ch.genre === "suppression") {
