@@ -15,7 +15,7 @@ const TONES: Record<BadgeTone, CSSProperties> = {
 
 export function Badge({ tone = "neutral", children, style }: { tone?: BadgeTone; children: ReactNode; style?: CSSProperties }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 9px", borderRadius: 999, fontSize: 11, fontWeight: 700, lineHeight: 1.4, whiteSpace: "nowrap", ...TONES[tone], ...style }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 9px", borderRadius: 999, fontSize: 13, fontWeight: 700, lineHeight: 1.4, whiteSpace: "nowrap", ...TONES[tone], ...style }}>
       {children}
     </span>
   )

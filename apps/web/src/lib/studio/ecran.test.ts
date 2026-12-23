@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { ANNONCES_MAX, annoncesDeLEcran, creationsDeLEcran, empreinteDeLEcran, lienDeLEcran, lienReconnu, lireLeLien, scenesAGarder, type CreationDEcran } from "./ecran"
 
-// La boucle pour l'écran du bar (v540) : qui ouvre l'adresse, et ce qui défile.
+// La boucle pour l'écran de la salle (v540) : qui ouvre l'adresse, et ce qui défile.
 
 const SECRET = "secret-de-test"
 const COMPTE = "3f1c2b4a-0000-4000-8000-000000000001"

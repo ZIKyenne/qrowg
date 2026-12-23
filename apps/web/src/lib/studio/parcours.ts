@@ -120,7 +120,7 @@ export const lienDEtape = (id: string, e: Pick<Etape, "cible"> | null | undefine
 /** Le support à ouvrir en premier, dans l'ordre où on publie. */
 const ORDRE_DE_PUBLICATION = ["story", "post", "carre", "ecran", "affiche", "rappel"] as const
 const FORMAT_DU_SUPPORT: Record<string, FormatId> = { story: "story", post: "post", affiche: "a4", rappel: "rappel", carre: "carre", ecran: "paysage" }
-const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel", carre: "Ouvrir le post carré", ecran: "Ouvrir l'écran du bar" }
+const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel", carre: "Ouvrir le post carré", ecran: "Ouvrir l'écran de la salle" }
 
 export type CreationPourEtape = {
   etat: string
@@ -280,7 +280,7 @@ export function changementDeDate(avant: Record<string, string | undefined> | nul
   return null
 }
 
-const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour", carre: "Ouvrir le post carré mis à jour", ecran: "Ouvrir l'écran du bar mis à jour" }
+const MISE_A_JOUR: Record<string, string> = { story: "Ouvrir la story mise à jour", rappel: "Ouvrir le rappel mis à jour", post: "Ouvrir le post mis à jour", affiche: "Ouvrir l'affiche mise à jour", carre: "Ouvrir le post carré mis à jour", ecran: "Ouvrir l'écran de la salle mis à jour" }
 export const ouvrirLaMiseAJour = (support: string) => MISE_A_JOUR[support] ?? "Ouvrir la version mise à jour"
 
 // ── P2 : la semaine, l'échéance de l'annonce, le dernier brouillon ─────────

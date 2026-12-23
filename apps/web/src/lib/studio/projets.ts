@@ -90,7 +90,7 @@ export function champsDuSite(usage: Usage): string[] {
 }
 
 export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche", carre: "carre", paysage: "ecran" }
-export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", carre: "Post carré", ecran: "Écran du bar (16:9)", legende: "Légende" }
+export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", carre: "Post carré", ecran: "Écran de la salle (16:9)", legende: "Légende" }
 
 export const MENTION_ALCOOL = "L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
 

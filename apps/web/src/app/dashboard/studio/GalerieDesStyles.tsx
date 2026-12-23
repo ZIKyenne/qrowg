@@ -12,7 +12,7 @@
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/Button"
+import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Modal } from "@/components/ui/Modal"
 import { Input } from "@/components/ui/Input"
@@ -203,7 +203,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
       </ul>
       {ouvert && (
         <DetailDuStyle c={ouvert} identite={identite} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
-          action={peutChoisir && actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : actuel?.id === ouvert.id ? <Badge tone="accent">Votre style actuel</Badge> : undefined} />
+          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
       )}
     </div>
   )

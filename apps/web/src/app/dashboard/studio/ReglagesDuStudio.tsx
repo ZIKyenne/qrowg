@@ -54,7 +54,7 @@ const AIDE_MODE: Record<Mode, string> = {
   demande: "ne fait rien seul, vous créez depuis Créer",
 }
 
-export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, autoOuvert = false, ecran = null, instagram = null, delier = delierInstagram, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** C8 : « Préparer à la publication » agit pour ce compte (pilote). */ autoOuvert?: boolean; /** v540 : l'adresse de la boucle pour l'écran du bar. */ ecran?: string | null; /** v543 : publication directe ouverte, et le compte relié s'il y en a un. */ instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null; /** Double du retrait, au banc d'essai. */ delier?: () => Promise<{ ok: true } | { ok: false; phrase: string }>; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
+export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte, envoiDisponible, autoOuvert = false, ecran = null, instagram = null, delier = delierInstagram, identite, identitesDesPages = [], onVoirStyles }: { preferences: Preferences; destinataireBrut: string; emailDuCompte: string; envoiDisponible: boolean; /** C8 : « Préparer à la publication » agit pour ce compte (pilote). */ autoOuvert?: boolean; /** v540 : l'adresse de la boucle pour l'écran de la salle. */ ecran?: string | null; /** v543 : publication directe ouverte, et le compte relié s'il y en a un. */ instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null; /** Double du retrait, au banc d'essai. */ delier?: () => Promise<{ ok: true } | { ok: false; phrase: string }>; identite: Identite | null; identitesDesPages?: { id: string; titre: string; identite: Identite }[]; onVoirStyles: () => void }) {
   const toast = useToast()
   const router = useRouter()
   const [p, setP] = useState(preferences)
@@ -255,7 +255,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
       </div>}
 
       {ecran && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-ecran">
-        <h2 id="r-ecran" style={titre}>Écran du bar</h2>
+        <h2 id="r-ecran" style={titre}>Écran de la salle</h2>
         <p style={aide}>Ouvrez cette adresse dans le navigateur de la télé : vos annonces en cours y défilent en plein écran et se mettent à jour toutes seules. Seules les annonces que vous avez marquées « publiées » s&apos;y affichent ; une soirée passée en sort le lendemain.</p>
         <Input label="Adresse de l'écran" readOnly value={ecran} onFocus={e => e.currentTarget.select()} hint="Gardez-la pour vous : qui a cette adresse voit vos annonces publiées, sans compte." />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

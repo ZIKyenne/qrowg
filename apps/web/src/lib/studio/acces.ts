@@ -5,7 +5,7 @@
 //   · « essai »   : toute autre formule, quand `STUDIO_ESSAI=1`. Le compte voit
 //     SES annonces, tirées de SA page, et peut les préparer — chaque fichier
 //     porte un filigrane (filigrane.ts). Restent à la formule : le fichier pour
-//     l'imprimeur, le QR par affiche, l'écran du bar, le récapitulatif par
+//     l'imprimeur, le QR par affiche, l'écran de la salle, le récapitulatif par
 //     e-mail, le programme du mois proposé par le calendrier, et la préparation
 //     des fichiers dès la publication (en essai, un fichier se rend quand on
 //     l'ouvre : jamais pour un compte qui ne regarde pas).
@@ -30,5 +30,5 @@ export function accesAuStudio(plan: string | null | undefined, drapeau: string |
 export const studioPermis = (plan: string | null | undefined, drapeau: string | undefined): boolean => accesAuStudio(plan, drapeau) !== "aucun"
 
 /** Ce que l'essai laisse à la formule, dit tel quel à l'écran. */
-export const PHRASE_DE_L_ESSAI = "Essai du Studio : vos fichiers portent un filigrane. La formule Multi-sites l'enlève et ajoute le fichier pour l'imprimeur, l'écran du bar et la préparation dès la publication."
+export const PHRASE_DE_L_ESSAI = "Essai du Studio : vos fichiers portent un filigrane. La formule Multi-sites l'enlève et ajoute le fichier pour l'imprimeur, l'écran de la salle et la préparation dès la publication."
 export const REFUS_IMPRIMEUR_EN_ESSAI = "Le fichier pour l'imprimeur fait partie de la formule Multi-sites."
