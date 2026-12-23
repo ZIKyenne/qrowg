@@ -1,5 +1,11 @@
 # Studio QRowg — fiche de recette sur appareils
 
+Écrit pour : vous, le jour de la recette, avec les appareils en main.
+
+*Mise à jour du 23 décembre (M1) : sections 9 à 14 ajoutées pour ce qui est arrivé depuis le 11 décembre (photo du téléphone, geste sur l'aperçu, partage direct, retour qui attend l'enregistrement, papiers et fichier d'imprimeur, écran de la salle).*
+
+**Durée visée : une heure.** Sections 1 à 6 : 20 min. Section 7 (impression) : 10 min. Section 8 : 5 min. Sections 9 à 14 : 20 min. Section 15 : 5 min. Si le temps manque, faites d'abord 4, 9, 11, 12 et 14 : ce sont celles qu'aucune émulation ne prouve.
+
 À suivre sur de vrais téléphones et une vraie imprimante. Chaque test prend 2 à 5 minutes. Pour chaque ligne, notez **Réalisé**, **Échoué** ou **Non fait**, et une raison courte : ce qui s'est vu, pas ce qu'on suppose.
 
 ---
@@ -15,6 +21,10 @@
 1. Ajoutez sur la page de test **trois soirées datées à venir**, par exemple dans un bloc « Programme » : « Soirée quiz », « Années 80-90 » et « Karaoké », avec dates et heures.
 2. Ajoutez **une photo** à l'une d'elles.
 3. Publiez la page.
+
+**Préparer les téléphones :** sur chacun, une photo récente dans la galerie. Sur l'iPhone, une photo prise par l'appareil (format HEIC, celui par défaut).
+
+**Pour la section 14 :** un écran avec un navigateur : une télé connectée, ou un ordinateur branché en HDMI. **Pas l'écran de diffusion du bar** : sa boucle actuelle ne doit pas être remplacée.
 
 **Appareils (notez modèle et version) :**
 
@@ -125,18 +135,82 @@ Sur les deux téléphones. Ces points ne se prouvent pas en émulation.
 | 8.10 | Luminosité de l'écran au minimum, sur l'accueil | Fond, cartes et carte sélectionnée restent distincts | |
 | 8.11 | Chronométrer : accueil → rappel prêt → fichier récupéré → « C'est publié » | Noter le temps et le nombre de touchers (à comparer au parcours précédent) | |
 
-## 9. Vérifier les mesures (après les tests)
+## 9. Photo depuis le téléphone
+
+Dans une création, onglet **Style**, carte de la photo.
+
+| # | Geste | Résultat attendu | iPhone | Android |
+|---|---|---|---|---|
+| 9.1 | « Importer une photo » → choisir dans la galerie | Le téléphone propose galerie **et** appareil photo ; l'état dit « préparation » puis « envoi » ; la photo apparaît dans l'aperçu | | |
+| 9.2 | iPhone : importer une photo HEIC prise par l'appareil | Acceptée, à l'endroit (pas tournée de 90°) | | — |
+| 9.3 | Lancer un import, puis l'annuler pendant l'envoi | Rien n'est ajouté à la liste des photos | | |
+| 9.4 | Sur la photo utilisée par la création : « Retirer de mes photos » | Refusé, la phrase dit qu'elle sert encore à une création | | |
+| 9.5 | Choisir « Sans photo », puis « Retirer de mes photos » sur l'ancienne | Elle disparaît de la liste | | |
+| 9.6 | Télécharger le post avec la photo importée | La photo est **dans le fichier**, nette | | |
+
+## 10. Toucher l'aperçu
+
+Onglet **Style**, aperçu de la story.
+
+| # | Geste | Résultat attendu | iPhone | Android |
+|---|---|---|---|---|
+| 10.1 | Toucher le titre, le faire glisser au doigt | Il suit le doigt ; la page ne défile pas en même temps | | |
+| 10.2 | Choisir un élément collé au bord droit de l'image | La poignée d'agrandissement reste **dans** le cadre, attrapable | | |
+| 10.3 | Agrandir avec la poignée | L'élément grandit, le texte reste lisible | | |
+| 10.4 | Toucher « Terminé » | L'élément est lâché ; le cadre de sélection disparaît | | |
+| 10.5 | Tout de suite après, faire défiler la page en touchant l'aperçu | La page défile, rien ne bouge dans l'image | | |
+
+## 11. Partager du premier coup
+
+Ce test vise surtout l'iPhone : Safari refuse d'ouvrir la feuille de partage si le fichier n'est pas prêt au moment du toucher. Depuis v675, il est pris d'avance.
+
+| # | Geste | Résultat attendu | iPhone | Android |
+|---|---|---|---|---|
+| 11.1 | Ouvrir une création prête, attendre 3 secondes, toucher « Partager » une seule fois | La feuille de partage s'ouvre **au premier toucher**, avec l'image | | |
+| 11.2 | Même geste juste après avoir ouvert la création (sans attendre) | La feuille s'ouvre, ou le secours « Télécharger » apparaît. Jamais un toucher sans effet | | |
+| 11.3 | Après 11.1, regarder le pilotage | Le partage compte une fois, pas deux | | |
+
+## 12. Quitter l'éditeur sans rien perdre
+
+| # | Geste | Résultat attendu | iPhone | Android |
+|---|---|---|---|---|
+| 12.1 | Onglet Texte, changer le titre, puis toucher **aussitôt** « ← Studio » | Le lien affiche « Enregistrement, puis retour au Studio… », puis l'accueil s'ouvre | | |
+| 12.2 | Rouvrir la création | Le nouveau titre est là | | |
+| 12.3 | Mode avion : changer le titre, puis « ← Studio » | Au plus 8 secondes d'attente, puis retour. En réactivant le réseau et en rouvrant, le texte est proposé (brouillon du téléphone) | | |
+
+## 13. Formats, papiers et fichier pour l'imprimeur
+
+| # | Geste | Résultat attendu | Résultat |
+|---|---|---|---|
+| 13.1 | Télécharger le **Carré** et l'**Écran 16:9** | Images entières, rien de coupé ; l'écran 16:9 est le carré posé dans un fond | |
+| 13.2 | Autres papiers : **A5**, **A3**, **Chevalet de table** | Chaque PDF s'ouvre au bon format ; le chevalet se plie en deux et tient debout | |
+| 13.3 | « Qui imprime ? » → l'imprimeur, A4 | L'attente est annoncée (jusqu'à une vingtaine de secondes) ; le PDF porte des traits de coupe hors de l'image | |
+| 13.4 | Envoyer ce fichier à un imprimeur | Noter sa réponse : fichier accepté tel quel ? fonds perdus suffisants ? couleurs (CMJN) conformes ? | |
+| 13.5 | Ouvrir le PDF imprimeur, zoomer fort sur le titre | Les lettres restent nettes (tracés, pas une image) | |
+
+## 14. Écran de la salle
+
+| # | Geste | Résultat attendu | Résultat |
+|---|---|---|---|
+| 14.1 | Studio → **Réglages** → « Écran du bar » → copier l'adresse | « Adresse copiée » | |
+| 14.2 | Ouvrir l'adresse sur l'écran de test, en plein écran | Les annonces en cours défilent, une par une, en grand | |
+| 14.3 | Lire depuis le fond de la salle (4 à 5 m) | Titre, date et heure lisibles | |
+| 14.4 | Ajouter une soirée dans le Studio, attendre 10 minutes | Elle entre dans la boucle sans toucher à l'écran | |
+| 14.5 | Modifier une lettre de l'adresse | « Adresse d'écran invalide » | |
+
+## 15. Vérifier les mesures (après les tests)
 
 Dans `/dashboard/pilotage`, bloc « Studio » puis « Parcours » :
 
 | # | Attendu | Résultat |
 |---|---|---|
-| 9.1 | « Premier fichier récupéré » montre story et post avec n ≥ 1 | |
-| 9.2 | « Fichiers passés par la feuille de partage » est supérieur à 0 | |
-| 9.3 | « Confirmation de la date » a n ≥ 1, et « corrigée après confirmation » est au moins à 1 après le test 2.4 | |
-| 9.4 | « Page modifiée → support redéclaré » a n ≥ 1 après le test 6 | |
-| 9.5 | « Choix d'une soirée » a n ≥ 1 | |
-| 9.6 | Après un téléchargement fait depuis « Ouvrir la prochaine action » : la ligne « Raccourci « À faire » » montre n ≥ 1 côté « À faire » | |
+| 15.1 | « Premier fichier récupéré » montre story et post avec n ≥ 1 | |
+| 15.2 | « Fichiers passés par la feuille de partage » est supérieur à 0 | |
+| 15.3 | « Confirmation de la date » a n ≥ 1, et « corrigée après confirmation » est au moins à 1 après le test 2.4 | |
+| 15.4 | « Page modifiée → support redéclaré » a n ≥ 1 après le test 6 | |
+| 15.5 | « Choix d'une soirée » a n ≥ 1 | |
+| 15.6 | Après un téléchargement fait depuis « Ouvrir la prochaine action » : la ligne « Raccourci « À faire » » montre n ≥ 1 côté « À faire » | |
+| 15.7 | « Parcours par semaine » (v670) : la semaine de la recette montre des annonces créées, des visuels préparés et téléchargés | |
 
 ---
 
