@@ -53,7 +53,7 @@ import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
-import { rangees } from "@/lib/studio/champs"
+import { libelleDuChamp, rangees, resteDuChamp } from "@/lib/studio/champs"
 import { POLICES_APERCU } from "../polices"
 import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
@@ -400,7 +400,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // la page et changent rarement. Les champs de l'annonce restent devant.
   const SECONDAIRES = new Set(["nom", "adresse", "instagram", "mention"])
   const champ = (c: (typeof modeleCourant.champs)[number]) => {
-    const props = { "data-champ": c.id, label: c.libelle, hint: c.aide, value: local.faits[c.id] ?? "", maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
+    const valeur = local.faits[c.id] ?? "", reste = resteDuChamp(valeur, c.max)
+    const props = { "data-champ": c.id, label: libelleDuChamp(c), hint: reste ? (c.aide ? <>{c.aide} <b data-reste style={{ fontWeight: 600 }}>{reste}</b></> : <b data-reste style={{ fontWeight: 600 }}>{reste}</b>) : c.aide, value: valeur, maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
     return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
   }
   const secondaires = modeleCourant.champs.filter(c => SECONDAIRES.has(c.id))

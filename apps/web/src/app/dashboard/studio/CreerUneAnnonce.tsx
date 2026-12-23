@@ -20,7 +20,7 @@ import { dernierBrouillon, formatsDansLOrdre } from "@/lib/studio/parcours"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
-import { rangees } from "@/lib/studio/champs"
+import { rangees, resteDuChamp } from "@/lib/studio/champs"
 import { ChoixDuStyle, Apercu } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
@@ -231,7 +231,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   // Un champ requis replié bloquerait l'envoi sans qu'on le voie : on rouvre si l'un d'eux est vide.
   const signatureAFaire = signature.some(c => !c.facultatif && !(faits[c.id] ?? "").trim())
   const rendreChamp = (c: ChampDuModele) => {
-    const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : aideALaMain(c.aide), required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
+    const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : [aideALaMain(c.aide), c.type === "date" ? null : resteDuChamp(faits[c.id] ?? "", c.max)].filter(Boolean).join(" ") || undefined, required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
     if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
     if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
     return <Input key={c.id} {...commun} />

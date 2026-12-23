@@ -180,3 +180,18 @@ export const CHAMPS_DE: Record<Usage, Champ[]> = {
   fermeture: CHAMPS_FERMETURE, soiree: CHAMPS_SOIREE, programme: CHAMPS_PROGRAMME, horaires: CHAMPS_HORAIRES,
   plat: CHAMPS_PLAT, cocktail: CHAMPS_COCKTAIL, recrutement: CHAMPS_RECRUTEMENT,
 }
+
+/**
+ * C7 — un champ dit combien il lui reste, avant que la limite ne coupe sans rien dire. Rien tant qu'il reste plus
+ * d'un cinquième (dix signes au moins) : le compteur n'encombre pas un champ qu'on remplit à peine.
+ */
+export function resteDuChamp(valeur: string, max: number | undefined): string | null {
+  if (!max) return null
+  const reste = max - [...valeur].length
+  if (reste > Math.max(10, Math.ceil(max / 5))) return null
+  if (reste <= 0) return `Limite atteinte : ${max} signes.`
+  return `Encore ${reste} signe${reste > 1 ? "s" : ""}.`
+}
+
+/** C7 — le libellé d'un champ dit s'il est facultatif (comme dans « Créer »). */
+export const libelleDuChamp = (c: { libelle: string; facultatif?: boolean }): string => (c.facultatif ? `${c.libelle} (facultatif)` : c.libelle)
