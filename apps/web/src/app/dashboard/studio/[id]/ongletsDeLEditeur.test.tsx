@@ -82,6 +82,21 @@ describe("les onglets de l'éditeur (I1)", () => {
   })
 })
 
+describe("C3 — un premier usage guidé, en trois phrases", () => {
+  it("la première fois, le bandeau dit quoi faire ; refermé, il ne revient plus", async () => {
+    localStorage.clear()
+    await monter("programme")
+    const guide = () => hote.querySelector("[data-guide]")
+    expect(guide()?.textContent).toMatch(/1\. Vérifiez le texte.*2\. Choisissez un style.*3\. Récupérez vos visuels/)
+    await cliquer(bouton("Compris"))
+    expect(guide()).toBeNull()
+    act(() => racine.unmount()); racine = createRoot(hote)
+    await monter("programme")
+    expect(guide(), "refermé une fois, il ne revient plus").toBeNull()
+    localStorage.clear()
+  })
+})
+
 describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
   const apercu = () => hote.querySelector<HTMLElement>("[data-geste-apercu]")!
   const onglet = () => hote.querySelector('[role="tablist"][aria-label="Réglages de la création"] [aria-selected="true"]')!.textContent

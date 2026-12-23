@@ -48,6 +48,9 @@ import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
 import { PanneauPublier } from "./PanneauPublier"
 import { LienGeste } from "./LienGeste"
+
+/** C3 : le bandeau « pour commencer » a été refermé sur ce navigateur. */
+const CLE_DU_GUIDE = "studio:guide-vu"
 import { legendeFinale } from "@/lib/studio/legendePerso"
 import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
@@ -154,6 +157,10 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // Clavier du téléphone ouvert (la zone visible rétrécit) : la barre collante s'efface,
   // elle couvrirait le champ en cours de saisie ; elle revient clavier fermé.
   const [clavier, setClavier] = useState(false)
+  // C3 : la première visite dit quoi faire, en trois temps ; refermé, le bandeau ne revient plus (mémoire du navigateur).
+  const [guide, setGuide] = useState(false)
+  useEffect(() => { if (depart.actif && !lireJson(CLE_DU_GUIDE, false)) setGuide(true) }, [depart.actif])
+  const fermerLeGuide = () => { setGuide(false); ecrireJson(CLE_DU_GUIDE, true) }
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv) return
@@ -633,6 +640,14 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
 
   const bandeaux = (
     <>
+      {guide && (
+        <div role="note" aria-label="Pour commencer" data-guide className="qd-carte" style={{ padding: "6px 12px", display: "flex", gap: "4px 12px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", fontSize: 13 }}>
+          <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", gap: "4px 14px", flexWrap: "wrap" }}>
+            <li>1. Vérifiez le texte</li><li>2. Choisissez un style</li><li>3. Récupérez vos visuels</li>
+          </ol>
+          <LienGeste onClick={fermerLeGuide}>Compris</LienGeste>
+        </div>
+      )}
       {depart.essai && depart.actif && <p role="note" data-essai style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{PHRASE_DE_L_ESSAI} <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit et elle ne se modifie plus. <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
