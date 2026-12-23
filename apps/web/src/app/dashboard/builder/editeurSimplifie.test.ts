@@ -41,7 +41,7 @@ describe("compteurs de longueur", () => {
 
 describe("texte des panneaux", () => {
   it("champs de l'inspecteur à 14 px, étiquettes ≥ 12 px, plus rien sous 12 px dans les aides", () => {
-    expect(panels).toContain('padding: "10px 11px", color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }')
+    expect(panels).toContain('padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }')
     expect(panels).not.toMatch(/<label style=\{\{ color: MUTED, fontSize: (9|10|11),/)
     expect(panels).not.toContain("fontSize: 10.5")
     expect(v4).toContain('const labelStyle: React.CSSProperties = { color: MUTED, fontSize: 12, display: "block"')

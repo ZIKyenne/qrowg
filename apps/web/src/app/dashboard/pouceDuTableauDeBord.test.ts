@@ -34,3 +34,12 @@ describe("tableau de bord au pouce (relevé v695)", () => {
     expect(lire("pilotage/PilotageVue.tsx")).toContain('fontSize: 13, color: MUTED }}>Le coût est donné')
   })
 })
+
+describe("panneaux du builder au pouce (relevé v696)", () => {
+  it("chaque champ de saisie des panneaux fait 44 px au moins (sauf l'éditeur de CSS, à chasse fixe)", () => {
+    const src = lire("builder/builderPanels.tsx")
+    const lignes = src.split("\n").filter(l => /const inputStyle: React\.CSSProperties = \{.+\}/.test(l))
+    expect(lignes.length).toBeGreaterThanOrEqual(6)
+    for (const l of lignes) expect(l).toContain("minHeight: 44")
+  })
+})
