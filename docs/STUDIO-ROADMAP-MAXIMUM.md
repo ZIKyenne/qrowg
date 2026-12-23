@@ -392,7 +392,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 - Aujourd'hui l'écran est le carré posé dans un 16:9, élargi pour les listes. Une vraie composition d'écran — le titre à gauche sur toute la hauteur, le contenu à droite — donnerait des corps deux fois plus gros. C'est une refonte du format, à faire sur six styles d'abord, avec planche avant/après (votre méthode de v573).
 - À décider aussi : quatre soirées par écran au lieu de trois (change le découpage de la boucle).
 
-**H3 — Les stories calées en haut.** *(M, vous à l'œil)*
+**H3 — Les stories calées en haut.** *(M, vous à l'œil)* — **mesuré, 23 déc.** Le constat « tiers bas vide » ne tient pas tel quel : les compositions sont centrées et le pied (nom, mention) est accroché en bas. Avec les annonces denses du banc, 23 cas sur 1 040 ont un vide de plus d'un quart de la zone utile ; avec des annonces courtes (sans description), 390 cas sur 1 040, en haut de la zone (334, dont 123 habillés par le décor) ou entre le corps et le pied (56), **jamais tout en bas**. Planche des 80 styles en story à regarder : deux annonces courtes, zones Instagram en pointillés. Décision : remonter le corps vers le haut quand l'annonce est courte, ou garder le centrage.
 - Certains styles (Marée…) laissent le tiers bas vide en story. Mesurer les 80 styles, puis centrer ou étirer ceux qui laissent plus d'un quart de la zone utile vide.
 
 **H4 — Les plats au nom très long.** *(M, seul puis vous)* — **conseil fait, v657** (la troncature à deux lignes reste à décider)
@@ -405,7 +405,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 **H6 — Alerte de lisibilité dans l'éditeur.** *(M, seul)* — **fait, v649** (sous 20 px ramenés à 1080 ; conseil à part des contrôles ; seuil à revoir avec H5)
 - Le moteur connaît le corps réel de chaque texte. L'éditeur peut le dire : « Ce texte fera 18 px : trop petit pour une story. Raccourcissez-le. » C'est le conseil que donnerait un graphiste.
 
-**H7 — Les oddités relevées, à trancher une par une.** *(S chacune, vous à l'œil)*
+**H7 — Les oddités relevées, à trancher une par une.** *(S chacune, vous à l'œil)* — **une corrigée, v685** : les vagues de Marée, Plage et Égée passaient sous le nom et la mention sanitaire, dans le FICHIER seulement (Tropique et les grilles de points étaient étirés aussi) (le rendu du fichier étirait tout tracé non carré ; l'aperçu, non). Le fichier dessine maintenant ce que montre l'aperçu, et un banc le vérifie sur tous les modèles.
 - Kraft en A4 : grand vide entre la tête et la liste.
 - Affiche brute en A4 : le titre touche le disque rouge du coin.
 - L'exemple « Match en direct » montré aux métiers sans bar.
