@@ -1110,6 +1110,8 @@ Les tailles sont des estimations de travail en autonomie, pas des engagements : 
 
 ## 7. Les décisions que j'attends
 
+**Tranché le 23 déc. au soir, par délégation du propriétaire (« tranche toi-même ») : mes recommandations sont adoptées.** 1 onglet « Publier » gardé · 2 lexique validé tel quel · 3 « Écran de la salle » · 4 « Ne plus suivre cette soirée » · 5 F5 derrière un drapeau · 6 H2 tenté sur six styles avec planche · 7 reprise quotidienne gardée (le cron Vercel reste à une passe) · 8 L1, L4, L2, L9, L7 · 10 J13 « non », sauf mot d'alcool dans la légende · 11 carré : 8 plats + « … et N autres » · 12 calendrier laissé · 13 Badge 13 px · 14 troncature à deux lignes · 15 mis de côté = hors rappels et hors écran · 16 photos 90 jours sans usage · 17 QR d'affiche en pause, hors quota · 18 essai 14 jours / 3 annonces · 19 « son espace d'abord » · 20 « Créer avec ce style — formule Multi-sites ». Hors Studio : la couleur atténuée des thèmes prédéfinis passe au-dessus de 4,5:1. Restent au propriétaire : les deux migrations, les drapeaux, Meta, les essais sur appareils et les séances.
+
 
 
 1. **Le nom de l'onglet « Publier »** de l'éditeur : « Récupérer », « Mes visuels », ou le garder ?
