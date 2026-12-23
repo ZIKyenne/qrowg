@@ -12,8 +12,8 @@ const EDITIONS = ["carte-postale", "memphis", "marbre", "faience", "vitrail", "o
 describe("la collection Éditions (v703)", () => {
   it("ferme la banque : cent quatre styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_EDITIONS.map(t => t.id)).toEqual(EDITIONS)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(EDITIONS)
-    expect(THEMES).toHaveLength(104)
+    expect(THEMES.map(t => t.id).slice(96, 104)).toEqual(EDITIONS)
+    expect(THEMES.length).toBeGreaterThanOrEqual(104)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of EDITIONS) {
       const t = themeDe(id)!

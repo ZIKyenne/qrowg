@@ -131,6 +131,15 @@ export const EXEMPLES: Record<string, Exemple> = {
   origami: E(["Atelier pliage", "Papiers fournis, tous âges.", "14h"], ["Gyozas du chef", "Porc, ciboule, sauce ponzu.", "9 €"], ["Calligraphie du dimanche", "Exposition de papiers"], ["Le carnet plié", "Offert dès 20 € d'achat."]),
   contraste: E(["Lancement du burger", "Le premier servi à 19h pile.", "19h"], ["Burger double cheddar", "Pain brioché, sauce maison.", "13 €"], ["Bloc de nuit", "Vente de friperie"], ["Frites à volonté", "Le mardi, avec tout burger."]),
   halo: E(["Nuit gaming", "Écrans géants et tournois.", "20h"], ["Nachos néon", "Cheddar fondu, guacamole.", "8 €"], ["Battle de danse", "Soirée lumière noire"], ["Partie offerte", "Pour toute réservation de groupe."]),
+  // ── La collection Ateliers (v707)
+  scrapbook: E(["Atelier collage", "Papiers, ciseaux et goûter.", "15h"], ["Tartine du carnet", "Pain de mie, confiture maison.", "5 €"], ["Heure du conte", "Atelier masques"], ["Carte du collectionneur", "Le dixième atelier offert."]),
+  neobrut: E(["Session skate nocturne", "Musique et rampe éclairée.", "20h"], ["Wrap du studio", "Poulet, chou rouge, sauce yaourt.", "9 €"], ["Drop de sneakers", "Atelier sérigraphie"], ["Code DESIGN", "−10 % sur la nouvelle collection."]),
+  plaque: E(["Balade du vieux quartier", "Départ devant la mairie.", "10h"], ["Croque du coin de rue", "Jambon, béchamel, comté.", "7 €"], ["Grande brocante", "Visite des passages"], ["Le café du matin", "Offert avec la viennoiserie."]),
+  laureat: E(["Remise des prix", "Les lauréats montent sur scène.", "18h"], ["Pain primé", "Médaille d'or du concours.", "4 €"], ["Finale du tournoi", "Gala des champions"], ["Le prix du public", "Votez pour votre favori."]),
+  instantane: E(["Photomaton géant", "Des souvenirs à emporter.", "21h"], ["Gâteau de l'instant", "Vanille, framboise fraîche.", "6 €"], ["Expo des clichés", "Atelier argentique"], ["Tirage offert", "Pour toute séance photo."]),
+  glitch: E(["Nuit techno", "Trois DJ, lumières stroboscopiques.", "23h"], ["Bao de minuit", "Porc laqué, pickles, coriandre.", "7 €"], ["Rave du dimanche", "Tournoi rétrogaming"], ["Entrée réduite", "Avant minuit, sur présentation."]),
+  bento: E(["Démo des nouveautés", "Essayez avant d'acheter.", "14h"], ["Bento de la semaine", "Riz, saumon, légumes croquants.", "13 €"], ["Lancement nouveauté", "Conférence tech"], ["Diagnostic gratuit", "Sur tous les appareils."]),
+  relief: E(["Rando au lever du jour", "Départ du parking du col.", "6h"], ["Sandwich du randonneur", "Pain de campagne, tomme, noix.", "8 €"], ["Sortie trail", "Nuit en bivouac"], ["Carte des sentiers", "Offerte avec le pique-nique."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 
