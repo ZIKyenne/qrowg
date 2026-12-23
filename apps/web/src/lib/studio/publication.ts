@@ -57,6 +57,8 @@ export type Dependances = {
   /** Attendre entre deux lectures de l'état du conteneur (le banc n'attend pas). */
   attendre?: (ms: number) => Promise<void>
   versJpeg?: (png: Buffer) => Buffer
+  /** L'horloge du budget de temps (K4) ; le banc la fait avancer. */
+  horloge?: () => number
 }
 const appelParDefaut: Appel = (url, init) => fetchBorne(url, { method: init?.method ?? "GET", body: init?.body, redirect: "error" }, 15_000)
 const attendreParDefaut = (ms: number) => new Promise<void>(ok => setTimeout(ok, ms))
@@ -123,7 +125,7 @@ export async function prolongerLesJetons(admin: Base, maintenant: Date, env: Env
     const clair = dechiffrerLeJeton(l.jeton, l.user_id, env.secret!)
     if (!clair) { perdus++; continue }
     const r = await prolongerLeJeton(deps.appeler ?? appelParDefaut, clair, maintenant)
-    if (!r.ok) { if (r.raison === "jeton") perdus++; continue }
+    if (!r.ok) { if (r.raison === "jeton") { perdus++; await jetonPerdu(admin, l.user_id, maintenant) } continue }
     const jeton = chiffrerLeJeton(r.jeton, l.user_id, env.secret!)
     if (!jeton) continue
     const { error } = await admin.from("studio_comptes_sociaux").update({ jeton, expire_le: r.expireLe, maj_le: maintenant.toISOString() }).eq("user_id", l.user_id).eq("reseau", "instagram").eq("maj_le", l.maj_le)
@@ -133,6 +135,21 @@ export async function prolongerLesJetons(admin: Base, maintenant: Date, env: Env
 }
 
 // ── La publication ───────────────────────────────────────────────────────────
+
+/**
+ * K4 : Instagram ne reconnaît plus le jeton (retiré depuis Instagram, mot de passe changé…). Le compte est
+ * noté expiré dès maintenant : les réglages disent « Relier de nouveau » et l'éditeur cesse de proposer la
+ * publication, au lieu d'attendre la date d'expiration prévue.
+ */
+async function jetonPerdu(admin: Base, compte: string, maintenant: Date): Promise<void> {
+  const quand = maintenant.toISOString()
+  await admin.from("studio_comptes_sociaux").update({ expire_le: quand, maj_le: quand }).eq("user_id", compte).eq("reseau", "instagram").gt("expire_le", quand)
+}
+
+/** K4 : une publication s'arrête avant ce délai (l'action vit 60 s au plus) ; le reste se reprend au toucher suivant. */
+export const BUDGET_MS = 45_000
+/** Le plus long appel à Instagram (délai de `appelParDefaut`) : on n'en lance pas un qu'on ne pourrait pas finir. */
+const APPEL_MS = 15_000
 
 export type Resultat =
   | { statut: "publie" }
@@ -190,10 +207,24 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
   }
 
   const appeler = deps.appeler ?? appelParDefaut
-  const echec = async (phrase: string, aSignaler = true): Promise<Resultat> => {
-    await admin.from("studio_publications").update({ statut: "echec", erreur: court(phrase), maj_le: new Date().toISOString() }).eq("id", id)
-    if (aSignaler) await signaler(admin, "publication Instagram", phrase)
+  const horloge = deps.horloge ?? Date.now
+  const fin = horloge() + BUDGET_MS
+  const reste = () => fin - horloge()
+  const echec = async (phrase: string, aSignaler = true, detail?: string): Promise<Resultat> => {
+    await admin.from("studio_publications").update({ statut: "echec", erreur: court(detail ? `${phrase} [${detail}]` : phrase), maj_le: new Date().toISOString() }).eq("id", id)
+    if (aSignaler) await signaler(admin, "publication Instagram", detail ? `${phrase} — ${detail}` : phrase)
     return refus(phrase)
+  }
+  /** Un refus d'Instagram : un jeton perdu marque le compte (K4), le reste part au suivi avec le message d'origine. */
+  const refusInstagram = async (e: { raison: string; phrase: string; detail?: string }): Promise<Resultat> => {
+    if (e.raison === "jeton") await jetonPerdu(admin, p.user_id, maintenant)
+    return echec(e.phrase, e.raison !== "jeton", e.detail)
+  }
+  /** K4 : la copie reste tant qu'Instagram peut encore la télécharger (conteneur en préparation, repris au toucher suivant). */
+  let garderLaCopie = false
+  const tropLong = async (): Promise<Resultat> => {
+    garderLaCopie = true
+    return echec("Instagram met du temps à préparer l'image. Réessayez dans une minute : rien n'a été publié.", false)
   }
   const reussite = async (mediaId: string | null): Promise<Resultat> => {
     const quand = new Date().toISOString()
@@ -211,7 +242,7 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
       const e = await etatDuConteneur(appeler, deja.conteneur_id, jeton)
       if (e.ok && e.etat === "publie") return await reussite(null)
       if (e.ok && (e.etat === "pret" || e.etat === "en_cours")) conteneurId = deja.conteneur_id
-      if (!e.ok && e.raison !== "refus") return await echec(e.phrase, e.raison !== "jeton")
+      if (!e.ok && e.raison !== "refus") return await refusInstagram(e)
     }
     if (!conteneurId) {
       const { data: blob, error: lecture } = await admin.storage.from(BUCKET).download(ex.chemin)
@@ -223,35 +254,38 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
       if (signature || !signe?.signedUrl) return await echec("L'image n'a pas pu être préparée pour Instagram. Réessayez.")
       const story = STORIES.has(a.support)
       const c = await creerLeConteneur(appeler, { compteId: cpt.compte_id, jeton, image: signe.signedUrl, story, legende: story ? undefined : legendeFinale(p.usage, p.faits ?? {}, p.a_confirmer ?? []).texte })
-      if (!c.ok) return await echec(c.phrase, c.raison !== "jeton")
+      if (!c.ok) return await refusInstagram(c)
       conteneurId = c.conteneurId
       await admin.from("studio_publications").update({ conteneur_id: conteneurId, maj_le: new Date().toISOString() }).eq("id", id)
     }
     // Instagram télécharge l'image : on attend qu'il la dise prête.
     let pret = false
     for (let i = 0; i < ESSAIS_D_ATTENTE && !pret; i++) {
+      if (reste() < APPEL_MS) return await tropLong()
       const e = await etatDuConteneur(appeler, conteneurId, jeton)
-      if (!e.ok) return await echec(e.phrase, e.raison !== "jeton")
+      if (!e.ok) return await refusInstagram(e)
       if (e.etat === "publie") return await reussite(null)
       if (e.etat === "erreur") return await echec("Instagram n'a pas accepté l'image.")
       if (e.etat === "pret") pret = true
       else await (deps.attendre ?? attendreParDefaut)(PAUSE_MS)
     }
-    if (!pret) return await echec("Instagram met du temps à préparer l'image. Réessayez dans une minute : rien n'a été publié.", false)
+    // Publier, puis peut-être vérifier : deux appels. Sans le temps de les finir, on s'arrête ici, rien publié.
+    if (!pret || reste() < 2 * APPEL_MS) return await tropLong()
     const pub = await publierLeConteneur(appeler, { compteId: cpt.compte_id, jeton, conteneurId })
     if (!pub.ok) {
       // La réponse s'est peut-être perdue APRÈS la publication : on vérifie avant de conclure à l'échec.
       const e = await etatDuConteneur(appeler, conteneurId, jeton)
       if (e.ok && e.etat === "publie") return await reussite(null)
-      return await echec(pub.phrase, pub.raison !== "jeton")
+      return await refusInstagram(pub)
     }
     return await reussite(pub.mediaId)
   } catch (e) {
     await signaler(admin, "publication Instagram interrompue", e)
     return await echec("La publication a été interrompue. Réessayez : le Studio vérifiera d'abord qu'elle n'est pas déjà partie.", false)
   } finally {
-    // L'adresse signée meurt dans dix minutes ; la copie, elle, part tout de suite.
-    try { await admin.storage.from(BUCKET).remove([copie]) } catch { /* le filet de purge la retirera avec sa version */ }
+    // L'adresse signée meurt dans dix minutes ; la copie, elle, part tout de suite — sauf si Instagram la
+    // télécharge encore (K4) : le filet de purge la retirera avec sa version.
+    if (!garderLaCopie) try { await admin.storage.from(BUCKET).remove([copie]) } catch { /* le filet de purge la retirera avec sa version */ }
   }
 }
 

@@ -10,8 +10,8 @@ vi.mock("server-only", () => ({}))
 vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async () => "comptee" }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
-import { compteDeLEtat, compteRelie, delierLeCompte, departDeConnexion, ESSAIS_D_ATTENTE, prolongerLesJetons, publicationOuverte, publier, relierLeCompte, type EnvPublication } from "./publication"
-import { adresseDeConnexion, type Appel } from "./instagram"
+import { BUDGET_MS, compteDeLEtat, compteRelie, delierLeCompte, departDeConnexion, ESSAIS_D_ATTENTE, prolongerLesJetons, publicationOuverte, publier, relierLeCompte, type EnvPublication } from "./publication"
+import { adresseDeConnexion, phraseDuRefus, type Appel } from "./instagram"
 import { chiffrerLeJeton, dechiffrerLeJeton } from "./jeton"
 import { modele } from "./modeles"
 import { MENTION_ALCOOL } from "./projets"
@@ -257,6 +257,37 @@ describe("Publication directe — jamais deux fois", () => {
     expect(base.studio_supports ?? []).toEqual([])
   })
 
+  it("K4 : Instagram tarde — la copie JPEG RESTE (il la télécharge peut-être encore) ; publiée, elle part", async () => {
+    etats = ["IN_PROGRESS"]
+    await go()
+    expect(fichiers.has(depots[0]), "conteneur en préparation : la copie reste").toBe(true)
+    etats = ["FINISHED"]
+    expect(await go()).toEqual({ statut: "publie" })
+    expect(fichiers.has(depots[0])).toBe(false)
+  })
+
+  it("K4 : un refus d'Instagram se lit en français ; le message d'origine part au suivi, pas au gérant", async () => {
+    publication = "refus"
+    const r = await go()
+    expect((r as { phrase: string }).phrase).toBe(phraseDuRefus(9007, 400))
+    expect((r as { phrase: string }).phrase).not.toMatch(/Media ID|not available/)
+    expect(base.studio_publications[0].erreur).toContain("Media ID is not available")
+  })
+
+  it("K4 : le budget de temps — sans le temps de publier ET vérifier, on s'arrête avant, rien de publié, copie gardée", async () => {
+    let t = 0
+    const lente = { ...deps, horloge: () => (t += 8_000) }
+    etats = ["FINISHED"]
+    const r = await publier(admin, { projetId: "p-1", support: "post", par: GERANT }, env, lente, NOW)
+    expect((r as { phrase: string }).phrase).toMatch(/rien n'a été publié/)
+    expect(vers("/media_publish")).toEqual([])
+    expect(fichiers.has(depots[0])).toBe(true)
+    expect(BUDGET_MS).toBeLessThan(60_000)
+    // Au toucher suivant, avec du temps : le MÊME conteneur part.
+    expect(await go()).toEqual({ statut: "publie" })
+    expect(vers("/media")).toHaveLength(1)
+  })
+
   it("un conteneur en erreur chez Instagram est abandonné, pas publié", async () => {
     etats = ["ERROR"]
     expect(await go()).toMatchObject({ statut: "refus" })
@@ -328,6 +359,19 @@ describe("Publication directe — les verrous", () => {
     expect(r).toMatchObject({ statut: "refus" })
     expect((r as { phrase: string }).phrase).toMatch(/Reliez-le de nouveau/)
     expect(JSON.stringify([r, base.studio_publications])).not.toContain("IGLONG")
+    // K4 : le compte est noté expiré tout de suite — les réglages proposent « Relier de nouveau ».
+    expect(base.studio_comptes_sociaux[0].expire_le).toBe(NOW.toISOString())
+    expect(await compteRelie(admin, PROPRIO, NOW)).toMatchObject({ expire: true })
+  })
+
+  it("K4 : les refus génériques de l'API se traduisent ; un code inconnu garde son numéro, jamais l'anglais", () => {
+    expect(phraseDuRefus(4, 400)).toMatch(/limite le nombre de demandes/)
+    expect(phraseDuRefus(undefined, 429)).toMatch(/limite le nombre de demandes/)
+    expect(phraseDuRefus(10, 400)).toMatch(/n'autorise pas la publication/)
+    expect(phraseDuRefus(200, 400)).toMatch(/n'autorise pas la publication/)
+    expect(phraseDuRefus(368, 400)).toMatch(/bloqué cette action/)
+    expect(phraseDuRefus(undefined, 503)).toMatch(/problème de son côté/)
+    expect(phraseDuRefus(36003, 400)).toBe("Instagram a refusé la demande (code 36003). Réessayez ; si cela recommence, téléchargez l'image et publiez-la depuis Instagram.")
   })
 })
 

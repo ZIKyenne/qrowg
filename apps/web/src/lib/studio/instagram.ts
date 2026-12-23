@@ -25,7 +25,8 @@ export const PERMISSIONS = ["instagram_business_basic", "instagram_business_cont
 const GRAPHE = `https://graph.instagram.com/${VERSION_API}`
 
 export type Appel = (url: string, init?: { method?: string; body?: URLSearchParams }) => Promise<{ ok: boolean; status: number; json: () => Promise<unknown> }>
-export type ErreurInstagram = { ok: false; raison: "refus" | "reseau" | "jeton"; phrase: string }
+/** `detail` (K4) : ce qu'Instagram a dit, tel quel (souvent en anglais) — pour le suivi des erreurs, jamais pour le gérant. */
+export type ErreurInstagram = { ok: false; raison: "refus" | "reseau" | "jeton"; phrase: string; detail?: string }
 type Rendu<T> = ({ ok: true } & T) | ErreurInstagram
 
 /** L'adresse où envoyer le gérant. `etat` : la preuve signée que la demande vient de nous. */
@@ -41,7 +42,22 @@ function erreurDe(statut: number, corps: unknown): ErreurInstagram {
   // 190 : jeton expiré ou retiré par le gérant depuis Instagram.
   if (code === 190 || statut === 401) return { ok: false, raison: "jeton", phrase: "Instagram ne reconnaît plus la connexion de ce compte. Reliez-le de nouveau dans les réglages du Studio." }
   const dit = String(e?.error?.error_user_msg || e?.error?.message || e?.error_message || "").replace(/\s+/g, " ").slice(0, 140)
-  return { ok: false, raison: "refus", phrase: dit ? `Instagram a refusé : ${dit}` : `Instagram a refusé la demande (${statut}).` }
+  const detail = `${statut}${code !== undefined ? ` · code ${code}` : ""}${dit ? ` · ${dit}` : ""}`
+  return { ok: false, raison: "refus", phrase: phraseDuRefus(code, statut), detail }
+}
+
+/**
+ * K4 : Instagram répond en anglais ; le gérant lit une phrase en français qui dit quoi faire. Seuls les
+ * codes génériques de l'API Graph sont traduits (limites de débit, autorisations, blocage) ; les autres
+ * gardent une phrase prudente avec leur numéro. Le message d'origine part au suivi des erreurs (`detail`).
+ * À confirmer sur de vrais refus au lot B : aucun appel réel n'a encore été fait.
+ */
+export function phraseDuRefus(code: number | undefined, statut: number): string {
+  if (code === 4 || code === 17 || code === 32 || code === 613 || statut === 429) return "Instagram limite le nombre de demandes pour le moment. Réessayez dans une heure : rien n'a été publié."
+  if (code === 10 || (code !== undefined && code >= 200 && code <= 299) || statut === 403) return "Instagram n'autorise pas la publication pour ce compte. Reliez-le de nouveau dans les réglages du Studio, en laissant la publication autorisée."
+  if (code === 368) return "Instagram a bloqué cette action pour ce compte pendant un moment. Publiez depuis l'application Instagram, ou réessayez plus tard."
+  if (statut >= 500) return "Instagram a un problème de son côté. Réessayez dans quelques minutes : rien n'a été publié."
+  return `Instagram a refusé la demande${code !== undefined ? ` (code ${code})` : ""}. Réessayez ; si cela recommence, téléchargez l'image et publiez-la depuis Instagram.`
 }
 
 async function demander(appeler: Appel, url: string, init?: { method?: string; body?: URLSearchParams }): Promise<{ ok: true; corps: any } | ErreurInstagram> {
