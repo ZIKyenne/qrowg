@@ -28,7 +28,8 @@ import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 // ne doit jamais échouer, ni attendre, à cause du Studio.
 
 import { canStudio } from "@/lib/plans"
-import { accesAuStudio, studioPermis } from "./acces"
+import { accesAuStudio, studioPermis, type Acces } from "./acces"
+import { bilanDeLEssai, lireLEssai } from "./essai"
 import { dateChezLeCommerce } from "@/lib/heureDuCommerce"
 import { faitsDeLaPage, isoDuJour, type FaitsPublies } from "./faits"
 import { CLE_ARDOISE, JOURS_AVANT_LE_MOIS, comparer, empreinteDeLArdoise, programmeDuMoisSuivant, programmesDeLaRevision, soireesPendant, type Changement, type Periode } from "./changements"
@@ -247,7 +248,8 @@ export async function assurerSupports(admin: Base, projetId: string, userId: str
  */
 export const cleDansLaPage = (pageId: string, cle: string) => (cle.startsWith(`${pageId}:`) ? cle : `${pageId}:${cle}`)
 
-async function materialiser(admin: Base, userId: string, pageId: string, chPage: Changement, revision: number, identite: Identite, prefs: Preferences, faits: FaitsPublies | null): Promise<string | null> {
+/** `place` (K3) : en essai, combien d'annonces NEUVES peuvent encore naître — une mise à jour n'en consomme pas. */
+async function materialiser(admin: Base, userId: string, pageId: string, chPage: Changement, revision: number, identite: Identite, prefs: Preferences, faits: FaitsPublies | null, place?: { reste: number }): Promise<string | null> {
   const ch = { ...chPage, cle: cleDansLaPage(pageId, chPage.cle) } as Changement
   const m = modele(prefs.modeles[ch.usage], ch.usage)
   if (!m) return null
@@ -290,8 +292,10 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
     }
     const formats = (prefs.formats[ch.usage] ?? []).filter(f => m.formats.includes(f))
     if (d.action === "creer") {
+      if (place && place.reste <= 0) return null
       const { data: cree, error } = await admin.from("studio_projets").insert({ ...versLigne(projet), user_id: userId, page_id: pageId }).select("id").maybeSingle()
       if (error || !cree) continue // créé entre-temps par un autre traitement : on relit
+      if (place) place.reste--
       await assurerSupports(admin, cree.id, userId, formats, projet.version, projet)
       return cree.id
     }
@@ -356,6 +360,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
     const { prefs } = await preferencesDe(admin, t.user_id)
     const identite = identiteDuCompte(lu.page, lu.blocs, prefs)
     const { data: src } = await admin.from("studio_sources").select("faits").eq("page_id", t.page_id).maybeSingle()
+    const place = await placeDeLEssai(admin, t.user_id, acces, now)
     const projets: string[] = []
     // Ce qui attend encore l'accord du gérant reste une proposition.
     const enAttente = changements.filter(c => c.declenche === "proposer")
@@ -365,7 +370,7 @@ export async function executerTache(admin: Base, tacheId: string, now: Date, env
       // Un produit proposé lundi, confirmé mercredi : l'annonce porte le prix que la carte affiche MAINTENANT.
       const frais = lu0.usage === "plat" && lu0.apres ? ((src?.faits as FaitsPublies | null)?.carte ?? []).find(p => p.cle === lu0.cle) : undefined
       const ch: Changement = lu0.usage === "plat" && frais ? { ...lu0, apres: frais } : lu0
-      const id = await materialiser(admin, t.user_id, t.page_id, ch, t.revision, identite, prefs, src?.faits ?? null)
+      const id = await materialiser(admin, t.user_id, t.page_id, ch, t.revision, identite, prefs, src?.faits ?? null, place)
       if (id && !projets.includes(id)) projets.push(id)
     }
     const etats: EtatExport[] = []
@@ -444,11 +449,12 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
   }
   const projets: string[] = []
   const complet = canStudio(await planDe(admin, lu.page.user_id))
+  const place = await placeDeLEssai(admin, lu.page.user_id, accesAuStudio(await planDe(admin, lu.page.user_id), env.essai), now)
   // J1 : toutes les créations sont faites (c'est léger) ; les fichiers, seulement dans le temps donné.
   // Passé `jusqua`, les créations suivantes attendent leur ouverture pour se préparer (`remis`).
   let remis = 0
   for (const ch of changements) {
-    const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits)
+    const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits, place)
     if (!id || projets.includes(id)) continue
     projets.push(id)
     if (!complet) continue // essai : les fichiers se rendent à l'ouverture de la création
@@ -555,3 +561,12 @@ export async function apresPublication(admin: Base, pageId: string, origine: str
 }
 
 export { FORMATS }
+
+/** K3 : en essai, les annonces neuves qui peuvent encore naître (0 l'essai fini) ; à la formule, aucune limite. Lecture en panne : aucune création neuve. */
+async function placeDeLEssai(admin: Base, userId: string, acces: Acces, now: Date): Promise<{ reste: number } | undefined> {
+  if (acces !== "essai") return undefined
+  const lu = await lireLEssai(admin, userId)
+  if (!lu) return { reste: 0 }
+  const b = bilanDeLEssai(lu, now)
+  return { reste: b.termine ? 0 : b.annoncesRestantes }
+}

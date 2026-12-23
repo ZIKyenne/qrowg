@@ -76,6 +76,8 @@ export function StudioAccueil(props: {
   instagram?: { compte: { nom: string; expireLe: string; expire: boolean } | null } | null
   /** v541 : le compte est en essai — ses annonces à lui, fichiers en filigrane. */
   essai?: boolean
+  /** K3 : « Il reste N jours d'essai, M annonces à créer. » — calculé au serveur. */
+  decompteEssai?: string
   creations?: CreationVue[]
   /** E2 : d'autres créations, plus anciennes, existent au-delà des 60 montrées. */
   plusAnciennes?: boolean
@@ -198,7 +200,7 @@ export function StudioAccueil(props: {
       {entete}
       {props.essai && (
         <div className="qd-carte" data-essai style={{ padding: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>{PHRASE_DE_L_ESSAI}</p>
+          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>{props.decompteEssai && <strong data-decompte>{props.decompteEssai} </strong>}{PHRASE_DE_L_ESSAI}</p>
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}

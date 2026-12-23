@@ -38,6 +38,7 @@ import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
 import { qrDesTirages, mettreEnPauseLesTirages } from "@/lib/studio/tirages"
+import { bilanDeLEssai, lireLEssai, refusDeCreationEnEssai } from "@/lib/studio/essai"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 import { refusDesMedias } from "@/lib/studio/medias"
 export type { EtatProjetVu } from "./ecriture"
@@ -473,6 +474,8 @@ export async function dupliquerProjet(projetId: string, date?: string): Promise<
   if (!faits) return { ok: false, phrase: "Cette date n'est pas valide. Choisissez un jour dans le calendrier." }
   // Le même plafond que la création à la main (v593) : une copie EST une création.
   if (!(await dansLeDebit("creation", p.user_id, 30))) return REFUS_DEBIT
+  // K3 : une copie est une création — en essai, elle compte parmi les 3.
+  if (p.essai) { const lu = await lireLEssai(e.admin, p.user_id); const refus = lu ? refusDeCreationEnEssai(bilanDeLEssai(lu, new Date())) : null; if (refus) return { ok: false, phrase: refus } }
   // L'ÉTAT SE CALCULE (v593) : la copie garde la date à confirmer et la déclaration d'alcool de l'original. Écrit
   // « prêt » en dur, elle s'affichait prête dans la liste alors que son téléchargement était refusé.
   // Une date choisie à la main n'est plus à confirmer.

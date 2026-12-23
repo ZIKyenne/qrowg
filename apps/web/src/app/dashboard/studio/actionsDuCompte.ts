@@ -17,6 +17,7 @@ import { projetNeuf } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
 import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
 import { refusDesMedias } from "@/lib/studio/medias"
+import { bilanDeLEssai, lireLEssai, refusDeCreationEnEssai } from "@/lib/studio/essai"
 
 /** J1 : le temps donné aux rendus de « Préparer depuis ma page » (la page en déclare 60). */
 const BUDGET_DE_PREPARATION_MS = 40_000
@@ -36,6 +37,8 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   if (!e.acces) return REFUS_FORMULE
   if (!(await peutEcrire(e, e.proprietaire))) return REFUS_ROLE
   if (!(await dansLeDebit("creation", e.proprietaire, 30))) return REFUS_DEBIT
+  // K3 : en essai, 14 jours et 3 annonces.
+  if (e.essai) { const lu = await lireLEssai(e.admin, e.proprietaire); const refus = lu ? refusDeCreationEnEssai(bilanDeLEssai(lu, new Date())) : null; if (refus) return { ok: false, phrase: refus } }
   if (!USAGES_STUDIO.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
   if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)

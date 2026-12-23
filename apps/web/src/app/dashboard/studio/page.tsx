@@ -30,6 +30,7 @@ import { LectureDuStudioRatee } from "./LectureDuStudioRatee"
 import { uneLectureARate } from "@/lib/studio/lectures"
 import { roleSur } from "./ecriture"
 import { roleAtLeast } from "@/lib/team"
+import { bilanDeLEssai, lireLEssai, phraseDuDecompte } from "@/lib/studio/essai"
 
 // UNE DURÉE DÉCLARÉE (v608). Les actions serveur héritent de la durée de LEUR page : « Préparer depuis ma page »
 // part d'ici et rend jusqu'à une vingtaine de fichiers ; sans durée déclarée, c'est le réglage par défaut de
@@ -48,6 +49,9 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   if (!e.acces) return <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}><StudioAccueil demo /></div>
 
   const proprio = e.proprietaire
+  // K3 : où en est l'essai (rien à la formule).
+  const essaiLu = e.essai ? await lireLEssai(e.admin, proprio) : null
+  const decompteEssai = essaiLu ? phraseDuDecompte(bilanDeLEssai(essaiLu, new Date())) : undefined
   after(async () => { try { await reprendre(e.admin, new Date(), envDuServeur(), { userId: proprio, max: 3 }) } catch { /* le cron rattrapera */ } })
 
   // J5 : DEUX vagues de lectures au lieu de sept en série. La première : tout ce qui ne dépend de rien.
@@ -145,6 +149,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
         destinataireBrut={prefs.data?.destinataire ?? ""}
         emailDuCompte={e.email}
         essai={e.essai}
+        decompteEssai={decompteEssai}
         instagram={instagram}
         envoiDisponible={!e.essai && process.env.STUDIO_ENVOI === "1"}
         autoOuvert={estPilote(proprio, process.env.STUDIO_PILOTE)}

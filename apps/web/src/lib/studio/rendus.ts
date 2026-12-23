@@ -18,6 +18,7 @@ import { evenement, noterEvenement, noterExportReussi } from "./mesures"
 import { qrDeConfiance } from "./destination"
 import { qrDuTirage, tiragesOuverts } from "./tirages"
 import { echecAttendu } from "./causeDEchec"
+import { bilanDeLEssai, lireLEssai, REFUS_ESSAI_TERMINE } from "./essai"
 import { enParallele } from "./enParallele"
 import { BUCKET, COLONNES_PROJET, TENTATIVES_MAX, abandonne, court, envDuServeur, planDe, rendreParDefaut, signaler, type Base, type Dependances } from "./socle"
 
@@ -53,6 +54,8 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   // Un fichier rendu en essai, pour un compte passé à la formule depuis : il se refait, sans filigrane.
   const aRefaire = ex?.statut === "pret" && !essai && fichierDEssai(ex.chemin) ? (ex.chemin as string) : null
   if (ex?.statut === "pret" && !aRefaire) return { format, ecran, statut: "pret", fichier: ex.fichier }
+  // K3 : l'essai fini, un fichier déjà prêt reste téléchargeable ; aucun nouveau n'est préparé.
+  if (essai) { const lu = await lireLEssai(admin, p.user_id); if (lu && bilanDeLEssai(lu, new Date()).termine) return { format, ecran, statut: "echec", fichier: null, erreur: REFUS_ESSAI_TERMINE } }
   // Un rendu en cours depuis moins de 3 minutes appartient à un autre traitement —
   // « relancer » compris : relancer reprend un échec, il ne double pas un rendu en cours.
   if (ex?.statut === "en_cours" && Date.now() - Date.parse(ex.maj_le ?? 0) < 180_000) return { format, ecran, statut: "en_cours", fichier: null }
