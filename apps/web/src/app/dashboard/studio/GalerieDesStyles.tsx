@@ -153,7 +153,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const actif = filtre === a
           return (
             <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtre, a)} onClick={() => setFiltre(a)}
-              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
+              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
               {a} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
           )
@@ -242,12 +242,12 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
           {formats.map(f => (
             <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
               <Apercu modeleId={id} usage={usage} format={f} identite={identite} largeur={largeur(f)} />
-              <figcaption style={{ fontSize: 12, color: MUTED }}>{FORMATS[f].libelle}</figcaption>
+              <figcaption style={{ fontSize: 13, color: MUTED }}>{FORMATS[f].libelle}</figcaption>
             </figure>
           ))}
         </div>
         )}
-        <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque création peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque création peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
       </div>
     </Modal>
   )
@@ -291,7 +291,7 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} data-choix-id={m.id} tabIndex={arretDuChoix(modeles.map(x => x.id), valeur, m.id)} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
               <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} saisie={saisie} largeur={largeur} />
-              <span style={{ fontSize: 12, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
+              <span style={{ fontSize: 13, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>
           )
         })}

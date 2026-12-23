@@ -258,7 +258,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
       <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={dansLaFeuille ? (haute ? 220 : 300) : compact ? (haute ? 150 : 220) : (haute ? 250 : 320)} />
-      <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center", maxWidth: 300 }}>
+      <p style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center", maxWidth: 300 }}>
         {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : commence ? "Aperçu de votre annonce. Un champ obligatoire encore vide garde son exemple." : "Exemple du style : écrivez, l'aperçu suit."}
       </p>
     </div>
@@ -274,7 +274,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
         <div role="radiogroup" aria-label="Annonce" onKeyDown={auClavierDuChoix(ORDRE_DES_ANNONCES, usage, u => choisir(u as Usage))} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {([["Depuis votre page", ANNONCES.filter(a => a.page)], ["À saisir", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
           <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 12.5, color: MUTED, fontWeight: 600 }}>{groupe}{sansPage && groupe === "Depuis votre page" ? " · une page publiée d'abord" : ""}</span>
+          <span style={{ fontSize: 13, color: MUTED, fontWeight: 600 }}>{groupe}{sansPage && groupe === "Depuis votre page" ? " · une page publiée d'abord" : ""}</span>
           <div style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))", gap: 8 }}>
           {liste.map(a => {
             const actif = a.usage === usage
@@ -285,7 +285,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
                 style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
                 data-sans-page={grise || undefined}>
                 <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25, ...(grise && !actif ? { color: MUTED, fontWeight: 600 } : {}) }}>{LIBELLE_USAGE[a.usage]}</strong>
-                {!compact && <span style={{ fontSize: 12, color: MUTED, lineHeight: 1.35 }}>{grise ? "Demande une page publiée." : a.dit}</span>}
+                {!compact && <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.35 }}>{grise ? "Demande une page publiée." : a.dit}</span>}
               </button>
             )
           })}
@@ -294,7 +294,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
           ))}
         </div>
         {/* Téléphone : la description de la seule tuile choisie (sept descriptions remplissaient l'écran). */}
-        {compact && <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>{ANNONCES.find(a => a.usage === usage)?.dit}</p>}
+        {compact && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{ANNONCES.find(a => a.usage === usage)?.dit}</p>}
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>

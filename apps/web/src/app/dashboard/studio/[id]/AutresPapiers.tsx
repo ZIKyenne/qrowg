@@ -45,18 +45,18 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
   }
 
   const rangee = (titre: string, nom: string, ids: PapierId[], attr: Record<string, string>) => (
-    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "var(--muted)", marginTop: 2 }}>
+    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 13, color: "var(--muted)", marginTop: 2 }}>
       {titre}
       {ids.map(p => (
         <LienGeste key={p} title={PAPIERS[p].aide} aria-label={`${nom} : ${PAPIERS[p].libelle}`} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
           {enCours === p ? "Préparation…" : PAPIERS[p].libelle}
         </LienGeste>
       ))}
-      {enCours && ids.includes(enCours) && PAPIERS[enCours].imprimeur && <span role="status" style={{ width: "100%", fontSize: 12.5 }}>Un fichier d&apos;imprimeur demande jusqu&apos;à une vingtaine de secondes.</span>}
-      {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 12.5, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
+      {enCours && ids.includes(enCours) && PAPIERS[enCours].imprimeur && <span role="status" style={{ width: "100%", fontSize: 13 }}>Un fichier d&apos;imprimeur demande jusqu&apos;à une vingtaine de secondes.</span>}
+      {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 13, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
     </span>
   )
-  const petit = { fontSize: 12, color: "var(--muted)", marginTop: -4 }
+  const petit = { fontSize: 13, color: "var(--muted)", marginTop: -4 }
   return (
     <>
       <span role="group" aria-label="Qui imprime ?" data-qui-imprime style={{ display: "flex", gap: "8px 12px", alignItems: "center", flexWrap: "wrap", ...petit }}>
@@ -75,7 +75,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
               {rangee("Papier :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
               <details data-contenu-imprimeur style={petit}>
                 <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>Ce que contient ce fichier</summary>
-                <span style={{ display: "block", fontSize: 12.5 }}>{PAPIERS.imp_a4.aide.replace(/^Fichier pour l'imprimeur : t/, "T")} L&apos;A3 est à environ 210 points par pouce : une affiche se lit de loin.</span>
+                <span style={{ display: "block", fontSize: 13 }}>{PAPIERS.imp_a4.aide.replace(/^Fichier pour l'imprimeur : t/, "T")} L&apos;A3 est à environ 210 points par pouce : une affiche se lit de loin.</span>
               </details>
             </>}
     </>

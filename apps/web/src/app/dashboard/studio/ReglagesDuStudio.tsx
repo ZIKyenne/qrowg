@@ -189,7 +189,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           const colonnes = "minmax(140px, 200px) minmax(220px, 260px) minmax(0, 1fr)"
           return (
             <div role="table" aria-labelledby="r-quand" style={{ display: "flex", flexDirection: "column" }}>
-              <div role="row" style={{ display: "grid", gridTemplateColumns: colonnes, gap: 12, padding: "0 0 6px", fontSize: 12.5, color: MUTED, fontWeight: 600 }}>
+              <div role="row" style={{ display: "grid", gridTemplateColumns: colonnes, gap: 12, padding: "0 0 6px", fontSize: 13, color: MUTED, fontWeight: 600 }}>
                 <span role="columnheader">Annonce</span><span role="columnheader">Ce que fait le Studio</span><span role="columnheader">Formats préparés</span>
               </div>
               {USAGES_ACTIFS.map(u => (

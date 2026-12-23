@@ -110,7 +110,7 @@ export function PanneauStyle(p: {
         <div role="region" aria-labelledby="mp-affiche" style={section}>
           <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
           <Switch label="Fond blanc (imprimante de bureau)" checked={p.faits.papier === "clair"} disabled={fige} onChange={v => p.photoEtQr({ papier: v ? "clair" : "" })} />
-          <p style={{ margin: 0, fontSize: 12, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
           {p.page && <Switch label="QR de votre page en bas de l'affiche" checked={!!p.faits.qr} disabled={fige || (!p.faits.qr && !p.page.publiee)} onChange={v => p.photoEtQr({ qr: v })} />}
           {/* C6 (v669) : un geste au lieu d'un contournement (désactiver puis réactiver). */}
           {p.page && p.faits.qr && !p.page.qrAJour && (

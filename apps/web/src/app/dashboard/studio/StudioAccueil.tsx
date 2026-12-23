@@ -275,7 +275,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
             <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
             <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
-            <span style={{ fontSize: 12, color: MUTED }}>
+            <span style={{ fontSize: 13, color: MUTED }}>
               {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · créée à la main" : ""}
               {(() => { const a = estPasse ? undefined : annonceDe(c.id); return a && !a.aujourdhui && c.aFaire.includes("story") ? ` · story le ${jourEcrit(a.echeance)}` : "" })()}
               {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
@@ -333,7 +333,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             <Apercu modeleId={exemple} usage="soiree" format="post" identite={identite} largeur={112} />
             <Apercu modeleId={exemple} usage="soiree" format="a4" identite={identite} largeur={96} />
           </div>
-          <figcaption style={{ fontSize: 12, color: MUTED }}>Exemple d&apos;une soirée, à votre style</figcaption>
+          <figcaption style={{ fontSize: 13, color: MUTED }}>Exemple d&apos;une soirée, à votre style</figcaption>
         </figure>
       </div>
       </div>
@@ -399,12 +399,12 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             {frise.map(({ c, jour, dans }) => (
               <li key={c.id} style={{ flex: "0 0 auto" }}>
                 <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left", gap: 2, padding: "7px 10px", width: 172, color: "var(--ink)", textDecoration: "none" }}>
-                  <span style={{ fontSize: 12, display: "flex", gap: 6, alignItems: "baseline" }}>
+                  <span style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "baseline" }}>
                     <strong style={{ color: dans <= 1 ? "var(--gold, #C9A84C)" : "var(--ink)" }}>{echeanceCourte(dans)}</strong>
                     <span style={{ color: MUTED }}>{jourCourt(jour)}</span>
                   </span>
                   <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.usage === "fermeture" ? "Fermeture" : (c.faits.titre || LIBELLE_USAGE[c.usage])}</span>
-                  <span style={{ fontSize: 12, color: MUTED, display: "flex", gap: 5, alignItems: "center" }}>
+                  <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 5, alignItems: "center" }}>
                     <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, background: pointDe(c) }} />{etatCourt(c)}
                   </span>
                 </Link>

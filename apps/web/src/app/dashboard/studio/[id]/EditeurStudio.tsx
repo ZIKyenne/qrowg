@@ -609,7 +609,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
           {zones ? "Masquer les zones Instagram" : "Voir les zones Instagram"}
         </LienGeste>
       )}
-      {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 12.5, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
+      {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>

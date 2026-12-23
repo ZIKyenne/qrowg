@@ -145,7 +145,7 @@ export function PanneauPublier(c: PublierProps) {
               </div>
               {/* P1.4 : diffusé puis changé — ce qui a bougé, et la version à rediffuser. */}
               {s?.statut === "publie" && s.a_relire && !passee && (
-                <span role="status" style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5, marginTop: -2 }}>
+                <span role="status" style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13, marginTop: -2 }}>
                   {(ecartsPublies[s.support] ?? []).map(l => <span key={l} style={{ color: "var(--warning)" }}>{l}</span>)}
                   <LienGeste onClick={() => { setFormat(f); setSelection(null); document.querySelector("[data-apercu-studio]")?.scrollIntoView({ block: "center", behavior: "smooth" }) }}>
                     {ouvrirLaMiseAJour(s.support)}
@@ -154,12 +154,12 @@ export function PanneauPublier(c: PublierProps) {
               )}
               {/* P1.6 : sur la ligne de l'affiche, le fond blanc à portée et le geste d'après. */}
               {f === "a4" && !passee && (
-                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
+                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -4 }}>
                   <Switch label="Fond blanc" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={clair => { setFormat("a4"); setSelection(null); photoEtQr({ papier: clair ? "clair" : "" }) }} />
                   Imprimez en A4, puis testez le QR.
                 </span>
               )}
-              {f === "a4" && sur === 1 && c.affiche && <p data-scans-affiche style={{ margin: 0, fontSize: 12, color: MUTED }}>{c.affiche}</p>}
+              {f === "a4" && sur === 1 && c.affiche && <p data-scans-affiche style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.affiche}</p>}
               {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
               {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
                 <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} essai={!!depart.essai} />
@@ -175,7 +175,7 @@ export function PanneauPublier(c: PublierProps) {
                   </span>
                 )
                 return (
-                  <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
+                  <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -4 }}>
                     {prevue ? <>{prevue === aujourdhui ? "À publier aujourd'hui" : `À publier le ${jourEcrit(prevue)}`}
                       {prevue !== aujourdhui && <LienGeste onClick={() => rappelerDansLAgenda(prevue, "annonce")}>Ajouter à mon agenda</LienGeste>}
                       <LienGeste discret onClick={() => { setJourPrevu(prevue); setPrevoir(true) }}>Changer</LienGeste>
@@ -194,7 +194,7 @@ export function PanneauPublier(c: PublierProps) {
               })()}
               {/* L'échéance du rappel sur sa ligne, avec de quoi ne pas l'oublier. */}
               {s?.support === "rappel" && s.statut === "a_faire" && s.echeance && (
-                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 12, color: MUTED, marginTop: -4 }}>
+                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -4 }}>
                   À publier le {jourEcrit(s.echeance)}
                   {!passee && !bloque && (
                     <LienGeste onClick={() => rappelerDansLAgenda(s.echeance!)}>
@@ -210,7 +210,7 @@ export function PanneauPublier(c: PublierProps) {
                 const primaire = primaireDe(n)
                 return (
                   <div key={cle} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 12, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
+                    {(sur > 1 || FORMATS[f].sortie === "pdf") && <span style={{ fontSize: 13, color: MUTED }}>{sur > 1 ? `Écran ${n}/${sur}` : "PDF"}</span>}
                     {ex?.statut === "pret" ? (
                       <>
                         {bloque
