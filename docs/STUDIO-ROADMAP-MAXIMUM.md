@@ -517,7 +517,7 @@ Sans cela, « parfait » reste mon avis.
 
 **M2 — Cinq gérants, vingt minutes chacun.** *(vous)* Leur demander de faire une annonce sans rien expliquer ; noter où ils hésitent. C'est la seule façon de valider l'étape C. Je prépare le scénario et la grille d'observation.
 
-**M3 — Le parcours mesuré.** *(M, seul)* Les mesures existent (`mesures.ts`, v480). Après A1 (qui les fausse peut-être), un tableau : annonces créées → visuels préparés → téléchargés → marqués publiés, par semaine, et le temps entre l'ouverture de l'éditeur et le premier téléchargement.
+**M3 — Le parcours mesuré.** *(M, seul)* — **fait, v670** (sans événement « éditeur ouvert » : la naissance de la création → premier fichier en tient lieu) Les mesures existent (`mesures.ts`, v480). Après A1 (qui les fausse peut-être), un tableau : annonces créées → visuels préparés → téléchargés → marqués publiés, par semaine, et le temps entre l'ouverture de l'éditeur et le premier téléchargement.
 
 **M4 — Le relevé mobile instrumenté étendu au Studio.** *(M, seul)* Votre commande de relevé mobile mesure les cibles, les débordements et les corps : y ajouter l'accueil, Créer et les trois onglets de l'éditeur, avec les seuils de D1 et D5.
 
