@@ -114,6 +114,16 @@ describe("contraste des thèmes (WCAG AA, texte normal)", () => {
     expect(fautifs).toEqual([])
   })
 
+  // v697 (23 déc.) : à 4,5 tout juste sur le fond nu, le texte secondaire passait
+  // dessous dès qu'une carte ou une section teintait le fond (sonde croisée de 6
+  // modèles × 165 thèmes : ~600 textes entre 4,0 et 4,49). Marge : 5:1, même teinte.
+  it("le texte secondaire garde une marge : 5:1 sur le fond et la surface", () => {
+    const fautifs = ACTIFS.flatMap(t => [["fond", t.bg], ["surface", t.surface]]
+      .filter(([, f]) => contraste(t.muted, f) < 5)
+      .map(([ou, f]) => `${t.nom} : muted ${t.muted} sur ${ou} ${f} = ${contraste(t.muted, f).toFixed(2)}:1`))
+    expect(fautifs).toEqual([])
+  })
+
   it("la couleur principale aussi — c'est elle qui porte les prix", () => {
     const fautifs = ACTIFS.flatMap(t => [["fond", t.bg], ["surface", t.surface]]
       .filter(([, f]) => contraste(t.primary, f) < 4.5)

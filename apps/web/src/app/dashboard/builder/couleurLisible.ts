@@ -133,6 +133,22 @@ export function surFond(couleur: string, fond: string, min: number = CONTRASTE_M
  * On choisit donc celle des deux qui contraste le mieux, en restant dans les tons
  * du produit : une encre presque noire, une encre presque blanche.
  */
+/** `couleur` posée à `alpha` (0-1) sur `fond`, en hexadécimal : le fond réel d'une pastille ou d'un encadré teinté. */
+export function voile(couleur: string, alpha: number, fond: string): string {
+  const c = versRvb(couleur), f = versRvb(fond)
+  if (!c || !f) return fond
+  return versHex([0, 1, 2].map(i => c[i] * alpha + f[i] * (1 - alpha)) as RVB)
+}
+
+/**
+ * v697 — une couleur écrite SUR sa propre teinte (pastille `${G}22`, encadré
+ * `${accent}12`) : rendue lisible sur le fond qu'elle colore réellement. La sonde
+ * croisée mesurait « Annulation » à 3,8:1 et « Le plus demandé » à 4,0:1.
+ */
+export function teinteLisible(couleur: string, alpha: number, fond: string, min: number = CONTRASTE_MIN): string {
+  return surFond(couleur, voile(couleur, alpha, fond), min)
+}
+
 export const ENCRE_SOMBRE = "#0A0A0A"
 export const ENCRE_CLAIRE = "#FFFFFF"
 
