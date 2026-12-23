@@ -52,3 +52,23 @@ export function raisonDeRefus(f: { type: string; size: number }): string | null 
   if (f.size <= 0) return "Ce fichier est vide."
   return null
 }
+
+/** G2 : ce que le stockage dit d'un fichier importé, réduit à ce dont le serveur a besoin. */
+export type FichierListe = { name?: unknown; metadata?: { size?: unknown } | null }
+
+/**
+ * G2 (côté serveur) : la phrase qui refuse une photo importée d'après ce que le stockage en dit, ou null.
+ * Le navigateur réduit la photo avant l'envoi, mais rien n'oblige un client à passer par lui :
+ * le serveur relit le poids réel. `liste` null = stockage injoignable : on laisse passer, le
+ * fichier échouera alors à la fabrication avec sa raison (G2, v623) plutôt que de bloquer la saisie.
+ */
+export function refusDuPoidsImporte(liste: readonly FichierListe[] | null, nom: string, max: number): string | null {
+  if (!liste) return null
+  const f = liste.find(x => x?.name === nom)
+  if (!f) return "Cette photo n'est plus dans vos photos : importez-la de nouveau."
+  const taille = f.metadata?.size
+  if (typeof taille !== "number" || !Number.isFinite(taille)) return null
+  if (taille <= 0) return "Cette photo est vide : importez-la de nouveau."
+  if (taille > max) return `Cette photo est trop lourde pour les visuels (${Math.round(max / 1024 / 1024)} Mo au plus) : importez-la de nouveau depuis le Studio, elle sera réduite.`
+  return null
+}

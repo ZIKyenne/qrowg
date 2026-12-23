@@ -26,8 +26,8 @@ import { alcoolApresCorrection, refusDeLEcheanceDeStory, confirmerFait, deciderR
 import { ecartsEntre, phraseVersionPerimee } from "@/lib/studio/parcours"
 import { FORMAT_IDS, estUnPapier, type FichierId, type FormatId } from "@/lib/studio/scene"
 import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
-import { prefixeDesImages } from "@/lib/studio/photo"
-import { photoImportee } from "@/lib/studio/photoImportee"
+import { PHOTO_MAX_OCTETS, prefixeDesImages } from "@/lib/studio/photo"
+import { photoImportee, refusDuPoidsImporte } from "@/lib/studio/photoImportee"
 import { FAITS_DU_SERVEUR, photoAttestee } from "@/lib/studio/sauvegarde"
 import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
 import { BUCKET, signaler } from "@/lib/studio/moteur"
@@ -203,6 +203,10 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   // Les règles d'entrée (photo publiée ou importée, droits attestés pour CE média — P0.1 —, page publiée pour le QR, image de profil pour le logo) : medias.ts.
   const refus = refusDesMedias(choix, ctx, { importee, attestee: choix.attestation === true || faits.photo_droits === choix.photo })
   if (refus) return { ok: false, phrase: refus }
+  if (importee && choix.photo !== p.faits?.photo) {
+    const lourde = await refusDuPoidsDeLImport(e.admin, choix.photo as string)
+    if (lourde) return { ok: false, phrase: lourde }
+  }
   if (choix.photo !== undefined) {
     faits.photo = choix.photo
     if (choix.photo) { faits.photo_droits = choix.photo; faits.photo_droits_le = faits.photo_droits === p.faits?.photo_droits ? (p.faits?.photo_droits_le ?? "") : isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
@@ -281,6 +285,10 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
     const ctx = await contexteDeLaPage(e, p.page_id)
     const refus = refusDesMedias({ photo: change.photo ? photo : undefined, qr: change.qr && qr, logo: change.logo && logo }, ctx, { importee, attestee: cible.attestation === true || p.faits?.photo_droits === photo, retour: true })
     if (refus) return { ok: false, phrase: refus }
+    if (change.photo && importee) {
+      const lourde = await refusDuPoidsDeLImport(e.admin, photo)
+      if (lourde) return { ok: false, phrase: lourde }
+    }
     if (change.photo) {
       poser("photo", photo)
       if (photo) { faits.photo_droits = photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
@@ -503,6 +511,23 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
   if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
   revalidatePath("/dashboard/studio")
   return { ok: true, intitule }
+}
+
+/**
+ * G2 (côté serveur) : le poids réel d'une photo importée, lu dans le stockage. Le navigateur la réduit
+ * avant l'envoi, mais un client peut déposer autre chose dans son dossier : trop lourde, le fichier
+ * sortirait sans elle. Stockage injoignable : la saisie passe (refusDuPoidsImporte).
+ */
+async function refusDuPoidsDeLImport(admin: NonNullable<Awaited<ReturnType<typeof espaceStudio>>>["admin"], url: string): Promise<string | null> {
+  const prefixe = prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  if (!prefixe) return null
+  const [dossier, nom] = url.slice(prefixe.length).split("/")
+  try {
+    const { data, error } = await admin.storage.from("page-assets").list(dossier, { search: nom, limit: 5 })
+    return refusDuPoidsImporte(error ? null : data, nom, PHOTO_MAX_OCTETS)
+  } catch {
+    return null
+  }
 }
 
 /**

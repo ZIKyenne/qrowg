@@ -112,6 +112,10 @@ const stockage = {
   from: () => ({
     upload: async (c: string, o: Buffer) => { banc.fichiers.set(c, o); return { error: null } },
     remove: async (cs: string[]) => { if (banc.stockageEnPanne) return { error: { message: "panne" } }; cs.forEach(c => banc.fichiers.delete(c)); return { error: null } },
+    // G2 : le poids réel, comme le stockage le rend (nom + metadata.size) ; en panne, une erreur.
+    list: async (dossier: string, o: { search?: string } = {}) => (banc.stockageEnPanne ? { data: null, error: { message: "panne" } } : {
+      data: [...banc.fichiers].filter(([c]) => c.startsWith(`${dossier}/`) && !c.slice(dossier.length + 1).includes("/") && c.includes(o.search ?? ""))
+        .map(([c, b]) => ({ name: c.slice(dossier.length + 1), metadata: { size: b.length } })), error: null }),
     download: async (c: string) => (banc.fichiers.has(c) ? { data: new Blob([new Uint8Array(banc.fichiers.get(c)!)]), error: null } : { data: null, error: { message: "absent" } }),
   }),
 }
@@ -715,6 +719,8 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     banc.session = ALICE
     projet().modele_id = "encadree-fermeture"
     const IMPORT = `${STOCK}alice/studio-1797346800000-k3j9x2ab.jpg`
+    banc.fichiers.set("alice/studio-1797346800000-k3j9x2ab.jpg", Buffer.from("JPEG"))
+    banc.fichiers.set("eve/studio-1797346900000-zz81qp4m.jpg", Buffer.from("JPEG"))
     // Sans attestation, elle n'entre pas plus qu'une photo de la page.
     expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
     // Le dossier d'un autre compte, un autre nom de fichier, un autre format : refusés.
@@ -736,6 +742,7 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     projet().modele_id = "encadree-fermeture"
     projet().page_id = null
     const IMPORT = `${STOCK}alice/studio-1797346800000-k3j9x2ab.jpg`
+    banc.fichiers.set("alice/studio-1797346800000-k3j9x2ab.jpg", Buffer.from("JPEG"))
     expect(await choisirPhotoEtQr(P, 1, { photo: PHOTO, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/aucune de vos pages/) })
     expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true, qr: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/aucune de vos pages/) })
     expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 2, faits: { photo: IMPORT } } })
@@ -1147,6 +1154,37 @@ describe("un fichier « prêt » dont l'objet a disparu se refait (v600)", () =>
     expect(await genererExport(P, "story")).toMatchObject({ ok: true, export: { statut: "pret" } })
     expect(banc.rendus).toBe(avant + 1)
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(200)
+  })
+})
+
+describe("Studio — G2 : le serveur relit le poids d'une photo importée", () => {
+  const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
+  const NOM = "studio-1797346800000-k3j9x2ab.jpg"
+  const IMPORT = `${STOCK}alice/${NOM}`
+  const projet = () => banc.base.studio_projets.find(x => x.id === P)!
+  beforeEach(() => { vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://base.supabase.test"); projet().modele_id = "encadree-fermeture" })
+
+  it("trop lourde ou absente : refusée avec sa raison ; légère : acceptée ; stockage en panne : la saisie passe", async () => {
+    banc.session = ALICE
+    banc.fichiers.set(`alice/${NOM}`, Buffer.alloc(6 * 1024 * 1024 + 1))
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringContaining("trop lourde") })
+    banc.fichiers.delete(`alice/${NOM}`)
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringContaining("plus dans vos photos") })
+    expect(projet().faits.photo ?? "").toBe("")
+    banc.stockageEnPanne = true
+    expect(await choisirPhotoEtQr(P, 1, { photo: IMPORT, attestation: true }), "panne : le fichier dira sa raison à la fabrication").toMatchObject({ ok: true, projet: { version: 2 } })
+    banc.stockageEnPanne = false
+    banc.fichiers.set(`alice/${NOM}`, Buffer.from("JPEG"))
+    expect(await choisirPhotoEtQr(P, 2, { photo: "" })).toMatchObject({ ok: true })
+    expect(await choisirPhotoEtQr(P, 3, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 4, faits: { photo: IMPORT } } })
+  })
+
+  it("revenir à une version dont la photo importée a été retirée : refusé, la phrase le dit", async () => {
+    banc.session = ALICE
+    const depart = { modele_id: "encadree-fermeture", faits: { ...projet().faits, photo: IMPORT, photo_droits: IMPORT }, retouches: {}, attestation: true }
+    expect(await restaurerEtat(P, 1, depart)).toMatchObject({ ok: false, phrase: expect.stringContaining("plus dans vos photos") })
+    banc.fichiers.set(`alice/${NOM}`, Buffer.from("JPEG"))
+    expect(await restaurerEtat(P, 1, depart)).toMatchObject({ ok: true, projet: { faits: { photo: IMPORT } } })
   })
 })
 

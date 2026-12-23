@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { cheminDImport, estUnNomDImport, photoImportee, raisonDeRefus, tailleDImport } from "./photoImportee"
+import { cheminDImport, estUnNomDImport, photoImportee, raisonDeRefus, refusDuPoidsImporte, tailleDImport } from "./photoImportee"
 
 const STOCK = "https://base.supabase.test/storage/v1/object/public/page-assets/"
 const ALICE = "11111111-1111-4111-8111-111111111111"
@@ -56,5 +56,18 @@ describe("photo importée : le fichier envoyé", () => {
     expect(raisonDeRefus({ type: "application/pdf", size: 2000 })).toMatch(/photo/)
     expect(raisonDeRefus({ type: "image/jpeg", size: 0 })).toMatch(/vide/)
     expect(raisonDeRefus({ type: "image/jpeg", size: 40 * 1024 * 1024 })).toMatch(/lourde/)
+  })
+})
+
+describe("G2 — refusDuPoidsImporte (le poids relu par le serveur)", () => {
+  const N = "studio-1797346800000-k3j9x2ab.jpg"
+  it("absente, vide, trop lourde : refusée ; légère ou poids inconnu : acceptée ; stockage injoignable : la saisie passe", () => {
+    expect(refusDuPoidsImporte(null, N, 100)).toBeNull()
+    expect(refusDuPoidsImporte([], N, 100)).toMatch(/plus dans vos photos/)
+    expect(refusDuPoidsImporte([{ name: "autre.jpg", metadata: { size: 1 } }], N, 100)).toMatch(/plus dans vos photos/)
+    expect(refusDuPoidsImporte([{ name: N, metadata: { size: 0 } }], N, 100)).toMatch(/vide/)
+    expect(refusDuPoidsImporte([{ name: N, metadata: { size: 6 * 1024 * 1024 + 1 } }], N, 6 * 1024 * 1024)).toMatch(/trop lourde.*6 Mo/)
+    expect(refusDuPoidsImporte([{ name: N, metadata: { size: 100 } }], N, 100)).toBeNull()
+    expect(refusDuPoidsImporte([{ name: N, metadata: null }], N, 100)).toBeNull()
   })
 })
