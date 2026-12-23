@@ -13,6 +13,7 @@ import { createAdminClient, createServerSupabaseClient } from "@/lib/supabase/se
 import { accessibleOwnerIds } from "@/lib/team"
 import { accesAuStudio, type Acces } from "./acces"
 import { UUID } from "./identifiant"
+import { proprietaireDuStudio } from "./choixDeLEspace"
 
 export type Espace = {
   userId: string
@@ -48,12 +49,8 @@ export async function espaceStudio(proprietaireDemande?: string | null): Promise
   const { data: plans } = await admin.from("profiles").select("id, plan").in("id", ids)
   const planDe = new Map<string, string | null>((plans ?? []).map((p: any) => [p.id as string, (p.plan ?? null) as string | null]))
   const accesDe = new Map<string, Acces>([...planDe].map(([id, plan]) => [id, accesAuStudio(plan, process.env.STUDIO_ESSAI)]))
-  // Le Studio COMPLET d'abord (le sien, sinon celui d'un propriétaire dont on est membre) : l'essai de son
-  // propre compte ne doit pas cacher à un membre d'équipe le Studio de son propriétaire.
-  const avecStudio = [...accesDe].filter(([, a]) => a === "complet").map(([id]) => id)
-  let proprietaire = user.id
-  if (proprietaireDemande && ids.includes(proprietaireDemande)) proprietaire = proprietaireDemande
-  else if (!avecStudio.includes(user.id) && avecStudio.length) proprietaire = avecStudio[0]
+  // J11 : son espace d'abord, sinon le Studio complet d'une de ses équipes, toujours le même (choixDeLEspace.ts).
+  const proprietaire = proprietaireDuStudio(user.id, ids, accesDe, proprietaireDemande)
   const acces = accesDe.get(proprietaire) ?? accesAuStudio(null, process.env.STUDIO_ESSAI)
   return { userId: user.id, email: user.email ?? "", supabase, admin, proprietaire, acces: acces !== "aucun", essai: acces === "essai", plans: planDe }
 }
