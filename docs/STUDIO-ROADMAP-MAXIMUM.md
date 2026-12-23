@@ -278,7 +278,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 
 
 
-**A7 — Une annonce supprimée ne renaît plus quand la page change.** *(M, vous)*
+**A7 — Une annonce supprimée ne renaît plus quand la page change.** *(M, vous)* — **fait, v716** (« Ne plus suivre cette soirée » : trace gardée, marqueur `NON_SUIVIE`)
 
 - Constat : `actions.ts:468-481`, `moteur.ts:292-333` — supprimer une soirée venue de la page, puis corriger l'heure sur la page, recrée l'annonce.
 
@@ -628,7 +628,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**E7 — Gérer une annonce depuis la liste.** *(S, seul)* — **en partie, v622 et v625** (refus sous son bouton, « Supprimer » masqué sans le droit ; « dupliquer pour une autre date » fait en v625 ; reste « mettre de côté / reprendre », qui demande une règle pour le moteur)
+**E7 — Gérer une annonce depuis la liste.** *(S, seul)* — **en partie, v622 et v625** (refus sous son bouton, « Supprimer » masqué sans le droit ; « dupliquer pour une autre date » fait en v625 ; « mettre de côté / reprendre » fait en v712, `miseDeCote.ts`) — **fait**
 
 - Ajouter à la fenêtre « ⋯ » : mettre de côté / reprendre, et « Dupliquer pour une autre date » (la copie garde aujourd'hui l'ancienne date).
 
@@ -908,7 +908,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)* — **en partie, v656** (purge qui avance, suppression ligne d'abord ; restent les photos importées — règle à fixer — et les copies de publication, éteinte)
+**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)* — **en partie, v656** (purge qui avance, suppression ligne d'abord ; photos importées : 90 jours sans usage, v714, migration 20261224090000 à appliquer ; restent les copies de publication, éteinte)
 
 - Chaque enregistrement fait une version ; la purge retire 40 fichiers par jour, tous comptes confondus (`ecriture.ts:147`, `moteur.ts:701`).
 
@@ -926,7 +926,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**J11 — Le choix de l'espace pour un membre de plusieurs équipes.** *(M, vous)* `espace.ts:39-42` prend le premier. Décision : un sélecteur d'espace, ou une règle (la sienne d'abord).
+**J11 — Le choix de l'espace pour un membre de plusieurs équipes.** *(M, vous)* `espace.ts:39-42` prend le premier. Décision : un sélecteur d'espace, ou une règle (la sienne d'abord). — **fait, v711** (la sienne d'abord, puis toujours le même Studio d'équipe)
 
 
 
@@ -1152,9 +1152,9 @@ Les tailles sont des estimations de travail en autonomie, pas des engagements : 
 
 16. **J8 — Les photos importées** : les retirer seules au bout de combien de temps sans usage ? *Je recommande* 90 jours sans création ni version qui les porte (le gérant peut déjà les retirer à la main, v676).
 
-17. **K2 — Un QR d'affiche compte-t-il dans le quota** après suppression de l'annonce ? *Je recommande* non : il passe en pause et ne compte plus.
+17. **K2 — Un QR d'affiche compte-t-il dans le quota** après suppression de l'annonce ? *Je recommande* non : il passe en pause et ne compte plus. — **fait, v713**
 
-18. **K3 — L'essai avec filigrane** : durée et nombre d'annonces offertes. *Je recommande* 14 jours et 3 annonces.
+18. **K3 — L'essai avec filigrane** : durée et nombre d'annonces offertes. *Je recommande* 14 jours et 3 annonces. — **fait, v715** (`essai.ts`)
 
 19. **J11 — Un membre de plusieurs équipes** : sélecteur d'espace, ou « son espace d'abord » ? *Je recommande* la règle (simple), le sélecteur seulement si un vrai cas se présente.
 
