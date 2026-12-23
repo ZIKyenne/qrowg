@@ -45,7 +45,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
   }
 
   const rangee = (titre: string, nom: string, ids: PapierId[], attr: Record<string, string>) => (
-    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "var(--muted)", marginTop: -4 }}>
+    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 12, color: "var(--muted)", marginTop: 2 }}>
       {titre}
       {ids.map(p => (
         <LienGeste key={p} title={PAPIERS[p].aide} aria-label={`${nom} : ${PAPIERS[p].libelle}`} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
@@ -59,7 +59,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
   const petit = { fontSize: 12, color: "var(--muted)", marginTop: -4 }
   return (
     <>
-      <span role="group" aria-label="Qui imprime ?" data-qui-imprime style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", ...petit }}>
+      <span role="group" aria-label="Qui imprime ?" data-qui-imprime style={{ display: "flex", gap: "8px 12px", alignItems: "center", flexWrap: "wrap", ...petit }}>
         Qui imprime ?
         {(["moi", "imprimeur"] as const).map(q => (
           <LienGeste key={q} aria-pressed={qui === q} disabled={enCours !== null} onClick={() => { setQui(q); setDit(null) }}

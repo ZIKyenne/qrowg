@@ -58,11 +58,11 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
             <span>{f.personnalisee ? "Votre légende." : "Légende proposée : modifiez-la librement."}{faits.mention && f.personnalisee && !f.perimee && !saisie.includes(faits.mention.trim()) ? " La mention sanitaire est ajoutée à la fin." : ""}</span>
             <span style={{ whiteSpace: "nowrap" }}><span aria-hidden>{saisie.length} / {LEGENDE_MAX}</span><span className="sr-only">{saisie.length} signes sur {LEGENDE_MAX}</span></span>
           </div>
-          <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+          <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ fontSize: 12, color: "var(--muted)" }}>Repartir de :</span>
             {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => remplacer(v.texte)}>{v.nom}</button>)}
           </div>
-          <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+          <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             {mots.map(m => {
               const mis = aLeMotDiese(saisie, m)
               return <button key={m} type="button" aria-pressed={mis} data-mot={m} style={{ ...PASTILLE, ...(mis ? { borderColor: "currentColor", fontWeight: 600 } : {}) }} onClick={() => ecrire(basculerMotDiese(saisie, m))}>{m}</button>

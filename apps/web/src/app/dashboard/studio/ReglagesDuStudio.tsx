@@ -94,7 +94,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   const basculer = (u: Usage, f: FormatId, v: boolean) => setP({ ...p, formats: { ...p.formats, [u]: v ? [...(p.formats[u] ?? []), f] : (p.formats[u] ?? []).filter(x => x !== f) } })
   // Formats en pastilles cochables (des interrupteurs pleine taille doublaient la hauteur).
   const formats = (u: Usage) => (
-    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 4, flexWrap: "wrap" }}>
+    <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 8, flexWrap: "wrap" }}>
       <legend className="sr-only">Formats préparés · {LIBELLE_USAGE[u]}</legend>
       {formatsDe(u).map(f => {
         const actif = (p.formats[u] ?? []).includes(f)

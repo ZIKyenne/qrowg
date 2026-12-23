@@ -254,7 +254,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
   const haute = formatVu === "story" || formatVu === "rappel"
   const vueApercu = (dansLaFeuille: boolean) => m && formatVu && (
     <div {...(dansLaFeuille ? {} : { id: "apercu-creer", tabIndex: -1, "aria-label": "Aperçu", ref: refApercu })} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, position: compact ? undefined : "sticky", top: 16, outline: "none" }}>
-      <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+      <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
       <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={dansLaFeuille ? (haute ? 220 : 300) : compact ? (haute ? 150 : 220) : (haute ? 250 : 320)} />
@@ -308,7 +308,7 @@ export function Creer({ pages, pageSuivie, pageChoisie, onChoisirPage, identite:
             </button>
           )}
           {annonce.page && annonce.main && pages.length > 0 && (
-            <div role="radiogroup" aria-label="Source de l'annonce" onKeyDown={auClavierDuChoix(SOURCES, sourceEffective, v => { setSource(v as "page" | "main"); setRefus("") })} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
+            <div role="radiogroup" aria-label="Source de l'annonce" onKeyDown={auClavierDuChoix(SOURCES, sourceEffective, v => { setSource(v as "page" | "main"); setRefus("") })} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
               {([["page", "Depuis ma page"], ["main", "Saisir l'annonce"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} data-choix-id={v} tabIndex={arretDuChoix(SOURCES, sourceEffective, v)} onClick={() => { setSource(v); setRefus("") }}
                   style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "rgba(201,168,76,0.16)" : "transparent", border: sourceEffective === v ? "1px solid rgba(201,168,76,0.7)" : "1px solid transparent" }}>{l}</button>

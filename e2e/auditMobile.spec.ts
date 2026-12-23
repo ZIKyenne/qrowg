@@ -118,7 +118,8 @@ const DOSSIER = process.env.RELEVE_DOSSIER || "audit-mobile"
 
 /** Le relevé, exécuté DANS la page. Tout est mesuré, rien n'est deviné. */
 async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "hauteur" | "statut">> {
-  return page.evaluate(() => {
+  // RELEVE_DETAIL=1 : chaque voisin trop proche est nommé (sinon les trois premiers), pour corriger sans deviner.
+  return page.evaluate((detail: boolean) => {
     const PLANCHER_HAUTEUR = 44   // `--cible-pouce`, la règle que le produit s'impose
     const PLANCHER_LARGEUR = 24   // WCAG 2.5.8, plancher absolu
     const PLANCHER_TEXTE = 13     // minimum retenu par l'audit mobile de juillet
@@ -138,6 +139,8 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
     const visible = (el: Element): boolean => {
       const r = el.getBoundingClientRect()
       if (r.width === 0 || r.height === 0) return false
+      // Le contenu d'un <details> fermé a des boîtes mais ne se voit pas (ni ne se touche) : checkVisibility le dit.
+      if (typeof (el as HTMLElement).checkVisibility === "function" && !(el as HTMLElement).checkVisibility()) return false
       const s = getComputedStyle(el)
       return s.visibility !== "hidden" && s.display !== "none" && s.opacity !== "0"
     }
@@ -299,7 +302,7 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
         if (dx === 0 && a.height >= 44 && b.height >= 44 && a.width >= 44 && b.width >= 44) continue
         if (dx < 8 && dy < 8 && (dx > 0 || dy > 0)) {
           voisinsTropProches++
-          if (voisinsTropProches <= 3) soucis.push({ quoi: "voisinage", ou: boites[i].nom, detail: `à ${Math.round(Math.max(dx, dy))}px de ${boites[j].nom}` })
+          if (detail || voisinsTropProches <= 3) soucis.push({ quoi: "voisinage", ou: boites[i].nom, detail: `à ${Math.round(Math.max(dx, dy))}px de ${boites[j].nom}` })
         }
       }
     }
@@ -325,7 +328,7 @@ async function mesurer(page: Page): Promise<Omit<Releve, "route" | "largeur" | "
       textesPetits, textesMinuscules, textesCourts, corpsTropPetit,
       defilementsImbriques, fixesSansSafeArea, voisinsTropProches, soucis,
     }
-  })
+  }, !!process.env.RELEVE_DETAIL)
 }
 
 const releves: Releve[] = []

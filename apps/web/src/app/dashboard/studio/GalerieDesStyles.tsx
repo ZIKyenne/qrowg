@@ -147,7 +147,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           <Button size="sm" variant="ghost" onClick={() => setCherche("")}>Voir tous les styles</Button>
         </p>
       )}
-      {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtre, setFiltre)} style={{ display: "flex", gap: 4, overflowX: "auto", scrollbarWidth: "none" }}>
+      {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtre, setFiltre)} style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none" }}>
         {ambiances.map(a => {
           const n = a === "Tous" ? COLLECTIONS.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
           const actif = filtre === a
@@ -225,13 +225,13 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>{raison.startsWith("De saison") ? raison : `Conseillé pour votre page · ${raison}`}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
-        <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
+        <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
           {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "secondary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>
         {compact && fVu ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
             {formats.length > 1 && (
-              <div role="group" aria-label="Format" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+              <div role="group" aria-label="Format" style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
                 {formats.map(f => <Button key={f} size="sm" variant={fVu === f ? "secondary" : "ghost"} aria-pressed={fVu === f} onClick={() => setFormatVu(f)}>{FORMATS[f].libelle}</Button>)}
               </div>
             )}

@@ -395,7 +395,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             const s = frise.find(x => x.c.usage === "soiree")
             return s ? <span style={{ color: MUTED, fontWeight: 400 }}> · Prochaine soirée · {jourEcrit(s.jour).split(" ")[0]} {jourCourt(s.jour).split(" ").slice(1).join(" ")}</span> : null
           })()}</h2>
-          <ol style={{ margin: 0, padding: "0 0 4px", listStyle: "none", display: "flex", gap: 6, overflowX: "auto", scrollbarWidth: "thin" }}>
+          <ol style={{ margin: 0, padding: "0 0 4px", listStyle: "none", display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "thin" }}>
             {frise.map(({ c, jour, dans }) => (
               <li key={c.id} style={{ flex: "0 0 auto" }}>
                 <Link href={`/dashboard/studio/${c.id}`} className="qd-carte" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left", gap: 2, padding: "7px 10px", width: 172, color: "var(--ink)", textDecoration: "none" }}>
