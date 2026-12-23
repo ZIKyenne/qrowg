@@ -6,6 +6,7 @@ import { menuTabsViewModel } from "../../models/menuTabs"
 import { MenuItemList } from "../../primitives/MenuItemList"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
+import { textOn } from "../../models/layoutStyle"
 
 // Grande carte à onglets : barre d'onglets (sections) + produits de l'onglet actif. Compact pour les
 // gros menus. Taille de texte + densité + colonnes pilotées par le modèle. Mode « repliable » : le
@@ -35,7 +36,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
           return (
             <button key={s.i} role="tab" aria-selected={on} onClick={() => setActive(i)}
               style={{ scrollSnapAlign: "start", flexShrink: 0, minHeight: 44, display: "inline-flex", alignItems: "center", padding: "7px 14px", borderRadius: 999, cursor: "pointer", fontFamily: FONT_B, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", transition: "background .15s, color .15s",
-                background: on ? G : "rgba(255,255,255,0.05)", color: on ? "#080808" : TEXT, border: on ? `1px solid ${G}` : "1px solid rgba(255,255,255,0.1)" }}>
+                background: on ? G : "rgba(255,255,255,0.05)", color: on ? textOn(G) : TEXT, border: on ? `1px solid ${G}` : "1px solid rgba(255,255,255,0.1)" }}>
               {s.title}{s.items.length > 0 && <span style={{ opacity: 0.6, marginLeft: 6, fontWeight: 600 }}>{s.items.length}</span>}
             </button>
           )

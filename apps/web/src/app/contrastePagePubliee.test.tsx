@@ -27,9 +27,9 @@ const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
 describe("le navigateur n'a plus son mot à dire sur la couleur des liens", () => {
   it("la page publiée fait hériter tout lien qui n'a pas choisi sa couleur", () => {
     const pc = lire("[slug]/PublicPageClient.tsx")
-    expect(pc).toContain(".qf-public a { color: inherit; }")
+    expect(pc).toContain(":where(.qf-public) a { color: inherit; }")
     // et la règle est bien dans la feuille de la page publique, pas ailleurs
-    expect(pc.indexOf(".qf-public a { color: inherit; }")).toBeGreaterThan(pc.indexOf("<style>"))
+    expect(pc.indexOf(":where(.qf-public) a { color: inherit; }")).toBeGreaterThan(pc.indexOf("<style>"))
   })
 })
 

@@ -260,8 +260,12 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
            le client n'a pas choisie. Le lien hérite donc de son parent par défaut ;
            les blocs qui veulent une couleur la posent, et gagnent (spécificité).
            Relevé du 11 septembre : liens de streaming, liens favoris et réseaux
-           sociaux sortaient en bleu de navigateur sur les 34 pages de démonstration. */
-        .qf-public a { color: inherit; }
+           sociaux sortaient en bleu de navigateur sur les 34 pages de démonstration.
+           v690 : sous :where(), la règle ne pèse plus qu'un élément (0,0,1). Écrite
+           « .qf-public a » (0,1,1), elle battait toute CLASSE de couleur posée sur un
+           lien (.reseau-bouton : « Appeler », « Envoyer un SMS » à 1,02 : 1 sur les
+           thèmes clairs) ; le bleu du navigateur, lui, perd toujours devant l'auteur. */
+        :where(.qf-public) a { color: inherit; }
         a:active { opacity: 0.75; }
         a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [role="slider"]:focus-visible { outline: 2px solid ${theme.primary}; outline-offset: 2px; border-radius: 4px; }
         @media (max-width: 640px) {
