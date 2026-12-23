@@ -160,7 +160,7 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
       <div style={{ pointerEvents: 'auto', padding: '6px 8px', paddingBottom: 'max(8px, env(safe-area-inset-bottom))', background: 'var(--bg)', borderTop: '1px solid var(--line)' }}>
         {/* `repeat(${n})` : l'invité a 4 onglets ; avec 5 colonnes fixes, la tuile
             active ne tombait plus sous l'icône. */}
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 4 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 8 }}>
           {TABS.map((tab, i) => {
             const isActive = i === active && !tab.create
             const TabIcon = tab.icon

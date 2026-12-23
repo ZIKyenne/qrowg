@@ -137,7 +137,7 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
             )}
             {studio && typeof studio === "object" && studio.parcours && <Parcours p={studio.parcours} />}
             {studio && typeof studio === "object" && studio.semaines && <ParSemaine semaines={studio.semaines} />}
-            <p style={{ margin: "8px 0 0", fontSize: 12.5, color: MUTED }}>Le coût est donné en ressources, pas en euros : multipliez par le tarif d&apos;hébergement du moment. Aucun contenu d&apos;annonce n&apos;est enregistré.</p>
+            <p style={{ margin: "8px 0 0", fontSize: 13, color: MUTED }}>Le coût est donné en ressources, pas en euros : multipliez par le tarif d&apos;hébergement du moment. Aucun contenu d&apos;annonce n&apos;est enregistré.</p>
           </section>
 
           <section className="qd-carte" aria-labelledby="t-non" style={{ padding: 16 }}>

@@ -133,11 +133,11 @@ export default function ImageCropModal({ file, onCancel, onConfirm, initialAspec
         <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "13px 2px 10px" }}>
           <ZoomIn size={16} color={MUTED} />
           <input type="range" min={1} max={3} step={0.01} value={zoom} onChange={e => setZoom(Number(e.target.value))}
-            aria-label="Zoom" style={{ flex: 1, accentColor: G }} />
+            aria-label="Zoom" style={{ flex: 1, height: 44, margin: 0, accentColor: G }} />
         </div>
 
         {/* Ratios */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           {CROP_ASPECTS.map(a => {
             const active = a.key === aspectKey
             return (

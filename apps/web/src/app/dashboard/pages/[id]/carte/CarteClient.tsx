@@ -243,7 +243,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
       ) : (
         <>
           {/* Deux gestes, deux modes : pas de bouton dans un bouton sur chaque ligne. */}
-          <div role="group" aria-label="Ce que je modifie" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(128px, 1fr))", gap: 4, padding: 4, margin: "0 0 12px", borderRadius: 12, background: "var(--surface-2)" }}>
+          <div role="group" aria-label="Ce que je modifie" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(128px, 1fr))", gap: 8, padding: 4, margin: "0 0 12px", borderRadius: 12, background: "var(--surface-2)" }}>
             {([["dispo", "Disponibilité"], ["prix", "Prix"], ["modifier", "Modifier"], ["allergenes", "Allergènes"]] as [Mode, string][]).map(([m, l]) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
                 style={{ minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",

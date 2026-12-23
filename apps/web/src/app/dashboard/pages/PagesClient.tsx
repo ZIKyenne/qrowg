@@ -104,7 +104,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
       ) : (
         <section className="qd-carte" aria-label="Liste de mes pages">
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", padding: "14px 16px", borderBottom: "1px solid var(--qd-line-fine, var(--line))" }}>
-            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: 4 }}>
+            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: 8 }}>
               {FILTRES.map(f => (
                 <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
                   style={{ minHeight: 44, padding: "0 14px", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
@@ -164,7 +164,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                     {/* Mobile : une rangée de trois — deux gestes et « Plus » (relevé du
                         16 nov. : six boutons faisaient deux rangées pleines par page). */}
                     <div style={isMobile
-                      ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, width: "100%" }
+                      ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, width: "100%" }
                       : { display: "flex", gap: 4, flexWrap: "wrap" }}>
                       {(() => {
                         const bouton = (a: ActionDePage) => {
@@ -199,7 +199,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                             </button>
                           )}
                           {autres.length > 0 && ouvert && (
-                            <div id={idAutres} style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6 }}>
+                            <div id={idAutres} style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
                               {autres.map(bouton)}
                             </div>
                           )}

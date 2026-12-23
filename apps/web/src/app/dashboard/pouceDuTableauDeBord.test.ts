@@ -1,0 +1,36 @@
+// v695 — relevé mobile de 14 bancs qu'il ne couvrait pas : commandes voisines
+// à 4-6 px (Mes pages, Ma carte, recadrage, barre du bas), curseur de zoom de
+// 16 px de haut, deux textes longs sous 13 px. Ce garde empêche leur retour.
+
+import { describe, it, expect } from "vitest"
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+
+const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
+
+describe("tableau de bord au pouce (relevé v695)", () => {
+  it("Mes pages : filtres et actions mobiles à 8 px", () => {
+    const src = lire("pages/PagesClient.tsx")
+    expect(src).toContain('aria-label="Filtrer par état" style={{ display: "flex", gap: 8 }}')
+    expect(src).not.toMatch(/repeat\(3, minmax\(0, 1fr\)\)", gap: 6/)
+  })
+
+  it("Ma carte : les quatre modes à 8 px", () => {
+    expect(lire("pages/[id]/carte/CarteClient.tsx")).toContain('minmax(128px, 1fr))", gap: 8, padding: 4')
+  })
+
+  it("recadrage : formats à 8 px, curseur de zoom de 44 px", () => {
+    const src = lire("builder/ImageCropModal.tsx")
+    expect(src).toContain('flexWrap: "wrap", gap: 8, marginBottom: 14')
+    expect(src).toContain('aria-label="Zoom" style={{ flex: 1, height: 44')
+  })
+
+  it("barre du bas : onglets à 8 px", () => {
+    expect(readFileSync(join(__dirname, "../../components/MobileNav.tsx"), "utf8")).toContain("repeat(${n}, 1fr)`, gap: 8 }")
+  })
+
+  it("coller sa carte et pilotage : textes longs à 13 px", () => {
+    expect(lire("pages/[id]/carte/coller/ColleClient.tsx")).toContain('fontSize: 13, color: MUTED, textAlign: "center" }}>Elle se range')
+    expect(lire("pilotage/PilotageVue.tsx")).toContain('fontSize: 13, color: MUTED }}>Le coût est donné')
+  })
+})
