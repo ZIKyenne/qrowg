@@ -398,6 +398,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v677 — Studio M6 : le banc de lisibilité des visuels, en cliquet** (fait en autonomie). Le banc de H5 ne regardait que le post et la story, et ne demandait qu'un progrès relatif. Il couvre maintenant les six formats (story, story rappel, post, A4, carré, écran 16:9), sur les 80 styles et les annonces denses. Pour chaque format, il plafonne le nombre d'informations utiles sous 24 px (ramenés à 1080) : story 88, rappel 0, post 62, A4 82, carré 447, écran 122. Ces plafonds ne peuvent que baisser, et un format nouveau doit recevoir le sien. Le tout tourne en 8 secondes. Le carré concentre le problème : 312 de ses 447 cas sont les noms et prix des plats d'un menu dense, qui ne tient pas à 24 px sur un carré. Décider combien de plats un carré peut montrer (ou qu'il renvoie à la carte complète) est un choix de contenu, à faire.
 
+**v678 — Studio D5, suite : les textes du Studio à 13 px au moins** (fait en autonomie). 28 textes de l'interface du Studio étaient à 12 ou 12,5 px : aides sous les champs, compteurs, choix des papiers, galerie des styles, réglages, panneau Publier. Ils passent à 13 px. Le relevé mobile des 48 vues du Studio reste propre : aucun débordement, aucune cible ni texte trop petit. Deux choses restent : le `Badge` partagé, à 11 px, qui se décide pour toute l'application et pas pour le Studio seul ; et la légende des zones Instagram posée sur l'aperçu, qui n'est lue par aucun lecteur d'écran.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.

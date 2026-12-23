@@ -271,7 +271,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 - Constat : `EditeurStudio.tsx:420-436` — la feuille de partage est appelée après un téléchargement et une écriture au presse-papiers ; l'autorisation du geste peut avoir expiré.
 - Correction : précharger le fichier dès qu'il est prêt, pour que le toucher appelle le partage directement.
 
-**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)* — **en partie, v659-660** (fondu de bord, format ramené en vue ; les textes à 13 px au moins — `Badge` compris — touchent toute l'application : non faits)
+**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)* — **fait pour le Studio, v659-660 + v678** (fondu de bord, format ramené en vue ; textes du Studio à 13 px au moins en v678 ; reste le `Badge` partagé à 11 px, qui touche toute l'application)
 - `EditeurStudio.tsx:454-457` : fondu de bord, format actif ramené en vue. Textes de l'interface à 13 px au moins (aujourd'hui 11 et 12 px à plusieurs endroits, badges compris : `Badge.tsx:19`).
 
 **D6 — Le clavier ne cache plus l'état.** *(S, seul)* — **fait, v660** (à essayer sur téléphone)
