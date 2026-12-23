@@ -292,6 +292,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     // Premier écran d'un abonné : ce que fait le Studio, en trois temps, et à
     // quoi ressemblera SON annonce (son style, ses couleurs) — pas une phrase seule.
     const exemple = modeleSoiree && modele(modeleSoiree, "soiree") ? modeleSoiree : modelesDeLUsage("soiree")[0].id
+    const soireesSansAnnonce = manques.filter(m => m.quoi === "soirees")
     const etapes = [
       ["Annoncez sur votre page", "Une soirée, une fermeture, vos horaires : ajoutez-les à votre page, puis publiez."],
       ["Le Studio prépare vos visuels", "Story, post et affiche A4, à votre style, avec les vraies dates de votre page."],
@@ -303,6 +304,13 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       <div className="qd-carte" style={{ padding: 16, display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
         <div style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 12 }}>
           <h2 style={{ margin: 0, fontSize: 18 }}>Vos premières annonces arrivent ici</h2>
+          {/* C3 (v667) : la page annonce déjà des soirées sans visuel — c'est par là qu'on commence. */}
+          {soireesSansAnnonce.length > 0 && (
+            <p role="note" data-soirees-de-la-page style={{ margin: 0, fontSize: 14, display: "flex", gap: "4px 10px", alignItems: "center", flexWrap: "wrap" }}>
+              <span>{soireesSansAnnonce.length === 1 ? `Votre page annonce déjà « ${soireesSansAnnonce[0].titre} ».` : `Votre page annonce déjà ${soireesSansAnnonce.length} soirées, dont « ${soireesSansAnnonce[0].titre} ».`}</span>
+              <Button size="sm" onClick={onCreer}>{soireesSansAnnonce.length === 1 ? "Préparer son annonce" : "Préparer leurs annonces"}</Button>
+            </p>
+          )}
           <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
             {etapes.map(([t, d], i) => (
               <li key={t} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
