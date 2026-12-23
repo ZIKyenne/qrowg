@@ -474,10 +474,10 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 | Drapeau | Ce qui manque dans le code | Ce qui manque de votre côté |
 |---|---|---|
-| `STUDIO_ENVOI` (récapitulatif par e-mail) | Un double clic peut lancer deux envois (`envoiDuRecap.ts:145`) ; un envoi groupé coupé reste « en cours » pour toujours (`:197-213`) ; J7 | Un essai réel des pièces jointes (8 Mo) et du lien de désabonnement ; votre accord |
-| `STUDIO_QR_TIRAGE` (un QR par affiche) | **Supprimer une page qui a un tirage échouerait** (`20261218090000_studio_tirages.sql:26`, contrainte `restrict`) **[à vérifier en base]** ; l'aperçu montre le QR de la page alors que le fichier porte celui du tirage ; au plafond de QR, l'affiche retombe sur le QR de la page sans le dire | Appliquer la migration (après correction de la contrainte) ; dire si un QR d'affiche compte dans le quota après suppression de l'annonce |
+| `STUDIO_ENVOI` (récapitulatif par e-mail) | ~~Un double clic peut lancer deux envois ; un envoi groupé coupé reste « en cours » pour toujours~~ **corrigés, v682** (début d'envoi noté, reprise réclamée une fois, envoi coupé rendu au message groupé le matin) ; J7 | Un essai réel des pièces jointes (8 Mo) et du lien de désabonnement ; votre accord |
+| `STUDIO_QR_TIRAGE` (un QR par affiche) | ~~Supprimer une page qui a un tirage échouerait ; l'aperçu montre le QR de la page ; au plafond, le repli n'est pas dit~~ **corrigés, v683** (contrainte en `cascade` + migration `20261223090000` rejouable ; aperçu au QR du tirage ; phrase « porte le QR de votre page ») | Appliquer `20261218090000` puis `20261223090000` ; dire si un QR d'affiche compte dans le quota après suppression de l'annonce |
 | `STUDIO_ESSAI` (essai avec filigrane) | L'essai n'a ni durée ni plafond d'annonces ; dépend de J1, J8 et du plafond de débit (qui repose sur Upstash : sans ses deux variables, il ne plafonne presque rien **[à vérifier]**) | La durée de l'essai, le nombre d'annonces offertes |
-| `STUDIO_PUBLICATION` (Instagram sur clic) | Aucun appel réel n'a jamais été fait ; un jeton expiré n'est signalé à personne ; la copie JPEG est retirée alors qu'Instagram est encore « en cours » ; le pire cas dépasse 60 s ; les messages d'Instagram remontent en anglais | L'application Meta, sa revue, votre accord explicite pour le lot B |
+| `STUDIO_PUBLICATION` (Instagram sur clic) | Aucun appel réel n'a jamais été fait ; ~~jeton expiré non signalé, copie retirée trop tôt, pire cas au-delà de 60 s, messages en anglais~~ **corrigés, v684** (compte noté expiré, copie gardée pendant la préparation, budget de 45 s, refus traduits — codes à confirmer au lot B) | L'application Meta, sa revue, votre accord explicite pour le lot B |
 
 ---
 
