@@ -22,6 +22,7 @@ import type { Usage } from "../changements"
 import { LIGNES_DE_MENU } from "../champs"
 
 // Le vocabulaire d'un style (ses types, les places et les rendus de la photo) vit dans theme.ts depuis v579.
+import { ECHELLE_MAX, ECHELLE_MAX_STORY, REMPLISSAGE_STORY, MARGE_Y_STORY, COTE_DU_LOGO, ELAN_MAX, REMPLISSAGE_ECARTE, ECHELLE_MAX_COLONNES, PLANCHER_DES_BLOCS } from "./reglagesDeComposition"
 import { LIBELLES, LIBELLES_DE } from "./libelles"
 import { DEBORD_DU_MENU, MENU_EN_DEUX, PART_MIN_DES_PLATS, ELAN_DU_MENU, LIGNES_DU_PLAT, HEURE_COTE_A_COTE } from "./listeALEcran"
 import { PLACES_DE_PHOTO, type PlaceDePhoto, type RoleTexte, type StyleTexte, type Boite, type Theme } from "./theme"
@@ -30,26 +31,6 @@ export type { PlaceDePhoto, RoleTexte, StyleTexte, Boite, CtxDecor, Ambiance, Th
 import { CONTENU, APRES_LISTE, EN_LISTE, RAPPEL, AVEC_PHOTO, type Ligne } from "./lignesDuContenu"
 export { CONTENU } from "./lignesDuContenu"
 
-
-/** Agrandissement maximal d'une composition courte. */
-const ECHELLE_MAX = 1.55
-/** La story est haute : sa composition peut grandir davantage, et remplir presque toute la zone sûre. */
-const ECHELLE_MAX_STORY = 2
-const REMPLISSAGE_STORY = 0.94
-const MARGE_Y_STORY = 0.012
-/** Côté du logo dans le pied, en fraction de la largeur. */
-const COTE_DU_LOGO: Partial<Record<FormatId, number>> = { story: 0.13, rappel: 0.13, post: 0.11, a4: 0.1, carre: 0.11 }
-/** Jusqu'où le titre seul peut grandir quand la composition laisse de la hauteur. */
-const ELAN_MAX = 1.8
-/** Une mise en page écartée ne remplit pas tout : le vide sépare la tête du reste. */
-const REMPLISSAGE_ECARTE = 0.84
-const ECHELLE_MAX_COLONNES = 1.25
-/**
- * Jusqu'où un bloc à taille propre (macaron, tuile, médaillon, pictogramme) suit la réduction
- * de la composition. Trop haut, il ne cède rien : c'est le titre qui rapetisse à sa place
- * (vu sur « Suisse » avec une photo de bord à bord, v518).
- */
-const PLANCHER_DES_BLOCS = 0.5
 
 /** Tailles plancher du pied, en fraction de la largeur (formats écran). */
 export const NOM_MIN = 0.028
