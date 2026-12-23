@@ -437,7 +437,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 ### Étape J — Performance et robustesse du serveur
 
-**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée, v643 pour les rendus par appel (budget de 40 s, le reste à l'ouverture)** **vérifié le 23 déc.** : les neuf points d'entrée qui fabriquent des fichiers déclarent 60 s (pages du Studio, actions, cron de reprise) ; `/api/studio/fichier` ne fait que servir un fichier déjà fait. Le réglage par défaut du projet ne s'applique donc à aucun rendu.
+**J1 — Une durée déclarée partout où l'on rend des fichiers.** *(S, seul)* — **fait, v608 pour la durée, v643 pour les rendus par appel (budget de 40 s, le reste à l'ouverture)** **vérifié le 23 déc.** : tout ce qui fabrique des fichiers vit sous un segment qui déclare 60 s (les deux pages du Studio pour leurs actions, le cron de reprise) ; `/api/studio/fichier` ne fait que servir un fichier déjà fait. Le réglage par défaut du projet ne s'applique donc à aucun rendu.
 - `maxDuration = 60` n'existe que sur la page d'une annonce et le cron. « Préparer depuis ma page » (cinq soirées × quatre formats = vingt rendus) part de l'accueil, sans durée déclarée. Une coupure laisse la tâche « en cours » dix minutes, sans message.
 - Correction : déclarer la durée ; borner le nombre de rendus par appel et laisser la suite à la reprise.
 
