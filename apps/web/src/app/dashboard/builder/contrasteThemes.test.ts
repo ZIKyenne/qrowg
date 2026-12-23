@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
+import { PRESET_THEMES as PRESET_THEMES_LUS } from "./editorPresets"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE TEXTE DOIT SE DÉTACHER DE SON FOND — DANS TOUS LES THÈMES
@@ -56,7 +57,9 @@ function themesDe(fichier: string, cleFond: string): Theme[] {
   return out
 }
 
-const REGISTRES: [string, string][] = [["page-templates.ts", "bg"], ["editorPresets.ts", "bg"], ["templatesStudio.ts", "bg"]]
+// `themesDePageSignature.ts` (v707a) : les thèmes « Signature QRowg » sortis d'editorPresets.ts — un registre
+// oublié ici sortirait de la règle sans bruit, puisque le compte d'editorPresets.ts restait au-dessus de 152.
+const REGISTRES: [string, string][] = [["page-templates.ts", "bg"], ["editorPresets.ts", "bg"], ["themesDePageSignature.ts", "bg"], ["templatesStudio.ts", "bg"]]
 const TOUS = REGISTRES.flatMap(([f, k]) => themesDe(f, k))
 
 // ── Les thèmes de l'éditeur (point 6, lots 1 et 2 — 25 nov.) ──
@@ -140,8 +143,10 @@ describe("contraste des thèmes (WCAG AA, texte normal)", () => {
 
   it("les 152 thèmes de l'éditeur sont tous lus — aucun n'échappe à la règle", () => {
     // Un thème dont une couleur n'est pas en hex sortirait du compte sans bruit.
-    const editeur = themesDe("editorPresets.ts", "bg")
-    expect(editeur.length).toBeGreaterThanOrEqual(152)
+    const editeur = [...themesDe("editorPresets.ts", "bg"), ...themesDe("themesDePageSignature.ts", "bg")]
+    expect(editeur.length).toBeGreaterThanOrEqual(152 + 24)
+    // Chaque thème du registre de l'éditeur est lu ici : ni plus, ni moins.
+    expect(editeur.length).toBe(Object.keys(PRESET_THEMES_LUS).length)
     expect(new Set(editeur.map(t => t.nom)).size).toBe(editeur.length)
   })
 
