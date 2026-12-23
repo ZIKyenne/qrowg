@@ -15,6 +15,7 @@ import { noterPassage } from "@/lib/journalCron"
 import { envDeLaPublication, prolongerLesJetons } from "@/lib/studio/publication"
 import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre, signaler } from "@/lib/studio/moteur"
 import { passerLeCron, resumeDuPassage } from "@/lib/studio/passageDuCron"
+import { purgerPhotosImportees } from "@/lib/studio/purgeDesPhotos"
 
 const TACHE = "cron/studio-reprise" as const
 export const maxDuration = 60
@@ -29,7 +30,9 @@ export async function GET(req: NextRequest) {
     const b = await passerLeCron({
       // v538 : les récapitulatifs retenus la veille, en un message par compte (rien si STUDIO_ENVOI est éteint).
       recaps: () => recapsGroupes(admin, new Date(), env, { max: 10 }),
-      purge: () => purgerAnciensFichiers(admin, new Date()),
+      // J8 : les fichiers des versions remplacées, puis les photos importées que plus rien ne porte depuis 90 jours
+      // (inerte tant que la fonction `studio_photos_utilisees` n'est pas en base).
+      purge: async () => (await purgerAnciensFichiers(admin, new Date())) + (await purgerPhotosImportees(admin, new Date()).then(p => p.retirees, () => 0)),
       // v543 : les connexions Instagram proches de l'échéance (rien si STUDIO_PUBLICATION est éteint).
       jetons: () => prolongerLesJetons(admin, new Date(), envDeLaPublication()),
       // v536 : le programme du mois suivant.
