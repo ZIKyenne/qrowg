@@ -277,7 +277,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 **D6 — Le clavier ne cache plus l'état.** *(S, seul)* — **fait, v660** (à essayer sur téléphone)
 - `EditeurStudio.tsx:519-521, 532, 582` : la barre du bas, seul endroit où l'on lit « Enregistré », disparaît quand le clavier est ouvert ; l'alerte de refus est en haut, hors écran. Réglé par l'indicateur de B5 et par des toasts.
 
-**D7 — Les réglages et « Créer » sur téléphone.** *(M, seul)*
+**D7 — Les réglages et « Créer » sur téléphone.** *(M, seul)* — **fait, v661** (barre « Enregistrer » : rien à corriger, pas de barre de navigation en bas ; calendrier à 360 px : à mesurer sur téléphone)
 - `ReglagesDuStudio.tsx:273` : la barre « Enregistrer » est probablement cachée sous la barre de navigation **[à vérifier]** ; la remonter de la hauteur de la barre.
 - `CreerUneAnnonce.tsx:231-239` : l'aperçu est après tout le formulaire ; on tape sans voir. Une vignette collante qui s'ouvre en feuille.
 - `ReglagesDuStudio.tsx:68, 183` : le tableau « Quand vous publiez » est trop étroit entre 640 et 900 px.
