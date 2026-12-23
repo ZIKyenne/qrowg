@@ -10,6 +10,7 @@ import { THEMES } from "./index"
 import { modele, sceneDuProjet } from "../modeles"
 import { identiteDeLaPage } from "../identite"
 import type { FormatId } from "../scene"
+import { PLANCHER_INFO } from "./composition"
 
 const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
 const ev = (l: [string, string, string][]): Record<string, string> => ({ titre: "Programme de décembre", nombre: String(l.length), ...Object.fromEntries(l.flatMap(([d, t, h], i) => [[`e${i + 1}_date`, d], [`e${i + 1}_titre`, t], [`e${i + 1}_heure`, h]])) })
@@ -81,7 +82,9 @@ describe("le programme sur l'écran 16:9 (v588)", () => {
   it("l'heure a sa ligne : côte à côte, elle s'écrit au moins un tiers plus gros que dans la liste", () => {
     for (const t of LARGES) {
       const e = scene(t.id, "paysage", COURT)
-      if (coteACote(e)) expect(corps(e, /^l\d_info$/), t.id).toBeGreaterThan(corps(scene(t.id, "carre", COURT), /^l\d_info$/) * 1.3)
+      // H5 : quand la liste est montée au plancher de lisibilité (24 px), l'écran reste au moins un cinquième plus gros.
+      const enListe = corps(scene(t.id, "carre", COURT), /^l\d_info$/)
+      if (coteACote(e)) expect(corps(e, /^l\d_info$/), t.id).toBeGreaterThan(enListe * (enListe <= PLANCHER_INFO + 0.5 ? 1.2 : 1.3))
     }
   })
 

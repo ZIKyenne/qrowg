@@ -53,6 +53,13 @@ type Ligne = { id: string; champ?: string; texte?: string; role: RoleTexte; lign
 
 /** Tailles plancher du pied, en fraction de la largeur (formats écran). */
 export const NOM_MIN = 0.028
+/**
+ * H5 — le plancher de lisibilité d'une information (hors titre), en px sur le petit côté ramené à 1080.
+ * Posé par « la meilleure des deux » : la composition avec plancher n'est gardée que si le titre n'y perd
+ * pas plus de `PERTE_DU_TITRE_MAX` (décision du propriétaire, 18 déc.).
+ */
+export const PLANCHER_INFO = 24
+export const PERTE_DU_TITRE_MAX = 0.05
 export const MENTION_TAILLE = 0.026
 
 const L = (id: string, role: RoleTexte, lignes: number, o: Partial<Ligne> = {}): Ligne => ({ id, champ: id, role, lignes, ...o })
@@ -320,11 +327,17 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   const apres = (rappel ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
 
   type Place = { x?: number; w?: number; align?: "left" | "center"; lignes?: number }
+  // H5 : le plancher en cours (0 = aucun) et le plus petit corps d'information posé par la composition en cours.
+  const plancherDuFormat = (PLANCHER_INFO * Math.min(W, H)) / 1080
+  let plancherPx = 0, plusPetiteInfo = Infinity
+  const auPlancher = (k: number, taillePlein: number) => (plancherPx > taillePlein * k ? plancherPx / taillePlein : k)
   function blocDeTexte(l: Ligne, s: number, elan = 1, o: Place = {}): Bloc {
     const x = o.x ?? zone.x, w = o.w ?? zone.w, align = o.align ?? t.align, nMax = o.lignes ?? l.lignes
     const st = t.textes[l.role]
-    const k = s * echelleTheme * (l.echelle ?? 1) * (l.role === "hero" ? elan : 1)
+    const k0 = s * echelleTheme * (l.echelle ?? 1) * (l.role === "hero" ? elan : 1)
+    const k = l.role === "hero" ? k0 : auPlancher(k0, st.taille * W)
     const taille = st.taille * W * k
+    if (l.role !== "hero") plusPetiteInfo = Math.min(plusPetiteInfo, taille)
     if (l.etiquette && t.etiquette.forme !== "texte") {
       const m = mesurer(texteDe(l), st, t.polices, w * W * 0.8, taille, 1)
       // La pastille épouse le texte MESURÉ, avec 0,8 corps d'air de chaque côté.
@@ -499,7 +512,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const stC = t.textes.discret
     let kA = s * echelleTheme * (prog ? (cote ? ELAN_DU_MENU : 1) * (t.liste === "empile" ? 0.62 : 0.72) : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) : 0.78 * (deux ? ELAN_DU_MENU : 1))
     let kB = s * echelleTheme * (prog ? (cote ? ELAN_DU_MENU : 1) * 0.7 : carte ? kPlat * (deux ? ELAN_DU_MENU : 1) * Math.max(1, stA.taille / stB.taille) : 0.72 * (deux ? ELAN_DU_MENU : 1))
-    const kC = s * echelleTheme * (cote ? HEURE_COTE_A_COTE : 0.8)
+    const kC = auPlancher(s * echelleTheme * (cote ? HEURE_COTE_A_COTE : 0.8), stC.taille * W)
+    plusPetiteInfo = Math.min(plusPetiteInfo, stC.taille * W * kC)
     const gapLigne = (prog ? 0.016 : 0.01) * s
     // Trois lignes au plus : au-delà, la tuile (plus haute qu'une ligne de texte) coûte 13 à 24 % au titre (mesuré, v549).
     const tuileDeLigne = !!t.calendrier?.lignes?.includes(format) && ids.length <= 3
@@ -687,6 +701,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   // libre) : une affiche ne flotte pas au milieu du vide.
   const construire = (s: number, elan = 1) => {
     coupes = 0
+    plusPetiteInfo = Infinity
     const g = 0.022 * Math.max(0.6, Math.min(1.3, s))
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
     // LE PICTOGRAMME (v516) : au-dessus de tout, aligné comme le texte. Il suit l'échelle sans s'emballer.
@@ -716,13 +731,15 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     for (const l of apres) b.push({ b: blocDeTexte(l, s), gap: g, apresHero: false })
     const p = fabriquerPied(Math.max(0.7, Math.min(1.2, s)))
     const besoin = b.reduce((a, x, i) => a + x.b.h + (i < b.length - 1 ? x.gap : 0), 0) + (t.filet ? 0.012 : 0)
-    return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0, titre: b.reduce((a, x) => a + (x.b.corps ?? 0), 0) }
+    return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0, titre: b.reduce((a, x) => a + (x.b.corps ?? 0), 0), petite: plusPetiteInfo }
   }
   // En story, le cadre va de bord à bord (v513) : la zone sûre n'a plus à garder
   // d'air pour lui, le contenu peut la remplir — c'est là que les titres grandissent.
   const story = F.zoneHaut > 0
   // Écartée, la composition garde du vide entre sa tête et son pied : c'est lui qui fait l'affiche.
   const cible = mep === "ecarte" ? Math.max(REMPLISSAGE_ECARTE, story ? t.remplissageStory ?? 0 : 0) : story ? Math.max(t.remplissage ?? 0.8, REMPLISSAGE_STORY) : t.remplissage ?? 0.8
+  // H5 : la composition est résolue sans plancher, puis — si une information y passe dessous — avec ; la meilleure des deux.
+  const resoudre = () => {
   let s = 1
   let c = construire(1)
   if (c.besoin > c.dispo || c.coupe) {
@@ -750,6 +767,16 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       const e = construire(s, elan)
       if (e.besoin <= e.dispo * cible && !e.coupe && e.titre > c.titre * 1.02) c = e
     }
+  }
+  return { c, tient: c.besoin <= c.dispo + 1e-9 && !c.coupe }
+  }
+  const sans = resoudre()
+  let c = sans.c
+  if (!opts.sansPlancher && sans.c.petite < plancherDuFormat - 0.5) {
+    plancherPx = plancherDuFormat
+    const avec = resoudre()
+    plancherPx = 0
+    if (avec.tient && avec.c.titre >= sans.c.titre * (1 - PERTE_DU_TITRE_MAX)) c = avec.c
   }
   const { blocs, pied, dispo } = c
 
