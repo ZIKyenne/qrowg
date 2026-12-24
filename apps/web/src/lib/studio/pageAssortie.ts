@@ -37,6 +37,7 @@ const ASSORTIS = [
   "pancarte", "trousseau", "talon", "coffre", "mousse", "badge", "chevalet", "loupe",
   "lanterne", "baguettes", "dolsot", "tuktuk", "maki", "grenade", "kilim", "churrasco",
   "oreiller", "abatjour", "credence", "canape", "voilage", "plaid", "monstera", "frange",
+  "boule", "macaron", "broche", "beignet", "barbe", "huitre", "escargot", "magret",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */

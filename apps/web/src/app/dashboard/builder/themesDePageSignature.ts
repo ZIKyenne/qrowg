@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent quarante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent cinquante-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2202,6 +2202,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#261C0E", muted: "#5C4C34",
     border: "rgba(140,59,26,0.18)",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_boule: {
+    name: "Boule", category: "QRowg Signature", emoji: "🍦", tags: ["signature","glacier","gelato","sorbets","rose fraise","assorti studio"],
+    bg: "#FDF0F3", surface: "#FFFFFF", primary: "#A0305E", accent: "#24668A",
+    text: "#2B1720", muted: "#5E4652",
+    border: "rgba(160,48,94,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_macaron: {
+    name: "Macaron", category: "QRowg Signature", emoji: "🟣", tags: ["signature","macarons","confiserie","coffrets","lavande","assorti studio"],
+    bg: "#F3F0FA", surface: "#FFFFFF", primary: "#6B3FA0", accent: "#276A4D",
+    text: "#201A30", muted: "#55506A",
+    border: "rgba(107,63,160,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_broche: {
+    name: "Broche", category: "QRowg Signature", emoji: "🍗", tags: ["signature","rôtisserie","poulet rôti","à emporter","crème doré","assorti studio"],
+    bg: "#FBEFDF", surface: "#FFFFFF", primary: "#963C12", accent: "#3D5A28",
+    text: "#2A1A0C", muted: "#5E4A32",
+    border: "rgba(150,60,18,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_beignet: {
+    name: "Beignet", category: "QRowg Signature", emoji: "🍩", tags: ["signature","donuts","beignets","goûter","pêche","assorti studio"],
+    bg: "#FFF0E8", surface: "#FFFFFF", primary: "#B03A5B", accent: "#2E6390",
+    text: "#2C1810", muted: "#5E463A",
+    border: "rgba(176,58,91,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_barbe: {
+    name: "Barbe à papa", category: "QRowg Signature", emoji: "🍭", tags: ["signature","confiserie foraine","pop-corn","fête","bleu ciel","assorti studio"],
+    bg: "#EAF3F6", surface: "#FFFFFF", primary: "#B3306E", accent: "#1E6A8A",
+    text: "#132530", muted: "#4A5A64",
+    border: "rgba(179,48,110,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_huitre: {
+    name: "Huître", category: "QRowg Signature", emoji: "🦪", tags: ["signature","huîtres","ostréiculteur","coquillages","bleu marée","assorti studio"],
+    bg: "#0E2530", surface: "#163442", primary: "#E8B96A", accent: "#BFE3EA",
+    text: "#EAF4F7", muted: "#A9C4CE",
+    border: "rgba(232,185,106,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_escargot: {
+    name: "Escargot", category: "QRowg Signature", emoji: "🐌", tags: ["signature","escargots","terroir","conserverie","vert mousse","assorti studio"],
+    bg: "#F2F0E4", surface: "#FFFFFF", primary: "#5F5A1A", accent: "#8E3E1E",
+    text: "#1F1C10", muted: "#56523E",
+    border: "rgba(95,90,26,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_magret: {
+    name: "Magret", category: "QRowg Signature", emoji: "🦆", tags: ["signature","foie gras","canard","Sud-Ouest","brun prune","assorti studio"],
+    bg: "#2A1411", surface: "#3A1D18", primary: "#E3A65C", accent: "#D7C29A",
+    text: "#F8ECE4", muted: "#D5B9AC",
+    border: "rgba(227,166,92,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
