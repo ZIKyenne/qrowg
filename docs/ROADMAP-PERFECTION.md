@@ -483,6 +483,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v731 — Écran en deux inversé, damiers raccordés.** Relevé des 1 632 écrans de la salle (136 styles × 12 usages, hors menu et programme qui ont leurs colonnes) : 711 en deux ; parmi les refus, 259 parce que le titre long rapetissait dans le post étroit de gauche, 461 parce qu'il n'y gagnait pas 15 %. Quand l'écran en deux est refusé, l'écran inversé est essayé : la tête en carré sur 55 %, le reste en post sur 45 %, mêmes juges. Il en sauve 11 ; ailleurs la signature perdrait 20 % dans le post étroit — le refus est juste, l'écran centré d'avant reste. Une frise au pas régulier (damier de Snack, un carreau un vide) est reconnue et recopiée à l'échelle du panneau de droite : elle se raccorde à la couture (Snack, Bistrot, Ticket, Karaoké, Égaliseur). Tests mordants (échouent sans le correctif).
 
+**v732 — Régence passe en deux.** Des rayures de haut en bas, au pas constant, d'un bord à l'autre sont recopiées du panneau de droite à gauche comme une frise, et le garde « texte sur un motif » les traite en fond. Régence perd son refus de v725 (8 écrans sur 14 en deux, deux cartouches sur des rayures continues). Bento et Grand cru, revus sur planche, gardent le leur : tuiles recopiées coupées au bord pour l'un, arche absente à gauche et signature sur le trait pour l'autre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
