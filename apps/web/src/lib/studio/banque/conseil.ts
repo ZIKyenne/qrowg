@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Comptoir de bar (v762).
+  { pour: "la mixologie", motif: /\b(mixolog\w*|shakers?|bartenders?|barmans?|barmaids?)\b/, styles: ["shaker", "palace", "minuit"] },
+  { pour: "les bars panoramiques", motif: /\b(skybars?|sky ?bars?|toits?-terrasses?|bars? panoramiques?|terrasses? panoramiques?)\b/, styles: ["skyline", "minuit", "soleil"] },
+  { pour: "les bars à bières", motif: /\b(bars? a bieres?|sous-bocks?|tireuses?|houblons?|biereries?)\b/, styles: ["sousbock", "cuivre", "pub"] },
+  { pour: "les bars-tabacs et cafés PMU", motif: /\b(bar-?tabacs?|bars? tabacs?|cafe-?tabacs?|tabac|pmu|zinc|cafes? du commerce|turf)\b/, styles: ["zinc", "ardoise", "bistrot"] },
+  { pour: "les bars à planches et afterworks", motif: /\b(planches? (?:a partager|aperitives?|apero)|bars? a planches|afterworks?|aperos?)\b/, styles: ["planche", "bistrot", "terroir"] },
+  { pour: "la pétanque", motif: /\b(petanque|boulodromes?|boules lyonnaises|cochonnets?|doublettes?|triplettes?)\b/, styles: ["petanque", "guinguette", "tricolore"] },
+  { pour: "le baby-foot", motif: /\b(baby-?foot|babyfoot|foosball)\b/, styles: ["babyfoot", "tribune", "arcade"] },
+  { pour: "les bars à jus", motif: /\b(bars? a jus|jus (?:frais|presses?|de fruits)|smoothies?|extracteurs?|vitamin\w*)\b/, styles: ["presse", "sorbet", "tropique"] },
   // La collection Comptoirs (v760).
   { pour: "les nouilles et bouillons", motif: /\b(nouilles?|soba|bouillons?|soupes? du (?:jour|midi))\b/, styles: ["bouillon", "noren", "zen"] },
   { pour: "les bars à poke et bowls", motif: /\b(pokes?|poke ?bowls?|buddha ?bowls?|bowls?|bars? a salades?|salad ?bars?)\b/, styles: ["poke", "jardin", "suisse"] },
