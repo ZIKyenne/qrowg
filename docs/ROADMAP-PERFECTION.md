@@ -485,6 +485,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v732 — Régence passe en deux.** Des rayures de haut en bas, au pas constant, d'un bord à l'autre sont recopiées du panneau de droite à gauche comme une frise, et le garde « texte sur un motif » les traite en fond. Régence perd son refus de v725 (8 écrans sur 14 en deux, deux cartouches sur des rayures continues). Bento et Grand cru, revus sur planche, gardent le leur : tuiles recopiées coupées au bord pour l'un, arche absente à gauche et signature sur le trait pour l'autre.
 
+**v733 — Revue des 730 écrans en deux : raccords de décor.** Les 41 planches des écrans en deux, relues après v730-v732, ne montrent aucun texte coupé, chevauchant ou illisible ; les défauts sont dans le décor, à la couture. Corrigés : le filet de Bistrot qui barrait le damier recopié (effet de v731) prend la hauteur de son jumeau de droite ; les étoiles doubles de Zellige ne faussent plus la mesure du pas (frise recopiée à une échelle) ; les recopies passent après le fond de couture (le dernier pic de Chalet n'est plus tranché) ; l'étoile de Varsity collée à celle du post à la couture s'efface. Test mordant.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
