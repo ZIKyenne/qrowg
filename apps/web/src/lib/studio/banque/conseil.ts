@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Quartier (v752).
+  { pour: "les pharmacies", motif: /\b(pharmacies?|parapharmac\w*|officines?|pharmaciens?)\b/, styles: ["officine", "apothicaire", "jardin"] },
+  { pour: "les garages et l'automobile", motif: /\b(garages?|garagistes?|carrosser\w*|controle technique|centres? auto|pneus?|depann\w*|mecaniciens?)\b/, styles: ["garage", "chantier", "paddock"] },
+  { pour: "les laveries et pressings", motif: /\b(laveries?|lavomatic|pressings?|blanchisser\w*|lavage a sec)\b/, styles: ["hublot", "sorbet", "calepin"] },
+  { pour: "les auto-écoles", motif: /\b(auto-?ecoles?|moto-?ecoles?|permis de conduire|code de la route|taxis?|vtc)\b/, styles: ["route", "metro", "plaque"] },
+  { pour: "les vétérinaires et animaleries", motif: /\b(veterinair\w*|toilett\w*|animaler\w*|canins?|felins?|pensions? pour animaux)\b/, styles: ["patte", "kraft", "jardin"] },
+  { pour: "les théâtres", motif: /\b(theatres?|cafe-theatre|improvisation|impro|compagnies? de theatre|comedie)\b/, styles: ["rideau", "billet", "velours"] },
+  { pour: "les campings", motif: /\b(campings?|glampings?|bases? de loisirs?|colonies? de vacances|mobil-?homes?)\b/, styles: ["bivouac", "relief", "chalet"] },
+  { pour: "les vélos", motif: /\b(velos?|cycl\w*|bicyclettes?|vtt|biclou)\b/, styles: ["guidon", "varsity", "retro"] },
   // La collection Fabrique (v719).
   { pour: "la voile et les chasses au trésor", motif: /\b(ecoles? de voile|clubs? nautiques?|capitaineri\w*|chasses? au tresor)\b/, styles: ["boussole", "maree", "breizh"] },
   { pour: "les peintres en bâtiment", motif: /\b(peintres? en batiment|peintures? et decoration|magasins? de peinture|architectes? d.interieur|decorat\w*)\b/, styles: ["echantillon", "bauhaus", "suisse"] },

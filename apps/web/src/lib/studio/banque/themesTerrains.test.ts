@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const TERRAINS = ["paddock", "plan", "recu", "braise", "green", "terre-battue", "casino", "piscine"]
 
 describe("la collection Terrains (v750)", () => {
-  it("ferme la banque : cent quarante-quatre styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("cent quarante-quatre styles jusqu'à elle, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_TERRAINS.map(t => t.id)).toEqual(TERRAINS)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(TERRAINS)
-    expect(THEMES).toHaveLength(144)
+    expect(THEMES.map(t => t.id).slice(136, 144)).toEqual(TERRAINS)
+    expect(THEMES.length).toBeGreaterThanOrEqual(144)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of TERRAINS) {
       const t = themeDe(id)!

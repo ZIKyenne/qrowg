@@ -173,6 +173,14 @@ export const EXEMPLES: Record<string, Exemple> = {
   "terre-battue": E(["Tournoi de printemps", "Simples et doubles, tous niveaux.", "9h"], ["Salade du club", "Poulet, avocat, graines grillées.", "12 €"], ["Padel en nocturne", "Terrains éclairés"], ["Cordage offert", "Pour tout achat de raquette."]),
   casino: E(["Soirée poker", "Tournoi à table, cave de départ.", "21h"], ["Plateau du croupier", "Huîtres, saumon fumé, blinis.", "29 €"], ["Nuit du réveillon", "Tables de jeux ouvertes"], ["Coupe offerte", "Pour toute réservation de table."]),
   piscine: E(["Soirée aquagym", "En musique, tous niveaux.", "19h"], ["Bowl de la plage", "Riz, saumon, mangue, sésame.", "12 €"], ["Bébés nageurs", "Le samedi matin"], ["Dix entrées, onze nages", "La onzième est offerte."]),
+  officine: E(["Journée dépistage", "Tension, glycémie, sans rendez-vous.", "9h"], ["Coffret hiver", "Baume, tisane et vitamine C.", "19 €"], ["Vaccination antigrippe", "Sans rendez-vous"], ["Conseil peau offert", "Pour tout soin du visage."]),
+  garage: E(["Contrôle hivernal", "Pneus, batterie, éclairage.", "8h"], ["Vidange complète", "Huile, filtres et contrôle.", "89 €"], ["Pneus neige", "Montage en une heure"], ["Lavage offert", "Pour toute révision complète."]),
+  hublot: E(["Nocturne de la laverie", "Ouverte jusqu'à 22h.", "22h"], ["Lavage et pliage", "Votre linge prêt le soir.", "12 €"], ["Couettes et rideaux", "Grandes machines"], ["Séchage offert", "Pour deux lavages le mardi."]),
+  route: E(["Stage code en une semaine", "Cours et examens blancs.", "9h"], ["Forfait vingt heures", "Code compris, payable en trois fois.", "990 €"], ["Conduite accompagnée", "Dès quinze ans"], ["Évaluation offerte", "Pour toute inscription ce mois-ci."]),
+  patte: E(["Journée adoption", "Avec le refuge du quartier.", "10h"], ["Toilettage complet", "Bain, coupe et griffes.", "45 €"], ["Rappel des vaccins", "Sur rendez-vous"], ["Friandises offertes", "Pour toute première visite."]),
+  rideau: E(["Première de la saison", "Une comédie en trois actes.", "20h30"], ["Planche des coulisses", "Charcuterie, fromage, pain.", "12 €"], ["Cours d'impro", "Le jeudi soir"], ["Place à moitié prix", "La deuxième, sur les matinées."]),
+  bivouac: E(["Veillée au coin du feu", "Chansons et marshmallows.", "21h"], ["Planche du randonneur", "Saucisson, tomme, pain de campagne.", "14 €"], ["Ouverture de la saison", "Emplacements libres"], ["Nuit offerte", "Pour six nuits réservées."]),
+  guidon: E(["Sortie du dimanche", "Quarante kilomètres, tous niveaux.", "9h"], ["Révision complète", "Freins, câbles, transmission.", "59 €"], ["Atelier réparation", "Le samedi matin"], ["Chambre à air offerte", "Pour toute révision ce mois-ci."]),
   fromager: E(["Soirée fondue", "Trois fromages d'alpage.", "19h30"], ["Plateau du fromager", "Cinq fromages affinés.", "22 €"], ["Dégustation d'alpage", "Atelier raclette"], ["Comté 24 mois", "La part à prix doux cette semaine."]),
 }
 
