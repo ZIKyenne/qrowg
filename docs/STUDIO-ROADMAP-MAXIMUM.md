@@ -428,7 +428,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 
 
 
-**C2 — L'onglet « Publier » dit ce qu'il fait.** *(M, vous)*
+**C2 — L'onglet « Publier » dit ce qu'il fait.** *(M, vous)* — **fait, v743** (les trois temps écrits sous chaque visuel ; « Marquer comme publié » reste un bouton, pas une case)
 
 - Constat : il prépare des fichiers et note ce que le gérant déclare avoir publié.
 

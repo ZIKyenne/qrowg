@@ -505,6 +505,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v742 — L4, refaire une annonce passée d'un toucher (24 déc.).** Dans la liste, une soirée ou un match passé porte un bouton « Refaire » (44 px, nommé avec la date) : la copie est créée pour le même jour de la semaine qui vient, le premier après aujourd'hui (`memeJourApres`, pur : une soirée d'il y a trois semaines revient au prochain samedi, pas à un samedi passé), puis s'ouvre dans l'éditeur. La date se change ensuite comme d'habitude.
 
+**v743 — C2, les trois temps d'un visuel (24 déc.).** Dans l'onglet Publier, sous chaque visuel à publier : « 1. Préparé · 2. Téléchargé · 3. Publié », les temps franchis cochés en vert, le temps en cours en gras, et une phrase pour les lecteurs d'écran (« Étape 2 sur 3 : à télécharger »). `tempsDuVisuel` (parcours.ts) est pur et testé. Publié ou écarté, le badge suffit. L'action dorée unique par temps et « Remettre à publier » existaient déjà ; la case à cocher proposée pour « Marquer comme publié » n'est pas faite (le bouton garde son rôle d'action dorée du dernier temps).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
