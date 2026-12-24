@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent cinquante-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent soixante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2266,6 +2266,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F8ECE4", muted: "#D5B9AC",
     border: "rgba(227,166,92,0.24)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_coque: {
+    name: "Coque", category: "QRowg Signature", emoji: "📱", tags: ["signature","réparation","smartphone","écran","gris menthe","assorti studio"],
+    bg: "#EDF3F1", surface: "#FFFFFF", primary: "#1F5A6E", accent: "#8A3B2A",
+    text: "#14231F", muted: "#4D5C58",
+    border: "rgba(31,90,110,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_clavier: {
+    name: "Clavier", category: "QRowg Signature", emoji: "💻", tags: ["signature","informatique","dépannage","ordinateur","gris bleuté","assorti studio"],
+    bg: "#ECEFF5", surface: "#FFFFFF", primary: "#24386E", accent: "#9A4A12",
+    text: "#151B2B", muted: "#4F5568",
+    border: "rgba(36,56,110,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cartouche: {
+    name: "Cartouche", category: "QRowg Signature", emoji: "🖨️", tags: ["signature","encre","toner","papeterie","blanc cassé","assorti studio"],
+    bg: "#F5F2EA", surface: "#FFFFFF", primary: "#14637A", accent: "#A3285E",
+    text: "#1C1A17", muted: "#57524A",
+    border: "rgba(20,99,122,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_antenne: {
+    name: "Antenne", category: "QRowg Signature", emoji: "📡", tags: ["signature","antenniste","parabole","TV","bleu nuit","assorti studio"],
+    bg: "#121D2B", surface: "#1C2A3C", primary: "#F0B84E", accent: "#9FD0E8",
+    text: "#EEF2F7", muted: "#B3BFCE",
+    border: "rgba(240,184,78,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_aiguille: {
+    name: "Aiguille", category: "QRowg Signature", emoji: "🪡", tags: ["signature","retouches","couture","ourlets","rose poudre","assorti studio"],
+    bg: "#FBF1EE", surface: "#FFFFFF", primary: "#9C2F48", accent: "#2E5D6A",
+    text: "#2A1719", muted: "#5E474A",
+    border: "rgba(156,47,72,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_lame: {
+    name: "Lame", category: "QRowg Signature", emoji: "🔪", tags: ["signature","coutelier","affûtage","couteaux","gris acier","assorti studio"],
+    bg: "#1C2125", surface: "#2A2E32", primary: "#E2A65A", accent: "#C9D3DA",
+    text: "#F1F1EE", muted: "#B4B8BB",
+    border: "rgba(226,166,90,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_ampoule: {
+    name: "Ampoule", category: "QRowg Signature", emoji: "💡", tags: ["signature","luminaires","éclairage","domotique","jaune paille","assorti studio"],
+    bg: "#FBF4DF", surface: "#FFFFFF", primary: "#2C4A6E", accent: "#8E5A0A",
+    text: "#231D0C", muted: "#5A5340",
+    border: "rgba(44,74,110,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_robinet: {
+    name: "Robinet", category: "QRowg Signature", emoji: "🚰", tags: ["signature","robinetterie","sanitaires","chauffe-eau","bleu d'eau","assorti studio"],
+    bg: "#EAF2F7", surface: "#FFFFFF", primary: "#1D5878", accent: "#A13D2C",
+    text: "#10202B", muted: "#4A5A64",
+    border: "rgba(29,88,120,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
