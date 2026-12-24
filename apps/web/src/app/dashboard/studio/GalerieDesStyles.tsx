@@ -35,10 +35,25 @@ import { exempleDuStyle } from "@/lib/studio/banque/exemples"
 import { FAITS_DEMO } from "./demo"
 import { enregistrerPreferences } from "./actionsDuCompte"
 import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
+import { Star } from "lucide-react"
+import { favorisDevant, PHRASE_FAVORIS_PLEIN } from "@/lib/studio/favoris"
+import { useFavoris } from "./useFavoris"
 
 const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
 const ambianceDe = (c: Collection) => c.ambiance ?? VOS_COULEURS
+const FAVORIS = "Favoris"
+
+/** L9 : l'étoile d'un style. 44 px au doigt ; pressée = gardé en favori. */
+function EtoileFavori({ c, favori, onBasculer, style }: { c: Collection; favori: boolean; onBasculer: (id: string) => void; style?: React.CSSProperties }) {
+  return (
+    <button type="button" aria-pressed={favori} data-favori={c.id} aria-label={favori ? `Retirer ${c.nom} des favoris` : `Garder ${c.nom} en favori`} title={favori ? "Retirer des favoris" : "Garder en favori"}
+      onClick={e => { e.stopPropagation(); onBasculer(c.id) }}
+      style={{ ...SANS_HABIT, cursor: "pointer", width: 44, height: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 99, color: favori ? "var(--gold, #C9A84C)" : MUTED, flexShrink: 0, ...style }}>
+      <Star size={20} aria-hidden fill={favori ? "currentColor" : "none"} strokeWidth={1.75} />
+    </button>
+  )
+}
 
 /** Les faits d'exemple d'une annonce, signés du nom du commerce quand on le connaît ; avec un modèle, l'exemple parle du métier de son style (v576). */
 export const faitsDExemple = (usage: Usage, identite: Identite, modeleId = ""): Record<string, string> => ({
@@ -103,7 +118,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const [filtre, setFiltreBrut] = useState<string>("Tous")
   // Le filtre survit au détail ET au retour sur l'onglet (UX §5 : ne pas l'effacer).
   // Seulement une ambiance qui existe encore : un filtre d'avant un déploiement viderait la grille.
-  useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && COLLECTIONS.some(c => ambianceDe(c) === f)) setFiltreBrut(f) }, [])
+  useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && (f === FAVORIS || COLLECTIONS.some(c => ambianceDe(c) === f))) setFiltreBrut(f) }, [])
   const setFiltre = (f: string) => { setFiltreBrut(f); ecrire("studio:filtre-styles", f, "onglet") }
   // v556 : trente-huit styles ne se parcourent plus d'un coup d'œil — on cherche un nom, un métier, une ambiance.
   const [cherche, setCherche] = useState("")
@@ -114,7 +129,15 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   // faisaient 5 000 px). Le détail garde tous les formats et « Choisir ».
   const compact = useIsMobile("md")
   const actuel = modelesActuels ? collectionDes(modelesActuels) : null
-  const ambiances = ["Tous", ...new Set(COLLECTIONS.map(ambianceDe))]
+  // L9 : les favoris, en tête des filtres dès qu'il y en a un ; un filtre « Favoris » vidé revient à « Tous ».
+  const { favoris, basculer } = useFavoris()
+  const basculerFavori = (id: string) => {
+    const r = basculer(id)
+    if (r.plein) toast.error(PHRASE_FAVORIS_PLEIN)
+    else if (!r.garde) toast.error("Ce navigateur refuse de garder les favoris (navigation privée ?).")
+  }
+  const filtreVu = filtre === FAVORIS && !favoris.length ? "Tous" : filtre
+  const ambiances = ["Tous", ...(favoris.length ? [FAVORIS] : []), ...new Set(COLLECTIONS.map(ambianceDe))]
   const conseils = conseiller ? stylesConseilles(identite, indices) : []
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
   // v565 : le style de la fête qui approche passe devant tout le monde, le temps de sa période.
@@ -122,7 +145,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const rangConseil = (c: Collection) => { if (c.id === saison?.id) return -1; const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
   // Tri stable : les conseillés d'abord (dans l'ordre du conseil), le reste dans l'ordre de la banque.
   // Une recherche parcourt TOUTE la banque (le filtre d'ambiance s'efface le temps qu'elle dure) et donne son propre ordre.
-  const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : COLLECTIONS.filter(c => filtre === "Tous" || ambianceDe(c) === filtre)
+  const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : filtreVu === FAVORIS ? favorisDevant(COLLECTIONS.filter(c => favoris.includes(c.id)), c => c.id, favoris) : COLLECTIONS.filter(c => filtreVu === "Tous" || ambianceDe(c) === filtreVu)
     .map((c, i) => ({ c, i })).sort((a, b) => rangConseil(a.c) - rangConseil(b.c) || a.i - b.i).map(x => x.c)
 
   async function choisir(c: Collection) {
@@ -148,12 +171,12 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           <Button size="sm" variant="ghost" onClick={() => setCherche("")}>Voir tous les styles</Button>
         </p>
       )}
-      {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtre, setFiltre)} style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none" }}>
+      {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtreVu, setFiltre)} style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none" }}>
         {ambiances.map(a => {
-          const n = a === "Tous" ? COLLECTIONS.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
-          const actif = filtre === a
+          const n = a === "Tous" ? COLLECTIONS.length : a === FAVORIS ? favoris.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
+          const actif = filtreVu === a
           return (
-            <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtre, a)} onClick={() => setFiltre(a)}
+            <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtreVu, a)} onClick={() => setFiltre(a)}
               style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
               {a} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
@@ -164,7 +187,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         {visibles.map(c => {
           const estActuel = actuel?.id === c.id
           if (compact) return (
-            <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+            <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", position: "relative", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+              <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} style={{ position: "absolute", top: 2, right: 2, zIndex: 1, background: "rgba(0,0,0,0.45)" }} />
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ ...SANS_HABIT, cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
                 <span style={{ display: "flex", justifyContent: "center", padding: "6px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} />
@@ -195,6 +219,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
+                <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} />
                 <Button size="sm" variant="ghost" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ flexShrink: 0 }}>Voir le style</Button>
                 {peutChoisir && !estActuel && <Button size="sm" variant="secondary" loading={enCours === c.id} disabled={!!enCours && enCours !== c.id} onClick={() => choisir(c)} style={{ flexShrink: 0 }}>Choisir</Button>}
               </div>
@@ -204,6 +229,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
       </ul>
       {ouvert && (
         <DetailDuStyle c={ouvert} identite={identite} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
+          etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}
           action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
       )}
     </div>
@@ -211,7 +237,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
 }
 
 /** Un style sur chacune des annonces, tous ses formats côte à côte. */
-function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode }) {
+function DetailDuStyle({ c, identite, raison, onClose, action, etoile }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode; etoile?: React.ReactNode }) {
   const [usage, setUsage] = useState<Usage>("soiree")
   const id = c.modeles[usage] ?? ""
   const m = modele(id, usage)
@@ -222,7 +248,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
   const fVu = formats.includes(formatVu) ? formatVu : formats[0]
   const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : f === "paysage" ? 300 : 200)
   return (
-    <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={action}>
+    <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={<span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>{etoile}{action}</span>}>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>{raison.startsWith("De saison") ? raison : `Conseillé pour votre page · ${raison}`}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
@@ -279,7 +305,9 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
   }, [valeur, usage, cherche])
   // Les styles qui vont avec la page d'abord ; le style en cours garde sa place dans la liste.
   const saison = useStyleDeSaison()
-  const ordre = [...(saison ? [saison.id] : []), ...stylesConseilles(identite).map(c => c.id).filter(id => id !== saison?.id)]
+  // L9 : les favoris du gérant passent devant le conseil et la saison.
+  const { favoris } = useFavoris()
+  const ordre = [...new Set([...favoris, ...(saison ? [saison.id] : []), ...stylesConseilles(identite).map(c => c.id)])]
   const rang = (theme?: string) => { const i = theme ? ordre.indexOf(theme) : -1; return i < 0 ? ordre.length : i }
   const tous = modelesDeLUsage(usage).map((m, i) => ({ m, i })).sort((a, b) => rang(a.m.theme) - rang(b.m.theme) || a.i - b.i).map(x => x.m)
   // v559 : trente-huit vignettes à faire défiler — on cherche un nom, un métier, une ambiance (même moteur que la galerie).
@@ -301,7 +329,7 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} data-choix-id={m.id} tabIndex={arretDuChoix(modeles.map(x => x.id), valeur, m.id)} onClick={() => onChange(m.id)}
               style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
               <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} saisie={saisie} largeur={largeur} />
-              <span style={{ fontSize: 13, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
+              <span style={{ fontSize: 13, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.theme && favoris.includes(m.theme) && <Star size={11} aria-label="favori" fill="currentColor" style={{ color: "var(--gold, #C9A84C)", marginRight: 3, verticalAlign: -1 }} />}{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>
           )
         })}
