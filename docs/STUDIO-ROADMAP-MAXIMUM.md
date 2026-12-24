@@ -988,7 +988,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L5 — Une série.** *(L)* « Tous les jeudis, soirée quiz » : l'annonce se prépare seule chaque semaine, à valider d'un toucher. Le calendrier et les rappels existent ; il manque la récurrence.
+**L5 — Une série.** *(L)* — **fait, v747** (« Refaire chaque semaine » dans « Gérer » ; le lendemain de la soirée, le passage quotidien prépare la suivante au même jour, date à confirmer ; drapeau dans les faits, passé de l'une à l'autre, aucune migration) « Tous les jeudis, soirée quiz » : l'annonce se prépare seule chaque semaine, à valider d'un toucher. Le calendrier et les rappels existent ; il manque la récurrence.
 
 
 
