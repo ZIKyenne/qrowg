@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cinquante-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les soixante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -582,5 +582,89 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bgMode: "pattern",
     bgPattern: "lines",
     pattern_color: "#FFFFFF", pattern_opacity: 0.18, pattern_size: 40,
+  },
+
+  sig_paddock: {
+    name: "Paddock", category: "QRowg Signature", emoji: "🏁", tags: ["signature","karting","circuit","sport auto","damier","assorti studio"],
+    bg: "#141414", surface: "#242424", primary: "#FF6B5A", accent: "#F5F5F0",
+    text: "#F5F5F0", muted: "#BEBEB6",
+    border: "rgba(245,245,240,0.16)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "squares",
+    pattern_color: "#F5F5F0", pattern_opacity: 0.04, pattern_size: 32,
+  },
+
+  sig_plan: {
+    name: "Plan", category: "QRowg Signature", emoji: "📐", tags: ["signature","architecte","bureau d'études","bleu de plan","assorti studio"],
+    bg: "#1D4B87", surface: "#1A4479", primary: "#BFDFFF", accent: "#FFD166",
+    text: "#F3F7FC", muted: "#CADBEF",
+    border: "rgba(191,223,255,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#BFDFFF", pattern_opacity: 0.08, pattern_size: 32,
+  },
+
+  sig_recu: {
+    name: "Reçu", category: "QRowg Signature", emoji: "🧾", tags: ["signature","supérette","tabac","ticket de caisse","promotion","assorti studio"],
+    bg: "#F6F3EA", surface: "#FFFFFF", primary: "#1B1B1B", accent: "#B0102A",
+    text: "#1B1B1B", muted: "#55534D",
+    border: "rgba(27,27,27,0.18)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_braise: {
+    name: "Braise", category: "QRowg Signature", emoji: "🔥", tags: ["signature","barbecue","grill","smokehouse","braise","assorti studio"],
+    bg: "#17120F", surface: "#241C17", primary: "#FF8B3D", accent: "#F0673F",
+    text: "#F7EEE3", muted: "#C2B4A4",
+    border: "rgba(255,139,61,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#17120F,#22160F)",
+    effect_glow: true, glow_color: "#FF8B3D", glow_intensity: 14, glow_size: 300,
+  },
+
+  sig_green: {
+    name: "Green", category: "QRowg Signature", emoji: "⛳", tags: ["signature","golf","club-house","practice","vert","assorti studio"],
+    bg: "#1E4F34", surface: "#1A4630", primary: "#F3D262", accent: "#F7F3E6",
+    text: "#F7F3E6", muted: "#CFE0CF",
+    border: "rgba(243,210,98,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.05, pattern_size: 44,
+  },
+
+  sig_terre_battue: {
+    name: "Terre battue", category: "QRowg Signature", emoji: "🎾", tags: ["signature","tennis","padel","club sportif","ocre","assorti studio"],
+    bg: "#A8432A", surface: "#963A23", primary: "#FFF1E4", accent: "#ECF27A",
+    text: "#FFFFFF", muted: "#FFF4EE",
+    border: "rgba(255,255,255,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
+  sig_casino: {
+    name: "Casino", category: "QRowg Signature", emoji: "🎰", tags: ["signature","casino","poker","tapis vert","or","assorti studio"],
+    bg: "#0D3A2D", surface: "#0F4234", primary: "#E5C36E", accent: "#FF8A98",
+    text: "#F6F1E1", muted: "#C8D6C6",
+    border: "rgba(229,195,110,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#0D3A2D,#114A39)",
+    effect_vignette: true, vignette_intensity: 45,
+  },
+
+  sig_piscine: {
+    name: "Piscine", category: "QRowg Signature", emoji: "🏊", tags: ["signature","piscine","natation","aquagym","bleu","assorti studio"],
+    bg: "#0B6A9E", surface: "#095E8C", primary: "#FFEB7A", accent: "#FFE3E6",
+    text: "#FFFFFF", muted: "#EAF6FC",
+    border: "rgba(255,255,255,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.07, pattern_size: 36,
   },
 }
