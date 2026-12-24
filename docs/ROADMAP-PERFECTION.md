@@ -567,6 +567,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v794-795 — Collection « Guichets » (25 déc.).** Huit styles pour les services de la rue commerçante portent la banque à 312 : Pancarte (agences immobilières, syndics), Trousseau (clés minute), Talon (cordonnerie), Coffre (banques, gestion de patrimoine), Mousse (lavage auto), Badge (intérim, recrutement), Chevalet (formation professionnelle) et Loupe (généalogistes, détectives privés). Le diagnostic immobilier, les assurances, le garage, la murder party et le notaire gardent leur conseil. Le motif « cordonni\w* » ratait « cordonnerie » : il devient « cordonn\w* ». Les 8 pages assorties portent le builder à 232 paires. Vérifié : banc complet 1204/1204, builder + pageAssortie 3317/3317, tsc propre.
 
+**v796-797 — Collection « Tables du monde » (25 déc.).** Huit styles pour les cuisines d'ailleurs portent la banque à 320 : Lanterne (restaurants chinois), Baguettes (vietnamien, phở, banh mì), Dolsot (coréen, bibimbap), Tuk-tuk (thaï), Maki (makis, sashimis, chirashis), Grenade (Levant, manakish, zaatar), Kilim (turc, pide, baklavas) et Churrasco (brésilien, rodízio). Le banc a rappelé deux choix plus anciens, gardés : « sushi » reste sur Zen et « restaurant libanais » sur Zellige (quatre tests les fixent). Les motifs sont resserrés en conséquence. Planche relue : l'éventail du coréen pivote maintenant autour de son rivet. Les 8 pages assorties portent le builder à 240 paires. Vérifié : banc complet (4 échecs de voisinage corrigés et rejoués), builder + pageAssortie 3317/3317, tsc propre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
