@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Échappées (v782).
+  { pour: "les saunas et hammams", motif: /\b(saunas?|hammams?|bains? nordiques?|spas? nordiques?|bains? a remous|jacuzzis?)\b/, styles: ["sauna", "zen", "aurore"] },
+  { pour: "les baptêmes de l'air", motif: /\b(montgolfi\w*|baptemes? de l.air|ulm|parapent\w*|aeroclubs?|vols? en planeur)\b/, styles: ["montgolfiere", "relief", "solari"] },
+  { pour: "l'escrime", motif: /\b(escrim\w*|fleurets?|salles? d'armes|maitres? d'armes)\b/, styles: ["fleuret", "suisse", "tribune"] },
+  { pour: "les clubs d'échecs", motif: /\b(echecs|echiquiers?|clubs? d'echecs)\b/, styles: ["echiquier", "billard", "editorial"] },
+  { pour: "les magiciens", motif: /\b(magici\w*|illusionnist\w*|mentalist\w*|spectacles? de magie|close-?up)\b/, styles: ["magie", "chapiteau", "minuit"] },
+  { pour: "les parcs animaliers", motif: /\b(zoos?|parcs? animaliers?|parcs? zoologiques?|safaris?|reserves? africaines?)\b/, styles: ["girafe", "bassecour", "jardin"] },
+  { pour: "les grottes et la spéléologie", motif: /\b(grottes?|gouffres?|speleo\w*|canyoning|via ferrata|cavernes?)\b/, styles: ["grotte", "relief", "beton"] },
+  { pour: "la beauté du regard", motif: /\b(cils|extensions? de cils|rehaussements? de cils|sourcils|bars? a sourcils|maquill\w*|microblading)\b/, styles: ["regard", "salon", "chrome"] },
   // La collection Récolte (v780).
   { pour: "les vignerons", motif: /\b(vignerons?|vignobles?|domaines? viticoles?|viticult\w*|oenotouris\w*|vendanges?)\b/, styles: ["cep", "terroir", "palace"] },
   { pour: "les jardineries", motif: /\b(jardineries?|graineteries?|semences?|plants? potagers?|rempotages?)\b/, styles: ["arrosoir", "haie", "jardin"] },
