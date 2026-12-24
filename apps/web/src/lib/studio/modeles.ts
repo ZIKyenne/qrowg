@@ -95,7 +95,8 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
   // sur l'image que si le gérant l'a demandé (`signer: "oui"`). Les faits gardent le nom (légende, fichier).
   const signe = avecLeNom(f)
   t.signature = signe ? joindre(f.nom, f.instagram) : ""
-  if (!signe) t.nom = ""
+  // Le pied de l'A4 (nom, puis adresse dessous) suit le même choix : l'adresse seule sous un nom absent restait en l'air.
+  if (!signe) { t.nom = ""; t.adresse = "" }
   if (usage === "fermeture") {
     t.periode = periodeEcrite(f.debut ?? "", f.fin ?? "")
     t.reouverture_phrase = f.reouverture ? `Réouverture ${jourEcrit(f.reouverture)}` : ""

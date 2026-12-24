@@ -15,7 +15,7 @@ describe("le nom sur le visuel", () => {
     let vus = 0
     for (const m of MODELES.filter((_, i) => i % 7 === 0)) for (const f of m.formats) {
       const t = ecrit(sceneDuProjet(m, f, FAITS, ID))
-      expect(t, `${m.id}/${f}`).not.toMatch(/Comptoir d'essai|@lecomptoirdessai/i)
+      expect(t, `${m.id}/${f}`).not.toMatch(/Comptoir d'essai|@lecomptoirdessai|Reims/i)
       vus++
     }
     expect(vus).toBeGreaterThan(50)
@@ -28,6 +28,9 @@ describe("le nom sur le visuel", () => {
     expect(t.qr_phrase).toBe("Scannez pour retrouver Le Comptoir d'essai")
     const m = MODELES.find(x => x.usage === "soiree" && x.formats.includes("post"))!
     expect(ecrit(sceneDuProjet(m, "post", { ...FAITS, signer: "oui" }, ID))).toMatch(/Comptoir d'essai/)
+    const a4 = MODELES.find(x => x.usage === "soiree" && x.formats.includes("a4"))!
+    expect(ecrit(sceneDuProjet(a4, "a4", { ...FAITS, qr: "", signer: "oui" }, ID))).toMatch(/Reims/)
+    expect(ecrit(sceneDuProjet(a4, "a4", { ...FAITS, qr: "" }, ID))).not.toMatch(/Reims/)
   })
 
   it("la légende Instagram n'est pas touchée : le nom et l'adresse restent au pied", () => {
