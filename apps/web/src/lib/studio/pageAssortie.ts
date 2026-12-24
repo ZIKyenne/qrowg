@@ -29,6 +29,7 @@ const ASSORTIS = [
   "luth", "rabot", "fauteuil", "reliure", "enclume", "bougie", "maroquin", "panier",
   "cep", "arrosoir", "fraise", "olive", "cepe", "confiture", "moulin", "oeuf",
   "sauna", "montgolfiere", "fleuret", "echiquier", "magie", "girafe", "grotte", "regard",
+  "hommage", "interprete", "diagnostic", "polyglotte", "theiere", "plongeoir", "panneau", "helice",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */

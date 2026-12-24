@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent quatre-vingt-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent quatre-vingt-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1690,6 +1690,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#2A1420", muted: "#5E4553",
     border: "rgba(156,37,86,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_hommage: {
+    name: "Hommage", category: "QRowg Signature", emoji: "🕊️", tags: ["signature","pompes funèbres","obsèques","marbrerie","sauge","assorti studio"],
+    bg: "#EEF0EC", surface: "#FFFFFF", primary: "#3F5A4E", accent: "#6B4E7A",
+    text: "#1F2523", muted: "#545C58",
+    border: "rgba(63,90,78,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_interprete: {
+    name: "Interprète", category: "QRowg Signature", emoji: "💬", tags: ["signature","traduction","interprétariat","assermenté","bleu papier","assorti studio"],
+    bg: "#EEF3FA", surface: "#FFFFFF", primary: "#2B4FA3", accent: "#B5381C",
+    text: "#13213A", muted: "#4A5670",
+    border: "rgba(43,79,163,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_diagnostic: {
+    name: "Diagnostic", category: "QRowg Signature", emoji: "🏠", tags: ["signature","diagnostic immobilier","DPE","rénovation énergétique","vert","assorti studio"],
+    bg: "#F4F6EE", surface: "#FFFFFF", primary: "#2F6B2A", accent: "#B3471A",
+    text: "#1A2216", muted: "#4E5A48",
+    border: "rgba(47,107,42,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_polyglotte: {
+    name: "Polyglotte", category: "QRowg Signature", emoji: "🌍", tags: ["signature","école de langues","anglais","séjours linguistiques","jaune","assorti studio"],
+    bg: "#FFF3D9", surface: "#FFFFFF", primary: "#B33A1A", accent: "#1F5C8C",
+    text: "#2A1E0C", muted: "#5C4A30",
+    border: "rgba(179,58,26,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_theiere: {
+    name: "Théière", category: "QRowg Signature", emoji: "🫖", tags: ["signature","aide à domicile","seniors","auxiliaires de vie","lin","assorti studio"],
+    bg: "#F6EDE4", surface: "#FFFFFF", primary: "#8E3B2A", accent: "#2F6260",
+    text: "#2C1E16", muted: "#5C4B42",
+    border: "rgba(142,59,42,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_plongeoir: {
+    name: "Plongeoir", category: "QRowg Signature", emoji: "🏊", tags: ["signature","pisciniste","piscines","entretien","bleu d'eau","assorti studio"],
+    bg: "#E2F4F7", surface: "#FFFFFF", primary: "#0E6E8C", accent: "#B83C0A",
+    text: "#0F2A33", muted: "#3E5A63",
+    border: "rgba(14,110,140,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_panneau: {
+    name: "Panneau", category: "QRowg Signature", emoji: "☀️", tags: ["signature","panneaux solaires","photovoltaïque","autoconsommation","bleu nuit","assorti studio"],
+    bg: "#10233D", surface: "#1A3152", primary: "#FFC53D", accent: "#8FD3FF",
+    text: "#F2F6FC", muted: "#C6D2E3",
+    border: "rgba(255,197,61,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_helice: {
+    name: "Hélice", category: "QRowg Signature", emoji: "❄️", tags: ["signature","climatisation","pompe à chaleur","frigoriste","air frais","assorti studio"],
+    bg: "#EAF4F4", surface: "#FFFFFF", primary: "#136F68", accent: "#B23A48",
+    text: "#122826", muted: "#45605D",
+    border: "rgba(19,111,104,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
