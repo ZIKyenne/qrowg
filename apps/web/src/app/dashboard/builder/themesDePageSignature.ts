@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cents thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1818,6 +1818,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F7EBDD", muted: "#D7C2A8",
     border: "rgba(224,164,58,0.24)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_optotype: {
+    name: "Optotype", category: "QRowg Signature", emoji: "👓", tags: ["signature","ophtalmologie","orthoptie","vision","bleu clinique","assorti studio"],
+    bg: "#EAF1F6", surface: "#FFFFFF", primary: "#1F5F8B", accent: "#B03A2E",
+    text: "#10202E", muted: "#4A5866",
+    border: "rgba(31,95,139,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_radio: {
+    name: "Radio", category: "QRowg Signature", emoji: "🩻", tags: ["signature","radiologie","imagerie","échographie","bleu nuit","assorti studio"],
+    bg: "#0D1B24", surface: "#15293A", primary: "#7FD6F2", accent: "#F2B65A",
+    text: "#EAF6FB", muted: "#B8CCD8",
+    border: "rgba(127,214,242,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_sourire: {
+    name: "Sourire", category: "QRowg Signature", emoji: "🦷", tags: ["signature","orthodontie","aligneurs","dentaire","vert d'eau","assorti studio"],
+    bg: "#E8F6F4", surface: "#FFFFFF", primary: "#137067", accent: "#B33B5B",
+    text: "#0F2A28", muted: "#44605C",
+    border: "rgba(19,112,103,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_meridien: {
+    name: "Méridien", category: "QRowg Signature", emoji: "🪷", tags: ["signature","acupuncture","médecine chinoise","énergétique","papier de riz","assorti studio"],
+    bg: "#F3EEE3", surface: "#FFFFFF", primary: "#9E2B25", accent: "#2D5E4E",
+    text: "#2A2118", muted: "#5B4C3E",
+    border: "rgba(158,43,37,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_vertebre: {
+    name: "Vertèbre", category: "QRowg Signature", emoji: "🦴", tags: ["signature","chiropraxie","étiopathie","posture","tilleul","assorti studio"],
+    bg: "#EEF2EA", surface: "#FFFFFF", primary: "#3B6B33", accent: "#9C4A2B",
+    text: "#1B2419", muted: "#4F5A4B",
+    border: "rgba(59,107,51,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_hochet: {
+    name: "Hochet", category: "QRowg Signature", emoji: "🍼", tags: ["signature","pédiatrie","puériculture","tout-petits","rose layette","assorti studio"],
+    bg: "#FFF1F4", surface: "#FFFFFF", primary: "#A3345A", accent: "#2C6D8E",
+    text: "#2C1A20", muted: "#5E4650",
+    border: "rgba(163,52,90,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cubes: {
+    name: "Cubes", category: "QRowg Signature", emoji: "🧩", tags: ["signature","psychomotricité","ergothérapie","éveil","bleu d'éveil","assorti studio"],
+    bg: "#F2F6FF", surface: "#FFFFFF", primary: "#3046A8", accent: "#A8400F",
+    text: "#141B33", muted: "#4A5270",
+    border: "rgba(48,70,168,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_gyrophare: {
+    name: "Gyrophare", category: "QRowg Signature", emoji: "🚑", tags: ["signature","ambulances","transport sanitaire","VSL","blanc froid","assorti studio"],
+    bg: "#F4F7FA", surface: "#FFFFFF", primary: "#1D4FA0", accent: "#C0262F",
+    text: "#0F1B2B", muted: "#4A5568",
+    border: "rgba(29,79,160,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
