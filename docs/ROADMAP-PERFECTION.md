@@ -559,6 +559,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v786-787 — Collection « Gourmandises » (24 déc.).** Huit styles pour la gourmandise de rue et de comptoir portent la banque à 280 : Cupcake (cupcakes, cake design), Cookie (biscuiteries), Nougat (nougats, calissons, pains d'épices), Bagel (bagels, delis), Hot-dog, Cornet (fish and chips, baraques à frites), Burrito (tex-mex) et Whisky (bars à whisky, spiritueux). Chaque style est en tête de conseil pour ses métiers sans déplacer les voisins (friterie → Snack, pâtisserie et bar à rhum inchangés). Les exemples ne parlent jamais d'alcool, même pour le bar à whisky (soirée accords chocolat-fromages). Les 8 pages assorties portent le builder à 200 paires. Vérifié : banc complet 1096/1096, builder + pageAssortie au vert, tsc propre.
 
+**v788-789 — Collection « Cabinets » (24 déc.).** Huit styles pour les soins spécialisés portent la banque à 288 : Optotype (ophtalmologie, orthoptie), Radio (imagerie médicale), Sourire (orthodontie), Méridien (acupuncture), Vertèbre (chiropraxie, étiopathie), Hochet (pédiatrie), Cubes (psychomotricité, ergothérapie) et Gyrophare (ambulances, VSL). Le véhicule sanitaire porte un damier bleu, jamais de croix rouge (emblème protégé). Kiné, crèche, auto-école et opticien gardent leur conseil (Pouls, Comptine, Route, Bento). Les 8 pages assorties portent le builder à 208 paires. Vérifié : banc complet 1123/1123, builder + pageAssortie 3317/3317, tsc propre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
