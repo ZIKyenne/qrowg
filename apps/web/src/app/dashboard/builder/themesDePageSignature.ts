@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent soixante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent soixante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1498,6 +1498,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#FFFFFF", muted: "#E3EAF6",
     border: "rgba(255,211,77,0.26)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_luth: {
+    name: "Luth", category: "QRowg Signature", emoji: "🎸", tags: ["signature","luthier","guitares","instruments","érable","assorti studio"],
+    bg: "#F4E4CC", surface: "#FFFFFF", primary: "#8A3B12", accent: "#1E4D5C",
+    text: "#2B1A0E", muted: "#5A4330",
+    border: "rgba(138,59,18,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_rabot: {
+    name: "Rabot", category: "QRowg Signature", emoji: "🪚", tags: ["signature","ébéniste","meubles","restauration","noyer","assorti studio"],
+    bg: "#2B1D14", surface: "#3A2A1E", primary: "#E8A65A", accent: "#9CC9B0",
+    text: "#F6EBDD", muted: "#D2BFA8",
+    border: "rgba(232,166,90,0.24)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_fauteuil: {
+    name: "Fauteuil", category: "QRowg Signature", emoji: "🪑", tags: ["signature","tapissier","réfection","décoration","prune","assorti studio"],
+    bg: "#5E2A3A", surface: "#6E3346", primary: "#F2C879", accent: "#B9E0D2",
+    text: "#FFF4F0", muted: "#EBC9D1",
+    border: "rgba(242,200,121,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_reliure: {
+    name: "Reliure", category: "QRowg Signature", emoji: "📚", tags: ["signature","relieur","livres anciens","papeterie d'art","vergé","assorti studio"],
+    bg: "#F2EEE4", surface: "#FFFFFF", primary: "#7A1F2B", accent: "#1F4A3A",
+    text: "#1E1B16", muted: "#575047",
+    border: "rgba(122,31,43,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_enclume: {
+    name: "Enclume", category: "QRowg Signature", emoji: "⚒️", tags: ["signature","ferronnier","forge","coutellerie","acier","assorti studio"],
+    bg: "#24272B", surface: "#32363C", primary: "#FF8A3D", accent: "#9DB7D0",
+    text: "#F1F1EE", muted: "#C3C7CC",
+    border: "rgba(255,138,61,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_bougie: {
+    name: "Bougie", category: "QRowg Signature", emoji: "🕯️", tags: ["signature","bougies","parfums d'intérieur","artisanat","crème","assorti studio"],
+    bg: "#FBF3E2", surface: "#FFFFFF", primary: "#9E3D1B", accent: "#5B4AA0",
+    text: "#2A1E14", muted: "#5C4A3A",
+    border: "rgba(158,61,27,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_maroquin: {
+    name: "Maroquin", category: "QRowg Signature", emoji: "👜", tags: ["signature","maroquinier","cuir","fait main","tabac","assorti studio"],
+    bg: "#3A2419", surface: "#4A2F21", primary: "#E9B872", accent: "#A8D5C2",
+    text: "#FBEFE3", muted: "#DCC4B0",
+    border: "rgba(233,184,114,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_panier: {
+    name: "Panier", category: "QRowg Signature", emoji: "🧺", tags: ["signature","vannier","osier","paniers garnis","paille","assorti studio"],
+    bg: "#F1E7D2", surface: "#FFFFFF", primary: "#7E4A12", accent: "#2D6A3E",
+    text: "#2A2012", muted: "#5E4C34",
+    border: "rgba(126,74,18,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

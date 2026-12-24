@@ -26,6 +26,7 @@ const ASSORTIS = [
   "bobine", "moulure", "eponge", "toupie", "onde", "cartable", "parapluie", "cadran",
   "divan", "spirale", "empreinte", "assiette", "berceau", "bulle", "pastel", "galet",
   "couchette", "bouee", "volant", "trottinette", "colis", "maillot", "borne", "barriere",
+  "luth", "rabot", "fauteuil", "reliure", "enclume", "bougie", "maroquin", "panier",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
