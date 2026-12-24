@@ -416,7 +416,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 
 
 
-**C1 — Le lexique, d'un seul geste.** *(L, vous pour les mots, seul pour l'exécution)*
+**C1 — Le lexique, d'un seul geste.** *(L, vous pour les mots, seul pour l'exécution)* — **fait, v723** (tableau du § 3 appliqué, `FORMATS` forme courte/longue, banc `lexique.test.ts`)
 
 - Appliquer le tableau du § 3 dans tous les fichiers de l'interface, les messages du serveur et les e-mails.
 
