@@ -460,7 +460,7 @@ Des comportements qui trompent le gérant ou faussent les mesures. À faire avan
 
 
 
-**C6 — Les libellés obscurs, un par un.** *(S, seul)* — **en partie, v669** (« Mettre à jour le QR » fait ; les mots attendent le lexique C1)
+**C6 — Les libellés obscurs, un par un.** *(S, seul)* — **fait, v669 + v738** (« Mettre à jour le QR » v669 ; les cinq autres libellés v738, gardés par le banc du lexique)
 
 - « le titre peut prendre la voix d'une autre », « Teinte du style », « Vérifier » sans objet (`PanneauPublier.tsx:235`), « créée à la main » (`StudioAccueil.tsx:248`), « Prêtes ou publiées » qui couvre aussi les annonces mises de côté.
 
@@ -1004,7 +1004,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L9 — Les favoris de la galerie.** *(S)* Garder ses cinq styles ; 80 styles, c'est beaucoup à reparcourir.
+**L9 — Les favoris de la galerie.** *(S)* — **fait, v739** (cinq au plus, dans le navigateur ; filtre « Favoris » et favoris devant dans le choix du style) Garder ses cinq styles ; 80 styles, c'est beaucoup à reparcourir.
 
 
 

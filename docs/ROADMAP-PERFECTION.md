@@ -495,6 +495,10 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v737 — Le texte d'un cadre garde sa marge.** Une date, un prix, une capacité réduits par la mesure pour tenir entre les marges de leur pilule étaient posés au corps demandé ; le rendu les réajustait à toute la boîte et ils mordaient sur le cadre (« Jusqu'à 60 personnes » de Terroir, écran en deux). Posés au corps mesuré, jamais sous le plancher H5. Relevé : 103 textes encadrés sur 1 528 mordaient sur leur cadre, 0 désormais (test `cleEntreSesMarges`, tous formats) ; cliquets de plancher inchangés.
 
+**v738 — C6, les derniers libellés obscurs (24 déc.).** « Teinte du style » devient « Aux couleurs du style », « Vérifier » sans objet devient « Relancer si bloqué », « créée à la main » devient « saisie à la main », « Prêtes ou publiées » (qui couvrait aussi les annonces mises de côté) devient « Vos autres annonces », et la phrase sur les polices du titre est réécrite. Les anciens mots entrent dans le banc du lexique : ils ne reviennent plus.
+
+**v739 — L9, les favoris de la galerie (24 déc.).** Une étoile sur chaque style garde cinq favoris au plus ; le sixième est refusé en le disant. Un filtre « Favoris » apparaît en tête dès qu'il y en a un, et le choix du style d'une annonce les met devant le conseil et la saison. Retenus par le navigateur (`lib/studio/favoris.ts`, pur, et `useFavoris`) : rien à migrer. Banc `favorisDesStyles.test.tsx`.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
