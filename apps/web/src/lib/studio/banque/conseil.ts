@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Dépannage (v802).
+  { pour: "les réparateurs de téléphones", motif: /\b(smartphones?|reparations? d'ecrans?|ecrans? casses?|telephonie mobile|changements? de batterie)\b/, styles: ["coque", "bento", "suisse"] },
+  { pour: "le dépannage informatique", motif: /\b(depannages? informatiques?|ordinateurs?|pc portables?|maintenance informatique|assistance informatique|reparations? de pc)\b/, styles: ["clavier", "terminal", "bento"] },
+  { pour: "l'encre et le toner", motif: /\b(cartouches?|toners?|encres? d'imprimante|recharges? d'encre)\b/, styles: ["cartouche", "quadri", "riso"] },
+  { pour: "les antennistes", motif: /\b(antennist\w*|antennes?|paraboles?|satellites?|reception tv|installateurs? tv)\b/, styles: ["antenne", "chantier", "bleu-de-travail"] },
+  { pour: "les retouches express", motif: /\b(ourlets?|ajustements? de vetements|ateliers? de retouches?|retouches? en 24 ?h)\b/, styles: ["aiguille", "metre", "bobine"] },
+  { pour: "les couteliers", motif: /\b(affut\w*|aiguis\w*|couteli\w*|coutellerie|remouleurs?)\b/, styles: ["lame", "enclume", "atelier"] },
+  { pour: "les éclairagistes", motif: /\b(eclairagist\w*|domotique|ampoules?|eclairages? led|maisons? connectees?)\b/, styles: ["ampoule", "abatjour", "art-deco"] },
+  { pour: "la robinetterie", motif: /\b(robinet\w*|sanitaires?|chauffe-eau|ballons? d'eau chaude|detartrage)\b/, styles: ["robinet", "carreau", "bleu-de-travail"] },
   // La collection Gourmets (v800).
   { pour: "les glaciers artisans", motif: /\b(glaces? artisanales?|cremes? glacees?|bars? a glaces?|sorbetier\w*)\b/, styles: ["boule", "sorbet", "dragee"] },
   { pour: "les maisons de macarons", motif: /\b(macarons?|macaronn\w*)\b/, styles: ["macaron", "dragee", "regence"] },
