@@ -573,6 +573,10 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
       }
       const padX = taille * 0.6, padY = taille * 0.42
       const m = mesurer(texteDe(l), st, t.polices, w * W - 2 * padX, taille, nMax)
+      // RÉDUIT POUR TENIR ENTRE SES MARGES, il est posé à ce corps : posé au corps demandé, le rendu le réajustait à
+      // toute la boîte et il mordait sur le cadre (« Jusqu'à 60 personnes » de Terroir, écran en deux, revue du 24 déc.).
+      // Jamais sous le plancher de lisibilité (H5) : là, il garde son corps et mange un peu de sa marge.
+      const kc = m.taille < taille - 0.01 ? k * (Math.max(m.taille, Math.min(taille, plancherDuFormat + 0.5)) / taille) : k
       const largeur = c.large ? w : Math.min(w, (m.largeur + 2 * padX) / W)
       const hB = (m.h + 2 * padY) / H
       const gauche = align === "left" ? x : x + (w - largeur) / 2
@@ -583,7 +587,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         h: hB,
         poser: y => [
           { id: "cle_fond", libelle: "Bande de la date ou du prix", genre: "pastille", x: 0, y, w: 1, h: hB, fond: c.fond ?? "primaire", verrouille: true },
-          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y, w, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align },
+          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x, y, w, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, kc), lignes: nMax, align },
         ],
       }
       return {
@@ -592,7 +596,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
           c.forme !== "encadre"
             ? { id: "cle_fond", libelle: "Fond de la date ou du prix", genre: "pastille", x: gauche, y, w: largeur, h: hB, fond: c.fond ?? "primaire", rayon, verrouille: true }
             : { id: "cle_fond", libelle: "Cadre de la date ou du prix", genre: "cadre", x: gauche, y, w: largeur, h: hB, bordure: c.trait ?? "primaire", epaisseur: 0.003, rayon, verrouille: true },
-          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, k), lignes: nMax, align: "center" },
+          { id: l.id, libelle: libelleDe(l.id), genre: "texte", ...lie, x: gauche, y, w: largeur, h: hB, ...style(c.texte ? { ...st, couleur: c.texte, lueur: undefined } : st, kc), lignes: nMax, align: "center" },
         ],
       }
     }
