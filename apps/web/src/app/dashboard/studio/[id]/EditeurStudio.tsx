@@ -22,7 +22,7 @@ import { attente } from "@/lib/reponseAttendue"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/Button"
+import { Button, ButtonLink } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Input, Textarea } from "@/components/ui/Input"
 import { Tabs, auClavierDesOnglets, proprietesDuPanneau } from "@/components/ui/Tabs"
@@ -39,6 +39,8 @@ import { avecFiligrane } from "@/lib/studio/filigrane"
 import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { FORMATS, controlesDeScene, conseilsDeLisibilite, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit, elementsDuFormat } from "@/lib/studio/modeles"
+import { rangeesDeLaPlanche } from "@/lib/studio/planche"
+import { EnSituation, largeurDuVisuel } from "./EnSituation"
 import { photoAAttester, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
 import { blocageDeLaCreation, estPassee, etiquetteDEtat, formatsDansLOrdre, motsDuPartage, nomDuFormat } from "@/lib/studio/parcours"
 import { titreDuProjet } from "@/lib/studio/titres"
@@ -119,6 +121,12 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // Par VERSION : le fichier d'avant une correction ne compte pas pour la nouvelle.
   const recuperer = (f: FormatId, n: number) => setRecuperes(x => new Set(x).add(`${serveur.version}-${f}-${n}`))
   const [agrandi, setAgrandi] = useState(false)
+  // L1 : tous les visuels d'un coup, à la même hauteur.
+  const [planche, setPlanche] = useState(false)
+  // L2 : le visuel agrandi, en situation (téléphone, fil, mur, écran) ou nu.
+  const [enSituation, setEnSituation] = useState(false)
+  // L6 : le visuel agrandi se zoome (1×, 2×, 3×), et se défile dans sa fenêtre.
+  const [zoom, setZoom] = useState(1)
   // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
   const [prevoir, setPrevoir] = useState(false)
   const [jourPrevu, setJourPrevu] = useState("")
@@ -605,7 +613,10 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         ))}
       </div>
       {/* UX §4 : relire le visuel ENTIER (au toucher ou au clavier) ; la fermeture rend le focus au bouton. */}
-      <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog">Agrandir l&apos;aperçu</Button>
+      <span style={{ display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "center" }}>
+        <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog">Agrandir l&apos;aperçu</Button>
+        {formatsDansLOrdre(modeleVu.formats).length > 1 && <Button variant="ghost" size="sm" onClick={() => setPlanche(true)} aria-haspopup="dialog" data-voir-planche>Voir tous les visuels</Button>}
+      </span>
       {/* Sous l'aperçu, discret : parmi les formats, on le prenait pour un format de plus. */}
       {FORMATS[format].zoneHaut > 0 && (
         <LienGeste style={{ color: zones ? undefined : MUTED }} aria-pressed={zones} onClick={() => setZones(z => !z)}>
@@ -629,8 +640,53 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
           {ecrans > 1 && Array.from({ length: ecrans }, (_, i) => <Button key={`e${i}`} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} aria-label={`Écran ${i + 1} sur ${ecrans}`} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
         </div>
       )}
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+        <span style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
+          <Button size="sm" variant={enSituation ? "secondary" : "ghost"} aria-pressed={enSituation} data-en-situation onClick={() => { setEnSituation(v => !v); setZoom(1) }}>Voir en situation</Button>
+          {!enSituation && <span role="group" aria-label="Zoom" style={{ display: "flex", gap: 4 }}>
+            {[1, 2, 3].map(z => <Button key={z} size="sm" variant={zoom === z ? "secondary" : "ghost"} aria-pressed={zoom === z} data-zoom={z} onClick={() => setZoom(z)}>{`${z}×`}</Button>)}
+          </span>}
+          {(() => {
+            // L6 : le fichier prêt de ce visuel se récupère d'ici, sans repasser par l'onglet Publier.
+            const ex = exportDe(format, ecranCourant)
+            if (ex?.statut !== "pret" || bloque || modifie) return null
+            return <>
+              <ButtonLink size="sm" variant="secondary" data-agrandi-telecharger onClick={() => recuperer(format, ecranCourant)} href={`/api/studio/fichier?projet=${depart.id}&format=${format}&version=${serveur.version}&ecran=${ecranCourant}${depuis}`}>Télécharger</ButtonLink>
+              {partageable && <Button size="sm" variant="ghost" loading={enCours === `partage-${format}-${ecranCourant}`} onClick={() => partager(format, ecranCourant)}>Partager</Button>}
+            </>
+          })()}
+        </span>
+      </div>
       <div style={{ display: "flex", justifyContent: "center" }}>
-        <RenduScene scene={sceneVue} largeur={largeurAgrandie} polices={POLICES_APERCU} />
+        {enSituation
+          ? <EnSituation format={format} nom={depart.identite.instagram || depart.identite.nom} largeur={largeurAgrandie}><RenduScene scene={sceneVue} largeur={largeurDuVisuel(format, largeurAgrandie)} polices={POLICES_APERCU} /></EnSituation>
+          : zoom > 1
+            ? <div data-zoom-vue style={{ width: largeurAgrandie, maxHeight: Math.round(largeurAgrandie * FORMATS[format].h / FORMATS[format].w), overflow: "auto", overscrollBehavior: "contain", borderRadius: 4 }}
+                onDoubleClick={() => setZoom(1)}><RenduScene scene={sceneVue} largeur={largeurAgrandie * zoom} polices={POLICES_APERCU} /></div>
+            : <div onDoubleClick={() => setZoom(2)} style={{ cursor: "zoom-in" }}><RenduScene scene={sceneVue} largeur={largeurAgrandie} polices={POLICES_APERCU} /></div>}
+      </div>
+    </Modal>
+  )
+
+  // L1 : la planche. Chaque format à la même hauteur ; toucher un visuel l'ouvre en grand.
+  const largeurPlanche = mobile ? ecran - 32 : Math.min(1180, ecran - 96)
+  const fenetrePlanche = planche && (
+    <Modal open onClose={() => setPlanche(false)} title="Tous les visuels" maxWidth={largeurPlanche + 48}
+      footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setPlanche(false)}>Fermer</Button>}>
+      <div data-planche style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "center" }}>
+        {rangeesDeLaPlanche(formatsDansLOrdre(modeleVu.formats).map(f => ({ format: f, w: FORMATS[f].w, h: FORMATS[f].h })), largeurPlanche, mobile ? 300 : Math.max(220, Math.min(440, hauteur - 300))).map((rangee, i) => (
+          <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-end", justifyContent: "center" }}>
+            {rangee.map(({ format: f, largeur }) => (
+              <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
+                <button type="button" data-planche-format={f} aria-label={`${FORMATS[f].libelle} : voir en grand`} onClick={() => { setFormat(f); setSelection(null); setPlanche(false); setAgrandi(true) }}
+                  style={{ appearance: "none", border: "none", padding: 0, margin: 0, background: "none", cursor: "zoom-in", borderRadius: 6, overflow: "hidden", boxShadow: "0 6px 24px rgba(0,0,0,0.35)", display: "block" }}>
+                  <RenduScene scene={sceneDuProjet(modeleVu, f, f === "a4" && qrAffiche && local.faits.qr ? { ...local.faits, qr: qrAffiche } : local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={largeur} polices={POLICES_APERCU} />
+                </button>
+                <figcaption style={{ fontSize: 13, color: MUTED }}>{FORMATS[f].libelle}{ecransDu(modeleVu, f, local.faits) > 1 ? ` · écran 1/${ecransDu(modeleVu, f, local.faits)}` : ""}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
       </div>
     </Modal>
   )
@@ -737,6 +793,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         {apercu}
         <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}</div>
         {fenetreAgrandie}
+        {fenetrePlanche}
         {fenetreDuStyle}
         {fenetreAlcool}
         {actions && !clavier && (
@@ -762,6 +819,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         </div>
       </div>
       {fenetreAgrandie}
+      {fenetrePlanche}
       {fenetreDuStyle}
       {fenetreAlcool}
     </div>
