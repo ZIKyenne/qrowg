@@ -493,6 +493,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v736 — Un anneau sous un texte s'efface.** Le garde des anneaux de v735 retirait l'écran en deux à tout Tropique (ses anneaux fins croisaient « Fermé », « de saison ») ; quand le seul conflit nouveau est un anneau, il s'efface du panneau de droite et l'écran reste en deux. Relevé final : 960 écrans en deux sur 1 632 (730 au début de la nuit).
 
+**v737 — Le texte d'un cadre garde sa marge.** Une date, un prix, une capacité réduits par la mesure pour tenir entre les marges de leur pilule étaient posés au corps demandé ; le rendu les réajustait à toute la boîte et ils mordaient sur le cadre (« Jusqu'à 60 personnes » de Terroir, écran en deux). Posés au corps mesuré, jamais sous le plancher H5. Relevé : 103 textes encadrés sur 1 528 mordaient sur leur cadre, 0 désormais (test `cleEntreSesMarges`, tous formats) ; cliquets de plancher inchangés.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
