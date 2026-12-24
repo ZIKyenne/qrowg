@@ -3,7 +3,7 @@
 
 import { describe, it, expect } from "vitest"
 import { THEMES } from "./index"
-import { PART_DE_LA_TETE, PART_DE_LA_TETE_INVERSE, GAIN_DU_TITRE_EN_DEUX, TOLERANCE_EN_DEUX } from "./composition"
+import { PART_DE_LA_TETE, PART_DE_LA_TETE_INVERSE, GAIN_DU_TITRE_EN_DEUX, GAIN_FRANC_EN_DEUX, TOLERANCE_EN_DEUX } from "./composition"
 import { modele, sceneDuProjet } from "../modeles"
 import { identiteDeLaPage } from "../identite"
 import { corpsLu, type Scene } from "../scene"
@@ -18,6 +18,8 @@ const FAITS: Record<string, Record<string, string>> = {
   horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
   cocktail: { surtitre: "Nouveauté", titre: "Spritz rouge", description: "Bitter, prosecco, orange sanguine.", prix: "9 €", mention: MENTION_ALCOOL },
   concours: { surtitre: "Jeu concours", titre: "Gagnez un dîner pour deux", description: "Aimez cette publication et invitez un ami en commentaire.", fin: "Jusqu'au 31 décembre", reglement: "Tirage au sort le 2 janvier.", mention: "" },
+  avis: { surtitre: "Ils en parlent", titre: "Un accueil comme on n'en fait plus et une cuisine généreuse.", auteur: "Camille", source: "Avis Google", mention: "" },
+  privatisation: { surtitre: "Privatisation", titre: "La salle voûtée pour vos soirées", description: "Anniversaires, séminaires, repas de fin d'année.", capacite: "Jusqu'à 60 personnes", contact: "Devis au comptoir", mention: "" },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "14 €", quand: "Ce midi", message: "", mention: "" },
 }
 const REFUSE = THEMES.filter(t => t.ecranEnDeux === false).map(t => t.id)
@@ -162,5 +164,18 @@ describe("H2 — l'écran de la salle en deux", () => {
     // Varsity : une étoile de chaque côté du titre, aucune collée à la couture dans le panneau de droite.
     const v = scene("varsity", "cocktail", true)!
     expect(v.elements.filter(e => /^d_et/.test(e.id) && e.x > P * v.w && e.x < (P + 0.07) * v.w)).toEqual([])
+  })
+  it("v734 : le titre ne perd rien — l'écran en deux remplace le carré entre deux marges ; sans gain franc, le panneau de droite est plein", () => {
+    // La privatisation (trois informations à droite) passe en deux dans la majorité des styles…
+    const priv = EN_DEUX.filter(id => { const s = scene(id, "privatisation", true); return !!s && estEnDeux(s) })
+    expect(priv.length).toBeGreaterThanOrEqual(70)
+    // … l'avis (« Camille », « Avis Google ») seulement quand la citation y gagne franchement.
+    for (const id of EN_DEUX) {
+      const s = scene(id, "avis", true), avant = scene(id, "avis", false)
+      if (!s || !avant || !estEnDeux(s)) continue
+      expect(corpsLu(titreDe(s)!, s.h), id).toBeGreaterThanOrEqual(corpsLu(titreDe(avant)!, avant.h) * GAIN_FRANC_EN_DEUX - 0.01)
+    }
+    // Un texte qui mordait sur un grand disque du coin (« Fermé » sur le magenta de Pop) garde l'écran d'avant.
+    expect(estEnDeux(scene("pop", "horaires", true)!)).toBe(false)
   })
 })

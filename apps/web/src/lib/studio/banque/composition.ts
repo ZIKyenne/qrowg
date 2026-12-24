@@ -138,7 +138,7 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   // H2 : l'écran en deux, s'il vaut mieux que l'écran d'avant (natif ou carré posé). Le menu et le programme ont leur
   // propre écran, en colonnes (v579, v588) : il écrit leurs lignes plus gros qu'un panneau de droite ne le peut.
   // Avec une photo (médaillon compris), l'écran garde sa composition d'avant, relue et bancée (v725).
-  const enDeux = t.ecranEnDeux !== false && !aCote && opts.textes && !LISTES_EN_COLONNES.includes(usage) && !(opts.photo && AVEC_PHOTO.includes(usage)) ? (composerEnDeux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)]) ?? composerEnDeux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)], true)) : null
+  const enDeux = t.ecranEnDeux !== false && !aCote && opts.textes && !LISTES_EN_COLONNES.includes(usage) && !(opts.photo && AVEC_PHOTO.includes(usage)) ? enDeuxAuMieux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)]) : null
   if (enDeux) return enDeux
   const carre = carre0
   if (aCote) {
@@ -154,8 +154,10 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
 const LISTES_EN_COLONNES: readonly Usage[] = ["programme", "menu"]
 const margesDe = (t: Theme, x0: number): Element[] => [0, 1 - x0].map((x, i) => ({ id: i ? "d_marge_d" : "d_marge_g", libelle: "Marge de l'écran", genre: "cadre" as const, x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true }))
 
-/** H2 : ce que le titre doit gagner pour que l'écran passe en deux. */
-export const GAIN_DU_TITRE_EN_DEUX = 1.15
+/** H2 : ce que le titre doit gagner pour que l'écran passe en deux — il ne doit pas y perdre (v734 ; 1,15 avant). */
+export const GAIN_DU_TITRE_EN_DEUX = 1.0
+/** H2 : au-delà de ce gain, le titre en vaut la peine à lui seul ; en deçà, le panneau de droite doit être plein (VIDE_MAX_SANS_GAIN). */
+export const GAIN_FRANC_EN_DEUX = 1.15
 /** H2 : la part de l'écran donnée à la tête ; le carré du reste y tient à 99,6 % de sa taille. */
 export const PART_DE_LA_TETE = 0.44
 /** H2 inversé (v731) : la tête en carré sur 55 % de l'écran (à 97,8 % de sa largeur), le reste en post sur 45 % (à 100 %). */
@@ -175,8 +177,26 @@ const TITRE_EN_DEUX = /^(titre|periode|citation|surtitre)$/
  */
 /** Le plus grand vide admis entre deux textes du panneau de droite, en part de la hauteur (v729). */
 export const VIDE_MAX_EN_DEUX = 0.42
+/**
+ * v734 — QUAND LE TITRE N'Y GAGNE PAS 15 %, l'écran en deux vaut encore mieux que le carré posé entre deux marges vides
+ * (l'écran entier sert, aucun texte n'y perd) — à condition que le panneau de droite soit plein : un avis n'y laissait
+ * que « Camille · Avis Google » au-dessus d'un grand vide (revue du 24 déc.).
+ */
+export const VIDE_MAX_SANS_GAIN = 0.3
+export const BLOCS_SANS_GAIN = 3
+const SIGNATURE = /^(nom|signature|mention|instagram|adresse|reseaux)/
 
-function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition, avant: Element[], inverse = false): Element[] | null {
+/**
+ * L'ordre des essais (v734) : d'abord ce qui grandit franchement le titre (l'écran en deux, puis l'inversé), ensuite
+ * l'écran en deux où le titre ne perd rien. L'inversé sans gain franc n'est pas essayé : sa signature y perd 20 %.
+ */
+function enDeuxAuMieux(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition, avant: Element[]): Element[] | null {
+  return composerEnDeux(t, usage, lignesListe, opts, avant, false, GAIN_FRANC_EN_DEUX)
+    ?? composerEnDeux(t, usage, lignesListe, opts, avant, true, GAIN_FRANC_EN_DEUX)
+    ?? composerEnDeux(t, usage, lignesListe, opts, avant, false, GAIN_DU_TITRE_EN_DEUX)
+}
+
+function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition, avant: Element[], inverse = false, gainMin = GAIN_DU_TITRE_EN_DEUX): Element[] | null {
   const E = FORMATS.paysage
   // L'ÉCRAN INVERSÉ (v731) : un titre long (« Gagnez un dîner pour deux ») s'écrivait plus petit dans le post de
   // gauche, trop étroit, que dans le carré d'avant — 259 écrans sur 1 632 refusés pour cela. La tête prend alors le
@@ -290,7 +310,7 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     if (v < c * tolerance || (v < PLANCHER_INFO - 0.5 && v < c * 0.999)) return null
   }
   const titre = [...a.keys()].find(id => TITRE_EN_DEUX.test(id) && id !== "surtitre") ?? [...a.keys()].find(id => TITRE_EN_DEUX.test(id))
-  if (!titre || (n.get(titre) ?? 0) < (a.get(titre) ?? Infinity) * GAIN_DU_TITRE_EN_DEUX) return null
+  if (!titre || (n.get(titre) ?? 0) < (a.get(titre) ?? Infinity) * gainMin) return null
   // Sans son titre, le carré remonte ses textes : la description d'Affiche ou de Pop passait alors sur le disque ou
   // les points du coin (revue du 24 déc.). Le panneau de droite n'est que ce carré mis à l'échelle : on y compare les
   // textes posés sur un motif à ceux du carré entier. Un chevauchement voulu (le prix sur son macaron) y est déjà.
@@ -299,6 +319,9 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     const s = composer(fReste, els, opts.textes ?? {}, neutre, {}, jeu, true)
     const aire = s.w * s.h
     const motifs = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && e.genre !== "texte" && e.genre !== "trait" && !(rayures && verticale(e)) && (e.genre === "dessin" || e.genre === "pastille" || rond(e)) && p.w * p.h < aire * 0.12 })
+    // Un GRAND DISQUE PLEIN (le quart de cercle de Pop, le soleil d'un coin) se juge à son cercle, pas à sa boîte :
+    // « Fermé » des horaires de Pop mordait sur le disque magenta (revue du 24 déc.).
+    const disques = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && !!e.fond && !e.degrade && rond(e) && Math.abs(p.w - p.h) < 2 && p.w * p.h >= aire * 0.12 })
     const paires = new Set<string>()
     for (const p of s.elements) {
       if (p.genre !== "texte" || !p.lignes.length) continue
@@ -309,6 +332,13 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
         const ix = Math.min(x0 + larg, m.x + m.w) - Math.max(x0, m.x), iy = Math.min(y0 + hT, m.y + m.h) - Math.max(y0, m.y)
         const dedans = x0 >= m.x - 2 && x0 + larg <= m.x + m.w + 2 && y0 >= m.y - 2 && y0 + hT <= m.y + m.h + 2
         if (ix > 2 && iy > 2 && !dedans) paires.add(`${p.id}|${m.id}`)
+      }
+      for (const d of disques) {
+        const r = d.w / 2, cx = d.x + r, cy = d.y + r
+        const px = Math.max(x0, Math.min(cx, x0 + larg)), py = Math.max(y0, Math.min(cy, y0 + hT))
+        const coins = [[x0, y0], [x0 + larg, y0], [x0, y0 + hT], [x0 + larg, y0 + hT]]
+        const dedans = coins.every(([x, y]) => Math.hypot(x - cx, y - cy) <= r + 2)
+        if (Math.hypot(px - cx, py - cy) < r - 2 && !dedans) paires.add(`${p.id}|${d.id}`)
       }
     }
     return paires
@@ -321,7 +351,12 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   const posee = composer(fReste, reste, opts.textes ?? {}, neutre, {}, jeu)
   const bandes = posee.elements.filter(p => p.genre === "texte" && p.lignes.length).map(p => { const h = hauteurDuTexte(p), y = p.y + (p.h - h) / 2; return [y / posee.h, (y + h) / posee.h] as const }).sort((x, y) => x[0] - y[0])
   let fin = bandes[0]?.[1] ?? 0
-  for (const [a, b] of bandes.slice(1)) { if (a - fin > VIDE_MAX_EN_DEUX) return null; fin = Math.max(fin, b) }
+  const franc = (n.get(titre) ?? 0) >= (a.get(titre) ?? Infinity) * GAIN_FRANC_EN_DEUX
+  const videMax = franc ? VIDE_MAX_EN_DEUX : VIDE_MAX_SANS_GAIN
+  // Sans gain franc, le panneau de droite porte au moins trois informations (signature et mention à part) : l'avis
+  // (« Camille », « Avis Google ») y laissait un panneau presque vide.
+  if (!franc && posee.elements.filter(p => p.genre === "texte" && p.lignes.length && !SIGNATURE.test(p.id)).length < BLOCS_SANS_GAIN) return null
+  for (const [a, b] of bandes.slice(1)) { if (a - fin > videMax) return null; fin = Math.max(fin, b) }
   return sortie
 }
 
