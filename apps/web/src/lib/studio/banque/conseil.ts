@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Proximité (v771).
+  { pour: "les ateliers de couture", motif: /\b(couturi\w*|ateliers? de couture|cours de couture|tricot\w*|crochet|laines? a tricoter|boutiques? de laine)\b/, styles: ["bobine", "metre", "calepin"] },
+  { pour: "les encadreurs", motif: /\b(encadreurs?|encadrement|dorure|doreurs?)\b/, styles: ["moulure", "galerie", "editorial"] },
+  { pour: "les entreprises de ménage", motif: /\b(nettoyage|menage|aides? menageres?|repassage|conciergeries?|entretien de (locaux|bureaux))\b/, styles: ["eponge", "hublot", "suisse"] },
+  { pour: "les magasins de jouets", motif: /\b(jouets?|jouetteries?|jeux d'eveil|peluches?|puericulture)\b/, styles: ["toupie", "ballons", "comptine"] },
+  { pour: "les audioprothésistes", motif: /\b(audioprothes\w*|audition|auditifs?|appareils? auditifs?|acoustici\w*)\b/, styles: ["onde", "pouls", "suisse"] },
+  { pour: "le soutien scolaire", motif: /\b(soutien scolaire|cours particuliers|aide aux devoirs|accompagnement scolaire|tutorat|stages? de revisions?)\b/, styles: ["cartable", "calepin", "editorial"] },
+  { pour: "les assurances", motif: /\b(assuranc\w*|assureurs?|courtiers?|mutuelles?|prevoyance)\b/, styles: ["parapluie", "suisse", "editorial"] },
+  { pour: "les horlogers", motif: /\b(horlog\w*|reparation de montres|montres? et bijoux|pendules?)\b/, styles: ["cadran", "marbre", "monogramme"] },
   // La collection Maison (v769).
   { pour: "les couvreurs", motif: /\b(couvreurs?|toitures?|charpent\w*|zingu\w*|ardoisiers?)\b/, styles: ["tuile", "chantier", "terroir"] },
   { pour: "les vitriers", motif: /\b(vitriers?|vitrerie|miroitiers?|miroiterie|double vitrage|verandas?|verrieres?|fenetres? (pvc|alu\w*|sur mesure)|menuiseries? alu\w*|volets? roulants?)\b/, styles: ["vitre", "suisse", "beton"] },
