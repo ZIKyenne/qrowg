@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les quatre-vingt-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -986,6 +986,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#FFFFFF", muted: "#BDBDBD",
     border: "rgba(255,225,77,0.24)",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_bouillon: {
+    name: "Bouillon", category: "QRowg Signature", emoji: "🍜", tags: ["signature","ramen","nouilles","bouillon","rouge laqué","assorti studio"],
+    bg: "#8E1B1B", surface: "#6E1212", primary: "#FFD27A", accent: "#FFFFFF",
+    text: "#FFF3E6", muted: "#F2CFC2",
+    border: "rgba(255,210,122,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_poke: {
+    name: "Poke", category: "QRowg Signature", emoji: "🥗", tags: ["signature","poke","bowls","salades","frais","assorti studio"],
+    bg: "#F7FBF6", surface: "#FFFFFF", primary: "#0F6B4E", accent: "#B23A0B",
+    text: "#173328", muted: "#44584E",
+    border: "rgba(15,107,78,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_four: {
+    name: "Four à bois", category: "QRowg Signature", emoji: "🍕", tags: ["signature","pizza","feu de bois","napolitaine","noir de suie","assorti studio"],
+    bg: "#1C1714", surface: "#2E231D", primary: "#FF9B4A", accent: "#F2C14E",
+    text: "#FFF4E8", muted: "#D6C3B4",
+    border: "rgba(255,155,74,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_brochette: {
+    name: "Brochette", category: "QRowg Signature", emoji: "🍢", tags: ["signature","grill","mezze","brochettes","sable","assorti studio"],
+    bg: "#F4E6CF", surface: "#FBF4E8", primary: "#8A3A12", accent: "#2F6B2F",
+    text: "#2E1C10", muted: "#5A4432",
+    border: "rgba(138,58,18,0.2)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_plateau: {
+    name: "Plateau", category: "QRowg Signature", emoji: "🍽️", tags: ["signature","cantine","self","restauration collective","bleu","assorti studio"],
+    bg: "#E8F0FA", surface: "#FFFFFF", primary: "#1F4E99", accent: "#B4321F",
+    text: "#14243D", muted: "#44546A",
+    border: "rgba(31,78,153,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_infusion: {
+    name: "Infusion", category: "QRowg Signature", emoji: "🍵", tags: ["signature","thé","tisanes","matcha","vert sauge","assorti studio"],
+    bg: "#DDE7D6", surface: "#F6F1E3", primary: "#2F5A3A", accent: "#8C3B2E",
+    text: "#1E2E22", muted: "#3F4E42",
+    border: "rgba(47,90,58,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_bocal: {
+    name: "Bocal", category: "QRowg Signature", emoji: "🫙", tags: ["signature","vrac","zéro déchet","épicerie","kraft","assorti studio"],
+    bg: "#EFE3CC", surface: "#FBF7EE", primary: "#6B4423", accent: "#3D6B4F",
+    text: "#2B2217", muted: "#54473A",
+    border: "rgba(107,68,35,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_gaufre: {
+    name: "Gaufre", category: "QRowg Signature", emoji: "🧇", tags: ["signature","goûter","gaufres","churros","jaune beurre","assorti studio"],
+    bg: "#FFEFB8", surface: "#FFF8DC", primary: "#8F4A0E", accent: "#B8223A",
+    text: "#3A250F", muted: "#5A4122",
+    border: "rgba(143,74,14,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

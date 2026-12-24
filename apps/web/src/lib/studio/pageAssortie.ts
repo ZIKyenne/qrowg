@@ -18,6 +18,7 @@ const ASSORTIS = [
   "comptine", "haras", "swell", "auvent", "ring", "etude", "pixel", "patinoire",
   "miel", "bleu-de-travail", "rayonnage", "flotteur", "quadri", "pouls", "argile", "souffle",
   "galette", "chandeleur", "muguet", "tendresse", "cravate", "rentree", "patrimoine", "degriffe",
+  "bouillon", "poke", "four", "brochette", "plateau", "infusion", "bocal", "gaufre",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
