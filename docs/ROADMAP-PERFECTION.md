@@ -571,6 +571,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v798-799 — Collection « Intérieurs » (25 déc.).** Huit styles pour la maison et la décoration portent la banque à 328 : Oreiller (literie), Abat-jour (luminaires), Crédence (cuisinistes), Canapé (salons), Voilage (rideaux et stores), Plaid (linge de maison), Monstera (plantes d'intérieur) et Frange (tapis). Chacun a sa page assortie (v799, 248 paires). La planche a fait détourer la serviette du plaid, qui se perdait sur la surface ; un doublon de promotion a été renommé (« Taie brodée offerte »).
 
+**v800-801 — Collection « Gourmets » (25 déc.).** Huit styles pour les spécialités de bouche portent la banque à 336 : Boule (glaciers artisans), Macaron, Broche (rôtisseries), Beignet (donuts), Barbe à papa (confiserie foraine), Huître (ostréiculteurs), Escargot (héliciculteurs) et Magret (foie gras). Chacun a sa page assortie (v801, 256 paires). Le banc a rappelé trois choix plus anciens, gardés : « gelateria » reste sur Terrazzo, « glacier » sur Dragée et « huîtres du port » sur Marinière. Les motifs nouveaux s'en tiennent donc aux mots propres au métier.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
