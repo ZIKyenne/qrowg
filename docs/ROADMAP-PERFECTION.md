@@ -543,6 +543,10 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v771-772 — Collection « Proximité » (24 déc.).** Huit styles pour les services du quartier portent la banque à 224 : Bobine (couture, tricot), Moulure (encadreurs), Éponge (ménage, repassage), Toupie (jouets), Onde (audioprothésistes), Cartable (soutien scolaire), Parapluie (assurances, courtiers, mutuelles) et Cadran (horlogers). Aucun de ces huit métiers n'avait de conseil. Les index et les aiguilles du Cadran (10 h 10) sont placés par des directions écrites en constantes : la garde « ni sinus ni cosinus » tient. Une leçon de la planche : l'écran en deux efface du panneau de gauche un dessin que le titre chevauche, mais pas un rond. La toile du parapluie est donc un disque à demi caché par une plaque du fond. v772 ajoute les huit pages assorties (144 paires). Vérifié : banque, lisibilité et impression 907/907, builder et pages assorties 3317/3317.
 
+**v773 — L'adresse suit le nom sur l'A4 (24 déc.).** Sans « Nom sur le visuel », le pied de l'A4 gardait l'adresse seule, sous un nom absent. Le nom et l'adresse s'écrivent désormais ensemble ou pas du tout ; la légende Instagram garde les deux. Quand un QR est demandé, il prend toujours la place du pied.
+
+**v774-775 — Collection « Soins doux » (24 déc.).** Huit styles pour l'accompagnement portent la banque à 232 : Divan (psychologues), Spirale (hypnose), Empreinte (réflexologie, shiatsu), Assiette (diététique), Berceau (sages-femmes), Bulle (orthophonie), Pastel (art-thérapie) et Galet (médiation familiale, thérapie de couple). Aucun de ces huit métiers n'avait de conseil. Les voisins gardent le leur : bien-être reste sur Aurore, médiathèque sur Rayonnage, kiné sur Pouls. Les formes pleines sont des ronds et des pastilles, jamais des dessins ; rien ne s'efface du panneau de gauche de l'écran en deux. v775 ajoute les huit pages assorties (152 paires). Vérifié : banque, lisibilité et impression 934/934, builder et pages assorties 3317/3317.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
