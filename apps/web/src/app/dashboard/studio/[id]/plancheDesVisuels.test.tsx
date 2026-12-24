@@ -113,3 +113,22 @@ describe("L3 — comparer deux styles", () => {
     expect(bouton("Comparer avec l'actuel")).toBeFalsy()
   })
 })
+
+describe("C2 — les trois temps d'un visuel", () => {
+  it("le module pur : préparé, téléchargé, publié, dans l'ordre", async () => {
+    const { tempsDuVisuel } = await import("@/lib/studio/parcours")
+    expect(tempsDuVisuel({ prepare: false, recupere: false, publie: false })).toEqual({ faits: 0, phrase: "Étape 1 sur 3 : à préparer" })
+    expect(tempsDuVisuel({ prepare: true, recupere: false, publie: false })).toEqual({ faits: 1, phrase: "Étape 2 sur 3 : à télécharger" })
+    expect(tempsDuVisuel({ prepare: true, recupere: true, publie: false })).toEqual({ faits: 2, phrase: "Étape 3 sur 3 : à publier" })
+    expect(tempsDuVisuel({ prepare: false, recupere: false, publie: true }).faits).toBe(3)
+  })
+  it("dans l'onglet Publier : un fichier prêt mais pas récupéré est à l'étape 2", async () => {
+    await monter("pret")
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier"))
+    const temps = [...hote.querySelectorAll<HTMLElement>("[data-temps]")]
+    expect(temps.length).toBeGreaterThan(0)
+    expect(temps[0].getAttribute("data-temps")).toBe("1")
+    expect(temps[0].getAttribute("aria-label")).toBe("Étape 2 sur 3 : à télécharger")
+    expect(temps[0].textContent).toMatch(/✓ Préparé.*2\. Téléchargé.*3\. Publié/)
+  })
+})

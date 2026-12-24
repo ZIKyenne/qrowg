@@ -96,6 +96,18 @@ export const motsDuPartage = (f: FormatId) => POUR_INSTAGRAM.includes(f)
 /** Le nom d'un format pour le gérant : celui du support qu'il publie. */
 export const nomDuFormat = (f: FormatId): string => LIBELLE_SUPPORT[SUPPORTS_PAR_FORMAT[f]] ?? f
 
+/**
+ * C2 — les trois temps d'un visuel, écrits en clair : 1. Préparé · 2. Téléchargé · 3. Publié.
+ * `faits` : combien sont franchis, dans l'ordre (un visuel publié sans fichier récupéré ici — publié d'un autre
+ * appareil — compte quand même les trois). `phrase` : pour les lecteurs d'écran.
+ */
+export const TEMPS_DU_VISUEL = ["Préparé", "Téléchargé", "Publié"] as const
+export function tempsDuVisuel(v: { prepare: boolean; recupere: boolean; publie: boolean }): { faits: 0 | 1 | 2 | 3; phrase: string } {
+  const faits = v.publie ? 3 : v.prepare && v.recupere ? 2 : v.prepare ? 1 : 0
+  const phrase = faits === 3 ? "Publié" : faits === 0 ? "Étape 1 sur 3 : à préparer" : `Étape ${faits + 1} sur 3 : ${faits === 1 ? "à télécharger" : "à publier"}`
+  return { faits, phrase }
+}
+
 export type Etape = {
   /** Le verbe du bouton. */
   action: string

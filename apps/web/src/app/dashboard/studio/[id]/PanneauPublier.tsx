@@ -21,7 +21,7 @@ import { PublierSurInstagram, type GesteDePublication } from "./PublierSurInstag
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modele, sceneDuProjet, ecransDu, jourEcrit } from "@/lib/studio/modeles"
 import { echeanceDAnnonceDuCalendrier, echeanceDeStoryValable, type Projet, SUPPORTS_PAR_FORMAT } from "@/lib/studio/projets"
-import { blocageDeLaCreation, echeanceDeLAnnonce, motsDuPartage, nomDuFormat, ouvrirLaMiseAJour } from "@/lib/studio/parcours"
+import { blocageDeLaCreation, echeanceDeLAnnonce, motsDuPartage, nomDuFormat, ouvrirLaMiseAJour, tempsDuVisuel, TEMPS_DU_VISUEL } from "@/lib/studio/parcours"
 import { POLICES_APERCU } from "../polices"
 import type { EtatProjetVu } from "../actions"
 import type { ExportVu, ProjetInitial, SupportVu } from "./EditeurStudio"
@@ -143,6 +143,20 @@ export function PanneauPublier(c: PublierProps) {
                   </LienGeste>
                 )}
               </div>
+              {/* C2 : les trois temps du visuel, en clair. Publié (ou écarté), le badge suffit. */}
+              {s && s.statut === "a_faire" && !passee && (() => {
+                const t = tempsDuVisuel({ prepare: ecransDuSupport.every(n => exportDe(f, n)?.statut === "pret"), recupere: toutRecupere, publie: false })
+                return (
+                  <span data-temps={t.faits} aria-label={t.phrase} role="img" style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", fontSize: 13, marginTop: -2 }}>
+                    {TEMPS_DU_VISUEL.map((nom, k) => (
+                      <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--ink)" : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
+                        {k > 0 && <span style={{ color: MUTED, fontWeight: 400 }}>·</span>}
+                        {k < t.faits ? `✓ ${nom}` : `${k + 1}. ${nom}`}
+                      </span>
+                    ))}
+                  </span>
+                )
+              })()}
               {/* P1.4 : diffusé puis changé — ce qui a bougé, et la version à rediffuser. */}
               {s?.statut === "publie" && s.a_relire && !passee && (
                 <span role="status" style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13, marginTop: -2 }}>
