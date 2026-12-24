@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent cinquante-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent soixante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1434,6 +1434,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#1F2621", muted: "#4F5A53",
     border: "rgba(61,92,78,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_couchette: {
+    name: "Couchette", category: "QRowg Signature", emoji: "🛏️", tags: ["signature","auberge de jeunesse","hostel","routards","pêche","assorti studio"],
+    bg: "#FFE8DC", surface: "#FFFFFF", primary: "#A8361C", accent: "#1F5E7A",
+    text: "#2A1A12", muted: "#5C463A",
+    border: "rgba(168,54,28,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_bouee: {
+    name: "Bouée", category: "QRowg Signature", emoji: "🛟", tags: ["signature","nautisme","voile","sortie en mer","bleu marin","assorti studio"],
+    bg: "#DCEAF3", surface: "#FFFFFF", primary: "#0D4F7A", accent: "#B42E1C",
+    text: "#0E2236", muted: "#3F5263",
+    border: "rgba(13,79,122,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_volant: {
+    name: "Volant", category: "QRowg Signature", emoji: "🚗", tags: ["signature","garage","concession","auto-école","asphalte","assorti studio"],
+    bg: "#1B1D21", surface: "#2A2D33", primary: "#F5C242", accent: "#7FC8E8",
+    text: "#F2F2EE", muted: "#C2C5CC",
+    border: "rgba(245,194,66,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_trottinette: {
+    name: "Trottinette", category: "QRowg Signature", emoji: "🛴", tags: ["signature","mobilité douce","vélo","trottinette","lilas","assorti studio"],
+    bg: "#F3EEFB", surface: "#FFFFFF", primary: "#5B3FB0", accent: "#0F7A5A",
+    text: "#1E1830", muted: "#4D4760",
+    border: "rgba(91,63,176,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_colis: {
+    name: "Colis", category: "QRowg Signature", emoji: "📦", tags: ["signature","relais colis","envoi","emballage","kraft","assorti studio"],
+    bg: "#FFEFD2", surface: "#FFFFFF", primary: "#9A430D", accent: "#1F4F99",
+    text: "#2B1F10", muted: "#5A4630",
+    border: "rgba(154,67,13,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_maillot: {
+    name: "Maillot", category: "QRowg Signature", emoji: "🎽", tags: ["signature","club","sport","flocage","bordeaux","assorti studio"],
+    bg: "#7A1E2B", surface: "#8E2635", primary: "#FFD166", accent: "#9FD8F5",
+    text: "#FFF5EE", muted: "#F6DADA",
+    border: "rgba(255,209,102,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_borne: {
+    name: "Borne", category: "QRowg Signature", emoji: "🔌", tags: ["signature","recharge","électrique","installateur","menthe","assorti studio"],
+    bg: "#E6F4EC", surface: "#FFFFFF", primary: "#11734A", accent: "#B0421C",
+    text: "#10291C", muted: "#42584B",
+    border: "rgba(17,115,74,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_barriere: {
+    name: "Barrière", category: "QRowg Signature", emoji: "🅿️", tags: ["signature","parking","stationnement","abonnement","bleu signal","assorti studio"],
+    bg: "#1F4E9C", surface: "#1A4386", primary: "#FFD34D", accent: "#FFD0C9",
+    text: "#FFFFFF", muted: "#E3EAF6",
+    border: "rgba(255,211,77,0.26)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
