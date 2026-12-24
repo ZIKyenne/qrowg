@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent vingt-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent trente-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2010,6 +2010,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#2B2110", muted: "#5C4A2C",
     border: "rgba(31,110,106,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pancarte: {
+    name: "Pancarte", category: "QRowg Signature", emoji: "🏡", tags: ["signature","immobilier","agence","location","bleu ardoise","assorti studio"],
+    bg: "#F1F4F8", surface: "#FFFFFF", primary: "#24508F", accent: "#B5401C",
+    text: "#121C2B", muted: "#4B5668",
+    border: "rgba(36,80,143,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_trousseau: {
+    name: "Trousseau", category: "QRowg Signature", emoji: "🔑", tags: ["signature","clés minute","serrurerie","gravure","laiton","assorti studio"],
+    bg: "#FFF2E1", surface: "#FFFFFF", primary: "#8A5A12", accent: "#2C5F7C",
+    text: "#2A1D10", muted: "#5D4C38",
+    border: "rgba(138,90,18,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_talon: {
+    name: "Talon", category: "QRowg Signature", emoji: "👞", tags: ["signature","cordonnerie","ressemelage","cuir","cuir clair","assorti studio"],
+    bg: "#F6EFE7", surface: "#FFFFFF", primary: "#6E3B1F", accent: "#2F5E52",
+    text: "#24170F", muted: "#5B4A3D",
+    border: "rgba(110,59,31,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_coffre: {
+    name: "Coffre", category: "QRowg Signature", emoji: "🏦", tags: ["signature","banque","patrimoine","conseil","bleu nuit","assorti studio"],
+    bg: "#102233", surface: "#18304A", primary: "#D9B26A", accent: "#9CC9E8",
+    text: "#EEF3F8", muted: "#B9C6D3",
+    border: "rgba(217,178,106,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_mousse: {
+    name: "Mousse", category: "QRowg Signature", emoji: "🚿", tags: ["signature","lavage auto","car wash","detailing","bleu d'eau","assorti studio"],
+    bg: "#E9F4FA", surface: "#FFFFFF", primary: "#1C5F96", accent: "#A82268",
+    text: "#0F2233", muted: "#47596B",
+    border: "rgba(28,95,150,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_badge: {
+    name: "Badge", category: "QRowg Signature", emoji: "🪪", tags: ["signature","intérim","recrutement","emploi","lilas","assorti studio"],
+    bg: "#F4F2FA", surface: "#FFFFFF", primary: "#4A3AA8", accent: "#A8431C",
+    text: "#1C1830", muted: "#545069",
+    border: "rgba(74,58,168,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chevalet: {
+    name: "Chevalet", category: "QRowg Signature", emoji: "📊", tags: ["signature","formation","compétences","séminaire","gris papier","assorti studio"],
+    bg: "#F2EFE6", surface: "#FFFFFF", primary: "#2E5E3C", accent: "#B03A26",
+    text: "#1E1B14", muted: "#57523F",
+    border: "rgba(46,94,60,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_loupe: {
+    name: "Loupe", category: "QRowg Signature", emoji: "🔎", tags: ["signature","généalogie","détective","archives","vieux papier","assorti studio"],
+    bg: "#F3EFE2", surface: "#FFFFFF", primary: "#6A4A1A", accent: "#24506E",
+    text: "#22190D", muted: "#5A4E3A",
+    border: "rgba(106,74,26,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
