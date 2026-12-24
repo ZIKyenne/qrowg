@@ -544,7 +544,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)* — **fait pour le Studio, v659-660 + v678** (fondu de bord, format ramené en vue ; textes du Studio à 13 px au moins en v678 ; reste le `Badge` partagé à 11 px, qui touche toute l'application)
+**D5 — Les formats ne défilent plus hors de vue sans indice.** *(S, seul)* — **fait pour le Studio, v659-660 + v678** (fondu de bord, format ramené en vue ; textes du Studio à 13 px au moins en v678 ; le `Badge` partagé est passé à 13 px en v699 : D5 complet, vérifié le 24 déc.)
 
 - `EditeurStudio.tsx:454-457` : fondu de bord, format actif ramené en vue. Textes de l'interface à 13 px au moins (aujourd'hui 11 et 12 px à plusieurs endroits, badges compris : `Badge.tsx:19`).
 
@@ -900,7 +900,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**J6 — La reprise passe plus d'une fois par jour.** *(S, vous)* Le cron tourne à 6 h 45 ; une préparation coupée attend jusqu'à 24 h si personne n'ouvre le Studio. Décision : un passage par heure (coût Vercel à regarder).
+**J6 — La reprise passe plus d'une fois par jour.** *(S, vous)* — **tranché le 23 déc. (point 7) : la reprise reste quotidienne**, le Studio reprend aussi à l'ouverture de son écran ; rien à coder. Le cron tourne à 6 h 45 ; une préparation coupée attend jusqu'à 24 h si personne n'ouvre le Studio. Décision : un passage par heure (coût Vercel à regarder).
 
 
 
@@ -1044,7 +1044,7 @@ Sans cela, « parfait » reste mon avis.
 
 
 
-**M5 — Le banc des mots.** *(S, seul)* Voir C1.
+**M5 — Le banc des mots.** *(S, seul)* Voir C1. — **fait avec C1, v723** (`lexique.test.ts` : mots retirés absents de l'interface, étendu en v738 par C6)
 
 
 
