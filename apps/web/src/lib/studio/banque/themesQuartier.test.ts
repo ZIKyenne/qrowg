@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const QUARTIER = ["officine", "garage", "hublot", "route", "patte", "rideau", "bivouac", "guidon"]
 
 describe("la collection Quartier (v752)", () => {
-  it("ferme la banque : cent cinquante-deux styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("cent cinquante-deux styles jusqu'à elle, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_QUARTIER.map(t => t.id)).toEqual(QUARTIER)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(QUARTIER)
-    expect(THEMES).toHaveLength(152)
+    expect(THEMES.map(t => t.id).slice(144, 152)).toEqual(QUARTIER)
+    expect(THEMES.length).toBeGreaterThanOrEqual(152)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of QUARTIER) {
       const t = themeDe(id)!

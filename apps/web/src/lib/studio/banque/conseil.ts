@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Services (v754).
+  { pour: "les crèches et l'éveil", motif: /\b(creches?|micro-creches?|assistantes? maternelles?|haltes?-garderies?|eveil musical|bebes?)\b/, styles: ["comptine", "ballons", "sorbet"] },
+  { pour: "l'équitation", motif: /\b(equitation|equestres?|poney-?clubs?|poneys?|haras|hippiques?|selleries?|cavaliers?)\b/, styles: ["haras", "chalet", "terroir"] },
+  { pour: "le surf et la glisse nautique", motif: /\b(surf\w*|paddle|kitesurf|bodyboard|wakeboard)\b/, styles: ["swell", "plage", "soleil"] },
+  { pour: "les marchés couverts et producteurs", motif: /\b(marches? couverts?|marches? de producteurs|amaps?|halles? gourmandes?|producteurs locaux)\b/, styles: ["auvent", "primeur", "cagette"] },
+  { pour: "la boxe et les arts martiaux", motif: /\b(boxe|boxing|mma|arts martiaux|dojos?|judo|karate|taekwondo|kick-?boxing|jiu-?jitsu)\b/, styles: ["ring", "tonus", "beton"] },
+  { pour: "les notaires et avocats", motif: /\b(notaires?|notariales?|avocats?|experts?-comptables?|huissiers?|commissaires? de justice|juridiques?)\b/, styles: ["etude", "monogramme", "sceau"] },
+  { pour: "les jeux vidéo et l'e-sport", motif: /\b(jeux video|retrogaming|consoles?|manettes?|gamers?)\b/, styles: ["pixel", "arcade", "glitch"] },
+  { pour: "les patinoires", motif: /\b(patinoires?|hockey|patinage|patins? a glace)\b/, styles: ["patinoire", "chalet", "noel"] },
   // La collection Quartier (v752).
   { pour: "les pharmacies", motif: /\b(pharmacies?|parapharmac\w*|officines?|pharmaciens?)\b/, styles: ["officine", "apothicaire", "jardin"] },
   { pour: "les garages et l'automobile", motif: /\b(garages?|garagistes?|carrosser\w*|controle technique|centres? auto|pneus?|depann\w*|mecaniciens?)\b/, styles: ["garage", "chantier", "paddock"] },
