@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent soixante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent soixante-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2330,6 +2330,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#10202B", muted: "#4A5A64",
     border: "rgba(29,88,120,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_alliance: {
+    name: "Alliance", category: "QRowg Signature", emoji: "💍", tags: ["signature","alliances","fiançailles","joaillerie","ivoire","assorti studio"],
+    bg: "#FAF6EE", surface: "#FFFFFF", primary: "#7A2E3A", accent: "#7A5A12",
+    text: "#241C12", muted: "#5A5044",
+    border: "rgba(122,46,58,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_piecemontee: {
+    name: "Pièce montée", category: "QRowg Signature", emoji: "🎂", tags: ["signature","pièce montée","wedding cake","pâtissier","rose dragée","assorti studio"],
+    bg: "#FCF0F0", surface: "#FFFFFF", primary: "#9A3350", accent: "#7A5418",
+    text: "#2A1618", muted: "#5E4648",
+    border: "rgba(154,51,80,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_fairepart: {
+    name: "Faire-part", category: "QRowg Signature", emoji: "💌", tags: ["signature","faire-part","papeterie","invitations","vert sauge","assorti studio"],
+    bg: "#EEF2EC", surface: "#FFFFFF", primary: "#355E3F", accent: "#9A2F2A",
+    text: "#1A2219", muted: "#4E5A4E",
+    border: "rgba(53,94,63,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_smoking: {
+    name: "Smoking", category: "QRowg Signature", emoji: "🤵", tags: ["signature","location de costumes","smoking","cérémonie","noir d'encre","assorti studio"],
+    bg: "#15161A", surface: "#22242A", primary: "#E0C08A", accent: "#D8A0A8",
+    text: "#F4F1EA", muted: "#B5B3AE",
+    border: "rgba(224,192,138,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_voile: {
+    name: "Voile", category: "QRowg Signature", emoji: "👰", tags: ["signature","robes de mariée","essayage","créatrices","blanc nacré","assorti studio"],
+    bg: "#FBF4F4", surface: "#FFFFFF", primary: "#8E3A52", accent: "#4F5E7A",
+    text: "#261A1C", muted: "#5E5052",
+    border: "rgba(142,58,82,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_photomaton: {
+    name: "Photomaton", category: "QRowg Signature", emoji: "📸", tags: ["signature","photomaton","borne photo","animation","jaune beurre","assorti studio"],
+    bg: "#FBF3DA", surface: "#FFFFFF", primary: "#B0323C", accent: "#1F5A7A",
+    text: "#221C0A", muted: "#5A5236",
+    border: "rgba(176,50,60,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_platine: {
+    name: "Platine", category: "QRowg Signature", emoji: "🎧", tags: ["signature","DJ","animation","sonorisation","violet nuit","assorti studio"],
+    bg: "#1A1430", surface: "#261E42", primary: "#F0A6C8", accent: "#8FD3E0",
+    text: "#F3EEFB", muted: "#BDB4D2",
+    border: "rgba(240,166,200,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chandelier: {
+    name: "Chandelier", category: "QRowg Signature", emoji: "🕯️", tags: ["signature","salle de réception","mariage","domaine","vert bouteille","assorti studio"],
+    bg: "#12261E", surface: "#1C3429", primary: "#E3BE72", accent: "#E8A6A0",
+    text: "#F3EFE2", muted: "#B9C2B6",
+    border: "rgba(227,190,114,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
