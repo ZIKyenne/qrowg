@@ -565,6 +565,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v792-793 — Collection « Compagnons » (25 déc.).** Huit styles pour ceux qui vivent des animaux portent la banque à 304 : Peigne (toilettage), Sifflet (éducation canine), Niche (pension, garde), Fer à cheval (maréchal-ferrant), Nichoir (oiseaux, ornithologie), Pelote (bar à chats), Terrarium (NAC, reptiles) et Gamelle (animalerie). Le vétérinaire garde Patte, l'équitation Haras, la podologie Pouls. Planche relue : les dents du peigne, trop serrées, se fondaient en un bloc ; elles sont espacées. Les 8 pages assorties portent le builder à 224 paires. Vérifié : banc complet 1177/1177, builder + pageAssortie au vert, tsc propre.
 
+**v794-795 — Collection « Guichets » (25 déc.).** Huit styles pour les services de la rue commerçante portent la banque à 312 : Pancarte (agences immobilières, syndics), Trousseau (clés minute), Talon (cordonnerie), Coffre (banques, gestion de patrimoine), Mousse (lavage auto), Badge (intérim, recrutement), Chevalet (formation professionnelle) et Loupe (généalogistes, détectives privés). Le diagnostic immobilier, les assurances, le garage, la murder party et le notaire gardent leur conseil. Le motif « cordonni\w* » ratait « cordonnerie » : il devient « cordonn\w* ». Les 8 pages assorties portent le builder à 232 paires. Vérifié : banc complet 1204/1204, builder + pageAssortie 3317/3317, tsc propre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
