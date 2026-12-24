@@ -11,7 +11,8 @@
 // Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
-import { FORMATS, ECART_DES_VOISINES, ajuster, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { FORMATS, ECART_DES_VOISINES, ajuster, composer, corpsLu, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import type { Identite } from "../identite"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices } from "../typo"
@@ -128,21 +129,79 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
     if (perd) pose = etroit
     else { natifs.clear(); pose = poser(DEBORD_DU_MENU) }
   }
-  const carre = pose.map(e => natifs.has(e.id) ? e : ({
+  const carre0 = pose.map(e => natifs.has(e.id) ? e : ({
     ...e, x: x0 + e.x * k, w: e.w * k,
     ...(e.taille !== undefined ? { taille: e.taille * k } : {}),
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
     ...(e.rayon !== undefined ? { rayon: e.rayon * k } : {}),
   }))
+  // H2 : l'écran en deux, s'il vaut mieux que l'écran d'avant (natif ou carré posé).
+  const enDeux = t.ecranEnDeux && !aCote && opts.textes ? composerEnDeux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)]) : null
+  if (enDeux) return enDeux
+  const carre = carre0
   if (aCote) {
     const effet = effetDeLaPhoto(t, opts)
     // Posée APRÈS l'annonce : un décor qui déborde du carré s'arrête au bord de la photo, comme au bord du carré.
     return [...carre, { id: "photo", libelle: "Photo", genre: "photo", champ: "photo", siVide: "masquer", x: 0, y: 0, w: x0, h: 1, ...(effet ? { effet } : {}) }]
   }
-  const marge = (id: string, x: number): Element => ({ id, libelle: "Marge de l'écran", genre: "cadre", x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true })
   if (natif) return carre
   // Les marges viennent APRÈS : elles coupent net le décor qui déborde du carré.
-  return [...carre, marge("d_marge_g", 0), marge("d_marge_d", 1 - x0)]
+  return [...carre, ...margesDe(t, x0)]
+}
+
+const margesDe = (t: Theme, x0: number): Element[] => [0, 1 - x0].map((x, i) => ({ id: i ? "d_marge_d" : "d_marge_g", libelle: "Marge de l'écran", genre: "cadre" as const, x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true }))
+
+/** H2 : ce que le titre doit gagner pour que l'écran passe en deux. */
+export const GAIN_DU_TITRE_EN_DEUX = 1.15
+/** H2 : la part de l'écran donnée à la tête ; le carré du reste y tient à 99,6 % de sa taille. */
+export const PART_DE_LA_TETE = 0.44
+/** H2 : aucun texte n'y perd plus de 3 % (l'étiquette du post de gauche, à 44 % de l'écran, en perd 2 : invisible à quelques mètres). */
+export const TOLERANCE_EN_DEUX = 0.97
+/** H2 : la tête seule peut grandir un quart plus loin qu'une annonce entière (le plafond d'échelle est fait pour un format plein). */
+export const ECHELLE_DE_LA_TETE = 1.25
+const TITRE_EN_DEUX = /^(titre|periode|citation|surtitre)$/
+
+/**
+ * L'ÉCRAN EN DEUX (H2, v724) : la tête de l'annonce — surtitre, titre, et pour une liste ce qui la présente — est
+ * composée seule dans un post, posé à gauche sur 44 % de l'écran ; le reste (date, description, liste, signature)
+ * dans un carré, à droite, à 99,6 % de sa taille : chaque partie a toute la hauteur pour elle, le titre grandit
+ * sans rien pousser et le reste ne rapetisse pas. Le décor est celui du style, une fois par panneau.
+ * Gardé seulement si aucun texte n'y est plus petit que dans l'écran d'avant et si le titre y gagne au moins 15 %.
+ */
+function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition, avant: Element[]): Element[] | null {
+  const E = FORMATS.paysage
+  const tete = composerTheme(t, usage, "post", lignesListe, { ...opts, partie: "titre" })
+  const reste = composerTheme(t, usage, "carre", lignesListe, { ...opts, photo: false, partie: "reste" })
+  // Le post tient dans 44 % de la largeur, le carré dans le reste ; tous deux vont du haut au bas de l'écran (le
+  // post s'y étire de 2 %, le carré de 0,4 % : invisible), pour que leurs décors se rejoignent à la même hauteur.
+  // Ce qui doit rester rond ou carré (pictogramme, macaron, disque) garde ses proportions, centré où il était.
+  const panneau = (f: FormatId, x0: number, largeur: number) => ({ x0, sx: largeur, sy: 1, y0: 0, propre: (largeur * E.w * FORMATS[f].h) / FORMATS[f].w / E.h })
+  const rond = (e: Element) => e.genre === "dessin" || (e.rayon !== undefined && e.rayon * 2 >= e.w - 1e-6)
+  const poser = (els: Element[], p: ReturnType<typeof panneau>, suffixe: string, pris: Set<string>): Element[] => els.map(e => ({
+    ...e, id: pris.has(e.id) ? `${e.id}${suffixe}` : e.id, x: p.x0 + e.x * p.sx, w: e.w * p.sx,
+    ...(rond(e) ? { y: p.y0 + (e.y + e.h / 2) * p.sy - (e.h * p.propre) / 2, h: e.h * p.propre } : { y: p.y0 + e.y * p.sy, h: e.h * p.sy }),
+    ...(e.taille !== undefined ? { taille: e.taille * p.sx } : {}),
+    ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * p.sx } : {}),
+    ...(e.rayon !== undefined ? { rayon: e.rayon * p.sx } : {}),
+  }))
+  const gauche = poser(tete, panneau("post", 0, PART_DE_LA_TETE), "", new Set())
+  const droite = poser(reste, panneau("carre", PART_DE_LA_TETE, 1 - PART_DE_LA_TETE), "_d", new Set(gauche.map(e => e.id)))
+  const sortie = [...gauche, ...droite]
+  // Le corps qui S'AFFICHE, pas celui qui est demandé : une étiquette longue, dans le panneau étroit de gauche, se
+  // réduit au rendu pour tenir sur sa ligne (14 px au lieu de 20, mesuré). On compose donc les deux écrans pour de bon.
+  const jeu = jeuChoisi(t.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t.polices, opts.policeTitre)
+  const neutre = { nom: "", adresse: "", instagram: "", logo: "", photo: "", police: opts.police ?? "sans", couleurs: { fond: "#000000", surface: "#111111", texte: "#FFFFFF", primaire: "#FFFFFF", accent: "#FFFFFF", discret: "#FFFFFF" } } as unknown as Identite
+  const corps = (els: Element[]) => new Map(composer("paysage", els, opts.textes ?? {}, neutre, {}, jeu).elements
+    .filter(e => e.genre === "texte" && e.lignes.length).map(e => [e.id.replace(/_d$/, ""), corpsLu(e, E.h)] as const))
+  const a = corps(avant), n = corps(sortie)
+  // Un texte peut perdre 3 % — jamais au point de passer sous le plancher de lisibilité (H5), qu'il tenait avant.
+  for (const [id, c] of a) {
+    const v = n.get(id) ?? Infinity
+    if (v < c * TOLERANCE_EN_DEUX || (v < PLANCHER_INFO - 0.5 && v < c * 0.999)) return null
+  }
+  const titre = [...a.keys()].find(id => TITRE_EN_DEUX.test(id) && id !== "surtitre") ?? [...a.keys()].find(id => TITRE_EN_DEUX.test(id))
+  if (!titre || (n.get(titre) ?? 0) < (a.get(titre) ?? Infinity) * GAIN_DU_TITRE_EN_DEUX) return null
+  return sortie
 }
 
 export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}, debord = 0): Element[] {
@@ -278,9 +337,12 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   const dansLOrdre = (ls: Ligne[]) => t.dateEnTete && usage === "soiree" && !rappel
     ? [...ls.filter(l => l.etiquette), ...ls.filter(l => l.role === "cle"), ...ls.filter(l => !l.etiquette && l.role !== "cle")]
     : ls
-  const lignes = dansLOrdre((rappel ? RAPPEL : CONTENU[usage]).filter(rempli))
+  // H2 : l'écran en deux compose la tête et le reste à part. Une liste reste avec le reste ; ses lignes d'en-tête vont à la tête.
+  const partie = opts.partie
+  const deTete = (l: Ligne) => EN_LISTE.includes(usage) || !!l.etiquette || l.role === "hero"
+  const lignes = dansLOrdre((rappel ? RAPPEL : CONTENU[usage]).filter(rempli)).filter(l => !partie || (partie === "titre") === deTete(l))
   const mep = t.miseEnPage ?? "pile"
-  const apres = (rappel ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
+  const apres = (rappel || partie === "titre" ? [] : APRES_LISTE[usage] ?? []).filter(rempli)
 
   type Place = { x?: number; w?: number; align?: "left" | "center"; lignes?: number }
   // H5 : le plancher en cours (0 = aucun) et le plus petit corps d'information posé par la composition en cours.
@@ -432,7 +494,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
   }
 
   function blocDeListe(s: number): Bloc | null {
-    if (rappel || !EN_LISTE.includes(usage)) return null
+    if (rappel || !EN_LISTE.includes(usage) || partie === "titre") return null
     const prog = usage === "programme"
     // LE MENU (v529) : le plat à gauche, son prix à droite — les lignes sont saisies, une ligne vide n'existe pas.
     const carte = usage === "menu"
@@ -675,7 +737,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const b: { b: Bloc; gap: number; apresHero: boolean }[] = []
     // LE PICTOGRAMME (v516) : au-dessus de tout, aligné comme le texte. Il suit l'échelle sans s'emballer.
     // LE MÉDAILLON (v518) : la photo dans un disque cerclé, en tête de l'annonce.
-    if (photo && place === "medaillon") {
+    if (photo && place === "medaillon" && partie !== "reste") {
       const d = 0.36 * Math.max(PLANCHER_DES_BLOCS, Math.min(1.25, s)), hD = (d * W) / H, a = 0.012, aH = (a * W) / H
       const xD = t.align === "left" ? x : x + (w - d) / 2
       b.push({ b: { h: hD, poser: y => [
@@ -683,7 +745,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
         laPhoto({ x: xD + a, y: y + aH, w: d - 2 * a, h: hD - 2 * aH, rayon: (d - 2 * a) / 2 }),
       ] }, gap: g * 1.1, apresHero: false })
     }
-    if (t.picto && !photo) {
+    if (t.picto && !photo && partie !== "reste") {
       const cote = (t.picto.cote ?? 0.11) * Math.max(PLANCHER_DES_BLOCS, Math.min(1.5, s)), hP = (cote * W) / H
       const xP = t.align === "left" ? x : x + (w - cote) / 2
       const p = t.picto
@@ -692,13 +754,14 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     const iH = lignes.findIndex(l => l.role === "hero")
     const suite = lignes.slice(iH + 1)
     const cles = suite.filter(l => l.role === "cle"), autres = suite.filter(l => l.role !== "cle")
-    const colonnes = mep === "colonnes" && !rappel && !EN_LISTE.includes(usage) && iH >= 0 && cles.length > 0 && autres.length > 0
+    // H2 : le reste d'un écran en deux n'a pas de titre ; ses colonnes (la date à gauche, le texte à droite) restent.
+    const colonnes = mep === "colonnes" && !rappel && !EN_LISTE.includes(usage) && (iH >= 0 || partie === "reste") && cles.length > 0 && autres.length > 0
     for (const l of colonnes ? lignes.slice(0, iH + 1) : lignes) b.push({ b: tuile(l) ? blocCalendrier(s) : blocDeTexte(l, s, elan), gap: l.etiquette ? g * 0.9 : l.role === "hero" ? g * 1.25 : g, apresHero: l.role === "hero" })
     if (colonnes) b.push({ b: blocEnColonnes(cles, autres, s, g), gap: g, apresHero: false })
     const liste = blocDeListe(s)
     if (liste) b.push({ b: liste, gap: g * 1.2, apresHero: false })
     for (const l of apres) b.push({ b: blocDeTexte(l, s), gap: g, apresHero: false })
-    const p = fabriquerPied(Math.max(0.7, Math.min(1.2, s)))
+    const p: Bloc = partie === "titre" ? { h: 0, poser: () => [] } : fabriquerPied(Math.max(0.7, Math.min(1.2, s)))
     const besoin = b.reduce((a, x, i) => a + x.b.h + (i < b.length - 1 ? x.gap : 0), 0) + (t.filet ? 0.012 : 0)
     return { blocs: b, pied: p, besoin, dispo: zone.h - p.h - 0.03, coupe: coupes > 0, titre: b.reduce((a, x) => a + (x.b.corps ?? 0), 0), petite: plusPetiteInfo }
   }
@@ -720,7 +783,8 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
     }
   } else {
     // Recherche de l'échelle la plus grande qui tient dans la part visée.
-    let bas = 1, haut = story ? ECHELLE_MAX_STORY : ECHELLE_MAX
+    // H2 : la tête seule d'un écran en deux a toute la hauteur pour elle — l'étiquette peut y grandir avec le titre.
+    let bas = 1, haut = story ? ECHELLE_MAX_STORY : partie === "titre" ? ECHELLE_MAX * ECHELLE_DE_LA_TETE : ECHELLE_MAX
     for (let tour = 0; tour < 7; tour++) {
       const m = (bas + haut) / 2
       const e = construire(m)

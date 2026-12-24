@@ -1,0 +1,73 @@
+// H2 — L'ÉCRAN DE LA SALLE EN DEUX (v724) : la tête de l'annonce à gauche sur toute la hauteur, le reste à droite.
+
+import { describe, it, expect } from "vitest"
+import { THEMES } from "./index"
+import { PART_DE_LA_TETE, GAIN_DU_TITRE_EN_DEUX, TOLERANCE_EN_DEUX } from "./composition"
+import { modele, sceneDuProjet } from "../modeles"
+import { identiteDeLaPage } from "../identite"
+import { corpsLu, type Scene } from "../scene"
+import { MENTION_ALCOOL } from "../projets"
+
+const RF = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [])
+const PROGRAMME: Record<string, string> = { titre: "Programme de décembre", nombre: "6", periode_type: "mois", periode_debut: "2026-12-01", periode_fin: "2026-12-31", message: "", mention: MENTION_ALCOOL }
+for (let i = 1; i <= 6; i++) Object.assign(PROGRAMME, { [`e${i}_date`]: `2026-12-${String(i * 4).padStart(2, "0")}`, [`e${i}_titre`]: ["Beaujolais nouveau", "Quiz musical", "Karaoké", "Années 80-90", "Réveillon", "Concert acoustique"][i - 1], [`e${i}_heure`]: "21h", [`e${i}_statut`]: "prevue" })
+const FAITS: Record<string, Record<string, string>> = {
+  soiree: { surtitre: "Soirée", titre: "Années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines, déguisement conseillé.", prix: "Entrée libre", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL },
+  programme: PROGRAMME,
+  horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
+  plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "14 €", quand: "Ce midi", message: "", mention: "" },
+}
+const EN_DEUX = THEMES.filter(t => t.ecranEnDeux).map(t => t.id)
+
+function scene(id: string, usage: string, deux: boolean): Scene | null {
+  const t = THEMES.find(x => x.id === id)! as { ecranEnDeux?: true }
+  const garde = t.ecranEnDeux
+  t.ecranEnDeux = deux ? garde : undefined
+  try {
+    const m = modele(`${id}-${usage}`, usage as never)
+    return m ? sceneDuProjet(m, "paysage", { ...FAITS[usage], nom: RF.nom, adresse: "Reims", instagram: "@theredfish", photo: "", qr: "" }, RF, {}, { ecran: 1 }) : null
+  } finally { t.ecranEnDeux = garde }
+}
+const textes = (s: Scene) => s.elements.filter(e => e.genre === "texte" && e.lignes.length)
+const titreDe = (s: Scene) => textes(s).find(e => /^(titre|periode|citation)$/.test(e.id)) ?? textes(s).find(e => e.id === "surtitre")
+/** En deux : la tête tient dans la part gauche de l'écran. */
+const estEnDeux = (s: Scene) => { const h = titreDe(s); return !!h && h.x + h.w <= s.w * PART_DE_LA_TETE + 1 }
+
+describe("H2 — l'écran de la salle en deux", () => {
+  it("six styles l'essaient, et il sert vraiment (au moins un écran en deux par style)", () => {
+    expect(EN_DEUX).toEqual(["neon", "palace", "ardoise", "editorial", "suisse", "retro"])
+    for (const id of EN_DEUX) expect(Object.keys(FAITS).some(u => { const s = scene(id, u, true); return !!s && estEnDeux(s) }), id).toBe(true)
+  })
+
+  it("quand il est en deux : tout dans l'écran, chaque panneau tient sa part, identifiants uniques, titre plus gros, rien de plus petit", () => {
+    let vus = 0
+    for (const id of EN_DEUX) for (const u of Object.keys(FAITS)) {
+      const s = scene(id, u, true), avant = scene(id, u, false)
+      if (!s || !avant || !estEnDeux(s)) continue
+      vus++
+      const ctx = `${id}/${u}`
+      expect(new Set(s.elements.map(e => e.id)).size, ctx).toBe(s.elements.length)
+      const limite = s.w * PART_DE_LA_TETE
+      for (const e of textes(s)) {
+        expect(e.x, `${ctx} ${e.id}`).toBeGreaterThanOrEqual(-1)
+        expect(e.x + e.w, `${ctx} ${e.id}`).toBeLessThanOrEqual(s.w + 1)
+        expect(e.y + e.h, `${ctx} ${e.id}`).toBeLessThanOrEqual(s.h + 1)
+        // Aucun texte ne chevauche la jonction des deux panneaux.
+        expect(e.x + e.w <= limite + 1 || e.x >= limite - 1, `${ctx} ${e.id} à cheval`).toBe(true)
+      }
+      const lu = (sc: Scene) => new Map(textes(sc).map(e => [e.id.replace(/_d$/, ""), corpsLu(e, Math.min(sc.w, sc.h))]))
+      const a = lu(avant), n = lu(s)
+      for (const [k, c] of a) expect(n.get(k) ?? Infinity, `${ctx} ${k}`).toBeGreaterThanOrEqual(c * TOLERANCE_EN_DEUX - 0.01)
+      const t = titreDe(avant)!.id
+      expect(n.get(t)!, `${ctx} titre`).toBeGreaterThanOrEqual(a.get(t)! * GAIN_DU_TITRE_EN_DEUX - 0.01)
+    }
+    expect(vus).toBeGreaterThanOrEqual(8)
+  })
+
+  it("un style sans le drapeau garde l'écran d'avant", () => {
+    for (const t of THEMES.filter(x => !x.ecranEnDeux).slice(0, 12)) {
+      const s = scene(t.id, "soiree", true)
+      if (s) expect(estEnDeux(s), t.id).toBe(false)
+    }
+  })
+})

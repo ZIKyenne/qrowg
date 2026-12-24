@@ -66,7 +66,7 @@ describe("le menu sur l'écran 16:9 (v579)", () => {
       expect(corps(e, /^p\d_prix$/), `${t.id} prix`).toBeGreaterThanOrEqual(corps(c, /^p\d_prix$/) * 0.999)
       expect(corps(e, /^surtitre$/), `${t.id} titre`).toBeGreaterThanOrEqual(corps(c, /^surtitre$/) * 0.9)
     }
-  })
+  }, 120_000) // H2 (v724) : l'écran en deux compose deux fois de plus ; 28 s seul sur machine chargée
 
   it("tous les plats au même corps, et plus gros que dans le carré", () => {
     let gain = 0

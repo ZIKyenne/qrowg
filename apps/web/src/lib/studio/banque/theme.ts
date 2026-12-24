@@ -123,6 +123,12 @@ export type Theme = {
    */
   decorEcran?: true
   /**
+   * H2 (v724) : l'écran de la salle en deux panneaux — la tête de l'annonce (surtitre, titre) seule à gauche, sur
+   * toute la hauteur, le reste à droite. Chaque panneau est un post recomposé, pas un agrandissement. Sans photo à
+   * côté seulement, et si aucun texte n'y est plus petit que dans l'écran d'avant (`composerEnDeux`).
+   */
+  ecranEnDeux?: true
+  /**
    * Sur l'écran 16:9, le menu de ce style reste dans la colonne du milieu (v579) : son décor l'entoure (l'arche de
    * Grand cru) ou tient la droite de l'écran (le soleil de Salon, le disque de Vinyle), deux colonnes le traverseraient.
    */

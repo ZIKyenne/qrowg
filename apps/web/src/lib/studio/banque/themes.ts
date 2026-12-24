@@ -85,6 +85,7 @@ const directe: Theme = {
 // ── 1. Néon ──────────────────────────────────────────────────────────────────
 const neon: Theme = {
   id: "neon", nom: "Néon", ambiance: "Festif",
+  ecranEnDeux: true, // H2 (v724)
   description: "Une enseigne lumineuse dans la nuit : titres manuscrits qui brillent, halos rose et cyan.",
   pourQui: "Bars de nuit, clubs, karaokés, soirées",
   palette: { fond: "#0B0717", surface: "#171030", texte: "#FBF7FF", primaire: "#FF3FA4", accent: "#3EF0FF", discret: "#BBAEE0" },
@@ -159,6 +160,7 @@ const affiche: Theme = {
 // ── 3. Palace (Art déco) ─────────────────────────────────────────────────────
 const palace: Theme = {
   id: "palace", nom: "Palace", ambiance: "Élégant",
+  ecranEnDeux: true, // H2 (v724)
   description: "Art déco vert bouteille et or : double filet doré, losanges aux angles, capitales très espacées.",
   pourQui: "Bars à cocktails, hôtels, caves, tables gastronomiques",
   palette: { fond: "#0F1E1A", surface: "#16291F", texte: "#F3EBD8", primaire: "#CDAA63", accent: "#CDAA63", discret: "#A9B8AE" },
@@ -196,6 +198,7 @@ const palace: Theme = {
 // ── 4. Ardoise ───────────────────────────────────────────────────────────────
 const ardoise: Theme = {
   id: "ardoise", nom: "Ardoise", ambiance: "Chaleureux",
+  ecranEnDeux: true, // H2 (v724)
   description: "L'ardoise du bistrot écrite à la craie : écriture manuscrite, jaune craie, double trait dessiné.",
   pourQui: "Bistrots, brasseries, plat du jour, caves à manger",
   palette: { fond: "#23292A", surface: "#2E3537", texte: "#F3F0E8", primaire: "#F4C95D", accent: "#F3F0E8", discret: "#B4BAB6" },
@@ -230,6 +233,7 @@ const ardoise: Theme = {
 // ── 5. Éditorial ─────────────────────────────────────────────────────────────
 const editorial: Theme = {
   id: "editorial", nom: "Éditorial", ambiance: "Minimal",
+  ecranEnDeux: true, // H2 (v724)
   description: "Une page de magazine : grand titre à empattements, italique terracotta, filets fins, beaucoup d'air.",
   pourQui: "Cafés, concept-stores, salons, boutiques, librairies",
   palette: { fond: "#F7F3EC", surface: "#EDE6DA", texte: "#171614", primaire: "#B4492B", accent: "#171614", discret: "#6A655D" },
@@ -302,6 +306,7 @@ const pop: Theme = {
 // ── 7. Suisse ────────────────────────────────────────────────────────────────
 const suisse: Theme = {
   id: "suisse", nom: "Suisse", ambiance: "Minimal",
+  ecranEnDeux: true, // H2 (v724)
   description: "La grille du design suisse : blanc, noir, un carré rouge, une linéale grasse alignée à gauche.",
   pourQui: "Boutiques, cafés de spécialité, ateliers, salons de coiffure",
   palette: { fond: "#FFFFFF", surface: "#F2F2F2", texte: "#0E0E0E", primaire: "#E8341C", accent: "#0E0E0E", discret: "#5E5E5E" },
@@ -415,6 +420,7 @@ const soleil: Theme = {
 // ── 10. Rétro 70 ─────────────────────────────────────────────────────────────
 const retro: Theme = {
   id: "retro", nom: "Rétro 70", ambiance: "Rétro",
+  ecranEnDeux: true, // H2 (v724)
   description: "Crème, orange et brun : bandes seventies, grosses lettres en relief et signature cursive.",
   pourQui: "Bars à vinyles, brunchs, disquaires, cafés vintage",
   palette: { fond: "#F5E6C8", surface: "#EBD4A8", texte: "#3D1F10", primaire: "#E2671E", accent: "#B8331B", discret: "#6E4A2E" },

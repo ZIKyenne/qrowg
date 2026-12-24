@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest"
 // débordent du carré : les quatre premiers jours à gauche, la suite à droite.
 
 import { THEMES } from "./index"
+import { PART_DE_LA_TETE } from "./composition"
 import { modele, sceneDuProjet } from "../modeles"
 import { identiteDeLaPage } from "../identite"
 import type { FormatId } from "../scene"
@@ -17,6 +18,8 @@ const DOUBLES = horaires(7, i => (i === 6 ? "Fermé" : "11h30 – 14h30, 18h30 �
 const scene = (id: string, f: FormatId, faits: Record<string, string>) => sceneDuProjet(modele(`${id}-horaires`, "horaires")!, f, { ...faits, nom: "Le Comptoir d'essai", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdessai", qr: "" }, RF)
 const jours = (s: ReturnType<typeof scene>) => s.elements.filter(e => /^h\d_jours$/.test(e.id)).sort((a, b) => a.id.localeCompare(b.id))
 const heures = (s: ReturnType<typeof scene>) => s.elements.filter(e => /^h\d_heures$/.test(e.id)).sort((a, b) => a.id.localeCompare(b.id))
+/** H2 : la tête de l'annonce tient dans la part gauche de l'écran : il est en deux. */
+const enDeux = (s: { w: number; elements: { id: string; x: number; w: number }[] }) => { const h = s.elements.find(e => e.id === "surtitre"); return !!h && h.x + h.w <= s.w * PART_DE_LA_TETE + 1 }
 const EN_COLONNE = ["grand-cru", "salon", "vinyle"]
 const LARGES = THEMES.filter(t => !EN_COLONNE.includes(t.id))
 const chevauche = (a: { x: number; y: number; w: number; h: number }, b: typeof a) => a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5
@@ -27,6 +30,8 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
       // Des plages doubles dans un style calé à gauche : une colonne (voir plus bas).
       if (jeu === DOUBLES && t.align === "left") continue
       const s = scene(t.id, "paysage", jeu), j = jours(s)
+      // H2 : un écran en deux range les jours dans son panneau de droite (ecranEnDeux.test.ts).
+      if (enDeux(s)) continue
       expect(j, t.id).toHaveLength(7)
       const [g, d] = [j.slice(0, 4), j.slice(4)]
       expect(new Set(g.map(e => Math.round(e.x))).size, t.id).toBe(1)
