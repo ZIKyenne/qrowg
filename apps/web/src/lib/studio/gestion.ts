@@ -38,6 +38,21 @@ export function aUneDate(usage: Usage): boolean {
   return (CHAMPS_DE[usage] ?? []).some(c => c.id === "date" && c.type === "date")
 }
 
+/**
+ * L4 : « la même soirée, la semaine d'après » — le même jour de la semaine que `date`, le premier APRÈS
+ * aujourd'hui (une soirée d'il y a trois semaines revient au prochain vendredi, pas à un vendredi passé).
+ * null : date invalide. Sans jour du commerce lisible, la semaine qui suit la date.
+ */
+export function memeJourApres(date: string, aujourdhui: string): string | null {
+  if (!dateValide(date)) return null
+  const jour = (s: string) => { const [a, m, j] = s.split("-").map(Number); return Date.UTC(a, m - 1, j) }
+  const SEMAINE = 7 * 86_400_000
+  const ref = dateValide(aujourdhui) ? jour(aujourdhui) : jour(date)
+  let t = jour(date)
+  if (t <= ref) t += Math.ceil((ref - t + 1) / SEMAINE) * SEMAINE
+  return new Date(t).toISOString().slice(0, 10)
+}
+
 /** Une date du calendrier, écrite AAAA-MM-JJ, qui existe (pas de 31 février). */
 export function dateValide(v: unknown): v is string {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false

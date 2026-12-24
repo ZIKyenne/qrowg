@@ -30,6 +30,9 @@ import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { GererLaCreation } from "./GererLaCreation"
+import { dupliquerProjet } from "./actions"
+import { aUneDate, memeJourApres } from "@/lib/studio/gestion"
+import { Repeat } from "lucide-react"
 import { confirmerProposition } from "./actionsDuCompte"
 import { Creer } from "./CreerUneAnnonce"
 import { CalendrierDuMois } from "./CalendrierDuMois"
@@ -239,6 +242,17 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   // Le titre d'une ligne : le nom, puis la date courte qui distingue deux annonces.
   // Gérer une annonce depuis la liste (v527) : renommer, dupliquer, supprimer.
   const [geree, setGeree] = useState<CreationVue | null>(null)
+  // L4 : une annonce passée se refait d'un toucher, pour le même jour de la semaine qui vient.
+  const [refaite, setRefaite] = useState<string | null>(null)
+  const refaire = async (c: CreationVue, date: string) => {
+    if (refaite) return
+    setRefaite(c.id)
+    const r = await dupliquerProjet(c.id, date).catch(() => null)
+    setRefaite(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
+    toast.success(`Annonce refaite pour le ${jourEcrit(date)} : relisez-la avant de publier`)
+    router.push(`/dashboard/studio/${r.id}`)
+  }
   // E2 : retrouver une annonce — un mot, un type, un état (lib/studio/retrouver, pur).
   const [recherche, setRecherche] = useState<Recherche>(RECHERCHE_VIDE)
   const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
@@ -291,6 +305,16 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           </span>
         </Link>
         {boutonGerer(c, { position: "absolute", top: 0, right: 0 })}
+        {(() => {
+          const d = estPasse && aUneDate(c.usage) && c.faits.date ? memeJourApres(c.faits.date, aujourdhui ?? "") : null
+          if (!d) return null
+          return (
+            <button type="button" data-refaire={c.id} aria-label={`Refaire « ${titreCreation(c)} » pour le ${jourEcrit(d)}`} title={`Refaire pour le ${jourEcrit(d)}`} disabled={!!refaite} aria-busy={refaite === c.id || undefined} onClick={() => void refaire(c, d)}
+              style={{ position: "absolute", bottom: 0, right: 0, width: 44, height: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: "var(--gold, #C9A84C)", cursor: refaite ? "progress" : "pointer" }}>
+              <Repeat size={18} aria-hidden />
+            </button>
+          )
+        })()}
       </li>
     )
   }
