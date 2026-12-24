@@ -238,7 +238,7 @@ export function PanneauPublier(c: PublierProps) {
                         {/* G1 : la cause, en clair, sous la ligne — elle était chargée mais jamais montrée. */}
                         <span data-cause-echec style={{ width: "100%", fontSize: 13, color: MUTED }}>{causeDeLEchec(ex.erreur)}</span></span>
                     ) : ex?.statut === "en_cours" ? (
-                      <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Vérifier</Button></>
+                      <><Badge tone="neutral">En cours…</Badge>{/* Un rendu interrompu se reprend : le serveur refuse tant qu'il tourne vraiment (3 min). */}<Button size="sm" variant="ghost" loading={enCours === cle} disabled={modifie || !depart.actif || plusAnnoncee} onClick={() => produire(f, true, n)}>Relancer si bloqué</Button></>
                     ) : plusAnnoncee ? null : (
                       <Button size="sm" variant={primaire === "preparer" ? "primary" : "secondary"} {...principale(primaire === "preparer")} loading={enCours === cle} disabled={modifie || !depart.actif || bloquants.length > 0} onClick={() => produire(f, false, n)}>{enCours === cle ? "Préparation en cours…" : "Préparer le fichier"}</Button>
                     )}

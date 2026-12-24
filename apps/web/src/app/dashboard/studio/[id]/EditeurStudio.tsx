@@ -718,7 +718,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>
-        <span>{modeleCourant.nom}{depart.source_type === "manuel" ? " · créée à la main" : ""}</span>
+        <span>{modeleCourant.nom}{depart.source_type === "manuel" ? " · saisie à la main" : ""}</span>
       </span>
       {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
       <span><Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)}>Renommer, dupliquer, versions…</Button></span>

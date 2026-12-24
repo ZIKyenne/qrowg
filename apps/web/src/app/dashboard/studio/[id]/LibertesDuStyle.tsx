@@ -52,7 +52,7 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
                 style={{ ...choix(mis), fontFamily: POLICES_APERCU[p.police], fontSize: 18 }}>{p.nom}</button>
             })}
           </div>
-          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Les polices du style « {m.nom} » : le titre peut prendre la voix d&apos;une autre.</p>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>La police du titre se choisit parmi celles du style « {m.nom} ».</p>
         </div>
       )}
       <div role="group" aria-labelledby="mp-accent" data-liberte="accent" style={section}>

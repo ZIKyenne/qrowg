@@ -15,7 +15,7 @@ import { IMPORT_REEL, type EtapeDImport, type ImportDePhoto } from "./importerPh
 import { attente } from "@/lib/reponseAttendue"
 
 const PLACES: Record<PlaceDePhoto, string> = { haut: "En bandeau", medaillon: "En médaillon", bord: "En tête, bord à bord", plein: "En fond" }
-const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", "Teinte du style"]] as const
+const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", "Aux couleurs du style"]] as const
 
 const MUTED = "var(--muted)"
 

@@ -21,6 +21,12 @@ export const MOTS_RETIRES: readonly { motif: RegExp; dire: string }[] = [
   { motif: /Couleur d(?:'|&apos;|’)accent/, dire: "Couleur principale" },
   { motif: /C(?:'|&apos;|’)est publié/, dire: "Marquer comme publié" },
   { motif: /Je ne le publie pas/, dire: "Je n'utilise pas ce visuel" },
+  // C6 — les libellés obscurs relevés un par un.
+  { motif: /voix d(?:'|&apos;|’)une autre/, dire: "La police du titre se choisit parmi celles du style" },
+  { motif: /Teinte du style/, dire: "Aux couleurs du style" },
+  { motif: /créée à la main/, dire: "saisie à la main" },
+  { motif: /Prêtes ou publiées/, dire: "Vos autres annonces" },
+  { motif: /^Vérifier$/, dire: "Relancer si bloqué (un verbe a un objet)" },
 ]
 
 /** Ce qu'un fichier .tsx donne à lire : texte entre balises et chaînes à plusieurs mots, commentaires ôtés. */

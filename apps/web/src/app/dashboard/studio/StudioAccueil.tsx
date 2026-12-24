@@ -283,7 +283,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
             <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
             <span style={{ fontSize: 13, color: MUTED }}>
-              {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · créée à la main" : ""}
+              {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · saisie à la main" : ""}
               {(() => { const a = estPasse ? undefined : annonceDe(c.id); return a && !a.aujourdhui && c.aFaire.includes("story") ? ` · story le ${jourEcrit(a.echeance)}` : "" })()}
               {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
               {!estPasse && c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}
@@ -459,7 +459,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
 
       {!rechercheActive(recherche) && toutes.length > 0 && (
         <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 id="toutes" style={{ margin: 0, fontSize: 15 }}>{aFaire.length ? "Prêtes ou publiées" : "Vos annonces"}</h2>
+          <h2 id="toutes" style={{ margin: 0, fontSize: 15 }}>{aFaire.length ? "Vos autres annonces" : "Vos annonces"}</h2>
           <ul style={grille}>{toutes.map(carteDe)}</ul>
         </div>
       )}
