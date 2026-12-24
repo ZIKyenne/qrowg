@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Tables du monde (v796).
+  { pour: "les restaurants chinois", motif: /\b(restaurants? chinois|traiteurs? (chinois|asiatiques?)|cuisine chinoise|cantonais\w*|sichuan\w*|canard laque|nouvel an (chinois|lunaire)|wok)\b/, styles: ["lanterne", "zen", "sceau"] },
+  { pour: "les restaurants vietnamiens", motif: /\b(vietnamien\w*|pho|bo ?buns?|banh ?mis?|nems?)\b/, styles: ["baguettes", "zen", "noren"] },
+  { pour: "les restaurants coréens", motif: /\b(coreen\w*|bibimbap|kimchi|k-?food|tteokbokki)\b/, styles: ["dolsot", "zen", "pop"] },
+  { pour: "les restaurants thaïs", motif: /\b(thai\w*|thailand\w*|pad ?thai|tom ?yum)\b/, styles: ["tuktuk", "curry", "zen"] },
+  { pour: "les bars à sushis", motif: /\b(makis?|sashimis?|temakis?|chirashis?|california ?rolls?)\b/, styles: ["maki", "zen", "noren"] },
+  { pour: "les restaurants libanais", motif: /\b(levant\w*|manakish|manaeesh|zaatar|traiteurs? libanais|patisseries? libanaises?|epiceries? libanaises?)\b/, styles: ["grenade", "zellige", "brochette"] },
+  { pour: "les restaurants turcs", motif: /\b(turc|turque|turquie|anatoli\w*|pide|lahmacun|baklavas?|loukoums?)\b/, styles: ["kilim", "zellige", "brochette"] },
+  { pour: "les restaurants brésiliens", motif: /\b(bresil\w*|brasil\w*|churrasc\w*|rodizio|feijoada|acai)\b/, styles: ["churrasco", "braise", "tropique"] },
   // La collection Guichets (v794).
   { pour: "les agences immobilières", motif: /\b(agences? immobilieres?|agences? immo|mandataires? immobiliers?|gestion locative|syndics?( de copropriete)?|transactions? immobilieres?|chasseurs? d'appartements?)\b/, styles: ["pancarte", "plan", "suisse"] },
   { pour: "les clés minute", motif: /\b(cle(f|s|fs)? minute|reproductions? de cle(f|s|fs)?|doubles? de cle(f|s|fs)?)\b/, styles: ["trousseau", "metre", "kraft"] },
