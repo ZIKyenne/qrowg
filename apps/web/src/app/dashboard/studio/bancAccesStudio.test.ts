@@ -918,6 +918,22 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(banc.base.studio_projets.find(x => x.id === (r as any).id)).toMatchObject({ etat: "pret", alcool: false, page_id: null })
   })
 
+  it("L7 — la marque : enregistrée validée, puis posée sur l'annonce créée à la main ; une couleur invalide est refusée", async () => {
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ marque: { accent: "rouge" } })).toEqual({ ok: false, phrase: "Cette couleur n'est pas valide." })
+    expect(await enregistrerPreferences({ marque: { accent: "#1f6feb", couleurs: "page" } })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].marque).toEqual({ accent: "#1F6FEB", couleurs: "page" })
+    // Les autres réglages ne l'effacent pas : elle n'est réécrite que demandée.
+    expect(await enregistrerPreferences({ envoiAuto: false })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].marque).toEqual({ accent: "#1F6FEB", couleurs: "page" })
+    const r = await creerManuellement("recrutement", "encadree-recrutement", { surtitre: "On recrute", titre: "Serveur", contact: "CV au comptoir", nom: "The Red Fish" })
+    expect(r).toMatchObject({ ok: true })
+    // Encadrée n'a pas de couleurs à elle (elle prend déjà celles de la page) : seule la couleur principale est posée.
+    const faits = banc.base.studio_projets.find(x => x.id === (r as any).id)!.faits
+    expect(faits.accent).toBe("#1F6FEB")
+    expect(faits.couleurs).toBeUndefined()
+  })
+
   it("v529 — les sept nouvelles annonces se créent à la main ; un champ obligatoire vide est refusé, l'alcool est repéré", async () => {
     banc.session = ALICE
     const NOM = { nom: "The Red Fish" }

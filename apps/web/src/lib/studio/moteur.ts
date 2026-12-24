@@ -1,5 +1,6 @@
 import "server-only"
 import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
+import { faitsAvecLaMarque } from "./marque"
 
 // moteur.ts — le travail de fond du Studio, avec la clé de service.
 //
@@ -293,6 +294,8 @@ async function materialiser(admin: Base, userId: string, pageId: string, chPage:
     const formats = (prefs.formats[ch.usage] ?? []).filter(f => m.formats.includes(f))
     if (d.action === "creer") {
       if (place && place.reste <= 0) return null
+      // L7 : une annonce née du suivi de la page part avec la marque du gérant.
+      projet.faits = faitsAvecLaMarque(projet.faits, prefs.marque, !!m.palette)
       const { data: cree, error } = await admin.from("studio_projets").insert({ ...versLigne(projet), user_id: userId, page_id: pageId }).select("id").maybeSingle()
       if (error || !cree) continue // créé entre-temps par un autre traitement : on relit
       if (place) place.reste--

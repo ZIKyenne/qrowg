@@ -8,6 +8,7 @@
 // par le serveur seul, plafonds. Voir l'en-tête de actions.ts.
 
 import { revalidatePath } from "next/cache"
+import { faitsAvecLaMarque, marqueDemandee } from "@/lib/studio/marque"
 import { espaceStudio, type Espace } from "@/lib/studio/espace"
 import { assurerSupports, cleDansLaPage, envDuServeur, executerTache, preparerALaDemande, preparerRecap, versLigne, type ALaDemande } from "@/lib/studio/moteur"
 import { isoDuJour, type FaitsPublies } from "@/lib/studio/faits"
@@ -59,6 +60,8 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   }
   if (usage === "fermeture" && faits.fin && faits.debut && faits.fin < faits.debut) return { ok: false, phrase: "Le dernier jour fermé doit venir après le premier." }
   if (usage === "soiree") faits.statut = "prevue"
+  // L7 : la marque du gérant, sur ce que l'annonce ne règle pas déjà.
+  Object.assign(faits, faitsAvecLaMarque(faits, preferencesLues(prefs).marque, !!m.palette))
   const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
@@ -210,7 +213,7 @@ export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: 
   return { ok: true, confirmation: await demanderConfirmation(e, data.destinataire) }
 }
 
-export async function enregistrerPreferences(entree: { modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; /** Ancien réglage, envoyé par un vieil onglet : ignoré. */ mentionAlcool?: unknown }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
+export async function enregistrerPreferences(entree: { /** L7 : envoyée seulement quand elle change (la colonne vient d'une migration). */ marque?: unknown; modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; /** Ancien réglage, envoyé par un vieil onglet : ignoré. */ mentionAlcool?: unknown }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
@@ -261,8 +264,12 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
   // Validé tel quel : un compte trop long est refusé, jamais tronqué en un AUTRE compte.
   const insta = entree.instagram !== undefined ? entree.instagram.trim().replace(/^@/, "") : actuel?.instagram ?? null
   if (insta && !/^[A-Za-z0-9._]{1,30}$/.test(insta)) return { ok: false, phrase: "Ce compte Instagram n'est pas valide." }
+  // L7 : la marque n'entre dans la ligne que si elle est demandée — tant que la migration n'est pas passée, les autres réglages s'enregistrent.
+  const marque = entree.marque === undefined ? undefined : marqueDemandee(entree.marque)
+  if (marque && "refus" in marque) return { ok: false, phrase: marque.refus }
   const ligne = {
     user_id: e.proprietaire, modes, formats, modeles, destinataire, destinataire_confirme_le: confirme,
+    ...(marque ? { marque } : {}),
     envoi_auto: entree.envoiAuto ?? actuel?.envoi_auto ?? false, instagram: insta || null, updated_at: new Date().toISOString(),
     // La mention sanitaire n'est plus réglable (P0.1) : la colonne garde sa valeur, sans effet.
   }

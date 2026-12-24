@@ -23,7 +23,9 @@ import { IDENTITE_DEMO } from "./demo"
 import { Triptyque } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { limite } from "@/lib/limitesDeSaisie"
-import { nomDeCouleur } from "@/lib/studio/nomDeCouleur"
+import { nomDeCouleur, nomsDesPastilles } from "@/lib/studio/nomDeCouleur"
+import { couleurPropre, NUANCES } from "@/lib/studio/libertes"
+import { MARQUE_VIDE } from "@/lib/studio/marque"
 import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee, delierInstagram } from "./actionsDuCompte"
 
 const MUTED = "var(--muted)"
@@ -75,7 +77,9 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   async function enregistrer(e: React.FormEvent) {
     e.preventDefault()
     setEnCours(true); setRefus("")
-    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram }).catch(() => null)
+    // L7 : la marque ne part que si elle a changé (sa colonne vient d'une migration : le reste s'enregistre sans elle).
+    const marqueChangee = JSON.stringify(p.marque ?? MARQUE_VIDE) !== JSON.stringify(preferences.marque ?? MARQUE_VIDE)
+    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, ...(marqueChangee ? { marque: p.marque } : {}) }).catch(() => null)
     setEnCours(false)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.confirmation) { setEtatConfirmation(PHRASE_CONFIRMATION[r.confirmation]); toast.success("Réglages enregistrés") }
@@ -151,6 +155,39 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           )
         })()}
       </div>
+
+      {/* L7 : sa marque en un réglage — posée sur chaque annonce neuve, quel que soit le style. */}
+      {(() => {
+        const m = p.marque ?? MARQUE_VIDE
+        const regler = (suite: Partial<typeof m>) => setP({ ...p, marque: { ...m, ...suite } })
+        const page = commerces[0]?.identite.couleurs
+        const vues = new Set<string>()
+        const nuances = [page?.primaire, page?.accent, ...NUANCES].map(couleurPropre).filter((c): c is string => !!c && !vues.has(c) && !!vues.add(c))
+        const noms = nomsDesPastilles(nuances)
+        const choix = (mis: boolean) => ({ minHeight: 44, padding: "6px 14px", borderRadius: 10, borderWidth: mis ? 2 : 1, borderStyle: "solid", borderColor: mis ? "currentColor" : "var(--line)", background: "transparent", color: "inherit", cursor: "pointer", fontSize: 14 }) as const
+        const pastille = (c: string, mis: boolean) => ({ width: 44, height: 44, borderRadius: 999, background: c, borderWidth: 2, borderStyle: "solid", borderColor: mis ? "currentColor" : "var(--line)", outline: mis ? "2px solid currentColor" : "none", outlineOffset: 2, cursor: "pointer", padding: 0, color: "inherit" }) as const
+        return (
+          <div role="region" className="qd-carte" style={carte} aria-labelledby="r-marque" data-marque>
+            <h2 id="r-marque" style={titre}>Votre marque</h2>
+            <p style={aide}>Posée sur chacune de vos prochaines annonces, quel que soit le style. Une annonce déjà faite garde ses réglages ; chacune peut revenir à ceux du style dans son onglet Style.</p>
+            <div role="group" aria-labelledby="r-marque-accent" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <h3 id="r-marque-accent" style={{ margin: 0, fontSize: 14 }}>Couleur principale</h3>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                <button type="button" aria-pressed={!m.accent} data-marque-accent="style" onClick={() => regler({ accent: "" })} style={choix(!m.accent)}>Celle de chaque style</button>
+                {nuances.map((c, i) => <button key={c} type="button" aria-pressed={m.accent === c} aria-label={noms[i]} data-marque-accent={c} onClick={() => regler({ accent: c })} style={pastille(c, m.accent === c)} />)}
+                <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, fontSize: 14 }}>
+                  <input type="color" aria-label="Une autre couleur" value={m.accent || "#C9A84C"} data-marque-accent="autre" onChange={e => { const c = couleurPropre(e.target.value); if (c) regler({ accent: c }) }}
+                    style={{ width: 44, height: 44, padding: 0, border: "none", background: "transparent", cursor: "pointer" }} />
+                  Une autre
+                </label>
+              </div>
+              <p style={aide}>Elle remplace la couleur vive du style. Sur un style dont le fond l&apos;avalerait, c&apos;est la couleur du style qui reste : le texte reste toujours lisible.</p>
+            </div>
+            <Switch label="Toujours aux couleurs de ma page" checked={m.couleurs === "page"} onChange={v => regler({ couleurs: v ? "page" : "" })} />
+            <p style={{ ...aide, marginTop: -4 }}>Les styles qui ont leurs propres couleurs prennent celles de votre page.</p>
+          </div>
+        )
+      })()}
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-quand">
         <h2 id="r-quand" style={titre}>Quand vous publiez votre page</h2>

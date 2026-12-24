@@ -59,3 +59,23 @@ describe("C8 — les réglages ne proposent que ce qui fonctionne", () => {
     expect(decoche.style.border).not.toMatch(/dashed/)
   })
 })
+
+describe("L7 — votre marque, en un réglage", () => {
+  const enregistrer = async () => {
+    const f = hote.querySelector("form")!
+    await act(async () => { f.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }); await act(async () => {})
+  }
+  it("une couleur choisie et « aux couleurs de ma page » partent à l'enregistrement ; sans changement, la marque ne part pas", async () => {
+    compte.preferences.mockResolvedValue({ ok: true, destinataireConfirme: false })
+    await regler()
+    await enregistrer()
+    expect(compte.preferences.mock.calls[0][0]).not.toHaveProperty("marque")
+    const pastille = hote.querySelector<HTMLButtonElement>('[data-marque] [data-marque-accent^="#"]')!
+    await act(async () => { pastille.click() })
+    expect(pastille.getAttribute("aria-pressed")).toBe("true")
+    const bascule = [...hote.querySelectorAll<HTMLElement>("[data-marque] [role='switch'], [data-marque] button")].find(b => b.closest("label")?.textContent?.includes("Toujours aux couleurs de ma page"))!
+    await act(async () => { bascule.click() })
+    await enregistrer()
+    expect(compte.preferences.mock.calls[1][0].marque).toEqual({ accent: pastille.getAttribute("data-marque-accent"), couleurs: "page" })
+  })
+})

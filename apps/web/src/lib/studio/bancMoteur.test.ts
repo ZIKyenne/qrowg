@@ -193,6 +193,16 @@ describe("Studio — parcours « fermeture exceptionnelle »", () => {
     expect(envois).toEqual([])
   })
 
+  it("L7 : la marque du gérant part avec l'annonce née du suivi de la page ; sans marque, rien n'est ajouté", async () => {
+    base.studio_preferences[0].marque = { accent: "#1F6FEB", couleurs: "" }
+    await publier()
+    ecrireFermeture("2026-12-24", "2026-12-26")
+    await publier()
+    expect(base.studio_projets).toHaveLength(1)
+    expect(base.studio_projets[0].faits.accent).toBe("#1F6FEB")
+    expect(base.studio_projets[0].faits_origine.accent).toBeUndefined()
+  })
+
   it("retry de la même révision : aucun doublon (tâche, projet, export, récap)", async () => {
     await publier()
     ecrireFermeture("2026-12-24", "2026-12-26")

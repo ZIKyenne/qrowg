@@ -14,6 +14,7 @@
 // Module PUR.
 
 import type { Usage } from "./changements"
+import { marqueLue, type Marque } from "./marque"
 import { FORMAT_IDS, type FormatId } from "./scene"
 import { MODELE_PAR_DEFAUT, modele } from "./modeles"
 
@@ -66,6 +67,8 @@ export type Preferences = {
   destinataireConfirme: boolean
   envoiAuto: boolean
   instagram: string
+  /** L7 : la marque posée sur chaque annonce neuve (colonne `marque`, migration 20261225090000). */
+  marque?: Marque
 }
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i
@@ -89,6 +92,7 @@ export function preferencesLues(row: Record<string, any> | null | undefined): Pr
     destinataireConfirme: emailValide(r.destinataire) && !!r.destinataire_confirme_le,
     envoiAuto: r.envoi_auto === true,
     instagram: typeof r.instagram === "string" ? r.instagram.slice(0, 31) : "",
+    marque: marqueLue(r.marque),
     // L'ancien réglage « sans mention » (colonne mention_alcool) n'est plus lu : la mention est toujours ajoutée (P0.1).
   }
 }
