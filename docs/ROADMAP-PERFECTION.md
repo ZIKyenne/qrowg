@@ -563,6 +563,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v790-791 — Collection « Clubs » (24-25 déc.).** Huit styles pour les clubs et écoles de sport portent la banque à 296 : Chausson (danse classique), Cible (tir à l'arc), Arceau (basket), Ovale (rugby), Piste (ski), Palmes (plongée), Dossard (course à pied) et Filet (volley). Le tennis, la randonnée, la piscine, le dancing et le dojo gardent leur conseil. Seuls les vingt styles de saison portent l'ambiance « De saison » : Piste (le ski) est rangée en « Minimal ». Les 8 pages assorties portent le builder à 216 paires. Vérifié : banc complet (1149/1150, puis l'unique échec, l'ambiance réservée, corrigé et rejoué), planches relues (skis déplacés hors de la mention légale, rubans des pointes refaits), tsc propre.
 
+**v792-793 — Collection « Compagnons » (25 déc.).** Huit styles pour ceux qui vivent des animaux portent la banque à 304 : Peigne (toilettage), Sifflet (éducation canine), Niche (pension, garde), Fer à cheval (maréchal-ferrant), Nichoir (oiseaux, ornithologie), Pelote (bar à chats), Terrarium (NAC, reptiles) et Gamelle (animalerie). Le vétérinaire garde Patte, l'équitation Haras, la podologie Pouls. Planche relue : les dents du peigne, trop serrées, se fondaient en un bloc ; elles sont espacées. Les 8 pages assorties portent le builder à 224 paires. Vérifié : banc complet 1177/1177, builder + pageAssortie au vert, tsc propre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
