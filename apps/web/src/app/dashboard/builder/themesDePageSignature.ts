@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent soixante-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent quatre-vingt-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1626,6 +1626,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#2B2416", muted: "#5B5140",
     border: "rgba(166,75,10,0.18)",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_sauna: {
+    name: "Sauna", category: "QRowg Signature", emoji: "🧖", tags: ["signature","sauna","hammam","bains nordiques","cèdre","assorti studio"],
+    bg: "#33221A", surface: "#43302A", primary: "#F0A868", accent: "#A9D3E0",
+    text: "#FBEFE6", muted: "#DCC3B2",
+    border: "rgba(240,168,104,0.24)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_montgolfiere: {
+    name: "Montgolfière", category: "QRowg Signature", emoji: "🎈", tags: ["signature","montgolfière","baptême de l'air","ULM","ciel","assorti studio"],
+    bg: "#E3EEFA", surface: "#FFFFFF", primary: "#B8331C", accent: "#1E5E8E",
+    text: "#142338", muted: "#4A5A70",
+    border: "rgba(30,94,142,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_fleuret: {
+    name: "Fleuret", category: "QRowg Signature", emoji: "🤺", tags: ["signature","escrime","salle d'armes","sport","blanc de piste","assorti studio"],
+    bg: "#F2F2F0", surface: "#FFFFFF", primary: "#B0122A", accent: "#1B4F8A",
+    text: "#15181C", muted: "#50555C",
+    border: "rgba(21,24,28,0.16)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_echiquier: {
+    name: "Échiquier", category: "QRowg Signature", emoji: "♟️", tags: ["signature","échecs","club","tournoi","vert feutre","assorti studio"],
+    bg: "#1E2A24", surface: "#2A3830", primary: "#E8C77A", accent: "#9CC7E0",
+    text: "#F4F1E8", muted: "#CFD8D0",
+    border: "rgba(232,199,122,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_magie: {
+    name: "Haut-de-forme", category: "QRowg Signature", emoji: "🎩", tags: ["signature","magicien","illusion","spectacle","violet nuit","assorti studio"],
+    bg: "#1C1033", surface: "#2A1C47", primary: "#F2C94C", accent: "#F58FB0",
+    text: "#F7F2FF", muted: "#CFC4E6",
+    border: "rgba(242,201,76,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_girafe: {
+    name: "Girafe", category: "QRowg Signature", emoji: "🦒", tags: ["signature","zoo","parc animalier","ferme pédagogique","sable","assorti studio"],
+    bg: "#FFF0CF", surface: "#FFFFFF", primary: "#9A4C0C", accent: "#2F6B3C",
+    text: "#2B200E", muted: "#5E4A2C",
+    border: "rgba(154,76,12,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_grotte: {
+    name: "Grotte", category: "QRowg Signature", emoji: "🦇", tags: ["signature","grottes","spéléologie","canyoning","roche","assorti studio"],
+    bg: "#20262B", surface: "#2C343A", primary: "#F2B84B", accent: "#8FD0C8",
+    text: "#EEF2F4", muted: "#B9C2C8",
+    border: "rgba(242,184,75,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_regard: {
+    name: "Regard", category: "QRowg Signature", emoji: "👁️", tags: ["signature","cils","sourcils","maquillage","rose poudré","assorti studio"],
+    bg: "#FBEAF0", surface: "#FFFFFF", primary: "#9C2556", accent: "#3E4F8C",
+    text: "#2A1420", muted: "#5E4553",
+    border: "rgba(156,37,86,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
