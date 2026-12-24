@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent vingt thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1114,6 +1114,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#3A1F08", muted: "#5E4632",
     border: "rgba(194,65,12,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_lavande: {
+    name: "Lavande", category: "QRowg Signature", emoji: "🪻", tags: ["signature","Provence","lavande","Midi","mauve","assorti studio"],
+    bg: "#EDE6F4", surface: "#FFFFFF", primary: "#5B3F8C", accent: "#A04F1C",
+    text: "#2C2140", muted: "#4F4561",
+    border: "rgba(91,63,140,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_colombage: {
+    name: "Colombage", category: "QRowg Signature", emoji: "🏘️", tags: ["signature","Alsace","colombages","winstub","blanc de chaux","assorti studio"],
+    bg: "#FBF6EC", surface: "#FFFFFF", primary: "#6E3A1E", accent: "#B0242B",
+    text: "#2D1D12", muted: "#5A4636",
+    border: "rgba(110,58,30,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pommier: {
+    name: "Pommier", category: "QRowg Signature", emoji: "🍎", tags: ["signature","Normandie","verger","pommes","vert prairie","assorti studio"],
+    bg: "#EAF3DF", surface: "#FFFFFF", primary: "#2F5E25", accent: "#B42318",
+    text: "#1E3018", muted: "#46583F",
+    border: "rgba(47,94,37,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_volcan: {
+    name: "Volcan", category: "QRowg Signature", emoji: "🌋", tags: ["signature","Auvergne","puys","montagne","vert sombre","assorti studio"],
+    bg: "#1E3328", surface: "#28443A", primary: "#E7C873", accent: "#D9E7C9",
+    text: "#F3F1E7", muted: "#C2CDBF",
+    border: "rgba(231,200,115,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_maquis: {
+    name: "Maquis", category: "QRowg Signature", emoji: "🌿", tags: ["signature","Corse","maquis","île","vert profond","assorti studio"],
+    bg: "#20352E", surface: "#2A463C", primary: "#E9B44C", accent: "#F7A088",
+    text: "#F5F0E4", muted: "#C8D1C6",
+    border: "rgba(233,180,76,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_camargue: {
+    name: "Camargue", category: "QRowg Signature", emoji: "🐂", tags: ["signature","Camargue","manade","salins","rose","assorti studio"],
+    bg: "#FCE9E4", surface: "#FFFFFF", primary: "#A3344A", accent: "#2E6F86",
+    text: "#3A1C1F", muted: "#5E4447",
+    border: "rgba(163,52,74,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_beffroi: {
+    name: "Beffroi", category: "QRowg Signature", emoji: "🏰", tags: ["signature","Nord","estaminet","briques","rouge brique","assorti studio"],
+    bg: "#7A2E22", surface: "#6A271D", primary: "#F4C76B", accent: "#FFD9C7",
+    text: "#FFF3E8", muted: "#EBCDBF",
+    border: "rgba(244,199,107,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_calanque: {
+    name: "Calanque", category: "QRowg Signature", emoji: "⛵", tags: ["signature","Marseille","calanques","mer","blanc calcaire","assorti studio"],
+    bg: "#F7F4EE", surface: "#FFFFFF", primary: "#0D6B78", accent: "#B8482A",
+    text: "#14313A", muted: "#4A5A5E",
+    border: "rgba(13,107,120,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

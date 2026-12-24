@@ -20,6 +20,7 @@ const ASSORTIS = [
   "galette", "chandeleur", "muguet", "tendresse", "cravate", "rentree", "patrimoine", "degriffe",
   "bouillon", "poke", "four", "brochette", "plateau", "infusion", "bocal", "gaufre",
   "shaker", "skyline", "sousbock", "zinc", "planche", "petanque", "babyfoot", "presse",
+  "lavande", "colombage", "pommier", "volcan", "maquis", "camargue", "beffroi", "calanque",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
