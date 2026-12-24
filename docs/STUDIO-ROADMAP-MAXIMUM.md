@@ -778,7 +778,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**H2 — L'écran de la salle, pensé pour la salle.** *(L, vous)* — **fait : essayé v724 sur six styles, étendu v725 à tous, gardé v726 contre un texte posé sur un motif, vichy raccordé v727 ; accents dégagés v728, tous formats ; panneau creux refusé v729 ; petit ornement sous un texte effacé v730** (tête à gauche sur 44 %, reste à droite ; gardé seulement s'il vaut mieux ; couture traitée en général : motif à cheval effacé, frises recopiées, dégradés étendus ; refusé par Grand cru, Bento, Régence ; menu et programme gardent leurs colonnes ; quatre soirées par écran : non tranché)
+**H2 — L'écran de la salle, pensé pour la salle.** *(L, vous)* — **fait : essayé v724 sur six styles, étendu v725 à tous, gardé v726 contre un texte posé sur un motif, vichy raccordé v727 ; accents dégagés v728, tous formats ; panneau creux refusé v729 ; petit ornement sous un texte effacé v730 ; écran inversé et damiers raccordés v731** (tête à gauche sur 44 %, reste à droite ; gardé seulement s'il vaut mieux ; couture traitée en général : motif à cheval effacé, frises recopiées, dégradés étendus ; refusé par Grand cru, Bento, Régence ; menu et programme gardent leurs colonnes ; quatre soirées par écran : non tranché)
 
 - Aujourd'hui l'écran est le carré posé dans un 16:9, élargi pour les listes. Une vraie composition d'écran — le titre à gauche sur toute la hauteur, le contenu à droite — donnerait des corps deux fois plus gros. C'est une refonte du format, à faire sur six styles d'abord, avec planche avant/après (votre méthode de v573).
 
