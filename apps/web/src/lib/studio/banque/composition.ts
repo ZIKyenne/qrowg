@@ -171,6 +171,9 @@ const TITRE_EN_DEUX = /^(titre|periode|citation|surtitre)$/
  * sans rien pousser et le reste ne rapetisse pas. Le décor est celui du style, une fois par panneau.
  * Gardé seulement si aucun texte n'y est plus petit que dans l'écran d'avant et si le titre y gagne au moins 15 %.
  */
+/** Le plus grand vide admis entre deux textes du panneau de droite, en part de la hauteur (v729). */
+export const VIDE_MAX_EN_DEUX = 0.42
+
 function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined, opts: OptionsDeDisposition, avant: Element[]): Element[] | null {
   const E = FORMATS.paysage
   const tete = composerTheme(t, usage, "post", lignesListe, { ...opts, partie: "titre" })
@@ -275,6 +278,13 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   }
   const voulus = surUnMotif(composerTheme(t, usage, "carre", lignesListe, { ...opts, photo: false }))
   if ([...surUnMotif(reste)].some(k => !voulus.has(k))) return null
+  // Un panneau de droite creux : chez Gazette, Kraft, Directe, le carré sans son titre garde ses textes en haut
+  // et sa signature en bas — entre les deux, jusqu'aux deux tiers de l'écran restaient vides (revue du 24 déc.).
+  // Au-delà de VIDE_MAX_EN_DEUX de la hauteur entre deux textes, l'écran d'avant, équilibré, est gardé.
+  const posee = composer("carre", reste, opts.textes ?? {}, neutre, {}, jeu)
+  const bandes = posee.elements.filter(p => p.genre === "texte" && p.lignes.length).map(p => { const h = hauteurDuTexte(p), y = p.y + (p.h - h) / 2; return [y / posee.h, (y + h) / posee.h] as const }).sort((x, y) => x[0] - y[0])
+  let fin = bandes[0]?.[1] ?? 0
+  for (const [a, b] of bandes.slice(1)) { if (a - fin > VIDE_MAX_EN_DEUX) return null; fin = Math.max(fin, b) }
   return sortie
 }
 

@@ -99,4 +99,8 @@ describe("H2 — l'écran de la salle en deux", () => {
     for (const id of ["neon", "palace", "suisse"]) expect(estEnDeux(scene(id, "cocktail", true)!), id).toBe(true)
   })
 
+  it("pas de panneau creux (v729) : Gazette, Kraft, Directe sans leur titre laissaient le milieu du panneau vide, l'écran garde celui d'avant", () => {
+    for (const id of ["gazette", "kraft", "directe"]) expect(estEnDeux(scene(id, "cocktail", true)!), id).toBe(false)
+  })
+
 })
