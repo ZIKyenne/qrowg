@@ -3,7 +3,7 @@
 
 import { describe, it, expect } from "vitest"
 import { THEMES } from "./index"
-import { PART_DE_LA_TETE, GAIN_DU_TITRE_EN_DEUX, TOLERANCE_EN_DEUX } from "./composition"
+import { PART_DE_LA_TETE, PART_DE_LA_TETE_INVERSE, GAIN_DU_TITRE_EN_DEUX, TOLERANCE_EN_DEUX } from "./composition"
 import { modele, sceneDuProjet } from "../modeles"
 import { identiteDeLaPage } from "../identite"
 import { corpsLu, type Scene } from "../scene"
@@ -17,6 +17,7 @@ const FAITS: Record<string, Record<string, string>> = {
   programme: PROGRAMME,
   horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
   cocktail: { surtitre: "Nouveauté", titre: "Spritz rouge", description: "Bitter, prosecco, orange sanguine.", prix: "9 €", mention: MENTION_ALCOOL },
+  concours: { surtitre: "Jeu concours", titre: "Gagnez un dîner pour deux", description: "Aimez cette publication et invitez un ami en commentaire.", fin: "Jusqu'au 31 décembre", reglement: "Tirage au sort le 2 janvier.", mention: "" },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "14 €", quand: "Ce midi", message: "", mention: "" },
 }
 const REFUSE = THEMES.filter(t => t.ecranEnDeux === false).map(t => t.id)
@@ -103,4 +104,24 @@ describe("H2 — l'écran de la salle en deux", () => {
     for (const id of ["gazette", "kraft", "directe"]) expect(estEnDeux(scene(id, "cocktail", true)!), id).toBe(false)
   })
 
+  it("v731 : un titre long que le post étroit rapetissait prend le carré, à gauche, sur 55 % de l'écran", () => {
+    for (const id of ["noel", "ardoise", "breizh"]) {
+      const deux = scene(id, "concours", true)!, avant = scene(id, "concours", false)!
+      const h = titreDe(deux)!
+      expect(h.x + h.w, id).toBeGreaterThan(deux.w * PART_DE_LA_TETE + 1)
+      expect(h.x + h.w, id).toBeLessThanOrEqual(deux.w * PART_DE_LA_TETE_INVERSE + 1)
+      expect(corpsLu(h, deux.h), id).toBeGreaterThanOrEqual(corpsLu(titreDe(avant)!, avant.h) * GAIN_DU_TITRE_EN_DEUX - 0.01)
+      // Aucun texte du panneau de droite ne déborde sur la tête.
+      for (const e of textes(deux).filter(e => e.id.endsWith("_d") || !/^(titre|surtitre)$/.test(e.id))) if (e.x > deux.w * 0.3) expect(e.x, `${id} ${e.id}`).toBeGreaterThanOrEqual(deux.w * PART_DE_LA_TETE_INVERSE - 1)
+    }
+  })
+  it("v731 : le damier de Snack (un carreau, un vide) se raccorde à la couture : mêmes carreaux, même pas, d'un bord à l'autre", () => {
+    const s = scene("snack", "soiree", true)!
+    expect(estEnDeux(s)).toBe(true)
+    const haut = s.elements.filter(e => /^d_dh\d+/.test(e.id)).sort((a, b) => a.x - b.x)
+    expect(haut.length).toBeGreaterThanOrEqual(12)
+    for (const e of haut) expect(e.w).toBeCloseTo(haut[0].w, 0)
+    const pas = haut.slice(1).map((e, i) => e.x - haut[i].x).filter(p => p > 1)
+    for (const p of pas) expect(p).toBeCloseTo(pas[0], 0)
+  })
 })
