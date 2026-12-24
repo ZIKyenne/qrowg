@@ -11,7 +11,7 @@
 // Conséquence : aucune case vide réservée à un fait absent, aucun texte coupé,
 // et un thème nouveau n'est que des données et un décor. Module PUR.
 
-import { FORMATS, ECART_DES_VOISINES, ajuster, composer, corpsLu, corpsCumules, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
+import { FORMATS, ECART_DES_VOISINES, ajuster, composer, corpsLu, corpsCumules, hauteurDuTexte, sansPictogrammes, type Element, type FormatId, type Role } from "../scene"
 import type { Identite } from "../identite"
 import { bornesDuCadre, utile, type OptionsDeDisposition } from "../gabarit"
 import { QR_COTE_MIN } from "../qr"
@@ -247,6 +247,30 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   }
   const titre = [...a.keys()].find(id => TITRE_EN_DEUX.test(id) && id !== "surtitre") ?? [...a.keys()].find(id => TITRE_EN_DEUX.test(id))
   if (!titre || (n.get(titre) ?? 0) < (a.get(titre) ?? Infinity) * GAIN_DU_TITRE_EN_DEUX) return null
+  // Sans son titre, le carré remonte ses textes : la description d'Affiche ou de Pop passait alors sur le disque ou
+  // les points du coin (revue du 24 déc.). Le panneau de droite n'est que ce carré mis à l'échelle : on y compare les
+  // textes posés sur un motif à ceux du carré entier. Un chevauchement voulu (le prix sur son macaron) y est déjà.
+  const surUnMotif = (els: Element[]) => {
+    const src = new Map(els.map(e => [e.id, e]))
+    const s = composer("carre", els, opts.textes ?? {}, neutre, {}, jeu)
+    const aire = s.w * s.h
+    const motifs = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && e.genre !== "texte" && e.genre !== "trait" && (e.genre === "dessin" || e.genre === "pastille" || rond(e)) && p.w * p.h < aire * 0.12 })
+    const paires = new Set<string>()
+    for (const p of s.elements) {
+      if (p.genre !== "texte" || !p.lignes.length) continue
+      const larg = Math.min(p.w, Math.max(...p.lignes.map(l => largeurDe(l, p.policeId, p.poids, p.taille, p.espacement))))
+      const x0 = p.align === "left" ? p.x : p.align === "right" ? p.x + p.w - larg : p.x + (p.w - larg) / 2
+      const hT = Math.min(p.h, hauteurDuTexte(p)), y0 = p.y + (p.h - hT) / 2
+      for (const m of motifs) {
+        const ix = Math.min(x0 + larg, m.x + m.w) - Math.max(x0, m.x), iy = Math.min(y0 + hT, m.y + m.h) - Math.max(y0, m.y)
+        const dedans = x0 >= m.x - 2 && x0 + larg <= m.x + m.w + 2 && y0 >= m.y - 2 && y0 + hT <= m.y + m.h + 2
+        if (ix > 2 && iy > 2 && !dedans) paires.add(`${p.id}|${m.id}`)
+      }
+    }
+    return paires
+  }
+  const voulus = surUnMotif(composerTheme(t, usage, "carre", lignesListe, { ...opts, photo: false }))
+  if ([...surUnMotif(reste)].some(k => !voulus.has(k))) return null
   return sortie
 }
 

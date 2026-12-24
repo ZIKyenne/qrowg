@@ -16,6 +16,7 @@ const FAITS: Record<string, Record<string, string>> = {
   soiree: { surtitre: "Soirée", titre: "Années 80-90", date: "2026-12-19", heure: "21h", description: "Le DJ de la maison aux platines, déguisement conseillé.", prix: "Entrée libre", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: MENTION_ALCOOL },
   programme: PROGRAMME,
   horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
+  cocktail: { surtitre: "Nouveauté", titre: "Spritz rouge", description: "Bitter, prosecco, orange sanguine.", prix: "9 €", mention: MENTION_ALCOOL },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "14 €", quand: "Ce midi", message: "", mention: "" },
 }
 const REFUSE = THEMES.filter(t => t.ecranEnDeux === false).map(t => t.id)
@@ -84,6 +85,12 @@ describe("H2 — l'écran de la salle en deux", () => {
     const aurore = scene("aurore", "soiree", true)!
     expect(aurore.elements.filter(e => e.genre === "cadre" && e.degrade && e.x <= 1 && e.w >= aurore.w - 1).length).toBeGreaterThanOrEqual(1)
     expect(aurore.elements.some(e => e.id === "d_fond_d")).toBe(false)
+  })
+
+  it("aucun texte sur un motif (v726) : la description remontée d'Affiche et de Pop passait sur leur disque, l'écran garde celui d'avant", () => {
+    for (const id of ["affiche", "pop"]) expect(estEnDeux(scene(id, "cocktail", true)!), id).toBe(false)
+    // … sans priver les autres : le prix posé sur son macaron est voulu, il est déjà dans le carré.
+    for (const id of ["neon", "palace", "suisse"]) expect(estEnDeux(scene(id, "cocktail", true)!), id).toBe(true)
   })
 
 })
