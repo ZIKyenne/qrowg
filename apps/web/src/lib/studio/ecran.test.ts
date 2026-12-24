@@ -78,14 +78,14 @@ describe("ce qui défile sur l'écran", () => {
 })
 
 describe("la lecture pour un compte", () => {
-  const base = (plan: string, enPanne: string[] = []) => {
+  const base = (plan: string, enPanne: string[] = [], supportsEnPlus: Record<string, unknown>[] = []) => {
     const tables: Record<string, Record<string, unknown>[]> = {
       profiles: [{ id: COMPTE, plan }, { id: "autre", plan: "business" }],
       studio_projets: [
         { ...c("s1", "soiree", { date: "2026-12-19" }), user_id: COMPTE, modele_id: "m", maj_le: "2026-12-10" },
         { ...c("s9", "soiree", { date: "2026-12-19" }), user_id: "autre", modele_id: "m", maj_le: "2026-12-11" },
       ],
-      studio_supports: [{ projet_id: "s1", user_id: COMPTE, statut: "publie" }, { projet_id: "s9", user_id: "autre", statut: "publie" }],
+      studio_supports: [{ projet_id: "s1", user_id: COMPTE, statut: "publie" }, { projet_id: "s9", user_id: "autre", statut: "publie" }, ...supportsEnPlus],
     }
     return { from: (t: string) => {
       const filtres: ((l: Record<string, unknown>) => boolean)[] = []
@@ -104,6 +104,10 @@ describe("la lecture pour un compte", () => {
     expect((await creationsDeLEcran(base("business"), COMPTE, AUJOURDHUI))!.map(p => p.id)).toEqual(["s1"])
   })
 
+  it("L11 : publiée en story mais retirée de l'écran de la salle, l'annonce n'y passe plus", async () => {
+    expect((await creationsDeLEcran(base("business", [], [{ projet_id: "s1", user_id: COMPTE, support: "ecran", statut: "ecarte" }]), COMPTE, AUJOURDHUI))!.map(p => p.id)).toEqual([])
+  })
+
   it("formule sans Studio : null, l'écran le dit", async () => {
     expect(await creationsDeLEcran(base("pro"), COMPTE, AUJOURDHUI)).toBeNull()
   })
@@ -119,5 +123,23 @@ describe("la lecture pour un compte", () => {
     expect(scenesAGarder(["a", "b"], [], false)).toEqual([])
     // Première ouverture en panne : rien à garder, l'écran d'attente.
     expect(scenesAGarder([], [], true)).toEqual([])
+  })
+})
+
+describe("L11 — la boucle réglable", () => {
+  it("une annonce dont le visuel « Écran de la salle » est écarté est en pause : elle sort de la boucle", () => {
+    const projets = [c("s1", "soiree", { date: "2026-12-19" }), c("h1", "horaires", {})]
+    const tout = new Set(["s1", "h1"])
+    expect(annoncesDeLEcran(projets, tout, AUJOURDHUI, ANNONCES_MAX, new Set(["s1"])).map(p => p.id)).toEqual(["h1"])
+  })
+  it("la durée réglée : 8, 12 ou 20 s ; toute autre valeur, ou rien (colonne absente), donne 12 s", async () => {
+    const { secondesLues, secondesDeLEcran, SECONDES_PAR_ANNONCE } = await import("./ecran")
+    expect(secondesLues({ secondes: 20 })).toBe(20)
+    expect(secondesLues({ secondes: 7 })).toBe(SECONDES_PAR_ANNONCE)
+    expect(secondesLues(undefined)).toBe(12)
+    const lu = (r: unknown) => ({ from: () => { const q: Record<string, unknown> = { select: () => q, eq: () => q, maybeSingle: async () => r }; return q } })
+    expect(await secondesDeLEcran(lu({ data: { ecran: { secondes: 8 } }, error: null }), "c")).toBe(8)
+    expect(await secondesDeLEcran(lu({ data: null, error: { message: "colonne absente" } }), "c")).toBe(12)
+    expect(await secondesDeLEcran({ from: () => { throw new Error("panne") } }, "c")).toBe(12)
   })
 })

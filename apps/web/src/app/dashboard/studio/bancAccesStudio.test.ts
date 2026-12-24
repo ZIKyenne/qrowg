@@ -934,6 +934,15 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(faits.couleurs).toBeUndefined()
   })
 
+  it("L11 — la durée de l'écran : 8, 12 ou 20 s, écrite seulement demandée ; une autre est refusée", async () => {
+    banc.session = ALICE
+    expect(await enregistrerPreferences({ ecranSecondes: 15 })).toEqual({ ok: false, phrase: "Durée d'affichage inconnue." })
+    expect(await enregistrerPreferences({ ecranSecondes: 20 })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].ecran).toEqual({ secondes: 20 })
+    expect(await enregistrerPreferences({ envoiAuto: false })).toMatchObject({ ok: true })
+    expect(banc.base.studio_preferences[0].ecran).toEqual({ secondes: 20 })
+  })
+
   it("v529 — les sept nouvelles annonces se créent à la main ; un champ obligatoire vide est refusé, l'alcool est repéré", async () => {
     banc.session = ALICE
     const NOM = { nom: "The Red Fish" }

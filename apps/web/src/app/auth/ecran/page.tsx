@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server"
 import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { secretDuStudio } from "@/lib/studio/confirmation"
 import { qrDeConfiance } from "@/lib/studio/destination"
-import { creationsDeLEcran, lienReconnu, lireLeLien, MINUTES_ENTRE_DEUX_LECTURES, SECONDES_PAR_ANNONCE } from "@/lib/studio/ecran"
+import { creationsDeLEcran, lienReconnu, lireLeLien, MINUTES_ENTRE_DEUX_LECTURES, SECONDES_PAR_ANNONCE, secondesDeLEcran } from "@/lib/studio/ecran"
 import { isoDuJour } from "@/lib/studio/faits"
 import { modele, sceneDuProjet } from "@/lib/studio/modeles"
 import { signaler } from "@/lib/studio/socle"
@@ -25,8 +25,12 @@ export default async function PageEcran({ searchParams }: { searchParams: Promis
   let scenes: Scene[] = []
   let nom = ""
   let panne = false
+  let secondes = SECONDES_PAR_ANNONCE
   try {
-    const annonces = await creationsDeLEcran(createAdminClient(), l.compte, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)))
+    const admin = createAdminClient()
+    // L11 : la durée réglée par le gérant ; sa lecture ne lève jamais (la durée par défaut).
+    const [annonces, duree] = await Promise.all([creationsDeLEcran(admin, l.compte, isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT))), secondesDeLEcran(admin, l.compte)])
+    secondes = duree
     if (!annonces) return <Message titre="Cet écran n'est plus disponible" texte="Le Studio n'est plus inclus dans la formule de ce commerce." />
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
     for (const p of annonces) {
@@ -44,7 +48,7 @@ export default async function PageEcran({ searchParams }: { searchParams: Promis
     scenes = []
     panne = true
   }
-  return <Cadre><BoucleEcran scenes={scenes} panne={panne} nom={nom} secondes={SECONDES_PAR_ANNONCE} minutes={MINUTES_ENTRE_DEUX_LECTURES} /></Cadre>
+  return <Cadre><BoucleEcran scenes={scenes} panne={panne} nom={nom} secondes={secondes} minutes={MINUTES_ENTRE_DEUX_LECTURES} /></Cadre>
 }
 
 /** La région principale de la page, une seule : la boucle comme le message s'y posent. */

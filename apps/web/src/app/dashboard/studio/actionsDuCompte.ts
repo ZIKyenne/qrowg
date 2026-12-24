@@ -16,7 +16,7 @@ import { dateChezLeCommerce, FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { modele, faitValide } from "@/lib/studio/modeles"
 import { projetNeuf } from "@/lib/studio/projets"
 import { FORMAT_IDS, type FormatId } from "@/lib/studio/scene"
-import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode } from "@/lib/studio/preferences"
+import { emailValide, MODES, preferencesLues, USAGES_ACTIFS, USAGES_STUDIO, type Mode, DUREES_DE_L_ECRAN } from "@/lib/studio/preferences"
 import { refusDesMedias } from "@/lib/studio/medias"
 import { bilanDeLEssai, lireLEssai, refusDeCreationEnEssai } from "@/lib/studio/essai"
 
@@ -213,7 +213,7 @@ export async function renvoyerConfirmation(): Promise<{ ok: true; confirmation: 
   return { ok: true, confirmation: await demanderConfirmation(e, data.destinataire) }
 }
 
-export async function enregistrerPreferences(entree: { /** L7 : envoyée seulement quand elle change (la colonne vient d'une migration). */ marque?: unknown; modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; /** Ancien réglage, envoyé par un vieil onglet : ignoré. */ mentionAlcool?: unknown }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
+export async function enregistrerPreferences(entree: { /** L7 : envoyée seulement quand elle change (la colonne vient d'une migration). */ marque?: unknown; /** L11 : idem, secondes par annonce sur l'écran de la salle. */ ecranSecondes?: unknown; modes?: Record<string, unknown>; formats?: Record<string, unknown>; modeles?: Record<string, unknown>; destinataire?: string; envoiAuto?: boolean; instagram?: string; /** Ancien réglage, envoyé par un vieil onglet : ignoré. */ mentionAlcool?: unknown }): Promise<{ ok: true; destinataireConfirme: boolean; confirmation?: ConfirmationDemandee } | Refus> {
   const e = await espaceStudio()
   if (!e) return REFUS_SESSION
   if (!e.acces) return REFUS_FORMULE
@@ -267,9 +267,11 @@ export async function enregistrerPreferences(entree: { /** L7 : envoyée seuleme
   // L7 : la marque n'entre dans la ligne que si elle est demandée — tant que la migration n'est pas passée, les autres réglages s'enregistrent.
   const marque = entree.marque === undefined ? undefined : marqueDemandee(entree.marque)
   if (marque && "refus" in marque) return { ok: false, phrase: marque.refus }
+  if (entree.ecranSecondes !== undefined && !(DUREES_DE_L_ECRAN as readonly unknown[]).includes(entree.ecranSecondes)) return { ok: false, phrase: "Durée d'affichage inconnue." }
   const ligne = {
     user_id: e.proprietaire, modes, formats, modeles, destinataire, destinataire_confirme_le: confirme,
     ...(marque ? { marque } : {}),
+    ...(entree.ecranSecondes !== undefined ? { ecran: { secondes: entree.ecranSecondes } } : {}),
     envoi_auto: entree.envoiAuto ?? actuel?.envoi_auto ?? false, instagram: insta || null, updated_at: new Date().toISOString(),
     // La mention sanitaire n'est plus réglable (P0.1) : la colonne garde sa valeur, sans effet.
   }

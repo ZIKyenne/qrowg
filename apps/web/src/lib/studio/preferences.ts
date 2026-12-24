@@ -59,6 +59,15 @@ export const FORMATS_PAR_DEFAUT: Partial<Record<Usage, FormatId[]>> = {
   concours: ["post", "story"], privatisation: ["post", "story", "a4"], annonce: ["post", "story", "a4"],
 }
 
+/** L11 : les durées qu'on peut choisir pour chaque annonce de l'écran de la salle (colonne `ecran`). */
+export const SECONDES_PAR_DEFAUT = 12
+export const DUREES_DE_L_ECRAN = [8, 12, 20] as const
+/** La durée réglée, lue : une valeur hors de la liste (ou la colonne absente avant migration) rend la durée par défaut. */
+export function secondesLues(reglage: unknown): number {
+  const s = reglage && typeof reglage === "object" ? (reglage as { secondes?: unknown }).secondes : undefined
+  return (DUREES_DE_L_ECRAN as readonly unknown[]).includes(s) ? (s as number) : SECONDES_PAR_DEFAUT
+}
+
 export type Preferences = {
   modes: Partial<Record<Usage, Mode>>
   formats: Partial<Record<Usage, FormatId[]>>
@@ -69,6 +78,8 @@ export type Preferences = {
   instagram: string
   /** L7 : la marque posée sur chaque annonce neuve (colonne `marque`, migration 20261225090000). */
   marque?: Marque
+  /** L11 : secondes par annonce sur l'écran de la salle (colonne `ecran`, migration 20261225100000). */
+  ecranSecondes?: number
 }
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i
@@ -93,6 +104,7 @@ export function preferencesLues(row: Record<string, any> | null | undefined): Pr
     envoiAuto: r.envoi_auto === true,
     instagram: typeof r.instagram === "string" ? r.instagram.slice(0, 31) : "",
     marque: marqueLue(r.marque),
+    ecranSecondes: secondesLues(r.ecran),
     // L'ancien réglage « sans mention » (colonne mention_alcool) n'est plus lu : la mention est toujours ajoutée (P0.1).
   }
 }

@@ -16,7 +16,7 @@ import { useToast } from "@/components/Toast"
 import { FORMATS, type FormatId } from "@/lib/studio/scene"
 import { modelesDeLUsage, collectionDes } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
-import { LIBELLE_MODE, LIBELLE_USAGE, libelleDuDeclencheur, MODES, reglagesModifies, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
+import { DUREES_DE_L_ECRAN, SECONDES_PAR_DEFAUT, LIBELLE_MODE, LIBELLE_USAGE, libelleDuDeclencheur, MODES, reglagesModifies, USAGES_ACTIFS, USAGES_A_LA_MAIN, type Mode, type Preferences } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { IDENTITE_DEMO } from "./demo"
@@ -79,7 +79,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
     setEnCours(true); setRefus("")
     // L7 : la marque ne part que si elle a changé (sa colonne vient d'une migration : le reste s'enregistre sans elle).
     const marqueChangee = JSON.stringify(p.marque ?? MARQUE_VIDE) !== JSON.stringify(preferences.marque ?? MARQUE_VIDE)
-    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, ...(marqueChangee ? { marque: p.marque } : {}) }).catch(() => null)
+    const dureeChangee = (p.ecranSecondes ?? SECONDES_PAR_DEFAUT) !== (preferences.ecranSecondes ?? SECONDES_PAR_DEFAUT)
+    const r = await enregistrerPreferences({ modes: p.modes, formats: p.formats, modeles: p.modeles, destinataire, envoiAuto: p.envoiAuto, instagram: p.instagram, ...(marqueChangee ? { marque: p.marque } : {}), ...(dureeChangee ? { ecranSecondes: p.ecranSecondes } : {}) }).catch(() => null)
     setEnCours(false)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     if (r.confirmation) { setEtatConfirmation(PHRASE_CONFIRMATION[r.confirmation]); toast.success("Réglages enregistrés") }
@@ -299,6 +300,16 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           <Button type="button" size="sm" variant="secondary" onClick={async () => { try { await navigator.clipboard.writeText(ecran); toast.success("Adresse copiée") } catch { toast.error("La copie n'a pas abouti : sélectionnez l'adresse et copiez-la.") } }}>Copier l&apos;adresse</Button>
           <ButtonLink href={ecran} target="_blank" rel="noopener noreferrer" size="sm" variant="ghost">Voir l&apos;écran</ButtonLink>
         </div>
+        {/* L11 : la boucle réglable — la durée ici ; une annonce se met en pause depuis son visuel « Écran de la salle ». */}
+        <div role="radiogroup" aria-labelledby="r-ecran-duree" data-ecran-duree style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <span id="r-ecran-duree" style={{ fontSize: 14 }}>Chaque annonce reste</span>
+          {DUREES_DE_L_ECRAN.map(d => {
+            const mis = (p.ecranSecondes ?? SECONDES_PAR_DEFAUT) === d
+            return <button key={d} type="button" role="radio" aria-checked={mis} data-duree={d} onClick={() => setP({ ...p, ecranSecondes: d })}
+              style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: "pointer", color: mis ? "var(--ink)" : MUTED, background: mis ? "rgba(201,168,76,0.14)" : "transparent", border: mis ? "1px solid rgba(201,168,76,0.55)" : "1px solid var(--line)" }}>{d} s</button>
+          })}
+        </div>
+        <p style={aide}>Pour retirer une annonce de l&apos;écran sans la supprimer : dans l&apos;annonce, onglet Publier, sur la ligne « Écran de la salle », « Retirer de l&apos;écran de la salle ». « Remettre sur l&apos;écran » l&apos;y ramène.</p>
       </div>}
 
       {envoiDisponible && <div role="region" className="qd-carte" style={carte} aria-labelledby="r-recap">

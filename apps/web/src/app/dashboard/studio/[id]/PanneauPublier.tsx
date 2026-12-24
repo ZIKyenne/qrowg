@@ -143,6 +143,14 @@ export function PanneauPublier(c: PublierProps) {
                   </LienGeste>
                 )}
               </div>
+              {/* L11 : la boucle de l'écran de la salle prend toute annonce publiée ; ici, celle-ci se met en pause (ou revient). */}
+              {f === "paysage" && !passee && (!s || s.statut === "ecarte") && (
+                <span data-ecran-pause={s?.statut === "ecarte" ? "oui" : "non"} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -2 }}>
+                  {s?.statut === "ecarte"
+                    ? <>Hors de l&apos;écran de la salle.<LienGeste attente={enCours === "support-ecran-a_faire"} onClick={() => support("ecran", "a_faire")}>Remettre sur l&apos;écran</LienGeste></>
+                    : <LienGeste discret attente={enCours === "support-ecran-ecarte"} onClick={() => support("ecran", "ecarte")}>Retirer de l&apos;écran de la salle</LienGeste>}
+                </span>
+              )}
               {/* C2 : les trois temps du visuel, en clair. Publié (ou écarté), le badge suffit. */}
               {s && s.statut === "a_faire" && !passee && (() => {
                 const t = tempsDuVisuel({ prepare: ecransDuSupport.every(n => exportDe(f, n)?.statut === "pret"), recupere: toutRecupere, publie: false })

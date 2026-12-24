@@ -132,3 +132,16 @@ describe("C2 — les trois temps d'un visuel", () => {
     expect(temps[0].textContent).toMatch(/✓ Préparé.*2\. Téléchargé.*3\. Publié/)
   })
 })
+
+describe("L11 — retirer une annonce de l'écran de la salle", () => {
+  it("sur la ligne « Écran de la salle » : « Retirer de l'écran de la salle » écarte ce visuel", async () => {
+    const actions = vi.mocked(await import("@/app/dashboard/studio/actions"))
+    actions.marquerSupport.mockResolvedValue({ ok: true })
+    await monter("pret")
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier"))
+    const lien = hote.querySelector('[data-ecran-pause="non"] button, [data-ecran-pause="non"] a') as HTMLElement | null
+    expect(lien?.textContent).toMatch(/Retirer de l.écran de la salle/)
+    await cliquer(lien!)
+    expect(actions.marquerSupport).toHaveBeenCalledWith("s2", "ecran", "ecarte", undefined)
+  })
+})

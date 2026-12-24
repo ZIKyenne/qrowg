@@ -79,3 +79,18 @@ describe("L7 — votre marque, en un réglage", () => {
     expect(compte.preferences.mock.calls[1][0].marque).toEqual({ accent: pastille.getAttribute("data-marque-accent"), couleurs: "page" })
   })
 })
+
+describe("L11 — la durée de chaque annonce sur l'écran de la salle", () => {
+  it("20 s choisies partent à l'enregistrement ; sans changement, la durée ne part pas", async () => {
+    compte.preferences.mockResolvedValue({ ok: true, destinataireConfirme: false })
+    await monter(<ReglagesDuStudio preferences={PREFERENCES} destinataireBrut="" emailDuCompte="" envoiDisponible={false} ecran="https://qrowg.test/auth/ecran?u=x&j=y" identite={IDENTITE} onVoirStyles={() => {}} />)
+    const f = () => hote.querySelector("form")!
+    await act(async () => { f().dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }); await act(async () => {})
+    expect(compte.preferences.mock.calls[0][0]).not.toHaveProperty("ecranSecondes")
+    const vingt = hote.querySelector<HTMLButtonElement>('[data-ecran-duree] [data-duree="20"]')!
+    expect(hote.querySelector('[data-ecran-duree] [aria-checked="true"]')?.textContent).toBe("12 s")
+    await act(async () => { vingt.click() })
+    await act(async () => { f().dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }); await act(async () => {})
+    expect(compte.preferences.mock.calls[1][0].ecranSecondes).toBe(20)
+  })
+})
