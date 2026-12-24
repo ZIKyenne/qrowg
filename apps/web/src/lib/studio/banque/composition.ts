@@ -259,7 +259,7 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // textes posés sur un motif à ceux du carré entier. Un chevauchement voulu (le prix sur son macaron) y est déjà.
   const surUnMotif = (els: Element[]) => {
     const src = new Map(els.map(e => [e.id, e]))
-    const s = composer("carre", els, opts.textes ?? {}, neutre, {}, jeu)
+    const s = composer("carre", els, opts.textes ?? {}, neutre, {}, jeu, true)
     const aire = s.w * s.h
     const motifs = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && e.genre !== "texte" && e.genre !== "trait" && (e.genre === "dessin" || e.genre === "pastille" || rond(e)) && p.w * p.h < aire * 0.12 })
     const paires = new Set<string>()

@@ -362,6 +362,8 @@ export function composer(
   identite: Identite,
   retouches: Record<string, Retouche> = {},
   polices: JeuDePolices = jeuDeLaPage(identite.police),
+  /** Garde les petits ornements sous le texte : pour juger une composition telle que le style l'a posée. */
+  brut = false,
 ): Scene {
   const f = FORMATS[formatId]
   const c = couleursSures(identite.couleurs)
@@ -443,7 +445,32 @@ export function composer(
       }, fond: e.fond ? c[e.fond] : c.surface } : {}),
     })
   }
-  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: lisibles(poses, c.fond, f.w) }
+  return { format: formatId, w: f.w, h: f.h, fond: c.fond, police: identite.police, polices, elements: lisibles(brut ? poses : sansOrnementSousLeTexte(poses, elements, retouches, f.w * f.h), c.fond, f.w) }
+}
+
+/** Au-delà de cette part de l'image, un motif fait l'identité du style (un soleil, un anneau) : il reste. */
+export const ORNEMENT_MAX = 0.025
+
+/**
+ * Un PETIT ornement du décor (une étoile de Minuit, une vague de Lino, une goutte d'Aquarelle) qu'un texte
+ * recouvre en partie s'efface : « THE RED FISH ·✦ @THEREDFISH » (revue du 24 déc. : 2 373 chevauchements
+ * relevés, dont les petits ornements sous la signature et la mention de 14 styles). Un texte posé tout
+ * entier dans le motif (un prix sur sa pastille) le garde ; un élément retouché par l'utilisateur reste où il l'a mis.
+ */
+function sansOrnementSousLeTexte(poses: ElementPose[], elements: readonly Element[], retouches: Record<string, Retouche>, aire: number): ElementPose[] {
+  const ornements = new Set(elements.filter(e => e.decor && !retouches[e.id] && (e.genre === "dessin" || e.genre === "pastille" || (e.genre === "cadre" && e.rayon !== undefined && e.rayon * 2 >= e.w - 1e-6))).map(e => e.id))
+  if (!ornements.size) return poses
+  const encres = poses.filter(p => p.genre === "texte" && p.lignes.length).map(p => {
+    const larg = Math.min(p.w, Math.max(...p.lignes.map((l, i) => largeurDe(l, p.accent?.ligne === i ? p.accent.policeId : p.policeId, p.poids, p.tailles?.[i] ?? p.taille, p.espacement))))
+    const hT = Math.min(p.h, hauteurDuTexte(p))
+    return { x: p.align === "left" ? p.x : p.align === "right" ? p.x + p.w - larg : p.x + (p.w - larg) / 2, y: p.y + (p.h - hT) / 2, w: larg, h: hT }
+  })
+  const sous = (m: ElementPose) => encres.some(t => {
+    const ix = Math.min(t.x + t.w, m.x + m.w) - Math.max(t.x, m.x), iy = Math.min(t.y + t.h, m.y + m.h) - Math.max(t.y, m.y)
+    const dedans = t.x >= m.x - 2 && t.x + t.w <= m.x + m.w + 2 && t.y >= m.y - 2 && t.y + t.h <= m.y + m.h + 2
+    return ix > 2 && iy > 2 && !dedans
+  })
+  return poses.filter(p => !(ornements.has(p.id) && p.w * p.h < aire * ORNEMENT_MAX && sous(p)))
 }
 
 /**
