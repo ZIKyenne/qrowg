@@ -908,7 +908,7 @@ Le moteur est le point fort ; il reste des défauts connus, tous mesurables.
 
 
 
-**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)* — **en partie, v656** (purge qui avance, suppression ligne d'abord ; photos importées : 90 jours sans usage, v714, migration 20261224090000 à appliquer ; restent les copies de publication, éteinte)
+**J8 — Le stockage ne grossit plus sans fin.** *(M, seul)* — **en partie, v656** (purge qui avance, suppression ligne d'abord ; photos importées : 90 jours sans usage, v714, migration 20261224090000 à appliquer ; copies gardées pour Instagram retirées le lendemain, v748 — J8 complet)
 
 - Chaque enregistrement fait une version ; la purge retire 40 fichiers par jour, tous comptes confondus (`ecriture.ts:147`, `moteur.ts:701`).
 
