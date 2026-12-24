@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Gourmets (v800).
+  { pour: "les glaciers artisans", motif: /\b(glaces? artisanales?|cremes? glacees?|bars? a glaces?|sorbetier\w*)\b/, styles: ["boule", "sorbet", "dragee"] },
+  { pour: "les maisons de macarons", motif: /\b(macarons?|macaronn\w*)\b/, styles: ["macaron", "dragee", "regence"] },
+  { pour: "les rôtisseries", motif: /\b(rotisser\w*|poulets? rotis?|poulets? a la broche|cochons? de lait)\b/, styles: ["broche", "boucher", "bistrot"] },
+  { pour: "les beignets", motif: /\b(donuts?|doughnuts?|beignets?|boules? de berlin)\b/, styles: ["beignet", "pop", "gaufre"] },
+  { pour: "la confiserie foraine", motif: /\b(barbes? a papa|pop-?corn|pommes? d'amour|chichis?|confiseries? foraines?)\b/, styles: ["barbe", "forain", "gaufre"] },
+  { pour: "les ostréiculteurs", motif: /\b(ostreicult\w*|cabanes? a huitres|degustations? d'huitres|conchylicult\w*|bars? a huitres|parcs? a huitres)\b/, styles: ["huitre", "maree", "mariniere"] },
+  { pour: "les héliciculteurs", motif: /\b(escargot\w*|helicicult\w*)\b/, styles: ["escargot", "terroir", "bistrot"] },
+  { pour: "le foie gras", motif: /\b(foie gras|magrets?|confits? de canard|elevages? de canards|palmipedes?|conserveries? du sud-ouest)\b/, styles: ["magret", "terroir", "grand-cru"] },
   // La collection Intérieurs (v798).
   { pour: "la literie", motif: /\b(literie|matelas|sommiers?|couettes?|oreillers?|conseils? sommeil)\b/, styles: ["oreiller", "berceau", "zen"] },
   { pour: "les luminaires", motif: /\b(luminaires?|eclairagist\w*|lampes?|abat-?jour\w*)\b/, styles: ["abatjour", "bougie", "galerie"] },
