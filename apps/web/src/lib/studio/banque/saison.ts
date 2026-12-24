@@ -35,6 +35,25 @@ export function troisiemeJeudiDeNovembre(annee: number): JourDeLAn {
   return [11, 1 + ((4 - premier + 7) % 7) + 14]
 }
 
+/** Le n-ième dimanche d'un mois (n = 1 pour le premier). */
+export function nemeDimanche(annee: number, mois: number, n: number): JourDeLAn {
+  const premier = new Date(Date.UTC(annee, mois - 1, 1)).getUTCDay() // 0 = dimanche
+  return [mois, 1 + ((7 - premier) % 7) + (n - 1) * 7]
+}
+
+/** La fête des mères : le dernier dimanche de mai, sauf s'il tombe le jour de la Pentecôte (premier dimanche de juin). */
+export function feteDesMeresDe(annee: number): JourDeLAn {
+  const fin = new Date(Date.UTC(annee, 4, 31)).getUTCDay()
+  const dernier: JourDeLAn = [5, 31 - fin]
+  const pentecote = decale(annee, paquesDe(annee), 49)
+  return dernier[0] === pentecote[0] && dernier[1] === pentecote[1] ? nemeDimanche(annee, 6, 1) : dernier
+}
+
+/** Le Black Friday : le lendemain du quatrième jeudi de novembre. */
+export function blackFridayDe(annee: number): JourDeLAn {
+  return decale(annee, troisiemeJeudiDeNovembre(annee), 8)
+}
+
 /**
  * Les périodes d'une année. L'ORDRE DÉCIDE : la première qui contient le jour l'emporte,
  * les rendez-vous d'un jour ou d'une semaine passent donc avant les longues saisons
@@ -42,18 +61,29 @@ export function troisiemeJeudiDeNovembre(annee: number): JourDeLAn {
  */
 export function saisonsDe(annee: number): readonly Saison[] {
   const paques = paquesDe(annee), mardiGras = decale(annee, paques, -47), beaujolais = troisiemeJeudiDeNovembre(annee)
+  const meres = feteDesMeresDe(annee), peres = nemeDimanche(annee, 6, 3), patrimoine = nemeDimanche(annee, 9, 3), bf = blackFridayDe(annee)
   return [
     { id: "reveillon", raison: "De saison : bonne année", du: [1, 1], au: [1, 1] },
+    { id: "galette", raison: "De saison : la galette des rois", du: [1, 2], au: [1, 15] },
+    { id: "chandeleur", raison: "De saison : la Chandeleur approche", du: [1, 25], au: [2, 2] },
     { id: "billetdoux", raison: "De saison : la Saint-Valentin approche", du: [2, 1], au: [2, 14] },
     { id: "carnaval", raison: "De saison : Mardi gras approche", du: decale(annee, mardiGras, -10), au: mardiGras },
     { id: "trefle", raison: "De saison : la Saint-Patrick approche", du: [3, 3], au: [3, 17] },
     { id: "paques", raison: "De saison : Pâques approche", du: decale(annee, paques, -14), au: decale(annee, paques, 1) },
+    { id: "muguet", raison: "De saison : le 1er Mai approche", du: [4, 24], au: [5, 1] },
+    { id: "tendresse", raison: "De saison : la fête des mères approche", du: decale(annee, meres, -10), au: meres },
+    // v758 : le jour même de la Fête de la musique reste à elle, même quand c'est aussi la fête des pères.
+    { id: "fanfare", raison: "De saison : c'est la Fête de la musique", du: [6, 21], au: [6, 21] },
+    { id: "cravate", raison: "De saison : la fête des pères approche", du: decale(annee, peres, -7), au: peres },
     { id: "fanfare", raison: "De saison : la Fête de la musique approche", du: [6, 10], au: [6, 21] },
     { id: "tricolore", raison: "De saison : le 14 Juillet approche", du: [7, 4], au: [7, 14] },
+    { id: "rentree", raison: "De saison : c'est la rentrée", du: [8, 22], au: [9, 10] },
     { id: "plage", raison: "De saison : c'est l'été", du: [6, 22], au: [8, 31] },
+    { id: "patrimoine", raison: "De saison : les Journées du patrimoine", du: decale(annee, patrimoine, -8), au: patrimoine },
     { id: "baviere", raison: "De saison : la fête de la bière", du: [9, 15], au: [10, 5] },
     { id: "frisson", raison: "De saison : Halloween approche", du: [10, 15], au: [10, 31] },
     { id: "primeur", raison: "De saison : le beaujolais nouveau arrive", du: decale(annee, beaujolais, -10), au: decale(annee, beaujolais, 3) },
+    { id: "degriffe", raison: "De saison : le Black Friday approche", du: decale(annee, bf, -6), au: decale(annee, bf, 3) },
     { id: "noel", raison: "De saison : Noël approche", du: [12, 1], au: [12, 25] },
     { id: "reveillon", raison: "De saison : le réveillon approche", du: [12, 26], au: [12, 31] },
   ]

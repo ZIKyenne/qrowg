@@ -4,6 +4,7 @@ import { THEMES, themeDe } from "./index"
 import { stylesTrouves } from "./recherche"
 import { THEMES_DE_SAISON } from "./themesDeSaison"
 import { THEMES_DU_CALENDRIER } from "./themesDuCalendrier"
+import { THEMES_FETES } from "./themesFetes"
 
 describe("le style de saison (v565, dates mobiles en v567)", () => {
   const r = ([m, j]: readonly [number, number]) => m * 100 + j
@@ -11,13 +12,13 @@ describe("le style de saison (v565, dates mobiles en v567)", () => {
     for (const annee of [2026, 2027, 2030]) {
       const S = saisonsDe(annee)
       for (const s of S) expect(themeDe(s.id), s.id).toBeTruthy()
-      expect([...new Set(S.map(s => s.id))].sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER].map(t => t.id).sort())
+      expect([...new Set(S.map(s => s.id))].sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER, ...THEMES_FETES].map(t => t.id).sort())
       for (const s of S) { expect(s.raison.startsWith("De saison"), s.id).toBe(true); expect(r(s.du), `${annee} ${s.id}`).toBeLessThanOrEqual(r(s.au)) }
     }
   })
-  it("les douze se rangent sous une même ambiance, « De saison » : un filtre de la galerie rien que pour eux (v568)", () => {
-    expect(THEMES.filter(t => t.ambiance === "De saison").map(t => t.id).sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER].map(t => t.id).sort())
-    expect(stylesTrouves("de saison", THEMES)).toHaveLength(12)
+  it("les vingt se rangent sous une même ambiance, « De saison » : un filtre de la galerie rien que pour eux (v568)", () => {
+    expect(THEMES.filter(t => t.ambiance === "De saison").map(t => t.id).sort()).toEqual([...THEMES_DE_SAISON, ...THEMES_DU_CALENDRIER, ...THEMES_FETES].map(t => t.id).sort())
+    expect(stylesTrouves("de saison", THEMES)).toHaveLength(20)
   })
   it("Pâques et le beaujolais nouveau tombent le bon jour", () => {
     expect(paquesDe(2026)).toEqual([4, 5])
@@ -44,7 +45,8 @@ describe("le style de saison (v565, dates mobiles en v567)", () => {
     expect(styleDeSaison(2027, 3, 29)?.id).toBe("paques")
     expect(styleDeSaison(2027, 3, 30)).toBeNull()
     expect(styleDeSaison(2027, 11, 18)?.id).toBe("primeur")
-    expect(styleDeSaison(2027, 11, 22)).toBeNull()
+    // v758 : le Black Friday (26 novembre 2027) prend la semaine qui précède — le 22 n'est plus hors période.
+    expect(styleDeSaison(2027, 11, 22)?.id).toBe("degriffe")
   })
   it("le rendez-vous d'un jour passe avant la longue saison", () => {
     // Le 14 Juillet tombe en plein été : Tricolore du 4 au 14, Plage avant et après.
@@ -75,7 +77,8 @@ describe("le style de saison (v565, dates mobiles en v567)", () => {
     }
   })
   it("hors période, rien : la galerie garde son ordre", () => {
-    for (const [m, j] of [[1, 2], [1, 20], [5, 1], [6, 9], [9, 1], [10, 10], [11, 1]] as const) expect(styleDeSaison(2027, m, j), `${j}/${m}`).toBeNull()
+    // v758 : le 2 janvier (galette), le 1er mai (muguet) et le 1er septembre (rentrée) ont désormais leur style.
+    for (const [m, j] of [[1, 20], [2, 20], [4, 15], [5, 10], [6, 9], [10, 10], [11, 1]] as const) expect(styleDeSaison(2027, m, j), `${j}/${m}`).toBeNull()
   })
   it("lu sur un instant : le jour civil du commerce, pas celui de la machine", () => {
     // 25 décembre, 23 h 30 à Paris (22 h 30 UTC) : encore Noël. Une demi-heure plus tard : le réveillon.

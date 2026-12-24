@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const METIERS = ["miel", "bleu-de-travail", "rayonnage", "flotteur", "quadri", "pouls", "argile", "souffle"]
 
 describe("la collection Métiers (v756)", () => {
-  it("ferme la banque : cent soixante-huit styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("cent soixante-huit styles jusqu'à elle, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_METIERS.map(t => t.id)).toEqual(METIERS)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(METIERS)
-    expect(THEMES).toHaveLength(168)
+    expect(THEMES.map(t => t.id).slice(160, 168)).toEqual(METIERS)
+    expect(THEMES.length).toBeGreaterThanOrEqual(168)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of METIERS) {
       const t = themeDe(id)!

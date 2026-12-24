@@ -20,7 +20,7 @@ const miel: Theme = {
   polices: { titre: "dmserif", corps: "dmsans", accent: "caveat" },
   textes: {
     etiquette: ST("corps", 0.031, "primaire", { majuscules: true, espacement: 0.08, poids: 600 }),
-    hero: ST("titre", 0.104, "texte", { interligne: 0.98 }),
+    hero: ST("titre", 0.094, "texte", { interligne: 0.98 }),
     titre: ST("titre", 0.062, "texte"),
     cle: ST("corps", 0.034, "primaire", { poids: 600 }),
     sous: ST("accent", 0.058, "primaire"),
@@ -114,7 +114,7 @@ const rayonnage: Theme = {
   polices: { titre: "dmserif", corps: "dmsans", accent: "dmserif-i" },
   textes: {
     etiquette: ST("corps", 0.031, "accent", { majuscules: true, espacement: 0.1, poids: 600 }),
-    hero: ST("titre", 0.104, "texte", { interligne: 0.98 }),
+    hero: ST("titre", 0.094, "texte", { interligne: 0.98 }),
     titre: ST("titre", 0.062, "texte"),
     cle: ST("corps", 0.034, "primaire", { poids: 600 }),
     sous: ST("accent", 0.054, "primaire"),
@@ -161,7 +161,7 @@ const flotteur: Theme = {
   polices: { titre: "anton", corps: "dmsans", accent: "caveat" },
   textes: {
     etiquette: ST("corps", 0.031, "primaire", { majuscules: true, espacement: 0.1, poids: 600 }),
-    hero: ST("titre", 0.118, "texte", { majuscules: true, interligne: 0.94 }),
+    hero: ST("titre", 0.096, "texte", { majuscules: true, interligne: 0.94 }),
     titre: ST("titre", 0.07, "texte", { majuscules: true }),
     cle: ST("corps", 0.034, "primaire", { poids: 600 }),
     sous: ST("accent", 0.058, "primaire"),
