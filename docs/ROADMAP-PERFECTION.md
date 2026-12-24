@@ -561,6 +561,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v788-789 — Collection « Cabinets » (24 déc.).** Huit styles pour les soins spécialisés portent la banque à 288 : Optotype (ophtalmologie, orthoptie), Radio (imagerie médicale), Sourire (orthodontie), Méridien (acupuncture), Vertèbre (chiropraxie, étiopathie), Hochet (pédiatrie), Cubes (psychomotricité, ergothérapie) et Gyrophare (ambulances, VSL). Le véhicule sanitaire porte un damier bleu, jamais de croix rouge (emblème protégé). Kiné, crèche, auto-école et opticien gardent leur conseil (Pouls, Comptine, Route, Bento). Les 8 pages assorties portent le builder à 208 paires. Vérifié : banc complet 1123/1123, builder + pageAssortie 3317/3317, tsc propre.
 
+**v790-791 — Collection « Clubs » (24-25 déc.).** Huit styles pour les clubs et écoles de sport portent la banque à 296 : Chausson (danse classique), Cible (tir à l'arc), Arceau (basket), Ovale (rugby), Piste (ski), Palmes (plongée), Dossard (course à pied) et Filet (volley). Le tennis, la randonnée, la piscine, le dancing et le dojo gardent leur conseil. Seuls les vingt styles de saison portent l'ambiance « De saison » : Piste (le ski) est rangée en « Minimal ». Les 8 pages assorties portent le builder à 216 paires. Vérifié : banc complet (1149/1150, puis l'unique échec, l'ambiance réservée, corrigé et rejoué), planches relues (skis déplacés hors de la mention légale, rubans des pointes refaits), tsc propre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
