@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent soixante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent soixante-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1561,6 +1561,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#F1E7D2", surface: "#FFFFFF", primary: "#7E4A12", accent: "#2D6A3E",
     text: "#2A2012", muted: "#5E4C34",
     border: "rgba(126,74,18,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cep: {
+    name: "Cep", category: "QRowg Signature", emoji: "🍇", tags: ["signature","vigneron","domaine viticole","œnotourisme","lie de vin","assorti studio"],
+    bg: "#3B1530", surface: "#4A1D3D", primary: "#E7C56B", accent: "#B7E0A8",
+    text: "#FBEFF4", muted: "#E2C7D6",
+    border: "rgba(231,197,107,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_arrosoir: {
+    name: "Arrosoir", category: "QRowg Signature", emoji: "🪴", tags: ["signature","jardinerie","plants","semences","vert tendre","assorti studio"],
+    bg: "#E8F1E4", surface: "#FFFFFF", primary: "#2E6B3A", accent: "#A8401A",
+    text: "#15291A", muted: "#4B5D4E",
+    border: "rgba(46,107,58,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_fraise: {
+    name: "Fraise", category: "QRowg Signature", emoji: "🍓", tags: ["signature","cueillette","fruits rouges","vente à la ferme","rose","assorti studio"],
+    bg: "#FFE9EC", surface: "#FFFFFF", primary: "#B4202F", accent: "#2F6B2A",
+    text: "#2E1216", muted: "#5E3B40",
+    border: "rgba(180,32,47,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_olive: {
+    name: "Olive", category: "QRowg Signature", emoji: "🫒", tags: ["signature","huilerie","moulin à huile","huile d'olive","ivoire","assorti studio"],
+    bg: "#F0EEDC", surface: "#FFFFFF", primary: "#4F5E1E", accent: "#8A4B12",
+    text: "#23261A", muted: "#575A45",
+    border: "rgba(79,94,30,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cepe: {
+    name: "Cèpe", category: "QRowg Signature", emoji: "🍄", tags: ["signature","champignons","truffes","sous-bois","humus","assorti studio"],
+    bg: "#2F2419", surface: "#3E3022", primary: "#E0A458", accent: "#A9CF9A",
+    text: "#F7EDE0", muted: "#D6C2AA",
+    border: "rgba(224,164,88,0.24)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_confiture: {
+    name: "Confiture", category: "QRowg Signature", emoji: "🍯", tags: ["signature","confiturier","épicerie fine","conserverie","abricot","assorti studio"],
+    bg: "#FFF1E0", surface: "#FFFFFF", primary: "#A3201E", accent: "#2E5E8C",
+    text: "#2D1A12", muted: "#5E4538",
+    border: "rgba(163,32,30,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_moulin: {
+    name: "Moulin", category: "QRowg Signature", emoji: "🌾", tags: ["signature","meunerie","farine","moulin à vent","bleu ciel","assorti studio"],
+    bg: "#DCE8F2", surface: "#FFFFFF", primary: "#8C3B1E", accent: "#2C5C8A",
+    text: "#13243A", muted: "#4A5868",
+    border: "rgba(44,92,138,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_oeuf: {
+    name: "Œuf", category: "QRowg Signature", emoji: "🥚", tags: ["signature","œufs fermiers","poulailler","plein air","coquille","assorti studio"],
+    bg: "#FFF8E7", surface: "#FFFFFF", primary: "#A64B0A", accent: "#3D6B2F",
+    text: "#2B2416", muted: "#5B5140",
+    border: "rgba(166,75,10,0.18)",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
     bgMode: "solid",
   },
