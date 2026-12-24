@@ -996,7 +996,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L7 — Sa marque en un réglage.** *(M)* Logo, deux couleurs, une police : un « kit » appliqué à tous les styles. Les libertés existent par annonce (`libertes.ts`) ; il manque le réglage une fois pour toutes.
+**L7 — Sa marque en un réglage.** *(M)* — **fait, v744, migration 20261225090000 à appliquer** (couleur principale + couleurs de la page, posées sur chaque annonce neuve) Logo, deux couleurs, une police : un « kit » appliqué à tous les styles. Les libertés existent par annonce (`libertes.ts`) ; il manque le réglage une fois pour toutes.
 
 
 

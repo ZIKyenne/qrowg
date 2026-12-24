@@ -507,6 +507,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v743 — C2, les trois temps d'un visuel (24 déc.).** Dans l'onglet Publier, sous chaque visuel à publier : « 1. Préparé · 2. Téléchargé · 3. Publié », les temps franchis cochés en vert, le temps en cours en gras, et une phrase pour les lecteurs d'écran (« Étape 2 sur 3 : à télécharger »). `tempsDuVisuel` (parcours.ts) est pur et testé. Publié ou écarté, le badge suffit. L'action dorée unique par temps et « Remettre à publier » existaient déjà ; la case à cocher proposée pour « Marquer comme publié » n'est pas faite (le bouton garde son rôle d'action dorée du dernier temps).
 
+**v744 — L7, sa marque en un réglage (24 déc.).** Dans les réglages du Studio, « Votre marque » : une couleur principale (celles de la page d'abord, douze teintes, ou une autre) et « Toujours aux couleurs de ma page ». Elle est posée sur chaque annonce NEUVE, créée à la main ou née du suivi de la page, et seulement sur ce que l'annonce ne règle pas déjà (`faitsAvecLaMarque`, pur) ; « couleurs de la page » ne s'applique qu'aux styles qui ont leurs propres couleurs. Le rendu l'ignore toujours sur un fond qui l'avalerait. Le logo et la police viennent déjà de la page. **Migration `20261225090000_studio_marque.sql` à appliquer** (colonne `marque`, jsonb) : d'ici là la marque se lit vide, et comme elle n'est envoyée que lorsqu'elle change, les autres réglages s'enregistrent comme avant. Bancs : module pur, moteur (annonce née de la page), accès (enregistrement validé, annonce à la main), réglages (ne part que si changée).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
