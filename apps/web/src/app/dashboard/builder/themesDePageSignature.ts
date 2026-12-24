@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1882,6 +1882,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#0F1B2B", muted: "#4A5568",
     border: "rgba(29,79,160,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chausson: {
+    name: "Chausson", category: "QRowg Signature", emoji: "🩰", tags: ["signature","danse","ballet","école de danse","rose poudré","assorti studio"],
+    bg: "#F7ECEE", surface: "#FFFFFF", primary: "#8E3B5A", accent: "#3D4F7A",
+    text: "#2A1A1F", muted: "#5E4A52",
+    border: "rgba(142,59,90,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cible: {
+    name: "Cible", category: "QRowg Signature", emoji: "🏹", tags: ["signature","tir à l'arc","archerie","club","vert prairie","assorti studio"],
+    bg: "#EFF3E6", surface: "#FFFFFF", primary: "#2F6B2A", accent: "#B5321F",
+    text: "#1C2416", muted: "#4D5946",
+    border: "rgba(47,107,42,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_arceau: {
+    name: "Arceau", category: "QRowg Signature", emoji: "🏀", tags: ["signature","basket","3x3","club","bleu nuit","assorti studio"],
+    bg: "#151A2E", surface: "#1F2640", primary: "#F08A3C", accent: "#8FC7F2",
+    text: "#F2F4FA", muted: "#BEC5D8",
+    border: "rgba(240,138,60,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_ovale: {
+    name: "Ovale", category: "QRowg Signature", emoji: "🏉", tags: ["signature","rugby","école de rugby","club","bordeaux","assorti studio"],
+    bg: "#F1EDE3", surface: "#FFFFFF", primary: "#7A1F2B", accent: "#2B5E3A",
+    text: "#22180F", muted: "#554B3F",
+    border: "rgba(122,31,43,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_piste: {
+    name: "Piste", category: "QRowg Signature", emoji: "⛷️", tags: ["signature","ski","école de ski","montagne","blanc glacier","assorti studio"],
+    bg: "#EDF3F8", surface: "#FFFFFF", primary: "#1B3F73", accent: "#B8312A",
+    text: "#0E1A2C", muted: "#485569",
+    border: "rgba(27,63,115,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_palmes: {
+    name: "Palmes", category: "QRowg Signature", emoji: "🤿", tags: ["signature","plongée","apnée","club","bleu profond","assorti studio"],
+    bg: "#0A2530", surface: "#123545", primary: "#5FD3E0", accent: "#F59A4A",
+    text: "#E8F7FA", muted: "#A9C7CF",
+    border: "rgba(95,211,224,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_dossard: {
+    name: "Dossard", category: "QRowg Signature", emoji: "🏃", tags: ["signature","running","course à pied","athlétisme","ligne d'arrivée","assorti studio"],
+    bg: "#F3F5EA", surface: "#FFFFFF", primary: "#3C5A14", accent: "#B0410E",
+    text: "#1A1F12", muted: "#4F5643",
+    border: "rgba(60,90,20,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_filet: {
+    name: "Filet", category: "QRowg Signature", emoji: "🏐", tags: ["signature","volley","beach-volley","club","sable chaud","assorti studio"],
+    bg: "#F7EEDC", surface: "#FFFFFF", primary: "#1E5C86", accent: "#A34416",
+    text: "#2A2112", muted: "#5A4E3A",
+    border: "rgba(30,92,134,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

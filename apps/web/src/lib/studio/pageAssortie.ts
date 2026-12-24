@@ -32,6 +32,7 @@ const ASSORTIS = [
   "hommage", "interprete", "diagnostic", "polyglotte", "theiere", "plongeoir", "panneau", "helice",
   "cupcake", "cookie", "nougat", "bagel", "hotdog", "cornet", "burrito", "whisky",
   "optotype", "radio", "sourire", "meridien", "vertebre", "hochet", "cubes", "gyrophare",
+  "chausson", "cible", "arceau", "ovale", "piste", "palmes", "dossard", "filet",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
