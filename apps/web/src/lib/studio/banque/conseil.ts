@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Intérieurs (v798).
+  { pour: "la literie", motif: /\b(literie|matelas|sommiers?|couettes?|oreillers?|conseils? sommeil)\b/, styles: ["oreiller", "berceau", "zen"] },
+  { pour: "les luminaires", motif: /\b(luminaires?|eclairagist\w*|lampes?|abat-?jour\w*)\b/, styles: ["abatjour", "bougie", "galerie"] },
+  { pour: "les cuisinistes", motif: /\b(cuisinist\w*|cuisines? (equipees?|sur mesure|amenagees?)|plans? de travail|electromenager)\b/, styles: ["credence", "suisse", "beton"] },
+  { pour: "les magasins de meubles", motif: /\b(magasins? de meubles|ameublement|canapes?|salons? de jardin|mobilier (design|contemporain|de maison)|meubles? design)\b/, styles: ["canape", "fauteuil", "velours"] },
+  { pour: "les rideaux et stores", motif: /\b(rideaux|voilages?|tringles?|stores? (interieurs?|bannes?|venitiens?|enrouleurs?))\b/, styles: ["voilage", "fauteuil", "velours"] },
+  { pour: "le linge de maison", motif: /\b(linge de maison|linges? de lit|nappes?|plaids?|draps?|serviettes? de bain)\b/, styles: ["plaid", "indigo", "kraft"] },
+  { pour: "les plantes d'intérieur", motif: /\b(plantes? d'interieur|plantes? vertes|jungle urbaine|monsteras?|cactus|succulentes?)\b/, styles: ["monstera", "botanique", "jardin"] },
+  { pour: "les tapis", motif: /\b(tapis|marchands? de tapis|tisserand\w*|revetements? de sol)\b/, styles: ["frange", "kilim", "zellige"] },
   // La collection Tables du monde (v796).
   { pour: "les restaurants chinois", motif: /\b(restaurants? chinois|traiteurs? (chinois|asiatiques?)|cuisine chinoise|cantonais\w*|sichuan\w*|canard laque|nouvel an (chinois|lunaire)|wok)\b/, styles: ["lanterne", "zen", "sceau"] },
   { pour: "les restaurants vietnamiens", motif: /\b(vietnamien\w*|pho|bo ?buns?|banh ?mis?|nems?)\b/, styles: ["baguettes", "zen", "noren"] },
