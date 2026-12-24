@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent quarante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent cinquante-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1369,6 +1369,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#13261F", surface: "#1D352C", primary: "#D9B45A", accent: "#E8A598",
     text: "#F3EEDF", muted: "#BFC8BC",
     border: "rgba(217,180,90,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_divan: {
+    name: "Divan", category: "QRowg Signature", emoji: "🛋️", tags: ["signature","psychologue","thérapie","écoute","greige","assorti studio"],
+    bg: "#F1ECE6", surface: "#FFFFFF", primary: "#6B4E8A", accent: "#2F6B5E",
+    text: "#2A2420", muted: "#5B524A",
+    border: "rgba(107,78,138,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_spirale: {
+    name: "Spirale", category: "QRowg Signature", emoji: "🌀", tags: ["signature","hypnose","stress","thérapies brèves","violet nuit","assorti studio"],
+    bg: "#1E1A33", surface: "#2A2546", primary: "#C9B6FF", accent: "#FFB38A",
+    text: "#F3F0FF", muted: "#C7C2DD",
+    border: "rgba(201,182,255,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_empreinte: {
+    name: "Empreinte", category: "QRowg Signature", emoji: "🦶", tags: ["signature","réflexologie","shiatsu","bien-être","abricot","assorti studio"],
+    bg: "#FBEDE4", surface: "#FFFFFF", primary: "#9C3D2A", accent: "#2E6460",
+    text: "#2E1E16", muted: "#5C4A40",
+    border: "rgba(156,61,42,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_assiette: {
+    name: "Assiette", category: "QRowg Signature", emoji: "🥗", tags: ["signature","diététique","nutrition","santé","tilleul","assorti studio"],
+    bg: "#F1F7E8", surface: "#FFFFFF", primary: "#3F7A1F", accent: "#C2452D",
+    text: "#1E2A16", muted: "#4E5A44",
+    border: "rgba(63,122,31,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_berceau: {
+    name: "Berceau", category: "QRowg Signature", emoji: "🍼", tags: ["signature","sage-femme","naissance","allaitement","crème abricot","assorti studio"],
+    bg: "#FDF3E7", surface: "#FFFFFF", primary: "#B04A5A", accent: "#2C6E8F",
+    text: "#2E2118", muted: "#5E5046",
+    border: "rgba(176,74,90,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_bulle: {
+    name: "Bulle", category: "QRowg Signature", emoji: "💬", tags: ["signature","orthophonie","langage","rééducation","menthe","assorti studio"],
+    bg: "#E8F6EE", surface: "#FFFFFF", primary: "#1E6B45", accent: "#B5402F",
+    text: "#12291D", muted: "#45574C",
+    border: "rgba(30,107,69,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_pastel: {
+    name: "Pastel", category: "QRowg Signature", emoji: "🖍️", tags: ["signature","art-thérapie","expression","ateliers","ivoire","assorti studio"],
+    bg: "#FAF3EA", surface: "#FFFFFF", primary: "#8E3B6E", accent: "#1F6C8A",
+    text: "#2B2118", muted: "#5A4C42",
+    border: "rgba(142,59,110,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_galet: {
+    name: "Galet", category: "QRowg Signature", emoji: "🪨", tags: ["signature","médiation","couple","famille","gris pierre","assorti studio"],
+    bg: "#ECEFEA", surface: "#FFFFFF", primary: "#3D5C4E", accent: "#A4532F",
+    text: "#1F2621", muted: "#4F5A53",
+    border: "rgba(61,92,78,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
