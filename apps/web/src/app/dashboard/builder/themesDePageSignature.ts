@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les soixante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les soixante-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -666,5 +666,86 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bgMode: "pattern",
     bgPattern: "grid",
     pattern_color: "#FFFFFF", pattern_opacity: 0.07, pattern_size: 36,
+  },
+
+  sig_officine: {
+    name: "Officine", category: "QRowg Signature", emoji: "➕", tags: ["signature","pharmacie","parapharmacie","santé","vert","assorti studio"],
+    bg: "#F4F8F5", surface: "#FFFFFF", primary: "#0B7046", accent: "#0B7046",
+    text: "#10362A", muted: "#3F5A50",
+    border: "rgba(11,112,70,0.20)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_garage: {
+    name: "Garage", category: "QRowg Signature", emoji: "🔧", tags: ["signature","garage","carrosserie","contrôle technique","jaune","assorti studio"],
+    bg: "#1E2124", surface: "#2A2E32", primary: "#F5B700", accent: "#F5B700",
+    text: "#F2F2F0", muted: "#B9BDC2",
+    border: "rgba(245,183,0,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#F2F2F0", pattern_opacity: 0.03, pattern_size: 24,
+  },
+
+  sig_hublot: {
+    name: "Hublot", category: "QRowg Signature", emoji: "🫧", tags: ["signature","laverie","pressing","blanchisserie","bleu","assorti studio"],
+    bg: "#E8F2F8", surface: "#FFFFFF", primary: "#1B6698", accent: "#C42F4B",
+    text: "#12324A", muted: "#3E5B74",
+    border: "rgba(27,102,152,0.20)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "circles",
+    pattern_color: "#1B6698", pattern_opacity: 0.05, pattern_size: 48,
+  },
+
+  sig_route: {
+    name: "Route", category: "QRowg Signature", emoji: "🚗", tags: ["signature","auto-école","moto-école","taxi","bitume","assorti studio"],
+    bg: "#2A2C30", surface: "#36393E", primary: "#FFFFFF", accent: "#FF7A7E",
+    text: "#FFFFFF", muted: "#C4C7CC",
+    border: "rgba(255,255,255,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
+  sig_patte: {
+    name: "Patte", category: "QRowg Signature", emoji: "🐾", tags: ["signature","vétérinaire","toiletteur","animalerie","crème","assorti studio"],
+    bg: "#FFF4E6", surface: "#FFFFFF", primary: "#A9480C", accent: "#2C7465",
+    text: "#3A2416", muted: "#6B5444",
+    border: "rgba(169,72,12,0.20)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_rideau: {
+    name: "Rideau", category: "QRowg Signature", emoji: "🎭", tags: ["signature","théâtre","spectacle","cabaret","bordeaux","assorti studio"],
+    bg: "#4A0D14", surface: "#5A1220", primary: "#E8C26A", accent: "#E8C26A",
+    text: "#FBF1E0", muted: "#DCC6B4",
+    border: "rgba(232,194,106,0.26)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#000000", pattern_opacity: 0.10, pattern_size: 28,
+    effect_vignette: true, vignette_intensity: 45,
+  },
+
+  sig_bivouac: {
+    name: "Bivouac", category: "QRowg Signature", emoji: "⛺", tags: ["signature","camping","glamping","plein air","nuit","assorti studio"],
+    bg: "#18283A", surface: "#22364C", primary: "#F2B84B", accent: "#F2B84B",
+    text: "#F4EFE3", muted: "#B8C4CF",
+    border: "rgba(242,184,75,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "stars",
+    pattern_color: "#F4EFE3", pattern_opacity: 0.08, pattern_size: 64,
+  },
+
+  sig_guidon: {
+    name: "Guidon", category: "QRowg Signature", emoji: "🚲", tags: ["signature","vélo","atelier cycles","café cycliste","vert","assorti studio"],
+    bg: "#EFE8D6", surface: "#FBF7EE", primary: "#1F5C45", accent: "#B83E1A",
+    text: "#1F3A2E", muted: "#4E5A50",
+    border: "rgba(31,92,69,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
   },
 }
