@@ -210,7 +210,9 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // traite de même : une rangée de petits motifs au bord haut ou bas qui couvre presque toute la largeur du panneau.
   const rang = (e: Element, cote: "haut" | "bas") => !!e.decor && e.genre !== "texte" && e.w < 0.5 && (cote === "haut" ? e.y + e.h / 2 <= 0.18 : e.y + e.h / 2 >= 0.82)
   const frise = (cote: "haut" | "bas") => {
+    // Deux motifs posés au même endroit (les étoiles doubles de Zellige) n'en font qu'un : sinon le pas mesuré valait 0.
     const m = reste.filter(e => rang(e, cote)).map(e => [Math.max(0, e.x), Math.min(1, e.x + e.w)] as const).sort((a, b) => a[0] - b[0])
+      .filter((x, i, t) => !i || Math.abs(x[0] - t[i - 1][0]) > 1e-3 || Math.abs(x[1] - t[i - 1][1]) > 1e-3)
     let couvert = 0, fin = 0
     for (const [a, b] of m) { couvert += Math.max(0, b - Math.max(a, fin)); fin = Math.max(fin, b) }
     // Des rayures accolées à une bande de bord à bord (le vichy de Vichy : bandes en travers, rayures en long) sont le
@@ -239,7 +241,14 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // celui du panneau de droite s'étend à tout l'écran, sous tout le reste, et celui du post s'efface.
   const plein = (e: Element) => !!e.decor && !!e.degrade && e.x <= 0.01 && e.x + e.w >= 0.99 && e.y <= 0.01 && e.y + e.h >= 0.99
   const fondsDeDroite = reste.filter(plein)
-  const poses = poser(tete.filter(e => !(recopiable && aRecopier(e)) && !(fondsDeDroite.length && plein(e))), panneau(fTete, 0, P), "", new Set())
+  // Le filet qui borde une frise recopiée (sous le damier de Bistrot) se pose à la hauteur de son jumeau de droite :
+  // resté à celle du post, il barrait les carreaux recopiés à l'échelle du carré (revue du 24 déc.).
+  const jumeaux = new Map(reste.map(e => [e.id, e]))
+  const aligne = (e: Element): Element => {
+    const j = jumeaux.get(e.id)
+    return recopiable && j && e.decor && e.genre === "trait" && (e.y + e.h / 2 <= 0.2 || e.y + e.h / 2 >= 0.8) ? { ...e, y: j.y, h: j.h } : e
+  }
+  const poses = poser(tete.filter(e => !(recopiable && aRecopier(e)) && !(fondsDeDroite.length && plein(e))).map(aligne), panneau(fTete, 0, P), "", new Set())
   // Ce qui s'efface emporte ce qu'il portait (les trous du fromage de Fromager restaient en l'air).
   const effaces = poses.filter(aCheval)
   const dans = (e: Element, b: Element) => e.decor && e.x + e.w / 2 >= b.x && e.x + e.w / 2 <= b.x + b.w && e.y + e.h / 2 >= b.y && e.y + e.h / 2 <= b.y + b.h && e.w * e.h < b.w * b.h
@@ -251,7 +260,7 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // Recopiée autant de fois qu'il faut pour couvrir le panneau de gauche (deux fois quand il est le plus large).
   const fois = Math.ceil(P / (1 - P) - 1e-9)
   const recopies = droite0.filter((e, i) => idsRecopies.has(reste[i].id) && !plein(reste[i])).flatMap(e => Array.from({ length: fois }, (_, k) => ({ ...e, id: `${e.id.replace(/_d$/, "")}_g${k ? k + 1 : ""}`, x: e.x - (k + 1) * (1 - P) })))
-  const gauche = [...recopies, ...gauche0]
+  const gauche = gauche0
   // Le décor de gauche s'arrête à la couture : ce qui débordait du post (un disque, des cercles coupés au bord) serait
   // passé sous le texte de droite. Un fond plein ouvre le panneau de droite et le coupe net, comme le bord du post.
   const couture: Element = { id: "d_fond_d", libelle: "Fond du panneau de droite", genre: "cadre", x: P, y: 0, w: 1 - P, h: 1, fond: "fond", decor: true, verrouille: true }
@@ -259,7 +268,12 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // sur le titre, posé avant lui.
   // Sans rien qui passe la couture, pas de fond à poser : il cacherait le dégradé étendu.
   const deborde = gauche.some(e => e.decor && e.x + e.w > P + 0.002)
-  const sortie = [...fonds, ...gauche.filter(e => e.decor), ...(deborde && !fonds.length ? [couture] : []), ...droite.filter(e => e.decor), ...gauche.filter(e => !e.decor), ...droite.filter(e => !e.decor)]
+  // Une recopie prolonge le motif de droite : elle passe la couture sans être tranchée (le dernier pic de Chalet l'était).
+  // UN ORNEMENT EN DOUBLE À LA COUTURE : l'étoile qui flanquait le titre dans le carré (Varsity) reste au bord gauche du
+  // panneau de droite, contre celle du post — elle n'encadre plus rien, elle s'efface.
+  const pres = (e: Element, bord: number) => e.decor && e.genre === "dessin" && Math.abs(bord) < 0.07
+  const orphelins = new Set(droite.filter(d => pres(d, d.x - P) && gauche.some(g => pres(g, P - g.x - g.w) && Math.abs(g.y + g.h / 2 - d.y - d.h / 2) < 0.05)).map(d => d.id))
+  const sortie = [...fonds, ...gauche.filter(e => e.decor), ...(deborde && !fonds.length ? [couture] : []), ...recopies, ...droite.filter(e => e.decor && !orphelins.has(e.id)), ...gauche.filter(e => !e.decor), ...droite.filter(e => !e.decor)]
   // Le corps qui S'AFFICHE, pas celui qui est demandé : une étiquette longue, dans le panneau étroit de gauche, se
   // réduit au rendu pour tenir sur sa ligne (14 px au lieu de 20, mesuré). On compose donc les deux écrans pour de bon.
   const jeu = jeuChoisi(t.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t.polices, opts.policeTitre)

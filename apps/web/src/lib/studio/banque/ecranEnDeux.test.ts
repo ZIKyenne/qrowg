@@ -138,4 +138,29 @@ describe("H2 — l'écran de la salle en deux", () => {
       expect(s.elements.filter(e => /^d_cartouche/.test(e.id)).length, usage).toBe(2)
     }
   })
+  it("v733 : revue des 730 écrans — filets de Bistrot sous le damier, étoiles de Zellige à une échelle, montagnes de Chalet entières, pas d'étoile en double chez Varsity", () => {
+    const P = PART_DE_LA_TETE
+    // Bistrot : le filet de gauche à la hauteur de celui de droite, sous le damier recopié.
+    const b = scene("bistrot", "cocktail", true)!
+    const fh = b.elements.filter(e => e.id.startsWith("d_filet_h"))
+    expect(fh.length).toBe(2)
+    expect(fh[0].y).toBeCloseTo(fh[1].y, 0)
+    // Zellige : une seule taille d'étoile d'un bord à l'autre.
+    const z = scene("zellige", "cocktail", true)!
+    const etoiles = z.elements.filter(e => /^d_ha\d/.test(e.id))
+    expect(etoiles.some(e => e.x + e.w < P * z.w)).toBe(true)
+    for (const e of etoiles) expect(e.w).toBeCloseTo(etoiles[0].w, 0)
+    // Chalet : les pics recopiés passent la couture sans fond qui les tranche par-dessus.
+    const c = scene("chalet", "cocktail", true)!
+    const iCouture = c.elements.findIndex(e => e.id === "d_fond_d")
+    const pics = c.elements.map((e, i) => [e, i] as const).filter(([e]) => /^d_pic\d+_g/.test(e.id))
+    expect(pics.length).toBeGreaterThan(0)
+    for (const [, i] of pics) expect(i).toBeGreaterThan(iCouture)
+    const id = (n: string) => c.elements.find(e => e.id === n)!
+    expect(id("d_pic10_g").w).toBeCloseTo(id("d_pic10").w, 0)
+    expect(id("d_pic10_g").h).toBeCloseTo(id("d_pic10").h, 0)
+    // Varsity : une étoile de chaque côté du titre, aucune collée à la couture dans le panneau de droite.
+    const v = scene("varsity", "cocktail", true)!
+    expect(v.elements.filter(e => /^d_et/.test(e.id) && e.x > P * v.w && e.x < (P + 0.07) * v.w)).toEqual([])
+  })
 })
