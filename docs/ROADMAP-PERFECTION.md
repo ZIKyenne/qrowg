@@ -549,6 +549,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v776-777 — Collection « En route » (24 déc.).** Huit styles pour ceux qui font bouger et voyager portent la banque à 240 : Couchette (auberges de jeunesse), Bouée (sorties en mer, location de bateaux), Volant (location de voitures, chauffeurs), Trottinette (mobilité électrique), Colis (points relais), Maillot (flocage), Borne (recharge électrique) et Barrière (parkings). Chacun est le premier conseil de son métier ; les voisins gardent le leur (agence de voyages sur Solari, camping sur Bivouac, laverie sur Hublot). Le panneau « P » de la barrière a été abaissé : il sortait du cadre et s'effaçait du panneau de gauche de l'écran en deux. v777 ajoute les huit pages assorties (160 paires), toutes au-dessus de 4,5:1. Vérifié : banque, lisibilité et impression 961/961.
 
+**v778-779 — Collection « Établi » (24 déc.).** Huit styles pour les métiers d'art portent la banque à 248 : Luth (luthiers), Rabot (ébénistes, restaurateurs de meubles), Fauteuil (tapissiers), Reliure (relieurs), Enclume (ferronniers, couteliers), Bougie (bougies artisanales), Maroquin (maroquiniers) et Panier (vanniers). Chacun est le premier conseil de son métier ; les motifs lisent aussi « lutherie » et « vannerie », que `luthi…` et `vanni…` manquaient. Les voisins gardent le leur (école de musique sur Partition, salon de thé Régence sur Régence). La planche du rabot a été renforcée : la surface se confondait avec le noyer du fond. v779 ajoute les huit pages assorties (168 paires). Vérifié : banque, lisibilité et impression 988/988.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
