@@ -547,6 +547,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v774-775 — Collection « Soins doux » (24 déc.).** Huit styles pour l'accompagnement portent la banque à 232 : Divan (psychologues), Spirale (hypnose), Empreinte (réflexologie, shiatsu), Assiette (diététique), Berceau (sages-femmes), Bulle (orthophonie), Pastel (art-thérapie) et Galet (médiation familiale, thérapie de couple). Aucun de ces huit métiers n'avait de conseil. Les voisins gardent le leur : bien-être reste sur Aurore, médiathèque sur Rayonnage, kiné sur Pouls. Les formes pleines sont des ronds et des pastilles, jamais des dessins ; rien ne s'efface du panneau de gauche de l'écran en deux. v775 ajoute les huit pages assorties (152 paires). Vérifié : banque, lisibilité et impression 934/934, builder et pages assorties 3317/3317.
 
+**v776-777 — Collection « En route » (24 déc.).** Huit styles pour ceux qui font bouger et voyager portent la banque à 240 : Couchette (auberges de jeunesse), Bouée (sorties en mer, location de bateaux), Volant (location de voitures, chauffeurs), Trottinette (mobilité électrique), Colis (points relais), Maillot (flocage), Borne (recharge électrique) et Barrière (parkings). Chacun est le premier conseil de son métier ; les voisins gardent le leur (agence de voyages sur Solari, camping sur Bivouac, laverie sur Hublot). Le panneau « P » de la barrière a été abaissé : il sortait du cadre et s'effaçait du panneau de gauche de l'écran en deux. v777 ajoute les huit pages assorties (160 paires), toutes au-dessus de 4,5:1. Vérifié : banque, lisibilité et impression 961/961.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
