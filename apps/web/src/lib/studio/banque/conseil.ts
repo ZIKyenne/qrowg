@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Cérémonies (v804).
+  { pour: "les alliances", motif: /\b(alliances?|bagues? de fiancailles|fiancailles)\b/, styles: ["alliance", "marbre", "monogramme"] },
+  { pour: "les pièces montées", motif: /\b(pieces? montees?|wedding cakes?|gateaux? de mariage|croquembouches?)\b/, styles: ["piecemontee", "dragee", "regence"] },
+  { pour: "les faire-part", motif: /\b(faire-part|calligraph\w*|cartons? d'invitation|papeteries? de fete)\b/, styles: ["fairepart", "calepin", "monogramme"] },
+  { pour: "la location de costumes", motif: /\b(smokings?|location de costumes?|costumes? de ceremonie|tenues? de soiree)\b/, styles: ["smoking", "cravate", "palace"] },
+  { pour: "les robes de mariée", motif: /\b(robes? de mariees?|boutiques? de mariees?|essayages? de mariee|voiles? de mariee)\b/, styles: ["voile", "dragee", "monogramme"] },
+  { pour: "les photomatons", motif: /\b(photomatons?|bornes? photos?|photobooths?|selfie box)\b/, styles: ["photomaton", "instantane", "pellicule"] },
+  { pour: "les DJ et l'animation", motif: /\b(dj|disc-?jockeys?|animations? de soirees?|sonorisation)\b/, styles: ["platine", "disco", "vinyle"] },
+  { pour: "les salles de réception", motif: /\b(salles? de reception|salles? de mariage|domaines? pour evenements?|location de salles?)\b/, styles: ["chandelier", "palace", "monogramme"] },
   // La collection Dépannage (v802).
   { pour: "les réparateurs de téléphones", motif: /\b(smartphones?|reparations? d'ecrans?|ecrans? casses?|telephonie mobile|changements? de batterie)\b/, styles: ["coque", "bento", "suisse"] },
   { pour: "le dépannage informatique", motif: /\b(depannages? informatiques?|ordinateurs?|pc portables?|maintenance informatique|assistance informatique|reparations? de pc)\b/, styles: ["clavier", "terminal", "bento"] },
