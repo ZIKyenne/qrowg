@@ -1012,7 +1012,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L11 — La boucle de l'écran, réglable.** *(M)* Durée par annonce, ordre, pause d'une annonce ; aujourd'hui la boucle prend tout ce qui est en cours.
+**L11 — La boucle de l'écran, réglable.** *(M)* — **fait, v745, migration 20261225100000 à appliquer** (durée 8/12/20 s, pause par annonce ; pas d'ordre à la main) Durée par annonce, ordre, pause d'une annonce ; aujourd'hui la boucle prend tout ce qui est en cours.
 
 
 
