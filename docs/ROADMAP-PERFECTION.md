@@ -491,6 +491,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v735 — Revue des 236 nouveaux écrans.** Relecture des écrans passés en deux par v734 : deux régressions de v733 corrigées (l'étoile orpheline effaçait les vagues de Marée et de Plage — règle réservée aux petits ornements ; les recopies posées par-dessus cachaient la cassette de Cassette — elles repassent sous le décor de gauche sans faire poser le fond de couture) ; le garde « texte sur un motif » juge aussi les anneaux à leur trait. Écarts de style assumés : la signature de Relief sur ses ondes (déjà dans le carré), les ornements de bas de panneau proportionnés à leur panneau, les ornements de coin à cheval sur la couture (Curry, Fléchettes).
 
+**v736 — Un anneau sous un texte s'efface.** Le garde des anneaux de v735 retirait l'écran en deux à tout Tropique (ses anneaux fins croisaient « Fermé », « de saison ») ; quand le seul conflit nouveau est un anneau, il s'efface du panneau de droite et l'écran reste en deux. Relevé final : 960 écrans en deux sur 1 632 (730 au début de la nuit).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
