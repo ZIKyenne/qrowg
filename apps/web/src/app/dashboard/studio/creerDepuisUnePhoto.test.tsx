@@ -41,13 +41,13 @@ const monter = () => act(async () => {
   const double: ImportDePhoto = { importer: importer as unknown as ImportDePhoto["importer"], precedentes: async () => [] }
   racine.render(<ToastProvider><Creer pages={[]} pageSuivie={null} identite={IDENTITE} importDePhoto={double} /></ToastProvider>)
 })
-const q = <T extends Element = HTMLElement>(s: string) => hote.querySelector<T>(s)
+const q = (s: string) => hote.querySelector(s) as HTMLElement | null
 const choisirUnFichier = async () => {
-  const champ = q<HTMLInputElement>("[data-partir-photo] input[type=file]")!
+  const champ = (q("[data-partir-photo] input[type=file]") as HTMLInputElement)
   Object.defineProperty(champ, "files", { value: [new File(["x"], "plat.jpg", { type: "image/jpeg" })], configurable: true })
   await act(async () => { champ.dispatchEvent(new Event("change", { bubbles: true })) })
 }
-const envoyer = async () => { await act(async () => { q<HTMLFormElement>("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }) }
+const envoyer = async () => { await act(async () => { q("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }) }
 
 describe("F6 — partir d'une photo", () => {
   it("la photo importée s'affiche ; sans les droits rien ne part ; avec, elle part avec l'annonce", async () => {
@@ -59,7 +59,7 @@ describe("F6 — partir d'une photo", () => {
     await envoyer()
     expect(compte.creerManuellement).not.toHaveBeenCalled()
     expect(hote.textContent).toMatch(/Confirmez vos droits sur la photo/)
-    await act(async () => { q<HTMLElement>('[data-partir-photo] [role="switch"]')!.click() })
+    await act(async () => { q('[data-partir-photo] [role="switch"]')!.click() })
     await envoyer()
     expect(compte.creerManuellement).toHaveBeenCalledTimes(1)
     expect(vi.mocked(compte.creerManuellement).mock.calls[0][3]).toMatchObject({ photo: PHOTO, attestation: true })
@@ -71,7 +71,7 @@ describe("F6 — partir d'une photo", () => {
     await choisirUnFichier()
     expect(q("[data-partir-photo] [role=alert]")?.textContent).toBe("Cette photo n'a pas pu être lue.")
     await choisirUnFichier()
-    await act(async () => { q<HTMLElement>("[data-retirer-la-photo]")!.click() })
+    await act(async () => { q("[data-retirer-la-photo]")!.click() })
     expect(q("[data-partir-photo] img")).toBeNull()
     await envoyer()
     expect(vi.mocked(compte.creerManuellement).mock.calls[0][3]).not.toHaveProperty("photo")
