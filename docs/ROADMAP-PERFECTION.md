@@ -575,6 +575,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v802-803 — Collection « Dépannage » (25 déc.).** Huit styles pour les réparateurs du quotidien portent la banque à 344 : Coque (réparation de téléphones), Clavier (dépannage informatique), Cartouche (encre et toner), Antenne (antennistes), Aiguille (retouches), Lame (couteliers, affûteurs), Ampoule (éclairagistes, domotique) et Robinet (robinetterie, chauffe-eau). Chacun a sa page assortie (v803, 264 paires). Avant l'intégration, les motifs neufs ont été rejoués contre tous les noms que fixent les tests. Deux choix plus anciens ont été gardés : « luminaires » reste sur Abat-jour et « retouches express » sur Mètre.
 
+**v804-805 — Collection « Cérémonies » (25 déc.).** Huit styles pour les métiers des grands jours portent la banque à 352 : Alliance (alliances, fiançailles), Pièce montée (gâteaux de mariage), Faire-part (papeteries de fête, calligraphes), Smoking (location de costumes), Voile (robes de mariée), Photomaton (bornes photo), Platine (DJ, sonorisation) et Chandelier (salles de réception). Chacun a sa page assortie (v805, 272 paires). Le test des exemples a repéré un « vin d'honneur », remplacé par une réception : aucun exemple ne parle d'alcool.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
