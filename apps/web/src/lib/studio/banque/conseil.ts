@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Confiance (v784).
+  { pour: "les pompes funèbres", motif: /\b(pompes? funebres?|funerai\w*|obseques|marbreries? funeraires?|contrats? obseques)\b/, styles: ["hommage", "zen", "editorial"] },
+  { pour: "les traducteurs", motif: /\b(traduct\w*|interpret(e|es|ariat)|traductions? assermentees?|sous-?titrage)\b/, styles: ["interprete", "suisse", "editorial"] },
+  { pour: "les diagnostics immobiliers", motif: /\b(diagnosti\w*|dpe|audits? energetiques?|renovations? energetiques?)\b/, styles: ["diagnostic", "plan", "suisse"] },
+  { pour: "les écoles de langues", motif: /\b(ecoles? de langues?|cours d'(anglais|espagnol|allemand|italien|chinois)|sejours? linguistiques?|centres? de langues?)\b/, styles: ["polyglotte", "cartable", "solari"] },
+  { pour: "l'aide à domicile", motif: /\b(aides? a domicile|auxiliaires? de vie|residences? seniors?|maisons? de retraite|ehpad|portages? de repas|accueils? de jour)\b/, styles: ["theiere", "salon", "aurore"] },
+  { pour: "les piscinistes", motif: /\b(piscinist\w*|constructions? de piscines?|entretiens? de piscines?|abris de piscine)\b/, styles: ["plongeoir", "piscine", "egee"] },
+  { pour: "le photovoltaïque", motif: /\b(panneaux? solaires?|photovolta\w*|autoconsommation|energies? solaires?)\b/, styles: ["panneau", "borne", "soleil"] },
+  { pour: "la climatisation", motif: /\b(climatis\w*|clims?|pompes? a chaleur|frigorist\w*)\b/, styles: ["helice", "suisse", "beton"] },
   // La collection Échappées (v782).
   { pour: "les saunas et hammams", motif: /\b(saunas?|hammams?|bains? nordiques?|spas? nordiques?|bains? a remous|jacuzzis?)\b/, styles: ["sauna", "zen", "aurore"] },
   { pour: "les baptêmes de l'air", motif: /\b(montgolfi\w*|baptemes? de l.air|ulm|parapent\w*|aeroclubs?|vols? en planeur)\b/, styles: ["montgolfiere", "relief", "solari"] },
