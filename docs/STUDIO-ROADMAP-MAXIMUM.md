@@ -1008,7 +1008,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L10 — Un lien de partage à relire.** *(M)* Envoyer l'aperçu à un associé avant de publier, sans compte.
+**L10 — Un lien de partage à relire.** *(M)* — **fait, v746** (lien signé, une annonce, 7 jours, `/auth/apercu` ; pas en essai) Envoyer l'aperçu à un associé avant de publier, sans compte.
 
 
 
