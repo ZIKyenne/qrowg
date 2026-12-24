@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent trente-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent quarante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2074,6 +2074,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#22190D", muted: "#5A4E3A",
     border: "rgba(106,74,26,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_lanterne: {
+    name: "Lanterne", category: "QRowg Signature", emoji: "🏮", tags: ["signature","chinois","cantonais","nouvel an","rouge laque","assorti studio"],
+    bg: "#3A0D10", surface: "#4C1418", primary: "#E8B04A", accent: "#7FD1B0",
+    text: "#FBEFE0", muted: "#E2C9B8",
+    border: "rgba(232,176,74,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_baguettes: {
+    name: "Baguettes", category: "QRowg Signature", emoji: "🍜", tags: ["signature","vietnamien","phở","bò bún","vert rizière","assorti studio"],
+    bg: "#F3F2E3", surface: "#FFFFFF", primary: "#3F6420", accent: "#A8331E",
+    text: "#1C2112", muted: "#555A43",
+    border: "rgba(63,100,32,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_dolsot: {
+    name: "Dolsot", category: "QRowg Signature", emoji: "🍲", tags: ["signature","coréen","bibimbap","kimchi","porcelaine","assorti studio"],
+    bg: "#F5F1EB", surface: "#FFFFFF", primary: "#8E1F2E", accent: "#1F4E8C",
+    text: "#1E1A17", muted: "#57504A",
+    border: "rgba(142,31,46,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_tuktuk: {
+    name: "Tuk-tuk", category: "QRowg Signature", emoji: "🛺", tags: ["signature","thaï","pad thaï","curry","safran","assorti studio"],
+    bg: "#FFF1D6", surface: "#FFFFFF", primary: "#6B2C91", accent: "#B23A0A",
+    text: "#28180A", muted: "#5E4A32",
+    border: "rgba(107,44,145,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_maki: {
+    name: "Maki", category: "QRowg Signature", emoji: "🍣", tags: ["signature","sushis","makis","japonais","blanc de riz","assorti studio"],
+    bg: "#F2F0EA", surface: "#FFFFFF", primary: "#1D4A3A", accent: "#A23C24",
+    text: "#161B17", muted: "#4E534D",
+    border: "rgba(29,74,58,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_grenade: {
+    name: "Grenade", category: "QRowg Signature", emoji: "🫓", tags: ["signature","libanais","mezze","levant","pierre claire","assorti studio"],
+    bg: "#F6F0E6", surface: "#FFFFFF", primary: "#2F5E3A", accent: "#A3233A",
+    text: "#211A12", muted: "#574D40",
+    border: "rgba(47,94,58,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_kilim: {
+    name: "Kilim", category: "QRowg Signature", emoji: "🫖", tags: ["signature","turc","pide","baklava","rose sable","assorti studio"],
+    bg: "#F8EDE3", surface: "#FFFFFF", primary: "#9B2D20", accent: "#1E5A73",
+    text: "#2A1810", muted: "#5E4A3E",
+    border: "rgba(155,45,32,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_churrasco: {
+    name: "Churrasco", category: "QRowg Signature", emoji: "🔥", tags: ["signature","brésilien","churrascaria","rodízio","vert forêt","assorti studio"],
+    bg: "#13281C", surface: "#1B3726", primary: "#F2C230", accent: "#F08A4B",
+    text: "#F1F6EE", muted: "#C3D3C6",
+    border: "rgba(242,194,48,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
