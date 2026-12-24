@@ -17,7 +17,7 @@ vi.mock("@/app/dashboard/studio/actions", () => ({
   marquerRelu: actions.relu,
   declarerAlcool: vi.fn(), prevoirLaStory: vi.fn(), enregistrerProjet: vi.fn(), genererExport: vi.fn(), marquerSupport: vi.fn(),
   trancherConflit: vi.fn(), changerModeleDuProjet: vi.fn(), dupliquerProjet: vi.fn(), choisirPhotoEtQr: actions.photoEtQr,
-  attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
+  attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(), lienDeRelecture: vi.fn(),
 }))
 
 import { EditeurStudio } from "./EditeurStudio"
@@ -143,5 +143,22 @@ describe("L11 — retirer une annonce de l'écran de la salle", () => {
     expect(lien?.textContent).toMatch(/Retirer de l.écran de la salle/)
     await cliquer(lien!)
     expect(actions.marquerSupport).toHaveBeenCalledWith("s2", "ecran", "ecarte", undefined)
+  })
+})
+
+describe("L10 — envoyer à relire", () => {
+  it("depuis la planche : le lien est demandé au serveur puis copié ; sans copie possible, il s'affiche à sélectionner", async () => {
+    const actions = vi.mocked(await import("@/app/dashboard/studio/actions"))
+    actions.lienDeRelecture.mockResolvedValue({ ok: true, lien: "https://qrowg.test/auth/apercu?p=x&e=1&j=y", jours: 7 })
+    const copie = vi.fn(async () => {})
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: copie }, configurable: true })
+    await monter("pret")
+    await cliquer(bouton("Voir tous les visuels"))
+    await cliquer(document.querySelector<HTMLElement>("[data-envoyer-a-relire]")!)
+    expect(actions.lienDeRelecture).toHaveBeenCalledWith("s2")
+    expect(copie).toHaveBeenCalledWith("https://qrowg.test/auth/apercu?p=x&e=1&j=y")
+    copie.mockRejectedValueOnce(new Error("refus"))
+    await cliquer(document.querySelector<HTMLElement>("[data-envoyer-a-relire]")!)
+    expect(document.querySelector<HTMLInputElement>("[data-lien-a-relire]")?.value).toBe("https://qrowg.test/auth/apercu?p=x&e=1&j=y")
   })
 })

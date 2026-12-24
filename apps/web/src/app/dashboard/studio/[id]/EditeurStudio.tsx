@@ -62,7 +62,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { libelleDuChamp, rangees, resteDuChamp } from "@/lib/studio/champs"
 import { POLICES_APERCU } from "../polices"
-import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, type EtatProjetVu } from "../actions"
+import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, lienDeRelecture, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
 import { useFichiers, usePreparationAuto } from "./useFichiers"
 
@@ -129,6 +129,21 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const [zoom, setZoom] = useState(1)
   // L3 : pendant l'essai d'un style, les deux côte à côte sur la même annonce.
   const [comparer, setComparer] = useState(false)
+  // L10 : le lien à relire, une fois demandé (montré si ni le partage ni la copie n'ont abouti).
+  const [lienARelire, setLienARelire] = useState<string | null>(null)
+  async function envoyerARelire() {
+    if (enCours) return
+    setEnCours("relire")
+    const r = await lienDeRelecture(depart.id).catch(() => null)
+    setEnCours(null)
+    if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
+    const texte = `Tu peux relire « ${titre} » avant que je publie ?`
+    try {
+      if (typeof navigator.share === "function") { await navigator.share({ title: titre, text: texte, url: r.lien }); return }
+    } catch (e) { if ((e as { name?: string })?.name === "AbortError") return }
+    try { await navigator.clipboard.writeText(r.lien); toast.success(`Lien copié : valable ${r.jours} jours, sans compte.`); setLienARelire(null) }
+    catch { setLienARelire(r.lien) }
+  }
   // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
   const [prevoir, setPrevoir] = useState(false)
   const [jourPrevu, setJourPrevu] = useState("")
@@ -674,8 +689,12 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // L1 : la planche. Chaque format à la même hauteur ; toucher un visuel l'ouvre en grand.
   const largeurPlanche = mobile ? ecran - 32 : Math.min(1180, ecran - 96)
   const fenetrePlanche = planche && (
-    <Modal open onClose={() => setPlanche(false)} title="Tous les visuels" maxWidth={largeurPlanche + 48}
-      footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setPlanche(false)}>Fermer</Button>}>
+    <Modal open onClose={() => { setPlanche(false); setLienARelire(null) }} title="Tous les visuels" maxWidth={largeurPlanche + 48}
+      footer={<span style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end", width: "100%" }}>
+        {depart.actif && !depart.essai && <Button variant="secondary" data-envoyer-a-relire loading={enCours === "relire"} disabled={modifie} title={modifie ? "Enregistrement en cours" : undefined} onClick={() => void envoyerARelire()}>Envoyer à relire</Button>}
+        {!mobile && <Button variant="ghost" onClick={() => setPlanche(false)}>Fermer</Button>}
+      </span>}>
+      {lienARelire && <Input label="Lien à envoyer (7 jours, sans compte)" readOnly value={lienARelire} onFocus={e => e.currentTarget.select()} data-lien-a-relire />}
       <div data-planche style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "center" }}>
         {rangeesDeLaPlanche(formatsDansLOrdre(modeleVu.formats).map(f => ({ format: f, w: FORMATS[f].w, h: FORMATS[f].h })), largeurPlanche, mobile ? 300 : Math.max(220, Math.min(440, hauteur - 300))).map((rangee, i) => (
           <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-end", justifyContent: "center" }}>

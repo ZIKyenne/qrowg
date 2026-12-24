@@ -134,7 +134,7 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { retirerPhotoImportee, fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory } from "./actions"
+import { retirerPhotoImportee, fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory, lienDeRelecture } from "./actions"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -932,6 +932,18 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     const faits = banc.base.studio_projets.find(x => x.id === (r as any).id)!.faits
     expect(faits.accent).toBe("#1F6FEB")
     expect(faits.couleurs).toBeUndefined()
+  })
+
+  it("L10 — le lien à relire : pour l'annonce de son espace seulement, et seulement avec le secret du Studio", async () => {
+    vi.stubEnv("STUDIO_SECRET", "secret-du-banc")
+    banc.session = BOB
+    expect(await lienDeRelecture(P)).toMatchObject({ ok: false })
+    banc.session = ALICE
+    const r = await lienDeRelecture(P)
+    expect(r).toMatchObject({ ok: true, jours: 7 })
+    expect((r as { lien: string }).lien).toContain(`/auth/apercu?p=${P}&e=`)
+    vi.stubEnv("STUDIO_SECRET", "")
+    expect(await lienDeRelecture(P)).toMatchObject({ ok: false, phrase: expect.stringMatching(/pas disponible/) })
   })
 
   it("L11 — la durée de l'écran : 8, 12 ou 20 s, écrite seulement demandée ; une autre est refusée", async () => {

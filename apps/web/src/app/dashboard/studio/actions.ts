@@ -41,6 +41,7 @@ import { qrDesTirages, mettreEnPauseLesTirages } from "@/lib/studio/tirages"
 import { bilanDeLEssai, lireLEssai, refusDeCreationEnEssai } from "@/lib/studio/essai"
 import { seuleLaLegendeChange } from "@/lib/studio/legendePerso"
 import { refusDesMedias } from "@/lib/studio/medias"
+import { lienDApercu, JOURS_DU_LIEN } from "@/lib/studio/apercuPartage"
 export type { EtatProjetVu } from "./ecriture"
 
 export async function enregistrerProjet(projetId: string, versionAttendue: number, changements: { faits?: Record<string, unknown>; retouches?: unknown }): Promise<ReponseProjet> {
@@ -494,6 +495,21 @@ export async function dupliquerProjet(projetId: string, date?: string): Promise<
   if (m) await assurerSupports(e.admin, data.id, p.user_id, await formatsSuivis(e, p.id, m.formats), 1, copie)
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
+}
+
+// ── L10 : un lien à relire, sans compte ─────────────────────────────────────
+
+/** Le lien d'aperçu à envoyer à un associé : tous les visuels de l'annonce, version courante, sept jours. */
+export async function lienDeRelecture(projetId: string): Promise<{ ok: true; lien: string; jours: number } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { p } = o
+  if (!p.actif) return REFUS_FORMULE
+  // Les visuels d'essai portent un filigrane : on ne les fait pas circuler.
+  if (p.essai) return { ok: false, phrase: "Le lien à relire fait partie de la formule. Pendant l'essai, montrez l'aperçu depuis votre téléphone." }
+  const lien = lienDApercu(process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com", String(p.id), process.env.STUDIO_SECRET, Date.now())
+  if (!lien) return { ok: false, phrase: "Le lien à relire n'est pas disponible pour le moment." }
+  return { ok: true, lien, jours: JOURS_DU_LIEN }
 }
 
 // ── Gérer ses créations (v527) : renommer, supprimer, revenir à une version ──
