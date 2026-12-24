@@ -573,6 +573,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v800-801 — Collection « Gourmets » (25 déc.).** Huit styles pour les spécialités de bouche portent la banque à 336 : Boule (glaciers artisans), Macaron, Broche (rôtisseries), Beignet (donuts), Barbe à papa (confiserie foraine), Huître (ostréiculteurs), Escargot (héliciculteurs) et Magret (foie gras). Chacun a sa page assortie (v801, 256 paires). Le banc a rappelé trois choix plus anciens, gardés : « gelateria » reste sur Terrazzo, « glacier » sur Dragée et « huîtres du port » sur Marinière. Les motifs nouveaux s'en tiennent donc aux mots propres au métier.
 
+**v802-803 — Collection « Dépannage » (25 déc.).** Huit styles pour les réparateurs du quotidien portent la banque à 344 : Coque (réparation de téléphones), Clavier (dépannage informatique), Cartouche (encre et toner), Antenne (antennistes), Aiguille (retouches), Lame (couteliers, affûteurs), Ampoule (éclairagistes, domotique) et Robinet (robinetterie, chauffe-eau). Chacun a sa page assortie (v803, 264 paires). Avant l'intégration, les motifs neufs ont été rejoués contre tous les noms que fixent les tests. Deux choix plus anciens ont été gardés : « luminaires » reste sur Abat-jour et « retouches express » sur Mètre.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
