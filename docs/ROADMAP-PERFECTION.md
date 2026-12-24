@@ -503,6 +503,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v741 — L3, comparer deux styles (24 déc.).** Pendant l'essai d'un style, « Comparer avec l'actuel » ouvre côte à côte l'actuel (avec ses retouches) et l'essai, au même format, à la même taille, sur la même annonce ; « Garder l'actuel » ou « Prendre ce style » tranchent depuis cette fenêtre. Le même jour, l'essai lourd `rendreFichier` a été rejoué après les lots v730-v740 : 268 tests sur 268 (28 min).
 
+**v742 — L4, refaire une annonce passée d'un toucher (24 déc.).** Dans la liste, une soirée ou un match passé porte un bouton « Refaire » (44 px, nommé avec la date) : la copie est créée pour le même jour de la semaine qui vient, le premier après aujourd'hui (`memeJourApres`, pur : une soirée d'il y a trois semaines revient au prochain samedi, pas à un samedi passé), puis s'ouvre dans l'éditeur. La date se change ensuite comme d'habitude.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.

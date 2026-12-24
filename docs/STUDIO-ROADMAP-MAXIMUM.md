@@ -984,7 +984,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L4 — Refaire une annonce pour une autre date.** *(S)* — **fait, v625** (depuis « Gérer » ; le toucher direct depuis la liste n'est pas fait) « La même soirée, vendredi prochain » : un toucher depuis la liste (voir E7).
+**L4 — Refaire une annonce pour une autre date.** *(S)* — **fait, v625 + v742** (depuis « Gérer » v625 ; un toucher depuis la liste des passées v742, au même jour de la semaine qui vient) « La même soirée, vendredi prochain » : un toucher depuis la liste (voir E7).
 
 
 
