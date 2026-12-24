@@ -972,11 +972,11 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L1 — Voir tous les visuels d'un coup.** *(M)* Une planche : story, post, carré, affiche, écran côte à côte, en grand. Aujourd'hui : des vignettes de 40 à 56 px et une fenêtre un format à la fois. C'est le moment où le gérant voit ce qu'il a fabriqué : celui qui donne envie de publier.
+**L1 — Voir tous les visuels d'un coup.** *(M)* — **fait, v740** (« Voir tous les visuels » : planche à hauteur égale, `planche.ts`) Une planche : story, post, carré, affiche, écran côte à côte, en grand. Aujourd'hui : des vignettes de 40 à 56 px et une fenêtre un format à la fois. C'est le moment où le gérant voit ce qu'il a fabriqué : celui qui donne envie de publier.
 
 
 
-**L2 — Voir le visuel en situation.** *(M)* La story dans un cadre de téléphone avec les bandeaux d'Instagram, l'affiche sur une vitrine, l'écran dans une salle. Les zones Instagram existent déjà ; il manque le cadre.
+**L2 — Voir le visuel en situation.** *(M)* — **fait, v740** (téléphone, fil, mur, écran : `EnSituation.tsx`) La story dans un cadre de téléphone avec les bandeaux d'Instagram, l'affiche sur une vitrine, l'écran dans une salle. Les zones Instagram existent déjà ; il manque le cadre.
 
 
 
@@ -992,7 +992,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L6 — Zoomer dans l'aperçu agrandi, et y agir.** *(S)* Pincer pour zoomer ; « Télécharger » et « Partager » dans la fenêtre.
+**L6 — Zoomer dans l'aperçu agrandi, et y agir.** *(S)* — **fait, v740** (zoom 1×/2×/3× par boutons et double-clic, pas au pincement ; Télécharger et Partager dans la fenêtre) Pincer pour zoomer ; « Télécharger » et « Partager » dans la fenêtre.
 
 
 

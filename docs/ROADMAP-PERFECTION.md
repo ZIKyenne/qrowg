@@ -499,6 +499,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v739 — L9, les favoris de la galerie (24 déc.).** Une étoile sur chaque style garde cinq favoris au plus ; le sixième est refusé en le disant. Un filtre « Favoris » apparaît en tête dès qu'il y en a un, et le choix du style d'une annonce les met devant le conseil et la saison. Retenus par le navigateur (`lib/studio/favoris.ts`, pur, et `useFavoris`) : rien à migrer. Banc `favorisDesStyles.test.tsx`.
 
+**v740 — L1, L2, L6 : voir ce qu'on a fabriqué (24 déc.).** Dans l'éditeur, « Voir tous les visuels » ouvre une planche où chaque format de l'annonce est posé à la même hauteur, en grand ; toucher un visuel l'ouvre seul. La règle de mise en page est pure et testée sur cinq largeurs (`lib/studio/planche.ts`) : une rangée trop large se resserre, l'écran 16:9 seul sur un téléphone prend toute la largeur. Dans l'aperçu agrandi, « Voir en situation » pose la story dans un téléphone avec les bandeaux d'Instagram, le post dans le fil, l'affiche scotchée au mur et l'écran dans sa télévision (`EnSituation.tsx`, du CSS et les icônes déjà présentes, aucune image). Le même aperçu se zoome (1×, 2×, 3×, ou double-clic) dans une vue qui défile, et le fichier prêt s'y télécharge ou s'y partage sans repasser par l'onglet Publier ; une annonce à relire n'y offre rien. Relu sur une capture : planche, téléphone, fil, mur, écran.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
