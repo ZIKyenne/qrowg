@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les quatre-vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les quatre-vingt-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -907,6 +907,85 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#24301F", muted: "#56604E",
     border: "rgba(79,107,58,0.18)",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_galette: {
+    name: "Galette", category: "QRowg Signature", emoji: "👑", tags: ["signature","Épiphanie","galette des rois","boulangerie","doré","assorti studio"],
+    bg: "#F6E2B3", surface: "#FBEFD3", primary: "#874308", accent: "#A82A1C",
+    text: "#3A2410", muted: "#5E4A2E",
+    border: "rgba(135,67,8,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_chandeleur: {
+    name: "Chandeleur", category: "QRowg Signature", emoji: "🥞", tags: ["signature","Chandeleur","crêpes","crêperie","février","assorti studio"],
+    bg: "#FFF4DC", surface: "#FFFFFF", primary: "#9C4A0C", accent: "#2E6A99",
+    text: "#3B2416", muted: "#5F4B3A",
+    border: "rgba(156,74,12,0.20)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "dots",
+    pattern_color: "#9C4A0C", pattern_opacity: 0.05, pattern_size: 28,
+  },
+
+  sig_muguet: {
+    name: "Muguet", category: "QRowg Signature", emoji: "🌿", tags: ["signature","1er Mai","muguet","printemps","vert tendre","assorti studio"],
+    bg: "#EEF6E8", surface: "#FFFFFF", primary: "#2E6A33", accent: "#2E6A33",
+    text: "#1F3A22", muted: "#4F6150",
+    border: "rgba(46,106,51,0.20)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_tendresse: {
+    name: "Tendresse", category: "QRowg Signature", emoji: "💐", tags: ["signature","fête des mères","fleuriste","rose poudré","cadeau","assorti studio"],
+    bg: "#FBE7E4", surface: "#FFFFFF", primary: "#A3244A", accent: "#6E3F8E",
+    text: "#43202A", muted: "#694650",
+    border: "rgba(163,36,74,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_cravate: {
+    name: "Cravate", category: "QRowg Signature", emoji: "👔", tags: ["signature","fête des pères","marine","moutarde","cadeau","assorti studio"],
+    bg: "#1C2738", surface: "#263449", primary: "#E2B655", accent: "#E2B655",
+    text: "#F2EEE6", muted: "#BCC3CE",
+    border: "rgba(226,182,85,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.03, pattern_size: 24,
+  },
+
+  sig_rentree: {
+    name: "Rentrée", category: "QRowg Signature", emoji: "✏️", tags: ["signature","rentrée","école","cahier","septembre","assorti studio"],
+    bg: "#FBFAF4", surface: "#FFFFFF", primary: "#1F5AA0", accent: "#C8363A",
+    text: "#1D2740", muted: "#4E5668",
+    border: "rgba(31,90,160,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#1F5AA0", pattern_opacity: 0.06, pattern_size: 32,
+  },
+
+  sig_patrimoine: {
+    name: "Patrimoine", category: "QRowg Signature", emoji: "🏛️", tags: ["signature","Journées du patrimoine","monument","musée","pierre","assorti studio"],
+    bg: "#EFE8DA", surface: "#F8F4EC", primary: "#6A4A26", accent: "#2C4C6C",
+    text: "#2D2820", muted: "#5D5446",
+    border: "rgba(106,74,38,0.20)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 4,
+  },
+
+  sig_degriffe: {
+    name: "Dégriffe", category: "QRowg Signature", emoji: "🏷️", tags: ["signature","Black Friday","soldes","promotions","noir et jaune","assorti studio"],
+    bg: "#111111", surface: "#262626", primary: "#FFE14D", accent: "#FF6B6B",
+    text: "#FFFFFF", muted: "#BDBDBD",
+    border: "rgba(255,225,77,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
     bgMode: "solid",
   },
 }
