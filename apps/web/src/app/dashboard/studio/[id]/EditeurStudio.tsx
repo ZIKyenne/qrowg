@@ -47,6 +47,7 @@ import { titreDuProjet } from "@/lib/studio/titres"
 import { faitsRenommes } from "@/lib/studio/gestion"
 import { commandeDe, estUnChamp, memeGeste, memeSaisie, retoucheApres } from "@/lib/studio/raccourcis"
 import { GererLaCreation, type GestesDeGestion } from "../GererLaCreation"
+import { faitsEnSerie } from "@/lib/studio/serie"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
 import { PanneauPublier } from "./PanneauPublier"
@@ -403,6 +404,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Annonce renommée" : "Nom automatique repris"); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
       onSupprime={() => { toast.success("Annonce supprimée"); router.push("/dashboard/studio") }}
+      onSerie={oui => { const f = (x: Record<string, string>) => faitsEnSerie(x, oui); setServeur(s => ({ ...s, faits: f(s.faits) })); setLocal(l => ({ ...l, faits: f(l.faits) })); toast.success(oui ? "Elle reviendra chaque semaine" : "Série arrêtée") }}
       retour={{ empeche: modifie || sauvegarde ? "Vos dernières modifications ne sont pas encore enregistrées : attendez un instant." : undefined, onRevenu: p => { maj(p); toast.success("L'ancienne version est reprise") } }} />
   )
   // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).

@@ -26,12 +26,12 @@ const VERSIONS = [
 
 let racine: Root, hote: HTMLDivElement
 let gestes: { [K in keyof Required<GestesDeGestion>]: ReturnType<typeof vi.fn> }
-const suites = { renomme: vi.fn(), duplique: vi.fn(), supprime: vi.fn(), revenu: vi.fn(), ferme: vi.fn(), deCote: vi.fn() }
+const suites = { renomme: vi.fn(), duplique: vi.fn(), supprime: vi.fn(), revenu: vi.fn(), ferme: vi.fn(), deCote: vi.fn(), serie: vi.fn() }
 
 const monter = async (o: { creation?: CreationGeree; actif?: boolean; retour?: boolean; empeche?: string; peutSupprimer?: boolean; deCote?: boolean } = {}) => {
   await act(async () => {
     racine.render(<GererLaCreation creation={o.creation ?? CREATION} actif={o.actif ?? true} peutSupprimer={o.peutSupprimer} gestes={gestes as unknown as GestesDeGestion}
-      onFermer={suites.ferme} onRenomme={suites.renomme} onDuplique={suites.duplique} onSupprime={suites.supprime}
+      onFermer={suites.ferme} onRenomme={suites.renomme} onDuplique={suites.duplique} onSupprime={suites.supprime} onSerie={suites.serie}
       retour={o.retour ? { empeche: o.empeche, onRevenu: suites.revenu } : undefined}
       miseDeCote={o.deCote === undefined ? undefined : { deCote: o.deCote, onChange: suites.deCote }} />)
   })
@@ -50,12 +50,35 @@ beforeEach(() => {
   // jsdom n'a pas de matchMedia : un écran large, donc la fenêtre centrée.
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia
   hote = document.createElement("div"); document.body.appendChild(hote); racine = createRoot(hote)
-  gestes = { renommer: vi.fn(), dupliquer: vi.fn(), supprimer: vi.fn(), versions: vi.fn(), revenir: vi.fn(), mettreDeCote: vi.fn() }
+  gestes = { renommer: vi.fn(), dupliquer: vi.fn(), supprimer: vi.fn(), versions: vi.fn(), revenir: vi.fn(), mettreDeCote: vi.fn(), serie: vi.fn() }
   Object.values(suites).forEach(f => f.mockReset())
 })
 afterEach(() => { act(() => racine.unmount()); hote.remove() })
 
 describe("gérer une annonce (étape 2, point 6)", () => {
+  it("L5 — chaque semaine : pour une annonce datée seulement ; le geste dit le jour, et la série se lance puis s'arrête", async () => {
+    await monter()
+    expect(q("[data-serie]")).toBeNull()
+    const soiree: CreationGeree = { ...CREATION, usage: "soiree", modele_id: "encadree-soiree", faits: { surtitre: "Soirée", titre: "Soirée quiz", date: "2026-12-17", heure: "20h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "" } }
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    await monter({ creation: soiree })
+    expect(q("[data-serie]").getAttribute("data-serie")).toBe("non")
+    expect(q("[data-serie]").textContent).toMatch(/chaque jeudi/)
+    gestes.serie.mockResolvedValue({ ok: true, serie: true })
+    await cliquer('[data-geste="lancer-serie"]')
+    expect(gestes.serie).toHaveBeenCalledWith("p1", true)
+    expect(suites.serie).toHaveBeenCalledWith(true)
+    expect(q("[data-serie]").getAttribute("data-serie")).toBe("oui")
+    gestes.serie.mockResolvedValue({ ok: false, phrase: "Refusé pour l'essai." })
+    await cliquer('[data-geste="arreter-serie"]')
+    expect(q("[data-serie] [role=alert]").textContent).toBe("Refusé pour l'essai.")
+    // Sans date : le geste reste éteint, la phrase dit quoi faire.
+    await act(async () => racine.unmount()); racine = createRoot(hote)
+    await monter({ creation: { ...soiree, faits: { ...soiree.faits, date: "" } } })
+    expect((q('[data-geste="lancer-serie"]') as HTMLButtonElement).disabled).toBe(true)
+    expect(q("[data-serie]").textContent).toMatch(/Choisissez d'abord la date/)
+  })
+
   it("renommer : le bouton ne s'allume que si le nom change ; le nom rangé par le serveur est rendu à l'écran appelant", async () => {
     await monter()
     const champ = q("[data-gestion] input") as HTMLInputElement

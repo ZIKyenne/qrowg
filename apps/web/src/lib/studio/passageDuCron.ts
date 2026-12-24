@@ -20,6 +20,8 @@ export type EtapesDuPassage = {
   recaps: () => Promise<{ envoyes: number; remis: number }>
   purge: () => Promise<number>
   jetons: () => Promise<unknown>
+  /** L5 : les annonces en série dont la soirée est passée — la suivante naît (légère : aucun rendu). */
+  series?: () => Promise<number>
   calendrier: () => Promise<{ proposes: number; prepares: number }>
   /** `jusqua` : instant (ms, horloge réelle) après lequel la reprise ne commence plus de tâche. */
   reprise: (jusqua: number) => Promise<number>
@@ -31,6 +33,8 @@ export type BilanDuPassage = {
   groupes: number
   purges: number
   programmes: number
+  /** L5 : annonces de série préparées. */
+  series?: number
   reprises: number
   /** Étapes en panne (leur nom seul : jamais le contenu d'un commerce). */
   pannes: string[]
@@ -47,6 +51,7 @@ export async function passerLeCron(etapes: EtapesDuPassage, debut: number, horlo
   b.groupes = (await tenter("récapitulatifs", etapes.recaps))?.envoyes ?? 0
   b.purges = (await tenter("purge", etapes.purge)) ?? 0
   await tenter("jetons", etapes.jetons)
+  if (etapes.series) b.series = (await tenter("séries", etapes.series)) ?? 0
   if (horloge() < limite) {
     const cal = await tenter("calendrier", etapes.calendrier)
     b.programmes = cal ? cal.proposes + cal.prepares : 0
@@ -58,9 +63,10 @@ export async function passerLeCron(etapes: EtapesDuPassage, debut: number, horlo
 
 /** La phrase de la trace du passage. */
 export function resumeDuPassage(b: BilanDuPassage): { statut: "ok" | "rien" | "erreur"; detail: string } {
-  const fait = b.reprises > 0 || b.purges > 0 || b.programmes > 0 || b.groupes > 0
+  const fait = b.reprises > 0 || b.purges > 0 || b.programmes > 0 || b.groupes > 0 || (b.series ?? 0) > 0
   const detail = [
     `${b.reprises} préparation(s) reprise(s), ${b.purges} ancien(s) fichier(s) retiré(s), ${b.programmes} programme(s) du mois suivant, ${b.groupes} récapitulatif(s) groupé(s)`,
+    b.series ? `${b.series} annonce(s) de la semaine suivante` : "",
     b.remises.length ? `remis au prochain passage : ${b.remises.join(", ")}` : "",
     b.pannes.length ? `en panne : ${b.pannes.join(", ")}` : "",
   ].filter(Boolean).join(" ; ")

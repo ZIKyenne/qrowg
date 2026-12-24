@@ -70,9 +70,10 @@ export function dateValide(v: unknown): v is string {
  * null : date invalide, ou annonce sans date unique.
  */
 export function faitsDeLaCopie(usage: Usage, faits: FaitsProjet, date?: string): FaitsProjet | null {
-  if (date === undefined) return faitsRenommes(faits, nomDeLaCopie(titreDuProjet({ usage, faits })))
+  if (date === undefined) { const { serie: _r, ...sans } = faits; return faitsRenommes(sans, nomDeLaCopie(titreDuProjet({ usage, faits }))) }
   if (!aUneDate(usage) || !dateValide(date)) return null
-  const { statut: _s, date_initiale: _i, date_source: _d, ...reste } = faits
+  // L5 : une copie ne porte pas la série de l'original (une seule annonce la porte).
+  const { statut: _s, date_initiale: _i, date_source: _d, serie: _r, ...reste } = faits
   const datee = { ...reste, date }
   return faits.intitule?.trim() ? faitsRenommes(datee, nomDeLaCopie(faits.intitule)) : faitsRenommes(datee, "")
 }
@@ -81,7 +82,7 @@ export function faitsDeLaCopie(usage: Usage, faits: FaitsProjet, date?: string):
 export type VersionVue = { version: number; le: string; modele_id: string; faits: Record<string, string>; retouches: unknown }
 
 /** Les clés qui ne disent rien de l'image : le nom, la légende. */
-const HORS_IMAGE = new Set(["intitule", "legende", "legende_source"])
+const HORS_IMAGE = new Set(["intitule", "legende", "legende_source", "serie"])
 const cle = (f: FaitsProjet) => JSON.stringify(Object.entries(f).filter(([k, v]) => !HORS_IMAGE.has(k) && v !== "" && v != null).sort(([a], [b]) => (a < b ? -1 : 1)))
 
 /**
@@ -110,7 +111,7 @@ export function resumeDeVersion(usage: Usage, ancienne: { modele_id: string; fai
  */
 export function faitsDeLaVersion(usage: Usage, modeleId: string, faits: FaitsProjet): Record<string, string> {
   const vides = Object.fromEntries((modele(modeleId, usage)?.champs ?? []).filter(c => c.facultatif && !(c.id in faits)).map(c => [c.id, ""]))
-  const { intitule: _nom, ...reste } = faits as Record<string, string>
+  const { intitule: _nom, serie: _r, ...reste } = faits as Record<string, string>
   return { ...vides, ...reste }
 }
 

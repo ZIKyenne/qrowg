@@ -30,6 +30,7 @@ import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { GererLaCreation } from "./GererLaCreation"
+import { enSerie } from "@/lib/studio/serie"
 import { dupliquerProjet } from "./actions"
 import { aUneDate, memeJourApres } from "@/lib/studio/gestion"
 import { Repeat } from "lucide-react"
@@ -266,6 +267,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       onFermer={() => setGeree(null)}
       onRenomme={n => { toast.success(n ? "Annonce renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
+      onSerie={oui => { toast.success(oui ? "Elle reviendra chaque semaine" : "Série arrêtée"); router.refresh() }}
       onSupprime={() => { toast.success("Annonce supprimée"); setGeree(null); router.refresh() }}
       miseDeCote={{ deCote: geree.etat === "ecarte", onChange: d => { toast.success(d ? "Annonce mise de côté" : "Annonce reprise"); setGeree(null); router.refresh() } }} />
   )
@@ -297,7 +299,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{titreCreation(c)}</span>
             <span><Badge tone={etat.ton}>{etat.texte}</Badge></span>
             <span style={{ fontSize: 13, color: MUTED }}>
-              {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · saisie à la main" : ""}
+              {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · saisie à la main" : ""}{enSerie(c.faits) ? <span data-en-serie> · chaque semaine</span> : null}
               {(() => { const a = estPasse ? undefined : annonceDe(c.id); return a && !a.aujourdhui && c.aFaire.includes("story") ? ` · story le ${jourEcrit(a.echeance)}` : "" })()}
               {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
               {!estPasse && c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}

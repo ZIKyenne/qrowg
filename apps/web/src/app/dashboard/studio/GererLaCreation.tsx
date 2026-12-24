@@ -21,18 +21,19 @@ import type { Usage } from "@/lib/studio/changements"
 import { POLICES_APERCU } from "./polices"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { libelleNePlusSuivre } from "@/lib/studio/miseDeCote"
-import { dupliquerProjet, mettreDeCote, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
+import { enSerie, phraseDeLaSerie, refusDeSerie } from "@/lib/studio/serie"
+import { dupliquerProjet, mettreDeCote, mettreEnSerie, renommerProjet, revenirALaVersion, supprimerProjet, versionsDuProjet, type EtatProjetVu } from "./actions"
 
 const MUTED = "var(--muted)"
 
 /** Les gestes du serveur ; doublés au banc d'essai. */
-export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: typeof dupliquerProjet; supprimer: typeof supprimerProjet; versions: typeof versionsDuProjet; revenir: typeof revenirALaVersion; mettreDeCote?: typeof mettreDeCote }
+export type GestesDeGestion = { renommer: typeof renommerProjet; dupliquer: typeof dupliquerProjet; supprimer: typeof supprimerProjet; versions: typeof versionsDuProjet; revenir: typeof revenirALaVersion; mettreDeCote?: typeof mettreDeCote; serie?: typeof mettreEnSerie }
 // Lus à l'ouverture de la fenêtre, pas au chargement du module : un écran qui ne l'ouvre jamais ne les touche pas.
-const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion, mettreDeCote })
+const gestesDuServeur = (): GestesDeGestion => ({ renommer: renommerProjet, dupliquer: dupliquerProjet, supprimer: supprimerProjet, versions: versionsDuProjet, revenir: revenirALaVersion, mettreDeCote, serie: mettreEnSerie })
 
 export type CreationGeree = { id: string; usage: Usage; faits: Record<string, string>; version: number; modele_id: string; retouches?: Retouches; identite: Identite; sourceType?: string; nonSuivie?: boolean }
 
-export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, retour, miseDeCote, gestes: gestesRecus }: {
+export function GererLaCreation({ creation: c, actif = true, peutSupprimer = true, onFermer, onRenomme, onDuplique, onSupprime, onSerie, retour, miseDeCote, gestes: gestesRecus }: {
   creation: CreationGeree
   /** Formule sans Studio : on peut encore supprimer, rien d'autre. */
   actif?: boolean
@@ -42,6 +43,8 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   onRenomme: (intitule: string) => void
   onDuplique: (id: string) => void
   onSupprime: () => void
+  /** L5 : la série lancée ou arrêtée. */
+  onSerie?: (oui: boolean) => void
   /** Dans l'éditeur seulement : revenir à une version. `empeche` dit pourquoi ce n'est pas possible maintenant. */
   retour?: { empeche?: string; onRevenu: (projet: EtatProjetVu) => void }
   /** E7 (depuis la liste) : la création est-elle de côté, et que faire une fois le geste fait. */
@@ -69,6 +72,9 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const [dateCopie, setDateCopie] = useState("")
   const datee = aUneDate(c.usage) && dateValide(dateCopie)
   const [versions, setVersions] = useState<VersionVue[] | null>(null)
+  /** L5 : l'annonce revient-elle chaque semaine ? */
+  const [serie, setSerie] = useState(() => enSerie(c.faits))
+  const refusSerie = refusDeSerie(c.usage, c.faits)
   useEffect(() => { setNom(c.faits.intitule ?? "") }, [c.faits.intitule])
 
   async function faire<R extends { ok: boolean; phrase?: string }>(quoi: string, geste: () => Promise<R>): Promise<(R & { ok: true }) | null> {
@@ -94,6 +100,11 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
     if (!miseDeCote || !gestes.mettreDeCote) return
     const r = await faire("suivi", () => gestes.mettreDeCote!(c.id, true, { nePlusSuivre: true }))
     if (r) miseDeCote.onChange(true)
+  }
+  const basculerSerie = async () => {
+    if (!gestes.serie) return
+    const r = await faire("serie", () => gestes.serie!(c.id, !serie))
+    if (r) { setSerie(r.serie); onSerie?.(r.serie) }
   }
   const revenir = async (v: number) => { const r = await faire(`revenir-${v}`, () => gestes.revenir(c.id, c.version, v)); if (r && retour) { retour.onRevenu(r.projet); onFermer() } }
 
@@ -121,6 +132,15 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
           <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>{datee ? `Dupliquer pour le ${jourEcrit(dateCopie)}` : "Dupliquer cette annonce"}</Button></div>
           {refusDe("dupliquer")}
         </div>
+
+        {aUneDate(c.usage) && gestes.serie && (
+          <div style={section} data-serie={serie ? "oui" : "non"}>
+            <h3 style={titreDeSection}>Chaque semaine</h3>
+            <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>{refusSerie && !serie ? refusSerie : phraseDeLaSerie(c.faits.date, serie)}</p>
+            <div><Button size="sm" variant="secondary" data-geste={serie ? "arreter-serie" : "lancer-serie"} onClick={basculerSerie} disabled={(!serie && (!actif || !!refusSerie)) || !!enCours} loading={enCours === "serie"}>{serie ? "Arrêter la série" : "Refaire chaque semaine"}</Button></div>
+            {refusDe("serie")}
+          </div>
+        )}
 
         {miseDeCote && (
           <div style={section} data-mise-de-cote>

@@ -134,7 +134,9 @@ import { faitsAvecLegende, legendeFinale } from "@/lib/studio/legendePerso"
 import { nuancesProposees } from "@/lib/studio/libertes"
 import { couleursSures } from "@/lib/studio/scene"
 import { legende } from "@/lib/studio/modeles"
-import { retirerPhotoImportee, fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory, lienDeRelecture } from "./actions"
+import { retirerPhotoImportee, fichiersPrepares, declarerAlcool, enregistrerProjet, trancherConflit, genererExport, genererDesExports, marquerSupport, dupliquerProjet, confirmerLaDate, trancherLeRetrait, marquerRelu, choisirPhotoEtQr, restaurerEtat, changerModeleDuProjet, renommerProjet, supprimerProjet, versionsDuProjet, revenirALaVersion, attesterPhoto, prevoirLaStory, lienDeRelecture, mettreEnSerie } from "./actions"
+import { seriesDeLaSemaine } from "@/lib/studio/moteur"
+import { createAdminClient as adminDuBanc } from "@/lib/supabase/server"
 import { enregistrerPreferences, renvoyerConfirmation, creerManuellement } from "./actionsDuCompte"
 import { publicationPossible } from "@/lib/studio/projets"
 
@@ -1175,6 +1177,59 @@ describe("Studio — gérer ses créations (v527)", () => {
     Object.assign(projet()!, { version: 2, faits: { ...FAITS, statut: "annulee" } })
     expect(await revenirALaVersion(P, 2, 1)).toMatchObject({ ok: false, phrase: expect.stringMatching(/changé de nature/) })
     expect(projet()!.version).toBe(2)
+  })
+})
+
+describe("Studio — L5 : une série", () => {
+  const Q = "33333333-3333-4333-8333-333333333333"
+  const QUIZ = { surtitre: "Soirée", titre: "Soirée quiz", date: "2026-12-17", heure: "20h", description: "", prix: "", lieu: "", statut: "prevue", date_initiale: "", message: "", mention: "", nom: "The Red Fish", adresse: "", instagram: "", intitule: "Quiz du jeudi" }
+  const quiz = () => banc.base.studio_projets.find(x => x.id === Q)!
+  const suivantes = () => banc.base.studio_projets.filter(x => x.id !== Q && x.usage === "soiree")
+  beforeEach(() => {
+    banc.base.studio_projets.push({ id: Q, user_id: "alice", page_id: null, usage: "soiree", source_type: "manuel", source_cle: "manuel-q", revision_source: 0, modele_id: "encadree-soiree", modele_version: 1, identite: ID, faits_origine: { ...QUIZ }, faits: { ...QUIZ }, conflits: [], alertes: [], retouches: {}, version: 4, etat: "pret", a_confirmer: [], alcool: false, relu_version: null })
+  })
+
+  it("lancer : le drapeau se pose sans nouvelle version ; refusé hors de l'espace, pour une annonce sans date, et ignoré par l'enregistrement de l'éditeur", async () => {
+    banc.session = ALICE
+    expect(await mettreEnSerie(Q, true)).toEqual({ ok: true, serie: true })
+    expect(quiz()).toMatchObject({ version: 4, faits: { serie: "hebdo", intitule: "Quiz du jeudi" } })
+    // L'éditeur renvoie des faits périmés (sans la série, ou avec) : celle de la base reste.
+    expect(await enregistrerProjet(Q, 4, { faits: { ...QUIZ, description: "Six manches" } })).toMatchObject({ ok: true, projet: { faits: { serie: "hebdo" } } })
+    expect(await mettreEnSerie(P, true)).toMatchObject({ ok: false, phrase: expect.stringMatching(/datée/) })
+    for (const qui of [BOB, VIC, null]) { banc.session = qui; expect(await mettreEnSerie(Q, false)).toMatchObject({ ok: false }) }
+    expect(quiz().faits.serie).toBe("hebdo")
+    banc.session = ALICE
+    expect(await mettreEnSerie(Q, false)).toEqual({ ok: true, serie: false })
+    expect("serie" in quiz().faits).toBe(false)
+    // Une copie ne porte jamais la série de l'original.
+    await mettreEnSerie(Q, true)
+    const r = await dupliquerProjet(Q, "2027-01-07")
+    expect(banc.base.studio_projets.find(x => x.id === (r as { id: string }).id)!.faits.serie).toBeUndefined()
+  })
+
+  it("le passage du lendemain : la suivante naît au même jour, date à confirmer, et prend la série — une seule fois", async () => {
+    quiz().faits = { ...QUIZ, serie: "hebdo" }
+    // Le jour même : rien encore.
+    expect(await seriesDeLaSemaine(adminDuBanc(), new Date("2026-12-17T20:00:00Z"))).toBe(0)
+    expect(await seriesDeLaSemaine(adminDuBanc(), new Date("2026-12-18T08:00:00Z"))).toBe(1)
+    const [s] = suivantes()
+    expect(s).toMatchObject({ user_id: "alice", source_type: "manuel", version: 1, etat: "a_confirmer", a_confirmer: ["date"], modele_id: "encadree-soiree", faits: { date: "2026-12-24", titre: "Soirée quiz", intitule: "Quiz du jeudi", serie: "hebdo" } })
+    expect(quiz().faits.serie).toBeUndefined()
+    expect(banc.base.studio_supports.some(x => x.projet_id === s.id)).toBe(true)
+    // Un second passage le même jour ne refait rien.
+    expect(await seriesDeLaSemaine(adminDuBanc(), new Date("2026-12-18T09:00:00Z"))).toBe(0)
+    expect(suivantes()).toHaveLength(1)
+  })
+
+  it("mise de côté ou formule sans Studio : la série attend", async () => {
+    quiz().faits = { ...QUIZ, serie: "hebdo" }
+    quiz().etat = "ecarte"
+    expect(await seriesDeLaSemaine(adminDuBanc(), new Date("2026-12-18T08:00:00Z"))).toBe(0)
+    quiz().etat = "pret"
+    banc.base.profiles[0].plan = "free"
+    expect(await seriesDeLaSemaine(adminDuBanc(), new Date("2026-12-18T08:00:00Z"))).toBe(0)
+    expect(quiz().faits.serie).toBe("hebdo")
+    expect(suivantes()).toHaveLength(0)
   })
 })
 

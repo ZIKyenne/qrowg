@@ -29,6 +29,7 @@ import { contexteDeLaPage } from "@/lib/studio/pageDuStudio"
 import { PHOTO_MAX_OCTETS, prefixeDesImages } from "@/lib/studio/photo"
 import { photoImportee, refusDuPoidsImporte } from "@/lib/studio/photoImportee"
 import { FAITS_DU_SERVEUR, photoAttestee } from "@/lib/studio/sauvegarde"
+import { enSerie, faitsEnSerie, refusDeSerie } from "@/lib/studio/serie"
 import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTITULE_MAX, type VersionVue } from "@/lib/studio/gestion"
 import { BUCKET, signaler } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
@@ -495,6 +496,30 @@ export async function dupliquerProjet(projetId: string, date?: string): Promise<
   if (m) await assurerSupports(e.admin, data.id, p.user_id, await formatsSuivis(e, p.id, m.formats), 1, copie)
   revalidatePath("/dashboard/studio")
   return { ok: true, id: data.id }
+}
+
+// ── L5 : une série ───────────────────────────────────────────────────────────
+
+/**
+ * « Tous les jeudis » : l'annonce revient chaque semaine (serie.ts). Le drapeau vit dans les faits ; il ne
+ * change pas l'image, donc pas de version (le verrou de la ligne lue tient, comme pour le nom).
+ */
+export async function mettreEnSerie(projetId: string, oui: boolean): Promise<{ ok: true; serie: boolean } | Refus> {
+  const o = await ouvrir(projetId)
+  if ("ok" in o) return o
+  const { e, p } = o
+  if (typeof oui !== "boolean") return REFUS_ACCES
+  // Arrêter une série reste permis sans la formule ; la lancer, non.
+  if (oui && !p.actif) return REFUS_FORMULE
+  // Chaque semaine une annonce de plus : en essai, elles compteraient parmi les trois.
+  if (oui && p.essai) return { ok: false, phrase: "Les annonces qui reviennent chaque semaine font partie de la formule." }
+  if (oui) { const refus = refusDeSerie(p.usage, p.faits ?? {}); if (refus) return { ok: false, phrase: refus } }
+  if (enSerie(p.faits) === oui) return { ok: true, serie: oui }
+  const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ faits: faitsEnSerie(p.faits ?? {}, oui), maj_le: new Date().toISOString() }), p).select("id")
+  if (error) return REFUS_RESEAU
+  if (!data?.length) return { ok: false, phrase: "Cette annonce vient d'être modifiée ailleurs. Réessayez." }
+  revalidatePath("/dashboard/studio")
+  return { ok: true, serie: oui }
 }
 
 // ── L10 : un lien à relire, sans compte ─────────────────────────────────────

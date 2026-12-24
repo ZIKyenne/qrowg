@@ -179,6 +179,7 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(demandes)) {
       if (k === "legende" || k === "legende_source" || k === "police_titre" || k === "accent") continue // rangés plus bas, une fois les faits corrigés
+      if (k === "serie") continue // L5 : la série a son propre geste (`mettreEnSerie`) ; celle de la base reste
       if (k === "intitule") continue // le nom de l'annonce a son propre geste (`renommerProjet`) : ici, celui de la base reste
       const champ = m.champs.find(c => c.id === k)
       // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose

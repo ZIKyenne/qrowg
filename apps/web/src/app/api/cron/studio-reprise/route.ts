@@ -13,7 +13,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { gardeCron } from "@/lib/gardeCron"
 import { noterPassage } from "@/lib/journalCron"
 import { envDeLaPublication, prolongerLesJetons } from "@/lib/studio/publication"
-import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre, signaler } from "@/lib/studio/moteur"
+import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre, seriesDeLaSemaine, signaler } from "@/lib/studio/moteur"
 import { passerLeCron, resumeDuPassage } from "@/lib/studio/passageDuCron"
 import { purgerPhotosImportees } from "@/lib/studio/purgeDesPhotos"
 
@@ -35,6 +35,8 @@ export async function GET(req: NextRequest) {
       purge: async () => (await purgerAnciensFichiers(admin, new Date())) + (await purgerPhotosImportees(admin, new Date()).then(p => p.retirees, () => 0)),
       // v543 : les connexions Instagram proches de l'échéance (rien si STUDIO_PUBLICATION est éteint).
       jetons: () => prolongerLesJetons(admin, new Date(), envDeLaPublication()),
+      // L5 : la suivante d'une annonce en série, le lendemain de sa soirée.
+      series: () => seriesDeLaSemaine(admin, new Date(), { max: 30 }),
       // v536 : le programme du mois suivant.
       calendrier: () => programmesDuCalendrier(admin, new Date(), env, { max: 3 }),
       reprise: jusqua => reprendre(admin, new Date(), env, { max: 15, jusqua }),

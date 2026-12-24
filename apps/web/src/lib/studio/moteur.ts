@@ -1,6 +1,7 @@
 import "server-only"
 import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 import { faitsAvecLaMarque } from "./marque"
+import { SERIE_HEBDO, enSerie, faitsDeLaSuivante, faitsEnSerie, prochaineDeLaSerie } from "./serie"
 
 // moteur.ts — le travail de fond du Studio, avec la clé de service.
 //
@@ -525,6 +526,56 @@ export async function programmesDuCalendrier(admin: Base, now: Date, env: Env, o
     apres = lot[lot.length - 1].page_id
   }
   return bilan
+}
+
+// ── 5 bis. Les séries (L5) ───────────────────────────────────────────────────
+
+/**
+ * « Tous les jeudis » : le lendemain de la soirée, la suivante naît — mêmes textes, même style, la date
+ * de la semaine d'après À CONFIRMER (rien ne part sans le gérant). Le drapeau passe de l'ancienne à la
+ * nouvelle : l'ancienne le perd D'ABORD, sur la ligne lue (un second passage ne trouve plus rien à
+ * faire) ; si la naissance échoue, il lui est rendu. Une annonce mise de côté suspend sa série ; une
+ * formule sans Studio aussi (la série reprend quand la formule revient). Pas de rendu ici : les
+ * fichiers se préparent à l'ouverture, comme pour une copie.
+ */
+export async function seriesDeLaSemaine(admin: Base, now: Date, opts: { max?: number; fuseau?: string } = {}): Promise<number> {
+  const aujourdhui = isoDuJour(dateChezLeCommerce(now, opts.fuseau ?? "Europe/Paris"))
+  const { data, error } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("faits->>serie", SERIE_HEBDO).limit(500)
+  if (error) throw new Error(`séries : ${court(error.message)}`)
+  let nees = 0
+  const plans = new Map<string, boolean>()
+  for (const ligne of (data ?? []) as Record<string, any>[]) {
+    if (nees >= (opts.max ?? 30)) break
+    try {
+      const p = ligne as unknown as Projet & { id: string; user_id: string; page_id: string | null; maj_le: string }
+      if (!enSerie(p.faits) || p.etat === "ecarte") continue
+      const date = prochaineDeLaSerie(p.faits.date, aujourdhui)
+      if (!date) continue
+      const faits = faitsDeLaSuivante(p.usage, p.faits, date)
+      const m = modele(p.modele_id, p.usage)
+      if (!faits || !m) continue
+      if (!plans.has(p.user_id)) plans.set(p.user_id, canStudio(await planDe(admin, p.user_id)))
+      if (!plans.get(p.user_id)) continue
+      const { data: pris } = await surLaLigneLue(admin.from("studio_projets").update({ faits: faitsEnSerie(p.faits, false), maj_le: now.toISOString() }), ligne).select("id")
+      if (!pris?.length) continue
+      const base: Projet = {
+        ...(p as Projet), conflits: [], version: 1, relu_version: null, etat: "pret", alertes: [],
+        source_type: "manuel", source_cle: `serie-${crypto.randomUUID()}`, revision_source: 0,
+        faits_origine: { ...faits }, faits,
+        a_confirmer: [...new Set([...(p.a_confirmer ?? []).filter(c => c !== "date"), "date"])],
+      }
+      const suivante: Projet = { ...base, etat: etatDuProjet(base) }
+      const { data: nee, error: e } = await admin.from("studio_projets").insert({ ...versLigne(suivante), user_id: p.user_id, page_id: p.page_id }).select("id").maybeSingle()
+      if (e || !nee) {
+        await admin.from("studio_projets").update({ faits: p.faits, maj_le: new Date().toISOString() }).eq("id", p.id)
+        if (e) throw new Error(`série : ${court(e.message)}`)
+        continue
+      }
+      await assurerSupports(admin, nee.id, p.user_id, m.formats, 1, suivante)
+      nees++
+    } catch (e) { await signaler(admin, "série de la semaine", e) }
+  }
+  return nees
 }
 
 // ── 6. Le filet ──────────────────────────────────────────────────────────────

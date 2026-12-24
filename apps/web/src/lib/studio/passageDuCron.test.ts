@@ -30,6 +30,14 @@ describe("J7 : le passage quotidien du Studio ne perd plus sa fin", () => {
     expect(r.pannes).toEqual(["purge", "reprise"])
     expect(r.groupes).toBe(2)
   })
+  it("L5 : les séries passent avec le léger, avant le calendrier ; en panne, le reste continue", async () => {
+    const b = banc()
+    const r = await passerLeCron({ ...b.etapes, series: async () => { throw new Error("x") } }, 0, b.horloge)
+    expect(r.pannes).toEqual(["séries"])
+    expect(r.reprises).toBe(3)
+    const r2 = await passerLeCron({ ...banc().etapes, series: async () => 4 }, 0, banc().horloge)
+    expect(r2.series).toBe(4)
+  })
   it("le léger d'abord, le lourd ensuite ; la reprise reçoit la limite du budget", async () => {
     const b = banc()
     const r = await passerLeCron(b.etapes, 0, b.horloge)
@@ -63,5 +71,7 @@ describe("J7 : le passage quotidien du Studio ne perd plus sa fin", () => {
     expect(resumeDuPassage(vide).statut).toBe("rien")
     expect(resumeDuPassage({ ...vide, purges: 1 }).statut).toBe("ok")
     expect(resumeDuPassage({ ...vide, remises: ["reprise"] }).detail).toMatch(/remis au prochain passage : reprise/)
+    // L5 : une annonce de série préparée compte comme un passage utile, et se dit.
+    expect(resumeDuPassage({ ...vide, series: 2 })).toMatchObject({ statut: "ok", detail: expect.stringMatching(/2 annonce\(s\) de la semaine suivante/) })
   })
 })
