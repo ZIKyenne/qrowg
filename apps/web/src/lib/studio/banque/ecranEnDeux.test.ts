@@ -85,6 +85,12 @@ describe("H2 — l'écran de la salle en deux", () => {
     const aurore = scene("aurore", "soiree", true)!
     expect(aurore.elements.filter(e => e.genre === "cadre" && e.degrade && e.x <= 1 && e.w >= aurore.w - 1).length).toBeGreaterThanOrEqual(1)
     expect(aurore.elements.some(e => e.id === "d_fond_d")).toBe(false)
+    // v727 : les rayures en long du vichy, accolées aux bandes en travers, sont recopiées avec elles (une seule échelle).
+    const vichy = scene("vichy", "soiree", true)!
+    const rv = vichy.elements.find(e => e.id === "d_hv0_g")!, rd = vichy.elements.find(e => e.id === "d_hv0")!
+    expect(rv.x + rv.w).toBeLessThanOrEqual(vichy.w * PART_DE_LA_TETE + 1)
+    expect(rd.x).toBeGreaterThanOrEqual(vichy.w * PART_DE_LA_TETE - 1)
+    expect(rv.h).toBeCloseTo(rd.h, 3)
   })
 
   it("aucun texte sur un motif (v726) : la description remontée d'Affiche et de Pop passait sur leur disque, l'écran garde celui d'avant", () => {

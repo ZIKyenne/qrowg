@@ -202,7 +202,11 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     const m = reste.filter(e => rang(e, cote)).map(e => [Math.max(0, e.x), Math.min(1, e.x + e.w)] as const).sort((a, b) => a[0] - b[0])
     let couvert = 0, fin = 0
     for (const [a, b] of m) { couvert += Math.max(0, b - Math.max(a, fin)); fin = Math.max(fin, b) }
-    return m.length >= 5 && couvert >= 0.6 && (m[0]?.[0] ?? 1) <= 0.08 && fin >= 0.92
+    // Des rayures accolées à une bande de bord à bord (le vichy de Vichy : bandes en travers, rayures en long) sont le
+    // même motif, même si elles ne couvrent que la moitié de la largeur : recopier l'une sans l'autre mêlait deux échelles.
+    const rangs = reste.filter(e => rang(e, cote)), y0 = Math.min(...rangs.map(e => e.y)), y1 = Math.max(...rangs.map(e => e.y + e.h))
+    const accolee = reste.some(e => bande(e) && e.y < y1 + 0.01 && e.y + e.h > y0 - 0.01)
+    return m.length >= 5 && (couvert >= 0.6 || accolee) && (m[0]?.[0] ?? 1) <= 0.08 && fin >= 0.92
   }
   const frises = (["haut", "bas"] as const).filter(frise)
   const aRecopier = (e: Element) => bande(e) || frises.some(c => rang(e, c))
