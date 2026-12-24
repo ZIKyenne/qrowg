@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Récolte (v780).
+  { pour: "les vignerons", motif: /\b(vignerons?|vignobles?|domaines? viticoles?|viticult\w*|oenotouris\w*|vendanges?)\b/, styles: ["cep", "terroir", "palace"] },
+  { pour: "les jardineries", motif: /\b(jardineries?|graineteries?|semences?|plants? potagers?|rempotages?)\b/, styles: ["arrosoir", "haie", "jardin"] },
+  { pour: "les cueillettes", motif: /\b(cueillettes?|fraiseraies?|fruits? rouges|ventes? a la ferme)\b/, styles: ["fraise", "cagette", "primeur"] },
+  { pour: "les huileries", motif: /\b(huileries?|moulins? a huile|huiles? d'olive|oleicult\w*)\b/, styles: ["olive", "egee", "terroir"] },
+  { pour: "les champignons et la truffe", motif: /\b(champignon\w*|mycolog\w*|trufficult\w*|truffieres?|marches? aux truffes)\b/, styles: ["cepe", "relief", "terroir"] },
+  { pour: "les confituriers", motif: /\b(confitur\w*|conserveries?|marmelades?)\b/, styles: ["confiture", "bocal", "vichy"] },
+  { pour: "les meuneries", motif: /\b(meuneries?|minoteries?|meuniers?|farines?|moulins? a (vent|eau))\b/, styles: ["moulin", "fournil", "terroir"] },
+  { pour: "les œufs fermiers", motif: /\b(oeufs?|poulaillers?|poules? pondeuses|elevages? de poules)\b|œufs?\b/, styles: ["oeuf", "bassecour", "terroir"] },
   // La collection Établi (v778).
   { pour: "les luthiers", motif: /\b(luthi\w*|lutheri\w*|guitares?|reparations? d'instruments?|instruments? de musique)\b/, styles: ["luth", "partition", "jazz"] },
   { pour: "les ébénistes", motif: /\b(ebenist\w*|marquet\w*|restaurat\w* de meubles?|meubles? sur mesure|tourneurs? sur bois)\b/, styles: ["rabot", "parquet", "atelier"] },
