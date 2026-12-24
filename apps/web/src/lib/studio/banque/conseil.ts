@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Cabinets (v788).
+  { pour: "l'ophtalmologie", motif: /\b(ophtalmo\w*|orthopti\w*|basse vision|examens? de (la )?vue|centres? de (la )?vision)\b/, styles: ["optotype", "pouls", "suisse"] },
+  { pour: "la radiologie", motif: /\b(radiolog\w*|imageries? medicales?|echograph\w*|irm|mammograph\w*)\b/, styles: ["radio", "pouls", "suisse"] },
+  { pour: "l'orthodontie", motif: /\b(orthodont\w*|aligneurs?|blanchiments? dentaires?|centres? dentaires?)\b/, styles: ["sourire", "pouls", "suisse"] },
+  { pour: "l'acupuncture", motif: /\b(acupunct\w*|auriculo\w*|moxibustion|medecines? (traditionnelles? )?chinoises?)\b/, styles: ["meridien", "zen", "aurore"] },
+  { pour: "la chiropraxie", motif: /\b(chiropra\w*|etiopath\w*|posturolog\w*|therapies? manuelles?)\b/, styles: ["vertebre", "pouls", "suisse"] },
+  { pour: "la pédiatrie", motif: /\b(pediatr\w*|puericultric\w*|consultations? (des|du) (tout-petits|nourrissons?)|portage bebe|ateliers? portage)\b/, styles: ["hochet", "comptine", "ballons"] },
+  { pour: "la psychomotricité", motif: /\b(psychomot\w*|ergotherap\w*|neuropsycholog\w*|graphomotricite)\b/, styles: ["cubes", "comptine", "pouls"] },
+  { pour: "le transport sanitaire", motif: /\b(ambulanc\w*|vsl|transports? sanitaires?|transports? medica\w*|taxis? conventionnes?)\b/, styles: ["gyrophare", "route", "pouls"] },
   // La collection Gourmandises (v786).
   { pour: "les cupcakes", motif: /\b(cupcakes?|cake ?design\w*|layer ?cakes?|gateaux? d'anniversaire)\b/, styles: ["cupcake", "dragee", "ballons"] },
   { pour: "les cookies", motif: /\b(cookies?|biscuiteries?|biscuits? artisanaux)\b/, styles: ["cookie", "kraft", "brunch"] },
