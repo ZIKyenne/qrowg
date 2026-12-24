@@ -225,8 +225,16 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     return m.length >= 5 && (couvert >= 0.6 || accolee || reguliere) && (m[0]?.[0] ?? 1) <= 0.08 + marge && fin >= 0.92 - marge
   }
   const frises = (["haut", "bas"] as const).filter(frise)
-  const aRecopier = (e: Element) => bande(e) || frises.some(c => rang(e, c))
-  const recopiable = reste.some(bande) || frises.length > 0
+  // DES RAYURES SUR TOUT LE FOND (Régence) : des bandes de haut en bas, au pas constant, d'un bord à l'autre. Le post,
+  // plus étroit, les amincissait — elles ne se raccordaient pas (v725 refusait le style). Celles de droite sont recopiées.
+  const verticale = (e: Element) => !!e.decor && e.genre !== "texte" && e.y <= 0.01 && e.h >= 0.98 && e.w < 0.2
+  const rayures = (() => {
+    const m = reste.filter(verticale).sort((a, b) => a.x - b.x)
+    const pas = m.slice(1).map((e, i) => e.x - m[i].x)
+    return m.length >= 5 && Math.max(...pas) - Math.min(...pas) < 0.005 && m[0].x <= pas[0] + 0.005 && m[m.length - 1].x + m[m.length - 1].w >= 0.92
+  })()
+  const aRecopier = (e: Element) => bande(e) || frises.some(c => rang(e, c)) || (rayures && verticale(e))
+  const recopiable = reste.some(bande) || frises.length > 0 || rayures
   // UN FOND EN DÉGRADÉ (l'aube d'Aurore, la vignette de Velours) recommencé dans chaque panneau marquait la couture :
   // celui du panneau de droite s'étend à tout l'écran, sous tout le reste, et celui du post s'efface.
   const plein = (e: Element) => !!e.decor && !!e.degrade && e.x <= 0.01 && e.x + e.w >= 0.99 && e.y <= 0.01 && e.y + e.h >= 0.99
@@ -276,7 +284,7 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     const src = new Map(els.map(e => [e.id, e]))
     const s = composer(fReste, els, opts.textes ?? {}, neutre, {}, jeu, true)
     const aire = s.w * s.h
-    const motifs = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && e.genre !== "texte" && e.genre !== "trait" && (e.genre === "dessin" || e.genre === "pastille" || rond(e)) && p.w * p.h < aire * 0.12 })
+    const motifs = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && e.genre !== "texte" && e.genre !== "trait" && !(rayures && verticale(e)) && (e.genre === "dessin" || e.genre === "pastille" || rond(e)) && p.w * p.h < aire * 0.12 })
     const paires = new Set<string>()
     for (const p of s.elements) {
       if (p.genre !== "texte" || !p.lignes.length) continue

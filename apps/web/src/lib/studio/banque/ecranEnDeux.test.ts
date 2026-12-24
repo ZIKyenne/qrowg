@@ -38,8 +38,8 @@ const titreDe = (s: Scene) => textes(s).find(e => /^(titre|periode|citation)$/.t
 const estEnDeux = (s: Scene) => { const h = titreDe(s); return !!h && h.x + h.w <= s.w * PART_DE_LA_TETE + 1 }
 
 describe("H2 — l'écran de la salle en deux", () => {
-  it("par défaut : trois styles seulement le refusent, et la soirée passe en deux presque partout", () => {
-    expect(REFUSE).toEqual(["grand-cru", "bento", "regence"])
+  it("par défaut : deux styles seulement le refusent (Régence l'accepte depuis v732), et la soirée passe en deux presque partout", () => {
+    expect(REFUSE).toEqual(["grand-cru", "bento"])
     const enDeux = EN_DEUX.filter(id => { const s = scene(id, "soiree", true); return !!s && estEnDeux(s) })
     expect(enDeux.length).toBeGreaterThanOrEqual(125)
   })
@@ -123,5 +123,19 @@ describe("H2 — l'écran de la salle en deux", () => {
     for (const e of haut) expect(e.w).toBeCloseTo(haut[0].w, 0)
     const pas = haut.slice(1).map((e, i) => e.x - haut[i].x).filter(p => p > 1)
     for (const p of pas) expect(p).toBeCloseTo(pas[0], 0)
+  })
+  it("v732 : les rayures de Régence courent sous les deux panneaux, au même pas et à la même largeur, sans texte posé dessus", () => {
+    for (const usage of ["soiree", "cocktail"]) {
+      const s = scene("regence", usage, true)!
+      expect(estEnDeux(s), usage).toBe(true)
+      const r = s.elements.filter(e => /^d_r\d+/.test(e.id)).sort((a, b) => a.x - b.x)
+      expect(r.length, usage).toBeGreaterThanOrEqual(17)
+      for (const e of r) { expect(e.w).toBeCloseTo(r[0].w, 0); expect(e.h).toBeCloseTo(s.h, 0) }
+      const pas = r.slice(1).map((e, i) => e.x - r[i].x)
+      for (const p of pas) expect(p).toBeCloseTo(pas[0], 0)
+      expect(r[0].x).toBeLessThanOrEqual(pas[0] + 1)
+      // Deux cartouches, un par panneau : le texte est posé sur eux, pas sur les rayures.
+      expect(s.elements.filter(e => /^d_cartouche/.test(e.id)).length, usage).toBe(2)
+    }
   })
 })
