@@ -234,7 +234,7 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
     return { statut: "publie" }
   }
 
-  const copie = `${p.user_id}/${p.id}/v${p.version}/publication/${a.support}-${ecran}.jpg`
+  const copie = cheminDeLaCopie({ user_id: p.user_id, projet_id: p.id, version: p.version, support: a.support, ecran })
   try {
     // Une tentative précédente avait créé un conteneur : on regarde ce qu'il est devenu AVANT d'en créer un autre.
     let conteneurId: string | null = null
@@ -284,9 +284,39 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
     return await echec("La publication a été interrompue. Réessayez : le Studio vérifiera d'abord qu'elle n'est pas déjà partie.", false)
   } finally {
     // L'adresse signée meurt dans dix minutes ; la copie, elle, part tout de suite — sauf si Instagram la
-    // télécharge encore (K4) : le filet de purge la retirera avec sa version.
+    // télécharge encore (K4) : `purgerCopiesDePublication` la retire le lendemain (J8).
     if (!garderLaCopie) try { await admin.storage.from(BUCKET).remove([copie]) } catch { /* le filet de purge la retirera avec sa version */ }
   }
+}
+
+/** La copie JPEG envoyée à Instagram (K4) : un chemin qui se recalcule depuis la ligne de publication. */
+export function cheminDeLaCopie(l: { user_id: string; projet_id: string; version: number; support: string; ecran?: number | null }): string {
+  return `${l.user_id}/${l.projet_id}/v${l.version}/publication/${l.support}-${l.ecran ?? 1}.jpg`
+}
+
+/** Une copie gardée sert à Instagram le temps de préparer l'image (son conteneur vit 24 h). */
+export const COPIE_GARDEE_JOURS = 1
+/** La fenêtre relue chaque jour : trois jours, pour qu'un passage manqué ne laisse rien derrière. */
+const FENETRE_DES_COPIES_JOURS = 3
+
+/**
+ * J8 : les copies gardées pour Instagram (K4) quand la préparation traînait. Si le gérant ne retouche
+ * plus, rien ne les retirait : la purge des versions ne connaît que les fichiers de `studio_exports`.
+ * Chaque jour, les publications touchées il y a un à trois jours : leur copie est retirée (retirer un
+ * fichier absent ne coûte rien). Une publication reprise depuis a un `maj_le` récent : sa copie attend.
+ */
+export async function purgerCopiesDePublication(admin: Base, maintenant: Date, max = 500): Promise<number> {
+  const jour = 86_400_000
+  const { data, error } = await admin.from("studio_publications").select("user_id, projet_id, version, support, ecran")
+    .lt("maj_le", new Date(maintenant.getTime() - COPIE_GARDEE_JOURS * jour).toISOString())
+    .gt("maj_le", new Date(maintenant.getTime() - FENETRE_DES_COPIES_JOURS * jour).toISOString())
+    .limit(max)
+  if (error) throw new Error(`copies de publication : ${court(error.message)}`)
+  const chemins = [...new Set(((data ?? []) as Parameters<typeof cheminDeLaCopie>[0][]).map(cheminDeLaCopie))]
+  if (!chemins.length) return 0
+  const { error: e } = await admin.storage.from(BUCKET).remove(chemins)
+  if (e) throw new Error(`copies de publication : ${court(e.message)}`)
+  return chemins.length
 }
 
 /** Le suivi par support : une publication réussie vaut « publié », pour cette version. */

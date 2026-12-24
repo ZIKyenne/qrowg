@@ -10,7 +10,7 @@ vi.mock("server-only", () => ({}))
 vi.mock("@/lib/erreursProd", () => ({ signalerErreur: async () => "comptee" }))
 vi.mock("@/lib/emailFrom", () => ({ EMAIL_FROM: "QRowg <test@example.com>" }))
 
-import { BUDGET_MS, compteDeLEtat, compteRelie, delierLeCompte, departDeConnexion, ESSAIS_D_ATTENTE, prolongerLesJetons, publicationOuverte, publier, relierLeCompte, type EnvPublication } from "./publication"
+import { BUDGET_MS, cheminDeLaCopie, compteDeLEtat, compteRelie, delierLeCompte, departDeConnexion, ESSAIS_D_ATTENTE, prolongerLesJetons, publicationOuverte, publier, purgerCopiesDePublication, relierLeCompte, type EnvPublication } from "./publication"
 import { adresseDeConnexion, phraseDuRefus, type Appel } from "./instagram"
 import { chiffrerLeJeton, dechiffrerLeJeton } from "./jeton"
 import { modele } from "./modeles"
@@ -264,6 +264,22 @@ describe("Publication directe — jamais deux fois", () => {
     etats = ["FINISHED"]
     expect(await go()).toEqual({ statut: "publie" })
     expect(fichiers.has(depots[0])).toBe(false)
+  })
+
+  it("J8 (v748) : une copie gardée puis abandonnée part au passage du lendemain — pas le jour même, pas celle d'une publication reprise", async () => {
+    etats = ["IN_PROGRESS"]
+    await go()
+    const copie = depots[0]
+    expect(copie).toBe(cheminDeLaCopie(base.studio_publications[0] as any))
+    const touchee = Date.parse(base.studio_publications[0].maj_le)
+    // Le jour même : Instagram la télécharge peut-être encore.
+    expect(await purgerCopiesDePublication(admin as any, new Date(touchee + 3_600_000))).toBe(0)
+    expect(fichiers.has(copie)).toBe(true)
+    // Le lendemain : retirée ; un second passage ne casse rien.
+    expect(await purgerCopiesDePublication(admin as any, new Date(touchee + 30 * 3_600_000))).toBe(1)
+    expect(fichiers.has(copie)).toBe(false)
+    // Hors de la fenêtre (une semaine plus tard) : plus relue.
+    expect(await purgerCopiesDePublication(admin as any, new Date(touchee + 7 * 86_400_000))).toBe(0)
   })
 
   it("K4 : un refus d'Instagram se lit en français ; le message d'origine part au suivi, pas au gérant", async () => {

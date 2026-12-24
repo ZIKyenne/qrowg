@@ -12,7 +12,7 @@ import { createAdminClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 import { gardeCron } from "@/lib/gardeCron"
 import { noterPassage } from "@/lib/journalCron"
-import { envDeLaPublication, prolongerLesJetons } from "@/lib/studio/publication"
+import { envDeLaPublication, prolongerLesJetons, purgerCopiesDePublication } from "@/lib/studio/publication"
 import { envDuServeur, programmesDuCalendrier, purgerAnciensFichiers, recapsGroupes, reprendre, seriesDeLaSemaine, signaler } from "@/lib/studio/moteur"
 import { passerLeCron, resumeDuPassage } from "@/lib/studio/passageDuCron"
 import { purgerPhotosImportees } from "@/lib/studio/purgeDesPhotos"
@@ -32,7 +32,9 @@ export async function GET(req: NextRequest) {
       recaps: () => recapsGroupes(admin, new Date(), env, { max: 10 }),
       // J8 : les fichiers des versions remplacées, puis les photos importées que plus rien ne porte depuis 90 jours
       // (inerte tant que la fonction `studio_photos_utilisees` n'est pas en base).
-      purge: async () => (await purgerAnciensFichiers(admin, new Date())) + (await purgerPhotosImportees(admin, new Date()).then(p => p.retirees, () => 0)),
+      // J8 (v748) : et les copies gardées pour Instagram, retirées le lendemain (rien si la table n'existe pas).
+      purge: async () => (await purgerAnciensFichiers(admin, new Date())) + (await purgerPhotosImportees(admin, new Date()).then(p => p.retirees, () => 0))
+        + (await purgerCopiesDePublication(admin, new Date()).catch(() => 0)),
       // v543 : les connexions Instagram proches de l'échéance (rien si STUDIO_PUBLICATION est éteint).
       jetons: () => prolongerLesJetons(admin, new Date(), envDeLaPublication()),
       // L5 : la suivante d'une annonce en série, le lendemain de sa soirée.
