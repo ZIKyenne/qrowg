@@ -6,8 +6,8 @@ import { STYLES_ASSORTIS, phraseDeLaPageAssortie, themeDePageAssorti } from "./p
 // v706 : chaque style des trois collections a son thème de page, sous le même nom, dans la catégorie
 // « Signature QRowg » de l'éditeur, avec la même couleur de fond (à un cran près) : la phrase de la fiche ne promet rien qui n'existe.
 describe("la page assortie à un style d'affiche (v706)", () => {
-  it("deux cent seize paires : même nom, même fond (à un cran près), même catégorie", () => {
-    expect(STYLES_ASSORTIS).toHaveLength(216)
+  it("deux cent vingt-quatre paires : même nom, même fond (à un cran près), même catégorie", () => {
+    expect(STYLES_ASSORTIS).toHaveLength(224)
     for (const id of STYLES_ASSORTIS) {
       const style = THEMES.find(t => t.id === id)!
       const page = (PRESET_THEMES as Record<string, { name: string; category: string; bg: string }>)[themeDePageAssorti(id)!]

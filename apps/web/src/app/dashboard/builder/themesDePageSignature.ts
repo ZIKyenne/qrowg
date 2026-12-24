@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent vingt-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1946,6 +1946,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#2A2112", muted: "#5A4E3A",
     border: "rgba(30,92,134,0.18)",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_peigne: {
+    name: "Peigne", category: "QRowg Signature", emoji: "🐩", tags: ["signature","toilettage","chiens","chats","vert menthe","assorti studio"],
+    bg: "#ECF6F2", surface: "#FFFFFF", primary: "#1F6B57", accent: "#B23A6B",
+    text: "#14261F", muted: "#4A5D56",
+    border: "rgba(31,107,87,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_sifflet: {
+    name: "Sifflet", category: "QRowg Signature", emoji: "🐕", tags: ["signature","éducation canine","club canin","chiots","olive","assorti studio"],
+    bg: "#F5F1E6", surface: "#FFFFFF", primary: "#3E5A1E", accent: "#A23E15",
+    text: "#201A10", muted: "#5A513F",
+    border: "rgba(62,90,30,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_niche: {
+    name: "Niche", category: "QRowg Signature", emoji: "🏠", tags: ["signature","pension","garde d'animaux","pet-sitter","bois clair","assorti studio"],
+    bg: "#FBF0E4", surface: "#FFFFFF", primary: "#9A3B1E", accent: "#2F5E7A",
+    text: "#2B1A10", muted: "#5E4A3A",
+    border: "rgba(154,59,30,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_fer: {
+    name: "Fer à cheval", category: "QRowg Signature", emoji: "🐴", tags: ["signature","maréchal-ferrant","chevaux","forge","brun","assorti studio"],
+    bg: "#1E1813", surface: "#2A221D", primary: "#E0A458", accent: "#C9D2DA",
+    text: "#F3EDE6", muted: "#CBBFB2",
+    border: "rgba(224,164,88,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_nichoir: {
+    name: "Nichoir", category: "QRowg Signature", emoji: "🐦", tags: ["signature","oiseaux","ornithologie","faune","lichen","assorti studio"],
+    bg: "#F2F1E4", surface: "#FFFFFF", primary: "#4E6420", accent: "#A5481B",
+    text: "#1F2114", muted: "#55573F",
+    border: "rgba(78,100,32,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_pelote: {
+    name: "Pelote", category: "QRowg Signature", emoji: "🐈", tags: ["signature","bar à chats","chatterie","salon de thé","lilas","assorti studio"],
+    bg: "#F4EEF8", surface: "#FFFFFF", primary: "#6A3D8F", accent: "#A33D28",
+    text: "#221A2B", muted: "#574C63",
+    border: "rgba(106,61,143,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_terrarium: {
+    name: "Terrarium", category: "QRowg Signature", emoji: "🦎", tags: ["signature","NAC","reptiles","terrariophilie","vert jungle","assorti studio"],
+    bg: "#10241B", surface: "#183327", primary: "#8FD9A8", accent: "#F2C14E",
+    text: "#EAF5EE", muted: "#B7CFC0",
+    border: "rgba(143,217,168,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_gamelle: {
+    name: "Gamelle", category: "QRowg Signature", emoji: "🦴", tags: ["signature","animalerie","croquettes","accessoires","jaune paille","assorti studio"],
+    bg: "#FDF3D8", surface: "#FFFFFF", primary: "#1F6E6A", accent: "#B23B1E",
+    text: "#2B2110", muted: "#5C4A2C",
+    border: "rgba(31,110,106,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
