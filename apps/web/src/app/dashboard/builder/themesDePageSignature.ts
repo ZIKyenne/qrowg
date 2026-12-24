@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent vingt thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1177,6 +1177,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#F7F4EE", surface: "#FFFFFF", primary: "#0D6B78", accent: "#B8482A",
     text: "#14313A", muted: "#4A5A5E",
     border: "rgba(13,107,120,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chapiteau: {
+    name: "Chapiteau", category: "QRowg Signature", emoji: "🎪", tags: ["signature","cirque","spectacle","jeune public","bleu de piste","assorti studio"],
+    bg: "#13234A", surface: "#1B2F5C", primary: "#FFD166", accent: "#FF8C82",
+    text: "#FFF7EC", muted: "#C9D2E8",
+    border: "rgba(255,209,102,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_aquarium: {
+    name: "Aquarium", category: "QRowg Signature", emoji: "🐠", tags: ["signature","aquarium","mer","sortie","bleu lagon","assorti studio"],
+    bg: "#E3F4F7", surface: "#FFFFFF", primary: "#0A6A80", accent: "#B43C0B",
+    text: "#0F2F3A", muted: "#3F5C64",
+    border: "rgba(10,106,128,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_prises: {
+    name: "Prises", category: "QRowg Signature", emoji: "🧗", tags: ["signature","escalade","bloc","grimpe","béton","assorti studio"],
+    bg: "#E6E2DC", surface: "#F6F4F0", primary: "#2E5C8A", accent: "#B5361F",
+    text: "#1F1D1A", muted: "#4A463F",
+    border: "rgba(46,92,138,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_trampoline: {
+    name: "Trampoline", category: "QRowg Signature", emoji: "🤸", tags: ["signature","trampoline","enfants","anniversaire","jaune","assorti studio"],
+    bg: "#FFF3C4", surface: "#FFFFFF", primary: "#1F4FA0", accent: "#C0262D",
+    text: "#2A2110", muted: "#5A4A22",
+    border: "rgba(31,79,160,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_canopee: {
+    name: "Canopée", category: "QRowg Signature", emoji: "🌳", tags: ["signature","accrobranche","forêt","tyrolienne","sous-bois","assorti studio"],
+    bg: "#173A2A", surface: "#1F4A35", primary: "#F2C14E", accent: "#9ED36A",
+    text: "#F2F6EE", muted: "#C4D4C2",
+    border: "rgba(242,193,78,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_bassecour: {
+    name: "Basse-cour", category: "QRowg Signature", emoji: "🐓", tags: ["signature","ferme pédagogique","animaux","enfants","vert pomme","assorti studio"],
+    bg: "#EEF6DE", surface: "#FFFFFF", primary: "#A3271F", accent: "#2F6A2A",
+    text: "#22301A", muted: "#4D5A41",
+    border: "rgba(163,39,31,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pagaie: {
+    name: "Pagaie", category: "QRowg Signature", emoji: "🛶", tags: ["signature","canoë","kayak","rivière","vert d'eau","assorti studio"],
+    bg: "#E2F2EC", surface: "#FFFFFF", primary: "#0F6455", accent: "#A8420E",
+    text: "#10302A", muted: "#3E5A53",
+    border: "rgba(15,100,85,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_des: {
+    name: "Dés", category: "QRowg Signature", emoji: "🎲", tags: ["signature","jeux de société","ludothèque","soirée jeux","violet","assorti studio"],
+    bg: "#2B1E4A", surface: "#352659", primary: "#FFD166", accent: "#FF9FB0",
+    text: "#F7F2FF", muted: "#D2C8E8",
+    border: "rgba(255,209,102,0.22)",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
     bgMode: "solid",
   },
