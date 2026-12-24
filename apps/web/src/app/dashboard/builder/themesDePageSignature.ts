@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent quarante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent quarante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2138,6 +2138,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F1F6EE", muted: "#C3D3C6",
     border: "rgba(242,194,48,0.24)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_oreiller: {
+    name: "Oreiller", category: "QRowg Signature", emoji: "🛏️", tags: ["signature","literie","matelas","sommeil","bleu nuit pâle","assorti studio"],
+    bg: "#EEF0F7", surface: "#FFFFFF", primary: "#3A4A8C", accent: "#9C3F5E",
+    text: "#161A2C", muted: "#525872",
+    border: "rgba(58,74,140,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_abatjour: {
+    name: "Abat-jour", category: "QRowg Signature", emoji: "💡", tags: ["signature","luminaires","lampes","éclairage","crème chaud","assorti studio"],
+    bg: "#FCF4E7", surface: "#FFFFFF", primary: "#8A5A10", accent: "#2E5E6E",
+    text: "#2A1E0E", muted: "#5E4E36",
+    border: "rgba(138,90,16,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_credence: {
+    name: "Crédence", category: "QRowg Signature", emoji: "🍳", tags: ["signature","cuisiniste","cuisine équipée","rénovation","gris sauge","assorti studio"],
+    bg: "#F1F3F1", surface: "#FFFFFF", primary: "#2D5E4C", accent: "#A9461E",
+    text: "#151A17", muted: "#4E5650",
+    border: "rgba(45,94,76,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_canape: {
+    name: "Canapé", category: "QRowg Signature", emoji: "🛋️", tags: ["signature","meubles","canapés","décoration","lin rosé","assorti studio"],
+    bg: "#F4ECE4", surface: "#FFFFFF", primary: "#7A3A28", accent: "#2F5770",
+    text: "#231812", muted: "#5C4A3E",
+    border: "rgba(122,58,40,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_voilage: {
+    name: "Voilage", category: "QRowg Signature", emoji: "🪟", tags: ["signature","rideaux","stores","sur mesure","lin clair","assorti studio"],
+    bg: "#F6F3EC", surface: "#FFFFFF", primary: "#5A4A86", accent: "#9A4B1E",
+    text: "#1F1B16", muted: "#57514A",
+    border: "rgba(90,74,134,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_plaid: {
+    name: "Plaid", category: "QRowg Signature", emoji: "🧺", tags: ["signature","linge de maison","nappes","plaids","rose poudré","assorti studio"],
+    bg: "#F9F0EE", surface: "#FFFFFF", primary: "#8E2F3A", accent: "#3E6A4A",
+    text: "#2A1A18", muted: "#5E4846",
+    border: "rgba(142,47,58,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_monstera: {
+    name: "Monstera", category: "QRowg Signature", emoji: "🪴", tags: ["signature","plantes","jungle urbaine","rempotage","vert jungle","assorti studio"],
+    bg: "#0F2A22", surface: "#16382D", primary: "#86D4A6", accent: "#F0C36A",
+    text: "#ECF6F0", muted: "#B9D2C4",
+    border: "rgba(134,212,166,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_frange: {
+    name: "Frange", category: "QRowg Signature", emoji: "🧶", tags: ["signature","tapis","tapis d'Orient","tisserand","sable doux","assorti studio"],
+    bg: "#F5EEDD", surface: "#FFFFFF", primary: "#8C3B1A", accent: "#2D4F7A",
+    text: "#261C0E", muted: "#5C4C34",
+    border: "rgba(140,59,26,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
