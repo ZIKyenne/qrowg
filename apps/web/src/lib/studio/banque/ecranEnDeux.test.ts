@@ -1,4 +1,5 @@
-// H2 — L'ÉCRAN DE LA SALLE EN DEUX (v724) : la tête de l'annonce à gauche sur toute la hauteur, le reste à droite.
+// H2 — L'ÉCRAN DE LA SALLE EN DEUX (v724, par défaut depuis v725) : la tête de l'annonce à gauche sur toute la
+// hauteur, le reste à droite.
 
 import { describe, it, expect } from "vitest"
 import { THEMES } from "./index"
@@ -17,12 +18,13 @@ const FAITS: Record<string, Record<string, string>> = {
   horaires: { surtitre: "Nos horaires", nombre: "4", date_effet: "2027-01-05", note: "Cuisine jusqu'à 22h.", message: "", h1_jours: "Lundi", h1_heures: "Fermé", h2_jours: "Du mardi au jeudi", h2_heures: "11h - 00h00", h3_jours: "Vendredi et samedi", h3_heures: "11h - 2h00", h4_jours: "Dimanche", h4_heures: "11h - 22h00" },
   plat: { surtitre: "Plat du jour", titre: "Blanquette de veau", description: "Riz pilaf, salade de saison.", prix: "14 €", quand: "Ce midi", message: "", mention: "" },
 }
-const EN_DEUX = THEMES.filter(t => t.ecranEnDeux).map(t => t.id)
+const REFUSE = THEMES.filter(t => t.ecranEnDeux === false).map(t => t.id)
+const EN_DEUX = THEMES.filter(t => t.ecranEnDeux !== false).map(t => t.id)
 
 function scene(id: string, usage: string, deux: boolean): Scene | null {
-  const t = THEMES.find(x => x.id === id)! as { ecranEnDeux?: true }
+  const t = THEMES.find(x => x.id === id)! as { ecranEnDeux?: boolean }
   const garde = t.ecranEnDeux
-  t.ecranEnDeux = deux ? garde : undefined
+  t.ecranEnDeux = deux ? garde : false
   try {
     const m = modele(`${id}-${usage}`, usage as never)
     return m ? sceneDuProjet(m, "paysage", { ...FAITS[usage], nom: RF.nom, adresse: "Reims", instagram: "@theredfish", photo: "", qr: "" }, RF, {}, { ecran: 1 }) : null
@@ -34,9 +36,10 @@ const titreDe = (s: Scene) => textes(s).find(e => /^(titre|periode|citation)$/.t
 const estEnDeux = (s: Scene) => { const h = titreDe(s); return !!h && h.x + h.w <= s.w * PART_DE_LA_TETE + 1 }
 
 describe("H2 — l'écran de la salle en deux", () => {
-  it("six styles l'essaient, et il sert vraiment (au moins un écran en deux par style)", () => {
-    expect(EN_DEUX).toEqual(["neon", "palace", "ardoise", "editorial", "suisse", "retro"])
-    for (const id of EN_DEUX) expect(Object.keys(FAITS).some(u => { const s = scene(id, u, true); return !!s && estEnDeux(s) }), id).toBe(true)
+  it("par défaut : trois styles seulement le refusent, et la soirée passe en deux presque partout", () => {
+    expect(REFUSE).toEqual(["grand-cru", "bento", "regence"])
+    const enDeux = EN_DEUX.filter(id => { const s = scene(id, "soiree", true); return !!s && estEnDeux(s) })
+    expect(enDeux.length).toBeGreaterThanOrEqual(125)
   })
 
   it("quand il est en deux : tout dans l'écran, chaque panneau tient sa part, identifiants uniques, titre plus gros, rien de plus petit", () => {
@@ -61,13 +64,26 @@ describe("H2 — l'écran de la salle en deux", () => {
       const t = titreDe(avant)!.id
       expect(n.get(t)!, `${ctx} titre`).toBeGreaterThanOrEqual(a.get(t)! * GAIN_DU_TITRE_EN_DEUX - 0.01)
     }
-    expect(vus).toBeGreaterThanOrEqual(8)
-  })
+    expect(vus).toBeGreaterThanOrEqual(190)
+  }, 300_000)
 
-  it("un style sans le drapeau garde l'écran d'avant", () => {
-    for (const t of THEMES.filter(x => !x.ecranEnDeux).slice(0, 12)) {
-      const s = scene(t.id, "soiree", true)
-      if (s) expect(estEnDeux(s), t.id).toBe(false)
+  it("un style qui le refuse garde l'écran d'avant", () => {
+    for (const id of REFUSE) {
+      const s = scene(id, "soiree", true)
+      if (s) expect(estEnDeux(s), id).toBe(false)
     }
   })
+
+  it("la couture (v725) : un motif à cheval s'efface, une frise se raccorde, un fond en dégradé s'étend", () => {
+    const vinyle = scene("vinyle", "soiree", true)!, limite = vinyle.w * PART_DE_LA_TETE
+    expect(vinyle.elements.filter(e => e.id.startsWith("d_disque") && e.x < limite - 1 && e.x + e.w > limite + 1)).toEqual([])
+    const diner = scene("diner", "soiree", true)!
+    const g = diner.elements.find(e => e.id === "d_d1_0_g")!, d = diner.elements.find(e => e.id === "d_d1_0")!
+    expect(g.w).toBeCloseTo(d.w, 3)
+    expect(g.y).toBeCloseTo(d.y, 3)
+    const aurore = scene("aurore", "soiree", true)!
+    expect(aurore.elements.filter(e => e.genre === "cadre" && e.degrade && e.x <= 1 && e.w >= aurore.w - 1).length).toBeGreaterThanOrEqual(1)
+    expect(aurore.elements.some(e => e.id === "d_fond_d")).toBe(false)
+  })
+
 })

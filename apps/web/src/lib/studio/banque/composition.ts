@@ -135,8 +135,10 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * k } : {}),
     ...(e.rayon !== undefined ? { rayon: e.rayon * k } : {}),
   }))
-  // H2 : l'écran en deux, s'il vaut mieux que l'écran d'avant (natif ou carré posé).
-  const enDeux = t.ecranEnDeux && !aCote && opts.textes ? composerEnDeux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)]) : null
+  // H2 : l'écran en deux, s'il vaut mieux que l'écran d'avant (natif ou carré posé). Le menu et le programme ont leur
+  // propre écran, en colonnes (v579, v588) : il écrit leurs lignes plus gros qu'un panneau de droite ne le peut.
+  // Avec une photo (médaillon compris), l'écran garde sa composition d'avant, relue et bancée (v725).
+  const enDeux = t.ecranEnDeux !== false && !aCote && opts.textes && !LISTES_EN_COLONNES.includes(usage) && !(opts.photo && AVEC_PHOTO.includes(usage)) ? composerEnDeux(t, usage, lignesListe, opts, natif ? carre0 : [...carre0, ...margesDe(t, x0)]) : null
   if (enDeux) return enDeux
   const carre = carre0
   if (aCote) {
@@ -149,6 +151,7 @@ function composerEnPaysage(t: Theme, usage: Usage, lignesListe: number | undefin
   return [...carre, ...margesDe(t, x0)]
 }
 
+const LISTES_EN_COLONNES: readonly Usage[] = ["programme", "menu"]
 const margesDe = (t: Theme, x0: number): Element[] => [0, 1 - x0].map((x, i) => ({ id: i ? "d_marge_d" : "d_marge_g", libelle: "Marge de l'écran", genre: "cadre" as const, x, y: 0, w: x0, h: 1, fond: t.ecran ?? "fond", decor: true, verrouille: true }))
 
 /** H2 : ce que le titre doit gagner pour que l'écran passe en deux. */
@@ -184,9 +187,49 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     ...(e.epaisseur !== undefined ? { epaisseur: e.epaisseur * p.sx } : {}),
     ...(e.rayon !== undefined ? { rayon: e.rayon * p.sx } : {}),
   }))
-  const gauche = poser(tete, panneau("post", 0, PART_DE_LA_TETE), "", new Set())
-  const droite = poser(reste, panneau("carre", PART_DE_LA_TETE, 1 - PART_DE_LA_TETE), "_d", new Set(gauche.map(e => e.id)))
-  const sortie = [...gauche, ...droite]
+  // Un motif du décor de gauche qui chevauche la couture (le soleil de Tropique, le disque de Vinyle, une lueur) n'est
+  // pas coupé en deux : il s'efface, le panneau de droite porte le sien — l'écran se lit d'un seul tenant. Ce qui est
+  // large (une bande, un cadre — mais pas une lueur en dégradé, qu'une coupe nette trahirait) reste, et le fond du panneau de droite le coupe net.
+  const aCheval = (e: Element) => e.decor && e.genre !== "texte" && e.x < PART_DE_LA_TETE - 0.002 && e.x + e.w > PART_DE_LA_TETE + 0.002 && (!!e.degrade || e.w < PART_DE_LA_TETE * 0.9)
+  // UNE BANDE DE BORD À BORD (damier, frise, guirlande) se dessine à l'échelle de son panneau : le post, plus étroit,
+  // la rapetisse, et les deux moitiés ne se raccordaient pas à la couture. Celle du panneau de droite est recopiée à
+  // gauche, à la même échelle et à la même hauteur ; celles du post s'effacent (toutes : les lignes d'un cahier n'y sont pas aussi nombreuses).
+  const bande = (e: Element) => !!e.decor && e.genre !== "texte" && e.x <= 0.01 && e.x + e.w >= 0.99 && e.h < 0.25
+  // Une frise faite de motifs séparés (les losanges de Bavière, le damier de Diner, la guirlande de Guinguette) se
+  // traite de même : une rangée de petits motifs au bord haut ou bas qui couvre presque toute la largeur du panneau.
+  const rang = (e: Element, cote: "haut" | "bas") => !!e.decor && e.genre !== "texte" && e.w < 0.5 && (cote === "haut" ? e.y + e.h / 2 <= 0.18 : e.y + e.h / 2 >= 0.82)
+  const frise = (cote: "haut" | "bas") => {
+    const m = reste.filter(e => rang(e, cote)).map(e => [Math.max(0, e.x), Math.min(1, e.x + e.w)] as const).sort((a, b) => a[0] - b[0])
+    let couvert = 0, fin = 0
+    for (const [a, b] of m) { couvert += Math.max(0, b - Math.max(a, fin)); fin = Math.max(fin, b) }
+    return m.length >= 5 && couvert >= 0.6 && (m[0]?.[0] ?? 1) <= 0.08 && fin >= 0.92
+  }
+  const frises = (["haut", "bas"] as const).filter(frise)
+  const aRecopier = (e: Element) => bande(e) || frises.some(c => rang(e, c))
+  const recopiable = reste.some(bande) || frises.length > 0
+  // UN FOND EN DÉGRADÉ (l'aube d'Aurore, la vignette de Velours) recommencé dans chaque panneau marquait la couture :
+  // celui du panneau de droite s'étend à tout l'écran, sous tout le reste, et celui du post s'efface.
+  const plein = (e: Element) => !!e.decor && !!e.degrade && e.x <= 0.01 && e.x + e.w >= 0.99 && e.y <= 0.01 && e.y + e.h >= 0.99
+  const fondsDeDroite = reste.filter(plein)
+  const poses = poser(tete.filter(e => !(recopiable && aRecopier(e)) && !(fondsDeDroite.length && plein(e))), panneau("post", 0, PART_DE_LA_TETE), "", new Set())
+  // Ce qui s'efface emporte ce qu'il portait (les trous du fromage de Fromager restaient en l'air).
+  const effaces = poses.filter(aCheval)
+  const dans = (e: Element, b: Element) => e.decor && e.x + e.w / 2 >= b.x && e.x + e.w / 2 <= b.x + b.w && e.y + e.h / 2 >= b.y && e.y + e.h / 2 <= b.y + b.h && e.w * e.h < b.w * b.h
+  const gauche0 = poses.filter(e => !aCheval(e) && !effaces.some(b => dans(e, b)))
+  const idsRecopies = new Set(reste.filter(aRecopier).map(e => e.id))
+  const droite0 = poser(reste, panneau("carre", PART_DE_LA_TETE, 1 - PART_DE_LA_TETE), "_d", new Set(gauche0.map(e => e.id)))
+  const fonds = droite0.filter((e, i) => plein(reste[i])).map(e => ({ ...e, x: 0, w: 1 }))
+  const droite = droite0.filter((e, i) => !plein(reste[i]))
+  const recopies = droite0.filter((e, i) => idsRecopies.has(reste[i].id) && !plein(reste[i])).map(e => ({ ...e, id: `${e.id.replace(/_d$/, "")}_g`, x: e.x - (1 - PART_DE_LA_TETE) }))
+  const gauche = [...recopies, ...gauche0]
+  // Le décor de gauche s'arrête à la couture : ce qui débordait du post (un disque, des cercles coupés au bord) serait
+  // passé sous le texte de droite. Un fond plein ouvre le panneau de droite et le coupe net, comme le bord du post.
+  const couture: Element = { id: "d_fond_d", libelle: "Fond du panneau de droite", genre: "cadre", x: PART_DE_LA_TETE, y: 0, w: 1 - PART_DE_LA_TETE, h: 1, fond: "fond", decor: true, verrouille: true }
+  // Tout le décor sous tous les textes : un décor du panneau de droite qui déborde à gauche (les rayons de Quiz) passait
+  // sur le titre, posé avant lui.
+  // Sans rien qui passe la couture, pas de fond à poser : il cacherait le dégradé étendu.
+  const deborde = gauche.some(e => e.decor && e.x + e.w > PART_DE_LA_TETE + 0.002)
+  const sortie = [...fonds, ...gauche.filter(e => e.decor), ...(deborde && !fonds.length ? [couture] : []), ...droite.filter(e => e.decor), ...gauche.filter(e => !e.decor), ...droite.filter(e => !e.decor)]
   // Le corps qui S'AFFICHE, pas celui qui est demandé : une étiquette longue, dans le panneau étroit de gauche, se
   // réduit au rendu pour tenir sur sa ligne (14 px au lieu de 20, mesuré). On compose donc les deux écrans pour de bon.
   const jeu = jeuChoisi(t.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t.polices, opts.policeTitre)
@@ -197,7 +240,10 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // Un texte peut perdre 3 % — jamais au point de passer sous le plancher de lisibilité (H5), qu'il tenait avant.
   for (const [id, c] of a) {
     const v = n.get(id) ?? Infinity
-    if (v < c * TOLERANCE_EN_DEUX || (v < PLANCHER_INFO - 0.5 && v < c * 0.999)) return null
+    // Une ligne de liste (jour, heure, plat, prix, soirée d'un programme) ne perd RIEN (v725) : c'est la règle de la
+    // meilleure des deux (v582) ; les colonnes du menu et du programme les écrivaient plus gros, elles restent.
+    const tolerance = /^[hlp]\d_/.test(id) ? 0.999 : TOLERANCE_EN_DEUX
+    if (v < c * tolerance || (v < PLANCHER_INFO - 0.5 && v < c * 0.999)) return null
   }
   const titre = [...a.keys()].find(id => TITRE_EN_DEUX.test(id) && id !== "surtitre") ?? [...a.keys()].find(id => TITRE_EN_DEUX.test(id))
   if (!titre || (n.get(titre) ?? 0) < (a.get(titre) ?? Infinity) * GAIN_DU_TITRE_EN_DEUX) return null

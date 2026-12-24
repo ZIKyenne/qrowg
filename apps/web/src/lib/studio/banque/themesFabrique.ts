@@ -321,6 +321,7 @@ const patchwork: Theme = {
 // Un papier peint Régence : des rayures vert d'eau, un cartouche crème au centre cerclé d'un double filet bronze.
 const regence: Theme = {
   id: "regence", nom: "Régence", ambiance: "Élégant",
+  ecranEnDeux: false, // v725 : les rayures verticales couvrent tout le fond : le post les amincit, elles ne se raccordent pas
   description: "Un papier peint Régence : de larges rayures vert d'eau, un cartouche crème au centre, cerclé d'un double filet bronze.",
   pourQui: "Salons de thé, pâtisseries fines, hôtels particuliers, tapissiers, antiquaires et boutiques de décoration",
   palette: { fond: "#DDEBE3", surface: "#FBF8F1", texte: "#22302A", primaire: "#6B4F1D", accent: "#B08D3C", discret: "#4E5B54" },

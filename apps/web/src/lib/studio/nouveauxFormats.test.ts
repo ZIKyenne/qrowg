@@ -8,7 +8,7 @@ import { MODELES, sceneDuProjet, ecransDu } from "./modeles"
 import { FORMATS, FORMAT_IDS, PAPIERS, PAPIER_IDS, estUnPapier, controlesDeScene } from "./scene"
 import { identiteDeLaPage } from "./identite"
 import { THEMES } from "./banque"
-import { placesDePhoto } from "./banque/composition"
+import { placesDePhoto, PART_DE_LA_TETE } from "./banque/composition"
 import { FORMATS_PAR_DEFAUT, USAGES_STUDIO, preferencesLues } from "./preferences"
 import { SUPPORTS_PAR_FORMAT, LIBELLE_SUPPORT, nomDeFichier, supportsAttendus } from "./projets"
 import { formatsDansLOrdre, nomDuFormat } from "./parcours"
@@ -41,6 +41,8 @@ describe("le carré et l'écran 16:9", () => {
         const ctx = `${m.id}/écran ${e}`
         expect({ w: p.w, h: p.h }, ctx).toEqual({ w: 1920, h: 1080 })
         const tc = c.elements.filter(x => x.genre === "texte"), tp = p.elements.filter(x => x.genre === "texte")
+        // H2 (v725) : l'écran en deux recompose la tête à gauche et le reste à droite ; son détail est gardé par ecranEnDeux.test.
+        if (tp.some(x => /^(titre|periode|citation|surtitre)$/.test(x.id) && x.lignes.length && x.x + x.w <= 1920 * PART_DE_LA_TETE + 1)) continue
         // Une liste longue (menu v579, horaires v581) passe sur deux colonnes qui débordent du carré : l'écran n'est
         // plus le carré posé tel quel. Mêmes textes, tous dans l'écran ; le détail est gardé par menuEcran et horairesEcran.
         // Un programme (v588) pose ses soirées côte à côte : même règle, détail gardé par programmeEcran.

@@ -257,6 +257,7 @@ const glitch: Theme = {
 // Une grille de tuiles arrondies : la grande tuile blanche porte l'annonce, trois petites la suivent en pied.
 const bento: Theme = {
   id: "bento", nom: "Bento", ambiance: "Minimal",
+  ecranEnDeux: false, // v725 : les tuiles du bas appartiennent à la carte, elles ne se recopient pas d'un panneau à l'autre
   description: "Une grille de tuiles arrondies, comme un écran bien rangé : la grande tuile blanche porte l'annonce, trois petites la suivent en pied.",
   pourQui: "Boutiques en ligne, cantines du midi, salles de sport, coworkings, opticiens, magasins high-tech et pharmacies",
   palette: { fond: "#ECEAE4", surface: "#FFFFFF", texte: "#17171A", primaire: "#3048C9", accent: "#F2A516", discret: "#55555C" },
