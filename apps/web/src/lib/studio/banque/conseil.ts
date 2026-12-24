@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Voisinage (v806).
+  { pour: "les kiosques", motif: /\b(kiosques?|marchands? de journaux|maisons? de la presse|relais presse|journaux)\b/, styles: ["kiosque", "gazette", "presse"] },
+  { pour: "les professeurs de piano", motif: /\b(cours de piano|professeurs? de piano|accordeurs?|magasins? de pianos?)\b/, styles: ["piano", "partition", "editorial"] },
+  { pour: "les cours de chant", motif: /\b(cours de chant|coachs? vocaux?|coach vocal|studios? d'enregistrement|technique vocale)\b/, styles: ["micro", "karaoke", "jazz"] },
+  { pour: "la garde d'enfants", motif: /\b(gardes? d'enfants|assistantes? maternelles?|nounous?|baby-?sitt\w*)\b/, styles: ["doudou", "berceau", "comptine"] },
+  { pour: "l'aide à domicile", motif: /\b(auxiliaires? de vie|services? aux seniors|portage de repas|maintien a domicile)\b/, styles: ["pantoufle", "tendresse", "theiere"] },
+  { pour: "le paintball", motif: /\b(paintball|airsoft)\b/, styles: ["eclaboussure", "chantier", "arcade"] },
+  { pour: "les fermes pédagogiques", motif: /\b(chevrer\w*|chevres?|chevreaux?|fromages? de chevre)\b/, styles: ["chevre", "bassecour", "terroir"] },
+  { pour: "les dépôts-ventes", motif: /\b(depots?-ventes?|depots? ventes?|vide-?dressings?|boutiques? solidaires?|trocs?)\b/, styles: ["portant", "degriffe", "kraft"] },
   // La collection Cérémonies (v804).
   { pour: "les alliances", motif: /\b(alliances?|bagues? de fiancailles|fiancailles)\b/, styles: ["alliance", "marbre", "monogramme"] },
   { pour: "les pièces montées", motif: /\b(pieces? montees?|wedding cakes?|gateaux? de mariage|croquembouches?)\b/, styles: ["piecemontee", "dragee", "regence"] },
