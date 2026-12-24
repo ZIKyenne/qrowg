@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Gourmandises (v786).
+  { pour: "les cupcakes", motif: /\b(cupcakes?|cake ?design\w*|layer ?cakes?|gateaux? d'anniversaire)\b/, styles: ["cupcake", "dragee", "ballons"] },
+  { pour: "les cookies", motif: /\b(cookies?|biscuiteries?|biscuits? artisanaux)\b/, styles: ["cookie", "kraft", "brunch"] },
+  { pour: "les nougats", motif: /\b(nougat\w*|calissons?|pains? d'epices?)\b/, styles: ["nougat", "dragee", "terroir"] },
+  { pour: "les bagels", motif: /\b(bagels?|delis?|sandwicheries?)\b/, styles: ["bagel", "brunch", "metro"] },
+  { pour: "les hot-dogs", motif: /\b(hot-?dogs?|hot dogs?)\b/, styles: ["hotdog", "diner", "snack"] },
+  { pour: "le fish and chips", motif: /\b(fish ?(and|&|n) ?chips|baraques? a frites|cornets? de frites)/, styles: ["cornet", "maree", "snack"] },
+  { pour: "les burritos", motif: /\b(burritos?|quesadillas?|tex-?mex|nachos)\b/, styles: ["burrito", "fiesta", "pop"] },
+  { pour: "les bars à whisky", motif: /\b(whiske?y\w*|single ?malts?|bars? a whisky|spiritueux|bourbons?)\b/, styles: ["whisky", "cuivre", "palace"] },
   // La collection Confiance (v784).
   { pour: "les pompes funèbres", motif: /\b(pompes? funebres?|funerai\w*|obseques|marbreries? funeraires?|contrats? obseques)\b/, styles: ["hommage", "zen", "editorial"] },
   { pour: "les traducteurs", motif: /\b(traduct\w*|interpret(e|es|ariat)|traductions? assermentees?|sous-?titrage)\b/, styles: ["interprete", "suisse", "editorial"] },
