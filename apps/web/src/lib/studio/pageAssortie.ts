@@ -22,6 +22,7 @@ const ASSORTIS = [
   "shaker", "skyline", "sousbock", "zinc", "planche", "petanque", "babyfoot", "presse",
   "lavande", "colombage", "pommier", "volcan", "maquis", "camargue", "beffroi", "calanque",
   "chapiteau", "aquarium", "prises", "trampoline", "canopee", "bassecour", "pagaie", "des",
+  "tuile", "vitre", "parquet", "carreau", "haie", "carton", "cheminee", "boulon",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */

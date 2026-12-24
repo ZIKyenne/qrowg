@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent trente-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1242,6 +1242,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F7F2FF", muted: "#D2C8E8",
     border: "rgba(255,209,102,0.22)",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_tuile: {
+    name: "Tuile", category: "QRowg Signature", emoji: "🏠", tags: ["signature","couvreur","toiture","charpente","terre cuite","assorti studio"],
+    bg: "#F5E8DC", surface: "#FFF9F3", primary: "#9A3412", accent: "#1F4E5F",
+    text: "#2A1710", muted: "#5C4636",
+    border: "rgba(154,52,18,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_vitre: {
+    name: "Vitre", category: "QRowg Signature", emoji: "🪟", tags: ["signature","vitrier","fenêtres","vérandas","gris-bleu","assorti studio"],
+    bg: "#EDF2F5", surface: "#FFFFFF", primary: "#1D5C7A", accent: "#A84A1A",
+    text: "#14232E", muted: "#45555F",
+    border: "rgba(29,92,122,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_parquet: {
+    name: "Parquet", category: "QRowg Signature", emoji: "🪵", tags: ["signature","parqueteur","sols","ponçage","chêne","assorti studio"],
+    bg: "#F4EADD", surface: "#FCF7F0", primary: "#7A4A1E", accent: "#2F5D50",
+    text: "#2B1C10", muted: "#5A4632",
+    border: "rgba(122,74,30,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_carreau: {
+    name: "Carreau", category: "QRowg Signature", emoji: "🧱", tags: ["signature","carreleur","salle de bain","faïence","vert d'eau","assorti studio"],
+    bg: "#E7F0EC", surface: "#FFFFFF", primary: "#1F6F6B", accent: "#B8452E",
+    text: "#1B2A2A", muted: "#44524F",
+    border: "rgba(31,111,107,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_haie: {
+    name: "Haie", category: "QRowg Signature", emoji: "🌳", tags: ["signature","paysagiste","jardinier","élagage","vert tendre","assorti studio"],
+    bg: "#EBF2E5", surface: "#F9FCF5", primary: "#2F6B2A", accent: "#A3461C",
+    text: "#1C2B17", muted: "#4A5A42",
+    border: "rgba(47,107,42,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_carton: {
+    name: "Carton", category: "QRowg Signature", emoji: "📦", tags: ["signature","déménageur","garde-meubles","stockage","sable","assorti studio"],
+    bg: "#F1E7D6", surface: "#FBF6EC", primary: "#7A4E15", accent: "#1E4E8C",
+    text: "#2A2117", muted: "#5A4A38",
+    border: "rgba(122,78,21,0.2)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cheminee: {
+    name: "Cheminée", category: "QRowg Signature", emoji: "🔥", tags: ["signature","ramoneur","poêles","cheminées","noir de suie","assorti studio"],
+    bg: "#1D1A19", surface: "#2B2725", primary: "#F2A65A", accent: "#EBA58E",
+    text: "#F6EFE6", muted: "#C8BDB2",
+    border: "rgba(242,166,90,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_boulon: {
+    name: "Boulon", category: "QRowg Signature", emoji: "🔩", tags: ["signature","quincaillerie","bricolage","outillage","gris acier","assorti studio"],
+    bg: "#E4E7EA", surface: "#F7F8F9", primary: "#2B4C7E", accent: "#B4361E",
+    text: "#16191D", muted: "#495058",
+    border: "rgba(43,76,126,0.2)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
     bgMode: "solid",
   },
 }
