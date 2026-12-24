@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Soins doux (v774).
+  { pour: "les psychologues", motif: /\b(psycholog\w*|psychotherap\w*|psychanalys\w*|psychiatr\w*)\b/, styles: ["divan", "aurore", "zen"] },
+  { pour: "l'hypnose", motif: /\b(hypno\w*)\b/, styles: ["spirale", "minuit", "aurore"] },
+  { pour: "la réflexologie", motif: /\b(reflexolog\w*|shiatsu|massages? des pieds)\b/, styles: ["empreinte", "zen", "salon"] },
+  { pour: "les diététiciennes", motif: /\b(dieteti\w*|nutritionnist\w*|reequilibrage alimentaire)\b/, styles: ["assiette", "jardin", "pouls"] },
+  { pour: "les sages-femmes", motif: /\b(sages?-femmes?|preparation a la naissance|doulas?|allaitement|maternites?)\b/, styles: ["berceau", "comptine", "dragee"] },
+  { pour: "les orthophonistes", motif: /\b(orthophon\w*|logoped\w*|begaiement)\b/, styles: ["bulle", "cartable", "onde"] },
+  { pour: "l'art-thérapie", motif: /\b(art-?therap\w*|therapie par l'art|musicotherap\w*)\b/, styles: ["pastel", "aquarelle", "jardin"] },
+  { pour: "la médiation familiale", motif: /\b(mediat\w* familia\w*|conseill\w* conjuga\w*|therapies? de couples?|therapeutes? familia\w*|coachs? parenta\w*)\b/, styles: ["galet", "zen", "aurore"] },
   // La collection Proximité (v771).
   { pour: "les ateliers de couture", motif: /\b(couturi\w*|ateliers? de couture|cours de couture|tricot\w*|crochet|laines? a tricoter|boutiques? de laine)\b/, styles: ["bobine", "metre", "calepin"] },
   { pour: "les encadreurs", motif: /\b(encadreurs?|encadrement|dorure|doreurs?)\b/, styles: ["moulure", "galerie", "editorial"] },
