@@ -980,7 +980,7 @@ Rangé par valeur pour un gérant, de la plus forte à la plus faible. Chacun de
 
 
 
-**L3 — Comparer deux styles.** *(M)* Avant/après en glissant, ou deux styles côte à côte sur la même annonce.
+**L3 — Comparer deux styles.** *(M)* — **fait, v741** (côte à côte pendant l'essai, pas en glissant) Avant/après en glissant, ou deux styles côte à côte sur la même annonce.
 
 
 

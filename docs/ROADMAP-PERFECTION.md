@@ -501,6 +501,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v740 — L1, L2, L6 : voir ce qu'on a fabriqué (24 déc.).** Dans l'éditeur, « Voir tous les visuels » ouvre une planche où chaque format de l'annonce est posé à la même hauteur, en grand ; toucher un visuel l'ouvre seul. La règle de mise en page est pure et testée sur cinq largeurs (`lib/studio/planche.ts`) : une rangée trop large se resserre, l'écran 16:9 seul sur un téléphone prend toute la largeur. Dans l'aperçu agrandi, « Voir en situation » pose la story dans un téléphone avec les bandeaux d'Instagram, le post dans le fil, l'affiche scotchée au mur et l'écran dans sa télévision (`EnSituation.tsx`, du CSS et les icônes déjà présentes, aucune image). Le même aperçu se zoome (1×, 2×, 3×, ou double-clic) dans une vue qui défile, et le fichier prêt s'y télécharge ou s'y partage sans repasser par l'onglet Publier ; une annonce à relire n'y offre rien. Relu sur une capture : planche, téléphone, fil, mur, écran.
 
+**v741 — L3, comparer deux styles (24 déc.).** Pendant l'essai d'un style, « Comparer avec l'actuel » ouvre côte à côte l'actuel (avec ses retouches) et l'essai, au même format, à la même taille, sur la même annonce ; « Garder l'actuel » ou « Prendre ce style » tranchent depuis cette fenêtre. Le même jour, l'essai lourd `rendreFichier` a été rejoué après les lots v730-v740 : 268 tests sur 268 (28 min).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
