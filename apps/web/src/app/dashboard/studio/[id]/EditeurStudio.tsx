@@ -127,6 +127,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const [enSituation, setEnSituation] = useState(false)
   // L6 : le visuel agrandi se zoome (1×, 2×, 3×), et se défile dans sa fenêtre.
   const [zoom, setZoom] = useState(1)
+  // L3 : pendant l'essai d'un style, les deux côte à côte sur la même annonce.
+  const [comparer, setComparer] = useState(false)
   // P2.2 : « Prévoir pour… » ouvert, et le jour en cours de choix.
   const [prevoir, setPrevoir] = useState(false)
   const [jourPrevu, setJourPrevu] = useState("")
@@ -625,6 +627,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       )}
       {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
+      {versModele && <Button size="sm" variant="secondary" onClick={() => setComparer(true)} aria-haspopup="dialog" data-comparer>Comparer avec l&apos;actuel</Button>}
       {alertes.map(a => <p key={a.element + a.phrase} role="status" style={{ margin: 0, maxWidth: largeurApercu, fontSize: 13, color: a.niveau === "bloquant" ? "var(--danger)" : "var(--warning)" }}>{a.phrase}</p>)}
     </div>
   )
@@ -692,6 +695,30 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   )
 
   const nomEssaye = versModele ? (modele(versModele, depart.usage)?.nom ?? "") : ""
+  // L3 : l'actuel (avec ses retouches) à gauche, l'essai à droite, au même format, à la même taille.
+  const largeurComparee = (() => {
+    const W = mobile ? ecran - 32 : Math.min(960, ecran - 96)
+    const parLargeur = Math.floor((W - 12) / 2)
+    const parHauteur = Math.floor(((hauteur - (mobile ? 230 : 280)) * FORMATS[format].w) / FORMATS[format].h)
+    return Math.max(100, Math.min(parLargeur, parHauteur))
+  })()
+  const fenetreComparee = comparer && versModele && (
+    <Modal open onClose={() => setComparer(false)} title={`L'actuel ou « ${nomEssaye} » ?`} maxWidth={largeurComparee * 2 + 12 + 48}
+      footer={<span style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", width: "100%" }}>
+        <Button variant="ghost" disabled={enCours === "modele"} onClick={() => { setVersModele(null); setComparer(false) }}>Garder l&apos;actuel</Button>
+        <Button data-prendre-compare loading={enCours === "modele"} onClick={() => { void confirmerModele().then(() => setComparer(false)) }}>Prendre ce style</Button>
+      </span>}>
+      <div data-comparaison style={{ display: "flex", gap: 12, justifyContent: "center", alignItems: "flex-start" }}>
+        {[{ cle: "actuel", nom: `Actuel · ${modeleCourant.nom}`, scene: sceneDuProjet(modeleCourant, modeleCourant.formats.includes(format) ? format : modeleCourant.formats[0], faitsVus, depart.identite, local.retouches, { ecran: ecranCourant, aConfirmer: serveur.a_confirmer }) },
+          { cle: "essai", nom: `Essai · ${nomEssaye}`, scene }].map(x => (
+          <figure key={x.cle} data-compare={x.cle} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
+            <div style={{ borderRadius: 6, overflow: "hidden", boxShadow: "0 6px 24px rgba(0,0,0,0.35)" }}><RenduScene scene={x.scene} largeur={largeurComparee} polices={POLICES_APERCU} /></div>
+            <figcaption style={{ fontSize: 13, color: x.cle === "essai" ? "var(--gold, #C9A84C)" : MUTED, textAlign: "center" }}>{x.nom}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </Modal>
+  )
   const fenetreDuStyle = (
     <Modal open={!!questionDuStyle} onClose={() => { if (enCours !== "modele") setQuestionDuStyle(null) }} title={`Garder le style « ${nomEssaye} » ?`}
       footer={<>
@@ -794,6 +821,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}</div>
         {fenetreAgrandie}
         {fenetrePlanche}
+        {fenetreComparee}
         {fenetreDuStyle}
         {fenetreAlcool}
         {actions && !clavier && (
@@ -820,6 +848,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       </div>
       {fenetreAgrandie}
       {fenetrePlanche}
+      {fenetreComparee}
       {fenetreDuStyle}
       {fenetreAlcool}
     </div>

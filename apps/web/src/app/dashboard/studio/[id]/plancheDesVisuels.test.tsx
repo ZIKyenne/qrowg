@@ -94,3 +94,22 @@ describe("L2 et L6 — l'aperçu agrandi", () => {
     expect(document.querySelector("[data-agrandi-telecharger]")).toBeNull()
   })
 })
+
+describe("L3 — comparer deux styles", () => {
+  it("pendant l'essai, « Comparer avec l'actuel » montre les deux côte à côte, à la même taille ; « Garder l'actuel » clôt l'essai", async () => {
+    await monter("pret")
+    expect(bouton("Comparer avec l'actuel"), "rien à comparer hors essai").toBeFalsy()
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Style"))
+    await cliquer(bouton("Changer de style"))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="radio"]')].find(b => b.getAttribute("aria-checked") === "false"))
+    await cliquer(bouton("Comparer avec l'actuel"))
+    const figures = [...document.querySelectorAll<HTMLElement>("[data-comparaison] [data-compare]")]
+    expect(figures.map(f => f.getAttribute("data-compare"))).toEqual(["actuel", "essai"])
+    const [a, e] = figures.map(f => f.querySelector<HTMLElement>("figure > div > div")!)
+    expect(a.style.width).toBe(e.style.width)
+    expect(figures[0].textContent).not.toBe(figures[1].textContent)
+    await cliquer([...document.querySelectorAll<HTMLElement>('[role="dialog"] button')].find(b => b.textContent?.trim() === "Garder l'actuel"))
+    expect(document.querySelector("[data-comparaison]")).toBeNull()
+    expect(bouton("Comparer avec l'actuel")).toBeFalsy()
+  })
+})
