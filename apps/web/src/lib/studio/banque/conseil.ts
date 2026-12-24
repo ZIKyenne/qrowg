@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Établi (v778).
+  { pour: "les luthiers", motif: /\b(luthi\w*|lutheri\w*|guitares?|reparations? d'instruments?|instruments? de musique)\b/, styles: ["luth", "partition", "jazz"] },
+  { pour: "les ébénistes", motif: /\b(ebenist\w*|marquet\w*|restaurat\w* de meubles?|meubles? sur mesure|tourneurs? sur bois)\b/, styles: ["rabot", "parquet", "atelier"] },
+  { pour: "les tapissiers", motif: /\b(tapissi\w*|refection de (fauteuils?|sieges?|canapes?)|garnissage)\b/, styles: ["fauteuil", "regence", "velours"] },
+  { pour: "les relieurs", motif: /\b(relieurs?|reliures?|restauration de livres|papeteries? d'art)\b/, styles: ["reliure", "editorial", "calepin"] },
+  { pour: "les ferronniers", motif: /\b(ferronn\w*|forgerons?|coutel\w*|metalliers?|marechal?-ferrants?|stages? de forge)\b/, styles: ["enclume", "boulon", "beton"] },
+  { pour: "les bougies artisanales", motif: /\b(bougies?|cierg\w*|fondants? parfumes?|parfums? d'interieur)\b/, styles: ["bougie", "miel", "salon"] },
+  { pour: "les maroquiniers", motif: /\b(maroquin\w*|travail du cuir|articles? (de|en) cuir|sacs? en cuir|ateliers? du cuir)\b/, styles: ["maroquin", "monogramme", "velours"] },
+  { pour: "les vanniers", motif: /\b(vanni\w*|vanneri\w*|osier|paniers? garnis|paniers? en osier)\b/, styles: ["panier", "terroir", "kraft"] },
   // La collection En route (v776).
   { pour: "les auberges de jeunesse", motif: /\b(auberges? de jeunesse|hostels?|dortoirs?)\b/, styles: ["couchette", "carte-postale", "bivouac"] },
   { pour: "les sorties en mer", motif: /\b(croisieres?|sorties? en mer|locations? de bateaux|permis (bateau|cotier)|bateaux?-ecoles?|ports? de plaisance|capitainerie|voiliers?)\b/, styles: ["bouee", "maree", "mariniere"] },
