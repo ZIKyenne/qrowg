@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Comptoirs (v760).
+  { pour: "les nouilles et bouillons", motif: /\b(nouilles?|soba|bouillons?|soupes? du (?:jour|midi))\b/, styles: ["bouillon", "noren", "zen"] },
+  { pour: "les bars à poke et bowls", motif: /\b(pokes?|poke ?bowls?|buddha ?bowls?|bowls?|bars? a salades?|salad ?bars?)\b/, styles: ["poke", "jardin", "suisse"] },
+  { pour: "les pizzas au feu de bois", motif: /\b(four a bois|feu de bois|napolitaines?|napoli\w*|camions? pizza)\b/, styles: ["four", "trattoria", "braise"] },
+  { pour: "les grills orientaux et mezze", motif: /\b(brochett\w*|yakitori|chawarma|shawarma|mezzes?|mezes?|falafels?|houmous)\b/, styles: ["brochette", "egee", "braise"] },
+  { pour: "les cantines et selfs", motif: /\b(cantines? scolaires?|selfs?|restauration (?:collective|scolaire)|restaurants? (?:scolaires?|d.entreprise|inter-?entreprises?|universitaires?)|plateaux?-repas)\b/, styles: ["plateau", "rentree", "calepin"] },
+  { pour: "les thés et tisanes", motif: /\b(tisaner\w*|tisanes?|infusions?|maisons? de the|thes? en vrac|matcha|bars? a the)\b/, styles: ["infusion", "jardin", "zen"] },
+  { pour: "le vrac et le zéro déchet", motif: /\b(vrac|zero dechet|bocal|bocaux|conserver\w*|biocoop)\b/, styles: ["bocal", "kraft", "cagette"] },
+  { pour: "les gaufres et goûters", motif: /\b(gaufr\w*|churros|bubble ?waffles?|gouters?)\b/, styles: ["gaufre", "pop", "forain"] },
   // La collection Métiers (v756).
   { pour: "les apiculteurs", motif: /\b(apicult\w*|miell\w*|miels?|ruchers?|pains? d.epices)\b/, styles: ["miel", "terroir", "fournil"] },
   { pour: "les artisans dépanneurs", motif: /\b(plomb\w*|electricien\w*|electricite generale|serrur\w*|chauffagist\w*|multiservices?|artisans? du batiment)\b/, styles: ["bleu-de-travail", "chantier", "garage"] },

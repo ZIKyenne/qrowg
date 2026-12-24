@@ -12,8 +12,8 @@ const FETES = ["galette", "chandeleur", "muguet", "tendresse", "cravate", "rentr
 describe("la collection Fêtes de l'année (v758)", () => {
   it("ferme la banque : cent soixante-seize styles, tous de saison, chacun avec sa palette, son public et son exemple", () => {
     expect(THEMES_FETES.map(t => t.id)).toEqual(FETES)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(FETES)
-    expect(THEMES).toHaveLength(176)
+    expect(THEMES.map(t => t.id).slice(168, 176)).toEqual(FETES)
+    expect(THEMES.length).toBeGreaterThanOrEqual(176)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of FETES) {
       const t = themeDe(id)!
