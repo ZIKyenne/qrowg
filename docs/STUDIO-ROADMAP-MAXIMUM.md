@@ -690,7 +690,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**F6 — Créer depuis une photo.** *(L, vous)*
+**F6 — Créer depuis une photo.** *(L, vous)* — **fait, v749** (dans « Créer », « Partir d'une photo » pour toute annonce qui porte une photo : importée du téléphone, vue dans l'aperçu, posée à la création avec l'attestation des droits ; sans page aussi. Pas d'écran à part : un bloc facultatif dans la saisie à la main)
 
 - Le geste le plus naturel sur téléphone : « J'ai une photo du plat, fais-moi l'annonce. » L'import existe (`photoImportee.ts`) mais seulement dans l'éditeur. Proposition : une entrée « Partir d'une photo » dans Créer.
 
