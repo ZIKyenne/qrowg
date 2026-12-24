@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les quatre-vingts thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les quatre-vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -829,5 +829,84 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bgMode: "pattern",
     bgPattern: "stars",
     pattern_color: "#1C5D96", pattern_opacity: 0.05, pattern_size: 56,
+  },
+
+  sig_miel: {
+    name: "Miel", category: "QRowg Signature", emoji: "🍯", tags: ["signature","apiculteur","miellerie","épicerie fine","doré","assorti studio"],
+    bg: "#FFF6E0", surface: "#FFFFFF", primary: "#8A5A00", accent: "#9A5F00",
+    text: "#3B2A0E", muted: "#6A5634",
+    border: "rgba(138,90,0,0.20)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_bleu_de_travail: {
+    name: "Bleu de travail", category: "QRowg Signature", emoji: "🧰", tags: ["signature","plombier","électricien","serrurier","artisan","assorti studio"],
+    bg: "#1F3B63", surface: "#1B3459", primary: "#FF9F43", accent: "#FF9F43",
+    text: "#F4F1EA", muted: "#C3CEDF",
+    border: "rgba(255,159,67,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "diagonals",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.03, pattern_size: 12,
+  },
+
+  sig_rayonnage: {
+    name: "Rayonnage", category: "QRowg Signature", emoji: "📚", tags: ["signature","bibliothèque","médiathèque","bouquiniste","ivoire","assorti studio"],
+    bg: "#F8F2E2", surface: "#FFFFFF", primary: "#7A2E2E", accent: "#2F5D62",
+    text: "#2A2420", muted: "#5E554B",
+    border: "rgba(122,46,46,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+
+  sig_flotteur: {
+    name: "Flotteur", category: "QRowg Signature", emoji: "🎣", tags: ["signature","pêche","étang","guinguette","vert d'eau","assorti studio"],
+    bg: "#1F4A44", surface: "#1B423D", primary: "#F2C14E", accent: "#FFB0B2",
+    text: "#F3EEDC", muted: "#C9DAD3",
+    border: "rgba(242,193,78,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "circles",
+    pattern_color: "#FFFFFF", pattern_opacity: 0.04, pattern_size: 56,
+  },
+
+  sig_quadri: {
+    name: "Quadri", category: "QRowg Signature", emoji: "🖨️", tags: ["signature","imprimerie","graphiste","reprographie","CMJN","assorti studio"],
+    bg: "#FAFAF7", surface: "#FFFFFF", primary: "#C2185B", accent: "#007580",
+    text: "#161616", muted: "#555550",
+    border: "rgba(22,22,22,0.16)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "grid",
+    pattern_color: "#161616", pattern_opacity: 0.03, pattern_size: 32,
+  },
+
+  sig_pouls: {
+    name: "Pouls", category: "QRowg Signature", emoji: "🩺", tags: ["signature","kiné","ostéopathe","cabinet médical","bleu-vert","assorti studio"],
+    bg: "#EEF7F6", surface: "#FFFFFF", primary: "#0E6E73", accent: "#C93A4A",
+    text: "#0F2E33", muted: "#3D5A5E",
+    border: "rgba(14,110,115,0.18)",
+    fontDisplay: "DM Sans", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_argile: {
+    name: "Argile", category: "QRowg Signature", emoji: "🏺", tags: ["signature","céramique","poterie","artisanat","terre cuite","assorti studio"],
+    bg: "#F1E2D3", surface: "#FAF3EC", primary: "#9C4221", accent: "#3F6B5C",
+    text: "#3A2418", muted: "#6B5244",
+    border: "rgba(156,66,33,0.20)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+    effect_noise: true, noise_opacity: 4,
+  },
+
+  sig_souffle: {
+    name: "Souffle", category: "QRowg Signature", emoji: "🧘", tags: ["signature","qi gong","yoga","méditation","sauge","assorti studio"],
+    bg: "#EEF1E8", surface: "#FAFBF7", primary: "#4F6B3A", accent: "#A8512F",
+    text: "#24301F", muted: "#56604E",
+    border: "rgba(79,107,58,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
   },
 }
