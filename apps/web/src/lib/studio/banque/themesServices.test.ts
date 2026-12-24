@@ -10,10 +10,10 @@ import { EXEMPLES } from "./exemples"
 const SERVICES = ["comptine", "haras", "swell", "auvent", "ring", "etude", "pixel", "patinoire"]
 
 describe("la collection Services (v754)", () => {
-  it("ferme la banque : cent soixante styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
+  it("cent soixante styles jusqu'à elle, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_SERVICES.map(t => t.id)).toEqual(SERVICES)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(SERVICES)
-    expect(THEMES).toHaveLength(160)
+    expect(THEMES.map(t => t.id).slice(152, 160)).toEqual(SERVICES)
+    expect(THEMES.length).toBeGreaterThanOrEqual(160)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of SERVICES) {
       const t = themeDe(id)!

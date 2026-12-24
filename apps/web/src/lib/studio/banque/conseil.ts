@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Métiers (v756).
+  { pour: "les apiculteurs", motif: /\b(apicult\w*|miell\w*|miels?|ruchers?|pains? d.epices)\b/, styles: ["miel", "terroir", "fournil"] },
+  { pour: "les artisans dépanneurs", motif: /\b(plomb\w*|electricien\w*|electricite generale|serrur\w*|chauffagist\w*|multiservices?|artisans? du batiment)\b/, styles: ["bleu-de-travail", "chantier", "garage"] },
+  { pour: "les bibliothèques", motif: /\b(biblioth\w*|mediath\w*|cafes?-lectures?|clubs? de lecture)\b/, styles: ["rayonnage", "editorial", "calepin"] },
+  { pour: "la pêche", motif: /\b(pecheurs?|clubs? de peche|magasins? de peche|peche a la ligne|carpistes?|etangs? de peche|aappma)\b/, styles: ["flotteur", "guinguette", "mariniere"] },
+  { pour: "les imprimeurs et graphistes", motif: /\b(imprimer\w*|imprimeurs?|reprographie|serigraph\w*|graphistes?|agences? de communication)\b/, styles: ["quadri", "riso", "bauhaus"] },
+  { pour: "les cabinets de soins", motif: /\b(kines?|kinesitherap\w*|osteopath\w*|dentist\w*|cabinets? (?:medicaux|medical|dentaires?|infirmiers?)|infirmi\w*|medecins?|maisons? de sante|podolog\w*)\b/, styles: ["pouls", "officine", "suisse"] },
+  { pour: "les céramistes", motif: /\b(ceramiq\w*|ceramist\w*|poteries?|potiers?|modelage|tour de potier)\b/, styles: ["argile", "terrazzo", "kraft"] },
+  { pour: "le qi gong et les retraites", motif: /\b(qi ?gong|tai[ -]?chi|yoga nidra|retraites? de yoga|ashtanga|vinyasa|respiration)\b/, styles: ["souffle", "zen", "aurore"] },
   // La collection Services (v754).
   { pour: "les crèches et l'éveil", motif: /\b(creches?|micro-creches?|assistantes? maternelles?|haltes?-garderies?|eveil musical|bebes?)\b/, styles: ["comptine", "ballons", "sorbet"] },
   { pour: "l'équitation", motif: /\b(equitation|equestres?|poney-?clubs?|poneys?|haras|hippiques?|selleries?|cavaliers?)\b/, styles: ["haras", "chalet", "terroir"] },
