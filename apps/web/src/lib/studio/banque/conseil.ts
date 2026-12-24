@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Compagnons (v792).
+  { pour: "le toilettage", motif: /\b(toilett\w*|toiletteurs?)\b/, styles: ["peigne", "patte", "bulle"] },
+  { pour: "l'éducation canine", motif: /\b(educat\w* canins?|clubs? canins?|comportementalist\w*|agility|cours de chiots|dressage canin)\b/, styles: ["sifflet", "patte", "kraft"] },
+  { pour: "les pensions pour animaux", motif: /\b(pensions? (canines?|felines?|pour animaux|pour chiens|pour chats)|gardes? d'animaux|pet-?sitt\w*|dog-?sitt\w*|promeneurs? de chiens)\b/, styles: ["niche", "patte", "kraft"] },
+  { pour: "les maréchaux-ferrants", motif: /\b(marechal\w*|ferrants?|ferrures?|pareurs?|podologues? equins?)\b/, styles: ["fer", "haras", "enclume"] },
+  { pour: "les oiseaux", motif: /\b(ornitholog\w*|oiselleri\w*|nichoirs?|lpo|graineteri\w*|oiseaux|faune sauvage)\b/, styles: ["nichoir", "jardin", "botanique"] },
+  { pour: "les bars à chats", motif: /\b(bars? a chats|cafes? (a |des )?chats|chatteries?|cat ?cafes?|protection feline|refuges? pour chats)\b/, styles: ["pelote", "patte", "moka"] },
+  { pour: "les nouveaux animaux de compagnie", motif: /\b(nac|terrari\w*|reptiles?|amphibiens?|serpents?|geckos?)\b/, styles: ["terrarium", "aquarium", "patte"] },
+  { pour: "les animaleries", motif: /\b(animaleries?|croquettes?|accessoires pour animaux|epiceries? pour animaux|jardineries? animalieres?)\b/, styles: ["gamelle", "patte", "kraft"] },
   // La collection Clubs (v790).
   { pour: "les écoles de danse", motif: /\b(ecoles? de danse|studios? de danse|cours de danse|ballets?|danse classique|danse contemporaine|barre au sol|danseu\w*)\b/, styles: ["chausson", "regence", "aurore"] },
   { pour: "le tir à l'arc", motif: /\b(tir a l'arc|archers?|archerie|tir sportif|sarbacanes?|stands? de tir)\b/, styles: ["cible", "green", "tribune"] },
