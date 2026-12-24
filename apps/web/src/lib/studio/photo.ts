@@ -1,4 +1,4 @@
-// photo.ts — les photos qu'une création du Studio peut porter.
+// photo.ts — les photos qu'une annonce du Studio peut porter.
 //
 // Le moteur de rendu serveur ne charge aucune ressource distante quelconque :
 // une photo n'est acceptée que si elle est déjà PUBLIÉE sur la page du projet

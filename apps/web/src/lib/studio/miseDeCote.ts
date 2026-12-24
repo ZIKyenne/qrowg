@@ -1,6 +1,6 @@
-// miseDeCote.ts — E7 (décision du 23 déc.) : mettre une création de côté, ou la reprendre.
+// miseDeCote.ts — E7 (décision du 23 déc.) : mettre une annonce de côté, ou la reprendre.
 //
-// Une création mise de côté sort des rappels, de l'écran de la salle et du calendrier ; RIEN n'est supprimé.
+// Une annonce mise de côté sort des rappels, de l'écran de la salle et du calendrier ; RIEN n'est supprimé.
 // Sa version ne change pas (aucune image nouvelle) : ses fichiers prêts le restent. Ses supports encore « à
 // faire » passent « écartés » (raison `creation_ecartee`, moteur.ts) ; la reprendre les fait revenir.
 // Reprise, elle retrouve l'état que ses faits lui donnent (à relire, à confirmer, en désaccord…), pas
@@ -11,7 +11,7 @@ import { etatDuProjet, NON_SUIVIE, type EtatProjet, type Projet } from "./projet
 export const RAISON_MISE_DE_COTE = "creation_ecartee"
 export const RAISON_REPRISE = "creation_reprise"
 
-/** L'état d'une création qu'on met de côté (`deCote`) ou qu'on reprend. */
+/** L'état d'une annonce qu'on met de côté (`deCote`) ou qu'on reprend. */
 export function etatApresMiseDeCote(p: Projet, deCote: boolean): EtatProjet {
   if (deCote) return "ecarte"
   return p.etat === "ecarte" ? etatDuProjet({ ...p, etat: "pret" }) : p.etat

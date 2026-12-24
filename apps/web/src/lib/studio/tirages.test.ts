@@ -81,7 +81,7 @@ describe("K2 — l'annonce supprimée : son QR d'affiche passe en pause, hors qu
     }
   }
 
-  it("lit les QR d'affiche de la création, sans doublon ; table absente → aucun", async () => {
+  it("lit les QR d'affiche de l'annonce, sans doublon ; table absente → aucun", async () => {
     expect(await qrDesTirages(base([{ qr_code_id: "q1" }, { qr_code_id: "q1" }, { qr_code_id: null }, { qr_code_id: "q2" }]), "proj")).toEqual(["q1", "q2"])
     expect(await qrDesTirages(base(null, 0, true), "proj")).toEqual([])
   })

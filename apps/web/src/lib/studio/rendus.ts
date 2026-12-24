@@ -1,6 +1,6 @@
 import "server-only"
 
-// rendus.ts — les fichiers d'une création (J12 : sorti de moteur.ts).
+// rendus.ts — les fichiers d'une annonce (J12 : sorti de moteur.ts).
 //
 //   assurerExport           (projet, version, format, écran) → fichier privé, une fois
 //   assurerExportsDuProjet  tous les fichiers d'une version
@@ -41,7 +41,7 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
   const { data: p } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("id", projetId).maybeSingle()
   if (!p) return { format, ecran, statut: "echec", fichier: null, erreur: "Projet introuvable." }
   const m = modele(p.modele_id, p.usage)
-  if (!m || !m.formats.includes(deScene)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce modèle." }
+  if (!m || !m.formats.includes(deScene)) return { format, ecran, statut: "echec", fichier: null, erreur: "Format indisponible pour ce style." }
   const ecrans = ecransDu(m, deScene, p.faits)
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecrans) return { format, ecran, statut: "echec", fichier: null, erreur: "Cet écran n'existe pas pour cette version." }
   await figerVersion(admin, p)
@@ -108,7 +108,7 @@ export async function assurerExport(admin: Base, projetId: string, format: Fichi
 /**
  * Tous les fichiers d'une version : chaque format retenu, chaque écran. Un échec n'arrête pas les autres.
  * `jusqua` (J1) : instant (ms, horloge réelle) après lequel on ne commence plus de rendu — ce qui reste se
- * prépare à l'ouverture de la création (l'éditeur le fait seul, v524) ou au passage suivant.
+ * prépare à l'ouverture de l'annonce (l'éditeur le fait seul, v524) ou au passage suivant.
  */
 export async function assurerExportsDuProjet(admin: Base, projetId: string, formats: readonly FormatId[], deps: Dependances = {}, opts: { jusqua?: number } = {}): Promise<EtatExport[]> {
   const { data: p } = await admin.from("studio_projets").select("usage, etat, modele_id, faits").eq("id", projetId).maybeSingle()
@@ -140,7 +140,7 @@ export const EXPORT_REPRISE_APRES_MS = 5 * 60_000
 
 /**
  * Reprend les FICHIERS en échec ou abandonnés en cours de rendu, de la version
- * courante de leur création. Sans ça, une création faite à la demande (aucune
+ * courante de leur création. Sans ça, une annonce faite à la demande (aucune
  * tâche de préparation derrière) gardait ses fichiers en échec pour toujours :
  * le filet ne connaissait que les tâches. Borné par `TENTATIVES_MAX`.
  */

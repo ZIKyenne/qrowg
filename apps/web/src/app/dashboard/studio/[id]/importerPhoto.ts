@@ -19,7 +19,7 @@ export type EtapeDImport = "preparation" | "envoi"
 export type SuiviDImport = { etape?: (e: EtapeDImport) => void; signal?: AbortSignal }
 /** Ce dont le choix de photo a besoin — remplaçable par un double au banc d'essai. */
 export type ImportDePhoto = { importer: (f: File, suivi?: SuiviDImport) => Promise<ResultatImport>; precedentes: () => Promise<string[]>
-  /** G7 : retirer une photo importée de la liste — le serveur refuse si une création ou une version la porte. */
+  /** G7 : retirer une photo importée de la liste — le serveur refuse si une annonce ou une version la porte. */
   retirer?: (url: string) => Promise<{ ok: true } | { ok: false; phrase: string }> }
 
 const ANNULE: ResultatImport = { ok: false, phrase: "", annule: true }

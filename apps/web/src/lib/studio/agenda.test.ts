@@ -31,7 +31,7 @@ describe("rappel d'agenda (.ics)", () => {
     expect(pli.split("\r\n").map((l, i) => (i ? l.slice(1) : l)).join("")).toBe(longue)
     expect(replier("COURT")).toBe("COURT")
   })
-  it("porte le lien de la création quand il est donné", () => {
+  it("porte le lien de l'annonce quand il est donné", () => {
     const ics = rappelIcs({ ...base, lien: "https://qrowg.com/dashboard/studio/projet-1" })!
     expect(ics).toContain("URL:https://qrowg.com/dashboard/studio/projet-1\r\n")
   })

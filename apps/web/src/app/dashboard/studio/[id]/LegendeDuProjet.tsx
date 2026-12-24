@@ -1,7 +1,7 @@
 "use client"
 
 // La légende Instagram, modifiable (v525). Sortie d'EditeurStudio.tsx (cliquet
-// de taille des fichiers). Elle fait partie de la création : elle s'enregistre
+// de taille des fichiers). Elle fait partie de l'annonce : elle s'enregistre
 // toute seule, s'annule comme le reste, et c'est elle qui part dans le .zip,
 // l'e-mail récapitulatif et le partage. Les règles (périmée, mention sanitaire,
 // variantes) sont dans lib/studio/legendePerso.

@@ -1,4 +1,4 @@
-// titres.ts — le titre d'une création, le même partout : liste du Studio,
+// titres.ts — le titre d'une annonce, le même partout : liste du Studio,
 // éditeur, récapitulatif par e-mail. Module PUR (sans dépendance au mail : il
 // est importé côté navigateur).
 

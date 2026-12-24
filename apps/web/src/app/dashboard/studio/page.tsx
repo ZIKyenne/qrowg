@@ -42,7 +42,7 @@ export const metadata = { title: "Studio" }
 
 export default async function PageStudio({ searchParams }: { searchParams: Promise<{ page?: string; tout?: string }> }) {
   const { page: pageSuivie, tout } = await searchParams
-  // E2 : 60 créations, les plus récentes ; « Tout afficher » (?tout=1) les lit toutes, 500 au plus.
+  // E2 : 60 annonces, les plus récentes ; « Tout afficher » (?tout=1) les lit toutes, 500 au plus.
   const toutAfficher = tout === "1"
   const e = await espaceStudio()
   if (!e) redirect("/auth/login?redirect=/dashboard/studio")

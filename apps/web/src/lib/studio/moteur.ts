@@ -170,7 +170,7 @@ export async function observerPublication(admin: Base, pageId: string, origine: 
 
 const ISO_JOUR = /^\d{4}-\d{2}-\d{2}$/
 
-/** Les programmes déjà créés pour cette page, avec leur période (fixée à leur création). */
+/** Les programmes déjà créés pour cette page, avec leur période (fixée à leur annonce). */
 async function programmesExistants(admin: Base, userId: string, pageId: string, avecLesEcartes = false): Promise<{ cle: string; periode: Periode }[]> {
   const { data } = await admin.from("studio_projets").select("source_cle, faits, etat").eq("user_id", userId).eq("page_id", pageId).eq("usage", "programme")
   return (data ?? [])
@@ -192,7 +192,7 @@ type ProjetPourSupports = Pick<Projet, "usage" | "faits" | "a_confirmer" | "etat
 /**
  * Les supports suivis d'un projet : créés une fois, jamais réécrits quand ils
  * sont publiés (ils passent « à relire »). Le rappel suit la soirée : son
- * échéance est sa date sûre ; une soirée annulée (ou une création écartée)
+ * échéance est sa date sûre ; une soirée annulée (ou une annonce écartée)
  * sort son rappel de la file active — avec une trace dans l'historique.
  */
 /** Les colonnes d'un support que `assurerSupports` compare (J4 : lues une fois par qui les a déjà). */
@@ -226,7 +226,7 @@ export async function assurerSupports(admin: Base, projetId: string, userId: str
       await admin.from("studio_supports").update({ statut: "a_faire", historique: [...(l.historique ?? []), { statut: "a_faire", raison: "soiree_maintenue", version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", "rappel")
       continue
     }
-    // E7 : une création reprise — ses supports écartés par la mise de côté reviennent « à faire ».
+    // E7 : une annonce reprise — ses supports écartés par la mise de côté reviennent « à faire ».
     if (supportRevient(derniere?.raison, l.statut, projet.etat, annulee && l.support === "rappel")) {
       await admin.from("studio_supports").update({ statut: "a_faire", historique: [...(l.historique ?? []), { statut: "a_faire", raison: RAISON_REPRISE, version, le: quand }].slice(-50) }).eq("projet_id", projetId).eq("support", l.support)
       continue
@@ -450,14 +450,14 @@ export async function preparerALaDemande(admin: Base, pageId: string, now: Date,
   const projets: string[] = []
   const complet = canStudio(await planDe(admin, lu.page.user_id))
   const place = await placeDeLEssai(admin, lu.page.user_id, accesAuStudio(await planDe(admin, lu.page.user_id), env.essai), now)
-  // J1 : toutes les créations sont faites (c'est léger) ; les fichiers, seulement dans le temps donné.
-  // Passé `jusqua`, les créations suivantes attendent leur ouverture pour se préparer (`remis`).
+  // J1 : toutes les annonces sont faites (c'est léger) ; les fichiers, seulement dans le temps donné.
+  // Passé `jusqua`, les annonces suivantes attendent leur ouverture pour se préparer (`remis`).
   let remis = 0
   for (const ch of changements) {
     const id = await materialiser(admin, lu.page.user_id, pageId, ch, src.revision, identite, prefs, faits, place)
     if (!id || projets.includes(id)) continue
     projets.push(id)
-    if (!complet) continue // essai : les fichiers se rendent à l'ouverture de la création
+    if (!complet) continue // essai : les fichiers se rendent à l'ouverture de l'annonce
     if (opts.jusqua !== undefined && Date.now() >= opts.jusqua) { remis++; continue }
     const { data: p } = await admin.from("studio_projets").select("usage").eq("id", id).maybeSingle()
     await assurerExportsDuProjet(admin, id, prefs.formats[p?.usage as keyof Preferences["formats"]] ?? [], deps, { jusqua: opts.jusqua })
@@ -562,7 +562,7 @@ export async function apresPublication(admin: Base, pageId: string, origine: str
 
 export { FORMATS }
 
-/** K3 : en essai, les annonces neuves qui peuvent encore naître (0 l'essai fini) ; à la formule, aucune limite. Lecture en panne : aucune création neuve. */
+/** K3 : en essai, les annonces neuves qui peuvent encore naître (0 l'essai fini) ; à la formule, aucune limite. Lecture en panne : aucune annonce neuve. */
 async function placeDeLEssai(admin: Base, userId: string, acces: Acces, now: Date): Promise<{ reste: number } | undefined> {
   if (acces !== "essai") return undefined
   const lu = await lireLEssai(admin, userId)

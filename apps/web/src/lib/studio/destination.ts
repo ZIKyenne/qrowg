@@ -1,4 +1,4 @@
-// destination.ts — où mène le QR d'une création du Studio (et le lien à copier).
+// destination.ts — où mène le QR d'une annonce du Studio (et le lien à copier).
 //
 // Le QR QRowg de la page (`/q/<code>`, les scans sont comptés) si l'un d'eux
 // mène AUJOURD'HUI à cette page selon le juge du scan (`ouMeneLeScan`) —
@@ -44,7 +44,7 @@ export function destinationDuStudio(appUrl: string, page: { id: string; slug: st
   return { qr: lien, lien, suivi: false }
 }
 
-/** Le QR posé sur une création est-il bien celui que le serveur a calculé ? */
+/** Le QR posé sur une annonce est-il bien celui que le serveur a calculé ? */
 /**
  * Au RENDU : un QR ne s'imprime que s'il mène chez QRowg (même origine que
  * l'application). Quelle que soit la ligne en base, une affiche ne porte jamais

@@ -13,7 +13,7 @@ test("un objet précis ouvre le studio déjà rempli", async ({ page }) => {
   const c = collect(page)
   await page.goto(P({ qr: "abc123", metier: "Restaurant", objectif: "Menu", brand: "Café Lune", message: "Notre carte", cta: "Scannez pour voir la carte", item: "i2" }), { waitUntil: "domcontentloaded" })
   // On est entré dans le studio (retour « Modèles »), sur le support demandé, textes déjà posés.
-  await expect(page.getByRole("button", { name: "Modèles" })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole("button", { name: "Styles" })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText("Notre carte", { exact: false }).first()).toBeVisible()
   await expect(page.getByText("Scannez pour voir la carte", { exact: false }).first()).toBeVisible()
   // Nom du support et récapitulatif « Contenu » : barre latérale desktop uniquement.
@@ -34,7 +34,7 @@ test("sans objet, la bibliothèque arrive pré-filtrée et garde les textes", as
   await page.getByText("Sticker vitrine", { exact: false }).first().click()
   // Le modèle choisi change le look ; les textes de la page restent (16 nov.).
   await page.getByRole("button", { name: /Avis · Étoiles/ }).first().click()
-  await expect(page.getByRole("button", { name: "Modèles" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Styles" })).toBeVisible()
   await expect(page.getByText("Votre avis compte", { exact: false }).first()).toBeVisible({ timeout: 15_000 })
   // Le texte d'appel est GARDÉ dans son champ ; le sticker vitrine ne le dessine
   // pas forcément (choix de mise en page). C'est la conservation qu'on vérifie.

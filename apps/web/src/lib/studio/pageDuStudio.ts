@@ -1,7 +1,7 @@
 import "server-only"
 import { versionDe, pageAffichee } from "@/lib/versionEnLigne"
 
-// pageDuStudio.ts — ce qu'une page apporte à une création : son identité
+// pageDuStudio.ts — ce qu'une page apporte à une annonce : son identité
 // visuelle, ses photos publiées, la destination de son QR.
 //
 // Tout est lu avec le client de la SESSION (RLS) : une page d'un autre espace

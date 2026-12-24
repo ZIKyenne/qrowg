@@ -51,7 +51,7 @@ describe("le brouillon retrouvé dit ce qui diffère (G8)", () => {
 
   it("chaque écart nommé : champs par leur libellé, ce que le serveur écrit en mots, une fois chacun", () => {
     const b = { faits: { ...ecran.faits, titre: "Blind test", prix: "", photo: "b.jpg", photo_droits: "b.jpg", intitule: "Mon quiz" }, retouches: { titre: { x: 4 } }, modele_id: "marée-soiree" }
-    expect(ceQuiDiffere(b, ecran, libelles)).toEqual(["le style", "« Nom de la soirée »", "« Tarif »", "la photo", "le nom de la création", "la mise en page"])
+    expect(ceQuiDiffere(b, ecran, libelles)).toEqual(["le style", "« Nom de la soirée »", "« Tarif »", "la photo", "le nom de l'annonce", "la mise en page"])
   })
 
   it("rien de nommable : aucune liste — et jamais un identifiant de champ", () => {
@@ -60,8 +60,8 @@ describe("le brouillon retrouvé dit ce qui diffère (G8)", () => {
   })
 
   it("la phrase : la liste, puis ce que « Les reprendre » fait de l'écran", () => {
-    expect(phraseDuBrouillon([])).toBe("Des changements non enregistrés existent pour cette création.")
-    expect(phraseDuBrouillon(["« Tarif »"])).toBe("Des changements non enregistrés existent pour cette création : « Tarif ». « Les reprendre » remplace ce qui est à l'écran.")
+    expect(phraseDuBrouillon([])).toBe("Des changements non enregistrés existent pour cette annonce.")
+    expect(phraseDuBrouillon(["« Tarif »"])).toBe("Des changements non enregistrés existent pour cette annonce : « Tarif ». « Les reprendre » remplace ce qui est à l'écran.")
     expect(phraseDuBrouillon(["le style", "« Tarif »", "la photo"])).toMatch(/: le style, « Tarif » et la photo\./)
   })
 })

@@ -42,7 +42,7 @@ describe("galerie : un modèle par style et par annonce", () => {
     expect(modele("inconnu")).toBeNull()
   })
 
-  // Les quatorze modèles d'origine ont été retirés (v520). Une création ou un réglage d'avant
+  // Les quatorze modèles d'origine ont été retirés (v520). Une annonce ou un réglage d'avant
   // garde son ancien identifiant en base : il doit s'ouvrir, dans le style qui le remplace.
   it("un ancien identifiant est lu comme le style qui le remplace, pour la même annonce", () => {
     expect(Object.keys(ANCIENS_MODELES)).toHaveLength(14)

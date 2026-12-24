@@ -7,7 +7,7 @@ describe("causeDeLEchec (G1) : la cause d'un échec, en clair", () => {
   it("les phrases déjà écrites pour le gérant passent telles quelles", () => {
     expect(causeDeLEchec(PHOTO_ILLISIBLE)).toBe(PHOTO_ILLISIBLE)
     expect(causeDeLEchec(REFUS_IMPRIMEUR_EN_ESSAI)).toBe(REFUS_IMPRIMEUR_EN_ESSAI)
-    expect(causeDeLEchec("Format indisponible pour ce modèle.")).toBe("Format indisponible pour ce modèle.")
+    expect(causeDeLEchec("Format indisponible pour ce style.")).toBe("Format indisponible pour ce style.")
   })
 
   it("les messages techniques sont traduits par famille", () => {

@@ -22,7 +22,7 @@ const ORDRE: readonly EtatCherche[] = ["a_verifier", "a_publier", "publie", "de_
 /** Au-delà de ce nombre de créations, la recherche s'affiche (en deçà, tout tient sous les yeux). */
 export const SEUIL_DE_RECHERCHE = 6
 
-/** La place d'une création parmi les quatre états proposés. */
+/** La place d'une annonce parmi les quatre états proposés. */
 export function etatCherche(c: Pick<CreationARetrouver, "etat" | "aFaire">): EtatCherche {
   if (c.etat === "ecarte") return "de_cote"
   if (c.etat !== "pret") return "a_verifier"
@@ -43,7 +43,7 @@ export function texteCherchable(c: CreationARetrouver): string {
 /** Une recherche est-elle en cours ? */
 export const rechercheActive = (r: Recherche) => !!sansAccents(r.texte) || !!r.usage || !!r.etat
 
-/** Les créations qui répondent à la recherche : tous les mots tapés, le type, l'état — dans l'ordre reçu. */
+/** Les annonces qui répondent à la recherche : tous les mots tapés, le type, l'état — dans l'ordre reçu. */
 export function retrouver<T extends CreationARetrouver>(creations: readonly T[], r: Recherche): T[] {
   const mots = sansAccents(r.texte).split(" ").filter(Boolean)
   return creations.filter(c =>
@@ -63,6 +63,6 @@ export function pastilles(creations: readonly CreationARetrouver[]): { types: { 
 
 /** Ce que l'on dit du résultat (lu à l'oreille à chaque frappe, sans voler le focus). */
 export function phraseDuResultat(n: number, total: number): string {
-  if (!n) return "Aucune création ne correspond. Effacez la recherche pour tout revoir."
-  return n === total ? `${n} création${n > 1 ? "s" : ""}` : `${n} sur ${total}`
+  if (!n) return "Aucune annonce ne correspond. Effacez la recherche pour tout revoir."
+  return n === total ? `${n} annonce${n > 1 ? "s" : ""}` : `${n} sur ${total}`
 }

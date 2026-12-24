@@ -79,7 +79,7 @@ export const IDENTITES_DEUX = [{ id: "page-essai", titre: PAGES[0].titre, identi
 
 const PHOTO_DU_BANC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAI0lEQVR4nGO42aSNFVnLxmFFDCNSw9dnJ7Ai/Vg3rGhEagAAJY4RQByhI+wAAAAASUVORK5CYII="
 
-/** Une création ouverte dans l'éditeur, selon le cas demandé. */
+/** Une annonce ouverte dans l'éditeur, selon le cas demandé. */
 // ?cas= : confirmer (défaut) | programme | pret | photo | alcool | perime | conflit | retiree — les états de l'éditeur (spec UX §4 et §6.2).
 export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: ExportVu[]; supports: SupportVu[]; page: PageVue; ecartsPublies?: Record<string, string[]> } {
   const page: PageVue = { titre: "Le Comptoir d'essai", photos: [], lien: "https://qrowg.com/le-comptoir-dessai", publiee: true, suivi: true, qrAJour: true }
@@ -115,7 +115,7 @@ export function casDeLEditeur(cas: string): { projet: ProjetInitial; exports: Ex
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")],
     supports: supports(["story", "post", "rappel"]).map(x => x.support === "story" ? { ...x, statut: "publie", version_publiee: 1 } : x), page,
   }
-  // Une création qui porte une photo (quatre aplats, en données) : pour recadrer et zoomer du doigt.
+  // Une annonce qui porte une photo (quatre aplats, en données) : pour recadrer et zoomer du doigt.
   if (cas === "photo") return {
     projet: base("s2", "soiree", "encadree-soiree", { ...FAITS.s2, photo: PHOTO_DU_BANC, photo_droits: PHOTO_DU_BANC }),
     exports: [ex("story", "pret"), ex("post", "pret"), ex("rappel", "pret")], supports: supports(["story", "post", "rappel"]), page,

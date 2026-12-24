@@ -1,6 +1,6 @@
 // entonnoir.ts — M3 (v670) : le parcours, semaine par semaine.
 //
-// Une création entre dans la semaine de son PREMIER visuel préparé (export réussi), puis on regarde si
+// Une annonce entre dans la semaine de son PREMIER visuel préparé (export réussi), puis on regarde si
 // un de ses fichiers a été récupéré et si un support a été déclaré publié — à n'importe quel moment de la
 // fenêtre lue. Une cohorte par semaine, donc : la dernière semaine est forcément incomplète (ses créations
 // ont eu moins de temps). « Publié » reste une déclaration du gérant, pas une preuve.

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 //
 // Étape 2, point 4 — la légende modifiable, jouée dans son composant monté :
-// ce que le gérant tape devient un fait de la création (donc enregistré et
+// ce que le gérant tape devient un fait de l'annonce (donc enregistré et
 // annulable comme le reste), et ce qui est copié est ce qui partira.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
@@ -56,7 +56,7 @@ describe("la légende modifiable (étape 2, point 4)", () => {
     expect(lu.textContent).toMatch(/^11 signes sur \d+$/)
     expect(lu.previousElementSibling!.getAttribute("aria-hidden")).toBe("true")
   })
-  it("ce qu'il tape devient un fait de la création, et c'est ce qui est copié", async () => {
+  it("ce qu'il tape devient un fait de l'annonce, et c'est ce qui est copié", async () => {
     await monter()
     await taper("Ce samedi, on ressort les vinyles.")
     expect(faits.legende).toBe("Ce samedi, on ressort les vinyles.")

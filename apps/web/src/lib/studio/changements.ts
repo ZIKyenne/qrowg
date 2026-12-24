@@ -3,7 +3,7 @@
 // Entrée : les faits de la révision traitée précédemment, et ceux de la page
 // telle qu'elle vient d'être publiée. Sortie : les faits « identifiés » (chaque
 // fermeture, chaque soirée garde sa clé d'une révision à l'autre) et la liste
-// des changements qui méritent une création.
+// des changements qui méritent une annonce.
 //
 // Règles :
 //  · première observation d'une page (aucune révision connue) : on enregistre

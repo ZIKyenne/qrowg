@@ -240,7 +240,7 @@ describe("une copie par geste (v597)", () => {
     await cliquer(bouton(/^\s*Style\s*$/))
     let rendre: (v: unknown) => void = () => {}
     actions.dupliquer.mockImplementationOnce(() => new Promise(r => { rendre = r }))
-    const dupliquer = () => bouton("Dupliquer cette création")!
+    const dupliquer = () => bouton("Dupliquer cette annonce")!
     await cliquer(dupliquer())
     await cliquer(dupliquer())
     expect(actions.dupliquer).toHaveBeenCalledTimes(1)
@@ -278,14 +278,14 @@ describe("au retour du réseau, l'enregistrement repart seul (v602)", () => {
 })
 
 describe("un geste à la fois (v604)", () => {
-  it("deux touchers sur « C'est publié » pendant l'envoi : une seule déclaration, et le bouton attend", async () => {
+  it("deux touchers sur « Marquer comme publié » pendant l'envoi : une seule déclaration, et le bouton attend", async () => {
     await monter()
     await act(async () => { [...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier")!.click() }); await images()
     let rendre: (v: unknown) => void = () => {}
     actions.support.mockImplementationOnce(() => new Promise(r => { rendre = r }))
-    const publie = () => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => /^C'est (publié|affiché|à l'écran)$/.test(b.textContent?.trim() ?? ""))
+    const publie = () => [...hote.querySelectorAll<HTMLButtonElement>("button")].find(b => /^Marquer comme (publié|affiché)$/.test(b.textContent?.trim() ?? ""))
     const b = publie()
-    expect(b, "un bouton « C'est publié » est à l'écran").toBeTruthy()
+    expect(b, "un bouton « Marquer comme publié » est à l'écran").toBeTruthy()
     await cliquer(b)
     const attend = [...hote.querySelectorAll<HTMLButtonElement>("button")].filter(x => x.getAttribute("aria-busy") === "true")
     expect(attend.length, "le bouton touché attend").toBe(1)

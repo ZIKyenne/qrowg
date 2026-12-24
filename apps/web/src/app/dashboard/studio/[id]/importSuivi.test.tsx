@@ -105,10 +105,10 @@ describe("retirer une photo importée de la liste (G7)", () => {
     expect(hote.querySelector('[aria-label="Photo importée 1"]'), "plus dans la liste").toBeNull()
   })
 
-  it("refusée par le serveur (une création la porte) : la phrase s'affiche, la photo reste", async () => {
-    const onProposee = await monterAvec(async () => ({ ok: false, phrase: "Cette photo sert encore à une création." }))
+  it("refusée par le serveur (une annonce la porte) : la phrase s'affiche, la photo reste", async () => {
+    const onProposee = await monterAvec(async () => ({ ok: false, phrase: "Cette photo sert encore à une annonce." }))
     await act(async () => { bouton()!.click() })
-    expect(hote.querySelector('[role="alert"]')?.textContent).toContain("sert encore à une création")
+    expect(hote.querySelector('[role="alert"]')?.textContent).toContain("sert encore à une annonce")
     expect(onProposee).not.toHaveBeenCalled()
     expect(hote.querySelector('[aria-label="Photo importée 1"]')).not.toBeNull()
   })

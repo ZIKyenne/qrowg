@@ -33,7 +33,7 @@ test.describe("Studio", () => {
     const frise = page.getByRole("navigation", { name: "À venir" })
     await expect(frise.getByRole("link")).toHaveCount(3)
     await expect(frise.getByRole("link").first()).toContainText("Dans 2 j")
-    // Ce qui est à faire n'est pas répété dans la grille dessous (chaque création apparaissait deux fois).
+    // Ce qui est à faire n'est pas répété dans la grille dessous (chaque annonce apparaissait deux fois).
     await expect(page.getByText("Cocktails hivernaux · Ven. 11 déc.", { exact: true })).toHaveCount(1)
     expect(await sansDefilementHorizontal(page)).toBe(false)
     await page.screenshot({ path: `test-results/studio-accueil-${info.project.name}.png`, fullPage: true })
@@ -89,7 +89,7 @@ test.describe("Studio", () => {
 
   test("les onglets s'ouvrent sans défilement horizontal", async ({ page }) => {
     await page.goto("/e2e-harness/studio")
-    for (const nom of ["Créer", "Modèles", "Réglages"]) {
+    for (const nom of ["Créer", "Styles", "Réglages"]) {
       await page.getByRole("tab", { name: nom }).click()
       await expect(page.getByRole("tab", { name: nom })).toHaveAttribute("aria-selected", "true")
       expect(await sansDefilementHorizontal(page), nom).toBe(false)
@@ -112,7 +112,7 @@ test.describe("Studio", () => {
   test("éditeur : une date lue bloque la publication ET le téléchargement, pas l'aperçu (P0.1)", async ({ page }, info) => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer")
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toBeVisible()
-    const publie = page.getByRole("button", { name: "C'est publié" }).first()
+    const publie = page.getByRole("button", { name: "Marquer comme publié" }).first()
     await expect(publie).toBeDisabled()
     // Aucun fichier ne sort tant que la date n'est pas confirmée : pas de lien, pas de .zip ; à la place
     // de « Télécharger », le geste qui débloque (cahier du 11 déc., §1).
@@ -146,9 +146,9 @@ test.describe("Studio", () => {
   test("UX §3 : au retour, l'onglet et la page choisie sont retrouvés", async ({ page }) => {
     await page.goto("/e2e-harness/studio?pages=2")
     await page.getByLabel("Page", { exact: true }).selectOption({ label: "La Cave d'essai" })
-    await page.getByRole("tab", { name: "Modèles" }).click()
+    await page.getByRole("tab", { name: "Styles" }).click()
     await page.reload()
-    await expect(page.getByRole("tab", { name: "Modèles" })).toHaveAttribute("aria-selected", "true")
+    await expect(page.getByRole("tab", { name: "Styles" })).toHaveAttribute("aria-selected", "true")
     await expect(page.getByLabel("Page", { exact: true })).toHaveValue(/.+/)
     expect(await page.getByLabel("Page", { exact: true }).evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("La Cave d'essai")
   })
@@ -158,12 +158,12 @@ test.describe("Studio", () => {
     const choix = page.getByLabel("Page", { exact: true })
     await expect(async () => {
       await choix.selectOption({ label: "La Cave d'essai" })
-      await page.getByRole("tab", { name: "Modèles" }).click()
+      await page.getByRole("tab", { name: "Styles" }).click()
       expect(await page.evaluate(() => sessionStorage.getItem("studio:onglet"))).toBe("modeles")
     }).toPass()
     // Le gérant publie « Le Comptoir d'essai » et suit le lien du Studio.
     await page.goto("/e2e-harness/studio?pages=2&page=page-essai")
-    await expect(page.getByRole("tab", { name: "Créations" })).toHaveAttribute("aria-selected", "true")
+    await expect(page.getByRole("tab", { name: "Annonces" })).toHaveAttribute("aria-selected", "true")
     await expect.poll(() => choix.evaluate((x: HTMLSelectElement) => x.options[x.selectedIndex].text)).toBe("Le Comptoir d'essai")
     // Et c'est désormais ce qui est retenu.
     await page.reload()
@@ -179,12 +179,12 @@ test.describe("Studio", () => {
     expect(await sansDefilementHorizontal(page)).toBe(false)
   })
 
-  test("cahier §5 : le choix « Page » trie aussi les créations, et dit où sont les autres", async ({ page }) => {
+  test("cahier §5 : le choix « Page » trie aussi les annonces, et dit où sont les autres", async ({ page }) => {
     await page.goto("/e2e-harness/studio?pages=2")
     const choix = page.getByLabel("Page", { exact: true })
     await expect(page.getByText("À faire · 4")).toBeVisible()
     await choix.selectOption({ label: "La Cave d'essai" })
-    // Les créations du Comptoir ne se lisent plus sous le nom de la Cave ; elles sont nommées, à un geste.
+    // Les annonces du Comptoir ne se lisent plus sous le nom de la Cave ; elles sont nommées, à un geste.
     await expect(page.getByText("À faire · 4")).toHaveCount(0)
     const note = page.getByRole("note").filter({ hasText: "Créations de « La Cave d'essai » seulement" })
     await expect(note).toBeVisible()
@@ -268,10 +268,10 @@ test.describe("Studio", () => {
 
   test("UX §5 Modèles : le filtre survit ; sur téléphone, un format à la fois dans le détail", async ({ page }, info) => {
     await page.goto("/e2e-harness/studio")
-    await page.getByRole("tab", { name: "Modèles" }).click()
+    await page.getByRole("tab", { name: "Styles" }).click()
     await page.getByRole("button", { name: /^Festif/ }).click()
-    await page.getByRole("tab", { name: "Créations" }).click()
-    await page.getByRole("tab", { name: "Modèles" }).click()
+    await page.getByRole("tab", { name: "Annonces" }).click()
+    await page.getByRole("tab", { name: "Styles" }).click()
     await expect(page.getByRole("button", { name: /^Festif/ })).toHaveAttribute("aria-pressed", "true")
     if (info.project.name === "mobile") {
       await page.getByRole("button", { name: /^Voir le style / }).first().click()
@@ -372,9 +372,9 @@ test.describe("Studio", () => {
     await expect(page.getByRole("button", { name: /Réessayer les 2 fichiers en échec/ })).toBeVisible()
   })
 
-  test("éditeur : une création prête se publie", async ({ page }) => {
+  test("éditeur : une annonce prête se publie", async ({ page }) => {
     await page.goto("/e2e-harness/studio/creation?cas=pret")
-    await expect(page.getByRole("button", { name: "C'est publié" }).first()).toBeEnabled()
+    await expect(page.getByRole("button", { name: "Marquer comme publié" }).first()).toBeEnabled()
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
     // L'affiche A4 n'a jamais été produite : un clic la prépare, sans chercher son bouton.
     await expect(page.getByRole("button", { name: "Préparer le fichier manquant" })).toBeVisible()
@@ -412,7 +412,7 @@ test.describe("Studio : le lendemain d'une soirée", () => {
     await page.goto("/e2e-harness/studio/creation?cas=confirmer&jour=2026-12-12")
     await expect(page.getByText(/Cette soirée est passée/)).toBeVisible()
     await expect(page.getByRole("heading", { name: "Avant de publier" })).toHaveCount(0)
-    await expect(page.getByRole("button", { name: "C'est publié" })).toHaveCount(0)
+    await expect(page.getByRole("button", { name: "Marquer comme publié" })).toHaveCount(0)
     // P0.1 : la date n'a jamais été confirmée — le serveur refuse le fichier, l'écran le dit.
     await expect(page.getByText(/jamais été validés/)).toBeVisible()
     await expect(page.getByRole("link", { name: /Télécharger/ })).toHaveCount(0)

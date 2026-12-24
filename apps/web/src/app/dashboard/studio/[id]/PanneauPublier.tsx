@@ -121,8 +121,8 @@ export function PanneauPublier(c: PublierProps) {
           // Le déclarer publié (ou revenir en arrière).
           const actionPublie = (doree: boolean) => s && !passee ? (
             aDeclarer
-              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} loading={enCours === `support-${s.support}-publie`} onClick={() => support(s.support, "publie")}>{s.a_relire ? "J'ai publié la nouvelle version" : f === "a4" ? "C'est affiché" : f === "paysage" ? "C'est à l'écran" : "C'est publié"}</Button>
-              : <Button size="sm" variant="ghost" loading={enCours === `support-${s.support}-a_faire`} onClick={() => support(s.support, "a_faire")}>Annuler</Button>
+              ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} loading={enCours === `support-${s.support}-publie`} onClick={() => support(s.support, "publie")}>{s.a_relire ? "J'ai publié la nouvelle version" : f === "a4" || f === "paysage" ? "Marquer comme affiché" : "Marquer comme publié"}</Button>
+              : <Button size="sm" variant="ghost" loading={enCours === `support-${s.support}-a_faire`} onClick={() => support(s.support, "a_faire")}>Remettre à publier</Button>
           ) : null
           return (
             <li key={f} data-cible={`format:${f}`} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
@@ -139,7 +139,7 @@ export function PanneauPublier(c: PublierProps) {
                 {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
                 {s && !passee && s.statut === "a_faire" && (
                   <LienGeste discret style={{ marginLeft: "auto" }} attente={enCours === `support-${s.support}-ecarte`} onClick={() => support(s.support, "ecarte")}>
-                    Je ne le publie pas
+                    Je n'utilise pas ce visuel
                   </LienGeste>
                 )}
               </div>

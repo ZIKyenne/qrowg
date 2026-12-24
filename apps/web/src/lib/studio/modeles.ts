@@ -215,7 +215,7 @@ export const MODELE_PAR_DEFAUT: Record<Usage, string> = {
 
 /**
  * Les quatorze modèles d'origine (retirés en v520) ont été refaits dans la banque : « Encadrée »
- * et « Directe ». Une création ou un réglage enregistré avant garde son ancien identifiant en
+ * et « Directe ». Une annonce ou un réglage enregistré avant garde son ancien identifiant en
  * base ; il est LU comme le style qui le remplace. Ne rien retirer d'ici tant qu'une ligne le porte.
  */
 export const ANCIENS_MODELES: Readonly<Record<string, string>> = {

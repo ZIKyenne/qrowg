@@ -14,7 +14,7 @@ const fixer = (sel: string, valeur: string) => async (page: import("@playwright/
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/e2e-harness/print-studio?item=i4")
-  await page.getByRole("button", { name: "Modèles" }).click()
+  await page.getByRole("button", { name: "Styles" }).click()
   await page.getByRole("button", { name: /Contact · Clair/ }).first().click()
   await expect(page.getByText("M'écrire").first()).toBeVisible()
 })

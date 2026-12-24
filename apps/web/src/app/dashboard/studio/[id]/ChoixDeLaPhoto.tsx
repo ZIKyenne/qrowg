@@ -1,6 +1,6 @@
 "use client"
 
-// La photo d'une création du Studio : aucune, l'une des photos publiées de la
+// La photo d'une annonce du Studio : aucune, l'une des photos publiées de la
 // page, ou une photo importée du téléphone (v521) — jamais sans l'attestation
 // de droits du gérant, pour CE média.
 // Sorti d'EditeurStudio.tsx (cliquet de taille des fichiers).
@@ -121,7 +121,7 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
             <Button size="sm" loading={enCours} onClick={() => choisir({ photo: proposee, attestation: true })}>J&apos;ai les droits</Button>
             {/* v615 : refuser la photo proposée ne retire plus celle qui est en place. */}
             <Button size="sm" variant="ghost" onClick={() => onProposee(null)}>{faits.photo ? "Garder la photo actuelle" : "Utiliser sans photo"}</Button>
-            {/* G7 : une photo importée par soi peut quitter la liste (le serveur vérifie qu'aucune création ne la porte). */}
+            {/* G7 : une photo importée par soi peut quitter la liste (le serveur vérifie qu'aucune annonce ne la porte). */}
             {importDePhoto.retirer && importees.includes(proposee) && <Button size="sm" variant="ghost" data-retirer-photo loading={retrait} onClick={() => retirer(proposee)}>Retirer de mes photos</Button>}
           </div>
         </div>

@@ -3,7 +3,7 @@
 // Le gérant vient au Studio pour trois choses, dans cet ordre : lever ce qui
 // bloque (une date lue à confirmer, une annonce liée à l'alcool à relire, une
 // soirée retirée de sa page), récupérer ses fichiers, publier puis le dire.
-// Ce module tire de l'état d'une création sa prochaine étape — un verbe, pas
+// Ce module tire de l'état d'une annonce sa prochaine étape — un verbe, pas
 // un statut — et l'ordre dans lequel les montrer. L'accueil et l'éditeur
 // lisent les mêmes mots : ils ne peuvent plus se contredire.
 // Module PUR.
@@ -14,8 +14,8 @@ import { jourDecale } from "./jours"
 
 export type Ton = "success" | "warning" | "danger" | "neutral"
 
-/** L'étiquette d'état d'une création, la même partout. Une création mise de
- *  côté le reste ; sinon, une création passée n'a plus d'autre état à dire. */
+/** L'étiquette d'état d'une annonce, la même partout. Une annonce mise de
+ *  côté le reste ; sinon, une annonce passée n'a plus d'autre état à dire. */
 export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [], o: { passee?: boolean } = {}): { ton: Ton; texte: string } {
   if (o.passee && etat !== "ecarte") return { ton: "neutral", texte: "Passée" }
   switch (etat) {
@@ -24,7 +24,7 @@ export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [],
       return { ton: "warning", texte: d && h ? "Date et heure à vérifier" : h ? "Heure à vérifier" : "Date à vérifier" }
     }
     case "a_relire": return { ton: "warning", texte: "À relire" }
-    case "conflit": return { ton: "warning", texte: "À trancher" }
+    case "conflit": return { ton: "warning", texte: "Deux textes différents : choisir" }
     case "source_annulee": return { ton: "danger", texte: "Retirée de la page" }
     case "ecarte": return { ton: "neutral", texte: "Mise de côté" }
     default: return { ton: "success", texte: "Prête" }
@@ -147,7 +147,7 @@ export type CreationPourEtape = {
   passee?: boolean
 }
 
-const supports = (n: number) => `${n} support${n > 1 ? "s" : ""}`
+const supports = (n: number) => `${n} visuel${n > 1 ? "s" : ""}`
 /**
  * « 2 supports à publier · 1 support à préparer » : à publier si son fichier est
  * prêt, à préparer sinon ; tous « à publier » quand on ne sait pas. Les supports
@@ -160,7 +160,7 @@ export function combienDeSupports(aFaire: readonly string[], prets?: readonly st
 }
 
 /**
- * La prochaine chose à faire sur une création, ou null s'il n'y a rien.
+ * La prochaine chose à faire sur une annonce, ou null s'il n'y a rien.
  * Ce qui BLOQUE passe avant ce qui reste à publier : on ne propose jamais de
  * publier une annonce dont la date n'est pas confirmée.
  */
@@ -178,7 +178,7 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
     const quoi = q.objet === "l'heure" ? "Heure" : q.objet === "la date et l'heure" ? "Date et heure" : "Date"
     return { action: `Vérifier ${q.objet}`, detail: `${quoi} à vérifier`, ton: "warning", rang: 2, cible: "date" }
   }
-  if (c.etat === "a_relire") return { action: "Relire l'annonce", detail: "Parle d'alcool : relecture", ton: "warning", rang: 3, cible: "alcool" }
+  if (c.etat === "a_relire") return { action: "Relire l'annonce", detail: "Mention alcool à relire", ton: "warning", rang: 3, cible: "alcool" }
   if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Droits sur la photo à confirmer", ton: "warning", rang: 3, cible: "photo" }
   if (c.echecs) return { action: c.echecs > 1 ? `Réessayer les ${c.echecs} fichiers` : "Réessayer", detail: c.echecs > 1 ? "Fichiers en échec" : "Un fichier en échec", ton: "warning", rang: 4, cible: "echec" }
   if (c.annonceAujourdhui && c.aFaire.includes("story")) return { action: "Publier la story aujourd'hui", detail: c.annonceDuCalendrier ? "La soirée approche : story d'annonce à publier" : "Story prévue aujourd'hui", ton: "success", rang: 5, cible: "format:story" }
@@ -296,7 +296,7 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
   if (!semaine.length) return null
   const soirees = semaine.filter(x => x.c.usage === "soiree").length
   const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
-  // Des SUPPORTS (une création en a plusieurs) : on ne compte pas une création et ses supports comme une même unité.
+  // Des SUPPORTS (une annonce en a plusieurs) : on ne compte pas une annonce et ses supports comme une même unité.
   const aPublier = semaine.flatMap(x => x.c.aFaire).length
   const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
   const parties = [quoi.join(", "), aPublier ? `${supports(aPublier)} à publier` : ""].filter(Boolean)
@@ -320,7 +320,7 @@ export function echeanceDeLAnnonce(date: string | undefined, aujourdhui: string 
  * la date : une nouvelle annonce a sa propre date).
  */
 export function dernierBrouillon<T extends { usage: string; faits: Record<string, string | undefined>; majLe: string; sourceType?: string; pageId?: string | null; etat?: string }>(creations: readonly T[], usage: string, champs: readonly string[], pageId?: string | null): Record<string, string> | null {
-  // Sur la page choisie (chaque établissement a ses formules), jamais une création mise de côté.
+  // Sur la page choisie (chaque établissement a ses formules), jamais une annonce mise de côté.
   const c = [...creations].filter(x => x.usage === usage && x.etat !== "ecarte" && (pageId === undefined || (x.pageId ?? null) === (pageId || null))).sort((a, b) => b.majLe.localeCompare(a.majLe))[0]
   if (!c) return null
   const SANS = new Set(["date", "debut", "fin", "heure", "reouverture", "mention"])
@@ -330,7 +330,7 @@ export function dernierBrouillon<T extends { usage: string; faits: Record<string
 
 // ── Le geste qui débloque les fichiers (cahier du 11 déc., §1) ──────────────
 
-/** Ce qui ferme les fichiers d'une création, et le geste qui le règle dans l'éditeur. */
+/** Ce qui ferme les fichiers d'une annonce, et le geste qui le règle dans l'éditeur. */
 export type Blocage = { cible: "retrait" | "conflit" | "date" | "alcool" | "photo"; action: string }
 
 /**

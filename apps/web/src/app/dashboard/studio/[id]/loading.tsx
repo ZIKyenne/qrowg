@@ -1,10 +1,10 @@
-// Le squelette de l'éditeur d'une création (v621, E8) : l'en-tête, puis l'aperçu
+// Le squelette de l'éditeur d'une annonce (v621, E8) : l'en-tête, puis l'aperçu
 // (au format d'une story) et le panneau à onglets — la forme de l'éditeur, pas
 // celle de l'accueil. Sur téléphone, les deux colonnes s'empilent.
 
 export default function EditeurLoading() {
   return (
-    <div aria-busy="true" aria-label="Chargement de la création" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div aria-busy="true" aria-label="Chargement de l'annonce" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div className="skeleton" style={{ width: 70, height: 14 }} />
         <div className="skeleton" style={{ width: "min(300px, 75%)", height: 26 }} />

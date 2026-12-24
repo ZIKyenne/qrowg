@@ -1,6 +1,6 @@
 "use client"
 
-// Gérer une création (v527) : la renommer, la copier, la mettre de côté (E7, depuis la liste), revenir à une
+// Gérer une annonce (v527) : la renommer, la copier, la mettre de côté (E7, depuis la liste), revenir à une
 // version précédente, la supprimer. Une seule fenêtre, ouverte depuis la liste (⋯) et
 // depuis l'éditeur — les mêmes gestes aux deux endroits.
 //
@@ -102,10 +102,10 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const titreDeSection = { margin: 0, fontSize: 14, fontWeight: 600, color: "var(--ink)" } as const
 
   return (
-    <Modal open onClose={onFermer} title="Gérer cette création" maxWidth={520}>
+    <Modal open onClose={onFermer} title="Gérer cette annonce" maxWidth={520}>
       <div data-gestion style={{ display: "flex", flexDirection: "column", gap: 14, fontSize: 14, color: "var(--ink)" }}>
         <form onSubmit={e => { e.preventDefault(); if (nomChange && !enCours) void renommer() }} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <Input label="Nom de la création" value={nom} maxLength={INTITULE_MAX} disabled={!actif} placeholder={automatique} onChange={e => setNom(e.target.value)}
+          <Input label="Nom de l'annonce" value={nom} maxLength={INTITULE_MAX} disabled={!actif} placeholder={automatique} onChange={e => setNom(e.target.value)}
             hint={`Pour vous y retrouver dans la liste : il n'apparaît pas sur le visuel. Vide, le nom automatique revient : « ${automatique} ».`} />
           <div><Button type="submit" size="sm" variant="secondary" data-geste="renommer" disabled={!actif || !nomChange || !!enCours} loading={enCours === "renommer"}>Renommer</Button></div>
           {refusDe("renommer")}
@@ -118,7 +118,7 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
             <Input type="date" label="Pour une autre date (facultatif)" value={dateCopie} disabled={!actif} data-date-copie onChange={e => setDateCopie(e.target.value)}
               hint={datee ? "La copie prend cette date ; une annulation ou un report de l'original ne la suit pas." : "Laissez vide pour garder la date de l'original."} />
           )}
-          <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>{datee ? `Dupliquer pour le ${jourEcrit(dateCopie)}` : "Dupliquer cette création"}</Button></div>
+          <div><Button size="sm" variant="secondary" data-geste="dupliquer" onClick={dupliquer} disabled={!actif || !!enCours} loading={enCours === "dupliquer"}>{datee ? `Dupliquer pour le ${jourEcrit(dateCopie)}` : "Dupliquer cette annonce"}</Button></div>
           {refusDe("dupliquer")}
         </div>
 
@@ -130,7 +130,7 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
                 ? "Elle revient dans vos rappels, sur l'écran de la salle et dans le calendrier, là où elle en était."
                 : "Elle sort de vos rappels, de l'écran de la salle et du calendrier. Rien n'est supprimé : vous la reprenez quand vous voulez."}
             </p>
-            <div><Button size="sm" variant="secondary" data-geste={miseDeCote.deCote ? "reprendre" : "mettre-de-cote"} onClick={basculer} disabled={(!actif && miseDeCote.deCote) || !!enCours} loading={enCours === "de-cote"}>{miseDeCote.deCote ? "Reprendre cette création" : "Mettre de côté"}</Button></div>
+            <div><Button size="sm" variant="secondary" data-geste={miseDeCote.deCote ? "reprendre" : "mettre-de-cote"} onClick={basculer} disabled={(!actif && miseDeCote.deCote) || !!enCours} loading={enCours === "de-cote"}>{miseDeCote.deCote ? "Reprendre cette annonce" : "Mettre de côté"}</Button></div>
             {refusDe("de-cote")}
           </div>
         )}
@@ -187,7 +187,7 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
         {peutSupprimer && !nePlusSuivre && <div style={section}>
           <h3 style={titreDeSection}>Supprimer</h3>
           {!aSupprimer ? (
-            <div><Button ref={ouvrirSuppression} size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette création…</Button></div>
+            <div><Button ref={ouvrirSuppression} size="sm" variant="danger" data-geste="supprimer" onClick={() => { setASupprimer(true); setRefus(null) }} disabled={!!enCours}>Supprimer cette annonce…</Button></div>
           ) : (
             <div role="alertdialog" aria-label="Confirmer la suppression" aria-describedby="suppression-portee" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <p id="suppression-portee" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>

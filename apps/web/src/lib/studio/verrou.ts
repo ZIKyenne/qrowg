@@ -1,5 +1,5 @@
 /**
- * LE VERROU D'UNE ÉCRITURE (v616, B10). Toute écriture des faits d'une création
+ * LE VERROU D'UNE ÉCRITURE (v616, B10). Toute écriture des faits d'une annonce
  * part de la ligne qu'elle vient de lire. Le numéro de version ne suffit pas à la
  * garder : la légende seule et le renommage écrivent SANS changer de version (les
  * fichiers prêts le restent). Deux écritures lues sur la même version passaient

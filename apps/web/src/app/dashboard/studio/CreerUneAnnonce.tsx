@@ -74,7 +74,7 @@ const CE_QUE_LA_PAGE_DONNE: Record<string, string> = {
 
 /** F2 (v619) : ce que « Préparer toutes les soirées » va faire, dit avant de le faire. */
 export function phraseDeToutesLesSoirees(n: number, deja: number): string {
-  const dont = deja === 0 ? "" : deja === n ? " (toutes ont déjà leur création)" : ` (dont ${deja} déjà ${deja > 1 ? "préparées" : "préparée"})`
+  const dont = deja === 0 ? "" : deja === n ? " (toutes ont déjà leur annonce)" : ` (dont ${deja} déjà ${deja > 1 ? "préparées" : "préparée"})`
   return `Le Studio va préparer une annonce pour chacune des ${n} soirées de votre page${dont}, et le programme du mois quand un mois en compte plusieurs.`
 }
 
@@ -209,7 +209,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     setToutesDemandees(false)
     if (r.projets.length === 1) ouvrirLAnnonce(r.projets[0])
-    else { toast.success(r.projets.length ? `${r.projets.length} créations préparées : elles sont dans « Créations »` : "Préparation lancée"); router.refresh(); if (voirSoirees) setRelire(n => n + 1) }
+    else { toast.success(r.projets.length ? `${r.projets.length} annonces préparées : elles sont dans « Annonces »` : "Préparation lancée"); router.refresh(); if (voirSoirees) setRelire(n => n + 1) }
   }
   async function aLaMain(e: React.FormEvent) {
     e.preventDefault()
@@ -336,7 +336,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
                     <li key={x.cle} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "6px 0", borderBottom: "1px solid var(--line)" }}>
                       <span style={{ fontSize: 14, minWidth: 0 }}><strong>{x.titre}</strong>{x.date ? <span style={{ color: MUTED }}> · {jourCourt(x.date)}</span> : null}</span>
                       {x.projetId
-                        ? <ButtonLink size="sm" variant="ghost" href={`/dashboard/studio/${x.projetId}`}>Ouvrir la création</ButtonLink>
+                        ? <ButtonLink size="sm" variant="ghost" href={`/dashboard/studio/${x.projetId}`}>Ouvrir l'annonce</ButtonLink>
                         : <Button size="sm" variant="secondary" loading={enCours === `soiree-${x.cle}`} disabled={!!enCours} onClick={() => cetteSoiree(x.cle)}>Préparer cette soirée</Button>}
                     </li>
                   ))}

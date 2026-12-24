@@ -3,7 +3,7 @@
 // Rien n'est saisi deux fois : le nom vient du bloc profil (sinon du titre de
 // la page), l'adresse de `adresseDuCommerce`, le compte Instagram du bloc
 // réseaux, les couleurs et la police du thème de la page. Le logo est
-// FACULTATIF : sans logo, les créations n'en affichent pas — aucune initiale,
+// FACULTATIF : sans logo, les annonces n'en affichent pas — aucune initiale,
 // aucun pictogramme inventé à sa place.
 //
 // Lisibilité : si le thème donne un texte trop pâle sur son fond (rapport

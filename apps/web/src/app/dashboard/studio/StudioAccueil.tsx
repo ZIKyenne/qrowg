@@ -173,7 +173,7 @@ export function StudioAccueil(props: {
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {entete}
         <div className="qd-carte" style={{ padding: 14, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les créations enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Multi-sites.</p>
+          <p style={{ margin: 0, flex: 1, minWidth: 220, fontSize: 14 }}>Démonstration sur un commerce fictif. Les annonces enregistrées, la préparation après publication, les fichiers et le récapitulatif par e-mail sont inclus dans la formule Multi-sites.</p>
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
@@ -186,8 +186,8 @@ export function StudioAccueil(props: {
     )
   }
 
-  // Cahier §5 : le choix « Page » vaut pour ce qu'on voit — les créations et préparations de CETTE page
-  // (une création sans page, ou d'une page hors du choix, reste visible partout : rien ne disparaît).
+  // Cahier §5 : le choix « Page » vaut pour ce qu'on voit — les annonces et préparations de CETTE page
+  // (une annonce sans page, ou d'une page hors du choix, reste visible partout : rien ne disparaît).
   const plusieursPages = choixDePages.length > 1
   const deLaPage = (id: string | null) => !plusieursPages || !id || id === pageVue || !choixDePages.some(x => x.id === id)
   const toutes = props.creations ?? []
@@ -208,7 +208,7 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}
-      <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Créations" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Modèles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
+      <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Annonces" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Styles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
       <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {onglet === "creations" && ailleurs.length > 0 && (
         <p role="note" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -227,7 +227,7 @@ export function StudioAccueil(props: {
 
 const STATUT_ENVOI: Record<string, string> = { prepare: "préparé, pas envoyé", envoye: "envoyé", echec: "en échec", remplace: "remplacé par une publication plus récente", envoi_en_cours: "envoi en cours", regroupe: "partira demain matin, groupé avec les autres" }
 
-/** La date de l'événement d'une création (soirée, fermeture, programme), pour trier ce qui presse. */
+/** La date de l'événement d'une annonce (soirée, fermeture, programme), pour trier ce qui presse. */
 const quand = (c: CreationVue) => c.faits.date || c.faits.debut || c.faits.periode_debut || "9999"
 
 function Creations({ suivi, creations, rappels, annonces = [], manques = [], envois, aujourdhui, onCreer, onStyles, identite, modeleSoiree, envoiDisponible = false, peutSupprimer = true, plusAnciennes = false }: { plusAnciennes?: boolean; peutSupprimer?: boolean; suivi?: React.ReactNode; envoiDisponible?: boolean; annonces?: RappelActif[]; manques?: Manque[]; creations: CreationVue[]; rappels: RappelActif[]; envois: { id: string; statut: string; destinataire: string; cree_le: string }[]; aujourdhui: string; onCreer: () => void; onStyles: () => void; identite: Identite; modeleSoiree?: string }) {
@@ -237,9 +237,9 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   // UX §3 : la date se vérifie DANS l'éditeur, devant le visuel et l'extrait de la page
   // (« Vérifier la date » y met le focus sur la confirmation) — plus de confirmation à l'aveugle d'ici.
   // Le titre d'une ligne : le nom, puis la date courte qui distingue deux annonces.
-  // Gérer une création depuis la liste (v527) : renommer, dupliquer, supprimer.
+  // Gérer une annonce depuis la liste (v527) : renommer, dupliquer, supprimer.
   const [geree, setGeree] = useState<CreationVue | null>(null)
-  // E2 : retrouver une création — un mot, un type, un état (lib/studio/retrouver, pur).
+  // E2 : retrouver une annonce — un mot, un type, un état (lib/studio/retrouver, pur).
   const [recherche, setRecherche] = useState<Recherche>(RECHERCHE_VIDE)
   const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
     <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, mettre de côté, supprimer" onClick={() => setGeree(c)}
@@ -250,10 +250,10 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const fenetreDeGestion = geree && (
     <GererLaCreation creation={{ id: geree.id, usage: geree.usage, faits: geree.faits, version: geree.version, modele_id: geree.modeleId, retouches: geree.retouches, identite: geree.identite, sourceType: geree.sourceType, nonSuivie: geree.nonSuivie }} peutSupprimer={peutSupprimer}
       onFermer={() => setGeree(null)}
-      onRenomme={n => { toast.success(n ? "Création renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
+      onRenomme={n => { toast.success(n ? "Annonce renommée" : "Nom automatique repris"); setGeree(null); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
-      onSupprime={() => { toast.success("Création supprimée"); setGeree(null); router.refresh() }}
-      miseDeCote={{ deCote: geree.etat === "ecarte", onChange: d => { toast.success(d ? "Création mise de côté" : "Création reprise"); setGeree(null); router.refresh() } }} />
+      onSupprime={() => { toast.success("Annonce supprimée"); setGeree(null); router.refresh() }}
+      miseDeCote={{ deCote: geree.etat === "ecarte", onChange: d => { toast.success(d ? "Annonce mise de côté" : "Annonce reprise"); setGeree(null); router.refresh() } }} />
   )
   const titreCourt = (c: CreationVue) => c.faits.intitule?.trim() ? titreCreation(c) : c.usage === "soiree" && c.faits.date ? `${c.faits.titre || "Soirée"} · ${jourCourt(c.faits.date)}` : titreCreation(c)
   const rappelDe = (id: string) => rappels.find(r => r.projetId === id)
@@ -262,10 +262,10 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const etapes = creations
     .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, prets: c.prets, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, annonceDuCalendrier: !!annonceDe(c.id)?.auto, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
-  // Les créations mises de côté ferment la marche, estompées. Les passées ont
+  // Les annonces mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
   // s'ajouterait à la grille, semaine après semaine.
-  // Ce qui est « À faire » n'est pas répété dessous : chaque création apparaissait deux fois.
+  // Ce qui est « À faire » n'est pas répété dessous : chaque annonce apparaissait deux fois.
   const enTete = new Set(aFaire.map(x => x.c.id))
   const toutes = creations.filter(c => !passee(c) && !enTete.has(c.id)).sort((a, b) => Number(a.etat === "ecarte") - Number(b.etat === "ecarte"))
   const passees = creations.filter(passee).sort((a, b) => (dernierJour(b.usage, b.faits) ?? "").localeCompare(dernierJour(a.usage, a.faits) ?? ""))
@@ -429,8 +429,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           <button key={cle} type="button" className="studio-pastille" aria-pressed={actif} onClick={basculer}>{texte} · {n}</button>
         )
         return (
-          <div role="search" aria-label="Retrouver une création" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <input type="search" inputMode="search" enterKeyHint="search" className="studio-recherche" aria-label="Rechercher une création" placeholder="Rechercher : un nom, un mot de l'annonce…"
+          <div role="search" aria-label="Retrouver une annonce" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <input type="search" inputMode="search" enterKeyHint="search" className="studio-recherche" aria-label="Rechercher une annonce" placeholder="Rechercher : un nom, un mot de l'annonce…"
               value={recherche.texte} onChange={ev => { const texte = ev.target.value; setRecherche(r => ({ ...r, texte })) }} />
             {choix.types.length > 1 && <div role="group" aria-label="Filtrer par type" className="studio-pastilles">
               {choix.types.map(t => pastille(t.usage, recherche.usage === t.usage, t.libelle, t.n, () => setRecherche(r => ({ ...r, usage: r.usage === t.usage ? null : t.usage }))))}
@@ -441,7 +441,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           </div>
         )
       })()}
-      {plusAnciennes && <p data-plus-anciennes style={{ margin: 0, fontSize: 13, color: MUTED }}>Les 60 créations les plus récentes sont affichées. <Link href="/dashboard/studio?tout=1" style={{ color: "var(--gold, #C9A84C)", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Tout afficher</Link></p>}
+      {plusAnciennes && <p data-plus-anciennes style={{ margin: 0, fontSize: 13, color: MUTED }}>Les 60 annonces les plus récentes sont affichées. <Link href="/dashboard/studio?tout=1" style={{ color: "var(--gold, #C9A84C)", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Tout afficher</Link></p>}
 
       {rechercheActive(recherche) && (() => {
         const trouvees = retrouver(creations, recherche)
@@ -459,7 +459,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
 
       {!rechercheActive(recherche) && toutes.length > 0 && (
         <div role="region" aria-labelledby="toutes" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 id="toutes" style={{ margin: 0, fontSize: 15 }}>{aFaire.length ? "Prêtes ou publiées" : "Vos créations"}</h2>
+          <h2 id="toutes" style={{ margin: 0, fontSize: 15 }}>{aFaire.length ? "Prêtes ou publiées" : "Vos annonces"}</h2>
           <ul style={grille}>{toutes.map(carteDe)}</ul>
         </div>
       )}

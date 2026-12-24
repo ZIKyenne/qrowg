@@ -1,6 +1,6 @@
 "use client"
 
-// Ce que le gérant doit décider avant qu'une création soit prête — et rien
+// Ce que le gérant doit décider avant qu'une annonce soit prête — et rien
 // d'autre : une date lue dans sa page à confirmer, une soirée retirée de sa
 // page (annulation ? report ? rien ?), une annonce liée à l'alcool à relire.
 // Aucune de ces décisions ne modifie la page publique.
@@ -57,7 +57,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
   return (
     <>
       {serveur.etat === "ecarte" && (
-        <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Création mise de côté : rien n&apos;a été annoncé. Elle reste consultable ici.</p>
+        <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Annonce mise de côté : rien n&apos;a été annoncé. Elle reste consultable ici.</p>
       )}
       {aDecider && <details open={retiree || undefined} className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
         <summary style={{ cursor: "pointer", padding: "9px 12px", display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap", listStyle: "revert" }}>
@@ -86,7 +86,7 @@ export function DecisionsDuProjet({ projetId, usage, serveur, modifie, nonEnregi
 
       {serveur.etat === "source_annulee" && usage !== "soiree" && (
         <div role="group" aria-label="Retirée de votre page" data-cible="retrait" style={carte}>
-          <span><strong>Ce que cette création annonçait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
+          <span><strong>Ce que cette annonce disait n&apos;est plus sur votre page.</strong> Rien n&apos;a été envoyé.</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button size="sm" variant="ghost" disabled={!actif || modifie} loading={enCours === "ecarter"} onClick={() => agir("ecarter", () => trancherLeRetrait(projetId, serveur.version, { choix: "ecarter" }))}>Mettre de côté</Button>
           </span>

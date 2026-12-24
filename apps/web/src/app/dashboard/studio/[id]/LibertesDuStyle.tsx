@@ -56,7 +56,7 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
         </div>
       )}
       <div role="group" aria-labelledby="mp-accent" data-liberte="accent" style={section}>
-        <h3 id="mp-accent" style={{ margin: 0, fontSize: 14 }}>Couleur d&apos;accent <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
+        <h3 id="mp-accent" style={{ margin: 0, fontSize: 14 }}>Couleur principale <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <button type="button" aria-pressed={!accent} disabled={fige} data-accent="style" onClick={() => regler("accent", "")} style={{ ...choix(!accent), display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
             <span aria-hidden style={{ width: 18, height: 18, borderRadius: 999, background: base.primaire, border: "1px solid var(--line)" }} />Celle du style

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 //
 // Étape 2, point 5 — les libertés de base, jouées dans leur section montée :
-// un toucher change un fait de la création (donc l'aperçu, l'enregistrement
+// un toucher change un fait de l'annonce (donc l'aperçu, l'enregistrement
 // automatique et « Annuler » suivent), et « celle du style » l'efface.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"

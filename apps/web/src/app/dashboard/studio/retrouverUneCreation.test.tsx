@@ -60,7 +60,7 @@ describe("E2 — retrouver une annonce", () => {
     expect(trouvees()).toEqual(["p2"])
     expect(hote.querySelector("[data-resultats] [role='status']")?.textContent).toBe("1 sur 6")
     await taper("introuvable")
-    expect(hote.querySelector("[data-resultats]")?.textContent).toMatch(/Aucune création ne correspond/)
+    expect(hote.querySelector("[data-resultats]")?.textContent).toMatch(/Aucune annonce ne correspond/)
     const revoir = [...hote.querySelectorAll("button")].find(b => b.textContent === "Tout revoir")!
     await act(async () => { revoir.click() })
     expect(hote.querySelector("[data-resultats]")).toBeNull()

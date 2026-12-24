@@ -1,7 +1,7 @@
 // preferences.ts — quand le Studio agit, et jusqu'où.
 //
 // Trois modes par usage :
-//   · « auto »     : une publication pertinente PRÉPARE les créations ;
+//   · « auto »     : une publication pertinente PRÉPARE les annonces ;
 //   · « proposer » : elle affiche l'action, le gérant confirme ;
 //   · « demande »  : rien ne se passe tant que le gérant ne lance pas le Studio.
 //

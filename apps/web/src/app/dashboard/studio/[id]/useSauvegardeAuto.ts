@@ -1,7 +1,7 @@
 "use client"
 
 // L'éditeur enregistre tout seul (v523). Sorti d'EditeurStudio.tsx (cliquet de
-// taille des fichiers) ; l'état de la création reste chez l'éditeur.
+// taille des fichiers) ; l'état de l'annonce reste chez l'éditeur.
 //
 // Un seul envoi à la fois. Ce qui est modifié PENDANT l'envoi n'est pas écrasé
 // par la réponse (c'est l'éditeur qui décide, avec `cleEnvoyee`). Un refus

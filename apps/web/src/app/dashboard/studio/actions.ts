@@ -60,7 +60,7 @@ export async function enregistrerProjet(projetId: string, versionAttendue: numbe
   }
   if (changements.retouches !== undefined) {
     const r = await retouchesValides(changements.retouches, p.modele_id, p.usage)
-    if (!r) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce modèle." }
+    if (!r) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce style." }
     patch.retouches = r
   }
   // Seule la légende a bougé : pas de nouvelle version, les fichiers prêts le restent.
@@ -112,7 +112,7 @@ export async function trancherLeRetrait(projetId: string, versionAttendue: numbe
   if (!Number.isInteger(versionAttendue) || !["annuler", "reporter", "ecarter"].includes(decision?.choix)) return REFUS_ACCES
   const d = (decision.choix === "reporter" ? { choix: "reporter", date: String(decision.date ?? "") } : { choix: decision.choix }) as DecisionRetrait
   const r = deciderRetrait(p as unknown as Projet, d)
-  if (!r) return { ok: false, phrase: decision.choix === "reporter" ? "Choisissez la nouvelle date." : "Cette création n'attend pas de décision." }
+  if (!r) return { ok: false, phrase: decision.choix === "reporter" ? "Choisissez la nouvelle date." : "Cette annonce n'attend pas de décision." }
   if (r.etat === "ecarte") {
     // Rien n'est annoncé : la création est mise de côté, sans nouvelle version.
     const { data, error } = await e.admin.from("studio_projets").update({ etat: "ecarte", alertes: r.alertes, maj_le: new Date().toISOString() }).eq("id", p.id).eq("version", versionAttendue).select("*")
@@ -164,7 +164,7 @@ export async function declarerAlcool(projetId: string, versionAttendue: number):
 }
 
 /**
- * La photo et le QR d'une création : choisis PARMI ce que le serveur calcule
+ * La photo et le QR d'une annonce : choisis PARMI ce que le serveur calcule
  * de la page du projet (photos publiées, destination du QR). Seule autre
  * photo acceptée : celle que le gérant a importée (v521), reconnue à son
  * rangement — le dossier de stockage du propriétaire ou du membre connecté,
@@ -202,7 +202,7 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   // Une photo importée (ou le retrait de la photo) ne demande pas de page ; le logo et le QR, si.
   const sansPage = choix.qr === undefined && choix.logo === undefined && (importee || choix.photo === "")
   const ctx = await contexteDeLaPage(e, p.page_id)
-  if (!ctx && !sansPage) return { ok: false, phrase: "Cette création n'est rattachée à aucune de vos pages : le QR et les photos de la page viennent de la page. Vous pouvez importer une photo." }
+  if (!ctx && !sansPage) return { ok: false, phrase: "Cette annonce n'est rattachée à aucune de vos pages : le QR et les photos de la page viennent de la page. Vous pouvez importer une photo." }
   // Les règles d'entrée (photo publiée ou importée, droits attestés pour CE média — P0.1 —, page publiée pour le QR, image de profil pour le logo) : medias.ts.
   const refus = refusDesMedias(choix, ctx, { importee, attestee: choix.attestation === true || faits.photo_droits === choix.photo })
   if (refus) return { ok: false, phrase: refus }
@@ -225,7 +225,7 @@ export async function choisirPhotoEtQr(projetId: string, versionAttendue: number
   return ecrireProjet(e, p, versionAttendue, { faits })
 }
 
-/** « Avant de publier » d'une création qui a déjà une photo : attester les droits, ou la retirer. */
+/** « Avant de publier » d'une annonce qui a déjà une photo : attester les droits, ou la retirer. */
 export async function attesterPhoto(projetId: string, versionAttendue: number, choix: "droits" | "sans"): Promise<ReponseProjet> {
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
@@ -245,13 +245,13 @@ export async function changerModeleDuProjet(projetId: string, versionAttendue: n
   const { e, p } = o
   if (!p.actif) return REFUS_FORMULE
   const m = modele(modeleId, p.usage)
-  if (!m || m.id !== modeleId) return { ok: false, phrase: "Ce modèle n'existe pas pour cette création." }
+  if (!m || m.id !== modeleId) return { ok: false, phrase: "Ce style n'existe pas pour cette annonce." }
   const { retouches } = changerDeModele(p.retouches ?? {}, m)
   return ecrireProjet(e, p, versionAttendue, { modele_id: m.id, modele_version: m.version, retouches })
 }
 
 /**
- * Revenir à un état précédent de la création (« Annuler » après un changement
+ * Revenir à un état précédent de l'annonce (« Annuler » après un changement
  * de style, de photo, de QR, de logo, de fond ou de couleurs — v523).
  *
  * L'état visé vient du navigateur : rien n'y est cru. Les textes repassent par
@@ -267,7 +267,7 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
   if (!p.actif) return REFUS_FORMULE
   if (!Number.isInteger(versionAttendue) || !cible || typeof cible !== "object" || !cible.faits || typeof cible.faits !== "object") return REFUS_ACCES
   const m = modele(String(cible.modele_id), p.usage)
-  if (!m || m.id !== cible.modele_id) return { ok: false, phrase: "Ce modèle n'existe pas pour cette création." }
+  if (!m || m.id !== cible.modele_id) return { ok: false, phrase: "Ce style n'existe pas pour cette annonce." }
   const duServeur = FAITS_DU_SERVEUR as readonly string[]
   const f = faitsCorriges(p, m, Object.fromEntries(Object.entries(cible.faits).filter(([k]) => !duServeur.includes(k))))
   if ("ok" in f) return f
@@ -305,7 +305,7 @@ export async function restaurerEtat(projetId: string, versionAttendue: number, c
     }
   }
   const retouches = await retouchesValides(cible.retouches, m.id, p.usage)
-  if (!retouches) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce modèle." }
+  if (!retouches) return { ok: false, phrase: "Cette retouche n'est pas valide pour ce style." }
   const rep = await ecrireProjet(e, p, versionAttendue, { ...f.patch, faits, retouches, ...(m.id !== p.modele_id ? { modele_id: m.id, modele_version: m.version } : {}) })
   await noterLaDate(e, p, rep, f)
   return rep
@@ -329,7 +329,7 @@ export async function genererExport(projetId: string, format: string, _relancer 
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > 99) return { ok: false, phrase: "Écran inconnu." }
   // Comme la préparation groupée (assurerExportsDuProjet) : rien ne se rend pour ce qui n'est plus annoncé.
   if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
-  if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
+  if (o.p.etat === "ecarte") return { ok: false, phrase: "Annonce mise de côté : aucun fichier n'est produit." }
   if (!(await (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60)))) return REFUS_DEBIT
   const r = await assurerExport(o.e.admin, projetId, format as FichierId, {}, ecran)
   if (rafraichir !== false) revalidatePath(`/dashboard/studio/${projetId}`)
@@ -351,7 +351,7 @@ export async function genererDesExports(projetId: string, demandes: { format: st
     if (!Number.isInteger(d.ecran) || d.ecran < 1 || d.ecran > 99) return { ok: false, phrase: "Écran inconnu." }
   }
   if (o.p.etat === "source_annulee") return { ok: false, phrase: "Cette annonce n'est plus sur votre page : décidez d'abord quoi annoncer." }
-  if (o.p.etat === "ecarte") return { ok: false, phrase: "Création mise de côté : aucun fichier n'est produit." }
+  if (o.p.etat === "ecarte") return { ok: false, phrase: "Annonce mise de côté : aucun fichier n'est produit." }
   const permis = () => (auto === true ? dansLeDebit("rendu-auto", o.p.user_id, 40) : dansLeDebit("rendu", o.p.user_id, 60))
   const exports = await assurerQuelquesExports<Refus>(o.e.admin, projetId, demandes.map(d => ({ format: d.format as FichierId, ecran: d.ecran })), permis, REFUS_DEBIT)
   return { ok: true, exports }
@@ -379,7 +379,7 @@ export async function marquerSupport(projetId: string, support: string, statut: 
   const { e, p } = o
   if (!["publie", "ecarte", "a_faire"].includes(statut)) return REFUS_ACCES
   const m = modele(p.modele_id, p.usage)
-  if (!m || !supportsAttendus(m.formats).includes(support)) return { ok: false, phrase: "Support inconnu pour cette création." }
+  if (!m || !supportsAttendus(m.formats).includes(support)) return { ok: false, phrase: "Visuel inconnu pour cette annonce." }
   if (statut === "publie") {
     if (versionVue !== undefined && (!Number.isInteger(versionVue) || versionVue !== p.version)) {
       const { data: vue } = await e.supabase.from("studio_versions").select("faits").eq("projet_id", p.id).eq("version", versionVue).maybeSingle()
@@ -400,7 +400,7 @@ export async function marquerSupport(projetId: string, support: string, statut: 
     : { statut, a_relire: false, historique }
   // Écriture CONDITIONNELLE : seulement si la ligne est encore celle qu'on a lue.
   // Deux déclarations simultanées ne s'écrasent plus (l'historique de l'une perdait l'autre).
-  const DEJA_PRIS = { ok: false as const, phrase: "Une autre déclaration vient d'arriver sur ce support. Rouvrez la création." }
+  const DEJA_PRIS = { ok: false as const, phrase: "Une autre déclaration vient d'arriver sur ce visuel. Rouvrez l'annonce." }
   if (s) {
     let q = e.admin.from("studio_supports").update(patch).eq("projet_id", p.id).eq("support", support).eq("statut", s.statut)
     if (typeof s.a_relire === "boolean") q = q.eq("a_relire", s.a_relire)
@@ -450,7 +450,7 @@ export async function prevoirLaStory(projetId: string, jour: string | null): Pro
     if (refus) return { ok: false, phrase: refus }
   }
   const m = modele(p.modele_id, p.usage)
-  if (!m || !supportsAttendus(m.formats).includes("story")) return { ok: false, phrase: "Cette création n'a pas de story d'annonce." }
+  if (!m || !supportsAttendus(m.formats).includes("story")) return { ok: false, phrase: "Cette annonce n'a pas de story d'annonce." }
   const { data, error } = await e.admin.from("studio_supports").update({ echeance: jour }).eq("projet_id", p.id).eq("support", "story").select("support")
   if (error) return REFUS_RESEAU
   if (!data?.length) {
@@ -472,9 +472,9 @@ export async function dupliquerProjet(projetId: string, date?: string): Promise<
   if (!p.actif) return REFUS_FORMULE
   const faits = faitsDeLaCopie(p.usage, p.faits ?? {}, date)
   if (!faits) return { ok: false, phrase: "Cette date n'est pas valide. Choisissez un jour dans le calendrier." }
-  // Le même plafond que la création à la main (v593) : une copie EST une création.
+  // Le même plafond que la création à la main (v593) : une copie EST une annonce.
   if (!(await dansLeDebit("creation", p.user_id, 30))) return REFUS_DEBIT
-  // K3 : une copie est une création — en essai, elle compte parmi les 3.
+  // K3 : une copie est une annonce — en essai, elle compte parmi les 3.
   if (p.essai) { const lu = await lireLEssai(e.admin, p.user_id); const refus = lu ? refusDeCreationEnEssai(bilanDeLEssai(lu, new Date())) : null; if (refus) return { ok: false, phrase: refus } }
   // L'ÉTAT SE CALCULE (v593) : la copie garde la date à confirmer et la déclaration d'alcool de l'original. Écrit
   // « prêt » en dur, elle s'affichait prête dans la liste alors que son téléchargement était refusé.
@@ -513,13 +513,13 @@ export async function renommerProjet(projetId: string, nom: string): Promise<{ o
   // qui ne change pas de version. Et le renommage remet `maj_le` à l'heure, pour que l'inverse tienne aussi.
   const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ faits: faitsRenommes(p.faits ?? {}, intitule), maj_le: new Date().toISOString() }), p).select("id")
   if (error) return REFUS_RESEAU
-  if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
+  if (!data?.length) return { ok: false, phrase: "Cette annonce vient d'être modifiée ailleurs. Réessayez." }
   revalidatePath("/dashboard/studio")
   return { ok: true, intitule }
 }
 
 /**
- * E7 (décision du 23 déc.) : mettre une création de côté — hors des rappels, de l'écran de la salle et du
+ * E7 (décision du 23 déc.) : mettre une annonce de côté — hors des rappels, de l'écran de la salle et du
  * calendrier, sans rien supprimer — ou la reprendre. Pas de nouvelle version : ses fichiers prêts le restent.
  * Ses supports « à faire » sont écartés, puis reviennent à la reprise (miseDeCote.ts, moteur.ts).
  */
@@ -534,7 +534,7 @@ export async function mettreDeCote(projetId: string, deCote: boolean, opts: { ne
   const suivi = !deCote ? { alertes: alertesDuSuivi(p.alertes, true) } : opts.nePlusSuivre === true && p.source_type === "page" ? { alertes: alertesDuSuivi(p.alertes, false) } : {}
   const { data, error } = await surLaLigneLue(e.admin.from("studio_projets").update({ etat, ...suivi, maj_le: new Date().toISOString() }), p).select("*")
   if (error) return REFUS_RESEAU
-  if (!data?.length) return { ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." }
+  if (!data?.length) return { ok: false, phrase: "Cette annonce vient d'être modifiée ailleurs. Réessayez." }
   const m = modele(p.modele_id, p.usage)
   if (m) await assurerSupports(e.admin, p.id, p.user_id, await formatsSuivis(e, p.id, m.formats), p.version, data[0])
   revalidatePath("/dashboard/studio")
@@ -560,7 +560,7 @@ async function refusDuPoidsDeLImport(admin: NonNullable<Awaited<ReturnType<typeo
 
 /**
  * G7 : retirer une photo importée de sa liste. Seulement la sienne (son dossier — un membre ne retire pas celle
- * d'un autre), et seulement si aucune création ni aucune version ne la porte encore : sinon l'annonce, ou la
+ * d'un autre), et seulement si aucune annonce ni aucune version ne la porte encore : sinon l'annonce, ou la
  * version qu'on rouvrirait, perdrait sa photo sans le dire. Le fichier part du stockage, pour de bon.
  */
 export async function retirerPhotoImportee(url: string): Promise<{ ok: true } | Refus> {
@@ -572,8 +572,8 @@ export async function retirerPhotoImportee(url: string): Promise<{ ok: true } | 
     const { data, error } = await e.admin.from(table).select("user_id").eq("faits->>photo", url).limit(1)
     if (error) return REFUS_RESEAU
     if (data?.length) return { ok: false, phrase: table === "studio_projets"
-      ? "Cette photo sert encore à une création : choisissez-en une autre (ou « Sans photo ») avant de la retirer."
-      : "Une version précédente d'une création porte encore cette photo : elle reste, pour qu'un retour à cette version la retrouve." }
+      ? "Cette photo sert encore à une annonce : choisissez-en une autre (ou « Sans photo ») avant de la retirer."
+      : "Une version précédente d'une annonce porte encore cette photo : elle reste, pour qu'un retour à cette version la retrouve." }
   }
   const { error } = await e.admin.storage.from("page-assets").remove([url.slice(prefixe.length)])
   if (error) { await signaler(e.admin, "photo importée : retrait refusé par le stockage", "1 fichier"); return REFUS_RESEAU }
@@ -581,7 +581,7 @@ export async function retirerPhotoImportee(url: string): Promise<{ ok: true } | 
 }
 
 /**
- * Supprimer une création, pour de bon : ses fichiers d'abord (une ligne ne
+ * Supprimer une annonce, pour de bon : ses fichiers d'abord (une ligne ne
  * part que si ses fichiers sont partis), puis la création — versions, exports
  * et suivi de publication la suivent (clés étrangères en cascade). Réservé au
  * propriétaire et aux administrateurs, comme toute suppression de l'équipe ;
@@ -591,7 +591,7 @@ export async function supprimerProjet(projetId: string): Promise<{ ok: true } | 
   const o = await ouvrir(projetId)
   if ("ok" in o) return o
   const { e, p } = o
-  if (!roleAtLeast(await roleSur(e, p.user_id), "admin")) return { ok: false, phrase: "Seul le propriétaire du compte ou un administrateur peut supprimer une création." }
+  if (!roleAtLeast(await roleSur(e, p.user_id), "admin")) return { ok: false, phrase: "Seul le propriétaire du compte ou un administrateur peut supprimer une annonce." }
   const { data: ex, error: lecture } = await e.admin.from("studio_exports").select("chemin").eq("projet_id", p.id)
   if (lecture) return REFUS_RESEAU
   const chemins = [...new Set(((ex ?? []) as { chemin: string | null }[]).map(x => x.chemin).filter((c): c is string => !!c))]
@@ -642,7 +642,7 @@ export async function revenirALaVersion(projetId: string, versionAttendue: numbe
   if (!m) return { ok: false, phrase: "Le style de cette version n'existe plus." }
   const r = await restaurerEtat(projetId, versionAttendue, { modele_id: m.id, faits: faitsDeLaVersion(p.usage, m.id, faits), retouches: m.id === v.modele_id ? v.retouches ?? {} : {}, attestation: photoAttestee(faits) })
   // Un fait que seul le serveur pose (annulation, report…) a changé depuis : l'annonce n'est plus la même.
-  if (!r.ok && r.phrase === "Ce champ n'existe pas dans ce modèle.") return { ok: false, phrase: "Cette version ne peut plus être reprise : l'annonce a changé de nature depuis (annulation, report ou nouvelle période)." }
+  if (!r.ok && r.phrase === "Ce champ n'existe pas dans ce style.") return { ok: false, phrase: "Cette version ne peut plus être reprise : l'annonce a changé de nature depuis (annulation, report ou nouvelle période)." }
   if (r.ok) revalidatePath("/dashboard/studio")
   return r
 }

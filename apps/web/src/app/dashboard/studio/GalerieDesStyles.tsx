@@ -249,7 +249,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
           ))}
         </div>
         )}
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque création peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque annonce peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
       </div>
     </Modal>
   )
@@ -257,7 +257,7 @@ function DetailDuStyle({ c, identite, raison, onClose, action }: { c: Collection
 
 /**
  * Choisir le style d'UNE annonce, en voyant chaque style avec ce contenu-là :
- * utilisé dans « Créer à la main » et dans l'éditeur d'une création.
+ * utilisé dans « Créer à la main » et dans l'éditeur d'une annonce.
  */
 /** F5 (v721) : les `n` premiers styles d'une liste déjà classée ; le style en cours, s'il n'y est pas, prend la dernière place. */
 export function premiersConseilles<T extends { id: string }>(classes: readonly T[], valeur: string, n: number): T[] {

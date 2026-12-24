@@ -76,7 +76,7 @@ test("changer de modèle remet le design à zéro, et garde ce que l'utilisateur
   expect(ajoutes, "une composition pose plusieurs éléments").toBeGreaterThan(2)
 
   // Retour aux modèles, le même modèle de nouveau.
-  await page.getByRole("button", { name: "Modèles" }).click()
+  await page.getByRole("button", { name: "Styles" }).click()
   await choisirLeModele(page)
 
   expect(await empreinte(page), "le design est celui du modèle, pas un mélange").toEqual(reference)

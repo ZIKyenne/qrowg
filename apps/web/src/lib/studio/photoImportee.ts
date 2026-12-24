@@ -1,6 +1,6 @@
 // photoImportee.ts — la photo qu'un gérant importe depuis son téléphone.
 //
-// Jusqu'ici une création ne portait qu'une photo PUBLIÉE sur la page. Une
+// Jusqu'ici une annonce ne portait qu'une photo PUBLIÉE sur la page. Une
 // photo importée n'est sur aucune page : ce qui la rend acceptable, c'est
 // l'endroit où elle est rangée. Le stockage n'autorise l'écriture que dans le
 // dossier de son propre compte (policy « Upload dans son espace ») ; une

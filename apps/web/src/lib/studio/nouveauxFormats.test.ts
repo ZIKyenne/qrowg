@@ -113,7 +113,7 @@ describe("le carré et l'écran 16:9", () => {
 describe("ce que le gérant en voit", () => {
   it("ils ont leur nom, leur support, leur nom de fichier, et leur place dans l'ordre", () => {
     expect(nomDuFormat("carre")).toBe("Post carré")
-    expect(nomDuFormat("paysage")).toBe("Écran de la salle (16:9)")
+    expect(nomDuFormat("paysage")).toBe("Écran de la salle")
     for (const f of FORMAT_IDS) expect(LIBELLE_SUPPORT[SUPPORTS_PAR_FORMAT[f]], f).toBeTruthy()
     expect(supportsAttendus(["post", "carre", "paysage"])).toEqual(["post", "carre", "ecran"])
     expect(nomDeFichier("Soirée années 80", "carre", 2, "png")).toBe("soiree-annees-80-carre-v2.png")

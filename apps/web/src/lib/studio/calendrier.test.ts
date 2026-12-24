@@ -57,7 +57,7 @@ describe("ce qu'un jour porte", () => {
     expect(joursDeLaCreation("soiree", { date: "19 décembre" })).toEqual([])
   })
 
-  it("où en est une création : mise de côté → absente ; pas prête → à vérifier ; supports restants → à publier ; sinon publiée", () => {
+  it("où en est une annonce : mise de côté → absente ; pas prête → à vérifier ; supports restants → à publier ; sinon publiée", () => {
     expect(etatDeLaCreation({ etat: "ecarte", aFaire: ["story"] })).toBeNull()
     for (const e of ["a_confirmer", "a_relire", "conflit", "source_annulee"]) expect(etatDeLaCreation({ etat: e, aFaire: [] }), e).toBe("bloque")
     expect(etatDeLaCreation({ etat: "pret", aFaire: ["story"] })).toBe("a_publier")

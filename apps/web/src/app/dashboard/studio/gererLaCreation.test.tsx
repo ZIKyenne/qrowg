@@ -55,7 +55,7 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => racine.unmount()); hote.remove() })
 
-describe("gérer une création (étape 2, point 6)", () => {
+describe("gérer une annonce (étape 2, point 6)", () => {
   it("renommer : le bouton ne s'allume que si le nom change ; le nom rangé par le serveur est rendu à l'écran appelant", async () => {
     await monter()
     const champ = q("[data-gestion] input") as HTMLInputElement
@@ -73,7 +73,7 @@ describe("gérer une création (étape 2, point 6)", () => {
   it("un refus du serveur se lit dans la fenêtre, et rien n'est annoncé à l'écran appelant", async () => {
     await monter({ creation: { ...CREATION, faits: { ...FAITS, intitule: "Noël" } } })
     await ecrire("Autre")
-    gestes.renommer.mockResolvedValue({ ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." })
+    gestes.renommer.mockResolvedValue({ ok: false, phrase: "Cette annonce vient d'être modifiée ailleurs. Réessayez." })
     await cliquer('[data-geste="renommer"]')
     expect(q('[role="alert"]').textContent).toMatch(/Réessayez/)
     // v622 : sous le bouton qui l'a provoqué.
@@ -116,7 +116,7 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect(suites.supprime).toHaveBeenCalledTimes(1)
   })
 
-  it("une création faite à la main ne promet pas de revenir depuis la page", async () => {
+  it("une annonce faite à la main ne promet pas de revenir depuis la page", async () => {
     await monter({ creation: { ...CREATION, sourceType: "manuel" } })
     await cliquer('[data-geste="supprimer"]')
     expect(q('[role="alertdialog"]').textContent).not.toMatch(/en préparera une nouvelle/)
@@ -180,7 +180,7 @@ describe("gérer une création (étape 2, point 6)", () => {
     const champ = q("[data-date-copie]") as HTMLInputElement
     expect(champ.type).toBe("date")
     const bouton = () => q('[data-geste="dupliquer"]')
-    expect(bouton().textContent).toBe("Dupliquer cette création")
+    expect(bouton().textContent).toBe("Dupliquer cette annonce")
     await act(async () => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(champ, "2027-01-09")
       champ.dispatchEvent(new Event("input", { bubbles: true }))
@@ -212,7 +212,7 @@ describe("gérer une création (étape 2, point 6)", () => {
     expect((q('[data-geste="reprendre"]') as HTMLButtonElement).disabled).toBe(true)
     await act(async () => racine.unmount()); racine = createRoot(hote)
     await monter({ deCote: false, actif: false })
-    gestes.mettreDeCote.mockResolvedValue({ ok: false, phrase: "Cette création vient d'être modifiée ailleurs. Réessayez." })
+    gestes.mettreDeCote.mockResolvedValue({ ok: false, phrase: "Cette annonce vient d'être modifiée ailleurs. Réessayez." })
     await cliquer('[data-geste="mettre-de-cote"]')
     expect(q("[data-mise-de-cote] [role=\"alert\"]").textContent).toMatch(/Réessayez/)
     expect(suites.deCote).not.toHaveBeenCalled()

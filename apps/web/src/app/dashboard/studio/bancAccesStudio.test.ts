@@ -192,7 +192,7 @@ describe("Studio — ce qui peut sortir (P0.1, P0.2)", () => {
     expect((await r.json()).error).toBe("Le visuel a changé. Ouvrez la dernière version.")
   })
 
-  it("« C'est publié » sur une version dépassée est refusé, en disant si c'est la date ; répété, il ne fait rien", async () => {
+  it("« Marquer comme publié » sur une version dépassée est refusé, en disant si c'est la date ; répété, il ne fait rien", async () => {
     banc.session = ALICE
     banc.base.studio_versions = [{ projet_id: P, version: 1, user_id: "alice", faits: { ...FAITS, debut: "2026-12-23" } }]
     banc.base.studio_projets[0].version = 2
@@ -208,7 +208,7 @@ describe("Studio — ce qui peut sortir (P0.1, P0.2)", () => {
 
   it("course : la version change ENTRE la lecture et l'écriture → la déclaration est refusée et le support repasse « à relire »", async () => {
     banc.session = ALICE
-    // Pendant que « C'est publié » écrit, la page corrige la date : version 2.
+    // Pendant que « Marquer comme publié » écrit, la page corrige la date : version 2.
     banc.avantMaj = { table: "studio_supports", faire: () => { Object.assign(banc.base.studio_projets[0], { version: 2, faits: { ...FAITS, debut: "2026-12-26" } }) } }
     expect(await marquerSupport(P, "story", "publie", 1)).toEqual({ ok: false, phrase: "La date a changé. Ouvrez la dernière version." })
     expect(banc.base.studio_supports[0]).toMatchObject({ statut: "publie", version_publiee: 1, a_relire: true })
@@ -287,7 +287,7 @@ describe("Studio — cloisonnement", () => {
     expect((await telecharger(url(`projet=${P}&format=story&via=partage`))).status).toBe(200)
     const fichiers = banc.base.studio_evenements.filter((x: any) => x.nom === "fichier_recupere")
     expect(fichiers.map((x: any) => [x.cle, x.origine, x.user_id])).toEqual([[`fichier:${P}:story:1:telechargement`, "telechargement", "alice"], [`fichier:${P}:story:1:partage`, "partage", "alice"]])
-    expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/Red Fish|Fermeture|2026-12-24/)
+    expect(JSON.stringify(banc.base.studio_evenements)).not.toMatch(/Red Fish|Fermeture|"2026-12-24"/) // la date du fait, pas l'horodatage du jour
     banc.session = BOB
     expect((await telecharger(url(`projet=${P}&format=story`))).status).toBe(404)
     expect(banc.base.studio_evenements).toHaveLength(3)
@@ -737,7 +737,7 @@ describe("Studio — bêta : page, photo et QR (étape 3)", () => {
     expect(await choisirPhotoEtQr(P, 3, { photo: `${STOCK}ada/studio-1797346900000-zz81qp4m.jpg`, attestation: true })).toMatchObject({ ok: false })
   })
 
-  it("photo importée : une création sans page l'accepte ; le QR et une photo de page, eux, demandent toujours la page", async () => {
+  it("photo importée : une annonce sans page l'accepte ; le QR et une photo de page, eux, demandent toujours la page", async () => {
     banc.session = ALICE
     projet().modele_id = "encadree-fermeture"
     projet().page_id = null
@@ -1197,11 +1197,11 @@ describe("Studio — G7 : retirer une photo importée", () => {
     banc.fichiers.set(`alice/${NOM}`, Buffer.from("JPEG"))
   })
 
-  it("libre : le fichier part ; portée par une création ou une version : elle reste, la phrase dit pourquoi", async () => {
+  it("libre : le fichier part ; portée par une annonce ou une version : elle reste, la phrase dit pourquoi", async () => {
     banc.session = ALICE
     banc.base.studio_projets[0].faits = { ...banc.base.studio_projets[0].faits, photo: URL_ALICE }
     const porte = await retirerPhotoImportee(URL_ALICE)
-    expect(porte).toMatchObject({ ok: false, phrase: expect.stringContaining("sert encore à une création") })
+    expect(porte).toMatchObject({ ok: false, phrase: expect.stringContaining("sert encore à une annonce") })
     expect(banc.fichiers.has(`alice/${NOM}`)).toBe(true)
 
     banc.base.studio_projets[0].faits = { ...banc.base.studio_projets[0].faits, photo: "" }

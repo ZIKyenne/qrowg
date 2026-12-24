@@ -128,7 +128,7 @@ describe("soirées — lues sans deviner", () => {
 
 const ID = identiteDeLaPage({ title: "The Red Fish", theme: { bg: "#0B0B0B", text: "#F2E8D5", primary: "#C8102E", accent: "#C8102E", muted: "#BDB4A4", fontDisplay: "Playfair Display" } }, [{ type: "profile", content: { name: "The Red Fish" } }])
 
-describe("projets — la vie d'une création", () => {
+describe("projets — la vie d'une annonce", () => {
   const base = comparer(null, faitsDeLaPage(pageAvec(""), NOW), 1, "2026-12-01").faits
   const r2 = comparer(base, faitsDeLaPage(pageAvec("Fermé du 24 au 26 décembre"), NOW), 2, "2026-12-01")
   const m = { id: "encadree-fermeture", version: 1 }

@@ -176,7 +176,7 @@ describe("ce qui les nomme et les range", () => {
     for (const u of NOUVELLES) for (const jeu of [DENSE, CREUX]) expect(legende(u, jeu[u]), u).not.toMatch(/undefined|null|\n{3,}/)
     for (const u of NOUVELLES) expect(motsDiese(u, SIGNE).length, u).toBeGreaterThan(1)
   })
-  it("le titre de la création et le nom du fichier", () => {
+  it("le titre de l'annonce et le nom du fichier", () => {
     expect(titreDuProjet({ usage: "promo", faits: { surtitre: "Happy hour", titre: "La pinte à 5 €" } })).toBe("Happy hour · La pinte à 5 €")
     expect(titreDuProjet({ usage: "menu", faits: { surtitre: "Menu du jour", quand: "Ce midi" } })).toBe("Menu du jour · Ce midi")
     expect(titreDuProjet({ usage: "match", faits: { titre: "La finale", date: "2026-12-19" } })).toBe("La finale · samedi 19 décembre")

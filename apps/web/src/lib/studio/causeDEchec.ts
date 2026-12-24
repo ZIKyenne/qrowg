@@ -10,7 +10,7 @@
 
 import { REFUS_IMPRIMEUR_EN_ESSAI } from "./acces"
 
-/** G2 : la photo de la création n'a pas pu être lue par le serveur. Le fichier échoue — il ne sort plus sans elle. */
+/** G2 : la photo de l'annonce n'a pas pu être lue par le serveur. Le fichier échoue — il ne sort plus sans elle. */
 export const PHOTO_ILLISIBLE = "La photo n'a pas pu être chargée : changez-la ou retirez-la, puis réessayez."
 
 export class PhotoIllisible extends Error {
@@ -26,7 +26,7 @@ const DEJA_DITES = new Set([
   PHOTO_ILLISIBLE,
   REFUS_IMPRIMEUR_EN_ESSAI,
   "Projet introuvable.",
-  "Format indisponible pour ce modèle.",
+  "Format indisponible pour ce style.",
   "Cet écran n'existe pas pour cette version.",
 ])
 

@@ -53,7 +53,7 @@ const touche = async (cle: string) => { await act(async () => { document.activeE
 describe("les onglets de l'éditeur (I1)", () => {
   it("les réglages : une barre nommée, un panneau lié à l'onglet choisi", async () => {
     await monter("programme")
-    const barre = hote.querySelector('[role="tablist"][aria-label="Réglages de la création"]')!
+    const barre = hote.querySelector('[role="tablist"][aria-label="Réglages de l\'annonce"]')!
     expect(barre).toBeTruthy()
     const panneau = hote.querySelector('[role="tabpanel"]')!
     const choisi = barre.querySelector('[aria-selected="true"]')!
@@ -108,7 +108,7 @@ describe("C9 — une aide en contexte, par onglet", () => {
     expect(q().getAttribute("aria-expanded")).toBe("true")
     expect(aide()!.querySelectorAll("li")).toHaveLength(3)
     expect(aide()!.textContent).toMatch(/Télécharger/)
-    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
     expect(aide()!.textContent).toMatch(/Échap le lâche/)
   })
 })
@@ -121,7 +121,7 @@ describe("C6 — le QR périmé se met à jour d'un geste", () => {
       racine.render(<ToastProvider><EditeurStudio projet={projet} exports={c.exports} supports={c.supports} page={{ ...c.page, qrAJour: false }} aujourdhui={JOUR_DU_BANC} /></ToastProvider>)
     })
     await attendre()
-    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
     await cliquer(bouton("Régler l'affiche A4 (fond, QR)"))
     const alerte = hote.querySelector("[data-qr-perime]")
     expect(alerte?.textContent).toMatch(/ne mène plus/)
@@ -132,7 +132,7 @@ describe("C6 — le QR périmé se met à jour d'un geste", () => {
 
 describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
   const apercu = () => hote.querySelector<HTMLElement>("[data-geste-apercu]")!
-  const onglet = () => hote.querySelector('[role="tablist"][aria-label="Réglages de la création"] [aria-selected="true"]')!.textContent
+  const onglet = () => hote.querySelector('[role="tablist"][aria-label="Réglages de l\'annonce"] [aria-selected="true"]')!.textContent
   it("depuis Publier, un toucher agrandit — on reste sur Publier", async () => {
     await monter("programme")
     const avant = onglet()
@@ -143,7 +143,7 @@ describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
   })
   it("depuis Texte, toucher un texte met le curseur dans son champ, sans changer d'onglet", async () => {
     await monter("programme")
-    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de la création"] [role="tab"]')].find(b => /texte/i.test(b.textContent ?? "")))
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].find(b => /texte/i.test(b.textContent ?? "")))
     expect(apercu().dataset.gesteApercu).toBe("aller-au-champ")
     const champs = [...hote.querySelectorAll<HTMLElement>("[data-panneau-studio] [data-champ]")].map(c => c.dataset.champ)
     const texte = [...apercu().querySelectorAll<HTMLElement>("[data-element]")].find(e => champs.includes(e.dataset.element))

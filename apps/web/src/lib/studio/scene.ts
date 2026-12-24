@@ -1,7 +1,7 @@
 // scene.ts — LA définition de rendu du Studio, commune à l'aperçu, aux PNG,
 // au PDF et aux pièces jointes.
 //
-// Une création = un modèle × un format × des faits × une identité × des
+// Une annonce = un modèle × un format × des faits × une identité × des
 // retouches. `composer` en tire une scène entièrement résolue : positions en
 // pixels du format, couleurs hexadécimales, et surtout LIGNES DE TEXTE DÉJÀ
 // COUPÉES. Le navigateur (aperçu) et le moteur serveur (next/og) n'ont plus
@@ -24,7 +24,10 @@ export type FormatId = "story" | "post" | "rappel" | "a4" | "carre" | "paysage"
 
 export type DefFormat = {
   id: FormatId
+  /** Forme courte (onglets, boutons). */
   libelle: string
+  /** C1 : forme longue (fichiers, messages, listes) — la seule autre table de noms de format. */
+  long: string
   /** Taille de travail de la scène, en px. */
   w: number
   h: number
@@ -37,13 +40,13 @@ export type DefFormat = {
 }
 
 export const FORMATS: Record<FormatId, DefFormat> = {
-  story: { id: "story", libelle: "Story", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
-  rappel: { id: "rappel", libelle: "Story rappel", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
-  post: { id: "post", libelle: "Post", w: 1080, h: 1350, sortie: "png", rendu: { w: 1080, h: 1350 }, zoneHaut: 0, zoneBas: 0 },
-  a4: { id: "a4", libelle: "Affiche A4", w: 1240, h: 1754, sortie: "pdf", rendu: { w: 1654, h: 2339 }, zoneHaut: 0, zoneBas: 0 },
+  story: { id: "story", libelle: "Story", long: "Story d'annonce", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
+  rappel: { id: "rappel", libelle: "Story du jour J", long: "Story du jour J", w: 1080, h: 1920, sortie: "png", rendu: { w: 1080, h: 1920 }, zoneHaut: 0.13, zoneBas: 0.18 },
+  post: { id: "post", libelle: "Post", long: "Post Instagram", w: 1080, h: 1350, sortie: "png", rendu: { w: 1080, h: 1350 }, zoneHaut: 0, zoneBas: 0 },
+  a4: { id: "a4", libelle: "Affiche", long: "Affiche", w: 1240, h: 1754, sortie: "pdf", rendu: { w: 1654, h: 2339 }, zoneHaut: 0, zoneBas: 0 },
   // v530 : le carré (fil et annonces) et le paysage 16:9 (l'écran du bar).
-  carre: { id: "carre", libelle: "Carré", w: 1080, h: 1080, sortie: "png", rendu: { w: 1080, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
-  paysage: { id: "paysage", libelle: "Écran 16:9", w: 1920, h: 1080, sortie: "png", rendu: { w: 1920, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
+  carre: { id: "carre", libelle: "Carré", long: "Post carré", w: 1080, h: 1080, sortie: "png", rendu: { w: 1080, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
+  paysage: { id: "paysage", libelle: "Écran", long: "Écran de la salle", w: 1920, h: 1080, sortie: "png", rendu: { w: 1920, h: 1080 }, zoneHaut: 0, zoneBas: 0 },
 }
 export const FORMAT_IDS = Object.keys(FORMATS) as FormatId[]
 

@@ -1,4 +1,4 @@
-// Une création du Studio. Page serveur : session, lecture SOUS RLS (un projet
+// Une annonce du Studio. Page serveur : session, lecture SOUS RLS (un projet
 // d'un autre espace → 404), puis l'éditeur (îlot client).
 import { notFound, redirect } from "next/navigation"
 import { espaceStudio, projetAccessible } from "@/lib/studio/espace"
@@ -21,7 +21,7 @@ import { roleAtLeast } from "@/lib/team"
 // Les actions lancées depuis cette page (préparer un fichier) héritent de cette durée.
 export const maxDuration = 60
 
-export const metadata = { title: "Studio — création" }
+export const metadata = { title: "Studio — annonce" }
 
 export default async function PageCreation({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

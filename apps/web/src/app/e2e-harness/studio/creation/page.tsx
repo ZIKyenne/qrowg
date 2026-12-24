@@ -1,4 +1,4 @@
-// Banc d'essai de l'éditeur d'une création du Studio. GATÉ : 404 en production.
+// Banc d'essai de l'éditeur d'une annonce du Studio. GATÉ : 404 en production.
 // ?essai=1 : le compte est en essai (v541 — filigrane, fichier d'imprimeur fermé).
 // ?instagram=1 | refus | fait : publication directe (v543) — compte relié, refus du serveur, post déjà parti. Aucun appel.
 // ?cas=confirmer (défaut) | programme | pret | alcool | perime | conflit | retiree · ?jour=AAAA-MM-JJ (défaut JOUR_DU_BANC)

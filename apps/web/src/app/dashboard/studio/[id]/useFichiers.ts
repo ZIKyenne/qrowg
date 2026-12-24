@@ -1,6 +1,6 @@
 "use client"
 
-// Les fichiers d'une création : les préparer un par un, tous d'un coup, ou —
+// Les fichiers d'une annonce : les préparer un par un, tous d'un coup, ou —
 // depuis v524 — tout seuls, dès qu'on ouvre l'onglet « Publier » et après
 // chaque enregistrement, avec une progression. Sorti d'EditeurStudio.tsx
 // (cliquet de taille des fichiers).

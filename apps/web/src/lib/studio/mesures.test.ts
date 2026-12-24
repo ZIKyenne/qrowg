@@ -152,7 +152,7 @@ describe("le raccourci « À faire » (cahier, ligne 1)", () => {
     expect(evenement("fichier_recupere", "k", "u", { origine: "partage_afaire" }).origine).toBe("partage_afaire")
   })
 
-  it("compare sur des tâches semblables (même usage, même support), au premier fichier de chaque création", () => {
+  it("compare sur des tâches semblables (même usage, même support), au premier fichier de chaque annonce", () => {
     const p = mesuresDuParcours([
       f("p1", "story", "soiree", "telechargement_afaire", 60e3),
       f("p1", "story", "soiree", "telechargement", 1e9, T0 + 1),

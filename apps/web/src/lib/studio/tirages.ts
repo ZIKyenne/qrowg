@@ -2,7 +2,7 @@ import "server-only"
 
 // tirages.ts — un QR par affiche (v539).
 //
-// Au premier fichier A4 d'une création, le serveur lui donne SON QR : une
+// Au premier fichier A4 d'une annonce, le serveur lui donne SON QR : une
 // ligne de `qr_codes` de plus sur la même page, nommée « Affiche · … », comme
 // un support « Vitrine ». Rien de parallèle : le scan passe par `/q/[code]`,
 // se compte dans `scans`, et l'affiche apparaît dans « Par support ».
@@ -129,7 +129,7 @@ export function phraseDeLAffiche(a: AfficheSuivie, jour: (iso: string) => string
  */
 export const MESSAGE_AFFICHE_RETIREE = "Cette affiche n'est plus en service."
 
-/** Les QR d'affiche d'une création. Table absente ou erreur : aucun (jamais bloquant). */
+/** Les QR d'affiche d'une annonce. Table absente ou erreur : aucun (jamais bloquant). */
 export async function qrDesTirages(admin: Base, projetId: string): Promise<string[]> {
   try {
     const { data, error } = await admin.from("studio_tirages").select("qr_code_id").eq("projet_id", projetId)

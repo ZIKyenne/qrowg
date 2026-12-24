@@ -9,7 +9,7 @@ describe("M3 — le parcours, semaine par semaine", () => {
     expect(lundiDe(new Date("2026-12-20T22:30:00Z"))).toBe("2026-12-14")
     expect(lundiDe(new Date("2026-12-20T23:30:00Z"))).toBe("2026-12-21")
   })
-  it("une création entre dans la semaine de son premier visuel ; téléchargée et déclarée publiée ensuite, elle y reste", () => {
+  it("une annonce entre dans la semaine de son premier visuel ; téléchargée et déclarée publiée ensuite, elle y reste", () => {
     const lignes = [
       l("export_reussi", "a", "2026-12-08T09:00:00Z"), l("export_reussi", "a", "2026-12-16T09:00:00Z"),
       l("fichier_recupere", "a", "2026-12-16T10:00:00Z"), l("publication_declaree", "a", "2026-12-17T10:00:00Z"),

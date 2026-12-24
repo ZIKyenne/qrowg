@@ -178,7 +178,7 @@ export const REPRISE_A_LA_DEMANDE = 600_000
 
 /**
  * Tâche du matin : les récapitulatifs retenus les jours précédents (« regroupe »)
- * partent en UN message par compte, chaque création dans sa dernière version.
+ * partent en UN message par compte, chaque annonce dans sa dernière version.
  * Ceux du jour même attendent demain. Si l'envoi n'est plus permis (réglage
  * coupé, adresse changée ou retirée, formule, serveur), ils redeviennent
  * « prepare » : visibles dans le Studio, jamais envoyés en retard par surprise.

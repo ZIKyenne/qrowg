@@ -1,6 +1,6 @@
 // GET /api/studio/pack?projet=<uuid>
 //
-// Tous les fichiers PRÊTS de la version courante d'une création, en un seul
+// Tous les fichiers PRÊTS de la version courante d'une annonce, en un seul
 // .zip, avec la légende Instagram en texte. Avant : trois ou quatre
 // téléchargements un par un pour une seule annonce.
 //
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
   const e = await espaceStudio()
   if (!e) return NextResponse.json({ error: "Connectez-vous pour télécharger ces fichiers." }, { status: 401 })
   const p = await projetAccessible(e, projet)
-  if (!p) return NextResponse.json({ error: "Création introuvable." }, { status: 404 })
+  if (!p) return NextResponse.json({ error: "Annonce introuvable." }, { status: 404 })
   const d = diffusionPossible({ conflits: [], a_confirmer: [], ...p } as unknown as Projet, p.version)
   if (!d.ok) return NextResponse.json({ error: d.phrase }, { status: 409 })
 

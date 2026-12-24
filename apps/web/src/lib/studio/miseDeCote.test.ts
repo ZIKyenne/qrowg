@@ -16,7 +16,7 @@ describe("E7 — mettre de côté, reprendre", () => {
     expect(etatApresMiseDeCote(P({ etat: "ecarte", alcool: true, relu_version: 3 }), false)).toBe("pret")
   })
 
-  it("reprendre une création qui n'est pas de côté ne change rien", () => {
+  it("reprendre une annonce qui n'est pas de côté ne change rien", () => {
     expect(etatApresMiseDeCote(P({ etat: "a_relire" }), false)).toBe("a_relire")
   })
 

@@ -31,7 +31,7 @@ const MUTED = "var(--muted)"
 /** Ce que devient la demande de confirmation d'une autre adresse, dit au gérant. */
 const PHRASE_CONFIRMATION: Record<ConfirmationDemandee, string> = {
   envoyee: "Un lien de confirmation vient de partir vers cette adresse. Rien n'y sera envoyé avant le clic.",
-  coupee: "Les envois sont coupés pendant le pilote : le lien de confirmation partira quand ils seront ouverts. D'ici là, rien n'est envoyé à cette adresse.",
+  coupee: "Les envois sont coupés pour l'instant : le lien de confirmation partira quand ils seront ouverts. D'ici là, rien n'est envoyé à cette adresse.",
   limite: "Trop de demandes en une heure. Réessayez plus tard.",
   sans_secret: "La confirmation d'adresse n'est pas disponible pour le moment. Rien n'est envoyé à cette adresse.",
   echec: "Le lien de confirmation n'a pas pu partir. Réessayez dans quelques minutes.",
@@ -135,7 +135,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-style">
         <h2 id="r-style" style={titre}>Style par défaut</h2>
-        <p style={aide}>Pour vos prochaines annonces. Une création déjà faite garde le sien (onglet Style de la création).</p>
+        <p style={aide}>Pour vos prochaines annonces. Une annonce déjà faite garde le sien (onglet Style de l'annonce).</p>
         {/* Le choix du style se fait dans la galerie, en images : une seule porte
             (une liste de noms ici, avec son propre « conseillé », contredisait la galerie). */}
         {(() => {
@@ -206,7 +206,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
       </div>
 
       <details className="qd-carte" style={{ padding: 14 }}>
-        <summary style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le modèle de chaque annonce</summary>
+        <summary style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le style de chaque annonce</summary>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
           {[...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])].map(u => (
             <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -236,7 +236,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           <p style={aide}>
             {instagram.compte.expire
               ? <>La connexion au compte <strong>@{instagram.compte.nom}</strong> a expiré : reliez-le de nouveau pour publier.</>
-              : <>Compte relié : <strong>@{instagram.compte.nom}</strong>. Le Studio publie seulement quand vous le demandez, depuis une création. Connexion valable jusqu&apos;au {new Date(instagram.compte.expireLe).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}, prolongée toute seule.</>}
+              : <>Compte relié : <strong>@{instagram.compte.nom}</strong>. Le Studio publie seulement quand vous le demandez, depuis une annonce. Connexion valable jusqu&apos;au {new Date(instagram.compte.expireLe).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })}, prolongée toute seule.</>}
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {instagram.compte.expire && <ButtonLink href="/api/studio/instagram/connexion" size="sm" variant="secondary">Relier de nouveau</ButtonLink>}

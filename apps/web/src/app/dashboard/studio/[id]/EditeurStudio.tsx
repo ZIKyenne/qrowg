@@ -1,6 +1,6 @@
 "use client"
 
-// L'éditeur d'une création du Studio, rangé dans l'ordre de ce que vient y
+// L'éditeur d'une annonce du Studio, rangé dans l'ordre de ce que vient y
 // faire le gérant :
 //  · « Avant de publier » (en tête, s'il y a lieu) : ce qui bloque — une date
 //    ou une heure lue dans la page, une relecture alcool, une soirée retirée ;
@@ -375,9 +375,9 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const fenetreDeGestion = gestion && (
     <GererLaCreation gestes={gestesDeGestion} actif={depart.actif} peutSupprimer={peutSupprimer} onFermer={() => setGestion(false)}
       creation={{ id: depart.id, usage: depart.usage, faits: serveur.faits, version: serveur.version, modele_id: serveur.modele_id, retouches: serveur.retouches, identite: depart.identite, sourceType: depart.source_type }}
-      onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Création renommée" : "Nom automatique repris"); router.refresh() }}
+      onRenomme={n => { setServeur(s => ({ ...s, faits: faitsRenommes(s.faits, n) })); setLocal(l => ({ ...l, faits: faitsRenommes(l.faits, n) })); toast.success(n ? "Annonce renommée" : "Nom automatique repris"); router.refresh() }}
       onDuplique={id => router.push(`/dashboard/studio/${id}`)}
-      onSupprime={() => { toast.success("Création supprimée"); router.push("/dashboard/studio") }}
+      onSupprime={() => { toast.success("Annonce supprimée"); router.push("/dashboard/studio") }}
       retour={{ empeche: modifie || sauvegarde ? "Vos dernières modifications ne sont pas encore enregistrées : attendez un instant." : undefined, onRevenu: p => { maj(p); toast.success("L'ancienne version est reprise") } }} />
   )
   // Passée : sa date est derrière nous (celle ENREGISTRÉE, pas le brouillon).
@@ -621,7 +621,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // La fenêtre « Agrandir l'aperçu » : le visuel entier, aux proportions du format, sans recadrage.
   const largeurAgrandie = Math.max(160, Math.floor(Math.min(mobile ? ecran - 32 : format === "paysage" ? 900 : 560, ((hauteur - (mobile ? 170 : 200)) * FORMATS[format].w) / FORMATS[format].h)))
   const fenetreAgrandie = (
-    <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}${serveur.alcool ? ` · version ${serveur.version}` : ""}`} maxWidth={largeurAgrandie + 48}
+    <Modal open={agrandi} onClose={() => setAgrandi(false)} title={`${FORMATS[format].libelle}${ecrans > 1 ? ` · écran ${ecranCourant}/${ecrans}` : ""}`} maxWidth={largeurAgrandie + 48}
       footer={mobile ? undefined : <Button variant="secondary" fullWidth onClick={() => setAgrandi(false)}>Fermer</Button>}>
       {(formatsVus.length > 1 || ecrans > 1) && (
         <div role="group" aria-label="Visuel affiché" style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", marginBottom: 10 }}>
@@ -682,7 +682,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         </div>
       )}
       {depart.essai && depart.actif && <p role="note" data-essai style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{PHRASE_DE_L_ESSAI} <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
-      {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette création reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit et elle ne se modifie plus. <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
+      {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette annonce reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit et elle ne se modifie plus. <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
       {brouillon && JSON.stringify(brouillon) !== JSON.stringify(local) && (
         <p role="status" style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
@@ -732,7 +732,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         {entete}
         {bandeaux}
         {/* UX §4 : onglets, puis le format actif (aperçu compact), puis la liste des supports. */}
-        <Tabs label="Réglages de la création" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
+        <Tabs label="Réglages de l'annonce" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         <AideDeLOnglet onglet={panneau} />
         {apercu}
         <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}</div>
@@ -756,7 +756,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <div style={{ display: "grid", gridTemplateColumns: ecran >= 1000 ? "minmax(0, 11fr) minmax(400px, 9fr)" : "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         {apercu}
         <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-          <Tabs label="Réglages de la création" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
+          <Tabs label="Réglages de l'annonce" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         <AideDeLOnglet onglet={panneau} />
           <div {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)} style={{ display: "flex", flexDirection: "column", gap: 10 }}>{contenuPanneau}</div>
         </div>

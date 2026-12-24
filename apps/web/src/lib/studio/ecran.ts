@@ -6,7 +6,7 @@
 // nouvelle annonce publiée y entre.
 //
 // Ce qui défile — et seulement cela :
-//   · une création PRÊTE (ni mise de côté, ni retirée de la page, ni en
+//   · une annonce PRÊTE (ni mise de côté, ni retirée de la page, ni en
 //     désaccord, ni à confirmer, ni annonce d'alcool à relire) ;
 //   · qui n'est pas passée (le jour même, elle sert encore) ;
 //   · que le gérant a déclarée PUBLIÉE sur au moins un support. L'adresse de

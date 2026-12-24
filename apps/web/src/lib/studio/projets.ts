@@ -1,6 +1,6 @@
 // projets.ts — la vie d'un projet Studio, sans base ni réseau.
 //
-// Un projet naît d'un changement publié (ou d'une création manuelle) et vit
+// Un projet naît d'un changement publié (ou d'une annonce manuelle) et vit
 // ensuite au rythme de deux sources qui ne se marchent pas dessus :
 //
 //   · le SITE : chaque nouvelle révision publiée actualise les faits repris
@@ -34,7 +34,7 @@ import type { FaitsArdoise, FaitsFermeture, FaitsHoraires } from "./faits"
 import { lignesHoraires } from "./horaires"
 import type { Identite } from "./identite"
 import type { Soiree } from "./soirees"
-import type { FichierId, FormatId, Retouches } from "./scene"
+import { FORMATS, type FichierId, type FormatId, type Retouches } from "./scene"
 import { jourDecale, jourDepuisIso } from "./jours"
 import { CHAMPS_DE, LIGNES_DE_MENU } from "./champs"
 import { jourLisible } from "@/app/dashboard/builder/shared-renderer/models/platDuJour"
@@ -90,7 +90,8 @@ export function champsDuSite(usage: Usage): string[] {
 }
 
 export const SUPPORTS_PAR_FORMAT: Record<FormatId, string> = { story: "story", rappel: "rappel", post: "post", a4: "affiche", carre: "carre", paysage: "ecran" }
-export const LIBELLE_SUPPORT: Record<string, string> = { story: "Story d'annonce", rappel: "Story rappel (jour J)", post: "Post Instagram", affiche: "Affiche imprimée", carre: "Post carré", ecran: "Écran de la salle (16:9)", legende: "Légende" }
+/** C1 : les noms viennent de `FORMATS` (forme longue) ; seule la légende, qui n'est pas un format, s'ajoute ici. */
+export const LIBELLE_SUPPORT: Record<string, string> = { ...Object.fromEntries(Object.entries(SUPPORTS_PAR_FORMAT).map(([f, s]) => [s, FORMATS[f as FormatId].long])), legende: "Légende" }
 
 export const MENTION_ALCOOL = "L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
 
@@ -286,7 +287,7 @@ export function ceQuIlFautConfirmer(aConfirmer: readonly string[] | null | undef
  * autre photo demande une nouvelle attestation. Les justificatifs restent chez lui.
  */
 export const photoAAttester = (f: Record<string, string | undefined> | null | undefined) => !!f?.photo && f.photo_droits !== f.photo
-export const ATTESTATION_PHOTO = "J'ai les droits d'utiliser cette photo et les autorisations nécessaires pour ces supports."
+export const ATTESTATION_PHOTO = "J'ai les droits d'utiliser cette photo et les autorisations nécessaires pour ces visuels."
 
 /** Peut-on déclarer un support publié dans cette version ? Sinon : la phrase à montrer. */
 export function publicationPossible(p: Pick<Projet, "etat" | "conflits" | "a_confirmer" | "alcool" | "relu_version" | "version"> & { faits?: Record<string, string | undefined> }): { ok: true } | { ok: false; phrase: string } {

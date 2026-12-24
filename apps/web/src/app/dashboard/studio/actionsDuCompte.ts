@@ -42,7 +42,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   if (!USAGES_STUDIO.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
   if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)
-  if (!m) return { ok: false, phrase: "Modèle introuvable." }
+  if (!m) return { ok: false, phrase: "Style introuvable." }
   const { data: prefs } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
   // L'identité vient de la PAGE choisie (chaque établissement garde la sienne) ;
   // à défaut, de la dernière création, puis d'une identité neutre lisible.
@@ -63,7 +63,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
   if (ctx) {
     if (ctx.identite.logo) faits.logo = ctx.identite.logo
-    // Mêmes règles que partout (medias.ts) ; une création neuve n'a pas d'attestation déjà donnée.
+    // Mêmes règles que partout (medias.ts) ; une annonce neuve n'a pas d'attestation déjà donnée.
     const refus = refusDesMedias({ photo: opts.photo, qr: opts.qr }, ctx, { attestee: opts.attestation === true })
     if (refus) return { ok: false, phrase: refus }
     if (opts.photo) { faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
@@ -117,7 +117,7 @@ export async function preparerDepuisLaPage(pageId: string, quoi: string = "ferme
     existait = !!deja?.length
   }
   // J1 : cinq soirées × quatre formats = vingt rendus ; la page déclare 60 s. Passé 40 s, plus aucun rendu ne
-  // commence : les créations sont toutes faites, leurs fichiers se préparent à l'ouverture.
+  // commence : les annonces sont toutes faites, leurs fichiers se préparent à l'ouverture.
   const r = await preparerALaDemande(e.admin, pageId, new Date(), envDuServeur(), {}, quoi as ALaDemande, { cle, jusqua: Date.now() + BUDGET_DE_PREPARATION_MS })
   if (cle && r.raison === "aucune_soiree") return { ok: false, phrase: "Cette soirée n'est plus annoncée sur votre page publiée." }
   if (r.raison === "formule") return REFUS_FORMULE
@@ -240,7 +240,7 @@ export async function enregistrerPreferences(entree: { modes?: Record<string, un
       formats[u] = [...new Set(f as FormatId[])]
     }
     const id = entree.modeles?.[u]
-    if (id !== undefined) { const mod = modele(String(id), u); if (!mod || mod.id !== id) return { ok: false, phrase: "Modèle inconnu." }; modeles[u] = mod.id }
+    if (id !== undefined) { const mod = modele(String(id), u); if (!mod || mod.id !== id) return { ok: false, phrase: "Style inconnu." }; modeles[u] = mod.id }
   }
   let destinataire = actuel?.destinataire ?? null
   let confirme = actuel?.destinataire_confirme_le ?? null

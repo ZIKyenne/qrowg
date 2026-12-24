@@ -169,15 +169,15 @@ export async function publier(admin: Base, a: { projetId: string; support: strin
   if (!publicationOuverte(env)) return refus("La publication directe n'est pas ouverte.")
   const ecran = a.ecran ?? 1
   const format = SUPPORTS_INSTAGRAM[a.support]
-  if (!format) return refus("Ce support ne se publie pas sur Instagram.")
+  if (!format) return refus("Ce visuel ne se publie pas sur Instagram.")
   const { data: p } = await admin.from("studio_projets").select("*").eq("id", a.projetId).maybeSingle()
-  if (!p) return refus("Cette création est introuvable.")
+  if (!p) return refus("Cette annonce est introuvable.")
   if (!canStudio(await planDe(admin, p.user_id))) return refus("La publication directe fait partie de la formule Multi-sites.")
   const m = modele(p.modele_id, p.usage)
-  if (!m || !m.formats.includes(format) || !supportsAttendus(m.formats).includes(a.support)) return refus("Ce support n'existe pas pour cette création.")
+  if (!m || !m.formats.includes(format) || !supportsAttendus(m.formats).includes(a.support)) return refus("Ce visuel n'existe pas pour cette annonce.")
   if (!Number.isInteger(ecran) || ecran < 1 || ecran > ecransDu(m, format, p.faits)) return refus("Cet écran n'existe pas pour cette version.")
   // Le gérant confirme ce qu'il a SOUS LES YEUX : si la création a changé depuis, on ne publie pas autre chose.
-  if (a.versionVue !== undefined && a.versionVue !== p.version) return refus("L'annonce a changé depuis que vous l'avez ouverte. Rouvrez la création et vérifiez-la avant de publier.")
+  if (a.versionVue !== undefined && a.versionVue !== p.version) return refus("L'annonce a changé depuis que vous l'avez ouverte. Rouvrez l'annonce et vérifiez-la avant de publier.")
   const possible = publicationPossible(p as Projet)
   if (!possible.ok) return refus(possible.phrase.replace(" avant de la déclarer publiée", " avant de la publier"))
 

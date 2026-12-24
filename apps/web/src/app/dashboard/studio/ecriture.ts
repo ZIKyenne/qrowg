@@ -28,8 +28,8 @@ import { canTeam } from "@/lib/plans"
 /** `pause` : refus du plafond horaire — rien n'est cassé, il suffit d'attendre (v607). */
 export type Refus = { ok: false; phrase: string; pause?: true }
 export const REFUS_SESSION: Refus = { ok: false, phrase: "Votre session a expiré. Reconnectez-vous puis réessayez." }
-export const REFUS_ACCES: Refus = { ok: false, phrase: "Cette création est introuvable, ou votre compte n'y a pas accès." }
-export const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos créations restent consultables, mais aucune nouvelle n'est générée." }
+export const REFUS_ACCES: Refus = { ok: false, phrase: "Cette annonce est introuvable, ou votre compte n'y a pas accès." }
+export const REFUS_FORMULE: Refus = { ok: false, phrase: "Le Studio est inclus dans la formule Multi-sites. Vos annonces restent consultables, mais aucune nouvelle n'est générée." }
 export const REFUS_RESEAU: Refus = { ok: false, phrase: "L'enregistrement a échoué. Vérifiez votre connexion puis réessayez." }
 export const REFUS_ROLE: Refus = { ok: false, phrase: "Votre rôle dans l'équipe permet de consulter le Studio, pas de le modifier. Demandez au propriétaire du compte de vous passer « éditeur »." }
 export const REFUS_REGLAGES: Refus = { ok: false, phrase: "Le destinataire des récapitulatifs et l'envoi automatique se règlent par le propriétaire du compte ou un administrateur de l'équipe." }
@@ -127,7 +127,7 @@ export const vue = (p: Record<string, any>): EtatProjetVu => ({
   a_confirmer: p.a_confirmer ?? [], alcool: !!p.alcool, relu_version: p.relu_version ?? null, alertes: p.alertes ?? [],
 })
 
-/** Depuis la naissance de la création (mesure : jamais de contenu, une durée). */
+/** Depuis la naissance de l'annonce (mesure : jamais de contenu, une durée). */
 export const depuisLaNaissance = (p: Record<string, any>) => { const t = Date.parse(p.cree_le ?? ""); return Number.isFinite(t) ? Date.now() - t : null }
 
 /** La date ou l'heure changée APRÈS une confirmation : une correction (mesure seulement). */
@@ -148,7 +148,7 @@ export async function ecrireLaLegende(e: Espace, p: Record<string, any>, version
   if (error) return REFUS_RESEAU
   if (data?.length) return { ok: true, projet: vue(data[0]) }
   const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
-  return { ok: false, phrase: "Cette création a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
+  return { ok: false, phrase: "Cette annonce a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
 }
 
 export async function ecrireProjet(e: Espace, p: Record<string, any>, versionAttendue: number, patch: Record<string, unknown>): Promise<ReponseProjet> {
@@ -159,7 +159,7 @@ export async function ecrireProjet(e: Espace, p: Record<string, any>, versionAtt
   if (error) return REFUS_RESEAU
   if (!data?.length) {
     const { data: distant } = await e.supabase.from("studio_projets").select("*").eq("id", p.id).maybeSingle()
-    return { ok: false, phrase: "Cette création a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
+    return { ok: false, phrase: "Cette annonce a été modifiée ailleurs entre-temps. Voici la version enregistrée ; vos changements sont gardés à côté.", conflit: distant ? vue(distant) : undefined }
   }
   const neuf = data[0]
   // Les supports déjà publiés passent « à relire » : le fichier diffusé n'est pas touché.
@@ -179,13 +179,13 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
     const faits = { ...p.faits }
     for (const [k, v] of Object.entries(demandes)) {
       if (k === "legende" || k === "legende_source" || k === "police_titre" || k === "accent") continue // rangés plus bas, une fois les faits corrigés
-      if (k === "intitule") continue // le nom de la création a son propre geste (`renommerProjet`) : ici, celui de la base reste
+      if (k === "intitule") continue // le nom de l'annonce a son propre geste (`renommerProjet`) : ici, celui de la base reste
       const champ = m.champs.find(c => c.id === k)
       // L'éditeur renvoie TOUS les faits, y compris ceux que le serveur pose
       // (statut, QR, photo et son attestation…) : inchangés, ils passent ;
       // modifiés, ils sont refusés — seul le serveur les écrit.
       if (!champ && v === (p.faits?.[k] ?? undefined)) continue
-      if (!champ) return { ok: false, phrase: "Ce champ n'existe pas dans ce modèle." }
+      if (!champ) return { ok: false, phrase: "Ce champ n'existe pas dans ce style." }
       const ok = faitValide(champ, v)
       if (ok === null) return { ok: false, phrase: `« ${champ.libelle} » : ${champ.type === "date" ? "choisissez une date valide." : champ.facultatif ? `${champ.max} signes au plus.` : `obligatoire, ${champ.max} signes au plus.`}` }
       faits[k] = ok

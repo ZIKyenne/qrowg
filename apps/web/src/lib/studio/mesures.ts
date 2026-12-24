@@ -10,11 +10,11 @@
 //   fichier_recupere      un fichier téléchargé (origine telechargement | partage | pack : la feuille de
 //                         partage ouverte n'est qu'un signal technique, pas une publication ;
 //                         suffixe `_afaire` quand le gérant est arrivé par le raccourci « À faire »)
-//                         — duree_ms = depuis la naissance de la création
+//                         — duree_ms = depuis la naissance de l'annonce
 //   publication_declaree  « publié » déclaré (origine premiere | redeclaration) — c'est une
 //                         DÉCLARATION, jamais une preuve ; les scans du QR se lisent ailleurs
 //   support_a_relire      un support publié devenu périmé : la page a changé
-//   date_confirmee        la date lue confirmée — duree_ms = depuis la naissance de la création
+//   date_confirmee        la date lue confirmée — duree_ms = depuis la naissance de l'annonce
 //   date_corrigee         date ou heure changée après une confirmation
 //   soiree_choisie        une soirée prise dans la liste (origine nouvelle | existante) —
 //                         duree_ms = du chargement de la liste au choix, mesuré par le navigateur
@@ -112,7 +112,7 @@ export type Mediane = { ms: number | null; n: number }
 export type Part = { a: number; sur: number; pct: number | null }
 
 export type MesuresParcours = {
-  /** Naissance de la création → premier fichier récupéré, par support (un projet compte une fois par support). */
+  /** Naissance de l'annonce → premier fichier récupéré, par support (un projet compte une fois par support). */
   premierFichier: ({ format: string } & Mediane)[]
   /**
    * Le raccourci « À faire » comparé aux autres entrées, sur des tâches semblables
@@ -121,11 +121,11 @@ export type MesuresParcours = {
   raccourci: { usage: string; format: string; afaire: Mediane; autre: Mediane }[]
   /** Créations dont un fichier a été récupéré ET dont au moins un support est déclaré publié. */
   parcoursTermines: Part
-  /** La même proportion, pour les créations dont le premier fichier est venu du raccourci « À faire ». */
+  /** La même proportion, pour les annonces dont le premier fichier est venu du raccourci « À faire ». */
   parcoursTerminesDepuisAFaire: Part
   /** Fichiers récupérés via la feuille de partage (signal technique) / tous les fichiers récupérés. */
   viaPartage: Part
-  /** Naissance de la création → première confirmation de la date. */
+  /** Naissance de l'annonce → première confirmation de la date. */
   confirmation: Mediane
   /** Créations confirmées puis corrigées (date ou heure). */
   correctionsApresConfirmation: Part

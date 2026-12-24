@@ -108,7 +108,7 @@ export function PanneauStyle(p: {
       {/* Pour le seul format ouvert : l'affiche imprimée, sur l'A4 ; ailleurs, un lien qui ouvre l'A4. */}
       {p.modeleCourant.formats.includes("a4") && (p.format === "a4" ? (
         <div role="region" aria-labelledby="mp-affiche" style={section}>
-          <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche imprimée</h3>
+          <h3 id="mp-affiche" style={{ margin: 0, fontSize: 14 }}>Affiche</h3>
           <Switch label="Fond blanc (imprimante de bureau)" checked={p.faits.papier === "clair"} disabled={fige} onChange={v => p.photoEtQr({ papier: v ? "clair" : "" })} />
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Peu d&apos;encre, vos couleurs assombries pour rester lisibles.</p>
           {p.page && <Switch label="QR de votre page en bas de l'affiche" checked={!!p.faits.qr} disabled={fige || (!p.faits.qr && !p.page.publiee)} onChange={v => p.photoEtQr({ qr: v })} />}
@@ -134,7 +134,7 @@ export function PanneauStyle(p: {
       <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
         retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />
       <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <Button size="sm" variant="ghost" onClick={p.dupliquer} loading={!!p.copieEnCours} disabled={!p.actif}>Dupliquer cette création</Button>
+        <Button size="sm" variant="ghost" onClick={p.dupliquer} loading={!!p.copieEnCours} disabled={!p.actif}>Dupliquer cette annonce</Button>
       </div>
     </div>
   )

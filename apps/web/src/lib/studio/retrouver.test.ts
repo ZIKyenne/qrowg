@@ -46,6 +46,6 @@ describe("E2 — retrouver une annonce", () => {
     expect(retrouver(TOUTES, RECHERCHE_VIDE)).toEqual(TOUTES)
     expect(phraseDuResultat(0, 4)).toMatch(/Aucune/)
     expect(phraseDuResultat(2, 4)).toBe("2 sur 4")
-    expect(phraseDuResultat(1, 1)).toBe("1 création")
+    expect(phraseDuResultat(1, 1)).toBe("1 annonce")
   })
 })

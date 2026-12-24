@@ -59,14 +59,14 @@ export function moisVoisin(mois: string, pas: number): string | null {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`
 }
 
-/** Où en est une création, pour le calendrier. null : mise de côté, elle n'y figure pas. */
+/** Où en est une annonce, pour le calendrier. null : mise de côté, elle n'y figure pas. */
 export function etatDeLaCreation(c: Pick<CreationDuCalendrier, "etat" | "aFaire">): EtatDuJour | null {
   if (c.etat === "ecarte") return null
   if (c.etat !== "pret") return "bloque"
   return c.aFaire.length ? "a_publier" : "publie"
 }
 
-/** Les jours qu'une création occupe : la soirée, le match, chaque jour de la fermeture. */
+/** Les jours qu'une annonce occupe : la soirée, le match, chaque jour de la fermeture. */
 export function joursDeLaCreation(usage: string, faits: Record<string, string | undefined>): string[] {
   if (usage === "soiree" || usage === "match") { const d = jour(faits.date); return d ? [d] : [] }
   if (usage !== "fermeture") return []

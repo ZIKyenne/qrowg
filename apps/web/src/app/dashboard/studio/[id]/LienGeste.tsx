@@ -1,7 +1,7 @@
 "use client"
 
 // Un geste secondaire écrit comme un lien (« Me le rappeler », « Changer »,
-// « Je ne le publie pas »…). Le quatrième niveau de la famille de boutons du
+// « Je n'utilise pas ce visuel »…). Le quatrième niveau de la famille de boutons du
 // produit (`.da-btn-link`), avec une cible tactile de 44 px : l'éditeur en
 // portait une dizaine faits main, de 28 à 32 px (finition, v528).
 

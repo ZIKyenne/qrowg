@@ -1,6 +1,6 @@
 // enParallele.ts — faire une liste de travaux `largeur` par `largeur` (J2).
 //
-// Les rendus d'une création se faisaient l'un derrière l'autre : six formats
+// Les rendus d'une annonce se faisaient l'un derrière l'autre : six formats
 // attendaient chacun leur tour. Deux à la fois suffit à diviser l'attente sans
 // doubler la mémoire de pointe d'une fonction serveur (chaque rendu tient une
 // image entière). `arreter` est consulté avant de COMMENCER chaque travail :

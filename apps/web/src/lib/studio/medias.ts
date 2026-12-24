@@ -1,4 +1,4 @@
-// medias.ts — les règles d'entrée de la photo, du QR et du logo d'une création,
+// medias.ts — les règles d'entrée de la photo, du QR et du logo d'une annonce,
 // écrites UNE fois (J12 : elles l'étaient trois — créer, choisir, revenir à une
 // version — avec un message du QR qui différait). Chaque action garde sa façon
 // d'écrire les faits ; seules les règles sont ici :
