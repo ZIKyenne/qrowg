@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent quatre-vingt-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cents thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1754,6 +1754,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#122826", muted: "#45605D",
     border: "rgba(19,111,104,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cupcake: {
+    name: "Cupcake", category: "QRowg Signature", emoji: "🧁", tags: ["signature","cupcakes","cake design","anniversaire","rose dragée","assorti studio"],
+    bg: "#FDE7F1", surface: "#FFFFFF", primary: "#B0306A", accent: "#2A6584",
+    text: "#2E1424", muted: "#5E4152",
+    border: "rgba(176,48,106,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cookie: {
+    name: "Cookie", category: "QRowg Signature", emoji: "🍪", tags: ["signature","cookies","biscuiterie","goûter","biscuit","assorti studio"],
+    bg: "#F7EBDD", surface: "#FFFFFF", primary: "#8C4A1C", accent: "#2F5D8A",
+    text: "#2D1C10", muted: "#5E4634",
+    border: "rgba(140,74,28,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_nougat: {
+    name: "Nougat", category: "QRowg Signature", emoji: "🍬", tags: ["signature","nougat","calissons","confiserie","ivoire","assorti studio"],
+    bg: "#FBF6EA", surface: "#FFFFFF", primary: "#865510", accent: "#7A2E4A",
+    text: "#2A2216", muted: "#5A5040",
+    border: "rgba(122,46,74,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_bagel: {
+    name: "Bagel", category: "QRowg Signature", emoji: "🥯", tags: ["signature","bagels","deli","coffee-shop","sauge","assorti studio"],
+    bg: "#E9F0EA", surface: "#FFFFFF", primary: "#93490F", accent: "#2E6B45",
+    text: "#17231B", muted: "#4B5A50",
+    border: "rgba(147,73,15,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_hotdog: {
+    name: "Hot-dog", category: "QRowg Signature", emoji: "🌭", tags: ["signature","hot-dogs","food-truck","street-food","moutarde","assorti studio"],
+    bg: "#FFF6D1", surface: "#FFFFFF", primary: "#B32D1E", accent: "#1E5A8C",
+    text: "#2B1C0A", muted: "#5C4628",
+    border: "rgba(179,45,30,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cornet: {
+    name: "Cornet", category: "QRowg Signature", emoji: "🐟", tags: ["signature","fish and chips","friterie","bord de mer","bleu de port","assorti studio"],
+    bg: "#10304A", surface: "#193F5E", primary: "#F4C15D", accent: "#F7A9A3",
+    text: "#F3F7FA", muted: "#C9D6E2",
+    border: "rgba(244,193,93,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_burrito: {
+    name: "Burrito", category: "QRowg Signature", emoji: "🌯", tags: ["signature","burritos","tex-mex","quesadillas","abricot","assorti studio"],
+    bg: "#FDEBDD", surface: "#FFFFFF", primary: "#B0361A", accent: "#2E6B2E",
+    text: "#2C1810", muted: "#5E4330",
+    border: "rgba(176,54,26,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_whisky: {
+    name: "Whisky", category: "QRowg Signature", emoji: "🥃", tags: ["signature","whisky","single malt","spiritueux","chêne","assorti studio"],
+    bg: "#1F1611", surface: "#2C2019", primary: "#E0A43A", accent: "#9EC3D9",
+    text: "#F7EBDD", muted: "#D7C2A8",
+    border: "rgba(224,164,58,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
