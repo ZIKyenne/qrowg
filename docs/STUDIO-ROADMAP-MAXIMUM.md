@@ -642,7 +642,7 @@ C'est le chantier qui change le plus le ressenti. À faire avec vos yeux : je li
 
 
 
-**E9 — La démonstration ne finit pas en cul-de-sac.** *(S, vous)*
+**E9 — La démonstration ne finit pas en cul-de-sac.** *(S, vous)* — **fait, v699** (« Créer avec ce style — formule Multi-sites » dans le détail d'un style en démonstration)
 
 - `GalerieDesStyles.tsx:195` : en démonstration, le détail d'un style n'a aucune action. Y mettre le lien vers la formule. Décision : quel texte, quelle formule.
 
