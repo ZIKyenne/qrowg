@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Sorties (v766).
+  { pour: "les cirques", motif: /\b(cirques?|chapiteaux?|jongl\w*|acrobat\w*|clowns?|arts? du cirque)\b/, styles: ["chapiteau", "forain", "carnaval"] },
+  { pour: "les aquariums", motif: /\b(aquariums?|aquariophil\w*|oceanari\w*|centres? de la mer)\b/, styles: ["aquarium", "maree", "swell"] },
+  { pour: "les salles d'escalade", motif: /\b(escalade|salles? de blocs?|grimpe|grimpeurs?|via ferrata)\b/, styles: ["prises", "beton", "contraste"] },
+  { pour: "les parcs de trampolines", motif: /\b(trampolines?|jump ?parks?|parcs? de jeux|aires? de jeux|structures? gonflables?)\b/, styles: ["trampoline", "ballons", "pop"] },
+  { pour: "l'accrobranche", motif: /\b(accrobranch\w*|tyroliennes?|parcs? aventure|parcours aventure|ponts? de singe)\b/, styles: ["canopee", "bivouac", "relief"] },
+  { pour: "les fermes pédagogiques", motif: /\b(fermes? pedagogiques?|mini-?fermes?|basses?-cours?|chevr\w*|poulaillers?)\b/, styles: ["bassecour", "terroir", "cagette"] },
+  { pour: "le canoë-kayak", motif: /\b(cano[eë]s?|kayaks?|canoe-kayak|rafting|barques?|descentes? de riviere)\b/, styles: ["pagaie", "flotteur", "maree"] },
+  { pour: "les jeux de société", motif: /\b(jeux de societe|ludoth\w*|jeux de plateau|board ?games?|jeux? de role)\b/, styles: ["des", "arcade", "memphis"] },
   // La collection Régions (v764).
   { pour: "les tables provençales", motif: /\b(provenc\w*|lavandes?|bastides?|mas provencal|luberon)\b/, styles: ["lavande", "riviera", "soleil"] },
   { pour: "les tables alsaciennes", motif: /\b(alsac\w*|winstubs?|tartes? flambees?|flammekueche|choucroutes?|kougelhopf|bretzels?)\b/, styles: ["colombage", "baviere", "chalet"] },
