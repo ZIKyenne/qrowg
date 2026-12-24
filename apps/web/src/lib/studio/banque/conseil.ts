@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Guichets (v794).
+  { pour: "les agences immobilières", motif: /\b(agences? immobilieres?|agences? immo|mandataires? immobiliers?|gestion locative|syndics?( de copropriete)?|transactions? immobilieres?|chasseurs? d'appartements?)\b/, styles: ["pancarte", "plan", "suisse"] },
+  { pour: "les clés minute", motif: /\b(cle(f|s|fs)? minute|reproductions? de cle(f|s|fs)?|doubles? de cle(f|s|fs)?)\b/, styles: ["trousseau", "metre", "kraft"] },
+  { pour: "les cordonniers", motif: /\b(cordonn\w*|talons? minute|ressemelage|cirages?)\b/, styles: ["talon", "metre", "maroquin"] },
+  { pour: "les banques", motif: /\b(banques?|bancaires?|caisses? d'epargne|credit (agricole|mutuel|lyonnais)|gestion de patrimoine|conseillers? financiers?|courtiers? en credit|bureaux? de change)\b/, styles: ["coffre", "monogramme", "etude"] },
+  { pour: "le lavage auto", motif: /\b(lavages? auto\w*|stations? de lavage|car ?wash|detailing|lustrage|lavage de voitures?)\b/, styles: ["mousse", "garage", "hublot"] },
+  { pour: "l'intérim et le recrutement", motif: /\b(interim\w*|recrut\w*|agences? d'emploi|job ?datings?|missions? locales?|chasseurs? de tetes)\b/, styles: ["badge", "suisse", "editorial"] },
+  { pour: "la formation professionnelle", motif: /\b(centres? de formation|formations? professionnelles?|organismes? de formation|bilans? de competences|cpf|seminaires?)\b/, styles: ["chevalet", "suisse", "calepin"] },
+  { pour: "les généalogistes et détectives", motif: /\b(genealog\w*|detectives? prives?|enquetes? privees?|agences? de recherches?|heritiers?)\b/, styles: ["loupe", "enquete", "etude"] },
   // La collection Compagnons (v792).
   { pour: "le toilettage", motif: /\b(toilett\w*|toiletteurs?)\b/, styles: ["peigne", "patte", "bulle"] },
   { pour: "l'éducation canine", motif: /\b(educat\w* canins?|clubs? canins?|comportementalist\w*|agility|cours de chiots|dressage canin)\b/, styles: ["sifflet", "patte", "kraft"] },
