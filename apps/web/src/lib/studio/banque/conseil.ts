@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Régions (v764).
+  { pour: "les tables provençales", motif: /\b(provenc\w*|lavandes?|bastides?|mas provencal|luberon)\b/, styles: ["lavande", "riviera", "soleil"] },
+  { pour: "les tables alsaciennes", motif: /\b(alsac\w*|winstubs?|tartes? flambees?|flammekueche|choucroutes?|kougelhopf|bretzels?)\b/, styles: ["colombage", "baviere", "chalet"] },
+  { pour: "les tables normandes", motif: /\b(normand\w*|normandie|vergers?|pommiers?|pays d.auge|calvados)\b/, styles: ["pommier", "terroir", "cagette"] },
+  { pour: "les tables auvergnates", motif: /\b(auvergn\w*|aveyron\w*|burons?|truffade|aligot|puys?|massif central|cantal)\b/, styles: ["volcan", "chalet", "terroir"] },
+  { pour: "les tables corses", motif: /\b(corses?|corsica|ajaccio|bastia|figatellu|fiadone)\b/, styles: ["maquis", "egee", "terroir"] },
+  { pour: "la Camargue", motif: /\b(camargu\w*|manades?|gardians?|flamants?|salins?|saintes-maries)\b/, styles: ["camargue", "soleil", "riviera"] },
+  { pour: "les tables du Nord", motif: /\b(estaminets?|ch.tis?|flandres?|flamand\w*|braderies?|carbonades?|welsh|lillois\w*|beffrois?)\b/, styles: ["beffroi", "bistrot", "ardoise"] },
+  { pour: "les tables marseillaises", motif: /\b(marseill\w*|calanques?|cabanons?|bouillabaisses?|vieux-port|massilia)\b/, styles: ["calanque", "riviera", "maree"] },
   // La collection Comptoir de bar (v762).
   { pour: "la mixologie", motif: /\b(mixolog\w*|shakers?|bartenders?|barmans?|barmaids?)\b/, styles: ["shaker", "palace", "minuit"] },
   { pour: "les bars panoramiques", motif: /\b(skybars?|sky ?bars?|toits?-terrasses?|bars? panoramiques?|terrasses? panoramiques?)\b/, styles: ["skyline", "minuit", "soleil"] },
