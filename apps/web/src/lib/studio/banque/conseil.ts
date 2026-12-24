@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Clubs (v790).
+  { pour: "les écoles de danse", motif: /\b(ecoles? de danse|studios? de danse|cours de danse|ballets?|danse classique|danse contemporaine|barre au sol|danseu\w*)\b/, styles: ["chausson", "regence", "aurore"] },
+  { pour: "le tir à l'arc", motif: /\b(tir a l'arc|archers?|archerie|tir sportif|sarbacanes?|stands? de tir)\b/, styles: ["cible", "green", "tribune"] },
+  { pour: "le basket", motif: /\b(basket-?ball|basket clubs?|clubs? de basket|ecoles? de basket|basket 3x3|3x3|playgrounds?|basket)\b/, styles: ["arceau", "tribune", "beton"] },
+  { pour: "les clubs de rugby", motif: /\b(clubs? de rugby|ecoles? de rugby|rugby[ -]clubs?|rugby a (xiii|xv|toucher|sept|7)|rugby feminin)\b/, styles: ["ovale", "tribune", "varsity"] },
+  { pour: "le ski", motif: /\b(ecoles? de ski|moniteurs? de ski|location de skis?|skis?|stations? de ski|sports d'hiver|snowboard\w*)\b/, styles: ["piste", "chalet", "boussole"] },
+  { pour: "la plongée", motif: /\b(plongee sous-?marine|clubs? de plongee|centres? de plongee|baptemes? de plongee|plongeurs?|apnee|chasse sous-?marine|randonnee palmee)\b/, styles: ["palmes", "maree", "piscine"] },
+  { pour: "la course à pied", motif: /\b(running|marathons?|semi-?marathons?|courses? a pied|athletisme|joggings?|courses? solidaires?)\b/, styles: ["dossard", "tonus", "tribune"] },
+  { pour: "le volley", motif: /\b(volley\w*|beach-?volley|sandball)\b/, styles: ["filet", "plage", "tribune"] },
   // La collection Cabinets (v788).
   { pour: "l'ophtalmologie", motif: /\b(ophtalmo\w*|orthopti\w*|basse vision|examens? de (la )?vue|centres? de (la )?vision)\b/, styles: ["optotype", "pouls", "suisse"] },
   { pour: "la radiologie", motif: /\b(radiolog\w*|imageries? medicales?|echograph\w*|irm|mammograph\w*)\b/, styles: ["radio", "pouls", "suisse"] },
