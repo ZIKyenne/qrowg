@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les cent quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les cent douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -1049,6 +1049,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#FFEFB8", surface: "#FFF8DC", primary: "#8F4A0E", accent: "#B8223A",
     text: "#3A250F", muted: "#5A4122",
     border: "rgba(143,74,14,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_shaker: {
+    name: "Shaker", category: "QRowg Signature", emoji: "🍸", tags: ["signature","mixologie","bar","bleu nuit","chrome","assorti studio"],
+    bg: "#0E1A30", surface: "#1C2C45", primary: "#F2B33D", accent: "#C9D6E6",
+    text: "#F3F6FA", muted: "#A9B6C8",
+    border: "rgba(242,179,61,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_skyline: {
+    name: "Skyline", category: "QRowg Signature", emoji: "🌆", tags: ["signature","bar panoramique","toit-terrasse","crépuscule","violet","assorti studio"],
+    bg: "#2A1747", surface: "#3D2463", primary: "#FFB86B", accent: "#FF7BAC",
+    text: "#FFF1F6", muted: "#D9C7EA",
+    border: "rgba(255,184,107,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_sousbock: {
+    name: "Sous-bock", category: "QRowg Signature", emoji: "🍺", tags: ["signature","bar à bières","houblon","vert","rétro","assorti studio"],
+    bg: "#1F3B2C", surface: "#25473A", primary: "#F5C451", accent: "#FFAB78",
+    text: "#FFF6E0", muted: "#CFDCCB",
+    border: "rgba(245,196,81,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_zinc: {
+    name: "Zinc", category: "QRowg Signature", emoji: "☕", tags: ["signature","bar-tabac","PMU","café du coin","gris zinc","assorti studio"],
+    bg: "#D9DDE0", surface: "#F2F3F4", primary: "#2E3A44", accent: "#B3261E",
+    text: "#1B1F23", muted: "#3F4851",
+    border: "rgba(46,58,68,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_planche: {
+    name: "Planche", category: "QRowg Signature", emoji: "🧀", tags: ["signature","afterwork","planches","à partager","ardoise","assorti studio"],
+    bg: "#26323D", surface: "#303D4A", primary: "#EAB070", accent: "#A9C97A",
+    text: "#F7F1E6", muted: "#C9CFD5",
+    border: "rgba(224,161,90,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_petanque: {
+    name: "Pétanque", category: "QRowg Signature", emoji: "🎯", tags: ["signature","pétanque","boulodrome","sable","village","assorti studio"],
+    bg: "#EADBB8", surface: "#F6EEDB", primary: "#2F4858", accent: "#A33C1B",
+    text: "#2C2416", muted: "#52452C",
+    border: "rgba(47,72,88,0.2)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_babyfoot: {
+    name: "Baby-foot", category: "QRowg Signature", emoji: "⚽", tags: ["signature","baby-foot","jeux de bar","tournoi","vert terrain","assorti studio"],
+    bg: "#14532D", surface: "#17603A", primary: "#FFE066", accent: "#FFC4BE",
+    text: "#F4FBF6", muted: "#CFE8D6",
+    border: "rgba(255,224,102,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_presse: {
+    name: "Pressé", category: "QRowg Signature", emoji: "🍊", tags: ["signature","bar à jus","smoothies","vitaminé","agrumes","assorti studio"],
+    bg: "#FFF6EC", surface: "#FFFFFF", primary: "#C2410C", accent: "#3F7D20",
+    text: "#3A1F08", muted: "#5E4632",
+    border: "rgba(194,65,12,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
