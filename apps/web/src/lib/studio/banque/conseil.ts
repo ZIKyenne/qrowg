@@ -26,6 +26,15 @@ const SECTEURS: readonly Secteur[] = [
   { pour: "le bâtiment", motif: /\b(chantiers?|btp|macon\w*|gros oeuvre|travaux publics|renovation)\b/, styles: ["chantier", "beton", "suisse"] },
   { pour: "le patchwork et les tissus", motif: /\b(patchwork|quilt\w*|courtepointes?|boutiques? de tissus)\b/, styles: ["patchwork", "indigo", "kraft"] },
   { pour: "les salons de thé raffinés", motif: /\b(regence|tapissi\w*|antiquai\w*|hotels? particuliers?|the de l.apres-midi)\b/, styles: ["regence", "salon", "palace"] },
+  // La collection Terrains (v750).
+  { pour: "les circuits et le karting", motif: /\b(karting|circuits?|paddock|sports? mecaniques?|grand prix|motos?|motards?)\b/, styles: ["paddock", "metro", "tribune"] },
+  { pour: "les architectes et l'immobilier neuf", motif: /\b(architect\w*|bureaux? d.etudes|geometres?|urbanis\w*|maisons? temoins?)\b/, styles: ["plan", "suisse", "beton"] },
+  { pour: "les supérettes et tabacs-presse", motif: /\b(superettes?|tabacs?|presse|bureaux? de tabac|commerces? de proximite|depannage)\b/, styles: ["recu", "kraft", "neobrut"] },
+  { pour: "les grills et barbecues", motif: /\b(barbecues?|bbq|grill|grills|smokehouse|braseros?|steakhouse|braises?)\b/, styles: ["braise", "boucher", "bistrot"] },
+  { pour: "le golf", motif: /\b(golfs?|practices?|mini-golf|putting|club-house)\b/, styles: ["green", "laureat", "palace"] },
+  { pour: "le tennis et le padel", motif: /\b(tennis|padel|squash|badminton|terre battue)\b/, styles: ["terre-battue", "tonus", "tribune"] },
+  { pour: "les casinos et soirées poker", motif: /\b(casinos?|poker|black.?jack|roulette|belote|tables? de jeu)\b/, styles: ["casino", "billard", "velours"] },
+  { pour: "les piscines et la natation", motif: /\b(piscines?|natation|aquagym|aquatiques?|nageurs?|plongee)\b/, styles: ["piscine", "egee", "plage"] },
   // La collection Escales (v717) : en tête, des motifs étroits — « agence » ou « gare » seuls restent aux voisins.
   { pour: "les bons et idées cadeaux", motif: /\b(bons? cadeaux?|cartes? cadeaux?|idees? cadeaux?|paquets? cadeaux?)\b/, styles: ["bon", "dragee", "kraft"] },
   { pour: "les agences de voyages", motif: /\b(agences? de voyages?|voyagistes?|tour-?operat\w*|auberges? de jeunesse)\b/, styles: ["solari", "carte-postale", "metro"] },

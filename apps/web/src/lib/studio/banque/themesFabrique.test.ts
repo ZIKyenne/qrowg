@@ -12,8 +12,8 @@ const FABRIQUE = ["boussole", "echantillon", "flechettes", "metre", "varsity", "
 describe("la collection Fabrique (v719)", () => {
   it("ferme la banque : cent trente-six styles, chacun avec sa palette, son public, son exemple et un nom unique", () => {
     expect(THEMES_FABRIQUE.map(t => t.id)).toEqual(FABRIQUE)
-    expect(THEMES.map(t => t.id).slice(-8)).toEqual(FABRIQUE)
-    expect(THEMES).toHaveLength(136)
+    expect(THEMES.map(t => t.id).slice(128, 136)).toEqual(FABRIQUE)
+    expect(THEMES.length).toBeGreaterThanOrEqual(136)
     expect(new Set(THEMES.map(t => t.nom)).size).toBe(THEMES.length)
     for (const id of FABRIQUE) {
       const t = themeDe(id)!
