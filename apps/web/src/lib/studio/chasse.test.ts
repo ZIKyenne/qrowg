@@ -78,3 +78,26 @@ describe("la largeur réelle du texte (v514)", () => {
     for (const l of r.lignes) expect(largeurDe(l, "dmsans", 400, r.taille)).toBeLessThanOrEqual(400.5)
   })
 })
+
+describe("un accent ne touche pas la ligne du dessus (v728)", () => {
+  it("chaque police du Studio a le haut de ses capitales accentuées", async () => {
+    const { hautDesAccents } = await import("./chasse")
+    for (const id of POLICE_IDS) {
+      const m = hautDesAccents(id, 600)
+      expect(m, id).not.toBeNull()
+      expect(m![0], id).toBeGreaterThan(0.7)
+    }
+  })
+  it("une capitale accentuée sur une ligne après la première l'écarte, et elle seule", () => {
+    const r = ajuster("GAGNEZ UN DÎNER POUR DEUX", 300, Infinity, 100, 3, "anton", true, 0, 0.98, 400)
+    expect(r.lignes.length).toBeGreaterThan(1)
+    const i = r.lignes.findIndex(l => l.includes("Î"))
+    expect(i).toBeGreaterThan(0)
+    // De base à base : le haut de l'accent d'Anton (1,101 em) plus le jour, au corps de la ligne.
+    expect(0.98 * r.taille + (r.ecarts?.[i] ?? 0)).toBeGreaterThanOrEqual(1.15 * r.taille - 0.2)
+    r.lignes.forEach((l, j) => { if (j !== i) expect(r.ecarts?.[j] ?? 0, l).toBe(0) })
+    // Sans accent, rien ne change ; à un interligne large, rien non plus.
+    expect(ajuster("GAGNEZ UN REPAS POUR DEUX", 300, Infinity, 100, 3, "anton", true, 0, 0.98, 400).ecarts).toBeUndefined()
+    expect(ajuster("GAGNEZ UN DÎNER POUR DEUX", 300, Infinity, 100, 3, "anton", true, 0, 1.3, 400).ecarts).toBeUndefined()
+  })
+})

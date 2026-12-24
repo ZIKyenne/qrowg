@@ -35,6 +35,30 @@ function fichierDe(id: PoliceId, poids: number): keyof typeof METRIQUES {
 }
 
 /**
+ * Le HAUT des capitales accentuées (À Â Ä É È Ê Ë Î Ï Ô Ö Ù Û Ü Ÿ), en corps, relevé dans chaque
+ * fichier (yMax des glyphes, 24 déc.), avec l'ascendante et la descendante (hhea). Un titre serré en capitales posait l'accent du « Î » de sa
+ * deuxième ligne dans la première (Anton : capitales à 0,86, capitales accentuées à 1,10 ; Affiche
+ * les espace de 0,98) : la ligne qui en porte une s'écarte de celle du dessus juste assez.
+ */
+const HAUT_DES_ACCENTS: Record<string, readonly [accent: number, ascendante: number, descendante: number]> = {
+  "Anton-400.woff": [1.101, 1.176, 0.329], "ArchivoBlack-400.woff": [0.885, 0.878, 0.21], "Caveat-700.woff": [0.89, 0.96, 0.3],
+  "Cormorant-300.woff": [0.796, 0.924, 0.287], "Cormorant-600.woff": [0.813, 0.924, 0.287], "Cormorant-600i.woff": [0.806, 0.924, 0.287],
+  "DMSans-400.woff": [0.931, 0.992, 0.31], "DMSans-600.woff": [0.95, 0.992, 0.31], "DMSans-900.woff": [0.966, 0.992, 0.31],
+  "DMSerifDisplay-400.woff": [0.876, 1.036, 0.335], "DMSerifDisplay-400i.woff": [0.879, 1.036, 0.335], "Pacifico-400.woff": [1.183, 1.303, 0.453],
+  "SpaceMono-700.woff": [0.939, 1.12, 0.361], "Unbounded-700.woff": [0.993, 0.995, 0.245],
+}
+export const CAPITALE_ACCENTUEE = /[ÀÂÄÉÈÊËÎÏÔÖÙÛÜŸ]/
+/** Le jour gardé entre l'accent et la ligne du dessus, en corps. */
+export const JOUR_SOUS_L_ACCENT = 0.05
+/**
+ * Le haut des capitales accentuées dans la police posée, et son ascendante et sa descendante (table
+ * hhea, celles qui placent la ligne de base dans sa hauteur de ligne) ; null si inconnu : rien n'est imposé.
+ */
+export function hautDesAccents(police: PoliceId, poids: number): readonly [accent: number, ascendante: number, descendante: number] | null {
+  return HAUT_DES_ACCENTS[fichierDe(police, poids)] ?? null
+}
+
+/**
  * La chasse d'un texte dans un fichier de police, en millièmes de corps, et son nombre de signes.
  * Elle ne dépend pas du corps : une composition qui cherche son échelle remesure les mêmes
  * mots à dix corps différents — gardée, bornée (un cache plein repart de zéro).

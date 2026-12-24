@@ -117,7 +117,7 @@ export function RenduScene({ scene, largeur, polices, selection }: { scene: Scen
               return (
                 <div key={i} style={{
                   display: "flex", whiteSpace: "pre", color: e.couleur, fontFamily: polices[autre ?? e.policeId] ?? polices.dmsans, fontWeight: gl.poids, ...(gl.style === "italic" ? { fontStyle: "italic" } : {}),
-                  fontSize: corps * k, lineHeight: `${corps * e.interligne * k}px`, letterSpacing: e.taille ? e.espacement * (corps / e.taille) * k : 0,
+                  fontSize: corps * k, lineHeight: `${corps * e.interligne * k}px`, ...(e.ecarts?.[i] ? { marginTop: e.ecarts[i] * k } : {}), letterSpacing: e.taille ? e.espacement * (corps / e.taille) * k : 0,
                   ...(halo ? { textShadow: halo } : {}),
                 }}>{l}</div>
               )

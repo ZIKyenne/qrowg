@@ -17,7 +17,7 @@ import type { Identite } from "./identite"
 import { couleursDuQr, qrVectoriel, QR_COTE_MIN } from "./qr"
 import { POLICES, jeuDeLaPage, type JeuDePolices, type PoliceId } from "./typo"
 import { couleurQuiTient } from "./papier"
-import { couperALaLargeur, largeurDe } from "./chasse"
+import { CAPITALE_ACCENTUEE, JOUR_SOUS_L_ACCENT, couperALaLargeur, hautDesAccents, largeurDe } from "./chasse"
 import { dessinDe } from "./dessins"
 
 export type FormatId = "story" | "post" | "rappel" | "a4" | "carre" | "paysage"
@@ -161,6 +161,8 @@ export type ElementPose = {
   taille: number
   /** Le corps de CHAQUE ligne, quand elles diffèrent (titre en bloc) : `taille` reste le corps de base. */
   tailles?: number[]
+  /** L'écart (px) ouvert au-dessus de chaque ligne : une capitale accentuée ne touche pas la ligne du dessus (v728). */
+  ecarts?: number[]
   /** La ligne posée dans une autre police. */
   accent?: { ligne: number; policeId: PoliceId }
   interligne: number
@@ -236,14 +238,15 @@ export function ajuster(texte: string, wPx: number, hPx: number, taillePx: numbe
 /** Ce qui donne une voix à un titre de plusieurs lignes : voir `Element.bloc` et `Element.accentue`. */
 export type Caractere = { bloc?: number; accent?: { police: PoliceId; ligne: "premiere" | "derniere" }; /** H4 : la part du corps sous laquelle on coupe au lieu de réduire. */ reduction?: number }
 /** `tailles` : le corps de chaque ligne quand elles diffèrent ; `accent` : le rang de la ligne posée dans l'autre police. */
-export type Ajustement = { lignes: string[]; taille: number; deborde: boolean; tailles?: number[]; accent?: number; tronque?: boolean }
-const copie = (r: Ajustement): Ajustement => ({ ...r, lignes: [...r.lignes], ...(r.tailles ? { tailles: [...r.tailles] } : {}) })
+export type Ajustement = { lignes: string[]; taille: number; deborde: boolean; tailles?: number[]; accent?: number; tronque?: boolean; /** L'écart (px) ajouté AU-DESSUS de chaque ligne, pour qu'une capitale accentuée ne touche pas la ligne du dessus. */ ecarts?: number[] }
+const copie = (r: Ajustement): Ajustement => ({ ...r, lignes: [...r.lignes], ...(r.tailles ? { tailles: [...r.tailles] } : {}), ...(r.ecarts ? { ecarts: [...r.ecarts] } : {}) })
 
 /** La hauteur des lignes d'un texte, en corps cumulés (à multiplier par l'interligne). */
 export const corpsCumules = (r: { lignes: readonly string[]; taille: number; tailles?: readonly number[] }) =>
   r.tailles ? r.tailles.reduce((a, b) => a + b, 0) : r.lignes.length * r.taille
 /** La hauteur réellement occupée par un texte posé. */
-export const hauteurDuTexte = (e: Pick<ElementPose, "lignes" | "taille" | "tailles" | "interligne">) => corpsCumules(e) * e.interligne
+export const sommeDesEcarts = (r: { ecarts?: readonly number[] }) => r.ecarts ? r.ecarts.reduce((a, b) => a + b, 0) : 0
+export const hauteurDuTexte = (e: Pick<ElementPose, "lignes" | "taille" | "tailles" | "interligne" | "ecarts">) => corpsCumules(e) * e.interligne + sommeDesEcarts(e)
 
 /**
  * LE MÉLANGE (v519). La ligne accentuée est mesurée dans SA police (et réduite si elle
@@ -265,6 +268,26 @@ function melange(lignes: string[], taille: number, wPx: number, mesure: (l: stri
 }
 const AJUSTEMENTS = new Map<string, Ajustement>()
 
+/**
+ * L'écart à ouvrir AU-DESSUS d'une ligne (pas la première) qui porte une capitale accentuée, pour que
+ * l'accent ne touche pas la ligne du dessus. Chaque ligne a sa hauteur (corps × interligne) et y centre
+ * ascendante + descendante : de base à base, il y a interligne × la moyenne des deux corps, + (A − D) / 2 ×
+ * (cᵢ − cᵢ₋₁) — une ligne plus petite que celle du dessus (titre en bloc) s'en rapproche. Il faut le haut de
+ * l'accent plus un jour ; seule cette ligne s'écarte, les autres gardent l'interligne du style.
+ */
+function ecartsSousLesAccents(lignes: readonly string[], taille: number, mix: Pick<Ajustement, "tailles" | "accent">, interligne: number, police: PoliceId, poids: number, car: Caractere): number[] | undefined {
+  let ecarts: number[] | undefined
+  for (let i = 1; i < lignes.length; i++) {
+    if (!CAPITALE_ACCENTUEE.test(lignes[i])) continue
+    const m = hautDesAccents(i === mix.accent && car.accent ? car.accent.police : police, poids)
+    if (!m) continue
+    const ci = mix.tailles?.[i] ?? taille, cp = mix.tailles?.[i - 1] ?? taille
+    const manque = (m[0] + JOUR_SOUS_L_ACCENT) * ci - (interligne * (ci + cp)) / 2 - ((m[1] - m[2]) / 2) * (ci - cp)
+    if (manque > 0.05) (ecarts ??= lignes.map(() => 0))[i] = Math.round(manque * 10) / 10
+  }
+  return ecarts
+}
+
 function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: number, lignesMax: number, famille: string, majuscules: boolean, espacement: number, interligne: number, poids: number, car: Caractere): Ajustement {
   const t = majuscules ? texte.toLocaleUpperCase("fr-FR") : texte
   if (!t.trim()) return { lignes: [], taille: taillePx, deborde: false }
@@ -275,8 +298,11 @@ function ajusterVraiment(texte: string, wPx: number, hPx: number, taillePx: numb
     const mesure = (l: string) => largeurDe(l, police, poids, taille, espacement)
     const c = couperALaLargeur(t, wPx, mesure)
     const mix = melange(c.lignes, taille, wPx, mesure, car, poids, espacement)
-    if (c.tient && c.lignes.length <= lignesMax && corpsCumules({ lignes: c.lignes, taille, ...mix }) * interligne <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false, ...mix }
+    const ecarts = ecartsSousLesAccents(c.lignes, taille, mix, interligne, police, poids, car)
+    if (c.tient && c.lignes.length <= lignesMax && corpsCumules({ lignes: c.lignes, taille, ...mix }) * interligne + sommeDesEcarts({ ecarts }) <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false, ...mix, ...(ecarts ? { ecarts } : {}) }
     if (taille * 0.92 < plancher) {
+      // Au plancher, un écart sous un accent ne vaut pas une coupe : sans lui, le texte tient entier (v728).
+      if (ecarts && c.tient && c.lignes.length <= lignesMax && corpsCumules({ lignes: c.lignes, taille, ...mix }) * interligne <= hPx + 0.5) return { lignes: c.lignes, taille, deborde: false, ...mix }
       const garde = c.lignes.slice(0, Math.max(1, Math.min(lignesMax, Math.floor(hPx / (taille * interligne)))))
       const der = garde.length - 1
       let fin = garde[der]
@@ -400,7 +426,7 @@ export function composer(
       : { lignes: [], taille: taille0, deborde: false }
     poses.push({
       id: e.id, libelle: e.libelle, genre: e.genre, x, y, w, h,
-      lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne,
+      lignes: fit.lignes, taille: Math.round(fit.taille * 10) / 10, interligne, ...(fit.ecarts ? { ecarts: fit.ecarts } : {}),
       ...(fit.tailles ? { tailles: fit.tailles.map(v => Math.round(v * 10) / 10) } : {}),
       ...(fit.accent !== undefined && car.accent ? { accent: { ligne: fit.accent, policeId: car.accent.police } } : {}),
       couleur: couleur(e.couleur, c.texte), fond: e.fond ? c[e.fond] : null, bordure: e.bordure ? c[e.bordure] : null,
