@@ -152,7 +152,7 @@ describe("QR de la page", () => {
   it("sur l'A4 seulement, dans la bande du bas : aucun texte dessous, jamais sous le côté minimal", () => {
     for (const m of MODELES) {
       for (const f of m.formats) {
-        const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "The Red Fish", qr: "https://qrowg.com/q/abc123" }, RF, { [f]: { qr: { echelle: 0.5 } } })
+        const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "The Red Fish", signer: "oui", qr: "https://qrowg.com/q/abc123" }, RF, { [f]: { qr: { echelle: 0.5 } } })
         const qr = s.elements.find(e => e.genre === "qr")
         if (f !== "a4") { expect(qr, `${m.id}/${f}`).toBeUndefined(); continue }
         expect(qr, m.id).toBeDefined()
@@ -251,7 +251,7 @@ describe("le rendu ne fait appeler aucune adresse", () => {
   it("couleurs : seul l'hexadécimal passe ; le reste retombe sur des couleurs sûres", () => {
     expect(couleursSures(PIEGE.couleurs)).toEqual({ fond: "#FFFFFF", surface: "#111", texte: "#111111", primaire: "#111111", accent: "#C8102E", discret: "#BDB4A4" })
     for (const m of MODELES) for (const f of m.formats) {
-      const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "x" }, PIEGE as Identite)
+      const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "x", signer: "oui" }, PIEGE as Identite)
       expect(JSON.stringify(s), `${m.id}/${f}`).not.toMatch(/url\(/)
     }
   }, 120_000)
@@ -280,7 +280,7 @@ describe("aucun pictogramme ne part au rendu (le moteur irait le chercher sur un
     expect(sansPictogrammes("12h - 14h → 19h")).toBe("12h - 14h → 19h")
   })
   it("toutes les scènes : aucun texte posé ne contient de pictogramme", () => {
-    const faits = { titre: "🍻 Happy hour 🍻", surtitre: "🔥 Ce soir", message: "On vous attend 😉", description: "🎶 DJ", nom: "Le Bar 🍸" }
+    const faits = { titre: "🍻 Happy hour 🍻", surtitre: "🔥 Ce soir", message: "On vous attend 😉", description: "🎶 DJ", nom: "Le Bar 🍸", signer: "oui" }
     for (const m of MODELES) for (const f of m.formats) {
       const s = sceneDuProjet(m, f, { ...faits }, { nom: "Le Bar 🍸", adresse: "", instagram: "", logo: "", photo: "", police: "serif", couleurs: { fond: "#111111", texte: "#FFFFFF", primaire: "#C9A84C", accent: "#C9A84C", attenue: "#999999" } } as any)
       for (const e of s.elements) for (const l of e.lignes) expect(l, `${m.id}/${f}/${e.id}`).not.toMatch(/\p{Extended_Pictographic}/u)

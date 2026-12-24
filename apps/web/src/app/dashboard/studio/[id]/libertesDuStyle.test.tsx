@@ -85,3 +85,15 @@ describe("les libertés de base (étape 2, point 5)", () => {
     for (const b of hote.querySelectorAll("button, input")) expect((b as HTMLButtonElement).disabled).toBe(true)
   })
 })
+
+describe("le nom sur le visuel (revue du 24 déc.)", () => {
+  it("« Sans » par défaut ; « Avec » pose signer: oui, « Sans » l'efface", async () => {
+    await monter("neon")
+    expect(q('[data-signer="non"]').getAttribute("aria-checked")).toBe("true")
+    expect(q('[data-signer="oui"]').textContent).toContain("The Red Fish")
+    await cliquer(q('[data-signer="oui"]'))
+    expect(faits.signer).toBe("oui")
+    await cliquer(q('[data-signer="non"]'))
+    expect(faits.signer).toBeUndefined()
+  })
+})

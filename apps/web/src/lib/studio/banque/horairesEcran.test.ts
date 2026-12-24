@@ -15,7 +15,7 @@ const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dim
 const horaires = (n: number, heures: (i: number) => string): Record<string, string> => ({ surtitre: "Nos horaires", nombre: String(n), ...Object.fromEntries(JOURS.slice(0, n).flatMap((j, i) => [[`h${i + 1}_jours`, j], [`h${i + 1}_heures`, heures(i)]])) })
 const SIMPLES = horaires(7, i => (i === 6 ? "Fermé" : "9h – 19h"))
 const DOUBLES = horaires(7, i => (i === 6 ? "Fermé" : "11h30 – 14h30, 18h30 – 23h30"))
-const scene = (id: string, f: FormatId, faits: Record<string, string>) => sceneDuProjet(modele(`${id}-horaires`, "horaires")!, f, { ...faits, nom: "Le Comptoir d'essai", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdessai", qr: "" }, RF)
+const scene = (id: string, f: FormatId, faits: Record<string, string>) => sceneDuProjet(modele(`${id}-horaires`, "horaires")!, f, { ...faits, nom: "Le Comptoir d'essai", adresse: "12 rue de Vesle, 51100 Reims", instagram: "@lecomptoirdessai", signer: "oui", qr: "" }, RF)
 const jours = (s: ReturnType<typeof scene>) => s.elements.filter(e => /^h\d_jours$/.test(e.id)).sort((a, b) => a.id.localeCompare(b.id))
 const heures = (s: ReturnType<typeof scene>) => s.elements.filter(e => /^h\d_heures$/.test(e.id)).sort((a, b) => a.id.localeCompare(b.id))
 /** H2 : la tête de l'annonce tient dans la part gauche de l'écran : il est en deux. */

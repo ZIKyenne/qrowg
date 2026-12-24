@@ -56,9 +56,10 @@ export function avecFondsPerdus(scene: Scene, b: number): Scene {
     let { x, y, w, h } = e
     if (etirable(e)) {
       if (x <= e0) { w += x + b; x = -b }
-      if (x + w >= W - e0) w = W + b - x
+      // Un décor qui débordait déjà plus loin que le fond perdu garde sa taille (Swell, v754) : prolonger, jamais rétrécir.
+      if (x + w >= W - e0) w = Math.max(w, W + b - x)
       if (y <= e0) { h += y + b; y = -b }
-      if (y + h >= H - e0) h = H + b - y
+      if (y + h >= H - e0) h = Math.max(h, H + b - y)
     }
     return { ...e, x: x + b, y: y + b, w, h }
   })

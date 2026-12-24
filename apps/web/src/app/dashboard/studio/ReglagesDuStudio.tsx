@@ -186,6 +186,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             </div>
             <Switch label="Toujours aux couleurs de ma page" checked={m.couleurs === "page"} onChange={v => regler({ couleurs: v ? "page" : "" })} />
             <p style={{ ...aide, marginTop: -4 }}>Les styles qui ont leurs propres couleurs prennent celles de votre page.</p>
+            <Switch label="Mon nom sur chaque visuel" checked={m.signer === "oui"} onChange={v => setP({ ...p, marque: { accent: m.accent, couleurs: m.couleurs, ...(v ? { signer: "oui" as const } : {}) } })} />
+            <p style={{ ...aide, marginTop: -4 }}>Votre enseigne et votre compte Instagram écrits en bas de l&apos;image. Désactivé par défaut ; chaque annonce peut aussi le choisir dans son onglet Style.</p>
           </div>
         )
       })()}

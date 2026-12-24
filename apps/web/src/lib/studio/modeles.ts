@@ -85,10 +85,17 @@ export function dateDeLaSoiree(f: FaitsProjet, aConfirmer: readonly string[] = [
 
 export const etiquetteDeSoiree = (f: FaitsProjet) => (f.statut === "annulee" ? "Annulée" : f.statut === "reportee" ? "Reportée" : f.surtitre || "Soirée")
 
+/** Le gérant a-t-il demandé son nom et son compte sur le visuel ? Par défaut, non. */
+export const avecLeNom = (f: FaitsProjet) => f.signer === "oui"
+
 /** Les textes affichés, tirés des faits communs. Un fait vide reste vide : rien n'est inventé. */
 export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {}): Record<string, string> {
   const t: Record<string, string> = { ...f }
-  t.signature = joindre(f.nom, f.instagram)
+  // LE NOM SUR LE VISUEL (revue du 24 déc.) : l'enseigne et le compte Instagram ne s'écrivent
+  // sur l'image que si le gérant l'a demandé (`signer: "oui"`). Les faits gardent le nom (légende, fichier).
+  const signe = avecLeNom(f)
+  t.signature = signe ? joindre(f.nom, f.instagram) : ""
+  if (!signe) t.nom = ""
   if (usage === "fermeture") {
     t.periode = periodeEcrite(f.debut ?? "", f.fin ?? "")
     t.reouverture_phrase = f.reouverture ? `Réouverture ${jourEcrit(f.reouverture)}` : ""
@@ -136,7 +143,7 @@ export function textesDesFaits(usage: Usage, f: FaitsProjet, ctx: Contexte = {})
   // Un avis est une parole rapportée : les guillemets sont posés ici, sauf si le gérant les a déjà mis.
   if (usage === "avis") t.citation = entreGuillemets(f.titre ?? "")
   // La phrase du QR : ce que le client trouvera en scannant (jamais une promesse).
-  t.qr_phrase = f.qr ? `Scannez pour retrouver ${(f.nom ?? "").trim() || "notre page"}` : ""
+  t.qr_phrase = f.qr ? `Scannez pour retrouver ${(signe && (f.nom ?? "").trim()) || "notre page"}` : ""
   return t
 }
 

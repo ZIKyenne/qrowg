@@ -5,6 +5,8 @@
 // création comme un texte : l'aperçu suit tout de suite, l'éditeur enregistre
 // seul, « Annuler » y revient. Les règles sont dans lib/studio/libertes
 // (le texte libre, lui, est un champ de l'onglet « Texte »).
+// Le nom sur le visuel (revue du 24 déc.) : l'enseigne et le compte Instagram ne
+// s'écrivent sur l'image que si le gérant le choisit ici (fait `signer`).
 
 import { useState } from "react"
 import type { Modele } from "@/lib/studio/gabarit"
@@ -33,9 +35,11 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
   const noms = nomsDesPastilles(nuances)
   const accent = couleurPropre(faits.accent)
   const ignoree = !!accent && !accentPossible(accent, base.fond)
+  const nom = [faits.nom || identite.nom, faits.instagram || identite.instagram].map(v => (v ?? "").trim()).filter(Boolean).join(" · ")
+  const signe = faits.signer === "oui"
   // Une couleur de la roue trop proche du fond : elle n'est pas prise, et on le dit.
   const [refusee, setRefusee] = useState(false)
-  const regler = (cle: "police_titre" | "accent", v: string) => {
+  const regler = (cle: "police_titre" | "accent" | "signer", v: string) => {
     setRefusee(false)
     const { [cle]: _, ...reste } = faits
     onFaits(v ? { ...reste, [cle]: v } : reste)
@@ -53,6 +57,16 @@ export function LibertesDuStyle({ modele: m, identite, faits, onFaits, fige }: {
             })}
           </div>
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>La police du titre se choisit parmi celles du style « {m.nom} ».</p>
+        </div>
+      )}
+      {nom && (
+        <div role="radiogroup" aria-labelledby="mp-signer" data-liberte="signer" onKeyDown={fige ? undefined : auClavierDuChoix(["", "oui"], signe ? "oui" : "", v => regler("signer", v))} style={section}>
+          <h3 id="mp-signer" style={{ margin: 0, fontSize: 14 }}>Nom sur le visuel <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button type="button" role="radio" aria-checked={!signe} disabled={fige} data-signer="non" data-choix-id="" tabIndex={arretDuChoix(["", "oui"], signe ? "oui" : "", "")} onClick={() => regler("signer", "")} style={{ ...choix(!signe), fontSize: 14 }}>Sans</button>
+            <button type="button" role="radio" aria-checked={signe} disabled={fige} data-signer="oui" data-choix-id="oui" tabIndex={arretDuChoix(["", "oui"], signe ? "oui" : "", "oui")} onClick={() => regler("signer", "oui")} style={{ ...choix(signe), fontSize: 14 }}>Avec « {nom} »</button>
+          </div>
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Par défaut, votre enseigne et votre compte ne sont pas écrits sur l&apos;image. Ajoutez-les pour une affiche posée ailleurs que chez vous.</p>
         </div>
       )}
       <div role="group" aria-labelledby="mp-accent" data-liberte="accent" style={section}>

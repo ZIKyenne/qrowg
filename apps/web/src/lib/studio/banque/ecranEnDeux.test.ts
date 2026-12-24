@@ -31,7 +31,7 @@ function scene(id: string, usage: string, deux: boolean): Scene | null {
   t.ecranEnDeux = deux ? garde : false
   try {
     const m = modele(`${id}-${usage}`, usage as never)
-    return m ? sceneDuProjet(m, "paysage", { ...FAITS[usage], nom: RF.nom, adresse: "Reims", instagram: "@theredfish", photo: "", qr: "" }, RF, {}, { ecran: 1 }) : null
+    return m ? sceneDuProjet(m, "paysage", { ...FAITS[usage], nom: RF.nom, adresse: "Reims", instagram: "@theredfish", signer: "oui", photo: "", qr: "" }, RF, {}, { ecran: 1 }) : null
   } finally { t.ecranEnDeux = garde }
 }
 const textes = (s: Scene) => s.elements.filter(e => e.genre === "texte" && e.lignes.length)

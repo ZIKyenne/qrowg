@@ -56,7 +56,7 @@ const scene = (id: string, plus: Record<string, string> = {}) => {
 describe("la scène avec ses fonds perdus", () => {
   it("elle grandit de b sur chaque bord ; chaque texte et le QR gardent leur place et leur taille", () => {
     for (const m of MODELES.filter(x => x.formats.includes("a4"))) {
-      const s = sceneDuProjet(m, "a4", { ...(FAITS_DEMO as Record<string, Record<string, string>>)[m.usage], nom: "The Red Fish", qr: "https://qrowg.com/q/t" }, RF)
+      const s = sceneDuProjet(m, "a4", { ...(FAITS_DEMO as Record<string, Record<string, string>>)[m.usage], nom: "The Red Fish", signer: "oui", qr: "https://qrowg.com/q/t" }, RF)
       const b = 18, e = avecFondsPerdus(s, b)
       expect({ w: e.w, h: e.h }, m.id).toEqual({ w: s.w + 2 * b, h: s.h + 2 * b })
       expect(e.fond).toBe(s.fond)
