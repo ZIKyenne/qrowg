@@ -178,4 +178,13 @@ describe("H2 — l'écran de la salle en deux", () => {
     // Un texte qui mordait sur un grand disque du coin (« Fermé » sur le magenta de Pop) garde l'écran d'avant.
     expect(estEnDeux(scene("pop", "horaires", true)!)).toBe(false)
   })
+  it("v735 : les vagues de Marée restent dans le panneau de droite, la cassette de gauche reste au-dessus des bandes recopiées", () => {
+    const m = scene("maree", "cocktail", true)!
+    expect(estEnDeux(m)).toBe(true)
+    expect(m.elements.filter(e => /^d_v\d/.test(e.id)).length).toBeGreaterThanOrEqual(6)
+    const c = scene("cassette", "concours", true)!
+    expect(estEnDeux(c)).toBe(true)
+    const i = (re: RegExp) => c.elements.findIndex(e => re.test(e.id))
+    expect(i(/^d_fenetre$/)).toBeGreaterThan(i(/^d_bande\d_g/))
+  })
 })

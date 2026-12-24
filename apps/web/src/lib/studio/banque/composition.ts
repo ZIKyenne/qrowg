@@ -288,12 +288,14 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // sur le titre, posé avant lui.
   // Sans rien qui passe la couture, pas de fond à poser : il cacherait le dégradé étendu.
   const deborde = gauche.some(e => e.decor && e.x + e.w > P + 0.002)
-  // Une recopie prolonge le motif de droite : elle passe la couture sans être tranchée (le dernier pic de Chalet l'était).
+  // Une recopie prolonge le motif de droite : elle ne fait pas poser le fond de couture, qui tranchait le dernier pic de
+  // Chalet ; elle reste SOUS le décor de gauche (posée par-dessus, la bande de Cassette cachait sa cassette).
   // UN ORNEMENT EN DOUBLE À LA COUTURE : l'étoile qui flanquait le titre dans le carré (Varsity) reste au bord gauche du
   // panneau de droite, contre celle du post — elle n'encadre plus rien, elle s'efface.
-  const pres = (e: Element, bord: number) => e.decor && e.genre === "dessin" && Math.abs(bord) < 0.07
+  // Un PETIT ornement seulement : les vagues de Marée ou de Plage, qui finissent et reprennent à la couture, restent.
+  const pres = (e: Element, bord: number) => e.decor && e.genre === "dessin" && e.w < 0.06 && e.h < 0.1 && Math.abs(bord) < 0.07
   const orphelins = new Set(droite.filter(d => pres(d, d.x - P) && gauche.some(g => pres(g, P - g.x - g.w) && Math.abs(g.y + g.h / 2 - d.y - d.h / 2) < 0.05)).map(d => d.id))
-  const sortie = [...fonds, ...gauche.filter(e => e.decor), ...(deborde && !fonds.length ? [couture] : []), ...recopies, ...droite.filter(e => e.decor && !orphelins.has(e.id)), ...gauche.filter(e => !e.decor), ...droite.filter(e => !e.decor)]
+  const sortie = [...fonds, ...recopies, ...gauche.filter(e => e.decor), ...(deborde && !fonds.length ? [couture] : []), ...droite.filter(e => e.decor && !orphelins.has(e.id)), ...gauche.filter(e => !e.decor), ...droite.filter(e => !e.decor)]
   // Le corps qui S'AFFICHE, pas celui qui est demandé : une étiquette longue, dans le panneau étroit de gauche, se
   // réduit au rendu pour tenir sur sa ligne (14 px au lieu de 20, mesuré). On compose donc les deux écrans pour de bon.
   const jeu = jeuChoisi(t.polices === "page" ? jeuDeLaPage(opts.police === "serif" ? "serif" : "sans") : t.polices, opts.policeTitre)
@@ -322,6 +324,8 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
     // Un GRAND DISQUE PLEIN (le quart de cercle de Pop, le soleil d'un coin) se juge à son cercle, pas à sa boîte :
     // « Fermé » des horaires de Pop mordait sur le disque magenta (revue du 24 déc.).
     const disques = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && !!e.fond && !e.degrade && rond(e) && Math.abs(p.w - p.h) < 2 && p.w * p.h >= aire * 0.12 })
+    // UN ANNEAU (cercle sans fond : les ondes de Relief) se juge à son trait : la boîte du texte l'enjambe.
+    const anneaux = s.elements.filter(p => { const e = src.get(p.id); return !!e?.decor && !e.fond && e.genre === "cadre" && rond(e) && Math.abs(p.w - p.h) < 2 })
     const paires = new Set<string>()
     for (const p of s.elements) {
       if (p.genre !== "texte" || !p.lignes.length) continue
@@ -339,6 +343,12 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
         const coins = [[x0, y0], [x0 + larg, y0], [x0, y0 + hT], [x0 + larg, y0 + hT]]
         const dedans = coins.every(([x, y]) => Math.hypot(x - cx, y - cy) <= r + 2)
         if (Math.hypot(px - cx, py - cy) < r - 2 && !dedans) paires.add(`${p.id}|${d.id}`)
+      }
+      for (const d of anneaux) {
+        const r = d.w / 2, cx = d.x + r, cy = d.y + r
+        const px = Math.max(x0, Math.min(cx, x0 + larg)), py = Math.max(y0, Math.min(cy, y0 + hT))
+        const loin = Math.max(...[[x0, y0], [x0 + larg, y0], [x0, y0 + hT], [x0 + larg, y0 + hT]].map(([x, y]) => Math.hypot(x - cx, y - cy)))
+        if (Math.hypot(px - cx, py - cy) < r - 2 && loin > r + 2) paires.add(`${p.id}|${d.id}`)
       }
     }
     return paires
