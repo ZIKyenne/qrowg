@@ -15,6 +15,7 @@ const ASSORTIS = [
   "boussole", "echantillon", "flechettes", "metre", "varsity", "chantier", "patchwork", "regence",
   "paddock", "plan", "recu", "braise", "green", "terre-battue", "casino", "piscine",
   "officine", "garage", "hublot", "route", "patte", "rideau", "bivouac", "guidon",
+  "comptine", "haras", "swell", "auvent", "ring", "etude", "pixel", "patinoire",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */

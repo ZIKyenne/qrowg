@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les soixante-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les quatre-vingts thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -747,5 +747,87 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     border: "rgba(31,92,69,0.22)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
+  },
+
+  sig_comptine: {
+    name: "Comptine", category: "QRowg Signature", emoji: "🧸", tags: ["signature","crèche","éveil","enfants","pastel","assorti studio"],
+    bg: "#FFF7EC", surface: "#FFFFFF", primary: "#2F6FB0", accent: "#C93C5D",
+    text: "#2D2A4A", muted: "#5A5770",
+    border: "rgba(47,111,176,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "dots",
+    pattern_color: "#C93C5D", pattern_opacity: 0.06, pattern_size: 36,
+  },
+
+  sig_haras: {
+    name: "Haras", category: "QRowg Signature", emoji: "🐎", tags: ["signature","équitation","poney-club","concours","vert","assorti studio"],
+    bg: "#22402F", surface: "#2C5039", primary: "#E7D3A1", accent: "#A6C6EE",
+    text: "#F5F0E4", muted: "#C6D1C4",
+    border: "rgba(231,211,161,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+
+  sig_swell: {
+    name: "Swell", category: "QRowg Signature", emoji: "🏄", tags: ["signature","surf","paddle","plage","coucher de soleil","assorti studio"],
+    bg: "#F6DDB8", surface: "#FBEBD2", primary: "#A8361A", accent: "#1A6470",
+    text: "#2B1D3A", muted: "#5A4652",
+    border: "rgba(168,54,26,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "gradient",
+    bgGradient: "linear-gradient(180deg,#F6DDB8,#F3D2A6)",
+  },
+
+  sig_auvent: {
+    name: "Auvent", category: "QRowg Signature", emoji: "🧺", tags: ["signature","marché couvert","producteurs","AMAP","toile rayée","assorti studio"],
+    bg: "#FBF4E4", surface: "#FFFFFF", primary: "#2E6B3A", accent: "#C2421C",
+    text: "#22311F", muted: "#55604F",
+    border: "rgba(46,107,58,0.20)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "lines",
+    pattern_color: "#2E6B3A", pattern_opacity: 0.04, pattern_size: 40,
+  },
+
+  sig_ring: {
+    name: "Ring", category: "QRowg Signature", emoji: "🥊", tags: ["signature","boxe","arts martiaux","MMA","noir et rouge","assorti studio"],
+    bg: "#121212", surface: "#232323", primary: "#FF4D4D", accent: "#FF4D4D",
+    text: "#F4F4F2", muted: "#B5B5B0",
+    border: "rgba(255,77,77,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+
+  sig_etude: {
+    name: "Étude", category: "QRowg Signature", emoji: "⚖️", tags: ["signature","notaire","avocat","expert-comptable","bleu nuit","assorti studio"],
+    bg: "#14213A", surface: "#1C2B48", primary: "#D7BE82", accent: "#D7BE82",
+    text: "#F2EEE4", muted: "#BAC2D0",
+    border: "rgba(215,190,130,0.22)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+    effect_vignette: true, vignette_intensity: 35,
+  },
+
+  sig_pixel: {
+    name: "Pixel", category: "QRowg Signature", emoji: "🕹️", tags: ["signature","jeux vidéo","rétrogaming","consoles","violet","assorti studio"],
+    bg: "#1D1238", surface: "#2C1E52", primary: "#3BE8B0", accent: "#FF5C8A",
+    text: "#F3EEFF", muted: "#BDB3DB",
+    border: "rgba(59,232,176,0.22)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "pattern",
+    bgPattern: "squares",
+    pattern_color: "#3BE8B0", pattern_opacity: 0.04, pattern_size: 24,
+  },
+
+  sig_patinoire: {
+    name: "Patinoire", category: "QRowg Signature", emoji: "⛸️", tags: ["signature","patinoire","hockey","hiver","bleu glacier","assorti studio"],
+    bg: "#EAF4FA", surface: "#FFFFFF", primary: "#1C5D96", accent: "#C8283C",
+    text: "#0F2A44", muted: "#3E5873",
+    border: "rgba(28,93,150,0.20)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "pattern",
+    bgPattern: "stars",
+    pattern_color: "#1C5D96", pattern_opacity: 0.05, pattern_size: 56,
   },
 }
