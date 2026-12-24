@@ -316,6 +316,7 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // Sans son titre, le carré remonte ses textes : la description d'Affiche ou de Pop passait alors sur le disque ou
   // les points du coin (revue du 24 déc.). Le panneau de droite n'est que ce carré mis à l'échelle : on y compare les
   // textes posés sur un motif à ceux du carré entier. Un chevauchement voulu (le prix sur son macaron) y est déjà.
+  const idsAnneaux = new Set<string>()
   const surUnMotif = (els: Element[]) => {
     const src = new Map(els.map(e => [e.id, e]))
     const s = composer(fReste, els, opts.textes ?? {}, neutre, {}, jeu, true)
@@ -348,13 +349,17 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
         const r = d.w / 2, cx = d.x + r, cy = d.y + r
         const px = Math.max(x0, Math.min(cx, x0 + larg)), py = Math.max(y0, Math.min(cy, y0 + hT))
         const loin = Math.max(...[[x0, y0], [x0 + larg, y0], [x0, y0 + hT], [x0 + larg, y0 + hT]].map(([x, y]) => Math.hypot(x - cx, y - cy)))
-        if (Math.hypot(px - cx, py - cy) < r - 2 && loin > r + 2) paires.add(`${p.id}|${d.id}`)
+        if (Math.hypot(px - cx, py - cy) < r - 2 && loin > r + 2) { paires.add(`${p.id}|${d.id}`); idsAnneaux.add(d.id) }
       }
     }
     return paires
   }
   const voulus = surUnMotif(composerTheme(t, usage, fReste, lignesListe, { ...opts, photo: false }))
-  if ([...surUnMotif(reste)].some(k => !voulus.has(k))) return null
+  const nouveaux = [...surUnMotif(reste)].filter(k => !voulus.has(k)).map(k => k.split("|")[1])
+  // Un ANNEAU fin du décor (ceux du soleil de Tropique) qui passe sous un texte remonté s'efface du panneau de droite :
+  // refuser l'écran en deux pour lui retirait tout le style. Un motif plein, lui, garde l'écran d'avant.
+  if (nouveaux.some(id => !idsAnneaux.has(id))) return null
+  const anneauxOtes = new Set(nouveaux)
   // Un panneau de droite creux : chez Gazette, Kraft, Directe, le carré sans son titre garde ses textes en haut
   // et sa signature en bas — entre les deux, jusqu'aux deux tiers de l'écran restaient vides (revue du 24 déc.).
   // Au-delà de VIDE_MAX_EN_DEUX de la hauteur entre deux textes, l'écran d'avant, équilibré, est gardé.
@@ -367,7 +372,8 @@ function composerEnDeux(t: Theme, usage: Usage, lignesListe: number | undefined,
   // (« Camille », « Avis Google ») y laissait un panneau presque vide.
   if (!franc && posee.elements.filter(p => p.genre === "texte" && p.lignes.length && !SIGNATURE.test(p.id)).length < BLOCS_SANS_GAIN) return null
   for (const [a, b] of bandes.slice(1)) { if (a - fin > videMax) return null; fin = Math.max(fin, b) }
-  return sortie
+  const otes = new Set(droite0.filter((e, i) => anneauxOtes.has(reste[i].id)).map(e => e.id))
+  return otes.size ? sortie.filter(e => !otes.has(e.id)) : sortie
 }
 
 export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesListe: number | undefined, opts: OptionsDeDisposition = {}, debord = 0): Element[] {

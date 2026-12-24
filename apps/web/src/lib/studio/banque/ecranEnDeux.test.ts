@@ -187,4 +187,7 @@ describe("H2 — l'écran de la salle en deux", () => {
     const i = (re: RegExp) => c.elements.findIndex(e => re.test(e.id))
     expect(i(/^d_fenetre$/)).toBeGreaterThan(i(/^d_bande\d_g/))
   })
+  it("v736 : un anneau fin de Tropique qui passerait sous un texte s'efface du panneau de droite, l'écran reste en deux", () => {
+    for (const u of ["plat", "cocktail", "concours"]) expect(estEnDeux(scene("tropique", u, true)!), u).toBe(true)
+  })
 })
