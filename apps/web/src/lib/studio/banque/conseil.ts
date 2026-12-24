@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Maison (v769).
+  { pour: "les couvreurs", motif: /\b(couvreurs?|toitures?|charpent\w*|zingu\w*|ardoisiers?)\b/, styles: ["tuile", "chantier", "terroir"] },
+  { pour: "les vitriers", motif: /\b(vitriers?|vitrerie|miroitiers?|miroiterie|double vitrage|verandas?|verrieres?|fenetres? (pvc|alu\w*|sur mesure)|menuiseries? alu\w*|volets? roulants?)\b/, styles: ["vitre", "suisse", "beton"] },
+  { pour: "les parqueteurs", motif: /\b(parquets?|parqueteurs?|ponceurs?|poncage|revetements? de sols?|poseurs? de sols?)\b/, styles: ["parquet", "metre", "kraft"] },
+  { pour: "les carreleurs", motif: /\b(carreleurs?|carrelages?|faienc\w*|mosaist\w*|salles? de bains?)\b/, styles: ["carreau", "zellige", "suisse"] },
+  { pour: "les paysagistes", motif: /\b(paysagist\w*|jardiniers?|elag\w*|espaces? verts|entretien de jardins?|taille de haies?)\b/, styles: ["haie", "jardin", "terroir"] },
+  { pour: "les déménageurs", motif: /\b(demenag\w*|garde-?meubles?|self-?stockage|monte-?meubles?)\b/, styles: ["carton", "route", "kraft"] },
+  { pour: "les ramoneurs", motif: /\b(ramon\w*|poeles? a (bois|granules?)|poeliers?|granules? de bois|fumist\w*|cheminees?)\b/, styles: ["cheminee", "braise", "chalet"] },
+  { pour: "les quincailleries", motif: /\b(quincaill\w*|droguer\w*|visserie|outillages?|magasins? de bricolage)\b/, styles: ["boulon", "bleu-de-travail", "chantier"] },
   // La collection Sorties (v766).
   { pour: "les cirques", motif: /\b(cirques?|chapiteaux?|jongl\w*|acrobat\w*|clowns?|arts? du cirque)\b/, styles: ["chapiteau", "forain", "carnaval"] },
   { pour: "les aquariums", motif: /\b(aquariums?|aquariophil\w*|oceanari\w*|centres? de la mer)\b/, styles: ["aquarium", "maree", "swell"] },
