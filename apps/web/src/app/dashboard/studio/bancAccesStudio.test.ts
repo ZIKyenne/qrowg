@@ -1271,6 +1271,27 @@ describe("Studio — G2 : le serveur relit le poids d'une photo importée", () =
     expect(await choisirPhotoEtQr(P, 3, { photo: IMPORT, attestation: true })).toMatchObject({ ok: true, projet: { version: 4, faits: { photo: IMPORT } } })
   })
 
+  it("F6 (v749) — partir d'une photo : créée avec la photo importée, même sans page ; droits, dossier, poids et type d'annonce vérifiés", async () => {
+    // Le plafond de créations est une mémoire du module : les tests d'avant l'ont entamé. Deux heures plus tard, il est neuf.
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(Date.now() + 2 * 3_600_000)
+    banc.session = ALICE
+    banc.fichiers.set(`alice/${NOM}`, Buffer.from("JPEG"))
+    const plat = { surtitre: "Plat du jour", titre: "Blanquette", nom: "The Red Fish" }
+    expect(await creerManuellement("plat", "encadree-plat", plat, { photo: IMPORT })).toMatchObject({ ok: false, phrase: expect.stringMatching(/droits/) })
+    expect(await creerManuellement("horaires", "encadree-horaires", {}, { photo: IMPORT, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringMatching(/ne porte pas de photo/) })
+    // La photo d'un autre compte (le dossier de Bob) : pas une photo importée par cet espace.
+    expect(await creerManuellement("plat", "encadree-plat", plat, { photo: `${STOCK}bob/${NOM}`, attestation: true })).toMatchObject({ ok: false })
+    const r = await creerManuellement("plat", "encadree-plat", plat, { photo: IMPORT, attestation: true })
+    expect(r).toMatchObject({ ok: true })
+    const cree = banc.base.studio_projets.find(x => x.id === (r as { id: string }).id)!
+    expect(cree.faits).toMatchObject({ photo: IMPORT, photo_droits: IMPORT, titre: "Blanquette" })
+    expect(cree.faits.photo_droits_le).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    // Trop lourde : refusée avec sa raison.
+    banc.fichiers.set(`alice/${NOM}`, Buffer.alloc(6 * 1024 * 1024 + 1))
+    expect(await creerManuellement("plat", "encadree-plat", plat, { photo: IMPORT, attestation: true })).toMatchObject({ ok: false, phrase: expect.stringContaining("trop lourde") })
+    vi.useRealTimers()
+  })
+
   it("revenir à une version dont la photo importée a été retirée : refusé, la phrase le dit", async () => {
     banc.session = ALICE
     const depart = { modele_id: "encadree-fermeture", faits: { ...projet().faits, photo: IMPORT, photo_droits: IMPORT }, retouches: {}, attestation: true }

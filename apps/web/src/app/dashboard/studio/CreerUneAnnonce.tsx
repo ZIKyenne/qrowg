@@ -26,6 +26,10 @@ import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
 import { ecrire } from "@/lib/memoireDuNavigateur"
 import { creerManuellement, preparerDepuisLaPage, soireesDeMaPage } from "./actionsDuCompte"
+import { IMPORT_REEL, type ImportDePhoto } from "./[id]/importerPhoto"
+import { AVEC_PHOTO } from "@/lib/studio/banque/lignesDuContenu"
+import { ATTESTATION_PHOTO } from "@/lib/studio/projets"
+import Vignette from "@/components/Vignette"
 import type { CreationVue } from "./StudioAccueil"
 import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
 
@@ -78,7 +82,7 @@ export function phraseDeToutesLesSoirees(n: number, deja: number): string {
   return `Le Studio va préparer une annonce pour chacune des ${n} soirées de votre page${dont}, et le programme du mois quand un mois en compte plusieurs.`
 }
 
-export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, onChoisirPage, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "" }: { /** F5 (v721, drapeau `STUDIO_STYLE_EN_CREANT`) : six styles conseillés visibles sans rien ouvrir. */ styleEnCreant?: boolean; /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;
+export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, onChoisirPage, identite: identiteParDefaut, identitesDesPages = [], modelesParDefaut, demo = false, creations = [], aujourdhui = "", importDePhoto = IMPORT_REEL }: { /** F6 (v749) : double de l'import de photo, au banc d'essai. */ importDePhoto?: ImportDePhoto; /** F5 (v721, drapeau `STUDIO_STYLE_EN_CREANT`) : six styles conseillés visibles sans rien ouvrir. */ styleEnCreant?: boolean; /** v618 : le jour du commerce, décidé au rendu serveur — une date passée prévient. */ aujourdhui?: string;
   /** E5 : la page choisie dans l'en-tête du Studio, qui fait foi — « Créer » la suit, et la change avec elle. */
   pageChoisie?: string; onChoisirPage?: (id: string) => void;  /** P2 : pour reprendre la dernière annonce du même genre. */ creations?: CreationVue[]; pages: { id: string; titre: string }[]; pageSuivie: string | null; identite: Identite; identitesDesPages?: { id: string; identite: Identite }[]; modelesParDefaut?: Partial<Record<Usage, string>>; /** Formule sans Studio : on essaie, rien n'est enregistré. */ demo?: boolean }) {
   const router = useRouter()
@@ -106,6 +110,12 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
   // Un refus affiché SOUS le bouton qui l'a provoqué : ailleurs, on cliquait
   // « Préparer » et « rien ne changeait » (retour du 9 déc.).
   const [refus, setRefus] = useState("")
+  // F6 (v749) : « partir d'une photo » — importée du téléphone, posée sur l'annonce dès sa création.
+  const [photo, setPhoto] = useState("")
+  const [droits, setDroits] = useState(false)
+  const [importEnCours, setImportEnCours] = useState(false)
+  const [refusPhoto, setRefusPhoto] = useState("")
+  const fichierPhoto = useRef<HTMLInputElement>(null)
   const [usage, setUsage] = useState<Usage>("soiree")
   // I2 : l'ordre des tuiles à l'écran (celles de la page, puis celles à saisir), que suivent les flèches.
   const ORDRE_DES_ANNONCES = [...ANNONCES.filter(a => a.page), ...ANNONCES.filter(a => !a.page)].map(a => a.usage as string)
@@ -216,10 +226,21 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
     if (demo) return
     setEnCours("main"); setRefus("")
     const envoi = usage === "fermeture" ? { ...faits, fin: faits.fin || faits.debut } : faits
-    const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page }).catch(() => null)
+    const avecPhoto = !!photo && AVEC_PHOTO.includes(usage)
+    if (avecPhoto && !droits) { setEnCours(null); setRefus("Confirmez vos droits sur la photo, ou retirez-la."); return }
+    const r = await creerManuellement(usage, modeleId, envoi, { pageId: page || null, qr: avecQr && !!page, ...(avecPhoto ? { photo, attestation: true } : {}) }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { setRefus(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     ouvrirLAnnonce(r.id)
+  }
+  async function importerLaPhoto(f: File | undefined) {
+    if (!f) return
+    setImportEnCours(true); setRefusPhoto("")
+    const r = await importDePhoto.importer(f).catch(() => null)
+    setImportEnCours(false)
+    if (!r) { setRefusPhoto(PHRASE_SANS_REPONSE); return }
+    if (!r.ok) { if (!r.annule) setRefusPhoto(r.phrase); return }
+    setPhoto(r.url); setDroits(false)
   }
   const champ = (id: string) => ({ value: faits[id] ?? "", onChange: (e: { target: { value: string } }) => setFaits({ ...faits, [id]: e.target.value }) })
   const repris = (id: string) => !!page && (id === "nom" || id === "adresse" || id === "instagram")
@@ -257,7 +278,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
       <div role="group" aria-label="Format de l'aperçu" style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
         {formats.map(f => <Button key={f} size="sm" variant={formatVu === f ? "secondary" : "ghost"} aria-pressed={formatVu === f} onClick={() => setFormat(f)}>{FORMATS[f].libelle}</Button>)}
       </div>
-      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={saisie} largeur={dansLaFeuille ? (haute ? 220 : 300) : compact ? (haute ? 150 : 220) : (haute ? 250 : 320)} />
+      <Apercu modeleId={m.id} usage={usage} format={formatVu} identite={identite} saisie={photo && AVEC_PHOTO.includes(usage) ? { ...saisie, photo } : saisie} largeur={dansLaFeuille ? (haute ? 220 : 300) : compact ? (haute ? 150 : 220) : (haute ? 250 : 320)} />
       <p style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center", maxWidth: 300 }}>
         {sourceEffective === "page" || !annonce.main ? "Exemple : le Studio y mettra ce que dit votre page." : commence ? "Aperçu de votre annonce. Un champ obligatoire encore vide garde son exemple." : "Exemple du style : écrivez, l'aperçu suit."}
       </p>
@@ -388,6 +409,27 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {rangees(annonceVisible).map(r => Array.isArray(r)
         ? <div key={r[0].id} data-rangee style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 8, alignItems: "start" }}>{rendreChamp(r[0])}{rendreChamp(r[1])}</div>
         : rendreChamp(r))}
+              {!demo && AVEC_PHOTO.includes(usage) && (
+                <div data-partir-photo style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>Photo <span style={{ fontWeight: 400, color: MUTED }}>(facultatif)</span></span>
+                  {photo ? (
+                    <>
+                      <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                        <Vignette src={photo} alt="La photo choisie" style={{ width: 56, height: 56, objectFit: "cover", borderRadius: 6 }} />
+                        <Button type="button" size="sm" variant="ghost" data-retirer-la-photo onClick={() => { setPhoto(""); setDroits(false) }}>Retirer la photo</Button>
+                      </div>
+                      <Switch label={ATTESTATION_PHOTO} checked={droits} onChange={setDroits} />
+                    </>
+                  ) : (
+                    <>
+                      <p style={{ margin: 0, fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Le plat, la salle, l&apos;affiche du concert : prise avec votre téléphone, elle va sur l&apos;annonce.</p>
+                      <div><Button type="button" size="sm" variant="secondary" data-partir-d-une-photo loading={importEnCours} onClick={() => fichierPhoto.current?.click()}>Partir d&apos;une photo</Button></div>
+                    </>
+                  )}
+                  <input ref={fichierPhoto} type="file" accept="image/*" hidden aria-label="Choisir une photo sur cet appareil" onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ""; void importerLaPhoto(f) }} />
+                  {refusPhoto && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refusPhoto}</p>}
+                </div>
+              )}
               {/* Cahier §4 : le style vient APRÈS ce qu'on annonce — celui par défaut, changeable ici. */}
               {m && modelesDeLUsage(usage).length > 1 && (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>

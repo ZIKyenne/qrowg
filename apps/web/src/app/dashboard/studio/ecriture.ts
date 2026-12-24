@@ -24,6 +24,8 @@ import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast, ROLE_RANK, type TeamRole } from "@/lib/team"
 import { canTeam } from "@/lib/plans"
+import { PHOTO_MAX_OCTETS, prefixeDesImages } from "@/lib/studio/photo"
+import { refusDuPoidsImporte } from "@/lib/studio/photoImportee"
 
 /** `pause` : refus du plafond horaire — rien n'est cassé, il suffit d'attendre (v607). */
 export type Refus = { ok: false; phrase: string; pause?: true }
@@ -222,4 +224,21 @@ export function faitsCorriges(p: Record<string, any>, m: NonNullable<ReturnType<
 export async function noterLaDate(e: Espace, p: Record<string, any>, rep: ReponseProjet, f: { confirmeeEnTapant: boolean; corrigee: boolean }) {
   if (rep.ok && f.confirmeeEnTapant) await noterEvenement(e.admin, evenement("date_confirmee", `confirme:${p.id}:${rep.projet.version}`, p.user_id, { projet_id: p.id, usage: p.usage, origine: "saisie", duree_ms: depuisLaNaissance(p) }))
   else if (rep.ok && f.corrigee) await noterCorrectionDeDate(e, p, rep.projet.version)
+}
+
+/**
+ * G2 (côté serveur) : le poids réel d'une photo importée, lu dans le stockage. Le navigateur la réduit
+ * avant l'envoi, mais un client peut déposer autre chose dans son dossier : trop lourde, le fichier
+ * sortirait sans elle. Stockage injoignable : la saisie passe (refusDuPoidsImporte).
+ */
+export async function refusDuPoidsDeLImport(admin: Espace["admin"], url: string): Promise<string | null> {
+  const prefixe = prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  if (!prefixe) return null
+  const [dossier, nom] = url.slice(prefixe.length).split("/")
+  try {
+    const { data, error } = await admin.storage.from("page-assets").list(dossier, { search: nom, limit: 5 })
+    return refusDuPoidsImporte(error ? null : data, nom, PHOTO_MAX_OCTETS)
+  } catch {
+    return null
+  }
 }

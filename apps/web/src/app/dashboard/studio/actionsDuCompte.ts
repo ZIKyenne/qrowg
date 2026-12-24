@@ -30,7 +30,10 @@ import { rateLimit } from "@/lib/rateLimit"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
 import { createHash } from "node:crypto"
-import { type Refus, REFUS_SESSION, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_ROLE, REFUS_REGLAGES, REFUS_DEBIT, UUID, roleSur, peutEcrire, dansLeDebit } from "./ecriture"
+import { type Refus, REFUS_SESSION, REFUS_ACCES, REFUS_FORMULE, REFUS_RESEAU, REFUS_ROLE, REFUS_REGLAGES, REFUS_DEBIT, UUID, roleSur, peutEcrire, dansLeDebit, refusDuPoidsDeLImport } from "./ecriture"
+import { prefixeDesImages } from "@/lib/studio/photo"
+import { photoImportee } from "@/lib/studio/photoImportee"
+import { AVEC_PHOTO } from "@/lib/studio/banque/lignesDuContenu"
 
 export async function creerManuellement(usage: string, modeleId: string, faitsBruts: Record<string, unknown>, opts: { pageId?: string | null; qr?: boolean; photo?: string; attestation?: boolean } = {}): Promise<{ ok: true; id: string } | Refus> {
   const e = await espaceStudio()
@@ -44,6 +47,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
   const m = modele(modeleId, usage as Usage)
   if (!m) return { ok: false, phrase: "Style introuvable." }
+  if (opts.photo && !AVEC_PHOTO.includes(usage as Usage)) return { ok: false, phrase: "Cette annonce ne porte pas de photo." }
   const { data: prefs } = await e.supabase.from("studio_preferences").select("*").eq("user_id", e.proprietaire).maybeSingle()
   // L'identité vient de la PAGE choisie (chaque établissement garde la sienne) ;
   // à défaut, de la dernière création, puis d'une identité neutre lisible.
@@ -64,14 +68,19 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   Object.assign(faits, faitsAvecLaMarque(faits, preferencesLues(prefs).marque, !!m.palette))
   const { data: brut } = ctx ? { data: null } : await e.supabase.from("studio_projets").select("identite").eq("user_id", e.proprietaire).order("maj_le", { ascending: false }).limit(1).maybeSingle()
   const identite = ctx?.identite ?? brut?.identite ?? { nom: faits.nom ?? "", adresse: faits.adresse ?? "", instagram: faits.instagram ?? "", couleurs: { fond: "#111111", surface: "#1a1a1a", texte: "#f5f0e6", primaire: "#c9a84c", accent: "#c9a84c", discret: "#b8b2a4" }, police: "serif", logo: "", photo: "" }
+  // F6 (v749) : « partir d'une photo » — une photo importée du téléphone (rangée dans le dossier du compte) ne
+  // demande pas de page ; une photo de la page et le QR, si.
+  const importee = photoImportee(opts.photo, prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL), [e.proprietaire, e.userId])
   if (ctx) {
     if (ctx.identite.logo) faits.logo = ctx.identite.logo
     // Mêmes règles que partout (medias.ts) ; une annonce neuve n'a pas d'attestation déjà donnée.
-    const refus = refusDesMedias({ photo: opts.photo, qr: opts.qr }, ctx, { attestee: opts.attestation === true })
+    const refus = refusDesMedias({ photo: opts.photo, qr: opts.qr }, ctx, { importee, attestee: opts.attestation === true })
     if (refus) return { ok: false, phrase: refus }
-    if (opts.photo) { faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
     if (opts.qr && ctx.destination) faits.qr = ctx.destination.qr
-  } else if (opts.photo || opts.qr) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
+  } else if (opts.qr || (opts.photo && !importee)) return { ok: false, phrase: "Choisissez la page dont viennent la photo et le QR." }
+  else if (opts.photo) { const refus = refusDesMedias({ photo: opts.photo }, null, { importee, attestee: opts.attestation === true }); if (refus) return { ok: false, phrase: refus } }
+  if (importee) { const lourde = await refusDuPoidsDeLImport(e.admin, opts.photo as string); if (lourde) return { ok: false, phrase: lourde } }
+  if (opts.photo) { faits.photo = opts.photo; faits.photo_droits = opts.photo; faits.photo_droits_le = isoDuJour(dateChezLeCommerce(new Date(), FUSEAU_DEFAUT)) }
   const p = projetNeuf({ ch: { usage: usage as "fermeture", cle: `manuel-${crypto.randomUUID()}`, genre: "ajout", avant: null, apres: null, champs: [] }, revision: 0, identite, modeleId: m.id, modeleVersion: m.version, faits })
   const { data, error } = await e.admin.from("studio_projets").insert({ ...versLigne({ ...p, source_type: "manuel" }), user_id: e.proprietaire, page_id: ctx?.pageId ?? null }).select("id").maybeSingle()
   if (error || !data) return REFUS_RESEAU

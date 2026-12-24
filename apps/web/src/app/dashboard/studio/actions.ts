@@ -34,7 +34,7 @@ import { faitsDeLaCopie, faitsDeLaVersion, faitsRenommes, nettoyerIntitule, INTI
 import { BUCKET, signaler } from "@/lib/studio/moteur"
 import { evenement, noterEvenement } from "@/lib/studio/mesures"
 import { roleAtLeast } from "@/lib/team"
-import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate } from "./ecriture"
+import { type Refus, REFUS_ACCES, REFUS_SESSION, REFUS_FORMULE, REFUS_RESEAU, REFUS_DEBIT, roleSur, dansLeDebit, ouvrir, retouchesValides, type ReponseProjet, formatsSuivis, vue, depuisLaNaissance, ecrireProjet, ecrireLaLegende, faitsCorriges, noterLaDate, refusDuPoidsDeLImport } from "./ecriture"
 import { espaceStudio } from "@/lib/studio/espace"
 import { surLaLigneLue } from "@/lib/studio/verrou"
 import { alertesDuSuivi, etatApresMiseDeCote } from "@/lib/studio/miseDeCote"
@@ -580,23 +580,6 @@ export async function mettreDeCote(projetId: string, deCote: boolean, opts: { ne
   if (m) await assurerSupports(e.admin, p.id, p.user_id, await formatsSuivis(e, p.id, m.formats), p.version, data[0])
   revalidatePath("/dashboard/studio")
   return { ok: true, projet: vue(data[0]) }
-}
-
-/**
- * G2 (côté serveur) : le poids réel d'une photo importée, lu dans le stockage. Le navigateur la réduit
- * avant l'envoi, mais un client peut déposer autre chose dans son dossier : trop lourde, le fichier
- * sortirait sans elle. Stockage injoignable : la saisie passe (refusDuPoidsImporte).
- */
-async function refusDuPoidsDeLImport(admin: NonNullable<Awaited<ReturnType<typeof espaceStudio>>>["admin"], url: string): Promise<string | null> {
-  const prefixe = prefixeDesImages(process.env.NEXT_PUBLIC_SUPABASE_URL)
-  if (!prefixe) return null
-  const [dossier, nom] = url.slice(prefixe.length).split("/")
-  try {
-    const { data, error } = await admin.storage.from("page-assets").list(dossier, { search: nom, limit: 5 })
-    return refusDuPoidsImporte(error ? null : data, nom, PHOTO_MAX_OCTETS)
-  } catch {
-    return null
-  }
 }
 
 /**
