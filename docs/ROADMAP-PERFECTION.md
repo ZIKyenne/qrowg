@@ -487,6 +487,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v733 — Revue des 730 écrans en deux : raccords de décor.** Les 41 planches des écrans en deux, relues après v730-v732, ne montrent aucun texte coupé, chevauchant ou illisible ; les défauts sont dans le décor, à la couture. Corrigés : le filet de Bistrot qui barrait le damier recopié (effet de v731) prend la hauteur de son jumeau de droite ; les étoiles doubles de Zellige ne faussent plus la mesure du pas (frise recopiée à une échelle) ; les recopies passent après le fond de couture (le dernier pic de Chalet n'est plus tranché) ; l'étoile de Varsity collée à celle du post à la couture s'efface. Test mordant.
 
+**v734 — L'écran en deux gagne 229 écrans.** Il exigeait que le titre y grandisse de 15 %, sinon l'écran restait le carré posé entre deux marges vides ; il suffit désormais que le titre n'y perde rien — tout l'écran sert, aucun texte n'y perd plus de 3 %. Sans gain franc, le panneau de droite doit porter au moins trois informations et aucun écart de plus de 30 % de la hauteur (l'avis, « Camille · Avis Google », garde l'écran d'avant). Ordre des essais : en deux avec gain franc, inversé avec gain franc, en deux sans perte. Le garde « texte sur un motif » juge aussi les grands disques pleins à leur cercle (« Fermé » sur le disque de Pop). Relevé : 730 → 959 écrans en deux sur 1 632, planches revues (plat, privatisation, recrutement, horaires, fermeture, match, concours).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
