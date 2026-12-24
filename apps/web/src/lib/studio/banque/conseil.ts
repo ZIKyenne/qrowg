@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection En route (v776).
+  { pour: "les auberges de jeunesse", motif: /\b(auberges? de jeunesse|hostels?|dortoirs?)\b/, styles: ["couchette", "carte-postale", "bivouac"] },
+  { pour: "les sorties en mer", motif: /\b(croisieres?|sorties? en mer|locations? de bateaux|permis (bateau|cotier)|bateaux?-ecoles?|ports? de plaisance|capitainerie|voiliers?)\b/, styles: ["bouee", "maree", "mariniere"] },
+  { pour: "la location de voitures", motif: /\b(locations? de (voitures?|vehicules?|utilitaires?)|loueurs? de voitures|chauffeurs? prives?|transport de personnes|navettes? aeroport)\b/, styles: ["volant", "route", "paddock"] },
+  { pour: "les trottinettes électriques", motif: /\b(trottinettes?|scooters? electriques?|gyropodes?|gyroroues?|mobilite (douce|electrique))\b/, styles: ["trottinette", "guidon", "pixel"] },
+  { pour: "les points relais", motif: /\b(points? relais|relais colis|envois? de colis|consignes? a colis|colis)\b/, styles: ["colis", "carton", "kraft"] },
+  { pour: "le flocage", motif: /\b(flocage|floqu\w*|marquage textile|textiles? personnalises?|t-?shirts? personnalises?)\b/, styles: ["maillot", "varsity", "tribune"] },
+  { pour: "la recharge électrique", motif: /\b(bornes? de recharge|recharge electrique|vehicules? electriques?|voitures? electriques?|irve)\b/, styles: ["borne", "garage", "suisse"] },
+  { pour: "les parkings", motif: /\b(parkings?|stationnements?|parcs? de stationnement|garages? souterrains?)\b/, styles: ["barriere", "metro", "plaque"] },
   // La collection Soins doux (v774).
   { pour: "les psychologues", motif: /\b(psycholog\w*|psychotherap\w*|psychanalys\w*|psychiatr\w*)\b/, styles: ["divan", "aurore", "zen"] },
   { pour: "l'hypnose", motif: /\b(hypno\w*)\b/, styles: ["spirale", "minuit", "aurore"] },

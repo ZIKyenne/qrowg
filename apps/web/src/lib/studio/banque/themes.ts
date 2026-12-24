@@ -40,6 +40,7 @@ import { THEMES_SORTIES } from "./themesSorties"
 import { THEMES_MAISON } from "./themesMaison"
 import { THEMES_PROXIMITE } from "./themesProximite"
 import { THEMES_SOINS } from "./themesSoins"
+import { THEMES_EN_ROUTE } from "./themesEnRoute"
 
 // ── Aux couleurs de la page : Encadrée ───────────────────────────────────────
 // Ni palette ni polices : la page les donne. Les couleurs d'une page sont libres ;
@@ -746,4 +747,4 @@ const salon: Theme = {
   },
 }
 
-export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon, ...THEMES_SUITE, ...THEMES_DU_MONDE, ...THEMES_OBJETS, ...THEMES_DE_SAISON, ...THEMES_DE_SORTIE, ...THEMES_DU_CALENDRIER, ...THEMES_DE_TABLE, ...THEMES_DE_LOISIR, ...THEMES_DE_COMMERCE, ...THEMES_SIGNATURE, ...THEMES_AVANT_GARDE, ...THEMES_EDITIONS, ...THEMES_ATELIERS, ...THEMES_NUANCIER, ...THEMES_ESCALES, ...THEMES_FABRIQUE, ...THEMES_TERRAINS, ...THEMES_QUARTIER, ...THEMES_SERVICES, ...THEMES_METIERS, ...THEMES_FETES, ...THEMES_COMPTOIRS, ...THEMES_COMPTOIR_DE_BAR, ...THEMES_REGIONS, ...THEMES_SORTIES, ...THEMES_MAISON, ...THEMES_PROXIMITE, ...THEMES_SOINS]
+export const THEMES: readonly Theme[] = [encadree, directe, neon, palace, affiche, ardoise, editorial, pop, suisse, terroir, soleil, retro, galerie, pleinCadre, billet, riviera, fournil, grandCru, snack, salon, ...THEMES_SUITE, ...THEMES_DU_MONDE, ...THEMES_OBJETS, ...THEMES_DE_SAISON, ...THEMES_DE_SORTIE, ...THEMES_DU_CALENDRIER, ...THEMES_DE_TABLE, ...THEMES_DE_LOISIR, ...THEMES_DE_COMMERCE, ...THEMES_SIGNATURE, ...THEMES_AVANT_GARDE, ...THEMES_EDITIONS, ...THEMES_ATELIERS, ...THEMES_NUANCIER, ...THEMES_ESCALES, ...THEMES_FABRIQUE, ...THEMES_TERRAINS, ...THEMES_QUARTIER, ...THEMES_SERVICES, ...THEMES_METIERS, ...THEMES_FETES, ...THEMES_COMPTOIRS, ...THEMES_COMPTOIR_DE_BAR, ...THEMES_REGIONS, ...THEMES_SORTIES, ...THEMES_MAISON, ...THEMES_PROXIMITE, ...THEMES_SOINS, ...THEMES_EN_ROUTE]
