@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Douceurs de France (v820).
+  { pour: "le pain d'épices", motif: /\b(pains? d'epices?|nonnettes?)\b/, styles: ["paindepices", "fournil", "terroir"] },
+  { pour: "les madeleines", motif: /\b(madeleines? (artisanales?|de commercy|au beurre)|madeleineries?|biscuiteries? de madeleines?)\b/, styles: ["madeleine", "fournil", "kraft"] },
+  { pour: "les canelés", motif: /\b(caneles?)\b/, styles: ["canele", "dragee", "fournil"] },
+  { pour: "les gâteaux bretons", motif: /\b(kouign[- ]?amanns?|kouigns?|gateaux? bretons?|palets? bretons?)\b/, styles: ["kouign", "breizh", "fournil"] },
+  { pour: "les berlingots", motif: /\b(berlingots?|sucres? d'orge|bonbons? cuits?)\b/, styles: ["berlingot", "dragee", "sorbet"] },
+  { pour: "les pralines", motif: /\b(pralines?|praslines?)\b/, styles: ["praline", "dragee", "fournil"] },
+  { pour: "les pruneaux", motif: /\b(pruneaux?|prunes? d'ente)\b/, styles: ["pruneau", "terroir", "kraft"] },
+  { pour: "les châtaignes", motif: /\b(chataign\w*|marrons? (chauds?|glaces?)|creme de marrons?|castaneicult\w*)\b/, styles: ["chataigne", "terroir", "kraft"] },
   // La collection Mains d'or (v818).
   { pour: "les tailleurs de pierre", motif: /\b(tailleurs? de pierre|taille de pierre|pierre de taille|marbriers? de batiment|graveurs? sur pierre)\b/, styles: ["maillet", "marbre", "beton"] },
   { pour: "les souffleurs de verre", motif: /\b(souffleurs? de verre|verre souffle|verriers?|verre file|perliers?)\b/, styles: ["verresouffle", "verre", "aurore"] },
