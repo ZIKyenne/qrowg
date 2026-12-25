@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Mains d'or (v818).
+  { pour: "les tailleurs de pierre", motif: /\b(tailleurs? de pierre|taille de pierre|pierre de taille|marbriers? de batiment|graveurs? sur pierre)\b/, styles: ["maillet", "marbre", "beton"] },
+  { pour: "les souffleurs de verre", motif: /\b(souffleurs? de verre|verre souffle|verriers?|verre file|perliers?)\b/, styles: ["verresouffle", "verre", "aurore"] },
+  { pour: "les dentellières", motif: /\b(dentell\w*|broderies? d'art|brodeuses? d'art)\b/, styles: ["dentelle", "petale", "regence"] },
+  { pour: "les canneurs et rempailleurs", motif: /\b(cannag\w*|canneurs?|rempaill\w*|restaurat\w* de sieges?)\b/, styles: ["cannage", "fauteuil", "panier"] },
+  { pour: "les sculpteurs", motif: /\b(sculpt\w*|fondeurs? d'art|fonderies? d'art)\b/, styles: ["buste", "argile", "galerie"] },
+  { pour: "les typographes", motif: /\b(typograph\w*|letterpress|imprimeries? typographiques?|papeteries? d'art|papetiers? d'art)\b/, styles: ["casse", "kraft", "editorial"] },
+  { pour: "les gantiers", motif: /\b(gantiers?|ganteries?|gants? sur mesure)\b/, styles: ["gant", "maroquin", "fauteuil"] },
+  { pour: "les bottiers", motif: /\b(bottiers?|chausseurs? sur mesure|souliers? sur mesure|chaussures? sur mesure|chaussures? faites? main)\b/, styles: ["embauchoir", "talon", "maroquin"] },
   // La collection Sensations (v816).
   { pour: "le parachutisme", motif: /\b(parachut\w*|sauts? en tandem|skydiv\w*|ecoles? de chute libre)\b/, styles: ["parachute", "montgolfiere", "relief"] },
   { pour: "les souffleries", motif: /\b(souffleries?|simulateurs? de chute( libre)?|chute libre indoor|vols? indoor)\b/, styles: ["soufflerie", "neon", "piscine"] },
