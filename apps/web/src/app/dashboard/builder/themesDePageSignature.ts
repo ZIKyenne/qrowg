@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2650,6 +2650,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#EEF3EC", muted: "#B4C2B6",
     border: "rgba(240,192,90,0.24)",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_edredon: {
+    name: "Édredon", category: "QRowg Signature", emoji: "🛏️", tags: ["signature","chambres d'hôtes","bed and breakfast","séjour","lin rosé","assorti studio"],
+    bg: "#F8EFEC", surface: "#FFFFFF", primary: "#8C3E4A", accent: "#3E5A6E",
+    text: "#261A18", muted: "#5E4E4A",
+    border: "rgba(140,62,74,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cabane: {
+    name: "Cabane", category: "QRowg Signature", emoji: "🌳", tags: ["signature","cabanes perchées","nuit en forêt","insolite","vert forêt","assorti studio"],
+    bg: "#13241A", surface: "#1D3224", primary: "#E8B860", accent: "#C8DE9A",
+    text: "#EEF3E8", muted: "#B2C2AE",
+    border: "rgba(232,184,96,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_roulotte: {
+    name: "Roulotte", category: "QRowg Signature", emoji: "🛞", tags: ["signature","roulottes","nuits insolites","ferme","bleu lavande","assorti studio"],
+    bg: "#EEEEF7", surface: "#FFFFFF", primary: "#9A3A24", accent: "#2E5A6A",
+    text: "#1C1A2A", muted: "#555268",
+    border: "rgba(154,58,36,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_yourte: {
+    name: "Yourte", category: "QRowg Signature", emoji: "⛺", tags: ["signature","yourtes","tipis","glamping","ocre doré","assorti studio"],
+    bg: "#F7EFDA", surface: "#FFFFFF", primary: "#2E4A5E", accent: "#9E4012",
+    text: "#241B0C", muted: "#5C5038",
+    border: "rgba(46,74,94,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_peniche: {
+    name: "Péniche", category: "QRowg Signature", emoji: "🛥️", tags: ["signature","péniches","bateaux habitables","canal","bleu canal","assorti studio"],
+    bg: "#EAF1F4", surface: "#FFFFFF", primary: "#1E4E3C", accent: "#A03A2A",
+    text: "#10202A", muted: "#4A5A62",
+    border: "rgba(30,78,60,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_tiny: {
+    name: "Tiny", category: "QRowg Signature", emoji: "🏠", tags: ["signature","tiny house","micro-maison","écologique","vert amande","assorti studio"],
+    bg: "#EFF4EA", surface: "#FFFFFF", primary: "#3A5E2A", accent: "#8E4A1C",
+    text: "#18200F", muted: "#4E5A46",
+    border: "rgba(58,94,42,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_boiteacles: {
+    name: "Boîte à clés", category: "QRowg Signature", emoji: "🔑", tags: ["signature","location saisonnière","conciergerie","meublés","bleu nuit","assorti studio"],
+    bg: "#141C2C", surface: "#1E283C", primary: "#F0C06A", accent: "#8FD6D0",
+    text: "#EEF2F8", muted: "#B4BED0",
+    border: "rgba(240,192,106,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_transat: {
+    name: "Transat", category: "QRowg Signature", emoji: "🏖️", tags: ["signature","résidence de vacances","piscine","village vacances","jaune sable","assorti studio"],
+    bg: "#FBF3DE", surface: "#FFFFFF", primary: "#1E5A8A", accent: "#A8441A",
+    text: "#231C08", muted: "#5A5236",
+    border: "rgba(30,90,138,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
