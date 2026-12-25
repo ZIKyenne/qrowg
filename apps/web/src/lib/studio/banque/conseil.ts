@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Découvertes (v824).
+  { pour: "les fossiles et la paléontologie", motif: /\b(fossiles?|paleontolog\w*|dinosaures?|histoire naturelle|museums?)\b/, styles: ["fossile", "grotte", "rayonnage"] },
+  { pour: "l'astronomie", motif: /\b(astronom\w*|telescopes?|lunettes? astronomiques?|soirees? d.observation)\b/, styles: ["lunette", "constellation", "minuit"] },
+  { pour: "l'archéologie", motif: /\b(archeolog\w*|fouilles?|sites? antiques?|gallo-romain\w*)\b/, styles: ["amphore", "relief", "editorial"] },
+  { pour: "les ateliers scientifiques", motif: /\b(ateliers? scientifiques?|fetes? de la science|culture scientifique|experiences? scientifiques?|petits? chimistes?|sciences? pour enfants)\b/, styles: ["eprouvette", "cubes", "ballons"] },
+  { pour: "les trains touristiques", motif: /\b(trains? touristiques?|trains? a vapeur|chemins? de fer touristiques?|locomotives?|musees? du rail|velorails?)\b/, styles: ["locomotive", "metro", "solari"] },
+  { pour: "les papillons", motif: /\b(papillons?|insectariums?|serres? tropicales?)\b/, styles: ["papillon", "botanique", "petale"] },
+  { pour: "la mine", motif: /\b(musees? de la mine|anciennes? mines?|mines? de charbon|patrimoine minier|visites? de (la )?mine|carreaux? de mine|mineurs? de fond|terrils?)\b/, styles: ["wagonnet", "grotte", "beton"] },
+  { pour: "le modélisme", motif: /\b(modelisme|maquettistes?|maquettes?|trains? miniatures?|reseaux? miniatures?|dioramas?)\b/, styles: ["maquette", "cubes", "toupie"] },
   // La collection Patrimoine (v822).
   { pour: "les châteaux forts", motif: /\b(chateaux? forts?|forteresses?|donjons?|citadelles?|chateaux? medievaux|fetes? medievales?)\b/, styles: ["donjon", "relief", "regence"] },
   { pour: "les phares", motif: /\b(phares?|gardiens? de phare)\b/, styles: ["phare", "mariniere", "relief"] },
