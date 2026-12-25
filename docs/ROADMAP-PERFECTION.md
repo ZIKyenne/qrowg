@@ -583,6 +583,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v810-811 — Collection « Numérique » (25 déc.).** Huit styles pour les métiers du numérique de proximité portent la banque à 376 : Drone (télépilotes), Filament (impression 3D), Robot (ateliers de robotique pour enfants), Fibre (installateurs de fibre), Curseur (agences web), Clap (vidéastes), Hashtag (community managers) et Thermostat (pompes à chaleur). Chacun a sa page assortie (v811, 296 paires). Avant intégration, le motif du thermostat a lâché « climatisation », qui reste à Hélice ; la fibre a été recalée en hauteur.
 
+**v812-813 — Collection « Dehors » (25 déc.).** Huit styles pour les travaux et services d'extérieur portent la banque à 384 : Portail (portails et automatismes), Benne (débarras), Pelleteuse (terrassement, assainissement), Puits (puisatiers, foreurs), Clôture (clôtures, grillages), Pergola (pergolas, carports), Gouttière (zingueurs) et Piège (dératisation, désinsectisation). Chacun a sa page assortie (v813, 304 paires). Avant intégration, le fond de la pergola, déjà pris par un autre style, a été changé, et un contraste trop faible a été relevé.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
