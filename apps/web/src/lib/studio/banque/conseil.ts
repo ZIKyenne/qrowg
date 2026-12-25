@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Routes et façades (v808).
+  { pour: "les poseurs de pare-brise", motif: /\b(pare-?brises?|vitrages? automobiles?|impacts? sur pare-brise)\b/, styles: ["parebrise", "garage", "route"] },
+  { pour: "les camping-cars et vans", motif: /\b(camping-?cars?|vans? amenages?|fourgons? amenages?|vanlife)\b/, styles: ["campingcar", "bivouac", "route"] },
+  { pour: "la location de remorques", motif: /\b(remorques?|location d'utilitaires?|utilitaires? de location|attelages?)\b/, styles: ["remorque", "colis", "chantier"] },
+  { pour: "les stations-services", motif: /\b(stations?-services?|stations? service|carburants?|lavages? auto|gonflage)\b/, styles: ["pompe", "garage", "route"] },
+  { pour: "les façadiers", motif: /\b(ravalement\w*|facadiers?|echafaudages?|enduits? de facade|nettoyages? de facades?)\b/, styles: ["echafaudage", "chantier", "beton"] },
+  { pour: "les plaquistes", motif: /\b(plaquistes?|platri\w*|cloisons?|faux plafonds?|isolation interieure|amenagements? de combles)\b/, styles: ["niveau", "chantier", "bleu-de-travail"] },
+  { pour: "les graveurs", motif: /\b(graveurs?|gravures? laser|tampons? encreurs?|tampons?|plaques? gravees?)\b/, styles: ["tampon", "sceau", "kraft"] },
+  { pour: "les selliers", motif: /\b(selli\w*|sellerie\w*|garnisseurs?)\b/, styles: ["selle", "maroquin", "haras"] },
   // La collection Voisinage (v806).
   { pour: "les kiosques", motif: /\b(kiosques?|marchands? de journaux|maisons? de la presse|relais presse|journaux)\b/, styles: ["kiosque", "gazette", "presse"] },
   { pour: "les professeurs de piano", motif: /\b(cours de piano|professeurs? de piano|accordeurs?|magasins? de pianos?)\b/, styles: ["piano", "partition", "editorial"] },
