@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Altitude (v826).
+  { pour: "les téléphériques", motif: /\b(telepheriques?|funiculaires?|remontees? mecaniques?|telecabines?|telesieges?)\b/, styles: ["telepherique", "piste", "chalet"] },
+  { pour: "les refuges de montagne", motif: /\b(refuges? (de montagne|gardes?|d.altitude)|gites? d.etape|cabanes? d.altitude)\b/, styles: ["refuge", "chalet", "bivouac"] },
+  { pour: "l'alpinisme", motif: /\b(alpinis\w*|haute montagne|guides? de (haute )?montagne|compagnies? des guides|cascades? de glace|cordees?)\b/, styles: ["piolet", "relief", "boussole"] },
+  { pour: "la transhumance", motif: /\b(transhumances?|estives?|bergeries?|pastoralisme|elevages? ovins?)\b/, styles: ["sonnaille", "chevre", "terroir"] },
+  { pour: "les thermes", motif: /\b(thermes|thermal\w*|cures? thermales?|curistes?|stations? thermales?)\b/, styles: ["thermes", "sauna", "aurore"] },
+  { pour: "les bûcherons et élagueurs", motif: /\b(bucherons?|elagu\w*|abattages? d.arbres|bois de chauffage|travaux forestiers)\b/, styles: ["bucheron", "rabot", "haie"] },
+  { pour: "les bases de loisirs", motif: /\b(pedalos?|bases? de loisirs?|plans? d.eau|locations? de barques?|lacs? de baignade)\b/, styles: ["pedalo", "plage", "bouee"] },
+  { pour: "les belvédères", motif: /\b(belvederes?|points? de vue|tables? d.orientation|panoramas?)\b/, styles: ["belvedere", "relief", "carte-postale"] },
   // La collection Découvertes (v824).
   { pour: "les fossiles et la paléontologie", motif: /\b(fossiles?|paleontolog\w*|dinosaures?|histoire naturelle|museums?)\b/, styles: ["fossile", "grotte", "rayonnage"] },
   { pour: "l'astronomie", motif: /\b(astronom\w*|telescopes?|lunettes? astronomiques?|soirees? d.observation)\b/, styles: ["lunette", "constellation", "minuit"] },
