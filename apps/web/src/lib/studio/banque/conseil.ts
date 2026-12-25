@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Patrimoine (v822).
+  { pour: "les châteaux forts", motif: /\b(chateaux? forts?|forteresses?|donjons?|citadelles?|chateaux? medievaux|fetes? medievales?)\b/, styles: ["donjon", "relief", "regence"] },
+  { pour: "les phares", motif: /\b(phares?|gardiens? de phare)\b/, styles: ["phare", "mariniere", "relief"] },
+  { pour: "les orgues", motif: /\b(orgues?|organistes?|facteurs? d'orgues?)\b/, styles: ["orgue", "partition", "luth"] },
+  { pour: "les carillons", motif: /\b(carillons?|carillonneurs?|fonderies? de cloches?|clochers?)\b/, styles: ["carillon", "partition", "regence"] },
+  { pour: "les jardins remarquables", motif: /\b(jardins? remarquables?|jardins? a la francaise|topiaires?|parcs? de chateaux?|roseraies?)\b/, styles: ["buis", "jardin", "haie"] },
+  { pour: "les visites guidées", motif: /\b(visites? guidees?|guides? conferenciers?|guides? touristiques?|balades? commentees?)\b/, styles: ["audioguide", "galerie", "editorial"] },
+  { pour: "la porcelaine", motif: /\b(porcelain\w*)\b/, styles: ["porcelaine", "marbre", "regence"] },
+  { pour: "l'enluminure", motif: /\b(enlumin\w*|scriptoriums?)\b/, styles: ["enluminure", "editorial", "rayonnage"] },
   // La collection Douceurs de France (v820).
   { pour: "le pain d'épices", motif: /\b(pains? d'epices?|nonnettes?)\b/, styles: ["paindepices", "fournil", "terroir"] },
   { pour: "les madeleines", motif: /\b(madeleines? (artisanales?|de commercy|au beurre)|madeleineries?|biscuiteries? de madeleines?)\b/, styles: ["madeleine", "fournil", "kraft"] },
