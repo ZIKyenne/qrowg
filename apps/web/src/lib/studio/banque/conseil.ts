@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Nuits insolites (v814).
+  { pour: "les chambres d'hôtes", motif: /\b(chambres? d'hotes|bed and breakfast)\b/, styles: ["edredon", "colombage", "salon"] },
+  { pour: "les cabanes perchées", motif: /\b(cabanes? dans les arbres|cabanes? perchees?|hebergements? perches?|nuits? en foret)\b/, styles: ["cabane", "canopee", "bivouac"] },
+  { pour: "les roulottes", motif: /\b(roulottes?)\b/, styles: ["roulotte", "forain", "chapiteau"] },
+  { pour: "les yourtes", motif: /\b(yourtes?|tipis?)\b/, styles: ["yourte", "bivouac", "terroir"] },
+  { pour: "les péniches", motif: /\b(peniches?|bateaux? habitables?|croisieres? fluviales?)\b/, styles: ["peniche", "guinguette", "bouee"] },
+  { pour: "les tiny houses", motif: /\b(tiny ?houses?|micro-?maisons?|mini-?maisons?)\b/, styles: ["tiny", "chalet", "kraft"] },
+  { pour: "les locations saisonnières", motif: /\b(locations? saisonnieres?|conciergeries? de vacances|meubles? de tourisme|appartements? meubles?)\b/, styles: ["boiteacles", "riviera", "suisse"] },
+  { pour: "les résidences de vacances", motif: /\b(residences? de vacances|villages? de vacances|residences? de tourisme|locations? avec piscine)\b/, styles: ["transat", "riviera", "piscine"] },
   // La collection Dehors (v812).
   { pour: "les portails et automatismes", motif: /\b(portails?|automatismes?|motorisations? de portails?|portes? de garage|visiophones?)\b/, styles: ["portail", "beton", "suisse"] },
   { pour: "les débarras", motif: /\b(debarras|vide-?maisons?|encombrants|bennes?)\b/, styles: ["benne", "carton", "chantier"] },
