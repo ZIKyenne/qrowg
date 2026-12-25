@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent quatre-vingts thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent quatre-vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2458,6 +2458,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#2A1A12", muted: "#5E4C42",
     border: "rgba(154,66,34,0.18)",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_parebrise: {
+    name: "Pare-brise", category: "QRowg Signature", emoji: "🚗", tags: ["signature","pare-brise","vitrage auto","impacts","bleu glacier","assorti studio"],
+    bg: "#E9F1F6", surface: "#FFFFFF", primary: "#1C5476", accent: "#A63A24",
+    text: "#0F1E2A", muted: "#475866",
+    border: "rgba(28,84,118,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_campingcar: {
+    name: "Camping-car", category: "QRowg Signature", emoji: "🚐", tags: ["signature","camping-car","van aménagé","location","sable","assorti studio"],
+    bg: "#F7F1E4", surface: "#FFFFFF", primary: "#1E6466", accent: "#A84A1C",
+    text: "#1F1A10", muted: "#5A5242",
+    border: "rgba(30,100,102,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_remorque: {
+    name: "Remorque", category: "QRowg Signature", emoji: "🚚", tags: ["signature","remorques","utilitaires","déménagement","gris béton","assorti studio"],
+    bg: "#EFECE6", surface: "#FFFFFF", primary: "#2A3A4E", accent: "#A84418",
+    text: "#1A1814", muted: "#57534A",
+    border: "rgba(42,58,78,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pompe: {
+    name: "Pompe", category: "QRowg Signature", emoji: "⛽", tags: ["signature","station-service","lavage auto","gonflage","vert pétrole","assorti studio"],
+    bg: "#13231F", surface: "#1D302B", primary: "#F0B04A", accent: "#E8907A",
+    text: "#F1EFE6", muted: "#B8C2B8",
+    border: "rgba(240,176,74,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_echafaudage: {
+    name: "Échafaudage", category: "QRowg Signature", emoji: "🏗️", tags: ["signature","ravalement","façade","enduits","ocre pâle","assorti studio"],
+    bg: "#F6EFDF", surface: "#FFFFFF", primary: "#2C4C64", accent: "#A04A14",
+    text: "#221B0E", muted: "#5C5340",
+    border: "rgba(44,76,100,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_niveau: {
+    name: "Niveau", category: "QRowg Signature", emoji: "📐", tags: ["signature","plaquiste","cloisons","isolation","gris plâtre","assorti studio"],
+    bg: "#EFEFEC", surface: "#FFFFFF", primary: "#2E4A6A", accent: "#8A5A08",
+    text: "#16181A", muted: "#4E5256",
+    border: "rgba(46,74,106,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_tampon: {
+    name: "Tampon", category: "QRowg Signature", emoji: "🔖", tags: ["signature","graveur","tampons","plaques gravées","kraft clair","assorti studio"],
+    bg: "#F5ECD9", surface: "#FFFFFF", primary: "#24406E", accent: "#9E2E2A",
+    text: "#22190C", muted: "#5A4E3C",
+    border: "rgba(36,64,110,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_selle: {
+    name: "Selle", category: "QRowg Signature", emoji: "🐎", tags: ["signature","sellier","sellerie","cuir","brun cuir","assorti studio"],
+    bg: "#26170F", surface: "#352218", primary: "#E0A868", accent: "#B9D0C4",
+    text: "#F6EDE2", muted: "#CDB9A6",
+    border: "rgba(224,168,104,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
