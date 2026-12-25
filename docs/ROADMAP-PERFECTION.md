@@ -579,6 +579,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v806-807 — Collection « Voisinage » (25 déc.).** Huit styles pour les services et loisirs de proximité portent la banque à 360 : Kiosque (journaux, presse), Piano (cours, accordeurs), Micro (cours de chant), Doudou (garde d'enfants), Pantoufle (auxiliaires de vie, services aux seniors), Éclaboussure (paintball, airsoft), Chèvre (chèvreries) et Portant (dépôts-ventes, seconde main). Chacun a sa page assortie (v807, 280 paires). La simulation des conseils a gardé trois choix plus anciens : « aide à domicile » reste sur Théière, « ferme pédagogique » sur Basse-cour et « micro-crèche » sur Comptine.
 
+**v808-809 — Collection « Routes et façades » (25 déc.).** Huit styles pour la route et le second œuvre portent la banque à 368 : Pare-brise (vitrage automobile), Camping-car (vans aménagés), Remorque (location d'utilitaires), Pompe (stations-services, lavage auto), Échafaudage (ravalement de façade), Niveau (plaquistes), Tampon (graveurs) et Selle (selliers). Chacun a sa page assortie (v809, 288 paires). Sur la planche, le camping-car frôlait la mention légale : il a été décalé vers la droite.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
