@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent vingt thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2714,6 +2714,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#231C08", muted: "#5A5236",
     border: "rgba(30,90,138,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_parachute: {
+    name: "Parachute", category: "QRowg Signature", emoji: "🪂", tags: ["signature","parachutisme","saut en tandem","chute libre","bleu ciel","assorti studio"],
+    bg: "#E5EFF8", surface: "#FFFFFF", primary: "#1C4A82", accent: "#A8301C",
+    text: "#0E1E30", muted: "#43536A",
+    border: "rgba(28,74,130,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_soufflerie: {
+    name: "Soufflerie", category: "QRowg Signature", emoji: "🌬️", tags: ["signature","soufflerie","chute libre indoor","sensations","bleu de nuit","assorti studio"],
+    bg: "#0F1A2C", surface: "#1A2842", primary: "#6CD0E6", accent: "#F4B23C",
+    text: "#EEF3FA", muted: "#A9B6C8",
+    border: "rgba(108,208,230,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_elastique: {
+    name: "Élastique", category: "QRowg Signature", emoji: "🧗", tags: ["signature","saut à l'élastique","viaduc","sensations","vert d'eau","assorti studio"],
+    bg: "#EAF2E3", surface: "#FFFFFF", primary: "#2C5A28", accent: "#A83A0A",
+    text: "#14200F", muted: "#4A5A44",
+    border: "rgba(44,90,40,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_luge: {
+    name: "Luge", category: "QRowg Signature", emoji: "🛷", tags: ["signature","luge sur rail","luge d'été","montagne","crème","assorti studio"],
+    bg: "#FDF3E0", surface: "#FFFFFF", primary: "#963812", accent: "#2C6436",
+    text: "#2A1A0C", muted: "#5E4A38",
+    border: "rgba(150,56,18,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_jetski: {
+    name: "Jet-ski", category: "QRowg Signature", emoji: "🌊", tags: ["signature","jet-ski","bouée tractée","mer","turquoise","assorti studio"],
+    bg: "#DEF2EF", surface: "#FFFFFF", primary: "#0A5E69", accent: "#A63A0C",
+    text: "#062A2C", muted: "#38585A",
+    border: "rgba(10,94,105,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_cockpit: {
+    name: "Cockpit", category: "QRowg Signature", emoji: "🕹️", tags: ["signature","simulateur de vol","simulateur de course","pilotage","noir habitacle","assorti studio"],
+    bg: "#121418", surface: "#1D2027", primary: "#F2C443", accent: "#5FC2FA",
+    text: "#F1F2F4", muted: "#A7ADB8",
+    border: "rgba(242,196,67,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_quad: {
+    name: "Quad", category: "QRowg Signature", emoji: "🏍️", tags: ["signature","randonnée en quad","buggy","tout-terrain","sable","assorti studio"],
+    bg: "#F1E4CE", surface: "#FFFAF0", primary: "#7A3D10", accent: "#3A5A1C",
+    text: "#2B1D0E", muted: "#5C4A36",
+    border: "rgba(122,61,16,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_traineau: {
+    name: "Traîneau", category: "QRowg Signature", emoji: "🐕", tags: ["signature","chiens de traîneau","raquettes","neige","blanc bleuté","assorti studio"],
+    bg: "#ECF1F6", surface: "#FFFFFF", primary: "#23446C", accent: "#A8352A",
+    text: "#0F1B2A", muted: "#4C5A6B",
+    border: "rgba(35,68,108,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
