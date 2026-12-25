@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Sensations (v816).
+  { pour: "le parachutisme", motif: /\b(parachut\w*|sauts? en tandem|skydiv\w*|ecoles? de chute libre)\b/, styles: ["parachute", "montgolfiere", "relief"] },
+  { pour: "les souffleries", motif: /\b(souffleries?|simulateurs? de chute( libre)?|chute libre indoor|vols? indoor)\b/, styles: ["soufflerie", "neon", "piscine"] },
+  { pour: "le saut à l'élastique", motif: /\b(sauts? a l.elastique|bungee\w*|benji|sauts? pendulaires?)\b/, styles: ["elastique", "relief", "canopee"] },
+  { pour: "les luges sur rail", motif: /\b(luges?|bobsleighs?|toboggans? geants?)\b/, styles: ["luge", "relief", "chalet"] },
+  { pour: "les jet-skis", motif: /\b(jet-?skis?|motos? des mers|motos? marines?|bouees? tractees?|flyboards?|ski nautique|teleskis? nautiques?)\b/, styles: ["jetski", "swell", "plage"] },
+  { pour: "les simulateurs de pilotage", motif: /\b(simulateurs?|stages? de pilotage|pilotage sur circuit|drift)\b/, styles: ["cockpit", "arcade", "route"] },
+  { pour: "les randonnées en quad", motif: /\b(quads?|buggys?|buggies|ssv)\b/, styles: ["quad", "relief", "route"] },
+  { pour: "les chiens de traîneau", motif: /\b(traineaux?|chiens? de traineau|mushing|mushers?|cani-?rando\w*|motoneiges?|raquettes? a neige|sorties? en raquettes?)\b/, styles: ["traineau", "chalet", "relief"] },
   // La collection Nuits insolites (v814).
   { pour: "les chambres d'hôtes", motif: /\b(chambres? d'hotes|bed and breakfast)\b/, styles: ["edredon", "colombage", "salon"] },
   { pour: "les cabanes perchées", motif: /\b(cabanes? dans les arbres|cabanes? perchees?|hebergements? perches?|nuits? en foret)\b/, styles: ["cabane", "canopee", "bivouac"] },
