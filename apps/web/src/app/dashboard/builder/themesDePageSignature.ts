@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent soixante-douze thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent quatre-vingts thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2394,6 +2394,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F3EFE2", muted: "#B9C2B6",
     border: "rgba(227,190,114,0.24)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_kiosque: {
+    name: "Kiosque", category: "QRowg Signature", emoji: "📰", tags: ["signature","kiosque","journaux","presse","papier journal","assorti studio"],
+    bg: "#F0EEE8", surface: "#FFFFFF", primary: "#A32A22", accent: "#24506E",
+    text: "#1A1916", muted: "#56534C",
+    border: "rgba(163,42,34,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_piano: {
+    name: "Piano", category: "QRowg Signature", emoji: "🎹", tags: ["signature","cours de piano","musique","accordeur","crème","assorti studio"],
+    bg: "#F8F3E8", surface: "#FFFFFF", primary: "#5A2E1E", accent: "#2E5A4A",
+    text: "#1D1812", muted: "#5A5244",
+    border: "rgba(90,46,30,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_micro: {
+    name: "Micro", category: "QRowg Signature", emoji: "🎤", tags: ["signature","cours de chant","coach vocal","studio","bordeaux","assorti studio"],
+    bg: "#2A1016", surface: "#3A1A21", primary: "#EDBE6A", accent: "#F0A9B4",
+    text: "#F8ECEC", muted: "#CDB4B8",
+    border: "rgba(237,190,106,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_doudou: {
+    name: "Doudou", category: "QRowg Signature", emoji: "🧸", tags: ["signature","garde d'enfants","nounou","assistante maternelle","bleu layette","assorti studio"],
+    bg: "#EDF3FA", surface: "#FFFFFF", primary: "#2F5D8E", accent: "#9A4A2A",
+    text: "#15202E", muted: "#4C5A6A",
+    border: "rgba(47,93,142,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pantoufle: {
+    name: "Pantoufle", category: "QRowg Signature", emoji: "🩴", tags: ["signature","aide à domicile","seniors","auxiliaire de vie","lilas","assorti studio"],
+    bg: "#F4F0F8", surface: "#FFFFFF", primary: "#5E3E8A", accent: "#A2384E",
+    text: "#211A2B", muted: "#565068",
+    border: "rgba(94,62,138,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_eclaboussure: {
+    name: "Éclaboussure", category: "QRowg Signature", emoji: "🎯", tags: ["signature","paintball","airsoft","plein air","vert treillis","assorti studio"],
+    bg: "#1B2318", surface: "#273222", primary: "#F2A03C", accent: "#F28DB8",
+    text: "#F0F3EA", muted: "#B9C4B0",
+    border: "rgba(242,160,60,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chevre: {
+    name: "Chèvre", category: "QRowg Signature", emoji: "🐐", tags: ["signature","chèvrerie","ferme","fromage de chèvre","vert prairie","assorti studio"],
+    bg: "#EFF4E4", surface: "#FFFFFF", primary: "#4A6A26", accent: "#8E4A1E",
+    text: "#1B2414", muted: "#535C48",
+    border: "rgba(74,106,38,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_portant: {
+    name: "Portant", category: "QRowg Signature", emoji: "👗", tags: ["signature","dépôt-vente","seconde main","vide-dressing","terracotta","assorti studio"],
+    bg: "#FAEEE6", surface: "#FFFFFF", primary: "#9A4222", accent: "#2E5E5A",
+    text: "#2A1A12", muted: "#5E4C42",
+    border: "rgba(154,66,34,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
