@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent trente-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent quarante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2906,6 +2906,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#24160C", muted: "#5A4634",
     border: "rgba(106,54,20,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_donjon: {
+    name: "Donjon", category: "QRowg Signature", emoji: "🏰", tags: ["signature","château fort","forteresse","fête médiévale","grès clair","assorti studio"],
+    bg: "#E9E3D8", surface: "#FFFFFF", primary: "#3C4858", accent: "#8A2E22",
+    text: "#1C1A16", muted: "#54504A",
+    border: "rgba(60,72,88,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_phare: {
+    name: "Phare", category: "QRowg Signature", emoji: "🗼", tags: ["signature","phare","littoral","patrimoine maritime","bleu d'embruns","assorti studio"],
+    bg: "#E3EDF1", surface: "#FFFFFF", primary: "#A8281E", accent: "#1A4A68",
+    text: "#0E1E28", muted: "#3E5260",
+    border: "rgba(168,40,30,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_orgue: {
+    name: "Orgue", category: "QRowg Signature", emoji: "🎼", tags: ["signature","concerts d'orgue","musique sacrée","organiste","violet d'église","assorti studio"],
+    bg: "#16141E", surface: "#221F2C", primary: "#D9B46A", accent: "#9FB8E0",
+    text: "#F2EEE6", muted: "#B5AEBF",
+    border: "rgba(217,180,106,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_carillon: {
+    name: "Carillon", category: "QRowg Signature", emoji: "🔔", tags: ["signature","carillon","beffroi","cloches","sable de clocher","assorti studio"],
+    bg: "#F0E9D9", surface: "#FFFCF5", primary: "#74500F", accent: "#24506A",
+    text: "#1E1A12", muted: "#554C3E",
+    border: "rgba(116,80,15,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_buis: {
+    name: "Buis", category: "QRowg Signature", emoji: "🌳", tags: ["signature","jardin remarquable","jardin à la française","topiaires","vert tilleul","assorti studio"],
+    bg: "#EBF0E2", surface: "#FFFFFF", primary: "#2C5024", accent: "#8A461A",
+    text: "#14200E", muted: "#4C5A44",
+    border: "rgba(44,80,36,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_audioguide: {
+    name: "Audioguide", category: "QRowg Signature", emoji: "🧭", tags: ["signature","visites guidées","guide conférencier","vieille ville","ivoire","assorti studio"],
+    bg: "#FAF0E2", surface: "#FFFFFF", primary: "#A0381A", accent: "#1F4C6A",
+    text: "#24180C", muted: "#5A4A3A",
+    border: "rgba(160,56,26,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_porcelaine: {
+    name: "Porcelaine", category: "QRowg Signature", emoji: "🫖", tags: ["signature","porcelaine","peinture sur porcelaine","art de la table","blanc bleuté","assorti studio"],
+    bg: "#EEF1F8", surface: "#FFFFFF", primary: "#1E3F8A", accent: "#765610",
+    text: "#101C30", muted: "#4A5466",
+    border: "rgba(30,63,138,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_enluminure: {
+    name: "Enluminure", category: "QRowg Signature", emoji: "📜", tags: ["signature","enluminure","manuscrits","calligraphie","vélin","assorti studio"],
+    bg: "#F5EDD8", surface: "#FFFCF2", primary: "#7A1E2A", accent: "#1E4A7A",
+    text: "#22180C", muted: "#5A4C36",
+    border: "rgba(122,30,42,0.18)",
+    fontDisplay: "Fraunces", fontBody: "Lora",
     bgMode: "solid",
   },
 }
