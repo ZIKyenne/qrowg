@@ -577,6 +577,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v804-805 — Collection « Cérémonies » (25 déc.).** Huit styles pour les métiers des grands jours portent la banque à 352 : Alliance (alliances, fiançailles), Pièce montée (gâteaux de mariage), Faire-part (papeteries de fête, calligraphes), Smoking (location de costumes), Voile (robes de mariée), Photomaton (bornes photo), Platine (DJ, sonorisation) et Chandelier (salles de réception). Chacun a sa page assortie (v805, 272 paires). Le test des exemples a repéré un « vin d'honneur », remplacé par une réception : aucun exemple ne parle d'alcool.
 
+**v806-807 — Collection « Voisinage » (25 déc.).** Huit styles pour les services et loisirs de proximité portent la banque à 360 : Kiosque (journaux, presse), Piano (cours, accordeurs), Micro (cours de chant), Doudou (garde d'enfants), Pantoufle (auxiliaires de vie, services aux seniors), Éclaboussure (paintball, airsoft), Chèvre (chèvreries) et Portant (dépôts-ventes, seconde main). Chacun a sa page assortie (v807, 280 paires). La simulation des conseils a gardé trois choix plus anciens : « aide à domicile » reste sur Théière, « ferme pédagogique » sur Basse-cour et « micro-crèche » sur Comptine.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
