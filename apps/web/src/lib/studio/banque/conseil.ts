@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Dehors (v812).
+  { pour: "les portails et automatismes", motif: /\b(portails?|automatismes?|motorisations? de portails?|portes? de garage|visiophones?)\b/, styles: ["portail", "beton", "suisse"] },
+  { pour: "les débarras", motif: /\b(debarras|vide-?maisons?|encombrants|bennes?)\b/, styles: ["benne", "carton", "chantier"] },
+  { pour: "les terrassiers", motif: /\b(terrassement\w*|terrassiers?|mini-?pelles?|assainissement|viabilisation)\b/, styles: ["pelleteuse", "chantier", "beton"] },
+  { pour: "les puisatiers", motif: /\b(puisatiers?|forages? d'eau|forages?|puits|recuperation d'eau de pluie|arrosage automatique)\b/, styles: ["puits", "arrosoir", "terroir"] },
+  { pour: "les poseurs de clôtures", motif: /\b(clotures?|grillages?|palissades?|brise-?vues?|portillons?)\b/, styles: ["cloture", "haie", "jardin"] },
+  { pour: "les pergolas", motif: /\b(pergolas?|carports?|voiles? d'ombrage|abris? de jardin)\b/, styles: ["pergola", "auvent", "jardin"] },
+  { pour: "les gouttières", motif: /\b(gouttieres?|demoussage|nettoyages? de toitures?)\b/, styles: ["gouttiere", "tuile", "chantier"] },
+  { pour: "les nuisibles", motif: /\b(deratis\w*|desinsectis\w*|nuisibles|frelons?|guepes|punaises? de lit)\b/, styles: ["piege", "enquete", "bleu-de-travail"] },
   // La collection Numérique (v810).
   { pour: "les télépilotes", motif: /\b(drones?|telepilot\w*|prises? de vues? aeriennes?|vues? aeriennes?)\b/, styles: ["drone", "relief", "montgolfiere"] },
   { pour: "l'impression 3D", motif: /\b(impressions? 3d|imprimantes? 3d|prototypag\w*|modelisation 3d)\b/, styles: ["filament", "pixel", "bauhaus"] },
