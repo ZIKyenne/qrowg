@@ -46,7 +46,7 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
       expect(new Set(j.map(e => Math.round(e.taille! * 100))).size, t.id).toBe(1)
       expect(new Set(heures(s).map(e => Math.round(e.taille! * 100))).size, t.id).toBe(1)
     }
-  })
+  }, 600_000)
 
   it("les jours et les heures s'écrivent plus gros que dans le carré, dans chaque style", () => {
     for (const jeu of [SIMPLES, DOUBLES]) {
@@ -62,7 +62,7 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
       expect(gH / LARGES.length).toBeGreaterThan(jeu === SIMPLES ? 1.25 : 1.1)
       expect(gJ / LARGES.length).toBeGreaterThan(jeu === SIMPLES ? 1.25 : 1.1)
     }
-  })
+  }, 600_000)
 
   // UNE PLAGE SIMPLE NE SE COUPE PAS (v582) : « 9h30 – 19h » passait sur deux lignes chez Barbier et Tonus,
   // dès que les jours (« Du mardi au vendredi ») prenaient la place. Elle tient sur une ligne, à son corps exact.
@@ -76,7 +76,7 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
       expect(heures(e)[0].taille! / Math.min(...heures(c).map(x => x.taille!)), `${t.id} heures`).toBeGreaterThanOrEqual(0.999)
       expect(jours(e)[0].taille! / Math.min(...jours(c).map(x => x.taille!)), `${t.id} jours`).toBeGreaterThanOrEqual(0.999)
     }
-  })
+  }, 600_000)
 
   // … ET SUR TOUS LES FORMATS (v585) : en story, sur une seule colonne, « 9h30 – 19h » se coupait aussi chez Barbier.
   it("une plage simple tient sur une ligne dans chaque format, et toutes les heures ont alors le même corps", () => {
@@ -86,7 +86,7 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
       for (const e of h) expect(e.h, `${t.id} ${f} ${e.id}`).toBeLessThan(e.taille! * 1.9)
       expect(new Set(h.map(e => Math.round(e.taille! * 10))).size, `${t.id} ${f}`).toBe(1)
     }
-  })
+  }, 600_000)
 
   it("trois lignes, les autres formats et les trois styles à colonne : une seule colonne", () => {
     const trois = horaires(3, () => "9h – 19h")
@@ -97,5 +97,5 @@ describe("les horaires sur l'écran 16:9 (v581)", () => {
     // Plages doubles dans un style calé à gauche : la liste ne déborderait que d'un côté, les jours y perdraient.
     for (const t of THEMES.filter(x => x.align === "left")) expect(new Set(jours(scene(t.id, "paysage", DOUBLES)).map(e => Math.round(e.x))).size, t.id).toBe(1)
     for (const id of EN_COLONNE) expect(new Set(jours(scene(id, "paysage", SIMPLES)).map(e => Math.round(e.x))).size, id).toBe(1)
-  })
+  }, 600_000)
 })

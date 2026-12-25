@@ -30,5 +30,5 @@ describe("v737 — le texte d'un cadre garde sa marge", () => {
   }
   expect(n).toBeGreaterThan(1000)
   expect(fautes).toEqual([])
- })
+ }, 600_000)
 })

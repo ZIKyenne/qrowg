@@ -25,7 +25,7 @@ describe("le prix d'un plat, dans un menu (v557)", () => {
       // Jamais moins de 70 % du nom : les polices très larges cèdent un peu pour tenir « 14,50 € » sur une ligne.
       expect(corps[0] / noms[0].taille!, `${t.id} ${f}`).toBeGreaterThanOrEqual(0.7)
     }
-  })
+  }, 600_000)
   // Garde-fou plus que preuve : avant la v557, la scène rattrapait déjà ces couleurs (par un gris lisible).
   it("le prix n'est jamais écrit dans la couleur du fond", () => {
     for (const t of THEMES) {

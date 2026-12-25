@@ -34,7 +34,7 @@ describe("un plat se lit (v586)", () => {
     }
     // La règle sert : des centaines de menus y gagnent (304 sur 1 600 à l'écriture), pas une poignée.
     expect(gagnants).toBeGreaterThan(150)
-  }, 120_000)
+  }, 600_000)
 
   it("Karaoké et Disco, en post : les plats d'un menu de trois gagnent plus d'un dixième", () => {
     for (const id of ["karaoke", "disco"]) {

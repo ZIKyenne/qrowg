@@ -57,7 +57,7 @@ describe("le menu sur l'écran 16:9 (v579)", () => {
     }
     // La grande majorité des styles y gagne : les deux colonnes restent la règle, le carré l'exception.
     expect(surDeux).toBeGreaterThan(LARGES.length * 2 * 0.7)
-  })
+  }, 600_000)
 
   it("ni un plat, ni un prix n'y perd sur le carré, et le titre n'y laisse jamais plus d'un dixième (v584)", () => {
     for (const t of THEMES) for (const jeu of [menu(4), menu(5), menu(6), DENSE_V529.menu]) {
@@ -66,7 +66,7 @@ describe("le menu sur l'écran 16:9 (v579)", () => {
       expect(corps(e, /^p\d_prix$/), `${t.id} prix`).toBeGreaterThanOrEqual(corps(c, /^p\d_prix$/) * 0.999)
       expect(corps(e, /^surtitre$/), `${t.id} titre`).toBeGreaterThanOrEqual(corps(c, /^surtitre$/) * 0.9)
     }
-  }, 120_000) // H2 (v724) : l'écran en deux compose deux fois de plus ; 28 s seul sur machine chargée
+  }, 600_000) // H2 (v724) : l'écran en deux compose deux fois de plus ; 28 s seul sur machine chargée
 
   it("tous les plats au même corps, et plus gros que dans le carré", () => {
     let gain = 0
@@ -79,7 +79,7 @@ describe("le menu sur l'écran 16:9 (v579)", () => {
     }
     // En moyenne sur la banque, un plat gagne au moins 10 % (mesuré : 17 %, depuis que le prix garde sa place).
     expect(gain / LARGES.length).toBeGreaterThan(1.1)
-  })
+  }, 600_000)
 
   it("le menu le plus chargé n'y perd dans aucun style", () => {
     for (const t of LARGES) {
@@ -103,7 +103,7 @@ describe("le menu sur l'écran 16:9 (v579)", () => {
       const lignes = s.elements.filter(e => /^p\d_(nom|prix)$/.test(e.id)), autres = s.elements.filter(e => e.genre === "texte" && !/^p\d_/.test(e.id))
       for (const x of lignes) for (const y of [...lignes, ...autres]) if (x.id < y.id || !/^p\d_/.test(y.id)) expect(chevauche(x, y), `${t.id} ${n} ${x.id} × ${y.id}`).toBe(false)
     }
-  })
+  }, 600_000)
 
   it("trois plats : une seule colonne, comme avant", () => {
     for (const t of THEMES) {

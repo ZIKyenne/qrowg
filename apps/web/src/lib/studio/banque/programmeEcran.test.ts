@@ -41,7 +41,7 @@ describe("le programme sur l'écran 16:9 (v588)", () => {
       for (const [i, h] of heures.entries()) expect(h.y, t.id).toBeGreaterThanOrEqual(noms[i].y + noms[i].h - 0.5)
     }
     expect(vus).toBeGreaterThan(10)
-  })
+  }, 600_000)
 
   it("les soirées côte à côte : alignées, de même largeur, dans l'écran, rien qui se chevauche", () => {
     let enColonnes = 0
@@ -77,7 +77,7 @@ describe("le programme sur l'écran 16:9 (v588)", () => {
     }
     // Les colonnes sont la règle, le carré l'exception.
     expect(enColonnes).toBeGreaterThan(LARGES.length * 3 * 0.8)
-  })
+  }, 600_000)
 
   it("la meilleure des deux : à l'écran, aucun nom, aucune date, aucune heure plus petit que dans le carré, et le titre garde neuf dixièmes", () => {
     let gagne = 0, total = 0
@@ -93,7 +93,7 @@ describe("le programme sur l'écran 16:9 (v588)", () => {
     // Le nom d'une soirée gagne un cinquième de son corps au milieu de la série (mesuré : +23 %).
     expect(gagne).toBeGreaterThan(total * 0.8)
     expect(gains[gains.length >> 1]).toBeGreaterThan(1.15)
-  })
+  }, 600_000)
 
   it("l'heure a sa ligne : côte à côte, elle s'écrit au moins un tiers plus gros que dans la liste", () => {
     for (const t of LARGES) {

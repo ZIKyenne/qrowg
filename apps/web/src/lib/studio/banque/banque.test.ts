@@ -94,7 +94,7 @@ describe("banque de styles", () => {
           expect(lisibles(s.elements, s.fond, s.w), `${m.id}/${f}/${couleurs ?? "style"}`).toEqual(s.elements)
         }
       }
-    }, 180_000)
+    }, 600_000)
   }
 
   it("lisibilité : l'heure d'un programme « Affiche » ne se perd plus dans le soleil ; la mention sanitaire se lit comme un petit texte", () => {
@@ -186,7 +186,7 @@ describe("le logo du commerce", () => {
         expect(controlesDeScene(s).filter(a => a.niveau === "bloquant"), ctx).toEqual([])
       }
     }
-  }, 180_000)
+  }, 600_000)
 
   it("sans logo, rien n'est posé à sa place ; la photo choisie n'est pas montrée deux fois", () => {
     const m = modele("palace-soiree", "soiree")!

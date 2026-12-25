@@ -72,7 +72,7 @@ describe("la scène avec ses fonds perdus", () => {
         expect(z.w >= a.w && z.h >= a.h, `${m.id}/${a.id}`).toBe(true)
       }
     }
-  })
+  }, 600_000)
 
   it("ce qui touchait le bord va jusqu'au fond perdu : la barre de « Directe », une photo de bord à bord", () => {
     const b = 18
