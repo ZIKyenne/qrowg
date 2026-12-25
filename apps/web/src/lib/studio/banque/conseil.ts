@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Numérique (v810).
+  { pour: "les télépilotes", motif: /\b(drones?|telepilot\w*|prises? de vues? aeriennes?|vues? aeriennes?)\b/, styles: ["drone", "relief", "montgolfiere"] },
+  { pour: "l'impression 3D", motif: /\b(impressions? 3d|imprimantes? 3d|prototypag\w*|modelisation 3d)\b/, styles: ["filament", "pixel", "bauhaus"] },
+  { pour: "la robotique pour enfants", motif: /\b(robotique|robots?|ateliers? de code|cours de code|programmation pour enfants|coding)\b/, styles: ["robot", "pixel", "toupie"] },
+  { pour: "les installateurs de fibre", motif: /\b(fibres? optiques?|raccordements? fibre|cablages? reseaux?|courant faible)\b/, styles: ["fibre", "terminal", "bleu-de-travail"] },
+  { pour: "les agences web", motif: /\b(agences? web|creations? de sites?|sites? internet|webdesign\w*|referencement)\b/, styles: ["curseur", "suisse", "terminal"] },
+  { pour: "les vidéastes", motif: /\b(videast\w*|montages? videos?|films? d'entreprise|captations? videos?)\b/, styles: ["clap", "cinema", "pellicule"] },
+  { pour: "les community managers", motif: /\b(community manag\w*|reseaux sociaux|createurs? de contenu|influenc\w*)\b/, styles: ["hashtag", "pop", "bulle"] },
+  { pour: "les pompes à chaleur", motif: /\b(pompes? a chaleur|thermostats?|chaudieres?|chauffage thermodynamique)\b/, styles: ["thermostat", "bleu-de-travail", "chantier"] },
   // La collection Routes et façades (v808).
   { pour: "les poseurs de pare-brise", motif: /\b(pare-?brises?|vitrages? automobiles?|impacts? sur pare-brise)\b/, styles: ["parebrise", "garage", "route"] },
   { pour: "les camping-cars et vans", motif: /\b(camping-?cars?|vans? amenages?|fourgons? amenages?|vanlife)\b/, styles: ["campingcar", "bivouac", "route"] },
