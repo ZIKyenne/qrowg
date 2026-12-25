@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent quarante-quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent cinquante-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823, v825) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2970,6 +2970,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#22180C", muted: "#5A4C36",
     border: "rgba(122,30,42,0.18)",
     fontDisplay: "Fraunces", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_fossile: {
+    name: "Fossile", category: "QRowg Signature", emoji: "🦴", tags: ["signature","muséum","paléontologie","dinosaures","pierre calcaire","assorti studio"],
+    bg: "#ECE6DA", surface: "#FFFCF5", primary: "#6A4A26", accent: "#2F5A50",
+    text: "#1E1912", muted: "#554B3E",
+    border: "rgba(106,74,38,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_lunette: {
+    name: "Lunette", category: "QRowg Signature", emoji: "🔭", tags: ["signature","astronomie","observation du ciel","club d'astronomie","bleu de nuit","assorti studio"],
+    bg: "#101628", surface: "#1A2138", primary: "#E8C35A", accent: "#8FB4E8",
+    text: "#EEF0F6", muted: "#AEB4C6",
+    border: "rgba(232,195,90,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_amphore: {
+    name: "Amphore", category: "QRowg Signature", emoji: "🏺", tags: ["signature","archéologie","fouilles","site antique","sable de fouille","assorti studio"],
+    bg: "#F0E4CF", surface: "#FFFBF3", primary: "#8C3A1C", accent: "#2C4E5E",
+    text: "#221A10", muted: "#584A38",
+    border: "rgba(140,58,28,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_eprouvette: {
+    name: "Éprouvette", category: "QRowg Signature", emoji: "🧪", tags: ["signature","ateliers scientifiques","fête de la science","expériences","vert d'eau","assorti studio"],
+    bg: "#E6F2EC", surface: "#FFFFFF", primary: "#15604A", accent: "#76308A",
+    text: "#0C2018", muted: "#3E5048",
+    border: "rgba(21,96,74,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_locomotive: {
+    name: "Locomotive", category: "QRowg Signature", emoji: "🚂", tags: ["signature","train touristique","train à vapeur","musée du rail","gris de quai","assorti studio"],
+    bg: "#E4E6E0", surface: "#FFFFFF", primary: "#2A2E36", accent: "#A3281F",
+    text: "#15171A", muted: "#4C5048",
+    border: "rgba(42,46,54,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_papillon: {
+    name: "Papillon", category: "QRowg Signature", emoji: "🦋", tags: ["signature","serre aux papillons","insectarium","jardin aux papillons","rose poudré","assorti studio"],
+    bg: "#F6EEF2", surface: "#FFFFFF", primary: "#86285A", accent: "#2A5A3A",
+    text: "#24121C", muted: "#5A4652",
+    border: "rgba(134,40,90,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_wagonnet: {
+    name: "Wagonnet", category: "QRowg Signature", emoji: "⛏️", tags: ["signature","musée de la mine","patrimoine minier","visite de mine","noir de charbon","assorti studio"],
+    bg: "#1D1A17", surface: "#292622", primary: "#E0A040", accent: "#B8C4CC",
+    text: "#F0ECE4", muted: "#B4ACA0",
+    border: "rgba(224,160,64,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_maquette: {
+    name: "Maquette", category: "QRowg Signature", emoji: "✈️", tags: ["signature","modélisme","maquettes","trains miniatures","bleu de ciel pâle","assorti studio"],
+    bg: "#E5ECF3", surface: "#FFFFFF", primary: "#284878", accent: "#9C3E1C",
+    text: "#121A24", muted: "#4A5462",
+    border: "rgba(40,72,120,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
 }
