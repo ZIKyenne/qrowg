@@ -591,6 +591,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v818-819 — Collection « Mains d'or » (25 déc.).** Huit styles pour les métiers d'art portent la banque à 408 : Maillet (tailleurs de pierre), Verre soufflé (souffleurs de verre, verriers d'art), Dentelle (dentellières, broderie d'art), Cannage (canneurs, rempailleurs), Buste (sculpteurs, fondeurs d'art), Casse (typographes, letterpress), Gant (gantiers) et Embauchoir (bottiers). Chacun a sa page assortie (v819, 328 paires). Sur la planche, Dentelle était centrée et ses fuseaux touchaient la mention légale, centrée elle aussi : le style est passé à gauche. Le fond de Casse, déjà pris, a été changé.
 
+**v820-821 — Collection « Douceurs de France » (25 déc.).** Huit styles pour les spécialités sucrées régionales portent la banque à 416 : Pain d'épices (nonnettes), Madeleine, Canelé, Kouign-amann (gâteaux et palets bretons), Berlingot (sucres d'orge, bonbons cuits), Praline (pralines roses), Pruneau (pruneaux d'Agen) et Châtaigne (marrons chauds, crème de marrons). Chacun a sa page assortie (v821, 336 paires). Le conseil des madeleines ne s'arrête que sur « madeleines artisanales », « de Commercy » ou « au beurre » : un « Chez Madeleine » reste à son restaurant. Aucun exemple ne parle d'alcool (le canelé est présenté sans rhum). Sur la planche, la raie blanche du berlingot de tête le coupait en deux : c'est devenu un berlingot bicolore.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
