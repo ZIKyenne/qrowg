@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent trente-six thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2842,6 +2842,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#22170E", muted: "#5A4A3C",
     border: "rgba(90,50,24,0.18)",
     fontDisplay: "Fraunces", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_paindepices: {
+    name: "Pain d'épices", category: "QRowg Signature", emoji: "🍯", tags: ["signature","pain d'épices","nonnettes","marché de l'Avent","miel clair","assorti studio"],
+    bg: "#F6E6CC", surface: "#FFFAF0", primary: "#86420F", accent: "#2B5A3A",
+    text: "#2C1A0A", muted: "#5E4630",
+    border: "rgba(134,66,15,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_madeleine: {
+    name: "Madeleine", category: "QRowg Signature", emoji: "🐚", tags: ["signature","madeleines","biscuiterie","goûter","crème doré","assorti studio"],
+    bg: "#FBF0DA", surface: "#FFFDF7", primary: "#93560F", accent: "#34497A",
+    text: "#2A1E0E", muted: "#5E5038",
+    border: "rgba(147,86,15,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_canele: {
+    name: "Canelé", category: "QRowg Signature", emoji: "🍮", tags: ["signature","canelés","pâtisserie bordelaise","gourmandise","brun caramel","assorti studio"],
+    bg: "#2A150C", surface: "#3A2016", primary: "#E8A85E", accent: "#9CC8B0",
+    text: "#F6EADC", muted: "#CBB6A4",
+    border: "rgba(232,168,94,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_kouign: {
+    name: "Kouign-amann", category: "QRowg Signature", emoji: "🧈", tags: ["signature","kouign-amann","gâteaux bretons","beurre salé","jaune beurre","assorti studio"],
+    bg: "#FFF2D2", surface: "#FFFFFF", primary: "#1E487A", accent: "#9A4214",
+    text: "#1E1A10", muted: "#4E4A3A",
+    border: "rgba(30,72,122,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_berlingot: {
+    name: "Berlingot", category: "QRowg Signature", emoji: "🍬", tags: ["signature","berlingots","confiserie","bonbons","bleu dragée","assorti studio"],
+    bg: "#EDF3F9", surface: "#FFFFFF", primary: "#A2264F", accent: "#1C6656",
+    text: "#142030", muted: "#4A5462",
+    border: "rgba(162,38,79,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_praline: {
+    name: "Praline", category: "QRowg Signature", emoji: "🌸", tags: ["signature","pralines roses","brioche","gourmandise","rose dragée","assorti studio"],
+    bg: "#FCEBEF", surface: "#FFFFFF", primary: "#A8264F", accent: "#6A4A1E",
+    text: "#2A1218", muted: "#5E4650",
+    border: "rgba(168,38,79,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_pruneau: {
+    name: "Pruneau", category: "QRowg Signature", emoji: "🫐", tags: ["signature","pruneaux","prunes d'ente","terroir","mauve pâle","assorti studio"],
+    bg: "#F3ECF5", surface: "#FFFFFF", primary: "#4E2A5E", accent: "#2E663A",
+    text: "#1E1424", muted: "#574A5E",
+    border: "rgba(78,42,94,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_chataigne: {
+    name: "Châtaigne", category: "QRowg Signature", emoji: "🌰", tags: ["signature","châtaignes","marrons chauds","automne","brun clair","assorti studio"],
+    bg: "#F3E7D6", surface: "#FFFBF4", primary: "#6A3614", accent: "#3E5A1E",
+    text: "#24160C", muted: "#5A4634",
+    border: "rgba(106,54,20,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

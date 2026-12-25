@@ -47,6 +47,7 @@ const ASSORTIS = [
   "edredon", "cabane", "roulotte", "yourte", "peniche", "tiny", "boiteacles", "transat",
   "parachute", "soufflerie", "elastique", "luge", "jetski", "cockpit", "quad", "traineau",
   "maillet", "verresouffle", "dentelle", "cannage", "buste", "casse", "gant", "embauchoir",
+  "paindepices", "madeleine", "canele", "kouign", "berlingot", "praline", "pruneau", "chataigne",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
