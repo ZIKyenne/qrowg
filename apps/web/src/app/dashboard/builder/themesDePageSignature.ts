@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent cinquante-deux thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823, v825) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent soixante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823, v825, v827) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -3033,6 +3033,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#E5ECF3", surface: "#FFFFFF", primary: "#284878", accent: "#9C3E1C",
     text: "#121A24", muted: "#4A5462",
     border: "rgba(40,72,120,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_telepherique: {
+    name: "Téléphérique", category: "QRowg Signature", emoji: "🚡", tags: ["signature","téléphérique","remontées mécaniques","funiculaire","blanc de glacier","assorti studio"],
+    bg: "#E8EEF4", surface: "#FFFFFF", primary: "#B0261E", accent: "#1E4A6E",
+    text: "#10202E", muted: "#44525E",
+    border: "rgba(176,38,30,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_refuge: {
+    name: "Refuge", category: "QRowg Signature", emoji: "🛖", tags: ["signature","refuge de montagne","gîte d'étape","randonnée","lin chaud","assorti studio"],
+    bg: "#EDE5D6", surface: "#FFFBF2", primary: "#5A3A1E", accent: "#2E5A3A",
+    text: "#20180E", muted: "#57493A",
+    border: "rgba(90,58,30,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_piolet: {
+    name: "Piolet", category: "QRowg Signature", emoji: "🧗", tags: ["signature","alpinisme","guides de haute montagne","cascade de glace","gris de glace","assorti studio"],
+    bg: "#DFE6EB", surface: "#FFFFFF", primary: "#2A3A4A", accent: "#9A380E",
+    text: "#0E1820", muted: "#45525C",
+    border: "rgba(42,58,74,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_sonnaille: {
+    name: "Sonnaille", category: "QRowg Signature", emoji: "🔔", tags: ["signature","transhumance","bergerie","estive","vert d'estive","assorti studio"],
+    bg: "#EEF2E2", surface: "#FFFFFF", primary: "#6A5016", accent: "#8A2A1E",
+    text: "#18200E", muted: "#4C5640",
+    border: "rgba(106,80,22,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_thermes: {
+    name: "Thermes", category: "QRowg Signature", emoji: "♨️", tags: ["signature","thermes","station thermale","cure","eau minérale","assorti studio"],
+    bg: "#E4F0EF", surface: "#FFFFFF", primary: "#1A585E", accent: "#82561C",
+    text: "#0C2024", muted: "#3E5458",
+    border: "rgba(26,88,94,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_bucheron: {
+    name: "Bûcheron", category: "QRowg Signature", emoji: "🪓", tags: ["signature","bûcheron","élagage","bois de chauffage","vert de forêt","assorti studio"],
+    bg: "#18221A", surface: "#232E24", primary: "#D8A45C", accent: "#9CC48A",
+    text: "#EEF0E6", muted: "#B2BAA8",
+    border: "rgba(216,164,92,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pedalo: {
+    name: "Pédalo", category: "QRowg Signature", emoji: "🚣", tags: ["signature","base de loisirs","pédalos","plan d'eau","crème d'été","assorti studio"],
+    bg: "#FFF3DC", surface: "#FFFFFF", primary: "#0E5A7A", accent: "#AE3E28",
+    text: "#1C1408", muted: "#5A4C36",
+    border: "rgba(14,90,122,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_belvedere: {
+    name: "Belvédère", category: "QRowg Signature", emoji: "🏔️", tags: ["signature","belvédère","point de vue","table d'orientation","lilas de crépuscule","assorti studio"],
+    bg: "#EFE9F2", surface: "#FFFFFF", primary: "#4A2E6A", accent: "#84461A",
+    text: "#1C1424", muted: "#54485E",
+    border: "rgba(74,46,106,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
