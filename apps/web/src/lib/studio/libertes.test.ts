@@ -44,7 +44,7 @@ describe("le texte libre", () => {
       expect(bloquants(s), ctx).toEqual(bloquants(sceneDuProjet(m, f, faits, RF)))
       expect(idsDesElements(m, f), ctx).toContain("libre")
     })
-  }, 180_000)
+  }, 600_000)
   it("il compte dans le repérage de l'alcool", () => {
     for (const u of USAGES_STUDIO) expect(concerneLAlcool(...textesALire(u, { ...FAITS[u], libre: "Happy hour : la pinte de bière à 4 €" })), u).toBe(true)
   })
@@ -82,7 +82,7 @@ describe("la police du titre", () => {
       }
     })
     expect(changes).toBeGreaterThan(200)
-  }, 180_000)
+  }, 600_000)
 })
 
 describe("la couleur d'accent", () => {
@@ -128,7 +128,7 @@ describe("la couleur d'accent", () => {
     })
     expect(changes).toBeGreaterThan(800)
     // Cinquante styles (v564) : 12 s seul, plus de 30 s quand toute la suite tourne à côté.
-  }, 180_000)
+  }, 600_000)
 })
 
 describe("les libertés rangées par le serveur", () => {

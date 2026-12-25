@@ -81,7 +81,7 @@ describe("galerie : un modèle par style et par annonce", () => {
           expect(graves, `${id.nom}/${m.id}/${f}/${photo ? "photo" : "sans"}`).toEqual([])
         }
       }
-    }, 180_000)
+    }, 600_000)
   }
 
   it("un fait absent n'apparaît pas : pas de prix inventé, pas de contrat, pas d'horaire", () => {
@@ -92,7 +92,7 @@ describe("galerie : un modèle par style et par annonce", () => {
       const textes = s.elements.flatMap(e => e.lignes).join(" ")
       expect(textes, `${m.id}/${f}`).not.toMatch(/€|CDI|midi|undefined|null/)
     }
-  })
+  }, 600_000)
 
   it("modèle photo : avec photo, l'image en haut ; sans photo, aucun cadre vide et le titre remonte", () => {
     const m = modele("directe-plat", "plat")!
@@ -167,7 +167,7 @@ describe("QR de la page", () => {
       const sans = sceneDuProjet(m, "a4" as any, { nom: "x" }, RF)
       if (m.formats.includes("a4")) expect(sans.elements.some(e => e.genre === "qr" || e.id === "qr_phrase"), m.id).toBe(false)
     }
-  }, 120_000)
+  }, 600_000)
 
   const page = { id: "p1", slug: "the-red-fish", status: "published" }
   it("destination : le QR actif de la page (scans comptés), sinon la page ; jamais vers une page non publiée", () => {
@@ -254,7 +254,7 @@ describe("le rendu ne fait appeler aucune adresse", () => {
       const s = sceneDuProjet(m, f, { ...(DENSE[m.usage] ?? {}), nom: "x", signer: "oui" }, PIEGE as Identite)
       expect(JSON.stringify(s), `${m.id}/${f}`).not.toMatch(/url\(/)
     }
-  }, 120_000)
+  }, 600_000)
 
   it("aperçu : ni url() dans les styles, ni photo hors du stockage de QRowg", () => {
     const m = modele("directe-plat", "plat")!

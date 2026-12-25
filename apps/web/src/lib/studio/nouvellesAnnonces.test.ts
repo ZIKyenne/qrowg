@@ -76,7 +76,7 @@ describe("sept annonces de plus", () => {
       const lu = textesPoses(u, t.id, f, CREUX[u]).flatMap(e => e.lignes ?? []).join(" ")
       expect(lu, `${t.id}-${u}/${f}`).not.toMatch(/undefined|null|Texte d'exemple|Nom de la soirée|Ven\. 12/)
     }
-  })
+  }, 600_000)
 })
 
 describe("le menu du jour", () => {

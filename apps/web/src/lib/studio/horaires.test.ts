@@ -104,5 +104,5 @@ describe("horaires : ce qui produit un pack", () => {
       expect(controlesDeScene(s).filter(a => a.niveau === "bloquant" || fo === "story"), `${id.nom}/${m.id}/${fo}`).toEqual([])
       expect(s.elements.flatMap(e => e.lignes).join(" ").toLowerCase(), `${m.id}/${fo}`).toContain("lundi") // certains styles écrivent les jours en capitales
     }
-  })
+  }, 600_000)
 })

@@ -256,7 +256,7 @@ describe("rendu des soirées et des programmes", () => {
       const s = sceneDuProjet(m, f, dense, ID)
       expect(controlesDeScene(s).filter(a => a.niveau === "bloquant" || f === "story" || f === "rappel"), `${m.id}/${f}`).toEqual([])
     }
-  })
+  }, 600_000)
 
   it("tarif absent → aucun élément « tarif » ; date absente → rien d'inventé", () => {
     const s = sceneDuProjet(modele("encadree-soiree")!, "post", { ...dense, prix: "", lieu: "" }, ID)
