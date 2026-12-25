@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent quatre-vingt-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent quatre thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2586,6 +2586,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#10202A", muted: "#465A66",
     border: "rgba(31,88,120,0.18)",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_portail: {
+    name: "Portail", category: "QRowg Signature", emoji: "🚪", tags: ["signature","portails","automatismes","motorisation","gris anthracite","assorti studio"],
+    bg: "#ECEDEE", surface: "#FFFFFF", primary: "#2E3A46", accent: "#98400C",
+    text: "#15181B", muted: "#50565C",
+    border: "rgba(46,58,70,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_benne: {
+    name: "Benne", category: "QRowg Signature", emoji: "🗑️", tags: ["signature","débarras","vide-maison","encombrants","jaune moutarde","assorti studio"],
+    bg: "#F8F0D6", surface: "#FFFFFF", primary: "#2C5A3C", accent: "#9C3A16",
+    text: "#211C0B", muted: "#5A5238",
+    border: "rgba(44,90,60,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_pelleteuse: {
+    name: "Pelleteuse", category: "QRowg Signature", emoji: "🚜", tags: ["signature","terrassement","mini-pelle","assainissement","sable ocre","assorti studio"],
+    bg: "#F4EAD6", surface: "#FFFFFF", primary: "#2A3E52", accent: "#7E4E06",
+    text: "#22190B", muted: "#5C503A",
+    border: "rgba(42,62,82,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_puits: {
+    name: "Puits", category: "QRowg Signature", emoji: "💧", tags: ["signature","puisatier","forage","eau de pluie","vert d'eau","assorti studio"],
+    bg: "#E9F3EF", surface: "#FFFFFF", primary: "#1D5C58", accent: "#94461C",
+    text: "#122420", muted: "#4A5C56",
+    border: "rgba(29,92,88,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cloture: {
+    name: "Clôture", category: "QRowg Signature", emoji: "🏡", tags: ["signature","clôtures","grillages","palissades","vert tendre","assorti studio"],
+    bg: "#EEF5E8", surface: "#FFFFFF", primary: "#3E6A1E", accent: "#8E3A1C",
+    text: "#18240F", muted: "#4E5A44",
+    border: "rgba(62,106,30,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_pergola: {
+    name: "Pergola", category: "QRowg Signature", emoji: "⛱️", tags: ["signature","pergolas","carports","terrasses","blanc chaud","assorti studio"],
+    bg: "#FCF6EB", surface: "#FFFFFF", primary: "#2F3740", accent: "#7A3E8A",
+    text: "#211B12", muted: "#5A5244",
+    border: "rgba(122,62,138,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_gouttiere: {
+    name: "Gouttière", category: "QRowg Signature", emoji: "🌧️", tags: ["signature","gouttières","démoussage","toitures","bleu ardoise","assorti studio"],
+    bg: "#ECF0F4", surface: "#FFFFFF", primary: "#2E4258", accent: "#A04614",
+    text: "#121A22", muted: "#4E5864",
+    border: "rgba(46,66,88,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_piege: {
+    name: "Piège", category: "QRowg Signature", emoji: "🪤", tags: ["signature","dératisation","nuisibles","frelons","vert sauge","assorti studio"],
+    bg: "#1D2820", surface: "#28362C", primary: "#F0C05A", accent: "#E89A84",
+    text: "#EEF3EC", muted: "#B4C2B6",
+    border: "rgba(240,192,90,0.24)",
+    fontDisplay: "Playfair Display", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }
