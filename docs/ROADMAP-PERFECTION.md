@@ -585,6 +585,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v812-813 — Collection « Dehors » (25 déc.).** Huit styles pour les travaux et services d'extérieur portent la banque à 384 : Portail (portails et automatismes), Benne (débarras), Pelleteuse (terrassement, assainissement), Puits (puisatiers, foreurs), Clôture (clôtures, grillages), Pergola (pergolas, carports), Gouttière (zingueurs) et Piège (dératisation, désinsectisation). Chacun a sa page assortie (v813, 304 paires). Avant intégration, le fond de la pergola, déjà pris par un autre style, a été changé, et un contraste trop faible a été relevé.
 
+**v814-815 — Collection « Nuits insolites » (25 déc.).** Huit styles pour les hébergements qui sortent de l'ordinaire portent la banque à 392 : Édredon (chambres d'hôtes), Cabane (cabanes perchées), Roulotte, Yourte (yourtes, tipis), Péniche, Tiny (tiny houses), Boîte à clés (locations meublées de vacances) et Transat (résidences de vacances). Chacun a sa page assortie (v815, 312 paires). Le banc a relevé un piège : la recherche « de saison » attrapait « saisonnière » dans la description de Boîte à clés et faisait passer le filtre De saison de 20 à 21 styles ; la description dit désormais « meublée de vacances » (le conseil reconnaît toujours « locations saisonnières »).
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
