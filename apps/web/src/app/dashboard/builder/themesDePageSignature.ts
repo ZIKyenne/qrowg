@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les deux cent quatre-vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les deux cent quatre-vingt-seize thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2522,6 +2522,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#F6EDE2", muted: "#CDB9A6",
     border: "rgba(224,168,104,0.24)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_drone: {
+    name: "Drone", category: "QRowg Signature", emoji: "🛸", tags: ["signature","drone","télépilote","vues aériennes","bleu ciel profond","assorti studio"],
+    bg: "#0F2236", surface: "#18304A", primary: "#7FD0F0", accent: "#F2B05A",
+    text: "#EDF4FA", muted: "#B0C2D2",
+    border: "rgba(127,208,240,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_filament: {
+    name: "Filament", category: "QRowg Signature", emoji: "🧊", tags: ["signature","impression 3D","fablab","prototypage","gris perle","assorti studio"],
+    bg: "#EEF0F0", surface: "#FFFFFF", primary: "#2D5A4A", accent: "#9A4410",
+    text: "#141818", muted: "#4E5656",
+    border: "rgba(45,90,74,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_robot: {
+    name: "Robot", category: "QRowg Signature", emoji: "🤖", tags: ["signature","robotique","code","enfants","jaune citron","assorti studio"],
+    bg: "#FBF7DC", surface: "#FFFFFF", primary: "#2A4E8E", accent: "#B0381E",
+    text: "#1E1C0A", muted: "#56523A",
+    border: "rgba(42,78,142,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_fibre: {
+    name: "Fibre", category: "QRowg Signature", emoji: "🔌", tags: ["signature","fibre optique","raccordement","réseau","violet nuit","assorti studio"],
+    bg: "#170F2A", surface: "#22193A", primary: "#7FE0F0", accent: "#F2A8D2",
+    text: "#F0ECFA", muted: "#B8B0D2",
+    border: "rgba(127,224,240,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_curseur: {
+    name: "Curseur", category: "QRowg Signature", emoji: "🖱️", tags: ["signature","agence web","création de sites","référencement","blanc bleuté","assorti studio"],
+    bg: "#EEF2FA", surface: "#FFFFFF", primary: "#2B47A8", accent: "#9A400C",
+    text: "#121A2C", muted: "#4C566C",
+    border: "rgba(43,71,168,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_clap: {
+    name: "Clap", category: "QRowg Signature", emoji: "🎬", tags: ["signature","vidéaste","montage","films","noir graphite","assorti studio"],
+    bg: "#1A1A1C", surface: "#27272A", primary: "#F4806F", accent: "#E8C46A",
+    text: "#F3F2EE", muted: "#B8B6B0",
+    border: "rgba(244,128,111,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_hashtag: {
+    name: "Hashtag", category: "QRowg Signature", emoji: "#️⃣", tags: ["signature","réseaux sociaux","community manager","contenu","rose saumon","assorti studio"],
+    bg: "#FDF0EC", surface: "#FFFFFF", primary: "#B0304A", accent: "#2A5A8A",
+    text: "#2A1612", muted: "#5E4842",
+    border: "rgba(176,48,74,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_thermostat: {
+    name: "Thermostat", category: "QRowg Signature", emoji: "🌡️", tags: ["signature","pompe à chaleur","chauffage","thermostat","bleu glacé","assorti studio"],
+    bg: "#EBF2F6", surface: "#FFFFFF", primary: "#1F5878", accent: "#9C3C14",
+    text: "#10202A", muted: "#465A66",
+    border: "rgba(31,88,120,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
 }

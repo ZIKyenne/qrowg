@@ -42,6 +42,7 @@ const ASSORTIS = [
   "alliance", "piecemontee", "fairepart", "smoking", "voile", "photomaton", "platine", "chandelier",
   "kiosque", "piano", "micro", "doudou", "pantoufle", "eclaboussure", "chevre", "portant",
   "parebrise", "campingcar", "remorque", "pompe", "echafaudage", "niveau", "tampon", "selle",
+  "drone", "filament", "robot", "fibre", "curseur", "clap", "hashtag", "thermostat",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */
