@@ -589,6 +589,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v816-817 — Collection « Sensations » (25 déc.).** Huit styles pour les loisirs à frissons portent la banque à 400 : Parachute (parachutisme, sauts en tandem), Soufflerie (chute libre en intérieur), Élastique (saut à l'élastique), Luge (luges sur rail), Jet-ski (jet-skis, bouées tractées, flyboard), Cockpit (simulateurs de vol et de course), Quad (quads, buggys) et Traîneau (chiens de traîneau, raquettes). Chacun a sa page assortie (v817, 320 paires). Sur la planche, la double flèche de l'élastique se lisait comme une croix et les chiens du traîneau comme des X : la flèche est devenue simple et les chiens sont redessinés de profil. Le banc a refusé l'id `d_voile` du parachute : il est réservé au voile posé sur la photo de la story de rappel ; c'est devenu `d_voilure`.
 
+**v818-819 — Collection « Mains d'or » (25 déc.).** Huit styles pour les métiers d'art portent la banque à 408 : Maillet (tailleurs de pierre), Verre soufflé (souffleurs de verre, verriers d'art), Dentelle (dentellières, broderie d'art), Cannage (canneurs, rempailleurs), Buste (sculpteurs, fondeurs d'art), Casse (typographes, letterpress), Gant (gantiers) et Embauchoir (bottiers). Chacun a sa page assortie (v819, 328 paires). Sur la planche, Dentelle était centrée et ses fuseaux touchaient la mention légale, centrée elle aussi : le style est passé à gauche. Le fond de Casse, déjà pris, a été changé.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
