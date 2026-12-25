@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent vingt thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent vingt-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -2778,6 +2778,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     text: "#0F1B2A", muted: "#4C5A6B",
     border: "rgba(35,68,108,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_maillet: {
+    name: "Maillet", category: "QRowg Signature", emoji: "🪨", tags: ["signature","tailleur de pierre","façades","patrimoine","calcaire","assorti studio"],
+    bg: "#EEEAE1", surface: "#FFFFFF", primary: "#4A4236", accent: "#8E3A1A",
+    text: "#1E1C18", muted: "#57524A",
+    border: "rgba(74,66,54,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_verresouffle: {
+    name: "Verre soufflé", category: "QRowg Signature", emoji: "🔥", tags: ["signature","souffleur de verre","verrier d'art","atelier","violet de nuit","assorti studio"],
+    bg: "#1A1420", surface: "#261E2E", primary: "#F2A65A", accent: "#7FD3C8",
+    text: "#F4EEF6", muted: "#B8ADBF",
+    border: "rgba(242,166,90,0.24)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_dentelle: {
+    name: "Dentelle", category: "QRowg Signature", emoji: "🧵", tags: ["signature","dentellière","broderie d'art","fuseaux","rose poudré","assorti studio"],
+    bg: "#F6EEF1", surface: "#FFFFFF", primary: "#6E2E4E", accent: "#2E5A5E",
+    text: "#241C22", muted: "#5A4E56",
+    border: "rgba(110,46,78,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cannage: {
+    name: "Cannage", category: "QRowg Signature", emoji: "🪑", tags: ["signature","canneur","rempailleur","sièges","blond paille","assorti studio"],
+    bg: "#F4EAD4", surface: "#FFFDF6", primary: "#76461A", accent: "#2D5A44",
+    text: "#2A1C0C", muted: "#5E4C36",
+    border: "rgba(118,70,26,0.18)",
+    fontDisplay: "Fraunces", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_buste: {
+    name: "Buste", category: "QRowg Signature", emoji: "🗿", tags: ["signature","sculpteur","modelage","atelier d'art","gris atelier","assorti studio"],
+    bg: "#EBE9E5", surface: "#FFFFFF", primary: "#3A3D48", accent: "#96462A",
+    text: "#1C1C1E", muted: "#55565C",
+    border: "rgba(58,61,72,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "Inter",
+    bgMode: "solid",
+  },
+  sig_casse: {
+    name: "Casse", category: "QRowg Signature", emoji: "🔠", tags: ["signature","typographe","letterpress","papeterie d'art","papier vergé","assorti studio"],
+    bg: "#F2EDDF", surface: "#FFFDF8", primary: "#A42A1E", accent: "#1E3A5E",
+    text: "#161412", muted: "#4E4A44",
+    border: "rgba(164,42,30,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_gant: {
+    name: "Gant", category: "QRowg Signature", emoji: "🧤", tags: ["signature","gantier","ganterie","sur mesure","nude rosé","assorti studio"],
+    bg: "#F4EAE5", surface: "#FFFFFF", primary: "#7A2A22", accent: "#1F4650",
+    text: "#26180F", muted: "#5C4A40",
+    border: "rgba(122,42,34,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_embauchoir: {
+    name: "Embauchoir", category: "QRowg Signature", emoji: "👢", tags: ["signature","bottier","souliers sur mesure","cuir","cuir clair","assorti studio"],
+    bg: "#EFE6D9", surface: "#FFFBF4", primary: "#5A3218", accent: "#2B4A5C",
+    text: "#22170E", muted: "#5A4A3C",
+    border: "rgba(90,50,24,0.18)",
+    fontDisplay: "Fraunces", fontBody: "Lora",
     bgMode: "solid",
   },
 }
