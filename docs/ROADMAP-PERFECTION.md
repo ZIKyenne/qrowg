@@ -581,6 +581,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v808-809 — Collection « Routes et façades » (25 déc.).** Huit styles pour la route et le second œuvre portent la banque à 368 : Pare-brise (vitrage automobile), Camping-car (vans aménagés), Remorque (location d'utilitaires), Pompe (stations-services, lavage auto), Échafaudage (ravalement de façade), Niveau (plaquistes), Tampon (graveurs) et Selle (selliers). Chacun a sa page assortie (v809, 288 paires). Sur la planche, le camping-car frôlait la mention légale : il a été décalé vers la droite.
 
+**v810-811 — Collection « Numérique » (25 déc.).** Huit styles pour les métiers du numérique de proximité portent la banque à 376 : Drone (télépilotes), Filament (impression 3D), Robot (ateliers de robotique pour enfants), Fibre (installateurs de fibre), Curseur (agences web), Clap (vidéastes), Hashtag (community managers) et Thermostat (pompes à chaleur). Chacun a sa page assortie (v811, 296 paires). Avant intégration, le motif du thermostat a lâché « climatisation », qui reste à Hélice ; la fibre a été recalée en hauteur.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
