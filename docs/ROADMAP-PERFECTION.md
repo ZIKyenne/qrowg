@@ -625,6 +625,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v851-852 — Studio, 3e relecture (juge neuf sur captures).** Sommaire des Réglages sur une ligne qui défile au téléphone (fondu) et lien « Modifier ma page » ; Publier : « Préparer aussi les N autres fichiers (facultatif) » quand tout ce qui est à publier est prêt ; aujourd'hui en pastille dorée dans le calendrier ; Créer amène le formulaire en haut après le choix d'une tuile ; aide du petit titre de soirée par l'exemple ; « Style par défaut » partout (plus « Votre style ») ; « Le même texte sert à tous les formats ». Écartés (artefacts du banc : données différentes entre l'accueil et l'éditeur, onglet mémorisé) ; restent : 448 styles à replier sous « Conseillés », doublon « Choisir le style de chaque annonce » des Réglages, aperçu figé au défilement sur ordinateur.
 
+**v853 — Studio, « Pour vous » et Réglages sans doublon.** La galerie ouvre sur « Pour vous » (saison + style actuel + jusqu'à 12 conseils mérités) dès qu'une vraie page en a au moins quatre, avec « Voir tout le catalogue (448 styles) » ; la démo garde tout. Réglages : « Style et formats, annonce par annonce » replié sous « Style par défaut ». L'aperçu collant de l'éditeur fonctionnait déjà (une capture pleine page ne le montre pas). Les points ouverts de la 3e relecture sont soldés.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
