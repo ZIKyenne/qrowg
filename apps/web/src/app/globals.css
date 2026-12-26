@@ -888,7 +888,8 @@ a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
 .studio-cal__marque { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; box-sizing: border-box; }
 /* v839 : un jour « sans annonce » est une suggestion, pas une faute : anneau gris, plus rouge. */
 .studio-cal__marque--manque { border: 2px solid var(--muted); border-radius: 999px; }
-.studio-cal__marque--bloque { background: var(--warning); transform: rotate(45deg); width: 7px; height: 7px; }
+/* v841 : « À vérifier » se confondait avec « À publier » (deux ors) — orange franc, losange. */
+.studio-cal__marque--bloque { background: #F0883E; transform: rotate(45deg); width: 7px; height: 7px; }
 .studio-cal__marque--a_publier { background: var(--gold, #C9A84C); border-radius: 999px; }
 .studio-cal__marque--publie { background: var(--success); border-radius: 2px; }
 .studio-cal__detail { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }

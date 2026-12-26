@@ -45,8 +45,10 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => racine.unmount()); hote.remove(); vi.clearAllMocks() })
 
-async function monter() {
+async function monter(o: { sansMention?: boolean } = {}) {
   const c = casDeLEditeur("pret")
+  // v841 : une mention déjà là dit l'alcool repéré — le bouton de déclaration ne s'y montre plus.
+  if (o.sansMention) c.projet = { ...c.projet, faits: { ...c.projet.faits, mention: "" } }
   depart = { version: c.projet.version, faits: c.projet.faits, retouches: c.projet.retouches, modele_id: c.projet.modele_id }
   await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={c.projet} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} importDePhoto={SANS_IMPORT} /></ToastProvider>) })
   // D2 (v658) : la retouche au doigt appartient à l'onglet Style — ailleurs, toucher l'aperçu agrandit ou mène au champ.
@@ -232,6 +234,12 @@ describe("l'éditeur enregistre tout seul", () => {
     expect(actions.restaurer).toHaveBeenCalledTimes(2)
     expect(actions.restaurer.mock.calls[1][2]).toMatchObject({ modele_id: choisi })
   }, 30000)
+  it("v841 : la mention déjà sur l'annonce (alcool repéré) — pas de bouton qui dirait le contraire, la note le dit", async () => {
+    await monter()
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(b => b.textContent?.trim() === "Texte"))
+    expect(bouton("Cette annonce concerne de l'alcool")).toBeFalsy()
+    expect(hote.querySelector("[data-alcool-declare]")?.textContent).toMatch(/mention sanitaire/)
+  }, 60_000)
 })
 
 describe("une copie par geste (v597)", () => {
@@ -418,7 +426,7 @@ describe("l'essai d'un style ne quitte pas l'onglet Style (v613)", () => {
 
 describe("la déclaration « alcool » dit ce qu'elle entraîne (v614)", () => {
   it("le bouton ouvre une question qui nomme les trois suites ; « Annuler » ne déclare rien, « Oui » déclare une fois, sur la version vue", async () => {
-    await monter()
+    await monter({ sansMention: true })
     actions.alcool.mockImplementation(async (_id: string, v: number) => accepte(v + 1, { alcool: true } as Partial<Vu>))
     await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(b => b.textContent?.trim() === "Texte"))
     await cliquer(bouton("Cette annonce concerne de l'alcool"))

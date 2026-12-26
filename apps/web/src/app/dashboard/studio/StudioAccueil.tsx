@@ -160,7 +160,6 @@ export function StudioAccueil(props: {
     <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.2 }}>Studio</h1>
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Vos annonces prêtes à publier, à vos couleurs.</p>
       </div>
       {/* UX §3 : la page source se lit dès l'entrée (sélecteur s'il y en a plusieurs). */}
       {choixDePages.length <= 1 && (choixDePages[0]?.titre ?? props.pageDeReference?.titre) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{choixDePages[0]?.titre ?? props.pageDeReference?.titre}</strong></p>}
@@ -184,7 +183,7 @@ export function StudioAccueil(props: {
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
         <GuideDuStudio onAller={setOnglet} ongletsOuverts={["creer", "modeles"]} ouvertParDefaut />
-        <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
+        <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creer", label: "Créer" }, { id: "modeles", label: "Styles" }]} value={onglet} onChange={setOnglet} />
         <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet === "creer" ? "creer" : "modeles"]}</p>
         <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet === "creer" ? "creer" : "modeles")} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /></div>}
@@ -294,7 +293,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const grille = { margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 250px), 1fr))", gap: 8 } as const
   const carteDe = (c: CreationVue) => {
     const estPasse = passee(c)
-    const etat = etiquetteDEtat(c.etat, c.aConfirmer, { passee: estPasse })
+    const etat = etiquetteDEtat(c.etat, c.aConfirmer, { passee: estPasse, toutPublie: !c.aFaire.length })
     const rappel = estPasse ? undefined : rappelDe(c.id)
     return (
       <li key={c.id} style={{ position: "relative" }}>
@@ -308,7 +307,6 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
               {LIBELLE_USAGE[c.usage]}{c.sourceType === "manuel" ? " · saisie à la main" : ""}{enSerie(c.faits) ? <span data-en-serie> · chaque semaine</span> : null}
               {(() => { const a = estPasse ? undefined : annonceDe(c.id); return a && !a.aujourdhui && c.aFaire.includes("story") ? ` · story le ${jourEcrit(a.echeance)}` : "" })()}
               {rappel && !rappel.aujourdhui ? ` · rappel le ${jourEcrit(rappel.echeance)}` : ""}
-              {!estPasse && c.etat !== "ecarte" && !c.aFaire.length ? " · tout est publié" : ""}
             </span>
           </span>
         </Link>
@@ -333,9 +331,9 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     const exemple = modeleSoiree && modele(modeleSoiree, "soiree") ? modeleSoiree : modelesDeLUsage("soiree")[0].id
     const soireesSansAnnonce = manques.filter(m => m.quoi === "soirees")
     const etapes = [
-      ["Annoncez sur votre page", "Une soirée, une fermeture, vos horaires : ajoutez-les à votre page, puis publiez."],
-      ["Le Studio prépare vos visuels", "Story, post et affiche A4, à votre style, avec les vraies dates de votre page."],
-      ["Vous publiez", "Téléchargez, publiez sur Instagram ou imprimez, puis cochez : le Studio suit ce qui reste à faire."],
+      ["Créer une annonce", "Ajoutez une soirée, une fermeture, vos horaires à votre page puis publiez : le Studio la prépare. Ou écrivez-la vous-même."],
+      ["Choisir son style", "Story, post et affiche A4, à votre style, avec les vraies dates de votre page."],
+      ["Publier", "Téléchargez, publiez sur Instagram ou imprimez, puis cochez : le Studio suit ce qui reste à faire."],
     ]
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -584,7 +582,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
       : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
       : t.statut === "partiel" ? { phrase: `Une partie des visuels n'a pas pu être préparée. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
-      : { phrase: `Échec de la préparation, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--danger)" }
+      : { phrase: `La préparation a échoué, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--danger)" }
   // I4 : une seule annonce pour toute la liste, et elle ne parle que si le compte change —
   // pas une par ligne, relue à chaque actualisation.
   const compte = (f: (t: TacheVue) => boolean) => pertinentes.filter(f).length
@@ -609,27 +607,28 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
         </p>
       )}
       <ul style={{ margin: "6px 0 0", padding: 0, listStyle: "none" }}>
-        {[...pertinentes].sort((a, b) => rangDe(a) - rangDe(b)).map((t, i, triees) => {
+        {[...pertinentes].sort((a, b) => rangDe(a) - rangDe(b)).map(t => {
           const e = etatDe(t)
-          const premiereAction = triees.findIndex(x => x.statut === "a_confirmer") === i
           return (
             <li key={t.id} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", padding: "8px 12px", borderTop: "1px solid var(--line)" }}>
               <span style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-                <span style={{ fontSize: 14, fontWeight: 600 }}>{t.changements.filter(c => USAGES_ACTIFS.includes(c.usage)).map(decrire).join(" · ")}</span>
+                {/* v841 : un changement par ligne (« Soirée ajoutée · Horaires modifiés » tenait deux événements en un titre). */}
+                <span style={{ fontSize: 14, fontWeight: 600, display: "flex", flexDirection: "column", gap: 2 }}>{t.changements.filter(c => USAGES_ACTIFS.includes(c.usage)).map(decrire).map((d, k) => <span key={k}>{d}</span>)}</span>
                 <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
                   <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e.ton }} />
                   {e.phrase}
                 </span>
               </span>
+              {/* v841 : l'or plein appartient à la première ligne de « À faire » — ici, un contour (deux ors se faisaient concurrence). */}
               {t.statut === "a_confirmer" ? (
-                <Button size="sm" variant={premiereAction ? "primary" : "secondary"} loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
+                <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id)}>Préparer les visuels</Button>
               ) : t.statut === "en_file" || t.statut === "en_cours" ? (
                 <Badge tone="neutral">En cours…</Badge>
               ) : (
                 <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   {/* E6 : relancé puis encore en échec — le même bouton ne suffit plus, une personne répond. */}
                   {relancees.has(t.id) && enCours !== t.id && <a data-ecrivez-nous className="da-btn-link" href="/contact" style={{ fontSize: 13 }}>Toujours en échec ? Écrivez-nous</a>}
-                  <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id, true)}>Relancer</Button>
+                  <Button size="sm" variant="secondary" loading={enCours === t.id} onClick={() => confirmer(t.id, true)}>Réessayer</Button>
                 </span>
               )}
             </li>

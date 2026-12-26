@@ -37,7 +37,7 @@ export function AideDeLOnglet({ onglet }: { onglet: OngletDeLEditeur }) {
       {/* v831 : à quoi sert l'onglet se lit SANS ouvrir l'aide ; le « ? » garde le geste et le clavier. */}
       <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
         <p data-sert-onglet style={{ margin: 0, fontSize: 13, color: "var(--muted)", flex: 1, minWidth: 0 }}>{a.sert}</p>
-        <LienGeste discret aria-expanded={ouverte} aria-controls="aide-de-l-onglet" aria-label={`Aide : onglet ${a.nom}`} onClick={() => setOuverte(o => !o)} style={{ flexShrink: 0 }}>
+        <LienGeste discret aria-expanded={ouverte} aria-controls="aide-de-l-onglet" aria-label={`Aide : onglet ${a.nom}`} onClick={() => setOuverte(o => !o)} style={{ flexShrink: 0, minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center" /* v841 : cible de 44 px */ }}>
           {ouverte ? "Fermer l'aide" : "?"}
         </LienGeste>
       </div>

@@ -445,11 +445,12 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         ? <div key={r[0].id} data-rangee style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 104px", gap: 8, alignItems: "start" }}>{champ(r[0])}{champ(r[1])}</div>
         : champ(r))}
       {/* P0.1 : le repérage peut manquer (photo de bouteilles, nom de cocktail inconnu) ; la déclaration ne se retire pas. */}
-      {!serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
+      {/* v841 : alcool repéré, la mention est déjà sur l'aperçu — le bouton « concerne de l'alcool » laissait croire le contraire. */}
+      {!serveur.alcool && !(local.faits.mention ?? "").trim() && modeleCourant.champs.some(c => c.id === "mention") && (
         <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => setQuestionAlcool(true)} aria-haspopup="dialog">Cette annonce concerne de l&apos;alcool</Button>
       )}
       {/* v838 : la déclaration ne se retire pas ; le bouton disparaissait sans trace — l'état se lit. */}
-      {serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
+      {(serveur.alcool || !!(local.faits.mention ?? "").trim()) && modeleCourant.champs.some(c => c.id === "mention") && (
         <p role="note" data-alcool-declare style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>
           <span aria-hidden="true" style={{ color: "var(--success, #3fb950)" }}>✓ </span>Annonce liée à l&apos;alcool : la mention sanitaire figure sur les visuels et dans la légende.
         </p>
@@ -820,7 +821,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>
-        <span>{modeleCourant.nom}{depart.source_type === "manuel" ? " · saisie à la main" : ""}</span>
+        <span>Style {modeleCourant.nom}{depart.source_type === "manuel" ? " · saisie à la main" : ""}</span>
       </span>
       {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
       <span><Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)}>Renommer, dupliquer, versions…</Button></span>

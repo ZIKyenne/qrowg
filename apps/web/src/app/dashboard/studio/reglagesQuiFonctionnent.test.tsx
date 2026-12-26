@@ -37,11 +37,12 @@ const regler = (o: { autoOuvert?: boolean; modes?: Record<string, string> } = {}
   monter(<ReglagesDuStudio preferences={{ ...PREFERENCES, modes: { ...PREFERENCES.modes, ...(o.modes ?? {}) } } as typeof PREFERENCES} destinataireBrut="" emailDuCompte="" envoiDisponible={false} autoOuvert={o.autoOuvert} identite={IDENTITE} onVoirStyles={() => {}} />)
 
 describe("C8 — les réglages ne proposent que ce qui fonctionne", () => {
-  it("hors du pilote : « Préparer à la publication » se dit « bientôt » et ne se choisit pas ; l'aide dit ce qui se passe d'ici là", async () => {
+  it("hors du pilote : « Préparer à la publication » se dit « bientôt » et ne se choisit pas ; la légende ne le décrit pas", async () => {
     await regler({ modes: { fermeture: "proposer" } })
     expect(auto().textContent).toBe("Préparer à la publication (bientôt)")
     expect(auto().disabled).toBe(true)
-    expect(hote.textContent).toMatch(/bientôt ; d'ici là, le Studio vous propose les visuels/)
+    // v841 : la légende ne décrit plus un mode qui n'existe pas encore ; seul le menu le dit « bientôt ».
+    expect(hote.textContent).not.toMatch(/d'ici là, le Studio vous propose/)
   })
   it("un choix « auto » déjà enregistré reste lisible ; au pilote, le mode s'ouvre sans « bientôt »", async () => {
     await regler({ modes: { fermeture: "auto" } })

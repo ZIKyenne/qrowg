@@ -179,7 +179,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         return (
           <div role="region" className="qd-carte" style={carte} aria-labelledby="r-marque" data-marque>
             <h2 id="r-marque" style={titre}>Votre marque</h2>
-            <p style={aide}>Posée sur chacune de vos prochaines annonces, quel que soit le style. Une annonce déjà faite garde ses réglages ; chacune peut revenir à ceux du style dans son onglet Style.</p>
+            <p style={aide}>S'applique à vos prochaines annonces, quel que soit le style. Celles déjà faites gardent leurs réglages.</p>
             <div role="group" aria-labelledby="r-marque-accent" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <h3 id="r-marque-accent" style={{ margin: 0, fontSize: 14 }}>Couleur principale</h3>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
@@ -251,7 +251,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             </div>
           )
         })()}
-        <p style={aide}>{MODES.map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}{m === "auto" && !autoOuvert ? " — bientôt ; d'ici là, le Studio vous propose les visuels" : ""}. </span>)}</p>
+        <p style={aide}>{MODES.filter(m => m !== "auto" || autoOuvert).map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}. </span>)}</p>
       </div>
 
       <details className="qd-carte" style={{ padding: 14 }}>

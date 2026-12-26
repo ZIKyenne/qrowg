@@ -65,7 +65,9 @@ describe("L9 — la galerie", () => {
     // Le dernier favori retiré : la grille revient à tous les styles plutôt que de rester vide.
     await cliquer(hote.querySelector(`[data-favori="${c.id}"]`))
     expect(filtres().some(f => f?.startsWith("Favoris"))).toBe(false)
-    expect(cartes()).toHaveLength(COLLECTIONS.length)
+    // v841 : une page de 24, puis « Voir plus ».
+    expect(cartes()).toHaveLength(Math.min(24, COLLECTIONS.length))
+    expect(hote.querySelector("[data-voir-plus-styles]")?.textContent).toMatch(new RegExp(`24 styles sur ${COLLECTIONS.length}`))
   }, 60000)
 
   it("un sixième favori est refusé, en le disant", async () => {

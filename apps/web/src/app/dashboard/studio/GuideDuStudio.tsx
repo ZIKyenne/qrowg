@@ -39,7 +39,7 @@ export function GuideDuStudio({ onAller, envoi = false, ongletsOuverts, ouvertPa
   const basculer = (v: boolean) => { setOuvert(v); ecrire(CLE, v ? "oui" : "non") }
   if (!ouvert) return (
     <button type="button" className="da-btn-link" data-guide-rouvrir aria-expanded={false} onClick={() => basculer(true)} style={{ alignSelf: "flex-start", minHeight: 44, fontSize: 13 }}>
-      ▸ Comment ça marche ? Tout ce que fait le Studio
+      ▸ Comment ça marche ?
     </button>
   )
   const vers = (o: OngletDeLAccueil) => (!ongletsOuverts || ongletsOuverts.includes(o) ? o : "creer")

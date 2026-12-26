@@ -138,6 +138,9 @@ function useStyleDeSaison() {
  * styles qui lui vont passent en tête, avec leur raison. `indices` : ce qui
  * nomme le commerce en plus de son nom (le titre de la page).
  */
+/** v841 : une page de styles (les conseillés et le style de saison passent devant). */
+const PAR_PAGE = 24
+
 export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [], marque, nomDeLaPage }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[]; /** v830 : la marque enregistrée (elle dit si les annonces prennent déjà les couleurs de la page). */ marque?: Marque; /** Le titre de la page dont on montre les couleurs. */ nomDeLaPage?: string }) {
   const router = useRouter()
   const toast = useToast()
@@ -148,6 +151,9 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const setFiltre = (f: string) => { setFiltreBrut(f); ecrire("studio:filtre-styles", f, "onglet") }
   // v556 : trente-huit styles ne se parcourent plus d'un coup d'œil — on cherche un nom, un métier, une ambiance.
   const [cherche, setCherche] = useState("")
+  // v841 : 448 styles d'un bloc faisaient 52 000 px sur téléphone — on en montre une page, puis « Voir plus ».
+  const [montres, setMontres] = useState(PAR_PAGE)
+  useEffect(() => { setMontres(PAR_PAGE) }, [filtre, cherche])
   const enRecherche = cherche.trim() !== ""
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
@@ -225,7 +231,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         })}
       </div>}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(100%, 240px), 1fr))", gap: compact ? 8 : 10 }}>
-        {visibles.map(c => {
+        {visibles.slice(0, montres).map(c => {
           const estActuel = actuel?.id === c.id
           if (compact) return (
             <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", position: "relative", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
@@ -268,6 +274,12 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           )
         })}
       </ul>
+      {visibles.length > montres && (
+        <div data-voir-plus-styles style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          <span style={{ fontSize: 13, color: MUTED }}>{montres} styles sur {visibles.length}</span>
+          <Button variant="secondary" fullWidth={compact} onClick={() => setMontres(n => n + PAR_PAGE)}>Voir {Math.min(PAR_PAGE, visibles.length - montres)} styles de plus</Button>
+        </div>
+      )}
       {ouvert && (
         <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} onCouleurs={setVue} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}

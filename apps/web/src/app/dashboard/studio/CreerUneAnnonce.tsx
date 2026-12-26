@@ -105,6 +105,15 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
     observateur.current = new IntersectionObserver(([e]) => setApercuEnVue(!!e?.isIntersecting), { threshold: 0.3 })
     observateur.current.observe(el)
   }, [])
+  // v841 : tant que les tuiles « Que voulez-vous annoncer ? » sont à l'écran, la vignette n'y flotte pas (elle masquait « Horaires »).
+  const [tuilesEnVue, setTuilesEnVue] = useState(false)
+  const observateurTuiles = useRef<IntersectionObserver | null>(null)
+  const refTuiles = useCallback((el: HTMLDivElement | null) => {
+    observateurTuiles.current?.disconnect(); observateurTuiles.current = null
+    if (!el || typeof IntersectionObserver === "undefined") return
+    observateurTuiles.current = new IntersectionObserver(([e]) => setTuilesEnVue(!!e?.isIntersecting), { threshold: 0 })
+    observateurTuiles.current.observe(el)
+  }, [])
   const pageDuHaut = pageChoisie && pages.some(p => p.id === pageChoisie) ? pageChoisie : pages[0]?.id ?? ""
   const [enCours, setEnCours] = useState<string | null>(null)
   // Un refus affiché SOUS le bouton qui l'a provoqué : ailleurs, on cliquait
@@ -288,7 +297,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div ref={refTuiles} role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {titreEtape("Que voulez-vous annoncer ?", "creer-quoi")}
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
             Un type connecté garde « J'écris moi-même » à l'étape 2. */}
@@ -315,7 +324,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
           ))}
         </div>
         {/* Téléphone : la description de la seule tuile choisie (sept descriptions remplissaient l'écran). */}
-        {compact && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{ANNONCES.find(a => a.usage === usage)?.dit}</p>}
+        {compact && <p style={{ margin: 0, fontSize: 13, color: MUTED }}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_USAGE[usage]}</strong> · {ANNONCES.find(a => a.usage === usage)?.dit}</p>}
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>
@@ -466,7 +475,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
         </div>
         {apercu}
       </div>
-      {compact && apercu && !apercuEnVue && !feuille && (
+      {compact && apercu && !apercuEnVue && !tuilesEnVue && !feuille && (
         <button type="button" data-vignette-apercu aria-label="Agrandir l'aperçu" aria-haspopup="dialog" onClick={() => setFeuille(true)}
           style={{ position: "fixed", right: 12, bottom: "calc(12px + env(safe-area-inset-bottom))", zIndex: 30, padding: 4, minWidth: 44, minHeight: 44, border: "1px solid var(--line)", borderRadius: 9, background: "var(--surface-2, #121110)", boxShadow: "0 6px 24px rgba(0,0,0,.45)", cursor: "pointer" }}>
           <span aria-hidden style={{ display: "block", pointerEvents: "none" }}><Apercu modeleId={m!.id} usage={usage} format={formatVu!} identite={identite} saisie={saisie} largeur={haute ? 56 : 76} /></span>

@@ -59,7 +59,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
             <span style={{ whiteSpace: "nowrap" }}><span aria-hidden>{saisie.length} / {LEGENDE_MAX}</span><span className="sr-only">{saisie.length} signes sur {LEGENDE_MAX}</span></span>
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>Repartir de :</span>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>Modèle de légende :</span>
             {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => remplacer(v.texte)}>{v.nom}</button>)}
           </div>
           <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>

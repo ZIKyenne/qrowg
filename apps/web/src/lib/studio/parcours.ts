@@ -16,8 +16,10 @@ export type Ton = "success" | "warning" | "danger" | "neutral"
 
 /** L'étiquette d'état d'une annonce, la même partout. Une annonce mise de
  *  côté le reste ; sinon, une annonce passée n'a plus d'autre état à dire. */
-export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [], o: { passee?: boolean } = {}): { ton: Ton; texte: string } {
+export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [], o: { passee?: boolean; toutPublie?: boolean } = {}): { ton: Ton; texte: string } {
   if (o.passee && etat !== "ecarte") return { ton: "neutral", texte: "Passée" }
+  // v841 : une annonce prête dont tout est publié ne se dit plus « Prête à publier » (la carte disait les deux).
+  if (o.toutPublie && (etat === "pret" || !["a_confirmer", "a_relire", "conflit", "source_annulee", "ecarte"].includes(etat))) return { ton: "neutral", texte: "✓ Publiée" }
   switch (etat) {
     case "a_confirmer": {
       const d = aConfirmer.includes("date"), h = aConfirmer.includes("heure")

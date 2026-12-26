@@ -65,14 +65,14 @@ const CHAMPS_FERMETURE: Champ[] = [
   { id: "instagram", libelle: "Compte Instagram", type: "texte", facultatif: true, max: limite("studioInstagram") },
 ]
 
-const AIDE_PAGE = "Repris de votre page. Pour que le programme suive, corrigez plutôt sur la page puis publiez."
+const AIDE_PAGE = "Repris de votre page. Modifié ici, il ne change que cette annonce : pour que la page suive, corrigez-la puis publiez."
 const CHAMPS_SOIREE: Champ[] = [
-  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "Remplacée par « Annulée » ou « Reportée » quand c'est le cas.", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "Remplacé par « Annulée » ou « Reportée » quand c'est le cas.", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom de la soirée", type: "texte", aide: AIDE_PAGE, max: limite("studioNom") },
   { id: "date", libelle: "Date", type: "date", facultatif: true, max: 10 },
   { id: "heure", libelle: "Heure", type: "texte", facultatif: true, aide: "Laissez vide si elle n'est pas connue : rien ne sera inventé.", max: limite("studioTitre") },
   { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") },
-  { id: "prix", libelle: "Tarif", type: "texte", facultatif: true, aide: "Absent de la page ? Il reste absent de l'affiche.", max: limite("studioTitre") },
+  { id: "prix", libelle: "Tarif", type: "texte", facultatif: true, aide: "Laissez vide pour ne pas afficher de prix.", max: limite("studioTitre") },
   { id: "lieu", libelle: "Lieu", type: "texte", facultatif: true, max: limite("studioAdresse") },
   { id: "message", libelle: "Message", type: "long", facultatif: true, aide: "Quelques phrases sous le titre, à leur place.", max: limite("studioMessage") },
   LIBRE,

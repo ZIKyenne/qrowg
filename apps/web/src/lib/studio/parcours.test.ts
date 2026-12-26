@@ -10,6 +10,8 @@ describe("étiquette d'état", () => {
   it("un état inconnu ne prétend pas un blocage", () => {
     expect(etiquetteDEtat("pret")).toEqual({ ton: "success", texte: "Prête à publier" })
     expect(etiquetteDEtat("nimporte")).toEqual({ ton: "success", texte: "Prête à publier" })
+    expect(etiquetteDEtat("pret", [], { toutPublie: true }), "v841 : publiée, plus « prête »").toEqual({ ton: "neutral", texte: "✓ Publiée" })
+    expect(etiquetteDEtat("a_relire", [], { toutPublie: true }).texte).toBe("À relire")
   })
 })
 

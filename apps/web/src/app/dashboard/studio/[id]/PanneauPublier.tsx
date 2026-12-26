@@ -87,7 +87,7 @@ export function PanneauPublier(c: PublierProps) {
       )}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} visuel{publies > 1 ? "s" : ""} publié{publies > 1 ? "s" : ""} sur {suivis.length}</strong></>}</span>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} publié{publies > 1 ? "s" : ""} sur {suivis.length} à publier</strong>{formatsVus.length > suivis.length && <span style={{ color: MUTED }}> · les autres formats sont en option</span>}</>}</span>
           <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
             <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
           </span>
