@@ -186,3 +186,19 @@ describe("jusqu'où le QR peut grandir", () => {
     }
   })
 })
+
+import { tailleQuiGardeLesMots } from "./ajustement"
+describe("v862 — un mot du titre ne se coupe pas", () => {
+  it("réduit la taille quand le mot le plus long dépasse la largeur", () => {
+    const t = tailleQuiGardeLesMots("Bienvenue", 100, 300)
+    expect(t).toBeLessThan(100)
+    expect(9 * t * 0.54).toBeLessThanOrEqual(300)
+  })
+  it("n'agrandit jamais, et laisse un titre court tranquille", () => {
+    expect(tailleQuiGardeLesMots("Bar", 40, 1000)).toBe(40)
+    expect(tailleQuiGardeLesMots("", 40, 10)).toBe(40)
+  })
+  it("les capitales comptent plus large", () => {
+    expect(tailleQuiGardeLesMots("BIENVENUE", 100, 300, true)).toBeLessThan(tailleQuiGardeLesMots("Bienvenue", 100, 300))
+  })
+})

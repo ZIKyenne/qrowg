@@ -17,7 +17,7 @@ import { useStyleDeRendu, type RenduQr } from "../qr-codes/styleDuQr"
 import { BRANDNAMES, LAYOUT_BY_ID, TYPOS, MESSAGES, type Item, type Style } from "./catalog"
 import { sceneLayers, paletteFromStyle, scaleFor, SCENES, finishLayer, grad, gradStrong, traitInk } from "./mockup"
 import { color as C } from "./tokens"
-import { ajusterAuSupport, lignesDeTitre, partQrMax, type Pastille } from "./ajustement"
+import { ajusterAuSupport, lignesDeTitre, partQrMax, tailleQuiGardeLesMots, type Pastille } from "./ajustement"
 import { resolveLayoutId, hexDAccent, TITLE_WEIGHT, readableOn, shade, ICON_LIB, type FreeEl } from "./vocabulaireDuSupport"
 
 /* Rendu du support (le visuel imprimé) — palette + texte + QR, arrangé par layout. */
@@ -34,7 +34,7 @@ export function SupportVisual({ item, pal, layout, brand, subtitle, title, cta, 
   // Sur un support ROND, le contenu doit tenir dans le CERCLE inscrit (≈ 0,707 × Ø) : marge plancher (~15 %).
   const pad = Math.max(isRound ? unit * 0.15 : 0, unit * 0.09 * ePad)
   const cornerInset = isRound ? unit * 0.15 : pad * 0.5   // repères de coin visibles même sur un rond (près du carré inscrit)
-  const titleSize = sizeRef * 0.11 * eTitle
+  const titleSize0 = sizeRef * 0.11 * eTitle
   // Taille du QR pilotée par la PHYSIQUE (item.qrMm × facteur), convertie en px via l'échelle du support.
   // Garde-fou anti-débordement : rond = QR modeste (cercle inscrit + kicker retiré) ; « QR géant » = laisse la place
   // au titre/bouton ; sinon borné à la largeur. Aperçu/planche/contrôle réfèrent toujours le MÊME mm hors garde-fou.
@@ -54,6 +54,8 @@ export function SupportVisual({ item, pal, layout, brand, subtitle, title, cta, 
   const ctaFg = accHex ? readableOn(accHex) : pal.ctaFg
   const effWeight = TITLE_WEIGHT[titleWeight] || Number(pal.titleWeight) || 500
   const shownTitle = titleCase === "upper" ? title.toUpperCase() : title
+  // v862 : le mot le plus long du titre tient sur une ligne (« Bienve/nue » sur le roll-up).
+  const titleSize = tailleQuiGardeLesMots(shownTitle, titleSize0, Math.max(1, w - pad * 2), titleCase === "upper")
 
   // ── Le contenu doit TENIR dans le support (voir ajustement.ts) ─────────────
   // Les tailles ci-dessus sont des fractions du support, jamais confrontées à la
@@ -182,7 +184,7 @@ export function SupportVisual({ item, pal, layout, brand, subtitle, title, cta, 
   } else if (layout.content === "poster") {
     // Bloc bas (QR + bouton) : alignSelf stretch + flexWrap → si la largeur manque, le bouton passe SOUS le QR
     // (jamais coupé au bord). Filet anti-débordement complémentaire au garde-fou layoutOk (poster = A5+).
-    body = <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems, justifyContent: "space-between", minWidth: 0 }}><div style={{ display: "flex", flexDirection: "column", gap: unit * 0.03, alignItems, maxWidth: "100%" }}>{kickerEl}{shownTitle.trim() && <div className={fcls} data-contenu-du-support="" onClick={fclick("texte")} style={{ fontFamily: titleFont, fontSize: titleSize * 1.5, fontWeight: effWeight as any, letterSpacing: pal.titleLs, lineHeight: 1, color: titleCol, ...clampTxt, ...fcur }}>{shownTitle}</div>}{subtitleEl}</div><div style={{ alignSelf: "stretch", display: "flex", flexWrap: "wrap", alignItems: "center", gap: pad, justifyContent: eAlign === "right" ? "flex-end" : eAlign === "left" ? "flex-start" : "center" }}>{qrEl}{ctaEl}</div></div>
+    body = <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems, justifyContent: "space-between", minWidth: 0 }}><div style={{ display: "flex", flexDirection: "column", gap: unit * 0.03, alignItems, maxWidth: "100%" }}>{kickerEl}{shownTitle.trim() && <div className={fcls} data-contenu-du-support="" onClick={fclick("texte")} style={{ fontFamily: titleFont, fontSize: tailleQuiGardeLesMots(shownTitle, titleSize * 1.5, Math.max(1, w - pad * 2), titleCase === "upper"), fontWeight: effWeight as any, letterSpacing: pal.titleLs, lineHeight: 1, color: titleCol, ...clampTxt, ...fcur }}>{shownTitle}</div>}{subtitleEl}</div><div style={{ alignSelf: "stretch", display: "flex", flexWrap: "wrap", alignItems: "center", gap: pad, justifyContent: eAlign === "right" ? "flex-end" : eAlign === "left" ? "flex-start" : "center" }}>{qrEl}{ctaEl}</div></div>
   } else { // stack / center — la position du QR se règle (haut / centre / bas)
     // Sur un rond, on retire le kicker (marque) : le cercle inscrit ne tient pas kicker+titre+QR+bouton sans rogner.
     const kick = isRound ? null : kickerEl

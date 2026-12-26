@@ -213,3 +213,18 @@ export function margeReelleMm(badge: Pastille, qrMm: number, modules: number): n
 export function margeExigeeMm(qrMm: number, modules: number): number {
   return Math.ceil(((MODULES_SILENCE * qrMm) / Math.max(1, modules)) * 100) / 100
 }
+
+/**
+ * v862 — Un mot ne se coupe pas. Sur un support haut et étroit (roll-up 850 × 2000),
+ * le titre « Bienvenue » à sa taille de référence dépassait la largeur utile et
+ * `overflowWrap: anywhere` le cassait en « Bienve / nue ». La taille du titre est
+ * plafonnée pour que son mot le plus long tienne sur une ligne (les capitales sont
+ * plus larges). Jamais agrandie : seulement réduite quand il le faut.
+ */
+export function tailleQuiGardeLesMots(texte: string, taille: number, largeurDispo: number, capitales = false): number {
+  const mots = (texte || "").trim().split(/\s+/).filter(Boolean)
+  if (!mots.length || taille <= 0 || largeurDispo <= 0) return taille
+  const plusLong = Math.max(...mots.map(m => [...m].length))
+  const parCaractere = LARGEUR_CARACTERE * (capitales ? 1.22 : 1.08)
+  return Math.min(taille, largeurDispo / (plusLong * parCaractere))
+}

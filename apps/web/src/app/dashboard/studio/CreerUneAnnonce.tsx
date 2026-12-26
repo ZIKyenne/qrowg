@@ -376,7 +376,8 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {voirSoirees && soireesLues === "echec" && (
                 <p role="alert" data-lecture-ratee style={{ margin: 0, color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   La lecture des soirées de votre page n&apos;a pas abouti.
-                  <Button size="sm" variant="ghost" onClick={() => setRelire(n => n + 1)}>Relire</Button>
+                  <Button size="sm" variant="secondary" onClick={() => setRelire(n => n + 1)}>Relire</Button>
+                  <Button size="sm" variant="ghost" onClick={() => { setSource("main"); setRefus("") }}>J&apos;écris moi-même</Button>
                 </p>
               )}
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
@@ -395,7 +396,9 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
                     <Button size="sm" variant="ghost" disabled={enCours === "page"} onClick={() => setToutesDemandees(false)}>Annuler</Button>
                   </span>
                 </div>
-              ) : (
+              ) : voirSoirees && soireesLues === "echec" ? null : (
+                // v862 : après une lecture ratée, deux issues claires (Relire, écrire soi-même)
+                // au lieu d'un bouton doré qui relançait la même lecture.
                 <div><Button onClick={soirees.length > 1 && voirSoirees ? () => setToutesDemandees(true) : depuisLaPage} loading={enCours === "page"} disabled={!page || !!enCours}>{soirees.length > 1 ? "Préparer toutes les soirées" : "Préparer depuis ma page"}</Button></div>
               )}
             </>

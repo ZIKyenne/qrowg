@@ -102,7 +102,7 @@ export default function OnboardingClient() {
             </button>
           ) : (
             <Link href="/dashboard?vue=1" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: MUT, textDecoration: "none", fontSize: 13, minHeight: 44, padding: "0 6px", marginLeft: -6 }}>
-              <ArrowLeft size={16} /> Retour
+              <ArrowLeft size={16} /> Plus tard, aller au tableau de bord
             </Link>
           )}
         </div>
