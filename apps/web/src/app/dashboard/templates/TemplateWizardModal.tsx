@@ -100,10 +100,22 @@ export default function TemplateWizardModal({
   // d'aperçu retire les blocs « à enlever », donc ses positions ne correspondent
   // plus à `blockIndexes` — c'est ce décalage qui faisait surligner le mauvais
   // bloc dès qu'un bloc avait été retiré.
-  const previewBlocks: (Block & { srcIndex: number })[] = useMemo(() => applied.map((b, i) => ({
+  // v915 : l'aperçu montre aussi ce qu'on est en train d'écrire à la question en
+  // cours (il ne changeait qu'après « Suivant »). Ce qui est enregistré ne change
+  // pas : seules les réponses validées (`effective`) partent avec la page.
+  const appliedApercu = useMemo(() => {
+    if (phase !== "questions" || !step) return applied
+    const enCours: Record<string, string> = { ...effective }
+    const ids = step.kind === "group" ? (step.fields || []).map(f => f.id) : [step.id]
+    let change = false
+    for (const id of ids) { const v = answers[id]; if (typeof v === "string" && v.trim() && v !== effective[id]) { enCours[id] = v; change = true } }
+    return change ? applyAnswers(blocks, enCours) : applied
+  }, [phase, step, answers, effective, applied, blocks])
+
+  const previewBlocks: (Block & { srcIndex: number })[] = useMemo(() => appliedApercu.map((b, i) => ({
     id: "wz_" + i, type: b.type, content: b.content as any,
     visible: (decisions[i] || "keep") !== "hide", srcIndex: i,
-  })).filter(b => (decisions[b.srcIndex] || "keep") !== "remove"), [applied, decisions])
+  })).filter(b => (decisions[b.srcIndex] || "keep") !== "remove"), [appliedApercu, decisions])
 
   // Ce que la question en cours va changer — c'est ce qu'on montre au téléphone.
   const blocsQuestion = useMemo(
