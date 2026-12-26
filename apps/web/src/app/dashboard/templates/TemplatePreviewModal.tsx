@@ -11,6 +11,7 @@ import { getPlan } from "@/lib/plans"
 import { categorieLue } from "./categorieLue"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { inerte } from "@/lib/inerte"
+import { varianteAffichee } from "./classementDesModeles"
 const NOISE_SVG_URL = "url('data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E')"
 
 const SETUP_TIME: Record<string, string> = {
@@ -345,7 +346,7 @@ export default function TemplatePreviewModal({
             <div style={{ flex: 1 }}>
               <h2 style={{ color: "#F5F0E8", fontSize: 18, fontWeight: 700, margin: "0 0 4px" }}>{template.name}</h2>
               <span style={{ background: template.color + "15", border: "1px solid " + template.color + "25", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: template.color, fontWeight: 600 }}>{categorieLue(template.category)}</span>
-              {template.variante && <span style={{ marginLeft: 6, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: MUTED, fontWeight: 500 }}>{template.variante}</span>}
+              {template.variante && <span style={{ marginLeft: 6, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: MUTED, fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
             </div>
             <button type="button" onClick={onClose} aria-label="Fermer l'aperçu" style={{ width: 40, height: 40, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
               <X size={14} color={MUTED} />

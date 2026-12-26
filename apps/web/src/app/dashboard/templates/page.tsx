@@ -38,6 +38,7 @@ import { ecrireJson, lireJson } from "@/lib/memoireDuNavigateur"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MobileSheet } from "@/components/mobile/MobileSheet"
 import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
+import { varianteAffichee } from "./classementDesModeles"
 
 // Les modèles de la galerie viennent d'UN registre (vague 4, point 5, lot 1) :
 // métadonnées, thème et blocs ensemble — plus d'assemblage ici, plus de thème
@@ -491,6 +492,9 @@ export default function TemplatesPage() {
                     borderRadius: 14, overflow: "hidden",
                     transition: "border-color .15s",
                     opacity: locked ? 0.75 : 1, position: "relative",
+                    // v926 : colonne — « Utiliser » se cale en bas, aligné d'une carte à l'autre
+                    // (un nom sur deux lignes ou une variante le décalaient d'une voisine).
+                    display: "flex", flexDirection: "column",
                     animation: "tplUp .3s var(--mo-ease-standard) backwards", animationDelay: `${Math.min(idx, 11) * 30}ms`,
                   }}>
 
@@ -537,7 +541,7 @@ export default function TemplatesPage() {
                   </div>
 
                   {/* ── Infos ─────────────────────────────────────────────── */}
-                  <div style={{ padding: isMobile ? "6px 6px 7px" : "14px 16px" }}>
+                  <div style={{ padding: isMobile ? "6px 6px 7px" : "14px 16px", flex: 1, display: "flex", flexDirection: "column" }}>
                     {/* Revue du 9 septembre : la carte ne porte que l'essentiel — plan (sur la
                         vignette), nom, une phrase, actions. Blocs, durée, étiquettes et accroche
                         vivent dans l'aperçu. La « variante » distingue deux modèles homonymes. */}
@@ -551,13 +555,13 @@ export default function TemplatesPage() {
                       <h2 id={`tpl-nom-${template.id}`} style={{ color: "var(--ink)", fontSize: isMobile ? 12 : 15, fontWeight: 700, margin: 0, letterSpacing: "-0.2px", minWidth: 0, overflow: "hidden",
                         // Téléphone : deux lignes plutôt qu'un nom coupé (« Fast-food & Bu… »).
                         ...(isMobile ? { lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const } : { whiteSpace: "nowrap", textOverflow: "ellipsis" }) }}>{template.name}</h2>
-                      {template.variante && !isMobile && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{template.variante}</span>}
+                      {template.variante && !isMobile && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
                     </div>
-                    {isMobile && homonyme && template.variante && <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{template.variante}</p>}
+                    {isMobile && homonyme && template.variante && <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{varianteAffichee(template.variante)}</p>}
                     {!isMobile && <p style={{ color: MUTED, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>{template.description}</p>}
 
                     {/* Actions */}
-                    <div style={{ display: "flex", gap: 7 }}>
+                    <div style={{ display: "flex", gap: 7, marginTop: "auto" }}>
                       {/* Aperçu — même action que la vignette ; sur téléphone, la vignette suffit. */}
                       {!isMobile && <button type="button" onClick={() => setPreview(template.id)}
                         className="da-btn-neutral da-btn-neutral--sm" aria-label={`Aperçu de ${template.name}`}

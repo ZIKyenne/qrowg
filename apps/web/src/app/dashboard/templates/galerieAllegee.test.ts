@@ -64,8 +64,8 @@ describe("recommandés d'abord", () => {
 describe("quasi-doublons clarifiés", () => {
   it("les 14 modèles historiques portent une variante d'ambiance, affichée sur la carte et dans l'aperçu", () => {
     expect(META_HISTORIQUES.filter(m => (m.variante || "").trim()).length).toBe(14)
-    expect(carte).toContain("{template.variante}</span>")
-    expect(modal).toContain("{template.variante}</span>")
+    expect(carte).toContain("{varianteAffichee(template.variante)}</span>")
+    expect(modal).toContain("{varianteAffichee(template.variante)}</span>")
   })
   it("deux modèles homonymes (deux « Salon de coiffure ») portent chacun une variante qui les sépare", () => {
     // Ce test lisait une expression du fichier. Il lit maintenant le résultat :
@@ -83,7 +83,7 @@ describe("quasi-doublons clarifiés", () => {
     expect(new Set(coiffure.map(t => t.variante)).size, "deux variantes identiques ne distinguent rien").toBe(2)
   })
   it("la variante s'affiche sur la carte, y compris sur mobile quand le nom est partagé", () => {
-    expect(carte).toContain("{template.variante}</span>")
+    expect(carte).toContain("{varianteAffichee(template.variante)}</span>")
     expect(carte).toContain("isMobile && homonyme && template.variante")
   })
   it("« Freelance Pro » ne dit plus « Pro » (ce n'est pas un plan) ; « Personal Brand » est traduit", () => {

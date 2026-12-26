@@ -370,3 +370,13 @@ export function ordreDepuisLeMetier<T extends ModeleClassable>(modeles: readonly
   const voisins = (SECTEURS_VOISINS[secteur] ?? []).flatMap(v => tranche(t => appartientAuSecteur(t, v)))
   return [...ouverts, ...fermes, ...voisins, ...tranche(() => true)]
 }
+
+/**
+ * v926 — La variante telle qu'on la lit : une majuscule en tête. Elle vient tantôt
+ * du nom d'un thème (« Nuit Cocktail »), tantôt de la fin d'une description
+ * (« clair et chaleureux ») : côte à côte dans la galerie, l'une sans majuscule
+ * faisait coquille. La valeur, elle, ne change pas (recherche, descriptions).
+ */
+export function varianteAffichee(v: string): string {
+  return v ? v.charAt(0).toUpperCase() + v.slice(1) : v
+}
