@@ -129,8 +129,11 @@ export default function ImageCropModal({ file, onCancel, onConfirm, initialAspec
           </div>
         </div>
 
+        {/* v917 : le cadre EST la partie gardée ; rien ne le disait. */}
+        <p style={{ margin: "10px 2px 0", color: MUTED, fontSize: 12.5, lineHeight: 1.45 }}>Ce qui est dans le cadre sera gardé. Faites glisser l'image, ou zoomez, pour choisir.</p>
+
         {/* Zoom */}
-        <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "13px 2px 10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "6px 2px 10px" }}>
           <ZoomIn size={16} color={MUTED} />
           <input type="range" min={1} max={3} step={0.01} value={zoom} onChange={e => setZoom(Number(e.target.value))}
             aria-label="Zoom" style={{ flex: 1, height: 44, margin: 0, accentColor: G }} />

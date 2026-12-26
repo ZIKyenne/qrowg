@@ -62,10 +62,10 @@ export function outputSize(crop: CropRect, maxLongest = 1600): Size {
 // Ratios proposés (cadre). null = libre (ratio de l'image d'origine).
 export const CROP_ASPECTS: { key: string; label: string; ratio: number | null }[] = [
   { key: "free", label: "Libre", ratio: null },
-  { key: "square", label: "Carré 1:1", ratio: 1 },
-  { key: "landscape", label: "Paysage 16:9", ratio: 16 / 9 },
-  { key: "portrait", label: "Portrait 4:5", ratio: 4 / 5 },
-  { key: "wide", label: "Bannière 3:1", ratio: 3 },
+  { key: "square", label: "Carré", ratio: 1 },
+  { key: "landscape", label: "Paysage", ratio: 16 / 9 },
+  { key: "portrait", label: "Portrait", ratio: 4 / 5 },
+  { key: "wide", label: "Bannière", ratio: 3 },
 ]
 
 // =============================================================================
