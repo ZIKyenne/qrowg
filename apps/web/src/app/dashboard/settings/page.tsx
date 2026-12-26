@@ -266,10 +266,10 @@ export default function SettingsPage() {
         <PageHeader kicker="Espace" title="Paramètres" gap={28} sub="Gérez votre compte et vos préférences" />
 
         {/* Compte */}
-        <Section title="Informations du compte" subtitle="Email et identifiant" icon={<Shield size={16} />}>
+        <Section title="Informations du compte" subtitle="E-mail et identifiant" icon={<Shield size={16} />}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
-              <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Email</label>
+              <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>E-mail</label>
               <div style={{ ...inputStyle, opacity: 0.6, cursor: "not-allowed", display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ color: "var(--ink)" }}>{profile?.email}</span>
                 <span style={{ marginLeft: "auto", color: "var(--success)", fontSize:11.5, background: "rgba(57,255,143,0.1)", border: "1px solid rgba(57,255,143,0.2)", borderRadius: 6, padding: "2px 7px" }}>Vérifié</span>
