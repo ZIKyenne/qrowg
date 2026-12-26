@@ -126,7 +126,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
       l.name || "", l.email || "", l.phone || "", (l.message || "").replace(/[\r\n]+/g, " "),
       Object.entries(l.data || {}).map(([k, v]) => `${k}=${v}`).join("; "),
     ])
-    const csv = construireCsv(["Date", "Type", "Page", "Nom", "Email", "Téléphone", "Message", "Détails"], lignes)
+    const csv = construireCsv(["Date", "Type", "Page", "Nom", "E-mail", "Téléphone", "Message", "Détails"], lignes)
     const url = URL.createObjectURL(new Blob([csv], { type: TYPE_CSV }))
     const a = document.createElement("a")
     a.href = url; a.download = nomDeFichierCsv("messages-qrowg"); a.click()

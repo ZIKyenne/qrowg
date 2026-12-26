@@ -63,7 +63,7 @@ export function lignesInfo(c: Record<string, any> | null | undefined, max = 50):
 // Mentions légales : sept champs nommés, dans un ordre fixe, les vides sautés.
 export const CHAMPS_LEGAUX: ReadonlyArray<readonly [string, string]> = [
   ["Société", "company_name"], ["SIRET", "siret"], ["N° TVA", "tva"],
-  ["Siège social", "address"], ["Capital", "capital"], ["RCS", "rcs"], ["Email", "email"],
+  ["Siège social", "address"], ["Capital", "capital"], ["RCS", "rcs"], ["E-mail", "email"],
 ]
 
 export function lignesLegales(c: Record<string, any> | null | undefined): LigneInfo[] {

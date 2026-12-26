@@ -34,7 +34,7 @@ export type LeadField = { key: string; label: string; area?: boolean }
 export function contactFormFields(c: Record<string, any> | undefined): LeadField[] {
   return [
     { key: "name", label: "Nom" },
-    { key: "email", label: "Email" },
+    { key: "email", label: "E-mail" },
     ...(c?.show_phone === "yes" ? [{ key: "phone", label: "Téléphone" }] : []),
     { key: "message", label: "Message", area: true },
   ]
@@ -62,7 +62,7 @@ export function reservationFormFields(_c?: Record<string, any>): LeadField[] {
 export function quoteFormFields(c: Record<string, any> | undefined): LeadField[] {
   return [
     { key: "name", label: "Nom complet" },
-    { key: "email", label: "Email" },
+    { key: "email", label: "E-mail" },
     ...(c?.show_phone !== "no" ? [{ key: "phone", label: "Téléphone" }] : []),
     ...(c?.show_budget === "yes" ? [{ key: "budget", label: "Budget estimé" }] : []),
     ...(c?.show_deadline === "yes" ? [{ key: "deadline", label: "Délai souhaité" }] : []),
@@ -74,7 +74,7 @@ export function quoteFormFields(c: Record<string, any> | undefined): LeadField[]
 export function bookingRequestFields(_c?: Record<string, any>): LeadField[] {
   return [
     { key: "name", label: "Nom / Organisation" },
-    { key: "email", label: "Email" },
+    { key: "email", label: "E-mail" },
     { key: "type", label: "Type d'événement" },
     { key: "date", label: "Date souhaitée" },
     { key: "message", label: "Message", area: true },
@@ -88,7 +88,7 @@ export function bookingRequestFields(_c?: Record<string, any>): LeadField[] {
 export function registerFormFields(c: Record<string, any> | undefined): LeadField[] {
   return [
     { key: "name", label: "Prénom & Nom" },
-    { key: "email", label: "Email" },
+    { key: "email", label: "E-mail" },
     ...(c?.show_phone === "yes" ? [{ key: "phone", label: "Téléphone" }] : []),
     ...(c?.show_company === "yes" ? [{ key: "company", label: "Société" }] : []),
   ]

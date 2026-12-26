@@ -96,13 +96,13 @@ const CAS: Array<[string, Record<string, any>, string]> = [
 // quelques listes-ci sont donc écrites en dur, d'après ce que la page publiée
 // demandait avant la vague — un réglage effacé de leadForms les fait tomber.
 const ATTENDUS_FIGES: Array<[string, Record<string, any>, string[]]> = [
-  ["contact_form", { show_phone: "yes" }, ["Nom", "Email", "Téléphone", "Message"]],
-  ["contact_form", {}, ["Nom", "Email", "Message"]],
+  ["contact_form", { show_phone: "yes" }, ["Nom", "E-mail", "Téléphone", "Message"]],
+  ["contact_form", {}, ["Nom", "E-mail", "Message"]],
   ["reservation_form", {}, ["Nom", "Téléphone", "Date souhaitée", "Nb personnes"]],
-  ["quote_form", {}, ["Nom complet", "Email", "Téléphone", "Description du projet"]],
-  ["quote_form", { show_budget: "yes", show_deadline: "yes" }, ["Nom complet", "Email", "Téléphone", "Budget estimé", "Délai souhaité", "Description du projet"]],
-  ["booking_request", {}, ["Nom / Organisation", "Email", "Type d'événement", "Date souhaitée", "Message"]],
-  ["event_register", { show_phone: "yes", show_company: "yes" }, ["Prénom & Nom", "Email", "Téléphone", "Société"]],
+  ["quote_form", {}, ["Nom complet", "E-mail", "Téléphone", "Description du projet"]],
+  ["quote_form", { show_budget: "yes", show_deadline: "yes" }, ["Nom complet", "E-mail", "Téléphone", "Budget estimé", "Délai souhaité", "Description du projet"]],
+  ["booking_request", {}, ["Nom / Organisation", "E-mail", "Type d'événement", "Date souhaitée", "Message"]],
+  ["event_register", { show_phone: "yes", show_company: "yes" }, ["Prénom & Nom", "E-mail", "Téléphone", "Société"]],
 ]
 
 describe("vague 23 - les champs de chaque formulaire, ecrits noir sur blanc", () => {

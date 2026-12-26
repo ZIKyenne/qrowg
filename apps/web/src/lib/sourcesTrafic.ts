@@ -19,7 +19,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   twitter:   "X / Twitter",
   whatsapp:  "WhatsApp",
   telegram:  "Telegram",
-  email:     "Email",
+  email:     "E-mail",
   google:    "Google",
   referral:  "Référent",
 }

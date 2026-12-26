@@ -79,7 +79,7 @@ describe("B09.13 — buildLeadPayload (filtrage + sécurité)", () => {
     const p = buildLeadPayload(m, { name: "Alice", email: "a@b.fr", phone: "0600", message: "Bonjour" }, "p1", "b1")
     expect(p.name).toBe("Alice"); expect(p.email).toBe("a@b.fr"); expect(p.phone).toBe("0600")
     expect(p.message).toBe("Bonjour"); expect(p.type).toBe("contact"); expect(p.pageId).toBe("p1"); expect(p.blockId).toBe("b1")
-    expect(p.data).toEqual({ Nom: "Alice", Email: "a@b.fr", "Téléphone": "0600", Message: "Bonjour" })
+    expect(p.data).toEqual({ Nom: "Alice", "E-mail": "a@b.fr", "Téléphone": "0600", Message: "Bonjour" })
   })
   it("clés inconnues / ownerId / recipient IGNORÉS (jamais dans le payload)", () => {
     const p = buildLeadPayload(m, { name: "A", email: "a@b.fr", ownerId: "hack", recipient: "evil@x.co", secret: "s" }, "p1")
@@ -134,7 +134,7 @@ describe("B09.13 — machine de soumission", () => {
 describe("B09.13 — adapter éditeur (aperçu non soumis)", () => {
   const out = H(createElement(EditorLeadFormAdapter, { model: contactFormModel({ show_phone: "yes" }), idPrefix: "b1", TEXT: "#fff", MUTED: "#999", accent: "#000" }))
   it("rend les champs + labels + bouton, avec mention d'aperçu", () => {
-    expect(out).toContain("Nom"); expect(out).toContain("Email"); expect(out).toContain("Message")
+    expect(out).toContain("Nom"); expect(out).toContain("E-mail"); expect(out).toContain("Message")
     expect(out).toContain("<label"); expect(out).toContain("<button")
     expect(out).toContain(EDITOR_FORM_PREVIEW_NOTICE)
   })

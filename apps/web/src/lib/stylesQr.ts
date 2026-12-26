@@ -123,7 +123,7 @@ export const TYPES_QR: readonly DefinitionTypeQr[] = [
   { k: "text",    label: "Texte",   dynamique: true },
   { k: "contact", label: "Contact", dynamique: false },
   { k: "phone",   label: "Appel",   dynamique: true },
-  { k: "email",   label: "Email",   dynamique: true },
+  { k: "email",   label: "E-mail",   dynamique: true },
   { k: "sms",     label: "SMS",     dynamique: false },
 ]
 

@@ -60,7 +60,7 @@ describe("vague 9 - modeles purs", () => {
     expect(lignesInfo({ r1_value: "40" })).toEqual([])
   })
   it("lignesLegales : ordre fixe des sept champs, vides sautes", () => {
-    expect(CHAMPS_LEGAUX.map(([l]) => l)).toEqual(["Société", "SIRET", "N° TVA", "Siège social", "Capital", "RCS", "Email"])
+    expect(CHAMPS_LEGAUX.map(([l]) => l)).toEqual(["Société", "SIRET", "N° TVA", "Siège social", "Capital", "RCS", "E-mail"])
     expect(CHAMPS_LEGAUX.map(([, k]) => k)).toEqual(["company_name", "siret", "tva", "address", "capital", "rcs", "email"])
     const l = lignesLegales({ email: "a@b.co", company_name: "Acme" })
     expect(l.map(x => x.value)).toEqual(["Acme", "a@b.co"])

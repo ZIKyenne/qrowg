@@ -65,7 +65,7 @@ test.describe("Q09 — les champs du QR par lien portent un nom", () => {
 
     // Les champs vivent derrière les onglets de type : on les parcourt tous.
     const trouves: string[] = []
-    for (const onglet of ["Lien", "Wi-Fi", "Texte", "Contact", "Appel", "Email", "SMS"]) {
+    for (const onglet of ["Lien", "Wi-Fi", "Texte", "Contact", "Appel", "E-mail", "SMS"]) {
       const bouton = page.getByRole("button", { name: new RegExp(`^${onglet}$`, "i") }).first()
       if (await bouton.count()) { await bouton.click().catch(() => {}) }
       for (const nom of ATTENDUS) {
