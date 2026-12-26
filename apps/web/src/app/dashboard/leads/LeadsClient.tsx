@@ -285,7 +285,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
             {filtered.length === 0 && <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "30px" }}>{phraseAucunResultat(query, "Aucun message")}</p>}
           </div>
           {auTelephone && filtered.length > 0 && (
-            <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm" style={{ marginTop: 18, width: "100%" }}>↓ Exporter ces messages (CSV)</button>
+            <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm" style={{ marginTop: 18, width: "100%" }}>↓ Exporter ces messages (tableur)</button>
           )}
           {auTelephone && (() => {
             const l = leads.find(x => x.id === feuilleDe)
@@ -337,8 +337,8 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
         </div>
       )}
       <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-        {tel && <a href={tel} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center" }}><Phone size={15} /> Appeler</a>}
-        {mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center" }}><Mail size={15} /> Écrire</a>}
+        {tel && <a href={tel} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Phone size={15} /> Appeler</a>}
+        {mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Mail size={15} /> Écrire</a>}
         <button onClick={onActions} aria-haspopup="menu" aria-label={`Statut : ${statut.label}. Changer ou supprimer`} className="msg-puce" style={{
           flex: tel || mail ? "0 0 auto" : 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
           background: "transparent", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "0 12px",

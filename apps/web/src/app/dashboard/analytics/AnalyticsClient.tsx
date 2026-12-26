@@ -393,7 +393,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
               )}
             </div>
             <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>
-              {live.evo != null ? `contre hier (${nombreFr(live.ydayN)}) · un client par QR compte une fois` : "hier : rien · un client par QR compte une fois"}
+              {live.evo != null ? `contre hier (${nombreFr(live.ydayN)}) · un même client n'est compté qu'une fois` : "hier : rien · un même client n'est compté qu'une fois"}
             </p>
           </div>
           {/* v859 : plus de tuile « Dernier événement » — l'en-tête le dit déjà (« dernier événement à l'instant ») ; elle laissait un trou dans la grille. */}

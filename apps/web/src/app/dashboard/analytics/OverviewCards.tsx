@@ -229,7 +229,7 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
           })}
         </div>
       )}
-      <span style={{ fontSize: 13, color: T4, lineHeight: 1.5 }}>Vues cumulées depuis la publication de chaque page — indépendantes du filtre de période.</span>
+      <span style={{ fontSize: 13, color: T4, lineHeight: 1.5 }}>Toutes les vues depuis la mise en ligne de chaque page, quelle que soit la période choisie en haut.</span>
     </div>
   )
 }
