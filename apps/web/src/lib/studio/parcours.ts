@@ -134,7 +134,8 @@ export const lienDEtape = (id: string, e: Pick<Etape, "cible"> | null | undefine
 /** Le support à ouvrir en premier, dans l'ordre où on publie. */
 const ORDRE_DE_PUBLICATION = ["story", "post", "carre", "ecran", "affiche", "rappel"] as const
 const FORMAT_DU_SUPPORT: Record<string, FormatId> = { story: "story", post: "post", affiche: "a4", rappel: "rappel", carre: "carre", ecran: "paysage" }
-const OUVRIR: Record<string, string> = { story: "Ouvrir la story", post: "Ouvrir le post", affiche: "Ouvrir l'affiche", rappel: "Ouvrir le rappel", carre: "Ouvrir le post carré", ecran: "Ouvrir l'écran de la salle" }
+// v849 : le geste, pas l'endroit — le calendrier disait « Publier » pour la même annonce.
+const OUVRIR: Record<string, string> = { story: "Publier la story", post: "Publier le post", affiche: "Imprimer l'affiche", rappel: "Publier le rappel", carre: "Publier le post carré", ecran: "Ouvrir l'écran de la salle" }
 
 export type CreationPourEtape = {
   etat: string
@@ -310,10 +311,10 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
   if (!semaine.length) return null
   const soirees = semaine.filter(x => x.c.usage === "soiree").length
   const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
-  // Des SUPPORTS (une annonce en a plusieurs) : on ne compte pas une annonce et ses supports comme une même unité.
-  const aPublier = semaine.flatMap(x => x.c.aFaire).length
+  // v849 : des ANNONCES, comme la liste « À faire » dessous (« 5 visuels » ne se retrouvait nulle part à l'écran).
+  const aPublier = semaine.filter(x => x.c.aFaire.length).length
   const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
-  const parties = [quoi.join(", "), aPublier ? `${supports(aPublier)} à publier` : ""].filter(Boolean)
+  const parties = [quoi.join(", "), aPublier ? `${pluriel(aPublier, "annonce", "annonces")} à publier` : ""].filter(Boolean)
   return parties.length ? `Cette semaine · ${parties.join(" · ")}` : null
 }
 

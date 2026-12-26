@@ -135,7 +135,7 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
               <li key={r.jour + r.style} className="studio-cal__ligne" style={{ borderTop: i ? "1px solid var(--line)" : undefined }}>
                 <span style={{ flex: "1 1 150px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                   <span style={{ fontSize: 14, fontWeight: 600 }}>{r.nom}</span>
-                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{majuscule(jourEcrit(r.jour))} · style « {themeDe(r.style)?.nom ?? r.style} »</span>
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{majuscule(jourEcrit(r.jour))} · un style « {themeDe(r.style)?.nom ?? r.style} » vous attend</span>
                 </span>
                 <ButtonLink href={lienVersCreer({ date: r.jour, nom: r.nom, style: r.style })} size="sm" variant="secondary">Créer l'annonce</ButtonLink>
               </li>

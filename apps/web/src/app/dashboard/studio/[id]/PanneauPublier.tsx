@@ -101,7 +101,7 @@ export function PanneauPublier(c: PublierProps) {
             <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
           )}
           {manquants.length > 0 && depart.actif && (
-            <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
+            <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
               {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
             </Button>
           )}
@@ -110,7 +110,7 @@ export function PanneauPublier(c: PublierProps) {
           )}
           {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
           {prets > 1 && !modifie && !bloque && (
-            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
+            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="secondary" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))} /* v849 : récupérer ce qui est prêt est le but de l'écran — il passe devant « Préparer » */>
               {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
             </ButtonLink>
           )}
@@ -177,7 +177,7 @@ export function PanneauPublier(c: PublierProps) {
                 <span data-ecran-pause={s?.statut === "ecarte" ? "oui" : "non"} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -2 }}>
                   {s?.statut === "ecarte"
                     ? <>Hors de l&apos;écran de la salle.<LienGeste attente={enCours === "support-ecran-a_faire"} onClick={() => support("ecran", "a_faire")}>Remettre sur l&apos;écran</LienGeste></>
-                    : <LienGeste discret attente={enCours === "support-ecran-ecarte"} onClick={() => support("ecran", "ecarte")}>Retirer de l&apos;écran de la salle</LienGeste>}
+                    : <>{/* v849 : dire l'état avant le geste (« Retirer » sans contexte ne se comprenait pas) */}Passe sur l&apos;écran de la salle avec vos annonces publiées.<LienGeste discret attente={enCours === "support-ecran-ecarte"} onClick={() => support("ecran", "ecarte")}>Ne pas l&apos;y montrer</LienGeste></>}
                 </span>
               )}
               {/* C2 : les trois temps du visuel, en clair. Publié (ou écarté), le badge suffit. */}
@@ -186,7 +186,7 @@ export function PanneauPublier(c: PublierProps) {
                 return (
                   <span data-temps={t.faits} aria-label={t.phrase} role="img" style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", fontSize: 13, marginTop: -2 }}>
                     {TEMPS_DU_VISUEL.map((nom, k) => (
-                      <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--ink)" : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
+                      <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--gold, #C9A84C)" /* v849 : l'étape suivante en or, pas en blanc (on la croyait faite) */ : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
                         {k > 0 && <span style={{ color: MUTED, fontWeight: 400 }}>·</span>}
                         {/* v841 : coche (fait), rond (à faire) — des numéros mêlés aux coches se lisaient mal. */}
                         {k < t.faits ? `✓ ${nom}` : `○ ${nom}`}
@@ -239,7 +239,7 @@ export function PanneauPublier(c: PublierProps) {
                         const conseille = echeanceDAnnonceDuCalendrier({ usage: depart.usage, faits: serveur.faits, a_confirmer: serveur.a_confirmer, etat: serveur.etat as Projet["etat"] }, aujourdhui)
                         return conseille ? <span data-annonce-conseillee={conseille}>{conseille === aujourdhui ? "À publier aujourd'hui : la soirée approche." : `Conseillé : à publier le ${jourEcrit(conseille)}, trois jours avant.`}</span> : null
                       })()}
-                      <LienGeste onClick={() => { setJourPrevu(echeanceDeLAnnonce(serveur.faits.date, aujourdhui) ?? aujourdhui); setPrevoir(true) }}>Prévoir pour…</LienGeste>
+                      <LienGeste onClick={() => { setJourPrevu(echeanceDeLAnnonce(serveur.faits.date, aujourdhui) ?? aujourdhui); setPrevoir(true) }}>Choisir le jour de publication…</LienGeste>
                     </>}
                   </span>
                 )

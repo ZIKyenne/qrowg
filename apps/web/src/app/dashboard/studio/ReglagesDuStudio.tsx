@@ -158,7 +158,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
               {c && <div style={{ width: 260, maxWidth: "100%" }}><Triptyque c={c} identite={identite ?? IDENTITE_DEMO} echelle={0.85} /></div>}
               <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: "1 1 200px" }}>
-                <span style={{ fontSize: 15 }}>{c ? <><strong>{c.nom}</strong> <span style={{ color: MUTED }}>· {c.ambiance ?? "aux couleurs de votre page"}</span></> : "Plusieurs styles, choisis annonce par annonce"}</span>
+                <span style={{ fontSize: 15 }}>{c ? <><strong>{c.nom}</strong> <span style={{ color: MUTED }}>· {/* v849 : « Vos couleurs » contredisait « Celles de chaque style » juste dessous */}{c.ambiance && c.ambiance !== "Vos couleurs" ? c.ambiance.toLowerCase() : "sans couleurs à lui : il prend celles de votre page"}</span></> : "Plusieurs styles, choisis annonce par annonce"}</span>
                 <div><Button type="button" size="sm" variant="secondary" onClick={onVoirStyles}>Changer de style</Button></div>
               </div>
             </div>
@@ -210,12 +210,12 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
                     </div>
                   )}
                   {source === "mienne" && <p style={{ ...aide, marginTop: -2 }}>Si elle se lit mal sur un fond, le Studio garde la couleur du style.</p>}
-                  <p style={{ ...aide, marginTop: -2 }}>Le même réglage que « Aux couleurs de ma page » dans l&apos;onglet Styles ; chaque annonce peut changer le sien dans son onglet Style.</p>
+                  <p style={{ ...aide, marginTop: -2 }}>Chaque annonce peut ensuite choisir autrement.</p>
                 </div>
               )
             })()}
             <Switch label="Mon nom sur chaque visuel" checked={m.signer === "oui"} onChange={v => setP({ ...p, marque: { accent: m.accent, couleurs: m.couleurs, ...(v ? { signer: "oui" as const } : {}) } })} />
-            <p style={{ ...aide, marginTop: -4 }}>Votre enseigne et votre compte Instagram écrits en bas de l&apos;image. Désactivé par défaut ; chaque annonce peut aussi le choisir dans son onglet Style.</p>
+            <p style={{ ...aide, marginTop: -4 }}>Votre enseigne et votre compte Instagram écrits en bas de l&apos;image. Chaque annonce peut choisir autrement.</p>
           </div>
         )
       })()}

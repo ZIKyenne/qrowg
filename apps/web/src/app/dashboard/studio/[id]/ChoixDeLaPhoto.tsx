@@ -90,7 +90,7 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
         </p>
       )}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger, #c0392b)" }}>{refus}</p>}
-      {!faits.photo && !proposee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{dePage.length ? "Une photo de votre page, ou une photo de votre téléphone (galerie ou appareil photo)." : "Depuis votre téléphone : galerie ou appareil photo. Sans photo, l'annonce garde une mise en page complète."}</p>}
+      {!faits.photo && !proposee && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{dePage.length ? "Une photo de votre page, ou une des vôtres (téléphone ou ordinateur)." : "Une photo à vous, depuis votre téléphone ou votre ordinateur. Sans photo, l'annonce garde une mise en page complète." /* v849 : « téléphone » s'affichait sur ordinateur */}</p>}
       {faits.photo && !proposee && (() => {
         const place = (places as readonly string[]).includes(faits.photo_place) ? faits.photo_place : placeDuStyle
         const effet = faits.photo_effet === "couleur" || faits.photo_effet === "nb" || faits.photo_effet === "teinte" ? faits.photo_effet : effetDuStyle ?? "couleur"

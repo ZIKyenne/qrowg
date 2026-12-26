@@ -331,7 +331,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
     const exemple = modeleSoiree && modele(modeleSoiree, "soiree") ? modeleSoiree : modelesDeLUsage("soiree")[0].id
     const soireesSansAnnonce = manques.filter(m => m.quoi === "soirees")
     const etapes = [
-      ["Créer une annonce", "Ajoutez une soirée, une fermeture, vos horaires à votre page puis publiez : le Studio la prépare. Ou écrivez-la vous-même."],
+      ["Créer une annonce", "Ajoutez une soirée, une fermeture, vos horaires à votre page puis publiez votre page : le Studio prépare l'annonce. Ou écrivez-la vous-même."],
       ["Choisir son style", "Story, post et affiche A4, à votre style, avec les vraies dates de votre page."],
       ["Publier", "Téléchargez, publiez sur Instagram ou imprimez, puis cochez : le Studio suit ce qui reste à faire."],
     ]

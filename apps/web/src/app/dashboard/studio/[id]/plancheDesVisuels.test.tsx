@@ -140,7 +140,8 @@ describe("L11 — retirer une annonce de l'écran de la salle", () => {
     await monter("pret")
     await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier"))
     const lien = hote.querySelector('[data-ecran-pause="non"] button, [data-ecran-pause="non"] a') as HTMLElement | null
-    expect(lien?.textContent).toMatch(/Retirer de l.écran de la salle/)
+    expect(lien?.textContent).toMatch(/Ne pas l.y montrer/)
+    expect(hote.querySelector('[data-ecran-pause="non"]')?.textContent, "v849 : l'état est dit avant le geste").toMatch(/Passe sur l.écran de la salle/)
     await cliquer(lien!)
     expect(actions.marquerSupport).toHaveBeenCalledWith("s2", "ecran", "ecarte", undefined)
   })

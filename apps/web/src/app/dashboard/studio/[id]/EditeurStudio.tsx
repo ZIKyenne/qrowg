@@ -632,10 +632,10 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       </div>
       {/* UX §4 : relire le visuel ENTIER (au toucher ou au clavier) ; la fermeture rend le focus au bouton. */}
       <span style={{ display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "center" }}>
-        <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog">Agrandir l&apos;aperçu</Button>
-        {formatsDansLOrdre(modeleVu.formats).length > 1 && <Button variant="ghost" size="sm" onClick={() => setPlanche(true)} aria-haspopup="dialog" data-voir-planche>Voir tous les visuels</Button>}
+        <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog" aria-label="Agrandir l'aperçu">{mobile ? "Agrandir" : "Agrandir l'aperçu"}</Button>
+        {formatsDansLOrdre(modeleVu.formats).length > 1 && <Button variant="ghost" size="sm" onClick={() => setPlanche(true)} aria-haspopup="dialog" data-voir-planche aria-label="Voir tous les visuels">{mobile ? "Tous les visuels" : "Voir tous les visuels"}</Button>}
         {/* v846 : les trois gestes de l'aperçu sur UNE ligne, de même allure (un lien souligné en plus, dessous, faisait une troisième façon). */}
-        {FORMATS[format].zoneHaut > 0 && <Button variant="ghost" size="sm" aria-pressed={zones} onClick={() => setZones(z => !z)}>{zones ? "Masquer les zones Instagram" : "Zones Instagram"}</Button>}
+        {FORMATS[format].zoneHaut > 0 && <Button variant="ghost" size="sm" aria-pressed={zones} onClick={() => setZones(z => !z)}>{zones ? (mobile ? "Masquer les zones" : "Masquer les zones Instagram") : (mobile ? "Zones Insta" : "Zones Instagram")}</Button>}
       </span>
       {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}

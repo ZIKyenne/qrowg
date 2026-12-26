@@ -14,6 +14,8 @@ import type { Usage } from "@/lib/studio/changements"
 import { aLeMotDiese, basculerMotDiese, faitsAvecLegende, legendeFinale, LEGENDE_MAX, motsDiese, variantes } from "@/lib/studio/legendePerso"
 
 const PASTILLE = { minHeight: 44, padding: "4px 14px", borderRadius: 999, borderWidth: 1, borderStyle: "solid", borderColor: "var(--line)", background: "transparent", color: "inherit", fontSize: 13, cursor: "pointer" } as const
+/** v849 : l'état « dans la légende » se lit (or, coche). */
+const ACTIVE = { borderColor: "rgba(201,168,76,0.8)", background: "rgba(201,168,76,0.14)", color: "var(--ink)", fontWeight: 600 } as const
 
 export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, onChange }: {
   usage: Usage; faits: Record<string, string>; aConfirmer: readonly string[]; alcool: boolean
@@ -60,12 +62,13 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ fontSize: 13, color: "var(--muted)" }}>Modèle de légende :</span>
-            {departs.map(v => <button key={v.id} type="button" data-variante={v.id} style={PASTILLE} onClick={() => remplacer(v.texte)}>{v.nom}</button>)}
+            {/* v849 : le modèle en cours se voit (on cliquait à l'aveugle) ; modifiée à la main, aucun n'est coché. */}
+            {departs.map(v => { const actif = saisie.trim() === v.texte.trim(); return <button key={v.id} type="button" data-variante={v.id} aria-pressed={actif} style={{ ...PASTILLE, ...(actif ? ACTIVE : {}) }} onClick={() => remplacer(v.texte)}>{actif ? "✓ " : ""}{v.nom}</button> })}
           </div>
           <div role="group" aria-label="Mots-dièse" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             {mots.map(m => {
               const mis = aLeMotDiese(saisie, m)
-              return <button key={m} type="button" aria-pressed={mis} data-mot={m} style={{ ...PASTILLE, ...(mis ? { borderColor: "currentColor", fontWeight: 600 } : {}) }} onClick={() => ecrire(basculerMotDiese(saisie, m))}>{m}</button>
+              return <button key={m} type="button" aria-pressed={mis} data-mot={m} style={{ ...PASTILLE, ...(mis ? ACTIVE : {}) }} onClick={() => ecrire(basculerMotDiese(saisie, m))}><span aria-hidden>{mis ? "✓ " : "+ "}</span>{m}</button>
             })}
           </div>
         </>

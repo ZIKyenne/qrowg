@@ -26,9 +26,9 @@ describe("prochaine étape", () => {
   it("puis les fichiers en échec, puis le rappel du jour, puis le reste à publier", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 2 })).toMatchObject({ action: "Réessayer les 2 fichiers", cible: "echec" })
     expect(prochaineEtape({ etat: "pret", aFaire: supports, echecs: 1 })).toMatchObject({ action: "Réessayer" })
-    expect(prochaineEtape({ etat: "pret", aFaire: supports, rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel", cible: "format:rappel" })
-    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"] })).toEqual({ action: "Ouvrir la story", detail: "2 visuels à publier", ton: "neutral", rang: 6, cible: "format:story" })
-    expect(prochaineEtape({ etat: "pret", aFaire: ["affiche"] })).toMatchObject({ action: "Ouvrir l'affiche", cible: "format:a4" })
+    expect(prochaineEtape({ etat: "pret", aFaire: supports, rappelAujourdhui: true })).toMatchObject({ action: "Publier le rappel", cible: "format:rappel" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post", "story"] })).toEqual({ action: "Publier la story", detail: "2 visuels à publier", ton: "neutral", rang: 6, cible: "format:story" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["affiche"] })).toMatchObject({ action: "Imprimer l'affiche", cible: "format:a4" })
   })
   it("rien à faire : rien n'est inventé", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: [] })).toBeNull()
@@ -175,9 +175,9 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
   const c = (usage: string, faits: Record<string, string>, aFaire: string[] = [], etat = "pret", majLe = "2026-12-01") => ({ usage, faits, aFaire, etat, majLe })
   it("résumé des 7 prochains jours", () => {
     const cs = [c("soiree", { date: "2026-12-12" }, ["story"]), c("soiree", { date: "2026-12-16" }, []), c("soiree", { date: "2026-12-30" }, ["story", "post"]), c("soiree", { date: "2026-12-13" }, ["post"], "ecarte")]
-    expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées · 1 visuel à publier")
+    expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées · 1 annonce à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-30" })], "2026-12-11")).toBeNull()
-    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée · 3 visuels à publier")
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée · 1 annonce à publier")
   })
   it("échéance de l'annonce : J-3, jamais avant aujourd'hui", () => {
     expect(echeanceDeLAnnonce("2026-12-19", "2026-12-11")).toBe("2026-12-16")
@@ -202,7 +202,7 @@ describe("P2.2 — la story d'annonce prévue pour aujourd'hui", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: ["story", "post"], annonceAujourdhui: true })).toMatchObject({ action: "Publier la story aujourd'hui", cible: "format:story", rang: 5 })
     expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], annonceAujourdhui: true })).toMatchObject({ action: "Relire l'annonce" })
     // Déjà publiée : plus rien à rappeler.
-    expect(prochaineEtape({ etat: "pret", aFaire: ["post"], annonceAujourdhui: true })).toMatchObject({ action: "Ouvrir le post" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["post"], annonceAujourdhui: true })).toMatchObject({ action: "Publier le post" })
   })
 })
 
@@ -216,7 +216,7 @@ describe("UX — une raison courte, le geste qui la règle (spec UX §3)", () =>
       .toEqual({ action: "Ouvrir l'affiche mise à jour", detail: "Date changée : sam. 12 déc. → sam. 19 déc.", ton: "warning", rang: 5, cible: "format:a4" })
     expect(prochaineEtape({ etat: "pret", aFaire: ["story"], aRelire: ["story"] })).toMatchObject({ action: "Ouvrir la story mise à jour", detail: "Ancien visuel publié" })
     // Le rappel du jour reste devant ; un blocage aussi.
-    expect(prochaineEtape({ etat: "pret", aFaire: ["rappel", "story"], aRelire: ["story"], rappelAujourdhui: true })).toMatchObject({ action: "Ouvrir le rappel" })
+    expect(prochaineEtape({ etat: "pret", aFaire: ["rappel", "story"], aRelire: ["story"], rappelAujourdhui: true })).toMatchObject({ action: "Publier le rappel" })
     expect(prochaineEtape({ etat: "a_relire", aFaire: ["story"], aRelire: ["story"] })).toMatchObject({ action: "Relire l'annonce" })
   })
 })

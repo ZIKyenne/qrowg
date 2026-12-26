@@ -466,7 +466,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
               {demo ? (
                 <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                  <ButtonLink href="/upgrade?reason=studio">Créer mes annonces avec Multi-sites</ButtonLink>
+                  <ButtonLink href="/upgrade?reason=studio" variant="secondary">Enregistrer et publier : formule Multi-sites</ButtonLink>
                   <span style={{ fontSize: 13, color: MUTED }}>Essai sur un commerce fictif : rien n&apos;est enregistré.</span>
                 </div>
               ) : <div><Button type="submit" loading={enCours === "main"}>Créer l&apos;annonce</Button></div>}
