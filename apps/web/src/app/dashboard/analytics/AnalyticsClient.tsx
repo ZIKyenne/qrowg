@@ -23,6 +23,7 @@ import ScrollDepthPanel from "./ScrollDepthPanel"
 import ConversionFunnelPanel from "./ConversionFunnelPanel"
 import HeatmapPanel from "./HeatmapPanel"
 import SupportPanel from "./SupportPanel"
+import { buildSupportFunnel, phraseDuMeilleurSupport } from "@/lib/supportFunnel"
 import MidiParSupport from "./MidiParSupport"
 import type { BilanDuService } from "@/lib/clientsDuService"
 import { ligneDeRobot } from "@/lib/robots"
@@ -146,6 +147,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
     selectedPage === "all" ? supportQrs : supportQrs.filter(q => q.page_id === selectedPage),
     [supportQrs, selectedPage]
   )
+  const phraseSupport = useMemo(() => phraseDuMeilleurSupport(buildSupportFunnel({ qrs: filteredSupportQrs, scans: filteredScans, views: supportViews, clicks: supportClicks, conversions: supportLeads })), [filteredSupportQrs, filteredScans, supportViews, supportClicks, supportLeads])
 
   const dailyData = useMemo(() => buildDailyData(filteredScans, filteredViews, Date.now(), undefined, period), [filteredScans, filteredViews, period])
   const deviceData = useMemo(() => buildDeviceData(filteredScans), [filteredScans])
@@ -435,6 +437,14 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             </div>
           ))}
         </div>
+        )}
+
+        {/* v863 : le support qui travaille le plus, sans ouvrir l'onglet. */}
+        {!noData && tab === "overview" && phraseSupport && (
+          <p data-meilleur-support style={{ margin: "-8px 0 22px", color: "var(--ink)", fontSize: 14, lineHeight: 1.5 }}>
+            {phraseSupport}{" "}
+            <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "6px 0", color: "var(--accent)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
+          </p>
         )}
 
         {/* Ce qui a été retiré du compte est dit, pas caché. */}

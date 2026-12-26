@@ -54,3 +54,15 @@ describe("buildSupportFunnel", () => {
     expect(t.convRate).toBe(0)     // 0 conv / 1 clic
   })
 })
+
+import { phraseDuMeilleurSupport } from "./supportFunnel"
+describe("v863 — le meilleur support en une phrase", () => {
+  const ligne = (label: string, scans: number) => ({ id: label, shortCode: label, label, scans, views: 0, clicks: 0, conversions: 0, viewRate: null, clickRate: null, convRate: null })
+  it("nomme le support qui apporte le plus de scans, avec sa part", () => {
+    expect(phraseDuMeilleurSupport([ligne("Vitrine", 10), ligne("Table 4", 30), ligne("Flyer", 0)])).toBe("« Table 4 » apporte 75 % de vos scans (30 sur 40).")
+  })
+  it("se tait avec un seul support scanné", () => {
+    expect(phraseDuMeilleurSupport([ligne("Vitrine", 10), ligne("Flyer", 0)])).toBeNull()
+    expect(phraseDuMeilleurSupport([])).toBeNull()
+  })
+})

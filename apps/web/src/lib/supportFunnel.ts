@@ -89,3 +89,18 @@ export function supportTotals(rows: SupportRow[]) {
   )
   return { ...t, viewRate: rate(t.views, t.scans), clickRate: rate(t.clicks, t.views), convRate: rate(t.conversions, t.clicks) }
 }
+
+/**
+ * v863 — Le support qui travaille le plus, en une phrase pour la vue d'ensemble.
+ * L'onglet « Supports » répondait à la question que se pose un patron (« quel QR
+ * marche ? ») mais restait caché derrière un onglet. Rien quand un seul support
+ * a été scanné : « votre seul QR apporte tous vos scans » n'apprend rien.
+ */
+export function phraseDuMeilleurSupport(rows: SupportRow[]): string | null {
+  const scannes = rows.filter(r => r.scans > 0).sort((a, b) => b.scans - a.scans)
+  if (scannes.length < 2) return null
+  const total = scannes.reduce((n, r) => n + r.scans, 0)
+  const [premier] = scannes
+  const part = Math.round((premier.scans / total) * 100)
+  return `« ${premier.label} » apporte ${part} % de vos scans (${premier.scans} sur ${total}).`
+}
