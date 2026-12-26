@@ -264,7 +264,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     theme: T.cocktail,
     blocks: [
       { type: "profile", content: { name: "The Alchemist", tagline: "Cocktails d'auteur · Paris", badge: "🍸 Mixologie" } },
-      { type: "announcement", content: { type: "Information", title: "Happy hour 18h - 20h", message: "Tous les cocktails signature à -30%.", style: "Compact" } },
+      { type: "announcement", content: { type: "Promo", title: "Happy hour 18h - 20h", message: "Tous les cocktails signature à -30%.", style: "Compact" } },
       { type: "menu_section", content: { category: "🍸 Signatures", item1_name: "Smoked Old Fashioned", item1_price: "14€", item1_desc: "Bourbon, fumée de hêtre", item2_name: "Garden Spritz", item2_price: "12€", item2_desc: "Gin, concombre, basilic", item3_name: "Velvet Espresso", item3_price: "13€", item3_desc: "Vodka, café, tonka" } },
       { type: "table_booking", content: { label: "Réserver une table", platform: "Adresse personnalisée" } },
       { type: "timeline", content: { title: "La soirée", layout: "Horizontale", e1_icon: "🍸", e1_date: "18h", e1_title: "Happy hour", e2_icon: "🎧", e2_date: "21h", e2_title: "DJ set", e3_icon: "✨", e3_date: "23h", e3_title: "Ambiance club" } },

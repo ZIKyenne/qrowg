@@ -117,6 +117,10 @@ describe("vague 17 - announcement : la fenetre de dates est enfin visible de l'a
     expect(annonce({ title: "T", type: "Urgent", emoji: "🎉" })!.icone).toBe("🎉")
     expect(annonce({ title: "T", type: "Urgent", color: "#123456" })!.couleur).toBe("#123456")
     expect(annonce({ title: "T", type: "Urgent", color: "rouge" })!.couleur).toBe("#EF4444")
+    // v899 : une Information sans couleur choisie suit la page ; une couleur choisie reste.
+    expect(annonce({ title: "T", type: "Information" })!.couleurDuTheme).toBe(true)
+    expect(annonce({ title: "T", type: "Information", color: "#123456" })!.couleurDuTheme).toBe(false)
+    expect(annonce({ title: "T", type: "Promo" })!.couleurDuTheme).toBe(false)
   })
 })
 

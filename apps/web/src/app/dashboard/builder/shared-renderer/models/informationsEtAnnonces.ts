@@ -72,6 +72,9 @@ export function disponibilite(c: Record<string, any> | null | undefined): Dispon
 
 export type Annonce = {
   icone: string; couleur: string; titre: string; message: string
+  /** v899 : une simple « Information » sans couleur choisie prend la couleur de la page
+   *  (le bleu ciel fixe jurait sur un thème rouge ou violet). */
+  couleurDuTheme: boolean
   cta: { label: string; href: string } | null
   fermable: boolean; compact: boolean; debut: string; fin: string
 }
@@ -87,6 +90,7 @@ export function annonce(c: Record<string, any> | null | undefined): Annonce | nu
   return {
     icone: txt(src.emoji) || meta.icon,
     couleur: /^#[0-9a-fA-F]{6}$/.test(perso) ? perso : meta.color,
+    couleurDuTheme: !/^#[0-9a-fA-F]{6}$/.test(perso) && meta.label === "Information",
     titre, message,
     cta: ctaLabel && href ? { label: ctaLabel, href } : null,
     fermable: txt(src.dismissible) === "Oui",

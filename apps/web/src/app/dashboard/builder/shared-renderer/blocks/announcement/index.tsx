@@ -17,7 +17,8 @@ import { sz, editorCtx, publicCtx, type RenduTexte, type UnifiedCtx, type Editor
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 
 function Vue({ u, c, Texte, blockId }: { u: UnifiedCtx; c: Record<string, any>; Texte: RenduTexte; blockId: string }) {
-  const a = annonce(c)!
+  const brute = annonce(c)!
+  const a = brute.couleurDuTheme && /^#[0-9a-fA-F]{6}$/.test(u.G) ? { ...brute, couleur: u.G } : brute
   const [ferme, setFerme] = useState(false)
   // -1 tant que l'heure n'est pas connue : le serveur et le navigateur rendent
   // alors le meme HTML. La fenetre ne s'applique qu'apres le montage.
