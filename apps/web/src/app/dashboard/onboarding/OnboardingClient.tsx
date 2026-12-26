@@ -113,10 +113,10 @@ export default function OnboardingClient() {
             <Sparkles size={14} /> Création guidée{chosen ? " · étape 2/2" : ""}
           </p>
           <h1 style={{ color: INK, fontSize: "clamp(24px,4.6vw,38px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, margin: "12px 0 12px", textWrap: "balance" }}>
-            {chosen ? <>Votre objectif : <span style={{ color: G }}>{chosen.emoji} {chosen.label.toLowerCase()}</span></> : "Que voulez-vous accomplir ?"}
+            {chosen ? <>Votre objectif : <span style={{ color: G }}>{chosen.emoji} {chosen.label.toLowerCase()}</span></> : "Que voulez-vous faire ?"}
           </h1>
           <p style={{ color: MUT, fontSize: "clamp(14px,2.2vw,16px)", lineHeight: 1.6, margin: 0 }}>
-            {chosen ? "Choisissez votre secteur pour un pré-remplissage plus juste — ou générez sans préciser." : "Choisissez votre objectif — on génère la page, les blocs, le QR et le suivi qui vont avec."}
+            {chosen ? "Choisissez votre type de commerce : la page arrive remplie d'exemples qui vous ressemblent." : "Choisissez ce qui compte le plus : on prépare votre page et son QR."}
           </p>
         </div>
 
@@ -126,13 +126,16 @@ export default function OnboardingClient() {
 
         {/* Étape 1 — objectif */}
         {!chosen && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+          <div className="ob-objectifs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+            {/* Téléphone (26 déc.) : neuf cartes de 165 px faisaient 1 900 px. En ligne — icône à gauche,
+                sans l'accroche qui redisait la description — la liste tient en deux écrans. */}
+            <style>{`@media(max-width:620px){.ob-objectifs{gap:8px!important}.ob-objectif{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:0!important;padding:14px 16px!important}.ob-objectif>.ob-emoji{grid-row:span 2;font-size:26px!important}.ob-objectif>.ob-cta{display:none}}`}</style>
             {OBJECTIVES.map(o => (
-              <button key={o.key} type="button" onClick={() => setChosen(o)} style={{ ...tile, minHeight: 150 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                <span style={{ fontSize: 30, lineHeight: 1 }}>{o.emoji}</span>
+              <button key={o.key} type="button" className="ob-objectif" onClick={() => setChosen(o)} style={{ ...tile, minHeight: 150 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+                <span className="ob-emoji" style={{ fontSize: 30, lineHeight: 1 }}>{o.emoji}</span>
                 <span style={{ color: INK, fontSize: 16.5, fontWeight: 700 }}>{o.label}</span>
                 <span style={{ color: MUT, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{o.desc}</span>
-                <span style={{ color: G, fontSize: 12.5, fontWeight: 700, marginTop: 2 }}>{o.cta} →</span>
+                <span className="ob-cta" style={{ color: G, fontSize: 12.5, fontWeight: 700, marginTop: 2 }}>{o.cta} →</span>
               </button>
             ))}
           </div>
