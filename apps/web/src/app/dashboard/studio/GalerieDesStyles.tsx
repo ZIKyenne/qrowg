@@ -46,6 +46,8 @@ const ambianceDe = (c: Collection) => c.ambiance ?? VOS_COULEURS
 /** v836 (audit) : « Vos couleurs » se confondait avec « Aux couleurs de ma page » ; ce sont les styles qui n'ont pas de couleurs à eux. */
 const libelleAmbiance = (a: string) => (a === VOS_COULEURS ? "Toujours à vos couleurs" : a)
 const FAVORIS = "Favoris"
+/** v853 : les styles choisis pour cette page (saison, actuel, conseillés), ouverts d'abord : 448 styles d'un coup, c'était trop. */
+const CONSEILLES = "Pour vous"
 
 /** L9 : l'étoile d'un style. 44 px au doigt ; pressée = gardé en favori. */
 function EtoileFavori({ c, favori, onBasculer, style }: { c: Collection; favori: boolean; onBasculer: (id: string) => void; style?: React.CSSProperties }) {
@@ -144,10 +146,10 @@ const PAR_PAGE = 24
 export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [], marque, nomDeLaPage }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[]; /** v830 : la marque enregistrée (elle dit si les annonces prennent déjà les couleurs de la page). */ marque?: Marque; /** Le titre de la page dont on montre les couleurs. */ nomDeLaPage?: string }) {
   const router = useRouter()
   const toast = useToast()
-  const [filtre, setFiltreBrut] = useState<string>("Tous")
+  const [filtre, setFiltreBrut] = useState<string | null>(null)
   // Le filtre survit au détail ET au retour sur l'onglet (UX §5 : ne pas l'effacer).
   // Seulement une ambiance qui existe encore : un filtre d'avant un déploiement viderait la grille.
-  useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && (f === FAVORIS || COLLECTIONS.some(c => ambianceDe(c) === f))) setFiltreBrut(f) }, [])
+  useEffect(() => { const f = lire("studio:filtre-styles", "onglet"); if (f && (f === FAVORIS || f === CONSEILLES || f === "Tous" || COLLECTIONS.some(c => ambianceDe(c) === f))) setFiltreBrut(f) }, [])
   const setFiltre = (f: string) => { setFiltreBrut(f); ecrire("studio:filtre-styles", f, "onglet") }
   // v556 : trente-huit styles ne se parcourent plus d'un coup d'œil — on cherche un nom, un métier, une ambiance.
   const [cherche, setCherche] = useState("")
@@ -175,16 +177,20 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   }
   // v842 : un filtre est une AMBIANCE d'au moins deux styles — « à vos couleurs » (une propriété) et les filtres d'un seul style sortent du rail.
   const ambiancesFiltrables = [...new Set(COLLECTIONS.map(ambianceDe))].filter(a => a !== VOS_COULEURS && COLLECTIONS.filter(c => ambianceDe(c) === a).length > 1)
-  const filtreVu = (filtre === FAVORIS && !favoris.length) || (filtre !== FAVORIS && filtre !== "Tous" && !ambiancesFiltrables.includes(filtre)) ? "Tous" : filtre
-  const ambiances = ["Tous", ...(favoris.length ? [FAVORIS] : []), ...ambiancesFiltrables]
-  const conseils = conseiller ? stylesConseilles(identite, indices) : []
+  const conseils = conseiller ? stylesConseilles(identite, indices, 12) : []
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
   // v565 : le style de la fête qui approche passe devant tout le monde, le temps de sa période.
   const saison = useStyleDeSaison()
+  const pourVous = [...new Set([saison?.id, actuel?.id, ...conseils.map(c => c.id)].filter((id): id is string => !!id))].filter(id => COLLECTIONS.some(c => c.id === id))
+  // Une sélection d'au moins quatre styles s'ouvre d'abord ; sinon (démo, page sans indice) tout le catalogue, comme avant.
+  const avecPourVous = pourVous.length >= 4
+  const filtreDemande = filtre ?? (avecPourVous ? CONSEILLES : "Tous")
+  const filtreVu = (filtreDemande === FAVORIS && !favoris.length) || (filtreDemande === CONSEILLES && !avecPourVous) || (filtreDemande !== FAVORIS && filtreDemande !== CONSEILLES && filtreDemande !== "Tous" && !ambiancesFiltrables.includes(filtreDemande)) ? "Tous" : filtreDemande
+  const ambiances = [...(avecPourVous ? [CONSEILLES] : []), "Tous", ...(favoris.length ? [FAVORIS] : []), ...ambiancesFiltrables]
   const rangConseil = (c: Collection) => { if (c.id === saison?.id) return -1; const i = conseils.findIndex(x => x.id === c.id); return i < 0 ? conseils.length : i }
   // Tri stable : les conseillés d'abord (dans l'ordre du conseil), le reste dans l'ordre de la banque.
   // Une recherche parcourt TOUTE la banque (le filtre d'ambiance s'efface le temps qu'elle dure) et donne son propre ordre.
-  const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : filtreVu === FAVORIS ? favorisDevant(COLLECTIONS.filter(c => favoris.includes(c.id)), c => c.id, favoris) : COLLECTIONS.filter(c => filtreVu === "Tous" || ambianceDe(c) === filtreVu)
+  const visibles = enRecherche ? stylesTrouves(cherche, COLLECTIONS) : filtreVu === CONSEILLES ? pourVous.map(id => COLLECTIONS.find(c => c.id === id)).filter((c): c is Collection => !!c) : filtreVu === FAVORIS ? favorisDevant(COLLECTIONS.filter(c => favoris.includes(c.id)), c => c.id, favoris) : COLLECTIONS.filter(c => filtreVu === "Tous" || ambianceDe(c) === filtreVu)
     .map((c, i) => ({ c, i })).sort((a, b) => rangConseil(a.c) - rangConseil(b.c) || a.i - b.i).map(x => x.c)
 
   async function choisir(c: Collection) {
@@ -222,7 +228,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
       )}
       {!enRecherche && <div role="radiogroup" aria-label="Filtrer par ambiance" onKeyDown={auClavierDuChoix(ambiances, filtreVu, setFiltre)} style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none" }}>
         {ambiances.map(a => {
-          const n = a === "Tous" ? COLLECTIONS.length : a === FAVORIS ? favoris.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
+          const n = a === "Tous" ? COLLECTIONS.length : a === CONSEILLES ? pourVous.length : a === FAVORIS ? favoris.length : COLLECTIONS.filter(c => ambianceDe(c) === a).length
           const actif = filtreVu === a
           return (
             <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtreVu, a)} onClick={() => setFiltre(a)}
@@ -281,6 +287,11 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         <div data-voir-plus-styles style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           <span style={{ fontSize: 13, color: MUTED }}>{montres} styles sur {visibles.length}</span>
           <Button variant="secondary" fullWidth={compact} onClick={() => setMontres(n => n + PAR_PAGE)}>Voir {Math.min(PAR_PAGE, visibles.length - montres)} styles de plus</Button>
+        </div>
+      )}
+      {filtreVu === CONSEILLES && !enRecherche && (
+        <div data-tout-le-catalogue style={{ display: "flex", justifyContent: "center" }}>
+          <Button variant="secondary" fullWidth={compact} onClick={() => setFiltre("Tous")}>Voir tout le catalogue ({COLLECTIONS.length} styles)</Button>
         </div>
       )}
       {ouvert && (

@@ -87,3 +87,23 @@ describe("L9 — la galerie", () => {
     expect(ids.slice(0, 2)).toEqual(derniers.map(t => `${t}-soiree`))
   }, 60000)
 })
+
+describe("v853 — « Pour vous » d'abord, le catalogue à un geste", () => {
+  it("une vraie page avec assez de conseils ouvre sa sélection ; « Voir tout le catalogue » montre tout", async () => {
+    const { stylesConseilles } = await import("@/lib/studio/banque/conseil")
+    const identite = { ...IDENTITE, nom: "Pizzeria da Marco" }
+    const n = stylesConseilles(identite, [], 12).length
+    await monter(<GalerieDesStyles identite={identite} peutChoisir conseiller />)
+    if (n < 4) { expect(filtres()[0]?.startsWith("Tous")).toBe(true); return }
+    expect(filtres()[0]).toMatch(/^Pour vous/)
+    expect(hote.querySelector('[aria-label="Filtrer par ambiance"] [aria-checked="true"]')?.textContent).toMatch(/^Pour vous/)
+    expect(cartes().length).toBeLessThanOrEqual(14)
+    await cliquer([...hote.querySelectorAll("button")].find(b => /Voir tout le catalogue/.test(b.textContent ?? "")))
+    expect(hote.querySelector('[aria-label="Filtrer par ambiance"] [aria-checked="true"]')?.textContent).toMatch(/^Tous/)
+    expect(cartes()).toHaveLength(24)
+  })
+  it("la démo (sans conseil) garde tout le catalogue, sans filtre « Pour vous »", async () => {
+    await monter(<GalerieDesStyles identite={IDENTITE} peutChoisir />)
+    expect(filtres().some(f => f?.startsWith("Pour vous"))).toBe(false)
+  })
+})

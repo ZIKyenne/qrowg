@@ -165,6 +165,20 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             </div>
           )
         })()}
+        {/* v853 : rangé sous « Style par défaut » (une carte à part, en bas, doublait ce réglage). */}
+        <details data-style-par-annonce style={{ borderTop: "1px solid var(--line)", paddingTop: 4 }}>
+          <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 44, display: "flex", alignItems: "center" }}>Style et formats, annonce par annonce</summary>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+            {[...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])].map(u => (
+              <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <Select label={LIBELLE_USAGE[u]} value={p.modeles[u]} onChange={e => setP({ ...p, modeles: { ...p.modeles, [u]: e.target.value } })}>
+                  {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
+                </Select>
+                {USAGES_A_LA_MAIN.includes(u) && !USAGES_ACTIFS.includes(u) && formats(u)}
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
 
       {/* L7 : sa marque en un réglage — posée sur chaque annonce neuve, quel que soit le style. */}
@@ -273,20 +287,6 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         })()}
         <p style={aide}>{MODES.filter(m => m !== "auto" || autoOuvert).map(m => <span key={m}><strong style={{ color: "var(--ink)", fontWeight: 600 }}>{LIBELLE_MODE[m]}</strong> : {AIDE_MODE[m]}. </span>)}</p>
       </div>
-
-      <details className="qd-carte" style={{ padding: 14 }}>
-        <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le style de chaque annonce</summary>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
-          {[...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])].map(u => (
-            <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <Select label={LIBELLE_USAGE[u]} value={p.modeles[u]} onChange={e => setP({ ...p, modeles: { ...p.modeles, [u]: e.target.value } })}>
-                {modelesDeLUsage(u).map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}
-              </Select>
-              {USAGES_A_LA_MAIN.includes(u) && !USAGES_ACTIFS.includes(u) && formats(u)}
-            </div>
-          ))}
-        </div>
-      </details>
 
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-alcool">
         <h2 id="r-alcool" style={titre}>Annonces liées à l&apos;alcool</h2>
