@@ -79,26 +79,31 @@ describe("v831 — savoir où l'on est, où l'on va", () => {
     expect(ceQueFaitLeStudio({ envoi: true }).some(t => /e-mail/.test(t))).toBe(true)
   })
 
-  it("le guide ouvre l'onglet de l'étape, dit « vous êtes ici », se masque et se rouvre", async () => {
+  it("le guide est replié par défaut, s'ouvre, mène à l'onglet de l'étape sans prétendre savoir où l'on en est, et retient son état", async () => {
     const aller = vi.fn()
-    await monter(<GuideDuStudio ongletOuvert="modeles" onAller={aller} />)
-    expect(hote.querySelector('[data-etape="2"]')?.getAttribute("aria-current")).toBe("step")
-    expect(hote.querySelector('[data-etape="2"]')?.textContent).toMatch(/vous êtes ici/)
+    await monter(<GuideDuStudio onAller={aller} />)
+    expect(hote.querySelector("[data-guide-studio]"), "replié par défaut").toBeNull()
+    await cliquer(hote.querySelector("[data-guide-rouvrir]"))
+    expect(hote.querySelector("[data-guide-studio]")).toBeTruthy()
+    expect(hote.textContent, "plus de « vous êtes ici » lié à l'onglet (audit : il surlignait Publier sans aucune annonce)").not.toMatch(/vous êtes ici/)
     await cliquer(hote.querySelector('[data-etape="1"]'))
     expect(aller).toHaveBeenCalledWith("creer")
-    await cliquer([...hote.querySelectorAll("button")].find(b => b.textContent === "Tout ce que vous pouvez faire avec le Studio"))
+    await cliquer([...hote.querySelectorAll("button")].find(b => /Tout ce que vous pouvez faire/.test(b.textContent ?? "")))
     expect(hote.querySelectorAll("[data-studio-tout] li").length).toBeGreaterThan(8)
-    await cliquer([...hote.querySelectorAll("button")].find(b => b.textContent === "Masquer le guide"))
+    await monter(<GuideDuStudio onAller={aller} key="2" />)
+    expect(hote.querySelector("[data-guide-studio]"), "ouvert, il le reste").toBeTruthy()
+    await cliquer([...hote.querySelectorAll("button")].find(b => /Replier/.test(b.textContent ?? "")))
     expect(hote.querySelector("[data-guide-studio]")).toBeNull()
-    await monter(<GuideDuStudio ongletOuvert="modeles" onAller={aller} key="2" />)
-    expect(hote.querySelector("[data-guide-studio]"), "masqué, il le reste").toBeNull()
-    await cliquer(hote.querySelector("[data-guide-rouvrir]"))
+  })
+
+  it("la démonstration l'ouvre d'office", async () => {
+    await monter(<GuideDuStudio onAller={() => {}} ouvertParDefaut />)
     expect(hote.querySelector("[data-guide-studio]")).toBeTruthy()
   })
 
   it("dans la démonstration, une étape sans son onglet mène à « Créer »", async () => {
     const aller = vi.fn()
-    await monter(<GuideDuStudio ongletOuvert="creer" onAller={aller} ongletsOuverts={["creer", "modeles"]} />)
+    await monter(<GuideDuStudio onAller={aller} ongletsOuverts={["creer", "modeles"]} ouvertParDefaut />)
     await cliquer(hote.querySelector('[data-etape="3"]'))
     expect(aller).toHaveBeenCalledWith("creer")
   })

@@ -74,7 +74,7 @@ describe("un échec de préparation dit sa cause, et ouvre une issue s'il revien
   it("la cause en clair sous l'échec ; relancé et toujours en échec : « Écrivez-nous »", async () => {
     // TACHES_EXEMPLE porte une préparation en échec, au message brut « Rendu interrompu ».
     await monter()
-    expect(hote.textContent).toContain(`La préparation a échoué, rien n'a été envoyé. ${CAUSE_INCONNUE}`)
+    expect(hote.textContent).toContain(`Échec de la préparation, rien n'a été envoyé. ${CAUSE_INCONNUE}`)
     expect(hote.textContent).not.toMatch(/Rendu interrompu/)
     expect(hote.querySelector("[data-ecrivez-nous]"), "pas au premier échec").toBeNull()
     compteDouble.confirmerProposition.mockResolvedValue({ ok: true })

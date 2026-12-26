@@ -86,12 +86,10 @@ describe("E2 — retrouver une annonce", () => {
   }, 60_000)
 })
 
-describe("v834 — le prochain geste se lit en clair", () => {
-  it("« Prochaine étape » nomme le geste et l'annonce, et mène au même endroit que la première ligne « À faire »", async () => {
+describe("v835 — l'onglet Annonces sans doublons", () => {
+  it("pas de lien « Prochaine étape » : la première ligne « À faire » porte déjà le geste, en doré", async () => {
     await monter(CREATIONS)
-    const lien = hote.querySelector<HTMLAnchorElement>("[data-prochaine-etape]")
-    expect(lien?.textContent).toMatch(/^Prochaine étape : .+ · .+ →$/)
-    const premiere = hote.querySelector<HTMLAnchorElement>('[aria-labelledby="a-faire"] li a[href]')
-    expect(lien?.getAttribute("href")).toBe(premiere?.getAttribute("href"))
+    expect(hote.querySelector("[data-prochaine-etape]")).toBeNull()
+    expect(hote.querySelector('[aria-labelledby="a-faire"] li')).toBeTruthy()
   }, 60_000)
 })

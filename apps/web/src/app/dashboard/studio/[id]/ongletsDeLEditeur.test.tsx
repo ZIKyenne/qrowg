@@ -87,7 +87,7 @@ describe("C3 — un premier usage guidé, en trois phrases", () => {
     localStorage.clear()
     await monter("programme")
     const guide = () => hote.querySelector("[data-guide]")
-    expect(guide()?.textContent).toMatch(/1\. Vérifiez le texte.*2\. Choisissez un style.*3\. Récupérez vos visuels/)
+    expect(guide()?.textContent).toMatch(/1\. Texte.*2\. Style.*3\. Publier : récupérez vos visuels/)
     await cliquer(bouton("Compris"))
     expect(guide()).toBeNull()
     act(() => racine.unmount()); racine = createRoot(hote)

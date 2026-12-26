@@ -26,7 +26,7 @@ import { POLICES_APERCU } from "./polices"
 import { IDENTITE_DEMO } from "./demo"
 import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { GalerieDesStyles, Apercu } from "./GalerieDesStyles"
-import { GuideDuStudio } from "./GuideDuStudio"
+import { GuideDuStudio, ToutCeQueFaitLeStudio } from "./GuideDuStudio"
 import { PHRASE_DES_ONGLETS, type OngletDeLAccueil } from "@/lib/studio/guideDuStudio"
 import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
@@ -183,7 +183,7 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
-        <GuideDuStudio ongletOuvert={onglet === "creer" ? "creer" : "modeles"} onAller={setOnglet} ongletsOuverts={["creer", "modeles"]} />
+        <GuideDuStudio onAller={setOnglet} ongletsOuverts={["creer", "modeles"]} ouvertParDefaut />
         <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
         <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet === "creer" ? "creer" : "modeles"]}</p>
         <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet === "creer" ? "creer" : "modeles")} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -216,7 +216,7 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}
-      <GuideDuStudio ongletOuvert={onglet} onAller={changerOnglet} envoi={!!props.envoiDisponible} />
+      {(props.creations?.length ?? 0) > 0 && <GuideDuStudio onAller={changerOnglet} envoi={!!props.envoiDisponible} />}
       <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Annonces" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Styles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
       {PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil] && <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil]}</p>}
       <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -365,6 +365,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             <Button size="sm" onClick={onCreer}>Créer une annonce maintenant</Button>
             <Button size="sm" variant="ghost" onClick={onStyles}>Voir les styles</Button>
           </div>
+          <ToutCeQueFaitLeStudio envoi={envoiDisponible} />
         </div>
         <figure style={{ margin: "0 auto", display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
           <div aria-hidden style={{ display: "flex", gap: 8, alignItems: "flex-end", padding: 14, background: "rgba(255,255,255,0.035)", borderRadius: 12 }}>
@@ -393,8 +394,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       {semaine && (
         <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600, display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
           {semaine}
-          {/* v834 : le prochain geste dit ce qu'il fait et sur quelle annonce, au lieu d'« Ouvrir la prochaine action ». */}
-          {aFaire[0] && <Link href={lienDEtape(aFaire[0].c.id, aFaire[0].e)} data-prochaine-etape style={{ fontSize: 13, fontWeight: 600, color: "var(--gold, #C9A84C)", minHeight: 44, display: "inline-flex", alignItems: "center" }}>Prochaine étape : {aFaire[0].e!.action.toLowerCase()} · {titreCourt(aFaire[0].c)} →</Link>}
+          
         </p>
       )}
       {aFaire.length > 0 ? (
@@ -428,7 +428,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       )}
       {/* Le suivi d'arrière-plan (préparations après publication) vient APRÈS ce qui se règle d'un geste. */}
       {suivi}
-      {frise.length > 1 && (
+      {/* v835 : la frise répétait « À faire » et le calendrier ; elle ne reste que sans calendrier. */}
+      {frise.length > 1 && !calendrierUtile && (
         <nav aria-labelledby="a-venir" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {/* P1.7 : la frise dit d'abord la prochaine soirée, en clair. */}
           <h2 id="a-venir" style={{ margin: 0, fontSize: 15 }}>À venir{(() => {
@@ -583,7 +584,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
       : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
       : t.statut === "partiel" ? { phrase: `Une partie des visuels n'a pas pu être préparée. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
-      : { phrase: `La préparation a échoué, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
+      : { phrase: `Échec de la préparation, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--danger)" }
   // I4 : une seule annonce pour toute la liste, et elle ne parle que si le compte change —
   // pas une par ligne, relue à chaque actualisation.
   const compte = (f: (t: TacheVue) => boolean) => pertinentes.filter(f).length
@@ -594,7 +595,7 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
   ].filter(([n]) => n > 0).map(([n, etat]) => `${n} ${etat}`).join(" · ")
   return (
     <div role="region" aria-labelledby="apres-publication" className="qd-carte" style={{ padding: 0, overflow: "hidden" }}>
-      <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>{pertinentes.length > 0 && pertinentes.every(t => t.origine === "calendrier") && !suivieEnAttente ? "Le mois prochain approche" : "Après votre publication"}</h2>
+      <h2 id="apres-publication" style={{ margin: 0, padding: "10px 12px 0", fontSize: 15 }}>{pertinentes.length > 0 && pertinentes.every(t => t.origine === "calendrier") && !suivieEnAttente ? "Le mois prochain approche" : "Votre page a changé"}</h2>
       <p role="status" className="sr-only" data-resume-taches>{resume}</p>
       {suivieEnAttente && (
         <p role="status" style={{ margin: 0, padding: "6px 12px 10px", fontSize: 13, color: MUTED }}>

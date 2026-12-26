@@ -782,7 +782,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       {guide && (
         <div role="note" aria-label="Pour commencer" data-guide className="qd-carte" style={{ padding: "6px 12px", display: "flex", gap: "4px 12px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", fontSize: 13 }}>
           <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", gap: "4px 14px", flexWrap: "wrap" }}>
-            <li>1. Vérifiez le texte</li><li>2. Choisissez un style</li><li>3. Récupérez vos visuels</li>
+            <li>1. Texte : vérifiez ce que dit l&apos;annonce</li><li>2. Style : son allure</li><li>3. Publier : récupérez vos visuels</li>
           </ol>
           <LienGeste onClick={fermerLeGuide}>Compris</LienGeste>
         </div>
