@@ -393,7 +393,7 @@ function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, i
       <p style={{ color: "var(--accent)", fontSize: 11, textTransform: "uppercase", letterSpacing: 1.8, margin: "0 0 8px", fontWeight: 700 }}>
         {GROUP_LABEL[step.group] || ""}
       </p>
-      <h2 style={{ color: INK, fontSize: 22, fontWeight: 700, margin: "0 0 6px", lineHeight: 1.3 }}>{step.label}</h2>
+      <h2 id={`q-${step.id}`} style={{ color: INK, fontSize: 22, fontWeight: 700, margin: "0 0 6px", lineHeight: 1.3 }}>{step.label}</h2>
       {step.hint ? <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px", lineHeight: 1.55 }}>{step.hint}</p> : <div style={{ height: 14 }} />}
 
       {step.kind === "group" ? (
@@ -418,14 +418,14 @@ function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, i
             Une ligne par élément · colonnes séparées par un point-virgule — <b style={{ color: INK }}>{step.listFormat}</b>
           </p>
           <textarea
-            ref={inputRef} value={value} rows={7}
+            ref={inputRef} value={value} rows={7} aria-labelledby={`q-${step.id}`}
             onChange={e => onChange(step.id, e.target.value)}
             style={{ ...common, resize: "vertical", lineHeight: 1.6, fontSize: 14 }}
           />
         </>
       ) : step.kind === "textarea" ? (
         <textarea
-          ref={inputRef} value={value} rows={5} placeholder={placeholder}
+          ref={inputRef} value={value} rows={5} placeholder={placeholder} aria-labelledby={`q-${step.id}`}
           onChange={e => onChange(step.id, e.target.value)}
           style={{ ...common, resize: "vertical", lineHeight: 1.6 }}
         />
@@ -433,7 +433,7 @@ function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, i
         <input
           ref={inputRef}
           type={step.kind === "url" ? "url" : step.kind === "tel" ? "tel" : step.kind === "email" ? "email" : "text"}
-          value={value} placeholder={placeholder}
+          value={value} placeholder={placeholder} aria-labelledby={`q-${step.id}`} /* v927 : la question est son nom */
           onChange={e => onChange(step.id, e.target.value)}
           onKeyDown={onKey}
           style={common}
