@@ -102,7 +102,8 @@ export function PanneauPublier(c: PublierProps) {
           const primaireDe = (n: number) => (n === premierAAgir ? etapeDe(n) : null)
           const toutRecupere = ecransDuSupport.every(recupere)
           // Le déclarer publié (ou revenir en arrière).
-          const actionPublie = (doree: boolean) => s && !passee ? (
+          // Fichiers fermés par une vérification : déclarer publié est impossible, le bouton grisé n'est plus montré.
+          const actionPublie = (doree: boolean) => s && !passee && !(bloque && blocage && !modifie && aDeclarer) ? (
             aDeclarer
               ? <Button size="sm" variant={doree ? "primary" : s.a_relire ? "secondary" : "ghost"} {...principale(doree)} disabled={bloque || modifie} loading={enCours === `support-${s.support}-publie`} onClick={() => support(s.support, "publie")}>{s.a_relire ? "J'ai publié la nouvelle version" : f === "a4" || f === "paysage" ? "Marquer comme affiché" : "Marquer comme publié"}</Button>
               : <Button size="sm" variant="ghost" loading={enCours === `support-${s.support}-a_faire`} onClick={() => support(s.support, "a_faire")}>Remettre à publier</Button>
@@ -144,10 +145,9 @@ export function PanneauPublier(c: PublierProps) {
               {s && s.statut === "a_faire" && !passee && (() => {
                 const t = tempsDuVisuel({ prepare: ecransDuSupport.every(n => exportDe(f, n)?.statut === "pret"), recupere: toutRecupere, publie: false })
                 return (
-                  <span data-temps={t.faits} aria-label={t.phrase} role="img" style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", fontSize: 13, marginTop: -2 }}>
+                  <span data-temps={t.faits} aria-label={t.phrase} role="img" style={{ display: "flex", columnGap: 14, rowGap: 4, alignItems: "center", flexWrap: "wrap", fontSize: 13, marginTop: -2 }}>{/* Sans « · » : replié, il restait seul en tête de ligne (26 déc., 320 px). */}
                     {TEMPS_DU_VISUEL.map((nom, k) => (
                       <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--gold, #C9A84C)" /* v849 : l'étape suivante en or, pas en blanc (on la croyait faite) */ : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
-                        {k > 0 && <span style={{ color: MUTED, fontWeight: 400 }}>·</span>}
                         {/* v841 : coche (fait), rond (à faire) — des numéros mêlés aux coches se lisaient mal. */}
                         {k < t.faits ? `✓ ${nom}` : `○ ${nom}`}
                       </span>
@@ -231,8 +231,10 @@ export function PanneauPublier(c: PublierProps) {
                     {ex?.statut === "pret" ? (
                       <>
                         {bloque
+                          // 26 déc. : répétée sur chaque ligne, la vérification se lisait quatre fois. Elle reste
+                          // sur la ligne du format affiché (elle y ramène une fois faite) et en tête du panneau.
                           ? blocage && !modifie
-                            ? <Button size="sm" variant="secondary" onClick={resoudre}>{blocage.action}</Button>
+                            ? actif ? <Button size="sm" variant="secondary" onClick={resoudre}>{blocage.action}</Button> : null
                             : <Button size="sm" variant="secondary" disabled title="Fichiers fermés">Télécharger</Button>
                           : <ButtonLink size="sm" variant={primaire === "telecharger" ? "primary" : "secondary"} {...principale(primaire === "telecharger")} onClick={() => recuperer(f, n)} href={`/api/studio/fichier?projet=${depart.id}&format=${f}&version=${serveur.version}&ecran=${n}${depuis}`}>Télécharger</ButtonLink>}
                         {partageable && !bloque && <Button size="sm" variant={primaire === "partager" ? "primary" : "ghost"} {...principale(primaire === "partager")} loading={enCours === `partage-${f}-${n}`} onClick={() => partager(f, n)}>Partager</Button>}
