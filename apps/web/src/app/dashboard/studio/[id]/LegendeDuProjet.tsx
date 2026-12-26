@@ -51,7 +51,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
           </div>
         </div>
       )}
-      <Textarea aria-labelledby="legende" value={saisie} readOnly={!modifiable} rows={6} maxLength={LEGENDE_MAX} onChange={e => ecrire(e.target.value)} />
+      <Textarea aria-labelledby="legende" value={saisie} readOnly={!modifiable} rows={Math.min(14, Math.max(6, saisie.split("\n").length + 2)) /* v842 : la légende entière, mention sanitaire comprise */} maxLength={LEGENDE_MAX} onChange={e => ecrire(e.target.value)} />
       {modifiable && (
         <>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 13, color: "var(--muted)" }}>

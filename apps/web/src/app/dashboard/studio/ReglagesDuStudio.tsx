@@ -136,7 +136,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             {commerces.map(({ cle, identite: id }) => (
               <li key={cle} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                 <span role="img" style={{ display: "flex", gap: 3 }} aria-label={`Couleurs de la page : ${[...new Set(Object.values(id.couleurs).map(nomDeCouleur))].join(", ")}`}>
-                  {Object.entries(id.couleurs).map(([k, v]) => <span key={k} aria-hidden title={k} style={{ width: 16, height: 16, borderRadius: 4, background: v, border: "1px solid var(--line)" }} />)}
+                  {Object.entries(id.couleurs).map(([k, v]) => <span key={k} aria-hidden title={k} style={{ width: 16, height: 16, borderRadius: 4, background: v, border: "1px solid rgba(244,239,226,0.35)" /* v842 : les nuances quasi noires ne se voyaient pas */ }} />)}
                 </span>
                 <span style={{ fontSize: 14 }}>{id.nom || "Nom à compléter dans le bloc profil"}{id.adresse ? <span style={{ color: MUTED }}> · {id.adresse}</span> : null}</span>
               </li>

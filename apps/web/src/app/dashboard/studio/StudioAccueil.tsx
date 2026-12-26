@@ -360,7 +360,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
             ))}
           </ol>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <Button size="sm" onClick={onCreer}>Créer une annonce maintenant</Button>
+            <Button size="sm" onClick={onCreer}>Créer une annonce</Button>
             <Button size="sm" variant="ghost" onClick={onStyles}>Voir les styles</Button>
           </div>
           <ToutCeQueFaitLeStudio envoi={envoiDisponible} />

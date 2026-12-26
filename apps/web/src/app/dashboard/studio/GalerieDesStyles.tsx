@@ -173,8 +173,10 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     if (r.plein) toast.error(PHRASE_FAVORIS_PLEIN)
     else if (!r.garde) toast.error("Ce navigateur refuse de garder les favoris (navigation privée ?).")
   }
-  const filtreVu = filtre === FAVORIS && !favoris.length ? "Tous" : filtre
-  const ambiances = ["Tous", ...(favoris.length ? [FAVORIS] : []), ...new Set(COLLECTIONS.map(ambianceDe))]
+  // v842 : un filtre est une AMBIANCE d'au moins deux styles — « à vos couleurs » (une propriété) et les filtres d'un seul style sortent du rail.
+  const ambiancesFiltrables = [...new Set(COLLECTIONS.map(ambianceDe))].filter(a => a !== VOS_COULEURS && COLLECTIONS.filter(c => ambianceDe(c) === a).length > 1)
+  const filtreVu = (filtre === FAVORIS && !favoris.length) || (filtre !== FAVORIS && filtre !== "Tous" && !ambiancesFiltrables.includes(filtre)) ? "Tous" : filtre
+  const ambiances = ["Tous", ...(favoris.length ? [FAVORIS] : []), ...ambiancesFiltrables]
   const conseils = conseiller ? stylesConseilles(identite, indices) : []
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
   // v565 : le style de la fête qui approche passe devant tout le monde, le temps de sa période.
@@ -235,14 +237,15 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const estActuel = actuel?.id === c.id
           if (compact) return (
             <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", position: "relative", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
-              <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} style={{ position: "absolute", top: 2, right: 2, zIndex: 1, background: "rgba(0,0,0,0.45)" }} />
+              {/* v842 : l'étoile sous la vignette, à hauteur du nom (posée sur l'affiche, elle en cachait un coin). */}
+              <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} style={{ position: "absolute", bottom: 2, right: 2, zIndex: 1 }} />
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ ...SANS_HABIT, cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
                 <span style={{ display: "flex", justifyContent: "center", padding: "6px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
                   <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} couleursPage={auxCouleursDeLaPage} />
                 </span>
-                <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                <strong style={{ fontSize: 14, paddingRight: 36 }}>{c.nom}</strong>
+                <span style={{ display: "flex", gap: 4, flexWrap: "wrap", paddingRight: 36 }}>
+                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                 </span>
               </button>
             </li>
@@ -262,7 +265,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
