@@ -497,8 +497,11 @@ export default function DashboardClient({
                       {/* Le point médian est un SÉPARATEUR : replié sur une ligne à
                           lui, il n'est plus qu'une puce orpheline en début de ligne.
                           Il disparaît donc quand la ligne se replie (globals.css). */}
-                      <span aria-hidden="true" className="qd-sep">·</span>
-                      <span style={{ color: MUTED, fontSize: 12 }}>{phraseVues(page.total_views)}</span>
+                      {/* v901 : « 0 vue » sur un brouillon ne dit rien (personne ne peut le voir). */}
+                      {pub && <>
+                        <span aria-hidden="true" className="qd-sep">·</span>
+                        <span style={{ color: MUTED, fontSize: 12 }}>{phraseVues(page.total_views)}</span>
+                      </>}
                       {relTime(page.created_at) && <>
                         <span aria-hidden="true" className="qd-sep">·</span>
                         <span style={{ color: MUTED, fontSize: 12 }}>créée {relTime(page.created_at)}</span>
@@ -521,8 +524,9 @@ export default function DashboardClient({
                   {/* Action principale de la ligne : secondaire dans l'écran. Un or
                       plein répété cinq fois ne hiérarchise plus rien. */}
                   <Link href={"/dashboard/builder/" + page.id} className="da-btn-neutral da-btn-neutral--sm qd-btn"
-                    aria-label={`Modifier ${page.title || page.slug}`} style={{ flexShrink: 0 }}>
-                    <Pencil className="da-ic da-ic-edit" size={14} strokeWidth={1.8} />{!isMobile && <span>Modifier</span>}
+                    aria-label={`${pub ? "Modifier" : "Reprendre"} ${page.title || page.slug}`} style={{ flexShrink: 0 }}>
+                    {/* Même mot que dans Mes pages : un brouillon se « reprend ». */}
+                    <Pencil className="da-ic da-ic-edit" size={14} strokeWidth={1.8} />{!isMobile && <span>{pub ? "Modifier" : "Reprendre"}</span>}
                   </Link>
 
                   {/* Le geste du soir à un toucher de l'accueil : « plus de menthe ». */}
