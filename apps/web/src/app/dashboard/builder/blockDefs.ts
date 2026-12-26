@@ -33,7 +33,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   bio: {
-    label: "Bio", description: "Texte de présentation libre",
+    label: "Présentation", description: "Quelques lignes sur vous ou votre maison",
     icon: "✍️", color: "#C9A84C", category: "identity",
     defaultContent: { text: "", align: "center" },
     fields: [
@@ -112,7 +112,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   // ── Commerce ──────────────────────────────────────────────────────────────
   product: {
-    label: "Produit", description: "Fiche produit avec prix et CTA",
+    label: "Produit", description: "Fiche produit avec prix et bouton",
     icon: "📦", color: "#F97316", category: "commerce",
     defaultContent: { description: "", cta_label: "Commander" },
     fields: [
@@ -2313,7 +2313,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   multi_cta: {
-    label: "Multi CTA", description: "Plusieurs actions dans un seul bloc",
+    label: "Boutons d'action", description: "Plusieurs actions dans un seul bloc",
     icon: "⚡", color: "#39FF8F", category: "actions",
     defaultContent: { btn1_icon: "📞", btn2_icon: "💬" },
     fields: [

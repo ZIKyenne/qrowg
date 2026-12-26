@@ -1980,7 +1980,7 @@ export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   image_block:    { hint: "Photo ou illustration", preview: "🖼 Image pleine largeur" },
   video_embed:    { hint: "YouTube, Vimeo, TikTok...", preview: "▶ Lecture directe" },
   gallery:        { hint: "Grille de photos 2x ou 3x", preview: "📷 📷 📷" },
-  product:        { hint: "Fiche produit avec prix et CTA", preview: "Produit · 29€ · [Acheter]" },
+  product:        { hint: "Fiche produit avec prix et bouton", preview: "Produit · 29€ · [Acheter]" },
   pricing:        { hint: "Grille de tarifs / abonnements", preview: "Free · Pro · Business" },
   faq:            { hint: "Questions fréquentes accordéon", preview: "▸ Comment ça marche ?" },
   testimonials:   { hint: "Avis clients avec étoiles", preview: "⭐⭐⭐⭐⭐ 'Excellent !'" },
