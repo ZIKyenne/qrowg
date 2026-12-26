@@ -33,7 +33,7 @@ import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
 import { GererLaCreation } from "./GererLaCreation"
 import { enSerie } from "@/lib/studio/serie"
-import { dupliquerProjet } from "./actions"
+import { dupliquerProjet, confirmerLaDate } from "./actions"
 import { aUneDate, memeJourApres } from "@/lib/studio/gestion"
 import { Repeat } from "lucide-react"
 import { confirmerProposition } from "./actionsDuCompte"
@@ -286,6 +286,25 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const etapes = creations
     .map(c => ({ c, e: prochaineEtape({ etat: c.etat, aConfirmer: c.aConfirmer, aFaire: c.aFaire, aRelire: c.aRelire, changementDeDate: c.changementDeDate, echecs: c.echecs, prets: c.prets, rappelAujourdhui: !!rappelDe(c.id)?.aujourdhui, annonceAujourdhui: !!annonceDe(c.id)?.aujourdhui, annonceDuCalendrier: !!annonceDe(c.id)?.auto, passee: passee(c), photoAAttester: photoAAttester(c.faits) }) }))
   const aFaire = etapes.filter(x => x.e).sort((a, b) => a.e!.rang - b.e!.rang || quand(a.c).localeCompare(quand(b.c)))
+  // v864 : les annonces qui n'attendent QUE la confirmation d'une date lue sur la page (date valide).
+  const datesLues0 = aFaire.filter(x => x.c.etat !== "ecarte" && (x.c.aConfirmer ?? []).some(f => f === "date" || f === "heure") && /^\d{4}-\d{2}-\d{2}$/.test(x.c.faits.date ?? ""))
+  const groupees = datesLues0.length > 1 ? new Set(datesLues0.map(x => x.c.id)) : new Set<string>()
+  // Groupées, elles quittent « À faire » : la même annonce n'apparaît pas deux fois.
+  const aFaireListe = aFaire.filter(x => !groupees.has(x.c.id))
+  const datesLues = datesLues0.length > 1 ? datesLues0.map(x => x.c) : []
+  const confirmerLesDates = async () => {
+    if (enCours) return
+    setEnCours("dates")
+    let faites = 0
+    for (const c of datesLues) {
+      const r = await confirmerLaDate(c.id, c.version).catch(() => null)
+      if (r && r.ok) faites++
+    }
+    setEnCours(null)
+    if (faites === datesLues.length) toast.success(`${faites} dates confirmées`)
+    else toast.error(`${faites} sur ${datesLues.length} dates confirmées : ouvrez les autres annonces pour les vérifier.`)
+    router.refresh()
+  }
   // Les annonces mises de côté ferment la marche, estompées. Les passées ont
   // leur tiroir, la plus récente d'abord : sans lui, chaque soirée finie
   // s'ajouterait à la grille, semaine après semaine.
@@ -398,11 +417,24 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
           
         </p>
       )}
-      {aFaire.length > 0 ? (
+      {datesLues.length > 0 && (
+        // v864 : plusieurs dates lues sur la page, confirmées d'un geste. Chaque date est ÉCRITE
+        // en toutes lettres à côté de son annonce (UX §3 : jamais de confirmation à l'aveugle) ;
+        // la vérification une à une, devant le visuel, reste dans la liste « À faire ».
+        <div role="group" aria-labelledby="dates-lues" data-dates-groupees className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <span id="dates-lues" style={{ fontSize: 14, fontWeight: 600 }}>{datesLues.length} dates lues sur votre page</span>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, display: "flex", flexDirection: "column", gap: 2 }}>
+            {datesLues0.map(({ c, e }) => <li key={c.id}><strong style={{ fontWeight: 600 }}>{c.faits.titre?.trim() || titreCreation(c)}</strong> : {jourEcrit(c.faits.date)}{c.faits.heure ? ` à ${c.faits.heure}` : ""} · <Link href={lienDEtape(c.id, e)} style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>Vérifier</Link></li>)}
+          </ul>
+          <span style={{ fontSize: 13, color: MUTED }}>Si elles sont justes, confirmez-les ensemble. Sinon, « Vérifier » ouvre l&apos;annonce devant son visuel.</span>
+          <div><Button size="sm" variant="primary" loading={enCours === "dates"} disabled={!!enCours} onClick={confirmerLesDates}>{`Confirmer les ${datesLues.length} dates`}</Button></div>
+        </div>
+      )}
+      {aFaireListe.length > 0 ? (
         <div role="region" aria-labelledby="a-faire" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <h2 id="a-faire" style={{ margin: 0, fontSize: 15 }}>À faire <span style={{ color: MUTED, fontWeight: 400 }}>· {aFaire.length}</span></h2>
+          <h2 id="a-faire" style={{ margin: 0, fontSize: 15 }}>À faire <span style={{ color: MUTED, fontWeight: 400 }}>· {aFaireListe.length}</span></h2>
           <ol className="qd-carte" style={{ margin: 0, padding: 0, listStyle: "none" }}>
-            {aFaire.map(({ c, e }, i) => (
+            {aFaireListe.map(({ c, e }, i) => (
               <li key={c.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "8px 12px", borderTop: i ? "1px solid var(--line)" : undefined, flexWrap: "wrap" }}>
                 <Link href={lienDEtape(c.id, e)} tabIndex={-1} aria-hidden style={{ flexShrink: 0, lineHeight: 0 }}>
                   <Vignette modeleId={c.modeleId} usage={c.usage} faits={c.faits} identite={c.identite} retouches={c.retouches} largeur={44} />
@@ -418,14 +450,14 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
                 </span>
                 <span style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto" }}>
                   {/* Un seul bouton : le geste qui règle la raison ; la première ligne seule est dorée. */}
-                  <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 ? "primary" : "secondary"}>{e!.action}</ButtonLink>
+                  <ButtonLink href={lienDEtape(c.id, e)} size="sm" variant={i === 0 && !datesLues.length ? "primary" : "secondary"}>{e!.action}</ButtonLink>
                   {boutonGerer(c)}
                 </span>
               </li>
             ))}
           </ol>
         </div>
-      ) : (
+      ) : datesLues.length ? null : (
         <p role="status" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 14 }}>Tout est à jour : rien à confirmer, rien à publier.</p>
       )}
       {/* Le suivi d'arrière-plan (préparations après publication) vient APRÈS ce qui se règle d'un geste. */}
