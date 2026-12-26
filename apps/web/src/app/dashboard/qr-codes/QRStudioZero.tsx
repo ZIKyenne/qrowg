@@ -666,13 +666,15 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             <section>
               <h3 style={secH}>Forme</h3>
               <p style={miniLabel}>Forme des points</p>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 4 }}>
                 {DOT_STYLES.slice(0, 6).map(d => {
                   const on = (styleConf.dotStyle ?? "square") === d.id
                   const v = verrouDe(userPlan, { type: "module", id: d.id ?? "square" })
                   return <button key={d.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, dotStyle: d.id })))} title={v ? `${d.label} · ${v.nomDuPlan}` : d.label} aria-label={v ? `${d.label} (formule ${v.nomDuPlan})` : d.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuPoint id={d.id ?? "square"} />{v && <Cadenas />}</button>
                 })}
               </div>
+              {/* v913 : certaines vignettes se ressemblent ; le nom du choix est écrit. */}
+              <p style={{ margin: "0 0 10px", fontSize: 12, color: MUTED }}>Choisi : {DOT_STYLES.find(d => (d.id ?? "square") === (styleConf.dotStyle ?? "square"))?.label ?? "Classique"}</p>
               <p style={miniLabel}>Forme des repères (les trois coins)</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {CORNER_STYLE_LIST.map(c => {
@@ -681,6 +683,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   return <button key={c.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, cornerStyle: c.id })))} title={v ? `${c.label} · ${v.nomDuPlan}` : c.label} aria-label={v ? `${c.label} (formule ${v.nomDuPlan})` : c.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuCoin id={c.id ?? "square"} />{v && <Cadenas />}</button>
                 })}
               </div>
+              <p style={{ margin: "4px 0 0", fontSize: 12, color: MUTED }}>Choisi : {CORNER_STYLE_LIST.find(c => (c.id ?? "square") === (styleConf.cornerStyle ?? "square"))?.label ?? "Carré"}</p>
               {/* Style gardé d'avant (formule baissée, modèle appliqué) : dit, pas effacé. */}
               {fermes.length > 0 && <p style={{ margin: "8px 0 0", fontSize: 11.5, color: MUTED, lineHeight: 1.45 }}>Ce QR garde un réglage de la formule {fermes[0].nomDuPlan}. Il reste tel quel ; un nouveau choix se fait parmi les styles de votre formule.</p>}
             </section>

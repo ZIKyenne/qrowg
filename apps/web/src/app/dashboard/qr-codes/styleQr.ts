@@ -49,13 +49,13 @@ export const CORNER_STYLE_LIST: { id: QRStyleConfig["cornerStyle"]; label: strin
   { id:"square",   label:"Carré"   },
   { id:"rounded",  label:"Arrondi" },
   { id:"circle",   label:"Cercle"  },
-  { id:"diamond",  label:"Diamond" },
-  { id:"luxury",   label:"Luxury"  },
+  { id:"diamond",  label:"Losange" },
+  { id:"luxury",   label:"Luxe"    },
   { id:"minimal",  label:"Minimal" },
 ]
 export const GRADIENT_OPTS: { id: QRStyleConfig["gradient"]; label: string }[] = [
   { id:"none",     label:"Aucun"    },
-  { id:"linear",   label:"Lineaire" },
+  { id:"linear",   label:"Linéaire" },
   { id:"radial",   label:"Radial"   },
   { id:"diagonal", label:"Diagonal" },
 ]
