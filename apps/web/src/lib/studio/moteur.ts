@@ -540,7 +540,7 @@ export async function programmesDuCalendrier(admin: Base, now: Date, env: Env, o
  */
 export async function seriesDeLaSemaine(admin: Base, now: Date, opts: { max?: number; fuseau?: string } = {}): Promise<number> {
   const aujourdhui = isoDuJour(dateChezLeCommerce(now, opts.fuseau ?? "Europe/Paris"))
-  const { data, error } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("faits->>serie", SERIE_HEBDO).limit(500)
+  const { data, error } = await admin.from("studio_projets").select(COLONNES_PROJET).eq("faits->>serie", SERIE_HEBDO).order("maj_le", { ascending: false }).limit(500)
   if (error) throw new Error(`séries : ${court(error.message)}`)
   let nees = 0
   const plans = new Map<string, boolean>()

@@ -5,6 +5,7 @@ import { qrDeConfiance } from "@/lib/studio/destination"
 import { annonceARelire, etatDuLien, lireLeLienDApercu } from "@/lib/studio/apercuPartage"
 import { modele, sceneDuProjet, jourEcrit } from "@/lib/studio/modeles"
 import { formatsDansLOrdre } from "@/lib/studio/parcours"
+import { jourDuCommerce } from "@/lib/jourDuCommerce"
 import { FORMATS } from "@/lib/studio/scene"
 import { titreDuProjet } from "@/lib/studio/titres"
 import { signaler } from "@/lib/studio/socle"
@@ -34,7 +35,8 @@ export default async function PageApercu({ searchParams }: { searchParams: Promi
     const visuels = formatsDansLOrdre(m.formats).flatMap(f => {
       try { return [{ nom: FORMATS[f].libelle, scene: sceneDuProjet(m, f, faits, a.identite as never, (a.retouches ?? {}) as never, { aConfirmer: a.a_confirmer ?? [] }) }] } catch { return [] }
     })
-    const fin = new Date(l.expire * 1000).toISOString().slice(0, 10)
+    // Le jour d'expiration chez le commerçant (Europe/Paris), pas sur l'horloge UTC.
+    const fin = jourDuCommerce(l.expire * 1000)
     const nom = String((a.identite as { nom?: string } | null)?.nom ?? "")
     return (
       <Cadre>

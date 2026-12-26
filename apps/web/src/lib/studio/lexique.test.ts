@@ -9,7 +9,7 @@ import { LIBELLE_SUPPORT, SUPPORTS_PAR_FORMAT } from "./projets"
 
 const SRC = join(__dirname, "..", "..")
 // La banque des styles décrit des métiers (« studios de création ») : ce ne sont pas des mots de l'outil.
-const tous = (d: string): string[] => readdirSync(d).flatMap(f => {
+const tous = (d: string): string[] => readdirSync(d).sort().flatMap(f => {
   const p = join(d, f)
   if (statSync(p).isDirectory()) return f === "banque" ? [] : tous(p)
   return /\.tsx?$/.test(f) && !/\.(test|spec)\./.test(f) && f !== "lexique.ts" ? [p] : []

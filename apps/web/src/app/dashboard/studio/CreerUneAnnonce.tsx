@@ -32,6 +32,7 @@ import { ATTESTATION_PHOTO } from "@/lib/studio/projets"
 import Vignette from "@/components/Vignette"
 import type { CreationVue } from "./StudioAccueil"
 import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
+import { propsAnnonce } from "@/lib/annonceAuLecteur"
 
 const MUTED = "var(--muted)"
 
@@ -374,16 +375,16 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
                 </ul>
               )}
               {voirSoirees && soireesLues === "echec" && (
-                <p role="alert" data-lecture-ratee style={{ margin: 0, color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <p {...propsAnnonce("erreur")} data-lecture-ratee style={{ margin: 0, color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   La lecture des soirées de votre page n&apos;a pas abouti.
                   <Button size="sm" variant="secondary" onClick={() => setRelire(n => n + 1)}>Relire</Button>
                   <Button size="sm" variant="ghost" onClick={() => { setSource("main"); setRefus("") }}>J&apos;écris moi-même</Button>
                 </p>
               )}
-              {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
+              {refus && <p {...propsAnnonce("erreur")} style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
               {voirSoirees && soireesLues === "ok" && soirees.length === 0 ? (
                 // F1 : rien à préparer — le bouton doré échouait avec un long message.
-                <div role="status" data-aucune-soiree style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14 }}>
+                <div {...propsAnnonce("info")} data-aucune-soiree style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14 }}>
                   <span>Aucune soirée datée à venir sur votre page.</span>
                   <span style={{ fontSize: 13, color: MUTED }}>Ajoutez-la avec sa date dans votre page puis publiez, ou écrivez l&apos;annonce ici.</span>
                   <div><Button onClick={() => { setSource("main"); setRefus("") }}>J&apos;écris moi-même</Button></div>
@@ -467,7 +468,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {!demo && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Votre page publique ne change pas, et cette annonce ne suivra pas ses publications.</p>}
               {/* v618 : une soirée datée d'hier partait sans un mot dans le tiroir « Passées ». */}
               {!demo && estPassee(usage, faits, aujourdhui) && <p role="status" data-date-passee style={{ margin: 0, color: "var(--warning)", fontSize: 13 }}>Cette date est déjà passée : l&apos;annonce sera rangée avec les annonces passées. Vérifiez la date si elle est à venir.</p>}
-              {refus && <p role="alert" style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
+              {refus && <p {...propsAnnonce("erreur")} style={{ margin: 0, color: "var(--danger)", fontSize: 13 }}>{refus}</p>}
               {demo ? (
                 <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                   <ButtonLink href="/upgrade?reason=studio" variant="secondary">Enregistrer et publier : formule Multi-sites</ButtonLink>

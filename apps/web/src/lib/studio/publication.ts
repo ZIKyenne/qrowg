@@ -310,6 +310,7 @@ export async function purgerCopiesDePublication(admin: Base, maintenant: Date, m
   const { data, error } = await admin.from("studio_publications").select("user_id, projet_id, version, support, ecran")
     .lt("maj_le", new Date(maintenant.getTime() - COPIE_GARDEE_JOURS * jour).toISOString())
     .gt("maj_le", new Date(maintenant.getTime() - FENETRE_DES_COPIES_JOURS * jour).toISOString())
+    .order("maj_le", { ascending: true })
     .limit(max)
   if (error) throw new Error(`copies de publication : ${court(error.message)}`)
   const chemins = [...new Set(((data ?? []) as Parameters<typeof cheminDeLaCopie>[0][]).map(cheminDeLaCopie))]

@@ -50,7 +50,9 @@ export function memeJourApres(date: string, aujourdhui: string): string | null {
   const ref = dateValide(aujourdhui) ? jour(aujourdhui) : jour(date)
   let t = jour(date)
   if (t <= ref) t += Math.ceil((ref - t + 1) / SEMAINE) * SEMAINE
-  return new Date(t).toISOString().slice(0, 10)
+  // Calcul de calendrier pur (minuits UTC d'une date sans heure) : on relit les champs UTC, sans découper un horodatage.
+  const d = new Date(t)
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`
 }
 
 /** Une date du calendrier, écrite AAAA-MM-JJ, qui existe (pas de 31 février). */

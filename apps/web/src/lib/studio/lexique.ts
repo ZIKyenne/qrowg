@@ -7,6 +7,8 @@
 // texte que l'on lit à l'écran : le banc `lexique.test.ts` les cherche dans
 // les fichiers de l'interface du Studio.
 
+import { sansCommentaires } from "../codeSeul"
+
 /** Les mots retirés, chacun avec celui qui le remplace. */
 export const MOTS_RETIRES: readonly { motif: RegExp; dire: string }[] = [
   { motif: /\bcréations?\b/i, dire: "annonce" },
@@ -31,7 +33,8 @@ export const MOTS_RETIRES: readonly { motif: RegExp; dire: string }[] = [
 
 /** Ce qu'un fichier .tsx donne à lire : texte entre balises et chaînes à plusieurs mots, commentaires ôtés. */
 export function textesLisibles(source: string): string[] {
-  const sans = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1").replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+  // Le décommenteur partagé (lib/codeSeul) : un seul pour tout le dépôt.
+  const sans = sansCommentaires(source)
   const out: string[] = []
   for (const m of sans.matchAll(/>([^<>{}]*[A-Za-zÀ-ÿ][^<>{}]*)</g)) {
     const t = m[1].trim()

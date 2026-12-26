@@ -93,6 +93,8 @@ export const COLONNE_DORDRE: Record<string, { colonne: string; ascendant: boolea
   studio_comptes_sociaux: { colonne: "expire_le", ascendant: true },
   // Les versions figées d'une création : la plus récente d'abord (v527).
   studio_versions: { colonne: "version", ascendant: false },
+  // Les copies de publication à purger : la plus ancienne d'abord (la purge est plafonnée).
+  studio_publications: { colonne: "maj_le", ascendant: true },
 }
 
 /** L'ordre à poser sur une lecture de cette table. `null` si on ne la connaît pas. */
