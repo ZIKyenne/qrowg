@@ -5,7 +5,7 @@ export const LIBELLES: Record<string, string> = {
   surtitre: "Titre", etiquette: "Petit titre au-dessus", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
   titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
   prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
-  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Texte libre",
+  effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Ligne en plus",
   citation: "Avis", auteur: "Signé", source: "Où il a été laissé", conditions: "Conditions", pratique: "Infos pratiques",
   fin: "Jusqu'à quand", reglement: "Tirage et règlement", capacite: "Capacité", important: "Ligne mise en avant", precision: "Précision", formule: "Formule",
 }

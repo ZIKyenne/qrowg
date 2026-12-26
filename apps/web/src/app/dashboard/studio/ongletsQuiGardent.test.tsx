@@ -99,7 +99,7 @@ const boutonDe = (id: string, texte: string) => [...zone(id)!.querySelectorAll<H
 const SOIREES = [1, 2, 3].map(i => ({ cle: `s${i}`, titre: `Soirée ${i}`, date: "2026-12-2" + (5 + i), projetId: i === 1 ? "deja" : null }))
 
 describe("« Depuis ma page » dit ce qu'elle a trouvé (v619, F1)", () => {
-  it("aucune soirée datée : la phrase et « Saisir l'annonce » remplacent le bouton qui échouait", async () => {
+  it("aucune soirée datée : la phrase et « J'écris moi-même » remplacent le bouton qui échouait", async () => {
     vi.mocked(compte.soireesDeMaPage).mockResolvedValueOnce({ ok: true, soirees: [] })
     await monter()
     await onglet("Créer")
@@ -185,7 +185,7 @@ describe("un seul sélecteur de page (E5)", () => {
     expect(vi.mocked(compte.soireesDeMaPage).mock.calls.map(c => c[0])).toContain("page-cave")
     expect(zone("creer")!.querySelector("[data-page-lue]")!.textContent).toMatch(/La Cave d'essai/)
     // À la main : « Aux couleurs de », sur la même page ; le changer change l'en-tête.
-    const main = [...zone("creer")!.querySelectorAll<HTMLElement>('[role="radio"]')].find(b => b.textContent === "Saisir l'annonce")!
+    const main = [...zone("creer")!.querySelectorAll<HTMLElement>('[role="radio"]')].find(b => b.textContent === "J'écris moi-même")!
     await act(async () => { main.click() })
     const couleurs = zone("creer")!.querySelector<HTMLSelectElement>("select")!
     expect(couleurs.value).toBe("page-cave")

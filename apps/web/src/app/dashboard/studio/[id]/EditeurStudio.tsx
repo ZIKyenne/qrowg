@@ -459,6 +459,12 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       {!serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
         <Button size="sm" variant="ghost" disabled={modifie || !depart.actif} onClick={() => setQuestionAlcool(true)} aria-haspopup="dialog">Cette annonce concerne de l&apos;alcool</Button>
       )}
+      {/* v838 : la déclaration ne se retire pas ; le bouton disparaissait sans trace — l'état se lit. */}
+      {serveur.alcool && modeleCourant.champs.some(c => c.id === "mention") && (
+        <p role="note" data-alcool-declare style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>
+          <span aria-hidden="true" style={{ color: "var(--success, #3fb950)" }}>✓ </span>Annonce liée à l&apos;alcool : la mention sanitaire figure sur les visuels et dans la légende.
+        </p>
+      )}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>

@@ -44,7 +44,7 @@ export async function creerManuellement(usage: string, modeleId: string, faitsBr
   // K3 : en essai, 14 jours et 3 annonces.
   if (e.essai) { const lu = await lireLEssai(e.admin, e.proprietaire); const refus = lu ? refusDeCreationEnEssai(bilanDeLEssai(lu, new Date())) : null; if (refus) return { ok: false, phrase: refus } }
   if (!USAGES_STUDIO.includes(usage as Usage)) return { ok: false, phrase: "Cet usage n'est pas encore disponible." }
-  if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : utilisez « Depuis ma page »." }
+  if (usage === "programme") return { ok: false, phrase: "Un programme se compose depuis les soirées de votre page : choisissez « Le Studio lit ma page »." }
   const m = modele(modeleId, usage as Usage)
   if (!m) return { ok: false, phrase: "Style introuvable." }
   if (opts.photo && !AVEC_PHOTO.includes(usage as Usage)) return { ok: false, phrase: "Cette annonce ne porte pas de photo." }

@@ -8,8 +8,8 @@ describe("étiquette d'état", () => {
     expect(etiquetteDEtat("a_confirmer", ["date", "heure"]).texte).toBe("Date et heure à vérifier")
   })
   it("un état inconnu ne prétend pas un blocage", () => {
-    expect(etiquetteDEtat("pret")).toEqual({ ton: "success", texte: "Prête" })
-    expect(etiquetteDEtat("nimporte")).toEqual({ ton: "success", texte: "Prête" })
+    expect(etiquetteDEtat("pret")).toEqual({ ton: "success", texte: "Prête à publier" })
+    expect(etiquetteDEtat("nimporte")).toEqual({ ton: "success", texte: "Prête à publier" })
   })
 })
 

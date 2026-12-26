@@ -432,5 +432,8 @@ describe("la déclaration « alcool » dit ce qu'elle entraîne (v614)", () => {
     expect(actions.alcool).toHaveBeenCalledTimes(1)
     expect(actions.alcool.mock.calls[0][1]).toBe(depart.version)
     expect(question(), "fermée une fois déclarée").toBeFalsy()
+    // v838 : le bouton s'en va, l'état reste lisible.
+    expect(bouton("Cette annonce concerne de l'alcool")).toBeFalsy()
+    expect(hote.querySelector("[data-alcool-declare]")?.textContent).toMatch(/mention sanitaire/)
   }, 180_000)
 })

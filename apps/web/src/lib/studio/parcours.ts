@@ -27,7 +27,7 @@ export function etiquetteDEtat(etat: string, aConfirmer: readonly string[] = [],
     case "conflit": return { ton: "warning", texte: "Deux textes différents : choisir" }
     case "source_annulee": return { ton: "danger", texte: "Retirée de la page" }
     case "ecarte": return { ton: "neutral", texte: "Mise de côté" }
-    default: return { ton: "success", texte: "Prête" }
+    default: return { ton: "success", texte: "Prête à publier" } // v838 : « Prête » seul ne disait pas à quoi
   }
 }
 

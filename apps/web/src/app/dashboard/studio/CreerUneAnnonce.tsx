@@ -291,7 +291,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
       <div role="region" aria-labelledby="creer-quoi" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {titreEtape("Que voulez-vous annoncer ?", "creer-quoi")}
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
-            Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
+            Un type connecté garde « J'écris moi-même » à l'étape 2. */}
         <div role="radiogroup" aria-label="Annonce" onKeyDown={auClavierDuChoix(ORDRE_DES_ANNONCES, usage, u => choisir(u as Usage))} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {([["Préparées depuis votre page", ANNONCES.filter(a => a.page)], ["À écrire vous-même", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
           <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -320,7 +320,8 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 360px)", gap: 16, alignItems: "start" }}>
         <div id="creer-annonce" className="qd-carte" style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10, minWidth: 0, scrollMarginTop: 12 }}>
-          {titreEtape(`${sourceEffective === "page" || !annonce.main ? "D'où vient l'annonce ?" : "Votre annonce"} · ${LIBELLE_USAGE[usage]}`)}
+          {/* v838 : la tuile disait déjà « préparée depuis votre page » ; l'interrupteur parle la même langue que les groupes. */}
+          {titreEtape(`${annonce.page && annonce.main && pages.length > 0 ? "Qui remplit ?" : "Votre annonce"} · ${LIBELLE_USAGE[usage]}`)}
           {/* Téléphone : le formulaire d'abord (l'action reste à portée), l'aperçu juste dessous, à un geste. */}
           {compact && apercu && (
             <button type="button" className="da-btn-link" onClick={() => { const el = document.getElementById("apercu-creer"); el?.scrollIntoView({ block: "start", behavior: "smooth" }); el?.focus({ preventScroll: true }) }}
@@ -330,7 +331,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
           )}
           {annonce.page && annonce.main && pages.length > 0 && (
             <div role="radiogroup" aria-label="Source de l'annonce" onKeyDown={auClavierDuChoix(SOURCES, sourceEffective, v => { setSource(v as "page" | "main"); setRefus("") })} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
-              {([["page", "Depuis ma page"], ["main", "Saisir l'annonce"]] as const).map(([v, l]) => (
+              {([["page", "Le Studio lit ma page"], ["main", "J'écris moi-même"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} data-choix-id={v} tabIndex={arretDuChoix(SOURCES, sourceEffective, v)} onClick={() => { setSource(v); setRefus("") }}
                   style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "rgba(201,168,76,0.16)" : "transparent", border: sourceEffective === v ? "1px solid rgba(201,168,76,0.7)" : "1px solid transparent" }}>{l}</button>
               ))}
@@ -375,7 +376,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
                 <div role="status" data-aucune-soiree style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14 }}>
                   <span>Aucune soirée datée à venir sur votre page.</span>
                   <span style={{ fontSize: 13, color: MUTED }}>Ajoutez-la avec sa date dans votre page puis publiez, ou écrivez l&apos;annonce ici.</span>
-                  <div><Button onClick={() => { setSource("main"); setRefus("") }}>Saisir l&apos;annonce</Button></div>
+                  <div><Button onClick={() => { setSource("main"); setRefus("") }}>J&apos;écris moi-même</Button></div>
                 </div>
               ) : voirSoirees && soirees.length > 1 && toutesDemandees ? (
                 <div role="group" aria-label="Préparer toutes les soirées" data-toutes-les-soirees className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
