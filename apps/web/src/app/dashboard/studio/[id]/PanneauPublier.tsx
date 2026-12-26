@@ -160,10 +160,16 @@ export function PanneauPublier(c: PublierProps) {
                 {s?.statut === "publie" && <Badge tone={s.a_relire || serveur.etat === "source_annulee" ? "warning" : "success"}>{serveur.etat === "source_annulee" ? "Publié · à retirer" : s.a_relire ? "Publié · ancienne version" : "Publié"}</Badge>}
                 {s?.statut === "ecarte" && <Badge tone="neutral">Pas publié</Badge>}
                 {/* Choix rare : un lien discret plutôt qu'un troisième bouton par fichier. */}
+                {/* v841 : le geste rare passe dans un « ⋯ » par ligne (le même lien souligné, quatre fois, à droite). */}
                 {s && !passee && s.statut === "a_faire" && (
-                  <LienGeste discret style={{ marginLeft: "auto" }} attente={enCours === `support-${s.support}-ecarte`} onClick={() => support(s.support, "ecarte")}>
-                    Je n'utilise pas ce visuel
-                  </LienGeste>
+                  <details className="studio-plus" style={{ marginLeft: "auto", position: "relative" }}>
+                    <summary aria-label={`Plus d'actions : ${nomDuFormat(f)}`} style={{ listStyle: "none", cursor: "pointer", minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 9, fontSize: 18, color: MUTED }}>⋯</summary>
+                    <div style={{ position: "absolute", right: 0, top: "100%", zIndex: 5, padding: "6px 10px", borderRadius: 9, border: "1px solid var(--line)", background: "var(--surface-2, #121110)", whiteSpace: "nowrap", boxShadow: "0 6px 24px rgba(0,0,0,.45)" }}>
+                      <LienGeste discret attente={enCours === `support-${s.support}-ecarte`} onClick={() => support(s.support, "ecarte")}>
+                        Je n'utilise pas ce visuel
+                      </LienGeste>
+                    </div>
+                  </details>
                 )}
               </div>
               {/* L11 : la boucle de l'écran de la salle prend toute annonce publiée ; ici, celle-ci se met en pause (ou revient). */}
@@ -182,7 +188,8 @@ export function PanneauPublier(c: PublierProps) {
                     {TEMPS_DU_VISUEL.map((nom, k) => (
                       <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--ink)" : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
                         {k > 0 && <span style={{ color: MUTED, fontWeight: 400 }}>·</span>}
-                        {k < t.faits ? `✓ ${nom}` : `${k + 1}. ${nom}`}
+                        {/* v841 : coche (fait), rond (à faire) — des numéros mêlés aux coches se lisaient mal. */}
+                        {k < t.faits ? `✓ ${nom}` : `○ ${nom}`}
                       </span>
                     ))}
                   </span>

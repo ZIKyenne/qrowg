@@ -129,7 +129,7 @@ describe("C2 — les trois temps d'un visuel", () => {
     expect(temps.length).toBeGreaterThan(0)
     expect(temps[0].getAttribute("data-temps")).toBe("1")
     expect(temps[0].getAttribute("aria-label")).toBe("Étape 2 sur 3 : à télécharger")
-    expect(temps[0].textContent).toMatch(/✓ Préparé.*2\. Téléchargé.*3\. Publié/)
+    expect(temps[0].textContent).toMatch(/✓ Préparé.*○ Téléchargé.*○ Publié/)
   })
 })
 

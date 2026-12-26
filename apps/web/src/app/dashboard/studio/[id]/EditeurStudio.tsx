@@ -700,8 +700,11 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
             {rangee.map(({ format: f, largeur }) => (
               <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
                 <button type="button" data-planche-format={f} aria-label={`${FORMATS[f].libelle} : voir en grand`} onClick={() => { setFormat(f); setSelection(null); setPlanche(false); setAgrandi(true) }}
-                  style={{ appearance: "none", border: "none", padding: 0, margin: 0, background: "none", cursor: "zoom-in", borderRadius: 6, overflow: "hidden", boxShadow: "0 6px 24px rgba(0,0,0,0.35)", display: "block" }}>
-                  <RenduScene scene={sceneDuProjet(modeleVu, f, f === "a4" && qrAffiche && local.faits.qr ? { ...local.faits, qr: qrAffiche } : local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={largeur} polices={POLICES_APERCU} />
+                  style={{ appearance: "none", border: "none", padding: 0, margin: 0, background: "none", cursor: "zoom-in", display: "block" }}>
+                  {/* v841 : l'arrondi et l'ombre sur la vignette, pas sur le bouton (une image cliquable n'est pas un bouton dessiné à la main). */}
+                  <span style={{ display: "block", borderRadius: 6, overflow: "hidden", boxShadow: "0 6px 24px rgba(0,0,0,0.35)" }}>
+                    <RenduScene scene={sceneDuProjet(modeleVu, f, f === "a4" && qrAffiche && local.faits.qr ? { ...local.faits, qr: qrAffiche } : local.faits, depart.identite, versModele ? {} : local.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer })} largeur={largeur} polices={POLICES_APERCU} />
+                  </span>
                 </button>
                 <figcaption style={{ fontSize: 13, color: MUTED }}>{FORMATS[f].libelle}{ecransDu(modeleVu, f, local.faits) > 1 ? ` · écran 1/${ecransDu(modeleVu, f, local.faits)}` : ""}</figcaption>
               </figure>
@@ -814,17 +817,21 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
 
   const entete = (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+      {/* v841 : le retour et « Gérer » sur une seule ligne, la page dans la ligne d'état — l'en-tête mobile prenait 370 px. */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
       {/* B2 : le retour attend que tout soit enregistré (useSauvegardeAuto.partirApres). */}
       <Link href="/dashboard/studio" data-retour-studio aria-busy={enDepart || undefined}
         onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}
         style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : "← Studio"}</Link>
+        <Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)} aria-label="Gérer : renommer, dupliquer, versions">
+          <span aria-hidden>⋯ </span>Gérer
+        </Button>
+      </div>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
       <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: MUTED, flexWrap: "wrap" }}>
         <Badge tone={etat.ton}>{etat.texte}</Badge>
-        <span>Style {modeleCourant.nom}{depart.source_type === "manuel" ? " · saisie à la main" : ""}</span>
+        <span>Style {modeleCourant.nom}{depart.source_type === "manuel" ? " · saisie à la main" : ""}{page?.titre ? <> · page <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></> : null}</span>
       </span>
-      {page?.titre && <span style={{ fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{page.titre}</strong></span>}
-      <span><Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)}>Renommer, dupliquer, versions…</Button></span>
       {fenetreDeGestion}
     </div>
   )

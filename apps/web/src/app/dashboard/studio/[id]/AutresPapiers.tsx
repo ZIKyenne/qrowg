@@ -63,7 +63,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
         Qui imprime ?
         {(["moi", "imprimeur"] as const).map(q => (
           <LienGeste key={q} aria-pressed={qui === q} disabled={enCours !== null} onClick={() => { setQui(q); setDit(null) }}
-            style={qui === q ? { color: "var(--ink)", fontWeight: 600, textDecoration: "none" } : { color: "var(--muted)", fontWeight: 400 }}>{q === "moi" ? "Moi" : "Un imprimeur"}</LienGeste>
+            style={{ /* v841 : deux pastilles, le choix actif se voit (deux liens ne le disaient pas) */ textDecoration: "none", padding: "8px 14px", borderRadius: 9, minHeight: 40, ...(qui === q ? { color: "var(--ink)", fontWeight: 600, border: "1px solid rgba(201,168,76,0.7)", background: "rgba(201,168,76,0.12)" } : { color: "var(--muted)", fontWeight: 400, border: "1px solid var(--line)" }) }}>{q === "moi" ? "Moi" : "Un imprimeur"}</LienGeste>
         ))}
       </span>
       {qui === "moi"
