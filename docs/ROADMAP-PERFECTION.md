@@ -621,6 +621,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v849 — Studio : 2e relecture très critique (26 déc.).** Nouveau juge sur 16 captures : moyennes en hausse (écran vide 7,5/10) mais 40 points dont 6 bloquants, tous corrigés : « Style par défaut » cohérent avec le choix de couleurs, résumé de la semaine en annonces (comme « À faire »), actions nommées par le geste (« Publier la story »), légende avec modèle coché et mots-dièse ✓/+, « Télécharger » devant « Préparer », offre de la démo en contour. Plus : écran de la salle qui dit son état, étape suivante en or, libellés courts sous l'aperçu sur téléphone, textes resserrés. Restent : aides « (facultatif) » répétées, en-tête d'aide de l'éditeur, motif unique des réglages de l'onglet Style, options d'impression regroupées.
 
+**v850 — Studio, moins de répétitions.** Une seule phrase « un champ laissé vide n'apparaît pas » en tête du formulaire (`CHAMPS_VIDES`) au lieu de « (facultatif) » et « Laissé vide… » sous chaque champ ; bandeau « 1. Texte · 2. Style · 3. Publier » retiré (doublon des onglets) ; onglet Style : une seule forme de rangée titre + bouton (Affiche « Ouvrir l'A4 », Plus de réglages, Déplacer et redimensionner) ; Publier : options d'impression de l'affiche groupées (`[data-impression]`). Restent de la 2e relecture : hauteur de l'intro mobile, aperçu de Créer sur mobile, pastilles de format de l'accueil, Instagram en double, navigation des Réglages.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
