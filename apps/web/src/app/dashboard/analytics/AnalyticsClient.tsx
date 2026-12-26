@@ -16,7 +16,7 @@ import DevicePanel from "./DevicePanel"
 import ExportPanel from "./ExportPanel"
 import DefinitionsPanel from "./DefinitionsPanel"
 import ReportSubscriptionPanel from "./ReportSubscriptionPanel"
-import { assezPourConclure, conseilLecture, creneauHoraire, evolutionJournaliere, pluriel, titreSynthese, visitesDuJour } from "./lectureHonnete"
+import { assezPourConclure, conseilLecture, evolutionJournaliere, pluriel, titreSynthese, visitesDuJour } from "./lectureHonnete"
 import { buildDailyData, buildDeviceData, buildSourceData, buildScrollFunnel, buildFunnel, buildTapGrid, buildTapsByBlock, countTaps, dansLaPeriode, libellePeriode, PERIODES_JOURS } from "./analyticsAgg"
 import { OverviewChart, TopPagesCard } from "./OverviewCards"
 import ScrollDepthPanel from "./ScrollDepthPanel"
@@ -344,7 +344,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                   {pluriel(totalScans30, "scan")} et {pluriel(totalViews30, "vue")} sur {period} jours
                   {story.topSource ? <>, surtout via <strong style={{ color: "var(--ink)" }}>{story.topSource}</strong></> : null}
                   {story.topDevice ? <> sur <strong style={{ color: "var(--ink)" }}>{story.topDevice}</strong></> : null}
-                  {story.peakHour != null ? <> · pic d&apos;activité <strong style={{ color: "var(--ink)" }}>{creneauHoraire(story.peakHour)}</strong></> : null}.
+                  {/* L'heure de pointe n'est plus redite ici : le conseil juste dessous la donne (26 déc.). */}.
                   {!story.assez ? <> C&apos;est encore trop peu pour en tirer une tendance.</> : null}
                   {/* Deux phrases écrites pour ce paragraphe et qu'aucun écran
                       n'appelait : le fuseau qui compte les jours (v101) et la
@@ -411,7 +411,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: filteredScans.filter(s => Date.now() - new Date(s.scanned_at).getTime() <= period * 864e5).length, color: GOLD, spark: dailyData.map((d: any) => d.scans as number) },
             { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: filteredViews.filter(v => Date.now() - new Date(v.viewed_at).getTime() <= period * 864e5).length, color: "#A7A69F", spark: dailyData.map((d: any) => d.views as number) },
             { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD, spark: undefined as number[] | undefined },
-            { icon: <TrendingUp size={18} />, label: "Total scans", value: profile?.total_scans || 0, color: GOLD, spark: undefined as number[] | undefined },
+            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD, spark: undefined as number[] | undefined },
           ].map((kpi, i) => (
             <div key={i} className="az az-card" style={{
               animationDelay: `${120 + i * 60}ms`,

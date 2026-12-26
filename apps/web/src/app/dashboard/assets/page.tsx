@@ -176,7 +176,7 @@ export default function AssetsPage() {
         <div style={{ textAlign: "center", padding: "56px 0", border: "1px dashed var(--line-strong)", borderRadius: 14 }}>
           <span aria-hidden style={{ display: "inline-flex", color: MUTED, margin: "0 0 10px" }}>{q ? <Search size={28} /> : tab === "image" ? <Images size={28} /> : <FileText size={28} />}</span>
           <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 4px" }}>{q ? "Aucun média ne correspond" : (tab === "image" ? "Aucune image pour l'instant" : "Aucun fichier pour l'instant")}</p>
-          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>{q ? phraseAucunResultat(query, tab === "image" ? "Aucun média" : "Aucun fichier") : "Cliquez sur « Importer » ou glissez-déposez vos fichiers ici."}</p>
+          <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>{q ? phraseAucunResultat(query, tab === "image" ? "Aucun média" : "Aucun fichier") : "Ajoutez vos photos avec « Importer », ou déposez-les ici depuis un ordinateur."}</p>
         </div>
       ) : tab === "image" ? (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>

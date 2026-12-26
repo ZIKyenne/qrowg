@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { SEUIL_INTERPRETATION } from "./lectureHonnete"
+import { SEUIL_INTERPRETATION, conseilLecture, creneauHoraire } from "./lectureHonnete"
 
 // Relevé du 11 septembre, banc d'essai « débutant » (3 scans, 4 vues, 30 jours) :
 // l'écran annonçait « Votre trafic augmente. », « +100 % contre hier (0) »,
@@ -62,8 +62,12 @@ describe("les accords et les créneaux", () => {
     expect(cartes).not.toMatch(/\{g\.(scans|views)\[hover\]\} (scans|vues)/)
   })
   it("l'heure de pic s'écrit en créneau d'une heure", () => {
-    expect(client).toContain("{creneauHoraire(story.peakHour)}")
+    // 26 déc. : le résumé la disait, le conseil juste dessous la redisait.
+    // Elle ne passe plus que par le conseil, qui l'écrit en créneau.
+    expect(client).toContain("heurePic: story.peakHour")
+    expect(client).not.toContain("pic d&apos;activité")
     expect(client).not.toContain("{story.peakHour}h</strong>")
+    expect(conseilLecture(40, { heurePic: 16 })).toContain(creneauHoraire(16))
   })
 })
 
