@@ -203,6 +203,9 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
     toast.success("Toute la carte est de nouveau en vente")
   }
 
+  const fermetureEnLigne = !!fermeture?.message?.trim()
+  const blocFermeture = <FermetureDuCommerce fermeture={fermeture} lienEditeur={`/dashboard/builder/${page.id}`}
+    actions={{ annoncer: (d, f) => actions.fermer(page.id, d, f), rouvrir: () => actions.rouvrir(page.id) }} />
   return (
     <div style={{ maxWidth: 640, margin: "0 auto", padding: "16px 16px 130px" }}>
       <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} kicker="Ma carte" title={page.title || page.slug}
@@ -225,9 +228,9 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
       {/* L'ardoise d'abord : c'est le geste de chaque matin, et il ne dépend pas de la carte. */}
       {!erreur && <ArdoiseDuJour ardoise={ardoise} enLigne={enLigne} ecrire={plats => actions.ardoise(page.id, plats)}
         prixVoisin={rubriques.flatMap(r => r.plats).find(p => p.prix)?.prix ?? ""} />}
-      {!erreur && <FermetureDuCommerce fermeture={fermeture} lienEditeur={`/dashboard/builder/${page.id}`}
-        actions={{ annoncer: (d, f) => actions.fermer(page.id, d, f), rouvrir: () => actions.rouvrir(page.id) }} />}
-      {!erreur && aTraduire && <TraductionDeLaCarte aTraduire={aTraduire} langues={langues} enregistrer={(l, t) => actions.traduire(page.id, l, t)} />}
+      {/* v865 : la carte d'abord. Fermetures et traduction passent SOUS les produits, sauf une
+          fermeture en ligne aujourd'hui : elle reste en haut, c'est elle que voient les clients. */}
+      {!erreur && fermetureEnLigne && blocFermeture}
 
       {erreur ? (
         <p {...propsAnnonce("erreur")} style={{ margin: 0, padding: "14px 16px", borderRadius: 12, border: "1px solid color-mix(in srgb, var(--danger) 40%, transparent)", color: "var(--danger)", fontSize: 14, lineHeight: 1.5 }}>{erreur}</p>
@@ -336,6 +339,12 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
             ))}
           </div>
         </>
+      )}
+      {!erreur && (!fermetureEnLigne || aTraduire) && (
+        <div data-outils-de-la-carte style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {!fermetureEnLigne && blocFermeture}
+          {aTraduire && <TraductionDeLaCarte aTraduire={aTraduire} langues={langues} enregistrer={(l, t) => actions.traduire(page.id, l, t)} />}
+        </div>
       )}
       <p {...propsAnnonce("info")} className="sr-only">{annonce}</p>
     </div>
