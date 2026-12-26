@@ -174,8 +174,8 @@ export default function AssetsPage() {
         </div>
       ) : assets.length === 0 ? (
         <div style={{ textAlign: "center", padding: "56px 0", border: "1px dashed var(--line-strong)", borderRadius: 14 }}>
-          <p style={{ fontSize: 34, margin: "0 0 8px" }}>{q ? "🔍" : tab === "image" ? "🖼️" : "📄"}</p>
-          <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 4px" }}>{q ? "Aucun média ne correspond" : `Aucun ${tab === "image" ? "média image" : "fichier"} pour l'instant`}</p>
+          <span aria-hidden style={{ display: "inline-flex", color: MUTED, margin: "0 0 10px" }}>{q ? <Search size={28} /> : tab === "image" ? <Images size={28} /> : <FileText size={28} />}</span>
+          <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 4px" }}>{q ? "Aucun média ne correspond" : (tab === "image" ? "Aucune image pour l'instant" : "Aucun fichier pour l'instant")}</p>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>{q ? phraseAucunResultat(query, tab === "image" ? "Aucun média" : "Aucun fichier") : "Cliquez sur « Importer » ou glissez-déposez vos fichiers ici."}</p>
         </div>
       ) : tab === "image" ? (

@@ -12,7 +12,7 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { useToast } from "@/components/Toast"
 import { erreurLisible } from "@/lib/erreurLisible"
 import { construireCsv, nomDeFichierCsv, TYPE_CSV } from "@/lib/exportCsv"
-import { detailsDuMessage } from "@/lib/detailsDuMessage"
+import { detailsDuMessage, phraseDuDetail, valeurLisible } from "@/lib/detailsDuMessage"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { phraseAucunResultat } from "@/lib/rechercheSouple"
 import { dateLisible } from "@/lib/jourDuCommerce"
@@ -270,7 +270,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                       {extra.map(([k, v]) => (
                         <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 12 }}>
                           <span style={{ color: MUTED }}>{k}</span>
-                          <span style={{ color: TEXT, fontWeight: 500, textAlign: "right" }}>{String(v)}</span>
+                          <span style={{ color: TEXT, fontWeight: 500, textAlign: "right" }}>{valeurLisible(v)}</span>
                         </div>
                       ))}
                     </div>
@@ -327,7 +327,7 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {extra.map(([k, v]) => (
             <span key={k} style={{ background: "var(--surface-2)", borderRadius: 8, padding: "3px 9px", fontSize: 12.5, color: TEXT }}>
-              <span style={{ color: MUTED }}>{k} </span>{String(v)}
+              {phraseDuDetail(k, v)}
             </span>
           ))}
         </div>
