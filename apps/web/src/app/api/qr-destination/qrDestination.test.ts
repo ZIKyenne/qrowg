@@ -57,7 +57,7 @@ describe("validateDest", () => {
   it("email valide / invalide", () => {
     expect(validateDest("email", "a@b.fr")).toBeNull()
     expect(validateDest("email", "mailto:a@b.fr")).toBeNull()
-    expect(validateDest("email", "pasunemail")).toBe("Email invalide")
+    expect(validateDest("email", "pasunemail")).toBe("E-mail invalide")
   })
   it("phone valide / invalide", () => {
     expect(validateDest("phone", "+33 6 12 34 56")).toBeNull()

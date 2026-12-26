@@ -34,7 +34,7 @@ export function validateDest(type: DestType, value: string): string | null {
       return null
     }
     case "email":
-      return adresseEmailValide(value.replace("mailto:", "")) ? null : "Email invalide"
+      return adresseEmailValide(value.replace("mailto:", "")) ? null : "E-mail invalide"
     case "phone":
       return /^[\d\s\+\-\(\)]{6,20}$/.test(value.replace("tel:", "")) ? null : "Numéro invalide"
     case "whatsapp":

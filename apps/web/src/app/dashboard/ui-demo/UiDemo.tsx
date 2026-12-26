@@ -143,7 +143,7 @@ export default function UiDemoPage() {
       <div style={section}>
         <h2 style={h2}>ActionRow</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 480 }}>
-          <ActionRow icon={<ShieldCheck size={15} />} tone="success" tinted title="Email vérifié" subtitle="emilien@exemple.fr" right={<Badge tone="success">OK</Badge>} />
+          <ActionRow icon={<ShieldCheck size={15} />} tone="success" tinted title="E-mail vérifié" subtitle="emilien@exemple.fr" right={<Badge tone="success">OK</Badge>} />
           <ActionRow icon={<Bell size={15} />} tone="neutral" title="Notifications" subtitle="Gérer les alertes email" right={<ChevronRight size={16} color="var(--muted)" />} onClick={() => {}} />
           <ActionRow icon={<LogOut size={15} />} tone="danger" title="Déconnecter tous les appareils" subtitle="Met fin à toutes les sessions actives" onClick={() => {}} />
         </div>

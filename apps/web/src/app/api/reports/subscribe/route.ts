@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!targetEmail) {
-      return NextResponse.json({ error: "Email introuvable" }, { status: 400 })
+      return NextResponse.json({ error: "E-mail introuvable" }, { status: 400 })
     }
 
     // Upsert l'abonnement

@@ -1986,7 +1986,7 @@ export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   testimonials:   { hint: "Avis clients avec étoiles", preview: "⭐⭐⭐⭐⭐ 'Excellent !'" },
   countdown:      { hint: "Compte à rebours événement", preview: "12j 4h 23m 15s" },
   map_embed:      { hint: "Carte Google Maps intégrée", preview: "📍 12 rue de la Paix, Paris" },
-  contact_form:   { hint: "Formulaire nom + email + message", preview: "Nom · Email · [Envoyer]" },
+  contact_form:   { hint: "Formulaire nom + email + message", preview: "Nom · E-mail · [Envoyer]" },
   stats:          { hint: "Chiffres clés de votre activité", preview: "500+ clients · 98% satisfaction" },
   spotify_embed:  { hint: "Lecteur Spotify intégré", preview: "🎧 Titre · Album · Artiste" },
   latest_release: { hint: "Mise en avant de votre sortie", preview: "🔥 Nouveau single dispo" },

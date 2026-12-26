@@ -14,7 +14,7 @@ import { messageCompromis } from "./motDePasseCompromis"
 
 export const MESSAGES_AUTH = {
   compte_existe: "Cet email a déjà un compte. Connectez-vous.",
-  identifiants: "Email ou mot de passe incorrect.",
+  identifiants: "E-mail ou mot de passe incorrect.",
   email_non_confirme: "Confirmez votre email via le lien reçu par mail.",
   mdp_court: "Le mot de passe doit contenir au moins 6 caractères.",
   email_invalide: "Adresse email invalide.",

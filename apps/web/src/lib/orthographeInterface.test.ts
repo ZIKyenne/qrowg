@@ -30,6 +30,8 @@ const JARGON: [RegExp, string][] = [
   [/\bwebhooks?\b/i, "(fonction inexistante — ne pas annoncer)"],
   [/\bSDK\b/, "(fonction inexistante — ne pas annoncer)"],
   [/\b24h(?![\s/])/, "24 heures"],
+  // 26 déc. : « Email (optionnel) », « Email du compte » à côté de « E-mail » partout ailleurs.
+  [/\bEmail\b/, "E-mail"],
 ]
 
 const EXCLUS = [

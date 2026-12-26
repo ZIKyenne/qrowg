@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   const name = champBorne(b.name, "contactNom")
   if (!name || name.length < 2) return refus("Nom invalide.")
   const email = adresseEmailValide(b.email)?.toLowerCase()
-  if (!email) return refus("Email invalide.")
+  if (!email) return refus("E-mail invalide.")
   // Sur une ligne : le sujet devient un en-tête d'e-mail.
   const subject = champBorne(typeof b.subject === "string" ? b.subject.replace(/\s+/g, " ") : null, "contactSujet")
   if (!subject || subject.length < 3) return refus("Sujet trop court.")

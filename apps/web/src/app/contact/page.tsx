@@ -105,7 +105,7 @@ export default function ContactPage() {
   function validate(): boolean {
     const e: Partial<FormState> = {}
     if (!form.name.trim() || form.name.trim().length < 2) e.name = "Merci d'indiquer votre nom."
-    if (!adresseEmailValide(form.email)) e.email = "Email invalide."
+    if (!adresseEmailValide(form.email)) e.email = "E-mail invalide."
     if (!form.subject) e.subject = "Choisissez un sujet."
     if (!form.message.trim() || form.message.trim().length < 10) e.message = "Message trop court (min. 10 caractères)."
     else if (form.message.trim().length > limite("contactMessage")) e.message = `Message trop long (max. ${limite("contactMessage")} caractères).`
