@@ -133,6 +133,20 @@ describe("C2 — les trois temps d'un visuel", () => {
   })
 })
 
+describe("v857 — Publier : les formats à publier d'abord, les autres repliés", () => {
+  it("les formats suivis sont dehors ; carré, écran, affiche sous « Autres formats », replié, avec le bouton des facultatifs", async () => {
+    await monter("pret")
+    await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tab"]')].find(t => t.textContent?.trim() === "Publier"))
+    const repli = hote.querySelector<HTMLDetailsElement>("[data-autres-formats]")
+    expect(repli, "un repli pour les formats facultatifs").toBeTruthy()
+    expect(repli!.open, "replié tant qu'on regarde un format suivi").toBe(false)
+    expect(repli!.querySelector("summary")?.textContent).toMatch(/Autres formats.*facultatif/)
+    const dehors = [...hote.querySelectorAll("li[data-cible]")].filter(li => !li.closest("[data-autres-formats]")).map(li => li.getAttribute("data-cible"))
+    expect(dehors.length).toBeGreaterThan(0)
+    expect(dehors.some(c => /a4|carre|ecran/.test(c ?? "")), "aucun format facultatif hors du repli").toBe(false)
+  })
+})
+
 describe("L11 — retirer une annonce de l'écran de la salle", () => {
   it("sur la ligne « Écran de la salle » : « Retirer de l'écran de la salle » écarte ce visuel", async () => {
     const actions = vi.mocked(await import("@/app/dashboard/studio/actions"))

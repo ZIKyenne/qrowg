@@ -72,61 +72,12 @@ export function PanneauPublier(c: PublierProps) {
   const libelleManquants = suivisPrets
     ? (manquants.length > 1 ? `Préparer aussi les ${manquants.length} autres fichiers (facultatif)` : "Préparer aussi l'autre fichier (facultatif)")
     : (manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant")
-  const boutonManquants = manquants.length > 0 && depart.actif && (
-    <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
-      {enCours === "manquants" ? "Préparation en cours…" : libelleManquants}
-    </Button>
-  )
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{attenteDeLEnregistrement(!!nonEnregistre, "les fichiers suivront cette nouvelle version")}</p>}
-      {prepa && (
-        <p role="status" data-preparation style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", flexDirection: "column", gap: 4 }}>
-          <span>Préparation des fichiers… {prepa.fait} sur {prepa.total}</span>
-          <span aria-hidden style={{ height: 4, borderRadius: 2, background: "var(--line)", overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: `${Math.round((prepa.fait / prepa.total) * 100)}%`, background: "var(--gold, #C9A84C)", transition: "width .3s" }} /></span>
-        </p>
-      )}
-      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
-      {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
-        <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
-      )}
-      {blocage && !modifie && (
-        <div role="status" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
-          <span style={{ color: "var(--warning)" }}>Les fichiers s&apos;ouvrent après cette vérification.</span>
-          <Button size="sm" onClick={resoudre}>{blocage.action}</Button>
-        </div>
-      )}
-      {suivis.length > 0 && !passee && (
-        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} publié{publies > 1 ? "s" : ""} sur {suivis.length} à publier</strong>{formatsVus.length > suivis.length && <span style={{ color: MUTED }}> · les autres formats sont en option</span>}</>}</span>
-          <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-            <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
-          </span>
-        </div>
-      )}
-      {/* UX §4, v837 : les gestes groupés, ensemble, EN TÊTE — « Tout télécharger » ne se cherche plus au bas d'une longue liste. */}
-      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
-        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
-          {pause && manquants.length > 0 && depart.actif && (
-            <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
-          )}
-          {/* v856 : les fichiers facultatifs passent APRÈS « Télécharger » (l'action utile d'abord). */}
-          {!suivisPrets && boutonManquants}
-          {enEchec.length > 1 && !plusAnnoncee && (
-            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
-          )}
-          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
-          {prets > 1 && !modifie && !bloque && (
-            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="secondary" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))} /* v849 : récupérer ce qui est prêt est le but de l'écran — il passe devant « Préparer » */>
-              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
-            </ButtonLink>
-          )}
-          {suivisPrets && boutonManquants}
-        </div>
-      )}
-      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
-        {formatsVus.map((f, i) => {
+  // Un format « à publier » est suivi (pas écarté) ; s'il n'y en a aucun, tout reste visible comme avant.
+  const estSuivi = (f: FormatId) => { const x = supportDe(f); return !!x && x.statut !== "ecarte" }
+  const principaux = formatsVus.some(estSuivi) ? formatsVus.filter(estSuivi) : formatsVus
+  const autres = formatsVus.filter(f => !principaux.includes(f))
+  const autresOuverts = autres.includes(format)
+  const ligne = (f: FormatId, i: number) => {
           const s = supportDe(f)
           const sur = ecransDu(modeleCourant, f, serveur.faits)
           // UX §4 : sur le support ACTIF (celui de l'aperçu), UNE action dorée — celle de l'étape où il en est :
@@ -317,8 +268,76 @@ export function PanneauPublier(c: PublierProps) {
               </div>
             </li>
           )
-        })}
+  }
+  const boutonManquants = manquants.length > 0 && depart.actif && (
+    <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
+      {enCours === "manquants" ? "Préparation en cours…" : libelleManquants}
+    </Button>
+  )
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{attenteDeLEnregistrement(!!nonEnregistre, "les fichiers suivront cette nouvelle version")}</p>}
+      {prepa && (
+        <p role="status" data-preparation style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", flexDirection: "column", gap: 4 }}>
+          <span>Préparation des fichiers… {prepa.fait} sur {prepa.total}</span>
+          <span aria-hidden style={{ height: 4, borderRadius: 2, background: "var(--line)", overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: `${Math.round((prepa.fait / prepa.total) * 100)}%`, background: "var(--gold, #C9A84C)", transition: "width .3s" }} /></span>
+        </p>
+      )}
+      {passee && <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{depart.usage === "soiree" ? "Cette soirée est passée" : depart.usage === "fermeture" ? "Cette fermeture est terminée" : "Cette période est terminée"} : plus rien à publier. {bloque ? "Ses fichiers n'ont jamais été validés : ils restent fermés." : "Les fichiers restent téléchargeables."}</p>}
+      {(serveur.etat === "source_annulee" || serveur.faits.statut === "annulee" || serveur.faits.statut === "reportee") && supports.some(x => x.statut === "publie") && !passee && (
+        <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Les visuels déjà diffusés restent à retirer.</p>
+      )}
+      {blocage && !modifie && (
+        <div role="status" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13 }}>
+          <span style={{ color: "var(--warning)" }}>Les fichiers s&apos;ouvrent après cette vérification.</span>
+          <Button size="sm" onClick={resoudre}>{blocage.action}</Button>
+        </div>
+      )}
+      {suivis.length > 0 && !passee && (
+        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} publié{publies > 1 ? "s" : ""} sur {suivis.length} à publier</strong>{formatsVus.length > suivis.length && <span style={{ color: MUTED }}> · les autres formats sont en option</span>}</>}</span>
+          <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+            <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
+          </span>
+        </div>
+      )}
+      {/* UX §4, v837 : les gestes groupés, ensemble, EN TÊTE — « Tout télécharger » ne se cherche plus au bas d'une longue liste. */}
+      {((manquants.length > 0 && depart.actif && !(suivisPrets && autres.length)) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
+        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
+          {pause && manquants.length > 0 && depart.actif && (
+            <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
+          )}
+          {/* v856 : les fichiers facultatifs passent APRÈS « Télécharger » (l'action utile d'abord). */}
+          {!suivisPrets && boutonManquants}
+          {enEchec.length > 1 && !plusAnnoncee && (
+            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
+          )}
+          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
+          {prets > 1 && !modifie && !bloque && (
+            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="secondary" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))} /* v849 : récupérer ce qui est prêt est le but de l'écran — il passe devant « Préparer » */>
+              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
+            </ButtonLink>
+          )}
+          {/* v857 : facultatifs prêts à préparer → le bouton vit dans « Autres formats » (sauf s'il n'y a pas de repli). */}
+          {suivisPrets && !autres.length && boutonManquants}
+        </div>
+      )}
+      {/* v857 : les formats à publier d'abord ; les autres (carré, écran, affiche…) repliés — l'onglet faisait 2 700 px. */}
+      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
+        {principaux.map((f, i) => ligne(f, i))}
       </ul>
+      {autres.length > 0 && (
+        <details data-autres-formats open={autresOuverts || undefined} style={{ borderTop: "1px solid var(--line)" }}>
+          <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>
+            <span>Autres formats <span style={{ fontWeight: 400, color: MUTED }}>· {autres.map(nomDuFormat).join(", ")} (facultatif)</span></span>
+          </summary>
+          {suivisPrets && boutonManquants && <div style={{ paddingBottom: 8 }}>{boutonManquants}</div>}
+          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
+            {autres.map((f, i) => ligne(f, i))}
+          </ul>
+        </details>
+      )}
       {legende}
     </div>
   )
