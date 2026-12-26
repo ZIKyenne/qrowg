@@ -629,6 +629,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v854 — Studio, accueil cohérent.** Losange orange (`A_VERIFIER`, même teinte que `.studio-cal__marque--bloque`) pour tout ce qui est à vérifier, liste comme calendrier ; `prochaineEtape` dit pourquoi (« Date lue sur votre page : à confirmer ») ; `resumeDeLaSemaine` sépare « à vérifier » et « à publier ».
 
+**v855 — Studio, fin de la 3e relecture.** Échec de préparation dit en clair (plus de « Cause inconnue » brut), détail du jour du calendrier fermé au téléphone, « ⋯ Renommer, dupliquer… » au lieu de « Gérer », papiers de l'affiche en boutons. La 3e relecture est soldée.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
