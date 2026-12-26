@@ -50,6 +50,10 @@ export function PanneauStyle(p: {
   const fige = p.modifie || !p.actif || p.enCoursPhotoQr
   // La galerie de styles se replie derrière le style actuel ; un essai en cours la garde ouverte.
   const [styles, setStyles] = useState(false)
+  // v832 : les réglages fins (police du titre, nom sur le visuel, couleur principale) se replient sous « Plus de réglages » :
+  // l'onglet montre d'abord l'essentiel (style, couleurs, photo, logo, affiche). Ce qui a été changé reste annoncé, replié.
+  const [plus, setPlus] = useState(false)
+  const modifies = [p.faitsLocaux.police_titre && "police", p.faitsLocaux.signer === "oui" && "nom", p.faitsLocaux.accent && "couleur"].filter(Boolean).length
   const plusieursStyles = modelesDeLUsage(p.usage).length > 1
   const essai = p.versModele ? modele(p.versModele, p.usage) : null
   const theme = themeDe(p.modeleCourant.theme)
@@ -95,7 +99,6 @@ export function PanneauStyle(p: {
           <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent. Les styles proposés plus haut suivent ce choix.</p>
         </div>
       )}
-      <LibertesDuStyle modele={p.modeleCourant} identite={p.identite} faits={p.faitsLocaux} onFaits={p.onFaits} fige={!p.actif || !!p.versModele} />
       {(p.page || p.faits.logo) && (
         <div role="region" aria-labelledby="mp-logo" style={section}>
           <h3 id="mp-logo" style={{ margin: 0, fontSize: 14 }}>Logo <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
@@ -131,6 +134,15 @@ export function PanneauStyle(p: {
         </div>
       ))}
       {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{attenteDeLEnregistrement(!!p.nonEnregistre, "la photo, le QR et le fond se débloquent")}</p>}
+
+      <div role="region" aria-labelledby="mp-plus-titre" style={section}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+          <h3 id="mp-plus-titre" style={{ margin: 0, fontSize: 14 }}>Plus de réglages <span style={{ fontWeight: 400, color: MUTED }}>· {modifies ? `${modifies} modifié${modifies > 1 ? "s" : ""}` : "facultatif"}</span></h3>
+          <Button size="sm" variant="ghost" data-plus-de-reglages aria-expanded={plus} aria-controls="mp-plus" onClick={() => setPlus(v => !v)}>{plus ? "Replier" : "Ouvrir"}</Button>
+        </div>
+        {!plus && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Police du titre, nom sur le visuel, couleur principale.</p>}
+        {plus && <div id="mp-plus" style={{ display: "flex", flexDirection: "column", gap: 14 }}><LibertesDuStyle modele={p.modeleCourant} identite={p.identite} faits={p.faitsLocaux} onFaits={p.onFaits} fige={!p.actif || !!p.versModele} /></div>}
+      </div>
 
       <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
         retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />

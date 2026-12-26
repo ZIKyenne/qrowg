@@ -154,3 +154,29 @@ describe("D2 — toucher l'aperçu ne fait plus sauter la page", () => {
     expect((document.activeElement as HTMLElement | null)?.dataset.champ).toBe(texte!.dataset.element)
   })
 })
+
+describe("v831-832 — l'onglet Style montre d'abord l'essentiel, et chaque onglet mène au suivant", () => {
+  const onglet = (nom: string) => [...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].find(b => b.textContent?.trim() === nom)
+  it("les onglets suivent l'ordre des étapes, et « Étape suivante » mène de Texte à Style puis à Publier", async () => {
+    await monter("pret")
+    expect([...hote.querySelectorAll('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].map(t => t.textContent?.trim())).toEqual(["Texte", "Style", "Publier"])
+    await cliquer(onglet("Texte"))
+    expect(hote.querySelector("[data-sert-onglet]")?.textContent).toMatch(/Ce que dit l'annonce/)
+    await cliquer(bouton(/Étape suivante : le style/))
+    expect(onglet("Style")?.getAttribute("aria-selected")).toBe("true")
+    await cliquer(bouton(/Étape suivante : publier/))
+    expect(onglet("Publier")?.getAttribute("aria-selected")).toBe("true")
+    expect(hote.querySelector("[data-etape-suivante]"), "Publier est la dernière étape").toBeNull()
+  })
+  it("police, nom et couleur principale se replient sous « Plus de réglages », qui dit ce qui a été changé", async () => {
+    const c = casDeLEditeur("pret")
+    const projet = { ...c.projet, faits: { ...c.projet.faits, accent: "#C8102E" } }
+    await act(async () => { racine.render(<ToastProvider><EditeurStudio projet={projet} exports={c.exports} supports={c.supports} page={c.page} aujourdhui={JOUR_DU_BANC} /></ToastProvider>) })
+    await attendre()
+    await cliquer(onglet("Style"))
+    expect(hote.querySelector('[data-liberte="police"]')).toBeNull()
+    expect(hote.querySelector("#mp-plus-titre")?.textContent).toMatch(/1 modifié/)
+    await cliquer(hote.querySelector<HTMLElement>("[data-plus-de-reglages]")!)
+    expect(hote.querySelector('[data-liberte="police"]')).toBeTruthy()
+  })
+})
