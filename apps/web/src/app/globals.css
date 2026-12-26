@@ -888,7 +888,8 @@ a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
 .studio-recherche:focus-visible, .studio-pastille:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
 .studio-cal__jour--hors { visibility: hidden; }
 .studio-cal__jour--passe .studio-cal__numero { color: var(--muted); }
-.studio-cal__jour--auj .studio-cal__numero { color: var(--gold, #C9A84C); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* v851 : aujourd'hui dans une pastille dorée (le soulignement passait inaperçu) */
+.studio-cal__jour--auj .studio-cal__numero { color: #14110A; background: var(--gold, #C9A84C); font-weight: 700; border-radius: 99px; min-width: 24px; height: 24px; padding: 0 4px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
 /* v839 : aujourd'hui = numéro doré souligné ; le jour choisi = cadre ivoire (les deux étaient dorés). */
 .studio-cal__jour--choisi, button.studio-cal__jour.studio-cal__jour--choisi { border-color: rgba(244,239,226,.8); background: rgba(255,255,255,.09); }
 .studio-cal__numero { line-height: 1; }

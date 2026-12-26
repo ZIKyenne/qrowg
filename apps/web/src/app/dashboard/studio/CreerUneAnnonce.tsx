@@ -179,7 +179,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
     saisies.current[usage] = faits
     setUsage(u); setModeleId(modeleDe(u)); setFaits(saisies.current[u] ?? depart(u)); setRefus(""); setStyleOuvert(false)
     // Le début du formulaire, s'il est hors de vue — sans focus (le clavier ne s'ouvre pas tout seul).
-    if (compact) requestAnimationFrame(() => document.getElementById("creer-annonce")?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
+    if (compact) requestAnimationFrame(() => document.getElementById("creer-annonce")?.scrollIntoView({ block: "start", behavior: "smooth" }))
   }
   const m = modele(modeleId, usage)
   const sansPage = !demo && !pages.length

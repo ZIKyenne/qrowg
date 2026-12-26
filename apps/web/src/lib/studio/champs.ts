@@ -69,7 +69,7 @@ const CHAMPS_FERMETURE: Champ[] = [
 
 const AIDE_PAGE = "Repris de votre page. Modifié ici, il ne change que cette annonce : pour que la page suive, corrigez-la puis publiez."
 const CHAMPS_SOIREE: Champ[] = [
-  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "Devient « Annulée » ou « Reportée » si la soirée est annulée ou reportée.", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "« Soirée », « Concert », « Karaoké »… Devient « Annulée » ou « Reportée » si besoin.", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom de la soirée", type: "texte", aide: AIDE_PAGE, max: limite("studioNom") },
   { id: "date", libelle: "Date", type: "date", facultatif: true, max: 10 },
   { id: "heure", libelle: "Heure", type: "texte", facultatif: true, max: limite("studioTitre") },

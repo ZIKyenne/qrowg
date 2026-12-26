@@ -66,6 +66,12 @@ export type PublierProps = {
 
 export function PanneauPublier(c: PublierProps) {
   const { serveur, depart, enCours, pause, modifie, nonEnregistre, passee, bloque, prepa, plusAnnoncee, aujourdhui, publies, prets, suivis, manquants, blocage, support, setSelection, setPrevoir, setJourPrevu, setFormat, recuperer, produire, jourPrevu, format, exportDe, enEchec, depuis, resoudre, rappelerDansLAgenda, prevoirStory, partageable, modeleCourant, bloquantsDe, supports, supportDe, repliPartage, relancerTout, recuperes, prevoir, preparerManquants, photoEtQr, partager, legende, formatsVus, ecartsPublies, attendus, exports } = c
+  // v851 : « manquants » laissait croire qu'il fallait ces fichiers pour publier. Quand tout ce qui est à publier est prêt,
+  // le reste est dit pour ce qu'il est : d'autres formats, en option.
+  const suivisPrets = suivis.length > 0 && manquants.every(m => { const x = supportDe(m.f); return !x || x.statut === "ecarte" })
+  const libelleManquants = suivisPrets
+    ? (manquants.length > 1 ? `Préparer aussi les ${manquants.length} autres fichiers (facultatif)` : "Préparer aussi l'autre fichier (facultatif)")
+    : (manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant")
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{attenteDeLEnregistrement(!!nonEnregistre, "les fichiers suivront cette nouvelle version")}</p>}
@@ -102,7 +108,7 @@ export function PanneauPublier(c: PublierProps) {
           )}
           {manquants.length > 0 && depart.actif && (
             <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
-              {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
+              {enCours === "manquants" ? "Préparation en cours…" : libelleManquants}
             </Button>
           )}
           {enEchec.length > 1 && !plusAnnoncee && (

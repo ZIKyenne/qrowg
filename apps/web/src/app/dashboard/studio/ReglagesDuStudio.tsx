@@ -121,7 +121,8 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   return (
     <form onSubmit={enregistrer} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 1040 }}>
       {/* v833 : un sommaire — la page des réglages est longue ; on voit d'un coup d'œil ce qu'elle contient et on y saute. */}
-      <nav aria-label="Sommaire des réglages" data-sommaire-reglages style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", fontSize: 13 }}>
+      {/* v851 : au téléphone, une seule rangée qui défile (elle prenait trois lignes avant la première section). */}
+      <nav aria-label="Sommaire des réglages" data-sommaire-reglages style={{ display: "flex", gap: 8, flexWrap: etroit ? "nowrap" : "wrap", overflowX: etroit ? "auto" : undefined, scrollbarWidth: "none", alignItems: "center", fontSize: 13, whiteSpace: "nowrap", margin: etroit ? "0 -16px" : undefined, padding: etroit ? "0 16px" : undefined, maskImage: etroit ? "linear-gradient(to right, #000 85%, transparent)" : undefined, WebkitMaskImage: etroit ? "linear-gradient(to right, #000 85%, transparent)" : undefined }}>
         <span style={{ color: MUTED }}>Aller à :</span>
         {([["r-commerce", commerces.length > 1 ? "Vos pages" : "Votre page"], ["r-style", "Style par défaut"], ["r-marque", "Votre marque"], ["r-quand", "Quand vous publiez"], ["r-alcool", "Alcool"],
           ...(instagram ? [["r-instagram", "Instagram"]] : []), ...(ecran ? [["r-ecran", "Écran de la salle"]] : []), ...(envoiDisponible ? [["r-recap", "Récapitulatif par e-mail"]] : [])] as [string, string][]).map(([id, nom]) => (
@@ -143,7 +144,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
             ))}
           </ul>
         ) : <p style={aide}>Apparaît avec votre première page publiée.</p>}
-        <p style={aide}>Repris de {commerces.length > 1 ? "chaque page" : "votre page"} : modifiez-la, vos prochaines annonces suivront.</p>
+        <p style={aide}>Repris de {commerces.length > 1 ? "chaque page" : "votre page"} : modifiez-la, vos prochaines annonces suivront. <a className="da-btn-link" href="/dashboard/pages">Modifier ma page</a></p>
         <Input label="Compte Instagram" value={p.instagram} maxLength={limite("studioInstagram")} placeholder="@votrecompte" onChange={e => setP({ ...p, instagram: e.target.value })} hint="Affiché en signature des stories et des posts." />
       </div>
 
