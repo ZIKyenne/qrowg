@@ -2,6 +2,7 @@
 // avatar_row — Rangée de portraits superposés avec un compteur et une légende.
 // Preuve sociale compacte : « + de 400 clients », « notre équipe », « ils étaient là ».
 import { extractIndexed } from "../../models/repeaterExtract"
+import { initialeDuNom } from "@/lib/initiale"
 import { plafondDesLignes } from "../../models/plafondDesLignes"
 import { safeImageUrl, alignOf, flexAlign, safeColor, textOn } from "../../models/layoutStyle"
 import { LayoutSurface } from "../../primitives/LayoutSurface"
@@ -13,7 +14,7 @@ export function rowAvatars(c: Record<string, any>): { src: string; nom: string; 
     const img = safeImageUrl(src[`img${i}`])
     const name = String(src[`name${i}`] || "").trim()
     if (!img && !name) return null
-    return { src: img, nom: name, initial: (name || "?").charAt(0).toUpperCase() }
+    return { src: img, nom: name, initial: initialeDuNom(name || "", "?") }
   })
 }
 

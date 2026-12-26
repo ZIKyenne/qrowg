@@ -128,3 +128,15 @@ export function filtrerPages<T extends PageListee & { title?: string | null }>(p
     return `${p.title ?? ""} ${p.slug}`.toLocaleLowerCase("fr").includes(q)
   })
 }
+
+/**
+ * v870 — Sur ordinateur, sept boutons de même poids par ligne (Modifier, Ouvrir, Partager, QR, Stats,
+ * Imprimer, Mettre en pause) noyaient le geste principal. On en montre QUATRE — Modifier, le geste du
+ * jour (Réactiver, Ma carte), Ouvrir, QR — et le reste sous « Plus », comme sur téléphone.
+ */
+export function separerActionsOrdinateur(actions: readonly ActionDePage[]): { principales: ActionDePage[]; autres: ActionDePage[] } {
+  if (actions.length <= 5) return { principales: [...actions], autres: [] }
+  const visibles = new Set<ActionDePage["cle"]>(["modifier", "reactiver", "carte", "ouvrir", "qr"])
+  const principales = actions.filter(a => visibles.has(a.cle)).slice(0, 4)
+  return { principales, autres: actions.filter(a => !principales.includes(a)) }
+}

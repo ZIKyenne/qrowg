@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { actionsDePage, filtrerPages, lienStatsDeLaPage, LIEN_MES_PAGES, separerActions, gesteDePause, qrEnPause, confirmationDePause, phraseApresPause } from "./actionsDePage"
+import { actionsDePage, filtrerPages, lienStatsDeLaPage, LIEN_MES_PAGES, separerActions, separerActionsOrdinateur, gesteDePause, qrEnPause, confirmationDePause, phraseApresPause } from "./actionsDePage"
 
 const enLigne = { id: "p1", slug: "bistrot", status: "published", title: "Bistrot" }
 const brouillon = { id: "p2", slug: "bar-red", status: "draft", title: "Red Fish" }
@@ -134,5 +134,21 @@ describe("pause et réactivation depuis Mes pages", () => {
     const ecran = lire("app/dashboard/pages/page.tsx")
     expect(ecran, "l'état du QR doit être lu pour la pause").toContain("qr_codes(id, short_code, status, created_at, total_scans, expires_at, dest_override)")
     expect(ecran, "et le verdict vient du juge du scan, pas de règles réécrites ici").toContain('avisDeDestination')
+  })
+})
+
+describe("v870 — ordinateur : quatre gestes, le reste sous « Plus »", () => {
+  const page = { id: "p1", slug: "bar", status: "published", qr: "abc" } as Parameters<typeof actionsDePage>[0]
+  it("Modifier, Ouvrir et QR restent visibles ; Partager, Stats, Imprimer, pause passent sous « Plus »", () => {
+    const s = separerActionsOrdinateur(actionsDePage(page))
+    expect(s.principales.map(a => a.cle)).toEqual(["modifier", "ouvrir", "qr"])
+    expect(s.autres.map(a => a.cle)).toEqual(expect.arrayContaining(["partager", "stats", "imprimer"]))
+  })
+  it("une page à carte garde « Ma carte » parmi les quatre", () => {
+    const s = separerActionsOrdinateur(actionsDePage({ ...page, carte: true }))
+    expect(s.principales.map(a => a.cle)).toEqual(["modifier", "carte", "ouvrir", "qr"])
+  })
+  it("un brouillon n'a rien à replier", () => {
+    expect(separerActionsOrdinateur(actionsDePage({ ...page, status: "draft" })).autres).toEqual([])
   })
 })

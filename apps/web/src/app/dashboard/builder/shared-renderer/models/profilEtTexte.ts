@@ -13,6 +13,8 @@
 // reel n'est que de 7 %. Le commercant choisissait donc sa taille sur une
 // comparaison faussee. Une seule echelle desormais, reduite d'un seul facteur.
 
+import { initialeDuNom } from "@/lib/initiale"
+
 const txt = (v: unknown): string => (typeof v === "string" ? v.trim() : "")
 
 export type Profil = { avatar: string; nom: string; accroche: string; badges: string[]; montrerAvatar: boolean }
@@ -31,8 +33,10 @@ export function profil(c: Record<string, any> | null | undefined): Profil | null
 }
 
 /** Initiale affichee quand il n'y a pas de photo. */
+// v870 : la même initiale que l'image de partage (lib/initiale) — « Le Bistrot » donne « B », pas « L ».
+// Le moteur partagé est le rendu de la page publique : v856 n'avait corrigé qu'un chemin mort.
 export function initialeProfil(nom: string): string {
-  return (nom || "?")[0]?.toUpperCase() ?? "?"
+  return initialeDuNom(nom, "?")
 }
 
 // ── Texte libre ─────────────────────────────────────────────────────────────

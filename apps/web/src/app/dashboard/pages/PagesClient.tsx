@@ -14,7 +14,7 @@ import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileTex
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
-import { actionsDePage, separerActions, filtrerPages, estEnLigne, qrEnPause, confirmationDePause, phraseApresPause, type FiltrePages, type ActionDePage } from "@/lib/actionsDePage"
+import { actionsDePage, separerActions, separerActionsOrdinateur, filtrerPages, estEnLigne, qrEnPause, confirmationDePause, phraseApresPause, type FiltrePages, type ActionDePage } from "@/lib/actionsDePage"
 import { changerStatut } from "@/app/dashboard/qr-codes/gestesQr"
 import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
@@ -169,7 +169,8 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                           const Icone = a.cle === "partager" && partagee === p.id ? Check : ICONES[a.cle]
                           const libelle = a.cle === "partager" && partagee === p.id ? "Lien copié" : a.libelle
                           const contenu = <><Icone size={14} strokeWidth={1.8} aria-hidden="true" /><span>{libelle}</span></>
-                          const classe = a.cle === "modifier" ? "da-btn-neutral da-btn-neutral--sm qd-btn" : "da-btn-ghost da-btn-ghost--sm qd-btn"
+                          // v870 : « Modifier » porte le contour doré, les autres restent neutres (la hiérarchie était inversée).
+                          const classe = a.cle === "modifier" ? "da-btn-ghost da-btn-ghost--sm qd-btn" : "da-btn-neutral da-btn-neutral--sm qd-btn"
                           const aria = `${libelle} — ${nom}`
                           const style = { minHeight: 44, ...(isMobile ? { justifyContent: "center", paddingInline: 6 } : {}) }
                           if (a.cle === "pause" || a.cle === "reactiver") return (
@@ -181,23 +182,22 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                           return <Link key={a.cle} href={a.href} className={classe} aria-label={aria} style={style}>{contenu}</Link>
                         }
                         const actions = actionsDePage(p)
-                        // Ordinateur : tout est visible, la place ne manque pas.
-                        if (!isMobile) return actions.map(bouton)
-                        const { principales, autres } = separerActions(actions)
+                        // v870 : ordinateur aussi, le geste principal d'abord et le reste sous « Plus ».
+                        const { principales, autres } = isMobile ? separerActions(actions) : separerActionsOrdinateur(actions)
                         const ouvert = depliee === p.id
                         const idAutres = `autres-${p.id}`
                         return <>
                           {principales.map(bouton)}
                           {autres.length > 0 && (
-                            <button type="button" className="da-btn-ghost da-btn-ghost--sm qd-btn" aria-expanded={ouvert} aria-controls={idAutres}
+                            <button type="button" className="da-btn-neutral da-btn-neutral--sm qd-btn" aria-expanded={ouvert} aria-controls={idAutres}
                               aria-label={`${ouvert ? "Moins" : "Plus"} d'actions — ${nom}`}
-                              onClick={() => setDepliee(ouvert ? null : p.id)} style={{ minHeight: 44, justifyContent: "center", paddingInline: 6 }}>
+                              onClick={() => setDepliee(ouvert ? null : p.id)} style={{ minHeight: 44, justifyContent: "center", ...(isMobile ? { paddingInline: 6 } : {}) }}>
                               {ouvert ? <ChevronUp size={14} strokeWidth={1.8} aria-hidden="true" /> : <MoreHorizontal size={14} strokeWidth={1.8} aria-hidden="true" />}
                               <span>{ouvert ? "Moins" : "Plus"}</span>
                             </button>
                           )}
                           {autres.length > 0 && ouvert && (
-                            <div id={idAutres} style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+                            <div id={idAutres} style={isMobile ? { gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 } : { display: "contents" }}>
                               {autres.map(bouton)}
                             </div>
                           )}

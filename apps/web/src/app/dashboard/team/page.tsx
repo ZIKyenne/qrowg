@@ -199,7 +199,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
           <div style={card}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6, gap: 10, flexWrap: "wrap" }}>
               <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: 0 }}>
-                Membres{data.teamLimit ? <span style={{ color: "var(--muted)", fontWeight: 600, marginLeft: 8, fontSize: 12.5 }}>{data.seatsUsed} / {data.teamLimit}</span> : null}
+                Membres{data.teamLimit ? <span style={{ color: "var(--muted)", fontWeight: 600, marginLeft: 8, fontSize: 12.5 }}>{data.seatsUsed} sur {data.teamLimit} places</span> : null}
               </p>
               {data.myRole && data.myRole !== "owner" && (
                 <button type="button" onClick={leaveTeam} className="da-btn-danger da-btn-danger--sm"><LogOut size={13} /> Quitter l'équipe</button>
@@ -267,7 +267,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                     )}
                     {canManage && (
                       <button type="button" onClick={() => cancelInvite(inv.id)} className="da-btn-neutral da-btn-neutral--sm">
-                        Annuler
+                        Retirer l&apos;invitation
                       </button>
                     )}
                   </div>
