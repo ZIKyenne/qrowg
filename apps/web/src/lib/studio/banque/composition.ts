@@ -542,7 +542,7 @@ export function composerTheme(t0: Theme, usage: Usage, format: FormatId, lignesL
             : t.etiquette.forme === "contour"
               ? [{ id: "pastille", libelle: "Contour d'étiquette", genre: "cadre", x: gauche, y, w: largeur, h: hBoite, bordure: t.etiquette.trait ?? "primaire", epaisseur: 0.003, rayon: hBoite * (H / W) * 0.5, verrouille: true }]
               : [{ id: "pastille", libelle: "Filet d'étiquette", genre: "trait", x: align === "left" ? x : x + (w - 0.12) / 2, y: y + hBoite + 0.004, w: 0.12, h: 0.003, fond: t.etiquette.trait ?? "primaire", verrouille: true }]
-          return [...fondEtiquette, { id: l.id, libelle: "Étiquette", genre: "texte", champ: l.champ, siVide: "masquer", x: gauche, y, w: largeur, h: hBoite, ...style(st, k), lignes: 1, align: "center" }]
+          return [...fondEtiquette, { id: l.id, libelle: "Petit titre au-dessus", genre: "texte", champ: l.champ, siVide: "masquer", x: gauche, y, w: largeur, h: hBoite, ...style(st, k), lignes: 1, align: "center" }]
         },
       }
     }

@@ -438,7 +438,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // la page et changent rarement. Les champs de l'annonce restent devant.
   const SECONDAIRES = new Set(["nom", "adresse", "instagram", "mention"])
   const champ = (c: (typeof modeleCourant.champs)[number]) => {
-    const valeur = local.faits[c.id] ?? "", reste = resteDuChamp(valeur, c.max)
+    // v837 (audit) : une date fait toujours 10 signes — « Limite atteinte : 10 signes » s'affichait sous chaque date remplie.
+    const valeur = local.faits[c.id] ?? "", reste = c.type === "date" ? null : resteDuChamp(valeur, c.max)
     const props = { "data-champ": c.id, label: libelleDuChamp(c), hint: reste ? (c.aide ? <>{c.aide} <b data-reste style={{ fontWeight: 600 }}>{reste}</b></> : <b data-reste style={{ fontWeight: 600 }}>{reste}</b>) : c.aide, value: valeur, maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
     return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
   }
@@ -460,7 +461,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       )}
       {secondaires.length > 0 && (
         <details open={secondaireEnConflit} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-          <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>
+          <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Signature{secondaires.some(c => c.id === "mention") ? " et mention sanitaire" : ""}</summary>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>{secondaires.map(champ)}</div>
         </details>
       )}

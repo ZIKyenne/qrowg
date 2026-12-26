@@ -2,7 +2,7 @@
 import type { Usage } from "../changements"
 
 export const LIBELLES: Record<string, string> = {
-  surtitre: "Titre", etiquette: "Étiquette", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
+  surtitre: "Titre", etiquette: "Petit titre au-dessus", fermes: "Annonce", periode: "Dates", reouverture: "Réouverture", message: "Message",
   titre: "Titre", date_phrase: "Date", initialement: "Date initiale", description: "Description", infos: "Tarif et lieu",
   prix: "Prix", quand: "Quand", details: "Contrat et début", contact: "Comment postuler", pagination: "Écran",
   effet: "À partir du", note: "Note", rappel_titre: "Ce soir", rappel_heure: "Heure", libre: "Texte libre",

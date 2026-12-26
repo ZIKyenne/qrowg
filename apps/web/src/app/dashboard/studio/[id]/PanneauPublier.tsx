@@ -87,10 +87,33 @@ export function PanneauPublier(c: PublierProps) {
       )}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} support{publies > 1 ? "s" : ""} sur {suivis.length}</strong> <span style={{ color: MUTED }}>terminé{publies > 1 ? "s" : ""}</span></>}</span>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} visuel{publies > 1 ? "s" : ""} publié{publies > 1 ? "s" : ""} sur {suivis.length}</strong></>}</span>
           <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
             <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
           </span>
+        </div>
+      )}
+      {/* UX §4, v837 : les gestes groupés, ensemble, EN TÊTE — « Tout télécharger » ne se cherche plus au bas d'une longue liste. */}
+      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
+        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
+          {pause && manquants.length > 0 && depart.actif && (
+            <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
+          )}
+          {manquants.length > 0 && depart.actif && (
+            <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
+              {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
+            </Button>
+          )}
+          {enEchec.length > 1 && !plusAnnoncee && (
+            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
+          )}
+          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
+          {prets > 1 && !modifie && !bloque && (
+            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
+              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
+            </ButtonLink>
+          )}
         </div>
       )}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
@@ -275,29 +298,6 @@ export function PanneauPublier(c: PublierProps) {
           )
         })}
       </ul>
-      {/* UX §4 : les gestes groupés, ensemble et sous le support actif — ils ne lui font plus concurrence. */}
-      {((manquants.length > 0 && depart.actif) || (prets > 1 && !modifie && !bloque) || (enEchec.length > 1 && !plusAnnoncee)) && (
-        <div role="group" aria-labelledby="tous-les-fichiers" style={{ borderTop: "1px solid var(--line)", paddingTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-          <h3 id="tous-les-fichiers" style={{ margin: 0, fontSize: 14 }}>Tous les fichiers</h3>
-          {pause && manquants.length > 0 && depart.actif && (
-            <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
-          )}
-          {manquants.length > 0 && depart.actif && (
-            <Button variant="secondary" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
-              {enCours === "manquants" ? "Préparation en cours…" : manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant"}
-            </Button>
-          )}
-          {enEchec.length > 1 && !plusAnnoncee && (
-            <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
-          )}
-          {/* Tout d'un coup : un .zip des fichiers prêts et la légende. */}
-          {prets > 1 && !modifie && !bloque && (
-            <ButtonLink href={`/api/studio/pack?projet=${depart.id}${depuis}`} variant="ghost" fullWidth onClick={() => exports.filter(x => x.statut === "pret" && x.version === serveur.version).forEach(x => recuperer(x.format, x.ecran ?? 1))}>
-              {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
-            </ButtonLink>
-          )}
-        </div>
-      )}
       {legende}
     </div>
   )

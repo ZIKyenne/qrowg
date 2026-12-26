@@ -29,7 +29,7 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   return (
       <details open={ouvert} onToggle={e => onOuvert((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Déplacer et redimensionner · {FORMATS[format].libelle}</summary>
+        <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Déplacer et redimensionner · {FORMATS[format].libelle}</summary>
       <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
         <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Touchez un élément dans l&apos;aperçu, puis glissez-le ; tirez son point doré pour l&apos;agrandir. Sur la photo : glissez pour recadrer, écartez deux doigts pour zoomer. Ces retouches valent pour ce format seulement.</p>
         {choisi && !liste ? (

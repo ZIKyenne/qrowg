@@ -20,7 +20,7 @@ const MESSAGE: Champ = { id: "message", libelle: "Message", type: "long", facult
 export const LIBRE: Champ = { id: "libre", libelle: "Texte libre", type: "texte", facultatif: true, aide: "Une ligne de plus, à vous : « Entrée libre », « Sur réservation »… Laissée vide, elle n'apparaît pas. Sur l'image, touchez-la pour la déplacer.", max: limite("studioTitre") }
 
 const CHAMPS_PLAT: Champ[] = [
-  { id: "surtitre", libelle: "Étiquette", type: "texte", aide: "« Plat du jour », « Formule midi », « Suggestion »…", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "« Plat du jour », « Formule midi », « Suggestion »…", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom du plat ou de la formule", type: "texte", max: limite("studioNom") },
   { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") },
   PRIX,
@@ -29,14 +29,14 @@ const CHAMPS_PLAT: Champ[] = [
 ]
 
 const CHAMPS_COCKTAIL: Champ[] = [
-  { id: "surtitre", libelle: "Étiquette", type: "texte", aide: "« Nouveauté », « Cocktail du mois », « Sans alcool »…", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "« Nouveauté », « Cocktail du mois », « Sans alcool »…", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom", type: "texte", max: limite("studioNom") },
   { id: "description", libelle: "Ce qu'il y a dedans", type: "long", facultatif: true, max: limite("studioMessage") },
   PRIX, MESSAGE, LIBRE, MENTION, ...IDENTITE,
 ]
 
 const CHAMPS_RECRUTEMENT: Champ[] = [
-  { id: "surtitre", libelle: "Étiquette", type: "texte", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", max: limite("studioTitre") },
   { id: "titre", libelle: "Poste", type: "texte", max: limite("studioNom") },
   { id: "contrat", libelle: "Contrat", type: "texte", facultatif: true, aide: "« CDI · 35 h », « Extra du week-end »… Laissé vide, rien n'est affiché.", max: limite("studioTitre") },
   { id: "debut", libelle: "Début", type: "texte", facultatif: true, aide: "« Dès janvier », « Immédiat »…", max: limite("studioTitre") },
@@ -67,7 +67,7 @@ const CHAMPS_FERMETURE: Champ[] = [
 
 const AIDE_PAGE = "Repris de votre page. Pour que le programme suive, corrigez plutôt sur la page puis publiez."
 const CHAMPS_SOIREE: Champ[] = [
-  { id: "surtitre", libelle: "Étiquette", type: "texte", aide: "Remplacée par « Annulée » ou « Reportée » quand c'est le cas.", max: limite("studioTitre") },
+  { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "Remplacée par « Annulée » ou « Reportée » quand c'est le cas.", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom de la soirée", type: "texte", aide: AIDE_PAGE, max: limite("studioNom") },
   { id: "date", libelle: "Date", type: "date", facultatif: true, max: 10 },
   { id: "heure", libelle: "Heure", type: "texte", facultatif: true, aide: "Laissez vide si elle n'est pas connue : rien ne sera inventé.", max: limite("studioTitre") },
@@ -91,7 +91,7 @@ const CHAMPS_HORAIRES: Champ[] = [
 
 // ── Les sept annonces de la v529 : toutes écrites à la main ──────────────────
 
-const ETIQUETTE = (aide: string): Champ => ({ id: "surtitre", libelle: "Étiquette", type: "texte", aide, max: limite("studioTitre") })
+const ETIQUETTE = (aide: string): Champ => ({ id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide, max: limite("studioTitre") })
 const DESCRIPTION: Champ = { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") }
 
 const CHAMPS_PROMO: Champ[] = [

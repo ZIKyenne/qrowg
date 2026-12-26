@@ -500,14 +500,14 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
 
       {!rechercheActive(recherche) && passees.length > 0 && (
         <details>
-          <summary style={{ cursor: "pointer", fontSize: 14, padding: "4px 0" }}>Passées <span style={{ color: MUTED }}>· {passees.length}</span></summary>
+          <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, padding: "4px 0" }}>Passées <span style={{ color: MUTED }}>· {passees.length}</span></summary>
           <ul style={{ ...grille, marginTop: 8 }}>{passees.map(carteDe)}</ul>
         </details>
       )}
 
       {envois.length > 0 && envoiDisponible && (
         <details style={{ fontSize: 13, color: MUTED }}>
-          <summary style={{ cursor: "pointer", color: "var(--ink)", fontSize: 14, padding: "4px 0" }}>Récapitulatifs par e-mail</summary>
+          <summary className="studio-pli" style={{ cursor: "pointer", color: "var(--ink)", fontSize: 14, padding: "4px 0" }}>Récapitulatifs par e-mail</summary>
           {envois.map(e => (
             <p key={e.id} style={{ margin: "6px 0 0" }}>{new Date(e.cree_le).toLocaleDateString("fr-FR", { timeZone: FUSEAU_DEFAUT })} · {e.destinataire} · {STATUT_ENVOI[e.statut] ?? e.statut}</p>
           ))}

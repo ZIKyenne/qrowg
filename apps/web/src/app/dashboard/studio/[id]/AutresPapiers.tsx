@@ -74,7 +74,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
               <span style={petit}>Fichier à envoyer tel quel à votre imprimeur.</span>
               {rangee("Papier :", "Fichier pour l'imprimeur", PAPIER_IDS.filter(p => PAPIERS[p].imprimeur), { "data-pour-l-imprimeur": "" })}
               <details data-contenu-imprimeur style={petit}>
-                <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>Ce que contient ce fichier</summary>
+                <summary className="studio-pli" style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>Ce que contient ce fichier</summary>
                 <span style={{ display: "block", fontSize: 13 }}>{PAPIERS.imp_a4.aide.replace(/^Fichier pour l'imprimeur : t/, "T")} L&apos;A3 est à environ 210 points par pouce : une affiche se lit de loin.</span>
               </details>
             </>}

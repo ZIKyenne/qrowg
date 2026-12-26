@@ -255,7 +255,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
       </div>
 
       <details className="qd-carte" style={{ padding: 14 }}>
-        <summary style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le style de chaque annonce</summary>
+        <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 15, fontWeight: 600 }}>Choisir le style de chaque annonce</summary>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
           {[...new Set([...USAGES_ACTIFS, ...USAGES_A_LA_MAIN])].map(u => (
             <div key={u} style={{ display: "flex", flexDirection: "column", gap: 8 }}>

@@ -444,7 +444,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               {/* Sans page, la signature se tape ; elle passe après l'annonce, repliée une fois remplie. */}
               {signature.length > 0 && (
                 <details open={signatureOuverte || signatureAFaire} onToggle={e => setSignatureOuverte((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-                  <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Signature{faits.nom ? ` · ${faits.nom}` : ""}</summary>
+                  <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, minHeight: 32 }}>Signature{faits.nom ? ` · ${faits.nom}` : ""}</summary>
                   <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 10 }}>{signature.map(rendreChamp)}</div>
                 </details>
               )}

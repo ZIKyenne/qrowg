@@ -521,6 +521,11 @@ summary {
   display: flex;
   align-items: center;
 }
+/* v837 (audit UX du Studio) : en flex, le <summary> perd son triangle ; les sections repliées ne se
+   reconnaissaient plus comme dépliables. Un chevron doré, qui pivote à l'ouverture. */
+.studio-pli::before { content: "▸"; display: inline-block; margin-right: 8px; color: var(--gold, #C9A84C); transition: transform .15s ease; }
+details[open] > .studio-pli::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .studio-pli::before { transition: none; } }
 
 /* Keyframes canoniques (remplaceront progressivement spin ×28, fadeUp ×8, …). */
 @keyframes mo-spin    { to { transform: rotate(360deg) } }
