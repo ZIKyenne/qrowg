@@ -60,7 +60,7 @@ test("formule gratuite : SVG et styles avancés disent la formule qui les ouvre"
   await page.goto("/e2e-harness/qr-studio?zero=1&plan=free", { waitUntil: "networkidle" })
   expect(await page.locator("body").innerText()).not.toMatch(/garanti/i)
 
-  await page.getByRole("button", { name: "Pixel (formule Starter)" }).click()
+  await page.getByRole("button", { name: "Très arrondi (formule Starter)" }).click()
   await expect(page.getByRole("heading", { name: "Inclus dès la formule Starter" })).toBeVisible()
   await page.getByRole("button", { name: "Plus tard" }).click()
 
