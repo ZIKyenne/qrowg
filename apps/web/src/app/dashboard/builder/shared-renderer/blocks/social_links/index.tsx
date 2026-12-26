@@ -13,6 +13,7 @@ import { reseauxActifs, affichageReseaux, type Reseau } from "../../models/horai
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { ExternalLink } from "lucide-react"
+import { PictoReseau } from "./PictoReseau"
 import type { CSSProperties, ReactNode } from "react"
 
 /** Un vrai lien en ligne, une coquille inerte dans le canvas : cliquer une
@@ -34,8 +35,8 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
     <div style={{ padding: pad, display: "flex", flexWrap: "wrap", gap: sz(u, 10), justifyContent: "center", fontFamily: u.FONT_B }}>
       {reseaux.map(r => (
         <Lien key={r.cle} u={u} r={r} label={r.libelle}
-          style={{ width: sz(u, 48), height: sz(u, 48), borderRadius: "50%", background: r.couleur + "1a", border: `1px solid ${r.couleur}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 22) }}>
-          {r.icone}
+          style={{ width: sz(u, 48), height: sz(u, 48), borderRadius: "50%", background: r.couleur + "1a", border: `1px solid ${r.couleur}40`, display: "flex", alignItems: "center", justifyContent: "center", color: u.TEXT }}>
+          <PictoReseau cle={r.cle} emoji={r.icone} taille={sz(u, 22)} />
         </Lien>
       ))}
     </div>
@@ -46,7 +47,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       {reseaux.map(r => (
         <Lien key={r.cle} u={u} r={r}
           style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 4), background: r.couleur + "10", border: `1px solid ${r.couleur}25`, borderRadius: 13, padding: `${sz(u, 16)}px ${sz(u, 8)}px`, textAlign: "center" }}>
-          <span style={{ fontSize: sz(u, 26) }}>{r.icone}</span>
+          <span style={{ color: u.TEXT, display: "flex" }}><PictoReseau cle={r.cle} emoji={r.icone} taille={sz(u, 26)} /></span>
           <span style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 600, fontFamily: u.FONT_B }}>{r.libelle}</span>
           {r.compte && <span style={{ color: r.couleur, fontSize: sz(u, 11), fontWeight: 700, fontFamily: u.FONT_B }}>{r.compte}</span>}
         </Lien>
@@ -59,7 +60,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       {reseaux.map(r => (
         <Lien key={r.cle} u={u} r={r}
           style={{ display: "flex", alignItems: "center", gap: sz(u, 13), background: r.couleur + "10", border: `1px solid ${r.couleur}22`, borderRadius: 13, padding: `${sz(u, 13)}px ${sz(u, 16)}px` }}>
-          <div style={{ width: sz(u, 38), height: sz(u, 38), borderRadius: 10, background: r.couleur + "18", display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 18), flexShrink: 0 }}>{r.icone}</div>
+          <div style={{ width: sz(u, 38), height: sz(u, 38), borderRadius: 10, background: r.couleur + "18", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: u.TEXT }}><PictoReseau cle={r.cle} emoji={r.icone} taille={sz(u, 20)} /></div>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 600, fontFamily: u.FONT_B, display: "block" }}>{r.libelle}</span>
             {r.compte && <span style={{ color: u.MUTED, fontSize: sz(u, 12), fontFamily: u.FONT_B }}>{r.compte}</span>}
