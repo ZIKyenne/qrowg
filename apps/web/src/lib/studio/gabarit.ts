@@ -4,7 +4,7 @@
 import { FORMATS, type Element, type FormatId } from "./scene"
 import type { Usage } from "./changements"
 
-export type Champ = { id: string; libelle: string; type: "texte" | "long" | "date"; facultatif?: boolean; aide?: string; max: number }
+export type Champ = { id: string; libelle: string; type: "texte" | "long" | "date"; facultatif?: boolean; aide?: string; max: number; /** v848 : un champ retiré de la saisie, montré seulement s'il porte déjà un texte (rien ne devient invisible). */ ancien?: true }
 
 /**
  * Ce que la composition doit savoir des faits (une photo choisie change la mise

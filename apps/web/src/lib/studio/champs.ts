@@ -16,16 +16,18 @@ const IDENTITE: Champ[] = [
 const MENTION: Champ = { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool : vous pouvez la reformuler, pas la retirer. QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") }
 const PRIX: Champ = { id: "prix", libelle: "Prix", type: "texte", facultatif: true, aide: "Laissé vide, il n'apparaît pas.", max: limite("studioTitre") }
 const MESSAGE: Champ = { id: "message", libelle: "Message", type: "long", facultatif: true, aide: "Quelques phrases sous le titre, à leur place.", max: limite("studioMessage") }
+/** v848 : « Description » et « Message » se ressemblaient (soirée, plat) — un seul « Texte sous le titre » ; l'ancien message reste lisible s'il est rempli. */
+const MESSAGE_ANCIEN: Champ = { ...MESSAGE, libelle: "Message (ancien champ)", aide: "Ce texte vient d'un ancien champ : déplacez-le dans « Texte sous le titre » puis videz celui-ci.", ancien: true }
 /** Le texte libre (v526) : une ligne à soi, dans la voix du titre, que l'on déplace du doigt sur l'image. */
 export const LIBRE: Champ = { id: "libre", libelle: "Ligne en plus", type: "texte", facultatif: true, aide: "Une ligne de plus, à vous : « Entrée libre », « Sur réservation »… Laissée vide, elle n'apparaît pas. Sur l'image, touchez-la pour la déplacer.", max: limite("studioTitre") }
 
 const CHAMPS_PLAT: Champ[] = [
   { id: "surtitre", libelle: "Petit titre au-dessus", type: "texte", aide: "« Plat du jour », « Formule midi », « Suggestion »…", max: limite("studioTitre") },
   { id: "titre", libelle: "Nom du plat ou de la formule", type: "texte", max: limite("studioNom") },
-  { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") },
+  { id: "description", libelle: "Texte sous le titre", type: "long", facultatif: true, aide: "Quelques phrases pour présenter, en vos mots. Laissé vide, rien n'apparaît.", max: limite("studioMessage") },
   PRIX,
   { id: "quand", libelle: "Quand", type: "texte", facultatif: true, aide: "« Ce midi », « Du lundi au vendredi »… Laissé vide, rien n'est affiché.", max: limite("studioTitre") },
-  MESSAGE, LIBRE, MENTION, ...IDENTITE,
+  MESSAGE_ANCIEN, LIBRE, MENTION, ...IDENTITE,
 ]
 
 const CHAMPS_COCKTAIL: Champ[] = [
@@ -71,10 +73,10 @@ const CHAMPS_SOIREE: Champ[] = [
   { id: "titre", libelle: "Nom de la soirée", type: "texte", aide: AIDE_PAGE, max: limite("studioNom") },
   { id: "date", libelle: "Date", type: "date", facultatif: true, max: 10 },
   { id: "heure", libelle: "Heure", type: "texte", facultatif: true, aide: "Laissez vide si elle n'est pas connue : rien ne sera inventé.", max: limite("studioTitre") },
-  { id: "description", libelle: "Description", type: "long", facultatif: true, max: limite("studioMessage") },
+  { id: "description", libelle: "Texte sous le titre", type: "long", facultatif: true, aide: "Quelques phrases pour présenter, en vos mots. Laissé vide, rien n'apparaît.", max: limite("studioMessage") },
   { id: "prix", libelle: "Tarif", type: "texte", facultatif: true, aide: "Laissez vide pour ne pas afficher de prix.", max: limite("studioTitre") },
   { id: "lieu", libelle: "Lieu", type: "texte", facultatif: true, max: limite("studioAdresse") },
-  { id: "message", libelle: "Message", type: "long", facultatif: true, aide: "Quelques phrases sous le titre, à leur place.", max: limite("studioMessage") },
+  MESSAGE_ANCIEN,
   LIBRE,
   { id: "mention", libelle: "Mention sanitaire", type: "long", facultatif: true, aide: "Ajoutée d'office quand l'annonce parle d'alcool : vous pouvez la reformuler, pas la retirer. QRowg ne vérifie pas la conformité de l'annonce à la loi.", max: limite("studioMessage") },
   { id: "nom", libelle: "Nom du commerce", type: "texte", max: limite("studioNom") },

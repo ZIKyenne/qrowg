@@ -12,5 +12,6 @@ export const LIBELLES: Record<string, string> = {
 /** Un même fait ne porte pas le même nom dans toutes les annonces. */
 export const LIBELLES_DE: Partial<Record<Usage, Record<string, string>>> = {
   match: { description: "Compétition", titre: "L'affiche" }, privatisation: { contact: "Comment réserver", description: "Occasions" },
+  soiree: { description: "Texte sous le titre" }, plat: { description: "Texte sous le titre" }, // v848
   promo: { titre: "L'offre" }, concours: { titre: "Ce qu'on gagne", description: "Comment participer" },
 }

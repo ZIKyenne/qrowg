@@ -432,7 +432,9 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     const props = { "data-champ": c.id, label: libelleDuChamp(c), hint: reste ? (c.aide ? <>{c.aide} <b data-reste style={{ fontWeight: 600 }}>{reste}</b></> : <b data-reste style={{ fontWeight: 600 }}>{reste}</b>) : c.aide, value: valeur, maxLength: c.max, readOnly: !depart.actif, onChange: (e: { target: { value: string } }) => changer({ ...local, faits: { ...local.faits, [c.id]: e.target.value } }, c.id) }
     return c.type === "long" ? <Textarea key={c.id} {...props} rows={3} /> : <Input key={c.id} {...props} type={c.type === "date" ? "date" : "text"} />
   }
-  const secondaires = modeleCourant.champs.filter(c => SECONDAIRES.has(c.id))
+  // v848 : un ancien champ vide ne se montre plus (« Message » fondu dans « Texte sous le titre »).
+  const champsVus = modeleCourant.champs.filter(c => !c.ancien || !!String(local.faits[c.id] ?? "").trim())
+  const secondaires = champsVus.filter(c => SECONDAIRES.has(c.id))
   const secondaireEnConflit = serveur.conflits.some(c => SECONDAIRES.has(c.champ))
   const texte = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -441,7 +443,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
           Les soirées viennent de votre page : modifiez-la puis publiez, le programme suit.
         </p>
       )}
-      {rangees(modeleCourant.champs.filter(c => !SECONDAIRES.has(c.id))).map(r => Array.isArray(r)
+      {rangees(champsVus.filter(c => !SECONDAIRES.has(c.id))).map(r => Array.isArray(r)
         ? <div key={r[0].id} data-rangee style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 104px", gap: 8, alignItems: "start" }}>{champ(r[0])}{champ(r[1])}</div>
         : champ(r))}
       {/* P0.1 : le repérage peut manquer (photo de bouteilles, nom de cocktail inconnu) ; la déclaration ne se retire pas. */}
@@ -814,7 +816,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const entete = (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
       {/* v841 : le retour et « Gérer » sur une seule ligne, la page dans la ligne d'état — l'en-tête mobile prenait 370 px. */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" /* v848 : collé au retour — en « space-between », il flottait au milieu sur grand écran */ }}>
       {/* B2 : le retour attend que tout soit enregistré (useSauvegardeAuto.partirApres). */}
       <Link href="/dashboard/studio" data-retour-studio aria-busy={enDepart || undefined}
         onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}

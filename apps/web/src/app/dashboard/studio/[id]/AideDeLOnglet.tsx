@@ -17,7 +17,7 @@ export const AIDE_DES_ONGLETS: Record<OngletDeLEditeur, { nom: string; sert: str
   },
   texte: {
     nom: "Texte",
-    sert: "Ce que dit l'annonce : titre, date, prix, message.",
+    sert: "Ce que dit l'annonce : titre, date, prix, texte.",
     geste: "Touchez un texte de l'aperçu : le curseur va dans son champ.",
     raccourci: "Ctrl+Z annule, Ctrl+Maj+Z rétablit (⌘ sur Mac).",
   },

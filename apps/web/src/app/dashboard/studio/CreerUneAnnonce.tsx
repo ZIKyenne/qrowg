@@ -255,7 +255,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
   const repris = (id: string) => !!page && (id === "nom" || id === "adresse" || id === "instagram")
   type ChampDuModele = NonNullable<typeof m>["champs"][number]
   const SIGNATURE = new Set(["nom", "adresse", "instagram"])
-  const visibles = (m?.champs ?? []).filter(c => c.id !== "mention" && c.id !== "surtitre" && !repris(c.id))
+  const visibles = (m?.champs ?? []).filter(c => c.id !== "mention" && c.id !== "surtitre" && !c.ancien && !repris(c.id)) // v848 : pas d'ancien champ à la création
   const annonceVisible = visibles.filter(c => !SIGNATURE.has(c.id))
   const signature = visibles.filter(c => SIGNATURE.has(c.id))
   // Un champ requis replié bloquerait l'envoi sans qu'on le voie : on rouvre si l'un d'eux est vide.
