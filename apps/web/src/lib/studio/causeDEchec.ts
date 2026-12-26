@@ -33,7 +33,7 @@ const DEJA_DITES = new Set([
 export const CAUSE_DELAI = "La préparation a pris trop de temps. Réessayez dans un instant."
 export const CAUSE_RESEAU = "Le stockage des fichiers n'a pas répondu. Réessayez dans un instant."
 export const CAUSE_POIDS = "Le fichier est trop lourd pour être enregistré. Essayez sans photo ; si cela se reproduit, écrivez-nous."
-export const CAUSE_INCONNUE = "Une erreur inattendue a interrompu la préparation. Réessayez ; si cela se reproduit, écrivez-nous."
+export const CAUSE_INCONNUE = "Cause inconnue : réessayez ; si cela se reproduit, écrivez-nous." // v846 : « La préparation a échoué » le dit déjà
 
 /** La phrase à montrer sous la ligne d'un fichier en échec. */
 export function causeDeLEchec(erreur: string | null | undefined): string {

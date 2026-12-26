@@ -853,6 +853,14 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 @media (prefers-reduced-motion: reduce) { .studio-depliable__chevron { transition: none; } }
 /* Studio · calendrier éditorial (v535) : la vue du mois. Une forme par état, jamais la couleur seule. */
 .studio-cal { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+/* v846 : sur un grand écran, les rendez-vous du mois à droite du calendrier (la moitié droite restait vide). */
+@media (min-width: 1200px) {
+  .studio-cal:has(> [data-rendez-vous]) { display: grid; max-width: 980px; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); column-gap: 16px; row-gap: 6px; align-items: start; }
+  .studio-cal:has(> [data-rendez-vous]) > .studio-cal__tete { grid-column: 1 / -1; grid-row: 1; }
+  .studio-cal:has(> [data-rendez-vous]) > p { grid-column: 1 / -1; grid-row: 2; }
+  .studio-cal:has(> [data-rendez-vous]) > .studio-cal__carte:not([data-rendez-vous]) { grid-column: 1; grid-row: 3; }
+  .studio-cal:has(> [data-rendez-vous]) > [data-rendez-vous] { grid-column: 2; grid-row: 3; }
+}
 .studio-cal__tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .studio-cal__nav { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 .studio-cal__aller { cursor: pointer; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; }
