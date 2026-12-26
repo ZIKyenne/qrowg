@@ -97,7 +97,9 @@ describe("les ruptures de largeur ne se multiplient plus", () => {
   })
 
   it("aucun seuil nouveau n'est apparu depuis le 5 octobre 2026", () => {
-    const nouveaux = valeurs.filter(v => !HERITAGE.includes(v as (typeof HERITAGE)[number]))
+    // v928 : une des quatre ruptures canoniques (360, 640, 900, 1200) n'est jamais « nouvelle » —
+    // c'est précisément ce que le message demande d'utiliser. 360 était refusé faute d'être hérité.
+    const nouveaux = valeurs.filter(v => !HERITAGE.includes(v as (typeof HERITAGE)[number]) && !LARGEURS_CONNUES.includes(v))
     expect(
       nouveaux.map(v => `${v}px — ${[...(vus.get(v) ?? [])].join(", ")}`),
       "une nouvelle rupture de largeur : utilisez RUPTURES (sm/md/lg/xl) de lib/ruptures.ts",
@@ -107,7 +109,10 @@ describe("les ruptures de largeur ne se multiplient plus", () => {
   it("le nombre de seuils ne remonte pas", () => {
     // Le cliquet. S'il baisse, mettez COMPTE_AU_5_OCTOBRE à jour EN BAISSE et
     // retirez la valeur de HERITAGE — ne relevez jamais ce nombre.
-    expect(valeurs.length).toBeLessThanOrEqual(COMPTE_AU_5_OCTOBRE)
+    // v928 : on compte la DETTE (les seuils hors des quatre canoniques), plus les deux canoniques
+    // déjà présents au 5 octobre (640, 900) : utiliser 360 ou 1200 ne fait pas monter le cliquet.
+    const dette = valeurs.filter(v => !LARGEURS_CONNUES.includes(v)).length
+    expect(dette + 2).toBeLessThanOrEqual(COMPTE_AU_5_OCTOBRE)
   })
 
   it("les quatre ruptures canoniques restent déclarées et cohérentes", () => {

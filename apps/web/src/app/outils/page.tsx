@@ -119,7 +119,7 @@ export default function OutilsPage() {
             une offre qui se termine, un numéro qui bouge.
           </p>
           <div style={{ marginTop: 22 }}>
-            <ButtonLink href={creerUrl(undefined, "outils")}>Composer ma page — sans compte →</ButtonLink>
+            <ButtonLink href={creerUrl(undefined, "outils")} className="cta-souple">Composer ma page — sans compte →</ButtonLink>
           </div>
         </section>
       </main>

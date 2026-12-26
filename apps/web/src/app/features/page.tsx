@@ -67,7 +67,7 @@ const CTA = {
 function CtaInline({ action = "page" }: { action?: keyof typeof CTA }) {
   const c = CTA[action]
   return (
-    <ButtonLink href={c.href()}>{c.label} →</ButtonLink>
+    <ButtonLink href={c.href()} className="cta-souple">{c.label} →</ButtonLink>
   )
 }
 
@@ -144,7 +144,7 @@ function BuilderMockupSvg() {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "3px 9px", borderRadius: 12, background: "rgba(57,255,143,0.08)", border: "1px solid rgba(57,255,143,0.2)" }}>
             <div style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--success)" }} />
-            <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>Live</span>
+            <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>En direct</span>
           </div>
         </div>
       </div>
@@ -315,7 +315,7 @@ export default function FeaturesPage() {
                   sub="Glisser-déposer, blocs prêts à l'emploi, aperçu mobile en temps réel. Sans coder, sans designer."
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
-                  <Check text="Éditeur par glisser-déposer — réorganisez vos blocs à la souris" />
+                  <Check text="Éditeur par glisser-déposer — réorganisez vos blocs d'un geste, à la souris ou au doigt" />
                   <Check text="Blocs prêts à l'emploi : profil, liens, galerie, WhatsApp, paiement" />
                   <Check text="Aperçu mobile instantané pendant que vous composez" />
                   <Check text="Personnalisation couleurs, polices et styles en un clic" />

@@ -82,7 +82,7 @@ export default function QrCodeHub() {
         ))}
 
         <section style={{ textAlign: "center", marginTop: 44 }}>
-          <ButtonLink href={creerUrl()}>Composer ma page — sans compte →</ButtonLink>
+          <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page — sans compte →</ButtonLink>
           <p style={{ color: MUT, fontSize: 13, margin: "10px 0 0" }}>Sans carte bancaire · Modifiable à tout moment</p>
           <p style={{ margin: "14px 0 0" }}><Link href="/generateur-qr-code" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Ou générez un QR code statique gratuit, sans compte →</Link></p>
           <p style={{ margin: "8px 0 0" }}><Link href="/guides" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Nos guides : créer, imprimer et suivre un QR code →</Link></p>

@@ -1124,6 +1124,18 @@ img, video, canvas { max-width: 100%; }
   /* Un bouton d'appel à l'action ne se coupe pas en deux lignes. */
   .nav-page a[href*="creer"] { white-space: nowrap; padding-left: 14px !important; padding-right: 14px !important; }
 }
+/* v928 : en-têtes publics à 320 px — logo, « Connexion » et « Composer ma page »
+   dépassaient l'écran de ~20 px (dix en-têtes écrits à la main, même rangée).
+   Placé APRÈS la règle `.nav-page` (720 px) qu'il doit battre. Sous la petite rupture, l'en-tête se serre au lieu de couper son bouton. */
+@media (max-width: 360px) {
+  :is(header, .qf-entete) .ui-btn--sm { padding: 0 9px; font-size: 11.5px; }
+  :is(header, .qf-entete) :has(> a[href="/auth/login"]) { gap: 10px !important; }
+  .nav-page > div { gap: 10px !important; }
+  .nav-page a[href*="creer"] { padding-left: 9px !important; padding-right: 9px !important; }
+  /* Et si ça ne tient toujours pas (logo plus large), l'en-tête passe sur deux lignes. */
+  header.qf-entete { flex-wrap: wrap; row-gap: 10px; }
+  header.qf-entete > :last-child { margin-left: auto; }
+}
 
 /* === Coquille du tableau de bord : ce que l'on voit AVANT le JavaScript ===
    Le serveur ne connaît pas la largeur de l'écran. Ces règles vivent ici, dans

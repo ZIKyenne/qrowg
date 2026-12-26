@@ -128,7 +128,7 @@ export default async function GeneratorPage() {
               le parcours sans compte reste celui de la page, compte à la publication. */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 22 }}>
             {authed && <ButtonLink href="/dashboard/qr-link">Créer un QR modifiable →</ButtonLink>}
-            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined}>Composer ma page — sans compte →</ButtonLink>
+            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined} className="cta-souple">Composer ma page — sans compte →</ButtonLink>
           </div>
         </section>
 
@@ -148,8 +148,8 @@ export default async function GeneratorPage() {
         {/* Maillage : usages */}
         <section>
           <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", textAlign: "center", marginBottom: 14 }}>QR codes par usage</p>
-          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/generateur-qr-code-wifi" variant="secondary" size="sm" leftIcon={<Icone nom="wifi" taille={15} />}>Besoin d'un QR code Wi-Fi ? Utilisez le générateur Wi-Fi dédié →</ButtonLink></p>
-          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/outils/testeur-qr-code" variant="secondary" size="sm" leftIcon={<Icone nom="recherche" taille={15} />}>Avant d&apos;imprimer : testez votre QR code (contraste, marge, définition) →</ButtonLink></p>
+          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/generateur-qr-code-wifi" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="wifi" taille={15} />}>Besoin d'un QR code Wi-Fi ? Utilisez le générateur Wi-Fi dédié →</ButtonLink></p>
+          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/outils/testeur-qr-code" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="recherche" taille={15} />}>Avant d&apos;imprimer : testez votre QR code (contraste, marge, définition) →</ButtonLink></p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {usages.map(v => (
               <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--accent)" /> {v.eyebrow}</ButtonLink>

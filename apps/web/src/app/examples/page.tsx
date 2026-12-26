@@ -89,7 +89,13 @@ export default function ExamplesPage() {
         .filter-btn:focus-visible { outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; }
         .ex-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto; }
         @media(max-width:900px){ .ex-grid { grid-template-columns:repeat(2,1fr); } }
-        @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
+        @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; }
+          /* v928 : au téléphone, les 13 métiers sur une rangée qui défile — sur plusieurs lignes,
+             ils remplissaient tout l'écran avant le premier exemple. */
+          .ex-filtres { flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; scrollbar-width:none; margin:0 -22px !important; padding:0 22px 4px; -webkit-mask-image:linear-gradient(to right,#000 85%,transparent); mask-image:linear-gradient(to right,#000 85%,transparent); }
+          .ex-filtres::-webkit-scrollbar { display:none; }
+          .ex-sec.ex-sec-filtres { padding-bottom:18px !important; }
+          .ex-filtres .filter-btn { flex-shrink:0; white-space:nowrap; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
         .ex-card { display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:14px;
           background:var(--surface); border:1px solid var(--line); transition:border-color .2s, background .2s; }
         .ex-card:hover { border-color:var(--line-strong); background:var(--surface-2); }
@@ -143,8 +149,8 @@ export default function ExamplesPage() {
         </section>
 
         {/* Filtres */}
-        <section className="ex-sec" style={{ padding: "0 48px 20px" }}>
-          <div role="group" aria-label="Filtrer par métier" style={{
+        <section className="ex-sec ex-sec-filtres" style={{ padding: "0 48px 20px" }}>
+          <div role="group" aria-label="Filtrer par métier" className="ex-filtres" style={{
             display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", maxWidth: 1100, margin: "0 auto",
           }}>
             {GROUPES.map(g => (
@@ -191,7 +197,7 @@ export default function ExamplesPage() {
             <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "0 0 24px" }}>
               Partez d'un modèle, remplacez les textes et les photos, publiez. Le QR code se génère avec la page.
             </p>
-            <ButtonLink href={creerUrl()}>Composer ma page — sans compte <span aria-hidden="true">→</span></ButtonLink>
+            <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page — sans compte <span aria-hidden="true">→</span></ButtonLink>
           </div>
         </section>
       </main>
