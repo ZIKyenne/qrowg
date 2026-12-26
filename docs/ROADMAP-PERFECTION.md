@@ -627,6 +627,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v853 — Studio, « Pour vous » et Réglages sans doublon.** La galerie ouvre sur « Pour vous » (saison + style actuel + jusqu'à 12 conseils mérités) dès qu'une vraie page en a au moins quatre, avec « Voir tout le catalogue (448 styles) » ; la démo garde tout. Réglages : « Style et formats, annonce par annonce » replié sous « Style par défaut ». L'aperçu collant de l'éditeur fonctionnait déjà (une capture pleine page ne le montre pas). Les points ouverts de la 3e relecture sont soldés.
 
+**v854 — Studio, accueil cohérent.** Losange orange (`A_VERIFIER`, même teinte que `.studio-cal__marque--bloque`) pour tout ce qui est à vérifier, liste comme calendrier ; `prochaineEtape` dit pourquoi (« Date lue sur votre page : à confirmer ») ; `resumeDeLaSemaine` sépare « à vérifier » et « à publier ».
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
