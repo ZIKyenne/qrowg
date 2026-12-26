@@ -392,7 +392,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         overlay: "45", radius: "Aucun", edge: "Bord à bord",
       } },
       { type: "icon_row", content: {
-        i1_emoji: "📶", i1_label: "wifi", i2_emoji: "🔌", i2_label: "Prises", i3_emoji: "🌿", i3_label: "Terrasse",
+        i1_emoji: "📶", i1_label: "Wi-Fi", i2_emoji: "🔌", i2_label: "Prises", i3_emoji: "🌿", i3_label: "Terrasse",
         i4_emoji: "🐕", i4_label: "Chiens acceptés", icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "big_statement", content: {
