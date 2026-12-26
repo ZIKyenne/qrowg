@@ -245,7 +245,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14, paddingRight: 36 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap", paddingRight: 36 }}>
-                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                  {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                 </span>
               </button>
             </li>
@@ -265,7 +265,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                    {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
@@ -286,7 +286,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
       {ouvert && (
         <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} onCouleurs={setVue} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}
-          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>{auxCouleursDeLaPage && ouvert.ambiance ? "Utiliser à mes couleurs pour mes annonces" : "Utiliser pour mes prochaines annonces"}</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
+          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>{auxCouleursDeLaPage && ouvert.ambiance ? "Utiliser à mes couleurs pour mes annonces" : "Utiliser pour mes prochaines annonces"}</Button> : <Badge tone="accent">Style par défaut</Badge>} />
       )}
     </div>
   )
