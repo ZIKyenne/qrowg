@@ -242,19 +242,19 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             { k: false, titre: "Statique", sous: "Illimité, téléchargement immédiat. Figé une fois imprimé, fonctionne hors ligne." },
             { k: true, titre: "Dynamique", sous: authed ? `Modifiable après impression, scans comptés. ${dynLimit(plan) === null ? "Illimité" : `${dynLimit(plan)} inclus`} dans votre plan.` : "Modifiable après impression, scans comptés. Avec un compte." },
           ] as const).map(o => {
-            const on = dyn === o.k
+            // v907 : « Dynamique » ne s'applique qu'aux liens. Il se sélectionnait quand même
+            // pour un Wi-Fi ou un contact, puis une note disait qu'il ne servait à rien.
+            const impossible = o.k && qrType !== "link"
+            const on = (dyn && qrType === "link") === o.k
             return (
-              <button key={String(o.k)} type="button" role="radio" aria-checked={on} onClick={() => { setDyn(o.k); setErr(null) }}
-                style={{ ...card, padding: "12px 14px", textAlign: "left", cursor: "pointer", borderColor: on ? G + "66" : BOR, background: on ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.025)", display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+              <button key={String(o.k)} type="button" role="radio" aria-checked={on} aria-disabled={impossible || undefined} onClick={() => { if (impossible) return; setDyn(o.k); setErr(null) }}
+                style={{ ...card, padding: "12px 14px", textAlign: "left", cursor: impossible ? "not-allowed" : "pointer", opacity: impossible ? 0.55 : 1, borderColor: on ? G + "66" : BOR, background: on ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.025)", display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 6, color: on ? G : INK, fontSize: 14, fontWeight: 700 }}>{o.k ? <Zap size={14} /> : <Download size={14} />} {o.titre}</span>
-                <span style={{ color: MUT, fontSize: 13, lineHeight: 1.4 }}>{o.sous}</span>
+                <span style={{ color: MUT, fontSize: 13, lineHeight: 1.4 }}>{impossible ? "Pour les liens seulement : ce type de QR reste fixe." : o.sous}</span>
               </button>
             )
           })}
         </div>
-        {dyn && qrType !== "link" && (
-          <p role="note" style={{ color: MUT, fontSize: 13, margin: "-4px 2px 0", lineHeight: 1.45 }}>Un QR dynamique redirige vers une adresse : il ne concerne que les <strong style={{ color: INK }}>liens</strong>. Ce type reste figé et fonctionne hors ligne.</p>
-        )}
 
         {/* 2 · Type de contenu */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(66px, 1fr))", gap: 8 }}>
@@ -276,10 +276,12 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
               style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 78, background: "#0A0A0A", border: `1px solid ${BOR}`, borderRadius: 12, color: INK, fontSize: 15, padding: "12px 14px", outline: "none", fontFamily: "inherit" }} />
           )}
           {qrType === "wifi" && (<>
-            <input value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Nom du réseau (SSID)" aria-label="Nom du réseau Wi-Fi" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
-            {wifiEnc !== "nopass" && <input value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" aria-label="Mot de passe Wi-Fi" style={{ ...field, marginBottom: 10 }} />}
+            {/* v907 : un titre qui reste une fois le champ rempli (le texte indicatif disparaissait). */}
+            <label htmlFor="gen-ssid" style={{ display: "block", color: MUT, fontSize: 12.5, fontWeight: 600, margin: "0 0 6px" }}>Nom du Wi-Fi (celui affiché sur votre box)</label>
+            <input id="gen-ssid" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="ex : Bar-Invites" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
+            {wifiEnc !== "nopass" && <><label htmlFor="gen-wifi-pass" style={{ display: "block", color: MUT, fontSize: 12.5, fontWeight: 600, margin: "0 0 6px" }}>Mot de passe du Wi-Fi</label><input id="gen-wifi-pass" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} /></>}
             <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
-              {([["WPA", "WPA/WPA2"], ["WEP", "WEP"], ["nopass", "Ouvert"]] as [WifiEnc, string][]).map(([k, l]) => (
+              {([["WPA", "Avec mot de passe"], ["nopass", "Sans mot de passe"], ["WEP", "Ancienne box (WEP)"]] as [WifiEnc, string][]).map(([k, l]) => (
                 <button key={k} type="button" onClick={() => setWifiEnc(k)} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "#080808" : MUT, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
               ))}
             </div>

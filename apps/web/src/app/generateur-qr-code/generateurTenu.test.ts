@@ -29,8 +29,9 @@ describe("générateur public : tenu dans l'écran", () => {
     expect(radio).toBeLessThan(gen.indexOf("{TYPES_QR.map"))
     expect(gen).toContain('{ k: false, titre: "Statique", sous: "Illimité, téléchargement immédiat. Figé une fois imprimé, fonctionne hors ligne." }')
     expect(gen).toContain('{ k: true, titre: "Dynamique"')
-    // Un type non redirigeable + dynamique : on le dit, on ne bloque pas en silence.
-    expect(gen).toContain('{dyn && qrType !== "link" && (')
+    // v907 : un type non redirigeable rend « Dynamique » inchoisissable, et la carte dit pourquoi.
+    expect(gen).toContain('const impossible = o.k && qrType !== "link"')
+    expect(gen).toContain('Pour les liens seulement : ce type de QR reste fixe.')
   })
   it("réglages rangés Style · Couleurs · Logo · Avancé, dans cet ordre, sans en perdre un", () => {
     const ordre = ['section("Style"', 'section("Couleurs"', 'section("Logo"', 'section("Avancé"']
