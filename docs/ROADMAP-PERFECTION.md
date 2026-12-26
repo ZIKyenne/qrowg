@@ -623,6 +623,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v850 — Studio, moins de répétitions.** Une seule phrase « un champ laissé vide n'apparaît pas » en tête du formulaire (`CHAMPS_VIDES`) au lieu de « (facultatif) » et « Laissé vide… » sous chaque champ ; bandeau « 1. Texte · 2. Style · 3. Publier » retiré (doublon des onglets) ; onglet Style : une seule forme de rangée titre + bouton (Affiche « Ouvrir l'A4 », Plus de réglages, Déplacer et redimensionner) ; Publier : options d'impression de l'affiche groupées (`[data-impression]`). Restent de la 2e relecture : hauteur de l'intro mobile, aperçu de Créer sur mobile, pastilles de format de l'accueil, Instagram en double, navigation des Réglages.
 
+**v851-852 — Studio, 3e relecture (juge neuf sur captures).** Sommaire des Réglages sur une ligne qui défile au téléphone (fondu) et lien « Modifier ma page » ; Publier : « Préparer aussi les N autres fichiers (facultatif) » quand tout ce qui est à publier est prêt ; aujourd'hui en pastille dorée dans le calendrier ; Créer amène le formulaire en haut après le choix d'une tuile ; aide du petit titre de soirée par l'exemple ; « Style par défaut » partout (plus « Votre style ») ; « Le même texte sert à tous les formats ». Écartés (artefacts du banc : données différentes entre l'accueil et l'éditeur, onglet mémorisé) ; restent : 448 styles à replier sous « Conseillés », doublon « Choisir le style de chaque annonce » des Réglages, aperçu figé au défilement sur ordinateur.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
