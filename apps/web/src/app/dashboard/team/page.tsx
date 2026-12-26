@@ -230,7 +230,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                     </select>
                   ) : <RoleBadge role={m.role} />}
                   {canManage && (
-                    <Button type="button" onClick={() => removeMember(m.id, label)} aria-label={`Retirer ${label}`} variant="danger"><Trash2 size={14} aria-hidden /> Retirer</Button>
+                    <button type="button" onClick={() => removeMember(m.id, label)} aria-label={`Retirer ${label}`} className="da-btn-danger da-btn-danger--sm" style={{ minHeight: "var(--cible-pouce)" }}><Trash2 size={13} aria-hidden /> Retirer</button>
                   )}
                 </div>
               )
