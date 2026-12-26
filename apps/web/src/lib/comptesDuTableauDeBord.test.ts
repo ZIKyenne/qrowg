@@ -73,8 +73,8 @@ describe("un inconnu ne s'écrit pas « 0 »", () => {
 
 describe("les quotas disent ce qu'ils comptent", () => {
   it("les vues : aucun plan n'en limite, la phrase ne promet donc rien", () => {
-    expect(precisionDesVues(null, 507)).toBe("Sans limite sur votre plan")
-    expect(precisionDesVues(undefined, 0)).toBe("Sans limite sur votre plan")
+    expect(precisionDesVues(null, 507)).toBe("Depuis le 1er du mois")
+    expect(precisionDesVues(undefined, 0)).toBe("Depuis le 1er du mois")
   })
 
   it("...mais un plan qui en limiterait serait dit exactement", () => {

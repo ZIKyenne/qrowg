@@ -1031,8 +1031,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
 
           {/* Pied de page : éditeur libre */}
           <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 12, background: "#17140f", border: "1px solid #2e281f", flexWrap: "wrap" }}>
-            <span aria-hidden style={{ width: 2, alignSelf: "stretch", minHeight: 34, borderRadius: 2, background: "linear-gradient(180deg, var(--gold-light), var(--accent))" }} />
-            <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 1 220px" }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>Vous ne trouvez pas votre support ?</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>L'éditeur libre part d'un format A4 : vous posez le QR où vous voulez.</span>
             </div>

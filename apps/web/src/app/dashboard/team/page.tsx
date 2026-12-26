@@ -209,7 +209,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             <div style={rowStyle}>
               <div style={quiStyle}>
                 <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{data.owner.name || data.owner.email || "Propriétaire"}{data.myRole === "owner" ? " · vous" : ""}</div>
-                {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 12.5 }}>{data.owner.email}</div>}
+                {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 12.5, overflowWrap: "anywhere" }}>{data.owner.email}</div>}
               </div>
               <RoleBadge role="owner" />
             </div>
@@ -220,7 +220,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                 <div key={m.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
                   <div style={quiStyle}>
                     <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{label}</div>
-                    {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 12.5 }}>{m.profiles.email}</div>}
+                    {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 12.5, overflowWrap: "anywhere" }}>{m.profiles.email}</div>}
                   </div>
                   {canManage && (m.role === "editor" || m.role === "admin") ? (
                     <select aria-label={`Rôle de ${m.profiles?.full_name || m.profiles?.email || "ce membre"}`} value={m.role} onChange={e => changeRole(m.id, e.target.value as "editor" | "admin")}
@@ -254,7 +254,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                   <div key={inv.id} style={rowStyle}>
                     <Mail size={15} color={etat === "expiree" ? "var(--danger)" : "var(--muted)"} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ color: "var(--ink)", fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }}>{inv.email}</div>
+                      <div style={{ color: "var(--ink)", fontSize: 14, overflowWrap: "anywhere" }}>{inv.email}</div>
                       <div style={{ color: "var(--muted)", fontSize: 12 }}>
                         Invitation envoyée · {ROLE_LABEL[inv.role]}
                         {delai ? <> · <span style={{ color: COULEUR_ETAT[etat], fontWeight: etat === "active" ? 400 : 600 }}>{delai}</span></> : null}

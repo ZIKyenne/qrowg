@@ -89,10 +89,11 @@ export function phraseVues(n: Compte): string {
  * `limits.views` vaut `null` sur tous les plans depuis que le produit a cessé
  * de promettre l'arrêt d'un sticker imprimé (lib/plans). La phrase ne doit donc
  * pas annoncer un quota qui n'existe pas — ni inventer « illimité » quand un
- * plan en aurait un.
+ * plan en aurait un. Sans quota, la précision dit la période, comme « Depuis le
+ * début » sous les scans (v894 : « Sans limite sur votre plan » ne disait rien d'utile).
  */
 export function precisionDesVues(limiteMensuelle: number | null | undefined, vues: Compte): string {
-  if (limiteMensuelle === null || limiteMensuelle === undefined) return "Sans limite sur votre plan"
+  if (limiteMensuelle === null || limiteMensuelle === undefined) return "Depuis le 1er du mois"
   const v = vues ?? 0
   return `${nombreFr(v)} sur ${nombreFr(limiteMensuelle)} ce mois-ci`
 }
