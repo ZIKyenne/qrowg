@@ -619,6 +619,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v848 — « Description » + « Message » → « Texte sous le titre » (26 déc.).** Pour la soirée et le plat du jour, les deux champs se ressemblaient : un seul texte. L'ancien « Message » est marqué `ancien` (type `Champ`) : retiré de la saisie et de la création, il reste affiché s'il porte déjà un texte, donc rien ne disparaît d'une annonce existante (relevé en base : aucune concernée). Les autres types gardent leur description spécialisée. Dernier chantier de la relecture très critique.
 
+**v849 — Studio : 2e relecture très critique (26 déc.).** Nouveau juge sur 16 captures : moyennes en hausse (écran vide 7,5/10) mais 40 points dont 6 bloquants, tous corrigés : « Style par défaut » cohérent avec le choix de couleurs, résumé de la semaine en annonces (comme « À faire »), actions nommées par le geste (« Publier la story »), légende avec modèle coché et mots-dièse ✓/+, « Télécharger » devant « Préparer », offre de la démo en contour. Plus : écran de la salle qui dit son état, étape suivante en or, libellés courts sous l'aperçu sur téléphone, textes resserrés. Restent : aides « (facultatif) » répétées, en-tête d'aide de l'éditeur, motif unique des réglages de l'onglet Style, options d'impression regroupées.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
