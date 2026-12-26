@@ -341,7 +341,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
         </>
       )}
       {!erreur && (!fermetureEnLigne || aTraduire) && (
-        <div data-outils-de-la-carte style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div data-outils-de-la-carte style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 16 }}>
           {!fermetureEnLigne && blocFermeture}
           {aTraduire && <TraductionDeLaCarte aTraduire={aTraduire} langues={langues} enregistrer={(l, t) => actions.traduire(page.id, l, t)} />}
         </div>
