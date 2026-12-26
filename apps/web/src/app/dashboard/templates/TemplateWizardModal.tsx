@@ -78,6 +78,7 @@ export default function TemplateWizardModal({
 
   const previewRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null)
+  const lienPied: React.CSSProperties = { background: "transparent", border: "none", color: MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", minHeight: 44, padding: "0 6px", display: "inline-flex", alignItems: "center", gap: 6 }
   const step: WizardStep | undefined = steps[idx]
 
   // Seules les réponses VALIDÉES comptent : passer une question laisse le modèle en l'état.
@@ -323,22 +324,22 @@ export default function TemplateWizardModal({
         {/* Pied : navigation */}
         <div style={{ padding: "12px 18px", borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           {phase === "questions" && (
-            <>
-              <button type="button" onClick={() => idx > 0 ? setIdx(idx - 1) : onClose()} className="da-btn-neutral da-btn-neutral--sm">
-                <ArrowLeft size={13} /> {idx > 0 ? "Précédent" : "Annuler"}
-              </button>
-              <button type="button" onClick={startReview}
-                style={{ background: "transparent", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline", minHeight: 44, padding: "0 6px", display: "inline-flex", alignItems: "center" }}>
-                Aller au récapitulatif
-              </button>
-              <div style={{ flex: 1 }} />
-              <button type="button" onClick={() => goNext(false)} className="da-btn-neutral da-btn-neutral--sm">
-                <SkipForward size={13} /> Passer
-              </button>
-              <button type="button" onClick={() => goNext(true)} className="da-btn-primary da-btn-primary--sm">
+            // v916 : une disposition fixe. « Suivant » en pleine largeur, toujours au même
+            // endroit ; dessous, les gestes secondaires. « Passer » changeait de place d'une
+            // question à l'autre, et « Annuler » portait une flèche de retour (la croix en
+            // haut ferme déjà).
+            <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 6 }}>
+              <button type="button" onClick={() => goNext(true)} className="da-btn-primary" style={{ width: "100%", justifyContent: "center" }}>
                 {idx + 1 < steps.length ? <><span>Suivant</span> <ArrowRight size={14} /></> : <><span>Voir le récapitulatif</span> <ArrowRight size={14} /></>}
               </button>
-            </>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, flexWrap: "wrap" }}>
+                {idx > 0
+                  ? <button type="button" onClick={() => setIdx(idx - 1)} style={lienPied}><ArrowLeft size={13} /> Précédent</button>
+                  : <span />}
+                <button type="button" onClick={startReview} style={lienPied}>Aller au récapitulatif</button>
+                <button type="button" onClick={() => goNext(false)} style={lienPied}>Passer <SkipForward size={13} /></button>
+              </div>
+            </div>
           )}
           {phase === "review" && (
             <>
