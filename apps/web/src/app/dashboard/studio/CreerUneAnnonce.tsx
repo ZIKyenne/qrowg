@@ -293,9 +293,9 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
         {/* UX §5 : deux familles, sans étape de plus — ce que le Studio lit dans la page, ce qu'on écrit soi-même.
             Un type connecté garde « Saisir l'annonce » à l'étape 2. */}
         <div role="radiogroup" aria-label="Annonce" onKeyDown={auClavierDuChoix(ORDRE_DES_ANNONCES, usage, u => choisir(u as Usage))} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {([["Depuis votre page", ANNONCES.filter(a => a.page)], ["À saisir", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
+          {([["Préparées depuis votre page", ANNONCES.filter(a => a.page)], ["À écrire vous-même", ANNONCES.filter(a => !a.page)]] as const).map(([groupe, liste]) => (
           <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 13, color: MUTED, fontWeight: 600 }}>{groupe}{sansPage && groupe === "Depuis votre page" ? " · une page publiée d'abord" : ""}</span>
+          <span style={{ fontSize: 13, color: MUTED, fontWeight: 600 }}>{groupe}{groupe === "Préparées depuis votre page" ? (sansPage ? " · une page publiée d'abord" : " · le Studio lit votre page et remplit pour vous") : " · vous remplissez quelques champs"}</span>
           <div style={{ display: "grid", gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))", gap: 8 }}>
           {liste.map(a => {
             const actif = a.usage === usage

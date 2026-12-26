@@ -94,3 +94,13 @@ describe("L11 — la durée de chaque annonce sur l'écran de la salle", () => {
     expect(compte.preferences.mock.calls[1][0].ecranSecondes).toBe(20)
   })
 })
+
+describe("v833 — le sommaire des réglages", () => {
+  it("chaque lien mène à une section qui existe, et seulement aux sections ouvertes", async () => {
+    await monter(<ReglagesDuStudio preferences={PREFERENCES} destinataireBrut="" emailDuCompte="" envoiDisponible={false} ecran="https://qrowg.test/auth/ecran?u=x&j=y" identite={IDENTITE} onVoirStyles={() => {}} />)
+    const liens = [...document.querySelectorAll<HTMLAnchorElement>("[data-sommaire-reglages] a")]
+    expect(liens.map(a => a.textContent)).toContain("Écran de la salle")
+    expect(liens.map(a => a.textContent)).not.toContain("Récapitulatif par e-mail")
+    for (const a of liens) expect(document.getElementById(a.getAttribute("href")!.slice(1)), a.textContent!).toBeTruthy()
+  })
+})

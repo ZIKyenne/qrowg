@@ -120,6 +120,15 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
   const aide = { margin: 0, fontSize: 13, color: MUTED }
   return (
     <form onSubmit={enregistrer} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 1040 }}>
+      {/* v833 : un sommaire — la page des réglages est longue ; on voit d'un coup d'œil ce qu'elle contient et on y saute. */}
+      <nav aria-label="Sommaire des réglages" data-sommaire-reglages style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", fontSize: 13 }}>
+        <span style={{ color: MUTED }}>Aller à :</span>
+        {([["r-commerce", commerces.length > 1 ? "Vos pages" : "Votre page"], ["r-style", "Style par défaut"], ["r-marque", "Votre marque"], ["r-quand", "Quand vous publiez"], ["r-alcool", "Alcool"],
+          ...(instagram ? [["r-instagram", "Instagram"]] : []), ...(ecran ? [["r-ecran", "Écran de la salle"]] : []), ...(envoiDisponible ? [["r-recap", "Récapitulatif par e-mail"]] : [])] as [string, string][]).map(([id, nom]) => (
+          <a key={id} href={`#${id}`} className="da-btn-link" style={{ minHeight: 44, padding: "0 4px" }}
+            onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView?.({ block: "start", behavior: "smooth" }) }}>{nom}</a>
+        ))}
+      </nav>
       <div role="region" className="qd-carte" style={carte} aria-labelledby="r-commerce">
         <h2 id="r-commerce" style={titre}>{commerces.length > 1 ? `Vos pages (${commerces.length})` : "Votre page"}</h2>
         {commerces.length ? (
