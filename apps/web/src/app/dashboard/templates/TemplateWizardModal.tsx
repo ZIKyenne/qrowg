@@ -317,7 +317,7 @@ export default function TemplateWizardModal({
               </button>
               <button type="button" onClick={startReview}
                 style={{ background: "transparent", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline", minHeight: 44, padding: "0 6px", display: "inline-flex", alignItems: "center" }}>
-                Passer toutes les questions
+                Aller au récapitulatif
               </button>
               <div style={{ flex: 1 }} />
               <button type="button" onClick={() => goNext(false)} className="da-btn-neutral da-btn-neutral--sm">

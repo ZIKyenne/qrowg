@@ -74,7 +74,7 @@ test("assistant « Remplir avec mes infos » : la carte collée remplace aussi l
   await page.goto("/creer?metier=Restaurant")
   await carteDuModele(page, "Restaurant & Bar").getByRole("button", { name: /^Aperçu/ }).last().click()
   await page.getByRole("button", { name: /Remplir avec mes infos/ }).click()
-  await page.getByRole("button", { name: "Passer toutes les questions" }).click()
+  await page.getByRole("button", { name: "Aller au récapitulatif" }).click()
   await page.getByRole("button", { name: /^Continuer/ }).click()
   await page.getByRole("button", { name: "Vous avez déjà une carte ? Collez-la" }).click()
   await page.getByLabel("Votre carte (facultatif)").fill("COCKTAILS\nMojito 10€\nSpritz 8€")
