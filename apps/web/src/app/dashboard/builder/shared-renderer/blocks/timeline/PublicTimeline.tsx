@@ -25,7 +25,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
       {horizontal ? (
         <ol style={{ listStyle: "none", margin: 0, display: "flex", gap: 11, overflowX: "auto", padding: "2px 0 8px", WebkitOverflowScrolling: "touch", scrollSnapType: "x mandatory" }}>
           {items.map((e, i) => (
-            <li key={i} style={{ scrollSnapAlign: "start", flexShrink: 0, width: 168, background: "rgba(255,255,255,0.03)", border: `1px solid ${i === items.length - 1 ? "var(--success)30" : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "14px 14px" }}>
+            <li key={i} style={{ scrollSnapAlign: "start", flex: "1 0 140px", /* v922 : deux étapes remplissent la largeur ; au-delà, un tiers de la suivante dépasse et dit « ça défile » */ background: "rgba(255,255,255,0.03)", border: `1px solid ${i === items.length - 1 ? "var(--success)30" : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "14px 14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 <div style={{ width: 30, height: 30, borderRadius: 8, background: `${G}12`, border: `1px solid ${G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 }}>{e.icon || "•"}</div>
                 <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: 0 }}>{e.date}</p>
