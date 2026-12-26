@@ -522,6 +522,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           .qz-barre { flex-wrap: wrap }
           .qz-focus { display: none !important }
           .qz-retour { display: inline-flex }
+          .qz-astuce { display: block !important }
           /* Deux écrans : la liste, OU le QR ouvert. */
           .qz-shell[data-vue="liste"] .qz-center, .qz-shell[data-vue="liste"] .qz-right { display: none !important }
           .qz-shell[data-vue="qr"] .qz-aside { display: none !important }
@@ -582,6 +583,8 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               )
             })}
             {list.length === 0 && <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "16px 8px" }}>{archives ? "Aucun QR archivé." : "Aucun QR."}</p>}
+            {/* v912 : au téléphone, la liste est seule à l'écran ; rien ne disait quoi en faire. */}
+            {list.length > 0 && !archives && <p className="qz-astuce" style={{ display: "none", color: MUTED, fontSize: 13, textAlign: "center", padding: "12px 8px 4px", margin: 0 }}>Touchez un QR pour le personnaliser ou le télécharger.</p>}
           </div>
         </aside>
 
