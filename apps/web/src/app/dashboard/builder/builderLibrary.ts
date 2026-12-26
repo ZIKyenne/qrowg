@@ -336,10 +336,13 @@ export const ONGLET_DU_METIER: Record<RecoContext, string> = {
 // recommandations contextuelles EN PREMIER, completees par les blocs universels
 // les plus utiles (dedupliques, plafonnes a 20). Les 143 blocs restent TOUS
 // accessibles via l'onglet "Tout", les categories et la recherche.
+// v914 : la carte, les horaires et le plan passent en tête du complément universel
+// (bars et restaurants d'abord) ; ils arrivaient 13ᵉ, 14ᵉ et 18ᵉ.
 const UNIVERSAL_CORE: string[] = [
+  "menu_section", "opening_hours", "google_maps",
   "profile", "bio", "cta_button", "heading", "social_links", "gallery",
   "image", "video", "services_list", "pricing", "testimonials", "contact_form",
-  "opening_hours", "google_maps", "faq", "product", "promo_banner", "menu_section",
+  "faq", "product", "promo_banner",
   "portfolio_work", "countdown",
 ]
 
