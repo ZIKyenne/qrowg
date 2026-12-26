@@ -1128,7 +1128,7 @@ img, video, canvas { max-width: 100%; }
    dépassaient l'écran de ~20 px (dix en-têtes écrits à la main, même rangée).
    Placé APRÈS la règle `.nav-page` (720 px) qu'il doit battre. Sous la petite rupture, l'en-tête se serre au lieu de couper son bouton. */
 @media (max-width: 360px) {
-  :is(header, .qf-entete) .ui-btn--sm { padding: 0 9px; font-size: 11.5px; }
+  :is(header, .qf-entete) .ui-btn--sm { padding: 0 8px; font-size: 12px; }
   :is(header, .qf-entete) :has(> a[href="/auth/login"]) { gap: 10px !important; }
   .nav-page > div { gap: 10px !important; }
   .nav-page a[href*="creer"] { padding-left: 9px !important; padding-right: 9px !important; }

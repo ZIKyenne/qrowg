@@ -159,14 +159,14 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.l}</button>
             ))}
           </div>
           )}
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {MODES.map(o => (
-              <button key={o.v} type="button" onClick={() => setMode(o.v as any)} aria-pressed={mode === o.v as any} className={"da-pill" + (mode === o.v as any ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
+              <button key={o.v} type="button" onClick={() => setMode(o.v as any)} aria-pressed={mode === o.v as any} className={"da-pill" + (mode === o.v as any ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.l}</button>
             ))}
           </div>
         </div>

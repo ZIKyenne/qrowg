@@ -301,7 +301,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             </p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {PERIODS.map(p => (
-                <button key={p.id} type="button" onClick={() => setPeriod(p.id)} aria-pressed={period === p.id} className={"da-pill" + (period === p.id ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{p.id === "custom" && <Calendar size={12} />}
+                <button key={p.id} type="button" onClick={() => setPeriod(p.id)} aria-pressed={period === p.id} className={"da-pill" + (period === p.id ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{p.id === "custom" && <Calendar size={12} />}
                   {p.label}</button>
               ))}
             </div>

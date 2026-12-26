@@ -446,7 +446,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                         {TARGETS.map(t => {
                           const on = fTarget === String(t)
                           return (
-                            <button key={t} type="button" onClick={() => setFTarget(String(t))} aria-pressed={fTarget === String(t)} className={"da-pill" + (fTarget === String(t) ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{t}</button>
+                            <button key={t} type="button" onClick={() => setFTarget(String(t))} aria-pressed={fTarget === String(t)} className={"da-pill" + (fTarget === String(t) ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{t}</button>
                           )
                         })}
                       </div>
@@ -460,7 +460,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                       {PERIODS.map(p => {
                         const on = fPeriod === p.v
                         return (
-                          <button key={p.v} type="button" onClick={() => setFPeriod(p.v)} aria-pressed={fPeriod === p.v} className={"da-pill" + (fPeriod === p.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{p.l}</button>
+                          <button key={p.v} type="button" onClick={() => setFPeriod(p.v)} aria-pressed={fPeriod === p.v} className={"da-pill" + (fPeriod === p.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{p.l}</button>
                         )
                       })}
                     </div>

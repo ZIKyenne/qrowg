@@ -210,7 +210,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {periodDays == null && (
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {PERIOD_OPTIONS.map(opt => (
-              <button key={opt.value} type="button" onClick={() => setPeriod(opt.value)} aria-pressed={period === opt.value} className={"da-pill" + (period === opt.value ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{opt.label}</button>
+              <button key={opt.value} type="button" onClick={() => setPeriod(opt.value)} aria-pressed={period === opt.value} className={"da-pill" + (period === opt.value ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{opt.label}</button>
             ))}
           </div>
           )}
@@ -218,14 +218,14 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {/* Tri */}
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {SORT_OPTIONS.map(opt => (
-              <button key={opt.value} type="button" onClick={() => setSortBy(opt.value as any)} aria-pressed={sortBy === opt.value as any} className={"da-pill" + (sortBy === opt.value as any ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{opt.label}</button>
+              <button key={opt.value} type="button" onClick={() => setSortBy(opt.value as any)} aria-pressed={sortBy === opt.value as any} className={"da-pill" + (sortBy === opt.value as any ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{opt.label}</button>
             ))}
           </div>
 
           {/* Vue */}
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {(["table","chart"] as const).map(v => (
-              <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={"da-pill" + (view === v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{v === "table" ? "Tableau" : "Graphique"}</button>
+              <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={"da-pill" + (view === v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{v === "table" ? "Tableau" : "Graphique"}</button>
             ))}
           </div>
         </div>

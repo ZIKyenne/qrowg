@@ -277,9 +277,9 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           )}
           {qrType === "wifi" && (<>
             {/* v907 : un titre qui reste une fois le champ rempli (le texte indicatif disparaissait). */}
-            <label htmlFor="gen-ssid" style={{ display: "block", color: MUT, fontSize: 12.5, fontWeight: 600, margin: "0 0 6px" }}>Nom du Wi-Fi (celui affiché sur votre box)</label>
+            <label htmlFor="gen-ssid" style={{ display: "block", color: MUT, fontSize: 13, fontWeight: 600, margin: "0 0 6px" }}>Nom du Wi-Fi (celui affiché sur votre box)</label>
             <input id="gen-ssid" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="ex : Bar-Invites" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
-            {wifiEnc !== "nopass" && <><label htmlFor="gen-wifi-pass" style={{ display: "block", color: MUT, fontSize: 12.5, fontWeight: 600, margin: "0 0 6px" }}>Mot de passe du Wi-Fi</label><input id="gen-wifi-pass" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} /></>}
+            {wifiEnc !== "nopass" && <><label htmlFor="gen-wifi-pass" style={{ display: "block", color: MUT, fontSize: 13, fontWeight: 600, margin: "0 0 6px" }}>Mot de passe du Wi-Fi</label><input id="gen-wifi-pass" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} /></>}
             <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {([["WPA", "Avec mot de passe"], ["nopass", "Sans mot de passe"], ["WEP", "Ancienne box (WEP)"]] as [WifiEnc, string][]).map(([k, l]) => (
                 <button key={k} type="button" onClick={() => setWifiEnc(k)} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "#080808" : MUT, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
@@ -374,7 +374,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           ) : null}
           {/* v910 : le ruban barre l'aperçu ; on dit qu'il n'est pas dans le fichier. */}
           {ready && !blocked ? (
-            <p style={{ margin: 0, color: MUT, fontSize: 12.5, textAlign: "center" }}>Le bandeau n'apparaît qu'ici : le fichier téléchargé est propre.</p>
+            <p style={{ margin: 0, color: MUT, fontSize: 13, textAlign: "center" }}>Le bandeau n'apparaît qu'ici : le fichier téléchargé est propre.</p>
           ) : !ready ? (
             // Rien à encoder : PAS de faux QR (l'ancien aperçu montrait un vrai QR vers qrowg.com),
             // et un emplacement plus petit qu'un QR généré — il ne prend pas sa place.

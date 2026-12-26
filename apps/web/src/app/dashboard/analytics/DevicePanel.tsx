@@ -224,7 +224,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.l}</button>
             ))}
           </div>
           )}
@@ -238,7 +238,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
           { v: "os",      l: "OS",       icon: <Cpu size={12} /> },
           { v: "browser", l: "Navigateur", icon: <Globe size={12} /> },
         ] as const).map(o => (
-          <button key={o.v} type="button" onClick={() => setTab(o.v)} aria-pressed={tab === o.v} className={"da-pill" + (tab === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.icon}{o.l}</button>
+          <button key={o.v} type="button" onClick={() => setTab(o.v)} aria-pressed={tab === o.v} className={"da-pill" + (tab === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.icon}{o.l}</button>
         ))}
       </div>
 

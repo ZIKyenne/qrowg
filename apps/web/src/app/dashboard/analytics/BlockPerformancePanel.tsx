@@ -202,20 +202,20 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.l}</button>
             ))}
           </div>
           )}
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {SORTS.map(o => (
-              <button key={o.v} type="button" onClick={() => setSortBy(o.v)} aria-pressed={sortBy === o.v} className={"da-pill" + (sortBy === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
+              <button key={o.v} type="button" onClick={() => setSortBy(o.v)} aria-pressed={sortBy === o.v} className={"da-pill" + (sortBy === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.l}</button>
             ))}
           </div>
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {(["ranking", "radar"] as const).map(v => (
-              <button key={v} type="button" onClick={() => setMode(v)} aria-pressed={mode === v} className={"da-pill" + (mode === v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{v === "ranking" ? "Classement" : "Radar"}</button>
+              <button key={v} type="button" onClick={() => setMode(v)} aria-pressed={mode === v} className={"da-pill" + (mode === v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{v === "ranking" ? "Classement" : "Radar"}</button>
             ))}
           </div>
         </div>
