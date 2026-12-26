@@ -443,7 +443,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         {!noData && tab === "overview" && phraseSupport && (
           <p data-meilleur-support style={{ margin: "-8px 0 22px", color: "var(--ink)", fontSize: 14, lineHeight: 1.5 }}>
             {phraseSupport}{" "}
-            <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "6px 0", color: "var(--accent)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
+            <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "0", minHeight: 44, color: "var(--accent)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
           </p>
         )}
 

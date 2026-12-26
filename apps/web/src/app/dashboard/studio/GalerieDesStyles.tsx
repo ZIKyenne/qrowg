@@ -104,7 +104,7 @@ export function ChoixDesCouleurs({ valeur, onChange, desactive, libelles = { sty
         const actif = valeur === v
         return (
           <button key={v} type="button" role="radio" aria-checked={actif} data-choix-id={v} tabIndex={arretDuChoix(VUES_COULEURS, valeur, v)} disabled={desactive} onClick={() => onChange(v)}
-            style={{ minHeight: 40, padding: "0 14px", borderRadius: 9, border: 0, cursor: desactive ? "default" : "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#14110A" : desactive ? "var(--muted)" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "transparent" }}>
+            style={{ minHeight: 44, padding: "0 14px", borderRadius: 9, border: 0, cursor: desactive ? "default" : "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#14110A" : desactive ? "var(--muted)" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "transparent" }}>
             {libelles[v]}
           </button>
         )
