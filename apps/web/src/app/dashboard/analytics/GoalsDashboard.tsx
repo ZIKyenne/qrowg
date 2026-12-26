@@ -58,9 +58,9 @@ const GOAL_TYPES: Record<string, {
   phone:          { label: "Clic sur le numéro", color: "#4ADE80",       icon: <Phone size={16} />,            matchHint: "tel:",                    autoMatch: "tel:" },
   email:          { label: "Clic E-mail",         color: "#A78BFA",       icon: <Mail size={16} />,             matchHint: "mailto:",                 autoMatch: "mailto:" },
   stripe_product: { label: "Clic vers l'achat", color: "var(--success)", icon: <ShoppingBag size={16} />,      matchHint: "stripe.com ou buy.",      autoMatch: "stripe.com" },
-  cta_button:     { label: "Bouton d'action",    color: "var(--accent)",  icon: <MousePointerClick size={16} />, matchHint: "URL ou laisser vide",     autoMatch: "" },
+  cta_button:     { label: "Bouton d'action",    color: "var(--accent)",  icon: <MousePointerClick size={16} />, matchHint: "Adresse, ou laisser vide",     autoMatch: "" },
   contact_form:   { label: "Clic vers le contact", color: "var(--action)",  icon: <Mail size={16} />,             matchHint: "contact",                 autoMatch: "contact" },
-  custom:         { label: "Personnalisé",       color: "var(--danger)",  icon: <Zap size={16} />,              matchHint: "URL ou mot-clé",          autoMatch: "" },
+  custom:         { label: "Personnalisé",       color: "var(--danger)",  icon: <Zap size={16} />,              matchHint: "Adresse ou mot-clé",          autoMatch: "" },
 }
 
 const PERIODS   = [{ v: 7, l: "7 jours" }, { v: 30, l: "30 jours" }, { v: 90, l: "90 jours" }]
@@ -421,8 +421,8 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                       style={inputStyle} />}</Reglage>
                   </div>
                   <div>
-                    <Reglage nom="Cible URL / mot-clé (optionnel)" style={fieldLabel}>{id => <input id={id} value={fMatch} onChange={e => setFMatch(e.target.value)}
-                      placeholder={GOAL_TYPES[fType]?.matchHint ?? "mot-clé ou URL"}
+                    <Reglage nom="Adresse ou mot-clé visé (facultatif)" style={fieldLabel}>{id => <input id={id} value={fMatch} onChange={e => setFMatch(e.target.value)}
+                      placeholder={GOAL_TYPES[fType]?.matchHint ?? "mot-clé ou adresse"}
                       style={{ ...inputStyle, fontSize: 12.5 }} />}</Reglage>
                     <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0" }}>Laissez vide pour compter tous les clics de ce type.</p>
                   </div>

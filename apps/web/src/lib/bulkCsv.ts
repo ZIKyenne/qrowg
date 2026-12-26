@@ -78,7 +78,7 @@ export function parseBulkCsv(text: string, max = 200): BulkParse {
     }
 
     const dest = normalizeBulkUrl(destRaw)
-    if (!dest) { rows.push({ label: label.slice(0, 80), dest: destRaw, valid: false, error: "URL invalide", raw }); continue }
+    if (!dest) { rows.push({ label: label.slice(0, 80), dest: destRaw, valid: false, error: "Adresse invalide", raw }); continue }
     // Libellé par défaut : le nom d'hôte sans www.
     const finalLabel = (label.trim() || (() => { try { return new URL(dest).hostname.replace(/^www\./, "") } catch { return "" } })()).slice(0, 80)
     rows.push({ label: finalLabel, dest, valid: true, raw })

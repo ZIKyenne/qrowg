@@ -35,7 +35,7 @@ const DATASETS = [
   // seul mot par notion, et sa définition vit dans lib/ceQueMesureLeProduit.
   { id: "visits",    label: COMPTEURS.vues.nom,  icon: <Eye size={14} />,    desc: "Toutes les vues de page avec source, appareil, pays" },
   { id: "scans",     label: COMPTEURS.scans.nom, icon: <QrCode size={14} />, desc: "Scans avec appareil, système, navigateur, pays, ville" },
-  { id: "links",     label: "Liens cliqués", icon: <Link2 size={14} />, desc: "Clics sur liens avec URL cible et type de bloc" },
+  { id: "links",     label: "Liens cliqués", icon: <Link2 size={14} />, desc: "Clics sur les liens, avec leur adresse et le type de bloc" },
   { id: "blocks",    label: "Blocs",      icon: <Layers size={14} />, desc: "Inventaire des blocs par type et page" },
   { id: "geo",       label: "Géographie", icon: <Globe size={14} />,  desc: "Pays et villes avec compteur visites + scans" },
 ]
@@ -173,7 +173,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
               c.block_type ?? "",
               c.click_target ?? "",
             ])
-          csv = toCSV(["Date", "Page", "Type de bloc", "URL / Cible"], rows)
+          csv = toCSV(["Date", "Page", "Type de bloc", "Adresse / cible"], rows)
         }
 
         if (id === "blocks") {

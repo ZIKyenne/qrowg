@@ -71,7 +71,7 @@ export function FenetrePublier({
         {/* URL — rien à montrer tant que la page n'a pas d'adresse. */}
         {pageSlug && !guest && (
           <div style={{ marginBottom: 16 }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", textTransform: "uppercase", letterSpacing: 1.5 }}>URL de la page</p>
+            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", textTransform: "uppercase", letterSpacing: 1.5 }}>Adresse de la page</p>
             <div style={{ background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <p style={{ color: G, fontSize: 12, margin: 0, fontFamily: "JetBrains Mono, monospace", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {typeof window !== "undefined" ? window.location.origin : ""}/{pageSlug}

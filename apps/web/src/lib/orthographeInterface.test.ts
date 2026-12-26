@@ -32,6 +32,8 @@ const JARGON: [RegExp, string][] = [
   [/\b24h(?![\s/])/, "24 heures"],
   // 26 déc. : « Email (optionnel) », « Email du compte » à côté de « E-mail » partout ailleurs.
   [/\bEmail\b/, "E-mail"],
+  // « URL personnalisée » reste : c'est une VALEUR enregistrée dans les blocs (plateforme de billetterie).
+  [/\bURLs?\b(?! personnalisée)/, "lien, adresse"],
 ]
 
 const EXCLUS = [

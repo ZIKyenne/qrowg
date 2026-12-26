@@ -127,7 +127,7 @@ describe("les six endroits du relevé lisent maintenant leur réponse", () => {
     expect(src, "la ligne ne quitte la liste que si le serveur l'a retirée")
       .toContain("if (serveurAFait(r)) setRoutes(prev => prev.filter(x => x.id !== id))")
     expect(src.split("effetDe(").length - 1, "les deux appels passent par le module").toBe(2)
-    expect(src).toContain('refusDuServeur(r, "Cette route n\'a pas pu être supprimée.")')
+    expect(src).toContain('refusDuServeur(r, "Ce sous-domaine n\'a pas pu être supprimé.")')
   })
 
   it("le design imprimable — et son refus a maintenant où s'afficher", () => {

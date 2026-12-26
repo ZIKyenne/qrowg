@@ -50,7 +50,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
               </div>
             ) : (
               <input id={id} type={f.type === "url" || f.type === "image" ? "url" : f.type === "date" ? "date" : "text"}
-                value={val} placeholder={f.placeholder ?? (f.type === "image" ? "URL de l’image (https://…)" : undefined)}
+                value={val} placeholder={f.placeholder ?? (f.type === "image" ? "Lien de l’image (https://…)" : undefined)}
                 inputMode={mobile ? "text" : undefined}
                 onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), minHeight: mobile ? 46 : undefined }} />
             )}

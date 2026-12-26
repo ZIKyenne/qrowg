@@ -47,7 +47,7 @@ describe("parseBulkCsv", () => {
   it("marque les lignes invalides sans planter", () => {
     const p = parseBulkCsv("url\nmonsite.fr\npas une url\n")
     expect(p.validCount).toBe(1)
-    expect(p.rows[1]).toMatchObject({ valid: false, error: "URL invalide" })
+    expect(p.rows[1]).toMatchObject({ valid: false, error: "Adresse invalide" })
   })
 
   it("borne à `max` et compte le surplus (truncated)", () => {

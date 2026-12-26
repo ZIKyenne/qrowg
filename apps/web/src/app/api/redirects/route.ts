@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
 
   // Destination : http(s) valide ou chemin interne — jamais //host ni javascript:.
   if (!destinationValide(to_url)) {
-    return NextResponse.json({ error: "Destination invalide : URL http(s) ou chemin /…" }, { status: 400 })
+    return NextResponse.json({ error: "Destination invalide : une adresse web (https://…) ou un chemin /…" }, { status: 400 })
   }
 
   // SÉCURITÉ (anti open-redirect) : la source doit être un domaine VÉRIFIÉ
@@ -109,7 +109,7 @@ export async function PATCH(req: NextRequest) {
     filtered.redirect_type = type
   }
   if ("to_url" in filtered && !destinationValide(filtered.to_url)) {
-    return NextResponse.json({ error: "Destination invalide : URL http(s) ou chemin /…" }, { status: 400 })
+    return NextResponse.json({ error: "Destination invalide : une adresse web (https://…) ou un chemin /…" }, { status: 400 })
   }
 
   // La source, pour juger la boucle — et pour répondre « introuvable » quand la

@@ -29,11 +29,11 @@ describe("validateDest", () => {
   it("url : accepte un domaine nu, rejette une url cassee", () => {
     expect(validateDest("url", "exemple.fr")).toBeNull()
     expect(validateDest("url", "https://x.fr/path")).toBeNull()
-    expect(validateDest("url", "http://")).toBe("URL invalide")
+    expect(validateDest("url", "http://")).toBe("Adresse invalide")
   })
   it("url : un « http » qui n'est pas http:// ne passe pas, un domaine en « http… » oui (v399)", () => {
     for (const v of ["httpjavascript:alert(1)", "httpx:evil", "javascript:alert(1)", "data:text/html,x", "ftp://serveur.fr/x"])
-      expect(validateDest("url", v), v).toBe("URL invalide")
+      expect(validateDest("url", v), v).toBe("Adresse invalide")
     for (const v of ["httpbin.org", "httpstatus.fr/menu", " https://x.fr ", "HTTPS://X.FR"])
       expect(validateDest("url", v), v).toBeNull()
   })

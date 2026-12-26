@@ -77,7 +77,7 @@ export const PORTES_DU_DEHORS: PorteDuDehors[] = [
   {
     route: "api/social/upload",
     qui: "l'agent de contenu",
-    raison: "Buffer n'accepte pas de fichier, seulement des URL publiques : l'agent qui produit les visuels les dépose ici pour en obtenir une. Jeton partagé SOCIAL_UPLOAD_TOKEN, fermée si absent.",
+    raison: "Buffer n'accepte pas de fichier, seulement des adresses publiques : l'agent qui produit les visuels les dépose ici pour en obtenir une. Jeton partagé SOCIAL_UPLOAD_TOKEN, fermée si absent.",
   },
   {
     route: "api/emails/subscription",

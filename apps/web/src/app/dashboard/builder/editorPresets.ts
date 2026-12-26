@@ -1976,7 +1976,7 @@ export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   bio:            { hint: "Présentez-vous en 2-3 phrases", preview: "Dev passionne..." },
   cta_button:     { hint: "Votre action principale", preview: "[ Me contacter → ]" },
   social_links:   { hint: "Tous vos réseaux en un clic", preview: "Instagram · TikTok · LinkedIn" },
-  link_button:    { hint: "Lien vers n'importe quelle URL", preview: "[ Mon site web → ]" },
+  link_button:    { hint: "Lien vers n'importe quelle adresse web", preview: "[ Mon site web → ]" },
   image_block:    { hint: "Photo ou illustration", preview: "🖼 Image pleine largeur" },
   video_embed:    { hint: "YouTube, Vimeo, TikTok...", preview: "▶ Lecture directe" },
   gallery:        { hint: "Grille de photos 2x ou 3x", preview: "📷 📷 📷" },

@@ -28,9 +28,9 @@ export function validateDest(type: DestType, value: string): string | null {
       // un vrai domaine comme « httpbin.org ».
       const v = value.trim()
       const http = /^https?:\/\//i.test(v)
-      if (!http && /^[a-z][a-z0-9+.-]*:/i.test(v)) return "URL invalide"
+      if (!http && /^[a-z][a-z0-9+.-]*:/i.test(v)) return "Adresse invalide"
       try { new URL(http ? v : `https://${v}`) }
-      catch { return "URL invalide" }
+      catch { return "Adresse invalide" }
       return null
     }
     case "email":

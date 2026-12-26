@@ -1814,7 +1814,7 @@ Tiramisu;6,50€;Fait maison`
                     {/* OU lien URL */}
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
-                      <span style={{ color: MUTED, fontSize: 11 }}>ou URL</span>
+                      <span style={{ color: MUTED, fontSize: 11 }}>ou lien</span>
                       <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
                     </div>
                     <input type="url" aria-label="Adresse de l'image de fond" inputMode="url" autoCapitalize="off" value={(theme as any).bgImage?.startsWith("data:") ? "" : (theme as any).bgImage||""} onChange={e => onThemeChange({...theme, bgImage: e.target.value} as any)}
