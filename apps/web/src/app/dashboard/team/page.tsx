@@ -208,7 +208,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             {/* Propriétaire */}
             <div style={rowStyle}>
               <div style={quiStyle}>
-                <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{data.owner.name || data.owner.email || "Propriétaire"}{data.myRole === "owner" ? " (vous)" : ""}</div>
+                <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{data.owner.name || data.owner.email || "Propriétaire"}{data.myRole === "owner" ? " · vous" : ""}</div>
                 {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 12.5 }}>{data.owner.email}</div>}
               </div>
               <RoleBadge role="owner" />
@@ -256,7 +256,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ color: "var(--ink)", fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }}>{inv.email}</div>
                       <div style={{ color: "var(--muted)", fontSize: 12 }}>
-                        Invité·e comme {ROLE_LABEL[inv.role]}
+                        Invitation envoyée · {ROLE_LABEL[inv.role]}
                         {delai ? <> · <span style={{ color: COULEUR_ETAT[etat], fontWeight: etat === "active" ? 400 : 600 }}>{delai}</span></> : null}
                       </div>
                     </div>

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs"
 import { createAdminClient } from "@/lib/supabase/server"
 import { pageAffichee, versionDe } from "@/lib/versionEnLigne"
 import { isPublicHttpUrl } from "@/lib/safeUrl"
+import { initialeDuNom } from "@/lib/initiale"
 
 // Image Open Graph generee dynamiquement par page (1200x630) — identite or/noir QRowg.
 // Referencee par generateMetadata quand aucune og_image_url custom n'est definie.
@@ -32,8 +33,7 @@ function loadFonts() {
 }
 
 function initial(name: string): string {
-  const t = (name || "").trim()
-  return t ? t[0].toUpperCase() : "Q"
+  return initialeDuNom(name, "Q")
 }
 
 // Rendu de secours (page introuvable ou erreur) : carte de marque generique.

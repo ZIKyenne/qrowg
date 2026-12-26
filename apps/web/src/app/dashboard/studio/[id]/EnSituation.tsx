@@ -77,7 +77,7 @@ export function EnSituation({ format, nom, largeur, children }: { format: Format
   )
   return (
     <div data-situation="ecran" style={{ width: largeur, display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <div style={{ padding: 14, boxSizing: "border-box", width: largeur, background: "#0a0a0a", borderRadius: 8, boxShadow: "0 0 0 1px #2c2c2c, 0 20px 50px rgba(0,0,0,0.55)" }}>{children}</div>
+      <div style={{ padding: 14, boxSizing: "border-box", width: largeur, background: "#000" /* le corps du téléphone, pas une surface de l'app */, borderRadius: 8, boxShadow: "0 0 0 1px #2c2c2c, 0 20px 50px rgba(0,0,0,0.55)" }}>{children}</div>
       <span aria-hidden style={{ width: largeur * 0.08, height: largeur * 0.05, background: "linear-gradient(#1a1a1a, #2a2a2a)" }} />
       <span aria-hidden style={{ width: largeur * 0.3, height: 6, borderRadius: 3, background: "#1f1f1f" }} />
     </div>

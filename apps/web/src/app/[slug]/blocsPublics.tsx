@@ -18,6 +18,7 @@ import { chezLeCommerce, dateChezLeCommerce, fuseauDuBloc, fuseauDuVisiteur, mem
 import { etatDesConges } from "@/lib/congesDates"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
+import { initialeDuNom } from "@/lib/initiale"
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null)
@@ -308,7 +309,7 @@ export function GalleryPublic({ imgs, legendes = [], layout, cols, colsMobile, t
 export function ProfileAvatar({ src, name, shapeStyle, decoStyle, bgStyle, fontD }: { src?: string; name?: string; shapeStyle: any; decoStyle: any; bgStyle: any; fontD: string }) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {
-    return <div style={{ width: 96, height: 96, ...shapeStyle, ...decoStyle, ...bgStyle, margin: "0 auto 14px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38, fontWeight: 700, color: "#080808", fontFamily: fontD }}>{(name || "?")[0]?.toUpperCase()}</div>
+    return <div style={{ width: 96, height: 96, ...shapeStyle, ...decoStyle, ...bgStyle, margin: "0 auto 14px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38, fontWeight: 700, color: "#080808", fontFamily: fontD }}>{initialeDuNom(name)}</div>
   }
   return <SmartImage src={src} alt={name || ""} width={96} height={96} eager onError={() => setFailed(true)} style={{ width: 96, height: 96, ...shapeStyle, ...decoStyle, objectFit: "cover", margin: "0 auto 14px", display: "block" }} />
 }

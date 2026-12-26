@@ -179,6 +179,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const ambiancesFiltrables = [...new Set(COLLECTIONS.map(ambianceDe))].filter(a => a !== VOS_COULEURS && COLLECTIONS.filter(c => ambianceDe(c) === a).length > 1)
   const conseils = conseiller ? stylesConseilles(identite, indices, 12) : []
   const raisonDe = new Map(conseils.map(c => [c.id, c.raison]))
+  // v856 : le badge pour les trois meilleurs seulement — sur douze cartes, il ne signalait plus rien.
+  const troisPremiers = new Set(conseils.slice(0, 3).map(c => c.id))
   // v565 : le style de la fête qui approche passe devant tout le monde, le temps de sa période.
   const saison = useStyleDeSaison()
   const pourVous = [...new Set([saison?.id, actuel?.id, ...conseils.map(c => c.id)].filter((id): id is string => !!id))].filter(id => COLLECTIONS.some(c => c.id === id))
@@ -251,7 +253,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14, paddingRight: 36 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap", paddingRight: 36 }}>
-                  {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                  {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : troisPremiers.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                 </span>
               </button>
             </li>
@@ -271,7 +273,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                    {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : troisPremiers.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}

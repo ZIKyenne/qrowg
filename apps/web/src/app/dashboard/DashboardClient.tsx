@@ -101,6 +101,16 @@ type DashProps = {
   initialPubliees?: number | null
 }
 
+/** v856 : le « nom » du profil est souvent celui du commerce (« Le Comptoir », « Studio Horizon ») :
+ *  « Bon après-midi, Le » ou « …, Studio » sonnait faux. Un prénom seulement s'il ressemble à un prénom. */
+export function prenomDe(nom: string | null | undefined): string {
+  const mots = String(nom ?? "").trim().split(/\s+/).filter(Boolean)
+  if (!mots.length || mots.length > 3 || /[()&@\d]/.test(nom ?? "")) return ""
+  const p = mots[0]
+  if (/^(le|la|les|l'|au|aux|du|des|chez|bar|café|cafe|restaurant|resto|brasserie|bistrot|studio|pizzeria|boulangerie|hôtel|hotel|the|el|il)$/i.test(p) || /^l['’]/i.test(p)) return ""
+  return p.length >= 2 && p.length <= 20 ? p : ""
+}
+
 export default function DashboardClient({
   initialProfile = null, initialPages = [], initialMonthViews = 0, initialTodayViews = 0, initialWeekViews = [],
   initialPagesTotal = null, initialPubliees = null,
@@ -348,7 +358,7 @@ export default function DashboardClient({
              d'or plein de l'écran. Sur téléphone, il passe sous la salutation
              (PageHeader replie ses actions) au lieu de serrer le titre. */}
       <PageHeader variante="sobre" gap={0}
-        title={<>{greeting}{profile?.full_name ? ", " + profile.full_name.split(" ")[0] : ""}</>}
+        title={<>{greeting}{prenomDe(profile?.full_name) ? ", " + prenomDe(profile?.full_name) : ""}</>}
         sub="Voici l'activité de vos pages."
         actions={
           <Link href="/dashboard/onboarding" className="da-btn-primary da-btn-primary--sm qd-btn" style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>

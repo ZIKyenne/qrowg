@@ -72,6 +72,11 @@ export function PanneauPublier(c: PublierProps) {
   const libelleManquants = suivisPrets
     ? (manquants.length > 1 ? `Préparer aussi les ${manquants.length} autres fichiers (facultatif)` : "Préparer aussi l'autre fichier (facultatif)")
     : (manquants.length > 1 ? `Préparer les ${manquants.length} fichiers manquants` : "Préparer le fichier manquant")
+  const boutonManquants = manquants.length > 0 && depart.actif && (
+    <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
+      {enCours === "manquants" ? "Préparation en cours…" : libelleManquants}
+    </Button>
+  )
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {modifie && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>{attenteDeLEnregistrement(!!nonEnregistre, "les fichiers suivront cette nouvelle version")}</p>}
@@ -106,11 +111,8 @@ export function PanneauPublier(c: PublierProps) {
           {pause && manquants.length > 0 && depart.actif && (
             <p role="status" data-pause style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>La préparation automatique est en pause : beaucoup de fichiers ont été demandés en peu de temps. Elle reprend dans l&apos;heure ; le bouton ci-dessous reste disponible.</p>
           )}
-          {manquants.length > 0 && depart.actif && (
-            <Button variant="ghost" fullWidth loading={enCours === "manquants" || !!prepa?.auto} disabled={(!!enCours && enCours !== "manquants") || !!prepa?.auto} onClick={preparerManquants}>
-              {enCours === "manquants" ? "Préparation en cours…" : libelleManquants}
-            </Button>
-          )}
+          {/* v856 : les fichiers facultatifs passent APRÈS « Télécharger » (l'action utile d'abord). */}
+          {!suivisPrets && boutonManquants}
           {enEchec.length > 1 && !plusAnnoncee && (
             <Button variant="secondary" fullWidth loading={enCours === "tout"} disabled={modifie || !depart.actif || (!!enCours && enCours !== "tout")} onClick={relancerTout}>Réessayer les {enEchec.length} fichiers en échec</Button>
           )}
@@ -120,6 +122,7 @@ export function PanneauPublier(c: PublierProps) {
               {prets === attendus ? `Tout télécharger (${prets} fichiers + légende)` : `Télécharger les ${prets} prêts + légende`}
             </ButtonLink>
           )}
+          {suivisPrets && boutonManquants}
         </div>
       )}
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>

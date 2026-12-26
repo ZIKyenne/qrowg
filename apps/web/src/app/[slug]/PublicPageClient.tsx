@@ -28,6 +28,7 @@ import { BandeauFermeture } from "./BandeauFermeture"
 import { InstantDuRendu } from "../dashboard/builder/shared-renderer/primitives/instantDuRendu"
 import { themeBackgroundStyle, blockDecoration } from "../dashboard/builder/types"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
+import { initialeDuNom } from "@/lib/initiale"
 
 type Block = { id: string; type: string; content: Record<string, any>; position: number }
 type Page = { id: string; title: string; slug: string; theme: any; total_views: number; profiles: any }
@@ -228,7 +229,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
           <div style={{ width: 108, height: 108, borderRadius: 30, overflow: "hidden", background: introAccent, display: "grid", placeItems: "center", color: introOn, fontSize: 40, fontWeight: 600 }}>
             {introProfile.avatar
               ? <SmartImage width={800} height={800} sizes={SIZES_DEMI} src={introProfile.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              : (String(introTitle).trim().charAt(0) || "?").toUpperCase()}
+              : initialeDuNom(String(introTitle))}
           </div>
         </div>
       )}
@@ -382,8 +383,8 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
           <footer style={{ padding: "22px 24px 34px", textAlign: "center", borderTop: `1px solid ${theme.primary}10`, marginTop: 8 }}>
             <a href={ADRESSE_SIGNATURE} target="_blank" rel="noopener noreferrer"
               onClick={() => trackSignature(page.id, REF_PIED_DE_PAGE)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 999, background: `${theme.primary}14`, border: `1px solid ${theme.primary}33`, color: theme.primary, fontSize: 12.5, fontWeight: 800, textDecoration: "none", fontFamily: theme.fontBody }}>
-              <span aria-hidden style={{ fontSize: 13 }}>⚡</span> Créez votre page + QR code : {DUREE_ESSAI_JOURS} jours offerts
+              style={{ /* v856 : neutre — à la couleur du commerce, on la prenait pour une offre du restaurant */ display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 999, background: "transparent", border: `1px solid ${theme.muted || "#8A8478"}55`, color: theme.muted || "#8A8478", fontSize: 12.5, fontWeight: 600, textDecoration: "none", fontFamily: theme.fontBody }}>
+              Créez votre page + QR code : {DUREE_ESSAI_JOURS} jours offerts
             </a>
             <div style={{ marginTop: 8, fontSize: 11.5, letterSpacing: 0.8, color: theme.muted, opacity: 0.85, fontFamily: theme.fontBody }}>Créé avec QRowg</div>
           </footer>
