@@ -63,7 +63,7 @@ describe("écrans calmés", () => {
     expect(d).toContain('className="qd-stats"')
     expect(d).toContain('"color-mix(in srgb, var(--accent) 35%, transparent)"')
     expect(d).not.toContain('s.color + "55"')
-    expect(d).toContain('label: "Domaines personnalisés"')
+    expect(d, "v857 : les domaines vivent dans Paramètres, plus sur l'accueil").not.toContain('label: "Domaines personnalisés"')
     expect(d).not.toContain("booster")
     expect(d).toContain("{s.spark && !isMobile && weekViews.length === 7 && (")
   })

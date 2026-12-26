@@ -312,9 +312,10 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                             {/* La description distingue les homonymes (« Brut 75CL », « Magnum ») : une ligne, coupée proprement. */}
                             {(p.prix || p.desc) && <span style={{ display: "block", fontSize: 13, color: MUTED, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[p.prix, p.desc].filter(Boolean).join(" · ")}</span>}
                           </span>
-                          <span aria-hidden="true" style={{ flexShrink: 0, minWidth: 84, textAlign: "center", padding: "6px 10px", borderRadius: 999, fontSize: 13, fontWeight: 700,
-                            border: `1px solid ${p.epuise ? "var(--line-strong)" : "color-mix(in srgb, var(--success) 45%, transparent)"}`,
-                            color: p.epuise ? MUTED : "var(--success)", background: p.epuise ? "var(--surface-2)" : "color-mix(in srgb, var(--success) 10%, transparent)" }}>
+                          <span aria-hidden="true" style={{ flexShrink: 0, minWidth: 84, textAlign: "center", padding: "6px 10px", borderRadius: 999, fontSize: 13,
+                            /* v857 : l'état normal se tait, seul « Épuisé » se voit (onze pastilles vertes noyaient la seule info utile). */
+                            border: `1px solid ${p.epuise ? "color-mix(in srgb, var(--warning) 50%, transparent)" : "var(--line)"}`,
+                            color: p.epuise ? "var(--warning)" : MUTED, background: p.epuise ? "color-mix(in srgb, var(--warning) 12%, transparent)" : "transparent", fontWeight: p.epuise ? 700 : 500 }}>
                             {p.epuise ? "Épuisé" : "En vente"}
                           </span>
                         </button>
@@ -325,9 +326,10 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {r.plats.length === 0 && <p style={{ margin: 0, padding: "4px 16px 10px", color: MUTED, fontSize: 13 }}>Aucun produit pour l&apos;instant.</p>}
                 {!q && r.edition !== false && mode !== "allergenes" && <AjoutDeProduit titre={r.titre} onAjouter={saisie => ajouter(r, saisie)} />}
                 {/* Photo, badges, deux prix, prix barré : ce bloc se compose dans l'éditeur. */}
-                {!q && r.edition === false && mode === "modifier" && (
+                {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
+                {!q && r.edition === false && mode !== "allergenes" && (
                   <div style={{ padding: "6px 12px 12px", borderTop: "1px solid var(--line)" }}>
-                    <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">Ajouter ou corriger dans l&apos;éditeur</ButtonLink>
+                    <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">{mode === "modifier" ? <>Ajouter ou corriger dans l&apos;éditeur</> : <>Ajouter un produit (dans l&apos;éditeur)</>}</ButtonLink>
                   </div>
                 )}
               </section>

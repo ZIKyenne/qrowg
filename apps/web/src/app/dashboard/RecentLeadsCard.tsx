@@ -29,7 +29,8 @@ function ago(iso: string) {
   return dateLisible(iso, { day: "2-digit", month: "short" })
 }
 
-export default function RecentLeadsCard() {
+/** `place` : « haut » ne s'affiche que s'il y a du non lu (en tête de l'accueil), « bas » seulement sinon. */
+export default function RecentLeadsCard({ place = "bas" }: { place?: "haut" | "bas" }) {
   const [leads, setLeads] = useState<Lead[] | null>(null)
   const [unread, setUnread] = useState(0)
 
@@ -44,6 +45,7 @@ export default function RecentLeadsCard() {
 
   // Rien à afficher tant qu'aucun message n'a été reçu (on n'encombre pas un dashboard vide)
   if (!leads || leads.length === 0) return null
+  if ((place === "haut") !== (unread > 0)) return null
 
   return (
     <div className="dz dz-card" style={{ animationDelay: "150ms", marginBottom: 20, background: "linear-gradient(180deg,#13110B,#100F0A)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 30px rgba(0,0,0,0.25)", position: "relative" }}>

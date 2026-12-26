@@ -448,6 +448,9 @@ export default function DashboardClient({
           téléphone, avec une page en ligne, et pas après « Plus tard ». */}
       <InvitationAccueil pagesEnLigne={publishedCount} />
 
+      {/* v857 : un message non lu (réservation, devis) est la première chose à traiter : il passe avant les pages. */}
+      <RecentLeadsCard place="haut" />
+
       {/* 3 · MES PAGES — le bloc principal de l'écran. */}
       <section className="qd-carte" aria-label="Mes pages">
         <div className="qd-carte-entete">
@@ -548,8 +551,8 @@ export default function DashboardClient({
           l'ordre de lecture suit l'ordre affiché. */}
       {isMobile && chiffres}
 
-      {/* Derniers messages reçus (masqué si aucun) */}
-      <RecentLeadsCard />
+      {/* Derniers messages reçus (masqué si aucun) ; non lus, ils sont montés en tête (v857). */}
+      <RecentLeadsCard place="bas" />
 
       {/* 4 · IMPRESSION — sous les pages, et plus discret qu'elles. */}
       <section className="qd-carte" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "18px 20px" }}>
@@ -566,9 +569,9 @@ export default function DashboardClient({
       </section>
 
       {/* 5 · RACCOURCIS SECONDAIRES — et l'offre, quand elle a une raison. */}
-      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "minmax(0,1fr)" : "repeat(2, minmax(0,1fr))", gap: 16 }}>
+      {/* v857 : plus de « Domaines personnalisés » sur l'accueil (réglage rare, il vit dans Paramètres). */}
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 16 }}>
         {[
-          { icon: <Globe size={16} strokeWidth={1.6} />, label: "Domaines personnalisés", sub: "Votre propre adresse", href: "/dashboard/domains" },
           { icon: <Settings size={16} strokeWidth={1.6} />, label: "Paramètres", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
         ].map(a => (
           <Link key={a.href} href={a.href} className="qd-carte qd-raccourci">
