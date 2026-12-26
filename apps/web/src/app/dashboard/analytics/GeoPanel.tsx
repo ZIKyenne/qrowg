@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState, useEffect } from "react"
-import { Button } from "@/components/ui/Button"
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps"
 import { Globe, MapPin, QrCode, Eye, ZoomIn, ZoomOut } from "lucide-react"
 
@@ -160,21 +159,21 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <Button key={o.v} type="button" onClick={() => setPeriod(o.v)} variant="secondary" size="sm">{o.l}</Button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
             ))}
           </div>
           )}
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {MODES.map(o => (
-              <Button key={o.v} type="button" onClick={() => setMode(o.v as any)} size="sm">{o.l}</Button>
+              <button key={o.v} type="button" onClick={() => setMode(o.v as any)} aria-pressed={mode === o.v as any} className={"da-pill" + (mode === o.v as any ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
             ))}
           </div>
         </div>
       </div>
 
       {/* KPIs */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
+      <div className="az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
         {[
           { icon: <Globe size={13} color={G} />,          label: "Pays",        value: String(byCountry.filter(c => c.code !== "??").length) },
           { icon: <Eye size={13} color="var(--success)" />,       label: "Vues",        value: fViews.length.toLocaleString() },
@@ -205,13 +204,13 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
             <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px" }}>
               Par pays
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, padding: "0 6px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+            <div className="az-ligne3" style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, padding: "0 6px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
               {["Pays", "Vues", "Scans", ""].map((h, i) => (
-                <span key={i} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+                <span key={i} className={i === 3 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
               ))}
             </div>
             {byCountry.slice(0, 12).map((row, i) => (
-              <div key={row.code} style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, alignItems: "center", padding: "8px 6px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 7, marginTop: 2 }}>
+              <div key={row.code} className="az-ligne3" style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, alignItems: "center", padding: "8px 6px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 7, marginTop: 2 }}>
                 <div>
                   <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>{row.name}</span>
                   {row.cities && (
@@ -222,7 +221,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                 </div>
                 <span style={{ color: "var(--success)", fontSize: 12, fontWeight: 700 }}>{row.views}</span>
                 <span style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700 }}>{row.scans}</span>
-                <div style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
+                <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: (row.total / maxTotal * 100) + "%", background: `linear-gradient(90deg, ${G}, var(--success))`, borderRadius: 3, opacity: 0.7, transition: "width 0.6s" }} />
                 </div>
               </div>

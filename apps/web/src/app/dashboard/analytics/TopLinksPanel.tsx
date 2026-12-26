@@ -1,13 +1,13 @@
 "use client"
 
 import { useMemo, useState, useEffect, type ReactNode } from "react"
-import { Button } from "@/components/ui/Button"
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts"
 import { MousePointerClick, ArrowUpDown, TrendingUp, ExternalLink, Hash, Share2, Package, Tag, PartyPopper, Megaphone, Music, Calendar, Camera, MapPin, Link2, Play } from "lucide-react"
 import { compte, pourcentage } from "@/lib/chiffresLisibles"
 import { cleDeLien, cleDeRegroupement, libelleDeCle, cleOuvrable } from "@/lib/cleDeLien"
 
 import { BLOC_RETIRE, LIBELLE_BLOC_RETIRE } from "@/lib/clicSansBloc"
+import { libelleDeBloc } from "@/lib/libelleDeBloc"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type Click = {
@@ -106,7 +106,7 @@ function CustomTooltip({ active, payload }: any) {
         {d.label}
       </p>
       <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>{d.clicks} clics</p>
-      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>CTR : {d.ctr == null ? "—" : `${d.ctr}%`}</p>
+      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Taux de clic : {d.ctr == null ? "—" : `${d.ctr}%`}</p>
     </div>
   )
 }
@@ -166,7 +166,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
       ctr:   totalViews > 0 ? parseFloat(((item.clicks / totalViews) * 100).toFixed(1)) : null as number | null,
       label: truncateUrl(libelleDeCle(item.target)),
       icon: BLOCK_TYPE_ICON[item.blockType] || <Share2 size={13} />,
-      typeLabel: BLOCK_TYPE_LABELS[item.blockType] || item.blockType,
+      typeLabel: BLOCK_TYPE_LABELS[item.blockType] || libelleDeBloc(item.blockType),
     }))
 
     // Tri
@@ -192,7 +192,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Top 10 liens</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
-            {compte(totalClicks, "clic")} · CTR global {totalViews > 0 ? pourcentage(totalClicks, totalViews) : "— (aucune vue pistée)"}
+            {compte(totalClicks, "clic")} · taux de clic {totalViews > 0 ? pourcentage(totalClicks, totalViews) : "— (aucune vue pistée)"}
           </p>
         </div>
 
@@ -210,7 +210,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {periodDays == null && (
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {PERIOD_OPTIONS.map(opt => (
-              <Button key={opt.value} type="button" onClick={() => setPeriod(opt.value)} variant="secondary" size="sm">{opt.label}</Button>
+              <button key={opt.value} type="button" onClick={() => setPeriod(opt.value)} aria-pressed={period === opt.value} className={"da-pill" + (period === opt.value ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{opt.label}</button>
             ))}
           </div>
           )}
@@ -218,14 +218,14 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {/* Tri */}
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {SORT_OPTIONS.map(opt => (
-              <Button key={opt.value} type="button" onClick={() => setSortBy(opt.value as any)} size="sm">{opt.label}</Button>
+              <button key={opt.value} type="button" onClick={() => setSortBy(opt.value as any)} aria-pressed={sortBy === opt.value as any} className={"da-pill" + (sortBy === opt.value as any ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{opt.label}</button>
             ))}
           </div>
 
           {/* Vue */}
           <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3 }}>
             {(["table","chart"] as const).map(v => (
-              <Button key={v} type="button" onClick={() => setView(v)} size="sm">{v === "table" ? "Tableau" : "Graphique"}</Button>
+              <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={"da-pill" + (view === v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{v === "table" ? "Tableau" : "Graphique"}</button>
             ))}
           </div>
         </div>
@@ -280,14 +280,14 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
         {/* ── Tableau ─────────────────────────────────────────────────── */}
         <div>
           {/* En-têtes */}
-          <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 90px 80px 80px 120px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid " + BORDER }}>
-            {["#", "Lien", "Type", "Clics", "CTR", ""].map((h, i) => (
-              <span key={i} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+          <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 90px 80px 80px 120px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid " + BORDER }}>
+            {["#", "Lien", "Type", "Clics", "Taux", ""].map((h, i) => (
+              <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
             ))}
           </div>
 
           {linkData.map((row, i) => (
-            <div key={row.key}
+            <div key={row.key} className="az-ligne"
               style={{ display: "grid", gridTemplateColumns: "28px 1fr 90px 80px 80px 120px", gap: 8, alignItems: "center", padding: "10px 8px", background: i % 2 === 0 ? SURFACE : "transparent", borderRadius: 8, marginTop: 3 }}>
 
               {/* Rang */}
@@ -307,7 +307,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
               </div>
 
               {/* Type bloc */}
-              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <div className="az-cache" style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <span style={{ display: "inline-flex", color: "var(--muted)", flexShrink: 0 }}>{row.icon}</span>
                 <span style={{ color: MUTED, fontSize: 11.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.typeLabel}</span>
               </div>
@@ -316,12 +316,12 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
               <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clicks.toLocaleString()}</span>
 
               {/* CTR — « — » quand aucune vue pistée (jamais un pourcentage inventé) */}
-              <span title={row.ctr == null ? "CTR non calculable : aucune vue de page pistée" : undefined} style={{ color: row.ctr == null ? MUTED : row.ctr >= 10 ? "var(--success)" : row.ctr >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
+              <span title={row.ctr == null ? "Taux non calculable : aucune vue de page mesurée" : undefined} style={{ color: row.ctr == null ? MUTED : row.ctr >= 10 ? "var(--success)" : row.ctr >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
                 {row.ctr == null ? "—" : `${row.ctr}%`}
               </span>
 
               {/* Barre */}
-              <div style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
+              <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
                 <div style={{
                   height: "100%",
                   width: linkData[0]?.clicks > 0 ? `${(row.clicks / linkData[0].clicks) * 100}%` : "0%",

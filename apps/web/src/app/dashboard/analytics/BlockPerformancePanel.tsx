@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState, useEffect, type ReactNode } from "react"
-import { Button } from "@/components/ui/Button"
+import { libelleDeBloc } from "@/lib/libelleDeBloc"
 import {
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
@@ -37,11 +37,11 @@ const CFG: Record<string, { label: string; icon: ReactNode; color: string; inter
   calendly:       { label: "Réservation",   icon: <Calendar size={13} />, color: "#818CF8", interactive: true  },
   contact_form:   { label: "Contact",       icon: <Mail size={13} />, color: "#4ADE80", interactive: true  },
   video:          { label: "Vidéo",         icon: <Play size={13} />, color: "var(--danger)", interactive: true  },
-  google_maps:    { label: "Maps",          icon: <MapPin size={13} />, color: "#34D399", interactive: true  },
+  google_maps:    { label: "Plan d'accès",          icon: <MapPin size={13} />, color: "#34D399", interactive: true  },
   instagram_feed: { label: "Instagram",     icon: <Camera size={13} />, color: "#E1306C", interactive: true  },
   gallery:        { label: "Galerie",       icon: <Images size={13} />, color: "#A78BFA", interactive: true  },
   profile:        { label: "Profil",        icon: <User size={13} />, color: "var(--accent)", interactive: false },
-  bio:            { label: "Bio",           icon: <FileText size={13} />, color: "var(--muted)", interactive: false },
+  bio:            { label: "Présentation",           icon: <FileText size={13} />, color: "var(--muted)", interactive: false },
   testimonials:   { label: "Avis",          icon: <Star size={13} />, color: "#FFD700", interactive: false },
   visit_counter:  { label: "Compteur",      icon: <BarChart2 size={13} />, color: "#67E8F9", interactive: false },
   heading:        { label: "Titre",         icon: <Type size={13} />, color: "var(--muted)", interactive: false },
@@ -50,10 +50,10 @@ const CFG: Record<string, { label: string; icon: ReactNode; color: string; inter
   divider:        { label: "Séparateur",    icon: <Minus size={13} />,  color: "#444",    interactive: false },
 }
 
-const getCfg = (type: string) => CFG[type] ?? { label: type, icon: <Package size={13} />, color: "var(--accent)", interactive: true }
+const getCfg = (type: string) => CFG[type] ?? { label: libelleDeBloc(type), icon: <Package size={13} />, color: "var(--accent)", interactive: true }
 
 const PERIODS = [{ v: 7, l: "7j" }, { v: 30, l: "30j" }, { v: 90, l: "90j" }]
-const SORTS   = [{ v: "clicks", l: "Clics" }, { v: "ctr", l: "CTR" }, { v: "count", l: "Blocs" }]
+const SORTS   = [{ v: "clicks", l: "Clics" }, { v: "ctr", l: "Taux de clic" }, { v: "count", l: "Blocs" }]
 
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
@@ -185,7 +185,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             {interactCount} blocs interactifs
-            {best && <span> · Top : <span style={{ color: best.cfg.color, fontWeight: 600 }}>{best.cfg.icon} {best.cfg.label}</span>{best.realCtr != null && <span> ({best.realCtr}% de CTR réel)</span>}</span>}
+            {best && <span> · Top : <span style={{ color: best.cfg.color, fontWeight: 600 }}>{best.cfg.icon} {best.cfg.label}</span>{best.realCtr != null && <span> ({best.realCtr} % des personnes qui l'ont vu ont cliqué)</span>}</span>}
             {mostRead?.dwellAvg != null && <span> · Le plus lu : <span style={{ color: mostRead.cfg.color, fontWeight: 600 }}>{mostRead.cfg.icon} {mostRead.cfg.label}</span> ({mostRead.dwellAvg}s)</span>}
           </p>
         </div>
@@ -202,32 +202,32 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <Button key={o.v} type="button" onClick={() => setPeriod(o.v)} variant="secondary" size="sm">{o.l}</Button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
             ))}
           </div>
           )}
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {SORTS.map(o => (
-              <Button key={o.v} type="button" onClick={() => setSortBy(o.v)} size="sm">{o.l}</Button>
+              <button key={o.v} type="button" onClick={() => setSortBy(o.v)} aria-pressed={sortBy === o.v} className={"da-pill" + (sortBy === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
             ))}
           </div>
 
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {(["ranking", "radar"] as const).map(v => (
-              <Button key={v} type="button" onClick={() => setMode(v)} size="sm">{v === "ranking" ? "Classement" : "Radar"}</Button>
+              <button key={v} type="button" onClick={() => setMode(v)} aria-pressed={mode === v} className={"da-pill" + (mode === v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{v === "ranking" ? "Classement" : "Radar"}</button>
             ))}
           </div>
         </div>
       </div>
 
       {/* KPIs */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
+      <div className="az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
         {[
           { icon: <MousePointerClick size={13} color={G} />,   label: "Interactions",    value: totalClicks.toLocaleString() },
           { icon: <Eye size={13} color="var(--success)" />,           label: "Vues",            value: fViews.length.toLocaleString() },
           { icon: <Layers size={13} color="#A78BFA" />,        label: "Interactifs",     value: String(interactCount) },
-          { icon: <TrendingUp size={13} color="#67E8F9" />,    label: "CTR global",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
+          { icon: <TrendingUp size={13} color="#67E8F9" />,    label: "Taux de clic",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
         ].map((k, i) => (
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
@@ -270,13 +270,13 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
 
           {/* Tableau */}
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 14 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-              {["#", "Bloc", "Nbr", "Clics", "CTR", ""].map((h, i) => (
-                <span key={i} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+            <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+              {["#", "Bloc", "Sur la page", "Clics", "Taux", ""].map((h, i) => (
+                <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
               ))}
             </div>
             {sorted.slice(0, 8).map((row, i) => (
-              <div key={row.type} style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, alignItems: "center", padding: "9px 8px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 8, marginTop: 2 }}>
+              <div key={row.type} className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, alignItems: "center", padding: "9px 8px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 8, marginTop: 2 }}>
                 <span style={{ color: i < 3 ? G : MUTED, fontSize: 11, fontWeight: 700, textAlign: "center" }}>
                   {"#" + (i + 1)}
                 </span>
@@ -284,13 +284,13 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
                   <span style={{ flexShrink: 0, display: "inline-flex", color: row.cfg.color }}>{row.cfg.icon}</span>
                   <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.cfg.label}</span>
                 </div>
-                <span style={{ color: MUTED, fontSize: 11 }}>{row.count}x</span>
+                <span className="az-cache" style={{ color: MUTED, fontSize: 11 }}>{row.count > 1 ? `${row.count} fois` : "1 fois"}</span>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clics}</span>
-                <span title={row.ctrIsReal ? "CTR réel : clics ÷ impressions (bloc réellement vu)" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
+                <span title={row.ctrIsReal ? "Taux de clic réel : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
                   style={{ color: (row.effCtr ?? 0) >= 10 ? "var(--success)" : (row.effCtr ?? 0) >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
                   {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${row.effCtr}%`}
                 </span>
-                <div style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
+                <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: (row.clics / maxClics * 100) + "%", background: row.cfg.color, borderRadius: 3, opacity: 0.75, transition: "width 0.6s" }} />
                 </div>
               </div>
@@ -311,7 +311,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
             </ResponsiveContainer>
           </div>
           <div style={{ display: "flex", gap: 20, justifyContent: "center", marginTop: 8 }}>
-            {[{ color: G, label: "Clics (normalisé)" }, { color: "var(--success)", label: "CTR (amplifié x4)" }].map((l, i) => (
+            {[{ color: G, label: "Clics (normalisé)" }, { color: "var(--success)", label: "Taux de clic (agrandi ×4)" }].map((l, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 10, height: 10, borderRadius: "50%", background: l.color }} />
                 <span style={{ color: MUTED, fontSize: 11 }}>{l.label}</span>

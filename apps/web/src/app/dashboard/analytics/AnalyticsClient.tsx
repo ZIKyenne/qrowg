@@ -8,7 +8,7 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from "recharts"
-import { QrCode, Eye, TrendingUp, Smartphone, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, Lightbulb } from "lucide-react"
+import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, Lightbulb } from "lucide-react"
 import TopLinksPanel from "./TopLinksPanel"
 import BlockPerformancePanel from "./BlockPerformancePanel"
 import GeoPanel from "./GeoPanel"
@@ -244,7 +244,12 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         .analytics-root .recharts-responsive-container { max-width: 100%; }
         @media (max-width: 860px){
           .analytics-root { padding-left: 14px !important; padding-right: 14px !important; }
-          .analytics-root [style*="grid-template-columns"]:not(.az-deux){ grid-template-columns: 1fr !important; }
+          .analytics-root [style*="grid-template-columns"]:not(.az-deux):not(.az-ligne):not(.az-ligne3){ grid-template-columns: 1fr !important; }
+          /* v905 : les tableaux (liens, blocs, pays) gardent leurs colonnes utiles au lieu
+             d'empiler chaque cellule sur sa ligne ; le reste (type, barre) se cache. */
+          .analytics-root .az-ligne{ grid-template-columns: 28px minmax(0,1fr) 52px 52px !important; gap: 8px !important; }
+          .analytics-root .az-ligne3{ grid-template-columns: minmax(0,1fr) 52px 52px !important; gap: 8px !important; }
+          .analytics-root .az-cache{ display: none !important; }
           .analytics-root [style*="grid-template-columns"]{ gap: 14px !important; }
         }
       `}</style>
@@ -465,46 +470,9 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
 
         {/* ── AUDIENCE : appareils + sources ── */}
         {tab === "audience" && (<>
-        <div className="dash-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 24 }}>
-          {/* Device */}
-          <div style={{
-            background: "var(--surface)", border: "1px solid var(--line-strong)",
-            borderRadius: 12, padding: "24px"
-          }}>
-            <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 600, marginBottom: 20, marginTop: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <Smartphone size={16} color={GOLD} /> Appareils
-            </h2>
-            {deviceData.length === 0 ? (
-              <p style={{ color: MUTED, textAlign: "center", marginTop: 40 }}>Pas encore de données</p>
-            ) : (
-              /* README #7 : un camembert à une seule part ne dit rien → barres de répartition nommées (part + effectif). */
-              (() => {
-                const total = deviceData.reduce((a, d) => a + (d.value || 0), 0) || 1
-                return (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                    {deviceData.map((d, i) => {
-                      const pct = Math.round((d.value / total) * 100)
-                      const col = COLORS[i % COLORS.length]
-                      return (
-                        <div key={d.name} style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <span style={{ width: 9, height: 9, borderRadius: "50%", background: col, flexShrink: 0 }} />
-                            <span style={{ flex: 1, color: "var(--ink)", fontSize: 13.5, fontWeight: 600 }}>{d.name}</span>
-                            <span style={{ color: GOLD, fontSize: 13, fontWeight: 700 }}>{pct}%</span>
-                            <span style={{ width: 34, textAlign: "right", color: MUTED, fontSize: 12.5, fontVariantNumeric: "tabular-nums" }}>{d.value}</span>
-                          </div>
-                          <span style={{ position: "relative", height: 8, borderRadius: 4, background: "rgba(255,255,255,0.06)", overflow: "hidden", display: "block" }}>
-                            <span style={{ position: "absolute", inset: "0 auto 0 0", width: `${pct}%`, borderRadius: 4, background: col }} />
-                          </span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )
-              })()
-            )}
-          </div>
-
+        <div style={{ marginBottom: 24 }}>
+          {/* v905 : la carte « Appareils » d'ici répétait celle du bas (DevicePanel, plus
+              complète) avec des noms anglais (« desktop », « tablet »). Une seule reste. */}
           {/* Source */}
           <div style={{
             background: "var(--surface)", border: "1px solid var(--line-strong)",

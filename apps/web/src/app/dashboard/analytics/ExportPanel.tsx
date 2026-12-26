@@ -4,7 +4,6 @@ import { PLANS, minPlanFor, canDynStats, getPlan } from "@/lib/plans"
 import { urlDOffre } from "@/lib/intentionDOffre"
 import { Reglage } from "@/components/ui/Reglage"
 import { COMPTEURS } from "@/lib/ceQueMesureLeProduit"
-import { Button } from "@/components/ui/Button"
 import { useState, useCallback } from "react"
 import { Download, Calendar, Lock, CheckCircle, Loader, Eye, QrCode, Link2, Layers, Globe } from "lucide-react"
 import { construireCsv, TYPE_CSV } from "@/lib/exportCsv"
@@ -302,8 +301,8 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             </p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {PERIODS.map(p => (
-                <Button key={p.id} type="button" onClick={() => setPeriod(p.id)} size="sm">{p.id === "custom" && <Calendar size={12} />}
-                  {p.label}</Button>
+                <button key={p.id} type="button" onClick={() => setPeriod(p.id)} aria-pressed={period === p.id} className={"da-pill" + (period === p.id ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{p.id === "custom" && <Calendar size={12} />}
+                  {p.label}</button>
               ))}
             </div>
 

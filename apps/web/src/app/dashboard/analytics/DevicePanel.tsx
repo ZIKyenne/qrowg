@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState, useEffect } from "react"
-import { Button } from "@/components/ui/Button"
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis,
@@ -225,7 +224,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
           {periodDays == null && (
           <div style={{ display: "flex", background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, gap: 3 }}>
             {PERIODS.map(o => (
-              <Button key={o.v} type="button" onClick={() => setPeriod(o.v)} variant="secondary" size="sm">{o.l}</Button>
+              <button key={o.v} type="button" onClick={() => setPeriod(o.v)} aria-pressed={period === o.v} className={"da-pill" + (period === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.l}</button>
             ))}
           </div>
           )}
@@ -239,7 +238,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
           { v: "os",      l: "OS",       icon: <Cpu size={12} /> },
           { v: "browser", l: "Navigateur", icon: <Globe size={12} /> },
         ] as const).map(o => (
-          <Button key={o.v} type="button" onClick={() => setTab(o.v)} size="sm">{o.icon}{o.l}</Button>
+          <button key={o.v} type="button" onClick={() => setTab(o.v)} aria-pressed={tab === o.v} className={"da-pill" + (tab === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 12.5 }}>{o.icon}{o.l}</button>
         ))}
       </div>
 
@@ -263,7 +262,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
                     dataKey="count"
                     nameKey="name"
                     labelLine={false}
-                    label={(props) => <PieLabel {...props} pct={props.payload.pct} />}>
+                    label={({ key, ...props }: any) => <PieLabel key={key} {...props} pct={props.payload.pct} />}>
                     {activeData.map((entry, i) => (
                       <Cell key={i} fill={entry.color} />
                     ))}

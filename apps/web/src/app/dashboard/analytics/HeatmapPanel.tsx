@@ -1,6 +1,7 @@
 "use client"
 
 import { Flame } from "lucide-react"
+import { libelleDeBloc } from "@/lib/libelleDeBloc"
 
 // Carte de chaleur des clics : où les visiteurs cliquent/tapent réellement sur la page.
 // Grille normalisée (buildTapGrid) rendue dans un cadre « téléphone » + classement des blocs les plus touchés.
@@ -17,19 +18,7 @@ type Props = {
   blocks: BRow[]
 }
 
-// Libellés FR compacts des types de blocs les plus courants (fallback = type brut).
-const LABELS: Record<string, string> = {
-  profile: "Profil", bio: "Présentation", skills: "Compétences", cta_button: "Bouton d'action",
-  calendly: "Réservation", social_links: "Réseaux sociaux", social_feature: "Réseau mis en avant",
-  instagram_feed: "Feed Instagram", product: "Produit", pricing: "Tarifs", promo_banner: "Bannière promo",
-  menu_section: "Menu", services_list: "Services", image: "Image", gallery: "Galerie", video: "Vidéo",
-  heading: "Titre", rich_text: "Texte", faq: "FAQ", testimonials: "Avis", documents: "Documents",
-  google_maps: "Carte", google_maps_embed: "Carte", opening_hours: "Horaires", contact_form: "Formulaire",
-  reservation_form: "Réservation", countdown: "Compte à rebours", event_info: "Événement",
-  popular_products: "Best-sellers", announcement: "Annonce", timeline: "Timeline", team: "Équipe",
-  table_booking: "Réserver une table", download_file: "Fichier", music_links: "Musique", spotify_player: "Spotify",
-}
-const label = (type: string) => LABELS[type] || type
+const label = (type: string) => libelleDeBloc(type)
 
 // Couleur d'une cellule selon l'intensité (transparent -> or -> rouge chaud).
 function heatColor(v: number): string {
