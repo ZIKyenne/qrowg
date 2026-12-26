@@ -43,8 +43,8 @@ const MUTED = "var(--muted)"
 
 // 301/302 ne se distinguent plus par du vert/bleu mais par l'OR de sélection (301) vs neutre (302).
 const TYPE_CFG = {
-  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "301 Permanent",  desc: "SEO transféré vers la destination" },
-  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "302 Temporaire", desc: "Le SEO reste sur la source" },
+  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "301 Permanent",  desc: "Google reporte le référencement sur la nouvelle adresse" },
+  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "302 Temporaire", desc: "L'ancienne adresse garde son référencement" },
 }
 
 export default function RedirectsPanel({ userDomains, initialRedirects }: Props) {
@@ -194,7 +194,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
               { icon:<ArrowRight size={14} color={G}/>,            label:"Total",    value:redirects.length },
               { icon:<CheckCircle size={14} style={{ color:"var(--success)" }}/>,     label:"Actives",  value:active },
               { icon:<ToggleLeft size={14} color={MUTED}/>,        label:"Inactives",value:inactive },
-              { icon:<MousePointerClick size={14} color={G}/>,label:"Clics total",value:redirects.reduce((a,r)=>a+r.hit_count,0).toLocaleString() },
+              { icon:<MousePointerClick size={14} color={G}/>,label:"Clics au total",value:redirects.reduce((a,r)=>a+r.hit_count,0).toLocaleString() },
             ].map((k,i) => (
               <div key={i} style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:11, padding:"12px 14px", display:"flex", alignItems:"center", gap:9 }}>
                 {k.icon}
@@ -388,13 +388,13 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
           <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
             <Info size={14} color={G} style={{ flexShrink:0, marginTop:1 }}/>
             <div>
-              <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>301 vs 302 — Lequel choisir ?</p>
+              <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>Définitive ou temporaire : laquelle choisir ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"var(--accent)" }}>301 Permanent</strong> — Le domaine/page a définitivement changé. Google transfère le PageRank vers la nouvelle URL. À utiliser pour les migrations définitives. {phraseCacheNavigateur(301)}
+                  <strong style={{ color:"var(--accent)" }}>Définitive (301)</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
                 </p>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"rgba(239,233,223,0.85)" }}>302 Temporaire</strong> — La redirection est temporaire. Google garde le SEO sur l'URL source. À utiliser pour des tests ou des promotions limitées.
+                  <strong style={{ color:"rgba(239,233,223,0.85)" }}>Temporaire (302)</strong> — pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.
                 </p>
               </div>
             </div>

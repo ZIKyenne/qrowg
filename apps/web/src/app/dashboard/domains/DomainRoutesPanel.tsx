@@ -35,7 +35,7 @@ interface Props {
 
 const SUBDOMAIN_LABELS: Record<string, string> = {
   "":        "Domaine racine",
-  "*":       "Wildcard (toutes les autres routes)",
+  "*":       "Tous les autres sous-domaines",
   "www":     "www",
   "booking": "booking",
   "menu":    "menu",
@@ -116,7 +116,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
       }),
     })
     const d = (r.corps ?? {}) as { route?: Route }
-    if (!serveurAFait(r) || !d.route) { setError(refusDuServeur(r, "Cette route n'a pas pu être enregistrée.") ?? "Cette route n'a pas pu être enregistrée."); setSaving(false); return }
+    if (!serveurAFait(r) || !d.route) { setError(refusDuServeur(r, "Ce sous-domaine n'a pas pu être enregistré.") ?? "Ce sous-domaine n'a pas pu être enregistré."); setSaving(false); return }
     setRoutes(prev => {
       const filtered = prev.filter(x => !(x.root_domain === d.route!.root_domain && x.subdomain === d.route!.subdomain))
       return [...filtered, d.route!]
@@ -136,7 +136,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
       body:    JSON.stringify({ id }),
     })
     if (serveurAFait(r)) setRoutes(prev => prev.filter(x => x.id !== id))
-    else setError(refusDuServeur(r, "Cette route n'a pas pu être supprimée.")!)
+    else setError(refusDuServeur(r, "Ce sous-domaine n'a pas pu être supprimé.")!)
     setDeleting(null)
   }
 
@@ -150,7 +150,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
         <div style={{ textAlign:"center", padding:"24px 0", color:MUTED }}>
           <Globe size={28} color={MUTED} style={{ marginBottom:10 }}/>
           <p style={{ margin:"0 0 4px", fontSize:13, color:"var(--ink)" }}>Aucun domaine vérifié</p>
-          <p style={{ margin:0, fontSize:12 }}>Vérifiez un domaine pour configurer les routes</p>
+          <p style={{ margin:0, fontSize:12 }}>Vérifiez un domaine pour lui ajouter des sous-domaines</p>
         </div>
       </div>
     )
@@ -170,8 +170,8 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             Chaque sous-domaine mène à la page de votre choix
           </p>
         </div>
-        <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm">
-          <Plus className="da-ic da-ic-plus" size={13}/> Ajouter une route
+        <button type="button" onClick={() => setShowForm(true)} className="da-btn-ghost da-btn-ghost--sm">
+          <Plus className="da-ic da-ic-plus" size={13}/> Ajouter un sous-domaine
         </button>
       </div>
 
@@ -204,7 +204,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
       {showForm && (
         <div style={{ background:"rgba(255,255,255,0.02)", border:"1px solid var(--line-strong)", borderRadius:11, padding:18, marginBottom:18 }}>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16 }}>
-            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:0 }}>Nouvelle route</p>
+            <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:0 }}>Nouveau sous-domaine</p>
             <button aria-label="Fermer le formulaire" type="button" onClick={() => { setShowForm(false); setError("") }}
               style={{ background:"none", border:"none", color:MUTED, cursor:"pointer" }}>
               <X size={15}/>
@@ -277,7 +277,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                 Annuler
               </button>
               <button type="button" onClick={addRoute} disabled={!fDomain || !fPageId || saving} className="da-btn-primary da-btn-primary--sm">
-                {saving ? <><Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> <span>Ajout…</span></> : <><CheckCircle size={12}/> <span>Ajouter la route</span></>}
+                {saving ? <><Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> <span>Ajout…</span></> : <><CheckCircle size={12}/> <span>Ajouter le sous-domaine</span></>}
               </button>
             </div>
           </div>
@@ -308,12 +308,12 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                   <Globe size={13} color={G}/>
                   <span style={{ color:G, fontSize:12, fontWeight:700 }}>{rootDomain}</span>
                   {verif?.verified && <CheckCircle size={11} color="var(--success)"/>}
-                  <span style={{ color:MUTED, fontSize:11.5 }}>{domRoutes.length} route{domRoutes.length !== 1 ? "s" : ""}</span>
+                  <span style={{ color:MUTED, fontSize:11.5 }}>{domRoutes.length} sous-domaine{domRoutes.length !== 1 ? "s" : ""}</span>
                 </div>
 
                 {/* Tableau routes */}
                 {domRoutes.length === 0 ? (
-                  <p style={{ color:MUTED, fontSize:11, padding:"8px 12px" }}>Aucune route — ajoutez-en une ci-dessus</p>
+                  <p style={{ color:MUTED, fontSize:11, padding:"8px 12px" }}>Aucun sous-domaine : ajoutez-en un ci-dessus</p>
                 ) : (
                   <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                     {domRoutes.map((route, i) => (
