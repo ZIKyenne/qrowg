@@ -605,6 +605,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v832-833 — Studio plus court et plus lisible (26 déc.).** Suite de la demande de simplicité. v832 : l'onglet Style de l'éditeur montre d'abord l'essentiel (style et couleurs, photo, logo, affiche) ; police du titre, nom sur le visuel et couleur principale se replient sous « Plus de réglages », qui annonce « 1 modifié » quand l'un a changé — l'onglet tient presque en un écran. v833 : sommaire « Aller à » en tête des réglages (seulement les sections ouvertes), groupes de Créer qui disent ce qu'ils font (« Préparées depuis votre page · le Studio lit votre page et remplit pour vous », « À écrire vous-même »), guide compact sur téléphone (trois étapes sur une ligne : il prenait la moitié de l'écran). Mesuré : aucun débordement à 390 et 1024 px ; interface du Studio 243/243.
 
+**v834 — Onglet Annonces : le prochain geste en clair (26 déc.).** « Ouvrir la prochaine action » ne disait ni quoi ni sur quelle annonce : il devient « Prochaine étape : vérifier la date · Cocktails hivernaux · Ven. 11 déc. → », même lien que la première ligne « À faire » (test). La légende du calendrier remonte sous la grille qu'elle explique (elle était après les rendez-vous du mois), en 13 px. Interface du Studio 244/244, aucun débordement à 390 px.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
