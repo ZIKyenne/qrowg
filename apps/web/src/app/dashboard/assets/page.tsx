@@ -158,11 +158,12 @@ export default function AssetsPage() {
             </button>
           ))}
         </div>
-        <label className="dam-search">
+        {/* v895 : une recherche sur une bibliothèque vide (ou de quelques fichiers) n'aide personne. */}
+        {(query || (images?.length ?? 0) + (files?.length ?? 0) > 8) && <label className="dam-search">
           <Search size={14} style={{ color: "var(--muted)", flex: "none" }} />
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher un média…" aria-label="Rechercher un média" />
           {query && <button className="dam-clear" aria-label="Effacer la recherche" onClick={() => setQuery("")}><X size={13} /></button>}
-        </label>
+        </label>}
       </div>
 
       {assets === null ? (

@@ -183,7 +183,8 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
   }
 
   function formatDate(iso: string) {
-    return dateLisible(iso, { day: "numeric", month: "short", year: "numeric" })
+    // « 1er déc. », pas « 1 déc. » (v895).
+    return dateLisible(iso, { day: "numeric", month: "short", year: "numeric" }).replace(/^1 /, "1er ")
   }
 
   return (
@@ -432,7 +433,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                               <div style={{ background:"rgba(249,115,22,0.08)", border:"1px solid rgba(249,115,22,0.2)", borderRadius:9, padding:"10px 14px", display:"flex", gap:8 }}>
                                 <Clock size={14} color="#F97316" style={{ flexShrink:0, marginTop:1 }}/>
                                 <p style={{ color:"#F97316", fontSize:12, margin:0, lineHeight:1.5 }}>
-                                  La propagation DNS peut prendre de quelques minutes à 48h. Cliquez "Vérifier" dès que vous avez ajouté les enregistrements.
+                                  La mise en route prend de quelques minutes à 48 h. Touchez « Vérifier DNS » une fois les enregistrements ajoutés.
                                 </p>
                               </div>
                             </div>
@@ -475,8 +476,8 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 {[
                   ["1", "Ajoutez votre domaine et sélectionnez la page à associer"],
                   ["2", "Copiez les enregistrements DNS chez votre hébergeur de domaine (OVH, Gandi, Namecheap…)"],
-                  ["3", "Cliquez Vérifier — la validation est automatique"],
-                  ["4", "Votre domaine redirige vers votre page QRowg"],
+                  ["3", "Revenez ici et touchez « Vérifier DNS » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
+                  ["4", "Votre domaine ouvre alors votre page QRowg"],
                 ].map(([step, text]) => (
                   <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
                     <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", color:G, fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{step}</span>

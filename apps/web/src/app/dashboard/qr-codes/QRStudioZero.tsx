@@ -555,10 +555,11 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               </span>
               <Link href="/dashboard/templates" title="Nouveau QR" aria-label="Nouveau QR" className="qz-cible" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 8, background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`, color: G }}><Plus size={15} /></Link>
             </div>
-            <div style={{ position: "relative" }}>
+            {/* v895 : la recherche n'apparaît qu'à partir de 7 QR (ou si elle sert déjà). */}
+            {(search || qrCodes.length > 6) && <div style={{ position: "relative" }}>
               <Search size={13} color={FAINT} style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…" aria-label="Rechercher un QR" className="qz-recherche" style={{ width: "100%", boxSizing: "border-box", height: 34, padding: "0 10px 0 30px", background: SURF, border: `1px solid ${LINE}`, borderRadius: 9, color: INK, fontSize: 12.5, outline: "none" }} />
-            </div>
+            </div>}
           </div>
           <div className="qz-col" style={{ flex: 1, overflowY: "auto", padding: "0 8px 10px", minHeight: 0 }}>
             {list.map(q => {
@@ -575,7 +576,6 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                       {q.dest_override ? "Redirigé" : q.pages ? "Page" : "Lien"} · {q.short_code}
                     </span>
                   </span>
-                  {(q.status ?? "active") === "active" && <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--success)", flexShrink: 0 }} />}
                 </button>
                 {menuDe(q, "ligne")}
                 </div>
