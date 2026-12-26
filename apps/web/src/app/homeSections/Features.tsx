@@ -254,7 +254,7 @@ export function FeaturesSection() {
                 <p style={{ color: "#EDEBE4", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{txt}</p>
               </div>
             ))}
-            <ButtonLink href="/creer" fullWidth className="feat-cta">
+            <ButtonLink href="/creer" fullWidth className="feat-cta cta-souple">
               Composer ma page — sans compte
             </ButtonLink>
           </div>

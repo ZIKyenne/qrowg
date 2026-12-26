@@ -382,10 +382,10 @@ export default function HomeClient() {
                   qui pulse attire l'œil sans rien dire ; il signale qu'on cherche
                   le clic, pas qu'on a quelque chose à montrer. Les deux prennent
                   maintenant la primitive du produit (lot v181). */}
-              <ButtonLink href="/creer" size="lg" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
+              <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
                 Composer ma page — sans compte
               </ButtonLink>
-              <ButtonLink href="/examples" variant="secondary" size="lg">
+              <ButtonLink href="/examples" variant="secondary" size="lg" className="cta-souple">
                 Voir une page en vrai
               </ButtonLink>
             </div>
@@ -539,7 +539,7 @@ export default function HomeClient() {
               Créez votre QRowg gratuitement, personnalisez votre page et commencez à suivre vos scans en quelques minutes.
             </p>
 
-            <ButtonLink href="/creer" size="lg" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page — sans compte</ButtonLink>
+            <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page — sans compte</ButtonLink>
 
             <p style={{
               color:"var(--texte-discret)", fontSize:13,

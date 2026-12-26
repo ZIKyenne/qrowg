@@ -8,7 +8,7 @@ const ANALYTICS_DEMO = {
   stats: [
     { label: "Scans ce mois", value: "847",  delta: "+12%", color: "var(--success)",  icon: "scans" },
     { label: "Vues de page",  value: "2 341", delta: "+8%",  color: "var(--action)",  icon: "vues" },
-    { label: "Taux de clic",  value: "36%",   delta: "+4pt", color: "#C9A84C",  icon: "cible" },
+    { label: "Taux de clic",  value: "36%",   delta: "+4 pts", color: "#C9A84C",  icon: "cible" },
     { label: "QR actifs",     value: "5",     delta: "",      color: "#A78BFA",  icon: "actif" },
   ],
   chart: [
@@ -67,7 +67,7 @@ function AnalyticsMockup() {
           {["var(--danger)","#F97316","var(--success)"].map((c,i) => (
             <div key={i} style={{ width:8, height:8, borderRadius:"50%", background:c, opacity:0.6 }}/>
           ))}
-          <span style={{ color:"rgba(201,168,76,0.85)", fontSize:11, letterSpacing:1.5, marginLeft:4 }}>ANALYTICS</span>
+          <span style={{ color:"rgba(201,168,76,0.85)", fontSize:11, letterSpacing:1.5, marginLeft:4 }}>STATISTIQUES</span>
         </div>
         <div style={{
           background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.28)",
@@ -149,7 +149,7 @@ function AnalyticsMockup() {
             border: "1px solid rgba(255,255,255,0.05)",
             borderRadius: 12, padding: "12px",
           }}>
-            <p style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 600, margin: "0 0 10px" }}>Top pages</p>
+            <p style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 600, margin: "0 0 10px" }}>Pages les plus vues</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               {ANALYTICS_DEMO.pages.map((p) => (
                 <div key={p.name}>
@@ -278,14 +278,14 @@ export function AnalyticsSection() {
             }}>
               <span style={{ flexShrink: 0, lineHeight: 1.2, color: "var(--accent)" }}><Icone nom="idee" taille={18} /></span>
               <div>
-                <p style={{ color: "#C9A84C", fontSize: 11, fontWeight: 800, letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 4px" }}>Recommandation</p>
+                <p style={{ color: "#C9A84C", fontSize: 11, fontWeight: 800, letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 4px" }}>Recommandation · exemple</p>
                 <p style={{ color: "#E8E6E0", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                  Votre QR <strong style={{ color: "#F5F0E8" }}>Restaurant</strong> performe mieux entre <strong style={{ color: "#F5F0E8" }}>18h et 21h</strong>. Partagez-le juste avant le service.
+                  Votre QR <strong style={{ color: "#F5F0E8" }}>Restaurant</strong> fonctionne mieux entre <strong style={{ color: "#F5F0E8" }}>18h et 21h</strong>. Partagez-le juste avant le service.
                 </p>
               </div>
             </div>
 
-            <ButtonLink href="/creer" variant="secondary" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
+            <ButtonLink href="/creer" variant="secondary" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
               Composer ma page — sans compte
             </ButtonLink>
           </div>
