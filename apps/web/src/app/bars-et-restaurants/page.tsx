@@ -29,7 +29,7 @@ const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#08080
 const EXEMPLE_DE_CARTE = "/examples/resto_bar"
 
 export const metadata: Metadata = {
-  title: "Qrowg pour les bars et restaurants — votre carte, à jour depuis le comptoir",
+  title: "QRowg pour les bars et restaurants — votre carte, à jour depuis le comptoir",
   description: "Un QR sur la table, votre carte sur le téléphone de vos clients. Épuisé, prix, nouveauté : un toucher, et c'est en ligne, sans réimprimer.",
   alternates: { canonical: URL_PAGE },
   robots: { index: false, follow: true },
@@ -45,7 +45,7 @@ const GESTES = [
   { image: "/kit/prix.png", largeur: 716, hauteur: 582, titre: "Un prix changé, sans réimprimer",
     texte: "Tapez le nouveau prix et validez : vos clients le voient au scan suivant. Le QR imprimé sur vos tables, lui, ne change jamais." },
   { image: "/kit/coller.png", largeur: 716, hauteur: 648, titre: "Votre carte entière, collée en une fois",
-    texte: "Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le : Qrowg reconnaît les sections, les produits et les prix. Vous vérifiez, vous validez." },
+    texte: "Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le : QRowg reconnaît les sections, les produits et les prix. Vous vérifiez, vous validez." },
 ]
 
 export default async function BarsEtRestaurants({ searchParams }: { searchParams?: Promise<{ ref?: string }> }) {

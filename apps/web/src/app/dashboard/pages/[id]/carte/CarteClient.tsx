@@ -237,7 +237,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
       ) : rubriques.length === 0 ? (
         <section className="qd-carte" style={{ padding: "32px 20px", textAlign: "center" }}>
           <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 6px" }}>Cette page n&apos;a pas encore de carte</p>
-          <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px", lineHeight: 1.5 }}>Collez le texte de votre carte (PDF, document, site) : Qrowg reconnaît sections, produits et prix.</p>
+          <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px", lineHeight: 1.5 }}>Collez le texte de votre carte (PDF, document, site) : QRowg reconnaît sections, produits et prix.</p>
           <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
             <ButtonLink href={`/dashboard/pages/${page.id}/carte/coller`} size="sm">Coller ma carte</ButtonLink>
             <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">Modifier la page</ButtonLink>

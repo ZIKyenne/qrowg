@@ -32,6 +32,8 @@ const JARGON: [RegExp, string][] = [
   [/\b24h(?![\s/])/, "24 heures"],
   // 26 déc. : « Email (optionnel) », « Email du compte » à côté de « E-mail » partout ailleurs.
   [/\bEmail\b/, "E-mail"],
+  // v896 : la marque s'écrit QRowg (6 phrases visibles disaient « Qrowg »).
+  [/\bQrowg\b/, "QRowg"],
   // « URL personnalisée » reste : c'est une VALEUR enregistrée dans les blocs (plateforme de billetterie).
   [/\bURLs?\b(?! personnalisée)/, "lien, adresse"],
 ]

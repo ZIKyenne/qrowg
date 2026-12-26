@@ -92,14 +92,14 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
       <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "0 0 18px" }}>
         <Select label="Carte montrée en exemple" value={demoId} onChange={e => setDemoId(e.target.value)}>
           {demos.map(d => <option key={d.id} value={d.id}>{d.title || d.slug} (votre page, en direct)</option>)}
-          <option value="">Carte d&apos;exemple de Qrowg</option>
+          <option value="">Carte d&apos;exemple de QRowg</option>
         </Select>
         <p style={{ margin: 0, fontSize: 13, color: "var(--muted)", lineHeight: 1.6 }}>
           {demo
             ? <>Démonstration en direct : pendant que le gérant scanne, épuisez un produit dans « Ma carte » de <strong style={{ color: "var(--ink)" }}>{demo.title || demo.slug}</strong> — il le voit barré sur son téléphone.</>
             : demos.length
-              ? "La fiche montre la carte d'exemple de Qrowg (pas de démonstration en direct avec elle)."
-              : "Aucune de vos pages en ligne n'a de carte : la fiche montre la carte d'exemple de Qrowg."}
+              ? "La fiche montre la carte d'exemple de QRowg (pas de démonstration en direct avec elle)."
+              : "Aucune de vos pages en ligne n'a de carte : la fiche montre la carte d'exemple de QRowg."}
           {" "}{refCode ? <>Les inscriptions par la fiche vous sont rattachées (code <strong style={{ color: "var(--ink)" }}>{refCode}</strong>) et comptées dans Pilotage.</> : "Votre compte n'a pas de code de parrainage : les inscriptions ne seront pas rattachées."}
         </p>
         <Button onClick={() => setImpression(true)} leftIcon={<Printer size={16} aria-hidden="true" />}>Imprimer ou enregistrer en PDF (A5)</Button>
