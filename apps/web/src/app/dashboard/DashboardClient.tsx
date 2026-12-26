@@ -31,7 +31,7 @@ import { attente } from "@/lib/reponseAttendue"
 import { ActionSheet } from "@/components/mobile/ActionSheet"
 import { InvitationAccueil } from "@/components/mobile/InviteInstallation"
 import {
-  totalDePages, totalDePubliees, texteDeCompte, phrasePubliees, phraseVues, precisionDesVues,
+  totalDePages, totalDePubliees, texteDeCompte, phraseVues, precisionDesVues,
   type Compte,
 } from "@/lib/comptesDuTableauDeBord"
 
@@ -309,7 +309,9 @@ export default function DashboardClient({
            fins, aucune tendance inventée. Les nombres viennent chacun de leur
            source ; un nombre non lu s'écrit « — », jamais « 0 ». */}
     <section className="qd-carte" aria-label="Chiffres de vos pages">
-      <div className="qd-stats">
+      {/* v867 : deux chiffres. « Pages créées » répétait le compte de « Mes pages », juste en dessous,
+          et chaque ligne y dit déjà « En ligne » ou « Brouillon ». */}
+      <div className="qd-stats" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
         {[
           {
             icon: <QrCode size={15} strokeWidth={1.6} />, label: "Scans totaux",
@@ -319,10 +321,6 @@ export default function DashboardClient({
             icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues ce mois",
             valeur: texteDeCompte(monthViews), precision: precisionDesVues(getPlan(profile?.plan).limits.views, monthViews),
             spark: true,
-          },
-          {
-            icon: <FileText size={15} strokeWidth={1.6} />, label: "Pages créées",
-            valeur: texteDeCompte(pagesTotal), precision: phrasePubliees(publiees, pagesTotal),
           },
         ].map((s, i) => (
           <div key={i} className="qd-stat">
@@ -361,7 +359,8 @@ export default function DashboardClient({
         title={<>{greeting}{prenomDe(profile?.full_name) ? ", " + prenomDe(profile?.full_name) : ""}</>}
         sub="Voici l'activité de vos pages."
         actions={
-          <Link href="/dashboard/onboarding" className="da-btn-primary da-btn-primary--sm qd-btn" style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>
+          // v867 : l'or plein seulement pour un compte sans page ; ensuite, créer n'est plus le geste du jour.
+          <Link href="/dashboard/onboarding" className={pagesTotal === 0 ? "da-btn-primary da-btn-primary--sm qd-btn" : "da-btn-neutral da-btn-neutral--sm qd-btn"} style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>
             <Plus className="da-ic da-ic-plus" size={16} strokeWidth={2.4} /> <span>Nouvelle page</span>
           </Link>
         } />
