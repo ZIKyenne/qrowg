@@ -45,6 +45,9 @@ import { pastilles, phraseDuResultat, rechercheActive, retrouver, RECHERCHE_VIDE
 /** I1 : le panneau que commandent les onglets. */
 const PANNEAU_ACCUEIL = "studio-accueil-panneau"
 
+/** La couleur de « à vérifier », la même que le losange du calendrier (`.studio-cal__marque--bloque`). */
+const A_VERIFIER = "#F0883E"
+
 export type CreationVue = {
   id: string; usage: Usage; faits: Record<string, string>; version: number; etat: string; majLe: string; identite: Identite
   modeleId: string; retouches: Retouches; sourceType: string; pageId: string | null; aFaire: string[]
@@ -385,7 +388,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const echeances = [...rappels.map(r => ({ projetId: r.projetId, support: "rappel" as const, jour: r.echeance })), ...annonces.map(r => ({ projetId: r.projetId, support: "story" as const, jour: r.echeance }))]
   const calendrierUtile = !!aujourdhui && (manques.length > 0 || echeances.length > 0 || creations.some(c => c.etat !== "ecarte" && joursDeLaCreation(c.usage, c.faits).length > 0))
   const semaine = resumeDeLaSemaine(creations, aujourdhui)
-  const pointDe = (c: CreationVue) => c.etat !== "pret" ? "var(--warning)" : c.aFaire.length ? "var(--muted)" : "var(--success)"
+  const pointDe = (c: CreationVue) => c.etat !== "pret" ? A_VERIFIER : c.aFaire.length ? "var(--muted)" : "var(--success)"
   const etatCourt = (c: CreationVue) => c.etat !== "pret" ? etiquetteDEtat(c.etat, c.aConfirmer).texte : c.aFaire.length ? "À publier" : "Tout publié"
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -408,7 +411,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
                 <span style={{ flex: "1 1 140px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
                   <Link href={lienDEtape(c.id, e)} title={titreCreation(c)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none", display: "block", padding: "14px 0", margin: "-14px 0" /* cible de 44 px sans épaissir la ligne */ }}>{titreCourt(c)}</Link>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
-                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? "var(--warning)" : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
+                    {/* v854 : « à vérifier » porte le même losange orange que dans le calendrier (un point jaune s'y lisait « à publier »). */}
+                    <span aria-hidden data-marque-tache={e!.ton} style={{ width: 7, height: 7, borderRadius: e!.ton === "warning" ? 1 : 99, transform: e!.ton === "warning" ? "rotate(45deg)" : undefined, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? A_VERIFIER : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
                     <span>{e!.detail}</span>
                   </span>
                 </span>
@@ -444,7 +448,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
                   </span>
                   <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.usage === "fermeture" ? "Fermeture" : (c.faits.titre || LIBELLE_USAGE[c.usage])}</span>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 5, alignItems: "center" }}>
-                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: 99, background: pointDe(c) }} />{etatCourt(c)}
+                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: c.etat !== "pret" ? 1 : 99, transform: c.etat !== "pret" ? "rotate(45deg)" : undefined, background: pointDe(c) }} />{etatCourt(c)}
                   </span>
                 </Link>
               </li>

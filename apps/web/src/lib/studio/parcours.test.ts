@@ -19,7 +19,7 @@ describe("prochaine étape", () => {
   const supports = ["story", "post", "rappel"]
   it("ce qui bloque passe avant la publication : jamais « publier » une date non confirmée", () => {
     const e = prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: supports, echecs: 2 })
-    expect(e).toMatchObject({ action: "Vérifier la date", detail: "Date à vérifier", rang: 2 })
+    expect(e).toMatchObject({ action: "Vérifier la date", detail: "Date lue sur votre page : à confirmer", rang: 2 })
     expect(prochaineEtape({ etat: "a_relire", aFaire: supports })).toMatchObject({ action: "Relire l'annonce" })
     expect(prochaineEtape({ etat: "source_annulee", aFaire: supports })).toMatchObject({ action: "Décider", ton: "danger" })
   })
@@ -136,7 +136,7 @@ describe("écart entre deux versions", () => {
 
 describe("P1.1 — le lien d'une étape ouvre la décision qui bloque", () => {
   it("chaque état bloquant a sa cible, le lien la porte", () => {
-    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: [] })).toMatchObject({ cible: "date", detail: expect.stringMatching(/^Date à vérifier/) })
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date"], aFaire: [] })).toMatchObject({ cible: "date", detail: expect.stringMatching(/^Date lue sur votre page/) })
     expect(prochaineEtape({ etat: "a_relire", aFaire: [] })).toMatchObject({ cible: "alcool" })
     expect(prochaineEtape({ etat: "pret", aFaire: [], photoAAttester: true })).toMatchObject({ cible: "photo" })
     expect(prochaineEtape({ etat: "conflit", aFaire: [] })).toMatchObject({ action: "Choisir quel texte garder", cible: "conflit" })
@@ -177,6 +177,7 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
     const cs = [c("soiree", { date: "2026-12-12" }, ["story"]), c("soiree", { date: "2026-12-16" }, []), c("soiree", { date: "2026-12-30" }, ["story", "post"]), c("soiree", { date: "2026-12-13" }, ["post"], "ecarte")]
     expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées · 1 annonce à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-30" })], "2026-12-11")).toBeNull()
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story"], "a_confirmer"), c("soiree", { date: "2026-12-13" }, ["post"])], "2026-12-11"), "à vérifier n'est pas à publier").toBe("Cette semaine · 2 soirées · 1 annonce à vérifier · 1 annonce à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée · 1 annonce à publier")
   })
   it("échéance de l'annonce : J-3, jamais avant aujourd'hui", () => {
@@ -208,8 +209,8 @@ describe("P2.2 — la story d'annonce prévue pour aujourd'hui", () => {
 
 describe("UX — une raison courte, le geste qui la règle (spec UX §3)", () => {
   it("date, heure, les deux : « … à vérifier » → « Vérifier … »", () => {
-    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["heure"], aFaire: [] })).toMatchObject({ action: "Vérifier l'heure", detail: "Heure à vérifier" })
-    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date", "heure"], aFaire: [] })).toMatchObject({ action: "Vérifier la date et l'heure", detail: "Date et heure à vérifier" })
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["heure"], aFaire: [] })).toMatchObject({ action: "Vérifier l'heure", detail: "Heure lue sur votre page : à confirmer" })
+    expect(prochaineEtape({ etat: "a_confirmer", aConfirmer: ["date", "heure"], aFaire: [] })).toMatchObject({ action: "Vérifier la date et l'heure", detail: "Date et heure lues sur votre page : à confirmer" })
   })
   it("ancien visuel : ouvre le support mis à jour, la différence de date d'abord", () => {
     expect(prochaineEtape({ etat: "pret", aFaire: ["post", "affiche"], aRelire: ["affiche"], changementDeDate: "Date changée : sam. 12 déc. → sam. 19 déc." }))

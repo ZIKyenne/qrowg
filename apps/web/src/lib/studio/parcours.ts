@@ -191,7 +191,7 @@ export function prochaineEtape(c: CreationPourEtape): Etape | null {
   if (c.etat === "a_confirmer") {
     const q = ceQuIlFautConfirmer(c.aConfirmer)
     const quoi = q.objet === "l'heure" ? "Heure" : q.objet === "la date et l'heure" ? "Date et heure" : "Date"
-    return { action: `Vérifier ${q.objet}`, detail: `${quoi} à vérifier`, ton: "warning", rang: 2, cible: "date" }
+    return { action: `Vérifier ${q.objet}`, detail: `${quoi} ${quoi === "Date et heure" ? "lues" : "lue"} sur votre page : à confirmer` /* v854 : dire POURQUOI vérifier */, ton: "warning", rang: 2, cible: "date" }
   }
   if (c.etat === "a_relire") return { action: "Relire l'annonce", detail: "Mention alcool à relire", ton: "warning", rang: 3, cible: "alcool" }
   if (c.photoAAttester) return { action: "Confirmer la photo", detail: "Droits sur la photo à confirmer", ton: "warning", rang: 3, cible: "photo" }
@@ -312,9 +312,11 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
   const soirees = semaine.filter(x => x.c.usage === "soiree").length
   const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
   // v849 : des ANNONCES, comme la liste « À faire » dessous (« 5 visuels » ne se retrouvait nulle part à l'écran).
-  const aPublier = semaine.filter(x => x.c.aFaire.length).length
+  // v854 : une annonce qui attend une vérification n'est pas « à publier » (le résumé contredisait la liste dessous).
+  const aVerifier = semaine.filter(x => ["a_confirmer", "a_relire", "conflit", "source_annulee"].includes(x.c.etat)).length
+  const aPublier = semaine.filter(x => x.c.aFaire.length && !["a_confirmer", "a_relire", "conflit", "source_annulee"].includes(x.c.etat)).length
   const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
-  const parties = [quoi.join(", "), aPublier ? `${pluriel(aPublier, "annonce", "annonces")} à publier` : ""].filter(Boolean)
+  const parties = [quoi.join(", "), aVerifier ? `${pluriel(aVerifier, "annonce", "annonces")} à vérifier` : "", aPublier ? `${pluriel(aPublier, "annonce", "annonces")} à publier` : ""].filter(Boolean)
   return parties.length ? `Cette semaine · ${parties.join(" · ")}` : null
 }
 
