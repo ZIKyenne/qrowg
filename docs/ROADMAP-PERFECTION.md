@@ -617,6 +617,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v845-847 — Studio : les chantiers restants de la relecture (26 déc.).** Couleurs : un seul choix exclusif dans Réglages (« Celles de chaque style / Celles de ma page / Ma couleur »), les nuances n'apparaissent qu'avec « Ma couleur » ; la galerie suit la même règle (« ma page » efface la couleur personnelle) — l'éditeur garde, annonce par annonce, la combinaison page + accent, rangée dans « Plus de réglages ». Grand écran (≥1200 px) : les rendez-vous du mois à droite du calendrier. Un échec ne se dit plus deux fois (« Cause inconnue : réessayez… »). Aperçu : agrandir, tous les visuels et zones Instagram de même allure. Reste : fusionner Description et Message (modèle de données, décision).
 
+**v848 — « Description » + « Message » → « Texte sous le titre » (26 déc.).** Pour la soirée et le plat du jour, les deux champs se ressemblaient : un seul texte. L'ancien « Message » est marqué `ancien` (type `Champ`) : retiré de la saisie et de la création, il reste affiché s'il porte déjà un texte, donc rien ne disparaît d'une annonce existante (relevé en base : aucune concernée). Les autres types gardent leur description spécialisée. Dernier chantier de la relecture très critique.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
