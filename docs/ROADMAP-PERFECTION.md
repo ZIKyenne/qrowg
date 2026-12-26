@@ -611,6 +611,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **v838 — Studio, audit UX lot 4 (26 déc.).** Créer ne repose plus la question des tuiles : l'interrupteur devient « Qui remplit ? » · « Le Studio lit ma page » / « J'écris moi-même ». Le badge « Prête » dit « Prête à publier ». L'alcool déclaré laisse une note ✓ (le bouton disparaissait sans trace). « Texte libre » devient « Ligne en plus », « Message » a une aide qui les distingue. Interface du Studio 291/291, aucun débordement à 390/1024.
 
+**v839 — Studio, audit UX : les mineurs (26 déc.).** « Dupliquer » n'existe plus qu'à un endroit (« Renommer, dupliquer, versions… »), avec la garde d'un geste à la fois de v597 reportée dans la fenêtre de gestion. Calendrier : le jour choisi est encadré d'ivoire, aujourd'hui garde l'or ; « Sans annonce » passe du rouge au gris (une suggestion, pas une faute). Galerie : l'ambiance devient un texte gris, les badges ne disent plus que ce qui compte. Interface du Studio 246/246, contrastes verts, aucun débordement à 390/1024.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
