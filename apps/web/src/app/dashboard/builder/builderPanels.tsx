@@ -545,7 +545,7 @@ Tiramisu;6,50€;Fait maison`
           <MenuImport block={block} onChange={onChange} />
           <RepeaterEditor block={block} onChange={onChange} prefix="item" noun="Plat" addLabel="Ajouter un plat"
             topFields={[{ key: "category", label: "Nom de la section", placeholder: "Entrées, Plats, Desserts…" }, { key: "menu_display", label: "Affichage", options: ["Liste", "Grande carte dépliable"] }, { key: "item_columns", label: "Colonnes", options: ["1 colonne", "2 colonnes"] }]}
-            fields={[{ suffix: "name", placeholder: "Nom du plat" }, { suffix: "price", placeholder: "12€" }, { suffix: "desc", placeholder: "Description (optionnel)" }]} />
+            fields={[{ suffix: "name", placeholder: "Nom du plat" }, { suffix: "price", placeholder: "Prix, ex. 12,50 €" }, { suffix: "desc", placeholder: "Description (facultatif)" }]} />
         </div>
       )
     }

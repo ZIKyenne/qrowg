@@ -85,7 +85,7 @@ export const OBJECTIVES: Objective[] = [
   },
   {
     key: "appels", label: "Recevoir des appels", emoji: "📞",
-    desc: "Un bouton d'appel direct, plus de numéro à taper.",
+    desc: "Un bouton qui appelle directement, sans numéro à recopier.",
     cta: "Appel en un geste",
     blocks: [
       profile("Une question ? Contactez-nous directement"),

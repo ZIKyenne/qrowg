@@ -99,9 +99,11 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
           })}
         </div>
         {/* v834 : la légende sous la grille qu'elle explique (elle était tout en bas, après les rendez-vous du mois). */}
+        {/* v908 : la légende ne nomme que les marques présentes dans la grille du mois. */}
+        {(() => { const presents = ORDRE_DES_ETATS.filter(e => jours.some(j => j.entrees.some(x => x.etat === e))); return presents.length > 0 && (
         <ul className="studio-cal__legende" aria-label="Légende">
-          {ORDRE_DES_ETATS.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}
-        </ul>
+          {presents.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}
+        </ul>) })()}
 
         {montre && (
           <div className="studio-cal__detail" data-jour-montre={montre.jour}>

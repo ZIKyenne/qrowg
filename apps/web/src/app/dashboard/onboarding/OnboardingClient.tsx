@@ -168,7 +168,7 @@ export default function OnboardingClient() {
             </div>
             <div style={{ textAlign: "center", marginTop: 20 }}>
               <button type="button" disabled={busy} onClick={() => generate(chosen)} style={{ background: "none", border: "none", color: MUT, cursor: busy ? "default" : "pointer", fontSize: 13.5, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
-                Générer sans préciser le secteur
+                Continuer sans choisir
               </button>
             </div>
           </>

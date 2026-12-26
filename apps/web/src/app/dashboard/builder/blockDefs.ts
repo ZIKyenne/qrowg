@@ -167,7 +167,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     fields: [
       { key: "category", label: "Catégorie", type: "text", placeholder: "Entrées, Plats, Desserts..." },
       { key: "item1_name", label: "Plat 1 — Nom", type: "text", placeholder: "Salade cesar" },
-      { key: "item1_price", label: "Plat 1 — Prix", type: "text", placeholder: "12€" },
+      { key: "item1_price", label: "Plat 1 — Prix", type: "text", placeholder: "ex. 12,50 €" },
       { key: "item1_desc", label: "Plat 1 — Description", type: "text", placeholder: "Laitue, parmesan, croûtons" },
       { key: "item2_name", label: "Plat 2 — Nom", type: "text", placeholder: "Soupe du jour" },
       { key: "item2_price", label: "Plat 2 — Prix", type: "text", placeholder: "8€" },
