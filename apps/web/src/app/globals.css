@@ -1543,6 +1543,8 @@ img, video, canvas { max-width: 100%; }
     margin-inline: calc(-1 * var(--qd-gouttiere, 16px)); padding-inline: var(--qd-gouttiere, 16px);
   }
   .stat-onglets::-webkit-scrollbar { display: none; }
+  /* v859 : un fondu à droite dit qu'il y a d'autres onglets (« Audien… » coupé net passait pour une faute). */
+  .stat-onglets, .msg-rangee { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
   .stat-onglets > .stat-cible { flex-shrink: 0; }
 }
 

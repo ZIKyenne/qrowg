@@ -75,7 +75,7 @@ describe("une heure de pic est un créneau, pas un instant", () => {
     expect(creneauHoraire(14)).toBe("entre 14 h et 15 h")
   })
   it("le conseil reprend le créneau, pas le nombre nu", () => {
-    expect(conseilLecture(40, { heurePic: 0 })).toBe("Publiez vos contenus entre 0 h et 1 h, votre heure de pic.")
+    expect(conseilLecture(40, { heurePic: 0 })).toBe("Vos clients scannent surtout entre 0 h et 1 h : à cette heure-là, votre carte et vos horaires doivent être à jour.")
   })
 })
 

@@ -90,7 +90,8 @@ export function conseilLecture(
   if (!assezPourConclure(evenements)) {
     return "Partagez votre QR sur vos réseaux et imprimez-le : c'est ce qui fait venir les premiers scans."
   }
-  if (opts.heurePic != null) return `Publiez vos contenus ${creneauHoraire(opts.heurePic)}, votre heure de pic.`
+  // v859 : « publiez vos contenus » ne voulait rien dire pour un bar — l'heure de pic dit quand la carte doit être juste.
+  if (opts.heurePic != null) return `Vos clients scannent surtout ${creneauHoraire(opts.heurePic)} : à cette heure-là, votre carte et vos horaires doivent être à jour.`
   if (opts.sourcePrincipale) return `L'essentiel vient de ${opts.sourcePrincipale} — testez un autre canal pour diversifier.`
   return null
 }

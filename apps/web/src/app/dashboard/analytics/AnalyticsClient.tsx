@@ -394,18 +394,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
               {live.evo != null ? `contre hier (${nombreFr(live.ydayN)}) · un client par QR compte une fois` : "hier : rien · un client par QR compte une fois"}
             </p>
           </div>
-          {/* Dernier événement */}
-          <div className="az-card" style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "16px 18px" }}>
-            <p style={{ color: "var(--muted)", fontSize: 11.5, fontWeight: 600, margin: "0 0 8px" }}>Dernier événement</p>
-            {live.last ? (
-              <>
-                <p style={{ color: "var(--ink)", fontSize: 18, fontWeight: 600, margin: 0 }}>{live.last.kind}</p>
-                <p style={{ color: GOLD, fontSize: 11.5, margin: "3px 0 0", fontWeight: 600 }}>{formatAgo(live.last.t)}</p>
-              </>
-            ) : (
-              <p style={{ color: MUTED, fontSize: 13, margin: "6px 0 0" }}>Aucun pour l'instant</p>
-            )}
-          </div>
+          {/* v859 : plus de tuile « Dernier événement » — l'en-tête le dit déjà (« dernier événement à l'instant ») ; elle laissait un trou dans la grille. */}
         </div>
         )}
 
