@@ -376,8 +376,9 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
               )}
               {voirSoirees && soireesLues === "echec" && (
                 <p {...propsAnnonce("erreur")} data-lecture-ratee style={{ margin: 0, color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                  La lecture des soirées de votre page n&apos;a pas abouti.
-                  <Button size="sm" variant="secondary" onClick={() => setRelire(n => n + 1)}>Relire</Button>
+                  {/* v918 : dire la cause probable et le geste (« Relire » seul ne disait rien). */}
+                  La lecture des soirées de votre page n&apos;a pas abouti : connexion coupée ou serveur occupé. Réessayez dans un instant.
+                  <Button size="sm" variant="secondary" onClick={() => setRelire(n => n + 1)}>Réessayer</Button>
                   {/* Le choix « J'écris moi-même » est déjà juste au-dessus quand il existe : pas de doublon (26 déc.). */}
                   {!(annonce.page && annonce.main && pages.length > 0) && annonce.main && <Button size="sm" variant="ghost" onClick={() => { setSource("main"); setRefus("") }}>J&apos;écris moi-même</Button>}
                 </p>

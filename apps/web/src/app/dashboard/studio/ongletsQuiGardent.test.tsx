@@ -116,7 +116,7 @@ describe("« Depuis ma page » dit ce qu'elle a trouvé (v619, F1)", () => {
     await onglet("Créer")
     await attendre(() => !!zone("creer")!.querySelector("[data-lecture-ratee]"))
     expect(zone("creer")!.querySelector("[data-lecture-ratee]")?.textContent).toMatch(/n'a pas abouti/)
-    await act(async () => { boutonDe("creer", "Relire")!.click() })
+    await act(async () => { boutonDe("creer", "Réessayer")!.click() })
     await attendre(() => !zone("creer")!.querySelector("[data-lecture-ratee]") && !!boutonDe("creer", "Préparer toutes les soirées"))
     expect(compte.soireesDeMaPage).toHaveBeenCalledTimes(2)
   }, 30000)
