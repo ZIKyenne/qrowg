@@ -28,7 +28,7 @@ const ANALYTICS_DEMO = {
   devices: [
     { label: "Mobile", pct: 72, color: "#C9A84C"  },
     { label: "Tablette",pct: 18, color: "var(--action)" },
-    { label: "Desktop", pct: 10, color: "#A78BFA" },
+    { label: "Ordinateur", pct: 10, color: "#A78BFA" },
   ],
   sources: [
     { label: "Direct QR", pct: 58, color: "#C9A84C" },

@@ -34,6 +34,8 @@ const JARGON: [RegExp, string][] = [
   [/\bEmail\b/, "E-mail"],
   // v896 : la marque s'écrit QRowg (6 phrases visibles disaient « Qrowg »).
   [/\bQrowg\b/, "QRowg"],
+  // v902 : « Desktop » dans les appareils (statistiques, accueil du site).
+  [/\bDesktop\b/, "Ordinateur"],
   // « URL personnalisée » reste : c'est une VALEUR enregistrée dans les blocs (plateforme de billetterie).
   [/\bURLs?\b(?! personnalisée)/, "lien, adresse"],
 ]

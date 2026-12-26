@@ -24,7 +24,7 @@ interface Props {
 const DEVICE_CFG: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
   mobile:  { label: "Mobile",  icon: <Smartphone size={14} />, color: "var(--accent)" },
   tablet:  { label: "Tablette",icon: <Tablet size={14} />,     color: "#7B61FF" },
-  desktop: { label: "Desktop", icon: <Monitor size={14} />,    color: "var(--success)" },
+  desktop: { label: "Ordinateur", icon: <Monitor size={14} />,    color: "var(--success)" },
   unknown: { label: "Inconnu", icon: <Cpu size={14} />,        color: "var(--muted)" },
 }
 
