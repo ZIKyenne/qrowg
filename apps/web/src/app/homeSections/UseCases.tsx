@@ -145,13 +145,9 @@ export function UseCasesSection() {
         .uc-tab:focus-visible{ outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; border-radius:999px; }
         .uc-blocks{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
         @media(max-width:640px){
-          .uc-blocks{ grid-template-columns:repeat(2,1fr)!important; }
           .uc-tabs { gap:8px!important; }
           .uc-tab  { padding:0 14px!important; font-size:13px!important; }
           
-        }
-        @media(max-width:400px){
-          .uc-blocks{ grid-template-columns:1fr!important; }
         }
         @keyframes ucFade{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
       `}</style>
@@ -225,10 +221,12 @@ export function UseCasesSection() {
           alignItems: "center",
           animation: "ucFade 0.35s ease",
         }} className="uc-content">
-          <style>{`@media(max-width:800px){.uc-content{grid-template-columns:1fr!important;}}`}</style>
+          {/* Une colonne : la carte de gauche ne colle plus. Restée « sticky », elle
+              glissait par-dessus la liste des blocs au défilement (26 déc., 390 px). */}
+          <style>{`@media(max-width:800px){.uc-content{grid-template-columns:1fr!important;}.uc-info{position:static!important;}.uc-blocks{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}`}</style>
 
           {/* Info gauche */}
-          <div style={{
+          <div className="uc-info" style={{
             background: "rgba(255,255,255,0.018)",
             border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)",
             borderRadius: 16, padding: "22px 22px",

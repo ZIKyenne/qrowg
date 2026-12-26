@@ -78,7 +78,7 @@ export function QRStudioLive() {
         opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)",
         transition: "opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s",
       }}>
-        {/* Contrôles */}
+        {/* Contrôles — chaque pastille porte un contour : la noire disparaissait sur le fond (26 déc.). */}
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div>
             <p style={QRL_LABEL}>Couleur</p>
@@ -86,7 +86,7 @@ export function QRStudioLive() {
               {QRL_COLORS.map(c => (
                 <button key={c.v} type="button" className="qrl-sw" onClick={() => setFg(c.v)}
                   aria-label={`Couleur ${c.name}`} aria-pressed={fg === c.v}
-                  style={{ background: c.v, border: `2px solid ${fg === c.v ? "#F5F0E8" : "transparent"}` }} />
+                  style={{ background: c.v, border: `2px solid ${fg === c.v ? "#F5F0E8" : "rgba(255,255,255,0.22)"}` }} />
               ))}
             </div>
           </div>
