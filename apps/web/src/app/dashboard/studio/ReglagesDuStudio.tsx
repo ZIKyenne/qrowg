@@ -171,8 +171,11 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         const m = p.marque ?? MARQUE_VIDE
         const regler = (suite: Partial<typeof m>) => setP({ ...p, marque: { ...m, ...suite } })
         const page = commerces[0]?.identite.couleurs
-        const vues = new Set<string>()
-        const nuances = [page?.primaire, page?.accent, ...NUANCES].map(couleurPropre).filter((c): c is string => !!c && !vues.has(c) && !!vues.add(c))
+        // v843 : deux rouges presque pareils côte à côte (celui de la page et celui de la liste) — une nuance trop proche d'une déjà posée est écartée.
+        const rgb = (c: string) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))
+        const proche = (a: string, b: string) => { const x = rgb(a), y = rgb(b); return x.every(Number.isFinite) && y.every(Number.isFinite) && Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 60 }
+        const nuances: string[] = []
+        for (const c of [page?.primaire, page?.accent, ...NUANCES].map(couleurPropre)) if (c && !nuances.some(v => v === c || proche(v, c))) nuances.push(c)
         const noms = nomsDesPastilles(nuances)
         const choix = (mis: boolean) => ({ minHeight: 44, padding: "6px 14px", borderRadius: 10, borderWidth: mis ? 2 : 1, borderStyle: "solid", borderColor: mis ? "currentColor" : "var(--line)", background: "transparent", color: "inherit", cursor: "pointer", fontSize: 14 }) as const
         const pastille = (c: string, mis: boolean) => ({ width: 44, height: 44, borderRadius: 999, background: c, borderWidth: 2, borderStyle: "solid", borderColor: mis ? "currentColor" : "var(--line)", outline: mis ? "2px solid currentColor" : "none", outlineOffset: 2, cursor: "pointer", padding: 0, color: "inherit" }) as const
