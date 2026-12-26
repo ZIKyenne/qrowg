@@ -173,6 +173,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
 
   const active   = redirects.filter(r => r.enabled).length
   const inactive = redirects.filter(r => !r.enabled).length
+  const totalClics = redirects.reduce((a, r) => a + r.hit_count, 0)
 
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"32px 24px 80px", fontFamily:"DM Sans, sans-serif" }}>
@@ -187,24 +188,13 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
             </button>
           } />
 
-        {/* KPIs */}
+        {/* v897 : quatre tuiles (Total, Actives, Inactives, Clics) pour une poignée de lignes
+            répétaient la liste juste en dessous. Une phrase dit la même chose. */}
         {redirects.length > 0 && (
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))", gap:12, marginBottom:24 }}>
-            {[
-              { icon:<ArrowRight size={14} color={G}/>,            label:"Total",    value:redirects.length },
-              { icon:<CheckCircle size={14} style={{ color:"var(--success)" }}/>,     label:"Actives",  value:active },
-              { icon:<ToggleLeft size={14} color={MUTED}/>,        label:"Inactives",value:inactive },
-              { icon:<MousePointerClick size={14} color={G}/>,label:"Clics au total",value:redirects.reduce((a,r)=>a+r.hit_count,0).toLocaleString() },
-            ].map((k,i) => (
-              <div key={i} style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:11, padding:"12px 14px", display:"flex", alignItems:"center", gap:9 }}>
-                {k.icon}
-                <div>
-                  <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase", letterSpacing:1, margin:"0 0 2px" }}>{k.label}</p>
-                  <p style={{ color:"var(--ink)", fontSize:16, fontWeight: 700, margin:0 }}>{k.value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <p style={{ color:MUTED, fontSize:13, margin:"0 0 18px", display:"flex", alignItems:"center", gap:7, flexWrap:"wrap" }}>
+            <MousePointerClick size={14} color={G} aria-hidden/>
+            {active} active{active > 1 ? "s" : ""}{inactive > 0 ? ` · ${inactive} désactivée${inactive > 1 ? "s" : ""}` : ""} · {totalClics.toLocaleString("fr-FR")} clic{totalClics > 1 ? "s" : ""} au total
+          </p>
         )}
 
         {/* Formulaire */}
