@@ -395,7 +395,7 @@ export default function HomeClient() {
               display: "flex", gap: 20, marginTop: 26, flexWrap: "wrap",
             }}>
               {[
-                { t: "Chiffré", href: "/security" },
+                { t: "Données protégées", href: "/security" },
                 { t: reassuranceHebergement(), href: "/security" },
                 { t: "QR dynamique", href: undefined as string | undefined },
                 { t: "Sans engagement", href: undefined as string | undefined },

@@ -412,7 +412,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
                   <Link href={lienDEtape(c.id, e)} title={titreCreation(c)} style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", textDecoration: "none", display: "block", padding: "14px 0", margin: "-14px 0" /* cible de 44 px sans épaissir la ligne */ }}>{titreCourt(c)}</Link>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 6, alignItems: "baseline" }}>
                     {/* v854 : « à vérifier » porte le même losange orange que dans le calendrier (un point jaune s'y lisait « à publier »). */}
-                    <span aria-hidden data-marque-tache={e!.ton} style={{ width: 7, height: 7, borderRadius: e!.ton === "warning" ? 1 : 99, transform: e!.ton === "warning" ? "rotate(45deg)" : undefined, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? A_VERIFIER : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
+                    <span aria-hidden data-marque-tache={e!.ton} style={{ width: 7, height: 7, borderRadius: e!.ton === "warning" ? 2 : 99, transform: e!.ton === "warning" ? "rotate(45deg)" : undefined, flexShrink: 0, alignSelf: "center", background: e!.ton === "danger" ? "var(--danger)" : e!.ton === "warning" ? A_VERIFIER : e!.ton === "success" ? "var(--success)" : "var(--muted)" }} />
                     <span>{e!.detail}</span>
                   </span>
                 </span>
@@ -448,7 +448,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
                   </span>
                   <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.usage === "fermeture" ? "Fermeture" : (c.faits.titre || LIBELLE_USAGE[c.usage])}</span>
                   <span style={{ fontSize: 13, color: MUTED, display: "flex", gap: 5, alignItems: "center" }}>
-                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: c.etat !== "pret" ? 1 : 99, transform: c.etat !== "pret" ? "rotate(45deg)" : undefined, background: pointDe(c) }} />{etatCourt(c)}
+                    <span aria-hidden style={{ width: 7, height: 7, borderRadius: c.etat !== "pret" ? 2 : 99, transform: c.etat !== "pret" ? "rotate(45deg)" : undefined, background: pointDe(c) }} />{etatCourt(c)}
                   </span>
                 </Link>
               </li>

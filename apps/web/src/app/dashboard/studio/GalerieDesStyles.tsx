@@ -219,7 +219,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         <ChoixDesCouleurs valeur={vue} onChange={setVue} />
         <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{auxCouleursDeLaPage
           ? `Tous les styles aux couleurs ${nomDeLaPage ? `de « ${nomDeLaPage} »` : "de votre page"} : chacun garde son décor et ses polices.`
-          : "Chaque style avec ses propres couleurs. Passez sur « Aux couleurs de ma page » pour les voir tous à vos couleurs."} Ce n&apos;est qu&apos;un aperçu : rien ne change tant que vous n&apos;utilisez pas un style.</p>
+          : "Chaque style avec ses propres couleurs."} Simple aperçu : rien ne change avant « Utiliser ».</p>
       </div>
       <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" />
       {enRecherche && (
