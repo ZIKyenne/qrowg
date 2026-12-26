@@ -12,7 +12,7 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { useToast } from "@/components/Toast"
 import { erreurLisible } from "@/lib/erreurLisible"
 import { construireCsv, nomDeFichierCsv, TYPE_CSV } from "@/lib/exportCsv"
-import { detailsDuMessage, phraseDuDetail, valeurLisible } from "@/lib/detailsDuMessage"
+import { detailsDuMessage, phraseDuDetail } from "@/lib/detailsDuMessage"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { phraseAucunResultat } from "@/lib/rechercheSouple"
 import { dateLisible } from "@/lib/jourDuCommerce"
@@ -46,6 +46,12 @@ const TYPE_LABELS: Record<string, string> = {
 function fmtDateCourte(iso: string) {
   const d = new Date(iso)
   return dateLisible(d, { day: "numeric", month: "short" }) + " · " + dateLisible(d, { hour: "2-digit", minute: "2-digit" })
+}
+
+/** À l'écran, l'année n'est écrite que si ce n'est pas l'année en cours (comme au téléphone, 26 déc.). */
+function dateALEcran(iso: string) {
+  const d = new Date(iso)
+  return dateLisible(d, { year: "numeric" }) === dateLisible(new Date(), { year: "numeric" }) ? fmtDateCourte(iso) : fmtDate(iso)
 }
 
 function fmtDate(iso: string) {
@@ -233,7 +239,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                       <span style={{ color: MUTED, fontSize: 12 }}>{pageTitle(l.page_id)}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-                      <span style={{ color: MUTED, fontSize: 11 }}>{fmtDate(l.created_at)}</span>
+                      <span style={{ color: MUTED, fontSize: 11 }}>{dateALEcran(l.created_at)}</span>
                       <button title="Supprimer" aria-label="Supprimer ce message" className="msg-cible" onClick={() => remove(l.id)} style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 8, flexShrink: 0 }}><Trash2 size={15} /></button>
                     </div>
                   </div>
@@ -268,10 +274,8 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   {extra.length > 0 && (
                     <div style={{ display: "flex", flexDirection: "column", gap: 3, background: "rgba(0,0,0,0.2)", borderRadius: 9, padding: "9px 12px" }}>
                       {extra.map(([k, v]) => (
-                        <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 12 }}>
-                          <span style={{ color: MUTED }}>{k}</span>
-                          <span style={{ color: TEXT, fontWeight: 500, textAlign: "right" }}>{valeurLisible(v)}</span>
-                        </div>
+                        // Même phrase qu'au téléphone : « 4 personnes », « Date souhaitée : lundi 4 mars à 19 h 30 ».
+                        <div key={k} style={{ fontSize: 12.5, color: TEXT }}>{phraseDuDetail(k, v)}</div>
                       ))}
                     </div>
                   )}
