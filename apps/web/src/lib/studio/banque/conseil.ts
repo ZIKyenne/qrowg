@@ -17,6 +17,15 @@ type Secteur = { pour: string; motif: RegExp; styles: readonly string[] }
 
 // Ordre : du plus précis au plus général (« bar à cocktails » avant « bar »).
 const SECTEURS: readonly Secteur[] = [
+  // La collection Commune (v828).
+  { pour: "les mairies", motif: /\b(mairies? d\w*|hotels? de ville|conseils? municipa\w*|services? municipaux|etat civil|communautes? de communes)\b/, styles: ["parvis", "tricolore", "beffroi"] },
+  { pour: "les recycleries", motif: /\b(ressourceries?|recycleries?|repair ?cafes?|ateliers? de reparation|reemploi)\b/, styles: ["tournevis", "boulon", "kraft"] },
+  { pour: "les jardins partagés", motif: /\b(jardins? partages?|jardins? familiaux|jardins? ouvriers|potagers? collectifs?|compostage)\b/, styles: ["brouette", "arrosoir", "terroir"] },
+  { pour: "les salles des fêtes", motif: /\b(salles? des fetes|maisons? de quartier|centres? sociaux|centre social|foyers? ruraux|foyer rural)\b/, styles: ["guirlande", "ballons", "fanfare"] },
+  { pour: "les pompiers", motif: /\b(sapeurs?-pompiers|pompiers|casernes? de pompiers|bals? des pompiers|amicales? des pompiers)\b/, styles: ["echelle", "gyrophare", "tribune"] },
+  { pour: "les centres de loisirs", motif: /\b(centres? de loisirs|centres? aeres?|accueils? (de loisirs|periscolaires?)|periscolaires?)\b/, styles: ["marelle", "ballons", "comptine"] },
+  { pour: "les antiquaires", motif: /\b(antiquites|brocante d.art|salles? des ventes|commissaires?-priseurs?|objets? anciens|encheres)\b/, styles: ["gramophone", "regence", "monogramme"] },
+  { pour: "les cerfs-volants", motif: /\b(cerfs?-volants?|fetes? du vent|festivals? du vent|kites?)\b/, styles: ["cerfvolant", "plage", "soleil"] },
   // La collection Altitude (v826).
   { pour: "les téléphériques", motif: /\b(telepheriques?|funiculaires?|remontees? mecaniques?|telecabines?|telesieges?)\b/, styles: ["telepherique", "piste", "chalet"] },
   { pour: "les refuges de montagne", motif: /\b(refuges? (de montagne|gardes?|d.altitude)|gites? d.etape|cabanes? d.altitude)\b/, styles: ["refuge", "chalet", "bivouac"] },
