@@ -30,7 +30,7 @@ export function incidents(page: Page) {
 export async function creerUnCompte(page: Page, prefixe = "resto") {
   const email = `${prefixe}-${Date.now()}@banc.test`
   await page.goto("/auth/signup")
-  await page.getByLabel("Email").fill(email)
+  await page.getByLabel("E-mail").fill(email)
   await page.getByLabel("Mot de passe", { exact: true }).fill(`Comptoir-${Date.now()}`)
   await page.getByRole("button", { name: /Créer mon compte/ }).click()
   await page.waitForURL(/\/dashboard\/onboarding/)

@@ -617,9 +617,9 @@ export default function ProfilePage() {
   const [exportJobs, setExportJobs] = useState<ExportJob[]>([
     { id:"full",      label:"Export complet",        status:"idle" },
     { id:"pages",     label:"Pages",                 status:"idle" },
-    { id:"qrcodes",   label:"QR Codes",              status:"idle" },
-    { id:"analytics", label:"Analytics",             status:"idle" },
-    { id:"activity",  label:"Historique activite",   status:"idle" },
+    { id:"qrcodes",   label:"QR codes",              status:"idle" },
+    { id:"analytics", label:"Statistiques",          status:"idle" },
+    { id:"activity",  label:"Historique d'activité", status:"idle" },
   ])
   const [exportHistory, setExportHistory] = useState<{date:string;label:string;format:string}[]>([])
 
@@ -697,7 +697,7 @@ export default function ProfilePage() {
           const fn   = `qrowg-analytics-${slug}-${ts}.csv`
           downloadBlob(arrayToCsv(rows), fn, TYPE_CSV)
           setJobStatus(jobId, "done", fn)
-          setExportHistory(h => [{ date:new Date().toISOString(), label:"Analytics", format:"CSV" }, ...h].slice(0,10))
+          setExportHistory(h => [{ date:new Date().toISOString(), label:"Statistiques", format:"CSV" }, ...h].slice(0,10))
           break
         }
 
@@ -1359,7 +1359,7 @@ export default function ProfilePage() {
                 <div className="rcols-4" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:6 }}>
                   {([
                     { id:"whatsapp" as const, label:"WhatsApp", color:"var(--accent)", emoji:"💬" },
-                    { id:"email"    as const, label:"Email",    color:"var(--accent)", emoji:"✉" },
+                    { id:"email"    as const, label:"E-mail",    color:"var(--accent)", emoji:"✉" },
                     { id:"twitter"  as const, label:"X / Twitter", color:"var(--accent)", emoji:"🐦" },
                     { id:"linkedin" as const, label:"LinkedIn", color:"var(--accent)", emoji:"💼" },
                   ]).map(btn => (

@@ -71,7 +71,7 @@ export default function ForgotPasswordForm() {
         </div>
       )}
       <div>
-        <label htmlFor="email" style={LABEL}>Email du compte</label>
+        <label htmlFor="email" style={LABEL}>E-mail du compte</label>
         <input id="email" type="email" autoCapitalize="off" value={email} onChange={e => setEmail(e.target.value)}
           placeholder="vous@exemple.fr" required autoComplete="email" inputMode="email" style={FIELD} />
       </div>

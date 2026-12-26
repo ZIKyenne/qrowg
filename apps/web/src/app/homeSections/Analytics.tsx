@@ -33,7 +33,7 @@ const ANALYTICS_DEMO = {
   sources: [
     { label: "Direct QR", pct: 58, color: "#C9A84C" },
     { label: "Réseaux",   pct: 24, color: "#F97316" },
-    { label: "Email",     pct: 18, color: "var(--action)" },
+    { label: "E-mail",     pct: 18, color: "var(--action)" },
   ],
 }
 

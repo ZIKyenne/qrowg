@@ -56,7 +56,7 @@ const GOAL_TYPES: Record<string, {
   whatsapp:       { label: "Clic WhatsApp",      color: "#25D366",       icon: <MessageCircle size={16} />,    matchHint: "wa.me/ ou whatsapp.com",  autoMatch: "wa.me" },
   calendly:       { label: "Clic vers la réservation", color: "#818CF8",       icon: <Calendar size={16} />,         matchHint: "calendly.com",            autoMatch: "calendly.com" },
   phone:          { label: "Clic sur le numéro", color: "#4ADE80",       icon: <Phone size={16} />,            matchHint: "tel:",                    autoMatch: "tel:" },
-  email:          { label: "Clic Email",         color: "#A78BFA",       icon: <Mail size={16} />,             matchHint: "mailto:",                 autoMatch: "mailto:" },
+  email:          { label: "Clic E-mail",         color: "#A78BFA",       icon: <Mail size={16} />,             matchHint: "mailto:",                 autoMatch: "mailto:" },
   stripe_product: { label: "Clic vers l'achat", color: "var(--success)", icon: <ShoppingBag size={16} />,      matchHint: "stripe.com ou buy.",      autoMatch: "stripe.com" },
   cta_button:     { label: "Bouton d'action",    color: "var(--accent)",  icon: <MousePointerClick size={16} />, matchHint: "URL ou laisser vide",     autoMatch: "" },
   contact_form:   { label: "Clic vers le contact", color: "var(--action)",  icon: <Mail size={16} />,             matchHint: "contact",                 autoMatch: "contact" },

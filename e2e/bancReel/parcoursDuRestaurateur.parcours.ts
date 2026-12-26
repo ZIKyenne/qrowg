@@ -115,7 +115,7 @@ test("composer sans compte, s'inscrire pour publier : la page suit", async ({ pa
     await page.getByRole("button", { name: /Créer mon compte et publier/ }).click()
     await page.waitForURL(/\/auth\/signup/)
     await voir(page, "8-inscription-invite")
-    await page.getByLabel("Email").fill(email)
+    await page.getByLabel("E-mail").fill(email)
     await page.getByLabel("Mot de passe", { exact: true }).fill(`Comptoir-${Date.now()}`)
     await page.getByRole("button", { name: /Créer mon compte/ }).click()
     await page.waitForURL(/\/dashboard\/builder/)

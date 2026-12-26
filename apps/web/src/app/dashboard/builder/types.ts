@@ -537,7 +537,7 @@ export function stickyActionHref(type?: string, value?: string): { href?: string
     case "call": return { href: telLink(v), icon: "📞", label: "Appeler", color: "#39FF8F" }
     case "whatsapp": return { href: waLink(v, undefined, "33"), icon: "💬", label: "WhatsApp", color: "#25D366" }
     case "directions": return { href: directionsLink(v), icon: "🧭", label: "Itinéraire", color: "#4285F4" }
-    case "email": return { href: lienEmail(v) ?? "", icon: "✉️", label: "Email", color: "#38BDF8" }
+    case "email": return { href: lienEmail(v) ?? "", icon: "✉️", label: "E-mail", color: "#38BDF8" }
     case "reserve": return { href: extHref(v), icon: "📅", label: "Réserver", color: "#C9A84C" }
     case "menu": return { href: extHref(v), icon: "📖", label: "Menu", color: "#F97316" }
     case "pay": return { href: extHref(v), icon: "💳", label: "Payer", color: "#39FF8F" }
@@ -1002,7 +1002,7 @@ export function shareLinks(url: string, text = ""): ShareTarget[] {
     { key: "x",        label: "X",        icon: "✖️", color: "#000000", href: `https://twitter.com/intent/tweet?url=${enc("x")}${t ? "&text=" + t : ""}` },
     { key: "linkedin", label: "LinkedIn", icon: "🔗", color: "#0A66C2", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc("linkedin")}` },
     { key: "telegram", label: "Telegram", icon: "✈️", color: "#26A5E4", href: `https://t.me/share/url?url=${enc("telegram")}${t ? "&text=" + t : ""}` },
-    { key: "email",    label: "Email",    icon: "✉️", color: "#A8A190", href: lienPartageEmail(decodeURIComponent(t), withUtm(url || "", "email")) },
+    { key: "email",    label: "E-mail",    icon: "✉️", color: "#A8A190", href: lienPartageEmail(decodeURIComponent(t), withUtm(url || "", "email")) },
   ]
 }
 
@@ -1319,7 +1319,7 @@ export const SOCIAL_NETWORKS = [
   { key: "website", label: "Site web", icon: "🌐", color: "#C9A84C", group: "generic" },
   { key: "blog", label: "Blog", icon: "✏️", color: "#C9A84C", group: "generic" },
   { key: "portfolio", label: "Portfolio", icon: "🗂️", color: "#C9A84C", group: "generic" },
-  { key: "email", label: "Email", icon: "✉️", color: "#39FF8F", group: "generic" },
+  { key: "email", label: "E-mail", icon: "✉️", color: "#39FF8F", group: "generic" },
   { key: "phone", label: "Téléphone", icon: "📞", color: "#4ADE80", group: "generic" },
 ]
 

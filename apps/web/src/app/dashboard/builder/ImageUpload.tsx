@@ -138,7 +138,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           {uploading ? (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
               <div style={{ width: 24, height: 24, border: "2px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderTopColor: G, borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} />
-              <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>Upload en cours...</p>
+              <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>Envoi en cours…</p>
             </div>
           ) : (
             <>

@@ -7,12 +7,12 @@ test("inscription : e-mail, mot de passe, et le bouton à portée de pouce", asy
   const form = page.locator("form").filter({ has: page.getByRole("button", { name: /Créer mon compte/ }) })
   const champs = form.locator("input:not([type=hidden])")
   await expect(champs).toHaveCount(2)
-  await expect(form.getByLabel("Email")).toBeVisible()
+  await expect(form.getByLabel("E-mail")).toBeVisible()
   await expect(form.getByLabel("Mot de passe", { exact: true })).toBeVisible()
   await expect(page.getByLabel("Nom complet")).toHaveCount(0)
 
   // On remplit au clavier, dans l'ordre : e-mail → mot de passe → bouton.
-  await form.getByLabel("Email").fill("essai@exemple.fr")
+  await form.getByLabel("E-mail").fill("essai@exemple.fr")
   await page.keyboard.press("Tab")
   await expect(form.getByLabel("Mot de passe", { exact: true })).toBeFocused()
 

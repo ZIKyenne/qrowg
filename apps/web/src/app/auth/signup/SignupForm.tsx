@@ -48,7 +48,7 @@ export default function SignupForm({ refCode }: { refCode?: string }) {
           à publier. Il se règle plus tard dans Profil, et tous les écrans qui le
           lisent ont un repli (e-mail, « Bonjour, »). */}
       <div>
-        <label htmlFor="email" style={LABEL}>Email</label>
+        <label htmlFor="email" style={LABEL}>E-mail</label>
         <input id="email" type="email" name="email" placeholder="vous@exemple.fr" required
           autoComplete="email" inputMode="email" style={FIELD} />
       </div>

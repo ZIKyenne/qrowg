@@ -303,7 +303,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             </div>
             <input value={vcOrg} onChange={e => setVcOrg(e.target.value)} placeholder="Société (optionnel)" aria-label="Société" style={{ ...field, marginBottom: 10 }} />
             <input value={vcPhone} onChange={e => setVcPhone(e.target.value)} inputMode="tel" type="tel" placeholder="Téléphone (optionnel)" aria-label="Téléphone" style={{ ...field, marginBottom: 10 }} />
-            <input value={vcEmail} onChange={e => setVcEmail(e.target.value)} inputMode="email" type="email" placeholder="Email (optionnel)" aria-label="Email" style={{ ...field, marginBottom: 10 }} />
+            <input value={vcEmail} onChange={e => setVcEmail(e.target.value)} inputMode="email" type="email" placeholder="E-mail (optionnel)" aria-label="E-mail" style={{ ...field, marginBottom: 10 }} />
             <input value={vcUrl} onChange={e => setVcUrl(e.target.value)} inputMode="url" placeholder="Site web (optionnel)" aria-label="Site web" style={field} />
             <p style={{ color: MUT, fontSize: 11, margin: "8px 2px 0", lineHeight: 1.4 }}>Au scan, le téléphone propose d'enregistrer le contact. Au moins un prénom ou un nom est requis.</p>
           </>)}

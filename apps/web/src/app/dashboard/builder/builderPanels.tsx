@@ -746,7 +746,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "team") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="m" noun="Membre" addLabel="Ajouter un membre"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Notre équipe" }, { key: "layout", label: "Disposition", options: ["Liste", "Grille"] }]}
-        fields={[{ suffix: "photo", kind: "image" }, { suffix: "name", placeholder: "Nom" }, { suffix: "role", placeholder: "Rôle / poste" }, { suffix: "bio", placeholder: "Bio courte" }, { suffix: "phone", placeholder: "Téléphone (optionnel)" }, { suffix: "email", placeholder: "Email (optionnel)" }, { suffix: "linkedin", placeholder: "LinkedIn URL (optionnel)" }]} />
+        fields={[{ suffix: "photo", kind: "image" }, { suffix: "name", placeholder: "Nom" }, { suffix: "role", placeholder: "Rôle / poste" }, { suffix: "bio", placeholder: "Présentation courte" }, { suffix: "phone", placeholder: "Téléphone (optionnel)" }, { suffix: "email", placeholder: "E-mail (optionnel)" }, { suffix: "linkedin", placeholder: "Lien LinkedIn (facultatif)" }]} />
     }
 
     if (block.type === "google_reviews_block") {
@@ -770,7 +770,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "multi_contact") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="c" noun="Contact" addLabel="Ajouter un contact"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Nous contacter" }]}
-        fields={[{ suffix: "photo", kind: "image" }, { suffix: "name", placeholder: "Nom" }, { suffix: "role", placeholder: "Rôle / poste (optionnel)" }, { suffix: "phone", placeholder: "Téléphone (optionnel)" }, { suffix: "email", placeholder: "Email (optionnel)" }]} />
+        fields={[{ suffix: "photo", kind: "image" }, { suffix: "name", placeholder: "Nom" }, { suffix: "role", placeholder: "Rôle / poste (optionnel)" }, { suffix: "phone", placeholder: "Téléphone (optionnel)" }, { suffix: "email", placeholder: "E-mail (optionnel)" }]} />
     }
 
     if (block.type === "business_certifications") {

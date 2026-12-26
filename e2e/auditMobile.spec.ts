@@ -101,7 +101,7 @@ const VUES_CONNECTEES = [
   // M4 (v671) : le Studio écran par écran — l'accueil vide, Créer, les réglages, et les trois onglets de
   // l'éditeur (une adresse ne les ouvre pas : « ▸ Onglet » le touche avant de mesurer).
   "/e2e-harness/studio?vide=1", "/e2e-harness/studio?calendrier=1",
-  `/e2e-harness/studio${A} Créer`, `/e2e-harness/studio${A} Réglages`, `/e2e-harness/studio${A} Modèles`,
+  `/e2e-harness/studio${A} Créer`, `/e2e-harness/studio${A} Réglages`, `/e2e-harness/studio${A} Styles`,
   `/e2e-harness/studio/creation?cas=confirmer${A} Publier`, `/e2e-harness/studio/creation?cas=confirmer${A} Texte`,
   `/e2e-harness/studio/creation?cas=confirmer${A} Style`, `/e2e-harness/studio/creation?cas=programme${A} Style`,
 ]

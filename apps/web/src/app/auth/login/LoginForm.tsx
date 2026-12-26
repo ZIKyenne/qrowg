@@ -43,7 +43,7 @@ export default function LoginForm() {
       <style>{``}</style>
       {redirectTo && <input type="hidden" name="redirect" value={redirectTo} />}
       <div>
-        <label htmlFor="email" style={LABEL}>Email</label>
+        <label htmlFor="email" style={LABEL}>E-mail</label>
         <input id="email" type="email" name="email" placeholder="vous@exemple.fr" required
           autoComplete="email" inputMode="email" style={FIELD} />
       </div>

@@ -50,7 +50,7 @@ test("inviter, travailler à plusieurs, retirer un accès", async ({ page, brows
     await expect(serveuse.getByRole("heading", { name: "Rejoindre l'équipe" })).toBeVisible()
     await voir(serveuse, "e2-porte")
     await serveuse.getByRole("link", { name: "Créer mon compte" }).click()
-    await serveuse.getByLabel("Email").fill(emailServeuse)
+    await serveuse.getByLabel("E-mail").fill(emailServeuse)
     await serveuse.getByLabel("Mot de passe", { exact: true }).fill(`Comptoir-${Date.now()}`)
     await serveuse.getByRole("button", { name: /Créer mon compte/ }).click()
     await expect(serveuse.getByRole("heading", { name: "Bienvenue dans l'équipe !" }), "sans rouvrir l'e-mail").toBeVisible()
