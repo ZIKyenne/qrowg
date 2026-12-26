@@ -266,7 +266,7 @@ export default function SettingsPage() {
         <PageHeader kicker="Espace" title="Paramètres" gap={28} sub="Gérez votre compte et vos préférences" />
 
         {/* Compte */}
-        <Section title="Informations du compte" subtitle="E-mail et identifiant" icon={<Shield size={16} />}>
+        <Section title="Informations du compte" subtitle="Votre adresse e-mail et votre formule" icon={<Shield size={16} />}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
               <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>E-mail</label>
