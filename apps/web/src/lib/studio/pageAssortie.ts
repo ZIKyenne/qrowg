@@ -51,6 +51,7 @@ const ASSORTIS = [
   "donjon", "phare", "orgue", "carillon", "buis", "audioguide", "porcelaine", "enluminure",
   "fossile", "lunette", "amphore", "eprouvette", "locomotive", "papillon", "wagonnet", "maquette",
   "telepherique", "refuge", "piolet", "sonnaille", "thermes", "bucheron", "pedalo", "belvedere",
+  "parvis", "tournevis", "brouette", "guirlande", "echelle", "marelle", "gramophone", "cerfvolant",
 ] as const
 
 /** La clé du thème de page assorti à ce style (`sig_art_deco`…), ou null quand il n'en a pas. */

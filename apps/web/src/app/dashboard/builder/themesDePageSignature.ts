@@ -1,5 +1,5 @@
-// themesDePageSignature.ts — les trois cent soixante thèmes de page « Signature QRowg » assortis aux styles d'affiche du
-// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823, v825, v827) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
+// themesDePageSignature.ts — les trois cent soixante-huit thèmes de page « Signature QRowg » assortis aux styles d'affiche du
+// Studio (v701, v704, v705, v708, v710, v718, v720, v751, v753, v755, v757, v759, v761, v763, v765, v767, v770, v772, v775, v777, v779, v781, v783, v785, v787, v789, v791, v793, v795, v797, v799, v801, v803, v805, v807, v809, v811, v813, v815, v817, v819, v821, v823, v825, v827, v829) : la page et l'affiche d'un commerce se répondent (même nom, même fond, voir
 // lib/studio/pageAssortie.ts). Sortis d'editorPresets.ts, qui dépassait son plafond de lignes ; PRESET_THEMES les
 // reprend tels quels, à la même place. Données pures.
 
@@ -3097,6 +3097,70 @@ export const THEMES_DE_PAGE_SIGNATURE: Record<string, PageTheme> = {
     bg: "#EFE9F2", surface: "#FFFFFF", primary: "#4A2E6A", accent: "#84461A",
     text: "#1C1424", muted: "#54485E",
     border: "rgba(74,46,106,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_parvis: {
+    name: "Parvis", category: "QRowg Signature", emoji: "🏛️", tags: ["signature","mairie","hôtel de ville","services municipaux","bleu ardoise","assorti studio"],
+    bg: "#EBEEF6", surface: "#FFFFFF", primary: "#22386E", accent: "#A3262E",
+    text: "#141C2E", muted: "#4A5266",
+    border: "rgba(34,56,110,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_tournevis: {
+    name: "Tournevis", category: "QRowg Signature", emoji: "🔧", tags: ["signature","recyclerie","repair café","réemploi","vert de réemploi","assorti studio"],
+    bg: "#E9EDE1", surface: "#FFFFFF", primary: "#2C6236", accent: "#8E3F0E",
+    text: "#18201A", muted: "#4A5246",
+    border: "rgba(44,98,54,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_brouette: {
+    name: "Brouette", category: "QRowg Signature", emoji: "🌱", tags: ["signature","jardin partagé","potager collectif","compostage","lin de potager","assorti studio"],
+    bg: "#F1EEDC", surface: "#FFFDF4", primary: "#46601A", accent: "#7E3A1C",
+    text: "#1E1E10", muted: "#545240",
+    border: "rgba(70,96,26,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_guirlande: {
+    name: "Guirlande", category: "QRowg Signature", emoji: "🎉", tags: ["signature","salle des fêtes","maison de quartier","foyer rural","rose poudré","assorti studio"],
+    bg: "#FCEEE8", surface: "#FFFFFF", primary: "#A81E40", accent: "#1D5674",
+    text: "#24141A", muted: "#5A4650",
+    border: "rgba(168,30,64,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_echelle: {
+    name: "Échelle", category: "QRowg Signature", emoji: "🚒", tags: ["signature","pompiers","amicale","bal des pompiers","nuit de caserne","assorti studio"],
+    bg: "#1C1416", surface: "#2A1E20", primary: "#F06A5E", accent: "#F2B84A",
+    text: "#F6EEE8", muted: "#C8B8B0",
+    border: "rgba(240,106,94,0.24)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_marelle: {
+    name: "Marelle", category: "QRowg Signature", emoji: "🧒", tags: ["signature","centre de loisirs","périscolaire","centre aéré","bleu de cour","assorti studio"],
+    bg: "#EAF3FB", surface: "#FFFFFF", primary: "#1A58A0", accent: "#A82E62",
+    text: "#13233A", muted: "#45566A",
+    border: "rgba(26,88,160,0.18)",
+    fontDisplay: "Space Grotesk", fontBody: "DM Sans",
+    bgMode: "solid",
+  },
+  sig_gramophone: {
+    name: "Gramophone", category: "QRowg Signature", emoji: "🕰️", tags: ["signature","antiquités","salle des ventes","objets anciens","papier ancien","assorti studio"],
+    bg: "#EEE3D3", surface: "#FBF6EC", primary: "#6A2A1A", accent: "#2C4A3C",
+    text: "#22180E", muted: "#5A4A3A",
+    border: "rgba(106,42,26,0.18)",
+    fontDisplay: "Playfair Display", fontBody: "Lora",
+    bgMode: "solid",
+  },
+  sig_cerfvolant: {
+    name: "Cerf-volant", category: "QRowg Signature", emoji: "🪁", tags: ["signature","cerf-volant","fête du vent","festival","ciel d'écume","assorti studio"],
+    bg: "#E6F4F4", surface: "#FFFFFF", primary: "#A6360A", accent: "#1C5A84",
+    text: "#0F2A2C", muted: "#3F5A5C",
+    border: "rgba(166,54,10,0.18)",
     fontDisplay: "Playfair Display", fontBody: "Lora",
     bgMode: "solid",
   },
