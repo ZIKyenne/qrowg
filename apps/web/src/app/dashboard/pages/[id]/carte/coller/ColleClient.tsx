@@ -19,6 +19,7 @@ import { lireUneCarte, type SectionLue } from "@/app/dashboard/builder/shared-re
 import { importerCarte } from "../actions"
 import { limite } from "@/lib/limitesDeSaisie"
 import { typoFr } from "@/lib/typographieFr"
+import { prixAffiche } from "@/lib/prixAffiche"
 
 const MUTED = "var(--muted)"
 const EXEMPLE = `COCKTAILS
@@ -98,7 +99,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
                         <span style={{ display: "block", fontSize: 14, fontWeight: 600, color: "var(--ink)", overflowWrap: "anywhere" }}>{p.nom}</span>
                         {p.desc && <span style={{ display: "block", fontSize: 13, color: MUTED, overflowWrap: "anywhere" }}>{p.desc}</span>}
                       </span>
-                      <span style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: p.prix ? "var(--ink)" : "var(--warning, #FBBF24)" }}>{p.prix || "sans prix"}</span>
+                      <span style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: p.prix ? "var(--ink)" : "var(--warning, #FBBF24)" }}>{p.prix ? prixAffiche(p.prix) /* v925 : comme sur la page publiée (« 4,50 € ») */ : "sans prix"}</span>
                     </li>
                   ))}
                 </ul>
