@@ -337,7 +337,8 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
           ))}
         </div>
       )}
-      <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+      {/* v930 : à 320 px, Appeler + Écrire + statut dépassaient la carte de 44 px : le statut passe dessous. */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
         {tel && <a href={tel} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Phone size={15} /> Appeler</a>}
         {mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Mail size={15} /> Écrire</a>}
         <button onClick={onActions} aria-haspopup="menu" aria-label={`Statut : ${statut.label}. Changer ou supprimer`} className="msg-puce" style={{
