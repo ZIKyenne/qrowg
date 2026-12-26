@@ -124,6 +124,37 @@ Chaque doublon oblige le patron à se demander lequel fait foi.
 
 Les lots suivants de la session sont ajoutés au fil de l'eau dans `docs/ROADMAP-PERFECTION.md`.
 
+### Suite de la revue, soir du 26 déc. (v875 à v884)
+
+Méthode : captures de chaque écran à 390 px, puis lecture du code avant toute correction. Le relevé mobile instrumenté a été relancé (320, 390 et 430 px).
+
+**Ce qui était faux et a été corrigé**
+- **Page publique :** un document sans fichier s'affichait (« Carte complète · PDF ») et ne s'ouvrait pas. Il est maintenant tu en ligne ; l'éditeur le garde avec la mention « Sans fichier : invisible en ligne » (v876).
+- **Page publique :** les réseaux sociaux étaient des émojis (📸, 👥), qui changent d'un téléphone à l'autre. Les dix réseaux courants sont dessinés au trait, de la couleur du texte de la page (v877).
+- **Accueil du site, au téléphone :** la carte « Restaurant » de la section métiers glissait par-dessus la liste des blocs au défilement. Elle était `sticky`, une règle prévue pour deux colonnes et restée active sur une seule. Les blocs passent aussi sur deux colonnes (v881).
+- **Accueil du site :** la pastille noire du QR était invisible sur le fond noir (v881).
+- **Statistiques :** l'heure de pointe était dite deux fois dans le même encadré. « Total scans » devient « Scans depuis le début », pour le distinguer de « Scans (30 j) » (v879).
+- **Vocabulaire :**
+  - « Email » devient « E-mail », et « URL » devient « adresse » ou « lien », sur une soixantaine de libellés, de la connexion à l'éditeur ;
+  - « PageRank » et « SEO » sont retirés des Redirections ; « route » devient « sous-domaine » dans Domaines ;
+  - la garde d'orthographe refuse désormais « Email » et « URL » (v878, v882 à v884).
+- **Petits gestes :**
+  - Équipe : « Retirer » est écrit à côté de la poubelle (v875) ;
+  - assistant de modèle : « Aller au récapitulatif » remplace « Passer toutes les questions » (v880) ;
+  - Médias : le texte de l'état vide vaut aussi sur téléphone (v879).
+
+**Écarté après vérification**
+- **« QR Studio vide sur téléphone » :** c'est voulu. La liste vient d'abord, l'éditeur s'ouvre au toucher, avec « ← Mes QR » pour revenir.
+- **« Scannez-le avec votre téléphone » sur l'écran de publication au téléphone :** l'application passe bien `mobile` et affiche « Vérifiez votre page » ; seul le banc d'essai ne le fait pas.
+- **Débordement de 1 px dans Messages :** propre au banc d'essai. Dans l'application, la zone de travail coupe ce débordement.
+- **Trois colonnes de modèles sur téléphone :** choix du 19 nov. pour diviser le défilement par deux, conservé.
+- **Erreur 500 sur `/qr-code/*` et `/guides/*` :** c'est le serveur de développement local qui est en panne (« Jest worker encountered 2 child process exceptions »). Ces fichiers n'ont pas changé depuis la v326. Il faut redémarrer le serveur de développement.
+
+**Ce qui reste ouvert**
+- **Page publique :** rangée Appeler / Réserver / Itinéraire (lot E). Elle demande un build pour vérifier le budget de 197 Ko.
+- **Assistant de personnalisation :** 18 questions pour un modèle de bistrot, c'est long. Il faudrait regrouper les questions par section, ce qui demande une décision de conception.
+- **Les six décisions ci-dessous.**
+
 ## Décisions qui te reviennent
 
 Je ne les tranche pas seul : elles touchent l'offre, le message ou l'architecture.
