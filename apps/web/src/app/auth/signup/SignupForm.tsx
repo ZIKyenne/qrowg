@@ -41,7 +41,6 @@ export default function SignupForm({ refCode }: { refCode?: string }) {
   useEffect(() => { setRedirectTo(new URLSearchParams(window.location.search).get("redirect") || "") }, [])
   return (
     <form action={signUp} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <style>{``}</style>
       {refCode && <input type="hidden" name="ref" value={refCode} />}
       {redirectTo && <input type="hidden" name="redirect" value={redirectTo} />}
       {/* Deux champs, pas trois (vague 1, revue du 23 nov.) : le nom ne sert pas
@@ -49,15 +48,21 @@ export default function SignupForm({ refCode }: { refCode?: string }) {
           lisent ont un repli (e-mail, « Bonjour, »). */}
       <div>
         <label htmlFor="email" style={LABEL}>E-mail</label>
+        {/* v909 : la bulle du navigateur parlait sa langue (« Please include an '@'… »
+            sur un navigateur anglais). Le texte est le nôtre. */}
         <input id="email" type="email" name="email" placeholder="vous@exemple.fr" required
-          autoComplete="email" inputMode="email" style={FIELD} />
+          autoComplete="email" inputMode="email" style={FIELD}
+          onInvalid={e => e.currentTarget.setCustomValidity(e.currentTarget.value ? "Cette adresse e-mail semble incomplète (il manque peut-être le @ ou le .fr)." : "Indiquez votre adresse e-mail.")}
+          onInput={e => e.currentTarget.setCustomValidity("")} />
       </div>
 
       <div>
         <label htmlFor="password" style={LABEL}>Mot de passe</label>
         <div style={{ position: "relative" }}>
           <input id="password" type={show ? "text" : "password"} name="password" placeholder="8 caractères minimum"
-            required minLength={8} autoComplete="new-password" style={{ ...FIELD, paddingRight: 52 }} />
+            required minLength={8} autoComplete="new-password" style={{ ...FIELD, paddingRight: 52 }}
+            onInvalid={e => e.currentTarget.setCustomValidity(e.currentTarget.value ? "Le mot de passe doit faire au moins 8 caractères." : "Choisissez un mot de passe.")}
+            onInput={e => e.currentTarget.setCustomValidity("")} />
           <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
             style={{ position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)", width: 44, height: 44,
               display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none",
