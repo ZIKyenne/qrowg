@@ -16,7 +16,7 @@ describe("C7 — un champ dit s'il est facultatif et combien il reste", () => {
     expect(resteDuChamp("é".repeat(55), 60)).toBe("Encore 5 signes.")
   })
   it("le libellé dit « facultatif » quand il l'est", () => {
-    expect(libelleDuChamp({ libelle: "Prix", facultatif: true })).toBe("Prix (facultatif)")
+    expect(libelleDuChamp({ libelle: "Prix", facultatif: true }), "v850 : dit une fois en tête").toBe("Prix")
     expect(libelleDuChamp({ libelle: "Titre" })).toBe("Titre")
   })
 })

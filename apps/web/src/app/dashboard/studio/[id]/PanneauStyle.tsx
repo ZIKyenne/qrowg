@@ -125,9 +125,10 @@ export function PanneauStyle(p: {
         </div>
       ) : (
         <div style={section}>
-          <button type="button" className="da-btn-link" onClick={() => p.onFormat("a4")} style={{ alignSelf: "flex-start", minHeight: 44 }}>
-            Régler l&apos;affiche A4 (fond, QR)
-          </button>
+          <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+            <h3 style={{ margin: 0, fontSize: 14 }}>Affiche <span style={{ fontWeight: 400, color: MUTED }}>· fond, QR</span></h3>
+            <Button size="sm" variant="secondary" data-regler-affiche aria-label="Régler l'affiche A4 (fond, QR)" onClick={() => p.onFormat("a4")}>Ouvrir l&apos;A4</Button>
+          </div>
         </div>
       ))}
       {p.modifie && (p.modeleCourant.formats.includes("a4") || p.accepteUnePhoto) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{attenteDeLEnregistrement(!!p.nonEnregistre, "la photo, le QR et le fond se débloquent")}</p>}
@@ -135,7 +136,7 @@ export function PanneauStyle(p: {
       <div role="region" aria-labelledby="mp-plus-titre" style={section}>
         <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
           <h3 id="mp-plus-titre" style={{ margin: 0, fontSize: 14 }}>Plus de réglages <span style={{ fontWeight: 400, color: MUTED }}>· {modifies ? `${modifies} modifié${modifies > 1 ? "s" : ""}` : "facultatif"}</span></h3>
-          <Button size="sm" variant="ghost" data-plus-de-reglages aria-expanded={plus} aria-controls="mp-plus" onClick={() => setPlus(v => !v)}>{plus ? "Replier" : "Ouvrir"}</Button>
+          <Button size="sm" variant="secondary" data-plus-de-reglages aria-expanded={plus} aria-controls="mp-plus" onClick={() => setPlus(v => !v)}>{plus ? "Replier" : "Ouvrir"}</Button>
         </div>
         {!plus && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Police du titre, nom sur le visuel, couleur principale.</p>}
         {plus && <div id="mp-plus" style={{ display: "flex", flexDirection: "column", gap: 14 }}><LibertesDuStyle modele={p.modeleCourant} identite={p.identite} faits={p.faitsLocaux} onFaits={p.onFaits} fige={!p.actif || !!p.versModele} /></div>}

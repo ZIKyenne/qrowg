@@ -28,9 +28,14 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
   const etiquette = (e: Element) => `${e.libelle}${retouches[format]?.[e.id]?.masque ? " (masqué)" : ""}`
   const fleche = (label: string, r: Partial<Retouche>) => <Button size="sm" variant="secondary" disabled={!selection} onClick={() => retoucher(r)} aria-label={label}>{label}</Button>
   return (
-      <details open={ouvert} onToggle={e => onOuvert((e.currentTarget as HTMLDetailsElement).open)} style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <summary className="studio-pli" style={{ cursor: "pointer", fontSize: 14, fontWeight: 600, padding: "12px 0" }}>Déplacer et redimensionner · {FORMATS[format].libelle}</summary>
-      <div role="region" aria-labelledby="mp-element" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+      // v850 : même rangée que « Style » et « Plus de réglages » (titre à gauche, bouton à droite), plus un <summary> à part
+      <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+          <h3 id="mp-retouches" style={{ margin: 0, fontSize: 14 }}>Déplacer et redimensionner <span style={{ fontWeight: 400, color: MUTED }}>· {FORMATS[format].libelle}</span></h3>
+          <Button size="sm" variant="secondary" data-retouches-fines aria-expanded={ouvert} aria-controls="mp-retouches-corps" onClick={() => onOuvert(!ouvert)}>{ouvert ? "Replier" : "Ouvrir"}</Button>
+        </div>
+        {!ouvert && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Ou touchez directement un élément dans l&apos;aperçu.</p>}
+      <div id="mp-retouches-corps" hidden={!ouvert} role="region" aria-labelledby="mp-element" style={{ display: ouvert ? "flex" : "none", flexDirection: "column", gap: 10 }}>
         <p id="mp-element" style={{ margin: 0, fontSize: 13, color: MUTED }}>Touchez un élément dans l&apos;aperçu, puis glissez-le ; tirez son point doré pour l&apos;agrandir. Sur la photo : glissez pour recadrer, écartez deux doigts pour zoomer. Ces retouches valent pour ce format seulement.</p>
         {choisi && !liste ? (
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -89,6 +94,6 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
           </>
         )}
       </div>
-      </details>
+      </div>
   )
 }

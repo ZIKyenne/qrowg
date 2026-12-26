@@ -82,18 +82,11 @@ describe("les onglets de l'éditeur (I1)", () => {
   })
 })
 
-describe("C3 — un premier usage guidé, en trois phrases", () => {
-  it("la première fois, le bandeau dit quoi faire ; refermé, il ne revient plus", async () => {
+describe("C3 — pas de bandeau qui répète les onglets", () => {
+  it("les onglets numérotés suffisent : aucun bandeau « 1. Texte… Compris »", async () => {
     localStorage.clear()
     await monter("programme")
-    const guide = () => hote.querySelector("[data-guide]")
-    expect(guide()?.textContent).toMatch(/1\. Texte.*2\. Style.*3\. Publier : récupérez vos visuels/)
-    await cliquer(bouton("Compris"))
-    expect(guide()).toBeNull()
-    act(() => racine.unmount()); racine = createRoot(hote)
-    await monter("programme")
-    expect(guide(), "refermé une fois, il ne revient plus").toBeNull()
-    localStorage.clear()
+    expect(hote.querySelector("[data-guide]")).toBeNull()
   })
 })
 
@@ -122,7 +115,7 @@ describe("C6 — le QR périmé se met à jour d'un geste", () => {
     })
     await attendre()
     await cliquer([...hote.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Réglages de l\'annonce"] [role="tab"]')].find(b => b.textContent?.trim() === "Style"))
-    await cliquer(bouton("Régler l'affiche A4 (fond, QR)"))
+    await cliquer(bouton("Ouvrir l'A4"))
     const alerte = hote.querySelector("[data-qr-perime]")
     expect(alerte?.textContent).toMatch(/ne mène plus/)
     await cliquer(bouton("Mettre à jour le QR"))

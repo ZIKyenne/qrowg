@@ -20,7 +20,7 @@ import { dernierBrouillon, formatsDansLOrdre } from "@/lib/studio/parcours"
 import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
-import { rangees, resteDuChamp } from "@/lib/studio/champs"
+import { CHAMPS_VIDES, rangees, resteDuChamp } from "@/lib/studio/champs"
 import { ChoixDuStyle, Apercu } from "./GalerieDesStyles"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { attente } from "@/lib/reponseAttendue"
@@ -261,7 +261,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
   // Un champ requis replié bloquerait l'envoi sans qu'on le voie : on rouvre si l'un d'eux est vide.
   const signatureAFaire = signature.some(c => !c.facultatif && !(faits[c.id] ?? "").trim())
   const rendreChamp = (c: ChampDuModele) => {
-    const commun = { label: c.facultatif || repris(c.id) ? `${c.libelle} (facultatif)` : c.libelle, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : [aideALaMain(c.aide), c.type === "date" ? null : resteDuChamp(faits[c.id] ?? "", c.max)].filter(Boolean).join(" ") || undefined, required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
+    const commun = { label: c.libelle /* v850 : « (facultatif) » dit une fois, en tête (CHAMPS_VIDES) */, maxLength: c.max, hint: repris(c.id) ? "Laissé vide : repris de la page." : [aideALaMain(c.aide), c.type === "date" ? null : resteDuChamp(faits[c.id] ?? "", c.max)].filter(Boolean).join(" ") || undefined, required: !c.facultatif && !repris(c.id) && !(usage === "fermeture" && c.id === "fin"), ...champ(c.id) }
     if (c.type === "long") return <Textarea key={c.id} {...commun} rows={2} />
     if (c.type === "date") return <Input key={c.id} {...commun} type="date" min={c.id === "fin" ? faits.debut : undefined} required={commun.required} />
     return <Input key={c.id} {...commun} />
@@ -401,6 +401,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
             </>
           ) : (
             <form onSubmit={aLaMain} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <p data-champs-vides style={{ margin: 0, fontSize: 13, color: MUTED }}>{CHAMPS_VIDES}</p>
               {/* P2 : repartir de la dernière annonce du même genre (texte seulement, jamais la date). */}
               {(() => {
                 const brouillon = !demo && m ? dernierBrouillon(creations, usage, m.champs.map(c => c.id), page) : null
@@ -421,7 +422,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
         : rendreChamp(r))}
               {!demo && AVEC_PHOTO.includes(usage) && (
                 <div data-partir-photo style={{ display: "flex", flexDirection: "column", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-                  <span style={{ fontSize: 14, fontWeight: 600 }}>Photo <span style={{ fontWeight: 400, color: MUTED }}>(facultatif)</span></span>
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>Photo</span>
                   {photo ? (
                     <>
                       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>

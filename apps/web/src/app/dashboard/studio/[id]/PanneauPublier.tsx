@@ -204,17 +204,22 @@ export function PanneauPublier(c: PublierProps) {
                   </LienGeste>
                 </span>
               )}
-              {/* P1.6 : sur la ligne de l'affiche, le fond blanc à portée et le geste d'après. */}
-              {f === "a4" && !passee && (
-                <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED, marginTop: -4 }}>
-                  <Switch label="Fond blanc" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={clair => { setFormat("a4"); setSelection(null); photoEtQr({ papier: clair ? "clair" : "" }) }} />
-                  Imprimez en A4, puis testez le QR.
-                </span>
-              )}
               {f === "a4" && sur === 1 && c.affiche && <p data-scans-affiche style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.affiche}</p>}
-              {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
-              {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
-                <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} essai={!!depart.essai} />
+              {/* v850 : les options d'impression de l'affiche regroupées dans un seul cadre (fond blanc, autres papiers, imprimeur). */}
+              {f === "a4" && (!passee || (sur === 1 && depart.actif && !plusAnnoncee)) && (
+                <div role="group" aria-label="Impression de l'affiche" data-impression style={{ display: "flex", flexDirection: "column", gap: 8, borderLeft: "2px solid var(--line)", paddingLeft: 12, marginTop: 2 }}>
+                {/* P1.6 : sur la ligne de l'affiche, le fond blanc à portée et le geste d'après. */}
+                {f === "a4" && !passee && (
+                  <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: MUTED }}>
+                    <Switch label="Fond blanc" checked={serveur.faits.papier === "clair"} disabled={modifie || !depart.actif || enCours === "photo-qr"} onChange={clair => { setFormat("a4"); setSelection(null); photoEtQr({ papier: clair ? "clair" : "" }) }} />
+                    Imprimez en A4, puis testez le QR.
+                  </span>
+                )}
+                {/* v530 : la même affiche en A5, en A3, ou en chevalet de table — tirée à la demande. */}
+                {f === "a4" && sur === 1 && depart.actif && !plusAnnoncee && (
+                  <AutresPapiers projetId={depart.id} version={serveur.version} depuis={depuis} ferme={modifie || bloque} essai={!!depart.essai} />
+                )}
+                </div>
               )}
               {/* P2.2 : « Prévoir pour… » — le jour où publier la story d'annonce, choisi par le gérant. */}
               {s?.support === "story" && s.statut === "a_faire" && depart.usage === "soiree" && !passee && !bloque && (() => {

@@ -56,7 +56,7 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
       {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 13, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
     </span>
   )
-  const petit = { fontSize: 13, color: "var(--muted)", marginTop: -4 }
+  const petit = { fontSize: 13, color: "var(--muted)" }
   return (
     <>
       <span role="group" aria-label="Qui imprime ?" data-qui-imprime style={{ display: "flex", gap: "8px 12px", alignItems: "center", flexWrap: "wrap", ...petit }}>

@@ -51,17 +51,15 @@ import { faitsEnSerie } from "@/lib/studio/serie"
 import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
 import { PanneauPublier } from "./PanneauPublier"
-import { LienGeste } from "./LienGeste"
 import { AideDeLOnglet, EtapeSuivante } from "./AideDeLOnglet"
 
 /** C3 : le bandeau « pour commencer » a été refermé sur ce navigateur. */
-const CLE_DU_GUIDE = "studio:guide-vu"
 import { legendeFinale } from "@/lib/studio/legendePerso"
 import { PanneauStyle } from "./PanneauStyle"
 import { rappelIcs } from "@/lib/studio/agenda"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
-import { libelleDuChamp, rangees, resteDuChamp } from "@/lib/studio/champs"
+import { CHAMPS_VIDES, libelleDuChamp, rangees, resteDuChamp } from "@/lib/studio/champs"
 import { POLICES_APERCU } from "../polices"
 import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, choisirPhotoEtQr, lienDeRelecture, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
@@ -186,9 +184,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // elle couvrirait le champ en cours de saisie ; elle revient clavier fermé.
   const [clavier, setClavier] = useState(false)
   // C3 : la première visite dit quoi faire, en trois temps ; refermé, le bandeau ne revient plus (mémoire du navigateur).
-  const [guide, setGuide] = useState(false)
-  useEffect(() => { if (depart.actif && !lireJson(CLE_DU_GUIDE, false)) setGuide(true) }, [depart.actif])
-  const fermerLeGuide = () => { setGuide(false); ecrireJson(CLE_DU_GUIDE, true) }
+  // v850 : plus de bandeau « 1. Texte · 2. Style · 3. Publier » : il répétait les onglets numérotés et leur ligne « sert à »
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv) return
@@ -438,6 +434,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   const secondaireEnConflit = serveur.conflits.some(c => SECONDAIRES.has(c.champ))
   const texte = (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {/* v850 : une phrase, une fois — au lieu de « (facultatif) » et « Laissé vide… » sous chaque champ. */}
+      {depart.usage !== "programme" && <p data-champs-vides style={{ margin: 0, fontSize: 13, color: MUTED }}>{CHAMPS_VIDES}</p>}
       {depart.usage === "programme" && (
         <p role="note" className="qd-carte" style={{ margin: 0, padding: "10px 12px", fontSize: 13 }}>
           Les soirées viennent de votre page : modifiez-la puis publiez, le programme suit.
@@ -760,7 +758,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       </ul>
     </Modal>
   )
-  // v831 : les onglets dans l'ordre des étapes (1. le texte, 2. le style, 3. publier), comme le guide au-dessus et le bouton
+  // v831 : les onglets dans l'ordre des étapes (1. le texte, 2. le style, 3. publier), comme le bouton
   // « Étape suivante » ; une annonce prête s'ouvre toujours sur « Publier ».
   const onglets = [{ id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }, { id: "publier", label: "Publier" }]
   const contenuPanneau = panneau === "publier" ? publier : panneau === "texte" ? texte : miseEnPage
@@ -777,14 +775,6 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
 
   const bandeaux = (
     <>
-      {guide && (
-        <div role="note" aria-label="Pour commencer" data-guide className="qd-carte" style={{ padding: "6px 12px", display: "flex", gap: "4px 12px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", fontSize: 13 }}>
-          <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", gap: "4px 14px", flexWrap: "wrap" }}>
-            <li>1. Texte : vérifiez ce que dit l&apos;annonce</li><li>2. Style : son allure</li><li>3. Publier : récupérez vos visuels</li>
-          </ol>
-          <LienGeste onClick={fermerLeGuide}>Compris</LienGeste>
-        </div>
-      )}
       {depart.essai && depart.actif && <p role="note" data-essai style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{PHRASE_DE_L_ESSAI} <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {!depart.actif && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--warning)" }}>Votre formule n&apos;inclut plus le Studio : cette annonce reste consultable et ses fichiers téléchargeables, mais rien de nouveau n&apos;est produit et elle ne se modifie plus. <a className="da-btn-link" href="/upgrade?reason=studio">Voir la formule</a></p>}
       {refus && <p role="alert" style={{ margin: 0, fontSize: 13, color: "var(--danger)" }}>{refus}</p>}
