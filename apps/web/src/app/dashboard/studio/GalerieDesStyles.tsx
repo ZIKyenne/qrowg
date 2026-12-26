@@ -43,6 +43,8 @@ import type { Marque } from "@/lib/studio/marque"
 const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
 const ambianceDe = (c: Collection) => c.ambiance ?? VOS_COULEURS
+/** v836 (audit) : « Vos couleurs » se confondait avec « Aux couleurs de ma page » ; ce sont les styles qui n'ont pas de couleurs à eux. */
+const libelleAmbiance = (a: string) => (a === VOS_COULEURS ? "Toujours à vos couleurs" : a)
 const FAVORIS = "Favoris"
 
 /** L9 : l'étoile d'un style. 44 px au doigt ; pressée = gardé en favori. */
@@ -201,7 +203,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         <ChoixDesCouleurs valeur={vue} onChange={setVue} />
         <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{auxCouleursDeLaPage
           ? `Tous les styles aux couleurs ${nomDeLaPage ? `de « ${nomDeLaPage} »` : "de votre page"} : chacun garde son décor et ses polices.`
-          : "Chaque style avec ses propres couleurs. Passez sur « Aux couleurs de ma page » pour les voir tous à vos couleurs."}</p>
+          : "Chaque style avec ses propres couleurs. Passez sur « Aux couleurs de ma page » pour les voir tous à vos couleurs."} Ce n&apos;est qu&apos;un aperçu : rien ne change tant que vous n&apos;utilisez pas un style.</p>
       </div>
       <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" />
       {enRecherche && (
@@ -217,7 +219,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           return (
             <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtreVu, a)} onClick={() => setFiltre(a)}
               style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
-              {a} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
+              {libelleAmbiance(a)} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
           )
         })}
@@ -234,7 +236,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                  {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{libelleAmbiance(ambianceDe(c))}</Badge>}
                 </span>
               </button>
             </li>
@@ -254,7 +256,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{ambianceDe(c)}</Badge>}
+                    {estActuel ? <Badge tone="accent">Votre style</Badge> : c.id === saison?.id ? <Badge tone="success">C'est le moment</Badge> : raisonDe.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <Badge tone="neutral">{libelleAmbiance(ambianceDe(c))}</Badge>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
@@ -267,16 +269,16 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         })}
       </ul>
       {ouvert && (
-        <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
+        <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} onCouleurs={setVue} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}
-          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
+          action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>{auxCouleursDeLaPage && ouvert.ambiance ? "Utiliser à mes couleurs pour mes annonces" : "Utiliser pour mes prochaines annonces"}</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
       )}
     </div>
   )
 }
 
 /** Un style sur chacune des annonces, tous ses formats côte à côte. */
-function DetailDuStyle({ c, identite, raison, onClose, action, etoile, couleursPage = false }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode; etoile?: React.ReactNode; couleursPage?: boolean }) {
+function DetailDuStyle({ c, identite, raison, onClose, action, etoile, couleursPage = false, onCouleurs }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode; etoile?: React.ReactNode; couleursPage?: boolean; /** v836 : voir ce style à mes couleurs sans quitter la fenêtre. */ onCouleurs?: (v: VueDesCouleurs) => void }) {
   const [usage, setUsage] = useState<Usage>("soiree")
   const id = c.modeles[usage] ?? ""
   const m = modele(id, usage)
@@ -287,11 +289,13 @@ function DetailDuStyle({ c, identite, raison, onClose, action, etoile, couleursP
   const fVu = formats.includes(formatVu) ? formatVu : formats[0]
   const largeur = (f: FormatId) => (FORMATS[f].h / FORMATS[f].w > 1.6 ? 150 : f === "a4" ? 176 : f === "paysage" ? 300 : 200)
   return (
-    <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {ambianceDe(c)}</span></span>} footer={<span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>{etoile}{action}</span>}>
+    <Modal open onClose={onClose} maxWidth={960} title={<span>{c.nom} <span style={{ fontWeight: 400, color: MUTED, fontSize: 14 }}>· {libelleAmbiance(ambianceDe(c))}</span></span>} footer={<span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>{etoile}{action}</span>}>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {raison && <p style={{ margin: 0, fontSize: 13, color: "var(--success)", fontWeight: 600 }}>{raison.startsWith("De saison") ? raison : `Conseillé pour votre page · ${raison}`}</p>}
         <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.pourQui ?? c.description}</p>
         {phraseDeLaPageAssortie(c.id, c.nom) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{phraseDeLaPageAssortie(c.id, c.nom)}</p>}
+        {c.ambiance && onCouleurs && <ChoixDesCouleurs valeur={couleursPage ? "page" : "style"} onChange={onCouleurs} libelles={{ style: "Couleurs du style", page: "À mes couleurs" }} />}
+        <span style={{ fontSize: 13, fontWeight: 600 }}>Voir l&apos;exemple pour :</span>
         <div role="group" aria-label="Annonce" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
           {USAGES_STUDIO.map(u => <Button key={u} size="sm" variant={usage === u ? "secondary" : "ghost"} aria-pressed={usage === u} onClick={() => setUsage(u)} style={{ flexShrink: 0 }}>{LIBELLE_USAGE[u]}</Button>)}
         </div>

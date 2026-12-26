@@ -69,6 +69,20 @@ describe("v830 — tous les styles aux couleurs de ma page", () => {
   })
 })
 
+describe("v836 — la fenêtre d'un style", () => {
+  it("se voit à mes couleurs sans la quitter, et le bouton dit pour quoi il sert", async () => {
+    await monter(<GalerieDesStyles identite={IDENTITE} peutChoisir marque={{ accent: "", couleurs: "" }} />)
+    const c = COLLECTIONS.find(x => x.ambiance)!
+    await cliquer([...hote.querySelectorAll("button")].find(b => b.getAttribute("aria-label") === `Voir le style ${c.nom} sur toutes les annonces`))
+    const fenetre = document.querySelector('[role="dialog"]')!
+    expect(fenetre.textContent).toMatch(/Voir l'exemple pour :/)
+    expect([...fenetre.querySelectorAll("button")].some(b => b.textContent === "Utiliser pour mes prochaines annonces")).toBe(true)
+    await cliquer(fenetre.querySelector('[data-choix-couleurs] [data-choix-id="page"]'))
+    expect([...document.querySelectorAll('[role="dialog"] button')].some(b => b.textContent === "Utiliser à mes couleurs pour mes annonces")).toBe(true)
+    expect(hote.querySelector('[data-choix-couleurs] [data-choix-id="page"]')?.getAttribute("aria-checked"), "la galerie suit").toBe("true")
+  })
+})
+
 describe("v831 — savoir où l'on est, où l'on va", () => {
   it("trois étapes qui mènent chacune à un onglet décrit, et la liste de ce que fait le Studio", () => {
     expect(ETAPES_DU_STUDIO.map(e => e.numero)).toEqual([1, 2, 3])
