@@ -41,7 +41,7 @@ export const DOT_STYLES: { id: QRStyleConfig["dotStyle"]; label: string; emoji: 
   { id:"softSquare", label:"Carrés doux",  emoji:"🟦" },
   { id:"pixel",      label:"Pixel",        emoji:"🟧" },
   { id:"minimal",    label:"Minimal",      emoji:"▫️" },
-  { id:"neon",       label:"Néon",         emoji:"💜" },
+  { id:"neon",       label:"Très arrondi", emoji:"💜" },  // v931 : « Néon » promettait une lueur que le moteur ne dessine pas
   { id:"luxury",     label:"Luxe",         emoji:"💎" },
 ]
 
@@ -53,6 +53,19 @@ export const CORNER_STYLE_LIST: { id: QRStyleConfig["cornerStyle"]; label: strin
   { id:"luxury",   label:"Luxe"    },
   { id:"minimal",  label:"Minimal" },
 ]
+/**
+ * v931 — Ce que le sélecteur PROPOSE : une forme par dessin réellement différent.
+ * Le moteur (`qrRender.mapDotType` / `mapCornerSquareType`) rend « Pixel » comme
+ * « Classique », « Minimal » comme « Points », le repère « Losange » comme
+ * « Carré » et le repère « Minimal » comme « Cercle » : vendre (Pixel et
+ * Losange étaient payants) ou montrer un choix qui ne change rien, c'est du faux.
+ * Ils restent LISIBLES (un QR déjà réglé ainsi garde son nom), plus proposés.
+ * « Néon » et « Luxe », qui dessinent vraiment autre chose, étaient eux cachés
+ * par un `slice(0, 6)`. Garde : `formesProposees.test.ts`.
+ */
+export const FORMES_DE_POINT_PROPOSEES = ["square", "rounded", "dot", "softSquare", "neon", "luxury"] as const
+export const FORMES_DE_COIN_PROPOSEES = ["square", "rounded", "circle", "luxury"] as const
+
 export const GRADIENT_OPTS: { id: QRStyleConfig["gradient"]; label: string }[] = [
   { id:"none",     label:"Aucun"    },
   { id:"linear",   label:"Linéaire" },

@@ -30,7 +30,7 @@ import { styleComplet, eccEffectif, useStyleDeRendu } from "./styleDuQr"
 import { scanLevelColor } from "./qrScannability"
 import JaugeDeLisibilite from "./JaugeDeLisibilite"
 import { lisibiliteDuStyle, reglagesRepares, type ReglagesDuQr } from "./lisibiliteDuStyle"
-import { DOT_STYLES, CORNER_STYLE_LIST, DEFAULT_STYLE, type QRStyleConfig, type QRCode } from "./styleQr"
+import { DOT_STYLES, CORNER_STYLE_LIST, DEFAULT_STYLE, FORMES_DE_POINT_PROPOSEES, FORMES_DE_COIN_PROPOSEES, type QRStyleConfig, type QRCode } from "./styleQr"
 import { ApercuDuPoint, ApercuDuCoin } from "./ApercuDuPoint"
 import { textOn } from "../builder/shared-renderer/models/layoutStyle"
 import { PRESETS, canUsePreset, presetUpsellPlan, type Preset } from "./presetsQr"
@@ -667,7 +667,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <h3 style={secH}>Forme</h3>
               <p style={miniLabel}>Forme des points</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 4 }}>
-                {DOT_STYLES.slice(0, 6).map(d => {
+                {DOT_STYLES.filter(d => (FORMES_DE_POINT_PROPOSEES as readonly string[]).includes(d.id ?? "square")).map(d => {
                   const on = (styleConf.dotStyle ?? "square") === d.id
                   const v = verrouDe(userPlan, { type: "module", id: d.id ?? "square" })
                   return <button key={d.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, dotStyle: d.id })))} title={v ? `${d.label} · ${v.nomDuPlan}` : d.label} aria-label={v ? `${d.label} (formule ${v.nomDuPlan})` : d.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuPoint id={d.id ?? "square"} />{v && <Cadenas />}</button>
@@ -677,7 +677,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <p style={{ margin: "0 0 10px", fontSize: 12, color: MUTED }}>Choisi : {DOT_STYLES.find(d => (d.id ?? "square") === (styleConf.dotStyle ?? "square"))?.label ?? "Classique"}</p>
               <p style={miniLabel}>Forme des repères (les trois coins)</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {CORNER_STYLE_LIST.map(c => {
+                {CORNER_STYLE_LIST.filter(c => (FORMES_DE_COIN_PROPOSEES as readonly string[]).includes(c.id ?? "square")).map(c => {
                   const on = (styleConf.cornerStyle ?? "square") === c.id
                   const v = verrouDe(userPlan, { type: "coin", id: c.id ?? "square" })
                   return <button key={c.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, cornerStyle: c.id })))} title={v ? `${c.label} · ${v.nomDuPlan}` : c.label} aria-label={v ? `${c.label} (formule ${v.nomDuPlan})` : c.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuCoin id={c.id ?? "square"} />{v && <Cadenas />}</button>
