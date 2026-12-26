@@ -77,9 +77,15 @@ export function GererLaCreation({ creation: c, actif = true, peutSupprimer = tru
   const refusSerie = refusDeSerie(c.usage, c.faits)
   useEffect(() => { setNom(c.faits.intitule ?? "") }, [c.faits.intitule])
 
+  // UN GESTE À LA FOIS (v597, repris ici en v839 avec le seul bouton « Dupliquer ») : l'état React arrive
+  // un rendu trop tard, deux touchers rapprochés faisaient deux copies.
+  const enVol = useRef(false)
   async function faire<R extends { ok: boolean; phrase?: string }>(quoi: string, geste: () => Promise<R>): Promise<(R & { ok: true }) | null> {
+    if (enVol.current) return null
+    enVol.current = true
     setEnCours(quoi); setRefus(null)
     const r = await geste().catch(() => null)
+    enVol.current = false
     setEnCours(null)
     if (!r || !r.ok) { setRefus({ quoi, phrase: r?.phrase ?? PHRASE_SANS_REPONSE }); return null }
     return r as R & { ok: true }

@@ -63,7 +63,7 @@ import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
 import { libelleDuChamp, rangees, resteDuChamp } from "@/lib/studio/champs"
 import { POLICES_APERCU } from "../polices"
-import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, dupliquerProjet, choisirPhotoEtQr, lienDeRelecture, type EtatProjetVu } from "../actions"
+import { declarerAlcool, prevoirLaStory, genererExport, marquerSupport, trancherConflit, changerModeleDuProjet, choisirPhotoEtQr, lienDeRelecture, type EtatProjetVu } from "../actions"
 import { useSauvegardeAuto } from "./useSauvegardeAuto"
 import { useFichiers, usePreparationAuto } from "./useFichiers"
 
@@ -382,17 +382,6 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
   // I7 : la sélection ne survit pas à l'onglet — les flèches déplaçaient un élément qu'on ne voyait plus.
   useEffect(() => { if (panneau !== "mise_en_page") { setVersModele(null); setSelection(null) } }, [panneau])
 
-  // UNE COPIE PAR GESTE (v597) : sans état d'attente, deux touchers faisaient deux copies.
-  const copieEnVol = useRef(false)
-  const [copieEnCours, setCopieEnCours] = useState(false)
-  async function dupliquer() {
-    if (copieEnVol.current) return
-    copieEnVol.current = true; setCopieEnCours(true)
-    const r = await dupliquerProjet(depart.id).catch(() => null)
-    if (!r || !r.ok) { copieEnVol.current = false; setCopieEnCours(false); toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
-    router.push(`/dashboard/studio/${r.id}`)
-  }
-
   const exportDe = (f: FormatId, n = 1) => exports.find(x => x.format === f && x.version === serveur.version && (x.ecran ?? 1) === n)
   const titre = titreDuProjet({ usage: depart.usage, faits: local.faits })
   const maj = (p: EtatProjetVu) => { setServeur(p); setLocal(etatDe(p)); router.refresh() }
@@ -479,7 +468,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       format={format} onFormat={f => { setFormat(f); setSelection(null) }} versModele={versModele} onVersModele={setVersModele} confirmerModele={confirmerModele} modeleEnCours={enCours === "modele"}
       enCoursPhotoQr={enCours === "photo-qr"} photoEtQr={photoEtQr} importDePhoto={importDePhoto} accepteUnePhoto={accepteUnePhoto} photoProposee={photoProposee} onPhotoProposee={setPhotoProposee}
       fines={fines} onFines={setFines} elements={elementsEditables} selection={selection} onSelection={setSelection}
-      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} dupliquer={dupliquer} copieEnCours={copieEnCours} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
+      retouches={local.retouches} retoucheCourante={retoucheCourante} retoucher={retoucher} onRetouches={r => changer({ ...local, retouches: r })} faitsLocaux={local.faits} onFaits={faits => changer({ ...local, faits })} />
   )
 
   // Publier : une ligne par support, son fichier dessous — télécharger puis dire « c'est publié ».

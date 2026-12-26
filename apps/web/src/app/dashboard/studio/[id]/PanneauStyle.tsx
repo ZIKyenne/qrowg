@@ -39,9 +39,6 @@ export function PanneauStyle(p: {
   importDePhoto?: ImportDePhoto; accepteUnePhoto: boolean; photoProposee: string | null; onPhotoProposee: (u: string | null) => void
   fines: boolean; onFines: (v: boolean) => void; elements: Element[]; selection: string | null; onSelection: (id: string | null) => void
   retouches: Retouches; retoucheCourante: Retouche; retoucher: (r: Partial<Retouche> | null) => void; onRetouches: (r: Retouches) => void
-  dupliquer: () => void
-  /** La copie est en route : le bouton attend (v597). */
-  copieEnCours?: boolean
   /** « Prendre ce style » est parti (v609). */
   modeleEnCours?: boolean
   /** Les faits tels que l'éditeur les a en main, et de quoi les changer (libertés : enregistrées et annulables comme un texte). */
@@ -146,9 +143,7 @@ export function PanneauStyle(p: {
 
       <RetouchesFines format={p.format} ouvert={p.fines} onOuvert={p.onFines} elements={p.elements} selection={p.selection} onSelection={p.onSelection}
         retouches={p.retouches} retoucheCourante={p.retoucheCourante} retoucher={p.retoucher} modele={p.modeleCourant} onRetouches={p.onRetouches} />
-      <div style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
-        <Button size="sm" variant="ghost" onClick={p.dupliquer} loading={!!p.copieEnCours} disabled={!p.actif}>Dupliquer cette annonce</Button>
-      </div>
+      {/* v839 : « Dupliquer » vit dans « Renommer, dupliquer, versions… » (un seul endroit, le même geste). */}
     </div>
   )
 }

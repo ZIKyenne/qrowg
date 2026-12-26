@@ -18,7 +18,7 @@ vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string
 vi.mock("@/app/dashboard/studio/actions", () => ({
   enregistrerProjet: actions.enregistrer, restaurerEtat: actions.restaurer, changerModeleDuProjet: actions.modele,
   marquerRelu: vi.fn(), declarerAlcool: actions.alcool, prevoirLaStory: vi.fn(), genererExport: vi.fn(), marquerSupport: actions.support,
-  trancherConflit: vi.fn(), dupliquerProjet: actions.dupliquer, choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
+  trancherConflit: vi.fn(), dupliquerProjet: actions.dupliquer, renommerProjet: vi.fn(), supprimerProjet: vi.fn(), versionsDuProjet: vi.fn(async () => ({ ok: true, versions: [] })), revenirALaVersion: vi.fn(), mettreDeCote: vi.fn(), mettreEnSerie: vi.fn(), choisirPhotoEtQr: vi.fn(), attesterPhoto: vi.fn(), confirmerLaDate: vi.fn(), trancherLeRetrait: vi.fn(),
 }))
 
 import { EditeurStudio } from "./EditeurStudio"
@@ -237,10 +237,13 @@ describe("l'éditeur enregistre tout seul", () => {
 describe("une copie par geste (v597)", () => {
   it("deux touchers sur « Dupliquer » pendant que la copie se fait : une seule copie ; un refus rend le bouton", async () => {
     await monter()
+    // v839 : « Dupliquer » ne vit plus que dans « Renommer, dupliquer, versions… » ; l'onglet Style n'en a plus.
     await cliquer(bouton(/^\s*Style\s*$/))
+    expect(bouton("Dupliquer cette annonce"), "plus de doublon dans Style").toBeFalsy()
+    await cliquer(hote.querySelector<HTMLButtonElement>("[data-gerer]")!)
     let rendre: (v: unknown) => void = () => {}
     actions.dupliquer.mockImplementationOnce(() => new Promise(r => { rendre = r }))
-    const dupliquer = () => bouton("Dupliquer cette annonce")!
+    const dupliquer = () => document.querySelector<HTMLButtonElement>('[data-geste="dupliquer"]')!
     await cliquer(dupliquer())
     await cliquer(dupliquer())
     expect(actions.dupliquer).toHaveBeenCalledTimes(1)
