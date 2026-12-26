@@ -73,7 +73,14 @@ export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "f
       { rootMargin: "-40% 0px -55% 0px" }
     )
     ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el) })
-    return () => obs.disconnect()
+    // v924 : revenu en haut (au-dessus de la première section), plus aucun lien
+    // n'est souligné — « Fonctionnalités » restait allumé sur le haut de l'accueil.
+    const enHaut = () => {
+      const premier = ids.map(id => document.getElementById(id)).filter(Boolean).map(el => el!.getBoundingClientRect().top).sort((x, y) => x - y)[0]
+      if (premier !== undefined && premier > window.innerHeight * 0.45) setActive("")
+    }
+    window.addEventListener("scroll", enHaut, { passive: true })
+    return () => { obs.disconnect(); window.removeEventListener("scroll", enHaut) }
   }, [accueil])
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : ""
