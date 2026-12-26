@@ -573,7 +573,9 @@ export default function DashboardClient({
 
       {/* 5 · RACCOURCIS SECONDAIRES — et l'offre, quand elle a une raison. */}
       {/* v857 : plus de « Domaines personnalisés » sur l'accueil (réglage rare, il vit dans Paramètres). */}
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 16 }}>
+      {/* v920 : sur ordinateur, « Paramètres » est déjà dans la barre latérale ; la carte
+          ne reste qu'au téléphone, où le menu la range sous « Plus ». */}
+      {isMobile && <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 16 }}>
         {[
           { icon: <Settings size={16} strokeWidth={1.6} />, label: "Paramètres", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
         ].map(a => (
@@ -586,7 +588,7 @@ export default function DashboardClient({
             <ArrowRight className="da-ic da-ic-arrow" size={15} color={MUTED} />
           </Link>
         ))}
-      </div>
+      </div>}
 
       {(() => {
         // L'offre attend d'avoir une raison, et ne promet que les écarts réels
