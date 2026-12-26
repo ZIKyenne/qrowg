@@ -902,7 +902,6 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   if (phase === "library" || !item) {
     // Données réelles dérivées du catalogue (jamais de chiffres inventés).
     const allItems = filterItems("Tout", "Tout")
-    const totalFormats = new Set(allItems.map(i => i.size)).size
     const q = suppSearch.trim().toLowerCase()
     const match = (i: Item) => correspondAuxChamps([i.name, i.support, i.size, i.place, i.plain], q)
     const sortList = (l: Item[]) => (suppSort === "az" ? l.slice().sort((a, b) => a.name.localeCompare(b.name, "fr")) : l)
@@ -942,24 +941,14 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             </Link>
           </header>
 
-          {/* Titre + compteurs réels — même en-tête que les autres écrans (kicker · titre 22 px · sous-titre) */}
+          {/* Titre — même en-tête que les autres écrans (kicker · titre 22 px · sous-titre) */}
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 620 }}>
               <span style={{ fontSize: 11.5, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--faint)", fontWeight: 700 }}>Imprimer · Atelier d'impression</span>
               <h1 style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.2, margin: 0 }}>Choisissez un support</h1>
-              <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Commencez par trois supports : un sur les tables, un en vitrine, un à distribuer.</p>
+              <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Où votre QR sera-t-il vu ? Sur les tables, en vitrine ou à emporter.</p>
             </div>
-            {!petitEcran && <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "14px 20px", borderRadius: 12, background: "var(--surface)", border: "1px solid var(--surface-2)" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--ink)", letterSpacing: "-.01em", fontVariantNumeric: "tabular-nums" }}>{allItems.length}</div>
-                <div style={{ fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--muted)", fontWeight: 600 }}>Supports</div>
-              </div>
-              <span style={{ width: 1, height: 26, background: "var(--surface-2)" }} />
-              <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--ink)", letterSpacing: "-.01em", fontVariantNumeric: "tabular-nums" }}>{totalFormats}</div>
-                <div style={{ fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--muted)", fontWeight: 600 }}>Formats</div>
-              </div>
-            </div>}
+            {/* 26 déc. : « 16 supports · 14 formats » ne servait pas à choisir ; retiré. */}
           </div>
 
           {/* Barre de filtres collante */}
