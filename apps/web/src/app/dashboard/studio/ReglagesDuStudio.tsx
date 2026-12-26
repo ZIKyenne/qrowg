@@ -183,21 +183,37 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           <div role="region" className="qd-carte" style={carte} aria-labelledby="r-marque" data-marque>
             <h2 id="r-marque" style={titre}>Votre marque</h2>
             <p style={aide}>S'applique à vos prochaines annonces, quel que soit le style. Celles déjà faites gardent leurs réglages.</p>
-            <div role="group" aria-labelledby="r-marque-accent" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <h3 id="r-marque-accent" style={{ margin: 0, fontSize: 14 }}>Couleur principale</h3>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                <button type="button" aria-pressed={!m.accent} data-marque-accent="style" onClick={() => regler({ accent: "" })} style={choix(!m.accent)}>Celle de chaque style</button>
-                {nuances.map((c, i) => <button key={c} type="button" aria-pressed={m.accent === c} aria-label={noms[i]} data-marque-accent={c} onClick={() => regler({ accent: c })} style={pastille(c, m.accent === c)} />)}
-                <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, fontSize: 14 }}>
-                  <input type="color" aria-label="Une autre couleur" value={m.accent || "#C9A84C"} data-marque-accent="autre" onChange={e => { const c = couleurPropre(e.target.value); if (c) regler({ accent: c }) }}
-                    style={{ width: 44, height: 44, padding: 0, border: "none", background: "transparent", cursor: "pointer" }} />
-                  Une autre
-                </label>
-              </div>
-              <p style={aide}>Elle remplace la couleur vive du style. Sur un style dont le fond l&apos;avalerait, c&apos;est la couleur du style qui reste : le texte reste toujours lisible.</p>
-            </div>
-            <Switch label="Toujours aux couleurs de ma page" checked={m.couleurs === "page"} onChange={v => regler({ couleurs: v ? "page" : "" })} />
-            <p style={{ ...aide, marginTop: -4 }}>Les styles qui ont leurs propres couleurs prennent celles de votre page. C&apos;est aussi ce que règle un style choisi « Aux couleurs de ma page » dans l&apos;onglet Styles.</p>
+            {/* v845 : UN choix exclusif (la relecture : « trois façons de régler les couleurs »). Avant, une couleur et
+                « aux couleurs de ma page » se cumulaient sans qu'on sache laquelle gagnait. */}
+            {(() => {
+              const source = m.couleurs === "page" ? "page" : m.accent ? "mienne" : "style"
+              const OPTIONS = [["style", "Celles de chaque style", "Chaque style garde ses couleurs."], ["page", "Celles de ma page", "Tous les styles prennent les couleurs de votre page."], ["mienne", "Ma couleur", "Une couleur vive à vous, posée sur chaque style."]] as const
+              return (
+                <div role="group" aria-labelledby="r-marque-couleurs" data-marque-couleurs={source} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <h3 id="r-marque-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs de vos annonces</h3>
+                  <div role="radiogroup" aria-labelledby="r-marque-couleurs" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    {OPTIONS.map(([v, l]) => (
+                      <button key={v} type="button" role="radio" aria-checked={source === v} data-marque-source={v}
+                        onClick={() => regler(v === "style" ? { accent: "", couleurs: "" } : v === "page" ? { accent: "", couleurs: "page" } : { couleurs: "", accent: m.accent || nuances[0] || "#C9A84C" })}
+                        style={choix(source === v)}>{l}</button>
+                    ))}
+                  </div>
+                  <p style={aide}>{OPTIONS.find(o => o[0] === source)![2]}</p>
+                  {source === "mienne" && (
+                    <div role="group" aria-label="Ma couleur" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                      {nuances.map((c, i) => <button key={c} type="button" aria-pressed={m.accent === c} aria-label={noms[i]} data-marque-accent={c} onClick={() => regler({ accent: c, couleurs: "" })} style={pastille(c, m.accent === c)} />)}
+                      <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, fontSize: 14 }}>
+                        <input type="color" aria-label="Une autre couleur" value={m.accent || "#C9A84C"} data-marque-accent="autre" onChange={e => { const c = couleurPropre(e.target.value); if (c) regler({ accent: c, couleurs: "" }) }}
+                          style={{ width: 44, height: 44, padding: 0, border: "none", background: "transparent", cursor: "pointer" }} />
+                        Une autre
+                      </label>
+                    </div>
+                  )}
+                  {source === "mienne" && <p style={{ ...aide, marginTop: -2 }}>Si elle se lit mal sur un fond, le Studio garde la couleur du style.</p>}
+                  <p style={{ ...aide, marginTop: -2 }}>Le même réglage que « Aux couleurs de ma page » dans l&apos;onglet Styles ; chaque annonce peut changer le sien dans son onglet Style.</p>
+                </div>
+              )
+            })()}
             <Switch label="Mon nom sur chaque visuel" checked={m.signer === "oui"} onChange={v => setP({ ...p, marque: { accent: m.accent, couleurs: m.couleurs, ...(v ? { signer: "oui" as const } : {}) } })} />
             <p style={{ ...aide, marginTop: -4 }}>Votre enseigne et votre compte Instagram écrits en bas de l&apos;image. Désactivé par défaut ; chaque annonce peut aussi le choisir dans son onglet Style.</p>
           </div>

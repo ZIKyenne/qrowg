@@ -58,7 +58,7 @@ describe("v830 — tous les styles aux couleurs de ma page", () => {
     await cliquer(choixCouleurs("page"))
     const choisir = [...hote.querySelectorAll("button")].find(b => b.textContent === "Choisir")
     await cliquer(choisir)
-    expect(enregistrerPreferences).toHaveBeenCalledWith(expect.objectContaining({ marque: { accent: "#AA2200", couleurs: "page" } }))
+    expect(enregistrerPreferences, "v845 : « ma page » remplace « ma couleur »").toHaveBeenCalledWith(expect.objectContaining({ marque: { accent: "", couleurs: "page" } }))
   })
 
   it("un réglage déjà à mes couleurs n'est pas renvoyé pour rien", async () => {

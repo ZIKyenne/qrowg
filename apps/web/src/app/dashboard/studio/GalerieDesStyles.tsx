@@ -193,7 +193,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     const couleursVoulues = auxCouleursDeLaPage ? "page" as const : "" as const
     const marqueAvant = marque
     const marqueChange = !!marque && marque.couleurs !== couleursVoulues
-    const r = await enregistrerPreferences({ modeles: c.modeles, ...(marqueChange ? { marque: { ...marque, couleurs: couleursVoulues } } : {}) }).catch(() => null)
+    const r = await enregistrerPreferences({ modeles: c.modeles, ...(marqueChange ? { marque: { ...marque, couleurs: couleursVoulues, ...(couleursVoulues === "page" ? { accent: "" } : {}) } } : {}) /* v845 : « ma page » et « ma couleur » s'excluent, comme dans Réglages */ }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     // v615 : un choix fait annonce par annonce se retrouve par « Annuler ».

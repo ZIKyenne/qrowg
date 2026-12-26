@@ -66,18 +66,24 @@ describe("L7 — votre marque, en un réglage", () => {
     const f = hote.querySelector("form")!
     await act(async () => { f.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })) }); await act(async () => {})
   }
-  it("une couleur choisie et « aux couleurs de ma page » partent à l'enregistrement ; sans changement, la marque ne part pas", async () => {
+  it("v845 : un choix exclusif — « Ma couleur » puis une nuance part à l'enregistrement, « Celles de ma page » efface la couleur ; sans changement, rien ne part", async () => {
     compte.preferences.mockResolvedValue({ ok: true, destinataireConfirme: false })
     await regler()
     await enregistrer()
     expect(compte.preferences.mock.calls[0][0]).not.toHaveProperty("marque")
-    const pastille = hote.querySelector<HTMLButtonElement>('[data-marque] [data-marque-accent^="#"]')!
+    const source = (v: string) => hote.querySelector<HTMLButtonElement>(`[data-marque] [data-marque-source="${v}"]`)!
+    expect(source("style").getAttribute("aria-checked")).toBe("true")
+    expect(hote.querySelector('[data-marque] [data-marque-accent^="#"]'), "les nuances attendent « Ma couleur »").toBeNull()
+    await act(async () => { source("mienne").click() })
+    const pastille = [...hote.querySelectorAll<HTMLButtonElement>('[data-marque] [data-marque-accent^="#"]')][1]
     await act(async () => { pastille.click() })
     expect(pastille.getAttribute("aria-pressed")).toBe("true")
-    const bascule = [...hote.querySelectorAll<HTMLElement>("[data-marque] [role='switch'], [data-marque] button")].find(b => b.closest("label")?.textContent?.includes("Toujours aux couleurs de ma page"))!
-    await act(async () => { bascule.click() })
     await enregistrer()
-    expect(compte.preferences.mock.calls[1][0].marque).toEqual({ accent: pastille.getAttribute("data-marque-accent"), couleurs: "page" })
+    expect(compte.preferences.mock.calls[1][0].marque).toEqual({ accent: pastille.getAttribute("data-marque-accent"), couleurs: "" })
+    await act(async () => { source("page").click() })
+    expect(source("page").getAttribute("aria-checked")).toBe("true")
+    await enregistrer()
+    expect(compte.preferences.mock.calls[2][0].marque).toEqual({ accent: "", couleurs: "page" })
   })
 })
 
