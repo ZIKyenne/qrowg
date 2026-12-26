@@ -303,8 +303,8 @@ export default function UpgradePage() {
                   </div>
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 4, margin: "18px 0 20px" }}>
-                    <span style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{price === "0" ? "Gratuit" : price + " €"}</span>
-                    {price !== "0" && <span style={{ color: MUTED, fontSize: 13 }}>/mois</span>}
+                    <span style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{/* v903 : « Gratuit » répétait le nom de la formule juste au-dessus. */}{price + " €"}</span>
+                    <span style={{ color: MUTED, fontSize: 13 }}>/mois</span>
                   </div>
 
                   {/* Le total annuel est écrit tel qu'il sera facturé (revue du 9 septembre). */}
