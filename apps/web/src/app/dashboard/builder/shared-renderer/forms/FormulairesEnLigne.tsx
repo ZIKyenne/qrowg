@@ -121,7 +121,7 @@ export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, no
         <input placeholder={libelle("email")} aria-label={libelle("email")} type="email" inputMode="email" autoComplete="email" autoCapitalize="off" maxLength={limite("leadEmail")} value={email} readOnly={apercu} onChange={e => setEmail(e.target.value)} style={inputStyle} />
         {demande("phone") && <input placeholder={libelle("phone")} aria-label={libelle("phone")} type="tel" inputMode="tel" autoComplete="tel" maxLength={limite("leadTelephone")} value={phone} readOnly={apercu} onChange={e => setPhone(e.target.value)} style={inputStyle} />}
         {demande("company") && <input placeholder={libelle("company")} aria-label={libelle("company")} autoComplete="organization" maxLength={limite("champDeFormulaire")} value={company} readOnly={apercu} onChange={e => setCompany(e.target.value)} style={inputStyle} />}
-        {email.trim() && !emailOk && <p style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse email invalide.</p>}
+        {email.trim() && !emailOk && <p style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse e-mail invalide.</p>}
         <button onClick={submit} disabled={!canSubmit} style={{ background: "linear-gradient(90deg,#EC4899,#F472B6)", borderRadius: 10, padding: "13px", minHeight: 44, textAlign: "center", fontSize: 14, fontWeight: 700, color: "#fff", border: "none", cursor: canSubmit ? "pointer" : "not-allowed", opacity: canSubmit ? 1 : 0.55 }}>{status === "sending" ? "Envoi…" : (c.button_label || "Je m'inscris")}</button>
         <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>{mentionDestinataire(nomCommerce)}</p>
       </div>
@@ -213,7 +213,7 @@ export function LeadFormPublic({ block, pageId, ownerEmail, leadType, title, des
             {reste && <p style={{ color: MUTED, fontSize: 11, margin: "3px 0 0" }}>{reste}</p>}
           </div>
         })}
-        {emailVal && !emailOk && <p style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse email invalide.</p>}
+        {emailVal && !emailOk && <p style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse e-mail invalide.</p>}
         <button onClick={submit} disabled={!ready || status === "sending"} style={{ background: accent, borderRadius: 10, padding: "13px", minHeight: 44, textAlign: "center", fontSize: 14, fontWeight: 700, color: buttonTextColor, border: "none", cursor: ready && status !== "sending" ? "pointer" : "not-allowed", opacity: ready && status !== "sending" ? 1 : 0.55 }}>{status === "sending" ? "Envoi…" : button}</button>
         {/* Le client donne son nom, son e-mail, son téléphone : il sait à qui. */}
         <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>{mentionDestinataire(nomCommerce)}</p>

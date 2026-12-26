@@ -94,7 +94,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
         <tr>
           <td class="px" style="padding:26px 40px 0;">
             <div style="height:1px;line-height:1px;font-size:0;background:rgba(201,168,76,0.16);margin:0 0 22px;">&nbsp;</div>
-            <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#B8B2A4;">Une question&nbsp;? Répondez directement à cet email, nous sommes là pour vous aider.</p>
+            <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#B8B2A4;">Une question&nbsp;? Répondez directement à cet e-mail, nous sommes là pour vous aider.</p>
             <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;">— L'équipe QRowg</p>
           </td>
         </tr>
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
     // pour empêcher le relais email ouvert (spam/phishing signé @qrowg.com).
     if (!hasInternalToken(req)) return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
     const apiKey = process.env.RESEND_API_KEY
-    if (!apiKey) return NextResponse.json({ error: "Service email non configuré" }, { status: 503 })
+    if (!apiKey) return NextResponse.json({ error: "Service e-mail non configuré" }, { status: 503 })
     const resend = new Resend(apiKey)
 
     // Corps illisible ou adresse qui n'est pas du texte : 400, pas 500 (v416).

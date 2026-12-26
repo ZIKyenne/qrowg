@@ -393,7 +393,7 @@ export default function ProfilePage() {
       const { error } = await sb.auth.resend({ type: "signup", email: authUser.email })
       if (error) showToast(erreurLisible(error, "L'e-mail n'a pas pu être envoyé."), "err")
       else { setVerifSent(true); showToast("E-mail de vérification envoyé"); setTimeout(() => setVerifSent(false), 5000) }
-    } catch { showToast("Erreur envoi email", "err") }
+    } catch { showToast("Erreur d'envoi de l'e-mail", "err") }
     setSendingVerif(false)
   }
 
@@ -405,7 +405,7 @@ export default function ProfilePage() {
       const { error } = await sb.auth.resetPasswordForEmail(authUser.email, { redirectTo: window.location.origin + "/auth/reset-password" })
       if (error) showToast(erreurLisible(error, "L'e-mail n'a pas pu être envoyé."), "err")
       else { setPwdSent(true); showToast("E-mail de réinitialisation envoyé"); setTimeout(() => setPwdSent(false), 5000) }
-    } catch { showToast("Erreur envoi email", "err") }
+    } catch { showToast("Erreur d'envoi de l'e-mail", "err") }
     setPwdLoading(false)
     setShowPwdChange(false)
   }

@@ -287,8 +287,8 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             </div>
           </>)}
           {qrType === "email" && (<>
-            <input value={email} onChange={e => setEmail(e.target.value)} inputMode="email" type="email" placeholder="contact@exemple.fr" aria-label="Adresse email" style={{ ...field, marginBottom: 10, borderColor: email.trim() ? G + "80" : BOR }} />
-            <input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Objet (optionnel)" aria-label="Objet de l'email" style={field} />
+            <input value={email} onChange={e => setEmail(e.target.value)} inputMode="email" type="email" placeholder="contact@exemple.fr" aria-label="Adresse e-mail" style={{ ...field, marginBottom: 10, borderColor: email.trim() ? G + "80" : BOR }} />
+            <input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Objet (optionnel)" aria-label="Objet de l'e-mail" style={field} />
           </>)}
           {qrType === "phone" && (
             <input value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" type="tel" placeholder="ex : +33 6 12 34 56 78" aria-label="Numéro de téléphone" style={{ ...field, borderColor: phone.trim() ? G + "80" : BOR }} />

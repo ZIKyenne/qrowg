@@ -30,7 +30,7 @@ export function buildSubscriptionEmail(opts: {
       ${emailP(clean0 ? `Bonjour ${clean0},` : "Bonjour,")}
       ${emailP("Votre abonnement QRowg vient d'être activé. Le détail de votre formule et de vos factures se trouve dans votre compte.", 24)}
       ${emailButton("Voir mon abonnement", "https://qrowg.com/dashboard/settings")}
-      ${emailP('<span style="font-size:13px;color:#8A8478;">Un doute sur votre formule ? Répondez à cet email, nous vérifions.</span>', 0)}
+      ${emailP('<span style="font-size:13px;color:#8A8478;">Un doute sur votre formule ? Répondez à cet e-mail, nous vérifions.</span>', 0)}
     `
     return {
       subject: "Votre abonnement QRowg est actif",

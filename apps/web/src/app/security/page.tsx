@@ -117,7 +117,7 @@ export default function SecurityPage() {
         <section style={{ ...cardCss, marginTop: 14, background: "rgba(255,255,255,0.02)" }}>
           <h2 style={h2}><Icone nom="conformite" taille={20} couleur={G} /> RGPD & données des visiteurs</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
-            Nous distinguons vos <strong style={{ color: INK }}>données de compte</strong> (email, contenu de vos pages) des <strong style={{ color: INK }}>données des visiteurs</strong> de vos pages publiques. Les statistiques de scan reposent sur des données <strong style={{ color: INK }}>agrégées</strong> (compteurs, type d'appareil, pays) — pas sur l'identité des personnes. Si vous collectez des données via un formulaire, vous en êtes responsable et devez informer vos visiteurs conformément au RGPD.
+            Nous distinguons vos <strong style={{ color: INK }}>données de compte</strong> (e-mail, contenu de vos pages) des <strong style={{ color: INK }}>données des visiteurs</strong> de vos pages publiques. Les statistiques de scan reposent sur des données <strong style={{ color: INK }}>agrégées</strong> (compteurs, type d'appareil, pays) — pas sur l'identité des personnes. Si vous collectez des données via un formulaire, vous en êtes responsable et devez informer vos visiteurs conformément au RGPD.
           </p>
           <p style={{ color: MUT, fontSize: 13, margin: "12px 0 0" }}>Voir aussi notre <Link href="/privacy" style={{ color: G, textDecoration: "none" }}>politique de confidentialité</Link> et nos <Link href="/terms" style={{ color: G, textDecoration: "none" }}>conditions d'utilisation</Link>.</p>
         </section>

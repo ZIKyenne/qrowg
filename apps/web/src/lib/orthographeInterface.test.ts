@@ -32,6 +32,8 @@ const JARGON: [RegExp, string][] = [
   [/\b24h(?![\s/])/, "24 heures"],
   // 26 déc. : « Email (optionnel) », « Email du compte » à côté de « E-mail » partout ailleurs.
   [/\bEmail\b/, "E-mail"],
+  // v921 : « Entrez votre email », « Adresse email invalide », « ou par email » — même mot, en minuscules.
+  [/(?<![-\w@.]|validate |invalid )emails?(?![-\w@.:]| not confirmed)/, "e-mail"],
   // v896 : la marque s'écrit QRowg (6 phrases visibles disaient « Qrowg »).
   [/\bQrowg\b/, "QRowg"],
   // v902 : « Desktop » dans les appareils (statistiques, accueil du site).

@@ -163,7 +163,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                         16 nov. : six boutons faisaient deux rangées pleines par page). */}
                     <div style={isMobile
                       ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, width: "100%" }
-                      : { display: "flex", gap: 4, flexWrap: "wrap" }}>
+                      : { display: "flex", gap: 8, flexWrap: "wrap" }}>
                       {(() => {
                         const bouton = (a: ActionDePage) => {
                           const Icone = a.cle === "partager" && partagee === p.id ? Check : ICONES[a.cle]

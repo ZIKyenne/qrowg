@@ -8,5 +8,5 @@ export function emailButtonViewModel(content: Record<string, any> | null | undef
   // `null` quand l'adresse n'en est pas une : mieux vaut pas de bouton qu'un
   // bouton mort — ou qu'un brouillon en copie cachée (lot v114).
   const href = lienEmail(c.email, { sujet: c.subject })
-  return { label: c.label || "Envoyer un email", link: { href, external: false, trackTarget: "email", visible: href != null } }
+  return { label: c.label || "Envoyer un e-mail", link: { href, external: false, trackTarget: "email", visible: href != null } }
 }

@@ -261,7 +261,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Contact enregistrable (vCard)", desc: "Un bouton ajoute votre contact au téléphone, sans faute de frappe." },
-      { title: "Tous vos liens réunis", desc: "Téléphone, email, site, LinkedIn, Instagram, WhatsApp, itinéraire." },
+      { title: "Tous vos liens réunis", desc: "Téléphone, e-mail, site, LinkedIn, Instagram, WhatsApp, itinéraire." },
       { title: "Toujours à jour", desc: "Changez de poste, de numéro ou de photo sans réimprimer." },
       { title: "À votre image", desc: "Couleurs, logo et style — une première impression soignée." },
     ],
@@ -500,7 +500,7 @@ export const VERTICALS: Record<string, Vertical> = {
     h1: "Partagez n'importe quel PDF en un scan",
     intro: "Notice, catalogue, carte, tarif, dossier : un QR code ouvre votre document sur le téléphone de vos lecteurs. Et si le document change, vous le remplacez sans refaire le QR.",
     problems: [
-      { pain: "Un PDF envoyé par email que personne ne retrouve.", gain: "Un QR code qui ouvre le document à tout moment." },
+      { pain: "Un PDF envoyé par e-mail que personne ne retrouve.", gain: "Un QR code qui ouvre le document à tout moment." },
       { pain: "Réimprimer le QR à chaque nouvelle version du fichier.", gain: "Remplacez le PDF : le QR code reste identique." },
       { pain: "Un fichier lourd qui s'ouvre mal sur mobile.", gain: "Une page claire qui présente et ouvre votre document." },
     ],

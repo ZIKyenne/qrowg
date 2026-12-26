@@ -93,7 +93,7 @@ export const GUIDES: Record<string, Guide> = {
     lede: "Créer un QR code prend quelques minutes. Ce guide couvre les types, les étapes, la personnalisation et les pièges à éviter.",
     tldr: "Choisissez le type de contenu (lien, Wi-Fi, texte…), générez le QR avec un outil en ligne, personnalisez-le (couleurs, logo), vérifiez qu'il est scannable, puis téléchargez-le en PNG ou SVG pour l'imprimer.",
     sections: [
-      { h2: "1. Choisissez le type de contenu", body: ["Un QR code peut encoder différents contenus. Les plus courants :"], bullets: ["Lien vers un site, une page ou un réseau social", "Réseau Wi-Fi (connexion automatique)", "Texte libre", "Adresse email ou numéro de téléphone", "Carte de visite (vCard)"] },
+      { h2: "1. Choisissez le type de contenu", body: ["Un QR code peut encoder différents contenus. Les plus courants :"], bullets: ["Lien vers un site, une page ou un réseau social", "Réseau Wi-Fi (connexion automatique)", "Texte libre", "Adresse e-mail ou numéro de téléphone", "Carte de visite (vCard)"] },
       { h2: "2. Générez le QR code", body: ["Utilisez un générateur en ligne : saisissez votre contenu, le QR se génère en direct. Un générateur gratuit suffit pour un QR statique."] },
       { h2: "3. Personnalisez (sans casser la scannabilité)", body: ["Vous pouvez changer les couleurs, le style des modules et ajouter un logo au centre. Gardez toujours un contraste fort et une marge blanche."] },
       { h2: "4. Vérifiez et téléchargez", body: ["Testez le QR sur plusieurs téléphones avant impression. Téléchargez-le en PNG haute résolution ou en SVG (vectoriel) pour une impression nette à toute taille."] },

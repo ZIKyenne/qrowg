@@ -13,15 +13,15 @@
 import { messageCompromis } from "./motDePasseCompromis"
 
 export const MESSAGES_AUTH = {
-  compte_existe: "Cet email a déjà un compte. Connectez-vous.",
+  compte_existe: "Cet e-mail a déjà un compte. Connectez-vous.",
   identifiants: "E-mail ou mot de passe incorrect.",
-  email_non_confirme: "Confirmez votre email via le lien reçu par mail.",
+  email_non_confirme: "Confirmez votre e-mail via le lien reçu par mail.",
   mdp_court: "Le mot de passe doit contenir au moins 6 caractères.",
-  email_invalide: "Adresse email invalide.",
+  email_invalide: "Adresse e-mail invalide.",
   trop_de_tentatives: "Trop de tentatives. Réessayez dans quelques minutes.",
   inscriptions_fermees: "Les inscriptions sont momentanément indisponibles.",
   inconnue: "Une erreur est survenue. Veuillez réessayer.",
-  google: "La connexion Google n'a pas abouti. Réessayez, ou créez un compte par email.",
+  google: "La connexion Google n'a pas abouti. Réessayez, ou créez un compte par e-mail.",
   lien_expire: "Lien invalide ou expiré. Merci de refaire une demande.",
   mdp_compromis: "Ce mot de passe apparaît dans des fuites de données publiques : il est testé en premier par les robots. Choisissez-en un autre, qui ne sert nulle part ailleurs.",
 } as const

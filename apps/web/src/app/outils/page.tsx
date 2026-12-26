@@ -27,7 +27,7 @@ const OUTILS = [
     href: "/generateur-qr-code",
     emoji: "reglages",
     nom: "Générateur de QR code",
-    quoi: "Créez un QR code pour un lien, un texte, un email ou un numéro. Couleurs, logo, export PNG et SVG.",
+    quoi: "Créez un QR code pour un lien, un texte, un e-mail ou un numéro. Couleurs, logo, export PNG et SVG.",
     quand: "Quand vous partez de zéro.",
   },
   {

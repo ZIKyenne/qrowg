@@ -11,13 +11,13 @@ export async function POST(req: NextRequest) {
   try {
     if (!hasInternalToken(req)) return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
     const apiKey = process.env.RESEND_API_KEY
-    if (!apiKey) return NextResponse.json({ error: "Service email non configuré" }, { status: 503 })
+    if (!apiKey) return NextResponse.json({ error: "Service e-mail non configuré" }, { status: 503 })
     const resend = new Resend(apiKey)
 
     // Corps illisible : 400, pas 500 (v416).
     const { email, name, plan, billing, trialDays } = (await req.json().catch(() => null)) ?? {}
     if (typeof email !== "string" || !email.includes("@") || typeof plan !== "string" || !plan) {
-      return NextResponse.json({ error: "email et plan requis" }, { status: 400 })
+      return NextResponse.json({ error: "e-mail et plan requis" }, { status: 400 })
     }
 
     const { subject, html } = buildSubscriptionEmail({ name, plan, billing, trialDays })

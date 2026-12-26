@@ -45,8 +45,8 @@ export async function gardeCron(
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
   }
   if (opts.resendRequis && !process.env.RESEND_API_KEY) {
-    await tracer(tache, "RESEND_API_KEY absente : aucun email ne peut partir")
-    return NextResponse.json({ error: "Service email non configuré", sent: 0 }, { status: 503 })
+    await tracer(tache, "RESEND_API_KEY absente : aucun e-mail ne peut partir")
+    return NextResponse.json({ error: "Service e-mail non configuré", sent: 0 }, { status: 503 })
   }
   return null
 }

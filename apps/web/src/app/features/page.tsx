@@ -367,7 +367,7 @@ export default function FeaturesPage() {
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />
                   <Check text={`Détail par appareil (mobile, tablette, ordinateur) — dès ${PLANS.pro.label}`} />
-                  <Check text="Sources de trafic : direct QR, réseaux, email" />
+                  <Check text="Sources de trafic : direct QR, réseaux, e-mail" />
                   <Check text="Top pages les plus visitées" />
                   <Check text="Inclus nativement — sans plugin, sans configuration" />
                 </div>

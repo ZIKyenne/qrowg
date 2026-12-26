@@ -35,7 +35,7 @@ const FAQ = [
   { q: "Puis-je ajouter mon logo et mes couleurs ?", a: "Oui, gratuitement. Choisissez les couleurs, le style des modules, le niveau de correction et ajoutez votre logo au centre." },
 ]
 const STEPS = [
-  "Choisissez le type (lien, texte, Wi-Fi, email ou téléphone) et saisissez votre contenu.",
+  "Choisissez le type (lien, texte, Wi-Fi, e-mail ou téléphone) et saisissez votre contenu.",
   "Personnalisez les couleurs, le style et, si vous voulez, ajoutez votre logo.",
   "Vérifiez que le QR est bien scannable (indicateur en direct).",
   "Téléchargez-le en PNG ou SVG haute résolution, prêt à imprimer.",
@@ -54,7 +54,7 @@ export default async function GeneratorPage() {
     name: "Générateur de QR code gratuit QRowg", url: URL,
     applicationCategory: "UtilitiesApplication", operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    description: "Générateur de QR code gratuit en ligne (lien, Wi-Fi, texte, email, téléphone) avec couleurs, logo et export PNG/SVG.",
+    description: "Générateur de QR code gratuit en ligne (lien, Wi-Fi, texte, e-mail, téléphone) avec couleurs, logo et export PNG/SVG.",
   }
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
   const crumbLd = {
@@ -89,7 +89,7 @@ export default async function GeneratorPage() {
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 30px" }}>
           <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase" }}>Gratuit · illimité · sans compte</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Générateur de QR code gratuit</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>Créez votre QR code en ligne — lien, texte, Wi-Fi, email ou téléphone. Couleurs, logo, aperçu en direct, téléchargement PNG et SVG. Gratuit et illimité, sans compte, sans filigrane.</p>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>Créez votre QR code en ligne — lien, texte, Wi-Fi, e-mail ou téléphone. Couleurs, logo, aperçu en direct, téléchargement PNG et SVG. Gratuit et illimité, sans compte, sans filigrane.</p>
         </section>
 
         {/* L'outil (îlot client) */}

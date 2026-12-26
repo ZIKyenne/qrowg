@@ -77,7 +77,7 @@ export default function GoogleButton({ label, refCode }: { label: string; refCod
       {/* Séparateur : le formulaire reste disponible, Google ne le remplace pas. */}
       <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "18px 0" }}>
         <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
-        <span style={{ color: "#8A8478", fontSize: 12, fontWeight: 600 }}>ou par email</span>
+        <span style={{ color: "#8A8478", fontSize: 12, fontWeight: 600 }}>ou par e-mail</span>
         <span style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
       </div>
     </div>

@@ -123,7 +123,7 @@ export default function UiDemoPage() {
         <Card>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 420 }}>
             <Input label="Nom" placeholder="Votre nom" hint="Le nom affiché publiquement." />
-            <Input label="Email" type="email" placeholder="vous@exemple.fr" error="Adresse email invalide." defaultValue="pasunemail" />
+            <Input label="Email" type="email" placeholder="vous@exemple.fr" error="Adresse e-mail invalide." defaultValue="pasunemail" />
             <Select label="Statut" defaultValue="active">
               <option value="active">Actif</option>
               <option value="paused">En pause</option>
@@ -131,7 +131,7 @@ export default function UiDemoPage() {
             </Select>
             <Textarea label="Bio" placeholder="Quelques mots sur vous…" hint="160 caractères conseillés." />
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 4 }}>
-              <Switch checked={sw1} onChange={setSw1} label="Recevoir les nouveaux messages par email" />
+              <Switch checked={sw1} onChange={setSw1} label="Recevoir les nouveaux messages par e-mail" />
               <Switch checked={sw2} onChange={setSw2} label="Rapport hebdomadaire" />
               <Switch checked={false} onChange={() => {}} disabled label="Option désactivée" />
             </div>
@@ -144,7 +144,7 @@ export default function UiDemoPage() {
         <h2 style={h2}>ActionRow</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 480 }}>
           <ActionRow icon={<ShieldCheck size={15} />} tone="success" tinted title="E-mail vérifié" subtitle="emilien@exemple.fr" right={<Badge tone="success">OK</Badge>} />
-          <ActionRow icon={<Bell size={15} />} tone="neutral" title="Notifications" subtitle="Gérer les alertes email" right={<ChevronRight size={16} color="var(--muted)" />} onClick={() => {}} />
+          <ActionRow icon={<Bell size={15} />} tone="neutral" title="Notifications" subtitle="Gérer les alertes e-mail" right={<ChevronRight size={16} color="var(--muted)" />} onClick={() => {}} />
           <ActionRow icon={<LogOut size={15} />} tone="danger" title="Déconnecter tous les appareils" subtitle="Met fin à toutes les sessions actives" onClick={() => {}} />
         </div>
       </div>

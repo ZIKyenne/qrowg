@@ -71,7 +71,7 @@ export function SharedLeadFormView(props: SharedLeadFormViewProps) {
             </div>
           )
         })}
-        {emailInvalid && <p id={errId} style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse email invalide.</p>}
+        {emailInvalid && <p id={errId} style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse e-mail invalide.</p>}
         {errorMessage && <p role="alert" style={{ color: "#EF4444", fontSize: 12, margin: 0 }}>{errorMessage}</p>}
         <button type="button" onClick={readOnly ? undefined : onSubmit} disabled={readOnly || status === "sending"} aria-disabled={readOnly || undefined} style={{ background: accent, borderRadius: 10, padding: "13px", minHeight: 44, textAlign: "center", fontSize: 14, fontWeight: 700, color: "#fff", border: "none", cursor: readOnly || status === "sending" ? "not-allowed" : "pointer", opacity: status === "sending" ? 0.55 : 1 }}>{status === "sending" ? "Envoi…" : model.submitLabel}</button>
         {/* Le client donne son nom, son e-mail, son téléphone : il sait à qui. */}
