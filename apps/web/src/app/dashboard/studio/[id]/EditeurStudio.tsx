@@ -812,7 +812,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}
         style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : "← Studio"}</Link>
         <Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)} aria-label="Gérer : renommer, dupliquer, versions">
-          <span aria-hidden>⋯ </span>Gérer
+          <span aria-hidden>⋯ </span>Renommer, dupliquer…
         </Button>
       </div>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>

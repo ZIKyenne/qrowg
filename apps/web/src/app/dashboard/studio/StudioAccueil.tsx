@@ -5,7 +5,7 @@
 // commerce fictif, rien n'est enregistré.
 
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
-import { causeDeLEchec } from "@/lib/studio/causeDEchec"
+import { causeDeLEchec, CAUSE_INCONNUE } from "@/lib/studio/causeDEchec"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -586,7 +586,8 @@ function Taches({ taches, pageSuivie }: { taches: TacheVue[]; pageSuivie: string
     t.statut === "a_confirmer" ? { phrase: "Le Studio peut préparer les visuels : rien ne se fait sans votre accord.", ton: "var(--gold, #C9A84C)" }
       : t.statut === "en_file" || t.statut === "en_cours" ? { phrase: "Préparation en cours : les visuels arrivent dans « À faire » dans un instant.", ton: "var(--muted)" }
       : t.statut === "partiel" ? { phrase: `Une partie des visuels n'a pas pu être préparée. ${causeDeLEchec(t.erreur)}`, ton: "var(--warning)" }
-      : { phrase: `La préparation a échoué, rien n'a été envoyé. ${causeDeLEchec(t.erreur)}`, ton: "var(--danger)" }
+      // v855 : plus de « Cause inconnue » affiché tel quel — ce qui s'est passé, puis quoi faire.
+      : { phrase: `Les visuels n'ont pas pu être préparés (rien n'a été envoyé). ${causeDeLEchec(t.erreur) === CAUSE_INCONNUE ? "Réessayez ; si cela se reproduit, écrivez-nous." : causeDeLEchec(t.erreur)}`, ton: "var(--danger)" }
   // I4 : une seule annonce pour toute la liste, et elle ne parle que si le compte change —
   // pas une par ligne, relue à chaque actualisation.
   const compte = (f: (t: TacheVue) => boolean) => pertinentes.filter(f).length

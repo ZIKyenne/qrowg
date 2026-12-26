@@ -7,7 +7,7 @@
 // L'état n'est jamais dit par la couleur seule : une forme par état, et le mot
 // dans le détail du jour.
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
@@ -39,6 +39,8 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
   const moisCourant = aujourdhui.slice(0, 7)
   const [mois, setMois] = useState(moisCourant)
   const [choisi, setChoisi] = useState<string | null>(aujourdhui)
+  // v855 : au téléphone, le détail du jour attend un toucher (ouvert d'office, il répétait la liste « À faire » juste au-dessus).
+  useEffect(() => { if (window.matchMedia?.("(max-width: 620px)").matches) setChoisi(null) }, [])
   const [enCours, setEnCours] = useState<string | null>(null)
   const vue = useMemo(() => moisDuCalendrier(mois, { creations, echeances, manques, aujourdhui }), [mois, creations, echeances, manques, aujourdhui])
   if (!vue) return null

@@ -12,6 +12,7 @@
 
 import { useState } from "react"
 import { LienGeste } from "./LienGeste"
+import { Button } from "@/components/ui/Button"
 import { genererExport } from "../actions"
 import { PAPIERS, PAPIER_IDS, type PapierId } from "@/lib/studio/scene"
 import { REFUS_IMPRIMEUR_EN_ESSAI } from "@/lib/studio/acces"
@@ -45,12 +46,13 @@ export function AutresPapiers({ projetId, version, depuis, ferme, essai = false 
   }
 
   const rangee = (titre: string, nom: string, ids: PapierId[], attr: Record<string, string>) => (
-    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: "0 12px", alignItems: "center", flexWrap: "wrap", fontSize: 13, color: "var(--muted)", marginTop: 2 }}>
+    <span role="group" aria-label={nom} {...attr} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontSize: 13, color: "var(--muted)", marginTop: 2 }}>
       {titre}
       {ids.map(p => (
-        <LienGeste key={p} title={PAPIERS[p].aide} aria-label={`${nom} : ${PAPIERS[p].libelle}`} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
+        // v855 : de vrais boutons (soulignés, A5 et A3 se lisaient comme des liens alors qu'ils préparent un fichier).
+        <Button key={p} type="button" size="sm" variant="secondary" title={PAPIERS[p].aide} aria-label={`${nom} : ${PAPIERS[p].libelle}`} disabled={ferme || (enCours !== null && enCours !== p)} aria-busy={enCours === p} onClick={() => tirer(p)}>
           {enCours === p ? "Préparation…" : PAPIERS[p].libelle}
-        </LienGeste>
+        </Button>
       ))}
       {enCours && ids.includes(enCours) && PAPIERS[enCours].imprimeur && <span role="status" style={{ width: "100%", fontSize: 13 }}>Un fichier d&apos;imprimeur demande jusqu&apos;à une vingtaine de secondes.</span>}
       {dit && ids.includes(dit.papier) && <span role="status" style={{ width: "100%", fontSize: 13, color: dit.erreur ? "var(--danger)" : "var(--muted)" }}>{dit.erreur ? dit.phrase : `${PAPIERS[dit.papier].libelle} : ${dit.phrase}`}</span>}
