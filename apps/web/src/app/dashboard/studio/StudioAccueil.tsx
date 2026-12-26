@@ -26,6 +26,8 @@ import { POLICES_APERCU } from "./polices"
 import { IDENTITE_DEMO } from "./demo"
 import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { GalerieDesStyles, Apercu } from "./GalerieDesStyles"
+import { GuideDuStudio } from "./GuideDuStudio"
+import { PHRASE_DES_ONGLETS, type OngletDeLAccueil } from "@/lib/studio/guideDuStudio"
 import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
 import { FUSEAU_DEFAUT } from "@/lib/heureDuCommerce"
@@ -181,7 +183,9 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir les formules</ButtonLink>
         </div>
         {/* On essaie avant d'acheter : le vrai « Créer », sur un commerce fictif, rien n'est enregistré. */}
+        <GuideDuStudio ongletOuvert={onglet === "creer" ? "creer" : "modeles"} onAller={setOnglet} ongletsOuverts={["creer", "modeles"]} />
         <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creer", label: "Essayer" }, { id: "modeles", label: "Les styles" }]} value={onglet} onChange={setOnglet} />
+        <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet === "creer" ? "creer" : "modeles"]}</p>
         <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet === "creer" ? "creer" : "modeles")} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer demo pages={[]} pageSuivie={null} identite={IDENTITE_DEMO} /></div>}
         {onglet !== "creer" && <GalerieDesStyles identite={IDENTITE_DEMO} peutChoisir={false} />}
@@ -212,7 +216,9 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}
+      <GuideDuStudio ongletOuvert={onglet} onAller={changerOnglet} envoi={!!props.envoiDisponible} />
       <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Annonces" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Styles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
+      {PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil] && <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil]}</p>}
       <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {onglet === "creations" && ailleurs.length > 0 && (
         <p role="note" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -222,7 +228,7 @@ export function StudioAccueil(props: {
       )}
       {onglet === "creations" && <Creations suivi={<Taches taches={(props.taches ?? []).filter(t => deLaPage(t.pageId))} pageSuivie={props.pageSuivie ?? null} />} creations={creations} rappels={props.rappels ?? []} annonces={props.annonces ?? []} manques={props.manques ?? []} envois={props.envois ?? []} aujourdhui={props.aujourdhui ?? ""} onCreer={() => changerOnglet("creer")} onStyles={() => changerOnglet("modeles")} identite={identite ?? IDENTITE_DEMO} modeleSoiree={props.preferences?.modeles?.soiree} plusAnciennes={!!props.plusAnciennes} envoiDisponible={!!props.envoiDisponible} peutSupprimer={props.peutSupprimer ?? true} />}
       {garde("creer") && <div hidden={onglet !== "creer"} data-onglet="creer"><Creer pages={props.pages ?? []} pageSuivie={choisie?.id ?? props.pageSuivie ?? null} pageChoisie={pageVue} onChoisirPage={choisirPage} identite={identite ?? IDENTITE_DEMO} identitesDesPages={pagesId} modelesParDefaut={props.preferences?.modeles} creations={creations} aujourdhui={props.aujourdhui ?? ""} styleEnCreant={!!props.styleEnCreant} /></div>}
-      {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} />}
+      {onglet === "modeles" && <GalerieDesStyles identite={identite ?? IDENTITE_DEMO} conseiller={!!identite} indices={ref ? [ref.titre] : []} modelesActuels={props.preferences?.modeles} peutChoisir={!!props.preferences} marque={props.preferences?.marque} nomDeLaPage={ref?.titre} />}
       {garde("identite") && props.preferences && <div hidden={onglet !== "identite"} data-onglet="identite"><ReglagesDuStudio preferences={props.preferences} destinataireBrut={props.destinataireBrut ?? ""} emailDuCompte={props.emailDuCompte ?? ""} envoiDisponible={!!props.envoiDisponible} autoOuvert={!!props.autoOuvert} ecran={props.ecran ?? null} instagram={props.instagram ?? null} identite={identite} identitesDesPages={pagesId} onVoirStyles={() => changerOnglet("modeles")} /></div>}
       </div>
     </div>

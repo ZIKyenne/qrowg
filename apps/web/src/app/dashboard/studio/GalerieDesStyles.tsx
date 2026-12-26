@@ -38,6 +38,7 @@ import { arretDuChoix, auClavierDuChoix } from "@/components/ui/choixUnique"
 import { Star } from "lucide-react"
 import { favorisDevant, PHRASE_FAVORIS_PLEIN } from "@/lib/studio/favoris"
 import { useFavoris } from "./useFavoris"
+import type { Marque } from "@/lib/studio/marque"
 
 const MUTED = "var(--muted)"
 const VOS_COULEURS = "Vos couleurs"
@@ -74,13 +75,36 @@ export const faitsDExemple = (usage: Usage, identite: Identite, modeleId = ""): 
  */
 const SANS_HABIT = { appearance: "none", background: "none", border: "none", margin: 0, padding: 0, font: "inherit", lineHeight: "inherit", letterSpacing: "inherit", color: "inherit", textAlign: "left" } as const
 
-export function Apercu({ modeleId, usage, format, identite, faits, saisie, largeur }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; /** Ce qui est déjà écrit : posé sur l'exemple du style, champ par champ. */ saisie?: Record<string, string>; largeur: number }) {
+export function Apercu({ modeleId, usage, format, identite, faits, saisie, largeur, couleursPage = false }: { modeleId: string; usage: Usage; format: FormatId; identite: Identite; faits?: Record<string, string>; /** Ce qui est déjà écrit : posé sur l'exemple du style, champ par champ. */ saisie?: Record<string, string>; largeur: number; /** v830 : l'exemple peint aux couleurs de la page (« Aux couleurs de ma page »). */ couleursPage?: boolean }) {
   const m = modele(modeleId, usage)
   if (!m) return null
   const f = m.formats.includes(format) ? format : m.formats[0]
   return (
     <div aria-hidden style={{ borderRadius: 4, overflow: "hidden", boxShadow: "0 4px 18px rgba(0,0,0,0.35)", width: largeur, flexShrink: 0 }}>
-      <RenduScene scene={sceneDuProjet(m, f, faits ?? { ...faitsDExemple(usage, identite, m.id), ...saisie }, identite)} largeur={largeur} polices={POLICES_APERCU} />
+      <RenduScene scene={sceneDuProjet(m, f, faits ?? { ...faitsDExemple(usage, identite, m.id), ...saisie, ...(couleursPage ? { couleurs: "page" } : {}) }, identite)} largeur={largeur} polices={POLICES_APERCU} />
+    </div>
+  )
+}
+
+/**
+ * v830 : « Couleurs des styles » ou « Aux couleurs de ma page » — deux choix côte à côte, toujours visibles.
+ * Le second peint TOUS les styles avec les couleurs de la page : chacun garde son décor et ses polices.
+ */
+export type VueDesCouleurs = "style" | "page"
+const VUES_COULEURS: VueDesCouleurs[] = ["style", "page"]
+export function ChoixDesCouleurs({ valeur, onChange, desactive, libelles = { style: "Couleurs des styles", page: "Aux couleurs de ma page" } }: { valeur: VueDesCouleurs; onChange: (v: VueDesCouleurs) => void; desactive?: boolean; libelles?: Record<VueDesCouleurs, string> }) {
+  return (
+    <div role="radiogroup" aria-label="Couleurs" data-choix-couleurs onKeyDown={desactive ? undefined : auClavierDuChoix(VUES_COULEURS, valeur, v => onChange(v as VueDesCouleurs))}
+      style={{ display: "flex", padding: 3, gap: 3, borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid var(--line)", alignSelf: "flex-start", maxWidth: "100%", flexWrap: "wrap" }}>
+      {VUES_COULEURS.map(v => {
+        const actif = valeur === v
+        return (
+          <button key={v} type="button" role="radio" aria-checked={actif} data-choix-id={v} tabIndex={arretDuChoix(VUES_COULEURS, valeur, v)} disabled={desactive} onClick={() => onChange(v)}
+            style={{ minHeight: 40, padding: "0 14px", borderRadius: 9, border: 0, cursor: desactive ? "default" : "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#14110A" : desactive ? "var(--muted)" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "transparent" }}>
+            {libelles[v]}
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -112,7 +136,7 @@ function useStyleDeSaison() {
  * styles qui lui vont passent en tête, avec leur raison. `indices` : ce qui
  * nomme le commerce en plus de son nom (le titre de la page).
  */
-export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [] }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[] }) {
+export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, conseiller = false, indices = [], marque, nomDeLaPage }: { identite: Identite; modelesActuels?: Partial<Record<Usage, string>>; peutChoisir: boolean; conseiller?: boolean; indices?: readonly string[]; /** v830 : la marque enregistrée (elle dit si les annonces prennent déjà les couleurs de la page). */ marque?: Marque; /** Le titre de la page dont on montre les couleurs. */ nomDeLaPage?: string }) {
   const router = useRouter()
   const toast = useToast()
   const [filtre, setFiltreBrut] = useState<string>("Tous")
@@ -125,6 +149,11 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
   const enRecherche = cherche.trim() !== ""
   const [ouvert, setOuvert] = useState<Collection | null>(null)
   const [enCours, setEnCours] = useState<string | null>(null)
+  // v830 : tous les styles aux couleurs de la page, d'un geste. Part du réglage enregistré ; un changement de vue reste le temps de l'onglet.
+  const [vue, setVueBrute] = useState<VueDesCouleurs>(marque?.couleurs === "page" ? "page" : "style")
+  useEffect(() => { const v = lire("studio:couleurs-styles", "onglet"); if (v === "page" || v === "style") setVueBrute(v) }, [])
+  const setVue = (v: VueDesCouleurs) => { setVueBrute(v); ecrire("studio:couleurs-styles", v, "onglet") }
+  const auxCouleursDeLaPage = vue === "page"
   // Téléphone : deux colonnes, une miniature par style (16 cartes empilées
   // faisaient 5 000 px). Le détail garde tous les formats et « Choisir ».
   const compact = useIsMobile("md")
@@ -150,12 +179,16 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
 
   async function choisir(c: Collection) {
     setEnCours(c.id)
-    const r = await enregistrerPreferences({ modeles: c.modeles }).catch(() => null)
+    // Ce qu'on voit est ce qu'on obtient : choisi « aux couleurs de ma page », le style les prend aussi sur les annonces.
+    const couleursVoulues = auxCouleursDeLaPage ? "page" as const : "" as const
+    const marqueAvant = marque
+    const marqueChange = !!marque && marque.couleurs !== couleursVoulues
+    const r = await enregistrerPreferences({ modeles: c.modeles, ...(marqueChange ? { marque: { ...marque, couleurs: couleursVoulues } } : {}) }).catch(() => null)
     setEnCours(null)
     if (!r || !r.ok) { toast.error(r && !r.ok ? r.phrase : PHRASE_SANS_REPONSE); return }
     // v615 : un choix fait annonce par annonce se retrouve par « Annuler ».
     const avant = modelesActuels && Object.keys(modelesActuels).length ? modelesActuels : null
-    toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces`, avant ? { action: { label: "Annuler", onClick: () => { void enregistrerPreferences({ modeles: avant }).then(x => { if (x.ok) { toast.success("Styles d'avant repris"); router.refresh() } else toast.error(x.phrase) }, () => toast.error(PHRASE_SANS_REPONSE)) } } } : undefined)
+    toast.success(`Style « ${c.nom} » choisi pour vos prochaines annonces${auxCouleursDeLaPage && c.ambiance ? ", aux couleurs de votre page" : ""}`, avant ? { action: { label: "Annuler", onClick: () => { void enregistrerPreferences({ modeles: avant, ...(marqueChange && marqueAvant ? { marque: marqueAvant } : {}) }).then(x => { if (x.ok) { toast.success("Styles d'avant repris"); router.refresh() } else toast.error(x.phrase) }, () => toast.error(PHRASE_SANS_REPONSE)) } } } : undefined)
     setOuvert(null)
     router.refresh()
   }
@@ -164,6 +197,12 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {/* Pas de paragraphe d'introduction : les cartes parlent d'elles-mêmes, les
           conseillés sont en tête et portent leur badge. Une seule ligne de filtres, petits. */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <ChoixDesCouleurs valeur={vue} onChange={setVue} />
+        <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED }}>{auxCouleursDeLaPage
+          ? `Tous les styles aux couleurs ${nomDeLaPage ? `de « ${nomDeLaPage} »` : "de votre page"} : chacun garde son décor et ses polices.`
+          : "Chaque style avec ses propres couleurs. Passez sur « Aux couleurs de ma page » pour les voir tous à vos couleurs."}</p>
+      </div>
       <Input type="search" aria-label="Chercher un style" placeholder="Chercher un style ou un métier" value={cherche} onChange={e => setCherche(e.target.value)} enterKeyHint="search" autoComplete="off" />
       {enRecherche && (
         <p role="status" style={{ margin: 0, fontSize: 13, color: MUTED, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -191,7 +230,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
               <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} style={{ position: "absolute", top: 2, right: 2, zIndex: 1, background: "rgba(0,0,0,0.45)" }} />
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ ...SANS_HABIT, cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
                 <span style={{ display: "flex", justifyContent: "center", padding: "6px 0", background: "rgba(255,255,255,0.035)", borderRadius: 8 }}>
-                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} />
+                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={118} couleursPage={auxCouleursDeLaPage} />
                 </span>
                 <strong style={{ fontSize: 14 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
@@ -207,7 +246,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ ...SANS_HABIT, cursor: "zoom-in", display: "block", borderRadius: 10 }}>
                 {/* La tuile : la vignette est une carte cliquable, pas un bouton dessiné. */}
                 <div style={{ display: "flex", justifyContent: "center", padding: "10px 0", background: "rgba(255,255,255,0.035)", borderRadius: 10 }}>
-                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} />
+                  <Apercu modeleId={c.modeles.soiree ?? ""} usage="soiree" format="post" identite={identite} largeur={180} couleursPage={auxCouleursDeLaPage} />
                 </div>
               </button>
               <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0, flexWrap: "wrap" }}>
@@ -228,7 +267,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         })}
       </ul>
       {ouvert && (
-        <DetailDuStyle c={ouvert} identite={identite} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
+        <DetailDuStyle c={ouvert} identite={identite} couleursPage={auxCouleursDeLaPage} raison={ouvert.id === saison?.id ? saison.raison : raisonDe.get(ouvert.id)} onClose={() => setOuvert(null)}
           etoile={<EtoileFavori c={ouvert} favori={favoris.includes(ouvert.id)} onBasculer={basculerFavori} />}
           action={!peutChoisir ? <ButtonLink href="/upgrade?reason=studio">Créer avec ce style — formule Multi-sites</ButtonLink> : actuel?.id !== ouvert.id ? <Button loading={enCours === ouvert.id} onClick={() => choisir(ouvert)}>Choisir ce style</Button> : <Badge tone="accent">Votre style actuel</Badge>} />
       )}
@@ -237,7 +276,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
 }
 
 /** Un style sur chacune des annonces, tous ses formats côte à côte. */
-function DetailDuStyle({ c, identite, raison, onClose, action, etoile }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode; etoile?: React.ReactNode }) {
+function DetailDuStyle({ c, identite, raison, onClose, action, etoile, couleursPage = false }: { c: Collection; identite: Identite; raison?: string; onClose: () => void; action?: React.ReactNode; etoile?: React.ReactNode; couleursPage?: boolean }) {
   const [usage, setUsage] = useState<Usage>("soiree")
   const id = c.modeles[usage] ?? ""
   const m = modele(id, usage)
@@ -263,19 +302,19 @@ function DetailDuStyle({ c, identite, raison, onClose, action, etoile }: { c: Co
                 {formats.map(f => <Button key={f} size="sm" variant={fVu === f ? "secondary" : "ghost"} aria-pressed={fVu === f} onClick={() => setFormatVu(f)}>{FORMATS[f].libelle}</Button>)}
               </div>
             )}
-            <Apercu modeleId={id} usage={usage} format={fVu} identite={identite} largeur={fVu === "story" || fVu === "rappel" ? 190 : 260} />
+            <Apercu modeleId={id} usage={usage} format={fVu} identite={identite} largeur={fVu === "story" || fVu === "rappel" ? 190 : 260} couleursPage={couleursPage} />
           </div>
         ) : (
         <div style={{ display: "flex", gap: 16, overflowX: "auto", paddingBottom: 8, alignItems: "flex-end" }}>
           {formats.map(f => (
             <figure key={f} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
-              <Apercu modeleId={id} usage={usage} format={f} identite={identite} largeur={largeur(f)} />
+              <Apercu modeleId={id} usage={usage} format={f} identite={identite} largeur={largeur(f)} couleursPage={couleursPage} />
               <figcaption style={{ fontSize: 13, color: MUTED }}>{FORMATS[f].libelle}</figcaption>
             </figure>
           ))}
         </div>
         )}
-        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{c.ambiance ? "Couleurs du style ; chaque annonce peut prendre celles de votre page." : "Aux couleurs et à la police de votre page."}</p>
+        <p style={{ margin: 0, fontSize: 13, color: MUTED }}>{!c.ambiance ? "Aux couleurs et à la police de votre page." : couleursPage ? "Montré aux couleurs de votre page : c'est ainsi qu'il sera posé sur vos annonces." : "Couleurs du style ; chaque annonce peut prendre celles de votre page."}</p>
       </div>
     </Modal>
   )

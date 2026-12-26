@@ -16,7 +16,7 @@ import { modele, modelesDeLUsage, changerDeModele } from "@/lib/studio/modeles"
 import type { Modele } from "@/lib/studio/gabarit"
 import type { Identite } from "@/lib/studio/identite"
 import type { Usage } from "@/lib/studio/changements"
-import { ChoixDuStyle } from "../GalerieDesStyles"
+import { ChoixDuStyle, ChoixDesCouleurs } from "../GalerieDesStyles"
 import { RetouchesFines } from "./RetouchesFines"
 import { LibertesDuStyle } from "./LibertesDuStyle"
 import { ChoixDeLaPhoto } from "./ChoixDeLaPhoto"
@@ -90,8 +90,9 @@ export function PanneauStyle(p: {
       {p.modeleCourant.palette && (
         <div role="region" aria-labelledby="mp-couleurs" style={section}>
           <h3 id="mp-couleurs" style={{ margin: 0, fontSize: 14 }}>Couleurs <span style={{ fontWeight: 400, color: MUTED }}>· tous les formats</span></h3>
-          <Switch label="Prendre les couleurs de ma page" checked={p.faits.couleurs === "page"} disabled={fige} onChange={v => p.photoEtQr({ couleurs: v ? "page" : "" })} />
-          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent.</p>
+          {/* v830 : deux choix visibles plutôt qu'un interrupteur — on voit lequel est pris, et la vignette des styles suit. */}
+          <ChoixDesCouleurs valeur={p.faits.couleurs === "page" ? "page" : "style"} onChange={v => p.photoEtQr({ couleurs: v === "page" ? "page" : "" })} desactive={fige} libelles={{ style: "Couleurs du style", page: "Couleurs de ma page" }} />
+          <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le style « {p.modeleCourant.nom} » garde son décor et ses polices ; seules les couleurs changent. Les styles proposés plus haut suivent ce choix.</p>
         </div>
       )}
       <LibertesDuStyle modele={p.modeleCourant} identite={p.identite} faits={p.faitsLocaux} onFaits={p.onFaits} fige={!p.actif || !!p.versModele} />

@@ -52,7 +52,7 @@ import { DecisionsDuProjet } from "./DecisionsDuProjet"
 import { LegendeDuProjet } from "./LegendeDuProjet"
 import { PanneauPublier } from "./PanneauPublier"
 import { LienGeste } from "./LienGeste"
-import { AideDeLOnglet } from "./AideDeLOnglet"
+import { AideDeLOnglet, EtapeSuivante } from "./AideDeLOnglet"
 
 /** C3 : le bandeau « pour commencer » a été refermé sur ce navigateur. */
 const CLE_DU_GUIDE = "studio:guide-vu"
@@ -762,7 +762,9 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       </ul>
     </Modal>
   )
-  const onglets = [{ id: "publier", label: "Publier" }, { id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }]
+  // v831 : les onglets dans l'ordre des étapes (1. le texte, 2. le style, 3. publier), comme le guide au-dessus et le bouton
+  // « Étape suivante » ; une annonce prête s'ouvre toujours sur « Publier ».
+  const onglets = [{ id: "texte", label: "Texte" }, { id: "mise_en_page", label: "Style" }, { id: "publier", label: "Publier" }]
   const contenuPanneau = panneau === "publier" ? publier : panneau === "texte" ? texte : miseEnPage
 
   // Annuler / Rétablir / Enregistrer n'apparaissent que s'il y a quelque chose à défaire ou à enregistrer.
@@ -839,7 +841,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         <Tabs label="Réglages de l'annonce" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         <AideDeLOnglet onglet={panneau} />
         {apercu}
-        <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}</div>
+        <div data-panneau-studio {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)}>{contenuPanneau}<EtapeSuivante onglet={panneau} onAller={changerDOnglet} /></div>
         {fenetreAgrandie}
         {fenetrePlanche}
         {fenetreComparee}
@@ -864,7 +866,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
         <div data-panneau-studio className="qd-carte" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
           <Tabs label="Réglages de l'annonce" panneau={PANNEAU_STUDIO} items={onglets} value={panneau} onChange={v => changerDOnglet(v as typeof panneau)} />
         <AideDeLOnglet onglet={panneau} />
-          <div {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)} style={{ display: "flex", flexDirection: "column", gap: 10 }}>{contenuPanneau}</div>
+          <div {...proprietesDuPanneau(PANNEAU_STUDIO, panneau)} style={{ display: "flex", flexDirection: "column", gap: 10 }}>{contenuPanneau}<EtapeSuivante onglet={panneau} onAller={changerDOnglet} /></div>
         </div>
       </div>
       {fenetreAgrandie}

@@ -4,6 +4,7 @@
 // L'aide du clavier n'existait que sous l'aperçu, et seulement un élément choisi.
 import { useState } from "react"
 import { LienGeste } from "./LienGeste"
+import { Button } from "@/components/ui/Button"
 
 export type OngletDeLEditeur = "publier" | "texte" | "mise_en_page"
 
@@ -33,9 +34,13 @@ export function AideDeLOnglet({ onglet }: { onglet: OngletDeLEditeur }) {
   const a = AIDE_DES_ONGLETS[onglet]
   return (
     <div data-aide-onglet style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <LienGeste discret aria-expanded={ouverte} aria-controls="aide-de-l-onglet" aria-label={`Aide : onglet ${a.nom}`} onClick={() => setOuverte(o => !o)} style={{ alignSelf: "flex-end" }}>
-        {ouverte ? "Fermer l'aide" : "?"}
-      </LienGeste>
+      {/* v831 : à quoi sert l'onglet se lit SANS ouvrir l'aide ; le « ? » garde le geste et le clavier. */}
+      <div style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+        <p data-sert-onglet style={{ margin: 0, fontSize: 13, color: "var(--muted)", flex: 1, minWidth: 0 }}>{a.sert}</p>
+        <LienGeste discret aria-expanded={ouverte} aria-controls="aide-de-l-onglet" aria-label={`Aide : onglet ${a.nom}`} onClick={() => setOuverte(o => !o)} style={{ flexShrink: 0 }}>
+          {ouverte ? "Fermer l'aide" : "?"}
+        </LienGeste>
+      </div>
       {ouverte && (
         <ul id="aide-de-l-onglet" role="note" aria-label={`Aide de l'onglet ${a.nom}`} style={{ margin: 0, padding: "8px 12px", listStyle: "none", display: "flex", flexDirection: "column", gap: 4, fontSize: 13, background: "rgba(255,255,255,0.035)", borderRadius: 9 }}>
           <li><strong style={{ fontWeight: 600 }}>À quoi il sert</strong> : {a.sert}</li>
@@ -43,6 +48,27 @@ export function AideDeLOnglet({ onglet }: { onglet: OngletDeLEditeur }) {
           <li><strong style={{ fontWeight: 600 }}>Au clavier</strong> : {a.raccourci}</li>
         </ul>
       )}
+    </div>
+  )
+}
+
+/**
+ * v831 : savoir où l'on va. Au bas de « Texte » et de « Style », un bouton mène à l'étape d'après
+ * (Texte → Style → Publier) ; « Publier » est la dernière, il n'en a pas.
+ */
+export const ETAPE_SUIVANTE: Partial<Record<OngletDeLEditeur, { vers: OngletDeLEditeur; libelle: string }>> = {
+  texte: { vers: "mise_en_page", libelle: "Étape suivante : le style" },
+  mise_en_page: { vers: "publier", libelle: "Étape suivante : publier" },
+}
+
+export function EtapeSuivante({ onglet, onAller }: { onglet: OngletDeLEditeur; onAller: (o: OngletDeLEditeur) => void }) {
+  const suite = ETAPE_SUIVANTE[onglet]
+  if (!suite) return null
+  return (
+    <div data-etape-suivante style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", justifyContent: "flex-end" }}>
+      <Button size="sm" variant="secondary" onClick={() => { onAller(suite.vers); requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-panneau-studio]")?.scrollIntoView?.({ block: "start", behavior: "smooth" })) }}>
+        {suite.libelle} →
+      </Button>
     </div>
   )
 }
