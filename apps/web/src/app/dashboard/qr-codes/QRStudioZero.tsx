@@ -31,6 +31,8 @@ import { scanLevelColor } from "./qrScannability"
 import JaugeDeLisibilite from "./JaugeDeLisibilite"
 import { lisibiliteDuStyle, reglagesRepares, type ReglagesDuQr } from "./lisibiliteDuStyle"
 import { DOT_STYLES, CORNER_STYLE_LIST, DEFAULT_STYLE, type QRStyleConfig, type QRCode } from "./styleQr"
+import { ApercuDuPoint, ApercuDuCoin } from "./ApercuDuPoint"
+import { textOn } from "../builder/shared-renderer/models/layoutStyle"
 import { PRESETS, canUsePreset, presetUpsellPlan, type Preset } from "./presetsQr"
 import { getPlan, pageLimit, type PlanId } from "@/lib/plans"
 import { TAILLES_PROPOSEES, phraseTaille } from "./taillePourImpression"
@@ -59,7 +61,6 @@ const FAINT = "rgba(245,240,232,0.42)"
 const SHELL_BG = "#0B0A08"
 const SURF = "rgba(255,255,255,0.035)"
 const LINE = "rgba(255,255,255,0.08)"
-
 
 
 // Mesure d'un conteneur → taille carrée d'aperçu qui s'ajuste (fit-to-view, pas de scroll).
@@ -650,7 +651,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 2, width: 30, height: 30, margin: "0 auto" }}>
                         {Array.from({ length: 9 }).map((_, i) => <span key={i} style={{ background: [0, 2, 4, 6, 8, 3, 5].includes(i) ? p.fg : "transparent", borderRadius: dotR }} />)}
                       </div>
-                      <span style={{ display: "block", marginTop: 6, fontSize: 11.5, fontWeight: 700, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{p.label}</span>
+                      <span style={{ display: "block", marginTop: 6, fontSize: 11.5, fontWeight: 700, color: textOn(p.bg), whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{p.label}</span>
                       {locked && <span style={{ position: "absolute", top: 4, right: 4, fontSize: 11.5, fontWeight: 700, color: G, background: "rgba(0,0,0,0.6)", borderRadius: 5, padding: "1px 4px" }}>{verrouDuPreset(p)?.nomDuPlan}</span>}
                     </button>
                   )
@@ -661,21 +662,20 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             {/* FORME */}
             <section>
               <h3 style={secH}>Forme</h3>
-              <p style={miniLabel}>Modules</p>
+              <p style={miniLabel}>Forme des points</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                 {DOT_STYLES.slice(0, 6).map(d => {
                   const on = (styleConf.dotStyle ?? "square") === d.id
                   const v = verrouDe(userPlan, { type: "module", id: d.id ?? "square" })
-                  return <button key={d.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, dotStyle: d.id })))} title={v ? `${d.label} · ${v.nomDuPlan}` : d.label} aria-label={v ? `${d.label} (formule ${v.nomDuPlan})` : d.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}>{d.emoji}{v && <Cadenas />}</button>
+                  return <button key={d.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, dotStyle: d.id })))} title={v ? `${d.label} · ${v.nomDuPlan}` : d.label} aria-label={v ? `${d.label} (formule ${v.nomDuPlan})` : d.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuPoint id={d.id ?? "square"} />{v && <Cadenas />}</button>
                 })}
               </div>
-              <p style={miniLabel}>Coins</p>
+              <p style={miniLabel}>Forme des repères (les trois coins)</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {CORNER_STYLE_LIST.map(c => {
                   const on = (styleConf.cornerStyle ?? "square") === c.id
-                  const g = c.id === "circle" ? "◉" : c.id === "rounded" ? "▢" : c.id === "diamond" ? "◈" : c.id === "luxury" ? "❖" : c.id === "minimal" ? "▫" : "■"
                   const v = verrouDe(userPlan, { type: "coin", id: c.id ?? "square" })
-                  return <button key={c.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, cornerStyle: c.id })))} title={v ? `${c.label} · ${v.nomDuPlan}` : c.label} aria-label={v ? `${c.label} (formule ${v.nomDuPlan})` : c.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}>{g}{v && <Cadenas />}</button>
+                  return <button key={c.id} type="button" onClick={() => siOuvert(v, () => setStyleConf(s => ({ ...s, cornerStyle: c.id })))} title={v ? `${c.label} · ${v.nomDuPlan}` : c.label} aria-label={v ? `${c.label} (formule ${v.nomDuPlan})` : c.label} style={{ ...shapeBtn(on), position: "relative", opacity: v ? 0.55 : 1 }}><ApercuDuCoin id={c.id ?? "square"} />{v && <Cadenas />}</button>
                 })}
               </div>
               {/* Style gardé d'avant (formule baissée, modèle appliqué) : dit, pas effacé. */}
@@ -728,7 +728,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   </div>
                 </>
               ) : (
-                <Button type="button" onClick={() => logoInput.current?.click()} size="sm" fullWidth>+ Ajouter un logo</Button>
+                <Button type="button" variant="secondary" onClick={() => logoInput.current?.click()} size="sm" fullWidth>+ Ajouter un logo</Button>
               )}
               {logoErr && <p {...propsAnnonce("erreur")} style={{ margin: "6px 0 0", fontSize: 11, color: "var(--danger)" }}>{logoErr}</p>}
             </section>

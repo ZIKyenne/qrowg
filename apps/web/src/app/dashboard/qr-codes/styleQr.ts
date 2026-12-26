@@ -37,12 +37,12 @@ export type QRCode = {
 export const DOT_STYLES: { id: QRStyleConfig["dotStyle"]; label: string; emoji: string }[] = [
   { id:"square",     label:"Classique",    emoji:"⬛" },
   { id:"rounded",    label:"Arrondi",      emoji:"🔵" },
-  { id:"dot",        label:"Dots",         emoji:"⚫" },
+  { id:"dot",        label:"Points",       emoji:"⚫" },
   { id:"softSquare", label:"Carrés doux",  emoji:"🟦" },
   { id:"pixel",      label:"Pixel",        emoji:"🟧" },
   { id:"minimal",    label:"Minimal",      emoji:"▫️" },
-  { id:"neon",       label:"Neon",         emoji:"💜" },
-  { id:"luxury",     label:"Luxury",       emoji:"💎" },
+  { id:"neon",       label:"Néon",         emoji:"💜" },
+  { id:"luxury",     label:"Luxe",         emoji:"💎" },
 ]
 
 export const CORNER_STYLE_LIST: { id: QRStyleConfig["cornerStyle"]; label: string }[] = [
