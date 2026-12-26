@@ -96,6 +96,10 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
             )
           })}
         </div>
+        {/* v834 : la légende sous la grille qu'elle explique (elle était tout en bas, après les rendez-vous du mois). */}
+        <ul className="studio-cal__legende" aria-label="Légende">
+          {ORDRE_DES_ETATS.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}
+        </ul>
 
         {montre && (
           <div className="studio-cal__detail" data-jour-montre={montre.jour}>
@@ -140,9 +144,6 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
         </div>
       )}
 
-      <ul className="studio-cal__legende" aria-label="Légende">
-        {ORDRE_DES_ETATS.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}
-      </ul>
     </section>
   )
 }

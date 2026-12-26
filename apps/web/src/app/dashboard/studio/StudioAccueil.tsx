@@ -393,7 +393,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
       {semaine && (
         <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600, display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
           {semaine}
-          {aFaire[0] && <Link href={lienDEtape(aFaire[0].c.id, aFaire[0].e)} style={{ fontSize: 13, fontWeight: 400, color: "var(--gold, #C9A84C)", minHeight: 44, display: "inline-flex", alignItems: "center" }}>Ouvrir la prochaine action</Link>}
+          {/* v834 : le prochain geste dit ce qu'il fait et sur quelle annonce, au lieu d'« Ouvrir la prochaine action ». */}
+          {aFaire[0] && <Link href={lienDEtape(aFaire[0].c.id, aFaire[0].e)} data-prochaine-etape style={{ fontSize: 13, fontWeight: 600, color: "var(--gold, #C9A84C)", minHeight: 44, display: "inline-flex", alignItems: "center" }}>Prochaine étape : {aFaire[0].e!.action.toLowerCase()} · {titreCourt(aFaire[0].c)} →</Link>}
         </p>
       )}
       {aFaire.length > 0 ? (

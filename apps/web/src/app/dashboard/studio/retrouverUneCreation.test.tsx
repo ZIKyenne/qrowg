@@ -85,3 +85,13 @@ describe("E2 — retrouver une annonce", () => {
     expect(lien?.getAttribute("href")).toBe("/dashboard/studio?tout=1")
   }, 60_000)
 })
+
+describe("v834 — le prochain geste se lit en clair", () => {
+  it("« Prochaine étape » nomme le geste et l'annonce, et mène au même endroit que la première ligne « À faire »", async () => {
+    await monter(CREATIONS)
+    const lien = hote.querySelector<HTMLAnchorElement>("[data-prochaine-etape]")
+    expect(lien?.textContent).toMatch(/^Prochaine étape : .+ · .+ →$/)
+    const premiere = hote.querySelector<HTMLAnchorElement>('[aria-labelledby="a-faire"] li a[href]')
+    expect(lien?.getAttribute("href")).toBe(premiere?.getAttribute("href"))
+  }, 60_000)
+})
