@@ -371,11 +371,15 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
                   : <QrWatermark size={196} />}
               </div>
             </div>
-          ) : (
+          ) : null}
+          {/* v910 : le ruban barre l'aperçu ; on dit qu'il n'est pas dans le fichier. */}
+          {ready && !blocked ? (
+            <p style={{ margin: 0, color: MUT, fontSize: 12.5, textAlign: "center" }}>Le bandeau n'apparaît qu'ici : le fichier téléchargé est propre.</p>
+          ) : !ready ? (
             // Rien à encoder : PAS de faux QR (l'ancien aperçu montrait un vrai QR vers qrowg.com),
             // et un emplacement plus petit qu'un QR généré — il ne prend pas sa place.
             <div aria-hidden style={{ width: 140, height: 140, borderRadius: 12, background: "rgba(127,127,127,0.08)", border: "1px dashed rgba(127,127,127,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}><QrIcon size={36} color="rgba(127,127,127,0.45)" /></div>
-          )}
+          ) : null}
           {diagnostic}
         </div>
 
