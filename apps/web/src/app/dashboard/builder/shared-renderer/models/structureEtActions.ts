@@ -81,3 +81,9 @@ export function documentsListe(c: C): Document[] {
     }
   })
 }
+
+/** Ceux que la page publie : un document sans fichier promet « PDF » et
+ *  n'ouvre rien. L'éditeur les garde, avec la mention « invisible en ligne ». */
+export function documentsEnLigne(c: C): Document[] {
+  return documentsListe(c).filter(d => !!d.href)
+}

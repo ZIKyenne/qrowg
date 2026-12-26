@@ -217,7 +217,7 @@ const KEY: Record<string, (v: string) => Record<string, any>> = {
   marquee_text: v => ({ items: v }),
   badge_row: v => ({ items: v }),
   // Lot v173 : les onze que seul le rendu legacy sert, plus le compte à rebours.
-  documents: v => ({ d1_title: v }),
+  documents: v => ({ d1_title: v, d1_url: "https://exemple.fr/carte.pdf" }),
   external_shop: v => ({ url: v }),
   // Rendu unique, lot 5 : la demande de devis a son détecteur.
   quote_request: v => ({ url: v }),

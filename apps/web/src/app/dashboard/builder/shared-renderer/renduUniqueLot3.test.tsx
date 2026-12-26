@@ -79,7 +79,12 @@ describe("documents", () => {
       expect(h).toContain("Consulter")
       expect(h, "aucun « Télécharger » sans fichier").not.toContain("Télécharger")
     }
-    expect(texte(H(<EditorDocuments content={c} ctx={eCtx()} />))).toBe(texte(H(<PublicDocuments content={c} ctx={pCtx()} />)))
+    // 26 déc. : un document sans fichier promettait « PDF » et n'ouvrait rien.
+    // La page le tait ; l'éditeur le garde et dit pourquoi on ne le verra pas.
+    expect(H(<PublicDocuments content={c} ctx={pCtx()} />)).not.toContain("Tarifs 2027")
+    expect(H(<EditorDocuments content={c} ctx={eCtx()} />)).toContain("Tarifs 2027")
+    expect(H(<EditorDocuments content={c} ctx={eCtx()} />)).toContain("invisible en ligne")
+    expect(hasPublishableContent("documents", { d2_title: "Tarifs 2027" })).toBe(false)
   })
   it("seule la page publiée mène au fichier", () => {
     const c = { d1_title: "Notre carte", d1_url: "https://exemple.fr/carte.pdf" }

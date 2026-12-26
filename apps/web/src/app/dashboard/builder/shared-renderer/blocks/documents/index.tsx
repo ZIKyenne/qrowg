@@ -2,7 +2,7 @@
 // documents — Menus, brochures, tarifs, CGV à consulter ou télécharger.
 // « Télécharger ↓ » n'apparaît que si le document a un fichier : l'aperçu
 // l'affichait sur tous, la page seulement sur ceux qui mènent quelque part.
-import { documentsListe, type Document } from "../../models/structureEtActions"
+import { documentsListe, documentsEnLigne, type Document } from "../../models/structureEtActions"
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
@@ -17,6 +17,7 @@ function Ligne({ u, d }: { u: UnifiedCtx; d: Document }) {
         {d.meta && <p style={{ color: u.MUTED, fontSize: sz(u, 12.5), margin: `${sz(u, 3)}px 0 0`, opacity: 0.8 }}>{d.type ? `${d.type} · ` : ""}{d.meta}</p>}
       </div>
       {d.href && <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, color: u.G, fontSize: sz(u, 12), fontWeight: 700 }}>{d.action} <span aria-hidden>↓</span></span>}
+      {!d.href && u.mode !== "public" && <span style={{ flexShrink: 0, color: u.MUTED, fontSize: sz(u, 11), fontStyle: "italic", textAlign: "right", maxWidth: sz(u, 92) }}>Sans fichier : invisible en ligne</span>}
     </>
   )
   const st = { display: "flex", alignItems: "center", gap: sz(u, 12), background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: sz(u, 12), padding: `${sz(u, 11)}px ${sz(u, 13)}px`, textDecoration: "none" } as const
@@ -45,7 +46,7 @@ export function EditorDocuments({ content, ctx }: EditorAdapterProps) {
   return <Vue u={u} c={content} docs={docs} />
 }
 export function PublicDocuments({ content, ctx }: PublicAdapterProps) {
-  const docs = documentsListe(content)
+  const docs = documentsEnLigne(content)
   if (docs.length === 0) return null
   return <Vue u={publicCtx(ctx)} c={content} docs={docs} />
 }

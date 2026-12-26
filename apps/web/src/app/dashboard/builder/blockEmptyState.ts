@@ -12,7 +12,7 @@ import { safeImageUrl } from "./shared-renderer/models/layoutStyle"
 import { plafondDesLignes } from "./shared-renderer/models/plafondDesLignes"
 import { produitsDeLaCarte } from "./shared-renderer/models/carteIllustree"
 import { demandesActives } from "./shared-renderer/models/appelServeur"
-import { actionsDeBarre, boutonsMultiples } from "./shared-renderer/models/structureEtActions"
+import { actionsDeBarre, boutonsMultiples, documentsEnLigne } from "./shared-renderer/models/structureEtActions"
 import { photosCarrousel, avantApres, videosYoutube, galerieTiktok } from "./shared-renderer/models/medias"
 import { agendaEnLigne, priseDeRendezVous, reservationDeTable, boutiqueEnLigne, demandeDeDevis, boutonDePaiement, ficheContact } from "./shared-renderer/models/actionsExternes"
 
@@ -319,7 +319,7 @@ const DETECTORS: Record<string, (c: Record<string, any>) => boolean> = {
   // (`derniersBlocsQuiSeTaisent.test.tsx`). Chacune emploie la fonction du
   // produit là où il y en a une — `destinationUtile`, `paymentLink`,
   // `stickyActionHref` — plutôt que d'en réécrire le jugement.
-  documents:               c => anyIndexed(c, "documents", i => c[`d${i}_title`]),
+  documents:               c => documentsEnLigne(c).length > 0,
   external_shop:           c => boutiqueEnLigne(c) !== null,
   // Rendu unique, lot 5 : la demande de devis n'avait pas de détecteur — son
   // aperçu dessinait le bouton sans adresse, la page n'en publiait aucun.
