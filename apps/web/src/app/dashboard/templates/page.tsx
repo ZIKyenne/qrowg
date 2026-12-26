@@ -31,14 +31,13 @@ import { safeMetier, safeModele, SECTEUR_DE, SECTEUR_DE_DEFAUT, safeEntryLink, a
 import { compte } from "@/lib/chiffresLisibles"
 import { FUNNEL, marque, origine, etiquette } from "@/lib/funnel"
 import { useDialogue } from "@/components/ui/useDialogue"
-import { SECTEURS_GALERIE, appartientAuSecteur, compteParSecteur, correspondALaRecherche, nomsEnDouble, estHomonyme, ordreDepuisLeMetier } from "./classementDesModeles"
+import { SECTEURS_GALERIE, appartientAuSecteur, compteParSecteur, correspondALaRecherche, nomsEnDouble, estHomonyme, ordreDepuisLeMetier, varianteAffichee } from "./classementDesModeles"
 import { MiniApercu } from "./MiniApercu"
 import { attente } from "@/lib/reponseAttendue"
 import { ecrireJson, lireJson } from "@/lib/memoireDuNavigateur"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MobileSheet } from "@/components/mobile/MobileSheet"
 import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
-import { varianteAffichee } from "./classementDesModeles"
 
 // Les modèles de la galerie viennent d'UN registre (vague 4, point 5, lot 1) :
 // métadonnées, thème et blocs ensemble — plus d'assemblage ici, plus de thème
@@ -489,12 +488,9 @@ export default function TemplatesPage() {
                   style={{
                     background: "var(--surface)",
                     border: "1px solid " + (isHovered ? "var(--line-strong)" : "var(--line)"),
-                    borderRadius: 14, overflow: "hidden",
-                    transition: "border-color .15s",
+                    borderRadius: 14, overflow: "hidden", transition: "border-color .15s",
                     opacity: locked ? 0.75 : 1, position: "relative",
-                    // v926 : colonne — « Utiliser » se cale en bas, aligné d'une carte à l'autre
-                    // (un nom sur deux lignes ou une variante le décalaient d'une voisine).
-                    display: "flex", flexDirection: "column",
+                    display: "flex", flexDirection: "column", // v926 : « Utiliser » calé en bas, aligné d'une carte à l'autre
                     animation: "tplUp .3s var(--mo-ease-standard) backwards", animationDelay: `${Math.min(idx, 11) * 30}ms`,
                   }}>
 
