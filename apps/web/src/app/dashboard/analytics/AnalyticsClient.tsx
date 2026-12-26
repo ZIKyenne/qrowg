@@ -245,12 +245,12 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         @media (max-width: 860px){
           .analytics-root { padding-left: 14px !important; padding-right: 14px !important; }
           .analytics-root [style*="grid-template-columns"]:not(.az-deux):not(.az-ligne):not(.az-ligne3){ grid-template-columns: 1fr !important; }
+          .analytics-root [style*="grid-template-columns"]{ gap: 14px !important; }  /* v928 : AVANT les tableaux, sinon ce 14 px écrasait leurs 8 px */
           /* v905 : les tableaux (liens, blocs, pays) gardent leurs colonnes utiles au lieu
              d'empiler chaque cellule sur sa ligne ; le reste (type, barre) se cache. */
           .analytics-root .az-ligne{ grid-template-columns: 28px minmax(0,1fr) 52px 52px !important; gap: 8px !important; }
           .analytics-root .az-ligne3{ grid-template-columns: minmax(0,1fr) 52px 52px !important; gap: 8px !important; }
           .analytics-root .az-cache{ display: none !important; }
-          .analytics-root [style*="grid-template-columns"]{ gap: 14px !important; }
         }
       `}</style>
       {/* Header */}

@@ -4,6 +4,11 @@
 // v905 : trois tables différentes (liens, blocs, carte de chaleur) retombaient
 // sur le nom technique : « menu_section » s'affichait tel quel. Une seule table,
 // et jamais de nom brut : un type inconnu se dit « Autre bloc ».
+// v928 : la table ne couvrait qu'une cinquantaine des ~195 types — bouton d'appel,
+// WhatsApp, commande… s'appelaient tous « Autre bloc ». Le nom de la bibliothèque
+// de blocs (BLOCK_DEFS, déjà en français) sert de repli avant « Autre bloc ».
+
+import { BLOCK_DEFS } from "@/app/dashboard/builder/blockDefs"
 
 export const LIBELLES_DE_BLOC: Readonly<Record<string, string>> = {
   profile: "Profil", bio: "Présentation", skills: "Compétences", cta_button: "Bouton d'action",
@@ -22,5 +27,5 @@ export const LIBELLES_DE_BLOC: Readonly<Record<string, string>> = {
 }
 
 export function libelleDeBloc(type: string | null | undefined): string {
-  return (type && LIBELLES_DE_BLOC[type]) || "Autre bloc"
+  return (type && (LIBELLES_DE_BLOC[type] || BLOCK_DEFS[type]?.label)) || "Autre bloc"
 }
