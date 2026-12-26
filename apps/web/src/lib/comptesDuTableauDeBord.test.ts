@@ -11,7 +11,7 @@ import { join } from "node:path"
 import { PAGES_LISTE } from "./perimetreDeMesure"
 import { nombreFr } from "./chiffresLisibles"
 import {
-  totalDePages, totalDePubliees, texteDeCompte, phrasePubliees,
+  totalDePages, totalDePubliees, texteDeCompte,
   phraseVues, precisionDesVues, phraseDuQuota,
 } from "./comptesDuTableauDeBord"
 
@@ -60,15 +60,6 @@ describe("un inconnu ne s'écrit pas « 0 »", () => {
     // le recopie pas — un espace ordinaire ferait passer la garde à côté.
     expect(texteDeCompte(1234)).toBe(nombreFr(1234))
     expect(texteDeCompte(null)).toBe("—")
-  })
-
-  it("la précision sous « Pages créées »", () => {
-    expect(phrasePubliees(8, 13)).toBe("8 publiées sur 13")
-    expect(phrasePubliees(1, 13)).toBe("1 publiée sur 13")
-    expect(phrasePubliees(0, 13)).toBe("Aucune publiée")
-    expect(phrasePubliees(0, 0)).toBe("Aucune page pour l'instant")
-    expect(phrasePubliees(null, 13)).toBe("Publication inconnue")
-    expect(phrasePubliees(3, null)).toBe("3 publiées")
   })
 
   it("les vues d'une page, avec l'accord français", () => {

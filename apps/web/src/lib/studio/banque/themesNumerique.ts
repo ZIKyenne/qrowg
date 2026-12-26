@@ -182,7 +182,7 @@ const robot: Theme = {
 // L'installateur de fibre : un violet nuit, un faisceau de fibres lumineuses qui sortent d'une gaine au pied, un boîtier de raccordement, un signal wifi en tête.
 const fibre: Theme = {
   id: "fibre", nom: "Fibre", ambiance: "Brut",
-  description: "L'installateur de fibre : un violet de nuit, une gaine noire au pied d'où sortent cinq fibres lumineuses en éventail, leurs pointes de lumière cyan, rose et or, un boîtier de raccordement à voyants à côté, un signal wifi en tête.",
+  description: "L'installateur de fibre : un violet de nuit, une gaine noire au pied d'où sortent cinq fibres lumineuses en éventail, leurs pointes de lumière cyan, rose et or, un boîtier de raccordement à voyants à côté, un signal Wi-Fi en tête.",
   pourQui: "Installateurs de fibre optique, raccordement et câblage réseau, électriciens courant faible, installation de box",
   palette: { fond: "#170F2A", surface: "#22193A", texte: "#F0ECFA", primaire: "#7FE0F0", accent: "#F2A8D2", discret: "#B8B0D2" },
   polices: NETTES,

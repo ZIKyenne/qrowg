@@ -77,19 +77,6 @@ export function texteDeCompte(n: Compte, inconnu = "—"): string {
   return n === null ? inconnu : nombreFr(n)
 }
 
-/**
- * La précision sous « Pages créées » : ce que sont devenues ces pages.
- *
- * Trois cas, trois phrases vraies — et l'accord au pluriel fait une seule fois
- * (lib/chiffresLisibles).
- */
-export function phrasePubliees(publiees: Compte, total: Compte): string {
-  if (publiees === null) return "Publication inconnue"
-  if (publiees === 0) return total === 0 ? "Aucune page pour l'instant" : "Aucune publiée"
-  const debut = `${nombreFr(publiees)} publiée${publiees > 1 ? "s" : ""}`
-  return total === null ? debut : `${debut} sur ${nombreFr(total)}`
-}
-
 /** « 1 vue », « 2 vues », « — » : l'accord ne se réécrit pas à chaque ligne. */
 export function phraseVues(n: Compte): string {
   if (n === null) return "—"

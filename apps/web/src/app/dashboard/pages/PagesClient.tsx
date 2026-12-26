@@ -89,10 +89,8 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: isMobile ? "16px 16px 130px" : "24px 24px 48px" }}>
       <PageHeader kicker="Construire" title="Mes pages"
         sub="Vos pages, en ligne ou en brouillon — modifiez, partagez, ouvrez leur QR et leurs statistiques."
-        actions={<>
-          <ButtonLink href="/dashboard/templates" variant="secondary" size="sm">Partir d&apos;un modèle</ButtonLink>
-          <ButtonLink href="/dashboard/onboarding" size="sm">Créer une page</ButtonLink>
-        </>} />
+        // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
+        actions={<ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink>} />
 
       {pages.length === 0 ? (
         <section className="qd-carte" style={{ padding: "40px 20px", textAlign: "center" }}>

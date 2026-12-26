@@ -61,7 +61,7 @@ export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, 
             <span style={{ whiteSpace: "nowrap" }}><span aria-hidden>{saisie.length} / {LEGENDE_MAX}</span><span className="sr-only">{saisie.length} signes sur {LEGENDE_MAX}</span></span>
           </div>
           <div role="group" aria-label="Repartir d'une légende proposée" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>Modèle de légende :</span>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>Repartir de :</span>
             {/* v849 : le modèle en cours se voit (on cliquait à l'aveugle) ; modifiée à la main, aucun n'est coché. */}
             {departs.map(v => { const actif = saisie.trim() === v.texte.trim(); return <button key={v.id} type="button" data-variante={v.id} aria-pressed={actif} style={{ ...PASTILLE, ...(actif ? ACTIVE : {}) }} onClick={() => remplacer(v.texte)}>{actif ? "✓ " : ""}{v.nom}</button> })}
           </div>

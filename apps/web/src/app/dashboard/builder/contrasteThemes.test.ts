@@ -57,9 +57,9 @@ function themesDe(fichier: string, cleFond: string): Theme[] {
   return out
 }
 
-// `themesDePageSignature.ts` (v707a) : les thèmes « Signature QRowg » sortis d'editorPresets.ts — un registre
+// `themesDePageSignature{A..E}.ts` (v707a, découpé en cinq v868) : les thèmes « Signature QRowg » sortis d'editorPresets.ts — un registre
 // oublié ici sortirait de la règle sans bruit, puisque le compte d'editorPresets.ts restait au-dessus de 152.
-const REGISTRES: [string, string][] = [["page-templates.ts", "bg"], ["editorPresets.ts", "bg"], ["themesDePageSignature.ts", "bg"], ["templatesStudio.ts", "bg"]]
+const REGISTRES: [string, string][] = [["page-templates.ts", "bg"], ["editorPresets.ts", "bg"], ["themesDePageSignatureA.ts", "bg"], ["themesDePageSignatureB.ts", "bg"], ["themesDePageSignatureC.ts", "bg"], ["themesDePageSignatureD.ts", "bg"], ["themesDePageSignatureE.ts", "bg"], ["templatesStudio.ts", "bg"]]
 const TOUS = REGISTRES.flatMap(([f, k]) => themesDe(f, k))
 
 // ── Les thèmes de l'éditeur (point 6, lots 1 et 2 — 25 nov.) ──
@@ -143,7 +143,7 @@ describe("contraste des thèmes (WCAG AA, texte normal)", () => {
 
   it("les 152 thèmes de l'éditeur sont tous lus — aucun n'échappe à la règle", () => {
     // Un thème dont une couleur n'est pas en hex sortirait du compte sans bruit.
-    const editeur = [...themesDe("editorPresets.ts", "bg"), ...themesDe("themesDePageSignature.ts", "bg")]
+    const editeur = [...themesDe("editorPresets.ts", "bg"), ...themesDe("themesDePageSignatureA.ts", "bg"), ...themesDe("themesDePageSignatureB.ts", "bg"), ...themesDe("themesDePageSignatureC.ts", "bg"), ...themesDe("themesDePageSignatureD.ts", "bg"), ...themesDe("themesDePageSignatureE.ts", "bg")]
     expect(editeur.length).toBeGreaterThanOrEqual(152 + 24)
     // Chaque thème du registre de l'éditeur est lu ici : ni plus, ni moins.
     expect(editeur.length).toBe(Object.keys(PRESET_THEMES_LUS).length)

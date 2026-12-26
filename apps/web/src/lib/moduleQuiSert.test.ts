@@ -151,6 +151,7 @@ const DECLARES: Record<string, { etat: Etat; pourquoi: string; depuis: string }>
   "lib/styleQuiVise.ts": { etat: "garde", pourquoi: "le registre des sélecteurs CSS portés", depuis: "2026-12-01" },
   "lib/moduleQuiSert.ts": { etat: "garde", pourquoi: "ce registre-ci : le recensement des modules que personne n'appelle", depuis: "2026-12-02" },
   "lib/growth/prospectsFictifs.ts": { etat: "garde", pourquoi: "trois restaurants FICTIFS en domaines .test, pour développer la prospection sans toucher à personne — joués par les routes du harnais growth", depuis: "2026-12-02" },
+  "lib/studio/lexique.ts": { etat: "garde", pourquoi: "le lexique du Studio (mots retirés), lu par le banc lexique.test.ts qui les cherche dans l'interface", depuis: "2026-12-26" },
   "lib/accents.ts": { etat: "garde", pourquoi: "comparaison d'accents, utilisée par les bancs de recherche", depuis: "2026-12-02" },
   "app/dashboard/builder/blockContracts.ts": { etat: "garde", pourquoi: "les contrats de blocs, lus par les bancs de rendu", depuis: "2026-12-02" },
   "app/dashboard/builder/blockFixtures.ts": { etat: "garde", pourquoi: "les blocs d'exemple des bancs", depuis: "2026-12-02" },

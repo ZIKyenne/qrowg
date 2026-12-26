@@ -1464,9 +1464,9 @@ export default function ProfilePage() {
               /* Empty state */
               <div style={{ textAlign:"center" as const, padding:"20px 0" }}>
                 <TrendingUp size={28} color={MUTED} style={{ marginBottom:8 }}/>
-                <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune donnee</p>
-                <p style={{ color:MUTED, fontSize:11, margin:"0 0 12px" }}>Creez votre première page pour voir vos stats</p>
-                <a href="/dashboard" style={{ color:G, fontSize:11, display:"inline-block" }}>Créer une page</a>
+                <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune donnée</p>
+                <p style={{ color:MUTED, fontSize:11, margin:"0 0 12px" }}>Créez votre première page pour voir vos statistiques</p>
+                <a href="/dashboard/onboarding" style={{ color:G, fontSize:11, display:"inline-block" }}>Nouvelle page</a>
               </div>
             ) : (
               <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
