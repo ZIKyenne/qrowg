@@ -43,8 +43,8 @@ const MUTED = "var(--muted)"
 
 // 301/302 ne se distinguent plus par du vert/bleu mais par l'OR de sélection (301) vs neutre (302).
 const TYPE_CFG = {
-  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "301 Permanent",  desc: "Google reporte le référencement sur la nouvelle adresse" },
-  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "302 Temporaire", desc: "L'ancienne adresse garde son référencement" },
+  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "Définitive (301)",  desc: "Google reporte le référencement sur la nouvelle adresse" },
+  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "Temporaire (302)", desc: "L'ancienne adresse garde son référencement" },
 }
 
 export default function RedirectsPanel({ userDomains, initialRedirects }: Props) {
@@ -310,8 +310,9 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                   <div className="ligne-actions" style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
 
                     {/* Badge type */}
-                    <span style={{ flexShrink:0, padding:"3px 9px", background:typeCfg.bg, border:`1px solid ${typeCfg.border}`, borderRadius:7, color:typeCfg.color, fontSize:11, fontWeight:700 }}>
-                      {r.redirect_type}
+                    <span style={{ flexShrink:0, padding:"3px 9px", background:typeCfg.bg, border:`1px solid ${typeCfg.border}`, borderRadius:7, color:typeCfg.color, fontSize:11, fontWeight:700 }} title={`Code ${r.redirect_type}`}>
+                      {/* v923 : le mot, pas le code — l'aide plus bas dit « Définitive (301) / Temporaire (302) ». */}
+                      {r.redirect_type === 301 ? "Définitive" : "Temporaire"}
                     </span>
 
                     {/* Source → Destination */}
@@ -327,8 +328,8 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
 
                     {/* Stats */}
                     <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
-                      <MousePointerClick size={11} color={MUTED}/>
-                      <span style={{ color:MUTED, fontSize:11 }}>{r.hit_count}</span>
+                      <MousePointerClick size={11} color={MUTED} aria-hidden/>
+                      <span style={{ color:MUTED, fontSize:11 }}>{r.hit_count} {r.hit_count > 1 ? "clics" : "clic"}</span>
                     </div>
 
                     {/* Actions */}
