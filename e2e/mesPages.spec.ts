@@ -12,18 +12,17 @@ test.describe("Mes pages", () => {
     await expect(lignes).toHaveCount(3)
 
     // En ligne : Modifier, Ouvrir, Partager, QR, Stats, Imprimer.
-    // Téléphone : deux gestes visibles, le reste sous « Plus » (relevé du 16 nov.).
+    // Téléphone : deux gestes visibles (relevé du 16 nov.) ; ordinateur : quatre
+    // (v870). Le reste, dont Stats, sous « Plus », des deux côtés.
     const bar = lignes.filter({ hasText: "Carte du bar (démo)" })
-    if (info.project.name === "mobile") {
-      await expect(bar.getByRole("link", { name: /^Stats — / })).toHaveCount(0)
-      await expect(bar.getByRole("link", { name: /^Modifier — / })).toBeVisible()
-      await expect(bar.getByRole("link", { name: /^Ouvrir — / })).toBeVisible()
-      const plus = bar.getByRole("button", { name: /^Plus d'actions — / })
-      await expect(plus).toHaveAttribute("aria-expanded", "false")
-      await page.screenshot({ path: `test-results/mes-pages-replie.png` })
-      await plus.click()
-      await expect(bar.getByRole("button", { name: /^Moins d'actions — / })).toHaveAttribute("aria-expanded", "true")
-    }
+    await expect(bar.getByRole("link", { name: /^Stats — / })).toHaveCount(0)
+    await expect(bar.getByRole("link", { name: /^Modifier — / })).toBeVisible()
+    await expect(bar.getByRole("link", { name: /^Ouvrir — / })).toBeVisible()
+    const plus = bar.getByRole("button", { name: /^Plus d'actions — / })
+    await expect(plus).toHaveAttribute("aria-expanded", "false")
+    await page.screenshot({ path: `test-results/mes-pages-replie-${info.project.name}.png` })
+    await plus.click()
+    await expect(bar.getByRole("button", { name: /^Moins d'actions — / })).toHaveAttribute("aria-expanded", "true")
     for (const n of ["Modifier", "Ouvrir", "Partager", "QR", "Stats", "Imprimer"]) {
       await expect(bar.getByRole(n === "Partager" ? "button" : "link", { name: new RegExp(`^${n} — `) })).toBeVisible()
     }
@@ -84,8 +83,9 @@ test.describe("Mes pages — pause et réactivation", () => {
     await expect(avis.getByText("En ligne", { exact: true })).toBeVisible()
     await page.screenshot({ path: `test-results/mes-pages-reactivee-${info.project.name}.png` })
 
-    // Remettre en pause : confirmé, sous « Plus » sur téléphone.
-    if (info.project.name === "mobile") await avis.getByRole("button", { name: /^Plus d'actions — / }).click()
+    // Remettre en pause : confirmé, sous « Plus » (téléphone et, depuis v870, ordinateur).
+    const plusAvis = avis.getByRole("button", { name: /^Plus d'actions — / })
+    if (await plusAvis.count()) await plusAvis.click()
     await avis.getByRole("button", { name: /^Mettre en pause — / }).click()
     await expect(page.getByText("Le code imprimé reste valable")).toBeVisible()
     await page.getByRole("button", { name: "Mettre en pause", exact: true }).click()
