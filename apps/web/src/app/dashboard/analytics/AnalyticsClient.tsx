@@ -353,8 +353,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                 {(() => {
                   const advice = conseilLecture(story.evenements, { heurePic: story.peakHour, sourcePrincipale: story.topSource })
                   return advice ? (
-                    <p style={{ display: "flex", alignItems: "baseline", gap: 7, color: "var(--accent)", fontSize: 13, fontWeight: 600, margin: "9px 0 0", lineHeight: 1.5 }}>
-                      <Lightbulb size={13} style={{ flexShrink: 0 }} /> {advice}
+                    <p style={{ display: "flex", alignItems: "baseline", gap: 7, color: "var(--ink)", fontSize: 13.5, fontWeight: 500, margin: "9px 0 0", lineHeight: 1.5 }}>
+                      <Lightbulb size={13} style={{ flexShrink: 0, color: "var(--muted)" }} /> {advice}
                     </p>
                   ) : null
                 })()}
@@ -379,7 +379,6 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             en vue pour le chiffre le moins utile. Masqué sans données (audit #04). */}
         {!noData && tab === "overview" && (
           <p data-en-direct className="az" style={{ animationDelay: "60ms", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", margin: "0 0 12px", padding: "10px 16px", borderRadius: 12, background: "var(--surface)", border: "1px solid var(--line)", color: "var(--muted)", fontSize: 13.5, lineHeight: 1.5 }}>
-            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--success)", flexShrink: 0, animation: live.active ? "ring 1.6s infinite" : "mo-pulse 2s infinite" }} />
             <span>
               Aujourd&apos;hui : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{pluriel(live.todayN, "visite")}</strong>
               <span style={{ color: MUTED }}> (un même client n&apos;est compté qu&apos;une fois)</span>

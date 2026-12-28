@@ -563,11 +563,11 @@ export default function DashboardClient({
           <Printer size={18} strokeWidth={1.6} />
         </span>
         <div style={{ flex: 1, minWidth: 180 }}>
-          <p style={{ color: "var(--qd-ink)", fontSize: 15, fontWeight: 600, margin: 0 }}>Donnez vie à vos QR codes</p>
-          <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>Créez un support prêt à imprimer.</p>
+          <p style={{ color: "var(--qd-ink)", fontSize: 15, fontWeight: 600, margin: 0 }}>Imprimer vos QR codes</p>
+          <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>Chevalet de table, affiche ou autocollant, au bon format.</p>
         </div>
         <Link href="/dashboard/print-studio" className="da-btn-ghost da-btn-ghost--sm qd-btn" style={{ flexShrink: 0, width: isMobile ? "100%" : "auto", justifyContent: "center" }}>
-          <span>Créer un support</span>
+          <span>Imprimer</span>
         </Link>
       </section>
 
