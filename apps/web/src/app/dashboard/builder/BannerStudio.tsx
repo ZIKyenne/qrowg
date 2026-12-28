@@ -466,7 +466,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         {(parseFloat(c.overlay_opacity || "0") > 0) && (
           <div>
             <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" }}>
-              {["normal", "multiply", "screen", "overlay", "soft-light", "color-burn", "darken", "lighten"].map(m => <option key={m} value={m}>{m}</option>)}
+              {([["normal", "Normal"], ["multiply", "Produit"], ["screen", "Superposition claire"], ["overlay", "Incrustation"], ["soft-light", "Lumière douce"], ["color-burn", "Densité couleur"], ["darken", "Assombrir"], ["lighten", "Éclaircir"]] as const).map(([m, nom]) => <option key={m} value={m}>{nom}</option>)}
             </select>}</Reglage>
           </div>
         )}

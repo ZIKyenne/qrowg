@@ -8,7 +8,10 @@
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useMemo, useState, useCallback, useEffect, type ReactNode } from "react"
-import { type Block } from "./types"
+import { type Block, BLOCK_CATEGORIES } from "./types"
+
+/** « info » -> « Infos » : l'identifiant de catégorie n'est pas un libellé. */
+const nomDeCategorie = (id?: string) => BLOCK_CATEGORIES.find(c => c.id === id)?.label ?? ""
 import { BLOCK_DEFS } from "./blockDefs"
 import { BUILDER_UI } from "./builderUi"
 import {
@@ -136,10 +139,10 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
       {/* HEADER (§10) */}
       <div style={{ flexShrink: 0, padding: mobile ? "calc(env(safe-area-inset-top) + 10px) 12px 10px" : "12px 12px 8px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, background: (def?.color ?? "#C9A84C") + "18", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: def?.color ?? "#C9A84C" }}><IconeDeBloc glyphe={def?.icon} taille={17} /></span>
+          <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--ink)" }}><IconeDeBloc glyphe={def?.icon} taille={17} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{clearLabel(block.type)}</p>
-            <p style={{ margin: 0, fontSize: 11.5, color: MUTED }}>{mode === "advanced" ? `${def?.category} · ${block.type}` : def?.category}</p>
+            <p style={{ margin: 0, fontSize: 11.5, color: MUTED }}>{mode === "advanced" ? `${nomDeCategorie(def?.category)} · ${block.type}` : nomDeCategorie(def?.category)}</p>
           </div>
           {onRequestClose && (
             <button type="button" onClick={onRequestClose} aria-label="Fermer les réglages"

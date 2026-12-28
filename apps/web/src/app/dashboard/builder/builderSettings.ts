@@ -176,7 +176,7 @@ export function blockStateBadges(block: Block, ctx: BlockStateContext = {}): Blo
   if (block.draft) badges.push({ id: "draft", label: "Brouillon", tone: "warning" })
   if (ctx.isEmpty) badges.push({ id: "empty", label: "Vide — invisible en ligne", tone: "warning" })
   if (ctx.isPremium) badges.push({ id: "premium", label: "Premium", tone: "accent" })
-  if (badges.length === 0) badges.push({ id: "visible", label: "Visible", tone: "success" })
+  if (badges.length === 0) badges.push({ id: "visible", label: "Visible", tone: "neutral" })
   return badges.slice(0, ctx.max ?? 3)
 }
 

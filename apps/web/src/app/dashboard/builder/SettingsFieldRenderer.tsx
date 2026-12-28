@@ -3,7 +3,7 @@
 // pilotes (tous leurs champs sont des types de base). A11y : chaque champ a un <label htmlFor>
 // (jamais décrit uniquement par un placeholder). Aucune dépendance Supabase.
 
-import type { BlockField } from "./types"
+import { optionLabel, type BlockField } from "./types"
 import { BUILDER_UI } from "./builderUi"
 
 const MUTED = BUILDER_UI.text.muted
@@ -41,7 +41,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
                 onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), resize: "vertical", minHeight: mobile ? 90 : 70 }} />
             ) : f.type === "select" ? (
               <select id={id} value={val} onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), cursor: "pointer", minHeight: mobile ? 46 : undefined }}>
-                {(f.options ?? []).map(o => <option key={o} value={o}>{o}</option>)}
+                {(f.options ?? []).map(o => <option key={o} value={o}>{optionLabel(o)}</option>)}
               </select>
             ) : f.type === "color" ? (
               <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
