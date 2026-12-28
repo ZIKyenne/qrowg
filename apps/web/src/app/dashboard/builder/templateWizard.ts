@@ -337,6 +337,8 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
       for (const [key, v] of Object.entries(map)) {
         if (!v) continue
         const sample = txt(c[key])
+        // v939 : un badge que le modèle n'affiche pas n'est pas une question (il en ajoutait une à presque tous).
+        if (v === "badge" && !filled(sample)) continue
         if (isPlaceholderUrl(sample) && SHARED_STEPS[v].kind === "url") { pushShared(v, idx, ""); continue }
         pushShared(v, idx, sample)
       }

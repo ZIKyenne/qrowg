@@ -288,3 +288,12 @@ describe("un lien d'appel reçoit le vrai numéro (v938)", () => {
     expect(applyAnswers(blocs, {})[1].content.cta_url).toBe("tel:0611111111")
   })
 })
+
+describe("badge (v939)", () => {
+  it("un modèle sans badge ne le demande pas ; un modèle avec badge le demande", () => {
+    const sans = buildWizard([{ type: "profile", content: { name: "Démo", bio: "Bonjour" } }]).steps.flatMap(idsDeLEtape)
+    expect(sans).not.toContain("badge")
+    const avec = buildWizard([{ type: "profile", content: { name: "Démo", badge: "Fait maison" } }]).steps.flatMap(idsDeLEtape)
+    expect(avec).toContain("badge")
+  })
+})
