@@ -5,6 +5,7 @@
 // (favoris, récents) + les callbacks (ajout, favori) de la coquille — AUCUNE logique métier
 // dupliquée (§24). Rendu derrière le flag BUILDER_REDESIGN ou dans le harness. Desktop + mobile.
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { Button } from "@/components/ui/Button"
 import { useMemo, useRef, useState, useCallback, useEffect } from "react"
@@ -159,7 +160,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
         style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "0 12px 10px", scrollbarWidth: "none" as const }}>
         {quickTabs.filter(t => t.show).map(t => tabBtn(t.id, t.label))}
         <span aria-hidden="true" style={{ width: 1, background: "rgba(255,255,255,0.1)", flexShrink: 0, margin: "2px 2px" }} />
-        {cats.map(c => tabBtn(c.id, `${c.icon} ${c.label}`, c.count))}
+        {cats.map(c => tabBtn(c.id, c.label, c.count))}
       </div>
 
       {/* GRILLE */}
@@ -179,7 +180,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
             <p style={{ margin: "0 0 14px", fontSize: 12 }}>Essayez un autre mot, ou parcourez une catégorie proche.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginBottom: 14 }}>
               {nearbyCategories(items, query || "blocs").map(c => (
-                <Button key={c.id} type="button" onClick={() => { setQuery(""); setTab(c.id) }} variant="ghost" size="sm">{c.icon} {c.label}</Button>
+                <Button key={c.id} type="button" onClick={() => { setQuery(""); setTab(c.id) }} variant="ghost" size="sm"><IconeDeBloc glyphe={c.icon} taille={14} /> {c.label}</Button>
               ))}
             </div>
             {query && (
@@ -194,7 +195,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
         <div data-testid="library-detail" ref={refDetail} {...propsDetail} aria-label={`Détails du bloc ${detailItem.title}`}
           style={{ position: "absolute", inset: 0, zIndex: 10, background: "rgba(8,8,8,0.92)", backdropFilter: "blur(3px)", display: "flex", flexDirection: "column", padding: mobile ? "calc(env(safe-area-inset-top) + 16px) 16px" : 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-            <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 11, background: detailItem.color + "1c", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>{detailItem.icon}</span>
+            <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 11, background: detailItem.color + "1c", display: "flex", alignItems: "center", justifyContent: "center", color: detailItem.color }}><IconeDeBloc glyphe={detailItem.icon} taille={22} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--ink, var(--ink))" }}>{detailItem.title}</p>
               <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{detailItem.categoryLabel}{detailItem.isPremium ? " · Avancé" : ""}</p>

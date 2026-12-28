@@ -4,6 +4,7 @@
 // Récents, Favoris, catégories en accordéon et modèles par métier.
 // Rendu déplacé à l'identique. Aucun état propre : la catégorie active, la
 // recherche, les favoris et les actions restent ceux de l'éditeur.
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import React from "react"
 import { Button } from "@/components/ui/Button"
 import { ChevronDown, Sparkles } from "lucide-react"
@@ -71,7 +72,7 @@ export function ListeDeLaBibliotheque({
             {(groupedResults||[]).map(({ cat, blocks: catBlocks }) => (
               <div key={cat.id} style={{ marginBottom: 4 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 6px 3px" }}>
-                  <span style={{ fontSize: 11 }}>{cat.icon}</span>
+                  <IconeDeBloc glyphe={cat.icon} taille={13} />
                   <span style={{ color: cat.color, fontSize: 13, fontWeight: 700 }}>{cat.label}</span>
                   <span style={{ color: MUTED, fontSize: 11 }}>·{catBlocks.length}</span>
                 </div>
@@ -81,7 +82,7 @@ export function ListeDeLaBibliotheque({
                     onFocus={e => showPopover(type, e)} onBlur={hidePopover}
                     onMouseEnter={e => { e.currentTarget.style.background = "var(--surface)"; e.currentTarget.style.color = "var(--ink)"; showPopover(type, e) }}
                     onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = MUTED; hidePopover() }}>
-                    <div style={{ width: 26, height: 26, borderRadius: 6, background: "var(--surface-2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, flexShrink: 0 }}>{def.icon}</div>
+                    <div style={{ width: 26, height: 26, borderRadius: 6, background: "var(--surface-2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ margin: 0, fontSize: 11, fontWeight: 600, color: "inherit", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{hlText(def.label, search)}</p>
                       <p style={{ ...styleDeDescription(), color: MUTED }}>{hlText(def.description, search)}</p>
@@ -101,7 +102,7 @@ export function ListeDeLaBibliotheque({
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--surface)"; el.style.color = "var(--ink)" }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>{def.icon}</div>
+                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2 }}>{def.label}</p>
                   <p style={{ ...styleDeDescription(), color: MUTED }}>{def.description}</p>
@@ -121,7 +122,7 @@ export function ListeDeLaBibliotheque({
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--action)10"; el.style.color = "var(--ink)" }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>{def.icon}</div>
+                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2 }}>{def.label}</p>
                   <p style={{ ...styleDeDescription(), color: MUTED }}>{def.description}</p>
@@ -141,7 +142,7 @@ export function ListeDeLaBibliotheque({
                 style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.background = "#FFD70010"; el.style.color = "var(--ink)" }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>{def.icon}</div>
+                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2 }}>{def.label}</p>
                   <p style={{ ...styleDeDescription(), color: MUTED }}>{def.description}</p>
@@ -178,7 +179,7 @@ export function ListeDeLaBibliotheque({
                       onFocus={e => showPopover(type, e)} onBlur={hidePopover}
                       onMouseEnter={e => { const el = e.currentTarget; el.style.background = "var(--surface)"; el.style.color = "var(--ink)"; el.style.borderColor = "var(--line-strong)"; const star = el.querySelector(".fav-star") as HTMLElement; if(star && !isFav(type)) star.style.opacity = "0.5"; showPopover(type, e) }}
                       onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED; el.style.borderColor = "transparent"; const star = el.querySelector(".fav-star") as HTMLElement; if(star && !isFav(type)) star.style.opacity = "0"; hidePopover() }}>
-                      <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>{def.icon}</div>
+                      <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={14} /></div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
                           <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{def.label}</p>
@@ -200,7 +201,7 @@ export function ListeDeLaBibliotheque({
                     <div>
                       <button onClick={() => toggleCat(activeCategory)}
                         style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "7px 9px 6px", background: "transparent", border: "none", borderBottom: `1px solid rgba(255,255,255,0.05)`, cursor: "pointer", marginBottom: collapsed ? 0 : 4 }}>
-                        <span style={{ fontSize: 13 }}>{cat.icon}</span>
+                        <IconeDeBloc glyphe={cat.icon} taille={13} />
                         <span style={{ color: cat.color, fontSize: 13, fontWeight: 700, flex: 1, textAlign: "left" as const }}>{cat.label}</span>
                         <span style={{ color: MUTED, fontSize: 11, marginRight: 4 }}>{catBlocks.length}</span>
                         <span style={{ color: MUTED, fontSize: 11, display: "inline-block", transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▾</span>

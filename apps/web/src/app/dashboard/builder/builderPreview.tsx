@@ -1,5 +1,5 @@
 "use client"
-
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { type Block, type PageTheme } from "./types"
 import { BLOCK_DEFS } from "./blockDefs"
 import { boutonsSansLien, mentionBoutonSansLien } from "./boutonSansLien"
@@ -38,6 +38,6 @@ import { resolveEditorBlock } from "./shared-renderer/editorRegistry"
     // Un type inconnu du registre (donnée ancienne) : son icône et son nom, pour
     // que le commerçant le retrouve et le retire — jamais un cadre muet.
     const def = BLOCK_DEFS[block.type]
-    return <div style={{ padding: "12px 16px", textAlign: "center", ...s }}><span style={{ fontSize: 22 }}>{def?.icon||"📦"}</span><p style={{ color: muted, fontSize: 11, margin: "5px 0 0" }}>{def?.label||block.type}</p></div>
+    return <div style={{ padding: "12px 16px", textAlign: "center", ...s }}><span style={{ display: "inline-flex", color: muted }}><IconeDeBloc glyphe={def?.icon || "📦"} taille={22} /></span><p style={{ color: muted, fontSize: 11, margin: "5px 0 0" }}>{def?.label||block.type}</p></div>
   }
 

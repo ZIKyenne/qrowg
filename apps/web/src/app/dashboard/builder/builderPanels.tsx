@@ -1,4 +1,5 @@
 "use client"
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { ButtonLink, Button } from "@/components/ui/Button"
 
@@ -1403,7 +1404,7 @@ Tiramisu;6,50€;Fait maison`
               {PRESET_CATEGORIES.map(cat => (
                 <button key={cat.id} onClick={() => setActiveCat(cat.id)}
                   style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 10px", background: activeCat===cat.id ? cat.color+"20" : "rgba(255,255,255,0.04)", border: `1px solid ${activeCat===cat.id ? cat.color+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 20, minHeight: 32, color: activeCat===cat.id ? cat.color : MUTED, fontSize: 11.5, fontWeight: activeCat===cat.id ? 700 : 400, cursor: "pointer", transition: "all 0.15s" }}>
-                  <span>{cat.icon}</span><span style={{ marginLeft: 3 }}>{cat.label}</span>
+                  <IconeDeBloc glyphe={cat.icon} taille={13} /><span style={{ marginLeft: 3 }}>{cat.label}</span>
                 </button>
               ))}
             </div>
@@ -1776,7 +1777,7 @@ Tiramisu;6,50€;Fait maison`
                       {PATTERNS_LIST.map(p => (
                         <button key={p.id} onClick={() => { setPatternType(p.id); onThemeChange({...theme, bgPattern: p.id} as any) }}
                           style={{ padding: "8px 4px", background: patternType===p.id ? G+"15" : "rgba(255,255,255,0.03)", border: `1.5px solid ${patternType===p.id ? G+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: patternType===p.id ? G : MUTED, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
-                          <span style={{ fontSize: 16 }}>{p.icon}</span>
+                          <IconeDeBloc glyphe={p.icon} taille={16} />
                           <span>{p.label}</span>
                         </button>
                       ))}

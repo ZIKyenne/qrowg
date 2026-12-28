@@ -1,5 +1,6 @@
 // TemplatePreviewModal.tsx — Preview d'un template dans une simulation iPhone
 "use client"
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { Icone, ICONES } from "@/components/ui/Icone"
 import { Suspense, useEffect, useRef } from "react"
 import { X, ArrowRight, Lock, Check, Layers, Clock, Sparkles } from "lucide-react"
@@ -110,7 +111,7 @@ export function BlockPreview({ block, theme, dayMode }: { block: Block; theme: P
  *  le catalogue chargé à la demande (voir defsALaDemande). */
 function BlocSansRendu({ type, style, muted }: { type: string; style: React.CSSProperties; muted: string }) {
   const def = useCatalogueDesBlocs()?.[type]
-  return <div style={{ padding: "12px 16px", textAlign: "center", ...style }}><span style={{ fontSize: 22 }}>{def?.icon||"📦"}</span><p style={{ color: muted, fontSize: 11, margin: "5px 0 0" }}>{def?.label||type}</p></div>
+  return <div style={{ padding: "12px 16px", textAlign: "center", ...style }}><span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon || "📦"} taille={22} /></span><p style={{ color: muted, fontSize: 11, margin: "5px 0 0" }}>{def?.label||type}</p></div>
 }
 
 // ── Props ────────────────────────────────────────────────────────────────────
@@ -382,7 +383,7 @@ export default function TemplatePreviewModal({
                 return (
                   <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 8 }}>
                     <Check size={10} color={template.color} />
-                    <span style={{ fontSize: 14 }}>{def?.icon || "📦"}</span>
+                    <span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon || "📦"} taille={14} /></span>
                     <span style={{ color: "#F5F0E8", fontSize: 11, fontWeight: 500, flex: 1 }}>{def?.label || block.type}</span>
                     <span style={{ color: MUTED, fontSize: 11, opacity: 0.6 }}>{i + 1}</span>
                   </div>

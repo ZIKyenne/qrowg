@@ -3,6 +3,7 @@
 // coquille legacy) — l'action « Ajouter » et le bouton favori sont des boutons FRÈRES. Cibles
 // tactiles ≥ 44 px sur mobile. Tokenisé (pas de hover requis pour agir).
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { astuceAffichee, type BlockLibraryItem } from "./builderLibrary"
 import { BUILDER_UI } from "./builderUi"
 import { styleDeDescription } from "./descriptionQuiTient"
@@ -45,7 +46,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
           padding: mobile ? "12px 46px 12px 12px" : "10px 40px 10px 11px", width: "100%", minHeight: tap + 12,
         }}
       >
-        <span aria-hidden="true" style={{ width: mobile ? 40 : 32, height: mobile ? 40 : 32, borderRadius: 9, background: item.color + "18", display: "flex", alignItems: "center", justifyContent: "center", fontSize: mobile ? 19 : 16, flexShrink: 0 }}>{item.icon}</span>
+        <span aria-hidden="true" style={{ width: mobile ? 40 : 32, height: mobile ? 40 : 32, borderRadius: 9, background: item.color + "18", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: item.color }}><IconeDeBloc glyphe={item.icon} taille={mobile ? 19 : 16} /></span>
         <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
             <span style={{ fontSize: mobile ? 14 : 12.5, fontWeight: 700, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.title}</span>

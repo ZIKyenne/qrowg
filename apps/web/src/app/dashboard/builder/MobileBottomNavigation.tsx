@@ -2,6 +2,7 @@
 // icône + libellé, état actif, badge optionnel, safe area basse, variante compacte (paysage).
 // A11y : role=tablist, aria-selected, cibles ≥ 44 px.
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { MOBILE_BOTTOM_NAV, type MobileBuilderTab } from "./builderMobile"
 import { BUILDER_UI } from "./builderUi"
 
@@ -26,7 +27,7 @@ export function MobileBottomNavigation({ active, onSelect, compact, badges }: Mo
           <button key={item.id} type="button" role="tab" aria-selected={on} data-nav={item.id}
             onClick={() => onSelect(item.id)}
             style={{ position: "relative", flex: 1, minHeight: compact ? 46 : 54, display: "flex", flexDirection: compact ? "row" : "column", alignItems: "center", justifyContent: "center", gap: compact ? 6 : 3, padding: "6px 4px", background: on ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "transparent", border: "none", borderTop: `3px solid ${on ? "var(--accent)" : "transparent"}`, color: on ? "var(--accent)" : MUTED, fontSize: compact ? 12 : 11, fontWeight: on ? 800 : 500, cursor: "pointer" }}>
-            <span aria-hidden="true" style={{ fontSize: compact ? 15 : 17 }}>{item.icon}</span>
+            <span aria-hidden="true" style={{ display: "inline-flex" }}><IconeDeBloc glyphe={item.icon} taille={compact ? 16 : 18} /></span>
             <span>{item.label}</span>
             {badge === "error" && <span aria-label="erreur" style={{ position: "absolute", top: 6, right: "50%", marginRight: -22, width: 8, height: 8, borderRadius: "50%", background: "var(--danger)" }} />}
             {typeof badge === "number" && badge > 0 && <span style={{ position: "absolute", top: 4, right: "50%", marginRight: -24, background: "var(--accent)", color: "var(--ink-on-accent)", borderRadius: 8, minWidth: 15, height: 15, padding: "0 4px", fontSize: 11.5, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{badge}</span>}

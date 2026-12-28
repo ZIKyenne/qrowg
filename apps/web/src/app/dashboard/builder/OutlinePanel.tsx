@@ -7,6 +7,7 @@
 // panneau gauche (intriqué, non vérifiable à l'aveugle) — une version dockée pourra
 // suivre avec QA visuelle.
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { Modal } from "@/components/ui/Modal"
 import { ChevronUp, ChevronDown, Lock, EyeOff, Pencil } from "lucide-react"
 import type { Block } from "./types"
@@ -56,7 +57,7 @@ export function OutlinePanel({ open, onClose, blocks, blockDefs, onSelect, onMov
                 <span style={{ width: 20, textAlign: "center", flexShrink: 0, color: MUTED, fontSize: 11.5, fontWeight: 700 }}>{i + 1}</span>
                 <button type="button" onClick={() => onSelect(b.id)} title="Aller à ce bloc"
                   style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", color: "var(--ink)", textAlign: "left", padding: 0 }}>
-                  <span style={{ fontSize: 14, flexShrink: 0 }}>{def?.icon}</span>
+                  <span style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe={def?.icon} taille={14} /></span>
                   <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 13 }}>{name}</span>
                   {b.draft && <Pencil size={12} color="var(--warning)" aria-label="Brouillon" />}
                   {b.locked && <Lock size={12} color="var(--muted)" aria-label="Verrouillé" />}

@@ -6,6 +6,7 @@
 // + AJOUTER UN BLOC (réutilise le moteur pur builderSearch.scoreBlock). Navigation
 // clavier ↑/↓ + Entrée. Standard Notion/Figma/Linear.
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useMemo, useState, useEffect, useRef, type ReactNode } from "react"
 import { Modal } from "@/components/ui/Modal"
 import { scoreBlock, type SearchableDef } from "./builderSearch"
@@ -111,7 +112,7 @@ export function CommandPalette({ open, onClose, commands, blockDefs, onInsertBlo
         color: "var(--ink)", fontSize: 13.5,
       }}
     >
-      <span style={{ width: 20, textAlign: "center", flexShrink: 0, fontSize: 14 }}>{item.icon}</span>
+      <span style={{ width: 20, display: "inline-flex", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={item.icon} taille={15} /></span>
       <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>
       {item.hint && <span style={{ flexShrink: 0, color: i === active ? G : MUTED, fontSize: 11, fontWeight: 600 }}>{item.hint}</span>}
     </button>

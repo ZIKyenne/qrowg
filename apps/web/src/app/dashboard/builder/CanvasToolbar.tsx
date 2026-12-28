@@ -2,6 +2,7 @@
 // Sélecteur d'appareil, orientation, zoom (−/valeur/+/ajuster/100 %), centrer, mode aperçu, plein écran.
 // A11y : boutons nommés, aria-pressed, valeur de zoom annoncée (aria-live).
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import type { CanvasDevice, CanvasOrientation, CanvasMode } from "./builderCanvas"
 import { DEVICE_LABEL, zoomPercent } from "./builderCanvas"
 import { BUILDER_UI } from "./builderUi"
@@ -55,7 +56,7 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
         {DEVICES.map(d => (
           <button key={d.id} type="button" data-device={d.id} aria-pressed={p.device === d.id}
             aria-label={DEVICE_LABEL[d.id]} title={DEVICE_LABEL[d.id]} onClick={() => p.onDevice(d.id)} style={seg(p.device === d.id)}>
-            <span aria-hidden="true">{d.icon}</span>
+            <IconeDeBloc glyphe={d.icon} taille={15} />
           </button>
         ))}
       </div>

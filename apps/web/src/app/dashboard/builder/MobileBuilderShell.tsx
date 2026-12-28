@@ -6,6 +6,7 @@
 // Gère l'état sheet (builderMobile), le clavier (Visual Viewport), le paysage/tablette et le retour
 // arrière. Rendu derrière BUILDER_REDESIGN ou dans le harness. Ne duplique aucune logique métier.
 
+import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useEffect, useMemo, useState, useCallback, type ReactNode } from "react"
 import { BUILDER_UI } from "./builderUi"
 import {
@@ -224,7 +225,7 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
                     <span style={{ width: 22, textAlign: "center", color: MUTED, fontSize: 11.5, fontWeight: 700 }}>{idx + 1}</span>
                     <button type="button" data-structure-select={b.id} onClick={() => selectAndEdit(b.id)}
                       style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", color: "var(--ink, var(--ink))", textAlign: "left", padding: 0, minHeight: 40 }}>
-                      <span aria-hidden="true" style={{ fontSize: 15 }}>{def?.icon}</span>
+                      <span aria-hidden="true" style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon} taille={15} /></span>
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 13.5 }}>{def?.label ?? b.type}</span>
                       {b.draft && <span aria-label="Brouillon" style={{ fontSize: 11 }}>✏</span>}
                       {b.locked && <span aria-label="Verrouillé" style={{ fontSize: 11 }}>🔒</span>}
