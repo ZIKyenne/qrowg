@@ -134,8 +134,8 @@ import {
   Wifi,
   Wine,
   Zap,
-  type LucideIcon,
 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
 const SANS_VARIANTE = /\uFE0F/g

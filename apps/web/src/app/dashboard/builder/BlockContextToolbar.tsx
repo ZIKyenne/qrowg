@@ -6,7 +6,8 @@
 import { blockContextActions, type BlockActionId } from "./builderUx"
 import type { Block } from "./types"
 import { BUILDER_UI } from "./builderUi"
-import { ArrowUp, ArrowDown, Copy, Eye, Lock, Pencil, RotateCcw, Paintbrush, Settings, Trash2, type LucideIcon } from "lucide-react"
+import { ArrowUp, ArrowDown, Copy, Eye, Lock, Pencil, RotateCcw, Paintbrush, Settings, Trash2 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 const MUTED = BUILDER_UI.text.muted
 

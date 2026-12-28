@@ -15,6 +15,8 @@
 //
 // Aucune dépendance React/Supabase : entièrement testable.
 
+import { lienTelephone } from "@/lib/lienDeContact"
+
 export type WizardBlock = { type: string; content: Record<string, any> }
 
 export type StepGroup = "identite" | "contact" | "horaires" | "contenu" | "reseaux"
@@ -523,8 +525,7 @@ export function applyAnswers(blocks: WizardBlock[], answers: Record<string, stri
     if ("phone" in answers) {
       for (const [k, v] of Object.entries(blocks[idx].content || {})) {
         if (typeof v === "string" && /^tel:/i.test(v.trim())) {
-          const n = answers.phone.replace(/\s+/g, "")
-          b.content[k] = n ? `tel:${n}` : ""
+          b.content[k] = lienTelephone(answers.phone)
         }
       }
     }

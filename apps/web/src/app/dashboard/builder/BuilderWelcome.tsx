@@ -8,7 +8,8 @@
 import { useDialogue } from "@/components/ui/useDialogue"
 import { Button } from "@/components/ui/Button"
 import { useCallback, useEffect, useState, type CSSProperties } from "react"
-import { Pencil, Plus, Send, type LucideIcon } from "lucide-react"
+import { Pencil, Plus, Send } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 
 const KEY = "qrfolio_builder_coach_done"

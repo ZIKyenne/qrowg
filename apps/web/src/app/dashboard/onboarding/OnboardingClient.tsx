@@ -9,7 +9,8 @@ import { messageApresCreation, qrVisitable } from "@/lib/qrEnBrouillon"
 import { useToast } from "@/components/Toast"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, UtensilsCrossed, CalendarDays, Star, Megaphone, Phone, Mail, Link2, ShoppingBag, Image as ImageIcon, Martini, Scissors, Hammer, Brush, Briefcase, Circle, type LucideIcon } from "lucide-react"
+import { ArrowLeft, UtensilsCrossed, CalendarDays, Star, Megaphone, Phone, Mail, Link2, ShoppingBag, Image as ImageIcon, Martini, Scissors, Hammer, Brush, Briefcase, Circle } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 // 28 décembre : les cartes portaient des émojis (🍽️ 📅 ⭐…), qui rendaient
 // l'écran enfantin et différent sur chaque téléphone. Une icône au trait, de la
