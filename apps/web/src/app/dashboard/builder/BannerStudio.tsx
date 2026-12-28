@@ -125,14 +125,14 @@ function ColorStudio({ label, value, fallback, onChange }: { label: string; valu
       {open && (
         <div style={{ marginTop: 8, background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: 10, display: "flex", flexDirection: "column", gap: 8 }}>
           <div>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", textTransform: "uppercase", letterSpacing: 1 }}>Palette</p>
+            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", fontWeight: 600 }}>Palette</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
               {PALETTE.map(col => <button key={col} onClick={() => commit(col)} title={col} style={{ width: 22, height: 22, borderRadius: 6, background: col, border: (value || "").toLowerCase() === col.toLowerCase() ? `2px solid ${G}` : "1px solid rgba(255,255,255,0.12)", cursor: "pointer" }} />)}
             </div>
           </div>
           {recent.length > 0 && (
             <div>
-              <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", textTransform: "uppercase", letterSpacing: 1 }}>Récentes</p>
+              <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", fontWeight: 600 }}>Récentes</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                 {recent.map(col => <button key={col} onClick={() => commit(col)} title={col} style={{ width: 22, height: 22, borderRadius: 6, background: col, border: "1px solid rgba(255,255,255,0.12)", cursor: "pointer" }} />)}
               </div>
@@ -179,7 +179,7 @@ function CropEditor({ content, set, onClose }: { content: Record<string, any>; s
       <div onClick={e => e.stopPropagation()} style={{ background: "#111009", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 16, padding: 18, width: 340, maxWidth: "100%", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
           <Crop size={16} color={G} />
-          <span style={{ color: G, fontSize: 13, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", flex: 1 }}>Recadrage</span>
+          <span style={{ color: G, fontSize: 14, fontWeight: 650, flex: 1 }}>Recadrage</span>
           <button onClick={onClose} aria-label="Fermer" style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, display: "flex" }}><X size={17} /></button>
         </div>
         {/* Zone draggable */}
@@ -277,7 +277,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
           <span style={{ display: "flex", color: G }}><Wand2 size={16} /></span>
           <div style={{ flex: 1 }}>
-            <p style={{ color: G, fontSize: 12.5, fontWeight: 800, letterSpacing: 0.5, margin: 0, textTransform: "uppercase" }}>Banner Studio</p>
+            <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 650, margin: 0 }}>Bannière</p>
             <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0" }}>{typeLabel} · {heightPx}px · {animLabel}</p>
           </div>
           {/* aperçu miniature live */}
@@ -370,7 +370,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <PositionGrid value={c.text_position || "bottom-left"} onChange={v => set("text_position", v)} />
         <div>
           <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Ombre du bloc</label>
-          <Segmented value={c.block_shadow || "none"} onChange={v => set("block_shadow", v)} options={[{ key: "none", label: "Aucune" }, { key: "soft", label: "Douce" }, { key: "strong", label: "Forte" }, { key: "glow", label: "Glow" }]} />
+          <Segmented value={c.block_shadow || "none"} onChange={v => set("block_shadow", v)} options={[{ key: "none", label: "Aucune" }, { key: "soft", label: "Douce" }, { key: "strong", label: "Forte" }, { key: "glow", label: "Lueur" }]} />
         </div>
         <div>
           <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Bordure</label>
@@ -426,7 +426,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <div>
           <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Effet de texte</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 }}>
-            {[{ key: "shadow", label: "Ombre", sh: "0 2px 6px rgba(0,0,0,0.9)" }, { key: "glow", label: "Glow", sh: `0 0 10px ${G}` }, { key: "outline", label: "Contour", stroke: true }, { key: "none", label: "Aucun" }].map(o => {
+            {[{ key: "shadow", label: "Ombre", sh: "0 2px 6px rgba(0,0,0,0.9)" }, { key: "glow", label: "Lueur", sh: `0 0 10px ${G}` }, { key: "outline", label: "Contour", stroke: true }, { key: "none", label: "Aucun" }].map(o => {
               const cur = c.title_effect || "shadow"
               const on = cur === o.key
               return (

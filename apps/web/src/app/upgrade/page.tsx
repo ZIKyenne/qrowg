@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/client"
-import { Check, Zap, Crown, Star, ArrowLeft, Sparkles } from "lucide-react"
+import { Check, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, GROUPES_PERKS, type PlanId } from "@/lib/plans"
 import { fmtEuros, economieAnnuelle, remisePourcent, remiseMaxPourcent } from "@/lib/tarifs"
@@ -41,7 +41,6 @@ import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 // TypeScript. Il est remplacé par un type qui EXIGE une entrée par plan : un
 // palier ajouté sans son habillage ne compile plus.
 type HabillageDePlan = {
-  icon: React.ReactNode
   cta: string
   ctaDisabled: boolean
   highlight: boolean
@@ -59,10 +58,10 @@ type HabillageDePlan = {
 // s'affiche, tout vient de `lib/plans` — reste juste même maintenant que le
 // palier est revenu. Dériver la satisfait sans l'affaiblir.
 const PLAN_UI: Record<PlanId, HabillageDePlan> = {
-  free:     { icon: <Star size={20} />,     cta: "Plan gratuit",                         ctaDisabled: true,  highlight: false, priceId: undefined },
-  starter:  { icon: <Zap size={20} />,      cta: `Choisir ${PLANS_DEF.starter.label}`,    ctaDisabled: false, highlight: false, priceId: "starter"  },
-  pro:      { icon: <Sparkles size={20} />, cta: `Choisir ${PLANS_DEF.pro.label}`,        ctaDisabled: false, highlight: true,  priceId: "pro"      },
-  business: { icon: <Crown size={20} />,    cta: `Choisir ${PLANS_DEF.business.label}`,   ctaDisabled: false, highlight: false, priceId: "business" },
+  free:     { cta: "Plan gratuit",                         ctaDisabled: true,  highlight: false, priceId: undefined },
+  starter:  { cta: `Choisir ${PLANS_DEF.starter.label}`,    ctaDisabled: false, highlight: false, priceId: "starter"  },
+  pro:      { cta: `Choisir ${PLANS_DEF.pro.label}`,        ctaDisabled: false, highlight: true,  priceId: "pro"      },
+  business: { cta: `Choisir ${PLANS_DEF.business.label}`,   ctaDisabled: false, highlight: false, priceId: "business" },
 }
 
 
@@ -381,9 +380,6 @@ export default function UpgradePage() {
           {/* personne ne pouvait dire lequel il payait. Un seul abonnement désormais.   */}
           <div style={{ position: "relative", margin: "8px 0 44px", padding: "28px 22px", borderRadius: 14, overflow: "hidden", background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
             <div style={{ textAlign: "center", maxWidth: 660, margin: "0 auto" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "5px 14px", color: G, fontSize: 11, fontWeight: 700, letterSpacing: ".08em", marginBottom: 14 }}>
-                <Zap size={14} /> INCLUS DANS VOTRE PLAN
-              </span>
               <h2 style={{ fontFamily: "var(--police-titre)", color: "var(--ink)", fontSize: 22, fontWeight: 600, margin: "0 0 10px", letterSpacing: "var(--approche-titre)", lineHeight: 1.2 }}>Des QR modifiables après impression</h2>
               <p style={{ color: MUTED, fontSize: 15, margin: "0 0 22px", lineHeight: 1.55 }}>
                 Changez la destination d'un QR déjà collé sur une table, et suivez les scans. Pas d'abonnement séparé, pas d'expiration&nbsp;: le nombre est compris dans votre plan.

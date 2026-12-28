@@ -10,7 +10,7 @@
 import React from "react"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { Button } from "@/components/ui/Button"
-import { ChevronDown, Copy, Layers, Settings, Smartphone, Sparkles, Square, Trash2 } from "lucide-react"
+import { ChevronDown, Copy, Layers, Settings, Smartphone, Square, Sun, Trash2 } from "lucide-react"
 import {
   BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS,
   BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS,
@@ -199,7 +199,7 @@ export function ReglagesDuBloc({
           {sel("__loop", "En boucle (emphase)", BLOCK_LOOP_OPTIONS, "Aucune")}
           <p style={{ color: MUTED, fontSize: 11, margin: "-2px 0 0" }}>L&apos;apparition se déclenche quand le bloc entre à l&apos;écran (visible sur la page publiée).</p>
           <p style={{ ...secTitle, marginTop: 8 }}>Lumière et matière</p>
-          {toggle("__glow", "Halo lumineux (glow)", <Sparkles size={12} />)}
+          {toggle("__glow", "Halo lumineux", <Sun size={12} />)}
           {toggle("__glass", "Effet verre (flou)", <Layers size={12} />)}
         </div>
       )}

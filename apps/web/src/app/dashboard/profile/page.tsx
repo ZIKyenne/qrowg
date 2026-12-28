@@ -789,13 +789,7 @@ export default function ProfilePage() {
     <div className="qf-profil" style={{ minHeight: "100dvh", background: "transparent", fontFamily: "DM Sans, sans-serif", position: "relative", isolation: "isolate" }}>
       <style>{`
         @keyframes profileFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-        @keyframes slideUp{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-        @keyframes heroFloat1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.12)}}
-        @keyframes heroFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,20px) scale(1.08)}}
-        @keyframes heroGlow{0%,100%{opacity:0.5}50%{opacity:0.9}}
         @keyframes heroIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-        @keyframes ringPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent)}70%{box-shadow:0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent)}}
-        @keyframes badgeShine{0%{background-position:-120% 0}60%,100%{background-position:220% 0}}
         .hero-in{animation:heroIn .6s var(--mo-ease-standard) backwards}
         .hero-tile{transition:transform .2s var(--mo-ease-standard), border-color .2s, background .2s}
         .hero-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 35%, transparent)!important}

@@ -25,7 +25,6 @@ function SubmitButton() {
       borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: pending ? "default" : "pointer",
       fontFamily: "DM Sans, sans-serif", display: "flex", alignItems: "center",
       justifyContent: "center", gap: 8, opacity: pending ? 0.75 : 1,
-      boxShadow: "0 6px 20px color-mix(in srgb, var(--accent, #C9A84C) 30%, transparent)",
     }}>
       {pending
         ? <><Loader2 size={17} style={{ animation: "mo-spin 0.7s linear infinite" }} /> Création…</>
