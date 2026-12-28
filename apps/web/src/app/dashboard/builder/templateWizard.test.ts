@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { PAGE_TEMPLATES } from "./page-templates"
 import {
-  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, isStyleKey, idsDeLEtape, regrouperParBloc,
+  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, isStyleKey, idsDeLEtape, regrouperParBloc, onelinePreview,
   repeaterToText, textToRepeater,
 } from "./templateWizard"
 
@@ -242,5 +242,19 @@ describe("questions regroupées (v934)", () => {
     const out = regrouperParBloc([s("b1.title", 1), s("b1.text", 1, "textarea"), s("b1.__list", 1, "list"), s("b2.title", 2), s("b3.a", 3), s("b3.b_url", 3, "url")])
     expect(out.map(x => x.id)).toEqual(["grp:b1", "b1.__list", "b2.title", "grp:b3"])
     expect(out[0].fields!.map(f => f.kind)).toEqual(["text", "textarea"])
+  })
+})
+
+describe("récapitulatif : une ligne lisible par bloc", () => {
+  it("un pictogramme seul n'est pas pris pour le nom du bloc", () => {
+    expect(onelinePreview({ type: "two_panels", content: { l_icon: "🍽️", l_title: "Sur place" } })).toBe("Sur place")
+  })
+  it("aucun bloc de modèle n'est résumé par un pictogramme seul", () => {
+    const fautifs: string[] = []
+    for (const t of PAGE_TEMPLATES) for (const b of t.blocks) {
+      const l = onelinePreview(b)
+      if (l && !/[\p{L}\p{N}]/u.test(l)) fautifs.push(`${t.key}:${b.type}`)
+    }
+    expect(fautifs).toEqual([])
   })
 })

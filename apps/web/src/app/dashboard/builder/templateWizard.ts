@@ -578,14 +578,16 @@ export function reviewBlocks(
 /** Première ligne de texte lisible du bloc — sert d'étiquette dans la revue. */
 export function onelinePreview(b: WizardBlock): string {
   const priority = ["title", "name", "label", "category", "value", "quote", "message", "text", "items", "eyebrow"]
+  // Un pictogramme seul (« 🍽️ ») n'est pas une étiquette : il faut une lettre ou un chiffre.
+  const lisible = (v: string) => /[\p{L}\p{N}]/u.test(v)
   for (const k of priority) {
     const v = txt(b.content?.[k]).trim()
-    if (v && !v.startsWith("data:")) return v.slice(0, 60)
+    if (v && !v.startsWith("data:") && lisible(v)) return v.slice(0, 60)
   }
   for (const [k, v] of Object.entries(b.content || {})) {
     if (isStyleKey(k, b.type)) continue
     const s = txt(v).trim()
-    if (s && !s.startsWith("data:") && !/^https?:/.test(s)) return s.slice(0, 60)
+    if (s && !s.startsWith("data:") && !/^https?:/.test(s) && lisible(s)) return s.slice(0, 60)
   }
   return ""
 }
