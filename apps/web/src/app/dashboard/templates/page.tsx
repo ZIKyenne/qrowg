@@ -53,6 +53,7 @@ import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
 // formule du filtre. Résultat mesuré le 29 septembre : « Restaurant » sans
 // « Bistrot français », « Bar » sans ses deux bars, « Café » sans « Coffee shop ».
 const BUSINESS_CATEGORIES = SECTEURS_GALERIE
+const SECTEURS_PRINCIPAUX = new Set(["Tous", "Restaurant", "Bar", "Cafe", "Proximite", "Beaute", "Sante", "Immobilier", "Artisan", "Association", "Sport"])
 
 // Icônes du design system (lucide) par catégorie et par plan — DA dorée, currentColor (handoff Templates).
 const CATEGORY_ICON: Record<string, any> = {
@@ -304,6 +305,15 @@ export default function TemplatesPage() {
       </button>
     )
   }), [visibleCats, activeMetier, countByMetier])
+  // Sur ordinateur, 21 filtres d'un coup noyaient le choix. On montre d'abord
+  // les métiers de commerce (le cœur du produit) ; les autres se déplient.
+  // Le secteur actif reste toujours visible, même s'il est « en plus ».
+  const [plusDeSecteurs, setPlusDeSecteurs] = useState(false)
+  const chipsPrincipales = useMemo(() => secteurChipEls.filter((_, i) => {
+    const id = visibleCats[i].id
+    return plusDeSecteurs || SECTEURS_PRINCIPAUX.has(id) || id === activeMetier
+  }), [secteurChipEls, visibleCats, plusDeSecteurs, activeMetier])
+  const nbSecteursEnPlus = visibleCats.filter(c => !SECTEURS_PRINCIPAUX.has(c.id)).length
   const planChipEls = useMemo(() => PLAN_FILTERS.map(([plan]) => {
     const on = activePlan === plan
     return (
@@ -375,7 +385,13 @@ export default function TemplatesPage() {
           <div className="tpl-filtres-bureau">
             {/* ── Navigation métier (desktop) ─────────────────────────────── */}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, scrollbarWidth: "none" as const }}>
-              {secteurChipEls}
+              {chipsPrincipales}
+              {nbSecteursEnPlus > 0 && (
+                <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)}
+                  style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  {plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbSecteursEnPlus})`}
+                </button>
+              )}
             </div>
             {/* ── Filtres Plan (desktop) ──────────────────────────────────── */}
             <div className="dat-rail" style={{ marginBottom: 18 }}>
@@ -391,7 +407,7 @@ export default function TemplatesPage() {
                 color: hasFilters ? "var(--accent)" : "#F5F0E8" }}>
               <SlidersHorizontal size={15} />
               {hasFilters
-                ? <>{[activeCat && activeCat.id !== "Tous" ? `${activeCat.emoji} ${activeCat.label}` : null, activePlan !== "all" ? PLAN_CLEAN_LABEL[activePlan] : null].filter(Boolean).join(" · ")}</>
+                ? <>{[activeCat && activeCat.id !== "Tous" ? activeCat.label : null, activePlan !== "all" ? PLAN_CLEAN_LABEL[activePlan] : null].filter(Boolean).join(" · ")}</>
                 : "Filtrer"}
               {hasFilters && <span onClick={(e) => { e.stopPropagation(); setActiveMetier("Tous"); setActivePlan("all") }} style={{ display: "inline-flex", marginLeft: 2 }}><X size={14} /></span>}
             </button>
@@ -432,7 +448,6 @@ export default function TemplatesPage() {
         {/* Ligne de contexte */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, padding: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            {activeCat && activeCat.id !== "Tous" && <span style={{ fontSize: 18 }}>{activeCat.emoji}</span>}
             <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>
               {accueil && !voirTout ? "Pour bien démarrer" : activeMetier === "Tous" ? "Tous les modèles" : activeCat?.label}
             </span>
