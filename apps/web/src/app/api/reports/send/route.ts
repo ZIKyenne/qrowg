@@ -84,15 +84,15 @@ function buildEmailHtml(params: {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://qrowg.com"
 
   const content = `
-    ${emailH1(`Bonjour ${params.userName} 👋`)}
+    ${emailH1(`Bonjour ${params.userName}`)}
     ${emailP(`Voici vos performances · ${esc(params.period)}`, 22)}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
       ${statCard(`${nombreFr(params.totalViews)}${growthBadge(viewGrowth)}`, "Vues de page", "left")}
       ${statCard(`${nombreFr(params.totalScans)}${growthBadge(scanGrowth)}`, "Scans QR", "right")}
     </tr></table>
-    ${topTable("🔗 Top liens cliqués", params.topLinks.map(l => ({ label: l.target.slice(0, 60), value: l.clicks, accent: "#C9A84C" })))}
-    ${topTable("📄 Top pages", params.topPages.map(p => ({ label: p.title, value: p.views, accent: "#39FF8F" })))}
-    ${emailButton("Voir le tableau de bord complet →", `${appUrl}/dashboard/analytics`)}
+    ${topTable("Liens les plus cliqués", params.topLinks.map(l => ({ label: l.target.slice(0, 60), value: l.clicks, accent: "#C9A84C" })))}
+    ${topTable("Pages les plus vues", params.topPages.map(p => ({ label: p.title, value: p.views, accent: "#C9A84C" })))}
+    ${emailButton("Voir les statistiques", `${appUrl}/dashboard/analytics`)}
   `
 
   const footer = `Vous recevez ce rapport car vous êtes abonné aux notifications QRowg.<br><a href="${params.unsubUrl}" style="color:#8A8478;text-decoration:underline;">Se désabonner</a> · <a href="${appUrl}/dashboard/settings" style="color:#8A8478;text-decoration:underline;">Gérer les notifications</a>`
@@ -294,7 +294,7 @@ export async function GET(req: NextRequest) {
           body: JSON.stringify({
             from:    EMAIL_FROM,
             to:      [destinataire as string],   // écarté plus haut s’il manque (raisonDuRapportAbonne)
-            subject: `📊 Votre rapport ${sub.frequency === "weekly" ? "hebdomadaire" : "mensuel"} QRowg`,
+            subject: `Votre rapport ${sub.frequency === "weekly" ? "hebdomadaire" : "mensuel"} QRowg`,
             html,
             text: texteDeLEmail(html),
             headers: { "List-Unsubscribe": `<${unClic}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },

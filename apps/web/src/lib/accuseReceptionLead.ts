@@ -67,7 +67,7 @@ export async function envoyerAccuseReception(lead: AccuseInput): Promise<AccuseR
 
   const content = `
       <div style="text-align:center;">
-        <div style="display:inline-block;width:56px;height:56px;border-radius:50%;background:rgba(57,255,143,0.12);border:1px solid rgba(57,255,143,0.35);font-size:28px;line-height:56px;text-align:center;margin-bottom:18px;">✅</div>
+        <div style="display:inline-block;width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,168,76,0.45);font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:56px;text-align:center;color:#C9A84C;margin-bottom:18px;">&#10003;</div>
         <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;color:#F5F0E8;margin:0 0 12px;">Merci${prenom ? ` ${esc(prenom)}` : ""} !</h1>
         <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#B8B2A4;margin:0 0 6px;">${intro}</p>
         <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#B8B2A4;margin:0 0 20px;">Nous revenons vers vous dans les plus brefs délais.</p>
