@@ -84,7 +84,7 @@ export default function TesteurPage() {
         <FilDAriane marge={18} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Testeur de QR code" }]} />
 
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 30px" }}>
-          <p style={{ color: G, fontSize: 13, fontWeight: 800 }}>Outil gratuit</p>
+          <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>Outil gratuit</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Testeur de QR code</h1>
           {/* Réponse directe, tout en haut : c'est cette phrase qu'un moteur ou un
               assistant extraira pour répondre à « comment vérifier un QR code ». */}

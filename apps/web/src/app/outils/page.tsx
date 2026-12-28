@@ -86,7 +86,7 @@ export default function OutilsPage() {
         <FilDAriane marge={18} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Outils gratuits" }]} />
 
         <section style={{ textAlign: "center", maxWidth: 700, margin: "0 auto 36px" }}>
-          <p style={{ color: G, fontSize: 13, fontWeight: 800 }}>Gratuit, sans compte</p>
+          <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>Gratuit, sans compte</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Outils QR code</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>
             Quatre outils pour couvrir le cycle complet d&apos;un QR code : le créer, vérifier qu&apos;il

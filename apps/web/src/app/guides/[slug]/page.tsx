@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/Button"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import QrowgLogo from "@/components/QrowgLogo"
+import EnTeteSite from "@/components/EnTeteSite"
 import { serializeJsonLd } from "@/lib/jsonLd"
 import { ogFor } from "@/lib/seoMeta"
 import { enFrancais } from "@/lib/datesContenu"
@@ -78,23 +78,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbLd) }} />
 
-      <header className="qf-entete" style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "18px 22px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none" }}><QrowgLogo size={22} /></Link>
-        <ButtonLink href="/generateur-qr-code" variant="secondary" size="sm">Générateur gratuit</ButtonLink>
-      </header>
+      <EnTeteSite page="autre" reserve />
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 760, margin: "0 auto", padding: "24px 22px 80px" }}>
         <FilDAriane marge={20} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Guides", href: "/guides" }, { libelle: g.category }]} />
 
         {/* En-tête */}
-        <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", margin: 0 }}><Icone nom={g.emoji} taille={13} couleur="var(--accent)" /> {g.category}</p>
+        <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600, margin: 0 }}>{g.category}</p>
         <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.12, margin: "12px 0 14px", textWrap: "balance" }}>{g.h1}</h1>
         <p style={{ color: MUT, fontSize: "clamp(15px,2.2vw,17px)", lineHeight: 1.6, margin: "0 0 8px" }}>{g.lede}</p>
         <p style={{ color: "var(--texte-discret)", fontSize: 12, margin: "0 0 24px" }}>Mis à jour le {enFrancais(reviseLe(g.slug))}</p>
 
         {/* En bref (réponse directe — GEO / featured snippet) */}
         <div style={{ ...cardCss, borderColor: "rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.06)", marginBottom: 32 }}>
-          <p style={{ color: G, fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.4, margin: "0 0 7px" }}>En bref</p>
+          <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600, margin: "0 0 7px" }}>En bref</p>
           <p style={{ color: INK, fontSize: 16, lineHeight: 1.55, margin: 0, fontWeight: 500 }}>{g.tldr}</p>
         </div>
 
@@ -135,7 +132,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <div style={{ overflowX: "auto", border: `1px solid ${BOR}`, borderRadius: 12, marginTop: 6 }}>
                   <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 420 }}>
                     <thead><tr>{s.table.head.map((h, j) => (
-                      <th key={j} style={{ textAlign: "left", padding: "11px 14px", borderBottom: `1px solid ${BOR}`, color: G, fontSize: 13, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.6, background: "rgba(255,255,255,0.02)" }}>{h}</th>
+                      <th key={j} style={{ textAlign: "left", padding: "11px 14px", borderBottom: `1px solid ${BOR}`, color: "var(--ink)", fontSize: 14, fontWeight: 650, background: "rgba(255,255,255,0.02)" }}>{h}</th>
                     ))}</tr></thead>
                     <tbody>{s.table.rows.map((row, r) => (
                       <tr key={r}>{row.map((cell, c) => (
@@ -170,17 +167,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {/* Maillage */}
         <section style={{ marginTop: 40, borderTop: `1px solid ${BOR}`, paddingTop: 26 }}>
           {g.related.length > 0 && (<>
-            <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", margin: "0 0 12px" }}>Guides liés</p>
+            <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, margin: "0 0 12px" }}>Guides liés</h2>
             <div style={{ display: "grid", gap: 8, marginBottom: 22 }}>
               {g.related.map(s => { const r = GUIDES[s]; return r ? (
                 <Link key={s} href={`/guides/${s}`} style={{ color: INK, textDecoration: "none", fontSize: 15, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8, minHeight: "var(--cible-pouce)" }}><Icone nom={r.emoji} taille={16} couleur="var(--accent)" /> {r.h1}</Link>
               ) : null })}
             </div>
           </>)}
-          <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", margin: "0 0 12px" }}>QR codes par usage</p>
+          <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, margin: "0 0 12px" }}>QR codes par usage</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
             {g.relatedUsages.map(s => { const v = VERTICALS[s]; return v ? (
-              <ButtonLink key={s} href={`/qr-code/${s}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--accent)" /> {v.eyebrow}</ButtonLink>
+              <ButtonLink key={s} href={`/qr-code/${s}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
             ) : null })}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages →</ButtonLink>
           </div>
