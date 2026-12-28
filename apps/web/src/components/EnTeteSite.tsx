@@ -39,7 +39,7 @@ const NAV_LINKS: { label: string; id: string; href?: string }[] = [
   { label: "FAQ",             id: "faq"       },
 ]
 
-export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "features" }) {
+export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "features" | "autre" }) {
   const accueil = page === "accueil"
   const hrefDe = (id: string) => {
     const lien = NAV_LINKS.find(l => l.id === id)

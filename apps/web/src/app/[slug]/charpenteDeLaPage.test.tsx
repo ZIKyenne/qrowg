@@ -470,15 +470,10 @@ describe("le balayage suit ce que la page COMPOSE — c'est là que v156 se trom
     expect(autres.length, "des écrans d'erreur et d'attente").toBeGreaterThan(3)
     const sans = autres.filter(p => porteursDeMain(p).length === 0)
       .map(p => path.relative(APP, p).split(path.sep).join("/"))
-    // Une seule reste, et pour une raison écrite : la page 404 générale porte,
-    // en plus de son contenu, la mention « © QRowg » en position absolue. Lui
-    // donner sa région demande d'ENVELOPPER son contenu — donc d'ajouter un
-    // élément au milieu d'un conteneur `flex` centré, donc de revérifier la
-    // mise en page à l'œil. Les quatre autres n'avaient rien autour de leur
-    // contenu : leur conteneur racine EST la région, il a été renommé.
-    expect(sans, "la 404 générale attend son tour").toEqual(["not-found.tsx"])
-    expect(fs.readFileSync(path.join(APP, "not-found.tsx"), "utf8"), "et c'est bien ce pied de page qui la retient")
-      .toContain('<div style={{ position: "absolute", bottom: 24')
+    // La 404 générale était la dernière (sa mention « © QRowg » en position
+    // absolue rendait l'enveloppe délicate). Réécrite le 28 déc. autour de
+    // l'en-tête du site, elle porte enfin son <main>.
+    expect(sans).toEqual([])
     // Le tableau de bord, lui, n'a rien à renommer : sa coquille porte déjà.
     expect(porteursDeMain(path.join(APP, "dashboard", "error.tsx")))
       .toEqual(["app/dashboard/DashboardShell.tsx"])

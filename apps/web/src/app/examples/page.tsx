@@ -25,7 +25,18 @@ const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG = "#080808"
 
-const GROUPES = ["Tous", ...Array.from(new Set(PAGE_TEMPLATES.map(t => t.group)))]
+// 28 déc. : le catalogue range ses modèles dans 16 groupes, dont des quasi-doublons
+// (« Santé » et « Santé & bien-être », « Commerce » et « Commerce de proximité »,
+// « Sport & Coaching » et « Coaching & Formation »). Affichés tels quels, ils
+// faisaient chercher le même métier à deux endroits. Le filtre les regroupe.
+const FAMILLE_AFFICHEE: Record<string, string> = {
+  "Santé & bien-être": "Santé",
+  "Commerce de proximité": "Commerce",
+  "Sport & Coaching": "Sport & coaching",
+  "Coaching & Formation": "Sport & coaching",
+}
+const familleAffichee = (groupe: string) => FAMILLE_AFFICHEE[groupe] ?? groupe
+const GROUPES = ["Tous", ...Array.from(new Set(PAGE_TEMPLATES.map(t => familleAffichee(t.group))))]
 
 /**
  * L'aperçu d'un modèle : sa VRAIE page, capturée.
@@ -72,7 +83,7 @@ function Vignette({ cle, theme }: { cle: string; theme: { bg: string } }) {
 export default function ExamplesPage() {
   const [groupe, setGroupe] = useState("Tous")
   const liste = useMemo(
-    () => groupe === "Tous" ? PAGE_TEMPLATES : PAGE_TEMPLATES.filter(t => t.group === groupe),
+    () => groupe === "Tous" ? PAGE_TEMPLATES : PAGE_TEMPLATES.filter(t => familleAffichee(t.group) === groupe),
     [groupe],
   )
 
@@ -130,20 +141,17 @@ export default function ExamplesPage() {
         {/* Titre */}
         <section className="ex-hero" style={{ padding: "126px 48px 44px", textAlign: "center" }}>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
-            <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 14px" }}>
-              Exemples
-            </p>
             <h1 style={{
               fontFamily: "var(--police-titre)", fontSize: "clamp(30px,3.8vw,52px)", color: INK,
               fontWeight: 700, lineHeight: 1.1, letterSpacing: "var(--approche-titre)", margin: "0 0 18px",
             }}>
-              Ouvrez une page,<br /><span style={{ color: G }}>puis reprenez-la.</span>
+              Modèles de pages
             </h1>
             <p style={{ color: MUT, fontSize: 17, lineHeight: 1.7, margin: "0 auto", maxWidth: 560 }}>
-              Chaque exemple ci-dessous est un modèle du produit, affiché tel qu'un visiteur le verrait après avoir scanné votre QR code. Ouvrez-le, faites défiler, puis partez de lui.
+              Chaque modèle s'ouvre tel que vos clients le verront après avoir scanné le QR code. Choisissez-en un et remplacez le contenu par le vôtre.
             </p>
             <p style={{ color: "var(--faint)", fontSize: 13, margin: "14px 0 0" }}>
-              {PAGE_TEMPLATES.length} modèles · contenus de démonstration, à remplacer par les vôtres
+              {PAGE_TEMPLATES.length} modèles · contenus de démonstration
             </p>
           </div>
         </section>
@@ -156,7 +164,7 @@ export default function ExamplesPage() {
             {GROUPES.map(g => (
               <button key={g} type="button" className="filter-btn" aria-pressed={groupe === g} onClick={() => setGroupe(g)}>
                 {g}
-                {g !== "Tous" && <span style={{ marginLeft: 6, opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>{PAGE_TEMPLATES.filter(t => t.group === g).length}</span>}
+                {g !== "Tous" && <span style={{ marginLeft: 6, opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>{PAGE_TEMPLATES.filter(t => familleAffichee(t.group) === g).length}</span>}
               </button>
             ))}
           </div>
@@ -172,7 +180,7 @@ export default function ExamplesPage() {
                   <Icone nom={t.emoji} taille={18} />
                   <div style={{ minWidth: 0 }}>
                     <h2 id={`ex-${t.key}`} style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{t.label}</h2>
-                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{t.group} · {t.blocks.length} blocs</p>
+                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{familleAffichee(t.group)} · {t.blocks.length} blocs</p>
                   </div>
                 </div>
                 <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc}</p>
