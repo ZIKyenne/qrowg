@@ -649,6 +649,8 @@ Objectif : **types de base de données réels, un seul moteur de rendu, aucun fi
 
 **Statistiques, lot D (v936)** — le meilleur support (« le sticker de table apporte 67 % de vos scans ») passe juste sous le résumé, encadré, avec « Comparer vos supports » ; les deux grandes tuiles « en direct » deviennent une ligne (« Aujourd'hui : 7 visites · stable par rapport à hier (7) · 1 dans les 10 dernières minutes »). 390 e2e au vert. Revus et laissés en l'état : lot C (« Marquer comme publié » reste visible avant téléchargement — geste explicite voulu, couvert par des tests, utile à qui publie d'un autre appareil), lot F (déjà fait en v857/v865 ; « Ajouter un produit (dans l'éditeur) » voulu pour les rubriques à photo ou deux prix), création guidée (2 étapes, propre).
 
+**Relecture de l'assistant (v937-939)** — une relecture indépendante de v934-936 a trouvé : (v937, régression de v934) une carte groupée marquait remplis TOUS ses blocs dès qu'un champ l'était — une adresse seule faisait garder le bouton d'appel et son numéro d'exemple ; chaque champ porte maintenant ses `blockIndexes`. (v938, défauts antérieurs) un champ personnel jamais touché gardait la valeur du modèle (e-mail de démonstration publié) alors que la carte dit « laissez vide » — valider vide désormais (sauf le nom) ; un « tel:… » de bouton de section devenait la question du téléphone sans recevoir la réponse. (v939) plus de question « badge » quand le modèle n'en affiche pas. Statistiques : la précision « un même client n'est compté qu'une fois » suit les visites du jour.
+
 ### Vague 5 — Croissance : les dix premiers restaurants *(dès la fin de la vague 0, en parallèle)*
 
 Ce n'est pas du code, mais c'est le chantier qui compte le plus.
