@@ -16,7 +16,7 @@ import { X, ArrowRight, ArrowLeft, Check, Eye, EyeOff, Trash2, SkipForward, Spar
 import { type Block, type PageTheme } from "../builder/types"
 import { BLOCK_DEFS } from "../builder/blockDefs"
 import {
-  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, blocsDeLEtape,
+  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, blocsDeLEtape, idsDeLEtape,
   type WizardStep, type BlockDecision, type BlockReview,
 } from "../builder/templateWizard"
 import { BlockPreview, computeBgStyle } from "./TemplatePreviewModal"
@@ -65,7 +65,7 @@ export default function TemplateWizardModal({
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
     // Seul le contenu éditorial démarre prérempli.
     const a: Record<string, string> = {}
-    for (const s of steps) if (!PERSONAL.has(s.group)) a[s.id] = initial[s.id] ?? ""
+    for (const s of steps) if (!PERSONAL.has(s.group)) for (const id of idsDeLEtape(s)) a[id] = initial[id] ?? ""
     return a
   })
   const [seen, setSeen] = useState<Set<string>>(new Set())
@@ -85,8 +85,7 @@ export default function TemplateWizardModal({
   const effective = useMemo(() => {
     const out: Record<string, string> = {}
     for (const s of steps) if (seen.has(s.id)) {
-      if (s.kind === "group") { for (const f of s.fields || []) if (f.id in answers) out[f.id] = answers[f.id] }
-      else if (s.id in answers) out[s.id] = answers[s.id]
+      for (const id of idsDeLEtape(s)) if (id in answers) out[id] = answers[id]
     }
     return out
   }, [steps, seen, answers])
@@ -107,7 +106,7 @@ export default function TemplateWizardModal({
   const appliedApercu = useMemo(() => {
     if (phase !== "questions" || !step) return applied
     const enCours: Record<string, string> = { ...effective }
-    const ids = step.kind === "group" ? (step.fields || []).map(f => f.id) : [step.id]
+    const ids = idsDeLEtape(step)
     let change = false
     for (const id of ids) { const v = answers[id]; if (typeof v === "string" && v.trim() && v !== effective[id]) { enCours[id] = v; change = true } }
     return change ? applyAnswers(blocks, enCours) : applied
@@ -297,6 +296,7 @@ export default function TemplateWizardModal({
               <QuestionCard
                 step={step} value={answers[step.id] ?? ""} answers={answers}
                 placeholder={PERSONAL.has(step.group) ? initial[step.id] : undefined}
+                exemples={PERSONAL.has(step.group) ? initial : undefined}
                 onChange={setAnswer} inputRef={inputRef}
                 onSubmit={() => goNext(true)}
               />
@@ -370,11 +370,13 @@ export default function TemplateWizardModal({
 }
 
 // ── Une question ─────────────────────────────────────────────────────────────
-function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, inputRef }: {
+function QuestionCard({ step, value, answers, placeholder, exemples, onChange, onSubmit, inputRef }: {
   step: WizardStep
   value: string
   answers: Record<string, string>
   placeholder?: string
+  /** Valeurs du modèle montrées en grisé dans une carte groupée de coordonnées. */
+  exemples?: Record<string, string>
   onChange: (id: string, v: string) => void
   onSubmit: () => void
   inputRef: React.RefObject<any>
@@ -401,24 +403,40 @@ function QuestionCard({ step, value, answers, placeholder, onChange, onSubmit, i
           {(step.fields || []).map((f, i) => (
             <label key={f.id} style={{ display: "block" }}>
               <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 4 }}>{f.label}</span>
-              <input
-                ref={i === 0 ? inputRef : undefined}
-                type={f.kind === "url" ? "url" : f.kind === "tel" ? "tel" : f.kind === "email" ? "email" : "text"}
-                value={answers[f.id] ?? ""}
-                onChange={e => onChange(f.id, e.target.value)}
-                onKeyDown={onKey}
-                style={{ ...common, fontSize: 15, padding: "10px 12px" }}
-              />
+              {f.kind === "textarea" ? (
+                <textarea
+                  ref={i === 0 ? inputRef : undefined} value={answers[f.id] ?? ""} rows={3}
+                  onChange={e => onChange(f.id, e.target.value)}
+                  style={{ ...common, fontSize: 15, padding: "10px 12px", resize: "vertical", lineHeight: 1.55 }}
+                />
+              ) : (
+                <input
+                  ref={i === 0 ? inputRef : undefined}
+                  type={f.kind === "url" ? "url" : f.kind === "tel" ? "tel" : f.kind === "email" ? "email" : "text"}
+                  value={answers[f.id] ?? ""} placeholder={exemples?.[f.id] || undefined}
+                  onChange={e => onChange(f.id, e.target.value)}
+                  onKeyDown={onKey}
+                  style={{ ...common, fontSize: 15, padding: "10px 12px" }}
+                />
+              )}
             </label>
           ))}
         </div>
       ) : step.kind === "list" ? (
         <>
+          {(step.fields || []).map((f, i) => (
+            <label key={f.id} style={{ display: "block", marginBottom: 12 }}>
+              <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 4 }}>{f.label}</span>
+              <input ref={i === 0 ? inputRef : undefined} type="text" value={answers[f.id] ?? ""}
+                onChange={e => onChange(f.id, e.target.value)} onKeyDown={e => { if (e.key === "Enter") e.preventDefault() }}
+                style={{ ...common, fontSize: 15, padding: "10px 12px" }} />
+            </label>
+          ))}
           <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px" }}>
             Une ligne par élément · colonnes séparées par un point-virgule — <b style={{ color: INK }}>{step.listFormat}</b>
           </p>
           <textarea
-            ref={inputRef} value={value} rows={7} aria-labelledby={`q-${step.id}`}
+            ref={step.fields?.length ? undefined : inputRef} value={value} rows={7} aria-labelledby={`q-${step.id}`}
             onChange={e => onChange(step.id, e.target.value)}
             style={{ ...common, resize: "vertical", lineHeight: 1.6, fontSize: 14 }}
           />

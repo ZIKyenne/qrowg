@@ -19,14 +19,15 @@ export type WizardBlock = { type: string; content: Record<string, any> }
 
 export type StepGroup = "identite" | "contact" | "horaires" | "contenu" | "reseaux"
 
-export type WizardField = { id: string; label: string; kind: "text" | "url" | "tel" | "email"; placeholder?: string }
+export type WizardField = { id: string; label: string; kind: "text" | "textarea" | "url" | "tel" | "email"; placeholder?: string }
 
 export type WizardStep = {
   /** Identifiant de la réponse (variable partagée, ou `<index>:<type>` pour un bloc précis). */
   id: string
   kind: "text" | "textarea" | "url" | "tel" | "email" | "list" | "group"
   group: StepGroup
-  /** Pour une étape groupée : les champs affichés ensemble sur la même carte. */
+  /** Pour une étape groupée : les champs affichés ensemble sur la même carte.
+   *  Pour une liste : ses titres, posés au-dessus d'elle (v934). */
   fields?: WizardField[]
   label: string
   hint?: string
@@ -338,7 +339,7 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
     // b. répétitif
     const spec = repeaterSpec(b.type)
     if (spec) {
-      const titleSteps: WizardStep[] = []
+      const titres: WizardField[] = []
       const id = `b${idx}.__list`
       const listStep: WizardStep = {
         id, kind: "list", group: "contenu",
@@ -348,13 +349,15 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
       initial[id] = repeaterToText(c, spec)
       // titre de la section, s'il existe
       // Le titre passe AVANT la liste : on nomme la section, puis on la remplit.
+      // v934 : sur la MÊME carte que la liste (c'était une question de plus par section).
       for (const [tk, tlabel] of Object.entries(TITLE_LABELS)) {
         if (!filled(c[tk])) continue
         const tid = `b${idx}.${tk}`
-        titleSteps.push({ id: tid, kind: "text", group: "contenu", label: tlabel, blockIndexes: [idx] })
+        titres.push({ id: tid, kind: "text", label: tlabel })
         initial[tid] = txt(c[tk])
       }
-      steps.push(...titleSteps, listStep)
+      if (titres.length) listStep.fields = titres
+      steps.push(listStep)
     }
     // c. champs propres au bloc
     const local = LOCAL[b.type]
@@ -382,16 +385,16 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
   // Regroupements : trois champs d'horaires et six réseaux ne méritent pas neuf
   // questions successives. On les pose sur une seule carte chacun.
   const sharedOrdered = SHARED_ORDER.map(v => sharedSeen.get(v)).filter(Boolean) as WizardStep[]
-  const pack = (ids: SharedVar[], id: string, label: string, hint: string, group: StepGroup): WizardStep | null => {
+  const pack = (ids: SharedVar[], id: string, label: string, hint: string, group: StepGroup, minimum = 1): WizardStep | null => {
     const members = sharedOrdered.filter(s => ids.includes(s.id as SharedVar))
-    if (members.length === 0) return null
+    if (members.length < minimum) return null
     return {
       id, kind: "group", group, label, hint,
-      blockIndexes: [...new Set(members.flatMap(m => m.blockIndexes))],
+      blockIndexes: [...new Set(members.flatMap(m => m.blockIndexes))].sort((x, y) => x - y),   // dans l'ordre de la page
       fields: members.map(m => ({
         id: m.id,
         label: SHORT_LABELS[m.id as SharedVar] || m.label,
-        kind: (m.kind === "textarea" || m.kind === "list" || m.kind === "group" ? "text" : m.kind),
+        kind: (m.kind === "list" || m.kind === "group" ? "text" : m.kind),
       })),
     }
   }
@@ -400,15 +403,67 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
   const socialStep = pack(["instagram", "facebook", "tiktok", "linkedin", "pinterest", "youtube"], "grp:social",
     "Vos réseaux sociaux", "Collez l'adresse de vos profils. Laissez vide ceux que vous n'avez pas.", "reseaux")
 
-  const packed = new Set(["hoursWeek", "hoursSat", "hoursSun", "hoursNote", "instagram", "facebook", "tiktok", "linkedin", "pinterest", "youtube"])
+  // v934 : les coordonnées (5 questions) et le bouton principal (2) se posent
+  // aussi sur une carte chacun — seulement s'il y a au moins deux champs : une
+  // question seule garde sa phrase complète.
+  const PRESENTATION: SharedVar[] = ["tagline", "badge", "bio"]
+  const presentationStep = pack(PRESENTATION, "grp:presentation",
+    "Ce qu'on lit sous votre nom", "Une phrase suffit. Le badge est facultatif : laissez-le vide si vous n'en voulez pas.", "identite", 2)
+  const CONTACT: SharedVar[] = ["address", "phone", "whatsapp", "email", "website"]
+  const BOUTON: SharedVar[] = ["bookingLabel", "bookingUrl"]
+  const contactStep = pack(CONTACT, "grp:contact",
+    "Comment vous joindre", "Laissez vide ce que vous ne voulez pas afficher sur la page.", "contact", 2)
+  const boutonStep = pack(BOUTON, "grp:booking",
+    "Votre bouton principal", "Ce qu'il dit, et la page où il mène (réservation, Doctolib, formulaire…). Laissez le lien vide si vous n'en avez pas encore.", "contact", 2)
+
+  const packed = new Set<string>(["hoursWeek", "hoursSat", "hoursSun", "hoursNote", "instagram", "facebook", "tiktok", "linkedin", "pinterest", "youtube",
+    ...(presentationStep ? PRESENTATION : []), ...(contactStep ? CONTACT : []), ...(boutonStep ? BOUTON : [])])
   const before = sharedOrdered.filter(s => !packed.has(s.id) && s.group !== "reseaux")
   const ordered: WizardStep[] = [
     ...before,
+    ...(presentationStep ? [presentationStep] : []),
+    ...(contactStep ? [contactStep] : []),
+    ...(boutonStep ? [boutonStep] : []),
     ...(hoursStep ? [hoursStep] : []),
-    ...steps,
+    ...regrouperParBloc(steps),
     ...(socialStep ? [socialStep] : []),
   ]
   return { steps: ordered, initial }
+}
+
+/**
+ * v934 : les champs d'un même bloc qui se suivent (titre, texte, bouton…) se
+ * posent sur UNE carte : le modèle de pizzeria demandait six questions pour un
+ * seul bloc à deux colonnes. Une liste reste une question à part : elle a son
+ * propre éditeur, une ligne par élément.
+ */
+export function regrouperParBloc(steps: WizardStep[]): WizardStep[] {
+  const out: WizardStep[] = []
+  let k = 0
+  const simple = (s: WizardStep) => /^b\d+\./.test(s.id) && !s.id.endsWith(".__list") && (s.kind === "text" || s.kind === "textarea" || s.kind === "url")
+  while (k < steps.length) {
+    const s = steps[k]
+    if (!simple(s)) { out.push(s); k++; continue }
+    const bloc = s.blockIndexes[0]
+    let fin = k + 1
+    while (fin < steps.length && simple(steps[fin]) && steps[fin].blockIndexes[0] === bloc) fin++
+    const suite = steps.slice(k, fin)
+    if (suite.length < 2) out.push(s)
+    else out.push({
+      id: `grp:b${bloc}`, kind: "group", group: "contenu",
+      label: "Cette partie de votre page", hint: "Corrigez ce qui ne vous convient pas : l'aperçu montre où chaque texte s'affiche.",
+      blockIndexes: [bloc],
+      fields: suite.map(m => ({ id: m.id, label: m.label, kind: m.kind as "text" | "textarea" | "url" })),
+    })
+    k = fin
+  }
+  return out
+}
+
+/** Les identifiants de réponse d'une étape : ses champs pour une carte groupée, sinon elle-même. */
+export function idsDeLEtape(s: WizardStep): string[] {
+  const champs = (s.fields || []).map(f => f.id)
+  return s.kind === "group" ? champs : [...champs, s.id]
 }
 
 // Libellés courts, utilisés dans les cartes groupées.
@@ -416,6 +471,9 @@ const SHORT_LABELS: Partial<Record<SharedVar, string>> = {
   hoursWeek: "Lundi – vendredi", hoursSat: "Samedi", hoursSun: "Dimanche", hoursNote: "Précision",
   instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok",
   linkedin: "LinkedIn", pinterest: "Pinterest", youtube: "YouTube",
+  address: "Adresse complète", phone: "Téléphone", whatsapp: "WhatsApp", email: "E-mail", website: "Site internet",
+  bookingLabel: "Texte du bouton", bookingUrl: "Lien du bouton",
+  tagline: "Ce que vous faites, en une phrase", badge: "Un petit badge (ex. « Fait maison »)", bio: "Quelques mots de présentation",
 }
 
 // ── Application des réponses ─────────────────────────────────────────────────
@@ -497,7 +555,9 @@ export function reviewBlocks(
   for (const s of steps) {
     for (const i of s.blockIndexes) {
       concerned.add(i)
-      if (filled(answers[s.id])) touched.add(i)
+      // Une carte groupée est remplie dès qu'un de ses champs l'est (v934 : des
+      // horaires saisis faisaient proposer de RETIRER le bloc Horaires).
+      if (idsDeLEtape(s).some(id => filled(answers[id]))) touched.add(i)
     }
   }
   return applied.map((b, index) => {

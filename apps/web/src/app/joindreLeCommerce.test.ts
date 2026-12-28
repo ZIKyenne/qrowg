@@ -57,14 +57,17 @@ describe("l'assistant demande enfin le numéro", () => {
   it("le cas relevé : « Bistrot français » pose la question", () => {
     const b: any = TOUS.find(t => t.key === "resto_bistrot")
     const w = buildWizard(b.blocks.map((x: any) => ({ type: x.type, content: { ...x.content } })))
-    expect(w.steps.map(s => s.label)).toContain("Votre numéro de téléphone")
+    // v934 : le numéro est un champ de la carte « Comment vous joindre ».
+    const contact = w.steps.find(s => s.id === "grp:contact")
+    expect(contact?.label).toBe("Comment vous joindre")
+    expect(contact?.fields?.map(f => f.label)).toContain("Téléphone")
   })
   it("et il le pose sur tout modèle qui a reçu le bloc", () => {
     const manquants: string[] = []
     for (const t of TOUS) {
       if (!(t.blocks as any[]).some(b => b.type === "call_button")) continue
       const w = buildWizard((t.blocks as any[]).map(x => ({ type: x.type, content: { ...x.content } })))
-      if (!w.steps.some(s => s.id === "phone")) manquants.push(t.key)
+      if (!w.steps.some(s => s.id === "phone" || s.fields?.some(f => f.id === "phone"))) manquants.push(t.key)
     }
     expect(manquants, `l'assistant ne demande pas le téléphone : ${manquants.join(", ")}`).toEqual([])
   })

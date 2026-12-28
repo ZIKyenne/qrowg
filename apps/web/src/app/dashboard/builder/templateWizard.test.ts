@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { PAGE_TEMPLATES } from "./page-templates"
 import {
-  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, isStyleKey,
+  buildWizard, applyAnswers, reviewBlocks, finalizeBlocks, isStyleKey, idsDeLEtape, regrouperParBloc,
   repeaterToText, textToRepeater,
 } from "./templateWizard"
 
@@ -12,7 +12,8 @@ describe("questionnaire dérivé des blocs", () => {
   it("chaque modèle produit des questions", () => {
     for (const t of PAGE_TEMPLATES) {
       const { steps } = buildWizard(t.blocks)
-      expect(steps.length, `${t.key} : aucune question`).toBeGreaterThan(3)
+      // v934 : les cartes groupées en posent moins (le plus court en pose 3).
+      expect(steps.length, `${t.key} : aucune question`).toBeGreaterThanOrEqual(2)
     }
   })
 
@@ -28,11 +29,13 @@ describe("questionnaire dérivé des blocs", () => {
     const bad: string[] = []
     for (const t of PAGE_TEMPLATES) {
       for (const s of buildWizard(t.blocks).steps) {
-        if (s.kind === "group") continue                 // carte multi-champs, pas une clé de bloc
-        const m = s.id.match(/^b(\d+)\.(.+)$/)
-        const key = m ? m[2] : s.id
-        const type = m ? t.blocks[Number(m[1])]?.type : undefined
-        if (key !== "__list" && isStyleKey(key, type)) bad.push(`${t.key}:${s.id}`)
+        // Une carte groupée se juge champ par champ.
+        for (const id of idsDeLEtape(s)) {
+          const m = id.match(/^b(\d+)\.(.+)$/)
+          const key = m ? m[2] : id
+          const type = m ? t.blocks[Number(m[1])]?.type : undefined
+          if (key !== "__list" && isStyleKey(key, type)) bad.push(`${t.key}:${id}`)
+        }
       }
     }
     expect(bad, `questions de style : ${bad.join(", ")}`).toEqual([])
@@ -181,5 +184,63 @@ describe("l'assistant montre quelque chose sur téléphone", () => {
     // Le décalage d'index : plus jamais de `includes(i)` sur la position filtrée.
     expect(src).toContain("step?.blockIndexes.includes(b.srcIndex)")
     expect(src).not.toMatch(/blockIndexes\.includes\(i\)/)
+  })
+})
+
+// v934 — « 18 questions pour un bistrot » (revue du 26 déc.). Les champs qui vont
+// ensemble se posent sur une carte : présentation, coordonnées, bouton principal,
+// titre d'une liste avec sa liste, champs d'un même bloc.
+describe("questions regroupées (v934)", () => {
+  it("aucun modèle ne pose plus de 14 questions, et le bistrot en pose 11", () => {
+    const trop = PAGE_TEMPLATES.map(t => [t.key, buildWizard(t.blocks).steps.length] as const).filter(([, n]) => n > 14)
+    expect(trop).toEqual([])
+    expect(buildWizard(PAGE_TEMPLATES.find(t => t.key === "resto_bistrot")!.blocks).steps.length).toBeLessThanOrEqual(11)
+  })
+
+  it("une réponse n'apparaît qu'une fois, sur une seule carte", () => {
+    for (const t of PAGE_TEMPLATES) {
+      const ids = buildWizard(t.blocks).steps.flatMap(idsDeLEtape)
+      expect(new Set(ids).size, `${t.key} : champ posé deux fois`).toBe(ids.length)
+    }
+  })
+
+  it("le titre d'une liste est sur la carte de la liste, pas une question de plus", () => {
+    for (const t of PAGE_TEMPLATES) {
+      const steps = buildWizard(t.blocks).steps
+      for (let k = 0; k + 1 < steps.length; k++) {
+        const a = steps[k], b = steps[k + 1]
+        if (b.kind === "list" && a.kind !== "group" && a.blockIndexes[0] === b.blockIndexes[0] && /^b\d+\./.test(a.id)) {
+          throw new Error(`${t.key} : ${a.id} posé à part avant ${b.id}`)
+        }
+      }
+    }
+  })
+
+  it("des horaires remplis ne font plus proposer de retirer le bloc Horaires", () => {
+    const t = PAGE_TEMPLATES.find(t => t.key === "resto_bistrot")!
+    const { steps } = buildWizard(t.blocks)
+    const horaires = steps.find(s => s.id === "grp:hours")!
+    const reponses: Record<string, string> = {}
+    for (const f of horaires.fields!) reponses[f.id] = "9h-18h"
+    const revue = reviewBlocks(t.blocks, applyAnswers(t.blocks, reponses), steps, reponses)
+    for (const i of horaires.blockIndexes) {
+      expect(revue[i].state).toBe("filled")
+      expect(revue[i].suggested).toBe("keep")
+    }
+  })
+
+  it("un titre de liste répondu sur sa carte arrive dans le bloc", () => {
+    const t = PAGE_TEMPLATES.find(t => t.key === "resto_bistrot")!
+    const liste = buildWizard(t.blocks).steps.find(s => s.kind === "list" && s.fields?.length)!
+    const titre = liste.fields![0]
+    const [, idx, cle] = titre.id.match(/^b(\d+)\.(.+)$/)!
+    expect(applyAnswers(t.blocks, { [titre.id]: "Nos entrées du moment" })[Number(idx)].content[cle]).toBe("Nos entrées du moment")
+  })
+
+  it("seuls des champs simples et voisins d'un même bloc se regroupent", () => {
+    const s = (id: string, bloc: number, kind: any = "text") => ({ id, kind, group: "contenu" as const, label: id, blockIndexes: [bloc] })
+    const out = regrouperParBloc([s("b1.title", 1), s("b1.text", 1, "textarea"), s("b1.__list", 1, "list"), s("b2.title", 2), s("b3.a", 3), s("b3.b_url", 3, "url")])
+    expect(out.map(x => x.id)).toEqual(["grp:b1", "b1.__list", "b2.title", "grp:b3"])
+    expect(out[0].fields!.map(f => f.kind)).toEqual(["text", "textarea"])
   })
 })
