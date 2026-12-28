@@ -970,8 +970,7 @@ Tiramisu;6,50€;Fait maison`
             const filled = SOCIAL_NETWORKS.filter(n => block.content[n.key])
             const renderNet = (n: typeof SOCIAL_NETWORKS[number]) => (
               <div key={n.key}>
-                <Reglage nom={<><span style={{ fontSize: 14 }}>{n.icon}</span>
-                  <span style={{ color: n.color, fontWeight: 600 }}>{n.label}</span></>} style={{ color: MUTED, fontSize: 12, display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>{id => <input id={id} type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus={reseauEnCours === n.key && !block.content[n.key]} value={block.content[n.key]||""} onChange={e => onChange(n.key, e.target.value)}
+                <Reglage nom={<span style={{ color: "var(--ink)", fontWeight: 600 }}>{n.label}</span>} style={{ color: MUTED, fontSize: 12, display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>{id => <input id={id} type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus={reseauEnCours === n.key && !block.content[n.key]} value={block.content[n.key]||""} onChange={e => onChange(n.key, e.target.value)}
                   // Un pseudo suffit : `socialHref` fabrique l'adresse du réseau (lot v169).
                   placeholder={SOCIAL_URL_TEMPLATES[n.key] ? "@pseudo ou lien complet" : `https://${n.key}.com/...`}
                   style={{ ...inputStyle, borderColor: block.content[n.key] ? n.color+"50" : "color-mix(in srgb, var(--accent) 20%, transparent)" }}
@@ -1003,7 +1002,7 @@ Tiramisu;6,50€;Fait maison`
                     {courants.map(n => (
                       <button key={n.key} type="button" onClick={() => setReseauEnCours(n.key)} className="cible-doigt"
                         style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 36, padding: "6px 12px", borderRadius: 999, border: "1px solid var(--line-strong)", background: "var(--surface-2)", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
-                        <span aria-hidden="true">{n.icon}</span>+ {n.label}
+                        + {n.label}
                       </button>
                     ))}
                   </div>
