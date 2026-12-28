@@ -217,7 +217,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     // 118,80 € l'année = 9,90 € par mois : 36 € d'économie, soit 2,8 mois (moisOfferts → 2).
     priceAnnualTotal: 118.8,
     priceAnnual: 0,   // dérivé — voir PLANS, plus bas
-    badge: "RECOMMANDÉ",
+    badge: "Recommandé",
     limits: { pages: 10, views: null, qr: null, dyn: 20, team: null },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: true, removeBranding: true, pageIntro: true, exportFormats: ["png", "png-t", "webp", "svg", "pdf"],
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: false, apiAppelsMois: 1000 },

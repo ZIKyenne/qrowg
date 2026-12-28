@@ -295,7 +295,6 @@ export default function UpgradePage() {
                   )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                    <div style={{ color: "var(--accent)", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 9, padding: 8, display: "flex" }}>{plan.icon}</div>
                     <div>
                       <p style={{ color: "var(--ink)", fontSize: 17, fontWeight: 700, margin: 0 }}>{plan.name}</p>
                       <p style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.45 }}>{plan.description}</p>

@@ -21,7 +21,7 @@ const BOR = "rgba(201,168,76,0.18)"
 // qui ressemblait à un filtre cliquable.
 function Chip({ label }: { label: string }) {
   return (
-    <span style={{ display: "inline-block", color: G, fontSize: 13, fontWeight: 700 }}>
+    <span style={{ display: "inline-block", color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>
       {label}
     </span>
   )
@@ -269,15 +269,13 @@ export default function FeaturesPage() {
         {/* HERO */}
         <section style={{ padding:"140px 48px 100px",textAlign:"center",position:"relative",zIndex:1 }} className="feat-hero">
           <div style={{maxWidth:780,margin:"0 auto"}}>
-            <div style={{marginBottom:20}}><Chip label="Fonctionnalités" /></div>
             <h1 style={{
               fontFamily: "var(--police-titre)",
               fontSize:"clamp(32px,3.8vw,52px)",
               color:INK,fontWeight:700,lineHeight:1.08,
               letterSpacing: "var(--approche-titre)",margin:"0 0 24px",
             }}>
-              Tout ce qu'il vous faut pour transformer<br/>
-              un QR code en <span style={{color:G}}>outil de travail.</span>
+              Ce que vous pouvez faire avec QRowg
             </h1>
             <p style={{color:MUT,fontSize:18,lineHeight:1.7,maxWidth:560,margin:"0 auto 44px"}}>
               Créez une page mobile, générez un QR dynamique et mesurez chaque interaction.
@@ -288,20 +286,6 @@ export default function FeaturesPage() {
             </div>
           </div>
 
-          {/* Badges features rapides */}
-          <div style={{display:"flex",flexWrap:"wrap",gap:10,justifyContent:"center",marginTop:56,maxWidth:700,margin:"56px auto 0"}}>
-            {["Éditeur glisser-déposer","QR codes dynamiques","Statistiques en temps réel","Modèles par métier","Domaine personnalisé","Sans coder"].map(f => (
-              <span key={f} style={{
-                display:"inline-flex",alignItems:"center",gap:6,
-                background:"rgba(255,255,255,0.03)",
-                border:"1px solid rgba(255,255,255,0.07)",
-                borderRadius:999,padding:"6px 14px",
-                color:"rgba(245,240,232,0.6)",fontSize:13,
-              }}>
-                <span aria-hidden="true" style={{color:G,fontSize:11}}>✦</span>{f}
-              </span>
-            ))}
-          </div>
         </section>
 
         {/* ── 1. BUILDER ───────────────────────────────────────────────────────── */}

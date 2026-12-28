@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ usage: st
 }
 
 const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }
-const eyebrowCss: React.CSSProperties = { color: G, fontSize: 13, fontWeight: 600 }
+const eyebrowCss: React.CSSProperties = { color: "var(--muted)", fontSize: 14, fontWeight: 600 }
 const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0 }
 
 function Cta({ label, sub, href = "/creer" }: { label: string; sub?: string; href?: string }) {
@@ -98,8 +98,6 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
 
         {/* Hero */}
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 44px" }}>
-          <div style={{ marginBottom: 14, display: "flex", justifyContent: "center", color: "var(--accent)" }}><Icone nom={v.emoji} taille={38} /></div>
-          <p style={eyebrowCss}>{v.eyebrow}</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>{v.h1}</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>{v.intro}</p>
           <Cta label={actionLabel} sub="Sans carte bancaire · Prêt à imprimer en 5 minutes" href={actionHref} />
@@ -120,8 +118,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
 
         {/* Fonctionnalités */}
         <section style={{ marginBottom: 48 }}>
-          <p style={{ ...eyebrowCss, textAlign: "center" }}>Tout inclus</p>
-          <h2 style={{ ...h2Css, textAlign: "center", margin: "8px 0 24px" }}>Une page pensée pour cet usage</h2>
+          <h2 style={{ ...h2Css, textAlign: "center", margin: "0 0 24px" }}>Une page pensée pour cet usage</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14 }}>
             {v.features.map((f, i) => (
               <div key={i} style={card}>

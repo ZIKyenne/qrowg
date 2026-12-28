@@ -36,7 +36,6 @@ export const metadata: Metadata = {
 }
 
 const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }
-const eyebrowCss: React.CSSProperties = { color: G, fontSize: 13, fontWeight: 600, margin: 0 }
 const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0 }
 
 const GESTES = [
@@ -67,7 +66,6 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 980, margin: "0 auto", padding: "24px 22px 80px" }}>
         {/* L'accroche : ce que le gérant gagne, dit en une phrase. */}
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 52px" }}>
-          <p style={eyebrowCss}>Bars & restaurants</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>
             Votre carte, à jour depuis le comptoir.
           </h1>
@@ -75,7 +73,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
             Un QR sur la table, votre carte sur le téléphone de vos clients. Un cocktail épuisé, un prix qui change, une nouveauté : un toucher, et c&apos;est en ligne. Sans réimprimer.
           </p>
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-            <ButtonLink href={essai}>Créer ma carte gratuitement →</ButtonLink>
+            <ButtonLink href={essai}>Créer ma carte</ButtonLink>
             <ButtonLink href={EXEMPLE_DE_CARTE} variant="secondary">Voir une carte d&apos;exemple</ButtonLink>
           </div>
           <p style={{ color: MUT, fontSize: 13, margin: "10px 0 0" }}>Sans carte bancaire · Votre page offerte {DUREE_ESSAI_JOURS} jours</p>
@@ -83,8 +81,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
 
         {/* Les trois gestes, avec de vraies captures. */}
         <section aria-labelledby="t-gestes" style={{ marginBottom: 52 }}>
-          <p style={{ ...eyebrowCss, textAlign: "center" }}>Depuis votre téléphone</p>
-          <h2 id="t-gestes" style={{ ...h2Css, textAlign: "center", margin: "8px 0 24px" }}>Trois gestes, et votre carte suit</h2>
+          <h2 id="t-gestes" style={{ ...h2Css, textAlign: "center", margin: "0 0 24px" }}>Trois gestes, et votre carte suit</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
             {GESTES.map(g => (
               <figure key={g.titre} style={{ ...card, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
@@ -126,7 +123,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
         {/* La fin : un seul geste. */}
         <section style={{ textAlign: "center" }}>
           <h2 style={{ ...h2Css, marginBottom: 14 }}>Votre carte en ligne aujourd&apos;hui</h2>
-          <ButtonLink href={essai}>Créer ma carte gratuitement →</ButtonLink>
+          <ButtonLink href={essai}>Créer ma carte</ButtonLink>
         </section>
       </main>
       <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/examples", libelle: "Exemples" }, { href: "/upgrade", libelle: "Tarifs" }]} />
