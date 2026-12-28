@@ -2,7 +2,6 @@
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { ButtonLink, Button } from "@/components/ui/Button"
-
 import { Reglage } from "@/components/ui/Reglage"
 import Vignette from "@/components/Vignette"
 import { useState, useRef } from "react"

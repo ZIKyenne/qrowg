@@ -954,10 +954,10 @@ export default function ProfilePage() {
       {/* -- Assistant : profil incomplet (prochaine étape) --------------------- */}
       {(() => {
         const m =
-          !profile?.avatar_url ? { icon: "🎨", text: <>Composez votre <strong style={{ color: "var(--ink)" }}>avatar QR-art</strong> pour vous démarquer.</>, label: "Composer", href: "/dashboard/avatar" as string | null, onClick: null as (() => void) | null }
-          : !profile?.username ? { icon: "🔖", text: <>Choisissez votre <strong style={{ color: "var(--ink)" }}>identifiant public</strong> (qrowg.com/@vous).</>, href: null, onClick: () => setPtab("identite"), label: "Définir" }
-          : !profile?.bio ? { icon: "✍️", text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>bio</strong> pour vous présenter en quelques mots.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
-          : !profile?.website ? { icon: "🔗", text: <>Ajoutez votre <strong style={{ color: "var(--ink)" }}>site web</strong> ou lien principal.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
+          !profile?.avatar_url ? { icon: <ImageIcon size={17} />, text: <>Composez votre <strong style={{ color: "var(--ink)" }}>avatar QR-art</strong> pour vous démarquer.</>, label: "Composer", href: "/dashboard/avatar" as string | null, onClick: null as (() => void) | null }
+          : !profile?.username ? { icon: <AtSign size={17} />, text: <>Choisissez votre <strong style={{ color: "var(--ink)" }}>identifiant public</strong> (qrowg.com/@vous).</>, href: null, onClick: () => setPtab("identite"), label: "Définir" }
+          : !profile?.bio ? { icon: <FileEdit size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>bio</strong> pour vous présenter en quelques mots.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
+          : !profile?.website ? { icon: <Link2 size={17} />, text: <>Ajoutez votre <strong style={{ color: "var(--ink)" }}>site web</strong> ou lien principal.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
           : null
         if (!m) return null
         return (
@@ -1301,14 +1301,13 @@ export default function ProfilePage() {
               {/* Etapes visuelles */}
               <div style={{ display:"flex", alignItems:"center", gap:0 }}>
                 {([
-                  { emoji:"🔗", step:"1", label:"Partage",     desc:"Vous envoyez votre lien"          },
-                  { emoji:"👤", step:"2", label:"Inscription",  desc:"Un ami cree son compte"       },
-                  { emoji:"🎁", step:"3", label:"Recompense",   desc:"+1 mois Pro offert"            },
+                  { step:"1", label:"Partage",     desc:"Vous envoyez votre lien"          },
+                  { step:"2", label:"Inscription",  desc:"Un ami crée son compte"       },
+                  { step:"3", label:"Récompense",   desc:"+1 mois Pro offert"            },
                 ] as const).map((s, i) => (
                   <div key={i} style={{ display:"flex", alignItems:"center", flex:1 }}>
                     <div style={{ flex:1, background:"color-mix(in srgb, var(--accent) 6%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 14%, transparent)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const, position:"relative" as const }}>
                       <div style={{ position:"absolute" as const, top:-8, left:"50%", transform:"translateX(-50%)", background:"color-mix(in srgb, var(--accent) 15%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius:20, padding:"1px 7px", fontSize:11.5, color:"var(--accent)", fontWeight:600 }}>{s.step}</div>
-                      <span style={{ fontSize:20, display:"block", margin:"4px 0 5px" }}>{s.emoji}</span>
                       <p style={{ color:"var(--ink)", fontSize:11.5, fontWeight:700, margin:"0 0 2px" }}>{s.label}</p>
                       <p style={{ color:MUTED, fontSize:12, margin:0, lineHeight:1.4 }}>{s.desc}</p>
                     </div>
@@ -1358,14 +1357,14 @@ export default function ProfilePage() {
                 {/* Boutons de partage */}
                 <div className="rcols-4" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:6 }}>
                   {([
-                    { id:"whatsapp" as const, label:"WhatsApp", color:"var(--accent)", emoji:"💬" },
-                    { id:"email"    as const, label:"E-mail",    color:"var(--accent)", emoji:"✉" },
-                    { id:"twitter"  as const, label:"X / Twitter", color:"var(--accent)", emoji:"🐦" },
-                    { id:"linkedin" as const, label:"LinkedIn", color:"var(--accent)", emoji:"💼" },
+                    { id:"whatsapp" as const, label:"WhatsApp", color:"var(--accent)", Icone: MessageCircle },
+                    { id:"email"    as const, label:"E-mail",    color:"var(--accent)", Icone: Mail },
+                    { id:"twitter"  as const, label:"X / Twitter", color:"var(--accent)", Icone: Twitter },
+                    { id:"linkedin" as const, label:"LinkedIn", color:"var(--accent)", Icone: Linkedin },
                   ]).map(btn => (
                     <button key={btn.id} type="button" onClick={() => shareRef(btn.id)}
                       style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"8px 4px", background:`${btn.color}10`, border:`1px solid ${btn.color}25`, borderRadius:9, cursor:"pointer" }}>
-                      <span style={{ fontSize:16 }}>{btn.emoji}</span>
+                      <btn.Icone size={16} color="var(--muted)" aria-hidden="true" />
                       <span style={{ color:MUTED, fontSize:11.5, fontWeight:600 }}>{btn.label}</span>
                     </button>
                   ))}
@@ -1416,7 +1415,7 @@ export default function ProfilePage() {
                         <div key={r.id || i} style={{ display:"flex", alignItems:"center", gap:10, padding:"9px 0", borderBottom:isLast?"none":"1px solid rgba(255,255,255,0.04)" }}>
                           {/* Avatar initiales anonyme */}
                           <div style={{ width:30, height:30, borderRadius:"50%", background:`${scfg.color}18`, border:`1px solid ${scfg.color}30`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:12 }}>
-                            👤
+                            <User size={14} color="var(--muted)" aria-hidden="true" />
                           </div>
                           <div style={{ flex:1, minWidth:0 }}>
                             <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
@@ -1640,7 +1639,7 @@ export default function ProfilePage() {
                     <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:12 }}>
                       {/* Emoji niveau */}
                       <div style={{ width:44, height:44, borderRadius:12, background:`${lvl.current.color}15`, border:`1px solid ${lvl.current.color}30`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, flexShrink:0 }}>
-                        {lvl.current.emoji}
+                        <Award size={20} color={lvl.current.color} aria-hidden="true" />
                       </div>
                       <div style={{ flex:1 }}>
                         <div style={{ display:"flex", alignItems:"baseline", gap:8, marginBottom:2 }}>
@@ -1716,9 +1715,7 @@ export default function ProfilePage() {
                             <div key={badge.id}
                               title={badge.unlocked ? badge.desc : `Verrou : ${badge.desc}`}
                               style={{ position:"relative" as const, display:"flex", flexDirection:"column", alignItems:"center", gap:5, padding:"10px 8px", background:badge.unlocked?`${badge.color}08`:"rgba(255,255,255,0.02)", border:`1px solid ${badge.unlocked?`${badge.color}25`:"rgba(255,255,255,0.05)"}`, borderRadius:10, textAlign:"center" as const, filter:badge.unlocked?"none":"grayscale(1)", opacity:badge.unlocked?1:0.45, transition:"all 0.2s" }}>
-                              <span style={{ fontSize:22, lineHeight:1, filter:badge.unlocked?"none":"brightness(0.3)" }}>
-                                {badge.emoji}
-                              </span>
+                              {badge.unlocked ? <Check size={18} color={badge.color} aria-hidden="true" /> : <Lock size={16} color="var(--muted)" aria-hidden="true" />}
                               <p style={{ color:badge.unlocked?badge.color:MUTED, fontSize:11, fontWeight:badge.unlocked?700:400, margin:0, lineHeight:1.3 }}>
                                 {badge.label}
                               </p>

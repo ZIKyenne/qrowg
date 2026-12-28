@@ -283,8 +283,6 @@ export default function TemplatesPage() {
   }
 
 
-  // (createFromTemplate retiree avec la carte "Recommande" : la creation passe par
-  //  le modal de nommage -> /api/templates/use.)
   const G = "var(--accent)"
   const MUTED = "var(--muted)"
   const previewTemplate  = TEMPLATES.find((t: any) => t.id === preview)
@@ -305,14 +303,9 @@ export default function TemplatesPage() {
       </button>
     )
   }), [visibleCats, activeMetier, countByMetier])
-  // Sur ordinateur, 21 filtres d'un coup noyaient le choix. On montre d'abord
-  // les métiers de commerce (le cœur du produit) ; les autres se déplient.
-  // Le secteur actif reste toujours visible, même s'il est « en plus ».
+  // Ordinateur : les métiers de commerce d'abord, les autres se déplient (le secteur actif reste visible).
   const [plusDeSecteurs, setPlusDeSecteurs] = useState(false)
-  const chipsPrincipales = useMemo(() => secteurChipEls.filter((_, i) => {
-    const id = visibleCats[i].id
-    return plusDeSecteurs || SECTEURS_PRINCIPAUX.has(id) || id === activeMetier
-  }), [secteurChipEls, visibleCats, plusDeSecteurs, activeMetier])
+  const chipsPrincipales = useMemo(() => secteurChipEls.filter((_, i) => plusDeSecteurs || SECTEURS_PRINCIPAUX.has(visibleCats[i].id) || visibleCats[i].id === activeMetier), [secteurChipEls, visibleCats, plusDeSecteurs, activeMetier])
   const nbSecteursEnPlus = visibleCats.filter(c => !SECTEURS_PRINCIPAUX.has(c.id)).length
   const planChipEls = useMemo(() => PLAN_FILTERS.map(([plan]) => {
     const on = activePlan === plan
@@ -386,12 +379,7 @@ export default function TemplatesPage() {
             {/* ── Navigation métier (desktop) ─────────────────────────────── */}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, scrollbarWidth: "none" as const }}>
               {chipsPrincipales}
-              {nbSecteursEnPlus > 0 && (
-                <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)}
-                  style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>
-                  {plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbSecteursEnPlus})`}
-                </button>
-              )}
+              {nbSecteursEnPlus > 0 && <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)} style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>{plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbSecteursEnPlus})`}</button>}
             </div>
             {/* ── Filtres Plan (desktop) ──────────────────────────────────── */}
             <div className="dat-rail" style={{ marginBottom: 18 }}>
