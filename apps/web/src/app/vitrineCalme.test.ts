@@ -20,13 +20,13 @@ describe("accueil", () => {
     expect(home).not.toContain("<Particles")
     expect(home).not.toContain("function Particles")
   })
-  it("plus de lueurs ni de flottements perpétuels (l'animation du scan reste)", () => {
+  it("plus de lueurs ni de flottements perpétuels (le faisceau de scan est parti avec le QR lumineux, 28 déc.)", () => {
     for (const a of ["heroAura 15s", "ctaGlow 5s", "glowPulse 2s", "gradientShift 3s", "float 5s", "floatCard ${c.dur}", "heroShimmer 3s", "sweepLight 5.2s"]) {
       expect(home, a).not.toContain(`animation: "${a}`)
       expect(home, a).not.toContain(`animation:"${a}`)
       expect(home, a).not.toContain("animation: `" + a)
     }
-    expect(home).toContain("scanLine 3.4s")
+    expect(home).not.toContain("scanLine")
   })
   it("le héros (badge, H1, description, CTA, réassurance) est rendu sans animation d'entrée", () => {
     // Revue du 9 septembre, P0 : le contenu essentiel ne dépend d'aucune

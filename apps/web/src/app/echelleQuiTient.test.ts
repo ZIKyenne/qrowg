@@ -114,7 +114,8 @@ const PLAFOND_TAILLES = 24
 // 14 depuis v426 : le retrait de composants morts (IntroOverlay, Particles,
 // PostCheckoutBanner) a emporte un rayon avec eux. Un plafond ne reste jamais
 // au-dessus du reel — la garde juste en dessous l’exige.
-const PLAFOND_RAYONS = 14
+// 13 depuis v942 : le visuel du héros (QR lumineux, coins dorés) remplacé par un chevalet sobre.
+const PLAFOND_RAYONS = 13
 
 describe("les tailles et les rayons suivent une échelle", () => {
   it("le relevé lit bien le code (sinon il est aveugle)", () => {

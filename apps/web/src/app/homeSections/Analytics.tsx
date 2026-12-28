@@ -6,10 +6,10 @@ import { Icone } from "@/components/ui/Icone"
 
 const ANALYTICS_DEMO = {
   stats: [
-    { label: "Scans ce mois", value: "847",  delta: "+12%", color: "var(--success)",  icon: "scans" },
-    { label: "Vues de page",  value: "2 341", delta: "+8%",  color: "var(--action)",  icon: "vues" },
+    { label: "Scans ce mois", value: "847",  delta: "+12%", color: "#C9A84C",  icon: "scans" },
+    { label: "Vues de page",  value: "2 341", delta: "+8%",  color: "#C9A84C",  icon: "vues" },
     { label: "Taux de clic",  value: "36%",   delta: "+4 pts", color: "#C9A84C",  icon: "cible" },
-    { label: "QR actifs",     value: "5",     delta: "",      color: "#A78BFA",  icon: "actif" },
+    { label: "QR actifs",     value: "5",     delta: "",      color: "#C9A84C",  icon: "actif" },
   ],
   chart: [
     { day: "L",  scans: 38,  views: 102 },
@@ -22,18 +22,18 @@ const ANALYTICS_DEMO = {
   ],
   pages: [
     { name: "Ma carte pro",    scans: 312, bar: 100, color: "#C9A84C" },
-    { name: "Menu restaurant", scans: 198, bar: 63,  color: "var(--action)" },
-    { name: "Portfolio",       scans: 142, bar: 45,  color: "#A78BFA" },
+    { name: "Menu restaurant", scans: 198, bar: 63,  color: "#C9A84C" },
+    { name: "Portfolio",       scans: 142, bar: 45,  color: "#C9A84C" },
   ],
   devices: [
     { label: "Mobile", pct: 72, color: "#C9A84C"  },
-    { label: "Tablette",pct: 18, color: "var(--action)" },
-    { label: "Ordinateur", pct: 10, color: "#A78BFA" },
+    { label: "Tablette",pct: 18, color: "#C9A84C" },
+    { label: "Ordinateur", pct: 10, color: "#C9A84C" },
   ],
   sources: [
     { label: "Direct QR", pct: 58, color: "#C9A84C" },
-    { label: "Réseaux",   pct: 24, color: "#F97316" },
-    { label: "E-mail",     pct: 18, color: "var(--action)" },
+    { label: "Réseaux",   pct: 24, color: "#C9A84C" },
+    { label: "E-mail",     pct: 18, color: "#C9A84C" },
   ],
 }
 
@@ -87,7 +87,7 @@ function AnalyticsMockup() {
               display: "flex", flexDirection: "column", gap: 4,
             }}>
               <Icone nom={s.icon} taille={15} />
-              <p style={{ color: s.color, fontSize: 16, fontWeight: 800, margin: 0, lineHeight: 1 }}>{s.value}</p>
+              <p style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1 }}>{s.value}</p>
               <p style={{ color: "var(--muted)", fontSize: 11, margin: 0, lineHeight: 1.3 }}>{s.label}</p>
               {s.delta && (
                 <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>{s.delta}</span>
@@ -105,7 +105,7 @@ function AnalyticsMockup() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <p style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 600, margin: 0 }}>Scans · 7 jours</p>
             <div style={{ display: "flex", gap: 10 }}>
-              {[["#C9A84C","Scans"],["var(--action)","Vues"]].map(([c,l]) => (
+              {[["#C9A84C","Scans"],["rgba(232,226,212,0.35)","Vues"]].map(([c,l]) => (
                 <div key={l as string} style={{ display:"flex", alignItems:"center", gap:4 }}>
                   <div style={{ width:6, height:6, borderRadius:2, background:c as string }}/>
                   <span style={{ color:"var(--muted)", fontSize:11 }}>{l}</span>
@@ -116,11 +116,11 @@ function AnalyticsMockup() {
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: chartH + 20 }}>
             {ANALYTICS_DEMO.chart.map((d, i) => (
               <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 5, height: "100%" }}>
-                {/* deux barres groupées : Vues (bleu) + Scans (or), contenues */}
+                {/* deux barres groupées : Vues (ivoire discret) + Scans (or) */}
                 <div style={{ flex: 1, width: "100%", display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 3 }}>
                   <div title={d.views + " vues"} style={{
                     width: "40%", maxWidth: 14, borderRadius: "3px 3px 0 0",
-                    background: "rgba(56,189,248,0.45)",
+                    background: "rgba(232,226,212,0.22)",
                     height: Math.max(3, Math.round((d.views / maxViews) * chartH)) + "px",
                     transition: "height 0.4s ease",
                   }}/>
@@ -152,7 +152,7 @@ function AnalyticsMockup() {
                 <div key={p.name}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
                     <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "68%" }}>{p.name}</span>
-                    <span style={{ color: p.color, fontSize: 11, fontWeight: 700, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{p.scans}</span>
+                    <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{p.scans}</span>
                   </div>
                   <div style={{ height: 3, background: "rgba(255,255,255,0.06)", borderRadius: 2 }}>
                     <div style={{ height: "100%", width: p.bar + "%", background: p.color, borderRadius: 2, opacity: 0.7 }}/>
@@ -174,7 +174,7 @@ function AnalyticsMockup() {
                 <div key={d.label}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
                     <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11 }}>{d.label}</span>
-                    <span style={{ color: d.color, fontSize: 11, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{d.pct}%</span>
+                    <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{d.pct}%</span>
                   </div>
                   <div style={{ height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 2 }}>
                     <div style={{ height: "100%", width: d.pct + "%", background: d.color, borderRadius: 2, opacity: 0.8 }}/>
@@ -196,7 +196,7 @@ function AnalyticsMockup() {
                 <div key={s.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: s.color, flexShrink: 0 }}/>
                   <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
-                  <span style={{ color: s.color, fontSize: 11, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{s.pct}%</span>
+                  <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{s.pct}%</span>
                 </div>
               ))}
             </div>
@@ -283,7 +283,7 @@ export function AnalyticsSection() {
             </div>
 
             <ButtonLink href="/creer" variant="secondary" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
-              Composer ma page — sans compte
+              Composer ma page
             </ButtonLink>
           </div>
 

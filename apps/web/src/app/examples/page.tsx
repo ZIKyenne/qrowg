@@ -197,7 +197,7 @@ export default function ExamplesPage() {
             <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "0 0 24px" }}>
               Partez d'un modèle, remplacez les textes et les photos, publiez. Le QR code se génère avec la page.
             </p>
-            <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page — sans compte <span aria-hidden="true">→</span></ButtonLink>
+            <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page <span aria-hidden="true">→</span></ButtonLink>
           </div>
         </section>
       </main>

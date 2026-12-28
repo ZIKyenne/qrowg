@@ -128,7 +128,7 @@ export default async function GeneratorPage() {
               le parcours sans compte reste celui de la page, compte à la publication. */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 22 }}>
             {authed && <ButtonLink href="/dashboard/qr-link">Créer un QR modifiable →</ButtonLink>}
-            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined} className="cta-souple">Composer ma page — sans compte →</ButtonLink>
+            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined} className="cta-souple">Composer ma page →</ButtonLink>
           </div>
         </section>
 

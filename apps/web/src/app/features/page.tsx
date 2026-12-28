@@ -60,7 +60,7 @@ function SectionHeader({ chip, title, sub }: { chip: string; title: React.ReactN
 // Un seul vocabulaire d'appel à l'action, le même que l'accueil (revue interne
 // du 9 septembre : six libellés différents sur cette page). Bouton à plat.
 const CTA = {
-  page:    { label: "Composer ma page — sans compte", href: () => creerUrl() },
+  page:    { label: "Composer ma page", href: () => creerUrl() },
   qr:      { label: "Créer mon QR code",              href: () => "/generateur-qr-code" },
   modele:  { label: "Choisir un modèle",              href: () => creerUrl() },
 } as const

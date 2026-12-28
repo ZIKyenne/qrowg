@@ -210,7 +210,7 @@ export default function UpgradePage() {
                   Même règle que le générateur : l'essentiel, plus court. */}
               <Link href="/features" className="entete-large" style={{ color: MUTED, textDecoration: "none", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Fonctionnalités</Link>
               <Link href="/auth/login" style={{ color: MUTED, textDecoration: "none", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Connexion</Link>
-              <ButtonLink href={creerUrl()} size="sm">Composer ma page<span className="entete-large"> — sans compte</span></ButtonLink>
+              <ButtonLink href={creerUrl()} size="sm">Composer ma page</ButtonLink>
             </nav>
           </header>
         ) : (

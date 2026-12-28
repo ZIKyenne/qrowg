@@ -79,8 +79,6 @@ const EMPLOIS: Record<string, string> = {
     "les trois styles de QR (Classique, Or, Néon) sont des choix de couleur, et la maquette d'éditeur montre une page de commerçant",
   "homeSections/Templates.tsx":
     "chaque vignette porte le vrai thème de son modèle",
-  "homeSections/Analytics.tsx":
-    "la maquette de statistiques montre l'écran du commerçant",
   "qr-code/[usage]/page.tsx":
     "le point de douleur est écrit en rouge, la solution en clair : la couleur dit lequel est lequel",
   "outils/testeur-qr-code/TesteurClient.tsx":

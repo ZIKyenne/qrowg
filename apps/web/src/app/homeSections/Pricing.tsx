@@ -11,7 +11,7 @@ import { fmtEuros, remiseMaxPourcent, moisOffertsMax } from "@/lib/tarifs"
 import { lienVersOffre } from "@/lib/intentionDOffre"
 
 const PLAN_LANDING_UI = {
-  free:     { cta: "Composer ma page — sans compte",     href: "/creer",                       badge: null,                note: "Compte demandé seulement pour publier" },
+  free:     { cta: "Composer ma page",     href: "/creer",                       badge: null,                note: "Compte demandé seulement pour publier" },
 
   starter:  { cta: `Choisir ${PLANS_DEF.starter.label}`,             href: "/auth/signup",  badge: null,                note: "Sans engagement · Résiliable en ligne à tout moment" },
   pro:      { cta: `Choisir ${PLANS_DEF.pro.label}`,                 href: "/auth/signup",      badge: PLANS_DEF.pro.badge,   note: "Sans engagement · Résiliable en ligne à tout moment" },

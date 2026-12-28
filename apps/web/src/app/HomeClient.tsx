@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { Check } from "lucide-react"
 import { Icone } from "@/components/ui/Icone"
 import Link from "next/link"
 import dynamic from "next/dynamic"
@@ -20,160 +21,23 @@ import { landingJsonLd } from "@/lib/landingJsonLd"
 
 // ── Animated QR mockup ────────────────────────────────────────────────────────
 function QRMockup() {
-  const [pulse, setPulse] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const qrRef = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.1 })
-    if (qrRef.current) obs.observe(qrRef.current)
-    return () => obs.disconnect()
-  }, [])
-  useEffect(() => {
-    if (!inView) return
-    const t = setInterval(() => setPulse(p => !p), 2400)
-    return () => clearInterval(t)
-  }, [])
-  const corners = [0,1,2,7,8,9,14,15,16,6,13,20,3,4,5,10,11,12,17,18,19,
-    28,29,30,35,36,37,42,43,44,49,32,33,34,39,40,41,46,47,48]
-  const goldCells = [24, 25, 26, 31, 32, 33, 38]
+  // 28 décembre — le visuel du héros était un QR lumineux, incliné en 3D, qui
+  // pulsait, traversé d'un faisceau de scan et entouré de quatre pastilles de
+  // métiers flottantes. Tout ce qui fait dire « page générée ». Il montre
+  // maintenant l'objet réel : un chevalet de table imprimé, posé, immobile.
   return (
-    <div ref={qrRef}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      /* Lot v196 — la décoration vit désormais DANS sa colonne.
-         Les quatre pastilles étaient positionnées en pourcentages de la carte QR
-         (`left: -33%`, `right: -35%`) : elles sortaient donc de la carte, puis de
-         la colonne, puis de la page. Mesuré sur douze largeurs : à partir de
-         1024 px elles recouvraient le titre du héros sur TOUS les écrans de
-         bureau, et entre 1024 et 1280 px deux d'entre elles étaient coupées net
-         par le bord de l'écran.
-         Cette racine est maintenant la boîte que la décoration a le droit
-         d'occuper — la colonne de droite, et rien d'autre. La carte est un
-         enfant centré dedans, et les pastilles s'ancrent aux coins de la boîte
-         avec des retraits positifs : elles ne peuvent plus en sortir. */
-      /* 520 px n'est pas une mesure de lecture : c'est la largeur au-delà de
-         laquelle les pastilles s'éloigneraient trop de la carte sur un très
-         grand écran. Elle est donc écrite ici, et nommée dans la garde. */
-      style={{ position: "relative", width: "100%", maxWidth: 520, margin: "0 auto",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        cursor: "default" }}
-      className="qr-deco"
-    >
-      {/* Ecosysteme — cartes de metiers flottantes derriere le QR (donne l'impression
-          d'une plateforme, pas d'un simple generateur). Purement decoratif. */}
-      {[
-        { label: "Restaurant", emoji: "restaurant", pos: { top: 0,    left: 0   }, rot: -7, dur: 6.5, delay: 0   },
-        { label: "Portfolio",  emoji: "creatif", pos: { top: 0,    right: 0  }, rot: 5,  dur: 7.5, delay: 0.9 },
-        { label: "Immobilier", emoji: "immobilier", pos: { bottom: 0, left: "6%" }, rot: -5, dur: 8,   delay: 1.6 },
-        { label: "Bar",        emoji: "bar", pos: { bottom: 0, right: 0  }, rot: 7, dur: 6.8, delay: 0.5 },
-      ].map((c) => (
-        <div key={c.label} className="eco-card" aria-hidden="true" style={{
-          position: "absolute", ...c.pos, zIndex: 0, pointerEvents: "none",
-          transform: `rotate(${c.rot}deg)`, filter: "blur(0.4px)",
-          animation: inView ? "revealUp 0.8s ease 0.4s both" : "none",
-        }}>
-          <div style={{  }}>
-            <div style={{
-              display: "flex", alignItems: "center", gap: 9,
-              padding: "10px 14px", borderRadius: 14,
-              background: "rgba(20,18,13,0.94)",
-              border: "1px solid var(--line-strong)",
-              boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
-              backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)",
-            }}>
-              <span style={{
-                width: 28, height: 28, borderRadius: 9, flexShrink: 0,
-                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15,
-                background: "rgba(201,168,76,0.12)", border: "1px solid rgba(201,168,76,0.2)",
-              }}>
-                {/* Lot v195 — régression du lot v188, visible en haut de
-                    l'accueil : le champ porte un NOM de concept depuis que les
-                    emojis ont été remplacés par le vocabulaire d'icônes, et il
-                    était écrit tel quel. Les quatre pastilles affichaient donc
-                    « restaurant », « creatif », « immobilier », « bar » en
-                    toutes lettres, par-dessus leur propre étiquette. */}
-                <Icone nom={c.emoji} taille={15} couleur="var(--accent)" />
-              </span>
-              <span style={{ color: "#E8E2D4", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>{c.label}</span>
-            </div>
-          </div>
-        </div>
-      ))}
-      {/* La carte elle-même : taille inchangée, simplement centrée dans la boîte. */}
-      <div style={{ position: "relative", width: "min(380px, 88vw)", aspectRatio: "1 / 1" }}>
-      {/* Ambient glow outer */}
+    <div className="qr-deco" aria-hidden="true"
+      style={{ position: "relative", width: "100%", maxWidth: 520, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{
-        /* -40 px fixes débordaient de 17 px à gauche sur un écran de 390 :
-           la carte n'y fait plus que 343 px. Un pourcentage suit la carte. */
-        position: "absolute", inset: "-6%", borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 65%)",
-        transform: pulse ? "scale(1.15)" : "scale(1)",
-        transition: "transform 2.4s ease-in-out",
-        pointerEvents: "none"
-      }} />
-      {/* Card */}
-      <div style={{
-        width: "100%", height: "100%",
-        background: "linear-gradient(145deg, #151210, #111009)",
-        border: `1px solid ${hovered ? "rgba(201,168,76,0.6)" : pulse ? "rgba(201,168,76,0.45)" : "rgba(201,168,76,0.3)"}`,
-        borderRadius: 20,
-        display: "flex", flexDirection: "column", alignItems: "center",
-        justifyContent: "center", gap: 18,
-        position: "relative", overflow: "hidden",
-        boxShadow: hovered
-          ? "0 30px 80px rgba(0,0,0,0.55), 0 0 80px rgba(201,168,76,0.35), 0 0 160px rgba(201,168,76,0.1), inset 0 1px 0 rgba(201,168,76,0.15)"
-          : pulse
-          ? "0 26px 60px rgba(0,0,0,0.5), 0 0 50px rgba(201,168,76,0.2), 0 0 100px rgba(201,168,76,0.06)"
-          : "0 24px 56px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.1)",
-        transform: hovered
-          ? "perspective(1300px) rotateX(0deg) rotateY(0deg) translateY(-6px) scale(1.03)"
-          : "perspective(1300px) rotateX(4deg) rotateY(-7deg) scale(1)",
-        transition: "all 0.5s var(--mo-ease-spring)"
+        width: "min(340px, 82vw)", background: "#F4EFE4", color: "#16130E", borderRadius: 14,
+        padding: "30px 30px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center",
+        boxShadow: "0 1px 0 rgba(255,255,255,0.4) inset, 0 30px 60px rgba(0,0,0,0.45)",
       }}>
-        {/* Corner accent top-left */}
-        <div style={{
-          position: "absolute", top: 0, left: 0, width: 40, height: 40,
-          borderTop: "2px solid rgba(201,168,76,0.4)", borderLeft: "2px solid rgba(201,168,76,0.4)",
-          borderRadius: "22px 0 0 0", pointerEvents: "none"
-        }} />
-        {/* Corner accent bottom-right */}
-        <div style={{
-          position: "absolute", bottom: 0, right: 0, width: 40, height: 40,
-          borderBottom: "2px solid rgba(201,168,76,0.4)", borderRight: "2px solid rgba(201,168,76,0.4)",
-          borderRadius: "0 0 22px 0", pointerEvents: "none"
-        }} />
-        {/* Faisceau de scan — signature visuelle QRowg */}
-        <div aria-hidden="true" style={{
-          position: "absolute", left: "10%", right: "10%", top: "12%", height: 2, borderRadius: 2,
-          background: "linear-gradient(90deg, transparent, rgba(201,168,76,0.95), transparent)",
-          boxShadow: "0 0 18px 3px rgba(201,168,76,0.55)",
-          animation: "scanLine 3.4s ease-in-out infinite", pointerEvents: "none", zIndex: 3,
-        }} />
-        {/* QR grid (échelle relative -> grandit avec la carte). Construction progressive
-            module par module a l'apparition (stagger sequentiel = effet "assemblage"). */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: "4.5%", width: "60%", aspectRatio: "1 / 1", position: "relative", zIndex: 1 }}>
-          {Array.from({ length: 49 }, (_, i) => {
-            const o = goldCells.includes(i) ? 1 : corners.includes(i) ? 0.92 : 0.5
-            return (
-              <div key={i} style={{
-                aspectRatio: "1 / 1", borderRadius: "22%",
-                background: goldCells.includes(i)
-                  ? "#C9A84C"
-                  : corners.includes(i)
-                  ? "#F5F0E8"
-                  : "rgba(245,240,232,0.15)",
-                opacity: o,
-                ["--o" as string]: o,
-                boxShadow: goldCells.includes(i) ? "0 0 6px rgba(201,168,76,0.6)" : "none",
-                animation: inView ? `qrReveal 0.5s var(--mo-ease-spring) ${i * 12}ms both` : "none",
-                willChange: "transform, opacity",
-              } as React.CSSProperties} />
-            )
-          })}
-        </div>
-        <p style={{ color: "#C9A84C", fontSize: 13, position: "relative", zIndex: 1, fontWeight: 600 }}>QROWG.COM</p>
-      </div>
+        <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: "#6B6152" }}>Le Bistrot</p>
+        <p style={{ margin: "4px 0 20px", fontFamily: "var(--police-titre)", fontSize: 26, fontWeight: 700, letterSpacing: "-0.01em" }}>Notre carte</p>
+        <QRMiniSvg fg="#16130E" bg="transparent" accent="#16130E" size={180} />
+        <p style={{ margin: "20px 0 0", fontSize: 14, fontWeight: 600 }}>Scannez pour voir le menu</p>
+        <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6B6152" }}>Mis à jour chaque jour</p>
       </div>
     </div>
   )
@@ -272,7 +136,6 @@ export default function HomeClient() {
         @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
         @keyframes glowPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
         @keyframes heroAura { 0%,100%{opacity:0.82;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.06)} }
-        @keyframes scanLine { 0%{top:12%;opacity:0} 12%{opacity:1} 50%{top:84%} 60%{opacity:1} 70%{opacity:0} 100%{top:84%;opacity:0} }
         @media (prefers-reduced-motion: reduce) {
           *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
@@ -291,7 +154,7 @@ export default function HomeClient() {
           /* « Sans engagement » restait seule sur une deuxième ligne. Une grille
              de deux colonnes range les quatre mentions deux par deux, sans
              orpheline. */
-          .hero-reassurance { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px 16px !important; }
+          .hero-reassurance { display: grid !important; grid-template-columns: 1fr; gap: 10px !important; }
           .hero-qr { margin-top: 48px !important; }
           .hero-qr > div { margin: 0 auto !important; }
           nav { padding: 16px 24px !important; }
@@ -330,8 +193,6 @@ export default function HomeClient() {
         {/* Ambiance cinématographique — halo doré lumineux + profondeur + vignette */}
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "radial-gradient(125% 80% at 50% 2%, transparent 52%, rgba(0,0,0,0.55) 100%)" }} />
-          {/* Halo carré (signature : finder pattern QR, pas un cercle) */}
-          <div className="hero-finder" style={{ position: "absolute", top: "14%", right: "8%", width: 180, height: 180, borderRadius: 36, background: "radial-gradient(rgba(201,168,76,0.10), transparent 70%)", filter: "blur(26px)" }} />
         </div>
         <div className="hero-grid" style={{
           maxWidth: "var(--largeur-page)", width: "100%", margin: "0 auto", position: "relative", zIndex: 1,
@@ -369,7 +230,7 @@ export default function HomeClient() {
               color: "rgba(226,220,206,0.92)", fontSize: 17, lineHeight: 1.58,
               margin: "0 0 26px", maxWidth: "var(--mesure-texte)", fontWeight: 400,
             }}>
-              Composez votre page — menu, portfolio, liens — imprimez son QR&nbsp;code une fois, et changez ce qu'il ouvre quand vous voulez. <strong style={{ color: "#F5F0E8", fontWeight: 600 }}>Vous voyez chaque scan.</strong> Composez sans créer de compte ; un compte gratuit suffit pour la mettre en ligne avec son QR.
+              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez. Essayez sans compte : un compte gratuit suffit pour la mettre en ligne avec son QR.
             </p>
 
             {/* CTAs */}
@@ -383,10 +244,10 @@ export default function HomeClient() {
                   le clic, pas qu'on a quelque chose à montrer. Les deux prennent
                   maintenant la primitive du produit (lot v181). */}
               <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
-                Composer ma page — sans compte
+                Composer ma page
               </ButtonLink>
               <ButtonLink href="/examples" variant="secondary" size="lg" className="cta-souple">
-                Voir une page en vrai
+                Voir des exemples
               </ButtonLink>
             </div>
 
@@ -395,10 +256,8 @@ export default function HomeClient() {
               display: "flex", gap: 20, marginTop: 26, flexWrap: "wrap",
             }}>
               {[
-                { t: "Données protégées", href: "/security" },
+                { t: "Gratuit pour commencer", href: undefined as string | undefined },
                 { t: reassuranceHebergement(), href: "/security" },
-                { t: "QR dynamique", href: undefined as string | undefined },
-                { t: "Sans engagement", href: undefined as string | undefined },
               ].map(({ t, href }) => {
                 // Mesure au navigateur : 15 px de haut pour deux liens vers la page
                 // Securite. `minHeight` sur les deux, marge negative pour que la ligne
@@ -406,7 +265,7 @@ export default function HomeClient() {
                 // gardent leur hauteur naturelle.
                 const st: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, color: "#BCB6A6", fontSize: 13, textDecoration: "none" }
                 const stLien: React.CSSProperties = { ...st, minHeight: 44, margin: "-14px 0" }
-                const inner = <><span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 2, background: "rgba(201,168,76,0.85)" }} />{t}</>
+                const inner = <><Check size={14} aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0 }} />{t}</>
                 return href
                   ? <Link key={t} href={href} style={stLien} title="En savoir plus sur la sécurité">{inner}</Link>
                   : <span key={t} style={st}>{inner}</span>
@@ -472,10 +331,6 @@ export default function HomeClient() {
 
       {/* CTA FINAL */}
       <section className="cta-final-section" style={{ padding:"var(--rythme-section) var(--gouttiere)", position:"relative", zIndex:1, overflow:"hidden" }}>
-        <style>{`
-          @keyframes ctaGlow{0%,100%{opacity:0.5}50%{opacity:1}}
-        `}</style>
-        {/* Halo cinématographique du CTA final */}
         <div style={{
           maxWidth:"var(--largeur-etroite)", margin:"0 auto", textAlign:"center",
           position:"relative", zIndex:1,
@@ -488,39 +343,6 @@ export default function HomeClient() {
             borderRadius:20, padding:"36px 36px",
             position:"relative", overflow:"hidden",
           }}>
-            {/* Corner accents */}
-            {[{top:0,left:0,bt:"2px solid rgba(201,168,76,0.5)",bl:"2px solid rgba(201,168,76,0.5)",br:0,bb:0,btr:"24px 0 0 0"},
-              {bottom:0,right:0,bb:"2px solid rgba(201,168,76,0.5)",br2:"2px solid rgba(201,168,76,0.5)",bt:0,bl:0,btr:"0 0 24px 0"}
-            ].map((_, idx) => idx === 0 ? (
-              <div key={0} aria-hidden="true" style={{
-                position:"absolute",top:0,left:0,width:40,height:40,
-                borderTop:"2px solid rgba(201,168,76,0.45)",
-                borderLeft:"2px solid rgba(201,168,76,0.45)",
-                borderRadius:"24px 0 0 0",pointerEvents:"none",
-              }}/>
-            ) : (
-              <div key={1} aria-hidden="true" style={{
-                position:"absolute",bottom:0,right:0,width:40,height:40,
-                borderBottom:"2px solid rgba(201,168,76,0.45)",
-                borderRight:"2px solid rgba(201,168,76,0.45)",
-                borderRadius:"0 0 24px 0",pointerEvents:"none",
-              }}/>
-            ))}
-
-            {/* QR flottant — l'objet de désir, en tête du CTA */}
-            <div style={{ display:"flex", justifyContent:"center", marginBottom:20 }}>
-              <div style={{
-                width:72, height:72, borderRadius:18,
-                background:"linear-gradient(145deg,#151210,#0d0c09)",
-                border:"1px solid rgba(201,168,76,0.42)",
-                display:"flex", alignItems:"center", justifyContent:"center",
-                boxShadow:"0 16px 44px rgba(0,0,0,0.55), 0 0 54px rgba(201,168,76,0.2)",
-                
-              }}>
-                <QRMiniSvg fg="#F5F0E8" bg="transparent" accent="#C9A84C" size={46} />
-              </div>
-            </div>
-
             <h2 style={{
               fontFamily: "var(--police-titre)",
               fontSize:"clamp(28px,3.4vw,44px)",
@@ -528,7 +350,7 @@ export default function HomeClient() {
               margin:"0 0 16px", lineHeight:1.12,
               letterSpacing: "var(--approche-titre)",
             }}>
-              Prêt à transformer votre QR code en vraie page professionnelle ?
+              Votre page en ligne en quelques minutes.
             </h2>
 
             <p style={{
@@ -536,16 +358,16 @@ export default function HomeClient() {
               lineHeight:1.7, margin:"0 0 32px", maxWidth:"var(--mesure-texte)",
               marginLeft:"auto", marginRight:"auto",
             }}>
-              Créez votre QRowg gratuitement, personnalisez votre page et commencez à suivre vos scans en quelques minutes.
+              Partez d'un modèle de votre métier, ajoutez votre carte et vos horaires, imprimez le QR.
             </p>
 
-            <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page — sans compte</ButtonLink>
+            <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page</ButtonLink>
 
             <p style={{
               color:"var(--texte-discret)", fontSize:13,
-              margin:"20px 0 0", letterSpacing:0.3,
+              margin:"20px 0 0",
             }}>
-              Gratuit · Sans carte bancaire · Annulation à tout moment
+              Gratuit pour commencer, sans carte bancaire
             </p>
           </div>
         </div>
@@ -588,7 +410,7 @@ export default function HomeClient() {
               <QrowgLogo size={24} />
             </Link>
             <p className="f-brand-desc" style={{ color:"var(--texte-discret)", fontSize:13, lineHeight:1.7, maxWidth:220, margin:0 }}>
-              QRowg transforme les QR codes en expériences interactives.
+              Des pages et des QR codes modifiables pour les commerces.
             </p>
             {/* Réseaux sociaux — retirés jusqu'à l'ouverture des comptes officiels
                 (règle anti-faux : pas de liens vers des comptes inexistants). */}
@@ -673,7 +495,7 @@ export default function HomeClient() {
           hors du parcours ET hors de l'arbre d'accessibilité — et c'est
           exactement ce qu'il veut dire : ce sous-arbre n'est pas actif. */}
       <div className={`m-sticky-cta${showSticky ? " show" : ""}`} aria-hidden={!showSticky} inert={!showSticky}>
-        <ButtonLink href="/creer" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page — sans compte</ButtonLink>
+        <ButtonLink href="/creer" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page</ButtonLink>
       </div>
     </div>
   )

@@ -13,14 +13,14 @@ const SECTIONS = readdirSync(join(__dirname, "homeSections")).filter(f => f.ends
 const tout = home + SECTIONS.map(f => lire(`homeSections/${f}`)).join("\n")
 
 describe("une seule section « Le système QRowg »", () => {
-  it("« Comment ça marche » a fusionné dans Features : les 6 étapes y sont le sommaire des 6 cartes", () => {
+  it("« Comment ça marche » a fusionné dans Features, puis son sommaire 01–06 (redite des six cartes) a été retiré", () => {
     expect(existsSync(join(__dirname, "homeSections/HowItWorks.tsx"))).toBe(false)
     expect(home).not.toContain("HowItWorks")
     const f = lire("homeSections/Features.tsx")
-    expect(f).toContain("export const HOW_STEPS")
-    for (const t of ["Créer", "Connecter", "Personnaliser", "Imprimer", "Convertir", "Mesurer"]) expect(f).toContain(`title: "${t}"`)
-    expect(f).toContain('<ol className="how-steps" aria-label="Les six étapes"')
-    expect(f.indexOf('className="how-steps"')).toBeLessThan(f.indexOf('className="feat-grid"'))
+    // 28 déc. : ni sommaire numéroté, ni lien « Comment ça marche → » répété six fois.
+    expect(f).not.toContain("how-steps")
+    expect(f).not.toMatch(/>\s*Comment ça marche/)
+    expect(f).toContain('className="feat-grid"')
     // six cartes de la même taille : plus de carte vedette ni de carte large
     expect(f).not.toContain("feat-big")
     expect(f).not.toContain("feat-wide")
@@ -95,7 +95,7 @@ describe("un seul vocabulaire d'appel à l'action", () => {
     expect(tout).not.toContain("Voir la démo")
     // Le second bouton du héros a cessé d'être un outil annexe : depuis que
     // /examples ouvre 34 pages réelles, il mène à la preuve (lot v65).
-    expect(home).toContain("Voir une page en vrai")
+    expect(home).toContain("Voir des exemples")
     // Ancrée sur la destination, plus sur le balisage : c'est le lien qui compte.
     expect(home).toMatch(/href="\/examples"/)
     const uc = lire("homeSections/UseCases.tsx")
@@ -157,7 +157,7 @@ describe("Fonctionnalités, alignée sur l'accueil", () => {
   })
   it("un seul vocabulaire pour ses six boutons, à plat", () => {
     for (const l of ["Créer gratuitement", "Ouvrir l'éditeur", "Voir mes statistiques", "Créer mon QRowg gratuit", "Essayer gratuitement"]) expect(f).not.toContain(l)
-    expect(f).toContain('page:    { label: "Composer ma page — sans compte", href: () => creerUrl() }')
+    expect(f).toContain('page:    { label: "Composer ma page", href: () => creerUrl() }')
     expect(f).toContain('qr:      { label: "Créer mon QR code",              href: () => "/generateur-qr-code" }')
     expect(f).toContain('modele:  { label: "Choisir un modèle",              href: () => creerUrl() }')
     expect((f.match(/<CtaInline/g) ?? []).length).toBe(6)
