@@ -35,8 +35,8 @@ test.describe("Mes pages", () => {
     await expect(brouillon.getByRole("link", { name: /^Reprendre — / })).toBeVisible()
     await expect(brouillon.getByRole("button")).toHaveCount(0)
 
-    // Les modèles restent atteignables depuis l'écran.
-    await expect(page.getByRole("link", { name: "Partir d'un modèle" })).toHaveAttribute("href", "/dashboard/templates")
+    // Un seul bouton de création (v868) : la création guidée propose aussi les modèles.
+    await expect(page.getByRole("link", { name: "Nouvelle page" })).toHaveAttribute("href", "/dashboard/onboarding")
 
     // Pas de défilement horizontal.
     const deborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)

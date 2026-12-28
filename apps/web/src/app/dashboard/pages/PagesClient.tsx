@@ -4,7 +4,7 @@
 //
 // Audit du 14 novembre 2026 (C1/C2) : « Pages » ouvrait la galerie de modèles,
 // « Tout voir » le studio de QR. Ici, la liste. Les modèles restent dans le
-// parcours de création (bouton « Partir d'un modèle »). Les actions par ligne
+// parcours de création (« Nouvelle page », qui propose aussi la galerie). Les actions par ligne
 // viennent de lib/actionsDePage : un brouillon se reprend, une page en ligne
 // s'ouvre, se partage, a son QR et ses stats.
 
