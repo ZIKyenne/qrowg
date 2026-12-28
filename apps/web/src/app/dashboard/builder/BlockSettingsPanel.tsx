@@ -92,7 +92,6 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
     return (
       <div data-testid="settings-empty" onKeyDown={onKeyDown}
         style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, padding: 24, textAlign: "center", background: "#161616" }}>
-        <span aria-hidden="true" style={{ fontSize: 30, opacity: 0.35 }}>⚙️</span>
         <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "var(--ink, var(--ink))" }}>Sélectionnez un bloc pour le modifier</p>
         <p style={{ margin: 0, fontSize: 12, color: MUTED, maxWidth: 240, lineHeight: 1.5 }}>Cliquez un bloc sur la page, ou ajoutez-en un depuis la bibliothèque.</p>
         <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
@@ -207,7 +206,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
                   onMouseEnter={e => { if (!block.locked) e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 12%, transparent)" }}
                   onMouseLeave={e => { e.currentTarget.style.background = "transparent" }}
                   style={{ width: "100%", minHeight: mobile ? 46 : 38, borderRadius: BUILDER_UI.radius.sm, border: "1px solid color-mix(in srgb, var(--danger) 26%, transparent)", background: "transparent", color: "var(--danger)", fontSize: 13, fontWeight: 700, cursor: block.locked ? "not-allowed" : "pointer", opacity: block.locked ? 0.5 : 1, transition: BUILDER_UI.transition }}>
-                  🗑 Supprimer ce bloc
+                  Supprimer ce bloc
                 </button>
               </div>
             )}

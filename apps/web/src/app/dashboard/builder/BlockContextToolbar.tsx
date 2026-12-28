@@ -6,12 +6,13 @@
 import { blockContextActions, type BlockActionId } from "./builderUx"
 import type { Block } from "./types"
 import { BUILDER_UI } from "./builderUi"
+import { ArrowUp, ArrowDown, Copy, Eye, Lock, Pencil, RotateCcw, Paintbrush, Settings, Trash2, type LucideIcon } from "lucide-react"
 
 const MUTED = BUILDER_UI.text.muted
 
-const ICON: Record<BlockActionId, string> = {
-  moveUp: "↑", moveDown: "↓", duplicate: "⧉", toggleVisible: "👁", toggleLock: "🔒",
-  toggleDraft: "✏", reset: "↺", copyStyle: "🎨", settings: "⚙", delete: "🗑",
+const ICON: Record<BlockActionId, LucideIcon> = {
+  moveUp: ArrowUp, moveDown: ArrowDown, duplicate: Copy, toggleVisible: Eye, toggleLock: Lock,
+  toggleDraft: Pencil, reset: RotateCcw, copyStyle: Paintbrush, settings: Settings, delete: Trash2,
 }
 
 export interface BlockContextToolbarProps {
@@ -50,7 +51,7 @@ export function BlockContextToolbar({ block, index, total, mobile, handlers, onl
             fontSize: mobile ? 13 : 12, fontWeight: 600, cursor: a.disabled ? "not-allowed" : "pointer",
           }}
         >
-          <span aria-hidden="true">{ICON[a.id]}</span>
+          {(() => { const I = ICON[a.id]; return <I size={14} aria-hidden="true" /> })()}
           {mobile && <span>{a.label}</span>}
         </button>
       ))}

@@ -154,7 +154,7 @@ Tiramisu;6,50€;Fait maison`
     return (
       <div style={{ border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", overflow: "hidden" }}>
         <button type="button" className="cible-doigt" onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: "transparent", border: "none", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
-          <span style={{ fontSize: 15 }}>📋</span> Importer depuis un tableur
+          Importer depuis un tableur
           <ChevronDown size={16} style={{ marginLeft: "auto", transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
         </button>
         {open && (
@@ -1583,16 +1583,15 @@ Tiramisu;6,50€;Fait maison`
                   <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 8 }}>Type de fond</label>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 5 }}>
                     {[
-                      { id: "solid", label: "Uni", icon: "🎨" },
-                      { id: "gradient", label: "Linéaire", icon: "🌈" },
-                      { id: "radial", label: "Radial", icon: "🔴" },
-                      { id: "mesh", label: "Mesh", icon: "✨" },
-                      { id: "pattern", label: "Motif", icon: "▦" },
-                      { id: "image", label: "Image", icon: "🖼️" },
-                    ].map(({ id, label, icon }) => (
-                      <button type="button" key={id} onClick={() => { setBgMode(id); onThemeChange({...theme, bgMode: id} as any) }}
+                      { id: "solid", label: "Uni" },
+                      { id: "gradient", label: "Dégradé" },
+                      { id: "radial", label: "Radial" },
+                      { id: "mesh", label: "Nuancé" },
+                      { id: "pattern", label: "Motif" },
+                      { id: "image", label: "Image" },
+                    ].map(({ id, label }) => (
+                      <button type="button" key={id} aria-pressed={bgMode===id} onClick={() => { setBgMode(id); onThemeChange({...theme, bgMode: id} as any) }}
                         style={{ background: bgMode===id ? G+"15" : "rgba(255,255,255,0.03)", border: `1.5px solid ${bgMode===id ? G+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 9, padding: "9px 5px", cursor: "pointer", color: bgMode===id ? G : MUTED, fontSize: 11, fontWeight: bgMode===id ? 700 : 400, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                        <span style={{ fontSize: 16 }}>{icon}</span>
                         <span>{label}</span>
                       </button>
                     ))}
@@ -1738,7 +1737,7 @@ Tiramisu;6,50€;Fait maison`
                           const x = (theme as any).radial_x||50
                           const y = (theme as any).radial_y||50
                           onThemeChange({...theme, radial_shape: shape, bgGradient: `radial-gradient(${shape} at ${x}% ${y}%, ${c1}, ${c2}${c3?`, ${c3}`:""})`} as any)
-                        }} variant="ghost" size="sm">{shape === "circle" ? "⭕ Cercle" : "🔵 Ellipse"}</Button>
+                        }} variant="ghost" size="sm">{shape === "circle" ? "Cercle" : "Ellipse"}</Button>
                       ))}
                     </div>
                   </div>
@@ -1801,7 +1800,7 @@ Tiramisu;6,50€;Fait maison`
                     <label style={{ color: MUTED, fontSize: 13 }}>Image de fond</label>
                     {/* Upload fichier */}
                     <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, height: 48, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1.5px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 10, cursor: "pointer", color: G, fontSize: 12, fontWeight: 600 }}>
-                      <span>📁</span> Choisir une image
+                      Choisir une image
                       <input type="file" accept="image/*" style={{ display: "none" }} onChange={e => {
                         const file = e.target.files?.[0]
                         if (file) {
@@ -1870,7 +1869,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* Noise */}
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: (theme as any).effect_noise ? 10 : 0 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>🌫️ Noise</label>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>Grain</label>
                     <button {...propsInterrupteur("Grain", !!(theme as any).effect_noise)} onClick={() => onThemeChange({...theme, effect_noise: !(theme as any).effect_noise} as any)} style={{ width: 36, height: 20, borderRadius: 10, background: (theme as any).effect_noise ? G : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: (theme as any).effect_noise ? 18 : 2, transition: "left 0.2s" }} />
                     </button>
@@ -1885,7 +1884,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* Glow */}
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: (theme as any).effect_glow ? 10 : 0 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>✨ Glow</label>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>Halo</label>
                     <button {...propsInterrupteur("Halo lumineux", !!(theme as any).effect_glow)} onClick={() => onThemeChange({...theme, effect_glow: !(theme as any).effect_glow} as any)} style={{ width: 36, height: 20, borderRadius: 10, background: (theme as any).effect_glow ? G : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: (theme as any).effect_glow ? 18 : 2, transition: "left 0.2s" }} />
                     </button>
@@ -1909,7 +1908,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* Vignette */}
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: (theme as any).effect_vignette ? 10 : 0 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>🌑 Vignette</label>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>Vignette</label>
                     <button {...propsInterrupteur("Vignettage", !!(theme as any).effect_vignette)} onClick={() => onThemeChange({...theme, effect_vignette: !(theme as any).effect_vignette} as any)} style={{ width: 36, height: 20, borderRadius: 10, background: (theme as any).effect_vignette ? G : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: (theme as any).effect_vignette ? 18 : 2, transition: "left 0.2s" }} />
                     </button>
@@ -1924,7 +1923,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* Overlay couleur */}
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: (theme as any).effect_overlay ? 10 : 0 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>🎨 Overlay</label>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>Voile de couleur</label>
                     <button {...propsInterrupteur("Voile de couleur", !!(theme as any).effect_overlay)} onClick={() => onThemeChange({...theme, effect_overlay: !(theme as any).effect_overlay} as any)}
                       style={{ width: 36, height: 20, borderRadius: 10, background: (theme as any).effect_overlay ? G : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: (theme as any).effect_overlay ? 18 : 2, transition: "left 0.2s" }} />
@@ -1950,7 +1949,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* Blur global */}
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: (theme as any).effect_blur ? 10 : 0 }}>
-                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>💧 Blur</label>
+                    <label style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>Flou</label>
                     <button {...propsInterrupteur("Flou d'arrière-plan", !!(theme as any).effect_blur)} onClick={() => onThemeChange({...theme, effect_blur: !(theme as any).effect_blur} as any)}
                       style={{ width: 36, height: 20, borderRadius: 10, background: (theme as any).effect_blur ? G : "rgba(255,255,255,0.15)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: (theme as any).effect_blur ? 18 : 2, transition: "left 0.2s" }} />
@@ -1961,7 +1960,7 @@ Tiramisu;6,50€;Fait maison`
                       <Reglage nom={<>Intensité: {(theme as any).blur_amount||4}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="1" max="20" value={(theme as any).blur_amount||4}
                         onChange={e => onThemeChange({...theme, blur_amount: parseInt(e.target.value)} as any)}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
-                      <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>⚠ S applique au fond — les blocs restent nets</p>
+                      <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>S’applique au fond : les blocs restent nets</p>
                     </div>
                   )}
                 </div>
@@ -1983,7 +1982,7 @@ Tiramisu;6,50€;Fait maison`
                   }} />
                   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, margin: 0 }}>
-                      {animation==="none" ? "Statique" : animation==="gradient-flow" ? "🌊 Gradient Flow" : animation==="aurora" ? "🌌 Aurora" : animation}
+                      {animation==="none" ? "Statique" : animation==="gradient-flow" ? "Dégradé mouvant" : animation==="aurora" ? "Aurore" : animation}
                     </p>
                   </div>
                 </div>
@@ -2038,7 +2037,7 @@ Tiramisu;6,50€;Fait maison`
                     navigator.clipboard.writeText(JSON.stringify(style, null, 2))
                     setCopiedStyle(true)
                     setTimeout(() => setCopiedStyle(false), 2000)
-                  }} variant="ghost" size="sm">{copiedStyle ? "✓ Copié !" : "📋 Copier le style"}</Button>
+                  }} variant="ghost" size="sm">{copiedStyle ? "Copié" : "Copier le style"}</Button>
                   <Button onClick={() => {
                     const input = prompt("Collez le JSON du style:")
                     if (input) {
@@ -2047,7 +2046,7 @@ Tiramisu;6,50€;Fait maison`
                         onThemeChange({...theme, ...parsed} as any)
                       } catch { toast.error("JSON invalide") }
                     }
-                  }} variant="ghost" size="sm">📥 Importer</Button>
+                  }} variant="ghost" size="sm">Importer</Button>
                 </div>
                 <Button onClick={() => {
                   const exportData = {
@@ -2058,7 +2057,7 @@ Tiramisu;6,50€;Fait maison`
                   const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" })
                   const url = URL.createObjectURL(blob)
                   const a = document.createElement("a"); a.href = url; a.download = "qrfolio-style.json"; a.click()
-                }} size="sm">📤 Exporter le style complet</Button>
+                }} size="sm">Exporter le style complet</Button>
                 {/* Aperçu fond actuel */}
                 <div>
                   <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6 }}>Aperçu fond actuel</label>

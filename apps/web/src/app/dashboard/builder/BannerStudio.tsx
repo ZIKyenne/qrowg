@@ -295,7 +295,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           <div style={{ height: 5, background: "rgba(255,255,255,0.08)", borderRadius: 3, overflow: "hidden" }}>
             <div style={{ height: "100%", width: `${score}%`, background: `linear-gradient(90deg,${G},var(--success))`, borderRadius: 3, transition: "width .3s ease" }} />
           </div>
-          {tips[0] && <p style={{ color: MUTED, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}><span style={{ color: G }}>💡</span>{tips[0]}</p>}
+          {tips[0] && <p style={{ color: MUTED, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>{tips[0]}</p>}
         </div>
         {/* Style : copier / coller / réinitialiser */}
         <div style={{ display: "flex", gap: 6, marginTop: 11, alignItems: "center" }}>
@@ -386,14 +386,14 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <Field label="Sous-titre" value={c.cover_subtitle} placeholder="Une phrase d'accroche…" max={70} onChange={v => set("cover_subtitle", v)} />
         <ColorStudio label="Couleur du texte" value={c.text_color} fallback="#ffffff" onChange={v => set("text_color", v)} />
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>
-          <Field label="🔗 Lien au clic (optionnel)" value={c.link_url} placeholder="https://… ou mailto: / tel:" onChange={v => set("link_url", v)} />
+          <Field label="Lien au clic (optionnel)" value={c.link_url} placeholder="https://… ou mailto: / tel:" onChange={v => set("link_url", v)} />
           {c.link_url && (
             <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, cursor: "pointer" }}>
               <input type="checkbox" checked={c.link_blank !== "no"} onChange={e => set("link_blank", e.target.checked ? "yes" : "no")} style={{ accentColor: G, width: 15, height: 15 }} />
               <span style={{ color: MUTED, fontSize: 11 }}>Ouvrir dans un nouvel onglet</span>
             </label>
           )}
-          {c.link_url && <p style={{ color: G, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}><span>👆</span>Toute la bannière devient cliquable (clic tracké dans les stats).</p>}
+          {c.link_url && <p style={{ color: G, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable (clic tracké dans les stats).</p>}
         </div>
       </Section>
 
