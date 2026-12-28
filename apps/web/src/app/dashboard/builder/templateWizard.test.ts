@@ -258,3 +258,19 @@ describe("récapitulatif : une ligne lisible par bloc", () => {
     expect(fautifs).toEqual([])
   })
 })
+
+describe("récapitulatif d'une carte groupée (v937)", () => {
+  it("une adresse seule ne fait pas garder le bouton d'appel et son numéro d'exemple", () => {
+    const t = PAGE_TEMPLATES.find(t => t.key === "resto_bistrot")!
+    const { steps } = buildWizard(t.blocks)
+    const contact = steps.find(s => s.id === "grp:contact")!
+    const appel = t.blocks.findIndex(b => b.type === "call_button")
+    const avant = reviewBlocks(t.blocks, t.blocks, steps, {})[appel].suggested
+    const reponses = { address: "3 rue des Halles, 51000 Châlons-en-Champagne" }
+    const revue = reviewBlocks(t.blocks, applyAnswers(t.blocks, reponses), steps, reponses)
+    expect(contact.fields!.find(f => f.id === "phone")!.blockIndexes).toContain(appel)
+    expect(revue[appel].suggested).toBe(avant)
+    const avecNumero = { ...reponses, phone: "03 26 00 00 00" }
+    expect(reviewBlocks(t.blocks, applyAnswers(t.blocks, avecNumero), steps, avecNumero)[appel].state).toBe("filled")
+  })
+})

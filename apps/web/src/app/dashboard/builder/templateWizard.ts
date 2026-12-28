@@ -19,7 +19,12 @@ export type WizardBlock = { type: string; content: Record<string, any> }
 
 export type StepGroup = "identite" | "contact" | "horaires" | "contenu" | "reseaux"
 
-export type WizardField = { id: string; label: string; kind: "text" | "textarea" | "url" | "tel" | "email"; placeholder?: string }
+export type WizardField = {
+  id: string; label: string; kind: "text" | "textarea" | "url" | "tel" | "email"; placeholder?: string
+  /** Les blocs que CE champ remplit (une carte groupée en touche plusieurs : l'adresse
+   *  va au plan, le téléphone au bouton d'appel). Absent : ceux de l'étape. */
+  blockIndexes?: number[]
+}
 
 export type WizardStep = {
   /** Identifiant de la réponse (variable partagée, ou `<index>:<type>` pour un bloc précis). */
@@ -395,6 +400,7 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
         id: m.id,
         label: SHORT_LABELS[m.id as SharedVar] || m.label,
         kind: (m.kind === "list" || m.kind === "group" ? "text" : m.kind),
+        blockIndexes: m.blockIndexes,
       })),
     }
   }
@@ -555,9 +561,14 @@ export function reviewBlocks(
   for (const s of steps) {
     for (const i of s.blockIndexes) {
       concerned.add(i)
-      // Une carte groupée est remplie dès qu'un de ses champs l'est (v934 : des
-      // horaires saisis faisaient proposer de RETIRER le bloc Horaires).
-      if (idsDeLEtape(s).some(id => filled(answers[id]))) touched.add(i)
+      // Un champ simple compte pour les blocs de son étape.
+      if (s.kind !== "group" && filled(answers[s.id])) touched.add(i)
+    }
+    // Une carte groupée : chaque champ rempli compte pour SES blocs (v934 : des
+    // horaires saisis faisaient proposer de retirer le bloc Horaires ; v937 : une
+    // adresse seule ne doit pas faire garder le bouton d'appel et son numéro d'exemple).
+    for (const f of s.fields || []) {
+      if (filled(answers[f.id])) for (const i of f.blockIndexes ?? s.blockIndexes) touched.add(i)
     }
   }
   return applied.map((b, index) => {
