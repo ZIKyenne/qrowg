@@ -371,38 +371,32 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           </div>
         )}
 
-        {/* ── Bandeau TEMPS RÉEL (masque tant qu'aucune donnee : pas de zeros — audit #04) ── */}
+        {/* v936 (lot D) : le support qui travaille le plus passe juste sous le
+            résumé — c'est ce qu'un patron vient chercher (« le sticker de table
+            apporte 67 % des scans »). Il était sous les tuiles, en petit. */}
+        {!noData && tab === "overview" && phraseSupport && (
+          <div data-meilleur-support className="az" style={{ animationDelay: "40ms", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 10px", padding: "12px 16px", borderRadius: 14, background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
+            <Printer size={17} aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0 }} />
+            <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, lineHeight: 1.5, flex: "1 1 220px" }}>{phraseSupport}</p>
+            <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "0", minHeight: 44, color: "var(--accent)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
+          </div>
+        )}
+
+        {/* v936 (lot D) : le « temps réel » tient en une ligne. Deux grandes tuiles
+            (« 1 visite sur les 10 dernières minutes ») prenaient la place la plus
+            en vue pour le chiffre le moins utile. Masqué sans données (audit #04). */}
         {!noData && tab === "overview" && (
-        <div className="az az-deux" style={{ animationDelay: "60ms", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(150px,100%),1fr))", gap: 10, marginBottom: 10 }}>
-          {/* Visites récentes : des lignes de vue, pas des personnes */}
-          <div className="az-card" style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "16px 18px", position: "relative", overflow: "hidden" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-              <span style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--success)", animation: live.active ? "ring 1.6s infinite" : "mo-pulse 2s infinite" }} />
-              <span style={{ color: "var(--muted)", fontSize: 11.5, fontWeight: 600 }}>Visites récentes</span>
-            </div>
-            <p style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, margin: 0, lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{live.active}</p>
-            <p style={{ color: "var(--muted)", fontSize: 11, margin: "2px 0 0" }}>sur les 10 dernières minutes</p>
-          </div>
-          {/* Aujourd'hui + évolution */}
-          <div className="az-card" style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "16px 18px", position: "relative", overflow: "hidden" }}>
-            <p style={{ color: "var(--muted)", fontSize: 11.5, fontWeight: 600, margin: "0 0 8px" }}>Visites aujourd'hui</p>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-              <p style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, margin: 0, lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{nombreFr(live.todayN)}</p>
-              {live.evo != null && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: live.evo >= 0 ? "var(--success)" : "var(--danger)", fontSize: 12.5, fontWeight: 700 }}>
-                  {/* « +0% » sur 1000 → 1002 : stable, alors que ça avait bougé.
-                      Le chiffre décide encore de la flèche ; c'est son écriture
-                      qui passe par le module (lot v102). */}
-                  <TrendingUp size={13} style={{ transform: live.evo >= 0 ? "none" : "scaleY(-1)" }} /> {evolutionChiffree(live.todayN, live.ydayN).texte}
-                </span>
-              )}
-            </div>
-            <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0" }}>
-              {live.evo != null ? `contre hier (${nombreFr(live.ydayN)}) · un même client n'est compté qu'une fois` : "hier : rien · un même client n'est compté qu'une fois"}
-            </p>
-          </div>
-          {/* v859 : plus de tuile « Dernier événement » — l'en-tête le dit déjà (« dernier événement à l'instant ») ; elle laissait un trou dans la grille. */}
-        </div>
+          <p data-en-direct className="az" style={{ animationDelay: "60ms", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", margin: "0 0 12px", padding: "10px 16px", borderRadius: 12, background: "var(--surface)", border: "1px solid var(--line)", color: "var(--muted)", fontSize: 13.5, lineHeight: 1.5 }}>
+            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--success)", flexShrink: 0, animation: live.active ? "ring 1.6s infinite" : "mo-pulse 2s infinite" }} />
+            <span>
+              Aujourd&apos;hui : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{pluriel(live.todayN, "visite")}</strong>
+              {live.evo != null
+                ? <> · {evolutionChiffree(live.todayN, live.ydayN).texte} par rapport à hier ({nombreFr(live.ydayN)})</>
+                : <> · aucune hier</>}
+              {live.active > 0 ? <> · <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{nombreFr(live.active)}</strong> dans les 10 dernières minutes</> : null}
+              <span style={{ color: MUTED }}> — un même client n&apos;est compté qu&apos;une fois.</span>
+            </span>
+          </p>
         )}
 
         {/* KPI Cards (masques tant qu'aucune donnee : audit #04) */}
@@ -442,14 +436,6 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             </div>
           ))}
         </div>
-        )}
-
-        {/* v863 : le support qui travaille le plus, sans ouvrir l'onglet. */}
-        {!noData && tab === "overview" && phraseSupport && (
-          <p data-meilleur-support style={{ margin: "-8px 0 22px", color: "var(--ink)", fontSize: 14, lineHeight: 1.5 }}>
-            {phraseSupport}{" "}
-            <button type="button" onClick={() => setTab("supports")} style={{ background: "none", border: "none", padding: "0", minHeight: 44, color: "var(--accent)", fontSize: 13.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>Comparer vos supports</button>
-          </p>
         )}
 
         {/* Ce qui a été retiré du compte est dit, pas caché. */}

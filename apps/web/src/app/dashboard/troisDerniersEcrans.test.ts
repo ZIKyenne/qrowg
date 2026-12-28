@@ -22,7 +22,8 @@ describe("Statistiques", () => {
     expect(lire("analytics/lectureHonnete.ts")).toContain("Vos clients scannent surtout ${creneauHoraire(opts.heurePic)}")
     // Ancré sur l'INTENTION, pas sur l'écriture du nombre : depuis le lot v102
     // la veille passe par `nombreFr` (« 1 240 » et non « 1240 »).
-    expect(a).toMatch(/contre hier \(\$\{[^}]*live\.ydayN[^}]*\}\)/)
+    // v936 : une ligne « … par rapport à hier (7) », toujours sous condition.
+    expect(a).toMatch(/live\.evo != null\s*\?[^:]*par rapport à hier \(\{nombreFr\(live\.ydayN\)\}\)/)
     expect(a).not.toContain("vos posts")
   })
 })

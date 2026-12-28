@@ -24,11 +24,10 @@ describe("l'écran ne calcule plus la tendance lui-même", () => {
     expect(client).not.toMatch(/ydayN \? Math\.round/)
   })
   it("le badge de pourcentage ne s'affiche que lorsqu'il existe", () => {
-    expect(client).toContain("{live.evo != null && (")
-    // Le fait gardé : « contre hier » ne s'affiche que si la veille existe, et
-    // sinon on dit « rien ». L'écriture du nombre, elle, passe par `nombreFr`
-    // depuis le lot v102 — le test ne la fige plus.
-    expect(client).toMatch(/live\.evo != null \? `contre hier \(\$\{[^}]*live\.ydayN[^}]*\}\) · un même client n'est compté qu'une fois` : "hier : rien · un même client n'est compté qu'une fois"/)
+    // v936 : le « temps réel » tient en une ligne ; l'évolution n'y est écrite que si la veille existe, sinon « aucune hier ».
+    expect(client).toMatch(/\{live\.evo != null\s*\? <> · \{evolutionChiffree\(live\.todayN, live\.ydayN\)\.texte\}/)
+    expect(client).toContain(": <> · aucune hier</>}")
+    expect(client).toContain("un même client n&apos;est compté qu&apos;une fois.")
   })
   it("le titre de synthèse vient de titreSynthese, pas d'un ternaire sur place", () => {
     expect(client).toContain("{titreSynthese(story.evenements, live.evo)}")
