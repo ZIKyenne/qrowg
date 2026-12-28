@@ -6,7 +6,7 @@
 // coupait en bas sur 700-768 px de haut), le rôle dialog, Échap et le piège de focus.
 import { Modal } from "@/components/ui/Modal"
 import { ButtonLink, Button } from "@/components/ui/Button"
-import { Check, ExternalLink, Globe, RefreshCw, Send, Smartphone } from "lucide-react"
+import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone } from "lucide-react"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { printStudioUrl, type printHandoff } from "../print-studio/handoff"
 import { AlertesPublication } from "./AlertesPublication"
@@ -170,7 +170,7 @@ export function FenetrePublier({
                 {handoff.suggested.map(sg => (
                   <a key={sg.id} href={printStudioUrl(qrShortCode, handoff, sg.id)}
                     style={{ display: "flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "9px 10px", textDecoration: "none" }}>
-                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", color: G, fontSize: 12 }}>🖨</span>
+                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Printer size={14} strokeWidth={1.8} /></span>
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", color: "var(--ink)", fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sg.label}</span>
                       <span style={{ display: "block", color: MUTED, fontSize: 11, lineHeight: 1.3 }}>{sg.why}</span>

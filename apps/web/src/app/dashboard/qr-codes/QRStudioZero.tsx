@@ -12,7 +12,7 @@ import Vignette from "@/components/Vignette"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
-import { QrCode, Search, Copy, Check, Download, Printer, Plus, Settings, ChevronDown, PanelLeftClose, PanelLeftOpen, X, AlertTriangle, Trash2, Maximize2, MoreVertical, Archive, RotateCcw, Pencil, ExternalLink, Pause, Play } from "lucide-react"
+import { QrCode, Search, Copy, Check, Download, Printer, Plus, Settings, ChevronDown, PanelLeftClose, PanelLeftOpen, X, AlertTriangle, Trash2, Maximize2, MoreVertical, Archive, RotateCcw, Pencil, ExternalLink, Pause, Play, Lock } from "lucide-react"
 import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
 import { relireUnFichier, phraseDeRelecture } from "@/lib/relectureQr"
@@ -909,7 +909,7 @@ function shapeBtn(on: boolean): React.CSSProperties {
   return { width: 38, height: 38, borderRadius: 9, cursor: "pointer", fontSize: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", background: on ? "color-mix(in srgb, var(--accent) 16%, transparent)" : SURF, border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 45%, transparent)" : LINE}`, color: INK }
 }
 function Cadenas() {
-  return <span aria-hidden="true" style={{ position: "absolute", top: -5, right: -5, fontSize: 11, lineHeight: 1, padding: 2, borderRadius: 4, background: "rgba(0,0,0,0.75)" }}>🔒</span>
+  return <span aria-hidden="true" style={{ position: "absolute", top: -5, right: -5, display: "inline-flex", padding: 3, borderRadius: 4, background: "rgba(0,0,0,0.75)", color: INK }}><Lock size={10} strokeWidth={2} /></span>
 }
 
 function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {

@@ -31,7 +31,7 @@ export default function AcceptInvitePage() {
 
   const wrap: React.CSSProperties = { minHeight: "70vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: "DM Sans, sans-serif" }
   const card: React.CSSProperties = { background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", borderRadius: 18, padding: "36px 32px", maxWidth: 420, width: "100%", textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }
-  const btn: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 24, minHeight: 44, padding: "12px 24px", borderRadius: 11, background: "linear-gradient(135deg,#EBCE72,#C9A84C)", color: "var(--ink-on-accent)", fontWeight: 700, fontSize: 14, textDecoration: "none" }
+  const btn: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 24, minHeight: 44, padding: "12px 24px", borderRadius: 11, background: "var(--accent)", color: "var(--ink-on-accent)", fontWeight: 700, fontSize: 14, textDecoration: "none" }
 
   return (
     <div style={wrap}>

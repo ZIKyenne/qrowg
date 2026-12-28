@@ -111,7 +111,7 @@ export default function TaillePage() {
           </div>
         </section>
 
-        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.1), transparent 60%), rgba(255,255,255,0.02)" }}>
+        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)" }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>La taille ne fait pas tout</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "14px auto 0", maxWidth: 620, textAlign: "center" }}>
             Un code de la bonne taille peut rester illisible : contraste trop faible, marge blanche

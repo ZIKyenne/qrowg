@@ -106,7 +106,7 @@ export default function OutilsPage() {
           ))}
         </section>
 
-        <section style={{ ...cardCss, padding: "28px 22px", background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.1), transparent 60%), rgba(255,255,255,0.02)", textAlign: "center" }}>
+        <section style={{ ...cardCss, padding: "28px 22px", background: "rgba(255,255,255,0.02)", textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(20px,3vw,28px)", fontWeight: 700, margin: "0 0 14px" }}>Un code qu&apos;on peut corriger après impression</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "0 auto", maxWidth: 620 }}>
             Ces outils fabriquent des QR codes statiques : leur destination est gravée dedans. Un QR code

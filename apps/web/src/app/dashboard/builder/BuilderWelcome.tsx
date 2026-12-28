@@ -131,7 +131,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
 
       <div style={{
         width: "min(560px, 100%)", maxHeight: "92dvh", overflowY: "auto",
-        background: "linear-gradient(180deg,#151109,#0E0C08)", border: `1px solid ${G}44`, borderRadius: 22,
+        background: "#121212", border: `1px solid ${G}44`, borderRadius: 22,
         padding: "clamp(20px,4vw,30px)", boxShadow: "0 30px 90px rgba(0,0,0,.7), 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent)",
         animation: "bwPop .3s cubic-bezier(.22,1,.36,1)",
       }}>

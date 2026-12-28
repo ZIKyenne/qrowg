@@ -161,7 +161,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
         )}
 
         {/* CTA milieu */}
-        <section style={{ ...card, textAlign: "center", padding: "34px 22px", marginBottom: 48, background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.12), transparent 60%), rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
+        <section style={{ ...card, textAlign: "center", padding: "34px 22px", marginBottom: 48, background: "rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
           <h2 style={{ ...h2Css, marginBottom: 16 }}>{v.ctaTitle}</h2>
           <Cta label={v.outilHref ? actionLabel : "Commencer gratuitement"} sub={v.outilHref ? "Gratuit, sans compte · prêt à imprimer" : "Modifiable à tout moment · sans réimprimer"} href={actionHref} />
         </section>

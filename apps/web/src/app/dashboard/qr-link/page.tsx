@@ -640,7 +640,7 @@ export default function QrLinkPage() {
         <div className="qrdyn-aside">
 
       {/* 3 · Aperçu — poster QR */}
-      <div style={{ position: "relative", borderRadius: 20, padding: "26px 18px", marginBottom: 14, overflow: "hidden", background: "radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%), rgba(255,255,255,0.02)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+      <div style={{ position: "relative", borderRadius: 20, padding: "26px 18px", marginBottom: 14, overflow: "hidden", background: "rgba(255,255,255,0.02)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
         <div style={{ background: bg, borderRadius: 20, padding: 20, boxShadow: "0 14px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(0,0,0,0.06)", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, transition: "background .2s", maxWidth: "100%" }}>
           <div style={{ position: "relative", lineHeight: 0, borderRadius: 8, overflow: "hidden" }}>
             {/* Tant qu'il n'y a rien à encoder, on n'affiche PAS de QR. La page en

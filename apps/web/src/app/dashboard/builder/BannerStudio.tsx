@@ -31,7 +31,7 @@ function Section({ title, icon, open, onToggle, children, hero }: { title: strin
       <button onClick={onToggle} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 13px", background: "transparent", border: "none", cursor: "pointer", color: open || hero ? G : TEXT, textAlign: "left" }}>
         <span style={{ display: "flex", color: open ? G : hero ? G : MUTED, transition: "color .2s" }}>{icon}</span>
         <span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{title}</span>
-        {hero && !open && <span style={{ background: `${G}22`, color: G, fontSize: 11, fontWeight: 800, letterSpacing: 0.5, padding: "2px 7px", borderRadius: 20, textTransform: "uppercase" }}>Démarrer</span>}
+        {hero && !open && <span style={{ color: "var(--muted)", fontSize: 12, fontWeight: 600 }}>À compléter</span>}
         <ChevronDown size={15} style={{ color: MUTED, transform: open ? "rotate(180deg)" : "none", transition: "transform .22s" }} />
       </button>
       <div style={{ display: "grid", gridTemplateRows: open ? "1fr" : "0fr", transition: "grid-template-rows .24s ease" }}>

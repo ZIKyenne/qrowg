@@ -105,7 +105,7 @@ export default async function GeneratorPage() {
         </section>
 
         {/* Statique vs dynamique */}
-        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.1), transparent 60%), rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
+        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>QR code statique ou dynamique ?</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14, marginTop: 18 }}>
             <div>
