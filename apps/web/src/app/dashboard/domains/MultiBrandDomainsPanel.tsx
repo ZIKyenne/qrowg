@@ -193,7 +193,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
             </span>
           </div>
           <div style={{ height:5, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-            <div style={{ height:"100%", width:`${Math.min((domains.length/planInfo.max)*100, 100)}%`, background: atLimit ? "var(--danger)" : "linear-gradient(90deg,#c9a24d,#e8c877)", borderRadius:3, transition:"width 0.5s" }}/>
+            <div style={{ height:"100%", width:`${Math.min((domains.length/planInfo.max)*100, 100)}%`, background: atLimit ? "var(--danger)" : "var(--accent)", borderRadius:3, transition:"width 0.5s" }}/>
           </div>
           {atLimit && (
             <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:7, padding:"8px 12px", background:"color-mix(in srgb, var(--accent) 6%, transparent)", border:"1px solid var(--line-strong)", borderRadius:8 }}>

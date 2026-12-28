@@ -48,8 +48,7 @@ export default function RecentLeadsCard({ place = "bas" }: { place?: "haut" | "b
   if ((place === "haut") !== (unread > 0)) return null
 
   return (
-    <div className="dz dz-card" style={{ animationDelay: "150ms", marginBottom: 20, background: "linear-gradient(180deg,#13110B,#100F0A)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 30px rgba(0,0,0,0.25)", position: "relative" }}>
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg, transparent, var(--accent), transparent)" }} />
+    <div className="dz dz-card" style={{ animationDelay: "150ms", marginBottom: 20, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 16, overflow: "hidden", position: "relative" }}>
       <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <span style={{ color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 12%, transparent)", borderRadius: 8, padding: 7, display: "flex" }}><Inbox size={16} /></span>

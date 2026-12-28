@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { AlertTriangle, RefreshCw } from "lucide-react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 import { rapporterErreur } from "@/lib/rapporterErreur"
@@ -29,7 +30,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   const retry = () => { if (chunk && typeof window !== "undefined") window.location.reload(); else reset() }
   return (
     <main style={{ minHeight: "100dvh", background: "var(--bg)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "DM Sans, sans-serif", padding: 24, textAlign: "center" }}>
-      <div style={{ fontSize: 52, marginBottom: 12 }}>⚠️</div>
+      {chunk ? <RefreshCw size={32} color="var(--muted)" strokeWidth={1.75} style={{ marginBottom: 16 }} aria-hidden /> : <AlertTriangle size={32} color="var(--muted)" strokeWidth={1.75} style={{ marginBottom: 16 }} aria-hidden />}
       <p style={{ fontSize: 26, color: "var(--ink)", fontWeight: 600, letterSpacing: "-.01em", margin: "0 0 8px", lineHeight: 1 }}>{chunk ? "Mise à jour de l'application" : "Une erreur est survenue"}</p>
       <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 28px", maxWidth: 360, lineHeight: 1.6 }}>
         {chunk

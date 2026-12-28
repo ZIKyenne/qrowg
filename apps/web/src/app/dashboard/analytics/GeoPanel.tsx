@@ -222,7 +222,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                 <span style={{ color: "var(--success)", fontSize: 12, fontWeight: 700 }}>{row.views}</span>
                 <span style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700 }}>{row.scans}</span>
                 <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
-                  <div style={{ height: "100%", width: (row.total / maxTotal * 100) + "%", background: `linear-gradient(90deg, ${G}, var(--success))`, borderRadius: 3, opacity: 0.7, transition: "width 0.6s" }} />
+                  <div style={{ height: "100%", width: (row.total / maxTotal * 100) + "%", background: G, borderRadius: 3, opacity: 0.7, transition: "width 0.6s" }} />
                 </div>
               </div>
             ))}

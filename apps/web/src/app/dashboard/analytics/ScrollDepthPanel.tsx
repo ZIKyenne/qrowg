@@ -35,7 +35,7 @@ export default function ScrollDepthPanel({ funnel }: Props) {
                 </span>
               </div>
               <div style={{ height: 10, background: "rgba(255,255,255,0.05)", borderRadius: 6, overflow: "hidden" }}>
-                <div style={{ width: `${s.pct}%`, height: "100%", background: `linear-gradient(90deg, ${GOLD}, color-mix(in srgb, ${GOLD} 55%, #000))`, borderRadius: 6, transition: "width .4s", opacity: 1 - i * 0.12 }} />
+                <div style={{ width: `${s.pct}%`, height: "100%", background: GOLD, borderRadius: 6, transition: "width .4s", opacity: 1 - i * 0.12 }} />
               </div>
             </div>
           ))}

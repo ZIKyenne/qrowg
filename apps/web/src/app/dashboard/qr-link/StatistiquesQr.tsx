@@ -121,7 +121,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                   {days.map((d: any, i: number) => (
                     <div key={i} title={`${d.date} · ${d.count} scan${d.count > 1 ? "s" : ""}`}
                       style={{ flex: 1, minWidth: 0, height: `${Math.max(3, (d.count / maxDay) * 100)}%`, borderRadius: 3,
-                        background: d.count > 0 ? "linear-gradient(180deg, #E6C766, #C9A84C)" : "rgba(255,255,255,0.06)" }} />
+                        background: d.count > 0 ? "#C9A84C" : "rgba(255,255,255,0.06)" }} />
                   ))}
                 </div>
                 {totalWindow === 0 && <p style={{ color: "#6E685E", fontSize: 11, textAlign: "center", margin: "6px 0 0" }}>Aucun scan sur la période — partagez votre QR pour voir les données arriver.</p>}

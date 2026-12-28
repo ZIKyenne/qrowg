@@ -221,7 +221,7 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
                     </span>
                   </div>
                   <span style={{ position: "relative", height: 6, borderRadius: 3, background: "#1e1b18", overflow: "hidden" }}>
-                    <span style={{ position: "absolute", inset: "0 auto 0 0", width: w, borderRadius: 3, background: v ? "linear-gradient(90deg,#c9a24d,#e8c877)" : "transparent" }} />
+                    <span style={{ position: "absolute", inset: "0 auto 0 0", width: w, borderRadius: 3, background: v ? "var(--accent)" : "transparent" }} />
                   </span>
                 </div>
               </div>

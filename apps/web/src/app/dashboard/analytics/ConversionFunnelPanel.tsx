@@ -41,7 +41,7 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
                 <p style={{ color: "var(--warning)", fontSize: 11, margin: "0 0 4px", textAlign: "right", opacity: 0.9 }}>↓ −{s.dropFromPrev}% d&apos;abandon</p>
               )}
               <div style={{ position: "relative", height: 42, background: "rgba(255,255,255,0.04)", borderRadius: 10, overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, width: `${Math.max(s.pctOfTop, 6)}%`, background: `linear-gradient(90deg, ${COLORS[i] || GOLD}, color-mix(in srgb, ${COLORS[i] || GOLD} 55%, #000))`, borderRadius: 10, transition: "width .45s" }} />
+                <div style={{ position: "absolute", inset: 0, width: `${Math.max(s.pctOfTop, 6)}%`, background: COLORS[i] || GOLD, borderRadius: 10, transition: "width .45s" }} />
                 <div style={{ position: "relative", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px" }}>
                   <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{s.label}</span>
                   <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{s.count}<span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 500, fontSize: 11 }}> · {s.pctOfTop}%</span></span>

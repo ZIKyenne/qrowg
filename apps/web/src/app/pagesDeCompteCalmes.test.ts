@@ -36,11 +36,13 @@ describe("/upgrade", () => {
 
 describe("SubscribeButton", () => {
   const src = readFileSync(join(__dirname, "../components/SubscribeButton.tsx"), "utf8")
-  it("face au repos à plat : aplat d'accent, sans halo ni relief ; la séquence de scan reste", () => {
+  it("à plat, sans halo ni relief, et sans attente artificielle avant le paiement", () => {
     expect(src).toContain("background: accent,")
     expect(src).toContain('boxShadow: "none",')
     expect(src).not.toContain("0 20px 42px")
-    expect(src).toContain("scan")
+    // v957 : la séquence « scan » imposait plus de trois secondes avant le paiement.
+    expect(src).not.toContain("minScanMs")
+    expect(src).not.toContain("setTimeout")
     expect(src).toContain('accent = "#D4AF45"')
   })
 })

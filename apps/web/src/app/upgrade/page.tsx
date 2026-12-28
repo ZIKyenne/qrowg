@@ -348,8 +348,7 @@ export default function UpgradePage() {
                     <SubscribeButton
                       label={currentPlan && currentPlan !== "free" ? `Passer à ${plan.name}` : plan.cta}
                       accent="#D4AF45"
-                      successLabel={currentPlan && currentPlan !== "free" ? "Ouverture du changement de formule…" : "Redirection vers le paiement…"}
-                      minScanMs={1600}
+                      successLabel={currentPlan && currentPlan !== "free" ? "Ouverture du changement de formule" : "Redirection vers le paiement"}
                       height={48}
                       onSubscribe={() => checkoutUrl(plan)}
                       onError={(e) => { setLoading(null); setPayErr(phraseDeLaCaisse(e, REPLI_PAIEMENT)) }}
@@ -376,7 +375,7 @@ export default function UpgradePage() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, maxWidth: 560, margin: "0 auto" }}>
                 {PLAN_LIST.map(pl => (
                   <div key={pl.id} style={{ background: "rgba(255,255,255,0.025)", border: `1px solid ${pl.id === "pro" ? pl.color + "66" : "rgba(255,255,255,0.09)"}`, borderRadius: 14, padding: "14px 10px" }}>
-                    <div style={{ color: pl.color, fontSize: 13, fontWeight: 700, marginBottom: 7 }}>{pl.label}</div>
+                    <div style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, marginBottom: 7 }}>{pl.label}</div>
                     <div style={{ color: "var(--ink)", fontSize: 24, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{pl.limits.dyn === null ? "∞" : pl.limits.dyn}</div>
                     <div style={{ color: "var(--muted)", fontSize: 12, marginTop: 5 }}>QR modifiables</div>
                   </div>

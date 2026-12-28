@@ -1502,7 +1502,7 @@ export default function ProfilePage() {
                       <span style={{ color:MUTED, fontSize:11, paddingBottom:2 }}>scans / vues</span>
                     </div>
                     <div style={{ height:3, background:"rgba(255,255,255,0.05)", borderRadius:2, marginTop:6, overflow:"hidden" }}>
-                      <div style={{ height:"100%", width:`${Math.min(partDeJauge(totalScansQR, totalViews)*5, 100)}%`, background:`linear-gradient(90deg,${G},var(--success))`, borderRadius:2, transition:"width 0.6s ease" }}/>
+                      <div style={{ height:"100%", width:`${Math.min(partDeJauge(totalScansQR, totalViews)*5, 100)}%`, background:G, borderRadius:2, transition:"width 0.6s ease" }}/>
                     </div>
                   </div>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
@@ -1628,7 +1628,6 @@ export default function ProfilePage() {
 
                   {/* Niveau + Score */}
                   <div style={{ padding:"16px", background:`${lvl.current.color}08`, border:`1px solid ${lvl.current.color}25`, borderRadius:12, position:"relative" as const, overflow:"hidden" }}>
-                    <div style={{ position:"absolute", top:-24, right:-24, width:90, height:90, borderRadius:"50%", background:`radial-gradient(circle,${lvl.current.color}15,transparent 70%)`, pointerEvents:"none" }}/>
 
                     <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:12 }}>
                       {/* Emoji niveau */}
@@ -1668,7 +1667,7 @@ export default function ProfilePage() {
                           <span style={{ color:lvl.current.color, fontSize:11, fontWeight:700 }}>{lvl.progressPct}%</span>
                         </div>
                         <div style={{ height:5, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                          <div style={{ height:"100%", width:`${lvl.progressPct}%`, background:`linear-gradient(90deg,${lvl.current.color},${lvl.nextLvl.color})`, borderRadius:3, transition:"width 0.8s ease" }}/>
+                          <div style={{ height:"100%", width:`${lvl.progressPct}%`, background:G, borderRadius:3, transition:"width 0.8s ease" }}/>
                         </div>
                         <p style={{ color:MUTED, fontSize:11, margin:"4px 0 0" }}>
                           Gagnez des points en publiant des pages, obtenant des scans et parrainant des amis
@@ -1814,7 +1813,7 @@ export default function ProfilePage() {
                         <button type="button" disabled={!!regenKeyId || !!deletingKey}
                           onClick={() => confirmRegen ? regenerateApiKey(confirmRegen) : confirmRevoke ? revokeApiKey(confirmRevoke) : null}
                           className={confirmRevoke ? undefined : "da-btn-primary da-btn-primary--sm"}
-                          style={confirmRevoke ? { flex:2, padding:"9px", background:"linear-gradient(90deg,var(--danger),#e05555)", border:"none", borderRadius:9, color:"var(--ink)", fontSize:12, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:7 } : { flex:2, justifyContent:"center", fontSize:12 }}>
+                          style={confirmRevoke ? { flex:2, padding:"9px", background:"var(--danger)", border:"none", borderRadius:9, color:"var(--ink)", fontSize:12, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:7 } : { flex:2, justifyContent:"center", fontSize:12 }}>
                           {regenKeyId || deletingKey
                             ? <><div style={{ width:13, height:13, border:"2px solid rgba(255,255,255,0.3)", borderTopColor:"var(--ink)", borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/> Traitement...</>
                             : confirmRevoke ? "Revoquer" : "Regenerer"}
@@ -1868,7 +1867,7 @@ export default function ProfilePage() {
                       </div>
                       {limit > 0 && (
                         <div style={{ height:5, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                          <div style={{ height:"100%", width:`${pct}%`, background:isNear?"linear-gradient(90deg,var(--accent),var(--danger))":"linear-gradient(90deg,var(--accent),var(--accent))", borderRadius:3, transition:"width 0.6s ease" }}/>
+                          <div style={{ height:"100%", width:`${pct}%`, background:isNear?"var(--danger)":"var(--accent)", borderRadius:3, transition:"width 0.6s ease" }}/>
                         </div>
                       )}
                     </div>

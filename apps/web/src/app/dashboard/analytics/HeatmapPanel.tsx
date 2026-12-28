@@ -90,7 +90,7 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
                         <span style={{ color: GOLD, fontSize: 12, fontWeight: 700 }}>{n}</span>
                       </div>
                       <div style={{ height: 8, background: "rgba(255,255,255,0.05)", borderRadius: 5, overflow: "hidden" }}>
-                        <div style={{ width: `${pct}%`, height: "100%", background: `linear-gradient(90deg, ${GOLD}, color-mix(in srgb, ${GOLD} 55%, #000))`, borderRadius: 5, transition: "width .4s" }} />
+                        <div style={{ width: `${pct}%`, height: "100%", background: GOLD, borderRadius: 5, transition: "width .4s" }} />
                       </div>
                     </div>
                   )
