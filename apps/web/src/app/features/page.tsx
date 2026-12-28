@@ -2,6 +2,7 @@
 import Link from "next/link"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { useState } from "react"
+import { Check as CheckIcon, ChevronRight } from "lucide-react"
 import { PLANS, minPlanFor } from "@/lib/plans"
 import EnTeteSite from "@/components/EnTeteSite"
 
@@ -30,26 +31,21 @@ function Chip({ label }: { label: string }) {
 function Check({ text }: { text: string }) {
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-      <span style={{
-        width: 18, height: 18, borderRadius: "50%", flexShrink: 0, marginTop: 1,
-        background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.3)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 11, color: "var(--success)", fontWeight: 800,
-      }}>✓</span>
-      <span style={{ color: MUT, fontSize: 14, lineHeight: 1.55 }}>{text}</span>
+      <CheckIcon size={16} color="var(--accent)" strokeWidth={2.25} style={{ flexShrink: 0, marginTop: 3 }} aria-hidden />
+      <span style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.55 }}>{text}</span>
     </div>
   )
 }
 
 function SectionHeader({ chip, title, sub }: { chip: string; title: React.ReactNode; sub: string }) {
   return (
-    <div style={{ maxWidth: 600, marginBottom: 56 }}>
+    <div style={{ maxWidth: 600, marginBottom: 32 }}>
       <div style={{ marginBottom: 16 }}><Chip label={chip} /></div>
       <h2 style={{
         fontFamily: "var(--police-titre)",
-        fontSize: "clamp(26px, 3.5vw, 44px)",
-        color: INK, fontWeight: 700,
-        lineHeight: 1.1, letterSpacing: "var(--approche-titre)",
+        fontSize: "clamp(26px, 3vw, 36px)",
+        color: INK, fontWeight: 600,
+        lineHeight: 1.15, letterSpacing: "var(--approche-titre)",
         margin: "0 0 16px",
       }}>{title}</h2>
       <p style={{ color: MUT, fontSize: 16, lineHeight: 1.7, margin: 0 }}>{sub}</p>
@@ -75,17 +71,16 @@ function CtaInline({ action = "page" }: { action?: keyof typeof CTA }) {
 
 function BuilderMockupSvg() {
   const BLOCKS = [
-    { icon: "profil", label: "Profil", c: "#C9A84C" },
-    { icon: "lien", label: "Liens", c: "var(--action)" },
-    { icon: "galerie", label: "Galerie", c: "#A78BFA" },
-    { icon: "message", label: "WhatsApp", c: "var(--success)" },
+    { icon: "profil", label: "Profil" },
+    { icon: "lien", label: "Liens" },
+    { icon: "galerie", label: "Galerie" },
+    { icon: "message", label: "WhatsApp" },
   ]
   return (
     <div role="img" aria-label="Aperçu de l'éditeur QRowg : une page en cours de composition, avec sa liste de blocs et son aperçu en direct." style={{
       background: "var(--surface)",
       border: "1px solid " + BOR,
-      borderRadius: 20, padding: 20, overflow: "hidden",
-      boxShadow: "0 24px 80px rgba(0,0,0,0.5)",
+      borderRadius: 16, padding: 20, overflow: "hidden",
     }}>
       {/* Barre titre. La fenetre entiere est une IMAGE du produit : les libelles
           « EDITEUR — QRowg », « Blocs », « Apercu » sont dessines, pas lus. Non
@@ -93,10 +88,7 @@ function BuilderMockupSvg() {
           mots sans contexte, et soumettait ses couleurs de decor a la regle de
           contraste du texte (mesure : 3,27:1). `role="img"` dit ce que c'est. */}
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 16 }}>
-        {["var(--danger)", "#F97316", "var(--success)"].map((c, i) => (
-          <div key={i} style={{ width: 8, height: 8, borderRadius: "50%", background: c, opacity: 0.65 }} />
-        ))}
-        <span style={{ color: "rgba(201,168,76,0.55)", fontSize: 11, letterSpacing: 1.5, marginLeft: 8 }}>ÉDITEUR — QRowg</span>
+        <span style={{ color: "var(--muted)", fontSize: 12 }}>Ma page</span>
         <div style={{
           marginLeft: "auto", padding: "3px 10px", borderRadius: 6,
           background: "rgba(201,168,76,0.12)", border: "1px solid rgba(201,168,76,0.25)",
@@ -109,9 +101,8 @@ function BuilderMockupSvg() {
           <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 13, marginBottom: 4 }}>Blocs</p>
           {BLOCKS.map(b => (
             <div key={b.label} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", borderRadius: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-              <Icone nom={b.icon} taille={14} />
+              <Icone nom={b.icon} taille={14} couleur="var(--muted)" />
               <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11 }}>{b.label}</span>
-              <div style={{ marginLeft: "auto", width: 5, height: 5, borderRadius: "50%", background: b.c }} />
             </div>
           ))}
         </div>
@@ -126,8 +117,8 @@ function BuilderMockupSvg() {
             <Icone nom="message" taille={13} />
             <div style={{ height: 5, width: "55%", borderRadius: 4, background: "rgba(201,168,76,0.6)" }} />
           </div>
-          <div style={{ padding: "8px 10px", borderRadius: 6, background: "rgba(56,189,248,0.06)", border: "1px solid rgba(56,189,248,0.15)", display: "flex", gap: 5 }}>
-            {[0, 1, 2].map(i => <div key={i} style={{ flex: 1, height: 22, borderRadius: 6, background: "rgba(167,139,250,0.2)" }} />)}
+          <div style={{ padding: "8px 10px", borderRadius: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", gap: 5 }}>
+            {[0, 1, 2].map(i => <div key={i} style={{ flex: 1, height: 22, borderRadius: 6, background: "rgba(245,240,232,0.1)" }} />)}
           </div>
         </div>
         {/* Preview */}
@@ -137,14 +128,10 @@ function BuilderMockupSvg() {
             <div style={{ width: 18, height: 3, borderRadius: 2, background: "rgba(255,255,255,0.1)", margin: "0 auto 6px" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "center" }}>
               <div style={{ width: 22, height: 22, borderRadius: "50%", background: G }} />
-              {[[80, "#C9A84C", 0.4], [60, "#fff", 0.1], [90, "var(--action)", 0.2], [70, "#fff", 0.08]].map(([w, c, o], i) => (
+              {[[80, "#C9A84C", 0.4], [60, "#fff", 0.1], [90, "#fff", 0.16], [70, "#fff", 0.08]].map(([w, c, o], i) => (
                 <div key={i} style={{ height: i === 2 ? 18 : 5, width: w + "%", borderRadius: 4, background: c as string, opacity: o as number }} />
               ))}
             </div>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "3px 9px", borderRadius: 12, background: "rgba(57,255,143,0.08)", border: "1px solid rgba(57,255,143,0.2)" }}>
-            <div style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--success)" }} />
-            <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>En direct</span>
           </div>
         </div>
       </div>
@@ -153,42 +140,25 @@ function BuilderMockupSvg() {
 }
 
 function AnalyticsMockupSvg() {
+  // Une semaine d'exemple, présentée comme telle : pas de compteurs inventés.
   const bars = [38, 52, 41, 67, 84, 121, 93]
   const maxV = 121
   const days = ["L","M","M","J","V","S","D"]
   return (
-    <div role="img" aria-label="Aperçu des statistiques QRowg : le nombre de scans jour par jour sur une semaine." style={{ background: "var(--surface)", border: "1px solid " + BOR, borderRadius: 20, padding: 20, boxShadow: "0 24px 80px rgba(0,0,0,0.5)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 16 }}>
-        {["var(--danger)","#F97316","var(--success)"].map((c,i) => <div key={i} style={{ width:8,height:8,borderRadius:"50%",background:c,opacity:0.65 }}/>)}
-        <span style={{ color:"rgba(201,168,76,0.55)",fontSize:11,letterSpacing:1.5,marginLeft:8 }}>STATISTIQUES — QRowg</span>
+    <div role="img" aria-label="Exemple de statistiques QRowg : le nombre de scans jour par jour sur une semaine." style={{ background: "var(--surface)", border: "1px solid " + BOR, borderRadius: 16, padding: 20 }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 16 }}>
+        <p style={{ color: INK, fontSize: 14, fontWeight: 600, margin: 0 }}>Scans sur 7 jours</p>
+        <p style={{ color: "var(--muted)", fontSize: 12, margin: 0 }}>Exemple</p>
       </div>
-      {/* KPI */}
-      <div className="rcols-4" style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8,marginBottom:14 }}>
-        {/* Ces quatre chiffres portaient QUATRE couleurs : vert, bleu, or, violet.
-            Aucune ne voulait dire quoi que ce soit — pourquoi « Vues » en bleu
-            et « QR actifs » en violet ? De la couleur employée comme décor, sur
-            un site noir et or. Une seule teinte, celle de la charte. */}
-        {[["scans","847","Scans"],["vues","2 341","Vues"],["cible","36%","Clic"],["actif","5","QR actifs"]].map(([icon,val,lbl])=>(
-          <div key={lbl as string} style={{ background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:9,padding:"8px 10px" }}>
-            <Icone nom={icon as string} taille={14} couleur="var(--accent)" />
-            <p style={{color:"#F5F0E8",fontSize:15,fontWeight:800,margin:"3px 0 2px",lineHeight:1}}>{val}</p>
-            <p style={{color:"var(--muted)",fontSize:11,margin:0}}>{lbl}</p>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 120 }}>
+        {bars.map((v, i) => (
+          <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, height: "100%" }}>
+            <div style={{ flex: 1, width: "100%", display: "flex", alignItems: "flex-end" }}>
+              <div style={{ width: "100%", height: Math.round((v / maxV) * 100) + "%", borderRadius: "3px 3px 0 0", background: i === 5 ? G : "rgba(201,168,76,0.45)" }} />
+            </div>
+            <span style={{ color: "var(--muted)", fontSize: 12 }}>{days[i]}</span>
           </div>
         ))}
-      </div>
-      {/* Chart */}
-      <div style={{ background:"rgba(255,255,255,0.018)",border:"1px solid rgba(255,255,255,0.05)",borderRadius:9,padding:"10px 12px" }}>
-        <p style={{color:INK,fontSize:12,fontWeight:600,margin:"0 0 10px"}}>Scans · 7 jours</p>
-        <div style={{display:"flex",alignItems:"flex-end",gap:6,height:60}}>
-          {bars.map((v,i) => (
-            <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:3,height:"100%"}}>
-              <div style={{flex:1,width:"100%",display:"flex",alignItems:"flex-end"}}>
-                <div style={{width:"100%",height:Math.round((v/maxV)*52)+"px",borderRadius:"3px 3px 0 0",background:G}}/>
-              </div>
-              <span style={{color:"var(--muted)",fontSize:11}}>{days[i]}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )
@@ -198,34 +168,47 @@ function AnalyticsMockupSvg() {
 // dessiné côté serveur — il s'affiche même si JavaScript n'a pas tourné ou si
 // le rendu client échoue. Le sélecteur de style ne fait que changer trois
 // couleurs ; le dessin lui-même ne dépend d'aucun état.
-const QR_CELLS = [1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,1,1,1,1,1,
-                  1,0,0,0,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,0,1,
-                  1,0,1,1,1,0,1,0,1,0,1,0,0,0,1,0,1,1,1,0,1,
-                  1,0,1,1,1,0,1,0,0,1,0,1,1,0,1,0,1,1,1,0,1,
-                  1,0,1,1,1,0,1,0,1,0,0,0,1,0,1,0,1,1,1,0,1,
-                  1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,1,
-                  1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1]
-const QR_GOLD = new Set([10,11,24,25,31,32])
+// Un vrai QR (version 1, correction M) qui mène à qrowg.com : l'ancien dessin
+// n'avait que 7 lignes sur 21 et se lisait comme une bande sur un carré vide.
+const QR_CELLS = [1,1,1,1,1,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,
+                  1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,
+                  1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,
+                  1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,
+                  1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,
+                  1,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,1,
+                  1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,
+                  0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,
+                  1,0,1,1,1,1,1,0,0,1,1,1,0,0,1,1,1,1,1,0,0,
+                  1,0,0,0,1,1,0,0,1,1,0,1,1,1,1,1,1,0,1,1,1,
+                  1,0,1,1,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,1,0,
+                  1,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,
+                  0,0,0,1,1,1,1,1,1,0,0,0,1,0,1,1,0,0,0,0,0,
+                  0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,1,1,1,0,1,1,
+                  1,1,1,1,1,1,1,0,0,0,0,1,0,1,0,0,0,1,0,1,0,
+                  1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,1,1,1,1,1,0,
+                  1,0,1,1,1,0,1,0,1,1,0,1,0,0,0,0,1,1,0,0,1,
+                  1,0,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1,0,0,
+                  1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,0,1,0,0,0,
+                  1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,0,1,1,1,0,0,
+                  1,1,1,1,1,1,1,0,1,0,1,0,1,0,0,0,0,0,0,1,0]
 const QR_STYLES = [
-  { fg:"#1a1a1a", bg:"#ffffff", acc:"#C9A84C", name:"Classique" },
-  { fg:"#C9A84C", bg:"#111009", acc:"#F5F0E8", name:"Or" },
-  { fg:"#39FF8F", bg:"#050505", acc:"#A78BFA", name:"Néon" },
+  { fg:"#111111", bg:"#ffffff", name:"Classique" },
+  { fg:"#C9A84C", bg:"#111009", name:"Or" },
 ]
 
 export function QRMockupStatique({ style: s = QR_STYLES[0] }: { style?: typeof QR_STYLES[number] }) {
-  const N = 21, C = 8, PAD = 12, W = N * C + PAD * 2
+  const N = 21, C = 8, PAD = 16, W = N * C + PAD * 2
   return (
-    <svg role="img" aria-label="Exemple de QR code QRowg, illustration" viewBox={`0 0 ${W} ${W + 26}`} width={200} height={226}
-      style={{ display:"block", borderRadius:18, border:"2px solid rgba(201,168,76,0.35)", background:s.bg, transition:"background 0.4s ease" }}>
+    <svg role="img" aria-label="Exemple de QR code QRowg, illustration" viewBox={`0 0 ${W} ${W + 22}`} width={200} height={222}
+      style={{ display:"block", borderRadius:14, border:"1px solid var(--line-strong)", background:s.bg }}>
       {QR_CELLS.map((c, i) => c === 0 ? null : (
-        <rect key={i} x={PAD + (i % N) * C + 0.75} y={PAD + Math.floor(i / N) * C + 0.75} width={C - 1.5} height={C - 1.5} rx={1.5}
-          fill={QR_GOLD.has(Math.floor(i / N) * 7 + (i % 7)) ? s.acc : s.fg} style={{ transition:"fill 0.4s" }} />
+        <rect key={i} x={PAD + (i % N) * C} y={PAD + Math.floor(i / N) * C} width={C} height={C} fill={s.fg} />
       ))}
       {/* Lot v201 — l'étiquette prenait `s.acc`, la couleur d'accent du style.
           Sur « Classique », l'accent est l'or et le fond est BLANC : mesuré au
           pixel, 2,3:1. Elle prend l'encre du style, celle des modules du QR,
           qui est lisible sur son fond par construction. */}
-      <text x={W / 2} y={W + 14} textAnchor="middle" fontSize={11} fontWeight={700} letterSpacing={2} fill={s.fg} fontFamily="inherit">QROWG.COM</text>
+      <text x={W / 2} y={W + 6} textAnchor="middle" fontSize={11} fontWeight={600} fill={s.fg} fontFamily="inherit">qrowg.com</text>
     </svg>
   )
 }
@@ -239,7 +222,7 @@ function QRMockupSvg() {
       {/* Sélecteur de style */}
       <div style={{display:"flex",gap:8}} role="group" aria-label="Style du QR d'exemple">
         {QR_STYLES.map((st,i) => (
-          <Button key={st.name} type="button" onClick={()=>setActive(i)} variant="secondary" size="sm">{st.name}</Button>
+          <Button key={st.name} type="button" onClick={()=>setActive(i)} variant="secondary" size="sm" aria-pressed={active===i}>{st.name}</Button>
         ))}
       </div>
     </div>
@@ -295,17 +278,16 @@ export default function FeaturesPage() {
               <div>
                 <SectionHeader
                   chip="Éditeur visuel"
-                  title={<>Créez votre page en <span style={{color:G}}>5 minutes.</span></>}
-                  sub="Glisser-déposer, blocs prêts à l'emploi, aperçu mobile en temps réel. Sans coder, sans designer."
+                  title="Créez votre page en quelques minutes"
+                  sub="Ajoutez des blocs, réorganisez-les et voyez le résultat sur téléphone pendant que vous composez."
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
-                  <Check text="Éditeur par glisser-déposer — réorganisez vos blocs d'un geste, à la souris ou au doigt" />
+                  <Check text="Réorganisez vos blocs d'un geste, à la souris ou au doigt" />
                   <Check text="Blocs prêts à l'emploi : profil, liens, galerie, WhatsApp, paiement" />
                   <Check text="Aperçu mobile instantané pendant que vous composez" />
-                  <Check text="Personnalisation couleurs, polices et styles en un clic" />
-                  <Check text="Publication en un clic — votre page est en ligne aussitôt" />
+                  <Check text="Couleurs, polices et styles à votre image" />
+                  <Check text="Votre page est en ligne dès que vous publiez" />
                 </div>
-                <div style={{marginTop:32}}><CtaInline /></div>
               </div>
               <BuilderMockupSvg />
             </div>
@@ -318,14 +300,13 @@ export default function FeaturesPage() {
             <div className="feat-2col" style={{direction:"rtl" as const}}>
               <div style={{direction:"ltr" as const}}>
                 <SectionHeader
-                  chip="QR Dynamique"
-                  title={<>Changez de destination sans <span style={{color:G}}>réimprimer.</span></>}
+                  chip="QR modifiable"
+                  title="Changez la destination sans réimprimer"
                   sub="Le QR code imprimé reste identique. Vous changez le contenu quand vous voulez."
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Destination modifiable à tout moment depuis votre tableau de bord" />
-                  <Check text="Zéro réimpression — le QR continue de fonctionner" />
-                  <Check text="Couleurs, forme des points et des coins, logo au centre" />
+                                    <Check text="Couleurs, forme des points et des coins" />
                   <Check text={`Export PNG HD ; SVG et PDF pour l'impression dès ${PLANS.pro.label}`} />
                   <Check text="Votre logo intégré au centre du QR code" />
                 </div>
@@ -344,18 +325,16 @@ export default function FeaturesPage() {
             <div className="feat-2col">
               <div>
                 <SectionHeader
-                  chip="Analytics"
-                  title={<>Comprenez ce qui se passe <span style={{color:G}}>après chaque scan.</span></>}
-                  sub={`Vues, scans, sources et pages les plus performantes — en temps réel. Statistiques de base incluses, détail par appareil dès ${PLANS.pro.label}.`}
+                  chip="Statistiques"
+                  title="Comprenez ce qui se passe après chaque scan"
+                  sub={`Vues, scans, sources et pages les plus consultées. Statistiques de base incluses, détail par appareil dès ${PLANS.pro.label}.`}
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />
                   <Check text={`Détail par appareil (mobile, tablette, ordinateur) — dès ${PLANS.pro.label}`} />
                   <Check text="Sources de trafic : direct QR, réseaux, e-mail" />
-                  <Check text="Top pages les plus visitées" />
-                  <Check text="Inclus nativement — sans plugin, sans configuration" />
-                </div>
-                <div style={{marginTop:32}}><CtaInline /></div>
+                  <Check text="Pages les plus visitées" />
+                                  </div>
               </div>
               <AnalyticsMockupSvg />
             </div>
@@ -365,10 +344,10 @@ export default function FeaturesPage() {
         {/* ── 4. TEMPLATES ─────────────────────────────────────────────────────── */}
         <section style={{padding:"72px 48px",position:"relative",zIndex:2,background:"rgba(255,255,255,0.012)"}} className="feat-sec">
           <div style={{maxWidth:1100,margin:"0 auto"}}>
-            <div style={{textAlign:"center",marginBottom:56}}>
+            <div style={{textAlign:"center",marginBottom:36}}>
               <div style={{marginBottom:16}}><Chip label="Modèles" /></div>
-              <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3.5vw,44px)",color:INK,fontWeight:700,lineHeight:1.1,letterSpacing: "var(--approche-titre)",margin:"0 auto 16px",maxWidth:560}}>
-                Partez d'un modèle <span style={{color:G}}>fait pour votre métier.</span>
+              <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3vw,36px)",color:INK,fontWeight:600,lineHeight:1.15,letterSpacing: "var(--approche-titre)",margin:"0 auto 16px",maxWidth:560}}>
+                Partez d'un modèle fait pour votre métier
               </h2>
               <p style={{color:MUT,fontSize:16,lineHeight:1.7,margin:"0 auto",maxWidth:480}}>
                 Restaurant, freelance, artiste, immobilier, événement, commerce — une page structurée prête en 1 clic.
@@ -377,28 +356,25 @@ export default function FeaturesPage() {
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,maxWidth:860,margin:"0 auto"}} className="tpl-grid">
               <style>{`@media(max-width:700px){.tpl-grid{grid-template-columns:1fr !important;}}`}</style>
               {[
-                { icon:"restaurant", name:"Restaurant & Bar",    color:"#F97316", blocks:7, secteur:"Restaurant" },
-                { icon:"freelance", name:"Freelance",             color:"var(--action)", blocks:6, secteur:"Freelance" },
-                { icon:"musique", name:"Artiste & Musicien",    color:"#A78BFA", blocks:7, secteur:"Musicien" },
-                { icon:"immobilier", name:"Agent Immobilier",      color:"#C9A84C", blocks:6, secteur:"Immobilier" },
-                { icon:"evenement", name:"Événement",             color:"var(--success)", blocks:6, secteur:"Evenement" },
-                { icon:"commerce",  name:"Commerce local",       color:"#F43F5E", blocks:8, secteur:"Ecommerce" },
+                { icon:"restaurant", name:"Restaurant & Bar", secteur:"Restaurant" },
+                { icon:"freelance", name:"Freelance", secteur:"Freelance" },
+                { icon:"musique", name:"Artiste & Musicien", secteur:"Musicien" },
+                { icon:"immobilier", name:"Agent Immobilier", secteur:"Immobilier" },
+                { icon:"evenement", name:"Événement", secteur:"Evenement" },
+                { icon:"commerce",  name:"Commerce local", secteur:"Ecommerce" },
               ].map(t => (
                 <Link key={t.name} href={creerUrlSecteur(t.secteur)} style={{
-                  display:"flex",alignItems:"center",gap:12,
-                  padding:"16px 18px",borderRadius:14,textDecoration:"none",
+                  display:"flex",alignItems:"center",gap:12,color:INK,
+                  padding:"16px 18px",borderRadius:12,textDecoration:"none",
                   background:"rgba(255,255,255,0.02)",
                   border:"1px solid rgba(255,255,255,0.07)",
                   transition:"all 0.2s ease",
                 }}
                   onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.background="color-mix(in srgb, var(--accent) 5%, transparent)";el.style.borderColor="color-mix(in srgb, var(--accent) 34%, transparent)"+"40"}}
                   onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.background="rgba(255,255,255,0.02)";el.style.borderColor="rgba(255,255,255,0.07)"}}>
-                  <Icone nom={t.icon} taille={22} />
-                  <div>
-                    <p style={{color:INK,fontSize:13,fontWeight:600,margin:"0 0 2px"}}>{t.name}</p>
-                    <p style={{color:MUT,fontSize:11,margin:0}}>{t.blocks} blocs inclus</p>
-                  </div>
-                  <span style={{marginLeft:"auto",color:"var(--accent)",fontSize:12,fontWeight:700}}>→</span>
+                  <Icone nom={t.icon} taille={20} couleur="var(--muted)" />
+                  <span style={{color:INK,fontSize:15,fontWeight:600}}>{t.name}</span>
+                  <ChevronRight size={16} color="var(--muted)" style={{marginLeft:"auto"}} aria-hidden />
                 </Link>
               ))}
             </div>
@@ -411,42 +387,31 @@ export default function FeaturesPage() {
         {/* ── 5-6-7. AUTRES FEATURES ───────────────────────────────────────────── */}
         <section style={{padding:"72px 48px",position:"relative",zIndex:2}} className="feat-sec">
           <div style={{maxWidth:1100,margin:"0 auto"}}>
-            <div style={{textAlign:"center",marginBottom:56}}>
+            <div style={{textAlign:"center",marginBottom:36}}>
               <div style={{marginBottom:16}}><Chip label="Et aussi" /></div>
-              <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3.5vw,44px)",color:INK,fontWeight:700,lineHeight:1.1,letterSpacing: "var(--approche-titre)",margin:"0 auto",maxWidth:480}}>
-                Tout le reste pour une <span style={{color:G}}>image pro.</span>
+              <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3vw,36px)",color:INK,fontWeight:600,lineHeight:1.15,letterSpacing: "var(--approche-titre)",margin:"0 auto",maxWidth:480}}>
+                Pour aller plus loin
               </h2>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}} className="other-grid">
               <style>{`@media(max-width:700px){.other-grid{grid-template-columns:1fr !important;}}`}</style>
               {[
-                { icon:"domaine", color:"var(--action)", title:"Domaine personnalisé",   desc:"Connectez votre sous-domaine (carte.votresite.fr). Votre image, pas la nôtre.", tag:PLANS.pro.label },
-                { icon:"etincelle", color:"#A78BFA", title:"À votre image",   desc:"Retirez la mention QRowg. Votre page, vos couleurs, votre identité.", tag:PLANS[minPlanFor("removeBranding")].label },
-                { icon:"equipe", color:"var(--success)", title:"Travail en équipe",     desc:"Gérez vos pages à plusieurs, avec des rôles et des permissions.", tag:PLANS.business.label },
+                { icon:"domaine", title:"Domaine personnalisé",   desc:"Votre page à votre adresse, par exemple carte.votresite.fr.", tag:PLANS.pro.label },
+                { icon:"profil", title:"Sans la mention QRowg",   desc:"La mention QRowg disparaît de votre page.", tag:PLANS[minPlanFor("removeBranding")].label },
+                { icon:"equipe", title:"Travail en équipe",     desc:"Gérez vos pages à plusieurs, avec des rôles et des permissions.", tag:PLANS.business.label },
               ].map(f => (
                 <div key={f.title} style={{
                   background:"rgba(255,255,255,0.02)",
                   border:"1px solid rgba(255,255,255,0.07)",
-                  borderRadius:18,padding:"28px 24px",
+                  borderRadius:14,padding:"24px 22px",
                   display:"flex",flexDirection:"column",gap:14,
                   position:"relative",overflow:"hidden",
                 }}>
-                  <div style={{
-                    width:44,height:44,borderRadius:12,
-                    background:"color-mix(in srgb, var(--accent) 8%, transparent)",border:"1px solid color-mix(in srgb, var(--accent) 24%, transparent)",
-                    display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,
-                  }}><Icone nom={f.icon} taille={20} couleur="var(--accent)" /></div>
+                  <Icone nom={f.icon} taille={22} couleur="var(--muted)" />
                   <div>
-                    <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-                      <h3 style={{color:INK,fontSize:16,fontWeight:700,margin:0}}>{f.title}</h3>
-                      <span style={{
-                        fontSize:11,fontWeight:800,padding:"2px 7px",borderRadius:4,
-                        background:f.tag===PLANS.pro.label?"rgba(201,168,76,0.12)":"rgba(167,139,250,0.12)",
-                        color:f.tag===PLANS.pro.label?G:"#A78BFA",border:"1px solid",
-                        borderColor:f.tag===PLANS.pro.label?"rgba(201,168,76,0.3)":"rgba(167,139,250,0.3)",
-                      }}>{f.tag}</span>
-                    </div>
-                    <p style={{color:MUT,fontSize:14,lineHeight:1.6,margin:0}}>{f.desc}</p>
+                    <h3 style={{color:INK,fontSize:16,fontWeight:650,margin:"0 0 6px"}}>{f.title}</h3>
+                    <p style={{color:MUT,fontSize:14,lineHeight:1.6,margin:"0 0 10px"}}>{f.desc}</p>
+                    <p style={{color:"var(--muted)",fontSize:13,margin:0}}>Inclus dès le plan {f.tag}</p>
                   </div>
                 </div>
               ))}
@@ -463,13 +428,12 @@ export default function FeaturesPage() {
             borderRadius:20,padding:"44px 40px",position:"relative",overflow:"hidden",
           }}>
             <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3.5vw,44px)",color:INK,fontWeight:700,lineHeight:1.12,margin:"0 0 18px",letterSpacing: "var(--approche-titre)"}}>
-              Prêt à créer votre page <span style={{color:G}}>professionnelle ?</span>
+              Créez votre page
             </h2>
-            <p style={{color:MUT,fontSize:16,lineHeight:1.7,margin:"0 0 36px",maxWidth:420,marginLeft:"auto",marginRight:"auto"}}>
-              Commencez gratuitement. Pas de carte bancaire. Prêt en 5 minutes.
+            <p style={{color:MUT,fontSize:16,lineHeight:1.7,margin:"0 0 28px",maxWidth:420,marginLeft:"auto",marginRight:"auto"}}>
+              Commencez gratuitement. Sans carte bancaire.
             </p>
             <CtaInline />
-            <p style={{color:"var(--texte-discret)",fontSize:12,margin:"18px 0 0"}}>Gratuit · Sans carte bancaire · Annulation à tout moment</p>
           </div>
         </section>
       </main>

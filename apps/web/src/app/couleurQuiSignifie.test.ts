@@ -75,8 +75,6 @@ const EMPLOIS: Record<string, string> = {
     "la maquette de téléphone montre la page du commerçant, avec SA couleur ; l'habillage autour est doré",
   "homeSections/QRStudioLive.tsx":
     "les pastilles sont des choix de couleur : la teinte est le contenu du bouton",
-  "features/page.tsx":
-    "les trois styles de QR (Classique, Or, Néon) sont des choix de couleur, et la maquette d'éditeur montre une page de commerçant",
   "homeSections/Templates.tsx":
     "chaque vignette porte le vrai thème de son modèle",
   "qr-code/[usage]/page.tsx":

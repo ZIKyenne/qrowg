@@ -155,12 +155,13 @@ describe("Fonctionnalités, alignée sur l'accueil", () => {
 
     expect(e).toContain("const isAct=accueil ? active===id : page===id")
   })
-  it("un seul vocabulaire pour ses six boutons, à plat", () => {
+  it("un seul vocabulaire pour ses boutons, à plat", () => {
     for (const l of ["Créer gratuitement", "Ouvrir l'éditeur", "Voir mes statistiques", "Créer mon QRowg gratuit", "Essayer gratuitement"]) expect(f).not.toContain(l)
     expect(f).toContain('page:    { label: "Composer ma page", href: () => creerUrl() }')
     expect(f).toContain('qr:      { label: "Créer mon QR code",              href: () => "/generateur-qr-code" }')
     expect(f).toContain('modele:  { label: "Choisir un modèle",              href: () => creerUrl() }')
-    expect((f.match(/<CtaInline/g) ?? []).length).toBe(6)
+    // v953 : quatre (héros, QR, modèles, fin) — un bouton par section répétait le même appel cinq fois.
+    expect((f.match(/<CtaInline/g) ?? []).length).toBe(4)
     expect(f).not.toContain("gradient")
   })
   it("« Freelance », pas « Freelance Pro » ; vouvoiement", () => {
