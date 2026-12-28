@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link"
-import { ButtonLink, Button } from "@/components/ui/Button"
+import { Button } from "@/components/ui/Button"
 import { messageDeRoute } from "@/lib/messageDeRoute"
 import { useState, FormEvent } from "react"
 
@@ -9,14 +9,14 @@ import { PLANS } from "@/lib/plans"
 import { adresseEmailValide, lienEmail } from "@/lib/lienDeContact"
 import { limite } from "@/lib/limitesDeSaisie"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
-import { Icone } from "@/components/ui/Icone"
+import EnTeteSite from "@/components/EnTeteSite"
+import { Check, ChevronDown, Mail } from "lucide-react"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 
 const G   = "#C9A84C"
 const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG  = "#080808"
-const BOR = "rgba(201,168,76,0.18)"
 const ERR = "var(--danger)"
 
 type FormState = {
@@ -142,65 +142,43 @@ export default function ContactPage() {
         input,textarea,select { color-scheme:dark; }
         input::placeholder,textarea::placeholder { color:var(--texte-discret); }
         select option { background:#1a1714; color:#F5F0E8; }
-        .contact-grid { display:grid; grid-template-columns:1fr 420px; gap:64px; align-items:start; }
-        .card-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-        @media(max-width:1000px){ .contact-grid{ grid-template-columns:1fr !important; } .card-row{ grid-template-columns:1fr !important; } }
-        @media(max-width:640px){ .contact-hero{ padding:120px 24px 60px !important; } .contact-main{ padding:60px 24px 80px !important; } }
-        .au1{animation:mo-fade-up 0.5s ease 0.1s both}
-        .au2{animation:mo-fade-up 0.5s ease 0.2s both}
-        .au3{animation:mo-fade-up 0.5s ease 0.35s both}
+        .contact-grid { display:grid; grid-template-columns:1fr 380px; gap:56px; align-items:start; }
+        @media(max-width:1000px){ .contact-grid{ grid-template-columns:1fr !important; } }
+        @media(max-width:640px){ .contact-main{ padding:100px 20px 72px !important; } }
         .faq-ans { overflow:hidden; transition:max-height 0.35s var(--mo-ease-emphasized), opacity 0.3s; }
         @media(prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
       `}</style>
 
-      {/* NAV */}
-      <nav className="nav-page qf-entete" style={{ position:"fixed",top:0,left:0,right:0,zIndex:100,height:64,background: "rgba(8,8,8,0.97)",backdropFilter:"blur(24px)",borderBottom:"1px solid rgba(201,168,76,0.12)",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 48px" }}>
-        <Link href="/" style={{ textDecoration:"none" }}>
-          <span style={{ fontFamily: "var(--police-titre)",fontSize:20,color:G,fontWeight:700 }}>QRowg</span>
-        </Link>
-        <div style={{ display:"flex",gap:20,alignItems:"center" }}>
-          <Link href="/" style={{ color:MUT,textDecoration:"none",fontSize:13,display:"flex",alignItems:"center",gap:6,transition:"color 0.2s" }}
-            onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.color=INK}}
-            onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.color=MUT}}>
-            ← Retour
-          </Link>
-          <ButtonLink href={creerUrl()} size="sm">Composer ma page</ButtonLink>
-        </div>
-      </nav>
+      {/* Le même en-tête que le reste du site (il avait le sien : logo en
+          serif, « ← Retour »), pour qu'on sache toujours où l'on est. */}
+      <EnTeteSite page="autre" />
 
-      {/* Le contenu de la page : tout ce qui suit la navigation. La charpente de la page publiée, posée au lot
-          v156, étendue ici aux pages qu'un inconnu atteint (lot v158). */}
       <main id="contenu" tabIndex={-1}>
-        {/* HERO */}
-        <section style={{ padding:"120px 48px 64px",textAlign:"center" }} className="contact-hero">
-          <div style={{ maxWidth:600,margin:"0 auto" }}>
-            <h1 style={{ fontFamily: "var(--police-titre)",fontSize:"clamp(32px,4vw,56px)",color:INK,fontWeight:700,lineHeight:1.1,letterSpacing: "var(--approche-titre)",margin:"0 0 18px" }} className="au1">
-              Une question ?<br /><span style={{color:G}}>Parlons-en.</span>
-            </h1>
-            <p style={{ color:MUT,fontSize:17,lineHeight:1.7,margin:0 }} className="au2">
-              Nous répondons généralement sous 24 heures.
-            </p>
-          </div>
-        </section>
-
-        {/* MAIN */}
-        <section style={{ padding:"0 48px 100px" }} className="contact-main">
-          <div style={{ maxWidth:1060,margin:"0 auto" }} className="au3">
+        <section style={{ padding:"120px 48px 100px" }} className="contact-main">
+          <div style={{ maxWidth:1060,margin:"0 auto" }}>
+            <header style={{ marginBottom:36 }}>
+              <h1 style={{ fontSize:"clamp(28px,3vw,36px)",color:INK,fontWeight:650,lineHeight:1.2,letterSpacing:"-0.01em",margin:"0 0 10px" }}>
+                Nous contacter
+              </h1>
+              <p style={{ color:MUT,fontSize:16,lineHeight:1.6,margin:0 }}>
+                Nous répondons généralement sous 24 heures.
+              </p>
+            </header>
             <div className="contact-grid">
 
               {/* Formulaire */}
               <div>
                 {status === "success" ? (
                   <div style={{
-                    background:"rgba(57,255,143,0.06)",
-                    border:"1px solid rgba(57,255,143,0.25)",
-                    borderRadius:18,padding:"48px 40px",textAlign:"center",
+                    background:"var(--surface)",
+                    border:"1px solid var(--line)",
+                    borderRadius:14,padding:"40px 32px",textAlign:"center",
                   }}>
-                    <div style={{ fontSize:40,marginBottom:20 }}>✅</div>
-                    <h2 style={{ fontFamily: "var(--police-titre)",fontSize:28,color:INK,fontWeight:700,margin:"0 0 12px" }}>
-                      Message envoyé !
+                    <Check size={28} color="var(--success)" aria-hidden="true" style={{ marginBottom:14 }} />
+                    <h2 style={{ fontSize:22,color:INK,fontWeight:650,margin:"0 0 10px" }}>
+                      Message envoyé
                     </h2>
-                    <p style={{ color:MUT,fontSize:15,lineHeight:1.7,margin:"0 0 28px" }}>
+                    <p style={{ color:MUT,fontSize:15,lineHeight:1.7,margin:"0 0 24px" }}>
                       Merci pour votre message. Nous revenons vers vous sous 24 heures.
                     </p>
                     <Button onClick={()=>setStatus("idle")} variant="secondary" size="sm">Envoyer un autre message</Button>
@@ -251,7 +229,7 @@ export default function ContactPage() {
                       </div>
                     )}
 
-                    <Button type="submit" disabled={status==="loading"}>{status==="loading" ? "Envoi en cours..." : "Envoyer le message →"}</Button>
+                    <Button type="submit" disabled={status==="loading"}>{status==="loading" ? "Envoi en cours…" : "Envoyer le message"}</Button>
                     <p style={{ color:MUT.replace("0.8","0.45"),fontSize:13,textAlign:"center" }}>
                       En envoyant ce message, vous acceptez notre{" "}
                       <Link href="/privacy" style={{color:G,textDecoration:"none"}}>politique de confidentialité</Link>.
@@ -260,88 +238,62 @@ export default function ContactPage() {
                 )}
               </div>
 
-              {/* Sidebar: cartes + FAQ */}
               <div style={{ display:"flex",flexDirection:"column",gap:24 }}>
 
-                {/* Cartes contact */}
-                <div>
-                  <p style={{ color:MUT.replace("0.8","0.55"),fontSize: 13,fontWeight:700,marginBottom:14 }}>Contacts directs</p>
-                  <div className="card-row">
-                    {[
-                      /* Trois adresses portaient trois couleurs — bleu, violet, or —
-                         alors que ce sont trois boîtes aux lettres. Rien à
-                         distinguer, donc rien à colorer différemment. */
-                      { icon:"services", label:"Support",       email:"support@qrowg.com",  color:"var(--accent)" },
-                      { icon:"partenariat", label:"Partenariat",   email:"partners@qrowg.com", color:"var(--accent)" },
-                      { icon:"partenariat", label:"Business",      email:"hello@qrowg.com",    color:"var(--accent)" },
-                    ].map(c => (
-                      <a key={c.label} href={lienEmail(c.email) ?? "#"} style={{
-                        display:"flex",flexDirection:"column",gap:8,padding:"14px 14px",
-                        background:"rgba(255,255,255,0.025)",
-                        border:"1px solid rgba(255,255,255,0.07)",
-                        borderRadius:12,textDecoration:"none",
-                        transition:"all 0.2s",
-                      }}
-                        onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.borderColor=c.color+"40";el.style.background=c.color+"08"}}
-                        onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.borderColor="rgba(255,255,255,0.07)";el.style.background="rgba(255,255,255,0.025)"}}>
-                        <Icone nom={c.icon} taille={18} />
-                        <p style={{color:c.color,fontSize: 13,fontWeight:700,margin:0}}>{c.label}</p>
-                        <p style={{color:"rgba(245,240,232,0.6)",fontSize:11,margin:0,wordBreak:"break-all"}}>{c.email}</p>
-                      </a>
-                    ))}
-                  </div>
+                {/* Adresses : une liste, pas trois cartes — ce sont trois boîtes
+                    aux lettres, rien à distinguer par la couleur. */}
+                <div style={{ background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:14,overflow:"hidden" }}>
+                  <h2 style={{ color:INK,fontSize:14,fontWeight:600,margin:0,padding:"16px 18px",borderBottom:"1px solid rgba(255,255,255,0.06)" }}>Écrire directement</h2>
+                  {[
+                    { label:"Aide et support", email:"support@qrowg.com" },
+                    { label:"Partenariats",    email:"partners@qrowg.com" },
+                    { label:"Autres demandes", email:"hello@qrowg.com" },
+                  ].map((c, i) => (
+                    <a key={c.label} href={lienEmail(c.email) ?? "#"} style={{
+                      display:"flex",alignItems:"center",gap:12,padding:"12px 18px",minHeight:"var(--cible-pouce)",
+                      borderTop: i ? "1px solid rgba(255,255,255,0.05)" : "none",textDecoration:"none",
+                    }}>
+                      <Mail size={16} color="var(--muted)" aria-hidden="true" style={{ flexShrink:0 }} />
+                      <span style={{ display:"flex",flexDirection:"column",minWidth:0 }}>
+                        <span style={{ color:INK,fontSize:14,fontWeight:500 }}>{c.label}</span>
+                        <span style={{ color:G,fontSize:13 }}>{c.email}</span>
+                      </span>
+                    </a>
+                  ))}
                 </div>
 
-                {/* FAQ rapide */}
+                {/* Questions fréquentes */}
                 <div style={{ background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:14,overflow:"hidden" }}>
-                  <div style={{ padding:"16px 18px",borderBottom:"1px solid rgba(255,255,255,0.06)" }}>
-                    <p style={{ color:MUT.replace("0.8","0.55"),fontSize: 13,fontWeight:700,margin:0 }}>FAQ rapide</p>
-                  </div>
+                  <h2 style={{ color:INK,fontSize:14,fontWeight:600,margin:0,padding:"16px 18px",borderBottom:"1px solid rgba(255,255,255,0.06)" }}>Questions fréquentes</h2>
                   {FAQ.map((item,i) => {
                     const isOpen = openFaq === i
                     return (
                       <div key={i} style={{ borderBottom: i<FAQ.length-1?"1px solid rgba(255,255,255,0.05)":"none" }}>
-                        <button onClick={()=>setOpenFaq(isOpen?null:i)} style={{
+                        <button type="button" aria-expanded={isOpen} onClick={()=>setOpenFaq(isOpen?null:i)} style={{
                           width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",
                           gap:12,padding:"14px 18px",background:"none",border:"none",
                           cursor:"pointer",textAlign:"left",fontFamily:"inherit",
                         }}>
-                          <span style={{color:isOpen?INK:"rgba(245,240,232,0.72)",fontSize:13,fontWeight:isOpen?600:500,lineHeight:1.4,transition:"color 0.2s"}}>{item.q}</span>
-                          <span style={{
-                            width:18,height:18,borderRadius:"50%",flexShrink:0,
-                            border:"1px solid rgba(201,168,76,0.25)",
-                            display:"flex",alignItems:"center",justifyContent:"center",
-                            transition:"transform 0.25s,background 0.2s",
-                            transform:isOpen?"rotate(45deg)":"none",
-                            background:isOpen?"rgba(201,168,76,0.12)":"transparent",
-                          }}>
-                            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                              <line x1="4" y1="1" x2="4" y2="7" stroke="#C9A84C" strokeWidth="1.5" strokeLinecap="round"/>
-                              <line x1="1" y1="4" x2="7" y2="4" stroke="#C9A84C" strokeWidth="1.5" strokeLinecap="round"/>
-                            </svg>
-                          </span>
+                          <span style={{color:INK,fontSize:14,fontWeight:500,lineHeight:1.4}}>{item.q}</span>
+                          <ChevronDown size={16} color="var(--muted)" aria-hidden="true" style={{ flexShrink:0,transition:"transform 0.2s",transform:isOpen?"rotate(180deg)":"none" }} />
                         </button>
-                        <div className="faq-ans" style={{ maxHeight:isOpen?"200px":"0px",opacity:isOpen?1:0 }}>
-                          <p style={{color:MUT,fontSize:13,lineHeight:1.65,margin:0,padding:"0 18px 14px"}}>{item.a}</p>
+                        <div className="faq-ans" style={{ maxHeight:isOpen?"240px":"0px",opacity:isOpen?1:0 }}>
+                          <p style={{color:MUT,fontSize:14,lineHeight:1.65,margin:0,padding:"0 18px 14px"}}>{item.a}</p>
                         </div>
                       </div>
                     )
                   })}
-                  <div style={{ padding:"14px 18px",borderTop:"1px solid rgba(255,255,255,0.05)" }}>
-                    <Link href="/#faq" style={{color:G,fontSize:12,textDecoration:"none",display:"flex",alignItems:"center",gap:5,minHeight:"var(--cible-pouce)",transition:"gap 0.2s"}}
-                      onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.gap="8px"}}
-                      onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.gap="5px"}}>
-                      Voir toutes les questions →
+                  <div style={{ padding:"4px 18px",borderTop:"1px solid rgba(255,255,255,0.05)" }}>
+                    <Link href="/#faq" style={{color:G,fontSize:14,textDecoration:"underline",textUnderlineOffset:3,display:"flex",alignItems:"center",minHeight:"var(--cible-pouce)"}}>
+                      Voir toutes les questions
                     </Link>
                   </div>
                 </div>
 
-                {/* CTA */}
-                <div style={{ background:"linear-gradient(145deg,rgba(201,168,76,0.08),rgba(201,168,76,0.03))",border:BOR,borderRadius:14,padding:"22px 20px",textAlign:"center" }}>
-                  <p style={{color:INK,fontSize:14,fontWeight:600,margin:"0 0 8px"}}>Pas encore sur QRowg ?</p>
-                  <p style={{color:MUT.replace("0.8","0.65"),fontSize:13,margin:"0 0 16px",lineHeight:1.5}}>Créez votre page gratuitement en 5 minutes.</p>
-                  <ButtonLink href={creerUrl()} size="sm">Créer mon QRowg →</ButtonLink>
-                </div>
+                <p style={{ color:MUT,fontSize:14,margin:0 }}>
+                  Pas encore de compte ?{" "}
+                  <Link href={creerUrl()} style={{ color:G,textDecoration:"underline",textUnderlineOffset:3 }}>Composer ma page</Link>
+                </p>
 
               </div>
             </div>
