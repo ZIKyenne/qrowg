@@ -274,3 +274,17 @@ describe("récapitulatif d'une carte groupée (v937)", () => {
     expect(reviewBlocks(t.blocks, applyAnswers(t.blocks, avecNumero), steps, avecNumero)[appel].state).toBe("filled")
   })
 })
+
+describe("un lien d'appel reçoit le vrai numéro (v938)", () => {
+  it("le « tel: » d'un bouton de section suit la réponse au téléphone", () => {
+    const blocs = [
+      { type: "profile", content: { name: "Démo" } },
+      { type: "free_section", content: { title: "Réservez", cta_label: "Appeler", cta_url: "tel:0611111111" } },
+    ]
+    const { steps } = buildWizard(blocs)
+    expect(steps.flatMap(idsDeLEtape)).toContain("phone")
+    expect(applyAnswers(blocs, { phone: "06 22 33 44 55" })[1].content.cta_url).toBe("tel:0622334455")
+    expect(applyAnswers(blocs, { phone: "" })[1].content.cta_url).toBe("")
+    expect(applyAnswers(blocs, {})[1].content.cta_url).toBe("tel:0611111111")
+  })
+})

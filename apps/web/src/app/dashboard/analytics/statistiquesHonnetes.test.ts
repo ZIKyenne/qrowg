@@ -27,7 +27,8 @@ describe("l'écran ne calcule plus la tendance lui-même", () => {
     // v936 : le « temps réel » tient en une ligne ; l'évolution n'y est écrite que si la veille existe, sinon « aucune hier ».
     expect(client).toMatch(/\{live\.evo != null\s*\? <> · \{evolutionChiffree\(live\.todayN, live\.ydayN\)\.texte\}/)
     expect(client).toContain(": <> · aucune hier</>}")
-    expect(client).toContain("un même client n&apos;est compté qu&apos;une fois.")
+    // La précision suit les visites du jour, pas le compte des 10 minutes (lignes brutes).
+    expect(client).toMatch(/pluriel\(live\.todayN, "visite"\)\}<\/strong>\s*<span[^>]*> \(un même client n&apos;est compté qu&apos;une fois\)/)
   })
   it("le titre de synthèse vient de titreSynthese, pas d'un ternaire sur place", () => {
     expect(client).toContain("{titreSynthese(story.evenements, live.evo)}")

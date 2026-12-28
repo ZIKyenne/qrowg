@@ -390,11 +390,11 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--success)", flexShrink: 0, animation: live.active ? "ring 1.6s infinite" : "mo-pulse 2s infinite" }} />
             <span>
               Aujourd&apos;hui : <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{pluriel(live.todayN, "visite")}</strong>
+              <span style={{ color: MUTED }}> (un même client n&apos;est compté qu&apos;une fois)</span>
               {live.evo != null
                 ? <> · {evolutionChiffree(live.todayN, live.ydayN).texte} par rapport à hier ({nombreFr(live.ydayN)})</>
                 : <> · aucune hier</>}
               {live.active > 0 ? <> · <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{nombreFr(live.active)}</strong> dans les 10 dernières minutes</> : null}
-              <span style={{ color: MUTED }}> — un même client n&apos;est compté qu&apos;une fois.</span>
             </span>
           </p>
         )}

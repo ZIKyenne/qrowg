@@ -141,6 +141,14 @@ export default function TemplateWizardModal({
 
   function goNext(validate: boolean) {
     if (!step) return
+    // v938 : valider une question personnelle (coordonnées, horaires, réseaux…)
+    // avec un champ vide le VIDE — il ne garde pas l'exemple du modèle (une adresse
+    // e-mail de démonstration partait en ligne alors que la carte dit « laissez vide
+    // ce que vous ne voulez pas afficher »). Le nom, obligatoire, n'est jamais vidé.
+    if (validate && PERSONAL.has(step.group) && !step.required) {
+      const manquants = idsDeLEtape(step).filter(id => !(id in answers))
+      if (manquants.length) setAnswers(a => { const n = { ...a }; for (const id of manquants) if (!(id in n)) n[id] = ""; return n })
+    }
     setSeen(s => { const n = new Set(s); if (validate) n.add(step.id); else n.delete(step.id); return n })
     if (idx + 1 < steps.length) setIdx(idx + 1)
     else startReview()
@@ -405,7 +413,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
               <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 4 }}>{f.label}</span>
               {f.kind === "textarea" ? (
                 <textarea
-                  ref={i === 0 ? inputRef : undefined} value={answers[f.id] ?? ""} rows={3}
+                  ref={i === 0 ? inputRef : undefined} value={answers[f.id] ?? ""} rows={3} placeholder={exemples?.[f.id] || undefined}
                   onChange={e => onChange(f.id, e.target.value)}
                   style={{ ...common, fontSize: 15, padding: "10px 12px", resize: "vertical", lineHeight: 1.55 }}
                 />
@@ -460,7 +468,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
 
       {placeholder && !value && (
         <p style={{ color: MUTED, fontSize: 13, margin: "9px 0 0", lineHeight: 1.5 }}>
-          Le modèle affiche « {placeholder} ». Si vous passez, ce champ restera vide plutôt que d'afficher cet exemple.
+          Le modèle affiche « {placeholder} ». Laissé vide, ce champ ne s&apos;affichera pas sur votre page.
         </p>
       )}
     </div>

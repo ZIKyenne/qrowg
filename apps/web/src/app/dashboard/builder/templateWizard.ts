@@ -413,8 +413,9 @@ export function buildWizard(blocks: WizardBlock[]): BuiltWizard {
   // aussi sur une carte chacun — seulement s'il y a au moins deux champs : une
   // question seule garde sa phrase complète.
   const PRESENTATION: SharedVar[] = ["tagline", "badge", "bio"]
+  const avecBadge = sharedOrdered.some(s => s.id === "badge")
   const presentationStep = pack(PRESENTATION, "grp:presentation",
-    "Ce qu'on lit sous votre nom", "Une phrase suffit. Le badge est facultatif : laissez-le vide si vous n'en voulez pas.", "identite", 2)
+    "Ce qu'on lit sous votre nom", avecBadge ? "Une phrase suffit. Le badge est facultatif : laissez-le vide si vous n'en voulez pas." : "Une phrase suffit.", "identite", 2)
   const CONTACT: SharedVar[] = ["address", "phone", "whatsapp", "email", "website"]
   const BOUTON: SharedVar[] = ["bookingLabel", "bookingUrl"]
   const contactStep = pack(CONTACT, "grp:contact",
@@ -513,6 +514,17 @@ export function applyAnswers(blocks: WizardBlock[], answers: Record<string, stri
       const m = k.match(/^b(\d+)\.(.+)$/)
       if (!m || Number(m[1]) !== idx || m[2] === "__list") continue
       b.content[m[2]] = val
+    }
+    // v938 : un lien d'appel posé dans un champ propre (« tel:… » d'un bouton de
+    // section) devient la question du téléphone (buildWizard) — il doit aussi
+    // RECEVOIR la réponse, sinon le bouton composait le numéro du modèle.
+    if ("phone" in answers) {
+      for (const [k, v] of Object.entries(blocks[idx].content || {})) {
+        if (typeof v === "string" && /^tel:/i.test(v.trim())) {
+          const n = answers.phone.replace(/\s+/g, "")
+          b.content[k] = n ? `tel:${n}` : ""
+        }
+      }
     }
   })
 
