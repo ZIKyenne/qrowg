@@ -65,7 +65,7 @@ export function construireJournal(d: DonneesJournal): ActivityEvent[] {
   for (const r of d.parrainages.filter(r => r.status !== "pending")) {
     evts.push({
       id: `ref-${r.id}`, event_type: "referral_validated",
-      title: "Parrainage valide", description: `+${r.reward_months || 1} mois Pro`,
+      title: "Parrainage validé", description: `+${r.reward_months || 1} mois offert${(r.reward_months || 1) > 1 ? "s" : ""}`,
       entity_id: r.id, entity_type: "referral", entity_label: null,
       metadata: {}, created_at: r.created_at,
     })

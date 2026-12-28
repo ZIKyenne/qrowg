@@ -19,14 +19,14 @@ import { avantagesEnPlus } from "@/app/dashboard/offreUtile"
 import { Button } from "@/components/ui/Button"
 import { ActionRow } from "@/components/ui/ActionRow"
 import {
-  Copy, Check, Gift, Star, TrendingUp, Users,
+  Copy, Check, Gift, TrendingUp, Users,
   QrCode, Eye, Crown, Camera, Save, ExternalLink,
   Shield, Key, Bell, Globe, Trash2, Download, User,
   ChevronRight, Lock, LogOut, AlertTriangle, Plus, X,
   RotateCcw, Activity, CreditCard, Code, Settings, CheckCircle,
   AtSign, Link, Link2, ImageOff, Crop, UserCheck,
   UserX, Clock, Filter, Calendar, FileEdit, ScanLine,
-  Tag, Award, Share2, MessageCircle, Mail, Hash as Twitter,
+  Tag, Share2, MessageCircle, Mail, Hash as Twitter,
   Briefcase as Linkedin, Smartphone, Monitor, Tablet, Wifi, ShieldCheck,
   ShieldOff, ImageIcon
 } from "lucide-react"
@@ -37,7 +37,6 @@ import { pourcentage, partDeJauge, nombreFr } from "@/lib/chiffresLisibles"
 import { csvDepuisObjets, TYPE_CSV } from "@/lib/exportCsv"
 import { cycleDe, echeance, type LigneAbonnement } from "@/lib/cycleAbonnement"
 import { construireJournal, type ActivityEvent, type ActivityEventType } from "./journalActivite"
-import { badges as badgesDe, niveau as niveauDe, type Badge } from "./progressionProfil"
 import { SectionCard, StatPill, CountUp, SqueletteProfil, inputStyle, labelStyle, formatDate } from "./briquesProfil"
 import { ConsommationDuPlan } from "./ConsommationDuPlan"
 import { ACTIVITY_CFG, ACTIVITY_FILTER_OPTS, DEFAULT_PREFS, PLAN_CFG, type Profile, type ApiKey, type RecentPage, type RecentScan, type UserPreferences, type DomainRecord, type QRStat } from "./typesProfil"
@@ -743,8 +742,6 @@ export default function ProfilePage() {
   const convTexte      = pourcentage(totalScansQR, totalViews, { siVide: "—" })
   const avgViews       = totalPages > 0 ? Math.round(totalViews / totalPages) : 0
 
-  // Badges et niveau : règles pures, dans progressionProfil.ts.
-
   // -- Consommation calculee --------------------------------------------------
   const currentPlan  = profile?.plan || "free"
   const planLimits   = getPlan(currentPlan).limits
@@ -775,11 +772,6 @@ export default function ProfilePage() {
       ? (r.status === "validated" || r.status === "rewarded")
       : r.status === refFilter)
   const memberMonths  = profile ? Math.floor((Date.now() - new Date(profile.created_at).getTime()) / (1000 * 60 * 60 * 24 * 30)) : 0
-
-  const statsJoueur = {
-    plan: profile?.plan || "free", publishedPages, totalPages, totalQr: qrStats.length,
-    totalScansQR, validatedRefs, memberMonths,
-  }
 
   // L'écran d'attente (squelette) vit dans briquesProfil.tsx.
   if (loading) return <SqueletteProfil />
@@ -1296,8 +1288,8 @@ export default function ProfilePage() {
               <div style={{ display:"flex", alignItems:"center", gap:0 }}>
                 {([
                   { step:"1", label:"Partage",     desc:"Vous envoyez votre lien"          },
-                  { step:"2", label:"Inscription",  desc:"Un ami crée son compte"       },
-                  { step:"3", label:"Récompense",   desc:"+1 mois Pro offert"            },
+                  { step:"2", label:"Publication",  desc:"Il publie sa première page" },
+                  { step:"3", label:"Récompense",   desc:`1 mois ${PLANS.pro.label} offert` },
                 ] as const).map((s, i) => (
                   <div key={i} style={{ display:"flex", alignItems:"center", flex:1 }}>
                     <div style={{ flex:1, background:"color-mix(in srgb, var(--accent) 6%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 14%, transparent)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const, position:"relative" as const }}>
@@ -1315,8 +1307,8 @@ export default function ProfilePage() {
                 {([
                   { value:referrals.length, label:"Invitations",  color:"var(--accent)" },
                   { value:pendingRefs,       label:"En attente",   color:"var(--accent)" },
-                  { value:validatedRefs,     label:"Valides",      color:"var(--accent)" },
-                  { value:totalMonths,       label:"Mois Pro",     color:"var(--success)" },
+                  { value:validatedRefs,     label:"Validés",      color:"var(--accent)" },
+                  { value:totalMonths,       label:"Mois offerts", color:"var(--accent)" },
                 ] as const).map((k, i) => (
                   <div key={i} style={{ background:SURF2, border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
                     <p style={{ color:k.color, fontSize:20, fontWeight:600, margin:0, lineHeight:1 }}>{k.value}</p>
@@ -1328,10 +1320,10 @@ export default function ProfilePage() {
               {/* Condition de validation */}
               <div style={{ padding:"10px 13px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
                 <p style={{ color:G, fontSize:11, fontWeight:700, margin:"0 0 3px", display:"flex", alignItems:"center", gap:6 }}>
-                  Comment gagner un mois Pro ?
+                  Comment gagner un mois offert ?
                 </p>
                 <p style={{ color:MUTED, fontSize:11.5, margin:0, lineHeight:1.6 }}>
-                  Votre filleul doit s'inscrire via votre lien et <strong style={{ color:"var(--ink)" }}>souscrire a un plan payant</strong> dans les 30 jours. La recompense est creditee automatiquement.
+                  Votre filleul s'inscrit avec votre lien et <strong style={{ color:"var(--ink)" }}>publie sa première page</strong>. Vous recevez alors automatiquement 30 jours de la formule {PLANS.pro.label}.
                 </p>
               </div>
 
@@ -1371,7 +1363,7 @@ export default function ProfilePage() {
                   <Gift size={28} color={MUTED} style={{ marginBottom:8 }}/>
                   <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 5px" }}>Aucun filleul pour l'instant</p>
                   <p style={{ color:MUTED, fontSize:11, margin:"0 0 12px", lineHeight:1.5 }}>
-                    Partagez votre lien et gagnez 1 mois Pro<br/>pour chaque ami qui s'abonne.
+                    Partagez votre lien : chaque ami qui publie sa première page<br/>vous offre 1 mois de la formule {PLANS.pro.label}.
                   </p>
                   <span className="da-halo-wrap">
                     <button onClick={copyReferral} className="da-btn-primary da-btn-primary--sm">
@@ -1400,7 +1392,7 @@ export default function ProfilePage() {
                       const STATUS_CFG2: Record<string, { label:string; color:string; bg:string }> = {
                         pending:   { label:"Inscrit",  color:"var(--accent)", bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
                         validated: { label:"Valide",   color:"var(--success)", bg:"rgba(57,255,143,0.1)"  },
-                        rewarded:  { label:"Recompense",color:"var(--accent)",bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
+                        rewarded:  { label:"Récompensé",color:"var(--accent)",bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
                         expired:   { label:"Expire",   color:"var(--danger)", bg:"rgba(255,107,107,0.1)" },
                       }
                       const scfg = STATUS_CFG2[r.status] ?? STATUS_CFG2.pending
@@ -1611,137 +1603,20 @@ export default function ProfilePage() {
           )}
 
 
-          {/* 7. RECOMPENSES */}
+          {/* 7. PARRAINAGE — v958 : plus de score sur 100, de niveaux ni de badges
+              à débloquer ; seulement ce que le parrainage a réellement rapporté. */}
           {ptab === "parrainage" && (
-          <SectionCard title="Recompenses & Niveau" icon={Star} color="var(--accent)">
-            {(() => {
-              const badges  = badgesDe(statsJoueur)
-              const lvl     = niveauDe(statsJoueur)
-              const earned  = badges.filter(b => b.unlocked)
-              const locked  = badges.filter(b => !b.unlocked)
-              const cats    = ["pages","scans","referrals","plan","milestone"] as const
-              const catLabels: Record<string, string> = {
-                pages:"Pages", scans:"Scans", referrals:"Parrainage", plan:"Plan", milestone:"Special"
-              }
-              return (
-                <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
-
-                  {/* Niveau + Score */}
-                  <div style={{ padding:"16px", background:`${lvl.current.color}08`, border:`1px solid ${lvl.current.color}25`, borderRadius:12, position:"relative" as const, overflow:"hidden" }}>
-
-                    <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:12 }}>
-                      {/* Emoji niveau */}
-                      <div style={{ width:44, height:44, borderRadius:12, background:`${lvl.current.color}15`, border:`1px solid ${lvl.current.color}30`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, flexShrink:0 }}>
-                        <Award size={20} color={lvl.current.color} aria-hidden="true" />
-                      </div>
-                      <div style={{ flex:1 }}>
-                        <div style={{ display:"flex", alignItems:"baseline", gap:8, marginBottom:2 }}>
-                          <p style={{ color:"var(--ink)", fontSize:15, fontWeight:600, margin:0 }}>{lvl.current.label}</p>
-                          {lvl.nextLvl && (
-                            <span style={{ color:MUTED, fontSize:11.5 }}>{"-> "}{lvl.nextLvl.label}</span>
-                          )}
-                        </div>
-                        <p style={{ color:MUTED, fontSize:11, margin:0 }}>Score QRowg : <span style={{ color:lvl.current.color, fontWeight:700 }}>{lvl.score}/100</span></p>
-                      </div>
-                      {/* Score cercle */}
-                      <div style={{ position:"relative" as const, width:48, height:48, flexShrink:0 }}>
-                        <svg width="48" height="48" viewBox="0 0 48 48" style={{ transform:"rotate(-90deg)" }}>
-                          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="4"/>
-                          <circle cx="24" cy="24" r="20" fill="none"
-                            stroke={lvl.current.color} strokeWidth="4"
-                            strokeDasharray={`${(lvl.score/100)*125.7} 125.7`}
-                            strokeLinecap="round"
-                            style={{ transition:"stroke-dasharray 0.8s ease" }}/>
-                        </svg>
-                        <span style={{ position:"absolute" as const, inset:0, display:"flex", alignItems:"center", justifyContent:"center", color:lvl.current.color, fontSize:11, fontWeight:600 }}>
-                          {lvl.score}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Barre progression vers prochain niveau */}
-                    {lvl.nextLvl && (
-                      <div>
-                        <div style={{ display:"flex", justifyContent:"space-between", marginBottom:5 }}>
-                          <span style={{ color:MUTED, fontSize:11 }}>Progression vers {lvl.nextLvl.label}</span>
-                          <span style={{ color:lvl.current.color, fontSize:11, fontWeight:700 }}>{lvl.progressPct}%</span>
-                        </div>
-                        <div style={{ height:5, background:"rgba(255,255,255,0.06)", borderRadius:3, overflow:"hidden" }}>
-                          <div style={{ height:"100%", width:`${lvl.progressPct}%`, background:G, borderRadius:3, transition:"width 0.8s ease" }}/>
-                        </div>
-                        <p style={{ color:MUTED, fontSize:11, margin:"4px 0 0" }}>
-                          Gagnez des points en publiant des pages, obtenant des scans et parrainant des amis
-                        </p>
-                      </div>
-                    )}
-                    {!lvl.nextLvl && (
-                      <p style={{ color:lvl.current.color, fontSize:11, fontWeight:700, margin:0, textAlign:"center" as const }}>
-                        Niveau maximum atteint !
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Compteur badges */}
-                  <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>
-                      Badges debloques
-                    </p>
-                    <span style={{ color:"var(--ink)", fontSize:11, fontWeight:700 }}>
-                      {earned.length} / {badges.length}
-                    </span>
-                  </div>
-
-                  {/* Grille badges par categorie */}
-                  {cats.map(cat => {
-                    const catBadges = badges.filter(b => b.category === cat)
-                    if (catBadges.length === 0) return null
-                    return (
-                      <div key={cat}>
-                        <p style={{ color:MUTED, fontSize: 13, margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
-                          {catLabels[cat]}
-                          <span style={{ color:"rgba(138,132,120,0.5)", fontSize:11 }}>
-                            {catBadges.filter(b=>b.unlocked).length}/{catBadges.length}
-                          </span>
-                        </p>
-                        <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:7 }}>
-                          {catBadges.map(badge => (
-                            <div key={badge.id}
-                              title={badge.unlocked ? badge.desc : `Verrou : ${badge.desc}`}
-                              style={{ position:"relative" as const, display:"flex", flexDirection:"column", alignItems:"center", gap:5, padding:"10px 8px", background:badge.unlocked?`${badge.color}08`:"rgba(255,255,255,0.02)", border:`1px solid ${badge.unlocked?`${badge.color}25`:"rgba(255,255,255,0.05)"}`, borderRadius:10, textAlign:"center" as const, filter:badge.unlocked?"none":"grayscale(1)", opacity:badge.unlocked?1:0.45, transition:"all 0.2s" }}>
-                              {badge.unlocked ? <Check size={18} color={badge.color} aria-hidden="true" /> : <Lock size={16} color="var(--muted)" aria-hidden="true" />}
-                              <p style={{ color:badge.unlocked?badge.color:MUTED, fontSize:11, fontWeight:badge.unlocked?700:400, margin:0, lineHeight:1.3 }}>
-                                {badge.label}
-                              </p>
-                              {badge.unlocked && (
-                                <div style={{ position:"absolute" as const, top:-4, right:-4, width:14, height:14, borderRadius:"50%", background:"var(--success)", border:"2px solid var(--bg)", display:"flex", alignItems:"center", justifyContent:"center" }}>
-                                  <svg viewBox="0 0 10 10" width="8" height="8" aria-hidden style={{ display:"block" }}><path d="M1.5 5.2 L3.8 7.5 L8.5 2.6" fill="none" stroke="var(--ink-on-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )
-                  })}
-
-                  {/* Stats parrainage conservees */}
-                  {(totalMonths > 0 || validatedRefs > 0) && (
-                    <div style={{ padding:"12px 14px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:10 }}>
-                      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, textAlign:"center" as const }}>
-                        <div>
-                          <p style={{ color:"var(--accent)", fontSize:20, fontWeight:600, margin:0 }}>{totalMonths}</p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>Mois Pro gagnes</p>
-                        </div>
-                        <div>
-                          <p style={{ color:"var(--accent)", fontSize:20, fontWeight:600, margin:0 }}>{validatedRefs}</p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>Parrainages valides</p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )
-            })()}
+          <SectionCard title="Ce que vos parrainages ont rapporté" icon={Gift} color="var(--accent)">
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+              <div style={{ padding:"12px 14px", border:"1px solid var(--line-strong)", borderRadius:10 }}>
+                <p style={{ color:"var(--ink)", fontSize:20, fontWeight:600, margin:0, fontVariantNumeric:"tabular-nums" }}>{validatedRefs}</p>
+                <p style={{ color:MUTED, fontSize:13, margin:"2px 0 0" }}>{validatedRefs > 1 ? "Parrainages validés" : "Parrainage validé"}</p>
+              </div>
+              <div style={{ padding:"12px 14px", border:"1px solid var(--line-strong)", borderRadius:10 }}>
+                <p style={{ color:"var(--ink)", fontSize:20, fontWeight:600, margin:0, fontVariantNumeric:"tabular-nums" }}>{totalMonths}</p>
+                <p style={{ color:MUTED, fontSize:13, margin:"2px 0 0" }}>{totalMonths > 1 ? "Mois offerts" : "Mois offert"}</p>
+              </div>
+            </div>
           </SectionCard>
           )}
 

@@ -77,10 +77,10 @@ describe("les miniatures ne trichent plus avec du texte minuscule", () => {
     expect(w).not.toContain("fontSize: 7.5")
     expect(w).toContain('<div aria-hidden style={{ ...cell(on("topbar")), width: 34, height: 14, borderRadius: 5 }} />')
   })
-  it("la coche d'un badge de profil est une icône, pas la lettre « v » à 7 px", () => {
+  it("le profil n'a plus de badges à débloquer (v958) — donc plus de coche en lettre « v » à 7 px", () => {
     const p = lire("dashboard/profile/page.tsx")
     expect(p).not.toContain('fontSize:7, color:"var(--ink-on-accent)", fontWeight:900 }}>v<')
-    expect(p).toContain('<svg viewBox="0 0 10 10" width="8" height="8" aria-hidden')
+    expect(p).not.toContain("Score QRowg")
   })
   it("« PRO » sur un motif verrouillé se lit dans les deux grilles", () => {
     // Les deux grilles sont dans deux fichiers depuis v424 : la grille courte
