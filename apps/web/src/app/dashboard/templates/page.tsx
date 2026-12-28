@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/client"
 import { PLAN_RANK, getPlan, PLANS } from "@/lib/plans"
 import { slugifyBase } from "@/lib/slug"
 import { PageHeader } from "@/components/ui/PageHeader"
-import { Sparkles, ArrowRight, X, Lock, Search, Heart, Eye, SlidersHorizontal,
+import { LayoutGrid, ArrowRight, X, Lock, Search, Heart, Eye, SlidersHorizontal,
   UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Link2 as LinkIcon } from "lucide-react"
 import TemplatePreviewModal from "./TemplatePreviewModal"
 // L'assistant de création n'existe qu'après un clic : chargé à son ouverture
@@ -56,7 +56,7 @@ const BUSINESS_CATEGORIES = SECTEURS_GALERIE
 
 // Icônes du design system (lucide) par catégorie et par plan — DA dorée, currentColor (handoff Templates).
 const CATEGORY_ICON: Record<string, any> = {
-  Tous: Sparkles, Restaurant: UtensilsCrossed, Bar: Martini, Cafe: Coffee,
+  Tous: LayoutGrid, Restaurant: UtensilsCrossed, Bar: Martini, Cafe: Coffee,
   Freelance: Laptop, Consultant: Target, Coach: User, Agence: Building2,
   Influenceur: Megaphone, Musicien: Music, Photographe: Camera, Immobilier: Home,
   Beaute: Brush, Sante: Heart, Evenement: PartyPopper, SaaS: Rocket, Ecommerce: ShoppingBag,
@@ -67,7 +67,6 @@ const CATEGORY_ICON: Record<string, any> = {
 // données est donc simplement PAYANT, ouvert dès Starter. Avant (revue du
 // 17 nov.), Starter achetait « Tous » et trouvait quatre modèles cadenassés.
 const PLAN_DES_MODELES_PAYANTS = "starter"
-const PLAN_MARK: Record<string, any> = { free: Sparkles, payant: Flame }
 const PLAN_CLEAN_LABEL: Record<string, string> = { all: "Tous les plans", free: PLANS.free.label, payant: "Formules payantes" }
 
 const TEMPLATES = MODELES_DE_GALERIE
@@ -296,7 +295,7 @@ export default function TemplatesPage() {
   const secteurChipEls = useMemo(() => visibleCats.map(cat => {
     const isActive = activeMetier === cat.id
     const count = countByMetier[cat.id] || 0
-    const Icon = CATEGORY_ICON[cat.id] || Sparkles
+    const Icon = CATEGORY_ICON[cat.id] || LayoutGrid
     return (
       <button key={cat.id} type="button" aria-pressed={isActive} onClick={() => setActiveMetier(cat.id)} className={`dat-chip${isActive ? " on" : ""}`}>
         <Icon size={14} />
@@ -307,10 +306,9 @@ export default function TemplatesPage() {
   }), [visibleCats, activeMetier, countByMetier])
   const planChipEls = useMemo(() => PLAN_FILTERS.map(([plan]) => {
     const on = activePlan === plan
-    const Mark = PLAN_MARK[plan]
     return (
       <button key={plan} type="button" aria-pressed={on} onClick={() => setActivePlan(plan)} className={`dat-planpill${on ? " on" : ""}`}>
-        {PLAN_CLEAN_LABEL[plan] || plan}{Mark && <Mark size={12} />}
+        {PLAN_CLEAN_LABEL[plan] || plan}
       </button>
     )
   }), [activePlan])

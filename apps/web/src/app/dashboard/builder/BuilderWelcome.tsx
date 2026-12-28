@@ -8,6 +8,7 @@
 import { useDialogue } from "@/components/ui/useDialogue"
 import { Button } from "@/components/ui/Button"
 import { useCallback, useEffect, useState, type CSSProperties } from "react"
+import { Pencil, Plus, Send, type LucideIcon } from "lucide-react"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 
 const KEY = "qrfolio_builder_coach_done"
@@ -16,41 +17,41 @@ const INK = "var(--ink)"
 const MUT = "rgba(168,161,144,0.94)"
 
 type Zone = "canvas" | "library" | "panel" | "topbar" | "theme" | "publish"
-type Step = { zone: Zone; icon: string; title: string; body: string; hintD: string }
+type Step = { zone: Zone; title: string; body: string; hintD: string }
 
 const STEPS: Step[] = [
   {
-    zone: "canvas", icon: "👋",
+    zone: "canvas",
     title: "Voici votre page",
     body: "Elle est au centre, telle que la verront vos visiteurs : il ne reste qu'à la personnaliser. Ce guide ne s'affiche qu'une seule fois.",
     hintD: "au centre",
   },
   {
-    zone: "library", icon: "🧩",
+    zone: "library",
     title: "Ajoutez des blocs",
     body: "Choisissez un bloc, il s'ajoute à votre page. Les plus utiles sont proposés en premier ; vous pouvez aussi chercher un bloc précis ou parcourir les catégories.",
     hintD: "← à gauche",
   },
   {
-    zone: "panel", icon: "✏️",
+    zone: "panel",
     title: "Modifiez un bloc",
     body: "Touchez un bloc de votre page : ses réglages s'ouvrent. Changez le texte, l'image ou le lien. Le style et les animations sont sous le mode « Avancé ».",
     hintD: "réglages, à droite",
   },
   {
-    zone: "topbar", icon: "↩️",
+    zone: "topbar",
     title: "Déplacez, annulez, prévisualisez",
     body: "Glissez un bloc pour le déplacer. Tout est enregistré au fur et à mesure, et une erreur s'annule. « Aperçu » montre la page telle que la verront vos visiteurs.",
     hintD: "↑ en haut",
   },
   {
-    zone: "theme", icon: "🎨",
+    zone: "theme",
     title: "Changez de thème",
     body: "Couleurs, polices, ambiance : choisissez un thème et toute la page s'adapte d'un coup. La couleur principale se règle ensuite en un geste.",
     hintD: "réglages, à droite",
   },
   {
-    zone: "publish", icon: "🚀",
+    zone: "publish",
     title: "Publiez quand vous voulez",
     body: "« Publier », et la page est en ligne. Votre QR code, lui, ne change jamais : vous pouvez modifier et republier autant de fois que vous voulez, sans réimprimer.",
     hintD: "↑ en haut à droite",
@@ -61,10 +62,11 @@ const STEPS: Step[] = [
 // « Terminer et publier » et dessinait trois colonnes qui n'existent pas ici
 // (parcours du 14 déc.) : trois gestes suffisent, nommés comme les onglets du bas.
 // Deux barres du bas existent (builderFlags) : le guide prend le mot de celle qui s'affiche.
-const gestes = (redessine: boolean): { icon: string; geste: string; effet: string }[] => [
-  { icon: "✏️", geste: "Touchez un bloc", effet: "pour changer son texte, son image ou son lien." },
-  { icon: "🧩", geste: redessine ? "Ajouter" : "Blocs", effet: "pour ajouter un bloc à la page." },
-  { icon: "🚀", geste: "Publier", effet: "pour mettre la page en ligne. Vous pourrez la modifier ensuite." },
+// 28 déc. : icônes au trait à la place des émojis (✏️ 🧩 🚀).
+const gestes = (redessine: boolean): { icon: LucideIcon; geste: string; effet: string }[] => [
+  { icon: Pencil, geste: "Touchez un bloc", effet: "pour changer son texte, son image ou son lien." },
+  { icon: Plus, geste: redessine ? "Ajouter" : "Blocs", effet: "pour ajouter un bloc à la page." },
+  { icon: Send, geste: "Publier", effet: "pour mettre la page en ligne. Vous pourrez la modifier ensuite." },
 ]
 
 export default function BuilderWelcome({ mobile = false, redessine = false }: { mobile?: boolean; redessine?: boolean }) {
@@ -107,7 +109,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
         <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
           {gestes(redessine).map(g => (
             <li key={g.geste} style={{ display: "flex", gap: 12, color: MUT, fontSize: 15, lineHeight: 1.5 }}>
-              <span aria-hidden style={{ fontSize: 20, lineHeight: 1.15, flexShrink: 0 }}>{g.icon}</span>
+              <span aria-hidden style={{ color: G, lineHeight: 0, paddingTop: 3, flexShrink: 0 }}><g.icon size={18} strokeWidth={1.75} /></span>
               <span><strong style={{ color: INK }}>{g.geste}</strong> {g.effet}</span>
             </li>
           ))}
@@ -146,7 +148,6 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
 
         {/* Contenu de l'etape */}
         <div style={{ marginTop: 18, display: "flex", gap: 14, alignItems: "flex-start" }}>
-          <div aria-hidden style={{ fontSize: 30, lineHeight: 1, flexShrink: 0 }}>{step.icon}</div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: 0, letterSpacing: "-0.01em" }}>{step.title}</h2>

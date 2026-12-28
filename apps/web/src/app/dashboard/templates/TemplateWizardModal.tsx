@@ -367,7 +367,7 @@ export default function TemplateWizardModal({
               </button>
               <div style={{ flex: 1 }} />
               <button type="button" onClick={create} disabled={busy} className="da-btn-primary da-btn-primary--sm">
-                {busy ? <span>Création…</span> : <><Sparkles size={14} /> <span>Créer ma page</span></>}
+                {busy ? <span>Création…</span> : <span>Créer ma page</span>}
               </button>
             </>
           )}

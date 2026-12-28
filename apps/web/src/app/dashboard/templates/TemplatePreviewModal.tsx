@@ -444,7 +444,7 @@ export default function TemplatePreviewModal({
                       AVANT d'entrer dans l'éditeur — la page ne contient alors aucun exemple. */}
                   <button type="button" onClick={onCustomize} disabled={!!isCreating}
                     className="da-btn-primary da-btn-primary--sm" style={{ flex: 1, justifyContent: "center" }}>
-                    <Sparkles size={13} /> <span>Remplir avec mes infos</span> <ArrowRight className="da-ic da-ic-arrow" size={14} />
+                    <span>Remplir avec mes infos</span> <ArrowRight className="da-ic da-ic-arrow" size={14} />
                   </button>
                   <button type="button" onClick={onUse} disabled={!!isCreating}
                     className="da-btn-neutral da-btn-neutral--sm" title="Créer la page telle quelle, avec le contenu d'exemple"

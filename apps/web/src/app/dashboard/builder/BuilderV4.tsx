@@ -1171,14 +1171,13 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     // blocs de démo (page fantôme). not_found/forbidden = terminaux ; error = « Réessayer ».
     if (IS_UUID(liveId) && (loadState === "not_found" || loadState === "forbidden" || loadState === "error")) {
       const info = loadState === "not_found"
-        ? { icon: "🗑️", title: "Cette page n'existe plus", sub: "Elle a peut-être été supprimée." }
+        ? { title: "Cette page n'existe plus", sub: "Elle a peut-être été supprimée." }
         : loadState === "forbidden"
-        ? { icon: "🔒", title: "Vous n'avez plus accès à cette page", sub: "Demandez au propriétaire de vous réinviter." }
-        : { icon: "⚠️", title: "Impossible de charger la page", sub: "Vérifiez votre connexion puis réessayez." }
+        ? { title: "Vous n'avez plus accès à cette page", sub: "Demandez au propriétaire de vous réinviter." }
+        : { title: "Impossible de charger la page", sub: "Vérifiez votre connexion puis réessayez." }
       return (
         <div style={{ height: "100dvh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "DM Sans, sans-serif", color: "var(--ink)", padding: 24 }}>
           <div role="alert" style={{ maxWidth: 380, textAlign: "center", background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", borderRadius: 16, padding: "32px 28px" }}>
-            <div style={{ fontSize: 40, marginBottom: 12 }} aria-hidden>{info.icon}</div>
             <h1 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 8px" }}>{info.title}</h1>
             <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 22px", lineHeight: 1.6 }}>{info.sub}</p>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -1206,7 +1205,6 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           <div ref={repriseDlg} {...repriseDlgProps}
             style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(0,0,0,0.72)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
             <div style={{ maxWidth: 380, width: "100%", background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 18, padding: "26px 24px", textAlign: "center" }}>
-              <div style={{ fontSize: 32, marginBottom: 10 }} aria-hidden>📝</div>
               <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>Vous aviez commencé une page</h2>
               <p style={{ fontSize: 13, color: MUTED, margin: "0 0 20px", lineHeight: 1.55 }}>
                 {draftSummary(draftFound, Date.now())} — gardée dans ce navigateur.
@@ -1752,7 +1750,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               {!preview && <button onClick={() => setShowTemplates(true)}
                 style={{ width: "100%", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "transparent", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", marginTop: 10 }}
                 onMouseEnter={e => e.currentTarget.style.color = G} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
-                <Sparkles size={13} /> ou partir d&apos;un modèle de page complet
+                <LayoutTemplate size={13} /> Ou partir d&apos;un modèle de page complet
               </button>}
               </div>
             </div>
@@ -1999,7 +1997,6 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               style={{ width: "100%", maxWidth: 860, maxHeight: "88vh", background: "#111", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}>
               {/* En-tête */}
               <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 10 }}>
-                <Sparkles size={20} color={G} />
                 <div style={{ flex: 1 }}>
                   <p style={{ margin: 0, color: "var(--ink)", fontSize: 15, fontWeight: 700 }}>Modèles de page</p>
                   <p style={{ margin: 0, color: MUTED, fontSize: 11 }}>Une page complète et cohérente en un clic — personnalisable ensuite.</p>

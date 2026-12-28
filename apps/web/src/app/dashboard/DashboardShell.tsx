@@ -6,7 +6,7 @@ import { useCallback, useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  QrCode, ChevronRight, Printer, Sparkles, Megaphone, Link2, LayoutTemplate, Image as ImageIcon,
+  QrCode, ChevronRight, Printer, Sparkles, FilePlus, Megaphone, Link2, LayoutTemplate, Image as ImageIcon,
   LayoutDashboard, FileText, BarChart3, Settings, MessageSquare, Users, Globe,
   CornerUpRight, User, Menu, X, LogOut, CreditCard, Target,
 } from "lucide-react"
@@ -155,7 +155,7 @@ const ECRANS_SANS_MENU: { prefixe: string; label: string }[] = [
 // ce menu : « je veux faire quoi ? ». L'ordre suit le trajet réel : je fais ma
 // page → j'obtiens son QR → je l'imprime.
 const CREATE_ACTIONS = [
-  { href: "/dashboard/onboarding", icon: Sparkles, label: "Créer ma page", sub: "Guidé en quelques questions — le plus simple" },
+  { href: "/dashboard/onboarding", icon: FilePlus, label: "Créer ma page", sub: "Guidé en quelques questions — le plus simple" },
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} designs par métier, à personnaliser` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone, fiche contact" },
   { href: "/dashboard/print-studio", icon: Printer, label: "Un support à imprimer", sub: "Sticker de table, chevalet, affiche" },
