@@ -39,8 +39,7 @@ export async function GET(req: NextRequest) {
         `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Adresse introuvable</title></head>
 <body style="background:#080808;color:#F5F0E8;font-family:DM Sans,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center">
 <div>
-  <div style="font-size:48px;margin-bottom:16px">🔍</div>
-  <h1 style="color:#C9A84C;font-size:24px;margin:0 0 8px">Adresse introuvable</h1>
+  <h1 style="color:#F5F0E8;font-size:24px;margin:0 0 8px">Adresse introuvable</h1>
   <p style="color:#8A8478;margin:0 0 24px">${escapeHtml(adresseAffichee(forme, username))} n'est associé à aucun compte</p>
   <a href="${appUrl}" style="color:#C9A84C;text-decoration:none;font-size:14px">← Retour à QRowg</a>
 </div>
@@ -68,8 +67,7 @@ export async function GET(req: NextRequest) {
         `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Aucune page publiée</title></head>
 <body style="background:#080808;color:#F5F0E8;font-family:DM Sans,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center">
 <div>
-  <div style="font-size:48px;margin-bottom:16px">📄</div>
-  <h1 style="color:#C9A84C;font-size:24px;margin:0 0 8px">Aucune page publiée</h1>
+  <h1 style="color:#F5F0E8;font-size:24px;margin:0 0 8px">Aucune page publiée</h1>
   <p style="color:#8A8478;margin:0 0 24px">Ce profil n'a pas encore de page publique</p>
   <a href="${appUrl}" style="color:#C9A84C;text-decoration:none;font-size:14px">← Retour à QRowg</a>
 </div>

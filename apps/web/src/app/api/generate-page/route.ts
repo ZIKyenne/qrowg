@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       // ANTHROPIC_API_KEY pour activer. `soon: true` permet au client d'afficher un ton "info" (or) et non "erreur".
       console.warn("[generate-page] ANTHROPIC_API_KEY manquante — generation IA desactivee (503).")
       return NextResponse.json(
-        { error: "La génération par IA arrive très bientôt ✨ En attendant, choisissez un modèle de page ci-dessous — c'est tout aussi rapide.", soon: true },
+        { error: "La génération par IA n'est pas encore disponible. Choisissez un modèle de page ci-dessous.", soon: true },
         { status: 503 },
       )
     }

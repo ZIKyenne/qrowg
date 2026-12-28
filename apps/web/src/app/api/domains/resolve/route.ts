@@ -159,10 +159,9 @@ function notFoundHtml(domain: string, appUrl: string): string {
 <body style="background:#080808;color:#F5F0E8;font-family:DM Sans,Arial,sans-serif;
   display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center">
 <div>
-  <div style="font-size:48px;margin-bottom:16px">🔍</div>
-  <h1 style="color:#C9A84C;font-size:28px;margin:0 0 8px;font-weight:300">Domaine non configuré</h1>
+  <h1 style="color:#F5F0E8;font-size:24px;margin:0 0 8px;font-weight:600">Domaine non configuré</h1>
   <p style="color:#8A8478;margin:0 0 24px;font-size:14px">${escapeHtml(domain)} n'est associé à aucune page QRowg</p>
-  <a href="${appUrl}" style="display:inline-block;background:linear-gradient(90deg,#C9A84C,#b8953f);
+  <a href="${appUrl}" style="display:inline-block;background:#C9A84C;
     color:#080808;text-decoration:none;padding:11px 24px;border-radius:10px;font-weight:700;font-size:14px">
     Créer ma page sur QRowg
   </a>
