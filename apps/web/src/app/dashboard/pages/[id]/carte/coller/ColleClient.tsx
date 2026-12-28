@@ -59,7 +59,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
 
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "16px 16px 140px" }}>
-      <PageHeader back={{ href: retour, label: "Ma carte" }} kicker="Ma carte" title="Coller ma carte"
+      <PageHeader back={{ href: retour, label: "Ma carte" }} title="Coller ma carte"
         sub="Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le ici. QRowg reconnaît les sections, les produits et les prix." />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -91,7 +91,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
             {sections.map((s, k) => (
               <div key={k} className="qd-carte" style={{ padding: "12px 14px" }}>
                 <Input aria-label={`Nom de la section ${k + 1}`} value={s.titre} onChange={e => setRenommees(r => ({ ...r, [k]: e.target.value }))} autoComplete="off" maxLength={limite("titreDeCarte")}
-                  style={{ fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em" }} />
+                  style={{ fontWeight: 700 }} />
                 <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0 }}>
                   {s.produits.map((p, i) => (
                     <li key={i} style={{ display: "flex", gap: 10, alignItems: "baseline", padding: "6px 2px", borderTop: i ? "1px solid var(--line)" : "none" }}>

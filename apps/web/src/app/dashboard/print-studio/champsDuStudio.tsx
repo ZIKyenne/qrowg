@@ -25,8 +25,8 @@ export function FilterSelect({ label, value, options, onPick }: { label: string;
   return (
     <div style={{ position: "relative" }}>
       <button type="button" className="ps2-sel" aria-expanded={open} onClick={() => setOpen(o => !o)}
-        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 11, background: "rgba(255,255,255,.025)", border: "1px solid #26211a", color: "var(--muted)", fontSize: 12.5, cursor: "pointer", whiteSpace: "nowrap" }}>
-        <span style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--faint)", fontWeight: 700 }}>{label}</span>
+        style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 11, background: "rgba(255,255,255,.025)", border: "1px solid #26211a", color: "var(--muted)", fontSize: 13, cursor: "pointer", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 13, color: "var(--faint)", fontWeight: 700 }}>{label}</span>
         <span style={{ color: "var(--gold-light)", fontWeight: 600 }}>{value}</span>
         <span aria-hidden style={{ width: 6, height: 6, borderRight: "1.5px solid var(--accent)", borderBottom: "1.5px solid var(--accent)", transform: open ? "rotate(-135deg) translate(-1px,-1px)" : "rotate(45deg) translateY(-2px)", transition: "transform .22s ease" }} />
       </button>
@@ -38,7 +38,7 @@ export function FilterSelect({ label, value, options, onPick }: { label: string;
               const on = o === value
               return (
                 <button key={o} type="button" className="ps2-menuitem" onClick={() => { onPick(o); setOpen(false) }}
-                  style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "8px 10px", borderRadius: 8, background: on ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent", border: "none", color: on ? "#e8c877" : "var(--muted)", fontSize: 12.5, fontWeight: on ? 600 : 500, cursor: "pointer", textAlign: "left" }}>
+                  style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "8px 10px", borderRadius: 8, background: on ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent", border: "none", color: on ? "#e8c877" : "var(--muted)", fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer", textAlign: "left" }}>
                   {o}{on && <span aria-hidden style={{ width: 6, height: 6, borderRight: "1.5px solid var(--gold-light)", borderBottom: "1.5px solid var(--gold-light)", transform: "rotate(45deg)" }} />}
                 </button>
               )
@@ -80,7 +80,7 @@ export function chipStyle(on: boolean): React.CSSProperties {
   // minHeight 44 = cible tactile mobile (§12). alignItems center pour centrer le texte à cette hauteur.
   // Hiérarchie de l'or (review G) : SÉLECTION = or FAIBLE (fond doux + texte/bord or), jamais l'or plein
   // (réservé à l'action primaire « Vérifier & exporter »). Inactif = neutre.
-  return { flexShrink: 0, minHeight: 44, padding: "10px 14px", borderRadius: R.chip, cursor: "pointer", fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", border: `1px solid ${on ? C.gold : C.hairline}`, background: on ? C.goldSoft : C.surfaceUp, color: on ? C.gold : C.fg, display: "inline-flex", alignItems: "center", justifyContent: "center" }
+  return { flexShrink: 0, minHeight: 44, padding: "10px 14px", borderRadius: R.chip, cursor: "pointer", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", border: `1px solid ${on ? C.gold : C.hairline}`, background: on ? C.goldSoft : C.surfaceUp, color: on ? C.gold : C.fg, display: "inline-flex", alignItems: "center", justifyContent: "center" }
 }
 
 export function Field({ label, children, affiche }: { label: string; children: React.ReactNode; affiche?: { on: boolean; basculer: () => void } }) {
@@ -119,7 +119,7 @@ export function Seg({ value, options, onPick, labels }: { value: string; options
     // piste = champ + filet, segment retenu = surface-2 + encre + filet d'accent en
     // bas. L'or plein reste réservé à l'action primaire « Vérifier & exporter ».
     <div style={{ display: "flex", gap: 4, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 12, padding: 4 }}>
-      {options.map((o, i) => <button key={o} onClick={() => onPick(o)} aria-pressed={value === o} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: value === o ? "var(--surface-2)" : "transparent", color: value === o ? "var(--ink)" : C.fgMuted, boxShadow: value === o ? "inset 0 -2px 0 var(--accent)" : "none", fontSize: 12.5, fontWeight: value === o ? 700 : 500, fontFamily: "inherit" }}>{labels?.[i] ?? o}</button>)}
+      {options.map((o, i) => <button key={o} onClick={() => onPick(o)} aria-pressed={value === o} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: value === o ? "var(--surface-2)" : "transparent", color: value === o ? "var(--ink)" : C.fgMuted, boxShadow: value === o ? "inset 0 -2px 0 var(--accent)" : "none", fontSize: 13, fontWeight: value === o ? 700 : 500, fontFamily: "inherit" }}>{labels?.[i] ?? o}</button>)}
     </div>
   )
 }

@@ -241,7 +241,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           <div key={i} style={{ background: SURFACE, border: "1px solid " + BORDER, borderRadius: 10, padding: "10px 16px", display: "flex", alignItems: "center", gap: 8, flex: "1 1 120px" }}>
             {stat.icon}
             <div>
-              <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 2px" }}>{stat.label}</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: "0 0 2px" }}>{stat.label}</p>
               <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 700, margin: 0 }}>{stat.value}</p>
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {/* En-têtes */}
           <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 90px 80px 80px 120px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid " + BORDER }}>
             {["#", "Lien", "Type", "Clics", "Taux", ""].map((h, i) => (
-              <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+              <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
             ))}
           </div>
 

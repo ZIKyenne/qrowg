@@ -29,8 +29,7 @@ const QRL_DOTS = [
 type QrlDot = typeof QRL_DOTS[number]["v"]
 
 const QRL_LABEL: React.CSSProperties = {
-  color: "#8A8478", fontSize: 12, fontWeight: 700, letterSpacing: 1,
-  textTransform: "uppercase", margin: "0 0 12px",
+  color: "#8A8478", fontSize: 13, fontWeight: 700, margin: "0 0 12px",
 }
 
 export function QRStudioLive() {

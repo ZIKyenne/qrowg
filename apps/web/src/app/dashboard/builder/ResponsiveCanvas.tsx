@@ -133,7 +133,7 @@ export function ResponsiveCanvas({ children, mobile, initialDevice = "fluid", se
 
         {/* Repère fin de page */}
         {total > 0 && (
-          <div data-testid="page-end" aria-hidden="true" style={{ textAlign: "center", color: MUTED, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", padding: "16px 0 4px" }}>Fin de page</div>
+          <div data-testid="page-end" aria-hidden="true" style={{ textAlign: "center", color: MUTED, fontSize: 13, padding: "16px 0 4px" }}>Fin de page</div>
         )}
       </div>
 

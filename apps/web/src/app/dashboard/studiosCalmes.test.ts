@@ -44,10 +44,10 @@ describe("Statistiques", () => {
 })
 
 describe("Atelier d'impression", () => {
-  it("son en-tête a la même forme que les autres écrans (kicker · titre 22 px)", () => {
+  it("son en-tête a la même forme que les autres écrans (titre 24 px, sans surtitre)", () => {
     const src = lire("print-studio/PrintStudioClient.tsx")
-    expect(src).toContain(">Imprimer · Atelier d'impression</span>")
-    expect(src).toMatch(/<h1 style=\{\{ fontSize: 22, fontWeight: 600[^}]*\}\}>Choisissez un support<\/h1>/)
+    expect(src).not.toContain("Imprimer · Atelier d'impression")
+    expect(src).toMatch(/<h1 style=\{\{ fontSize: 24, fontWeight: 650[^}]*\}\}>Choisissez un support<\/h1>/)
     expect(src).not.toContain('fontFamily: "Fraunces, Georgia, serif", fontSize: "clamp(26px,4vw,34px)"')
   })
 })

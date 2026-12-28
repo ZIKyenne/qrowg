@@ -231,8 +231,7 @@ export function PricingSection() {
 
               {/* Plan name */}
               <p style={{
-                color: plan.color, fontSize:11, fontWeight:700,
-                letterSpacing:2.5, textTransform:"uppercase",
+                color: plan.color, fontSize: 13, fontWeight:700,
                 margin:"0 0 4px",
               }}>{plan.name}</p>
               <p style={{ color:"var(--texte-discret)", fontSize:12,
@@ -357,7 +356,7 @@ export function PricingSection() {
                 <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse" }}>
                   <thead>
                     <tr>
-                      <th style={{ padding: "16px 14px", textAlign: "left", fontSize: 11, color: "var(--texte-discret)", fontWeight: 600, textTransform: "uppercase", letterSpacing: 1 }}>Fonctionnalité</th>
+                      <th style={{ padding: "16px 14px", textAlign: "left", fontSize: 13, color: "var(--texte-discret)", fontWeight: 600 }}>Fonctionnalité</th>
                       {PLAN_LIST.map(p => (
                         <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 800, color: p.id === "pro" ? "#C9A84C" : "#F5F0E8", background: p.id === "pro" ? "rgba(201,168,76,0.06)" : "transparent" }}>
                           {p.label}{p.badge && <div style={{ fontSize: 12, color: "#C9A84C", fontWeight: 700, letterSpacing: 0.5 }}>{p.badge}</div>}

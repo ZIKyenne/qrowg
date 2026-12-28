@@ -255,16 +255,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
       `}</style>
       {/* Header */}
       <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <PageHeader kicker="Mesurer" gap={14}
-          title={<span style={{ display: "inline-flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>Statistiques
-            {/* Badge EN DIRECT masqué tant qu'aucune donnée (audit #04 : pas de « live » trompeur) */}
-            {!noData && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 30%, transparent)", borderRadius: 999, padding: "2px 9px", verticalAlign: "middle" }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--success)" }} />
-                <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700, letterSpacing: ".06em" }}>EN DIRECT</span>
-              </span>
-            )}
-          </span>}
+        <PageHeader gap={14}
+          title="Statistiques"
           sub={<>{libellePeriode(period)} · {live.last ? `dernier événement ${formatAgo(live.last.t)}` : "en attente de données"}</>}
           actions={<>
           {/* Filtre page */}
@@ -283,7 +275,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           <div role="group" aria-label="Période" style={{ display: "flex", gap: 8, background: "var(--field)", border: "1px solid var(--line)", borderRadius: 10, padding: 3 }}>
             {PERIODES_JOURS.map(d => (
               <button key={d} type="button" className="stat-cible" aria-pressed={period === d} onClick={() => setPeriod(d)}
-                style={{ minHeight: 32, padding: "0 13px", borderRadius: 7, border: `1px solid ${period === d ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", fontSize: 12.5, fontWeight: period === d ? 600 : 500, background: period === d ? "var(--surface-2)" : "transparent", color: period === d ? "var(--ink)" : MUTED, boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none" }}>{d}j</button>
+                style={{ minHeight: 32, padding: "0 13px", borderRadius: 7, border: `1px solid ${period === d ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", fontSize: 13, fontWeight: period === d ? 600 : 500, background: period === d ? "var(--surface-2)" : "transparent", color: period === d ? "var(--ink)" : MUTED, boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none" }}>{d}j</button>
             ))}
           </div>
           </>} />
@@ -315,7 +307,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 6 }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 8, background: "var(--surface-2)", color: "var(--accent)" }}><BarChart2 size={15} /></span>
-              <span style={{ color: "var(--faint)", fontSize: 11, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase" as const }}>Bientôt vos données</span>
+              <span style={{ color: "var(--faint)", fontSize: 13, fontWeight: 700 }}>Bientôt vos données</span>
             </div>
             <h2 style={{ color: "var(--ink)", fontSize: 18, fontWeight: 600, margin: "0 0 4px", letterSpacing: "-.01em" }}>
               Vos statistiques apparaîtront ici dès le premier scan

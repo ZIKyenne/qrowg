@@ -140,7 +140,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
       {/* Particules dorées en fond (comme les autres pages du dashboard) */}
       <div className="rpad" style={{ padding: "28px 24px 60px", maxWidth: 900, margin: "0 auto", position: "relative", zIndex: 1 }}>
       {/* Header */}
-      <PageHeader kicker="Mesurer" title="Messages" gap={14}
+      <PageHeader title="Messages" gap={14}
         sub={`${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}
         actions={leads.length > 0 && !auTelephone && (
           <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm">↓ Exporter CSV</button>
@@ -174,7 +174,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                 <button key={t} className="msg-puce" onClick={() => setFilter(t)} style={{
                   background: filter === t ? `color-mix(in srgb, ${G} 16%, transparent)` : "rgba(255,255,255,0.04)",
                   border: `1px solid ${filter === t ? `color-mix(in srgb, ${G} 35%, transparent)` : "rgba(255,255,255,0.08)"}`,
-                  borderRadius: 20, minHeight: 32, padding: "6px 14px", color: filter === t ? (G as string) : MUTED, fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                  borderRadius: 20, minHeight: 32, padding: "6px 14px", color: filter === t ? (G as string) : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
                 }}>
                   {t === "all" ? "Tous" : t === "unread" ? `Non lus${unreadCount ? ` (${unreadCount})` : ""}` : TYPE_LABELS[t] || t}
                 </button>
@@ -187,7 +187,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   display: "inline-flex", alignItems: "center", gap: 6,
                   background: statusFilter === s.key ? "var(--surface-2)" : "transparent",
                   border: `1px solid ${statusFilter === s.key ? "var(--line-strong)" : "var(--line)"}`,
-                  borderRadius: 20, padding: "6px 14px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                  borderRadius: 20, padding: "6px 14px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
                 }}>
                   <span style={{ width: 7, height: 7, borderRadius: "50%", background: s.color }} />{s.label}
                 </button>
@@ -209,7 +209,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   display: "inline-flex", alignItems: "center", gap: 6,
                   background: statusFilter === s.key ? "var(--surface-2)" : "transparent",
                   border: `1px solid ${statusFilter === s.key ? "var(--line-strong)" : "var(--line)"}`,
-                  borderRadius: 9, minHeight: 32, padding: "6px 12px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                  borderRadius: 9, minHeight: 32, padding: "6px 12px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
                 }}>
                   {s.key !== "all" && <span style={{ width: 7, height: 7, borderRadius: "50%", background: s.color }} />}
                   {s.label} <span style={{ opacity: 0.7 }}>· {n}</span>
@@ -256,7 +256,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                           minHeight: 32, background: on ? "var(--surface-2)" : "transparent",
                           border: "1px solid " + (on ? "var(--line-strong)" : "transparent"),
                           boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none",
-                          borderRadius: 7, padding: "0 11px", color: on ? "var(--ink)" : MUTED, fontSize: 12.5, fontWeight: on ? 600 : 500, cursor: "pointer",
+                          borderRadius: 7, padding: "0 11px", color: on ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer",
                         }}>
                           {on && <Check size={12} />}{s.label}
                         </button>
@@ -268,15 +268,15 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   {l.message && <p style={{ color: TEXT, fontSize: 13, margin: "0 0 8px", lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{l.message}</p>}
 
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: extra.length ? 8 : 0 }}>
-                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 12.5 }}><Mail size={13} /> <span>{l.email}</span></a>}
-                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 12.5 }}><Phone size={13} /> <span>{l.phone}</span></a>}
+                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Mail size={13} /> <span>{l.email}</span></a>}
+                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Phone size={13} /> <span>{l.phone}</span></a>}
                   </div>
 
                   {extra.length > 0 && (
                     <div style={{ display: "flex", flexDirection: "column", gap: 3, background: "rgba(0,0,0,0.2)", borderRadius: 9, padding: "9px 12px" }}>
                       {extra.map(([k, v]) => (
                         // Même phrase qu'au téléphone : « 4 personnes », « Date souhaitée : lundi 4 mars à 19 h 30 ».
-                        <div key={k} style={{ fontSize: 12.5, color: TEXT }}>{phraseDuDetail(k, v)}</div>
+                        <div key={k} style={{ fontSize: 13, color: TEXT }}>{phraseDuDetail(k, v)}</div>
                       ))}
                     </div>
                   )}
@@ -326,12 +326,12 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
         <p style={{ flex: 1, minWidth: 0, margin: 0, color: TEXT, fontSize: 15, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.email || l.phone || "Sans nom"}</p>
         <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{fmtDateCourte(l.created_at)}</span>
       </div>
-      <p style={{ margin: "2px 0 0", color: MUTED, fontSize: 12.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{TYPE_LABELS[l.type] || l.type} · {page}</p>
+      <p style={{ margin: "2px 0 0", color: MUTED, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{TYPE_LABELS[l.type] || l.type} · {page}</p>
       {l.message && <p style={{ margin: "8px 0 0", color: TEXT, fontSize: 14, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{l.message}</p>}
       {extra.length > 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {extra.map(([k, v]) => (
-            <span key={k} style={{ background: "var(--surface-2)", borderRadius: 8, padding: "3px 9px", fontSize: 12.5, color: TEXT }}>
+            <span key={k} style={{ background: "var(--surface-2)", borderRadius: 8, padding: "3px 9px", fontSize: 13, color: TEXT }}>
               {phraseDuDetail(k, v)}
             </span>
           ))}

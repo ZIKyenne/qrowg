@@ -87,7 +87,7 @@ export default async function GeneratorPage() {
 
         {/* Hero */}
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 30px" }}>
-          <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase" }}>Gratuit · illimité · sans compte</p>
+          <p style={{ color: G, fontSize: 13, fontWeight: 800 }}>Gratuit · illimité · sans compte</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Générateur de QR code gratuit</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>Créez votre QR code en ligne — lien, texte, Wi-Fi, e-mail ou téléphone. Couleurs, logo, aperçu en direct, téléchargement PNG et SVG. Gratuit et illimité, sans compte, sans filigrane.</p>
         </section>
@@ -147,7 +147,7 @@ export default async function GeneratorPage() {
 
         {/* Maillage : usages */}
         <section>
-          <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", textAlign: "center", marginBottom: 14 }}>QR codes par usage</p>
+          <p style={{ color: G, fontSize: 13, fontWeight: 800, textAlign: "center", marginBottom: 14 }}>QR codes par usage</p>
           <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/generateur-qr-code-wifi" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="wifi" taille={15} />}>Besoin d'un QR code Wi-Fi ? Utilisez le générateur Wi-Fi dédié →</ButtonLink></p>
           <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/outils/testeur-qr-code" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="recherche" taille={15} />}>Avant d&apos;imprimer : testez votre QR code (contraste, marge, définition) →</ButtonLink></p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>

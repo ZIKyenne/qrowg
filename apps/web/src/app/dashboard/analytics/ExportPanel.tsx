@@ -270,7 +270,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
 
           {/* Sélection datasets */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px" }}>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Données à exporter
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
@@ -296,7 +296,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
 
           {/* Période */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px" }}>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Période
             </p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>

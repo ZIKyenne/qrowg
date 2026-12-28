@@ -265,7 +265,7 @@ export default function ContactPage() {
 
                 {/* Cartes contact */}
                 <div>
-                  <p style={{ color:MUT.replace("0.8","0.55"),fontSize:11,letterSpacing:2.5,textTransform:"uppercase",fontWeight:700,marginBottom:14 }}>Contacts directs</p>
+                  <p style={{ color:MUT.replace("0.8","0.55"),fontSize: 13,fontWeight:700,marginBottom:14 }}>Contacts directs</p>
                   <div className="card-row">
                     {[
                       /* Trois adresses portaient trois couleurs — bleu, violet, or —
@@ -285,7 +285,7 @@ export default function ContactPage() {
                         onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.borderColor=c.color+"40";el.style.background=c.color+"08"}}
                         onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.borderColor="rgba(255,255,255,0.07)";el.style.background="rgba(255,255,255,0.025)"}}>
                         <Icone nom={c.icon} taille={18} />
-                        <p style={{color:c.color,fontSize:11,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",margin:0}}>{c.label}</p>
+                        <p style={{color:c.color,fontSize: 13,fontWeight:700,margin:0}}>{c.label}</p>
                         <p style={{color:"rgba(245,240,232,0.6)",fontSize:11,margin:0,wordBreak:"break-all"}}>{c.email}</p>
                       </a>
                     ))}
@@ -295,7 +295,7 @@ export default function ContactPage() {
                 {/* FAQ rapide */}
                 <div style={{ background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:14,overflow:"hidden" }}>
                   <div style={{ padding:"16px 18px",borderBottom:"1px solid rgba(255,255,255,0.06)" }}>
-                    <p style={{ color:MUT.replace("0.8","0.55"),fontSize:11,letterSpacing:2.5,textTransform:"uppercase",fontWeight:700,margin:0 }}>FAQ rapide</p>
+                    <p style={{ color:MUT.replace("0.8","0.55"),fontSize: 13,fontWeight:700,margin:0 }}>FAQ rapide</p>
                   </div>
                   {FAQ.map((item,i) => {
                     const isOpen = openFaq === i

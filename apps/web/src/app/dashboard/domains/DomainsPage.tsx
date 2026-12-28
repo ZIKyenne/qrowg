@@ -192,7 +192,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
       <div style={{ maxWidth:800, margin:"0 auto" }}>
 
         {/* Header */}
-        <PageHeader kicker="Espace" title="Domaines personnalisés" gap={28} sub="Connectez votre propre domaine à vos pages QRowg" />
+        <PageHeader title="Domaines personnalisés" gap={28} sub="Connectez votre propre domaine à vos pages QRowg" />
 
         {!isPaid ? (
           /* Paywall */
@@ -281,7 +281,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
               <div style={{ textAlign:"center", padding:"30px 20px", background:"var(--surface)", border:"1px dashed rgba(255,255,255,0.1)", borderRadius:14 }}>
                 <Globe size={30} color={MUTED} style={{ marginBottom:10 }}/>
                 <p style={{ color:"var(--ink)", fontSize:14.5, fontWeight:700, margin:"0 0 6px" }}>Utilisez votre propre nom de domaine</p>
-                <p style={{ color:MUTED, fontSize:12.5, margin:"0 auto 14px", lineHeight:1.55, maxWidth:330 }}>
+                <p style={{ color:MUTED, fontSize: 13, margin:"0 auto 14px", lineHeight:1.55, maxWidth:330 }}>
                   Remplacez l'adresse <span style={{ color:"var(--muted)", fontFamily:"monospace" }}>qrowg.com</span> par la vôtre — vos clients ne voient que votre marque.
                 </p>
                 {/* Exemple concret */}
@@ -373,13 +373,13 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                               {/* Étape 1: TXT */}
                               <div style={{ marginBottom:16 }}>
-                                <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1, margin:"0 0 8px" }}>
+                                <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
                                   Étape 1 — Vérification : Enregistrement TXT
                                 </p>
                                 <div style={{ background:"var(--bg)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>
                                     {["Type","Nom","TTL","Valeur"].map((h,i) => (
-                                      <span key={i} style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase" }}>{h}</span>
+                                      <span key={i} style={{ color:MUTED, fontSize: 13, fontWeight:700 }}>{h}</span>
                                     ))}
                                   </div>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, alignItems:"center" }}>
@@ -401,13 +401,13 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                               {/* Étape 2: CNAME/A */}
                               <div style={{ marginBottom:16 }}>
-                                <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1, margin:"0 0 8px" }}>
+                                <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
                                   Étape 2 — Pointage : Enregistrement CNAME
                                 </p>
                                 <div style={{ background:"var(--bg)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>
                                     {["Type","Nom","TTL","Valeur"].map((h,i) => (
-                                      <span key={i} style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase" }}>{h}</span>
+                                      <span key={i} style={{ color:MUTED, fontSize: 13, fontWeight:700 }}>{h}</span>
                                     ))}
                                   </div>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, alignItems:"center" }}>

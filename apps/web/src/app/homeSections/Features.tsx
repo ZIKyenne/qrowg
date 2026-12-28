@@ -244,13 +244,13 @@ export function FeaturesSection() {
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
               <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden><Icone nom={fInfo.icon} taille={22} couleur="var(--accent)" /></div>
               <div>
-                <p style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 1.8, textTransform: "uppercase", margin: 0 }}>{fInfo.tag}</p>
+                <p style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, margin: 0 }}>{fInfo.tag}</p>
                 <p id="feat-info-title" style={{ color: "#F5F0E8", fontSize: 17, fontWeight: 700, margin: "2px 0 0", fontFamily: "var(--police-titre)" }}>{fInfo.title}</p>
               </div>
             </div>
             {([["À quoi ça sert", fInfo.detail.role], ["Exemple concret", fInfo.detail.example], ["Ce que ça vous apporte", fInfo.detail.benefit]] as const).map(([h, txt]) => (
               <div key={h} style={{ marginBottom: 14 }}>
-                <p style={{ color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", margin: "0 0 4px" }}>{h}</p>
+                <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, margin: "0 0 4px" }}>{h}</p>
                 <p style={{ color: "#EDEBE4", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{txt}</p>
               </div>
             ))}

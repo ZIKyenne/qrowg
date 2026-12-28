@@ -14,7 +14,7 @@ export default function DestinationsPrecedentes({ historique, revenir }: { histo
   if (!historique?.length) return null
   return (
     <div aria-label="Destinations précédentes" style={{ marginTop: 10 }}>
-      <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 4px" }}>Destinations précédentes</p>
+      <p style={{ color: MUTED, fontSize: 13, margin: "0 0 4px" }}>Destinations précédentes</p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>
         {historique.slice(0, 3).map((h, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>

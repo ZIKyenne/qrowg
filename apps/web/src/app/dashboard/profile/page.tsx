@@ -839,7 +839,7 @@ export default function ProfilePage() {
 
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-                <h1 style={{ fontSize: 22, color: "var(--ink)", fontWeight: 600, margin: 0, lineHeight: 1.2, letterSpacing: "-.01em" }}>
+                <h1 style={{ fontSize: 24, color: "var(--ink)", fontWeight: 650, margin: 0, lineHeight: 1.25, letterSpacing: "-.01em" }}>
                   Bonjour, {(form.full_name || "").trim().split(" ")[0] || profile?.email?.split("@")[0] || "vous"}
                 </h1>
                 <span style={{ position: "relative", overflow: "hidden", display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: `1px solid ${pc}55`, borderRadius: 999, padding: "3px 10px" }}>
@@ -848,7 +848,7 @@ export default function ProfilePage() {
                   
                 </span>
               </div>
-              <p style={{ color: "var(--muted)", fontSize: 12.5, margin: "0 0 3px", lineHeight: 1.4 }}>
+              <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 3px", lineHeight: 1.4 }}>
                 {(profile?.total_scans || 0) > 0
                   ? <><strong style={{ color: pc }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> — continuez sur votre lancée.</>
                   : totalPages > 0
@@ -905,7 +905,7 @@ export default function ProfilePage() {
             {/* Jauges utilisation (verre) */}
             <div className="hero-in" style={{ animationDelay: "200ms", background: "rgba(255,255,255,0.04)", backdropFilter: "blur(10px)", border: `1px solid ${pc}2e`, borderRadius: 14, padding: "13px 16px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                <span style={{ color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}>Mon utilisation</span>
+                <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>Mon utilisation</span>
                 {profile?.plan !== "business" && (
                   <a href="/upgrade" style={{ display: "inline-flex", alignItems: "center", gap: 4, color: G, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>
                     <Activity size={12}/> Améliorer
@@ -1221,7 +1221,7 @@ export default function ProfilePage() {
                         <div key={groupName}>
                           {/* Label de groupe */}
                           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                            <span style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase" as const, letterSpacing:1.2, whiteSpace:"nowrap" as const }}>
+                            <span style={{ color:MUTED, fontSize: 13, fontWeight:700, whiteSpace:"nowrap" as const }}>
                               {groupName}
                             </span>
                             <div style={{ flex:1, height:1, background:"rgba(255,255,255,0.05)" }}/>
@@ -1491,7 +1491,7 @@ export default function ProfilePage() {
                         <div style={{ width:22, height:22, borderRadius:6, background:s.color+"15", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
                           <s.icon size={11} color={s.color}/>
                         </div>
-                        <span style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:0.8, lineHeight:1.2 }}>{s.label}</span>
+                        <span style={{ color:MUTED, fontSize: 13, lineHeight:1.2 }}>{s.label}</span>
                       </div>
                       <p style={{ color:"var(--ink)", fontSize:18, fontWeight:600, margin:0, lineHeight:1 }}>
                         {s.value}
@@ -1503,7 +1503,7 @@ export default function ProfilePage() {
                 {/* Ligne de conversion */}
                 <div className="rcols-2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:0.8, margin:"0 0 5px" }}>Taux conversion</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Taux conversion</p>
                     <div style={{ display:"flex", alignItems:"flex-end", gap:6 }}>
                       <p style={{ color:convRate > 10 ? "var(--success)" : convRate > 5 ? G : MUTED, fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>{convTexte}</p>
                       <span style={{ color:MUTED, fontSize:11, paddingBottom:2 }}>scans / vues</span>
@@ -1513,7 +1513,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:0.8, margin:"0 0 5px" }}>Vues / page moy.</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues / page moy.</p>
                     <p style={{ color:"var(--ink)", fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>
                       {avgViews.toLocaleString("fr-FR")}
                     </p>
@@ -1523,7 +1523,7 @@ export default function ProfilePage() {
                 {/* Top page / Top QR -- Pro+ */}
                 {(profile?.plan === "pro" || profile?.plan === "business") && (topPage || topQR) && (
                   <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-                    <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:1, margin:0 }}>Top performers</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>Top performers</p>
                     {topPage && (
                       <a href={`/dashboard/builder/${topPage.id}`} style={{ display:"flex", alignItems:"center", gap:9, padding:"9px 11px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, textDecoration:"none" }}>
                         <div style={{ width:28, height:28, borderRadius:7, background:"color-mix(in srgb, var(--accent) 10%, transparent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
@@ -1691,7 +1691,7 @@ export default function ProfilePage() {
 
                   {/* Compteur badges */}
                   <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-                    <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:1.2, margin:0 }}>
+                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>
                       Badges debloques
                     </p>
                     <span style={{ color:"var(--ink)", fontSize:11, fontWeight:700 }}>
@@ -1705,7 +1705,7 @@ export default function ProfilePage() {
                     if (catBadges.length === 0) return null
                     return (
                       <div key={cat}>
-                        <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:1, margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
+                        <p style={{ color:MUTED, fontSize: 13, margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
                           {catLabels[cat]}
                           <span style={{ color:"rgba(138,132,120,0.5)", fontSize:11 }}>
                             {catBadges.filter(b=>b.unlocked).length}/{catBadges.length}
@@ -1887,7 +1887,7 @@ export default function ProfilePage() {
                 {/* Liste des cles */}
                 {apiKeys.length > 0 && (
                   <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-                    <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:1.2, margin:0 }}>
+                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>
                       Cles API ({apiKeys.filter(k=>k.is_active).length} active{apiKeys.filter(k=>k.is_active).length>1?"s":""})
                     </p>
                     {apiKeys.map(key => (
@@ -1966,7 +1966,7 @@ export default function ProfilePage() {
                     </button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setShowNewKey(true)} className="da-btn-dashed" style={{ padding:12, fontSize:12.5 }}>
+                  <button type="button" onClick={() => setShowNewKey(true)} className="da-btn-dashed" style={{ padding:12, fontSize: 13 }}>
                     <Plus className="da-ic da-ic-plus" size={14}/> <span>Nouvelle clé API</span>
                   </button>
                 )}
@@ -2041,7 +2041,7 @@ export default function ProfilePage() {
               {/* Notifications et rapports : réglés dans Paramètres (ceux d'ici n'étaient lus par aucun envoi). */}
               {/* -- Couleur d'accent ------------------------------------ */}
               <div>
-                <p style={{ color:MUTED, fontSize:11, textTransform:"uppercase" as const, letterSpacing:1.2, margin:"0 0 10px" }}>Couleur d'accent</p>
+                <p style={{ color:MUTED, fontSize: 13, margin:"0 0 10px" }}>Couleur d'accent</p>
                 <div style={{ display:"flex", alignItems:"center", gap:10 }}>
                   <div style={{ display:"flex", gap:7, flexWrap:"wrap" as const }}>
                     {[

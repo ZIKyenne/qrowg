@@ -86,7 +86,7 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
 
   return (
     <div style={{ maxWidth: 820, margin: "0 auto", padding: "16px 16px 120px" }}>
-      <PageHeader kicker="Interne" title="Kit de démarchage"
+      <PageHeader title="Kit de démarchage"
         sub="La fiche A5 à laisser au comptoir : un QR vers une vraie carte, un QR pour créer la sienne avec votre code de parrainage." />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "0 0 18px" }}>

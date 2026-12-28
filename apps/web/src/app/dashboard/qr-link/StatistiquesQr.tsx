@@ -83,7 +83,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           {/* Total (chiffre héro) */}
           <div style={{ textAlign: "center", padding: "18px 12px", borderRadius: 16, background: "radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%), rgba(255,255,255,0.02)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", marginBottom: 14 }}>
             <p style={{ color: G, fontSize: 44, fontWeight: 700, margin: 0, lineHeight: 1, letterSpacing: -1 }}>{total.toLocaleString("fr-FR")}</p>
-            <p style={{ color: MUTED, fontSize: 12, fontWeight: 600, margin: "7px 0 0", textTransform: "uppercase", letterSpacing: 1.2 }}>scan{total > 1 ? "s" : ""} au total</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 600, margin: "7px 0 0" }}>scan{total > 1 ? "s" : ""} au total</p>
           </div>
 
           {/* Un second bandeau d'état vivait ici, calculé par une AUTRE fonction
@@ -95,8 +95,8 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
             {rows.map((r, i) => { const Icon = r.icon; return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 11, padding: "11px 2px", borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.06)" }}>
                 <Icon size={16} color={MUTED} style={{ flexShrink: 0 }} />
-                <span style={{ flex: 1, color: MUTED, fontSize: 12.5 }}>{r.label}</span>
-                <span style={{ color: r.color || "var(--ink)", fontSize: 12.5, fontWeight: 700, textAlign: "right" }}>{r.value}</span>
+                <span style={{ flex: 1, color: MUTED, fontSize: 13 }}>{r.label}</span>
+                <span style={{ color: r.color || "var(--ink)", fontSize: 13, fontWeight: 700, textAlign: "right" }}>{r.value}</span>
               </div>
             ) })}
           </div>
@@ -112,7 +112,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
             const totalWindow = (details.byDevice || []).reduce((n: number, d: any) => n + d.count, 0)
             return (
               <div style={{ marginTop: 18 }}>
-                <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 9px", display: "flex", justifyContent: "space-between" }}>
+                <p style={{ color: MUTED, fontSize: 13, margin: "0 0 9px", display: "flex", justifyContent: "space-between" }}>
                   <span>Scans · 14 derniers jours</span>
                   {details.peakDay && <span style={{ color: "#6E685E", textTransform: "none", letterSpacing: 0 }}>pic : {details.peakDay.count}</span>}
                 </p>
@@ -133,7 +133,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                 {/* Appareils */}
                 {(details.byDevice || []).length > 0 && (
                   <div style={{ marginTop: 16 }}>
-                    <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 8px" }}>Appareils</p>
+                    <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Appareils</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                       {details.byDevice.map((d: any) => {
                         const pct = totalWindow ? Math.round((d.count / totalWindow) * 100) : 0
@@ -154,10 +154,10 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
                 {/* Pays */}
                 {(details.byCountry || []).length > 0 && (
                   <div style={{ marginTop: 16 }}>
-                    <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 8px" }}>Pays</p>
+                    <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Pays</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       {details.byCountry.slice(0, 5).map((c: any) => (
-                        <div key={c.country} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 12.5 }}>
+                        <div key={c.country} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 13 }}>
                           <span style={{ fontSize: 15 }}>{countryFlag(c.country)}</span>
                           <span style={{ flex: 1, color: "#D8D2C6" }}>{c.country === "??" ? "Inconnu" : c.country}</span>
                           <span style={{ color: MUTED, fontVariantNumeric: "tabular-nums" }}>{c.count}</span>
@@ -173,13 +173,13 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           {/* Upsell : stats détaillées réservées au Pro */}
           {details && details.detailed === false && (
             <a href="/upgrade" style={{ display: "block", marginTop: 16, padding: "13px 14px", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)", textDecoration: "none" }}>
-              <p style={{ color: G, fontSize: 12.5, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={14} /> Statistiques détaillées</p>
+              <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={14} /> Statistiques détaillées</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Scans par jour, appareil et pays dès la formule <strong style={{ color: "var(--ink)" }}>{getPlan(minPlanFor("dynStatsDetaillees")).label}</strong>. Toucher pour découvrir →</p>
             </a>
           )}
 
           <div style={{ marginTop: 16, padding: "11px 13px", borderRadius: 12, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
-            <p style={{ color: "#6E685E", fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 3px" }}>Lien suivi</p>
+            <p style={{ color: "#6E685E", fontSize: 13, margin: "0 0 3px" }}>Lien suivi</p>
             <p style={{ color: "var(--ink)", fontSize: 12, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{stats.payload}</p>
           </div>
           <p style={{ color: "#6E685E", fontSize: 11.5, margin: "10px 2px 0", lineHeight: 1.5, textAlign: "center" }}>Mis à jour à chaque scan.</p>

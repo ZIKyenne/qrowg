@@ -42,7 +42,7 @@ export default async function PageApercu({ searchParams }: { searchParams: Promi
       <Cadre>
         <div style={{ maxWidth: 1140, margin: "0 auto", padding: "24px 16px 48px", display: "flex", flexDirection: "column", gap: 20 }}>
           <header style={{ display: "flex", flexDirection: "column", gap: 6, textAlign: "center" }}>
-            <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A84C" }}>Aperçu à relire{nom ? ` · ${nom}` : ""}</p>
+            <p style={{ margin: 0, fontSize: 13, color: "#C9A84C" }}>Aperçu à relire{nom ? ` · ${nom}` : ""}</p>
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700 }}>{titreDuProjet({ usage: a.usage as Usage, faits: a.faits })}</h1>
             <p style={{ margin: 0, fontSize: 15, color: "#C9C3B6", lineHeight: 1.5 }}>Pas encore publié. Dites ce que vous en pensez à la personne qui vous l&apos;a envoyé. Ce lien est valable jusqu&apos;au {jourEcrit(fin)}.</p>
           </header>

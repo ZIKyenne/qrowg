@@ -71,7 +71,7 @@ export function FenetrePublier({
         {/* URL — rien à montrer tant que la page n'a pas d'adresse. */}
         {pageSlug && !guest && (
           <div style={{ marginBottom: 16 }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", textTransform: "uppercase", letterSpacing: 1.5 }}>Adresse de la page</p>
+            <p style={{ color: MUTED, fontSize: 13, margin: "0 0 6px" }}>Adresse de la page</p>
             <div style={{ background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <p style={{ color: G, fontSize: 12, margin: 0, fontFamily: "JetBrains Mono, monospace", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {typeof window !== "undefined" ? window.location.origin : ""}/{pageSlug}
@@ -140,7 +140,7 @@ export function FenetrePublier({
             télécharger : un QR imprimé qui ne mène nulle part serait pire que rien. */}
         {guest && (
           <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: 1, textAlign: "center" }}>Votre QR code</p>
+            <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px", textAlign: "center" }}>Votre QR code</p>
             <div style={{ position: "relative", background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div style={{ filter: "blur(2.5px)", opacity: 0.55 }} aria-hidden><QRCanvas value="https://qrowg.com" size={132} /></div>
               <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-on-accent)", fontSize: 11, fontWeight: 700, textAlign: "center", padding: 10 }}>Aperçu</span>
@@ -153,7 +153,7 @@ export function FenetrePublier({
 
         {pageStatus === "published" && qrTarget && (
           <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-            <p style={{ color: MUTED, fontSize: 11, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: 1, textAlign: "center" }}>Votre QR code</p>
+            <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px", textAlign: "center" }}>Votre QR code</p>
             <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <QRCanvas value={qrTarget} size={132} />
             </div>
@@ -163,7 +163,7 @@ export function FenetrePublier({
                 On propose donc les 3 supports les plus évidents pour ce métier, avec
                 le studio déjà pré-rempli (métier, usage, nom, message, appel à l'action). */}
             <div style={{ marginTop: 12, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-              <p style={{ color: MUTED, fontSize: 11, margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 1, textAlign: "center" }}>L'imprimer sur un support</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: "0 0 3px", textAlign: "center" }}>L'imprimer sur un support</p>
               <p style={{ color: "rgba(245,240,232,0.45)", fontSize: 11.5, margin: "0 0 9px", textAlign: "center", lineHeight: 1.35 }}>
                 {handoff.metier !== "Tout" ? `Conseillé pour « ${handoff.metier} »` : "Prêt à imprimer, textes déjà remplis"}
               </p>

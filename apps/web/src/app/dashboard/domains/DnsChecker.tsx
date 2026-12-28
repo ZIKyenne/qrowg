@@ -140,7 +140,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
             <div {...propsAnnonce("erreur")} style={{ display:"flex", gap:9, alignItems:"flex-start", padding:"11px 14px", marginBottom:12, background:"rgba(255,107,107,0.08)", border:"1px solid rgba(255,107,107,0.3)", borderRadius:11 }}>
               <AlertTriangle size={16} color="var(--danger)" style={{ flexShrink:0, marginTop:1 }} />
               <div>
-                <p style={{ color:"var(--danger)", fontSize:12.5, fontWeight:700, margin:"0 0 3px" }}>Ce domaine ne répond plus</p>
+                <p style={{ color:"var(--danger)", fontSize: 13, fontWeight:700, margin:"0 0 3px" }}>Ce domaine ne répond plus</p>
                 <p style={{ color:MUTED, fontSize:11.5, margin:0, lineHeight:1.5 }}>{result.regression}</p>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
 
                       {check.expected && (
                         <div style={{ marginBottom:8 }}>
-                          <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1, margin:"0 0 5px" }}>Valeur attendue</p>
+                          <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 5px" }}>Valeur attendue</p>
                           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
                             <code style={{ color:"var(--success)", fontSize:11, background:"rgba(57,255,143,0.08)", padding:"5px 10px", borderRadius:7, flex:1, wordBreak:"break-all" }}>
                               {check.expected}
@@ -235,7 +235,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
 
                       {check.found && (
                         <div>
-                          <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1, margin:"0 0 5px" }}>
+                          <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 5px" }}>
                             {check.status === "error" ? "Valeur actuelle (incorrecte)" : "Valeur trouvée"}
                           </p>
                           <code style={{ color: check.status === "error" ? "var(--danger)" : "var(--ink)", fontSize:11, background:"rgba(255,255,255,0.04)", padding:"5px 10px", borderRadius:7, display:"block", wordBreak:"break-all" }}>

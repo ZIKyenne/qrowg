@@ -60,7 +60,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
 
   return (
     <div style={card}>
-      {refus && <div role="alert" style={{ background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", borderRadius: 10, padding: "10px 13px", fontSize: 12.5, marginBottom: 14 }}>{refus}</div>}
+      {refus && <div role="alert" style={{ background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", borderRadius: 10, padding: "10px 13px", fontSize: 13, marginBottom: 14 }}>{refus}</div>}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <div>
           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
@@ -75,7 +75,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
             {STAGES.map(s => (
               <div key={s.key} style={{ textAlign: "right" }}>
                 <p style={{ color: s.color, fontSize: 18, fontWeight: 700, margin: 0, fontVariantNumeric: "tabular-nums" }}>{(totals as any)[s.key].toLocaleString("fr-FR")}</p>
-                <p style={{ color: DIM, fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", margin: 0 }}>{s.label}</p>
+                <p style={{ color: DIM, fontSize: 13, fontWeight: 700, margin: 0 }}>{s.label}</p>
               </div>
             ))}
           </div>
@@ -97,9 +97,9 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
           <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontVariantNumeric: "tabular-nums" }}>
             <thead>
               <tr>
-                <th style={{ textAlign: "left", padding: "8px 10px", fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Support</th>
+                <th style={{ textAlign: "left", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Support</th>
                 {STAGES.map(s => (
-                  <th key={s.key} style={{ textAlign: "right", padding: "8px 10px", fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)", whiteSpace: "nowrap" }}>{s.label}</th>
+                  <th key={s.key} style={{ textAlign: "right", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)", whiteSpace: "nowrap" }}>{s.label}</th>
                 ))}
               </tr>
             </thead>

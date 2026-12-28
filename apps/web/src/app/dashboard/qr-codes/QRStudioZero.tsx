@@ -546,7 +546,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           <div style={{ padding: "12px 12px 8px", flexShrink: 0 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1, color: MUTED, textTransform: "uppercase" }}>{archives ? "Archives" : "Mes QR"}</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: MUTED }}>{archives ? "Archives" : "Mes QR"}</span>
                 {(nbArchives > 0 || archives) && (
                   <button type="button" onClick={() => { setArchives(a => !a); setMenuId(null) }} aria-pressed={archives} className={"da-pill" + (archives ? " on" : "")} style={{ minHeight: 30, fontSize: 11.5 }}>
                     {archives ? "← Mes QR" : <><Archive size={12} /> Archives ({nbArchives})</>}
@@ -557,7 +557,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             </div>
             {/* v895 : recherche à partir de 7 QR (ou si elle sert déjà). */}{(search || qrCodes.length > 6) && <div style={{ position: "relative" }}>
               <Search size={13} color={FAINT} style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…" aria-label="Rechercher un QR" className="qz-recherche" style={{ width: "100%", boxSizing: "border-box", height: 34, padding: "0 10px 0 30px", background: SURF, border: `1px solid ${LINE}`, borderRadius: 9, color: INK, fontSize: 12.5, outline: "none" }} /> </div>}
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher…" aria-label="Rechercher un QR" className="qz-recherche" style={{ width: "100%", boxSizing: "border-box", height: 34, padding: "0 10px 0 30px", background: SURF, border: `1px solid ${LINE}`, borderRadius: 9, color: INK, fontSize: 13, outline: "none" }} /> </div>}
           </div>
           <div className="qz-col" style={{ flex: 1, overflowY: "auto", padding: "0 8px 10px", minHeight: 0 }}>
             {list.map(q => {
@@ -568,7 +568,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   {/* Pastille légère (PAS de moteur QR par ligne — cf. perfs mobile). */}
                   <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: q.background_color || "#fff", border: `1px solid ${LINE}`, display: "flex", alignItems: "center", justifyContent: "center" }}><QrCode size={16} color={q.foreground_color || "var(--field)"} /></span>
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: 12.5, fontWeight: 600, color: on ? INK : "#D9D3C7", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nomDeLigneQr(q)}</span>
+                    <span style={{ display: "block", fontSize: 13, fontWeight: 600, color: on ? INK : "#D9D3C7", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nomDeLigneQr(q)}</span>
                     <span style={{ display: "block", fontSize: 12, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {q.status === "paused" ? <span style={{ color: "#F5B74A" }}>En pause · </span> : q.status === "draft" ? <span style={{ color: "var(--accent)" }}>Brouillon · </span> : null}
                       {q.dest_override ? "Redirigé" : q.pages ? "Page" : "Lien"} · {q.short_code}
@@ -780,7 +780,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <button aria-label="Fermer" type="button" onClick={() => setDlOpen(false)} style={{ background: "none", border: "none", color: MUTED, cursor: "pointer" }}><X size={18} /></button>
             </div>
             {risky ? (
-              <div style={{ margin: "10px 0", padding: "12px 14px", borderRadius: 12, background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", fontSize: 12.5, display: "flex", gap: 8, alignItems: "flex-start" }}>
+              <div style={{ margin: "10px 0", padding: "12px 14px", borderRadius: 12, background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "flex-start" }}>
                 <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>
                   Ce QR risque de ne pas être lu — {scan.problemes[0]?.message ?? "vérifiez contraste, logo et marge"}

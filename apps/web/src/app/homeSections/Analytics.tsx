@@ -64,17 +64,14 @@ function AnalyticsMockup() {
         background: "rgba(255,255,255,0.02)",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {["var(--danger)","#F97316","var(--success)"].map((c,i) => (
-            <div key={i} style={{ width:8, height:8, borderRadius:"50%", background:c, opacity:0.6 }}/>
-          ))}
-          <span style={{ color:"rgba(201,168,76,0.85)", fontSize:11, letterSpacing:1.5, marginLeft:4 }}>STATISTIQUES</span>
+          <span style={{ color:"#C8C2B6", fontSize:13, fontWeight:600 }}>Statistiques</span>
         </div>
         <div style={{
           background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.28)",
           borderRadius: 6, padding: "3px 10px",
           display: "flex", alignItems: "center", gap: 5,
         }} title="Données de démonstration — pas vos chiffres réels">
-          <span style={{ color:"#C9A84C", fontSize:11, fontWeight:700, letterSpacing:1 }}>EXEMPLE</span>
+          <span style={{ color:"#C9A84C", fontSize: 13, fontWeight:600 }}>Exemple</span>
         </div>
       </div>
 
@@ -278,7 +275,7 @@ export function AnalyticsSection() {
             }}>
               <span style={{ flexShrink: 0, lineHeight: 1.2, color: "var(--accent)" }}><Icone nom="idee" taille={18} /></span>
               <div>
-                <p style={{ color: "#C9A84C", fontSize: 11, fontWeight: 800, letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 4px" }}>Recommandation · exemple</p>
+                <p style={{ color: "#C9A84C", fontSize: 13, fontWeight: 800, margin: "0 0 4px" }}>Recommandation · exemple</p>
                 <p style={{ color: "#E8E6E0", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                   Votre QR <strong style={{ color: "#F5F0E8" }}>Restaurant</strong> fonctionne mieux entre <strong style={{ color: "#F5F0E8" }}>18h et 21h</strong>. Partagez-le juste avant le service.
                 </p>

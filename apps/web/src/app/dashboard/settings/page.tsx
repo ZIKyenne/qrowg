@@ -46,7 +46,7 @@ function Toggle({ value, onChange, label, description }: { value: boolean; onCha
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "12px 0", borderBottom: "1px solid var(--line)" }}>
       <div>
         <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 500, margin: 0 }}>{label}</p>
-        {description && <p style={{ color: "var(--muted)", fontSize: 12.5, margin: "2px 0 0" }}>{description}</p>}
+        {description && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0" }}>{description}</p>}
       </div>
       <Switch checked={value} onChange={onChange} ariaLabel={label} />
     </div>
@@ -263,7 +263,7 @@ export default function SettingsPage() {
       {/* Particules dorées en fond (comble le vide, comme la landing) */}
 
       <div style={{ maxWidth: 680, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <PageHeader kicker="Espace" title="Paramètres" gap={28} sub="Gérez votre compte et vos préférences" />
+        <PageHeader title="Paramètres" gap={28} sub="Gérez votre compte et vos préférences" />
 
         {/* Compte */}
         <Section title="Informations du compte" subtitle="Votre adresse e-mail et votre formule" icon={<Shield size={16} />}>
@@ -358,7 +358,7 @@ export default function SettingsPage() {
                 leftIcon={notifSaved ? <Check size={12} /> : <Save size={12} />}>
                 {notifSaving ? "Enregistrement…" : notifSaved ? "Préférences enregistrées !" : "Sauvegarder les préférences"}
               </Button>
-              {notifError && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 12.5, margin: "10px 0 0", lineHeight: 1.5 }}>{notifError}</p>}
+              {notifError && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 13, margin: "10px 0 0", lineHeight: 1.5 }}>{notifError}</p>}
             </div>
 
             {/* Les envois automatiques, et la preuve qu'ils tournent. Sans cette
@@ -371,7 +371,7 @@ export default function SettingsPage() {
 
             {passages && (
               <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-                <p style={{ color: "var(--muted)", fontSize:12, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 10px" }}>Envois automatiques</p>
+                <p style={{ color: "var(--muted)", fontSize:12, fontWeight: 700, margin: "0 0 10px" }}>Envois automatiques</p>
                 {!journalOuvert ? (
                   <p style={{ color: "#6E685E", fontSize: 12, lineHeight: 1.55, margin: 0 }}>
                     Le journal des envois n&apos;est pas encore activé sur cette base. Une fois la table <code style={{ color: "var(--muted)" }}>cron_runs</code> créée, chaque envoi automatique laissera une trace ici.
@@ -384,7 +384,7 @@ export default function SettingsPage() {
                       return (
                         <div key={cle} style={{ display: "flex", alignItems: "center", gap: 9 }}>
                           <span style={{ width: 7, height: 7, borderRadius: "50%", background: couleur, flexShrink: 0 }} />
-                          <span style={{ color: "#D8D2C6", fontSize: 12.5, flex: 1, minWidth: 0 }}>{nom}</span>
+                          <span style={{ color: "#D8D2C6", fontSize: 13, flex: 1, minWidth: 0 }}>{nom}</span>
                           <span style={{ color: couleur, fontSize: 11.5, fontWeight: 600, flexShrink: 0 }}>{v.texte}</span>
                         </div>
                       )
@@ -473,7 +473,7 @@ export default function SettingsPage() {
               </ul>
             )}
             {avertissementsDuCompte(ceQuiDisparait).map((p, i) => (
-              <p key={i} style={{ color: MUTED, fontSize: 12.5, margin: 0, lineHeight: 1.55 }}>{p}</p>
+              <p key={i} style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.55 }}>{p}</p>
             ))}
             <div>
               <Reglage nom={<>Confirmez en tapant votre e-mail : <span style={{ color: "var(--danger)" }}>{profile?.email}</span></>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>{id => <input id={id} value={deleteConfirm} onChange={e => setDeleteConfirm(e.target.value)}

@@ -51,8 +51,8 @@ describe("écrans calmés", () => {
     const l = lire("leads/LeadsClient.tsx")
     expect(l).not.toContain("TYPE_COLORS")
     expect(l).toContain('const tc = "var(--accent)"')
-    expect(l).toContain('className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 12.5 }}><Mail size={13} />')
-    expect(l).toContain('className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 12.5 }}><Phone size={13} />')
+    expect(l).toContain('className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Mail size={13} />')
+    expect(l).toContain('className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Phone size={13} />')
     expect(l).not.toContain('background: "var(--action-bg)"')
   })
   it("Accueil : les chiffres sur une grille partagée, sparkline en couleur mélangée (plus de « var(--accent)55 » invalide)", () => {

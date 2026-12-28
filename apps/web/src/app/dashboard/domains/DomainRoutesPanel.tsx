@@ -178,7 +178,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
       {/* Exemple visuel */}
       {routes.length === 0 && !showForm && !refusLecture && (
         <div style={{ marginBottom:18, padding:"14px 16px", background:"rgba(255,255,255,0.02)", border:"1px dashed rgba(255,255,255,0.08)", borderRadius:10 }}>
-          <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1, margin:"0 0 10px" }}>
+          <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 10px" }}>
             Exemple de configuration
           </p>
           {[

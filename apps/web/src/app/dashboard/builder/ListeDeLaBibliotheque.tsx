@@ -72,7 +72,7 @@ export function ListeDeLaBibliotheque({
               <div key={cat.id} style={{ marginBottom: 4 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 6px 3px" }}>
                   <span style={{ fontSize: 11 }}>{cat.icon}</span>
-                  <span style={{ color: cat.color, fontSize: 11, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>{cat.label}</span>
+                  <span style={{ color: cat.color, fontSize: 13, fontWeight: 700 }}>{cat.label}</span>
                   <span style={{ color: MUTED, fontSize: 11 }}>·{catBlocks.length}</span>
                 </div>
                 {catBlocks.map(([type, def]) => (
@@ -182,7 +182,7 @@ export function ListeDeLaBibliotheque({
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
                           <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{def.label}</p>
-                          {RECO.has(type) && <span style={{ flexShrink: 0, background: "color-mix(in srgb, var(--accent) 16%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 35%, transparent)", color: G, fontSize: 11, fontWeight: 700, letterSpacing: 0.3, borderRadius: 6, padding: "1px 5px", textTransform: "uppercase" as const }}>★ Reco</span>}
+                          {RECO.has(type) && <span style={{ flexShrink: 0, background: "color-mix(in srgb, var(--accent) 16%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 35%, transparent)", color: G, fontSize: 13, fontWeight: 700, borderRadius: 6, padding: "1px 5px" as const }}>★ Reco</span>}
                         </div>
                         <p style={{ ...styleDeDescription(), color: MUTED }}>{def.description}</p>
                       </div>
@@ -195,13 +195,13 @@ export function ListeDeLaBibliotheque({
                       </span>
                     </button>
                   )
-                  const subHeader = { color: MUTED, fontSize: 11.5, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 1.2, margin: "9px 6px 3px" }
+                  const subHeader = { color: MUTED, fontSize: 13, fontWeight: 700, margin: "9px 6px 3px" }
                   return (
                     <div>
                       <button onClick={() => toggleCat(activeCategory)}
                         style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "7px 9px 6px", background: "transparent", border: "none", borderBottom: `1px solid rgba(255,255,255,0.05)`, cursor: "pointer", marginBottom: collapsed ? 0 : 4 }}>
                         <span style={{ fontSize: 13 }}>{cat.icon}</span>
-                        <span style={{ color: cat.color, fontSize: 11, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 1.5, flex: 1, textAlign: "left" as const }}>{cat.label}</span>
+                        <span style={{ color: cat.color, fontSize: 13, fontWeight: 700, flex: 1, textAlign: "left" as const }}>{cat.label}</span>
                         <span style={{ color: MUTED, fontSize: 11, marginRight: 4 }}>{catBlocks.length}</span>
                         <span style={{ color: MUTED, fontSize: 11, display: "inline-block", transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▾</span>
                       </button>
@@ -212,7 +212,7 @@ export function ListeDeLaBibliotheque({
                             return (<>
                               {/* Modèles par métier : 1 clic crée une identité adaptée */}
                               <div style={{ margin: "0 0 10px" }}>
-                                <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                                <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                   {metierOpen && IDENTITY_PRESETS.map(p => (
                                     <button key={p.key} type="button" onClick={() => generateIdentityPreset(p)} title={`Crée : ${p.blocks.map(b => (BLOCK_DEFS as any)[b.type]?.label || b.type).join(", ")}`}
@@ -241,7 +241,7 @@ export function ListeDeLaBibliotheque({
                         : activeCategory === "actions"
                         ? (<>
                             <div style={{ margin: "2px 0 10px" }}>
-                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                 {metierOpen && ACTION_PRESETS.map(p => (
                                   <button key={p.key} type="button" onClick={() => generateActionPreset(p)} title={`Crée : ${p.blocks.map(b => (BLOCK_DEFS as any)[b.type]?.label || b.type).join(", ")}`}
@@ -260,7 +260,7 @@ export function ListeDeLaBibliotheque({
                         : activeCategory === "media"
                         ? (<>
                             <div style={{ margin: "2px 0 10px" }}>
-                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                 {metierOpen && MEDIA_PRESETS.map(p => (
                                   <button key={p.key} type="button" onClick={() => generateMediaPreset(p)} title={`Crée : ${p.blocks.map(b => (BLOCK_DEFS as any)[b.type]?.label || b.type).join(", ")}`}
@@ -279,7 +279,7 @@ export function ListeDeLaBibliotheque({
                         : activeCategory === "commerce"
                         ? (<>
                             <div style={{ margin: "2px 0 10px" }}>
-                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                 {metierOpen && COMMERCE_PRESETS.map(p => (
                                   <button key={p.key} type="button" onClick={() => generateCommercePreset(p)} title={`Crée : ${p.blocks.map(b => (BLOCK_DEFS as any)[b.type]?.label || b.type).join(", ")}`}
@@ -298,7 +298,7 @@ export function ListeDeLaBibliotheque({
                         : activeCategory === "social"
                         ? (<>
                             <div style={{ margin: "2px 0 10px" }}>
-                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                              <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                 {metierOpen && SOCIAL_PRESETS.map(p => (
                                   <button key={p.key} type="button" onClick={() => generateSocialPreset(p)} title={`Crée un bloc Liens sociaux : ${p.networks.join(", ")}`}
@@ -335,7 +335,7 @@ export function ListeDeLaBibliotheque({
                             return (<>
                               {/* Modèles par métier : 1 clic crée une section informative complète */}
                               <div style={{ margin: "2px 0 10px" }}>
-                                <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 12.5, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
+                                <button type="button" onClick={() => setMetierOpen(o => !o)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, width: "100%", background: metierOpen ? "color-mix(in srgb, var(--accent) 5%, transparent)" : "color-mix(in srgb, var(--accent) 9%, transparent)", border: `1px solid ${metierOpen ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, borderRadius: 9, cursor: "pointer", padding: "9px 12px", margin: "8px 0" }}><span style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}><Sparkles size={13} /> Modèles par métier</span><ChevronDown size={15} color={G} style={{ transform: metierOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} /></button>
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                                   {metierOpen && INFO_PRESETS.map(p => (
                                     <button key={p.key} type="button" onClick={() => generateInfoPreset(p)} title={`Crée : ${p.blocks.map(b => (BLOCK_DEFS as any)[b.type]?.label || b.type).join(", ")}`}

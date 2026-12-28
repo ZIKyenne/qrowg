@@ -343,7 +343,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             <div key={i} style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", gap: 11 }}>
               {k.icon}
               <div style={{ minWidth: 0 }}>
-                <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 3px" }}>{k.label}</p>
+                <p style={{ color: MUTED, fontSize: 13, margin: "0 0 3px" }}>{k.label}</p>
                 <p style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{k.value}</p>
               </div>
             </div>
@@ -408,7 +408,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 {!editId && (
                   <Button type="button" onClick={() => setStep(1)} variant="secondary" size="sm"><ArrowLeft size={13} /> Changer</Button>
                 )}
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 9, background: `color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 30%, transparent)`, color: GOAL_TYPES[fType]?.color ?? G, fontSize: 12.5, fontWeight: 700 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 12px", borderRadius: 9, background: `color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${GOAL_TYPES[fType]?.color ?? G} 30%, transparent)`, color: GOAL_TYPES[fType]?.color ?? G, fontSize: 13, fontWeight: 700 }}>
                   {GOAL_TYPES[fType]?.icon} {GOAL_TYPES[fType]?.label}
                 </span>
               </div>
@@ -423,7 +423,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                   <div>
                     <Reglage nom="Adresse ou mot-clé visé (facultatif)" style={fieldLabel}>{id => <input id={id} value={fMatch} onChange={e => setFMatch(e.target.value)}
                       placeholder={GOAL_TYPES[fType]?.matchHint ?? "mot-clé ou adresse"}
-                      style={{ ...inputStyle, fontSize: 12.5 }} />}</Reglage>
+                      style={{ ...inputStyle, fontSize: 13 }} />}</Reglage>
                     <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0" }}>Laissez vide pour compter tous les clics de ce type.</p>
                   </div>
                   <div>
@@ -441,7 +441,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                     <label style={fieldLabel}>Objectif cible (optionnel)</label>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                       <input value={fTarget} onChange={e => setFTarget(e.target.value.replace(/[^0-9]/g, ""))} inputMode="numeric" placeholder="ex : 50"
-                        style={{ ...inputStyle, width: 92, fontSize: 12.5 }} />
+                        style={{ ...inputStyle, width: 92, fontSize: 13 }} />
                       <div style={{ display: "flex", gap: 6 }}>
                         {TARGETS.map(t => {
                           const on = fTarget === String(t)
@@ -517,7 +517,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
               const cfg = GOAL_TYPES[key]
               return (
                 <button key={key} type="button" onClick={() => startWith(key)}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 10, background: PANEL, border: `1px solid ${BORDER}`, color: TEXT, fontSize: 12.5, fontWeight: 600, cursor: "pointer", transition: "border-color .15s" }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 10, background: PANEL, border: `1px solid ${BORDER}`, color: TEXT, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "border-color .15s" }}>
                   <span style={{ color: cfg.color, display: "inline-flex" }}>{cfg.icon}</span>
                   {cfg.label}
                   <Plus size={13} color={MUTED} />
@@ -592,7 +592,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                     ...(goal.target_count ? [{ label: "Objectif", value: goal.target_count.toLocaleString(), color: MUTED }] : []),
                   ].map((m, i) => (
                     <div key={i} style={{ background: PANEL, border: `1px solid ${HAIR}`, borderRadius: 10, padding: "10px 12px" }}>
-                      <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 4px" }}>{m.label}</p>
+                      <p style={{ color: MUTED, fontSize: 13, margin: "0 0 4px" }}>{m.label}</p>
                       <p style={{ color: m.color, fontSize: 18, fontWeight: 700, margin: 0 }}>{m.value}</p>
                     </div>
                   ))}

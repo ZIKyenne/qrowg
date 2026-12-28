@@ -111,7 +111,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
             <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:3, flexWrap:"wrap" }}>
               <span style={{ color:"var(--ink)", fontSize:13, fontWeight:700 }}>{rec.domain}</span>
               {isPrimary && (
-                <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11, color:G, fontWeight:700, textTransform:"uppercase", letterSpacing:1 }}>
+                <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius:6, padding:"2px 8px", fontSize: 13, color:G, fontWeight:700 }}>
                   ⭐ Principal
                 </span>
               )}
@@ -209,7 +209,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {/* Domaine principal */}
       {domains.length > 0 && (
         <div style={{ marginBottom:16 }}>
-          <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1.5, margin:"0 0 8px" }}>
+          <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
             Domaine principal
           </p>
           {primary ? (
@@ -233,7 +233,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {!vueCompacte && isBusiness && secondary.length > 0 && (
         <div style={{ marginBottom:16 }}>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 }}>
-            <p style={{ color:MUTED, fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:1.5, margin:0 }}>
+            <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:0 }}>
               Domaines secondaires ({secondary.length})
             </p>
             {primary && (

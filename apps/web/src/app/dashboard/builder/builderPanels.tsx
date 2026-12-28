@@ -74,7 +74,7 @@ Tiramisu;6,50€;Fait maison`
                 <p style={{ flex: 1, color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Remplir le menu avec une photo (IA)</p>
                 <button onClick={() => setHelpOpen(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 28, height: 28 }}><X size={14} /></button>
               </div>
-              <ol style={{ color: "var(--ink)", fontSize: 12.5, lineHeight: 1.6, margin: "0 0 12px", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
+              <ol style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                 <li>Copiez le prompt ci-dessous.</li>
                 <li>Ouvrez ChatGPT, collez le prompt et <b>ajoutez une photo</b> de votre carte.</li>
                 <li>Copiez la réponse de ChatGPT.</li>
@@ -153,7 +153,7 @@ Tiramisu;6,50€;Fait maison`
     const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
     return (
       <div style={{ border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", overflow: "hidden" }}>
-        <button type="button" className="cible-doigt" onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: "transparent", border: "none", color: G, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
+        <button type="button" className="cible-doigt" onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: "transparent", border: "none", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
           <span style={{ fontSize: 15 }}>📋</span> Importer depuis un tableur
           <ChevronDown size={16} style={{ marginLeft: "auto", transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
         </button>
@@ -261,7 +261,7 @@ Tiramisu;6,50€;Fait maison`
                   <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Monter" style={{ background: "none", border: "none", cursor: i === 0 ? "default" : "pointer", color: i === 0 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▲</button>
                   <button type="button" onClick={() => move(i, 1)} disabled={i === tags.length - 1} title="Descendre" style={{ background: "none", border: "none", cursor: i === tags.length - 1 ? "default" : "pointer", color: i === tags.length - 1 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▼</button>
                 </span>
-                <span style={{ flex: 1, color: TXT, fontSize: 12.5, fontWeight: 600 }}>{t}</span>
+                <span style={{ flex: 1, color: TXT, fontSize: 13, fontWeight: 600 }}>{t}</span>
                 <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
               </div>
             ))}
@@ -985,7 +985,7 @@ Tiramisu;6,50€;Fait maison`
                 )}
               </div>
             )
-            const grpHeader: React.CSSProperties = { color: MUTED, fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, margin: "2px 2px 6px" }
+            const grpHeader: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, margin: "2px 2px 6px" }
             // Les réseaux de presque tous les commerces, d'un toucher (20 nov.) : avant,
             // il fallait ouvrir « Réseaux sociaux » dans une liste de douze familles
             // pour trouver Instagram. Les douze familles restent dessous, intactes.
@@ -1492,7 +1492,7 @@ Tiramisu;6,50€;Fait maison`
             {/* Couleurs récentes */}
             {recentColors.length > 0 && (
               <div style={{ marginTop: 8 }}>
-                <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase" as const, letterSpacing: 2, margin: "0 0 8px" }}>Récentes</p>
+                <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Récentes</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {recentColors.map((col, i) => (
                     <button key={i} title={col}
@@ -1525,7 +1525,7 @@ Tiramisu;6,50€;Fait maison`
               { key: "fontBody", label: "Police corps" },
             ].map(({ key, label }) => (
               <div key={key}>
-                <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 8, fontWeight: 500, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>{label}</label>
+                <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 8, fontWeight: 500 }}>{label}</label>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 200, overflowY: "auto" }} className="iphone-scroll">
                   {GOOGLE_FONTS.map(f => (
                     <button key={f} onClick={() => onThemeChange({...theme, [key]: f})}
@@ -1580,7 +1580,7 @@ Tiramisu;6,50€;Fait maison`
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {/* Type selector */}
                 <div>
-                  <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 8, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Type de fond</label>
+                  <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 8 }}>Type de fond</label>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 5 }}>
                     {[
                       { id: "solid", label: "Uni", icon: "🎨" },
@@ -1602,7 +1602,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* UNI */}
                 {bgMode==="solid" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Couleur de fond</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Couleur de fond</label>
                     <div style={{ display: "flex", gap: 8 }}>
                       <input type="color" aria-label="Couleur de fond" value={theme.bg} onChange={e => onThemeChange({...theme, bg: e.target.value})}
                         style={{ width: 44, height: 40, border: "none", borderRadius: 8, cursor: "pointer", padding: 0 }} />
@@ -1614,7 +1614,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* DÉGRADÉ */}
                 {bgMode==="gradient" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Dégradé linéaire</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Dégradé linéaire</label>
                     <div style={{ height: 50, borderRadius: 10, background: theme.bgGradient||"linear-gradient(135deg,#080808,#1a1a08)", border: "1px solid rgba(255,255,255,0.1)" }} />
                     {[
                       { label: "Couleur 1", key: "grad_c1", default: "#080808" },
@@ -1648,7 +1648,7 @@ Tiramisu;6,50€;Fait maison`
                         }}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5, marginTop: 4 }}>Presets rapides</label>
+                    <label style={{ color: MUTED, fontSize: 13, marginTop: 4 }}>Presets rapides</label>
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       {[
                         "linear-gradient(135deg,#080808,#1a1a08)",
@@ -1672,7 +1672,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* DÉGRADÉ RADIAL */}
                 {bgMode==="radial" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Dégradé radial</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Dégradé radial</label>
                     {/* Preview */}
                     <div style={{ height: 80, borderRadius: 10, background: `radial-gradient(circle at ${(theme as any).radial_x||50}% ${(theme as any).radial_y||50}%, ${(theme as any).radial_c1||"#C9A84C"}, ${(theme as any).radial_c2||"#080808"}${(theme as any).radial_c3 ? `, ${(theme as any).radial_c3}` : ""})`, border: "1px solid rgba(255,255,255,0.1)" }} />
                     {/* Couleurs */}
@@ -1747,7 +1747,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* MESH */}
                 {bgMode==="mesh" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Dégradé Mesh</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Dégradé Mesh</label>
                     <div style={{ height: 60, borderRadius: 10, background: `radial-gradient(ellipse at 0% 0%, ${(theme as any).mesh_c1||"#C9A84C"}80, transparent 50%), radial-gradient(ellipse at 100% 100%, ${(theme as any).mesh_c2||"var(--success)"}80, transparent 50%), radial-gradient(ellipse at 100% 0%, ${(theme as any).mesh_c3||"#7B2FBE"}60, transparent 50%), ${theme.bg}`, border: "1px solid rgba(255,255,255,0.1)", filter: `blur(${Math.round(((theme as any).mesh_blur||40)/5)}px)`, overflow: "hidden" }} />
                     {[
                       { label: "Couleur 1", key: "mesh_c1", default: "#C9A84C" },
@@ -1771,7 +1771,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* MOTIF */}
                 {bgMode==="pattern" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Motif</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Motif</label>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 5 }}>
                       {PATTERNS_LIST.map(p => (
                         <button key={p.id} onClick={() => { setPatternType(p.id); onThemeChange({...theme, bgPattern: p.id} as any) }}
@@ -1798,7 +1798,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* IMAGE */}
                 {bgMode==="image" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Image de fond</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Image de fond</label>
                     {/* Upload fichier */}
                     <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, height: 48, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1.5px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 10, cursor: "pointer", color: G, fontSize: 12, fontWeight: 600 }}>
                       <span>📁</span> Choisir une image
@@ -1864,7 +1864,7 @@ Tiramisu;6,50€;Fait maison`
                   {effectGlow && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 50%, ${(theme as any).glow_color||G}${Math.round(((theme as any).glow_intensity||30)/100*255).toString(16).padStart(2,"0")}, transparent ${(theme as any).glow_size||200}px)` }} />}
                   {effectVignette && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at center, transparent ${100-(theme as any).vignette_intensity||60}%, rgba(0,0,0,0.8) 100%)` }} />}
                   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, margin: 0, letterSpacing: 2, textTransform: "uppercase" as const }}>Aperçu des effets</p>
+                    <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, margin: 0 }}>Aperçu des effets</p>
                   </div>
                 </div>
                 {/* Noise */}
@@ -1982,12 +1982,12 @@ Tiramisu;6,50€;Fait maison`
                     backgroundSize: "200% 200%",
                   }} />
                   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 11, margin: 0, letterSpacing: 2, textTransform: "uppercase" as const }}>
+                    <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, margin: 0 }}>
                       {animation==="none" ? "Statique" : animation==="gradient-flow" ? "🌊 Gradient Flow" : animation==="aurora" ? "🌌 Aurora" : animation}
                     </p>
                   </div>
                 </div>
-                <label style={{ color: MUTED, fontSize: 12, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Animation de fond</label>
+                <label style={{ color: MUTED, fontSize: 13 }}>Animation de fond</label>
                 {[
                   { id: "none", label: "Statique", desc: "Aucune animation", icon: "⏸" },
                   { id: "gradient-flow", label: "Gradient Flow", desc: "Dégradé animé lent", icon: "🌊" },
@@ -2027,7 +2027,7 @@ Tiramisu;6,50€;Fait maison`
             {bgSubTab==="advanced" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div>
-                  <Reglage nom="CSS personnalisé" style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>{id => <textarea id={id} value={(theme as any).customCSS||""} onChange={e => onThemeChange({...theme, bgGradient: e.target.value, customCSS: e.target.value} as any)}
+                  <Reglage nom="CSS personnalisé" style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 6 }}>{id => <textarea id={id} value={(theme as any).customCSS||""} onChange={e => onThemeChange({...theme, bgGradient: e.target.value, customCSS: e.target.value} as any)}
                     placeholder={"linear-gradient(135deg, #080808, #1a1a08)\n\n/* Ou tout CSS valide pour 'background' */"}
                     rows={5}
                     style={{ ...inputStyle, resize: "vertical" as const, lineHeight: 1.6 }} />}</Reglage>
@@ -2087,23 +2087,23 @@ Tiramisu;6,50€;Fait maison`
               </p>
               {rows.map(r => (
                 <div key={r.key}>
-                  <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>{r.label}</label>
+                  <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 6 }}>{r.label}</label>
                   <Segmented value={String(bs[r.key] ?? r.def)} options={r.opts} onChange={v => setBS(r.key, v)} />
                 </div>
               ))}
               {/* Avance masque par defaut : animation + effet verre (review #4 "options avancees trop tot") */}
               <button type="button" onClick={() => setThemeBlocksAdv(o => !o)}
-                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "none", border: "none", cursor: "pointer", padding: "2px 0", color: MUTED, fontSize: 11, textTransform: "uppercase" as const, letterSpacing: 1.5, fontWeight: 700 }}>
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", background: "none", border: "none", cursor: "pointer", padding: "2px 0", color: MUTED, fontSize: 13, fontWeight: 700 }}>
                 Avancé
                 <ChevronDown size={14} style={{ transform: themeBlocksAdv ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
               </button>
               {themeBlocksAdv && (<>
                 <div>
-                  <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Animation à l&apos;apparition</label>
+                  <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 6 }}>Animation à l&apos;apparition</label>
                   <Segmented value={String(bs.__anim ?? "Aucune")} options={BLOCK_ANIM_OPTIONS} onChange={v => setBS("__anim", v)} />
                 </div>
                 <div>
-                  <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" as const, letterSpacing: 1.5 }}>Effet verre (flou)</label>
+                  <label style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 6 }}>Effet verre (flou)</label>
                   <Segmented value={bs.__glass ? "Oui" : "Non"} options={["Non", "Oui"]} onChange={v => setBS("__glass", v === "Oui")} />
                 </div>
               </>)}
@@ -2138,7 +2138,7 @@ Tiramisu;6,50€;Fait maison`
           return (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, cursor: "pointer" }}>
-                <span style={{ color: "var(--ink)", fontSize: 12.5, fontWeight: 600 }}>Activer l&apos;animation d&apos;entrée</span>
+                <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>Activer l&apos;animation d&apos;entrée</span>
                 <button {...propsInterrupteur("Animation d'entrée", !!enabled)} onClick={() => setIntro({ intro_enabled: !enabled })}
                   style={{ width: 40, height: 23, borderRadius: 12, border: "none", cursor: "pointer", background: enabled ? G : "rgba(255,255,255,0.12)", position: "relative", transition: "background 0.2s", flexShrink: 0 }}>
                   <span style={{ position: "absolute", top: 3, left: enabled ? 20 : 3, width: 17, height: 17, borderRadius: "50%", background: "#fff", transition: "left 0.2s" }} />
@@ -2146,7 +2146,7 @@ Tiramisu;6,50€;Fait maison`
               </label>
               {enabled && (<>
                 <div>
-                  <p style={{ color: MUTED, fontSize: 12, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 7px" }}>Style</p>
+                  <p style={{ color: MUTED, fontSize: 13, margin: "0 0 7px" }}>Style</p>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
                     {STYLES_L.map(([id, label]) => (
                       <Button key={id} onClick={() => setIntro({ intro_style: id })} size="sm">{label}</Button>
@@ -2154,14 +2154,14 @@ Tiramisu;6,50€;Fait maison`
                   </div>
                 </div>
                 <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", color: MUTED, fontSize: 12, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", color: MUTED, fontSize: 13, marginBottom: 6 }}>
                     <span>Durée</span><span style={{ color: G }}>{(curDur / 1000).toFixed(1)} s</span>
                   </div>
                   <input type="range" aria-label="Durée de l'animation" min={800} max={3000} step={100} value={curDur} onChange={e => setIntro({ intro_duration: parseInt(e.target.value, 10) })} style={{ width: "100%", accentColor: G }} />
                 </div>
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                    <span style={{ color: MUTED, fontSize: 12, textTransform: "uppercase", letterSpacing: 1 }}>Aperçu</span>
+                    <span style={{ color: MUTED, fontSize: 13 }}>Aperçu</span>
                     <Button onClick={() => setIntroReplay(r => r + 1)} variant="secondary" size="sm">▶ Rejouer</Button>
                   </div>
                   <div ref={introPreviewRef} style={{ position: "relative", width: "100%", height: 300, borderRadius: 14, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", background: theme.bg }}>

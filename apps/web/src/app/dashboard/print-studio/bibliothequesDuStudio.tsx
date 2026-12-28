@@ -96,14 +96,14 @@ export function TemplateHoverCard({ t }: { t: PrintTemplate }) {
   return (
     <div style={{ width: 210, borderRadius: 14, overflow: "hidden", border: `1px solid ${C.hairline}`, background: C.surface, boxShadow: "0 18px 50px rgba(0,0,0,.6)" }}>
       <div style={{ height: 184, background: pal.bg, display: "flex", flexDirection: "column", alignItems: align, justifyContent: "center", gap: 9, padding: 18, textAlign: align === "center" ? "center" : align === "flex-end" ? "right" : "left" }}>
-        <span style={{ fontFamily: pal.bodyFont, fontSize: 8.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: accHex }}>{t.business[0] || "QRowg"}</span>
+        <span style={{ fontFamily: pal.bodyFont, fontSize: 8.5, fontWeight: 700, color: accHex }}>{t.business[0] || "QRowg"}</span>
         <span style={{ fontFamily: pal.titleFont, fontSize: 17, fontWeight: 700, color: pal.fg, lineHeight: 1.05, letterSpacing: pal.titleLs, maxWidth: "100%", overflowWrap: "anywhere" }}>{titleTxt}</span>
         {t.content.subtitle && <span style={{ fontFamily: pal.bodyFont, fontSize: 9.5, fontWeight: 500, color: pal.fg, opacity: 0.8, lineHeight: 1.2, maxWidth: "100%" }}>{t.content.subtitle}</span>}
         <FauxQR size={46} fg={pal.ink} bg={pal.qrBg} />
         {t.content.cta && <span style={{ fontFamily: pal.bodyFont, fontSize: 9, fontWeight: 700, color: readableOn(accHex), background: accHex, borderRadius: L.eCorner === "rond" ? 999 : L.eCorner === "vif" ? 0 : 6, padding: "5px 12px", maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.content.cta}</span>}
       </div>
       <div style={{ padding: "9px 12px", background: C.surface }}>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: C.fg, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.name}</div>
+        <div style={{ fontSize: 13, fontWeight: 700, color: C.fg, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.name}</div>
         {t.objective.length > 0 && <div style={{ fontSize: 11, color: C.fgMuted, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.objective.slice(0, 3).join(" · ")}</div>}
       </div>
     </div>
@@ -166,11 +166,11 @@ export function AddLibrary({ query, setQuery, onComp, onText, onShape, onIcon }:
   const empty = !comps.length && !showText && !shownShapes.length && !cats.length
   const gridStyle: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(74px,1fr))", gap: 8 }
   const tile: React.CSSProperties = { display: "flex", flexDirection: "column", alignItems: "center", gap: 5, padding: "10px 6px", borderRadius: 10, border: `1px solid ${C.hairline}`, background: C.surfaceUp, color: C.fg, cursor: "pointer", fontSize: 11, minHeight: 62 }
-  const secLbl: React.CSSProperties = { margin: "0 0 8px", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.8, color: C.fgFaint }
+  const secLbl: React.CSSProperties = { margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: C.fgFaint }
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher (avis, Wi-Fi, réserver…)" style={{ ...inputStyle, height: 44 }} />
-      {comps.length > 0 && <div><p style={secLbl}>Compositions prêtes</p><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(132px,1fr))", gap: 8 }}>{comps.map(c => <button key={c.id} className="ps-chip" onClick={() => onComp(c.id)} style={{ ...tile, flexDirection: "row", alignItems: "flex-start", justifyContent: "flex-start", textAlign: "left", minHeight: 0, padding: "10px 12px" }}><span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 12.5, fontWeight: 700 }}>{c.label}</span><span style={{ fontSize: 11, color: C.fgFaint }}>{c.hint}</span></span></button>)}</div></div>}
+      {comps.length > 0 && <div><p style={secLbl}>Compositions prêtes</p><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(132px,1fr))", gap: 8 }}>{comps.map(c => <button key={c.id} className="ps-chip" onClick={() => onComp(c.id)} style={{ ...tile, flexDirection: "row", alignItems: "flex-start", justifyContent: "flex-start", textAlign: "left", minHeight: 0, padding: "10px 12px" }}><span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 13, fontWeight: 700 }}>{c.label}</span><span style={{ fontSize: 11, color: C.fgFaint }}>{c.hint}</span></span></button>)}</div></div>}
       {showText && <div><p style={secLbl}>Texte</p><div style={gridStyle}><button className="ps-chip" onClick={onText} style={tile}><span style={{ fontSize: 20, fontWeight: 700, lineHeight: 1 }}>T</span>Texte</button></div></div>}
       {shownShapes.length > 0 && <div><p style={secLbl}>Formes</p><div style={gridStyle}>{shownShapes.map(s => <button key={s.id} className="ps-chip" onClick={() => onShape(s.id)} style={tile}><span style={{ fontSize: 18, lineHeight: 1 }}>{s.g}</span>{s.label}</button>)}</div></div>}
       {cats.map(c => <div key={c.cat}><p style={secLbl}>{c.cat}</p><div style={gridStyle}>{c.items.map(i => { const Ico = ICON_LIB[i.name]; return <button key={i.name} className="ps-chip" onClick={() => onIcon(i.name)} style={tile}>{Ico ? <Ico size={20} /> : null}{i.label}</button> })}</div></div>)}

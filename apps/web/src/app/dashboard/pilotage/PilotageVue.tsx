@@ -30,7 +30,7 @@ function Parcours({ p }: { p: MesuresParcours }) {
         <li>Choix d&apos;une soirée dans la liste : {med(p.choixDeSoiree)} · {p.choixDeSoiree.nouvelles} création{p.choixDeSoiree.nouvelles > 1 ? "s" : ""} neuve{p.choixDeSoiree.nouvelles > 1 ? "s" : ""}, {p.choixDeSoiree.existantes} doublon{p.choixDeSoiree.existantes > 1 ? "s" : ""} évité{p.choixDeSoiree.existantes > 1 ? "s" : ""}</li>
         <li>Retour la semaine suivante : {prt(p.retourSemaineSuivante)} — comptes dont la {p.retourSemaineSuivante.periode}</li>
       </ul>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>« Publié » est une déclaration du gérant, pas une preuve. Les scans du QR se lisent dans Statistiques, par support.</p>
+      <p style={{ margin: "6px 0 0", fontSize: 13, color: MUTED }}>« Publié » est une déclaration du gérant, pas une preuve. Les scans du QR se lisent dans Statistiques, par support.</p>
     </>
   )
 }
@@ -56,7 +56,7 @@ function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
           ))}
         </tbody>
       </table>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: MUTED }}>Une création compte dans la semaine de son premier visuel préparé ; la dernière semaine est encore incomplète.</p>
+      <p style={{ margin: "6px 0 0", fontSize: 13, color: MUTED }}>Une création compte dans la semaine de son premier visuel préparé ; la dernière semaine est encore incomplète.</p>
     </>
   )
 }
@@ -65,7 +65,7 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
-      <PageHeader kicker="Interne" title="Pilotage"
+      <PageHeader title="Pilotage"
         sub="L'entonnoir mesuré depuis la base : des succès enregistrés, pas des clics." />
       {erreur || !pilotage ? (
         <p role="alert" style={{ color: "var(--danger)", fontSize: 14 }}>{erreur}</p>

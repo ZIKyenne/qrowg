@@ -180,7 +180,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
       <div style={{ maxWidth:860, margin:"0 auto" }}>
 
         {/* Header */}
-        <PageHeader kicker="Espace" title="Redirections" gap={28} sub="Redirigez des domaines ou chemins vers de nouvelles destinations"
+        <PageHeader title="Redirections" gap={28} sub="Redirigez des domaines ou chemins vers de nouvelles destinations"
           actions={
             /* Add dupliqué : secondaire tant que l'état vide (avec son primaire) est affiché. */
             <button type="button" onClick={() => setShowForm(true)} className={redirects.length === 0 ? "da-btn-ghost da-btn-ghost--sm" : "da-btn-primary da-btn-primary--sm"}>

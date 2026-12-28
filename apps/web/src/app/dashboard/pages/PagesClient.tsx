@@ -87,7 +87,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
 
   return (
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: isMobile ? "16px 16px 130px" : "24px 24px 48px" }}>
-      <PageHeader kicker="Construire" title="Mes pages"
+      <PageHeader title="Mes pages"
         sub="Vos pages, en ligne ou en brouillon — modifiez, partagez, ouvrez leur QR et leurs statistiques."
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
         actions={<ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink>} />
@@ -147,7 +147,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                         const urgent = p.avis.urgence === "urgent"
                         const Icone = urgent ? AlertTriangle : Info
                         return (
-                          <p style={{ display: "flex", gap: 6, alignItems: "flex-start", margin: "7px 0 0", fontSize: 12.5, lineHeight: 1.45,
+                          <p style={{ display: "flex", gap: 6, alignItems: "flex-start", margin: "7px 0 0", fontSize: 13, lineHeight: 1.45,
                             color: urgent ? "var(--danger)" : "var(--warning)" }}>
                             <Icone size={14} strokeWidth={1.9} aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 2 }} />
                             <span>

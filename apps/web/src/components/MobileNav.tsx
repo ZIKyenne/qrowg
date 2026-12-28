@@ -214,7 +214,7 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
           <div style={{ pointerEvents: 'auto', padding: '0 14px 12px' }}>
             {MORE_GROUPS.map(g => (
               <div key={g.label} style={{ marginBottom: 10 }}>
-                <p style={{ margin: '8px 4px 2px', color: 'var(--faint)', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', fontWeight: 700 }}>{g.label}</p>
+                <p style={{ margin: '8px 4px 2px', color: 'var(--faint)', fontSize: 13, fontWeight: 700 }}>{g.label}</p>
                 {g.items.map(it => {
                   const courant = pathname === it.href || pathname.startsWith(it.href + '/')
                   const badge = it.href === '/dashboard/leads' && unread > 0

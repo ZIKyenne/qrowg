@@ -134,7 +134,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
       }}>
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: G }}>Bienvenue dans votre éditeur</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: G }}>Bienvenue dans votre éditeur</span>
           <button onClick={finish} aria-label="Passer le guide"
             style={{ background: "transparent", border: "none", color: MUT, fontSize: 13, cursor: "pointer", minHeight: 44, padding: "0 8px", margin: "-10px -8px -10px 0", display: "inline-flex", alignItems: "center" }}>
             Passer

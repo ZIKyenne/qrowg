@@ -238,7 +238,7 @@ export default function TemplateWizardModal({
         <div style={{ flex: 1, display: "flex", flexDirection: isMobile ? "column" : "row", minHeight: 0 }}>
           {!isMobile && (
             <div style={{ width: 340, borderRight: "1px solid rgba(255,255,255,0.07)", background: "#070707", padding: 16, display: "flex", flexDirection: "column", minHeight: 0 }}>
-              <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px", textAlign: "center" }}>Aperçu en direct</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: "0 0 10px", textAlign: "center" }}>Aperçu en direct</p>
               <div ref={previewRef} style={{ flex: 1, overflowY: "auto", borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)", ...bg }}>
                 {previewBlocks.map(b => (
                   <div key={b.id} data-wz-block={b.srcIndex}
@@ -266,7 +266,7 @@ export default function TemplateWizardModal({
           {isMobile && phase === "questions" && (
             <div style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "#070707", padding: "10px 16px 12px", flexShrink: 0 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
-                <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.4, margin: 0 }}>
+                <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
                   {pageEntiere ? "Votre page" : blocsQuestion.length ? "Ce que cette question modifie" : "Votre page"}
                 </p>
                 <button type="button" onClick={() => setPageEntiere(v => !v)}
@@ -400,7 +400,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
 
   return (
     <div style={{ maxWidth: 560 }}>
-      <p style={{ color: "var(--accent)", fontSize: 11, textTransform: "uppercase", letterSpacing: 1.8, margin: "0 0 8px", fontWeight: 700 }}>
+      <p style={{ color: "var(--accent)", fontSize: 13, margin: "0 0 8px", fontWeight: 700 }}>
         {GROUP_LABEL[step.group] || ""}
       </p>
       <h2 id={`q-${step.id}`} style={{ color: INK, fontSize: 22, fontWeight: 700, margin: "0 0 6px", lineHeight: 1.3 }}>{step.label}</h2>
@@ -410,12 +410,12 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {(step.fields || []).map((f, i) => (
             <label key={f.id} style={{ display: "block" }}>
-              <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 4 }}>{f.label}</span>
+              <span style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 5 }}>{f.label}</span>
               {f.kind === "textarea" ? (
                 <textarea
                   ref={i === 0 ? inputRef : undefined} value={answers[f.id] ?? ""} rows={3} placeholder={exemples?.[f.id] || undefined}
                   onChange={e => onChange(f.id, e.target.value)}
-                  style={{ ...common, fontSize: 15, padding: "10px 12px", resize: "vertical", lineHeight: 1.55 }}
+                  className="ui-textarea"
                 />
               ) : (
                 <input
@@ -424,7 +424,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
                   value={answers[f.id] ?? ""} placeholder={exemples?.[f.id] || undefined}
                   onChange={e => onChange(f.id, e.target.value)}
                   onKeyDown={onKey}
-                  style={{ ...common, fontSize: 15, padding: "10px 12px" }}
+                  className="ui-input"
                 />
               )}
             </label>
@@ -434,10 +434,10 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
         <>
           {(step.fields || []).map((f, i) => (
             <label key={f.id} style={{ display: "block", marginBottom: 12 }}>
-              <span style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 4 }}>{f.label}</span>
+              <span style={{ color: MUTED, fontSize: 13, display: "block", marginBottom: 5 }}>{f.label}</span>
               <input ref={i === 0 ? inputRef : undefined} type="text" value={answers[f.id] ?? ""}
                 onChange={e => onChange(f.id, e.target.value)} onKeyDown={e => { if (e.key === "Enter") e.preventDefault() }}
-                style={{ ...common, fontSize: 15, padding: "10px 12px" }} />
+                className="ui-input" />
             </label>
           ))}
           <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px" }}>
@@ -580,7 +580,7 @@ function NamingCard({ name, slug, error, onName, onSlug, counts }: {
           <input value={slug} onChange={e => onSlug(e.target.value)} style={{ ...common, fontSize: 15 }} />
         </div>
       </label>
-      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 12.5, margin: "14px 0 0" }}>{error}</p>}
+      {error && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 13, margin: "14px 0 0" }}>{error}</p>}
     </div>
   )
 }

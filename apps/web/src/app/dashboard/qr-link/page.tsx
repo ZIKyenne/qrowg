@@ -408,8 +408,8 @@ export default function QrLinkPage() {
   const staticQrs = saved.filter(s => !s.dynamic)
   const hasSaved = dynamicLinks.length > 0 || staticQrs.length > 0
 
-  const secTitle: React.CSSProperties = { color: MUTED, fontSize: 11, fontWeight: 700, display: "flex", alignItems: "center", gap: 7, marginBottom: 11, textTransform: "uppercase", letterSpacing: 1.4 }
-  const subLabel: React.CSSProperties = { color: "#6E685E", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 9px 2px" }
+  const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 7, marginBottom: 11 }
+  const subLabel: React.CSSProperties = { color: "#6E685E", fontSize: 13, fontWeight: 700, margin: "0 0 9px 2px" }
   const accentBar = <span style={{ width: 3, height: 13, borderRadius: 2, background: G, flexShrink: 0 }} />
   const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: 18 }
   const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", height: 50, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 16, padding: "0 15px", outline: "none" }
@@ -419,7 +419,7 @@ export default function QrLinkPage() {
   const safeFg = (c?: string) => ((rapportContraste(c || "#080808", "#FFFFFF") ?? 0) >= CONTRASTE_INSUFFISANT ? (c || "#080808") : "#080808")
   // Lignes de la section « Sécurité » (fiche détaillée d'un lien dynamique, Pro+).
   const secRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 10 }
-  const secRowLabel: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, color: "#D8D2C6", fontSize: 12.5, width: 110, flexShrink: 0 }
+  const secRowLabel: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, color: "#D8D2C6", fontSize: 13, width: 110, flexShrink: 0 }
   const secBtn: React.CSSProperties = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, color: "var(--ink)", fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: "6px 10px", flexShrink: 0 }
   const swatch = (c: string, on: boolean, onClick: () => void, aria: string) => (
     <button key={c} onClick={onClick} aria-label={aria} aria-pressed={on} title={aria} className={`da-swatch${on ? " on" : ""}`}
@@ -464,7 +464,7 @@ export default function QrLinkPage() {
   return (
     <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: 1000, margin: "0 auto", padding: "18px 18px calc(40px + env(safe-area-inset-bottom))" }}>
       <AbonnementActive />
-      <PageHeader back={retour} kicker="Mes QR codes" title="Créer un QR code" gap={18}
+      <PageHeader back={retour} title="Créer un QR code" gap={18}
         sub="Vers un lien, votre Wi-Fi, un contact, un numéro. Illimités et gratuits — modifiables après impression si vous voulez." />
 
 
@@ -611,7 +611,7 @@ export default function QrLinkPage() {
             <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 11, padding: 3 }}>
               {NIVEAUX_ECC.map(o => (
                 <button key={o.k} onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k}
-                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? G : "transparent", color: ecc === o.k ? "var(--ink-on-accent)" : MUTED, fontSize: 12.5, fontWeight: ecc === o.k ? 800 : 600, transition: "all .15s" }}>{o.label}</button>
+                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? G : "transparent", color: ecc === o.k ? "var(--ink-on-accent)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 800 : 600, transition: "all .15s" }}>{o.label}</button>
               ))}
             </div>
             <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
@@ -660,7 +660,7 @@ export default function QrLinkPage() {
         </div>
 
         {!ready
-          ? <p style={{ color: MUTED, fontSize: 12.5, margin: 0, textAlign: "center" }}>{qrType === "wifi" ? "Entrez le nom du réseau pour générer le QR." : qrType === "contact" ? "Entrez au moins un nom pour générer la carte." : qrType === "phone" ? "Entrez un numéro pour générer le QR." : qrType === "email" ? "Entrez une adresse e-mail pour générer le QR." : qrType === "sms" ? "Entrez un numéro pour générer le QR." : "Renseignez le contenu ci-dessus pour générer votre QR code."}</p>
+          ? <p style={{ color: MUTED, fontSize: 13, margin: 0, textAlign: "center" }}>{qrType === "wifi" ? "Entrez le nom du réseau pour générer le QR." : qrType === "contact" ? "Entrez au moins un nom pour générer la carte." : qrType === "phone" ? "Entrez un numéro pour générer le QR." : qrType === "email" ? "Entrez une adresse e-mail pour générer le QR." : qrType === "sms" ? "Entrez un numéro pour générer le QR." : "Renseignez le contenu ci-dessus pour générer votre QR code."}</p>
           : verdictContraste(ratio) === "fail"
             ? <button onClick={() => { setFg("#080808"); setBg("#FFFFFF") }} title="Rétablir noir sur blanc"
                 style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--danger)", fontSize: 12, fontWeight: 600, background: "rgba(255,107,107,0.1)", border: "1px solid rgba(255,107,107,0.3)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
@@ -720,7 +720,7 @@ export default function QrLinkPage() {
             QR statique — fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
-        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "#FBBF24", fontSize: 12.5, textAlign: "center", margin: "11px 0 0" }}>{saveMsg.text}</p>}
+        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "#FBBF24", fontSize: 13, textAlign: "center", margin: "11px 0 0" }}>{saveMsg.text}</p>}
       </div>
 
         </div>{/* fin qrdyn-aside */}
@@ -834,7 +834,7 @@ export default function QrLinkPage() {
             <div style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 13px", borderRadius: 12, background: `${ex.couleur}14`, border: `1px solid ${ex.couleur}44`, marginBottom: 12 }}>
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: ex.couleur, flexShrink: 0, marginTop: 4 }} />
               <div>
-                <span style={{ color: ex.couleur, fontSize: 12.5, fontWeight: 700 }}>{ex.phrase}</span>
+                <span style={{ color: ex.couleur, fontSize: 13, fontWeight: 700 }}>{ex.phrase}</span>
                 {/* Un QR coupé par le plan est imprimé quelque part : on dit quoi faire. */}
                 {ex.action && <p style={{ color: MUTED, fontSize: 12, margin: "5px 0 0", lineHeight: 1.5 }}>{ex.action}</p>}
               </div>
@@ -843,12 +843,12 @@ export default function QrLinkPage() {
             {detail.dynamic ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <div>
-                  <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 4px" }}>Lien court (le QR pointe ici)</p>
-                  <p style={{ color: "var(--ink)", fontSize: 12.5, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{detail.payload}</p>
+                  <p style={{ color: MUTED, fontSize: 13, margin: "0 0 4px" }}>Lien court (le QR pointe ici)</p>
+                  <p style={{ color: "var(--ink)", fontSize: 13, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{detail.payload}</p>
                 </div>
                 <div>
-                  <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 4px" }}>Destination (modifiable)</p>
-                  <p style={{ color: "var(--ink)", fontSize: 12.5, margin: "0 0 6px", wordBreak: "break-all" }}>{detail.dest_url}</p>
+                  <p style={{ color: MUTED, fontSize: 13, margin: "0 0 4px" }}>Destination (modifiable)</p>
+                  <p style={{ color: "var(--ink)", fontSize: 13, margin: "0 0 6px", wordBreak: "break-all" }}>{detail.dest_url}</p>
                   <Button onClick={() => demanderDestination(detail)} variant="ghost" size="sm">Modifier la destination</Button>
                   <DestinationsPrecedentes historique={detail.dest_history} revenir={url => setDemande({ type: "destination", qr: detail, valeur: url })} />
                 </div>
@@ -857,7 +857,7 @@ export default function QrLinkPage() {
                 {/* Sécurité du lien (Pro+) : mot de passe, expiration programmée, pause manuelle. */}
                 {canDynSecurite(plan) ? (
                   <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, display: "flex", flexDirection: "column", gap: 11 }}>
-                    <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: 0, display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={13} /> Sécurité</p>
+                    <p style={{ color: MUTED, fontSize: 13, margin: 0, display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={13} /> Sécurité</p>
                     <div style={secRow}>
                       <span style={secRowLabel}><Lock size={14} /> Mot de passe</span>
                       <span style={{ flex: 1, fontSize: 12, color: detail.has_password ? "var(--success)" : MUTED }}>{detail.has_password ? "Activé" : "Aucun"}</span>
@@ -876,15 +876,15 @@ export default function QrLinkPage() {
                   </div>
                 ) : (
                   <a href="/upgrade" style={{ display: "block", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, textDecoration: "none" }}>
-                    <p style={{ color: G, fontSize: 12.5, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
+                    <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
                     <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir du plan <strong style={{ color: "var(--ink)" }}>Pro</strong> →</p>
                   </a>
                 )}
               </div>
             ) : (
               <div>
-                <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 4px" }}>Contenu encodé</p>
-                <p style={{ color: "var(--ink)", fontSize: 12.5, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{detail.payload}</p>
+                <p style={{ color: MUTED, fontSize: 13, margin: "0 0 4px" }}>Contenu encodé</p>
+                <p style={{ color: "var(--ink)", fontSize: 13, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{detail.payload}</p>
               </div>
             )}
 

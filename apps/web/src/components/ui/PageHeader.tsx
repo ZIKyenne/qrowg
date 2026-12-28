@@ -1,9 +1,12 @@
 // En-tête de page du tableau de bord (8 septembre, d'après la maquette
 // « nouvelle direction »). Une seule forme pour tous les écrans :
 //
-//   KICKER                                   [action secondaire] [action primaire]
-//   Titre 22 px
-//   Sous-titre 13,5 px
+//   Titre 24 px (police du corps)            [action secondaire] [action primaire]
+//   Sous-titre 14 px
+//
+// 28 décembre : plus de surtitre en majuscules espacées au-dessus du titre (il
+// répétait le menu et signait l'interface « générée ») ; le titre quitte la serif
+// pour la police du corps, comme le reste de l'application.
 //
 // Avant : douze en-têtes différents (titres de 22 à 44 px, centrés ou non,
 // pastilles « MODÈLES » à paillettes, icônes dans des tuiles dégradées). Le
@@ -14,14 +17,12 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
 export interface PageHeaderProps {
-  /** Petit libellé au-dessus du titre (ex. « Mes QR codes »). */
-  kicker?: ReactNode
   title: ReactNode
   /** Une phrase, jamais un paragraphe. */
   sub?: ReactNode
   /** Boutons à droite (le primaire en dernier). */
   actions?: ReactNode
-  /** Chemin de retour, affiché au-dessus du kicker. */
+  /** Chemin de retour, affiché au-dessus du titre. */
   back?: { href: string; label?: string }
   /** Ce qui suit le titre dans le même bloc (badges, filtres…). */
   children?: ReactNode
@@ -39,7 +40,7 @@ export interface PageHeaderProps {
   variante?: "sobre"
 }
 
-export function PageHeader({ kicker, title, sub, actions, back, children, gap = 22, variante }: PageHeaderProps) {
+export function PageHeader({ title, sub, actions, back, children, gap = 22, variante }: PageHeaderProps) {
   return (
     <header className={variante === "sobre" ? "ui-page-header ui-page-header--sobre" : "ui-page-header"} style={{ marginBottom: gap }}>
       {back && (
@@ -50,8 +51,7 @@ export function PageHeader({ kicker, title, sub, actions, back, children, gap = 
       )}
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
         <div style={{ minWidth: 0, flex: "1 1 280px" }}>
-          {kicker && <div style={{ fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--muted)", fontWeight: 700, marginBottom: 6 }}>{kicker}</div>}
-          <h1 style={{ fontFamily: "var(--police-titre)", margin: 0, fontSize: 22, lineHeight: 1.2, fontWeight: 600, color: "var(--ink)", letterSpacing: "var(--approche-titre)", textWrap: "balance" as any }}>{title}</h1>
+          <h1 style={{ margin: 0, fontSize: 24, lineHeight: 1.25, fontWeight: 650, color: "var(--ink)", letterSpacing: "-0.01em", textWrap: "balance" as any }}>{title}</h1>
           {sub && <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--muted)", maxWidth: 640 }}>{sub}</p>}
         </div>
         {/* maxWidth 100 % : sur téléphone, les actions passent à la ligne au lieu

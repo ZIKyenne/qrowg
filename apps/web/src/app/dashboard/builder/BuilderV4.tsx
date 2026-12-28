@@ -481,7 +481,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     // En mode Focus, les 3 sections (Aperçu/Éditeur/Thème) s'affichent EMPILÉES en même temps ; ce
     // petit en-tête collant les distingue et reste visible pendant le scroll de chaque section.
     const focusSectionHeader = (label: string) => focusMode ? (
-      <div data-barre-collante="" style={{ position: "sticky" as const, top: 0, zIndex: 6, padding: "8px 12px", background: "#1B1B1B", borderBottom: `1px solid ${G}40`, color: G, fontSize: 11.5, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 1.5, flexShrink: 0 }}>{label}</div>
+      <div data-barre-collante="" style={{ position: "sticky" as const, top: 0, zIndex: 6, padding: "8px 12px", background: "#1B1B1B", borderBottom: `1px solid ${G}40`, color: G, fontSize: 13, fontWeight: 600, flexShrink: 0 }}>{label}</div>
     ) : null
 
 
@@ -1238,7 +1238,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         {claimed && (
           <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
             <Check size={14} color="var(--success)" />
-            <span style={{ color: "var(--success)", fontSize: 12.5, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi — elle est maintenant dans votre compte."}</span>
+            <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi — elle est maintenant dans votre compte."}</span>
             <button onClick={() => setClaimed(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--success)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0 }}>×</button>
           </div>
         )}
@@ -1279,7 +1279,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             renderQr={() => (
               pageStatus === "published" && qrTarget ? (
                 <div style={{ paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-                  <p style={{ color: MUTED, fontSize: 11, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: 1, textAlign: "center" }}>Votre QR code</p>
+                  <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px", textAlign: "center" }}>Votre QR code</p>
                   <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <QRCanvas value={qrTarget} size={132} />
                   </div>
@@ -1620,7 +1620,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   onDeselectionner={() => setMultiSelection([])} />
               )}
               {!preview && <div data-barre-collante="" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, padding: "6px 12px", background: "color-mix(in srgb, var(--bg) 88%, transparent)", border: "1px solid var(--line)", borderRadius: 9, backdropFilter: "blur(10px)", position: "sticky", top: 0, zIndex: 10 }}>
-                <span style={{ fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--muted)", fontWeight: 700 }}>Page</span>
+                <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700 }}>Page</span>
                 <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 7px", fontSize: 11, color: "var(--ink)" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
                 {blocks.filter(b => b.draft).length > 0 && (
                   <span style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 6, padding: "2px 6px", fontSize: 11, color: "var(--warning)", display: "inline-flex", alignItems: "center", gap: 3 }}>
@@ -1712,13 +1712,13 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     {block.draft && !block.locked && (
                       <div style={{ position: "absolute", top: 6, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.35)", borderRadius: 5, padding: "2px 7px", zIndex: 10, pointerEvents: "none" }}>
                         <Pencil size={8} color="var(--warning)" />
-                        <span style={{ color: "var(--warning)", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" as const }}>Brouillon</span>
+                        <span style={{ color: "var(--warning)", fontSize: 13, fontWeight: 700 }}>Brouillon</span>
                       </div>
                     )}
                     {block.locked && (
                       <div style={{ position: "absolute", top: 6, right: 8, display: "flex", alignItems: "center", gap: 3, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 5, padding: "2px 6px", zIndex: 10, pointerEvents: "none" }}>
                         <Lock size={8} color="var(--muted)" />
-                        <span style={{ color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" as const }}>Verrouillé</span>
+                        <span style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700 }}>Verrouillé</span>
                       </div>
                     )}
                     {clickCounts[block.id] > 0 && (
@@ -1794,10 +1794,10 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div role="tablist" aria-label="Réglages" style={{ display: "flex", alignItems: "stretch", borderBottom: "1px solid var(--line)", flexShrink: 0 }}>
                 {([["contenu","Contenu"],["style","Style"],["effets","Effets"]] as const).map(([k, l]) => { const on = rightTab==="edit" && editTab===k; return (
                   <button key={k} role="tab" aria-selected={on} aria-disabled={!selectedBlock || undefined} onClick={() => { if (!selectedBlock) return; setRightTab("edit"); setEditTab(k) }}
-                    style={{ flex: 1, minHeight: isMobile ? 44 : 40, padding: "0 3px", background: "transparent", border: "none", borderBottom: `2px solid ${on ? "var(--accent)" : "transparent"}`, marginBottom: -1, color: on ? "var(--ink)" : MUTED, opacity: selectedBlock ? 1 : 0.45, fontSize: 12.5, fontWeight: on ? 600 : 500, cursor: selectedBlock ? "pointer" : "default", whiteSpace: "nowrap" as const }}>{l}</button>
+                    style={{ flex: 1, minHeight: isMobile ? 44 : 40, padding: "0 3px", background: "transparent", border: "none", borderBottom: `2px solid ${on ? "var(--accent)" : "transparent"}`, marginBottom: -1, color: on ? "var(--ink)" : MUTED, opacity: selectedBlock ? 1 : 0.45, fontSize: 13, fontWeight: on ? 600 : 500, cursor: selectedBlock ? "pointer" : "default", whiteSpace: "nowrap" as const }}>{l}</button>
                 ) })}
                 <button role="tab" aria-selected={rightTab==="theme"} onClick={() => setRightTab("theme")}
-                  style={{ display: isMobile ? "none" : undefined, flex: 1, minHeight: isMobile ? 44 : 40, padding: "0 3px", background: "transparent", border: "none", borderBottom: `2px solid ${rightTab==="theme" ? "var(--accent)" : "transparent"}`, marginBottom: -1, color: rightTab==="theme" ? "var(--ink)" : MUTED, fontSize: 12.5, fontWeight: rightTab==="theme" ? 600 : 500, cursor: "pointer", whiteSpace: "nowrap" as const }}>Page</button>
+                  style={{ display: isMobile ? "none" : undefined, flex: 1, minHeight: isMobile ? 44 : 40, padding: "0 3px", background: "transparent", border: "none", borderBottom: `2px solid ${rightTab==="theme" ? "var(--accent)" : "transparent"}`, marginBottom: -1, color: rightTab==="theme" ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: rightTab==="theme" ? 600 : 500, cursor: "pointer", whiteSpace: "nowrap" as const }}>Page</button>
                 {!isMobile && <button onClick={toggleRight} aria-label="Réduire le panneau" title="Réduire" style={{ width: 32, background: "none", border: "none", color: MUTED, cursor: "pointer", fontSize: 14 }}>‹</button>}
               </div>
             )}
@@ -1841,7 +1841,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                           description répétaient ce qu'on vient de toucher, sur ~160 px. */}
                       <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: isMobile ? 12 : 16, paddingBottom: isMobile ? 10 : 12, borderBottom: "1px solid var(--line)" }}>
                         <div style={{ minWidth: 0 }}>
-                          {!isMobile && <p style={{ color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", margin: "0 0 3px" }}>Propriétés</p>}
+                          {!isMobile && <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, margin: "0 0 3px" }}>Propriétés</p>}
                           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 600, margin: 0, letterSpacing: "-.01em" }}><span aria-hidden="true" style={{ marginRight: 7 }}>{BLOCK_DEFS[selectedBlock.type]?.icon}</span>{BLOCK_DEFS[selectedBlock.type]?.label}</p>
                           {!isMobile && <p style={{ color: MUTED, fontSize: 11, margin: "2px 0 0" }}>{BLOCK_DEFS[selectedBlock.type]?.description}</p>}
                         </div>
@@ -1954,7 +1954,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <div style={{ width: 32, height: 32, borderRadius: 8, background: def.color+"18", border: `1px solid ${def.color}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{def.icon}</div>
                   <div>
                     <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 1px" }}>{def.label}</p>
-                    {cat && <span style={{ background: cat.color+"15", color: cat.color, borderRadius: 10, padding: "1px 6px", fontSize: 11, fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 0.8 }}>{cat.label}</span>}
+                    {cat && <span style={{ background: cat.color+"15", color: cat.color, borderRadius: 10, padding: "1px 6px", fontSize: 13, fontWeight: 700 }}>{cat.label}</span>}
                   </div>
                 </div>
                 <p style={{ color: "rgba(245,240,232,0.65)", fontSize: 12, margin: 0, lineHeight: 1.5 }}>{def.description}</p>

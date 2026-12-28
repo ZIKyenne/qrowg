@@ -90,7 +90,7 @@ export default function OnboardingClient() {
         <div style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(8,8,8,0.72)", backdropFilter: "blur(4px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16 }}>
           <div style={{ width: 30, height: 30, border: "3px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} />
           <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>Création de votre page…</p>
-          <p style={{ color: MUT, fontSize: 12.5, margin: 0 }}>Page + blocs + QR + objectif</p>
+          <p style={{ color: MUT, fontSize: 13, margin: 0 }}>Page + blocs + QR + objectif</p>
         </div>
       )}
 
@@ -109,7 +109,7 @@ export default function OnboardingClient() {
 
         {/* En-tête */}
         <div style={{ textAlign: "center", maxWidth: 660, margin: "8px auto 30px" }}>
-          <p style={{ color: G, fontSize: 12, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", display: "inline-flex", alignItems: "center", gap: 7 }}>
+          <p style={{ color: G, fontSize: 13, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 7 }}>
             <Sparkles size={14} /> Création guidée{chosen ? " · étape 2/2" : ""}
           </p>
           <h1 style={{ color: INK, fontSize: "clamp(24px,4.6vw,38px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, margin: "12px 0 12px", textWrap: "balance" }}>
@@ -135,7 +135,7 @@ export default function OnboardingClient() {
                 <span className="ob-emoji" style={{ fontSize: 30, lineHeight: 1 }}>{o.emoji}</span>
                 <span style={{ color: INK, fontSize: 16.5, fontWeight: 700 }}>{o.label}</span>
                 <span style={{ color: MUT, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{o.desc}</span>
-                <span className="ob-cta" style={{ color: G, fontSize: 12.5, fontWeight: 700, marginTop: 2 }}>{o.cta} →</span>
+                <span className="ob-cta" style={{ color: G, fontSize: 13, fontWeight: 700, marginTop: 2 }}>{o.cta} →</span>
               </button>
             ))}
           </div>

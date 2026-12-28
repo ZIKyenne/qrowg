@@ -110,7 +110,7 @@ describe("aucun texte lu sous 11 px", () => {
 
   it("le pied de page et les surtitres de l'accueil sont à 11 px", () => {
     const home = lire("HomeClient.tsx")
-    expect(home).toContain(".fc-title { color:#C9A84C; font-size:11px;")
+    expect(home).toContain(".fc-title { color:#C9A84C; font-size:13px;")
     expect(home).not.toMatch(/font-size:\s*(8|9|10)(\.\d+)?px/)
   })
 })

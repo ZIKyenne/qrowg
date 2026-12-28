@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ usage: st
 }
 
 const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }
-const eyebrowCss: React.CSSProperties = { color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase" }
+const eyebrowCss: React.CSSProperties = { color: G, fontSize: 13, fontWeight: 600 }
 const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0 }
 
 function Cta({ label, sub, href = "/creer" }: { label: string; sub?: string; href?: string }) {

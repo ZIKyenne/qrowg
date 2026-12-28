@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 }
 
 const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }
-const eyebrowCss: React.CSSProperties = { color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", margin: 0 }
+const eyebrowCss: React.CSSProperties = { color: G, fontSize: 13, fontWeight: 600, margin: 0 }
 const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0 }
 
 const GESTES = [
@@ -114,7 +114,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14, maxWidth: 680, margin: "0 auto" }}>
             {[gratuit, etablissement].map(p => (
               <div key={p.id} style={card}>
-                <p style={{ color: G, fontSize: 13, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", margin: 0 }}>{p.label}</p>
+                <p style={{ color: G, fontSize: 13, fontWeight: 800, margin: 0 }}>{p.label}</p>
                 <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? "" : " / mois"}</span></p>
                 <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{p.description}</p>
               </div>

@@ -242,8 +242,7 @@ export function UseCasesSection() {
                 fontSize: 24,
               }}><Icone nom={uc.icon} taille={19} /></div>
               <div>
-                <p style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700,
-                  letterSpacing: 1.6, textTransform: "uppercase", margin: "0 0 4px" }}>{uc.label}</p>
+                <p style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, margin: "0 0 4px" }}>{uc.label}</p>
                 <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700,
                   margin: 0, lineHeight: 1.3 }}>{uc.title}</h3>
               </div>
@@ -287,8 +286,7 @@ export function UseCasesSection() {
 
           {/* Grille de blocs droite */}
           <div>
-            <p style={{ color: "var(--muted)", fontSize: 11,
-              letterSpacing: 1.6, textTransform: "uppercase", marginBottom: 16 }}>
+            <p style={{ color: "var(--muted)", fontSize: 13, marginBottom: 16 }}>
               Blocs inclus dans ce modèle
             </p>
             <div className="uc-blocks">

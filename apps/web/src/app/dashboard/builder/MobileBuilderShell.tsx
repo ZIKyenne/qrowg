@@ -243,10 +243,10 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
           <div style={{ padding: "0 14px 18px", display: "flex", flexDirection: "column", gap: 16 }}>
             {p.renderTheme
               ? p.renderTheme()
-              : <p style={{ margin: 0, fontSize: 12.5, color: MUTED }}>Le thème n'est pas disponible ici.</p>}
+              : <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Le thème n'est pas disponible ici.</p>}
             {p.renderTemplates && (
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 14 }}>
-                <p style={{ margin: "0 0 8px", fontSize: 11, textTransform: "uppercase", letterSpacing: 1.2, color: MUTED }}>Partir d'un modèle</p>
+                <p style={{ margin: "0 0 8px", fontSize: 13, color: MUTED }}>Partir d'un modèle</p>
                 {p.renderTemplates()}
               </div>
             )}
@@ -256,14 +256,14 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
         {effectiveSheet.open && effectiveSheet.tab === "publish" && (
           <div style={{ padding: "0 14px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4, padding: "10px 12px", borderRadius: 10, background: p.pageStatus === "published" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--ink, var(--ink))" }}>{p.pageStatus === "published" ? "Page en ligne" : "Brouillon (non publié)"}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))" }}>{p.pageStatus === "published" ? "Page en ligne" : "Brouillon (non publié)"}</span>
               {p.pageStatus === "published" && <span style={{ fontSize: 12, color: MUTED }}>{phraseEnLigne(p.enLigne)}</span>}
             </div>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
               {/* « 📦 9 blocs » retiré : du vocabulaire d'éditeur, pas une information pour publier. */}
-              {p.guest && <li style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>Pour la mettre en ligne, créez votre compte gratuit : votre page est reprise telle quelle.</li>}
-              {summary.warnings.map((w, i) => <li key={i} data-testid="publish-warning" style={{ fontSize: 12.5, color: "var(--warning)" }}>⚠ {w}</li>)}
-              {p.saveError && <li data-testid="publish-save-error" style={{ fontSize: 12.5, color: "var(--danger)" }}>⚠ Sauvegarde en erreur — réessayez avant de publier.</li>}
+              {p.guest && <li style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Pour la mettre en ligne, créez votre compte gratuit : votre page est reprise telle quelle.</li>}
+              {summary.warnings.map((w, i) => <li key={i} data-testid="publish-warning" style={{ fontSize: 13, color: "var(--warning)" }}>⚠ {w}</li>)}
+              {p.saveError && <li data-testid="publish-save-error" style={{ fontSize: 13, color: "var(--danger)" }}>⚠ Sauvegarde en erreur — réessayez avant de publier.</li>}
             </ul>
             <button type="button" data-testid="mobile-publish" disabled={!p.onPublish || p.publishing || p.saveError} onClick={() => p.onPublish?.()}
               style={{ minHeight: 48, borderRadius: 12, border: "none", background: "var(--accent)", color: "var(--ink-on-accent)", fontSize: 14, fontWeight: 700, cursor: p.onPublish && !p.publishing && !p.saveError ? "pointer" : "not-allowed", opacity: p.onPublish && !p.saveError ? 1 : 0.5 }}>

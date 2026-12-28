@@ -75,7 +75,6 @@ export default function CroissanceClient() {
   return (
     <div style={{ padding: "26px 0 60px" }}>
       <PageHeader
-        kicker="Outillage interne"
         title="Croissance"
         sub="Collez une liste d'établissements pour voir qui serait retenu, et pourquoi les autres ne le sont pas."
       />

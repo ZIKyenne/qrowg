@@ -326,7 +326,6 @@ export default function TemplatesPage() {
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{ padding: "22px 20px 0", maxWidth: LARGEUR_COLONNE, margin: "0 auto" }}>
         <PageHeader
-          kicker="Construire"
           title={fromEntry ? "Vos modèles sont prêts" : "Choisissez votre secteur"}
           gap={14}
           // Le titre de la galerie lisait la serif du produit (Lora) au-dessus
@@ -419,10 +418,10 @@ export default function TemplatesPage() {
               </div>
             )}
 
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", margin: "0 0 12px" }}>Secteur</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 12px" }}>Secteur</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 26 }}>{secteurChipEls}</div>
 
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", margin: "0 0 12px" }}>Plan</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 12px" }}>Plan</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{planChipEls}</div>
           </div>
       </MobileSheet>

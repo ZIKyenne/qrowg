@@ -37,7 +37,7 @@ export default function GuidesHub() {
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "24px 22px 80px" }}>
         <section style={{ textAlign: "center", maxWidth: 680, margin: "10px auto 40px" }}>
-          <p style={{ color: G, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase" }}>Guides</p>
+          <p style={{ color: G, fontSize: 13, fontWeight: 800 }}>Guides</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Tout comprendre sur les QR codes</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>Des guides clairs et honnêtes pour créer, imprimer et piloter vos QR codes — du choix statique/dynamique au suivi des scans.</p>
         </section>
@@ -45,7 +45,7 @@ export default function GuidesHub() {
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14 }}>
           {items.map(g => (
             <Link key={g.slug} href={`/guides/${g.slug}`} style={{ textDecoration: "none", display: "block", background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }}>
-              <p style={{ color: G, fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 10px", display: "inline-flex", alignItems: "center", gap: 6 }}><Icone nom={g.emoji} taille={13} couleur={G} />{g.category}</p>
+              <p style={{ color: G, fontSize: 13, fontWeight: 800, margin: "0 0 10px", display: "inline-flex", alignItems: "center", gap: 6 }}><Icone nom={g.emoji} taille={13} couleur={G} />{g.category}</p>
               <p style={{ color: INK, fontSize: 17, fontWeight: 800, margin: "0 0 8px", lineHeight: 1.25 }}>{g.h1}</p>
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{g.tldr.length > 130 ? g.tldr.slice(0, 128).trimEnd() + "…" : g.tldr}</p>
               <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "12px 0 0" }}>Lire le guide →</p>

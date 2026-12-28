@@ -183,7 +183,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
             <div>
-              <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 2px" }}>{k.label}</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: "0 0 2px" }}>{k.label}</p>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>{k.value}</p>
             </div>
           </div>
@@ -201,12 +201,12 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
 
           {/* Tableau pays */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px" }}>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Par pays
             </p>
             <div className="az-ligne3" style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, padding: "0 6px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
               {["Pays", "Vues", "Scans", ""].map((h, i) => (
-                <span key={i} className={i === 3 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+                <span key={i} className={i === 3 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
               ))}
             </div>
             {byCountry.slice(0, 12).map((row, i) => (
@@ -230,7 +230,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
 
           {/* Top villes */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 10px" }}>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Top villes (scans QR)
             </p>
             {byCity.length === 0 ? (

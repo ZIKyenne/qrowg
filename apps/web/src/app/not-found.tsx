@@ -67,8 +67,8 @@ function QR404() {
           ))}
         </div>
         <p style={{
-          color: G, fontSize: 11, letterSpacing: 2.5,
-          fontWeight: 700, textTransform: "uppercase",
+          color: G, fontSize: 13,
+          fontWeight: 700,
         }}>QROWG.COM</p>
       </div>
       {/* Badge 404 */}
@@ -141,7 +141,7 @@ export default function NotFound() {
         </div>
 
         {/* Texte */}
-        <p style={{ color: G, fontSize: 11, letterSpacing: 3, textTransform: "uppercase", fontWeight: 700, marginBottom: 14 }} className="au2">
+        <p style={{ color: G, fontSize: 13, fontWeight: 700, marginBottom: 14 }} className="au2">
           Erreur 404
         </p>
         <h1 style={{
@@ -173,7 +173,7 @@ export default function NotFound() {
 
         {/* Liens rapides */}
         <div className="au5">
-          <p style={{ color: MUT.replace("0.8","0.45"), fontSize: 11, letterSpacing: 2, textTransform: "uppercase", fontWeight: 600, marginBottom: 14 }}>
+          <p style={{ color: MUT.replace("0.8","0.45"), fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
             Liens rapides
           </p>
           <div className="ql-grid">

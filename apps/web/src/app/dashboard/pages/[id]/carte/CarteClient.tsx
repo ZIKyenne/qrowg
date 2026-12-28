@@ -208,7 +208,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
     actions={{ annoncer: (d, f) => actions.fermer(page.id, d, f), rouvrir: () => actions.rouvrir(page.id) }} />
   return (
     <div style={{ maxWidth: 640, margin: "0 auto", padding: "16px 16px 130px" }}>
-      <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} kicker="Ma carte" title={page.title || page.slug}
+      <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} title={page.title || page.slug}
         sub={mode === "dispo"
           ? enLigne ? "Touchez un produit pour l'indiquer épuisé. Vos clients le voient aussitôt, sans republier."
             : "Vérifiez vos produits et vos prix, puis publiez votre page."
@@ -278,7 +278,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {visibles.map((r, k) => (
               <section key={`${r.blocId}-${k}`} className="qd-carte" aria-label={r.titre} style={{ overflow: "hidden" }}>
-                <h2 style={{ margin: 0, padding: "12px 16px 8px", fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", color: MUTED, fontWeight: 700 }}>{r.titre}</h2>
+                <h2 style={{ margin: 0, padding: "12px 16px 8px", fontSize: 13, color: MUTED, fontWeight: 700 }}>{r.titre}</h2>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {r.plats.map((p, i) => {
                     const cle = `${r.blocId}/${cleDuPlat(p.identite)}`

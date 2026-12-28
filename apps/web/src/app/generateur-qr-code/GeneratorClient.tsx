@@ -190,7 +190,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
   // colonne de réglages défile dans son cadre ; à droite, l'aperçu, UN diagnostic et la
   // barre PNG/SVG restent visibles. Les réglages sont rangés Style · Couleurs · Logo ·
   // Avancé, et le choix statique / dynamique se fait avant tout le reste.
-  const secTitle: React.CSSProperties = { color: MUT, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 10px" }
+  const secTitle: React.CSSProperties = { color: MUT, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }
   const section = (titre: string, sous: string, contenu: React.ReactNode) => (
     <section className="gen-sec" aria-label={titre} style={{ padding: "14px 18px 16px" }}>
       <p style={{ ...secTitle, margin: "0 0 2px" }}>{titre}</p>

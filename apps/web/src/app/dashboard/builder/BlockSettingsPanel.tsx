@@ -195,7 +195,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
         {/* ZONE DANGEREUSE (§19) — mode avancé, section avancée ou toujours en bas */}
         {mode === "advanced" && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-            <p style={{ margin: "0 0 10px", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: MUTED }}>Actions du bloc</p>
+            <p style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 700, color: MUTED }}>Actions du bloc</p>
             <BlockContextToolbar block={block} index={index} total={total} mobile={mobile} handlers={handlers}
               only={["duplicate", "toggleVisible", "toggleLock", "toggleDraft", "reset"]} />
             {props.onDelete && (
@@ -205,7 +205,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
                   aria-label="Supprimer le bloc"
                   onMouseEnter={e => { if (!block.locked) e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 12%, transparent)" }}
                   onMouseLeave={e => { e.currentTarget.style.background = "transparent" }}
-                  style={{ width: "100%", minHeight: mobile ? 46 : 38, borderRadius: BUILDER_UI.radius.sm, border: "1px solid color-mix(in srgb, var(--danger) 26%, transparent)", background: "transparent", color: "var(--danger)", fontSize: 12.5, fontWeight: 700, cursor: block.locked ? "not-allowed" : "pointer", opacity: block.locked ? 0.5 : 1, transition: BUILDER_UI.transition }}>
+                  style={{ width: "100%", minHeight: mobile ? 46 : 38, borderRadius: BUILDER_UI.radius.sm, border: "1px solid color-mix(in srgb, var(--danger) 26%, transparent)", background: "transparent", color: "var(--danger)", fontSize: 13, fontWeight: 700, cursor: block.locked ? "not-allowed" : "pointer", opacity: block.locked ? 0.5 : 1, transition: BUILDER_UI.transition }}>
                   🗑 Supprimer ce bloc
                 </button>
               </div>
@@ -222,7 +222,7 @@ function LegacyNote() {
 }
 
 const btn = (tone?: "accent"): React.CSSProperties => ({
-  padding: "9px 14px", borderRadius: 9, fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+  padding: "9px 14px", borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: "pointer",
   border: tone === "accent" ? "none" : "1px solid rgba(255,255,255,0.12)",
   background: tone === "accent" ? "var(--accent)" : "rgba(255,255,255,0.04)",
   color: tone === "accent" ? "#080808" : "var(--ink, #F5F0E8)",

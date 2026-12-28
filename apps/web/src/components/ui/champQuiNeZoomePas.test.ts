@@ -268,7 +268,7 @@ export function champsFaitsMain() {
 const PLAFONDS: Record<Zone, number> = {
   "site public": 27,   // 28 → 27 : « Nom complet » retiré de l'inscription (2 champs, 23 nov.)
   "page publiée": 10,
-  dashboard: 127,   // 137 → 127 : l'ancien studio QR, supprimé le 18 nov., en portait dix
+  dashboard: 126,   // 137 → 127 : l'ancien studio QR, supprimé le 18 nov., en portait dix ; 126 : champs groupés de l'assistant passés à .ui-input (28 déc.)
   composants: 1,
   "banc d'essai": 1,
 }

@@ -355,7 +355,7 @@ export default function TemplatePreviewModal({
 
           {/* Description + accroche (l'accroche a quitté la carte de la galerie : elle vit ici) */}
           <p style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.7 }}>{template.description}</p>
-          {template.highlight && <p style={{ color: "#F5F0E8", fontSize: 12.5, margin: "-6px 0 0", fontWeight: 500 }}>{template.highlight}</p>}
+          {template.highlight && <p style={{ color: "#F5F0E8", fontSize: 13, margin: "-6px 0 0", fontWeight: 500 }}>{template.highlight}</p>}
 
           {/* Stats */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -375,7 +375,7 @@ export default function TemplatePreviewModal({
 
           {/* Liste des blocs */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 10px" }}>Blocs du modèle</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>Blocs du modèle</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 5, maxHeight: 220, overflowY: "auto", scrollbarWidth: "none" }}>
             {(canUse ? blocks : blocks.slice(0, 3)).map((block, i) => {
                 const def = catalogue?.[block.type]
@@ -406,7 +406,7 @@ export default function TemplatePreviewModal({
 
           {/* Aperçu couleurs thème */}
           <div>
-            <p style={{ color: MUTED, fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 8px" }}>Palette de couleurs</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 8px" }}>Palette de couleurs</p>
             <div style={{ display: "flex", gap: 6 }}>
               {[
                 // Les couleurs du thème du modèle — le « Texte » était un crème écrit

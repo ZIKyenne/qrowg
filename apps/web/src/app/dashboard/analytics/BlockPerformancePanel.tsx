@@ -232,7 +232,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
             <div>
-              <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 1, margin: "0 0 2px" }}>{k.label}</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: "0 0 2px" }}>{k.label}</p>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>{k.value}</p>
             </div>
           </div>
@@ -272,7 +272,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 14 }}>
             <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
               {["#", "Bloc", "Sur la page", "Clics", "Taux", ""].map((h, i) => (
-                <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{h}</span>
+                <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
               ))}
             </div>
             {sorted.slice(0, 8).map((row, i) => (

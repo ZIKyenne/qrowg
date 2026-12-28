@@ -149,7 +149,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
 
   return (
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(20px,4vw,40px) clamp(16px,4vw,28px)", fontFamily: "DM Sans, sans-serif" }}>
-      <PageHeader kicker="Espace" title="Équipe" gap={28}
+      <PageHeader title="Équipe" gap={28}
         sub={<>Invitez des collaborateurs à gérer vos pages et QR codes. <strong style={{ color: "var(--ink)" }}>Éditeur</strong> : modifie ; <strong style={{ color: "var(--ink)" }}>Administrateur</strong> : gère aussi les membres.</>} />
 
       {loading ? (
@@ -199,7 +199,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
           <div style={card}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6, gap: 10, flexWrap: "wrap" }}>
               <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: 0 }}>
-                Membres{data.teamLimit ? <span style={{ color: "var(--muted)", fontWeight: 600, marginLeft: 8, fontSize: 12.5 }}>{data.seatsUsed} sur {data.teamLimit} places</span> : null}
+                Membres{data.teamLimit ? <span style={{ color: "var(--muted)", fontWeight: 600, marginLeft: 8, fontSize: 13 }}>{data.seatsUsed} sur {data.teamLimit} places</span> : null}
               </p>
               {data.myRole && data.myRole !== "owner" && (
                 <button type="button" onClick={leaveTeam} className="da-btn-danger da-btn-danger--sm"><LogOut size={13} /> Quitter l'équipe</button>
@@ -209,7 +209,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             <div style={rowStyle}>
               <div style={quiStyle}>
                 <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{data.owner.name || data.owner.email || "Propriétaire"}{data.myRole === "owner" ? " · vous" : ""}</div>
-                {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 12.5, overflowWrap: "anywhere" }}>{data.owner.email}</div>}
+                {data.owner.name && <div style={{ color: "var(--muted)", fontSize: 13, overflowWrap: "anywhere" }}>{data.owner.email}</div>}
               </div>
               <RoleBadge role="owner" />
             </div>
@@ -220,11 +220,11 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                 <div key={m.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
                   <div style={quiStyle}>
                     <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{label}</div>
-                    {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 12.5, overflowWrap: "anywhere" }}>{m.profiles.email}</div>}
+                    {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 13, overflowWrap: "anywhere" }}>{m.profiles.email}</div>}
                   </div>
                   {canManage && (m.role === "editor" || m.role === "admin") ? (
                     <select aria-label={`Rôle de ${m.profiles?.full_name || m.profiles?.email || "ce membre"}`} value={m.role} onChange={e => changeRole(m.id, e.target.value as "editor" | "admin")}
-                      style={{ minHeight: "var(--cible-pouce)", padding: "0 10px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.14)", background: "#0A0908", color: "var(--ink)", fontSize: 12.5, cursor: "pointer" }}>
+                      style={{ minHeight: "var(--cible-pouce)", padding: "0 10px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.14)", background: "#0A0908", color: "var(--ink)", fontSize: 13, cursor: "pointer" }}>
                       <option value="editor">Éditeur</option>
                       <option value="admin">Administrateur</option>
                     </select>
@@ -245,7 +245,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
             <div style={card}>
               <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: "0 0 6px" }}>Invitations en attente</p>
               {phraseSiegesMorts(data.invitationsExpirees ?? 0) && (
-                <p style={{ color: "var(--muted)", fontSize: 12.5, margin: "0 0 8px", lineHeight: 1.5 }}>{phraseSiegesMorts(data.invitationsExpirees ?? 0)}</p>
+                <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 8px", lineHeight: 1.5 }}>{phraseSiegesMorts(data.invitationsExpirees ?? 0)}</p>
               )}
               {data.invitations.map(inv => {
                 const etat = etatInvitation(inv)

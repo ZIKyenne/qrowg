@@ -36,7 +36,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 16 }}>
       <QRFinder size={12} color="rgba(201,168,76,0.62)" />
-      <span style={{ color: "#C9A84C", fontSize: 11, letterSpacing: 3.5, textTransform: "uppercase", fontWeight: 600 }}>{children}</span>
+      <span style={{ color: "#C9A84C", fontSize: 13, fontWeight: 600 }}>{children}</span>
     </div>
   )
 }

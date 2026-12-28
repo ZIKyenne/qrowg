@@ -226,8 +226,7 @@ function TemplateCard({ tpl, i, visible }: { tpl: typeof TEMPLATE_DATA[number]; 
           <h3 style={{ color: "#F5F0E8", fontSize: 14, fontWeight: 700, margin: "0 0 2px" }}>
             {tpl.name}
           </h3>
-          <span style={{ color: tpl.accent, fontSize: 11, fontWeight: 600,
-            letterSpacing: 1.2, textTransform: "uppercase" }}>
+          <span style={{ color: tpl.accent, fontSize: 13, fontWeight: 600 }}>
             {tpl.category}
           </span>
         </div>

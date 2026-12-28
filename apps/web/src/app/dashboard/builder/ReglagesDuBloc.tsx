@@ -47,7 +47,7 @@ export function ReglagesDuBloc({
   const set = (k: string, v: string) => updateBlock(selectedBlock.id, k, v)
   const selStyle: React.CSSProperties = { width: "100%", background: "rgba(255,255,255,0.04)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, color: "var(--ink)", fontSize: 13, padding: "8px 9px", cursor: "pointer" }
   const labelStyle: React.CSSProperties = { color: MUTED, fontSize: 12, display: "block", marginBottom: 4, fontWeight: 500 }
-  const secTitle: React.CSSProperties = { color: MUTED, fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", margin: "0 0 9px" }
+  const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 9px" }
   // Helpers appelés en ligne (sel/toggle) au lieu de composants JSX — évite un remontage à chaque rendu.
   const sel = (k: string, label: string, options: string[], def: string) => (
     <div>
@@ -207,7 +207,7 @@ export function ReglagesDuBloc({
       {/* RÉGLAGES AVANCÉS — repliés par défaut (maquette), sous chaque onglet : visibilité, nom interne, actions */}
       <div style={{ marginTop: 18, borderTop: "1px solid var(--line)", paddingTop: 10 }}>
         <button type="button" onClick={() => setAvanceOuvert(v => !v)} aria-expanded={avanceOuvert} aria-controls="reglages-avances-bloc"
-          style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 44, padding: "0 12px", border: "1px solid var(--line-strong)", borderRadius: 9, background: "var(--surface-2)", color: "var(--ink)", fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>
+          style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 44, padding: "0 12px", border: "1px solid var(--line-strong)", borderRadius: 9, background: "var(--surface-2)", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Settings size={14} aria-hidden="true" /> Réglages avancés</span>
           <ChevronDown size={14} aria-hidden="true" style={{ transform: avanceOuvert ? "rotate(180deg)" : "none", transition: "transform .18s" }} />
         </button>

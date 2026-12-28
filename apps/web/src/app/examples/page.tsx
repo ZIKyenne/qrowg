@@ -130,7 +130,7 @@ export default function ExamplesPage() {
         {/* Titre */}
         <section className="ex-hero" style={{ padding: "126px 48px 44px", textAlign: "center" }}>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
-            <p style={{ color: G, fontSize: 12, fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", margin: "0 0 14px" }}>
+            <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 14px" }}>
               Exemples
             </p>
             <h1 style={{

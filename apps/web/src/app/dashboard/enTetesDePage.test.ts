@@ -4,7 +4,7 @@ import { join } from "node:path"
 
 // 8 septembre : douze écrans, douze en-têtes (titres de 22 à 44 px, centrés ou
 // non, pastilles à paillettes, icônes dans des tuiles dégradées). Un seul
-// composant désormais : PageHeader (kicker · titre 22 px · sous-titre · actions
+// composant désormais : PageHeader (titre 24 px · sous-titre · actions
 // à droite). Ce test empêche un écran de refaire son en-tête à sa façon.
 
 const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
@@ -28,22 +28,19 @@ describe("en-têtes de page", () => {
   it("le profil garde son h1 (à côté de l'avatar) mais à la même taille que les autres", () => {
     const src = lire("profile/page.tsx")
     const h1 = src.match(/<h1 style=\{\{[^}]*\}\}/)?.[0] ?? ""
-    expect(h1).toContain("fontSize: 22")
+    expect(h1).toContain("fontSize: 24")
     expect(h1).not.toContain("Fraunces")
   })
 
-  it("PageHeader : kicker discret, titre 22 px aligné à gauche, sous-titre en une phrase", () => {
+  it("PageHeader : pas de surtitre en majuscules, titre 24 px dans la police du corps, aligné à gauche", () => {
+    // 28 décembre : le surtitre en majuscules espacées (« CONSTRUIRE »,
+    // « ESPACE »…) répétait le menu et signait une interface « générée » ; il
+    // est retiré, et le titre quitte la serif pour la police de l'application.
     const src = readFileSync(join(__dirname, "../../components/ui/PageHeader.tsx"), "utf8")
-    // Le surtitre est passé de 10,5 à 11,5 px sur --muted (règle « rien sous 11 px »).
-    // Cette garde citait « fontSize: 11.5 ». Le lot v194 a aligné les tailles
-    // sur une échelle ; épingler la valeur exacte interdisait l'alignement.
-    // Recalée sur ce qui fait un kicker, et sur le plancher de 11 px.
-    const k = src.match(/fontSize: (\d+(?:\.\d+)?), letterSpacing: "\.18em", textTransform: "uppercase", color: "var\(--muted\)"/)
-    expect(k, "le surtitre n'a plus sa forme de kicker").not.toBeNull()
-    const kpx = Number(k![1])
-    expect(kpx, `surtitre à ${kpx}px`).toBeGreaterThanOrEqual(11)
-    expect(kpx, `surtitre à ${kpx}px : ce n'est plus un surtitre`).toBeLessThanOrEqual(13)
-    expect(src).toMatch(/<h1 style=\{\{[^}]*fontSize: 22/)
+    expect(src).not.toContain("kicker")
+    expect(src).not.toContain('textTransform: "uppercase"')
+    expect(src).toMatch(/<h1 style=\{\{[^}]*fontSize: 24/)
+    expect(src).not.toContain("police-titre")
     expect(src).not.toContain("textAlign")
     expect(src).not.toContain("Fraunces")
   })

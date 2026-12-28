@@ -21,7 +21,7 @@ const BOR = "rgba(201,168,76,0.18)"
 // qui ressemblait à un filtre cliquable.
 function Chip({ label }: { label: string }) {
   return (
-    <span style={{ display: "inline-block", color: G, fontSize: 11, fontWeight: 700, letterSpacing: 2.5, textTransform: "uppercase" }}>
+    <span style={{ display: "inline-block", color: G, fontSize: 13, fontWeight: 700 }}>
       {label}
     </span>
   )
@@ -100,13 +100,13 @@ function BuilderMockupSvg() {
         <div style={{
           marginLeft: "auto", padding: "3px 10px", borderRadius: 6,
           background: "rgba(201,168,76,0.12)", border: "1px solid rgba(201,168,76,0.25)",
-          fontSize: 11, color: G, fontWeight: 700,
-        }}>PUBLIER</div>
+          fontSize: 13, color: G, fontWeight: 600,
+        }}>Publier</div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "112px 1fr 92px", gap: 10 }}>
         {/* Blocs */}
         <div style={{ background: "rgba(255,255,255,0.025)", borderRadius: 12, padding: "10px 8px", display: "flex", flexDirection: "column", gap: 6 }}>
-          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", marginBottom: 4 }}>Blocs</p>
+          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 13, marginBottom: 4 }}>Blocs</p>
           {BLOCKS.map(b => (
             <div key={b.label} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", borderRadius: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
               <Icone nom={b.icon} taille={14} />
@@ -132,7 +132,7 @@ function BuilderMockupSvg() {
         </div>
         {/* Preview */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" }}>Aperçu</p>
+          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 13 }}>Aperçu</p>
           <div style={{ width: 60, border: "2px solid rgba(201,168,76,0.25)", borderRadius: 14, padding: "8px 5px", background: "rgba(8,8,8,0.8)" }}>
             <div style={{ width: 18, height: 3, borderRadius: 2, background: "rgba(255,255,255,0.1)", margin: "0 auto 6px" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "center" }}>

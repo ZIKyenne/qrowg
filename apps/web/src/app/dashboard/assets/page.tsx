@@ -125,7 +125,7 @@ export default function AssetsPage() {
           <p style={{ color: G, fontSize: 15, fontWeight: 700, margin: 0 }}>Déposez vos fichiers pour les importer</p>
         </div>
       )}
-      <PageHeader kicker="Construire" title="Médias" gap={20}
+      <PageHeader title="Médias" gap={20}
         sub={<>Toutes vos images et fichiers, réutilisables sur toutes vos pages. {total > 0 ? `${total} média${total > 1 ? "s" : ""}.` : ""}</>}
         actions={<div style={{ position: "relative" }}>
           <label className="da-btn-primary da-btn-primary--sm" aria-disabled={uploading || busy} style={{ pointerEvents: uploading || busy ? "none" : "auto", cursor: "pointer" }}>
@@ -142,7 +142,7 @@ export default function AssetsPage() {
         <div role="alert" style={{ marginBottom: 16, padding: "10px 14px", borderRadius: 12, background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.28)", display: "flex", gap: 10, alignItems: "flex-start" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ margin: 0, color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{importErreurs.length > 1 ? `${importErreurs.length} fichiers n'ont pas été importés` : "Un fichier n'a pas été importé"}</p>
-            {importErreurs.map((m, i) => <p key={i} style={{ margin: "4px 0 0", color: "#E8B4B4", fontSize: 12.5, lineHeight: 1.45, overflowWrap: "anywhere" }}>{m}</p>)}
+            {importErreurs.map((m, i) => <p key={i} style={{ margin: "4px 0 0", color: "#E8B4B4", fontSize: 13, lineHeight: 1.45, overflowWrap: "anywhere" }}>{m}</p>)}
           </div>
           <button type="button" onClick={() => setImportErreurs([])} aria-label="Fermer" style={{ width: 40, height: 40, flexShrink: 0, background: "none", border: "none", color: MUTED, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -10px -8px 0" }}><X size={16} /></button>
         </div>

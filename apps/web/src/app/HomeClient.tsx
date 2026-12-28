@@ -172,7 +172,7 @@ function QRMockup() {
             )
           })}
         </div>
-        <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: 4, textTransform: "uppercase", position: "relative", zIndex: 1, fontWeight: 600 }}>QROWG.COM</p>
+        <p style={{ color: "#C9A84C", fontSize: 13, position: "relative", zIndex: 1, fontWeight: 600 }}>QROWG.COM</p>
       </div>
       </div>
     </div>
@@ -556,7 +556,7 @@ export default function HomeClient() {
       <footer style={{ borderTop:"1px solid rgba(201,168,76,0.1)", position:"relative", zIndex:2 }} aria-label="Pied de page">
         <style>{`
           .fg { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:36px; padding:44px 48px 40px; }
-          .fc-title { color:#C9A84C; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:700; margin-bottom:18px; }
+          .fc-title { color:#C9A84C; font-size:13px; font-weight:600; margin-bottom:18px; }
           .fl { display:flex; align-items:center; min-height:var(--cible-pouce); color:var(--muted); text-decoration:none; font-size:14px; line-height:1.4; transition:color 0.2s; }
           .fl:hover { color:#F5F0E8; }
           .fl:focus-visible { outline:2px solid rgba(201,168,76,0.5); outline-offset:3px; border-radius:4px; }
