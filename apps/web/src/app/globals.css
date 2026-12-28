@@ -1501,10 +1501,6 @@ img, video, canvas { max-width: 100%; }
 .definitions-chevron { transition: transform .2s ease; }
 .definitions-volet[open] .definitions-chevron { transform: rotate(90deg); }
 
-/* En-tête public au téléphone : ce qui ne tient pas sur 390 px se retire. */
-/* `.qf-entete .entete-large` : `.qf-entete a { display: flex }` l'emportait sur une
-   classe seule — le lien restait affiché (mesuré le 19 nov.). */
-@media (max-width: 620px) { .entete-large, .qf-entete .entete-large { display: none; } }
 
 /* Carte illustrée (lot fast-food, 18 nov.) : le champ de recherche et les boutons
    de la carte d'un commerçant. Ils rendent SA page : les couleurs viennent de son

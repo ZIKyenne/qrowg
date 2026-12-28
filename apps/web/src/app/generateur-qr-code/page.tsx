@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
+import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
-import Link from "next/link"
 import QrowgLogo from "@/components/QrowgLogo"
 import { serializeJsonLd } from "@/lib/jsonLd"
 import { createServerSupabaseClient } from "@/lib/supabase/server"
@@ -74,13 +74,7 @@ export default async function GeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbLd) }} />
 
-      <header className="qf-entete" style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "18px clamp(13px,4vw,22px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-        <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none" }}><QrowgLogo size={22} /></Link>
-        <div style={{ display: "flex", alignItems: "center", gap: "clamp(11px,2.6vw,14px)" }}>
-          <Link href="/auth/login" style={{ color: MUT, textDecoration: "none", fontSize: "clamp(12px,3.2vw,13px)", fontWeight: 600, whiteSpace: "nowrap" }}>Connexion</Link>
-          <ButtonLink href={creerUrl()} variant="secondary" size="sm">Composer ma page</ButtonLink>
-        </div>
-      </header>
+      <EnTeteSite page="autre" reserve />
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 980, margin: "0 auto", padding: "18px 22px 80px" }}>
         <FilDAriane marge={18} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Générateur de QR code gratuit" }]} />

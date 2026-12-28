@@ -7,8 +7,7 @@ import { Check, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, GROUPES_PERKS, type PlanId } from "@/lib/plans"
 import { fmtEuros, economieAnnuelle, remisePourcent, remiseMaxPourcent } from "@/lib/tarifs"
-import QrowgLogo from "@/components/QrowgLogo"
-import { creerUrl } from "../creer/entry"
+import EnTeteSite from "@/components/EnTeteSite"
 import { perksAffichables } from "../promessesTenues"
 import { GENERATION_IA_ACTIVE } from "@/lib/generationIa"
 import { useAccent } from "@/lib/useAccent"
@@ -201,17 +200,7 @@ export default function UpgradePage() {
         {/* Revue du 9 septembre : un visiteur sans compte arrive ici depuis le site — il reçoit la
             navigation publique, pas « Retour au tableau de bord ». Le connecté garde son retour. */}
         {signedIn === false ? (
-          <header className="qf-entete" style={{ paddingTop: 18, marginBottom: 36, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-            <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none" }}><QrowgLogo size={22} /></Link>
-            <nav aria-label="Navigation" style={{ display: "flex", alignItems: "center", gap: "clamp(11px,2.6vw,14px)" }}>
-              {/* Au téléphone (< 620 px), l'en-tête débordait : « Composer » coupé au
-                  bord (relevé du 19 nov., invisible jusque-là — voir pageQuiSeCompose).
-                  Même règle que le générateur : l'essentiel, plus court. */}
-              <Link href="/features" className="entete-large" style={{ color: MUTED, textDecoration: "none", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Fonctionnalités</Link>
-              <Link href="/auth/login" style={{ color: MUTED, textDecoration: "none", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Connexion</Link>
-              <ButtonLink href={creerUrl()} size="sm">Composer ma page</ButtonLink>
-            </nav>
-          </header>
+          <div style={{ marginBottom: 36 }}><EnTeteSite page="autre" reserve /></div>
         ) : (
           <div style={{ paddingTop: 32, marginBottom: 40 }}>
             {/* 17 px de haut mesurés : le seul chemin de retour de la page, et il

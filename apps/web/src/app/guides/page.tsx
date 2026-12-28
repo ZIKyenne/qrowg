@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ButtonLink } from "@/components/ui/Button"
+import EnTeteSite from "@/components/EnTeteSite"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import Link from "next/link"
 import QrowgLogo from "@/components/QrowgLogo"
@@ -30,10 +30,7 @@ export default function GuidesHub() {
     <div style={{ position: "relative", minHeight: "100dvh", background: BG, color: INK, fontFamily: "'DM Sans',system-ui,sans-serif", overflowX: "hidden" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(listLd) }} />
 
-      <header className="qf-entete" style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "18px 22px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none" }}><QrowgLogo size={22} /></Link>
-        <ButtonLink href="/generateur-qr-code" variant="secondary" size="sm">Générateur gratuit</ButtonLink>
-      </header>
+      <EnTeteSite page="autre" reserve />
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "24px 22px 80px" }}>
         <section style={{ textAlign: "center", maxWidth: 680, margin: "10px auto 40px" }}>

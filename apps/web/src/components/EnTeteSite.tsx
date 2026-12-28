@@ -39,7 +39,16 @@ const NAV_LINKS: { label: string; id: string; href?: string }[] = [
   { label: "FAQ",             id: "faq"       },
 ]
 
-export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "features" | "autre" }) {
+// v955 : le MÊME en-tête sur toutes les pages publiques (guides, outils,
+// générateurs, usages, offres…). Chacune avait le sien — un seul bouton ici,
+// deux là, jamais les mêmes : on ne retrouvait pas le menu d'une page à l'autre.
+// `cta` garde l'appel propre à une page (« Créer ma carte » sur la page bars) ;
+// `reserve` pose sous l'en-tête fixe la hauteur qu'il occupe.
+export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
+  page?: "accueil" | "features" | "autre"
+  cta?: { href: string; label: string }
+  reserve?: boolean
+}) {
   const accueil = page === "accueil"
   const hrefDe = (id: string) => {
     const lien = NAV_LINKS.find(l => l.id === id)
@@ -88,6 +97,7 @@ export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "f
   }, [menuOpen])
   return (
     <>
+      {reserve && <div aria-hidden style={{ height: "calc(68px + env(safe-area-inset-top))" }} />}
       <style>{`
         .nl::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:1.5px;
           background:var(--accent);transform:scaleX(0);
@@ -137,7 +147,8 @@ export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "f
           ) : (<>
             <Link href="/auth/login" className="nl"
               style={{color:"var(--muted)",textDecoration:"none",fontSize:14,position:"relative",paddingBottom:2,transition:"color 0.2s"}}>Connexion</Link>
-            <ButtonLink href="/creer" className="nct" size="sm">Composer ma page</ButtonLink>
+            {cta ? <ButtonLink href={cta.href} className="nct" size="sm">{cta.label}</ButtonLink>
+              : <ButtonLink href="/creer" className="nct" size="sm">Composer ma page</ButtonLink>}
           </>)}
         </div>
         {/* Burger — sibling direct de <nav> (hors .dNav, sinon masqué par display:none parent en mobile) */}
@@ -174,7 +185,8 @@ export default function EnTeteSite({ page = "accueil" }: { page?: "accueil" | "f
               <ButtonLink href="/dashboard" onClick={()=>setMenuOpen(false)} size="lg" fullWidth>Mon espace →</ButtonLink>
             ) : (<>
               <ButtonLink href="/auth/login" onClick={()=>setMenuOpen(false)} variant="ghost" size="lg" fullWidth>Connexion</ButtonLink>
-              <ButtonLink href="/creer" onClick={()=>setMenuOpen(false)} size="lg" fullWidth>Composer ma page →</ButtonLink>
+              {cta ? <ButtonLink href={cta.href} onClick={()=>setMenuOpen(false)} size="lg" fullWidth>{cta.label}</ButtonLink>
+                : <ButtonLink href="/creer" onClick={()=>setMenuOpen(false)} size="lg" fullWidth>Composer ma page</ButtonLink>}
             </>)}
           </div>
         </div>

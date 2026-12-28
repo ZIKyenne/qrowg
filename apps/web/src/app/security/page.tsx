@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { ButtonLink } from "@/components/ui/Button"
+import EnTeteSite from "@/components/EnTeteSite"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import { phraseHebergement } from "@/lib/editeur"
 import Link from "next/link"
@@ -7,7 +7,6 @@ import QrowgLogo from "@/components/QrowgLogo"
 import { serializeJsonLd } from "@/lib/jsonLd"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-import { creerUrl } from "../creer/entry"
 import { ogFor } from "@/lib/seoMeta"
 import { REVISIONS, enFrancais } from "@/lib/datesContenu"
 import { FilDAriane } from "@/components/FilDAriane"
@@ -81,13 +80,7 @@ export default function SecurityPage() {
     <div style={{ position: "relative", minHeight: "100dvh", background: BG, color: INK, fontFamily: "'DM Sans',system-ui,sans-serif", overflowX: "hidden" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgLd) }} />
 
-      <header className="qf-entete" style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "18px clamp(13px,4vw,22px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-        <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none" }}><QrowgLogo size={22} /></Link>
-        <div style={{ display: "flex", alignItems: "center", gap: "clamp(11px,2.6vw,14px)" }}>
-          <Link href="/auth/login" style={{ color: MUT, textDecoration: "none", fontSize: "clamp(12px,3.2vw,13px)", fontWeight: 600, whiteSpace: "nowrap" }}>Connexion</Link>
-          <ButtonLink href={creerUrl()} variant="secondary" size="sm">Composer ma page</ButtonLink>
-        </div>
-      </header>
+      <EnTeteSite page="autre" reserve />
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 820, margin: "0 auto", padding: "24px 22px 80px" }}>
         <FilDAriane marge={20} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Sécurité" }]} />

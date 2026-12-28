@@ -94,7 +94,9 @@ describe("les portes d'entrée mènent à l'essai", () => {
       "app/generateur-qr-code/page.tsx",
       "app/generateur-qr-code-wifi/page.tsx",
     ]) {
-      const s = read(f)
+      // v955 : ces pages montent l'en-tête commun ; c'est lui qui porte les deux portes.
+      const s0 = read(f)
+      const s = s0.includes("<EnTeteSite") ? read("components/EnTeteSite.tsx") : s0
       expect(s, `${f} : pas de bouton vers l'essai`).toContain("Composer ma page")
       expect(s, `${f} : personne ne peut se reconnecter`).toContain('href="/auth/login"')
     }

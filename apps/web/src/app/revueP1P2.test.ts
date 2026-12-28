@@ -14,7 +14,7 @@ describe("tarification", () => {
   it("un visiteur sans compte reçoit la navigation publique, un connecté son retour au tableau de bord", () => {
     expect(up).toContain("setSignedIn(!!user)")
     expect(up).toContain("{signedIn === false ? (")
-    expect(up).toContain('<Link href="/" aria-label="QRowg — accueil"')
+    expect(up).toContain('<EnTeteSite page="autre" reserve />')
     expect(up).toContain("Retour au tableau de bord")
     expect(up).not.toContain("Retour au dashboard")
     // et personne ne lui dit que le plan Gratuit est « actuel » : il n'a pas de plan.
