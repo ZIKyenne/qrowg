@@ -14,7 +14,7 @@
 import { useMemo, useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
-import QrowgLogo from "@/components/QrowgLogo"
+import EnTeteSite from "@/components/EnTeteSite"
 // Un seul catalogue de modèles, le même que la galerie et l'éditeur (vague 4, point 5, lot 2).
 import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES } from "../dashboard/templates/registreDesModeles"
 import { creerUrl, creerUrlModele, SECTEUR_PAR_MODELE } from "../creer/entry"
@@ -119,21 +119,7 @@ export default function ExamplesPage() {
         .ex-utiliser:hover { opacity:.92; }
       `}</style>
 
-      {/* En-tête public */}
-      <nav className="nav-page qf-entete" style={{
-        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, height: 64,
-        background: "rgba(8,8,8,0.97)", backdropFilter: "blur(24px)",
-        borderBottom: "1px solid rgba(201,168,76,0.12)",
-        display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 48px",
-      }}>
-        <Link href="/" aria-label="QRowg — accueil" style={{ textDecoration: "none", display: "inline-flex" }}>
-          <QrowgLogo size={20} />
-        </Link>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <Link href="/auth/login" style={{ color: MUT, textDecoration: "none", fontSize: 13 }}>Connexion</Link>
-          <ButtonLink href={creerUrl()} size="sm">Composer ma page</ButtonLink>
-        </div>
-      </nav>
+      <EnTeteSite page="templates" />
 
       {/* Le contenu de la page : tout ce qui suit la navigation. La charpente de la page publiée, posée au lot
           v156, étendue ici aux pages qu'un inconnu atteint (lot v158). */}

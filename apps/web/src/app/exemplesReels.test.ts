@@ -116,8 +116,11 @@ describe("le hub respecte les règles de la maison", () => {
     expect(hub).toContain('<h2 id={`ex-${t.key}`}')
   })
   it("l'en-tête public porte la règle des cibles, et le vrai logo", () => {
-    expect(hub).toContain("qf-entete")
-    expect(hub).toContain("<QrowgLogo size={20} />")
+    // v955 : l'en-tête commun, qui porte lui-même qf-entete et le logo.
+    expect(hub).toContain('<EnTeteSite page="templates" />')
+    const e = readFileSync(join(__dirname, "../components/EnTeteSite.tsx"), "utf8")
+    expect(e).toContain("qf-entete")
+    expect(e).toContain("<QrowgLogo size={22} />")
   })
   it("aucun dégradé : la page suit l'aplat des autres écrans", () => {
     expect(hub).not.toContain("gradient")

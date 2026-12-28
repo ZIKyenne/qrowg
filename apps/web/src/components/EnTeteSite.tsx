@@ -45,7 +45,7 @@ const NAV_LINKS: { label: string; id: string; href?: string }[] = [
 // `cta` garde l'appel propre à une page (« Créer ma carte » sur la page bars) ;
 // `reserve` pose sous l'en-tête fixe la hauteur qu'il occupe.
 export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
-  page?: "accueil" | "features" | "autre"
+  page?: "accueil" | "features" | "templates" | "autre"
   cta?: { href: string; label: string }
   reserve?: boolean
 }) {
