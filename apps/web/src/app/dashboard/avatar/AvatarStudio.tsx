@@ -164,7 +164,7 @@ export default function AvatarStudio({
   // Le lien porte le code d'affiliation (?ref=) : chaque inscription via ce lien
   // devient un parrainage traçable (cf. onglet Parrainage du profil).
   const SHARE_URL = refCode ? `https://qrowg.com?ref=${refCode}` : "https://qrowg.com";
-  const SHARE_TEXT = "J'ai créé mon avatar QR-art avec QRowg ✨ Créez le vôtre gratuitement :";
+  const SHARE_TEXT = "J'ai créé mon avatar QR-art avec QRowg. Créez le vôtre gratuitement :";
   const u = encodeURIComponent(SHARE_URL);
   const t = encodeURIComponent(SHARE_TEXT);
   const shareTargets: { label: string; href: string; color: string }[] = [
@@ -399,7 +399,7 @@ export default function AvatarStudio({
               onClick={() => setShareOpen((v) => !v)}
               style={{ borderColor: "rgba(57,255,143,0.35)", background: "rgba(57,255,143,0.10)", color: "var(--success)", fontWeight: 700 }}
             >
-              🔗 Partager mon avatar
+              Partager mon avatar
             </button>
 
             {shareOpen && (

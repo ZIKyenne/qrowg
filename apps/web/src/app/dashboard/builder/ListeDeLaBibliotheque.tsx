@@ -7,7 +7,7 @@
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import React from "react"
 import { Button } from "@/components/ui/Button"
-import { ChevronDown, Sparkles } from "lucide-react"
+import { ChevronDown, Sparkles, Star, Search } from "lucide-react"
 import { BLOCK_CATEGORIES, SOCIAL_PRESETS } from "./types"
 import { IDENTITY_PRESETS, ACTION_PRESETS, COMMERCE_PRESETS, MEDIA_PRESETS, INFO_PRESETS } from "./editorPresets"
 import { BLOCK_DEFS, blocsProposables } from "./blockDefs"
@@ -62,7 +62,7 @@ export function ListeDeLaBibliotheque({
         ? (filteredBlocks.length===0
           ? (
             <div style={{ padding: "30px 14px", textAlign: "center" }}>
-              <p style={{ fontSize: 22, margin: "0 0 8px" }}>🔍</p>
+              <p style={{ margin: "0 0 8px", color: "var(--muted)" }}><Search size={20} aria-hidden="true" /></p>
               <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, margin: "0 0 3px" }}>Aucun bloc trouvé</p>
               <p style={{ color: MUTED, fontSize: 11, margin: "0 0 12px" }}>"{search}"</p>
               <Button onClick={() => setSearch("")} size="sm">Effacer</Button>
@@ -112,7 +112,7 @@ export function ListeDeLaBibliotheque({
                   title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
                   style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "#FFD700" : MUTED }}
                   className="fav-star">
-                  {isFav(type) ? "⭐" : "☆"}
+                  <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                 </span>
               </button>
             ))}
@@ -132,7 +132,7 @@ export function ListeDeLaBibliotheque({
                   title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
                   style={{ width: 32, height: 32, margin: "-5px -5px -5px 0", display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 14, opacity: isFav(type) ? 1 : 0, color: isFav(type) ? "#FFD700" : MUTED }}
                   className="fav-star">
-                  {isFav(type) ? "⭐" : "☆"}
+                  <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                 </span>
               </button>
             ))}
@@ -151,7 +151,7 @@ export function ListeDeLaBibliotheque({
                   onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggleFav(type) } }}
                   title="Retirer des favoris" aria-pressed
                   style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: 1, color: "#FFD700" }}
-                  className="fav-star">⭐</span>
+                  className="fav-star"><Star size={13} fill="currentColor" aria-hidden="true" /></span>
               </button>
             ))}
             {/* Catégories normales en accordéon */}
@@ -192,7 +192,7 @@ export function ListeDeLaBibliotheque({
                         title={isFav(type) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={isFav(type)}
                         style={{ width: 22, height: 22, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", flexShrink: 0, fontSize: 13, opacity: isFav(type) ? 1 : 0, transition: "opacity 0.15s", color: isFav(type) ? "#FFD700" : MUTED }}
                         className="fav-star">
-                        {isFav(type) ? "⭐" : "☆"}
+                        <Star size={14} fill={isFav(type) ? "currentColor" : "none"} aria-hidden="true" />
                       </span>
                     </button>
                   )

@@ -279,7 +279,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* Suggestions */}
           {status === "taken" && suggestions.length > 0 && (
             <div style={{ marginBottom:12 }}>
-              <p style={{ color:MUTED, fontSize:11, fontWeight:600, margin:"0 0 6px" }}>💡 Suggestions disponibles :</p>
+              <p style={{ color:MUTED, fontSize:11, fontWeight:600, margin:"0 0 6px" }}>Suggestions disponibles :</p>
               <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                 {suggestions.map(s => (
                   <Button key={s} type="button" onClick={() => setInput(s)} size="sm">{adresseAffichee(FORME, s)}</Button>
@@ -335,7 +335,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               indexée — c'est la page d'arrivée qui l'est. On ne garde que ce
               qui se vérifie. */}
           <p style={{ color:MUTED, fontSize:11, margin:"12px 0 0", lineHeight:1.5 }}>
-            🔗 Une adresse courte à partager, qui mène toujours à votre page la plus visitée.
+            Une adresse courte à partager, qui mène toujours à votre page la plus visitée.
           </p>
         </div>
       )}

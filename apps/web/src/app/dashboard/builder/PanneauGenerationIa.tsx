@@ -52,7 +52,6 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
   return (
     <div style={{ padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.07)", background: "linear-gradient(120deg,color-mix(in srgb, var(--accent) 9%, transparent),rgba(57,255,143,0.05))" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
-      <span style={{ fontSize: 17 }}>🪄</span>
       <p style={{ margin: 0, color: "var(--ink)", fontSize: 13.5, fontWeight: 700 }}>Générer ma page avec l&apos;IA</p>
     </div>
     {iaPanneau.etat === "fermee" ? (

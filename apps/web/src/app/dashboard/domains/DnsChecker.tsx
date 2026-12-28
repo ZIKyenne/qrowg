@@ -65,13 +65,6 @@ const STATUS: Record<CheckStatus, { color: string; bg: string; border: string; i
   },
 }
 
-const CHECK_ICONS: Record<string, string> = {
-  txt:     "🔑",
-  cname:   "🔀",
-  arecord: "📍",
-  http:    "🌐",
-}
-
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
 
@@ -188,7 +181,6 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                     {...(hasDetail ? { ...carteCliquable(() => setExpanded(isOpen ? null : check.id)), "aria-expanded": isOpen } : {})}>
 
                     {/* Icône check */}
-                    <span style={{ fontSize:16, flexShrink:0 }}>{CHECK_ICONS[check.id] ?? "🔍"}</span>
 
                     {/* Label + message */}
                     <div style={{ flex:1, minWidth:0 }}>
@@ -214,7 +206,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
 
                       {check.detail && (
                         <p style={{ color:MUTED, fontSize:12, margin:"0 0 10px", lineHeight:1.5 }}>
-                          💡 {check.detail}
+                          {check.detail}
                         </p>
                       )}
 
@@ -253,7 +245,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
           {/* Guide fournisseurs */}
           {!result.allOk && (
             <div style={{ marginTop:14, padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:10 }}>
-              <p style={{ color:"var(--ink)", fontSize:11, fontWeight:700, margin:"0 0 8px" }}>🔧 Où modifier vos DNS ?</p>
+              <p style={{ color:"var(--ink)", fontSize:11, fontWeight:700, margin:"0 0 8px" }}>Où modifier vos DNS ?</p>
               <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
                 {[
                   { name:"OVH",       url:"https://www.ovh.com/manager/web" },

@@ -148,7 +148,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
 
       {setupNeeded && (
         <div style={{ marginTop: 20, padding: "18px 20px", background: "var(--warning-bg)", border: "1px solid var(--warning-border)", borderRadius: 14 }}>
-          <p style={{ color: "var(--warning)", fontSize: 14, fontWeight: 700, margin: "0 0 6px" }}>⚙ Messagerie indisponible</p>
+          <p style={{ color: "var(--warning)", fontSize: 14, fontWeight: 700, margin: "0 0 6px" }}>Messagerie indisponible</p>
           <p style={{ color: MUTED, fontSize: 13, margin: "0 0 10px", lineHeight: 1.6 }}>
             La messagerie n&apos;est pas encore disponible sur votre compte. Réessayez plus tard, ou contactez le support si le problème persiste.
           </p>

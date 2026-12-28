@@ -1442,21 +1442,20 @@ Tiramisu;6,50€;Fait maison`
 
             {/* Tokens de couleur */}
             {[
-              { key: "primary",   label: "Primaire",   hint: "Boutons, CTA, liens",       icon: "🎨" },
-              { key: "accent",    label: "Accent",      hint: "Highlights, hover",          icon: "✨" },
-              { key: "bg",        label: "Fond",        hint: "Arrière-plan de la page",   icon: "🖼️" },
-              { key: "surface",   label: "Cartes",      hint: "Fond des blocs et cartes",  icon: "▣" },
-              { key: "text",      label: "Texte",       hint: "Texte principal",           icon: "T" },
-              { key: "muted",     label: "Secondaire",  hint: "Texte secondaire, labels",  icon: "t" },
-              { key: "border",    label: "Bordures",    hint: "Contours des éléments",     icon: "⬜" },
-            ].map(({ key, label, hint, icon }) => {
+              { key: "primary",   label: "Primaire",   hint: "Boutons et liens" },
+              { key: "accent",    label: "Accent",      hint: "Mises en avant" },
+              { key: "bg",        label: "Fond",        hint: "Arrière-plan de la page" },
+              { key: "surface",   label: "Cartes",      hint: "Fond des blocs et cartes" },
+              { key: "text",      label: "Texte",       hint: "Texte principal" },
+              { key: "muted",     label: "Secondaire",  hint: "Texte secondaire" },
+              { key: "border",    label: "Bordures",    hint: "Contours des éléments" },
+            ].map(({ key, label, hint }) => {
               const val: string = (theme as any)[key] || "#000000"
               const ratio = contrastRatio(val, (theme as any).bg || "#000000")
               const wcag = wcagLevel(ratio)
               return (
                 <div key={key} style={{ marginBottom: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 5 }}>
-                    <span style={{ fontSize: 12, width: 18, textAlign: "center" as const }}>{icon}</span>
                     <label style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600, flex: 1 }}>{label}</label>
                     <span style={{ fontSize: 11, color: MUTED }}>{hint}</span>
                     {/* Badge contraste */}
@@ -1828,14 +1827,13 @@ Tiramisu;6,50€;Fait maison`
                       <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6 }}>Taille & position</label>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                         {[
-                          { val: "cover", label: "Cover", icon: "⬛", desc: "Remplit tout" },
-                          { val: "contain", label: "Contain", icon: "🔲", desc: "Affiche tout" },
-                          { val: "repeat", label: "Mosaïque", icon: "⊞", desc: "Répète" },
-                          { val: "auto", label: "Auto", icon: "⬜", desc: "Taille réelle" },
-                        ].map(({ val, label, icon, desc }) => (
+                          { val: "cover", label: "Remplir", desc: "Couvre tout le fond" },
+                          { val: "contain", label: "Ajuster", desc: "Image entière" },
+                          { val: "repeat", label: "Mosaïque", desc: "Répète" },
+                          { val: "auto", label: "Taille réelle", desc: "Sans agrandir" },
+                        ].map(({ val, label, desc }) => (
                           <button key={val} onClick={() => onThemeChange({...theme, bgImageSize: val} as any)}
                             style={{ padding: "7px", background: ((theme as any).bgImageSize||"cover")===val ? G+"15" : "rgba(255,255,255,0.04)", border: `1px solid ${((theme as any).bgImageSize||"cover")===val ? G+"40" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: ((theme as any).bgImageSize||"cover")===val ? G : MUTED, fontSize: 11, textAlign: "left" as const }}>
-                            <div style={{ fontSize: 14, marginBottom: 2 }}>{icon}</div>
                             <div style={{ fontWeight: 600 }}>{label}</div>
                             <div style={{ fontSize: 12, opacity: 0.7 }}>{desc}</div>
                           </button>
@@ -1988,15 +1986,14 @@ Tiramisu;6,50€;Fait maison`
                 </div>
                 <label style={{ color: MUTED, fontSize: 13 }}>Animation de fond</label>
                 {[
-                  { id: "none", label: "Statique", desc: "Aucune animation", icon: "⏸" },
-                  { id: "gradient-flow", label: "Gradient Flow", desc: "Dégradé animé lent", icon: "🌊" },
-                  { id: "aurora", label: "Aurora", desc: "Effet Stripe Aurora", icon: "🌌" },
-                  { id: "pulse", label: "Pulse", desc: "Pulsation douce", icon: "💫", soon: true },
-                  { id: "wave", label: "Wave", desc: "Vagues animées", icon: "〰", soon: true },
-                ].map(({ id, label, desc, icon, soon }) => (
+                  { id: "none", label: "Statique", desc: "Aucune animation" },
+                  { id: "gradient-flow", label: "Dégradé mouvant", desc: "Dégradé animé lent" },
+                  { id: "aurora", label: "Aurore", desc: "Lueurs colorées lentes" },
+                  { id: "pulse", label: "Pulsation", desc: "Pulsation douce", soon: true },
+                  { id: "wave", label: "Vagues", desc: "Vagues animées", soon: true },
+                ].map(({ id, label, desc, soon }) => (
                   <button key={id} onClick={() => { if (!soon) { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) } }}
                     style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? G+"10" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? G+"40" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: soon ? "not-allowed" : "pointer", opacity: soon ? 0.5 : 1 }}>
-                    <span style={{ fontSize: 22, flexShrink: 0 }}>{icon}</span>
                     <div style={{ flex: 1, textAlign: "left" }}>
                       <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label} {soon && <span style={{ color: MUTED, fontSize: 11, fontWeight: 400 }}>— Bientôt</span>}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>
@@ -2128,7 +2125,6 @@ Tiramisu;6,50€;Fait maison`
           const STYLES_L: [string, string][] = [["reveal","Révélation"],["fade","Fondu"],["curtain","Rideau"],["pulse","Pulse"],["ring","Anneau"],["stack","Pile"],["zoom","Zoom"],["flip","Flip"],["slide","Glissé"],["corners","Coins QR"]]
           if (!canIntro) return (
             <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
-              <div style={{ fontSize: 26, marginBottom: 8 }}>✨</div>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 5px" }}>Animation d&apos;entrée</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 14px", lineHeight: 1.5 }}>Une courte animation aux couleurs de votre page accueille vos visiteurs. Réservé au plan <b style={{ color: G }}>Pro</b> et plus.</p>
               <ButtonLink href={`/upgrade?plan=${PLANS.pro.id}`} variant="secondary" size="sm">Voir la formule {PLANS.pro.label}</ButtonLink>

@@ -7,6 +7,7 @@
 // arrière. Rendu derrière BUILDER_REDESIGN ou dans le harness. Ne duplique aucune logique métier.
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
+import { Pencil, Lock, EyeOff } from "lucide-react"
 import { useEffect, useMemo, useState, useCallback, type ReactNode } from "react"
 import { BUILDER_UI } from "./builderUi"
 import {
@@ -227,9 +228,9 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
                       style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", color: "var(--ink, var(--ink))", textAlign: "left", padding: 0, minHeight: 40 }}>
                       <span aria-hidden="true" style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon} taille={15} /></span>
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 13.5 }}>{def?.label ?? b.type}</span>
-                      {b.draft && <span aria-label="Brouillon" style={{ fontSize: 11 }}>✏</span>}
-                      {b.locked && <span aria-label="Verrouillé" style={{ fontSize: 11 }}>🔒</span>}
-                      {!b.visible && <span aria-label="Masqué" style={{ fontSize: 11 }}>🚫</span>}
+                      {b.draft && <span aria-label="Brouillon" style={{ display: "inline-flex" }}><Pencil size={12} aria-hidden="true" /></span>}
+                      {b.locked && <span aria-label="Verrouillé" style={{ display: "inline-flex" }}><Lock size={12} aria-hidden="true" /></span>}
+                      {!b.visible && <span aria-label="Masqué" style={{ display: "inline-flex" }}><EyeOff size={12} aria-hidden="true" /></span>}
                     </button>
                     <button type="button" aria-label="Monter" disabled={idx === 0 || !!b.locked} onClick={() => p.onMove(b.id, -1)} style={miniBtn(idx === 0 || !!b.locked)}>↑</button>
                     <button type="button" aria-label="Descendre" disabled={idx === p.blocks.length - 1 || !!b.locked} onClick={() => p.onMove(b.id, 1)} style={miniBtn(idx === p.blocks.length - 1 || !!b.locked)}>↓</button>

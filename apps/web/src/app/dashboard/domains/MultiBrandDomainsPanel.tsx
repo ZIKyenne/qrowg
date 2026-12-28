@@ -112,7 +112,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               <span style={{ color:"var(--ink)", fontSize:13, fontWeight:700 }}>{rec.domain}</span>
               {isPrimary && (
                 <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius:6, padding:"2px 8px", fontSize: 13, color:G, fontWeight:700 }}>
-                  ⭐ Principal
+                  Principal
                 </span>
               )}
               {!isPrimary && rec.verified && hasPrimary && (

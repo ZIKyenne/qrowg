@@ -182,13 +182,12 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             Exemple de configuration
           </p>
           {[
-            { url: "restaurant.fr",         page: "Page principale",  icon: "🏠", special: "racine" },
-            { url: "booking.restaurant.fr",  page: "Page Réservation", icon: "📅", special: null },
-            { url: "menu.restaurant.fr",     page: "Page Menu",        icon: "🍽️", special: null },
-            { url: "*.restaurant.fr",        page: "Page principale",  icon: "🌐", special: "wildcard" },
+            { url: "restaurant.fr",         page: "Page principale", special: "racine" },
+            { url: "booking.restaurant.fr",  page: "Page Réservation", special: null },
+            { url: "menu.restaurant.fr",     page: "Page Menu", special: null },
+            { url: "*.restaurant.fr",        page: "Page principale", special: "wildcard" },
           ].map((ex, i) => (
             <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"5px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
-              <span style={{ fontSize:14 }}>{ex.icon}</span>
               <code style={{ color:G, fontSize:11, flex:1 }}>{ex.url}</code>
               <ArrowRight size={11} color={MUTED}/>
               <span style={{ color:"var(--ink)", fontSize:11 }}>{ex.page}</span>

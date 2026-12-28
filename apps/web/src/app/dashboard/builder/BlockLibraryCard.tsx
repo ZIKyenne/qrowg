@@ -4,6 +4,7 @@
 // tactiles ≥ 44 px sur mobile. Tokenisé (pas de hover requis pour agir).
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
+import { Info, Star } from "lucide-react"
 import { astuceAffichee, type BlockLibraryItem } from "./builderLibrary"
 import { BUILDER_UI } from "./builderUi"
 import { styleDeDescription } from "./descriptionQuiTient"
@@ -32,6 +33,9 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
         position: "relative", display: "flex", flexDirection: "column",
         border: `1px solid ${BUILDER_UI.border.subtle}`, borderRadius: BUILDER_UI.radius.md, background: BUILDER_UI.surface.card,
         overflow: "hidden", transition: BUILDER_UI.transition,
+        // L'étoile (haut) et « Détails » (bas) sont empilées à droite : une carte
+        // d'une seule ligne les faisait se chevaucher.
+        minHeight: onOpenDetail && !mobile ? 72 : undefined,
       }}
     >
       {/* Action principale : AJOUTER (occupe la carte, un seul bouton) */}
@@ -46,7 +50,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
           padding: mobile ? "12px 46px 12px 12px" : "10px 40px 10px 11px", width: "100%", minHeight: tap + 12,
         }}
       >
-        <span aria-hidden="true" style={{ width: mobile ? 40 : 32, height: mobile ? 40 : 32, borderRadius: 9, background: item.color + "18", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: item.color }}><IconeDeBloc glyphe={item.icon} taille={mobile ? 19 : 16} /></span>
+        <span aria-hidden="true" style={{ width: mobile ? 40 : 32, height: mobile ? 40 : 32, borderRadius: 9, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--ink)" }}><IconeDeBloc glyphe={item.icon} taille={mobile ? 19 : 16} /></span>
         <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
             <span style={{ fontSize: mobile ? 14 : 12.5, fontWeight: 700, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.title}</span>
@@ -72,10 +76,10 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
         style={{
           position: "absolute", top: 6, right: 6, width: mobile ? 44 : 30, height: mobile ? 44 : 30,
           display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none",
-          cursor: "pointer", fontSize: mobile ? 17 : 14, color: item.isFavorite ? "#FFD700" : "rgba(255,255,255,0.28)", padding: 0,
+          cursor: "pointer", color: item.isFavorite ? "var(--accent)" : "var(--muted)", padding: 0,
         }}
       >
-        {item.isFavorite ? "★" : "☆"}
+        <Star size={mobile ? 17 : 14} fill={item.isFavorite ? "currentColor" : "none"} aria-hidden="true" />
       </button>
 
       {/* Détails (facultatif) — bouton frère discret */}
@@ -86,9 +90,9 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
           onClick={() => onOpenDetail(item.type)}
           aria-label={`Voir les détails du bloc ${item.title}`}
           title="Détails"
-          style={{ position: "absolute", bottom: 6, right: 6, width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 7, cursor: "pointer", color: MUTED, fontSize: 12, padding: 0 }}
+          style={{ position: "absolute", bottom: 6, right: 6, width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 7, cursor: "pointer", color: MUTED, padding: 0 }}
         >
-          ⓘ
+          <Info size={13} aria-hidden="true" />
         </button>
       )}
     </div>

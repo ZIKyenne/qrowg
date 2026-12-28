@@ -85,7 +85,7 @@ export function FenetrePublier({
         <div style={{ display: guest ? "none" : "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
           <div style={{ background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: G, fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.views}</p>
-            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>👁 Vues</p>
+            <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Vues</p>
           </div>
           <div style={{ background: "rgba(57,255,143,0.06)", border: "1px solid rgba(57,255,143,0.15)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: "var(--success)", fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.scans}</p>
@@ -121,7 +121,6 @@ export function FenetrePublier({
         {/* Erreur publication */}
         {publishError && (
           <div role="alert" style={{marginBottom:10,padding:"9px 12px",background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.25)",borderRadius:9,color:"#F87171",fontSize:12,display:"flex",alignItems:"center",gap:6}}>
-            <span>⚠</span>
             <span>{publishError}</span>
             <button onClick={()=>setPublishError("")} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"#F87171",fontSize:14,lineHeight:1}}>×</button>
           </div>

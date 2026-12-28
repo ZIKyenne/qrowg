@@ -368,7 +368,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                       {!rec.verified ? (
                             <div>
                               <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 14px" }}>
-                                📋 Instructions de configuration DNS
+                                Instructions de configuration DNS
                               </p>
 
                               {/* Étape 1: TXT */}
@@ -471,7 +471,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
             {/* Guide rapide */}
             <div style={{ marginTop:24, background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:12, padding:"16px 18px" }}>
-              <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 10px" }}>📖 Comment ça fonctionne ?</p>
+              <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 10px" }}>Comment ça fonctionne ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
                 {[
                   ["1", "Ajoutez votre domaine et sélectionnez la page à associer"],

@@ -453,7 +453,7 @@ export default function TemplatesPage() {
 
         {filtered.length === 0 ? (
           <div style={{ textAlign: "center", padding: "80px 0", color: MUTED }}>
-            <div style={{ fontSize: 40, marginBottom: 14 }}>🔍</div>
+            <div style={{ marginBottom: 14, color: "var(--muted)" }}><Search size={28} aria-hidden="true" /></div>
             <p style={{ fontSize: 15, marginBottom: 8 }}>Aucun modèle trouvé</p>
             <p style={{ fontSize: 12, marginBottom: 20 }}>Essayez un autre secteur ou modifiez votre recherche</p>
             <Button type="button" onClick={() => { setSearch(""); setActiveMetier("Tous"); setActivePlan("all") }} size="sm">Voir tous les modèles</Button>

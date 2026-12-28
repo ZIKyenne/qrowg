@@ -3,6 +3,7 @@
 // A11y : boutons nommés, aria-pressed, valeur de zoom annoncée (aria-live).
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
+import { Eye, Maximize2, Minimize2 } from "lucide-react"
 import type { CanvasDevice, CanvasOrientation, CanvasMode } from "./builderCanvas"
 import { DEVICE_LABEL, zoomPercent } from "./builderCanvas"
 import { BUILDER_UI } from "./builderUi"
@@ -89,13 +90,13 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
 
       <button type="button" data-testid="preview-toggle" aria-pressed={p.mode === "preview"} aria-label={p.mode === "preview" ? "Quitter l'aperçu" : "Aperçu (sans outils)"}
         title="Aperçu" onClick={p.onToggleMode} style={seg(p.mode === "preview")}>
-        <span aria-hidden="true">👁</span>{!p.mobile && <span style={{ fontSize: 11 }}>{p.mode === "preview" ? "Éditer" : "Aperçu"}</span>}
+        <Eye size={14} aria-hidden="true" />{!p.mobile && <span style={{ fontSize: 11 }}>{p.mode === "preview" ? "Éditer" : "Aperçu"}</span>}
       </button>
 
       {p.onFullscreen && (
         <button type="button" data-testid="fullscreen" aria-label={p.isFullscreen ? "Quitter le plein écran" : "Plein écran"} title="Plein écran"
           onClick={p.onFullscreen} style={ctrl(p.mobile)}>
-          <span aria-hidden="true">{p.isFullscreen ? "🡼" : "⛶"}</span>
+          {p.isFullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
         </button>
       )}
     </div>
