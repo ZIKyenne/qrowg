@@ -1645,7 +1645,7 @@ Tiramisu;6,50€;Fait maison`
                         }}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
-                    <label style={{ color: MUTED, fontSize: 13, marginTop: 4 }}>Presets rapides</label>
+                    <label style={{ color: MUTED, fontSize: 13, marginTop: 4 }}>Réglages rapides</label>
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                       {[
                         "linear-gradient(135deg,#080808,#1a1a08)",
@@ -1744,7 +1744,7 @@ Tiramisu;6,50€;Fait maison`
                 {/* MESH */}
                 {bgMode==="mesh" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <label style={{ color: MUTED, fontSize: 13 }}>Dégradé Mesh</label>
+                    <label style={{ color: MUTED, fontSize: 13 }}>Dégradé multicolore</label>
                     <div style={{ height: 60, borderRadius: 10, background: `radial-gradient(ellipse at 0% 0%, ${(theme as any).mesh_c1||"#C9A84C"}80, transparent 50%), radial-gradient(ellipse at 100% 100%, ${(theme as any).mesh_c2||"var(--success)"}80, transparent 50%), radial-gradient(ellipse at 100% 0%, ${(theme as any).mesh_c3||"#7B2FBE"}60, transparent 50%), ${theme.bg}`, border: "1px solid rgba(255,255,255,0.1)", filter: `blur(${Math.round(((theme as any).mesh_blur||40)/5)}px)`, overflow: "hidden" }} />
                     {[
                       { label: "Couleur 1", key: "mesh_c1", default: "#C9A84C" },
@@ -1932,7 +1932,7 @@ Tiramisu;6,50€;Fait maison`
                         <input type="color" aria-label="Couleur du voile" value={(theme as any).overlay_color||"#000000"}
                           onChange={e => onThemeChange({...theme, overlay_color: e.target.value} as any)}
                           style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                        <span style={{ color: MUTED, fontSize: 11 }}>Couleur de l'overlay</span>
+                        <span style={{ color: MUTED, fontSize: 11 }}>Couleur du voile</span>
                       </div>
                       <div>
                         <Reglage nom={<>Opacité: {(theme as any).overlay_opacity||30}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="90" value={(theme as any).overlay_opacity||30}
@@ -1988,13 +1988,11 @@ Tiramisu;6,50€;Fait maison`
                   { id: "none", label: "Statique", desc: "Aucune animation" },
                   { id: "gradient-flow", label: "Dégradé mouvant", desc: "Dégradé animé lent" },
                   { id: "aurora", label: "Aurore", desc: "Lueurs colorées lentes" },
-                  { id: "pulse", label: "Pulsation", desc: "Pulsation douce", soon: true },
-                  { id: "wave", label: "Vagues", desc: "Vagues animées", soon: true },
-                ].map(({ id, label, desc, soon }) => (
-                  <button key={id} onClick={() => { if (!soon) { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) } }}
-                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? G+"10" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? G+"40" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: soon ? "not-allowed" : "pointer", opacity: soon ? 0.5 : 1 }}>
+                ].map(({ id, label, desc }) => (
+                  <button key={id} onClick={() => { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) }}
+                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? G+"10" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? G+"40" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
                     <div style={{ flex: 1, textAlign: "left" }}>
-                      <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label} {soon && <span style={{ color: MUTED, fontSize: 11, fontWeight: 400 }}>— Bientôt</span>}</p>
+                      <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>
                     </div>
                     {animation===id && <Check size={13} color={G} style={{ flexShrink: 0 }} />}
