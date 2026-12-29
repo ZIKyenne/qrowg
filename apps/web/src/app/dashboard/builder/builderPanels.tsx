@@ -300,7 +300,7 @@ Tiramisu;6,50€;Fait maison`
               return (
                 <button key={st.key} type="button" onClick={() => onChange("status", st.key)}
                   style={{ display: "flex", alignItems: "center", gap: 7, padding: "8px 10px", borderRadius: 8, cursor: "pointer", textAlign: "left" as const, background: on ? `${st.color}14` : "rgba(255,255,255,0.03)", border: `1px solid ${on ? `${st.color}66` : "rgba(255,255,255,0.08)"}`, color: on ? TXT : M, fontSize: 11, fontWeight: on ? 700 : 500 }}>
-                  <span style={{ width: 8, height: 8, borderRadius: "50%", background: st.color, boxShadow: `0 0 6px ${st.color}80`, flexShrink: 0 }} />
+                  <span style={{ width: 8, height: 8, borderRadius: "50%", background: st.color, flexShrink: 0 }} />
                   <span style={{ lineHeight: 1.2 }}>{st.label}</span>
                 </button>
               )
@@ -1402,7 +1402,7 @@ Tiramisu;6,50€;Fait maison`
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 12 }}>
               {PRESET_CATEGORIES.map(cat => (
                 <button key={cat.id} onClick={() => setActiveCat(cat.id)}
-                  style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 10px", background: activeCat===cat.id ? cat.color+"20" : "rgba(255,255,255,0.04)", border: `1px solid ${activeCat===cat.id ? cat.color+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 20, minHeight: 32, color: activeCat===cat.id ? cat.color : MUTED, fontSize: 11.5, fontWeight: activeCat===cat.id ? 700 : 400, cursor: "pointer", transition: "all 0.15s" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 10px", background: activeCat===cat.id ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.03)", border: `1px solid ${activeCat===cat.id ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.08)"}`, borderRadius: 20, minHeight: 32, color: activeCat===cat.id ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: activeCat===cat.id ? 700 : 400, cursor: "pointer", transition: "all 0.15s" }}>
                   <IconeDeBloc glyphe={cat.icon} taille={13} /><span style={{ marginLeft: 3 }}>{cat.label}</span>
                 </button>
               ))}
@@ -1414,7 +1414,7 @@ Tiramisu;6,50€;Fait maison`
                   style={{ background: t.bgGradient || t.bg, border: `2px solid ${choisi ? G : "rgba(255,255,255,0.1)"}`, borderRadius: 12, padding: "10px 10px", cursor: "pointer", textAlign: "left" as const, position: "relative", overflow: "hidden", minHeight: 72, transition: "border-color 0.15s" }}>
                   <div style={{ display: "flex", gap: 4, marginBottom: 6 }}>
                     {[t.primary, t.accent, t.text].map((col, i) => (
-                      <div key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: col, boxShadow: `0 0 4px ${col}80` }} />
+                      <div key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: col, border: "1px solid rgba(255,255,255,0.15)" }} />
                     ))}
                   </div>
                   <p style={{ color: t.text, fontSize: 11, fontWeight: 700, margin: "0 0 2px", fontFamily: `${t.fontDisplay}, serif`, textShadow: "0 1px 3px rgba(0,0,0,0.5)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }}>{t.name}</p>
@@ -1564,7 +1564,7 @@ Tiramisu;6,50€;Fait maison`
                     <button key={preset.name} onClick={() => applyPreset(preset)}
                       style={{ background: preset.gradient, border: `2px solid ${(theme.name===preset.name || theme.name===(preset as { ancien?: string }).ancien) ? G : "rgba(255,255,255,0.1)"}`, borderRadius: 12, padding: "12px 10px", cursor: "pointer", textAlign: "left", position: "relative", overflow: "hidden", minHeight: 70 }}>
                       <div style={{ display: "flex", gap: 4, marginBottom: 6 }}>
-                        {[preset.primary, preset.accent, preset.text].map((col, i) => <div key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: col, boxShadow: `0 0 4px ${col}80` }} />)}
+                        {[preset.primary, preset.accent, preset.text].map((col, i) => <div key={i} style={{ width: 10, height: 10, borderRadius: "50%", background: col, border: "1px solid rgba(255,255,255,0.15)" }} />)}
                       </div>
                       <p style={{ color: preset.text, fontSize: 11, fontWeight: 700, margin: 0, textShadow: "0 1px 3px rgba(0,0,0,0.5)" }}>{preset.name}</p>
                       {(theme.name===preset.name || theme.name===(preset as { ancien?: string }).ancien) && <div style={{ position: "absolute", top: 4, right: 4, width: 14, height: 14, background: G, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}><Check size={8} color="#000" /></div>}
