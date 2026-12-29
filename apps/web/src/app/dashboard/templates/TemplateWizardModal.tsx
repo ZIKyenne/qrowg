@@ -34,11 +34,6 @@ const INK = "var(--ink)"
 // donnée à inventer.
 const PERSONAL = new Set(["identite", "contact", "horaires", "reseaux"])
 
-const GROUP_LABEL: Record<string, string> = {
-  identite: "Votre identité", contact: "Vous joindre", horaires: "Vos horaires",
-  contenu: "Le contenu de la page", reseaux: "Vos réseaux",
-}
-
 export default function TemplateWizardModal({
   templateName, templateEmoji, blocks, theme, onClose, onCreate, exemplesDeCarte = 0,
 }: {
@@ -399,9 +394,6 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
 
   return (
     <div style={{ maxWidth: 560 }}>
-      <p style={{ color: "var(--accent)", fontSize: 13, margin: "0 0 8px", fontWeight: 700 }}>
-        {GROUP_LABEL[step.group] || ""}
-      </p>
       <h2 id={`q-${step.id}`} style={{ color: INK, fontSize: 22, fontWeight: 700, margin: "0 0 6px", lineHeight: 1.3 }}>{step.label}</h2>
       {step.hint ? <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px", lineHeight: 1.55 }}>{step.hint}</p> : <div style={{ height: 14 }} />}
 
@@ -450,7 +442,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
         </>
       ) : step.kind === "textarea" ? (
         <textarea
-          ref={inputRef} value={value} rows={5} placeholder={placeholder} aria-labelledby={`q-${step.id}`}
+          ref={inputRef} value={value} rows={5} placeholder={placeholder ? `Ex. : ${placeholder}` : undefined} aria-labelledby={`q-${step.id}`}
           onChange={e => onChange(step.id, e.target.value)}
           style={{ ...common, resize: "vertical", lineHeight: 1.6 }}
         />
@@ -458,14 +450,15 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
         <input
           ref={inputRef}
           type={step.kind === "url" ? "url" : step.kind === "tel" ? "tel" : step.kind === "email" ? "email" : "text"}
-          value={value} placeholder={placeholder} aria-labelledby={`q-${step.id}`} /* v927 : la question est son nom */
+          value={value} placeholder={placeholder ? `Ex. : ${placeholder}` : undefined} aria-labelledby={`q-${step.id}`} /* v927 : la question est son nom */
           onChange={e => onChange(step.id, e.target.value)}
           onKeyDown={onKey}
           style={common}
         />
       )}
 
-      {placeholder && !value && (
+      {/* v1011 : jamais sous un champ obligatoire — « laissé vide, il ne s'affichera pas » contredisait le nom requis. */}
+      {placeholder && !value && !step.required && (
         <p style={{ color: MUTED, fontSize: 13, margin: "9px 0 0", lineHeight: 1.5 }}>
           Le modèle affiche « {placeholder} ». Laissé vide, ce champ ne s&apos;affichera pas sur votre page.
         </p>
