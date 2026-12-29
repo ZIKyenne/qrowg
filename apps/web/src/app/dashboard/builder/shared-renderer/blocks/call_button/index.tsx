@@ -9,19 +9,18 @@ import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
-const VERT = "var(--success)"
-
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const m = boutonAppel(c)!
+  const VERT = u.lisible(u.G)
   return (
     <div style={{ padding: pagePad(u, 6, 10), fontFamily: u.FONT_B }}>
       <SmartCta u={u} href={m.href} external={false} trackTarget="call"
-        style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 9), background: "rgba(57,255,143,0.1)", border: "1.5px solid rgba(57,255,143,0.3)", borderRadius: sz(u, 13), padding: m.sous ? `${sz(u, 12)}px ${sz(u, 18)}px` : `${sz(u, 15)}px ${sz(u, 18)}px`, textDecoration: "none" }}
+        style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 9), background: `${u.G}1a`, border: `1.5px solid ${u.G}4d`, borderRadius: sz(u, 13), padding: m.sous ? `${sz(u, 12)}px ${sz(u, 18)}px` : `${sz(u, 15)}px ${sz(u, 18)}px`, textDecoration: "none" }}
         label={<>
           {m.icone && <IconeTrait emoji={m.icone} taille={sz(u, 17)} couleur={VERT} />}
           <span style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <span style={{ color: VERT, fontSize: sz(u, 15), fontWeight: 700, fontFamily: u.FONT_B }}>{m.label}</span>
-            {m.sous && <span style={{ color: "rgba(57,255,143,0.7)", fontSize: sz(u, 11), fontFamily: u.FONT_B }}>{m.sous}</span>}
+            {m.sous && <span style={{ color: u.MUTED, fontSize: sz(u, 11), fontFamily: u.FONT_B }}>{m.sous}</span>}
           </span>
         </>} />
     </div>

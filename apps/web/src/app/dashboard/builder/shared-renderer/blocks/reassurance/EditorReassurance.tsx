@@ -9,11 +9,12 @@ export function EditorReassurance({ content, ctx }: EditorAdapterProps) {
   // Lot v171 : sans cette branche, l'éditeur dessinait une grille vide.
   if (items.length === 0) return <div style={{ padding: "10px 16px" }}><BlockEmptyState icon="🛡️" label="Écrivez une garantie" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={ctx.muted} /></div>
   const { text, muted, surfaceStyle } = ctx
+  const A = ctx.primary
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {items.map((g, i) => (
-          <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, background: "rgba(57,255,143,0.05)", border: "1px solid rgba(57,255,143,0.12)", borderRadius: 11, padding: "12px 8px", textAlign: "center" }}>
+          <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, background: `${A}0d`, border: `1px solid ${A}1f`, borderRadius: 11, padding: "12px 8px", textAlign: "center" }}>
             {g.icon && <span style={{ fontSize: 24 }}>{g.icon}</span>}
             <p style={{ color: text, fontSize: 11, fontWeight: 700, margin: 0 }}>{g.label}</p>
             {g.desc && <p style={{ color: muted, fontSize: 9, margin: 0 }}>{g.desc}</p>}
