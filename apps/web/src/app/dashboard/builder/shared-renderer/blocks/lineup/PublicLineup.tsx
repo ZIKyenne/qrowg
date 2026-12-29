@@ -1,10 +1,11 @@
 "use client"
 import { encreSur } from "../../../couleurLisible"
 import { lineupViewModel } from "../../models/lineup"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
 
 export function PublicLineup({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const { title, items } = lineupViewModel(content)
   if (items.length === 0) return null
   const { TEXT, MUTED, FONT_B } = ctx
@@ -14,7 +15,7 @@ export function PublicLineup({ content, ctx }: PublicAdapterProps) {
       {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((a, i) => (
-          <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, background: a.headliner === "yes" ? `${A}1a` : "rgba(255,255,255,0.03)", border: `1.5px solid ${a.headliner === "yes" ? `${A}66` : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "12px 15px" }}>
+          <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, background: a.headliner === "yes" ? `${A}1a` : SURF.FILL, border: `1.5px solid ${a.headliner === "yes" ? `${A}66` : SURF.LINE}`, borderRadius: 13, padding: "12px 15px" }}>
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <p style={{ color: a.headliner === "yes" ? A : TEXT, fontSize: a.headliner === "yes" ? 16 : 14, fontWeight: 700, margin: 0, fontFamily: FONT_B }}>{a.name}</p>

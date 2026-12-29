@@ -4,11 +4,12 @@ import { itemsTraduits, rubriqueTraduite } from "../../models/traductionDesCarte
 import { useState } from "react"
 import { menuSectionViewModel } from "../../models/menuSection"
 import { MenuItemList } from "../../primitives/MenuItemList"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 
 // Liste simple (legacy) OU grande carte dépliable (menu_display) : en-tête cliquable qui replie/déplie
 // les plats — pratique pour les gros menus. 1 ou 2 colonnes internes. Conteneur toujours rendu en liste.
 export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const vm = menuSectionViewModel(content)
   // Vague 2 : dans la langue choisie sur la page (le français si ce bloc n'est pas traduit).
   const tr = useCarteTraduite(content)
@@ -35,7 +36,7 @@ export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
   if (collapsible) {
     return (
       <div {...tr.attrs} style={{ padding: "6px 24px 16px" }}>
-        <div style={{ border: `1px solid ${G}2e`, borderRadius: 16, background: "rgba(255,255,255,0.02)", overflow: "hidden" }}>
+        <div style={{ border: `1px solid ${G}2e`, borderRadius: 16, background: SURF.FILL, overflow: "hidden" }}>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "15px 16px", background: `${G}0f`, border: "none", cursor: "pointer", textAlign: "left" }}>
             <span style={{ flex: 1, color: G, fontSize: 14, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, fontFamily: FONT_B }}>{category || "Menu"}</span>

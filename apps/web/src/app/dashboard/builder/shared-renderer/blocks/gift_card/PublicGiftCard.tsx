@@ -2,10 +2,11 @@
 import { encreSur } from "../../../couleurLisible"
 import { giftCardViewModel } from "../../models/giftCard"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { Gift } from "lucide-react"
 
 export function PublicGiftCard({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const { visible, title, description, amounts, ctaLabel, link } = giftCardViewModel(content)
   if (!visible) return null
   const { TEXT, MUTED, FONT_B, trackClick } = ctx
@@ -20,7 +21,7 @@ export function PublicGiftCard({ content, ctx }: PublicAdapterProps) {
         </div>
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", gap: 8, justifyContent: "center", marginBottom: ctaLabel ? 13 : 0 }}>
           {amounts.map((amount, i) => (
-            <li key={i} style={{ background: i === 1 ? `${A}33` : "rgba(255,255,255,0.06)", border: `1.5px solid ${i === 1 ? `${A}66` : "rgba(255,255,255,0.1)"}`, borderRadius: 11, padding: "11px 16px", textAlign: "center" }}>
+            <li key={i} style={{ background: i === 1 ? `${A}33` : SURF.FILL, border: `1.5px solid ${i === 1 ? `${A}66` : SURF.LINE}`, borderRadius: 11, padding: "11px 16px", textAlign: "center" }}>
               <p style={{ color: i === 1 ? A : TEXT, fontSize: 17, fontWeight: 700, margin: 0 }}>{amount}</p>
             </li>
           ))}

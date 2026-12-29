@@ -2,11 +2,12 @@
 // Adapter PUBLIC de `pricing`. Reproduit PublicPageClient case "pricing" : null si vide,
 // sinon cartes + CTA <a> sécurisé (extHref via le modèle) et tracké. Aucun symbole éditeur.
 import { pricingViewModel } from "../../models/pricing"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
 import { surTitreLong } from "../../surTitre"
 
 export function PublicPricing({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const vm = pricingViewModel(content)
   if (!vm.visible) return null
   const { G, TEXT, MUTED, FONT_D, FONT_B, trackClick } = ctx
@@ -16,7 +17,7 @@ export function PublicPricing({ content, ctx }: PublicAdapterProps) {
       {vm.title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(vm.title) }}>{vm.title}</h2>}
       <div style={{ display: "flex", gap: 9, flexWrap: "wrap" }}>
         {vm.plans.map((pl, i) => (
-          <div key={i} style={{ flex: 1, minWidth: 140, position: "relative", background: i === 1 ? `${G}10` : "rgba(255,255,255,0.03)", border: `1px solid ${i === 1 ? G + "40" : "rgba(255,255,255,0.06)"}`, borderRadius: 13, padding: "16px 12px", textAlign: "center", transition: "transform 0.15s" }}
+          <div key={i} style={{ flex: 1, minWidth: 140, position: "relative", background: i === 1 ? `${G}10` : SURF.FILL, border: `1px solid ${i === 1 ? G + "40" : SURF.FILL}`, borderRadius: 13, padding: "16px 12px", textAlign: "center", transition: "transform 0.15s" }}
             onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-3px)")}
             onMouseLeave={e => (e.currentTarget.style.transform = "translateY(0)")}>
             {pl.disc && <span style={{ position: "absolute", top: -9, right: 8, background: "#EF4444", color: "#fff", borderRadius: 6, padding: "2px 7px", fontSize: 11, fontWeight: 800, fontFamily: FONT_B }}>{pl.disc.label}</span>}

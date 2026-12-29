@@ -2,11 +2,12 @@
 import { encreSur } from "../../../couleurLisible"
 import { productCatalogViewModel } from "../../models/productCatalog"
 import { PublicSharedImage } from "../../primitives/PublicImage"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
 import { ShoppingBag } from "lucide-react"
 
 export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const { visible, title, items, ctaLabel } = productCatalogViewModel(content)
   if (!visible) return null
   const { G, TEXT, MUTED, FONT_B, trackClick } = ctx
@@ -36,8 +37,8 @@ export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
             </>
           )
           return p.link.href
-            ? <a key={i} href={p.link.href!} target={p.link.external ? "_blank" : undefined} rel="noopener noreferrer" onClick={() => { try { trackClick(p.link.trackTarget) } catch {} }} style={{ display: "flex", gap: 12, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, overflow: "hidden", textDecoration: "none" }}>{dedans}</a>
-            : <div key={i} style={{ display: "flex", gap: 12, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, overflow: "hidden", textDecoration: "none" }}>{dedans}</div>
+            ? <a key={i} href={p.link.href!} target={p.link.external ? "_blank" : undefined} rel="noopener noreferrer" onClick={() => { try { trackClick(p.link.trackTarget) } catch {} }} style={{ display: "flex", gap: 12, background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 12, overflow: "hidden", textDecoration: "none" }}>{dedans}</a>
+            : <div key={i} style={{ display: "flex", gap: 12, background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 12, overflow: "hidden", textDecoration: "none" }}>{dedans}</div>
         })}
       </div>
     </div>

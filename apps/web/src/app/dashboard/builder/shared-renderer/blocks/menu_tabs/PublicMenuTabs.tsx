@@ -4,7 +4,7 @@ import { itemsTraduits, rubriqueTraduite } from "../../models/traductionDesCarte
 import { useState } from "react"
 import { menuTabsViewModel } from "../../models/menuTabs"
 import { MenuItemList } from "../../primitives/MenuItemList"
-import type { PublicAdapterProps } from "../../renderTypes"
+import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
 import { textOn } from "../../models/layoutStyle"
 
@@ -14,6 +14,7 @@ import { textOn } from "../../models/layoutStyle"
 // la page est ouverte : fermée, un client qui scannait voyait un titre, « 3 produits », et plus rien
 // (parcours du 14 déc.). Les suivantes restent repliées.
 export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
+  const SURF = publicCtx(ctx)
   const vm = menuTabsViewModel(content)
   // Vague 2 : dans la langue choisie sur la page (le français si ce bloc n'est pas traduit).
   const tr = useCarteTraduite(content)
@@ -36,7 +37,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
           return (
             <button key={s.i} role="tab" aria-selected={on} onClick={() => setActive(i)}
               style={{ scrollSnapAlign: "start", flexShrink: 0, minHeight: 44, display: "inline-flex", alignItems: "center", padding: "7px 14px", borderRadius: 999, cursor: "pointer", fontFamily: FONT_B, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", transition: "background .15s, color .15s",
-                background: on ? G : "rgba(255,255,255,0.05)", color: on ? textOn(G) : TEXT, border: on ? `1px solid ${G}` : "1px solid rgba(255,255,255,0.1)" }}>
+                background: on ? G : SURF.FILL, color: on ? textOn(G) : TEXT, border: on ? `1px solid ${G}` : `1px solid ${SURF.LINE}` }}>
               {s.title}{s.items.length > 0 && <span style={{ opacity: 0.6, marginLeft: 6, fontWeight: 600 }}>{s.items.length}</span>}
             </button>
           )
@@ -52,7 +53,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
   if (collapsible) {
     return (
       <div {...tr.attrs} style={{ padding: "6px 20px 14px" }}>
-        <div style={{ border: `1px solid ${open ? G + "45" : G + "24"}`, borderRadius: 18, background: "rgba(255,255,255,0.02)", overflow: "hidden", transition: "border-color .2s" }}>
+        <div style={{ border: `1px solid ${open ? G + "45" : G + "24"}`, borderRadius: 18, background: SURF.FILL, overflow: "hidden", transition: "border-color .2s" }}>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "16px 18px", background: open ? `${G}12` : "transparent", border: "none", cursor: "pointer", textAlign: "left", transition: "background .2s" }}>
             <span style={{ flex: 1, minWidth: 0, color: TEXT, fontSize: 16, fontWeight: 800, fontFamily: FONT_D, letterSpacing: 0.2, overflowWrap: "anywhere" }}>{title || "Menu"}</span>
