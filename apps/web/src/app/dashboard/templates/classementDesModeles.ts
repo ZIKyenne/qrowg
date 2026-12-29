@@ -190,7 +190,7 @@ const SECTEURS_PAR_FAMILLE: Record<string, string[]> = {
   "Santé": ["Sante"],                   // les métiers du moteur (point 5, lot 3)
   "Immobilier": ["Immobilier"],
   "Artisan & Services": ["Artisan"],
-  "Freelance & Entreprise": ["Freelance"],
+  "Indépendants & entreprises": ["Freelance"],
   "Créatif & Média": ["Influenceur"],
   "Événementiel": ["Evenement"],
   "Commerce": ["Ecommerce"],

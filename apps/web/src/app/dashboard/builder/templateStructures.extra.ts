@@ -386,7 +386,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
 
   // ── Business / Services ──────────────────────────────────────────────────────
   {
-    key: "business_avocat", group: "Freelance & Entreprise", label: "Avocat / Cabinet juridique", emoji: "⚖️",
+    key: "business_avocat", group: "Indépendants & entreprises", label: "Avocat / Cabinet juridique", emoji: "⚖️",
     desc: "Domaines d'expertise, honoraires, prise de contact",
     blocks: [
       { type: "profile", content: { name: "Maître Hélène Girard", tagline: "Avocate · Droit du travail & des affaires", badge: "1er rendez-vous d'écoute" } },
@@ -398,7 +398,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "business_autoecole", group: "Freelance & Entreprise", label: "Auto-école", emoji: "🚗",
+    key: "business_autoecole", group: "Indépendants & entreprises", label: "Auto-école", emoji: "🚗",
     desc: "Formules, taux de réussite (à compléter), inscription",
     blocks: [
       { type: "profile", content: { name: "Auto-École Horizon", tagline: "Permis B, conduite accompagnée & code", badge: "Inscriptions ouvertes" } },
@@ -488,7 +488,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "business_nettoyage", group: "Freelance & Entreprise", label: "Société de nettoyage", emoji: "🧽",
+    key: "business_nettoyage", group: "Indépendants & entreprises", label: "Société de nettoyage", emoji: "🧽",
     desc: "Prestations pro & particuliers, devis",
     blocks: [
       { type: "profile", content: { name: "NetPro Services", tagline: "Nettoyage professionnel · Bureaux & particuliers", badge: "Devis sous 24 heures" } },
@@ -500,7 +500,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "business_demenagement", group: "Freelance & Entreprise", label: "Déménageur", emoji: "📦",
+    key: "business_demenagement", group: "Indépendants & entreprises", label: "Déménageur", emoji: "📦",
     desc: "Formules, devis gratuit, zone d'intervention",
     blocks: [
       { type: "profile", content: { name: "Cap Déménagement", tagline: "Déménageurs · Particuliers & entreprises", badge: "Devis gratuit" } },
@@ -625,7 +625,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
 
   // Business & services
   {
-    key: "business_comptable", group: "Freelance & Entreprise", label: "Expert-comptable", emoji: "📊",
+    key: "business_comptable", group: "Indépendants & entreprises", label: "Expert-comptable", emoji: "📊",
     desc: "Compta, fiscalité, création d'entreprise + prise de contact",
     blocks: [
       { type: "profile", content: { name: "Cabinet Rigueur & Conseil", tagline: "Expert-comptable · TPE, PME, indépendants", badge: "Premier rendez-vous offert" } },

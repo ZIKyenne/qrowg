@@ -73,7 +73,7 @@ export const AMBIANCE_DU_METIER: Record<string, string> = {
   // Événementiel
   event_wedding_planner: "poudre",
   event_dj_mariage: "cocktail",
-  // Freelance & Entreprise
+  // Indépendants & entreprises
   business_avocat: "navy",
   business_autoecole: "indigo",
   business_nettoyage: "menthe",

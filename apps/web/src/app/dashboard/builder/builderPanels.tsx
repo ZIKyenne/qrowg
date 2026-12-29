@@ -966,7 +966,7 @@ Tiramisu;6,50€;Fait maison`
             })()}
           </div>
           {(() => {
-            const GROUP_LABELS: Record<string, string> = { social: "Réseaux sociaux", messaging: "Messagerie", video: "Vidéo", music: "Musique", podcast: "Podcast", creative: "Créatif & portfolio", ecommerce: "Boutique", freelance: "Freelance & pro", payment: "Paiement & pourboire", local: "Local & avis", dev: "Développeur", generic: "Autres liens" }
+            const GROUP_LABELS: Record<string, string> = { social: "Réseaux sociaux", messaging: "Messagerie", video: "Vidéo", music: "Musique", podcast: "Podcast", creative: "Créatif & portfolio", ecommerce: "Boutique", freelance: "Indépendants & pro", payment: "Paiement & pourboire", local: "Local & avis", dev: "Développeur", generic: "Autres liens" }
             const GROUP_ORDER = ["social", "messaging", "video", "music", "podcast", "creative", "ecommerce", "freelance", "payment", "local", "dev", "generic"]
             const filled = SOCIAL_NETWORKS.filter(n => block.content[n.key])
             const renderNet = (n: typeof SOCIAL_NETWORKS[number]) => (

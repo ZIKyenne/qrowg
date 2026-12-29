@@ -98,7 +98,7 @@ const PAR_ID: Record<string, ModeleDeGalerie> = Object.fromEntries(MODELES_DE_GA
 // rejoignent les groupes en français des modèles partagés — l'éditeur et
 // /examples rangent par groupe, la galerie par secteur (classementDesModeles).
 export const GROUPE_DE_CATEGORIE: Record<string, string> = {
-  Business: "Freelance & Entreprise", Tech: "Freelance & Entreprise",
+  Business: "Indépendants & entreprises", Tech: "Indépendants & entreprises",
   Food: "Restauration", Creatif: "Créatif & Média", Event: "Événementiel",
   "Bien-etre": "Coaching & Formation", Beaute: "Beauté & bien-être",
   Sante: "Santé", Commerce: "Commerce", Immobilier: "Immobilier",

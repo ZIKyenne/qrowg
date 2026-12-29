@@ -191,7 +191,7 @@ export const COMMERCE_PRESETS: { key: string; label: string; emoji: string; bloc
     ],
   },
   {
-    key: "freelance", label: "Freelance / Artisan", emoji: "💼",
+    key: "freelance", label: "Indépendant / Artisan", emoji: "💼",
     blocks: [
       { type: "services_pricing", content: { title: "Mes tarifs" } },
       { type: "quote_request", content: { label: "Demander un devis", description: "Réponse sous 24 heures" } },
@@ -270,7 +270,7 @@ export const ACTION_PRESETS: { key: string; label: string; emoji: string; blocks
     ],
   },
   {
-    key: "freelance", label: "Freelance / Entreprise", emoji: "💼",
+    key: "freelance", label: "Indépendant / Entreprise", emoji: "💼",
     blocks: [
       { type: "quote_request", content: { label: "Demander un devis", description: "Réponse rapide" } },
       { type: "booking_button", content: { label: "Prendre rendez-vous", platform: "Adresse personnalisée" } },
@@ -323,7 +323,7 @@ export const INFO_PRESETS: { key: string; label: string; emoji: string; blocks: 
     ],
   },
   {
-    key: "freelance", label: "Freelance", emoji: "💼",
+    key: "freelance", label: "Indépendant", emoji: "💼",
     blocks: [
       { type: "heading", content: { text: "Mon approche", subtitle: "Un accompagnement sur mesure" } },
       { type: "process_steps", content: { title: "Comment je travaille" } },

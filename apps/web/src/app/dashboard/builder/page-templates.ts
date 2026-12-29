@@ -556,9 +556,9 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
 
-  // ── Freelance & Entreprise ───────────────────────────────────────────────────
+  // ── Indépendants & entreprises ───────────────────────────────────────────────────
   {
-    key: "biz_freelance", group: "Freelance & Entreprise", label: "Indépendant / Consultant", emoji: "freelance",
+    key: "biz_freelance", group: "Indépendants & entreprises", label: "Indépendant / Consultant", emoji: "freelance",
     desc: "Bio, expertises, services, tarifs, appel, avis",
     theme: T.gold,
     blocks: [
@@ -573,7 +573,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "biz_agence", group: "Freelance & Entreprise", label: "Agence créative", emoji: "creatif",
+    key: "biz_agence", group: "Indépendants & entreprises", label: "Agence créative", emoji: "creatif",
     desc: "Expertises, réalisations, offres, contact projet",
     theme: T.violet,
     blocks: [
@@ -587,7 +587,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "biz_startup", group: "Freelance & Entreprise", label: "Jeune entreprise / Logiciel", emoji: "startup",
+    key: "biz_startup", group: "Indépendants & entreprises", label: "Jeune entreprise / Logiciel", emoji: "startup",
     desc: "Présentation, fonctionnalités, avis clients, tarifs, essai gratuit",
     theme: T.slate,
     blocks: [

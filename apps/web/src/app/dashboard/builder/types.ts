@@ -1135,7 +1135,7 @@ export const SOCIAL_PRESETS: { key: string; label: string; emoji: string; networ
   { key: "immobilier", label: "Immobilier", emoji: "🏡", networks: ["linkedin", "instagram", "facebook", "whatsapp"] },
   { key: "coach", label: "Coach / Formation", emoji: "🎓", networks: ["linkedin", "instagram", "youtube"] },
   { key: "entreprise", label: "Entreprise", emoji: "🏢", networks: ["linkedin", "youtube", "email"] },
-  { key: "freelance", label: "Freelance / Portfolio", emoji: "💼", networks: ["linkedin", "github", "behance", "dribbble"] },
+  { key: "freelance", label: "Indépendant / Portfolio", emoji: "💼", networks: ["linkedin", "github", "behance", "dribbble"] },
   { key: "evenement", label: "Événement", emoji: "🎫", networks: ["instagram", "tiktok", "facebook"] },
 ]
 /**
