@@ -25,7 +25,9 @@ describe("la promesse « sans compte » dit où elle s'arrête", () => {
   it("l'accroche du héros nomme le compte gratuit pour publier", () => {
     const src = readFileSync(join(__dirname, "../HomeClient.tsx"), "utf8")
     expect(src).not.toContain("Prêt en cinq minutes, sans créer de compte.")
-    expect(src).toContain("vous en créez un, gratuit, au moment de la publier")
+    // 30 déc. 2026 : l'accroche ne parle plus du compte du tout (revue sévère : trois phrases, la
+    // dernière de règlement). La règle reste : qui promet « sans compte » dit où ça s'arrête.
+    if (/sans (créer de )?compte/i.test(src)) expect(src).toContain("vous en créez un, gratuit, au moment de la publier")
   })
 })
 

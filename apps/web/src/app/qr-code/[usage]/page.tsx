@@ -94,7 +94,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 44px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>{v.h1}</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>{v.intro}</p>
-          <Cta label={actionLabel} sub="Gratuit pour commencer, sans carte bancaire" href={actionHref} />
+          <Cta label={actionLabel} sub="Page offerte 30 jours, sans carte bancaire" href={actionHref} />
         </section>
 
         {/* Problème → solution */}

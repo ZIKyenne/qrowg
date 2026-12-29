@@ -356,7 +356,6 @@ export default function DashboardClient({
              (PageHeader replie ses actions) au lieu de serrer le titre. */}
       <PageHeader variante="sobre" gap={0}
         title={<>{greeting}{prenomDe(profile?.full_name) ? ", " + prenomDe(profile?.full_name) : ""}</>}
-        sub="Voici l'activité de vos pages."
         actions={
           // v867 : l'or plein seulement pour un compte sans page ; ensuite, créer n'est plus le geste du jour.
           <Link href="/dashboard/onboarding" className={pagesTotal === 0 ? "da-btn-primary da-btn-primary--sm qd-btn" : "da-btn-neutral da-btn-neutral--sm qd-btn"} style={isMobile ? { width: "100%", justifyContent: "center" } : undefined}>

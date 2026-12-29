@@ -227,7 +227,7 @@ export default function HomeClient() {
               color: "rgba(226,220,206,0.92)", fontSize: 17, lineHeight: 1.58,
               margin: "0 0 26px", maxWidth: "var(--mesure-texte)", fontWeight: 400,
             }}>
-              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez. Composez-la sans compte ; vous en créez un, gratuit, au moment de la publier.
+              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez.
             </p>
 
             {/* CTAs */}
@@ -253,7 +253,7 @@ export default function HomeClient() {
               display: "flex", gap: 20, marginTop: 26, flexWrap: "wrap",
             }}>
               {[
-                { t: "Gratuit pour commencer", href: undefined as string | undefined },
+                { t: "Page offerte 30 jours, sans carte bancaire", href: undefined as string | undefined },
                 { t: reassuranceHebergement(), href: "/security" },
               ].map(({ t, href }) => {
                 // Mesure au navigateur : 15 px de haut pour deux liens vers la page
@@ -364,7 +364,7 @@ export default function HomeClient() {
               color:"var(--texte-discret)", fontSize:13,
               margin:"20px 0 0",
             }}>
-              Gratuit pour commencer, sans carte bancaire
+              Page offerte 30 jours, sans carte bancaire
             </p>
           </div>
         </div>

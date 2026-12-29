@@ -91,7 +91,6 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
   return (
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: isMobile ? "16px 16px 130px" : "24px 24px 48px" }}>
       <PageHeader title="Mes pages"
-        sub="Modifiez une page, ouvrez son QR code ou ses statistiques."
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
         actions={<ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink>} />
 
