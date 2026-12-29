@@ -918,14 +918,14 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     // seulement quand la place existe (> md, 640 px). 2 colonnes sur téléphone.
     const card = (it: Item, top?: string) => (
       <button key={it.id} className="ps2-card" onClick={() => { openItem(it.id); setPhase("modele") }} style={{ position: "relative", textAlign: "left", display: "flex", flexDirection: "column", background: "var(--surface)", border: "1px solid var(--surface-2)", borderRadius: 12, overflow: "hidden", cursor: "pointer", color: "var(--ink)", padding: 0 }}>
-        <div style={{ position: "relative", height: 92, display: "flex", alignItems: "center", justifyContent: "center", background: "radial-gradient(120% 100% at 50% 0%, #191512, var(--surface) 72%)", borderBottom: "1px solid #1c1917" }}>
-          {top && <span style={{ position: "absolute", top: 6, left: 6, zIndex: 1, padding: "2px 7px", borderRadius: 999, background: "linear-gradient(135deg,var(--gold-light),var(--accent))", color: "#1a1408", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" }}>{top}</span>}
+        <div style={{ position: "relative", height: 92, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", borderBottom: "1px solid #1c1917" }}>
+          {top && <span style={{ position: "absolute", top: 6, left: 6, zIndex: 1, padding: "2px 7px", borderRadius: 999, background: "var(--accent)", color: "#1a1408", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" }}>{top}</span>}
           <MiniSupport item={it} style={STYLE_BY_ID[it.pal]} cadre={{ l: 128, h: 92 }} />
         </div>
         <div style={{ padding: "8px 10px 10px", display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
           <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.25 }}>{it.name}</span>
-          <span style={{ fontSize: 11, color: "var(--accent)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.size}</span>
-          <span className="ps2-desc" style={{ fontSize: 11.5, color: "var(--muted)", lineHeight: 1.4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as any }}>{it.plain}</span>
+          <span style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontVariantNumeric: "tabular-nums" }}>{it.size}</span>
+          <span className="ps2-desc" style={{ fontSize: 11.5, color: "var(--muted)", lineHeight: 1.4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as any }}>{it.plain}</span>
         </div>
       </button>
     )
@@ -967,12 +967,11 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {(!petitEcran || filtresOuverts) && <>
               <FilterSelect label="Métier" value={metier} options={METIERS} onPick={setMetier} />
               <FilterSelect label="Objectif" value={objectif} options={OBJECTIFS} onPick={setObjectif} />
-              <FilterSelect label="Trier" value={suppSort === "az" ? "A → Z" : "Populaires"} options={["Populaires", "A → Z"]} onPick={v => setSuppSort(v === "A → Z" ? "az" : "pop")} />
+              <FilterSelect label="Trier" value={suppSort === "az" ? "A → Z" : "Conseillé"} options={["Conseillé", "A → Z"]} onPick={v => setSuppSort(v === "A → Z" ? "az" : "pop")} />
               </>}
             </div>
 
             {(!petitEcran || filtresOuverts) && <div id="ps2-filtres" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, color: "var(--faint)", fontWeight: 700, marginRight: 2 }}>Rapide</span>
               {quick.map(m => {
                 const on = metier === m
                 return (

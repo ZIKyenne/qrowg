@@ -17,7 +17,7 @@ export const inputStyle: React.CSSProperties = { width: "100%", boxSizing: "bord
 export const secLabel: React.CSSProperties = { margin: "0 0 8px", fontSize: 11.5, fontWeight: 600, color: C.fgMuted }
 
 // Sélecteur déroulant doré (barre de filtres du Atelier d'impression, refonte DA) : déclencheur + menu ancré,
-// overlay de fermeture au clic extérieur. Or fixe assumé (identité DA), a11y : bouton + aria-expanded.
+// overlay de fermeture au clic extérieur. Valeur en ivoire (v1016 : l'or ne sert pas aux données), a11y : bouton + aria-expanded.
 export function FilterSelect({ label, value, options, onPick }: { label: string; value: string; options: string[]; onPick: (v: string) => void }) {
   const [open, setOpen] = useState(false)
   // Échap ferme ce qui se ferme en cliquant à côté (lot v139).
@@ -27,8 +27,8 @@ export function FilterSelect({ label, value, options, onPick }: { label: string;
       <button type="button" className="ps2-sel" aria-expanded={open} onClick={() => setOpen(o => !o)}
         style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 11, background: "rgba(255,255,255,.025)", border: "1px solid #26211a", color: "var(--muted)", fontSize: 13, cursor: "pointer", whiteSpace: "nowrap" }}>
         <span style={{ fontSize: 13, color: "var(--faint)", fontWeight: 700 }}>{label}</span>
-        <span style={{ color: "var(--gold-light)", fontWeight: 600 }}>{value}</span>
-        <span aria-hidden style={{ width: 6, height: 6, borderRight: "1.5px solid var(--accent)", borderBottom: "1.5px solid var(--accent)", transform: open ? "rotate(-135deg) translate(-1px,-1px)" : "rotate(45deg) translateY(-2px)", transition: "transform .22s ease" }} />
+        <span style={{ color: "var(--ink)", fontWeight: 600 }}>{value}</span>
+        <span aria-hidden style={{ width: 6, height: 6, borderRight: "1.5px solid var(--muted)", borderBottom: "1.5px solid var(--muted)", transform: open ? "rotate(-135deg) translate(-1px,-1px)" : "rotate(45deg) translateY(-2px)", transition: "transform .22s ease" }} />
       </button>
       {open && (
         <>
