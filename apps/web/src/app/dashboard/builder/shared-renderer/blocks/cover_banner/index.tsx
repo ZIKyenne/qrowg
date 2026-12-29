@@ -34,7 +34,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       {btype === "image"
         ? (src
           ? <SmartImage width={1600} height={600} sizes={SIZES_PLEINE} onError={e => { e.currentTarget.style.display = "none" }} className="qfb-media" src={src} alt={titre ? "" : altDe(c.title, "Bannière")} style={{ width: "100%", height: h, display: "block", ...bannerImageStyle(c) }} />
-          : <div className="qfb-media" style={{ width: "100%", height: h, background: `linear-gradient(135deg,${u.G}33,${(u.theme as any)?.accent || "var(--success)"}22)` }} />)
+          : <div className="qfb-media" style={{ width: "100%", height: h, background: `linear-gradient(135deg,${u.G}33,${(u.theme as any)?.accent || u.G}22)` }} />)
         : <div className="qfb-media" style={{ width: "100%", height: h, ...bannerBackgroundStyle(c, u.G) }} />}
       {anim === "shimmer" && <div className="qfb-shine" />}
       {bannerOverlayLayers(c, u.G).map((l, i) => <div key={i} className={l.className} style={l.style} />)}

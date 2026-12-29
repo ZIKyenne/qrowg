@@ -37,5 +37,5 @@ export function EditorExpertise({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicExpertise({ content, ctx }: PublicAdapterProps) {
   if (niveauxExpertise(content).length === 0) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} />
 }

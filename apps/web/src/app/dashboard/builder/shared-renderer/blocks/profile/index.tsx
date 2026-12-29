@@ -59,5 +59,5 @@ export function EditorProfile({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicProfile({ content, ctx }: PublicAdapterProps) {
   if (!profil(content)) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} Texte={texteFige} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} Texte={texteFige} />
 }

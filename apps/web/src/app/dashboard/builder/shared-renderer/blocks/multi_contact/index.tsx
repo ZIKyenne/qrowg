@@ -38,5 +38,5 @@ export function EditorMultiContact({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicMultiContact({ content, ctx }: PublicAdapterProps) {
   if (interlocuteurs(content).length === 0) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} />
 }

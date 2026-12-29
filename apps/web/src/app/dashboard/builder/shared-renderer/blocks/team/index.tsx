@@ -57,5 +57,5 @@ export function EditorTeam({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicTeam({ content, ctx }: PublicAdapterProps) {
   if (equipe(content).length === 0) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} Texte={texteFige} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} Texte={texteFige} />
 }

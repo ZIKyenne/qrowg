@@ -8,7 +8,7 @@ export function PublicProcessSteps({ content, ctx }: PublicAdapterProps) {
   const { title, items } = processStepsViewModel(content)
   if (items.length === 0) return null
   const { theme, G, TEXT, MUTED, FONT_B } = ctx
-  const accent = theme.accent || "var(--success)"
+  const accent = theme.accent || G
   return (
     <div style={{ padding: "10px 24px 14px" }}>
       {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}

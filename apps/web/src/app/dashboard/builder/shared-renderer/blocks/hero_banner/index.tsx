@@ -61,5 +61,5 @@ export function EditorHeroBanner({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicHeroBanner({ content, ctx }: PublicAdapterProps) {
   if (!hero(content)) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} />
 }

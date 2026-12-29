@@ -21,7 +21,7 @@ function Carte({ u, p, phare }: { u: UnifiedCtx; p: ReturnType<typeof listePacks
       </div>
       {p.lignes.map((l, j) => (
         <p key={j} style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 4)}px`, display: "flex", gap: sz(u, 7) }}>
-          <span aria-hidden style={{ color: "var(--success)" }}>✓</span> {l}
+          <span aria-hidden style={{ color: u.lisible(u.G) }}>✓</span> {l}
         </p>
       ))}
       {p.lien && (

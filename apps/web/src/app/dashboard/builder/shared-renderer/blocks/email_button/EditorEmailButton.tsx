@@ -7,6 +7,7 @@ import { IconLabelCta } from "../../views/IconLabelCta"
 import type { EditorAdapterProps } from "../../renderTypes"
 
 export function EditorEmailButton({ content, ctx }: EditorAdapterProps) {
+  const A = ctx.primary
   // Lot v72 : sans email, la page publiée ne rend RIEN. L'éditeur le dit
   // au lieu de dessiner un bouton que le visiteur n'aura jamais.
   if (!texteUtile((content as any)?.email)) {
@@ -15,8 +16,8 @@ export function EditorEmailButton({ content, ctx }: EditorAdapterProps) {
   const { label } = emailButtonViewModel(content)
   return (
     <div style={{ padding: "4px 16px 10px", ...ctx.surfaceStyle }}>
-      <EditorCtaShell style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "rgba(56,189,248,0.1)", border: "1.5px solid rgba(56,189,248,0.3)", borderRadius: 12, padding: "13px 18px" }}>
-        <IconLabelCta icon="✉️" label={label} color="var(--action)" iconSize={16} labelSize={13} />
+      <EditorCtaShell style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: `${A}1a`, border: `1.5px solid ${A}4c`, borderRadius: 12, padding: "13px 18px" }}>
+        <IconLabelCta icon="✉️" label={label} color={A} iconSize={16} labelSize={13} />
       </EditorCtaShell>
     </div>
   )

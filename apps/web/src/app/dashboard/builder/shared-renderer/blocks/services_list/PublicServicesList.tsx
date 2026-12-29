@@ -4,6 +4,7 @@ import type { PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
 
 export function PublicServicesList({ content, ctx }: PublicAdapterProps) {
+  const A = ctx.G
   const { visible, title, items } = servicesListViewModel(content)
   if (!visible) return null
   const { TEXT, MUTED, FONT_B } = ctx
@@ -11,7 +12,7 @@ export function PublicServicesList({ content, ctx }: PublicAdapterProps) {
     <div style={{ padding: "6px 24px 16px", display: "flex", flexDirection: "column", gap: 9 }}>
       {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 4px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
       {items.map((it, i) => (
-        <div key={i} style={{ display: "flex", gap: 13, background: "rgba(139,92,246,0.06)", border: "1px solid rgba(139,92,246,0.12)", borderRadius: 13, padding: "13px 15px", transition: "transform 0.15s" }}
+        <div key={i} style={{ display: "flex", gap: 13, background: `${A}0f`, border: `1px solid ${A}1f`, borderRadius: 13, padding: "13px 15px", transition: "transform 0.15s" }}
           onMouseEnter={e => (e.currentTarget.style.transform = "translateX(4px)")}
           onMouseLeave={e => (e.currentTarget.style.transform = "translateX(0)")}>
           {it.icon && <span style={{ fontSize: 24, flexShrink: 0 }}>{it.icon}</span>}

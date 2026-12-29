@@ -11,7 +11,7 @@ export function PublicHeading({ content, ctx }: PublicAdapterProps) {
   // Un titre vide ne publie plus rien — pas même un cadre. (Vague 24.)
   if (!vm.visible) return null
   const { theme, G, TEXT, MUTED, FONT_D, FONT_B } = ctx
-  const hColors: Record<string, string> = { default: TEXT, primary: G, accent: theme.accent || "var(--success)", muted: MUTED }
+  const hColors: Record<string, string> = { default: TEXT, primary: G, accent: theme.accent || G, muted: MUTED }
   return (
     <div style={{ padding: "12px 24px 6px", textAlign: vm.align as any }}>
       {vm.text && <h2 style={{ fontFamily: FONT_D, fontSize: SIZES[vm.size] ?? SIZES.medium, color: hColors[vm.color] ?? TEXT, fontWeight: 700, margin: "0 0 4px", lineHeight: 1.2 }}>{vm.text}</h2>}

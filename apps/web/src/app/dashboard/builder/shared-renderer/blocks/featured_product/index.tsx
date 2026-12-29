@@ -39,5 +39,5 @@ export function EditorFeaturedProduct({ content, ctx }: EditorAdapterProps) {
 }
 export function PublicFeaturedProduct({ content, ctx }: PublicAdapterProps) {
   if (!produitVedette(content)) return null
-  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || "var(--success)"} />
+  return <Vue u={publicCtx(ctx)} c={content} accent={(ctx.theme as any)?.accent || ctx.G} />
 }
