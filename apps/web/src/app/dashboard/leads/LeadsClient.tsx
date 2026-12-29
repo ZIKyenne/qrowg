@@ -180,7 +180,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   border: `1px solid ${filter === t ? `color-mix(in srgb, ${G} 35%, transparent)` : "rgba(255,255,255,0.08)"}`,
                   borderRadius: 20, minHeight: 32, padding: "6px 14px", color: filter === t ? (G as string) : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
                 }}>
-                  {t === "all" ? "Tous" : t === "unread" ? `Non lus${unreadCount ? ` (${unreadCount})` : ""}` : TYPE_LABELS[t] || t}
+                  {t === "all" ? "Tous" : t === "unread" ? <>Non lus{unreadCount ? <> <span style={{ color: filter === t ? undefined : MUTED, opacity: 0.85, fontVariantNumeric: "tabular-nums" }}>{unreadCount}</span></> : null}</> : TYPE_LABELS[t] || t}
                 </button>
               ))}
               {/* v974 : une seule rangée de filtres, au téléphone comme au bureau. */}
