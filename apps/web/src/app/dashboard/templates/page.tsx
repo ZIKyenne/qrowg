@@ -67,7 +67,7 @@ const CATEGORY_ICON: Record<string, any> = {
 // données est donc simplement PAYANT, ouvert dès Starter. Avant (revue du
 // 17 nov.), Starter achetait « Tous » et trouvait quatre modèles cadenassés.
 const PLAN_DES_MODELES_PAYANTS = "starter"
-const PLAN_CLEAN_LABEL: Record<string, string> = { all: "Tous les plans", free: PLANS.free.label, payant: "Formules payantes" }
+const PLAN_CLEAN_LABEL: Record<string, string> = { all: "Toutes les formules", free: PLANS.free.label, payant: "Formules payantes" }
 
 const TEMPLATES = MODELES_DE_GALERIE
 
@@ -84,7 +84,7 @@ const LARGEUR_COLONNE = 1240
 // qu'on voit avant de défiler. Les suivantes attendent l'observateur — quarante-
 // huit pages rendues d'un coup, ce serait la page la plus lourde du produit.
 const CARTES_DESSINEES_DOFFICE = 8
-const PLAN_FILTERS: [string, string][] = [["all", "Tous les plans"], ["free", PLANS.free.label], ["payant", "Formules payantes"]]
+const PLAN_FILTERS: [string, string][] = [["all", "Toutes les formules"], ["free", PLANS.free.label], ["payant", "Formules payantes"]]
 // Revue du 9 septembre : 8 modèles recommandés d'abord (tous gratuits, un par grand
 // métier), les 40 autres en un clic ou par la recherche et les filtres existants.
 // 17 nov. : la cible, ce sont les bars et restaurants — ils ouvrent la galerie
@@ -438,8 +438,8 @@ export default function TemplatesPage() {
             <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>
               {accueil && !voirTout ? "Pour bien démarrer" : activeMetier === "Tous" ? "Tous les modèles" : activeCat?.label}
             </span>
-            <span style={{ background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 9, padding: "2px 9px", color: G, fontSize: 11, fontWeight: 700 }}>
-              {accueil && !voirTout ? `${affiches.length} recommandés` : `${filtered.length} résultat${filtered.length > 1 ? "s" : ""}`}
+            <span style={{ color: "var(--muted)", fontSize: 13 }}>
+              {accueil && !voirTout ? `${affiches.length} modèles conseillés` : `${filtered.length} résultat${filtered.length > 1 ? "s" : ""}`}
             </span>
           </div>
           {(activeMetier !== "Tous" || activePlan !== "all" || search) && (
@@ -517,7 +517,7 @@ export default function TemplatesPage() {
                     {/* Badge plan (haut gauche) — hors du bouton, purement informatif.
                         Sur téléphone, seulement pour un modèle PAYANT : « Gratuit »
                         sur 59 petites cartes n'apprenait rien et cachait la vignette. */}
-                    {(!isMobile || getPlan(template.plan).id !== "free") && <div style={{ position: "absolute", top: isMobile ? 5 : 10, left: isMobile ? 5 : 10, zIndex: 4, pointerEvents: "none", display: "flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--bg) 75%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "3px 9px" }}>
+                    {getPlan(template.plan).id !== "free" && <div style={{ position: "absolute", top: isMobile ? 5 : 10, left: isMobile ? 5 : 10, zIndex: 4, pointerEvents: "none", display: "flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--bg) 75%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "3px 9px" }}>
                       <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600, letterSpacing: ".04em" }}>{planCfg.label}</span>
                     </div>}
 
