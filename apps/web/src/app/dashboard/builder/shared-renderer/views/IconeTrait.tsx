@@ -4,7 +4,8 @@
 // ceux qu'on reconnaît deviennent une icône sobre, dans la couleur du texte voisin ;
 // un émoji inconnu reste affiché tel quel (on ne perd jamais un choix).
 import { createElement, type CSSProperties } from "react"
-import { CalendarDays, Clock, Coffee, Mail, MapPin, MessageCircle, Phone, ShoppingBag, type LucideIcon } from "lucide-react"
+import { CalendarDays, Clock, Coffee, Mail, MapPin, MessageCircle, Phone, ShoppingBag } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 const ICONES: Record<string, LucideIcon> = {
   "📞": Phone, "☎️": Phone, "✉️": Mail, "📧": Mail, "💬": MessageCircle,
