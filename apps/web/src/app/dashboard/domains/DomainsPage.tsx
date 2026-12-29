@@ -335,7 +335,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             <button type="button" className="cible-doigt" onClick={() => { const ouvre = showChecker !== rec.id; setShowChecker(ouvre ? rec.id : null); if (ouvre) setExpanded(rec.id) }}
                               style={{ display:"flex", alignItems:"center", gap:5, minHeight:32, padding:"0 12px", background: showChecker===rec.id ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "color-mix(in srgb, var(--accent) 10%, transparent)", border:`1px solid color-mix(in srgb, var(--accent) 25%, transparent)`, borderRadius:8, color:G, fontSize:11, fontWeight:700, cursor:"pointer" }}>
                               <RefreshCw size={12}/>
-                              {showChecker === rec.id ? "Fermer" : "Vérifier DNS"}
+                              {showChecker === rec.id ? "Fermer" : "Vérifier le branchement"}
                             </button>
                           )}
                           <button type="button" onClick={() => deleteDomain(rec.id)} disabled={isBusy} aria-label={`Supprimer ${rec.domain}`} className="cible-doigt-carre"
@@ -433,7 +433,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                               <div style={{ background:"rgba(249,115,22,0.08)", border:"1px solid rgba(249,115,22,0.2)", borderRadius:9, padding:"10px 14px", display:"flex", gap:8 }}>
                                 <Clock size={14} color="#F97316" style={{ flexShrink:0, marginTop:1 }}/>
                                 <p style={{ color:"#F97316", fontSize:12, margin:0, lineHeight:1.5 }}>
-                                  La mise en route prend de quelques minutes à 48 h. Touchez « Vérifier DNS » une fois les enregistrements ajoutés.
+                                  La mise en route prend de quelques minutes à 48 h. Cliquez sur « Vérifier le branchement » une fois les enregistrements ajoutés.
                                 </p>
                               </div>
                             </div>
@@ -476,7 +476,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 {[
                   ["1", "Ajoutez votre domaine et sélectionnez la page à associer"],
                   ["2", "Copiez les enregistrements DNS chez votre hébergeur de domaine (OVH, Gandi, Namecheap…)"],
-                  ["3", "Revenez ici et touchez « Vérifier DNS » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
+                  ["3", "Revenez ici et cliquez sur « Vérifier le branchement » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
                   ["4", "Votre domaine ouvre alors votre page QRowg"],
                 ].map(([step, text]) => (
                   <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>

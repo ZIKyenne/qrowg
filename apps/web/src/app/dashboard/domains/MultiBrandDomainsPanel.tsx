@@ -212,7 +212,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
           </p>
           {primary ? (
             vueCompacte
-              ? <p style={{ color:"var(--ink)", fontSize:13, margin:0, display:"flex", alignItems:"center", gap:7 }}>{primary.domain}{isBusiness && secondary.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>· {secondary.length} autre{secondary.length > 1 ? "s" : ""} mène{secondary.length > 1 ? "nt" : ""} au principal</span>}</p>
+              ? <p style={{ color:"var(--ink)", fontSize:13, margin:0, display:"flex", alignItems:"center", gap:7 }}>{primary.domain}{isBusiness && secondary.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>· et {secondary.length} autre{secondary.length > 1 ? "s" : ""}</span>}</p>
               : <DomainCard rec={primary} isPrimary={true} hasPrimary={true}/>
           ) : (
             <div style={{ padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px dashed rgba(255,255,255,0.08)", borderRadius:10 }}>

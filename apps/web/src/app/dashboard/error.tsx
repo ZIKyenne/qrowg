@@ -45,7 +45,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
         <h1 style={{ color: "var(--ink)", fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>{chunk ? "Mise à jour de l'application" : "Un problème est survenu"}</h1>
         <p style={{ color: "var(--muted)", fontSize: 13.5, margin: "0 0 20px", lineHeight: 1.6 }}>
           {chunk
-            ? "Une nouvelle version vient d'être publiée. Rechargement en cours… Si rien ne se passe, touchez Recharger."
+            ? "Une nouvelle version vient d'être publiée. Rechargement en cours… Si rien ne se passe, appuyez sur Recharger."
             : "Cette page n'a pas pu s'afficher. Réessayez — si le problème persiste, rechargez complètement ou contactez le support."}
         </p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
