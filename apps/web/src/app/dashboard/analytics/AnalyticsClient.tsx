@@ -333,9 +333,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         {/* ── Synthèse narrative (storytelling) ──────────────────────────── */}
         {!noData && tab === "overview" && story && (
           <div className="az" style={{ marginBottom: 14, padding: "18px 20px", borderRadius: 16, position: "relative", overflow: "hidden",
-            background: "var(--surface)", border: "1px solid var(--line-strong)", borderLeft: "3px solid var(--accent)" }}>
+            background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
             <div style={{ display: "flex", alignItems: "flex-start", gap: 12, position: "relative" }}>
-              <span style={{ flexShrink: 0, lineHeight: 1.1, color: "var(--accent)" }}>{story.assez && live.evo != null && live.evo < -5 ? <TrendingUp size={19} style={{ transform: "scaleY(-1)" }} /> : <TrendingUp size={19} />}</span>
               <div style={{ minWidth: 0 }}>
                 <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "0 0 3px", letterSpacing: "-.01em" }}>
                   {titreSynthese(story.evenements, live.evo)}
@@ -400,8 +399,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         // faisaient défiler deux écrans avant la courbe.
         <div className="az-kpis az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 10, marginBottom: 22 }}>
           {[
-            { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: totalScans30, color: GOLD },
-            { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: totalViews30, color: "#A7A69F" },
+            { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: GOLD },
+            { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "#A7A69F" },
             { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD },
             { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD },
           ].map((kpi, i) => (
