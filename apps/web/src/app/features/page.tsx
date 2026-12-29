@@ -50,10 +50,11 @@ const CTA = {
   qr:      { label: "Créer mon QR code",              href: () => "/generateur-qr-code" },
   modele:  { label: "Choisir un modèle",              href: () => creerUrl() },
 } as const
-function CtaInline({ action = "page" }: { action?: keyof typeof CTA }) {
+// v1012 : l'or plein reste au héros et au bloc final ; les appels du milieu de page sont secondaires.
+function CtaInline({ action = "page", secondaire = false }: { action?: keyof typeof CTA; secondaire?: boolean }) {
   const c = CTA[action]
   return (
-    <ButtonLink href={c.href()} className="cta-souple">{c.label} →</ButtonLink>
+    <ButtonLink href={c.href()} variant={secondaire ? "secondary" : undefined} className="cta-souple">{c.label} →</ButtonLink>
   )
 }
 
@@ -210,7 +211,8 @@ function QRMockupSvg() {
     <div style={{ display:"flex",flexDirection:"column",gap:20,alignItems:"center" }}>
       <QRMockupStatique style={s} />
       {/* Sélecteur de style */}
-      <div style={{display:"flex",gap:8}} role="group" aria-label="Style du QR d'exemple">
+      <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",justifyContent:"center"}} role="group" aria-label="Style du QR d'exemple">
+        <span style={{color:MUT,fontSize:13}}>Style du QR :</span>
         {QR_STYLES.map((st,i) => (
           <Button key={st.name} type="button" onClick={()=>setActive(i)} variant="secondary" size="sm" aria-pressed={active===i}>{st.name}</Button>
         ))}
@@ -251,7 +253,7 @@ export default function FeaturesPage() {
               Ce que vous pouvez faire avec QRowg
             </h1>
             <p style={{color:MUT,fontSize:18,lineHeight:1.7,maxWidth:560,margin:"0 auto 44px"}}>
-              Créez une page mobile, générez un QR dynamique et mesurez chaque interaction.
+              Composez votre page, imprimez son QR code, modifiez la page sans réimprimer.
             </p>
             <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap"}}>
               <CtaInline />
@@ -298,7 +300,7 @@ export default function FeaturesPage() {
                   <Check text={`Export PNG HD ; SVG et PDF pour l'impression dès ${PLANS.pro.label}`} />
                   <Check text="Votre logo intégré au centre du QR code" />
                 </div>
-                <div style={{marginTop:32}}><CtaInline action="qr" /></div>
+                <div style={{marginTop:32}}><CtaInline action="qr" secondaire /></div>
               </div>
               <div style={{direction:"ltr" as const}}>
                 <QRMockupSvg />
@@ -365,7 +367,7 @@ export default function FeaturesPage() {
               ))}
             </div>
             <div style={{textAlign:"center",marginTop:40}}>
-              <CtaInline action="modele" />
+              <CtaInline action="modele" secondaire />
             </div>
           </div>
         </section>
