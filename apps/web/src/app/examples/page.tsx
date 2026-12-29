@@ -75,7 +75,9 @@ function Vignette({ cle, theme }: { cle: string; theme: { bg: string } }) {
         height={264}
         loading="lazy"
         decoding="async"
-        style={{ width: "100%", height: "auto", display: "block" }}
+        // La capture s'arrête au milieu d'un bloc : un fondu sur le dernier
+        // cinquième rend la coupe volontaire plutôt qu'accidentelle.
+        style={{ width: "100%", height: "auto", display: "block", maskImage: "linear-gradient(to bottom, #000 78%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent)" }}
       />
     </div>
   )
@@ -117,7 +119,7 @@ export default function ExamplesPage() {
           border-radius:9px; background:var(--surface-2); border:1px solid var(--line-strong); color:var(--ink);
           font-size:13px; font-weight:600; text-decoration:none; }
         .ex-voir:hover { border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent); }
-        .ex-utiliser { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-pouce); padding:0 14px;
+        .ex-utiliser { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-pouce); padding:0 10px; flex:1;
           border-radius:9px; background:transparent; border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; }
         /* 29 déc. : contour doré, comme sur /creer — jamais d'or plein répété dans une liste. */
         .ex-utiliser:hover { background:color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -177,7 +179,7 @@ export default function ExamplesPage() {
                 <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc.split(" — ")[0]}</p>
                 <div style={{ display: "flex", gap: 8 }}>
                   <Link href={`/examples/${t.key}`} className="ex-voir">Aperçu</Link>
-                  <Link href={creerUrlModele(t.key, SECTEUR_PAR_MODELE[t.key])} className="ex-utiliser">Utiliser</Link>
+                  <Link href={creerUrlModele(t.key, SECTEUR_PAR_MODELE[t.key])} className="ex-utiliser">Utiliser ce modèle</Link>
                 </div>
               </article>
             ))}
