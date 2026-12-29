@@ -143,7 +143,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
       <PageHeader title="Messages" gap={14}
         sub={`${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}
         actions={leads.length > 0 && !auTelephone && (
-          <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm">↓ Exporter ces messages (tableur)</button>
+          <button onClick={exportCsv} className="da-btn-neutral da-btn-neutral--sm">↓ Exporter ces messages (tableur)</button>
         )} />
 
       {setupNeeded && (
@@ -263,7 +263,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
             {filtered.length === 0 && <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "30px" }}>{phraseAucunResultat(query, "Aucun message")}</p>}
           </div>
           {auTelephone && filtered.length > 0 && (
-            <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm" style={{ marginTop: 18, width: "100%" }}>↓ Exporter ces messages (tableur)</button>
+            <button onClick={exportCsv} className="da-btn-neutral da-btn-neutral--sm" style={{ marginTop: 18, width: "100%" }}>↓ Exporter ces messages (tableur)</button>
           )}
           {auTelephone && (() => {
             const l = leads.find(x => x.id === feuilleDe)
