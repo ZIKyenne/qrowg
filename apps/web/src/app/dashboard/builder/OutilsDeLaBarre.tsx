@@ -92,8 +92,8 @@ export function PanneauQrDeLaPage({ qrTarget, pageStatus, qrShortCode, onPng }: 
                 <p style={{ color: G, fontSize: 11, margin: 0, fontFamily: "monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>/q/{qrShortCode}</p>
               </div>
               <div style={{ display: "flex", gap: 5 }}>
-                <Button onClick={onPng} size="sm">↓ PNG</Button>
-                <ButtonLink href="/dashboard/qr-codes" variant="ghost" size="sm">Perso →</ButtonLink>
+                <Button onClick={onPng} size="sm">PNG</Button>
+                <ButtonLink href="/dashboard/qr-codes" variant="ghost" size="sm">Personnaliser</ButtonLink>
               </div>
             </div>
           </>

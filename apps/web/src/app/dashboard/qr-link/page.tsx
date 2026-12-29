@@ -695,7 +695,7 @@ export default function QrLinkPage() {
           )}
           <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0", lineHeight: 1.5 }}>
             {dynBlocked
-              ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les plans →</Link></>
+              ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les formules</Link></>
               : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> avec cette formule.</>}</>}
             {qrType === "text" && <span style={{ display: "block", color: "#6E685E", fontSize: 11, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
           </p>
@@ -877,7 +877,7 @@ export default function QrLinkPage() {
                 ) : (
                   <a href="/upgrade" style={{ display: "block", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, textDecoration: "none" }}>
                     <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
-                    <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong> →</p>
+                    <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong>.</p>
                   </a>
                 )}
               </div>

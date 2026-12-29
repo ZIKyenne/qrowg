@@ -283,7 +283,7 @@ export default function SettingsPage() {
                   {getPlan(profile?.plan).label}
                 </span>
                 {profile?.plan !== "business" && (
-                  <a href="/upgrade" style={{ color: G, fontSize: 12, textDecoration: "none", opacity: 0.8 }}>Changer de formule →</a>
+                  <a href="/upgrade" style={{ color: G, fontSize: 12, textDecoration: "none", opacity: 0.8 }}>Changer de formule</a>
                 )}
               </div>
             </div>
