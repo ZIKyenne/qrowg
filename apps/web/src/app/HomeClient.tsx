@@ -216,9 +216,10 @@ export default function HomeClient() {
                   signature des pages générées. Et le titre décrivait le produit
                   (« votre page pro et son QR code dynamique ») au lieu de dire ce
                   qu'il fait de différent. Il dit maintenant le mécanisme — la seule
-                  phrase qu'aucun générateur de QR ne peut écrire. */}
+                  phrase qu'aucun générateur de QR ne peut écrire.
+                  v1133 : la 2e ligne n'est plus dorée non plus — un titre, une couleur. */}
               Changez ce que montre votre QR&nbsp;code.
-              <span style={{ display: "block", color: "var(--accent)" }}>Sans le réimprimer.</span>
+              <span style={{ display: "block" }}>Sans le réimprimer.</span>
             </h1>
 
             {/* Sous-titre — benefice d'abord, phrases courtes, tres lisible */}

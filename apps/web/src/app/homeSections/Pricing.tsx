@@ -37,7 +37,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     // L'atelier d'impression est gratuit pour tous : il était vendu dans la
     // colonne payante, à un commerçant qui l'avait déjà (lot v130).
     { text: "Imprimez vos QR : chevalets, affiches, autocollants", ok: true, preuve: "caps.printStudio" },
-    { text: "Sans la mention QRowg", ok: false },
+    { text: "Retrait de la mention QRowg", ok: false },
     { text: "Votre nom de domaine", ok: false },
   ],
   // Starter vend UNE chose, et la grille doit la dire en premier : la page cesse
@@ -47,8 +47,8 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "Votre page sans la mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
     { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
-    { text: "QR Studio complet : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
-    { text: "QR sans fond, à poser sur vos visuels", ok: true, preuve: "caps.exportFormats" },
+    { text: "QR personnalisé : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
+    { text: "QR transparent, à poser sur vos propres visuels", ok: true, preuve: "caps.exportFormats" },
     { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
   ],
@@ -57,7 +57,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
     // quand et avec quoi. C'est déjà ce que la capacité recouvre.
     { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
-    { text: "Fichiers pour l’imprimeur : PDF HD, SVG, PNG sans fond", ok: true, preuve: "caps.exportFormats" },
+    { text: "Fichiers prêts pour l’imprimeur : PDF, SVG, PNG transparent", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre marque, sans mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },

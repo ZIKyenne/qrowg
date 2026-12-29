@@ -258,7 +258,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                 ))}
               </div>
               <p style={{ color:MUTED, fontSize:11, margin:"10px 0 0", lineHeight:1.5 }}>
-                ⏱ La propagation DNS peut prendre <strong style={{ color:"var(--ink)" }}>quelques minutes à 48h</strong> selon votre fournisseur. Relancez la vérification régulièrement.
+                La mise en route peut prendre <strong style={{ color:"var(--ink)" }}>quelques minutes à 48h</strong> selon votre fournisseur. Relancez la vérification régulièrement.
               </p>
             </div>
           )}

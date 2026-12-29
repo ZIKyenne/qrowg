@@ -2023,7 +2023,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             { id: "undo", label: "Annuler", hint: "Ctrl+Z", keywords: "undo revenir historique", icon: "↶", run: () => { const p = undoRedo.undo(); if (p) applySnapshot(p) } },
             { id: "redo", label: "Rétablir", hint: "Ctrl+⇧+Z", keywords: "redo refaire", icon: "↷", run: () => { const n = undoRedo.redo(); if (n) applySnapshot(n) } },
             { id: "save", label: "Enregistrer maintenant", hint: "Ctrl+S", keywords: "sauvegarder save", icon: "💾", run: saveNow },
-            { id: "publish", label: "Publier la page", keywords: "publier ligne", icon: "🚀", run: () => { void handlePublish() } },
+            { id: "publish", label: "Publier la page", keywords: "publier ligne", icon: "✅", run: () => { void handlePublish() } },
             { id: "preview", label: "Aperçu plein écran", hint: "Ctrl+P", keywords: "prévisualiser voir", icon: "👁", run: () => setPreview(true) },
             { id: "templates", label: "Modèles de page", keywords: "template modèle gabarit", icon: "✨", run: () => setShowTemplates(true) },
             { id: "duplicate", label: "Dupliquer la sélection", hint: "Ctrl+D", keywords: "dupliquer clone copie", icon: "⧉", run: duplicateSelection },

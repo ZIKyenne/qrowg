@@ -21,7 +21,7 @@ const PICTO = /[\u{1F300}-\u{1FAFF}\u{2728}\u{2B50}\u{26A1}\u{23F0}\u{23F3}]/u
 const EN_DUR = new RegExp(`>\\s*${PICTO.source}`, "u")
 
 function fichiers(d: string, out: string[] = []): string[] {
-  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
     const p = path.join(d, e.name)
     if (e.isDirectory()) fichiers(p, out)
     else if (e.name.endsWith(".tsx") && !e.name.includes(".test.")) out.push(p)

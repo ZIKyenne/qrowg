@@ -30,7 +30,7 @@ const USE_CASES = [
     icon: "restaurant",
     label: "Restaurant",
     title: "Votre carte, vos réservations et vos avis sur une page.",
-    desc: "Vos clients scannent, consultent votre menu à jour, réservent et laissent un avis en 2 gestes.",
+    desc: "Vos clients scannent, consultent votre menu à jour, réservent et laissent un avis.",
     blocks: [
       { icon:"menu", label:"Menu interactif",   note:"Mis à jour sans réimprimer" },
       { icon:"reservation", label:"Réservations",      note:"Lien direct vers votre système" },

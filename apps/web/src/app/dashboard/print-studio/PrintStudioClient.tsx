@@ -942,7 +942,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           {/* Titre — même en-tête que les autres écrans (titre 24 px · sous-titre, sans surtitre) */}
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 620 }}>
-              <h1 style={{ fontSize: 24, fontWeight: 650, letterSpacing: "-.01em", lineHeight: 1.25, margin: 0 }}>Choisissez un support</h1>
+              <h1 style={{ fontSize: 24, fontWeight: 650, letterSpacing: "-.01em", lineHeight: 1.25, margin: 0 }}>Que voulez-vous imprimer ?</h1>
               <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Où votre QR sera-t-il vu ? Sur les tables, en vitrine ou à emporter.</p>
             </div>
             {/* 26 déc. : « 16 supports · 14 formats » ne servait pas à choisir ; retiré. */}

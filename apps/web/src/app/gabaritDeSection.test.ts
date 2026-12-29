@@ -107,13 +107,11 @@ describe("l'accueil n'ouvre pas neuf fois de la même façon", () => {
     expect(titres, "plus aucun titre trouvé — l'extraction ne lit plus le JSX").toBeGreaterThanOrEqual(7)
   })
 
-  it("un seul titre porte l'accent, et c'est le héros", () => {
+  it("aucun titre n'est bicolore, pas même le héros (v1133)", () => {
+    // Le héros gardait une 2e ligne dorée : c'était le dernier titre « deux
+    // couleurs », le motif le plus reconnaissable des pages générées.
     const t = titresBicolores()
-    expect(
-      t.map(x => `${x.fichier} : ${x.extrait}`),
-      "l'accent doit rester rare : employé neuf fois, il n'accentue plus rien",
-    ).toHaveLength(1)
-    expect(t[0].fichier, "le titre accentué n'est plus celui du héros").toBe("HomeClient.tsx")
+    expect(t.map(x => `${x.fichier} : ${x.extrait}`), "un titre, une couleur").toEqual([])
   })
 
   it("aucune section ne s'ouvre par une petite capitale dorée", () => {

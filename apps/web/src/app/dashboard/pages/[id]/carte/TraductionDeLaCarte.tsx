@@ -38,7 +38,7 @@ export function TraductionDeLaCarte({ aTraduire, langues: depart, enregistrer }:
   if (total === 0) return null
   const resume = langues.length
     ? langues.map(x => `${NOM_FR[x.langue]} (${x.traduits}/${x.total})`).join(", ")
-    : "Pour les touristes : votre carte dans leur langue, en deux minutes."
+    : "Pour les touristes : votre carte dans leur langue."
 
   async function copier() {
     try { await navigator.clipboard.writeText(demandeDeLaPage(aTraduire, langue)); setCopiee(true); setTimeout(() => setCopiee(false), 2000) }
