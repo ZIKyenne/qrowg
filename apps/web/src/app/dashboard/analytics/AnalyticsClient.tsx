@@ -326,6 +326,43 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           </div>
         )}
 
+        {/* KPI Cards (masques tant qu'aucune donnee : audit #04) */}
+        {!noData && tab === "overview" && (
+        // Deux colonnes dès le téléphone (20 nov.) : sept cartes empilées une par une
+        // faisaient défiler deux écrans avant la courbe.
+        <div className="az-kpis az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 10, marginBottom: 22 }}>
+          {[
+            { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: GOLD },
+            { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "#A7A69F" },
+            { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD },
+            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD },
+          ].map((kpi, i) => (
+            <div key={i} className="az az-card" style={{
+              animationDelay: `${120 + i * 60}ms`,
+              background: "var(--surface)", border: "1px solid var(--line-strong)",
+              borderRadius: 13, padding: "16px 18px",
+              display: "flex", alignItems: "center", gap: 14, position: "relative", overflow: "hidden"
+            }}>
+              <div className="az-kpi-ico" style={{ color: kpi.color, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 9, padding: 10, display: "flex" }}>
+                {kpi.icon}
+              </div>
+              <div>
+                <p style={{ color: "var(--muted)", fontSize: 11.5, margin: 0, fontWeight: 500 }}>{kpi.label}</p>
+                <p style={{ color: "var(--ink)", fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{(kpi.value as number).toLocaleString("fr-FR")}</p>
+              </div>
+              {/* v1009 : plus de mini-histogramme sans échelle — le graphique juste dessous montre la même série. */}
+            </div>
+          ))}
+        </div>
+        )}
+
+        {/* Ce qui a été retiré du compte est dit, pas caché. */}
+        {tab === "overview" && robotsEcartes > 0 && (
+          <p style={{ color: "var(--muted)", fontSize: 13, margin: "-10px 0 22px" }}>
+            {pluriel(robotsEcartes, "aperçu")} de lien {robotsEcartes > 1 ? "écartés" : "écarté"} du compte : un programme qui ouvre votre lien (WhatsApp, Slack, un antivirus de messagerie) n&apos;est pas un visiteur.
+          </p>
+        )}
+
         {/* ── Synthèse narrative (storytelling) ──────────────────────────── */}
         {!noData && tab === "overview" && story && (
           <div className="az" style={{ marginBottom: 14, padding: "18px 20px", borderRadius: 16, position: "relative", overflow: "hidden",
@@ -336,9 +373,10 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                   {titreSynthese(story.evenements, live.evo)}
                 </p>
                 <p style={{ color: "var(--muted)", fontSize: 13.5, margin: 0, lineHeight: 1.55 }}>
-                  {pluriel(totalScans30, "scan")} et {pluriel(totalViews30, "vue")} sur {period} jours
-                  {story.topSource ? <>, surtout via <strong style={{ color: "var(--ink)" }}>{story.topSource}</strong></> : null}
-                  {story.topDevice ? <> sur <strong style={{ color: "var(--ink)" }}>{story.topDevice}</strong></> : null}
+                  {/* v1123 : les nombres sont dans les tuiles juste au-dessus ; la phrase dit d'où viennent les visiteurs. */}
+                  {story.topSource
+                    ? <>Vos visiteurs arrivent surtout via <strong style={{ color: "var(--ink)" }}>{story.topSource}</strong>{story.topDevice ? <>, sur <strong style={{ color: "var(--ink)" }}>{story.topDevice}</strong></> : null}</>
+                    : <>{pluriel(totalScans30, "scan")} et {pluriel(totalViews30, "vue")} sur {period} jours</>}
                   {/* L'heure de pointe n'est plus redite ici : le conseil juste dessous la donne (26 déc.). */}.
                   {!story.assez ? <> C&apos;est encore trop peu pour en tirer une tendance.</> : null}
                   {/* Deux phrases écrites pour ce paragraphe et qu'aucun écran
@@ -386,43 +424,6 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                   : <> · aucune hier</>}
               {live.active > 0 ? <> · <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{nombreFr(live.active)}</strong> dans les 10 dernières minutes</> : null}
             </span>
-          </p>
-        )}
-
-        {/* KPI Cards (masques tant qu'aucune donnee : audit #04) */}
-        {!noData && tab === "overview" && (
-        // Deux colonnes dès le téléphone (20 nov.) : sept cartes empilées une par une
-        // faisaient défiler deux écrans avant la courbe.
-        <div className="az-kpis az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 10, marginBottom: 22 }}>
-          {[
-            { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: GOLD },
-            { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "#A7A69F" },
-            { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD },
-            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD },
-          ].map((kpi, i) => (
-            <div key={i} className="az az-card" style={{
-              animationDelay: `${120 + i * 60}ms`,
-              background: "var(--surface)", border: "1px solid var(--line-strong)",
-              borderRadius: 13, padding: "16px 18px",
-              display: "flex", alignItems: "center", gap: 14, position: "relative", overflow: "hidden"
-            }}>
-              <div className="az-kpi-ico" style={{ color: kpi.color, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 9, padding: 10, display: "flex" }}>
-                {kpi.icon}
-              </div>
-              <div>
-                <p style={{ color: "var(--muted)", fontSize: 11.5, margin: 0, fontWeight: 500 }}>{kpi.label}</p>
-                <p style={{ color: "var(--ink)", fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{(kpi.value as number).toLocaleString("fr-FR")}</p>
-              </div>
-              {/* v1009 : plus de mini-histogramme sans échelle — le graphique juste dessous montre la même série. */}
-            </div>
-          ))}
-        </div>
-        )}
-
-        {/* Ce qui a été retiré du compte est dit, pas caché. */}
-        {tab === "overview" && robotsEcartes > 0 && (
-          <p style={{ color: "var(--muted)", fontSize: 13, margin: "-10px 0 22px" }}>
-            {pluriel(robotsEcartes, "aperçu")} de lien {robotsEcartes > 1 ? "écartés" : "écarté"} du compte : un programme qui ouvre votre lien (WhatsApp, Slack, un antivirus de messagerie) n&apos;est pas un visiteur.
           </p>
         )}
 
