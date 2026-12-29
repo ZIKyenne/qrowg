@@ -115,7 +115,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
             Rapports automatiques
           </h3>
           <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
-            Recevez vos performances par email sans vous connecter
+            Recevez vos statistiques par e-mail, sans vous connecter.
           </p>
         </div>
       </div>

@@ -29,7 +29,7 @@ const STAGES: { key: keyof Pick<SupportRow, "scans" | "views" | "clicks" | "conv
   { key: "scans", label: "Scans", icon: Store, color: GOLD },
   { key: "views", label: "Vues", icon: Eye, color: "#7B61FF" },
   { key: "clicks", label: "Clics", icon: MousePointerClick, color: "#4ECDC4" },
-  { key: "conversions", label: "Conversions", icon: Target, color: "var(--success)" },
+  { key: "conversions", label: "Demandes", icon: Target, color: "var(--success)" },
 ]
 
 export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
@@ -64,10 +64,10 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <div>
           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Store size={17} color={GOLD} /> Performance par support
+            <Store size={17} color={GOLD} /> Résultats par support
           </p>
           <p style={{ color: MUTED, fontSize: 13, margin: "4px 0 0", lineHeight: 1.5 }}>
-            Le ROI de chaque support physique : scan → vue → clic → conversion. Cliquez un nom pour le renommer (« Vitrine », « Table 4 »…).
+            Pour chaque support imprimé : scans, vues, clics et demandes. Cliquez sur un nom pour le renommer (« Vitrine », « Table 4 »…).
           </p>
         </div>
         {totals.scans > 0 && (
@@ -143,7 +143,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
           </table>
           {totals.views === 0 && totals.scans > 0 && (
             <p style={{ color: DIM, fontSize: 11.5, margin: "12px 2px 0", lineHeight: 1.5 }}>
-              Les scans par support sont historiques. Les <b style={{ color: MUTED }}>vues / clics / conversions</b> par support démarrent à l'activation du pistage — ils se rempliront aux prochains scans.
+              Les scans sont comptés depuis le début. Les <b style={{ color: MUTED }}>vues, clics et demandes</b> par support apparaîtront à partir des prochains scans.
             </p>
           )}
         </div>

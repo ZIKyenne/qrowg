@@ -1487,7 +1487,7 @@ export default function ProfilePage() {
                 {/* Ligne de conversion */}
                 <div className="rcols-2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Taux de conversion</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues qui mènent à une action</p>
                     <div style={{ display:"flex", alignItems:"flex-end", gap:6 }}>
                       <p style={{ color:convRate > 10 ? "var(--success)" : convRate > 5 ? G : MUTED, fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>{convTexte}</p>
                       <span style={{ color:MUTED, fontSize:11, paddingBottom:2 }}>scans / vues</span>

@@ -20,19 +20,19 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <Target size={16} color={GOLD} />
-          <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Tunnel de conversion</h3>
+          <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>De la vue à l&apos;action</h3>
         </div>
         {views > 0 && (
           <div style={{ textAlign: "right" }}>
             <span style={{ color: NEON, fontSize: 20, fontWeight: 700 }}>{conversionRate}&nbsp;%</span>
-            <span style={{ color: MUTED, fontSize: 11, marginLeft: 6 }}>taux de conversion</span>
+            <span style={{ color: MUTED, fontSize: 11, marginLeft: 6 }}>des vues mènent à une action</span>
           </div>
         )}
       </div>
-      <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px" }}>De la vue à l&apos;action : où vos visiteurs décrochent.</p>
+      <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px" }}>À chaque étape, combien de visiteurs continuent.</p>
 
       {views === 0 ? (
-        <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>Pas encore assez de trafic pour dessiner le tunnel.</p>
+        <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>Pas encore assez de visites pour ce calcul.</p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {steps.map((s, i) => (

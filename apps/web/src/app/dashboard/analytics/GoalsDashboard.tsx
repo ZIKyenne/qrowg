@@ -278,7 +278,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
   // Confirmation d'abord, retrait de l'écran seulement après la réponse du serveur.
   async function deleteGoal(id: string) {
     const g = goals.find(x => x.id === id)
-    if (!(await confirm({ title: "Supprimer cet objectif ?", message: `« ${g?.name ?? "Objectif"} » et son historique de conversions seront effacés.`, confirmLabel: "Supprimer", danger: true }))) return
+    if (!(await confirm({ title: "Supprimer cet objectif ?", message: `« ${g?.name ?? "Objectif"} » et son historique seront effacés.`, confirmLabel: "Supprimer", danger: true }))) return
     setDeleting(id)
     try {
       const res = await fetch("/api/goals", {
@@ -318,7 +318,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             <span style={{ width: 34, height: 34, borderRadius: 10, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 26%, transparent)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
               <Target size={18} color={G} />
             </span>
-            <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>Objectifs de conversion</h2>
+            <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>Objectifs</h2>
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             Mesurez les clics vers vos actions clés : WhatsApp, réservation, appel, achat. Un clic dit l'intention ; la réservation ou l'achat se confirme dans le service concerné.
@@ -373,7 +373,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                       color: step === n ? "#1a1408" : (step > n ? G : MUTED),
                       border: `1px solid ${step >= n ? "color-mix(in srgb, var(--accent) 40%, transparent)" : BORDER}` }}>{n}</span>
                   ))}
-                  <span style={{ color: MUTED, fontSize: 11.5, marginLeft: 2 }}>{step === 1 ? "Type de conversion" : "Réglages"}</span>
+                  <span style={{ color: MUTED, fontSize: 11.5, marginLeft: 2 }}>{step === 1 ? "Type d'objectif" : "Réglages"}</span>
                 </div>
               )}
             </div>
@@ -524,7 +524,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 </button>
               )
             })}
-            <Button type="button" onClick={openNew} size="sm">Autre conversion <ArrowRight size={13} /></Button>
+            <Button type="button" onClick={openNew} size="sm">Ajouter un objectif</Button>
           </div>
         </div>
       ) : goals.length === 0 ? null : (
