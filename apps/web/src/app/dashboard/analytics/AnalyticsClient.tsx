@@ -334,7 +334,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           {[
             { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: GOLD },
             { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "#A7A69F" },
-            { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD },
+            { icon: <BarChart2 size={18} />, label: "Pages en ligne", value: pages.filter(p => p.status === "published").length, color: GOLD },
             { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD },
           ].map((kpi, i) => (
             <div key={i} className="az az-card" style={{

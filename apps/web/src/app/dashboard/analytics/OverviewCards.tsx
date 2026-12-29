@@ -176,7 +176,7 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
     <div style={{ ...cardStyle, padding: "19px 20px" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <span style={{ fontSize: 15.5, fontWeight: 700, letterSpacing: "-.01em", color: T1 }}>Pages les plus vues</span>
-        <span style={{ fontSize: 12, color: T3 }}><strong style={{ color: T2, fontWeight: 700 }}>{pSum} {pSum === 1 ? "vue cumulée" : "vues cumulées"}</strong> · {nb} page{nb === 1 ? "" : "s"} active{nb === 1 ? "" : "s"}</span>
+        <span style={{ fontSize: 12, color: T3 }}><strong style={{ color: T2, fontWeight: 700 }}>{pSum} {pSum === 1 ? "vue" : "vues"} depuis le début</strong> · {nb} page{nb === 1 ? "" : "s"}</span>
       </div>
 
       {top.length === 0 ? (
