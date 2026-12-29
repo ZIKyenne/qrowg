@@ -384,14 +384,14 @@ export const INFO_PRESETS: { key: string; label: string; emoji: string; blocks: 
 // Presets de bannière : un clic configure plusieurs champs d'un coup
 export const BANNER_PRESETS: { key: string; label: string; emoji: string; content: Record<string, any> }[] = [
   { key: "luxury", label: "Luxe", emoji: "👑", content: { banner_type: "gradient", grad_preset: "or_nuit", height_px: 220, block_radius: 16, text_position: "bottom-left", overlay_gradient: "bottom", animation: "shimmer", text_color: "#F5EBD0" } },
-  { key: "spotify", label: "Spotify", emoji: "🎧", content: { banner_type: "gradient", grad_preset: "menthe", height_px: 200, block_radius: 14, text_position: "bottom-left", overlay_gradient: "bottom", animation: "gradient_flow", text_color: "#ffffff" } },
-  { key: "apple", label: "Apple", emoji: "🍎", content: { banner_type: "color", bg_color: "#0b0b0f", height_px: 220, block_radius: 20, text_position: "center", overlay_gradient: "none", animation: "none", text_color: "#f5f5f7" } },
-  { key: "gaming", label: "Gaming", emoji: "🎮", content: { banner_type: "gradient", grad_preset: "violet", height_px: 240, block_radius: 12, text_position: "bottom-center", overlay_gradient: "full", animation: "pulse", text_color: "#ffffff" } },
-  { key: "minimal", label: "Minimal", emoji: "⚪", content: { banner_type: "color", bg_color: "#141414", height_px: 150, block_radius: 14, text_position: "center", overlay_gradient: "none", animation: "none", text_color: "#F5F0E8" } },
+  { key: "spotify", label: "Menthe", emoji: "🎧", content: { banner_type: "gradient", grad_preset: "menthe", height_px: 200, block_radius: 14, text_position: "bottom-left", overlay_gradient: "bottom", animation: "gradient_flow", text_color: "#ffffff" } },
+  { key: "apple", label: "Noir épuré", emoji: "🍎", content: { banner_type: "color", bg_color: "#0b0b0f", height_px: 220, block_radius: 20, text_position: "center", overlay_gradient: "none", animation: "none", text_color: "#f5f5f7" } },
+  { key: "gaming", label: "Violet", emoji: "🎮", content: { banner_type: "gradient", grad_preset: "violet", height_px: 240, block_radius: 12, text_position: "bottom-center", overlay_gradient: "full", animation: "pulse", text_color: "#ffffff" } },
+  { key: "minimal", label: "Sobre", emoji: "⚪", content: { banner_type: "color", bg_color: "#141414", height_px: 150, block_radius: 14, text_position: "center", overlay_gradient: "none", animation: "none", text_color: "#F5F0E8" } },
   { key: "creator", label: "Créateur", emoji: "✨", content: { banner_type: "gradient", grad_preset: "aurore", height_px: 220, block_radius: 18, text_position: "bottom-left", overlay_gradient: "bottom", animation: "floating", text_color: "#ffffff" } },
   { key: "fashion", label: "Mode", emoji: "🖤", content: { banner_type: "color", bg_color: "#0a0a0a", height_px: 280, block_radius: 0, text_position: "bottom-center", overlay_gradient: "bottom", animation: "kenburns", text_color: "#ffffff" } },
   { key: "ocean", label: "Océan", emoji: "🌊", content: { banner_type: "gradient", grad_preset: "ocean", height_px: 210, block_radius: 16, text_position: "bottom-left", overlay_gradient: "bottom", animation: "gradient_flow", text_color: "#ffffff" } },
-  { key: "sunset", label: "Sunset", emoji: "🌇", content: { banner_type: "gradient", grad_preset: "coucher", height_px: 220, block_radius: 16, text_position: "bottom-left", overlay_gradient: "bottom", animation: "floating", text_color: "#ffffff" } },
+  { key: "sunset", label: "Coucher de soleil", emoji: "🌇", content: { banner_type: "gradient", grad_preset: "coucher", height_px: 220, block_radius: 16, text_position: "bottom-left", overlay_gradient: "bottom", animation: "floating", text_color: "#ffffff" } },
   { key: "corail", label: "Corail", emoji: "🪸", content: { banner_type: "gradient", grad_preset: "corail", height_px: 200, block_radius: 18, text_position: "center", overlay_gradient: "full", animation: "pulse", text_color: "#ffffff" } },
 ]
 
@@ -1956,13 +1956,13 @@ export const BLOCK_STYLE_PRESETS: { key: string; label: string; emoji: string; a
   { key: "card",       label: "Carte",      emoji: "🃏", apply: { __border: "Oui", __radius: "M", __shadow: "Douce", __bg: "", __grad: "", __glow: "", __glass: "", __intensity: "" } },
   { key: "premium",    label: "Premium",    emoji: "👑", apply: { __grad: "Or nuit", __radius: "L", __shadow: "Douce", __border: "Oui", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
   { key: "luxe",       label: "Luxe noir",  emoji: "🖤", apply: { __bg: "#0a0a0a", __border: "Oui", __radius: "L", __shadow: "Forte", __grad: "", __glow: "", __glass: "", __intensity: "" } },
-  { key: "corporate",  label: "Corporate",  emoji: "🏢", apply: { __grad: "Nuit bleue", __radius: "M", __border: "Oui", __shadow: "Douce", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
+  { key: "corporate",  label: "Bleu nuit",  emoji: "🏢", apply: { __grad: "Nuit bleue", __radius: "M", __border: "Oui", __shadow: "Douce", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
   { key: "chaleureux", label: "Chaleureux", emoji: "🔥", apply: { __grad: "Cuivre", __radius: "L", __shadow: "Douce", __intensity: "Moyen", __border: "", __bg: "", __glow: "", __glass: "" } },
   { key: "glass",      label: "Verre",      emoji: "🧊", apply: { __glass: "Oui", __radius: "L", __shadow: "Douce", __grad: "", __bg: "", __border: "", __glow: "", __intensity: "" } },
   { key: "neon",       label: "Néon",       emoji: "✨", apply: { __bg: "#0d0d10", __border: "Oui", __radius: "L", __glow: "Oui", __grad: "", __shadow: "", __glass: "", __intensity: "" } },
   { key: "ocean",      label: "Océan",      emoji: "🌊", apply: { __grad: "Océan", __radius: "L", __shadow: "Douce", __intensity: "Léger", __border: "", __bg: "", __glow: "", __glass: "" } },
   { key: "sombre",     label: "Sombre",     emoji: "🌑", apply: { __bg: "#111114", __radius: "M", __border: "Oui", __grad: "", __shadow: "", __glow: "", __glass: "", __intensity: "" } },
-  { key: "minimal",    label: "Minimal",    emoji: "▫️", apply: { __radius: "S", __space: "Aéré", __border: "", __bg: "", __grad: "", __shadow: "", __glow: "", __glass: "", __intensity: "" } },
+  { key: "minimal",    label: "Sobre",      emoji: "▫️", apply: { __radius: "S", __space: "Aéré", __border: "", __bg: "", __grad: "", __shadow: "", __glow: "", __glass: "", __intensity: "" } },
 ]
 
 // Style universel appliqué au conteneur d'un bloc à partir de clés réservées (__bg, __grad, __border,
