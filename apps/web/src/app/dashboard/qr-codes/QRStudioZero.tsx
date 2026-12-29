@@ -613,7 +613,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               </div>
               <div style={{ textAlign: "center", flexShrink: 0 }}>
                 <p style={{ fontSize: 18, fontWeight: 700, color: INK, margin: "0 0 2px" }}>{active.pages?.title || active.short_code}</p>
-                <button type="button" onClick={copyUrl} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", fontFamily: "ui-monospace, monospace" }}>{qrUrl.replace(/^https?:\/\//, "")} {copied ? <Check size={12} color="var(--success)" /> : <Copy size={12} />}</button>
+                <button type="button" onClick={copyUrl} title="Le lien que contient le QR : il mène à votre page, et sa destination reste modifiable" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer" }}><span>Lien du QR</span><span style={{ fontFamily: "ui-monospace, monospace" }}>{qrUrl.replace(/^https?:\/\//, "")}</span> {copied ? <Check size={12} /> : <Copy size={12} />}</button>
               </div>
               {/* Indicateur UNIQUE de lisibilité (§16) — détails au clic (./JaugeDeLisibilite). */}
               <JaugeDeLisibilite scan={scan} ouvert={scanOpen} onBasculer={() => setScanOpen(o => !o)}
