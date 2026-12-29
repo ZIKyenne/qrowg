@@ -143,7 +143,7 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
         </div>
         <div className="dNav" style={{display:"flex",alignItems:"center",gap:16}}>
           {authed ? (
-            <ButtonLink href="/dashboard" className="nct" size="sm">Mon espace →</ButtonLink>
+            <ButtonLink href="/dashboard" className="nct" size="sm">Mon espace</ButtonLink>
           ) : (<>
             <Link href="/auth/login" className="nl"
               style={{color:"var(--muted)",textDecoration:"none",fontSize:14,position:"relative",paddingBottom:2,transition:"color 0.2s"}}>Connexion</Link>
@@ -182,7 +182,7 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
           ))}
           <div style={{marginTop:32,display:"flex",flexDirection:"column",gap:12}}>
             {authed ? (
-              <ButtonLink href="/dashboard" onClick={()=>setMenuOpen(false)} size="lg" fullWidth>Mon espace →</ButtonLink>
+              <ButtonLink href="/dashboard" onClick={()=>setMenuOpen(false)} size="lg" fullWidth>Mon espace</ButtonLink>
             ) : (<>
               <ButtonLink href="/auth/login" onClick={()=>setMenuOpen(false)} variant="ghost" size="lg" fullWidth>Connexion</ButtonLink>
               {cta ? <ButtonLink href={cta.href} onClick={()=>setMenuOpen(false)} size="lg" fullWidth>{cta.label}</ButtonLink>

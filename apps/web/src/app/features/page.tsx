@@ -54,7 +54,7 @@ const CTA = {
 function CtaInline({ action = "page", secondaire = false }: { action?: keyof typeof CTA; secondaire?: boolean }) {
   const c = CTA[action]
   return (
-    <ButtonLink href={c.href()} variant={secondaire ? "secondary" : undefined} className="cta-souple">{c.label} →</ButtonLink>
+    <ButtonLink href={c.href()} variant={secondaire ? "secondary" : undefined} className="cta-souple">{c.label}</ButtonLink>
   )
 }
 

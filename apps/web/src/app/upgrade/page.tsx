@@ -361,29 +361,8 @@ export default function UpgradePage() {
           </div>
 
           {/* ── Les QR modifiables sont INCLUS dans les plans ────────────────────── */}
-          {/* Il y avait ici une seconde grille tarifaire, avec ses propres « Pro » et  */}
-          {/* « Business » à d'autres prix. Deux abonnements homonymes sur le même site :*/}
-          {/* personne ne pouvait dire lequel il payait. Un seul abonnement désormais.   */}
-          <div style={{ position: "relative", margin: "8px 0 44px", padding: "28px 22px", borderRadius: 14, overflow: "hidden", background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
-            <div style={{ textAlign: "center", maxWidth: 660, margin: "0 auto" }}>
-              <h2 style={{ fontFamily: "var(--police-titre)", color: "var(--ink)", fontSize: 22, fontWeight: 600, margin: "0 0 10px", letterSpacing: "var(--approche-titre)", lineHeight: 1.2 }}>Des QR modifiables après impression</h2>
-              <p style={{ color: MUTED, fontSize: 15, margin: "0 0 22px", lineHeight: 1.55 }}>
-                Changez la destination d'un QR déjà collé sur une table, et suivez les scans. Pas d'abonnement séparé, pas d'expiration&nbsp;: le nombre est compris dans votre formule.
-              </p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, maxWidth: 560, margin: "0 auto" }}>
-                {PLAN_LIST.map(pl => (
-                  <div key={pl.id} style={{ background: "rgba(255,255,255,0.025)", border: `1px solid ${pl.id === "pro" ? pl.color + "66" : "rgba(255,255,255,0.09)"}`, borderRadius: 14, padding: "14px 10px" }}>
-                    <div style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, marginBottom: 7 }}>{pl.label}</div>
-                    <div style={{ color: "var(--ink)", fontSize: 24, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{pl.limits.dyn === null ? "∞" : pl.limits.dyn}</div>
-                    <div style={{ color: "var(--muted)", fontSize: 12, marginTop: 5 }}>QR modifiables</div>
-                  </div>
-                ))}
-              </div>
-              <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: "20px auto 0", lineHeight: 1.5, maxWidth: "var(--mesure-texte)" }}>
-                Statistiques détaillées, nom de domaine et sécurité du lien à partir de la formule {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
-              </p>
-            </div>
-          </div>
+          {/* v1139 : l'encadré « Des QR modifiables après impression » répétait, chiffre pour chiffre,
+              ce que disent déjà les quatre cartes (ligne « QR modifiables après impression »). */}
 
           {/* Tableau comparatif */}
           <div style={{ textAlign: "center", marginBottom: 20 }}>
