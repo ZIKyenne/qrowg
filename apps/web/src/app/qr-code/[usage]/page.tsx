@@ -202,7 +202,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
         </section>
       </main>
 
-      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/examples", libelle: "Exemples" }, { href: "/upgrade", libelle: "Tarifs" }]} />
+      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/examples", libelle: "Modèles" }, { href: "/upgrade", libelle: "Tarifs" }]} />
     </div>
   )
 }

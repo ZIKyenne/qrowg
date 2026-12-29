@@ -106,7 +106,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14, maxWidth: 680, margin: "0 auto" }}>
             {[gratuit, etablissement].map(p => (
               <div key={p.id} style={card}>
-                <p style={{ color: G, fontSize: 13, fontWeight: 800, margin: 0 }}>{p.label}</p>
+                <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>{p.label}</p>
                 <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? "" : " / mois"}</span></p>
                 <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{p.description}</p>
               </div>
@@ -121,7 +121,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
           <ButtonLink href={essai}>Créer ma carte</ButtonLink>
         </section>
       </main>
-      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/examples", libelle: "Exemples" }, { href: "/upgrade", libelle: "Tarifs" }]} />
+      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/examples", libelle: "Modèles" }, { href: "/upgrade", libelle: "Tarifs" }]} />
     </div>
   )
 }

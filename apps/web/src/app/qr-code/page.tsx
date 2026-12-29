@@ -83,7 +83,7 @@ export default function QrCodeHub() {
         </section>
       </main>
 
-      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/guides", libelle: "Guides" }, { href: "/examples", libelle: "Exemples" }, { href: "/upgrade", libelle: "Tarifs" }]} />
+      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/guides", libelle: "Guides" }, { href: "/examples", libelle: "Modèles" }, { href: "/upgrade", libelle: "Tarifs" }]} />
     </div>
   )
 }
