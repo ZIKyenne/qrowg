@@ -344,7 +344,7 @@ export default function TemplatesPage() {
                 style={{ background: "none", border: "none", padding: 0, color: G, fontSize: 14, fontWeight: 600, cursor: "pointer", textDecoration: "underline" }}>
                 Ordre habituel
               </button></>
-          ) : <>{TEMPLATES.length} modèles pré-configurés pour votre métier</>}
+          ) : <>{TEMPLATES.length} modèles classés par métier, à remplir avec vos informations.</>}
         />
 
         {/* Le lien apporté du générateur : annoncé, jamais glissé en douce. */}
