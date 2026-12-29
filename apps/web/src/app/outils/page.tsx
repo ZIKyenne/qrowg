@@ -88,9 +88,8 @@ export default function OutilsPage() {
         <section style={{ textAlign: "center", maxWidth: 700, margin: "0 auto 36px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Outils QR code</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>
-            Quatre outils pour couvrir le cycle complet d&apos;un QR code : le créer, vérifier qu&apos;il
-            passera l&apos;impression, et savoir à quelle taille l&apos;imprimer. Tout se calcule dans votre
-            navigateur, rien n&apos;est envoyé.
+            Créer un QR code, le vérifier avant l&apos;impression, choisir sa taille. Tout se calcule
+            dans votre navigateur : rien n&apos;est envoyé.
           </p>
         </section>
 

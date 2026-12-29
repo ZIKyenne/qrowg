@@ -18,6 +18,17 @@ export const metadata: Metadata = {
   ...ogFor({ url: `${APP}/guides`, title: "Guides QR code : créer, imprimer, suivre les scans | QRowg", description: "Guides pratiques : dynamique vs statique, création, taille d'impression, scannabilité, statistiques." }),
 }
 
+// Résumé d'une carte : la première phrase du guide, jamais un mot coupé en deux.
+function resume(t: string): string {
+  const m = t.match(/^.+?[.!?](?=\s|$)/)
+  let r = (m ? m[0] : t).trim()
+  if (r.length > 150) {
+    r = r.slice(0, 148)
+    r = r.slice(0, r.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "") + "…"
+  }
+  return r
+}
+
 export default function GuidesHub() {
   const items = GUIDE_ORDER.map(s => GUIDES[s]).filter(Boolean)
   const listLd = {
@@ -35,7 +46,7 @@ export default function GuidesHub() {
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "24px 22px 80px" }}>
         <section style={{ textAlign: "center", maxWidth: 680, margin: "10px auto 40px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Tout comprendre sur les QR codes</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>Des guides clairs et honnêtes pour créer, imprimer et piloter vos QR codes — du choix statique/dynamique au suivi des scans.</p>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>Créer, imprimer et suivre un QR code : les réponses aux questions qu’on se pose vraiment.</p>
         </section>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14 }}>
@@ -43,7 +54,7 @@ export default function GuidesHub() {
             <Link key={g.slug} href={`/guides/${g.slug}`} style={{ textDecoration: "none", display: "block", background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 22 }}>
               <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, margin: "0 0 10px", display: "inline-flex", alignItems: "center", gap: 6 }}><Icone nom={g.emoji} taille={13} couleur="var(--muted)" />{g.category}</p>
               <p style={{ color: INK, fontSize: 17, fontWeight: 800, margin: "0 0 8px", lineHeight: 1.25 }}>{g.h1}</p>
-              <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{g.tldr.length > 130 ? g.tldr.slice(0, 128).trimEnd() + "…" : g.tldr}</p>
+              <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{resume(g.tldr)}</p>
               <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "12px 0 0" }}>Lire le guide →</p>
             </Link>
           ))}
