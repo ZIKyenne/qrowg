@@ -68,6 +68,12 @@ export default async function SignupPage({
           <SignupForm refCode={sp.ref} />
         </div>
 
+        <p style={{ textAlign: 'center', marginTop: 14, fontSize: 13, lineHeight: 1.5, color: '#8A8478' }}>
+          En créant un compte, vous acceptez les{' '}
+          <a href="/terms" style={{ color: '#C9C3B6' }}>conditions d’utilisation</a> et la{' '}
+          <a href="/privacy" style={{ color: '#C9C3B6' }}>politique de confidentialité</a>.
+        </p>
+
         <p style={{ textAlign: 'center', marginTop: 22, fontSize: 15, color: '#C9C3B6' }}>
           Déjà un compte ?{' '}
           <a href={loginHref} style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700 }}>Se connecter</a>
