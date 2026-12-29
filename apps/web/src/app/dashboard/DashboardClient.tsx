@@ -137,7 +137,7 @@ export default function DashboardClient({
   // Échap ferme ce qui se ferme en cliquant à côté (lot v139).
   const [copiedId, setCopiedId] = useState<string | null>(null) // feedback "Lien copie"
 
-  const greeting = hour < 12 ? "Bonjour" : hour < 18 ? "Bon après-midi" : "Bonsoir"
+  const greeting = hour < 18 ? "Bonjour" : "Bonsoir" // 29 déc. : « Bon après-midi » est un calque de l'anglais
 
   async function load() {
     const supabase = createClient()
