@@ -112,7 +112,7 @@ export async function GET(req: NextRequest) {
           body: JSON.stringify({
             from: EMAIL_FROM,
             to: [c.email],
-            subject: "Votre page QRowg vous attend",
+            subject: "Créez votre première page QRowg",
             html,
             text: texteDeLEmail(html),
           }),

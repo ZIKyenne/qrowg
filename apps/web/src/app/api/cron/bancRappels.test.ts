@@ -127,7 +127,7 @@ describe("la relance du surlendemain", () => {
     banc.base.profiles.push({ id: "u_avant", email: "avant@exemple.fr", full_name: null, created_at: ilYA(3) })
     await tache(relance, "/api/cron/relance")
     expect(banc.envois.map(e => e.to).sort()).toEqual(Array.from({ length: 7 }, (_, i) => `c${i}@exemple.fr`).sort())
-    expect(banc.envois[0].sujet).toBe("Votre page QRowg vous attend")
+    expect(banc.envois[0].sujet).toBe("Créez votre première page QRowg")
     expect(dernier()).toMatchObject({ tache: "cron/relance", statut: "ok" })
   })
 
