@@ -12,10 +12,10 @@ export type OngletDeLAccueil = "creations" | "creer" | "modeles" | "identite"
 
 /** Ce que fait chaque onglet de l'accueil, en une phrase lue sous les onglets. */
 export const PHRASE_DES_ONGLETS: Record<OngletDeLAccueil, string> = {
-  creations: "Vos annonces : ce qui est à publier, ce qui arrive, ce qui est fait.",
-  creer: "Une nouvelle annonce : choisissez ce que vous annoncez, remplissez, c'est prêt.",
-  modeles: "L'allure de vos annonces : choisissez un style, à ses couleurs ou aux vôtres.",
-  identite: "Ce qui vaut pour toutes vos annonces : couleurs, formats, logo, écran de la salle.",
+  creations: "Vos annonces à publier, à venir et déjà publiées.",
+  creer: "Choisissez ce que vous annoncez, puis remplissez l'annonce.",
+  modeles: "Le style de vos annonces, à ses couleurs ou aux vôtres.",
+  identite: "Réglages communs à toutes vos annonces : couleurs, formats, logo, écran de la salle.",
 }
 
 export type EtapeDuGuide = { numero: number; titre: string; detail: string; onglet: OngletDeLAccueil }
@@ -24,7 +24,7 @@ export type EtapeDuGuide = { numero: number; titre: string; detail: string; ongl
 export const ETAPES_DU_STUDIO: readonly EtapeDuGuide[] = [
   { numero: 1, titre: "Créer une annonce", detail: "Une soirée, le menu du jour, une fermeture…", onglet: "creer" },
   { numero: 2, titre: "Choisir son style", detail: "Un style tout prêt, à vos couleurs si vous voulez.", onglet: "modeles" },
-  { numero: 3, titre: "Publier", detail: "Télécharger, partager, imprimer : tout est prêt.", onglet: "creations" },
+  { numero: 3, titre: "Publier", detail: "Télécharger, partager ou imprimer.", onglet: "creations" },
 ]
 
 /** Tout ce que fait le Studio, phrase par phrase. `envoi` : le récapitulatif par e-mail est ouvert. */
