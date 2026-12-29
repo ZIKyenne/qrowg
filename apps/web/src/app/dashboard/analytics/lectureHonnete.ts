@@ -78,12 +78,12 @@ export function pluriel(n: number, singulier: string, plurielMot?: string): stri
  * `evo` vaut null quand la comparaison n'a pas de sens.
  */
 export function titreSynthese(evenements: number, evo: number | null): string {
-  if (!assezPourConclure(evenements)) return "Vos premières mesures arrivent."
-  if (evo != null && evo > 5) return "Votre trafic augmente."
-  if (evo != null && evo < -5) return "Votre trafic ralentit un peu."
+  if (!assezPourConclure(evenements)) return "Vos premières mesures arrivent"
+  if (evo != null && evo > 5) return "Votre trafic augmente"
+  if (evo != null && evo < -5) return "Votre trafic ralentit un peu"
   // v1009 : plus d'autocompliment (« suivi en temps réel ») — un constat, ou un titre neutre.
-  if (evo != null) return "Votre trafic est stable."
-  return "Résumé de la période."
+  if (evo != null) return "Votre trafic est stable"
+  return "Résumé de la période"
 }
 
 /** Ce qu'on conseille : amorcer tant qu'il n'y a rien à lire, optimiser ensuite. */

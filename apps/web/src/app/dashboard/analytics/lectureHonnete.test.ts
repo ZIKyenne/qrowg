@@ -25,14 +25,14 @@ describe("on n'interprète pas trois scans", () => {
     expect(assezPourConclure(20)).toBe(true)
   })
   it("sous le seuil : aucune tendance annoncée, même avec une belle variation", () => {
-    expect(titreSynthese(3, 80)).toBe("Vos premières mesures arrivent.")
-    expect(titreSynthese(3, null)).toBe("Vos premières mesures arrivent.")
+    expect(titreSynthese(3, 80)).toBe("Vos premières mesures arrivent")
+    expect(titreSynthese(3, null)).toBe("Vos premières mesures arrivent")
   })
   it("au-dessus : la tendance redevient légitime", () => {
-    expect(titreSynthese(40, 30)).toBe("Votre trafic augmente.")
-    expect(titreSynthese(40, -30)).toBe("Votre trafic ralentit un peu.")
-    expect(titreSynthese(40, 0)).toBe("Votre trafic est stable.")
-    expect(titreSynthese(40, null)).toBe("Résumé de la période.")
+    expect(titreSynthese(40, 30)).toBe("Votre trafic augmente")
+    expect(titreSynthese(40, -30)).toBe("Votre trafic ralentit un peu")
+    expect(titreSynthese(40, 0)).toBe("Votre trafic est stable")
+    expect(titreSynthese(40, null)).toBe("Résumé de la période")
   })
   it("sous le seuil, le conseil fait venir des scans au lieu d'optimiser le vide", () => {
     const c = conseilLecture(3, { heurePic: 0, sourcePrincipale: "QR code" })!
