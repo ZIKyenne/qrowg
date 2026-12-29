@@ -127,7 +127,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   pricing: {
-    label: "Tarifs", description: "Grille de prix / abonnements",
+    label: "Tarifs", description: "Grille de prix ou d’abonnements",
     icon: "💰", color: "#F97316", category: "commerce",
     defaultContent: { title: "Mes tarifs" },
     fields: [
@@ -161,7 +161,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   menu_section: {
-    label: "Menu / Carte", description: "Section de menu restaurant",
+    label: "Carte", description: "Une section de votre carte : plats et prix",
     icon: "🍽️", color: "#EF4444", category: "commerce",
     defaultContent: {},
     fields: [
@@ -178,7 +178,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   menu_tabs: {
-    label: "Grande carte (onglets)", description: "Gros menu multi-sections en onglets",
+    label: "Grande carte (onglets)", description: "Une carte de plusieurs sections, en onglets",
     icon: "🍽️", color: "#EF4444", category: "commerce",
     defaultContent: { title: "Notre carte", text_size: "Normal", row_density: "Normal", },
     fields: [
@@ -443,7 +443,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   services_list: {
-    label: "Liste de services", description: "3 services avec icônes",
+    label: "Liste de services", description: "Vos services en quelques lignes",
     icon: "⚙️", color: "#7B61FF", category: "commerce",
     defaultContent: { title: "Mes services", s1_icon: "" },
     fields: [
@@ -529,7 +529,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   faq: {
-    label: "FAQ", description: "Questions / réponses : recherche, catégories, liens",
+    label: "Questions fréquentes", description: "Les questions que vos clients posent souvent",
     icon: "❓", color: "#38BDF8", category: "info",
     defaultContent: { title: "Questions fréquentes", style: "Accordéon", search: "Non", a2: "", a3: "" },
     fields: [
@@ -637,7 +637,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   // ── Business ──────────────────────────────────────────────────────────────
   google_maps: {
-    label: "Adresse / Maps", description: "Lien vers Google Maps",
+    label: "Adresse et itinéraire", description: "Votre adresse, ouverte dans Google Maps",
     icon: "📍", color: "#EC4899", category: "business",
     defaultContent: { label: "Mon adresse" },
     fields: [
@@ -647,7 +647,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   opening_hours: {
-    label: "Horaires", description: "Horaires d'ouverture + statut en direct",
+    label: "Horaires", description: "Vos horaires, avec « Ouvert » ou « Fermé » en ce moment",
     icon: "🕐", color: "#EC4899", category: "business",
     defaultContent: { title: "Horaires", mode: "Simple (Lun-Ven / Sam / Dim)" },
     fields: [
@@ -677,7 +677,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   contact_form: {
-    label: "Formulaire contact", description: "Formulaire nom, e-mail, message",
+    label: "Formulaire de contact", description: "Nom, e-mail et message",
     icon: "📬", color: "#EC4899", category: "business",
     defaultContent: { title: "Contactez-moi", button_label: "Envoyer" },
     fields: [
@@ -687,7 +687,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   reservation_form: {
-    label: "Formulaire réservation", description: "Formulaire pour restaurants",
+    label: "Formulaire de réservation", description: "Le client demande une table",
     icon: "📋", color: "#EF4444", category: "business",
     defaultContent: { title: "Réserver une table", button_label: "Réserver" },
     fields: [
@@ -707,7 +707,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   music_links: {
-    label: "Plateformes musicales", description: "Liens multi-plateformes",
+    label: "Plateformes musicales", description: "Un lien vers chaque plateforme",
     icon: "🎵", color: "#1DB954", category: "music",
     defaultContent: {},
     fields: [
@@ -868,7 +868,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   portfolio_work: {
-    label: "Réalisations", description: "Portfolio commercial avec projets",
+    label: "Réalisations", description: "Vos réalisations en photos",
     icon: "📂", color: "#F97316", category: "commerce",
     defaultContent: { title: "Mes réalisations" },
     fields: [
@@ -887,7 +887,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   google_reviews_block: {
-    label: "Avis clients", description: "Affichage avis clients avec notes",
+    label: "Avis clients", description: "Les avis de vos clients, avec leur note",
     icon: "⭐", color: "#FBBF24", category: "commerce",
     defaultContent: { title: "Ce que disent nos clients" },
     fields: [
@@ -1134,7 +1134,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   two_columns: {
-    label: "Colonnes", description: "Mise en page 2 colonnes côte à côte",
+    label: "Colonnes", description: "Deux colonnes côte à côte",
     icon: "▐", color: "#C9A84C", category: "layout",
     defaultContent: {},
     fields: [
@@ -1174,7 +1174,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   section_block: {
-    label: "Section", description: "Bloc parent avec titre et contenu structuré",
+    label: "Section", description: "Un titre et son contenu, regroupés",
     icon: "📄", color: "#C9A84C", category: "layout",
     defaultContent: { title: "À propos", show_divider: "yes" },
     fields: [
@@ -1297,7 +1297,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   lineup: {
-    label: "Line-up", description: "Liste des artistes pour festivals et concerts",
+    label: "Programmation", description: "Les artistes d’un festival ou d’un concert",
     icon: "🎸", color: "#EC4899", category: "event",
     defaultContent: { title: "Line-up" },
     fields: [
@@ -1465,7 +1465,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   playlist_block: {
-    label: "Playlist", description: "Playlist publique multi-plateformes",
+    label: "Playlist", description: "Une playlist sur plusieurs plateformes",
     icon: "📋", color: "#1DB954", category: "music",
     defaultContent: { title: "Ma Playlist", cta_label: "Écouter la playlist" },
     fields: [
@@ -1517,7 +1517,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   presave: {
-    label: "Pré-save", description: "Pré-enregistrement avant une sortie",
+    label: "Préenregistrement", description: "Vos fans enregistrent le titre avant sa sortie",
     icon: "💾", color: "#1DB954", category: "music",
     defaultContent: { title: "Bientôt disponible", cta_label: "Pré-sauvegarder sur Spotify" },
     fields: [
@@ -1541,7 +1541,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   merch: {
-    label: "Merchandising", description: "Vente de produits dérivés",
+    label: "Produits dérivés", description: "T-shirts, affiches, disques…",
     icon: "👕", color: "#9146FF", category: "music",
     defaultContent: { title: "Mon Shop", cta_label: "Voir la boutique" },
     fields: [
@@ -1589,7 +1589,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   quick_contact: {
-    label: "Contact rapide", description: "Carte de contact compacte multi-canaux",
+    label: "Contact rapide", description: "Tous vos moyens de contact dans une carte",
     icon: "📞", color: "#4285F4", category: "business",
     defaultContent: { title: "Nous contacter" },
     fields: [
@@ -1657,7 +1657,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   business_certifications: {
-    label: "Certifications pro", description: "Labels et agréments professionnels",
+    label: "Certifications", description: "Labels et agréments professionnels",
     icon: "🏅", color: "#FBBF24", category: "business",
     defaultContent: { title: "Nos certifications" },
     fields: [
@@ -2110,7 +2110,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   discord_server: {
-    label: "Discord", description: "Bouton rejoindre serveur Discord",
+    label: "Discord", description: "Un bouton pour rejoindre votre serveur Discord",
     icon: "🎮", color: "#5865F2", category: "social",
     defaultContent: { cta_label: "Rejoindre le Discord", members: "" },
     fields: [
@@ -2122,7 +2122,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   telegram_channel: {
-    label: "Telegram", description: "Bouton rejoindre canal Telegram",
+    label: "Telegram", description: "Un bouton pour rejoindre votre canal Telegram",
     icon: "✈️", color: "#26A5E4", category: "social",
     defaultContent: { cta_label: "Rejoindre le canal", members: "" },
     fields: [
@@ -2134,7 +2134,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   podcast_links: {
-    label: "Podcast", description: "Liens d'écoute multi-plateformes",
+    label: "Podcast", description: "Où écouter votre podcast",
     icon: "🎙️", color: "#B150E2", category: "social",
     defaultContent: { description: "" },
     fields: [
@@ -2173,7 +2173,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Actions ────────────────────────────────────────────────
   call_button: {
-    label: "Appeler", description: "Bouton d'appel téléphonique direct",
+    label: "Appeler", description: "Un bouton qui lance l’appel",
     icon: "📞", color: "#39FF8F", category: "actions",
     defaultContent: { label: "Appeler maintenant", phone: "" },
     fields: [
@@ -2236,7 +2236,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   download_file: {
-    label: "Télécharger un fichier", description: "Bouton de téléchargement document",
+    label: "Télécharger un fichier", description: "Un bouton pour télécharger un document",
     icon: "📄", color: "#A78BFA", category: "actions",
     defaultContent: { label: "Télécharger la brochure", type_doc: "PDF" },
     fields: [
@@ -2247,7 +2247,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   vcard: {
-    label: "Ajouter aux contacts", description: "vCard — ajouter la fiche contact",
+    label: "Ajouter aux contacts", description: "Le client enregistre votre fiche dans ses contacts",
     icon: "👤", color: "#C9A84C", category: "actions",
     defaultContent: { label: "Ajouter a mes contacts", name: "" },
     fields: [
@@ -2272,7 +2272,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   table_booking: {
-    label: "Réserver une table", description: "Réservation restaurant externe",
+    label: "Réserver une table", description: "Vers votre outil de réservation",
     icon: "🍽️", color: "#EF4444", category: "actions",
     defaultContent: { label: "Réserver une table", platform: "TheFork" },
     fields: [
@@ -2282,7 +2282,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   order_online: {
-    label: "Commander en ligne", description: "Livraison ou commande en ligne",
+    label: "Commander en ligne", description: "Vers votre service de livraison ou de commande",
     icon: "🛒", color: "#F97316", category: "actions",
     defaultContent: { label: "Commander maintenant", platform: "Uber Eats" },
     fields: [
@@ -2292,7 +2292,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   free_gift: {
-    label: "Cadeau gratuit", description: "Offrir un document ou ressource",
+    label: "Cadeau gratuit", description: "Offrir un document à télécharger",
     icon: "🎁", color: "#EC4899", category: "actions",
     defaultContent: { label: "Recevoir mon guide gratuit", description: "" },
     fields: [
@@ -2364,7 +2364,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   booking_button: {
-    label: "Prendre rendez-vous", description: "Réservation autre que Calendly",
+    label: "Prendre rendez-vous", description: "Vers votre outil de prise de rendez-vous",
     icon: "📅", color: "#38BDF8", category: "actions",
     defaultContent: { label: "Prendre rendez-vous", platform: "Adresse personnalisée" },
     fields: [

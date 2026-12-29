@@ -28,7 +28,8 @@ describe("l'astuce n'est affichée que si elle dit autre chose", () => {
     expect(affichees.length).toBeGreaterThan(0)
     for (const [i, a] of affichees) expect(a!.toLowerCase(), i.type).not.toBe(i.description.toLowerCase())
     const masquees = items.filter(i => i.useCases[0] && !astuceAffichee(i)).length
-    expect(masquees, "les répétitions relevées le 21 nov.").toBeGreaterThanOrEqual(15)
+    // 15 le 21 nov., 13 depuis le 29 déc. : deux descriptions réécrites ne répètent plus leur astuce.
+    expect(masquees, "les répétitions relevées le 21 nov.").toBeGreaterThanOrEqual(13)
   })
 
   it("une astuce masquée sert toujours à la recherche", () => {
