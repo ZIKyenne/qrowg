@@ -271,7 +271,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {/* Saisie */}
         <div style={card}>
           {qrType === "link" && (
-            <input value={url} onChange={e => setUrl(e.target.value)} inputMode="url" placeholder="Ex. : monsite.fr ou instagram.com/moi" aria-label="Lien à encoder" style={{ ...field, borderColor: ready ? G + "80" : BOR }} />
+            <input value={url} onChange={e => setUrl(e.target.value)} inputMode="url" placeholder="monsite.fr ou instagram.com/moi" aria-label="Lien à encoder" style={{ ...field, borderColor: ready ? G + "80" : BOR }} />
           )}
           {qrType === "text" && (
             <textarea value={text} onChange={e => setText(e.target.value)} rows={3} placeholder="N'importe quel texte à encoder…" aria-label="Texte à encoder"
