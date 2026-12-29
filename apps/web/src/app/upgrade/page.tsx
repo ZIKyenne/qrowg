@@ -220,7 +220,7 @@ export default function UpgradePage() {
               Choisissez votre formule
             </h1>
             <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 540, margin: "0 auto 18px", lineHeight: 1.6 }}>
-              Créez vos pages, personnalisez vos QR codes et suivez vos performances. Sans engagement, annulez à tout moment.
+              Créez vos pages, personnalisez vos QR codes et suivez vos scans.
             </p>
             <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 26 }}>
               {[`Page offerte ${DUREE_ESSAI_JOURS} jours, sans carte`, "Vues illimitées avec toutes les formules", "Résiliable en ligne à tout moment", "Prix TTC"].map((r, i) => (
@@ -428,7 +428,7 @@ export default function UpgradePage() {
                 Stripe encaisse, la résiliation est en un clic dans Paramètres, et
                 l'abonnement n'a pas de durée minimale. */}
             <p style={{ color: "var(--muted)", fontSize: 13, margin: 0 }}>
-              Paiement sécurisé par Stripe · Annulation à tout moment · Sans engagement
+              Paiement sécurisé par Stripe
             </p>
           </div>
         </main>

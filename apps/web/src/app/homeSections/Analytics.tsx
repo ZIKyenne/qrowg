@@ -37,13 +37,6 @@ const ANALYTICS_DEMO = {
   ],
 }
 
-const ANALYTICS_BENEFITS = [
-  { icon: "lieu", text: "Savoir quels QR codes fonctionnent vraiment" },
-  { icon: "scans", text: "Comprendre les appareils de vos visiteurs" },
-  { icon: "cible", text: "Optimiser vos boutons d'action et vos pages" },
-  { icon: "croissance", text: "Suivre votre croissance semaine après semaine" },
-]
-
 function AnalyticsMockup() {
   const maxScans = Math.max(...ANALYTICS_DEMO.chart.map(d => d.scans))
   const maxViews = Math.max(...ANALYTICS_DEMO.chart.map(d => d.views))
@@ -237,47 +230,9 @@ export function AnalyticsSection() {
               après chaque scan
             </h2>
             <p style={{ color: "var(--texte-discret)", fontSize: 15,
-              lineHeight: 1.75, marginBottom: 36, maxWidth: "var(--mesure-texte)" }}>
-              Suivi des vues, scans, appareils, sources et pages les plus performantes.
+              lineHeight: 1.75, marginBottom: 28, maxWidth: "var(--mesure-texte)" }}>
+              Scans et vues par jour, par appareil, par source et par page.
             </p>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 40 }}>
-              {ANALYTICS_BENEFITS.map((b, i) => (
-                <div key={i} style={{
-                  display: "flex", alignItems: "center", gap: 12,
-                  opacity: visible ? 1 : 0,
-                  transform: visible ? "translateX(0)" : "translateX(-16px)",
-                  transition: `opacity 0.5s ease ${0.15 + i * 0.1}s, transform 0.5s ease ${0.15 + i * 0.1}s`,
-                }}>
-                  <div style={{
-                    width: 32, height: 32, borderRadius: 9, flexShrink: 0,
-                    background: "rgba(201,168,76,0.08)",
-                    border: "1px solid rgba(201,168,76,0.18)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 15,
-                  }}><Icone nom={b.icon} taille={18} /></div>
-                  <span style={{ color: "rgba(245,240,232,0.8)", fontSize: 14, lineHeight: 1.4 }}>{b.text}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Carte insight — l'analytics devient un conseiller */}
-            <div style={{
-              display: "flex", gap: 12, alignItems: "flex-start",
-              padding: "14px 16px", borderRadius: 14, marginBottom: 32,
-              background: "rgba(255,255,255,0.025)",
-              border: "1px solid var(--line)",
-              opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)",
-              transition: "opacity 0.55s ease 0.5s, transform 0.55s ease 0.5s",
-            }}>
-              <span style={{ flexShrink: 0, lineHeight: 1.2, color: "var(--accent)" }}><Icone nom="idee" taille={18} /></span>
-              <div>
-                <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, margin: "0 0 4px" }}>Exemple de conseil</p>
-                <p style={{ color: "#E8E6E0", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                  Votre QR <strong style={{ color: "#F5F0E8" }}>Restaurant</strong> fonctionne mieux entre <strong style={{ color: "#F5F0E8" }}>18h et 21h</strong>. Partagez-le juste avant le service.
-                </p>
-              </div>
-            </div>
 
             <ButtonLink href="/creer" variant="secondary" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
               Composer ma page

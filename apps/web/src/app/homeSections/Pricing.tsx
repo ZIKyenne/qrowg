@@ -14,9 +14,9 @@ import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 const PLAN_LANDING_UI = {
   free:     { cta: "Composer ma page",     href: "/creer",                       badge: null,                note: "Compte demandé seulement pour publier" },
 
-  starter:  { cta: `Choisir ${PLANS_DEF.starter.label}`,             href: "/auth/signup",  badge: null,                note: "Sans engagement · Résiliable en ligne à tout moment" },
-  pro:      { cta: `Choisir ${PLANS_DEF.pro.label}`,                 href: "/auth/signup",      badge: PLANS_DEF.pro.badge,   note: "Sans engagement · Résiliable en ligne à tout moment" },
-  business: { cta: `Choisir ${PLANS_DEF.business.label}`,            href: "/auth/signup", badge: null,                note: "Sans engagement · Résiliable en ligne à tout moment" },
+  starter:  { cta: `Choisir ${PLANS_DEF.starter.label}`,             href: "/auth/signup",  badge: null,                note: null },
+  pro:      { cta: `Choisir ${PLANS_DEF.pro.label}`,                 href: "/auth/signup",      badge: PLANS_DEF.pro.badge,   note: null },
+  business: { cta: `Choisir ${PLANS_DEF.business.label}`,            href: "/auth/signup", badge: null,                note: null },
 } as Record<string, { cta: string; href: string; badge: string | null; note: string | null }>
 
 // Bénéfices orientés résultat (Pb 12) — on vend ce que ça apporte, pas une liste de specs.
@@ -182,7 +182,7 @@ export function PricingSection() {
             {MOIS_OFFERTS > 0 ? `Jusqu'à ${MOIS_OFFERTS} mois offerts` : `Jusqu'à −${REMISE_MAX} %`}
           </span>
         </div>
-        <p style={{ color:"var(--texte-discret)", fontSize:12, marginTop:12 }}>Prix TTC · Sans engagement · Annulable à tout moment</p>
+        <p style={{ color:"var(--texte-discret)", fontSize:12, marginTop:12 }}>Prix TTC · Sans engagement · Résiliable en ligne</p>
       </div>
 
       {/* Cards */}
