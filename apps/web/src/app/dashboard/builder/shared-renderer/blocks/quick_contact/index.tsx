@@ -3,6 +3,7 @@
 // L'apercu fabriquait « tel:… » et « wa.me/… » a la main, sans passer par les
 // fonctions qui nettoient le numero, et ignorait l'indicatif pays du WhatsApp :
 // le commercant voyait un lien, son visiteur en obtenait un autre.
+import { IconeTrait } from "../../views/IconeTrait"
 import { contactsRapides, type LigneContact } from "../../models/contactEtAction"
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { SmartCta } from "../../primitives/LayoutSurface"
@@ -29,7 +30,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           const col = couleurDe(l.couleur, u)
           const style = { display: "flex", alignItems: "center", gap: sz(u, 12), background: `${col}10`, border: `1px solid ${col}20`, borderRadius: sz(u, 11), padding: `${sz(u, 12)}px ${sz(u, 15)}px`, textDecoration: "none" } as const
           const dedans = <>
-            <span aria-hidden style={{ fontSize: sz(u, 19), flexShrink: 0 }}>{l.icone}</span>
+            <IconeTrait emoji={l.icone} taille={sz(u, 18)} couleur={col} />
             <span style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 600, flex: 1, minWidth: 0, overflowWrap: "anywhere", fontFamily: u.FONT_B }}>{l.valeur}</span>
             {l.lien && <span aria-hidden style={{ color: col, fontSize: sz(u, 12), flexShrink: 0 }}>↗</span>}
           </>

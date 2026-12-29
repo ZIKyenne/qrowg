@@ -4,6 +4,7 @@
 // (span/p, selon le legacy) sont fournis par l'appelant. Le conteneur cliquable est fourni
 // par l'adapter via EditorCtaShell / PublicCtaLink.
 import { createElement, type ReactNode } from "react"
+import { IconeTrait } from "./IconeTrait"
 
 export function IconLabelCta({ icon, label, color, iconSize, labelSize, fontBody, labelTag = "span" }: {
   icon: ReactNode
@@ -17,7 +18,9 @@ export function IconLabelCta({ icon, label, color, iconSize, labelSize, fontBody
   const labelStyle: any = { color, fontSize: labelSize, fontWeight: 700, ...(fontBody ? { fontFamily: fontBody } : {}), ...(labelTag === "p" ? { margin: 0 } : {}) }
   return (
     <>
-      <span style={{ fontSize: iconSize }}>{icon}</span>
+      {typeof icon === "string"
+        ? <IconeTrait emoji={icon} taille={iconSize} couleur={color} />
+        : <span aria-hidden="true" style={{ fontSize: iconSize }}>{icon}</span>}
       {createElement(labelTag, { style: labelStyle }, label)}
     </>
   )

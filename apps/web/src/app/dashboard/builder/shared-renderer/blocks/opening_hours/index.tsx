@@ -9,6 +9,7 @@
 //
 // Le surlignage du jour courant n'existait que sur la page publiee : l'auteur ne
 // pouvait pas voir cette fonction. Il est desormais rendu des deux cotes.
+import { CalendarDays } from "lucide-react"
 import { useEffect, useState } from "react"
 import { horaires, estAujourdhui, estFerme } from "../../models/horairesGalerieReseaux"
 import { openStatus } from "../../../types"
@@ -75,7 +76,7 @@ function Vue({ u, c, sansEntete }: { u: UnifiedCtx; c: Record<string, any>; sans
       )}
       {exception && (
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 8), background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 11, padding: `${sz(u, 10)}px ${sz(u, 13)}px`, marginBottom: sz(u, 10) }}>
-          <span style={{ fontSize: sz(u, 16), flexShrink: 0 }}>📅</span>
+          <CalendarDays aria-hidden size={sz(u, 16)} color="#FBBF24" style={{ flexShrink: 0 }} />
           <p style={{ color: "#FBBF24", fontSize: sz(u, 12.5), fontWeight: 600, margin: 0, fontFamily: u.FONT_B }}>{exception}</p>
         </div>
       )}

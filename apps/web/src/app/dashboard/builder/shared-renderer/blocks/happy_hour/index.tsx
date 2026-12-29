@@ -50,7 +50,7 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
       <div style={{ background: u.FILL, border: `1px solid ${u.LINE_STRONG}`, borderRadius: 16, padding: `${s(16)}px ${s(18)}px`, display: "flex", flexDirection: "column", gap: s(10) }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
           <h2 style={{ margin: 0, color: u.TEXT, fontSize: s(22), fontWeight: 800, fontFamily: u.FONT_D }}>
-            <span aria-hidden="true">🍻 </span>{titre}
+            {titre}
           </h2>
           <Statut c={c} u={u} />
         </div>

@@ -2,6 +2,7 @@
 // google_maps — La carte d'adresse, cliquable vers Google Maps. Sans adresse, les
 // deux cotes dessinaient quand meme la carte, et la page publiait un lien vers une
 // recherche Google VIDE. Sans adresse, il n'y a plus de bloc.
+import { MapPin } from "lucide-react"
 import { carteAdresse } from "../../models/contactEtAction"
 import { pagePad } from "../../views/TitreSection"
 import { SmartCta } from "../../primitives/LayoutSurface"
@@ -15,11 +16,11 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       <SmartCta u={u} href={m.href} trackTarget={m.href}
         style={{ display: "flex", gap: sz(u, 13), background: "rgba(255,230,109,0.06)", border: "1px solid rgba(255,230,109,0.14)", borderRadius: sz(u, 14), padding: `${sz(u, 15)}px ${sz(u, 16)}px`, textDecoration: "none", textAlign: "left" }}
         label={<>
-          <span aria-hidden style={{ fontSize: sz(u, 26), flexShrink: 0 }}>📍</span>
+          <MapPin aria-hidden size={sz(u, 22)} color={u.TEXT} strokeWidth={1.8} style={{ flexShrink: 0, marginTop: 1 }} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, margin: "0 0 2px", fontFamily: u.FONT_B }}>{m.label}</span>
             <span style={{ display: "block", color: u.MUTED, fontSize: sz(u, 12), fontFamily: u.FONT_B }}>{m.adresse}</span>
-            {m.transport && <span style={{ display: "block", color: u.MUTED, fontSize: sz(u, 11), marginTop: 3, fontFamily: u.FONT_B }}>🚇 {m.transport}</span>}
+            {m.transport && <span style={{ display: "block", color: u.MUTED, fontSize: sz(u, 11), marginTop: 3, fontFamily: u.FONT_B }}>{m.transport}</span>}
           </span>
         </>} />
     </div>

@@ -3,6 +3,7 @@
 // texte sous le bouton ; la page publiait, elle, un bouton « Copier l'adresse ».
 // Deux choses differentes au meme endroit. C'est le bouton de copie qui gagne :
 // c'est lui que le visiteur utilise, debout devant la vitrine.
+import { Navigation } from "lucide-react"
 import { boutonItineraire } from "../../models/contactEtAction"
 import { texteUtile } from "../../models/repeaterExtract"
 import { pagePad } from "../../views/TitreSection"
@@ -20,7 +21,7 @@ function Vue({ u, c, boutonCopie }: { u: UnifiedCtx; c: Record<string, any>; bou
       <SmartCta u={u} href={m.href} trackTarget="directions"
         style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 9), background: "rgba(66,133,244,0.12)", border: "1.5px solid rgba(66,133,244,0.35)", borderRadius: sz(u, 13), padding: `${sz(u, 15)}px ${sz(u, 18)}px`, minHeight: 44 /* réduit sur un petit écran, il tombait à 43 px sous le pouce */, boxSizing: "border-box", textDecoration: "none" }}
         label={<>
-          <span aria-hidden style={{ fontSize: sz(u, 17) }}>🧭</span>
+          <Navigation aria-hidden size={sz(u, 17)} color={BLEU} strokeWidth={2} />
           <span style={{ color: BLEU, fontSize: sz(u, 15), fontWeight: 700, fontFamily: u.FONT_B }}>{m.label}</span>
         </>} />
       {m.copier && boutonCopie(m.adresse)}
@@ -42,7 +43,7 @@ export function EditorDirectionsButton({ content, ctx }: EditorAdapterProps) {
   }
   const u = editorCtx(ctx)
   if (!boutonItineraire(content)) return <div style={{ padding: "10px 16px" }}><BlockEmptyState icon="🧭" label="Ajoutez votre adresse" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={u.MUTED} /></div>
-  return <Vue u={u} c={content} boutonCopie={() => <div aria-disabled="true" style={{ ...styleCopie(u), boxSizing: "border-box" }}>📋 Copier l&apos;adresse</div>} />
+  return <Vue u={u} c={content} boutonCopie={() => <div aria-disabled="true" style={{ ...styleCopie(u), boxSizing: "border-box" }}>Copier l&apos;adresse</div>} />
 }
 
 export function PublicDirectionsButton({ content, ctx }: PublicAdapterProps) {
@@ -67,7 +68,7 @@ function BoutonCopie({ adresse, u }: { adresse: string; u: UnifiedCtx }) {
   }
   return (
     <button type="button" onClick={copier} style={{ ...styleCopie(u), cursor: "pointer" }}>
-      {copie ? "✅ Adresse copiée" : "📋 Copier l'adresse"}
+      {copie ? "Adresse copiée" : "Copier l'adresse"}
     </button>
   )
 }
