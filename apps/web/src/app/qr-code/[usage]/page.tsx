@@ -64,7 +64,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
   // Un usage qui a son outil gratuit y envoie : chercher « QR code Wi-Fi » et
   // atterrir sur l'éditeur de page, c'est arriver au mauvais endroit.
   const actionHref = v.outilHref ?? essaiHref
-  const actionLabel = v.outilLabel ?? "Créer mon QR code gratuitement"
+  const actionLabel = v.outilLabel ?? "Composer ma page"
   const faqLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: v.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -94,7 +94,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 44px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>{v.h1}</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>{v.intro}</p>
-          <Cta label={actionLabel} sub="Sans carte bancaire · Prêt à imprimer en 5 minutes" href={actionHref} />
+          <Cta label={actionLabel} sub="Gratuit pour commencer, sans carte bancaire" href={actionHref} />
         </section>
 
         {/* Problème → solution */}
@@ -163,7 +163,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
         {/* CTA milieu */}
         <section style={{ ...card, textAlign: "center", padding: "34px 22px", marginBottom: 48, background: "rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
           <h2 style={{ ...h2Css, marginBottom: 16 }}>{v.ctaTitle}</h2>
-          <Cta label={v.outilHref ? actionLabel : "Commencer gratuitement"} sub={v.outilHref ? "Gratuit, sans compte · prêt à imprimer" : "Modifiable à tout moment · sans réimprimer"} href={actionHref} />
+          <Cta label={v.outilHref ? actionLabel : "Composer ma page"} sub={v.outilHref ? "Gratuit, sans compte · prêt à imprimer" : "Modifiable à tout moment · sans réimprimer"} href={actionHref} />
         </section>
 
         {/* FAQ */}

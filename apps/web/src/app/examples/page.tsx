@@ -75,9 +75,8 @@ function Vignette({ cle, theme }: { cle: string; theme: { bg: string } }) {
         height={264}
         loading="lazy"
         decoding="async"
-        // La capture s'arrête au milieu d'un bloc : un fondu sur le dernier
-        // cinquième rend la coupe volontaire plutôt qu'accidentelle.
-        style={{ width: "100%", height: "auto", display: "block", maskImage: "linear-gradient(to bottom, #000 78%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent)" }}
+        // v1131 : pas de fondu en dégradé (règle de la maison : aplats seulement).
+        style={{ width: "100%", height: "auto", display: "block" }}
       />
     </div>
   )

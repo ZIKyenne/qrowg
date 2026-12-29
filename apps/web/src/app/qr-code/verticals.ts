@@ -74,15 +74,15 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Restaurants & bars",
     metaTitle: "QR code pour restaurant : menu, réservation et avis",
     metaDescription: "Créez un QR code pour votre restaurant : menu numérique modifiable sans réimprimer, réservation, avis Google et suivi des scans. Prêt à imprimer en 5 minutes.",
-    h1: "Le QR code qui fait travailler votre restaurant",
-    intro: "Un seul QR code sur vos tables et votre vitrine : vos clients consultent votre menu à jour, réservent, vous appellent et laissent un avis — et vous voyez enfin ce qui fonctionne.",
+    h1: "Un QR code pour votre restaurant, une carte toujours à jour",
+    intro: "Un seul QR code sur vos tables et votre vitrine : vos clients consultent votre menu à jour, réservent, vous appellent et laissent un avis. Vous voyez combien de clients scannent, et quand.",
     problems: [
       { pain: "Réimprimer les menus à chaque changement de prix ou de plat.", gain: "Modifiez votre menu quand vous voulez : le QR déjà imprimé reste identique." },
       { pain: "Ne pas savoir combien de clients consultent vraiment votre carte.", gain: "Suivez les scans par table, par jour et par appareil." },
       { pain: "Peu d'avis Google malgré une salle pleine.", gain: "Un bouton « Laisser un avis » raccourcit le chemin, pour tous vos clients." },
     ],
     features: [
-      { title: "Menu numérique modifiable", desc: "Catégories, plats, prix, allergènes, photos. Mis à jour en temps réel, sans réimpression." },
+      { title: "Menu numérique modifiable", desc: "Catégories, plats, prix, allergènes, photos. Modifiables à tout moment, sans réimprimer." },
       { title: "Réservation & appel en un geste", desc: "Boutons Réserver, Appeler, WhatsApp et itinéraire directement sur la page." },
       { title: "Avis Google intégré", desc: "Un bouton dédié mène vos clients à votre fiche Google, sans tri ni filtre." },
       { title: "Supports prêts à imprimer", desc: "Chevalet de table, sticker vitrine, affiche — avec votre QR et votre marque." },
@@ -220,7 +220,7 @@ export const VERTICALS: Record<string, Vertical> = {
     h1: "Un QR code pour tout votre événement",
     intro: "Programme, horaires, plan d'accès, intervenants, billetterie : rassemblez tout sur une page, accessible d'un scan — et mettez-la à jour en direct le jour J.",
     problems: [
-      { pain: "Un programme papier figé qui devient faux au moindre changement.", gain: "Mettez à jour horaires et infos en temps réel." },
+      { pain: "Un programme papier figé qui devient faux au moindre changement.", gain: "Mettez à jour horaires et infos à tout moment." },
       { pain: "Des flyers qui ne mènent nulle part.", gain: "Un QR code qui ouvre toutes les infos utiles." },
       { pain: "Difficile de mesurer l'intérêt d'un support.", gain: "Suivez les scans par affiche, flyer ou story." },
     ],
@@ -602,7 +602,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Associations & clubs",
     metaTitle: "QR code association : adhésion, dons et agenda",
     metaDescription: "Créez un QR code pour votre association : adhésion, dons, agenda et contact en un scan. Sur vos affiches, stands et événements. Modifiable, prêt à imprimer.",
-    h1: "Fédérez votre association autour d'un QR code",
+    h1: "Votre association sur une page, en un scan",
     intro: "Adhésion, dons, agenda, bénévolat, réseaux : rassemblez tout ce qui fait vivre votre association sur une page, accessible d'un scan sur vos stands et affiches.",
     problems: [
       { pain: "Des adhésions et des dons compliqués à collecter.", gain: "Un bouton qui renvoie vers votre lien d'adhésion ou de don." },
@@ -637,7 +637,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "CV & recherche d'emploi",
     metaTitle: "QR code CV : partagez votre profil en un scan",
     metaDescription: "Créez un QR code CV : profil, expériences, portfolio et contact en un scan. À ajouter sur votre CV papier ou votre carte. Modifiable, prêt à imprimer.",
-    h1: "Votre CV augmenté, derrière un QR code",
+    h1: "Votre CV, complété par une page en ligne",
     intro: "Ajoutez un QR code à votre CV papier : il ouvre une page complète — expériences, portfolio, LinkedIn, contact — et vous la mettez à jour sans réimprimer.",
     problems: [
       { pain: "Un CV papier figé et vite dépassé.", gain: "Une page à jour, modifiable à tout moment." },

@@ -115,9 +115,11 @@ describe("l'atelier d'impression : la dispense couvrait tout le fichier", () => 
     expect(ps).toContain('placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)"')
     expect(ps).not.toContain('gap: 9, padding: "10px 13px", borderRadius: 11, background: "var(--surface)"')
   })
-  it("les puces de métier et « + N métiers » font 32 px", () => {
-    expect(ps).toContain('style={{ minHeight: 32, padding: "0 13px", borderRadius: 999, cursor: "pointer", fontSize: 12, fontWeight: on ? 600 : 500')
-    expect(ps).toContain('setAllMetiers(a => !a)} style={{ minHeight: 32, padding: "0 4px"')
+  it("le métier se choisit à un seul endroit ; le lien retour fait 32 px", () => {
+    // v1124 : la rangée de puces Restaurant / Café… « + 19 métiers » doublait la
+    // liste « Métier » ; elle est retirée, la liste reste.
+    expect(ps).not.toContain("setAllMetiers")
+    expect(ps).toContain('<FilterSelect label="Métier"')
     expect(ps).toContain('gap: 8, minHeight: 32, padding: "0 13px 0 10px", borderRadius: 999')
   })
 })
