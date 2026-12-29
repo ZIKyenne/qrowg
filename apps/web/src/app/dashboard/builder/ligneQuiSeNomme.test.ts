@@ -139,7 +139,7 @@ describe("garde de classe : le panneau dit ce que la page montre", () => {
     expect(p).toContain('if (block.type === "icon_row" && (!only || only === "content"))')
     expect(p).toContain('prefix="i" noun="Point fort" addLabel="Ajouter un point fort"')
     expect(p, "le texte d'abord : c'est lui qui nommera la ligne")
-      .toContain('fields={[{ suffix: "label", placeholder: "Wi-Fi" }, { suffix: "emoji", placeholder: "📶" }, { suffix: "image", kind: "image" }]}')
+      .toContain('fields={[{ suffix: "label", placeholder: "Wi-Fi" }, { suffix: "emoji", placeholder: "Icône (facultatif)" }, { suffix: "image", kind: "image" }]}')
     expect(viaRepeteur().has("icon_row")).toBe(true)
   })
 

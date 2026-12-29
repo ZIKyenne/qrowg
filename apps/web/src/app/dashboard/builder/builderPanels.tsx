@@ -535,7 +535,7 @@ Tiramisu;6,50€;Fait maison`
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <RepeaterEditor block={block} onChange={onChange} prefix="i" noun="Point fort" addLabel="Ajouter un point fort"
             topFields={[{ key: "title", label: "Titre", placeholder: "Sur place" }]}
-            fields={[{ suffix: "label", placeholder: "Wi-Fi" }, { suffix: "emoji", placeholder: "📶" }, { suffix: "image", kind: "image" }]} />
+            fields={[{ suffix: "label", placeholder: "Wi-Fi" }, { suffix: "emoji", placeholder: "Icône (facultatif)" }, { suffix: "image", kind: "image" }]} />
         </div>
       )
     }
@@ -741,7 +741,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "services_list") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="s" noun="Service" addLabel="Ajouter un service"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Mes services" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 💻)" }, { suffix: "name", placeholder: "Nom du service" }, { suffix: "desc", placeholder: "Description courte" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "name", placeholder: "Nom du service" }, { suffix: "desc", placeholder: "Description courte" }]} />
     }
 
     if (block.type === "team") {
@@ -759,7 +759,7 @@ Tiramisu;6,50€;Fait maison`
 
     if (block.type === "stats_block") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="s" noun="Statistique" addLabel="Ajouter une statistique"
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 🚀)" }, { suffix: "value", placeholder: "Valeur (ex : 10k+)" }, { suffix: "label", placeholder: "Libellé (ex : clients)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "value", placeholder: "Valeur (ex : 10k+)" }, { suffix: "label", placeholder: "Libellé (ex : clients)" }]} />
     }
 
     if (block.type === "event_guests") {
@@ -777,12 +777,12 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "business_certifications") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="c" noun="Certification" addLabel="Ajouter une certification"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Nos certifications" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 🏅)" }, { suffix: "name", placeholder: "Nom de la certification" }, { suffix: "org", placeholder: "Organisme (optionnel)" }, { suffix: "year", placeholder: "Année (optionnel)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "name", placeholder: "Nom de la certification" }, { suffix: "org", placeholder: "Organisme (optionnel)" }, { suffix: "year", placeholder: "Année (optionnel)" }]} />
     }
 
     if (block.type === "reassurance") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="g" noun="Garantie" addLabel="Ajouter une garantie"
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : ✅)" }, { suffix: "label", placeholder: "Titre (ex : Livraison offerte)" }, { suffix: "desc", placeholder: "Détail (optionnel)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Titre (ex : Livraison offerte)" }, { suffix: "desc", placeholder: "Détail (optionnel)" }]} />
     }
 
     if (block.type === "info_table") {
@@ -813,7 +813,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "process_steps") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="s" noun="Étape" addLabel="Ajouter une étape"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Comment ça marche" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 1️⃣)" }, { suffix: "title", placeholder: "Titre de l'étape" }, { suffix: "desc", placeholder: "Description" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "title", placeholder: "Titre de l'étape" }, { suffix: "desc", placeholder: "Description" }]} />
     }
 
     if (block.type === "tabs_block") {
@@ -830,7 +830,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "favorite_links") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="link_" noun="Lien" addLabel="Ajouter un lien"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Mes liens favoris" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 🔗)" }, { suffix: "label", placeholder: "Libellé" }, { suffix: "url", kind: "url", placeholder: "https://…" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Libellé" }, { suffix: "url", kind: "url", placeholder: "https://…" }]} />
     }
 
     if (block.type === "video_testimonials") {
@@ -872,7 +872,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "packs") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="pack" noun="Formule" addLabel="Ajouter une formule"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Nos formules" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 📦)" }, { suffix: "name", placeholder: "Nom de la formule" }, { suffix: "price", placeholder: "Prix" }, { suffix: "content", placeholder: "Ce qui est inclus" }, { suffix: "url", kind: "url", placeholder: "Lien (optionnel)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "name", placeholder: "Nom de la formule" }, { suffix: "price", placeholder: "Prix" }, { suffix: "content", placeholder: "Ce qui est inclus" }, { suffix: "url", kind: "url", placeholder: "Lien (optionnel)" }]} />
     }
 
     if (block.type === "brands") {
@@ -890,13 +890,13 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "values") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="v" noun="Valeur" addLabel="Ajouter une valeur"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Nos valeurs" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : ⭐)" }, { suffix: "label", placeholder: "Titre" }, { suffix: "desc", placeholder: "Description (optionnel)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Titre" }, { suffix: "desc", placeholder: "Description (optionnel)" }]} />
     }
 
     if (block.type === "certifications") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="cert_" noun="Certification" addLabel="Ajouter une certification"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Mes certifications" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 🏆)" }, { suffix: "name", placeholder: "Nom de la certification" }, { suffix: "org", placeholder: "Organisme (optionnel)" }, { suffix: "year", placeholder: "Année (optionnel)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "name", placeholder: "Nom de la certification" }, { suffix: "org", placeholder: "Organisme (optionnel)" }, { suffix: "year", placeholder: "Année (optionnel)" }]} />
     }
 
     if (block.type === "youtube_gallery") {
@@ -914,19 +914,19 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "expertise") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="s" noun="Expertise" addLabel="Ajouter une expertise"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Mes expertises" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 💻)" }, { suffix: "name", placeholder: "Compétence" }, { suffix: "level", placeholder: "Niveau (1 à 5)", options: ["1", "2", "3", "4", "5"] }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "name", placeholder: "Compétence" }, { suffix: "level", placeholder: "Niveau (1 à 5)", options: ["1", "2", "3", "4", "5"] }]} />
     }
 
     if (block.type === "trust_badge") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="b" noun="Badge" addLabel="Ajouter un badge"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Garanties" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : ✔)" }, { suffix: "label", placeholder: "Libellé" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Libellé" }]} />
     }
 
     if (block.type === "on_site_services") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="s" noun="Service" addLabel="Ajouter un service"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Sur place" }]}
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 📶)" }, { suffix: "label", placeholder: "Service (ex : Wi-Fi gratuit)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Service (ex : Wi-Fi gratuit)" }]} />
     }
 
     if (block.type === "advantages") {
@@ -943,12 +943,12 @@ Tiramisu;6,50€;Fait maison`
 
     if (block.type === "multi_cta") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="btn" noun="Bouton" addLabel="Ajouter un bouton"
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 📞)" }, { suffix: "label", placeholder: "Texte du bouton" }, { suffix: "url", kind: "url", placeholder: "Lien (https://, tel:, mailto:)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "label", placeholder: "Texte du bouton" }, { suffix: "url", kind: "url", placeholder: "Lien (https://, tel:, mailto:)" }]} />
     }
 
     if (block.type === "business_stats") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="stat" noun="Chiffre clé" addLabel="Ajouter un chiffre"
-        fields={[{ suffix: "icon", placeholder: "Emoji (ex : 📈)" }, { suffix: "value", placeholder: "Valeur (ex : 500+)" }, { suffix: "label", placeholder: "Libellé (ex : clients)" }]} />
+        fields={[{ suffix: "icon", placeholder: "Icône (facultatif)" }, { suffix: "value", placeholder: "Valeur (ex : 500+)" }, { suffix: "label", placeholder: "Libellé (ex : clients)" }]} />
     }
 
     if (block.type === "social_links") {
