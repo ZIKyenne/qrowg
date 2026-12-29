@@ -16,7 +16,9 @@ describe("réseaux : pictogrammes dessinés", () => {
       expect(h, display).not.toMatch(/📸|👥/)
     }
   })
-  it("un réseau sans dessin garde son émoji", () => {
-    expect(H({ tripadvisor: "https://tripadvisor.fr/x" })).toContain("🦉")
+  it("un réseau sans dessin prend le pictogramme « lien », jamais un émoji (29 déc.)", () => {
+    const h = H({ tripadvisor: "https://tripadvisor.fr/x", github: "https://github.com/moi" })
+    expect(h).toContain("<svg")
+    expect(h).not.toMatch(/🦉|💻/)
   })
 })

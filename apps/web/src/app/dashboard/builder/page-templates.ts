@@ -563,10 +563,10 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     theme: T.gold,
     blocks: [
       { type: "profile", content: { name: "Jean Dupont", tagline: "Développeur web et consultant", badge: "Disponible" } },
-      { type: "bio", content: { text: "10 ans d'expérience. Je transforme vos idées en produits digitaux performants. Spécialisé React, Node.js et architecture cloud.", align: "left" } },
+      { type: "bio", content: { text: "10 ans d'expérience. Sites et applications sur mesure pour les entreprises. Spécialisé React, Node.js et hébergement cloud.", align: "left" } },
       { type: "skills", content: { title: "Mes expertises", tags: "React, Next.js, Node.js, TypeScript, AWS, UX Design" } },
       { type: "services_list", content: { title: "Mes services", s1_icon: "", s1_name: "Développement sur mesure", s1_desc: "Web & mobile performants", s2_icon: "", s2_name: "Design & prototypage", s2_desc: "Figma, design system", s3_icon: "", s3_name: "Conseil & architecture", s3_desc: "Audit, roadmap, stack" } },
-      { type: "pricing", content: { title: "Mes tarifs", title1: "Journée", price1: "650€", desc1: "TJM", title2: "Forfait site", price2: "3 500€", desc2: "Vitrine complet", title3: "Retainer", price3: "2 000€/m", desc3: "20h/mois" } },
+      { type: "pricing", content: { title: "Mes tarifs", title1: "Journée", price1: "650 €", desc1: "Par jour", title2: "Forfait site", price2: "3 500 €", desc2: "Site vitrine complet", title3: "Suivi mensuel", price3: "2 000 €", desc3: "20 h par mois" } },
       { type: "testimonials", content: { title: "Ils nous recommandent", name1: "", text1: "", stars1: "", name2: "", text2: "", stars2: "" } },
       { type: "cta_button", content: { label: "Réserver un appel découverte", url: "", style: "gold", icon: "", full_width: "yes" } },
       { type: "social_links", content: social({ linkedin: "https://linkedin.com", github: "https://github.com" }) },
