@@ -826,7 +826,8 @@ export default function ProfilePage() {
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
                 <h1 style={{ fontSize: 24, color: "var(--ink)", fontWeight: 650, margin: 0, lineHeight: 1.25, letterSpacing: "-.01em" }}>
-                  Bonjour, {(form.full_name || "").trim().split(" ")[0] || profile?.email?.split("@")[0] || "vous"}
+                  {/* v1157 : le nom, pas « Bonjour » — le tableau de bord dit déjà bonjour ; ici, c'est la fiche du compte. */}
+                  {(form.full_name || "").trim() || profile?.email?.split("@")[0] || "Mon profil"}
                 </h1>
                 <span style={{ position: "relative", overflow: "hidden", display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: `1px solid ${pc}55`, borderRadius: 999, padding: "3px 10px" }}>
                   <PlanIcon size={11} color={pc}/>
