@@ -53,7 +53,7 @@ describe("la note de lisibilité voit enfin le dégradé, les yeux et le logo", 
   it("des yeux presque couleur du fond coûtent cher", () => {
     const r = qrScannability({ ...BASE, eyeColor: "#EEEEEE", cornerColor: "#EEEEEE" })
     expect(r.score).toBeLessThanOrEqual(qrScannability(BASE).score - 30)
-    expect(r.advices[0]).toMatch(/Les yeux du QR/)
+    expect(r.advices[0]).toMatch(/Les repères du QR/)
     expect(qrScannability({ ...BASE, eyeColor: "#6B5212" }).score).toBeGreaterThan(r.score)   // un or foncé passe ; l’or #C9A84C sur blanc, non
   })
   it("un logo trop grand est signalé", () => {

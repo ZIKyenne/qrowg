@@ -590,7 +590,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           <div className="qz-barre" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderBottom: `1px solid ${LINE}`, flexShrink: 0 }}>
             {/* Téléphone : retour à la liste (la barre latérale n'existe pas). */}
             <button type="button" className="qz-retour" onClick={() => setVue("liste")} style={{ alignItems: "center", gap: 6, minHeight: 44, padding: "0 8px 0 0", background: "none", border: "none", color: MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>← Mes QR</button>
-            <button type="button" className="qz-focus" onClick={toggleFocus} title={collapsed ? "Afficher mes QR" : "Masquer mes QR (mode focus)"} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, borderRadius: 8, background: "transparent", border: `1px solid ${LINE}`, color: MUTED, cursor: "pointer" }}>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
+            <button type="button" className="qz-focus" onClick={toggleFocus} title={collapsed ? "Afficher mes QR" : "Masquer la liste de mes QR"} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, borderRadius: 8, background: "transparent", border: `1px solid ${LINE}`, color: MUTED, cursor: "pointer" }}>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
             {active && menuDe(active, "barre")}
             {active && <button type="button" onClick={() => setFsPreview(true)} title="Aperçu plein écran" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, borderRadius: 8, background: "transparent", border: `1px solid ${LINE}`, color: MUTED, cursor: "pointer" }}><Maximize2 size={15} /></button>}
             <span style={{ fontSize: 11.5, color: statusColor, display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 600 }}>
@@ -625,7 +625,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: MUTED, padding: 24, textAlign: "center" }}>
               <QrCode size={40} color={FAINT} />
               <p style={{ margin: 0, fontSize: 14 }}>{qrCodes.length ? "Choisissez un QR à gauche." : "Créez votre première page pour obtenir un QR."}</p>
-              {!qrCodes.length && <ButtonLink href="/dashboard/templates" variant="secondary" size="sm">Nouvelle page + QR</ButtonLink>}
+              {!qrCodes.length && <ButtonLink href="/dashboard/templates" variant="secondary" size="sm">Nouvelle page</ButtonLink>}
             </div>
           )}
         </section>

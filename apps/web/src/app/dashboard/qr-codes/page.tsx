@@ -92,7 +92,7 @@ export default async function QRCodesPage() {
                 <Link2 size={15} aria-hidden="true" /> Créer un QR
               </a>
               <a href="/dashboard/templates" className="da-btn-primary da-btn-primary--sm">
-                <Plus size={16} aria-hidden="true" /> <span>Nouvelle page + QR</span>
+                <Plus size={16} aria-hidden="true" /> <span>Nouvelle page</span>
               </a>
             </div>
           </>} />

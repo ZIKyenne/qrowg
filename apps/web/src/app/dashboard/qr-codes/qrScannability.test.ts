@@ -77,12 +77,12 @@ describe("qrScannability — fond transparent & marge", () => {
 
   it("marge nulle => conseil de marge tranquille", () => {
     const r = qrScannability({ ...base, margin: 0 })
-    expect(r.advices.some(a => /marge tranquille/i.test(a))).toBe(true)
+    expect(r.advices.some(a => /marge blanche/i.test(a))).toBe(true)
   })
 
   it("marge presente => pas d'alerte de marge", () => {
     const r = qrScannability({ ...base, margin: 10 })
-    expect(r.advices.some(a => /marge tranquille/i.test(a))).toBe(false)
+    expect(r.advices.some(a => /marge blanche/i.test(a))).toBe(false)
   })
 })
 
@@ -139,7 +139,7 @@ describe("le bouton « Corriger » qui ne corrigeait rien", () => {
     // Et elle ne touche PAS aux couleurs : elles allaient très bien.
     expect(fix.correction.fg).toBeUndefined()
     expect(fix.correction.bg).toBeUndefined()
-    expect(fix.gestes.some(g => /yeux/i.test(g)), "les yeux pâles sont nommés").toBe(true)
+    expect(fix.gestes.some(g => /repères/i.test(g)), "les repères pâles sont nommés").toBe(true)
   })
 
   it("appliquée, elle remonte réellement le niveau", () => {

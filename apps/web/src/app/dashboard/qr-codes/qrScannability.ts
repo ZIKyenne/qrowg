@@ -175,13 +175,13 @@ export function qrScannability(input: QrScanInput): QrScanResult {
     const pire = yeux.map(c => hexContrastRatio(c, bg)).filter((x): x is number => x != null).sort((a, b) => a - b)[0]
     if (pire != null && pire < CONTRASTE_FAIBLE) {
       note({ id: "yeux-pales", severite: "bloquant", penalite: 30,
-        message: "Les yeux du QR (les trois carrés) manquent de contraste : le téléphone ne trouve plus le code. Foncez-les.",
+        message: "Les repères du QR (les trois carrés des coins) manquent de contraste : le téléphone ne trouve plus le code. Foncez-les.",
         // Les yeux reprennent la couleur des modules : une seule décision, pas deux.
-        correction: {}, geste: "Aligner les yeux sur les modules" })
+        correction: {}, geste: "Repères de la couleur du QR" })
     } else if (pire != null && pire < CONTRASTE_JUSTE) {
       note({ id: "yeux-clairs", severite: "risque", penalite: 10,
-        message: "Les yeux du QR sont un peu pâles : un téléphone ancien aura du mal à le repérer.",
-        correction: {}, geste: "Aligner les yeux sur les modules" })
+        message: "Les repères du QR sont un peu pâles : un téléphone ancien aura du mal à le trouver.",
+        correction: {}, geste: "Repères de la couleur du QR" })
     }
   }
 
@@ -235,7 +235,7 @@ export function qrScannability(input: QrScanInput): QrScanResult {
   if (typeof margin === "number" && Number.isFinite(margin)) {
     if (margin <= 0) {
       note({ id: "marge-absente", severite: "risque", penalite: 12,
-        message: "Aucune marge tranquille : laissez une zone claire tout autour du QR.",
+        message: "Aucune marge blanche : laissez une zone claire tout autour du QR.",
         correction: { margin: MODULES_SILENCE }, geste: `Porter la marge à ${MODULES_SILENCE} modules` })
     } else if (margin < MODULES_SILENCE) {
       note({ id: "marge-courte", severite: "risque", penalite: 8,
