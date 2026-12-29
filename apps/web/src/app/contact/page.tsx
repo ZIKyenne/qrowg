@@ -161,7 +161,7 @@ export default function ContactPage() {
                 Nous contacter
               </h1>
               <p style={{ color:MUT,fontSize:16,lineHeight:1.6,margin:0 }}>
-                Nous répondons généralement sous 24 heures.
+                Nous répondons sous 24 heures ouvrées.
               </p>
             </header>
             <div className="contact-grid">
@@ -179,7 +179,7 @@ export default function ContactPage() {
                       Message envoyé
                     </h2>
                     <p style={{ color:MUT,fontSize:15,lineHeight:1.7,margin:"0 0 24px" }}>
-                      Merci pour votre message. Nous revenons vers vous sous 24 heures.
+                      Merci pour votre message. Nous vous répondons sous 24 heures ouvrées.
                     </p>
                     <Button onClick={()=>setStatus("idle")} variant="secondary" size="sm">Envoyer un autre message</Button>
                   </div>
