@@ -242,7 +242,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                     style={{ flex:1, background:"var(--field)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none" }}/>
                 </div>
                 <p style={{ color:MUTED, fontSize:11.5, margin:"5px 0 0" }}>
-                  → URL source : <code style={{ color:G }}>{fDomain}{fPath}</code>
+                  Adresse redirigée : <span style={{ color:"var(--ink)" }}>{fDomain}{fPath}</span>
                 </p>
               </div>
             )}
@@ -294,10 +294,10 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
             <ArrowRight size={36} color={MUTED} style={{ marginBottom:14 }}/>
             <p style={{ color:"var(--ink)", fontSize:14, fontWeight:600, margin:"0 0 6px" }}>Aucune redirection</p>
             <p style={{ color:MUTED, fontSize:12, margin:"0 0 20px", lineHeight:1.6 }}>
-              Redirigez ancien-site.fr → nouveau-site.fr<br/>ou /page-a → /page-b
+              Par exemple, votre ancien site vers votre nouvelle page.
             </p>
             <span className="da-halo-wrap">
-              <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm"><Plus className="da-ic da-ic-plus" size={14}/> <span>Créer une redirection</span></button>
+              <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm"><Plus className="da-ic da-ic-plus" size={14}/> <span>Ajouter une redirection</span></button>
             </span>
           </div>
         ) : (
@@ -315,14 +315,13 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                     </span>
 
                     {/* Source → Destination */}
-                    <div className="ligne-actions__texte" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-                      <code style={{ color:"var(--ink)", fontSize:12, fontWeight:600, overflowWrap:"anywhere", maxWidth:"100%" }}>
+                    <div className="ligne-actions__texte" style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", gap:3 }}>
+                      <span style={{ color:"var(--ink)", fontSize:14, fontWeight:600, overflowWrap:"anywhere" }}>
                         {r.from_domain}{r.from_path !== "/" ? r.from_path : ""}
-                      </code>
-                      <ArrowRight size={13} color={MUTED}/>
-                      <code style={{ color:MUTED, fontSize:12, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:"100%", minWidth:0 }} title={r.to_url}>
-                        {r.to_url}
-                      </code>
+                      </span>
+                      <span style={{ color:MUTED, fontSize:12.5, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", minWidth:0 }} title={r.to_url}>
+                        vers {r.to_url.replace(/^https?:\/\//, "")}
+                      </span>
                     </div>
 
                     {/* Stats */}
