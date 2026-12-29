@@ -1,6 +1,7 @@
 "use client"
 // equipements — les équipements du logement en icônes (livret d'accueil, 19 nov.).
 // Une lecture : cochés dans une liste fermée, plus les « autres » saisis.
+import { IconeLivret } from "../../views/IconeLivret"
 import { equipements } from "../../models/livretAccueil"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -14,7 +15,7 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: s(8) }}>
         {liste.map(e => (
           <li key={e.cle} style={{ display: "flex", alignItems: "center", gap: s(8), background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 12, padding: `${s(10)}px ${s(12)}px`, color: u.TEXT, fontSize: s(14), fontWeight: 600, fontFamily: u.FONT_B }}>
-            <span aria-hidden="true" style={{ fontSize: s(18) }}>{e.icone}</span>{e.libelle}
+            <IconeLivret emoji={e.icone} taille={s(18)} couleur={u.G} />{e.libelle}
           </li>
         ))}
       </ul>

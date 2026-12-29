@@ -7,6 +7,7 @@
 // l'aperçu la dessine à sa place dans la page, sous une légende qui dit où elle
 // s'affichera. Les actions, elles, sont les mêmes des deux côtés — le modèle
 // décide, et la clé de suivi historique (`bar:<type>`) est conservée.
+import { IconeTrait } from "../../views/IconeTrait"
 import { actionsDeBarre, type ActionDeBarre } from "../../models/structureEtActions"
 import { BoutonPartager } from "../../primitives/BoutonPartager"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -20,7 +21,7 @@ function Action({ u, a, c }: { u: UnifiedCtx; a: ActionDeBarre; c: Record<string
   const couleur = c.bar_style === "gold" ? "#080808" : a.couleur
   const contenu = (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 3) }}>
-      {a.icone && <span aria-hidden style={{ fontSize: sz(u, 20) }}>{a.icone}</span>}
+      {a.icone && <IconeTrait emoji={a.icone} taille={sz(u, 19)} />}
       {c.show_labels !== "no"
         ? <span style={{ color: couleur, fontSize: sz(u, 11), fontWeight: 700 }}>{a.label}</span>
         // Libellés masqués : l'icône seule ne dit rien à un lecteur d'écran.

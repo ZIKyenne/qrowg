@@ -2,6 +2,7 @@
 // bonnes_adresses — les adresses du coin (livret d'accueil, 19 nov.), rangées par
 // catégorie : distance, conseil de l'hôte, « Itinéraire » et site. Hors de la
 // page publiée, les liens sont DESSINÉS, pas branchés.
+import { IconeLivret } from "../../views/IconeLivret"
 import { bonnesAdresses, CATEGORIES_ADRESSE } from "../../models/livretAccueil"
 import { directionsLink, destinationUtile } from "../../../types"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
@@ -23,8 +24,8 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
       <h2 style={{ margin: 0, color: u.TEXT, fontSize: s(20), fontWeight: 800, fontFamily: u.FONT_D }}>{c.title || "Nos bonnes adresses"}</h2>
       {groupes.map(g => (
         <div key={g.nom} style={{ marginTop: s(14) }}>
-          <h3 style={{ margin: `0 0 ${s(8)}px`, color: u.MUTED, fontSize: s(13), fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", fontFamily: u.FONT_B }}>
-            <span aria-hidden="true">{g.icone} </span>{g.nom}
+          <h3 style={{ margin: `0 0 ${s(8)}px`, color: u.MUTED, fontSize: s(14), fontWeight: 700, fontFamily: u.FONT_B, display: "flex", alignItems: "center", gap: s(6) }}>
+            <IconeLivret emoji={g.icone} taille={s(15)} />{g.nom}
           </h3>
           <div style={{ display: "flex", flexDirection: "column", gap: s(8) }}>
             {g.adresses.map(a => {

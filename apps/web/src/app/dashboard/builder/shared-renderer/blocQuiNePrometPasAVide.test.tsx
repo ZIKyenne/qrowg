@@ -144,7 +144,7 @@ describe("le bloc Spotify : une carte qui ne mène nulle part ne se publie plus"
     const html = await rendu(...CHEMIN, { title: "Mon album", url: "https://open.spotify.com/album/1DFixLWuPkv3KT3TnV35m3" })
     expect(html, "la carte est publiée").not.toBeNull()
     expect(html, "son titre").toContain("Mon album")
-    expect(html, "et le bouton, cette fois, existe").toContain("Play")
+    expect(html, "et le bouton, cette fois, existe").toContain("Écouter")
   })
 
   it("l'éditeur ne dessine plus un bouton que la page n'aura pas", () => {
@@ -154,7 +154,7 @@ describe("le bloc Spotify : une carte qui ne mène nulle part ne se publie plus"
     expect(src, "et montre l'état vide du produit").toContain("BlockEmptyState")
     expect(src, "…avec la phrase du produit").toContain("HIDDEN_WHEN_EMPTY_NOTE")
     // Le bouton reste dans la branche « rempli », il n'a pas disparu.
-    expect(src, "le bouton existe toujours quand il y a un lien").toContain("▶ Play")
+    expect(src, "le bouton existe toujours quand il y a un lien").toContain(">Écouter<")
   })
 
   it("le modèle porte la décision, une seule fois", () => {

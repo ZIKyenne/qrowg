@@ -3,7 +3,7 @@ import { spotifyPlayerViewModel } from "../../models/spotifyPlayer"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
 
-// Public : carte + lien externe « Play » (aucun lecteur intégré). Sans lien, rien —
+// Public : carte + lien externe « Écouter » (aucun lecteur intégré). Sans lien, rien —
 // le bloc ne publie plus une carte qui promet et ne mène nulle part (lot v166).
 export function PublicSpotifyPlayer({ content, ctx }: PublicAdapterProps) {
   const { visible, title, link } = spotifyPlayerViewModel(content)
@@ -17,7 +17,7 @@ export function PublicSpotifyPlayer({ content, ctx }: PublicAdapterProps) {
           <h2 style={{ color: TEXT, fontSize: 14, fontWeight: 700, margin: "0 0 2px", fontFamily: FONT_B }}>{title}</h2>
           <p style={{ color: MUTED, fontSize: 12, margin: 0, fontFamily: FONT_B }}>Écouter sur Spotify</p>
         </div>
-        {link.visible && <PublicCtaLink href={link.href} external={link.external} trackTarget={link.trackTarget} trackClick={trackClick} style={{ background: "#1DB954", color: "#000", padding: "8px 16px", borderRadius: 20, textDecoration: "none", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>▶ Play</PublicCtaLink>}
+        {link.visible && <PublicCtaLink href={link.href} external={link.external} trackTarget={link.trackTarget} trackClick={trackClick} style={{ background: "#1DB954", color: "#000", padding: "8px 16px", borderRadius: 20, textDecoration: "none", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>Écouter</PublicCtaLink>}
       </div>
     </div>
   )

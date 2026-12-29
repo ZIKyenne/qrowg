@@ -3,6 +3,7 @@
 // (Stripe, PayPal, Lydia…). L'aperçu affichait encore « ⚠ Ajoutez le lien de
 // paiement pour activer le bouton » sous un bouton déjà actif : le bloc ne
 // s'affiche plus du tout sans lien, la mise en garde ne pouvait plus servir.
+import { IconeTrait } from "../../views/IconeTrait"
 import { boutonDePaiement } from "../../models/actionsExternes"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -11,7 +12,7 @@ import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, typ
 function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof boutonDePaiement>> }) {
   return (
     <div style={{ padding: `${sz(u, 6)}px ${sz(u, 24)}px ${sz(u, 10)}px` }}>
-      <SmartCta u={u} href={m.href} trackTarget="payment" label={<><span aria-hidden>{m.icone}</span> {m.label}{m.montant ? ` — ${m.montant}` : ""}</>}
+      <SmartCta u={u} href={m.href} trackTarget="payment" label={<><IconeTrait emoji={m.icone} taille={sz(u, 17)} /> {m.label}{m.montant ? ` — ${m.montant}` : ""}</>}
         style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "center", gap: sz(u, 9), background: m.couleur, borderRadius: sz(u, 13), padding: `${sz(u, 15)}px ${sz(u, 18)}px`, textDecoration: "none", color: "#fff", fontSize: sz(u, 15), fontWeight: 800, fontFamily: u.FONT_B, boxShadow: `0 4px 16px ${m.couleur}44` }} />
     </div>
   )
