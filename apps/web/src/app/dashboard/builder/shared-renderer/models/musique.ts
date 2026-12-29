@@ -33,18 +33,18 @@ function plateformes(c: Record<string, any>, defs: Definition[]): Plateforme[] {
 }
 
 const ECOUTE: Definition[] = [
-  { cle: "spotify_url", label: "🎧 Spotify", couleur: "#1DB954", texteSur: "#000" },
-  { cle: "apple_url", label: "🍎 Apple", couleur: "#FC3C44" },
-  { cle: "youtube_url", label: "▶ YT", couleur: "#FF0000" },
+  { cle: "spotify_url", label: "Spotify", couleur: "#1DB954", texteSur: "#000" },
+  { cle: "apple_url", label: "Apple Music", couleur: "#FC3C44" },
+  { cle: "youtube_url", label: "YouTube", couleur: "#FF0000" },
 ]
 const PLAYLIST: Definition[] = [
-  { cle: "spotify_url", label: "🎧 Spotify", couleur: "#1DB954", texteSur: "#000" },
-  { cle: "apple_url", label: "🍎 Apple", couleur: "#FC3C44" },
-  { cle: "deezer_url", label: "🎶 Deezer", couleur: "#A238FF" },
+  { cle: "spotify_url", label: "Spotify", couleur: "#1DB954", texteSur: "#000" },
+  { cle: "apple_url", label: "Apple Music", couleur: "#FC3C44" },
+  { cle: "deezer_url", label: "Deezer", couleur: "#A238FF" },
 ]
 const PRESAVE: Definition[] = [
-  { cle: "spotify_url", label: "💾 Pré-save Spotify", couleur: "#1DB954", texteSur: "#000" },
-  { cle: "apple_url", label: "🍎 Apple Music", couleur: "#FC3C44" },
+  { cle: "spotify_url", label: "Préenregistrer sur Spotify", couleur: "#1DB954", texteSur: "#000" },
+  { cle: "apple_url", label: "Apple Music", couleur: "#FC3C44" },
 ]
 const CATALOGUE: Definition[] = [
   { cle: "spotify", label: "Spotify", couleur: "#1DB954" },
