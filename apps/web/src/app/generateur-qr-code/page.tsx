@@ -31,7 +31,7 @@ const FAQ = [
   { q: "Y a-t-il une limite au nombre de QR codes ?", a: `Non. Créez-en autant que vous voulez, sans compte et sans payer. Le compte, facultatif et gratuit lui aussi, range vos QR codes au même endroit — toujours sans limite — et ajoute ${PLANS.free.limits.dyn} QR modifiable après impression, avec le suivi des scans.` },
   { q: "Le QR code expire-t-il un jour ?", a: "Non. Un QR code statique encode directement son contenu : il fonctionne pour toujours, même sans connexion." },
   { q: "Puis-je modifier le QR code après l'avoir créé ?", a: "Un QR code statique est figé. Pour changer la destination sans réimprimer et suivre les scans, créez un compte et générez un QR code dynamique." },
-  { q: "Quels formats puis-je télécharger ?", a: "PNG en haute résolution (1024 px) et SVG vectoriel — parfaits pour l'impression sur cartes, flyers, menus ou affiches." },
+  { q: "Quels formats puis-je télécharger ?", a: "PNG en haute résolution (1024 px) et SVG vectoriel, pour imprimer des cartes, flyers, menus ou affiches." },
   { q: "Puis-je ajouter mon logo et mes couleurs ?", a: "Oui, gratuitement. Choisissez les couleurs, le style des modules, le niveau de correction et ajoutez votre logo au centre." },
 ]
 const STEPS = [

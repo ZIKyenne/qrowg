@@ -326,7 +326,7 @@ export function PricingSection() {
               "QR Studio": "Personnalisation avancée du QR : couleurs, formes des modules et des coins.",
               "Atelier d'impression": "Éditeur d'imprimables : affiches, flyers, cartes, autocollants.",
               "IA": "Génération de design et recommandations automatiques.",
-              "Formats d'export": "Les formats que l'atelier propose vraiment pour ce plan.",
+              "Formats d'export": "Les formats proposés par l'atelier avec cette formule.",
               "Templates": "Bibliothèque de modèles prêts à l'emploi.",
               "Mention QRowg sur la page": `Mention QRowg en bas de page (retirée dès la formule ${PLANS_DEF[minPlanFor("removeBranding")].label}).`,
               "Domaine perso": "Utiliser votre propre nom de domaine.",

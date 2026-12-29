@@ -45,7 +45,7 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
         <Flame size={16} color={GOLD} />
         <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Carte de chaleur des clics</h3>
       </div>
-      <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>Où vos visiteurs cliquent vraiment sur la page.</p>
+      <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>Où vos visiteurs cliquent sur la page.</p>
 
       {total === 0 ? (
         <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "18px 0" }}>
