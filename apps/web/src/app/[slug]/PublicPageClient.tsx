@@ -387,7 +387,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
             <a href={ADRESSE_SIGNATURE} target="_blank" rel="noopener noreferrer"
               onClick={() => trackSignature(page.id, REF_PIED_DE_PAGE)}
               style={{ /* v856 : neutre — à la couleur du commerce, on la prenait pour une offre du restaurant */ display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 999, background: "transparent", border: `1px solid ${theme.muted || "#8A8478"}55`, color: theme.muted || "#8A8478", fontSize: 12.5, fontWeight: 600, textDecoration: "none", fontFamily: theme.fontBody }}>
-              Créez votre page + QR code : {DUREE_ESSAI_JOURS} jours offerts
+              Créez votre page et son QR code, {DUREE_ESSAI_JOURS} jours offerts
             </a>
             <div style={{ marginTop: 8, fontSize: 11.5, letterSpacing: 0.8, color: theme.muted, opacity: 0.85, fontFamily: theme.fontBody }}>Créé avec QRowg</div>
           </footer>
