@@ -401,14 +401,14 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── MINIMAL ──────────────────────────────────────────────────────────────────
   epure_clair: {
-    name: "Épuré Clair", category: "Minimal", emoji: "◻️", tags: ["minimal","clair","sobre"],
+    name: "Épuré clair", category: "Minimal", emoji: "◻️", tags: ["minimal","clair","sobre"],
     bg: "#FAFAF8", surface: "#FFFFFF", primary: "#141414", accent: "#C9A84C",
     text: "#161616", muted: "#706958",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
     bgMode: "solid",
   },
   sobre_nuit: {
-    name: "Sobre Nuit", category: "Minimal", emoji: "🌑", tags: ["minimal","sombre","sobre"],
+    name: "Sobre nuit", category: "Minimal", emoji: "🌑", tags: ["minimal","sombre","sobre"],
     bg: "#0C0C0D", surface: "#161617", primary: "#F5F5F3", accent: "#C9A84C",
     text: "#F0F0EE", muted: "#8A8A88",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -417,7 +417,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── BUSINESS ─────────────────────────────────────────────────────────────────
   midnight_gold: {
-    name: "Midnight Gold", category: "Business", emoji: "💼", tags: ["premium","sombre","or"],
+    name: "Minuit et or", category: "Business", emoji: "💼", tags: ["premium","sombre","or"],
     bg: "#080808", surface: "#111009", primary: "#C9A84C", accent: "#39FF8F",
     text: "#F5F0E8", muted: "#A8A190",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -427,7 +427,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   corporate_navy: {
-    name: "Corporate Navy", category: "Business", emoji: "🏢", tags: ["corporate","bleu","professionnel"],
+    name: "Marine classique", category: "Business", emoji: "🏢", tags: ["corporate","bleu","professionnel"],
     bg: "#0A1628", surface: "#142240", primary: "#5190F7", accent: "#60A5FA",
     text: "#F0F6FF", muted: "#8094AC",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -438,7 +438,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   executive_slate: {
-    name: "Executive Slate", category: "Business", emoji: "📊", tags: ["consulting","gris","moderne"],
+    name: "Ardoise", category: "Business", emoji: "📊", tags: ["consulting","gris","moderne"],
     bg: "#141A22", surface: "#1E2736", primary: "#58A6FF", accent: "#3FB950",
     text: "#E6EDF3", muted: "#8E97A0",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -449,7 +449,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   boardroom: {
-    name: "Boardroom", category: "Business", emoji: "👔", tags: ["executive","sombre","elegant"],
+    name: "Salle du conseil", category: "Business", emoji: "👔", tags: ["executive","sombre","elegant"],
     bg: "#0E0E0E", surface: "#1A1A1A", primary: "#E8E8E8", accent: "#C9A84C",
     text: "#F5F5F5", muted: "#8B8B8B",
     border: "rgba(255,255,255,0.08)",
@@ -461,7 +461,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   black_diamond: {
-    name: "Black Diamond", category: "Business", emoji: "💎", tags: ["luxe","noir","diamant"],
+    name: "Noir diamant", category: "Business", emoji: "💎", tags: ["luxe","noir","diamant"],
     bg: "#050505", surface: "#0F0F0F", primary: "#E8E8E8", accent: "#A78BFA",
     text: "#F5F5F5", muted: "#858585",
     border: "rgba(167,139,250,0.12)",
@@ -474,7 +474,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   platinum_executive: {
-    name: "Platinum Executive", category: "Business", emoji: "🔘", tags: ["platine","argent","premium"],
+    name: "Platine argent", category: "Business", emoji: "🔘", tags: ["platine","argent","premium"],
     bg: "#1A1A1A", surface: "#252525", primary: "#D4D4D4", accent: "#C9A84C",
     text: "#F5F5F5", muted: "#999999",
     border: "rgba(212,212,212,0.15)",
@@ -485,7 +485,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   bloomberg_dark: {
-    name: "Bloomberg Dark", category: "Business", emoji: "📈", tags: ["finance","data","bleu"],
+    name: "Tableau de bord", category: "Business", emoji: "📈", tags: ["finance","data","bleu"],
     bg: "#0A0E13", surface: "#131A23", primary: "#FF8C00", accent: "#00C2FF",
     text: "#E8F0F8", muted: "#7A8B9C",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -495,7 +495,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   finance_elite: {
-    name: "Finance Elite", category: "Business", emoji: "🏦", tags: ["banque","or","prestige"],
+    name: "Finance", category: "Business", emoji: "🏦", tags: ["banque","or","prestige"],
     bg: "#0C0A00", surface: "#1A1400", primary: "#D4A843", accent: "#FFD700",
     text: "#FFF8E6", muted: "#988446",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -506,7 +506,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   silicon_office: {
-    name: "Silicon Office", category: "Business", emoji: "💻", tags: ["tech","startup","moderne"],
+    name: "Bureau moderne", category: "Business", emoji: "💻", tags: ["tech","startup","moderne"],
     bg: "#F8FAFC", surface: "#F1F5F9", primary: "#0F172A", accent: "#6366F1",
     text: "#0F172A", muted: "#5C6A7F",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -515,7 +515,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   consulting_blue: {
-    name: "Consulting Blue", category: "Business", emoji: "🎯", tags: ["conseil","bleu","pro"],
+    name: "Bleu conseil", category: "Business", emoji: "🎯", tags: ["conseil","bleu","pro"],
     bg: "#040D21", surface: "#0A1935", primary: "#5486F4", accent: "#38BDF8",
     text: "#EEF2FF", muted: "#7C8BAE",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -525,7 +525,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   steel_modern: {
-    name: "Steel Modern", category: "Business", emoji: "⚙️", tags: ["acier","gris","clean"],
+    name: "Acier", category: "Business", emoji: "⚙️", tags: ["acier","gris","clean"],
     bg: "#1C1C1E", surface: "#2C2C2E", primary: "#FF9F0A", accent: "#30D158",
     text: "#F5F5F7", muted: "#9B9B9D",
     border: "rgba(255,255,255,0.1)",
@@ -534,7 +534,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   dark_architect: {
-    name: "Dark Architect", category: "Business", emoji: "🏗️", tags: ["architecture","sombre","lignes"],
+    name: "Architecte", category: "Business", emoji: "🏗️", tags: ["architecture","sombre","lignes"],
     bg: "#0D0D0D", surface: "#161616", primary: "#C8A96E", accent: "#4A9EFF",
     text: "#E8E8E0", muted: "#8A8A7E",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -545,7 +545,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   navy_gold_prestige: {
-    name: "Navy Gold Prestige", category: "Business", emoji: "⚓", tags: ["marine","or","prestige"],
+    name: "Marine et or", category: "Business", emoji: "⚓", tags: ["marine","or","prestige"],
     bg: "#05111E", surface: "#0A2035", primary: "#C9A84C", accent: "#3B82F6",
     text: "#F0F6FF", muted: "#7693AF",
     border: "rgba(201,168,76,0.15)",
@@ -557,7 +557,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── LUXURY ───────────────────────────────────────────────────────────────────
   velvet_noir: {
-    name: "Velvet Noir", category: "Luxury", emoji: "🖤", tags: ["luxe","violet","velvet"],
+    name: "Velours noir", category: "Luxury", emoji: "🖤", tags: ["luxe","violet","velvet"],
     bg: "#070508", surface: "#0F0A12", primary: "#C4A6E8", accent: "#F472B6",
     text: "#F5F0FF", muted: "#887BA5",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -569,7 +569,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   golden_luxury: {
-    name: "Golden Luxury", category: "Luxury", emoji: "✨", tags: ["or","prestige","rolex"],
+    name: "Or prestige", category: "Luxury", emoji: "✨", tags: ["or","prestige"],
     bg: "#060400", surface: "#120D00", primary: "#D4A843", accent: "#FFC940",
     text: "#FFF3D0", muted: "#9D7F37",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -581,7 +581,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   royal_purple: {
-    name: "Royal Purple", category: "Luxury", emoji: "👑", tags: ["royal","cartier","violet"],
+    name: "Pourpre royal", category: "Luxury", emoji: "👑", tags: ["royal","violet"],
     bg: "#06000F", surface: "#0F0020", primary: "#A469BD", accent: "#DA70D6",
     text: "#F8F0FF", muted: "#9074AD",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -592,7 +592,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   pearl_white: {
-    name: "Pearl White", category: "Luxury", emoji: "🤍", tags: ["blanc","pur","hermes"],
+    name: "Blanc nacré", category: "Luxury", emoji: "🤍", tags: ["blanc","pur"],
     bg: "#FAFAF8", surface: "#F2F0ED", primary: "#1A1410", accent: "#C9A84C",
     text: "#1A1410", muted: "#6B6355",
     border: "rgba(26,20,16,0.08)",
@@ -602,7 +602,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   champagne: {
-    name: "Champagne", category: "Luxury", emoji: "🥂", tags: ["champagne","rose","cartier"],
+    name: "Champagne", category: "Luxury", emoji: "🥂", tags: ["champagne","rose"],
     bg: "#160C06", surface: "#251508", primary: "#E8C48C", accent: "#D4956A",
     text: "#FFF0DC", muted: "#A68363",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -613,7 +613,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   monaco_nights: {
-    name: "Monaco Nights", category: "Luxury", emoji: "🎰", tags: ["monaco","rouge","casino"],
+    name: "Nuit de casino", category: "Luxury", emoji: "🎰", tags: ["rouge"],
     bg: "#0A0005", surface: "#150008", primary: "#FF1744", accent: "#FFD700",
     text: "#FFF0F0", muted: "#A6707F",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -624,7 +624,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   black_card: {
-    name: "Black Card", category: "Luxury", emoji: "💳", tags: ["amex","elite","platine"],
+    name: "Carte noire", category: "Luxury", emoji: "💳", tags: ["elite","platine"],
     bg: "#000000", surface: "#0A0A0A", primary: "#C9A84C", accent: "#FFFFFF",
     text: "#F8F8F8", muted: "#828282",
     border: "rgba(201,168,76,0.2)",
@@ -635,7 +635,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   emerald_palace: {
-    name: "Emerald Palace", category: "Luxury", emoji: "💚", tags: ["emeraude","palais","prestige"],
+    name: "Émeraude", category: "Luxury", emoji: "💚", tags: ["emeraude","palais","prestige"],
     bg: "#01100A", surface: "#041F12", primary: "#00C877", accent: "#40FF88",
     text: "#E8FFF4", muted: "#4C987E",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -646,7 +646,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   imperial_gold: {
-    name: "Imperial Gold", category: "Luxury", emoji: "🏛️", tags: ["empire","or","imperial"],
+    name: "Or impérial", category: "Luxury", emoji: "🏛️", tags: ["empire","or","imperial"],
     bg: "#08050A", surface: "#130C14", primary: "#FFD700", accent: "#FFA500",
     text: "#FFFDE8", muted: "#9A8A40",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -657,7 +657,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   rolls_edition: {
-    name: "Rolls Edition", category: "Luxury", emoji: "🚗", tags: ["rolls","royce","prestige"],
+    name: "Grand tourisme", category: "Luxury", emoji: "🚗", tags: ["prestige"],
     bg: "#0A0A08", surface: "#151510", primary: "#C9B882", accent: "#E8D4A0",
     text: "#F5F0E0", muted: "#908664",
     border: "rgba(201,184,130,0.15)",
@@ -669,7 +669,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   diamond_dust: {
-    name: "Diamond Dust", category: "Luxury", emoji: "✦", tags: ["diamant","cristal","blanc"],
+    name: "Poussière de diamant", category: "Luxury", emoji: "✦", tags: ["diamant","cristal","blanc"],
     bg: "#F8FAFB", surface: "#EEF2F5", primary: "#1A1E2A", accent: "#4F8EF7",
     text: "#1A1E2A", muted: "#586674",
     border: "rgba(26,30,42,0.1)",
@@ -679,7 +679,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   midnight_velvet: {
-    name: "Midnight Velvet", category: "Luxury", emoji: "🌙", tags: ["velours","minuit","profond"],
+    name: "Velours minuit", category: "Luxury", emoji: "🌙", tags: ["velours","minuit","profond"],
     bg: "#050508", surface: "#0C0C14", primary: "#9266F7", accent: "#DDD6FE",
     text: "#F5F0FF", muted: "#837BB0",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -689,7 +689,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   ivory_gold: {
-    name: "Ivory Gold", category: "Luxury", emoji: "🏺", tags: ["ivoire","or","raffinement"],
+    name: "Ivoire et or", category: "Luxury", emoji: "🏺", tags: ["ivoire","or","raffinement"],
     bg: "#FAF8F0", surface: "#F0EDD8", primary: "#7B5D12", accent: "#C9A84C",
     text: "#2A2010", muted: "#716141",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -698,7 +698,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   obsidian_luxury: {
-    name: "Obsidian Luxury", category: "Luxury", emoji: "⬛", tags: ["obsidien","noir","minimaliste"],
+    name: "Obsidienne", category: "Luxury", emoji: "⬛", tags: ["obsidien","noir","minimaliste"],
     bg: "#030303", surface: "#0A0A0A", primary: "#FFFFFF", accent: "#C9A84C",
     text: "#FAFAFA", muted: "#828282",
     border: "rgba(255,255,255,0.06)",
@@ -709,7 +709,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   saphir_bleu: {
-    name: "Saphir Bleu", category: "Luxury", emoji: "💎", tags: ["saphir","bleu","joaillerie"],
+    name: "Saphir bleu", category: "Luxury", emoji: "💎", tags: ["saphir","bleu","joaillerie"],
     bg: "#030A18", surface: "#071528", primary: "#1E90FF", accent: "#87CEEB",
     text: "#EEF6FF", muted: "#7789AA",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -721,7 +721,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── CREATOR ──────────────────────────────────────────────────────────────────
   neon_creator: {
-    name: "Neon Creator", category: "Creator", emoji: "⚡", tags: ["neon","creator","rose"],
+    name: "Néon rose", category: "Creator", emoji: "⚡", tags: ["neon","creator","rose"],
     bg: "#030303", surface: "#0A0A0A", primary: "#FF0080", accent: "#00FFFF",
     text: "#F8F0FF", muted: "#808080",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -731,7 +731,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   electric_neon: {
-    name: "Electric Neon", category: "Creator", emoji: "🟢", tags: ["vert","neon","techno"],
+    name: "Néon vert", category: "Creator", emoji: "🟢", tags: ["vert","neon","techno"],
     bg: "#020A04", surface: "#061208", primary: "#39FF8F", accent: "#00FFFF",
     text: "#E8FFF0", muted: "#479077",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -741,7 +741,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   tiktok_vibes: {
-    name: "TikTok Vibes", category: "Creator", emoji: "🎵", tags: ["tiktok","rouge","trend"],
+    name: "Vidéo courte", category: "Creator", emoji: "🎵", tags: ["rouge","trend"],
     bg: "#000000", surface: "#0F0F0F", primary: "#FF2D55", accent: "#00F5FF",
     text: "#FFFFFF", muted: "#888888",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -750,7 +750,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   cyber_punk: {
-    name: "Cyber Punk", category: "Creator", emoji: "🤖", tags: ["cyber","violet","futurisme"],
+    name: "Futuriste", category: "Creator", emoji: "🤖", tags: ["cyber","violet","futurisme"],
     bg: "#050010", surface: "#0D0028", primary: "#CA2BFF", accent: "#FF6B00",
     text: "#F8F0FF", muted: "#8F74B9",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -761,7 +761,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   youtube_studio: {
-    name: "YouTube Studio", category: "Creator", emoji: "▶️", tags: ["youtube","rouge","content"],
+    name: "Studio vidéo", category: "Creator", emoji: "▶️", tags: ["rouge","content"],
     bg: "#0F0F0F", surface: "#181818", primary: "#FF3E3E", accent: "#FFFFFF",
     text: "#FFFFFF", muted: "#AAAAAA",
     border: "rgba(255,255,255,0.08)",
@@ -770,7 +770,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   twitch_night: {
-    name: "Twitch Night", category: "Creator", emoji: "🎮", tags: ["twitch","violet","stream"],
+    name: "Direct de nuit", category: "Creator", emoji: "🎮", tags: ["violet","stream"],
     bg: "#0D0514", surface: "#17073D", primary: "#A364FF", accent: "#BF94FF",
     text: "#F0E8FF", muted: "#8484AD",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -780,7 +780,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   viral_neon: {
-    name: "Viral Neon", category: "Creator", emoji: "💥", tags: ["viral","neon","explosion"],
+    name: "Néon vif", category: "Creator", emoji: "💥", tags: ["viral","neon","explosion"],
     bg: "#020206", surface: "#06060F", primary: "#FF2079", accent: "#FFE000",
     text: "#FFFAF0", muted: "#9B749B",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -791,7 +791,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   creator_pro: {
-    name: "Creator Pro", category: "Creator", emoji: "🎬", tags: ["professionnel","sombre","qualite"],
+    name: "Créateur", category: "Creator", emoji: "🎬", tags: ["professionnel","sombre","qualite"],
     bg: "#0A0A0A", surface: "#141414", primary: "#FF6B35", accent: "#4ECDC4",
     text: "#F5F5F5", muted: "#888888",
     border: "rgba(255,107,53,0.15)",
@@ -800,7 +800,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   future_stream: {
-    name: "Future Stream", category: "Creator", emoji: "📡", tags: ["futur","bleu","streaming"],
+    name: "Bleu futur", category: "Creator", emoji: "📡", tags: ["futur","bleu","streaming"],
     bg: "#010A14", surface: "#021525", primary: "#00D4FF", accent: "#00FF88",
     text: "#E8F8FF", muted: "#518EA2",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -811,7 +811,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   instagram_aesthetic: {
-    name: "Instagram Aesthetic", category: "Creator", emoji: "📸", tags: ["instagram","rose","lifestyle"],
+    name: "Rose lifestyle", category: "Creator", emoji: "📸", tags: ["rose","lifestyle"],
     bg: "#1A0818", surface: "#2A1028", primary: "#E75587", accent: "#F77737",
     text: "#FFEEF8", muted: "#A57FB2",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -821,7 +821,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   retro_wave: {
-    name: "Retro Wave", category: "Creator", emoji: "🌊", tags: ["retro","80s","synthwave"],
+    name: "Rétro 80", category: "Creator", emoji: "🌊", tags: ["retro","80s","synthwave"],
     bg: "#080020", surface: "#120038", primary: "#FF6AD5", accent: "#C774E8",
     text: "#FFF0FF", muted: "#9074C8",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -831,7 +831,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   dark_mode_creator: {
-    name: "Dark Mode Creator", category: "Creator", emoji: "🌑", tags: ["sombre","minimal","creator"],
+    name: "Mode sombre", category: "Creator", emoji: "🌑", tags: ["sombre","minimal","creator"],
     bg: "#121212", surface: "#1E1E1E", primary: "#BB86FC", accent: "#03DAC6",
     text: "#E8E8E8", muted: "#8D8D8D",
     border: "rgba(187,134,252,0.1)",
@@ -840,7 +840,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   hype_orange: {
-    name: "Hype Orange", category: "Creator", emoji: "🔥", tags: ["hype","orange","energie"],
+    name: "Orange vif", category: "Creator", emoji: "🔥", tags: ["hype","orange","energie"],
     bg: "#0A0500", surface: "#150A00", primary: "#FF6D00", accent: "#FFD600",
     text: "#FFF3E0", muted: "#B77226",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -850,7 +850,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   matrix_glitch: {
-    name: "Matrix Glitch", category: "Creator", emoji: "⬛", tags: ["matrix","vert","hacker"],
+    name: "Code vert", category: "Creator", emoji: "⬛", tags: ["matrix","vert","hacker"],
     bg: "#000A00", surface: "#001500", primary: "#00FF41", accent: "#00C832",
     text: "#E8FFE8", muted: "#359835",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -861,7 +861,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── STARTUP ──────────────────────────────────────────────────────────────────
   deep_space: {
-    name: "Deep Space", category: "Startup", emoji: "🚀", tags: ["tech","cosmos","bleu"],
+    name: "Espace profond", category: "Startup", emoji: "🚀", tags: ["tech","cosmos","bleu"],
     bg: "#020B16", surface: "#071828", primary: "#00D4FF", accent: "#7B2FBE",
     text: "#EEF8FF", muted: "#708DAB",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -872,7 +872,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   aurora: {
-    name: "Aurora", category: "Startup", emoji: "🌌", tags: ["aurora","gradient","futur"],
+    name: "Aurore boréale", category: "Startup", emoji: "🌌", tags: ["aurora","gradient","futur"],
     bg: "#080E1E", surface: "#0E1830", primary: "#00FF9D", accent: "#00CFFF",
     text: "#E8FFF5", muted: "#409898",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -882,7 +882,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   saas_blue: {
-    name: "SaaS Blue", category: "Startup", emoji: "💡", tags: ["saas","indigo","clean"],
+    name: "Bleu logiciel", category: "Startup", emoji: "💡", tags: ["saas","indigo","clean"],
     bg: "#F8FAFF", surface: "#EEF2FF", primary: "#4F46E5", accent: "#06B6D4",
     text: "#0F172A", muted: "#59677B",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -891,7 +891,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   matrix_code: {
-    name: "Matrix Code", category: "Startup", emoji: "💻", tags: ["matrix","vert","code"],
+    name: "Écran de code", category: "Startup", emoji: "💻", tags: ["matrix","vert","code"],
     bg: "#000800", surface: "#001200", primary: "#00FF41", accent: "#00C832",
     text: "#E8FFE8", muted: "#489248",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -901,7 +901,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   stripe_inspired: {
-    name: "Stripe Inspired", category: "Startup", emoji: "💳", tags: ["stripe","violet","payments"],
+    name: "Violet net", category: "Startup", emoji: "💳", tags: ["violet","payments"],
     bg: "#0A2540", surface: "#1A3550", primary: "#9D98FF", accent: "#00D4FF",
     text: "#FFFFFF", muted: "#96A8BA",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -911,7 +911,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   linear_dark: {
-    name: "Linear Dark", category: "Startup", emoji: "⚡", tags: ["linear","sombre","productivite"],
+    name: "Gris graphite", category: "Startup", emoji: "⚡", tags: ["sombre","productivite"],
     bg: "#080808", surface: "#111111", primary: "#727CD7", accent: "#8B8BF0",
     text: "#E8E8F0", muted: "#8282A0",
     border: "rgba(94,106,210,0.15)",
@@ -921,7 +921,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   notion_light: {
-    name: "Notion Light", category: "Startup", emoji: "📝", tags: ["notion","blanc","propre"],
+    name: "Papier clair", category: "Startup", emoji: "📝", tags: ["blanc","propre"],
     bg: "#FFFFFF", surface: "#F7F6F3", primary: "#191919", accent: "#E67E22",
     text: "#191919", muted: "#6B6A66",
     border: "rgba(25,25,25,0.09)",
@@ -930,7 +930,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   ai_future: {
-    name: "AI Future", category: "Startup", emoji: "🤖", tags: ["IA","futur","gradient"],
+    name: "Bleu électrique", category: "Startup", emoji: "🤖", tags: ["IA","futur","gradient"],
     bg: "#050B14", surface: "#0A1520", primary: "#A970C0", accent: "#3498DB",
     text: "#ECF0F1", muted: "#7686A6",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -940,7 +940,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   quantum_saas: {
-    name: "Quantum SaaS", category: "Startup", emoji: "🔮", tags: ["quantum","cyan","tech"],
+    name: "Quantique", category: "Startup", emoji: "🔮", tags: ["quantum","cyan","tech"],
     bg: "#030A0A", surface: "#061515", primary: "#00E5CC", accent: "#00B4D8",
     text: "#E0FFFF", muted: "#309898",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -950,7 +950,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   vercel_inspired: {
-    name: "Vercel Inspired", category: "Startup", emoji: "◼", tags: ["vercel","noir","minimal"],
+    name: "Noir et blanc", category: "Startup", emoji: "◼", tags: ["noir","minimal"],
     bg: "#000000", surface: "#111111", primary: "#FFFFFF", accent: "#888888",
     text: "#EDEDED", muted: "#888888",
     border: "rgba(255,255,255,0.08)",
@@ -960,7 +960,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   raycast_pro: {
-    name: "Raycast Pro", category: "Startup", emoji: "🎯", tags: ["raycast","gradient","outil"],
+    name: "Rouge outil", category: "Startup", emoji: "🎯", tags: ["gradient","outil"],
     bg: "#1C1C1C", surface: "#272727", primary: "#FF6363", accent: "#FF9F0A",
     text: "#F5F5F5", muted: "#9A9A9A",
     border: "rgba(255,99,99,0.15)",
@@ -969,7 +969,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   cloud_native: {
-    name: "Cloud Native", category: "Startup", emoji: "☁️", tags: ["cloud","bleu","aws"],
+    name: "Nuage", category: "Startup", emoji: "☁️", tags: ["cloud","bleu","aws"],
     bg: "#F0F7FF", surface: "#E5EFFF", primary: "#0052CC", accent: "#00B8D9",
     text: "#172B4D", muted: "#596475",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -978,7 +978,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   product_hunt: {
-    name: "Product Hunt", category: "Startup", emoji: "🐱", tags: ["ph","orange","launch"],
+    name: "Lancement", category: "Startup", emoji: "🐱", tags: ["ph","orange","launch"],
     bg: "#FAFAFA", surface: "#F5F5F5", primary: "#B84220", accent: "#FF6154",
     text: "#4B4B4B", muted: "#676767",
     border: "rgba(218,85,47,0.1)",
@@ -987,7 +987,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   growth_dark: {
-    name: "Growth Dark", category: "Startup", emoji: "📊", tags: ["growth","sombre","analytics"],
+    name: "Croissance", category: "Startup", emoji: "📊", tags: ["growth","sombre","analytics"],
     bg: "#0D0D12", surface: "#16161E", primary: "#9E6DF2", accent: "#10B981",
     text: "#F0F0F8", muted: "#8383B5",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -997,7 +997,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── RESTAURANT ───────────────────────────────────────────────────────────────
   sunset_fire: {
-    name: "Sunset Fire", category: "Restaurant", emoji: "🔥", tags: ["orange","bistro","chaleur"],
+    name: "Feu de bois", category: "Restaurant", emoji: "🔥", tags: ["orange","bistro","chaleur"],
     bg: "#120300", surface: "#200800", primary: "#FF6B00", accent: "#FF4500",
     text: "#FFF5EE", muted: "#CD6B2B",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -1008,7 +1008,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   bistro_rouge: {
-    name: "Bistro Rouge", category: "Restaurant", emoji: "🍷", tags: ["rouge","vin","francais"],
+    name: "Bistrot rouge", category: "Restaurant", emoji: "🍷", tags: ["rouge","vin","francais"],
     bg: "#120006", surface: "#200010", primary: "#E44B65", accent: "#E8B4B8",
     text: "#FFF0F2", muted: "#C06787",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1019,7 +1019,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   coffee_house: {
-    name: "Coffee House", category: "Restaurant", emoji: "☕", tags: ["cafe","brun","cosy"],
+    name: "Brûlerie", category: "Restaurant", emoji: "☕", tags: ["cafe","brun","cosy"],
     bg: "#140A06", surface: "#221204", primary: "#B47C51", accent: "#D4956A",
     text: "#FFF5EC", muted: "#A3805E",
     fontDisplay: "Playfair Display", fontBody: "Lora",
@@ -1030,7 +1030,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   garden_fresh: {
-    name: "Garden Fresh", category: "Restaurant", emoji: "🌿", tags: ["bio","vert","frais"],
+    name: "Potager", category: "Restaurant", emoji: "🌿", tags: ["bio","vert","frais"],
     bg: "#F5FFF5", surface: "#EBF8EB", primary: "#107636", accent: "#4ADE80",
     text: "#0A2A0A", muted: "#406040",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1039,7 +1039,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   michelin_gold: {
-    name: "Michelin Gold", category: "Restaurant", emoji: "⭐", tags: ["michelin","etoile","gastronomie"],
+    name: "Table gastronomique", category: "Restaurant", emoji: "⭐", tags: ["etoile","gastronomie"],
     bg: "#080808", surface: "#111111", primary: "#C9A84C", accent: "#E8D08C",
     text: "#F5F0E0", muted: "#968345",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1051,7 +1051,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   tokyo_sushi: {
-    name: "Tokyo Sushi", category: "Restaurant", emoji: "🍣", tags: ["japonais","rouge","minimal"],
+    name: "Sushi", category: "Restaurant", emoji: "🍣", tags: ["japonais","rouge","minimal"],
     bg: "#0F0000", surface: "#1A0000", primary: "#EB3A4A", accent: "#FFD700",
     text: "#FFF5F5", muted: "#BF6565",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1061,7 +1061,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   italian_trattoria: {
-    name: "Italian Trattoria", category: "Restaurant", emoji: "🍝", tags: ["italie","rouge","convivial"],
+    name: "Trattoria", category: "Restaurant", emoji: "🍝", tags: ["italie","rouge","convivial"],
     bg: "#1A0808", surface: "#2A1010", primary: "#D96666", accent: "#F5A623",
     text: "#FFF5EE", muted: "#BD7860",
     fontDisplay: "Playfair Display", fontBody: "Lora",
@@ -1072,7 +1072,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   steak_house: {
-    name: "Steak House", category: "Restaurant", emoji: "🥩", tags: ["steak","brun","premium"],
+    name: "Grill", category: "Restaurant", emoji: "🥩", tags: ["steak","brun","premium"],
     bg: "#0A0600", surface: "#160C00", primary: "#DF5900", accent: "#E8A020",
     text: "#FFF5E0", muted: "#B77226",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -1083,7 +1083,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   wine_cellar: {
-    name: "Wine Cellar", category: "Restaurant", emoji: "🍾", tags: ["cave","bordeaux","vins"],
+    name: "Cave à vins", category: "Restaurant", emoji: "🍾", tags: ["cave","bordeaux","vins"],
     bg: "#0C0406", surface: "#1A080C", primary: "#DE4E77", accent: "#D4A0A8",
     text: "#FFF0F2", muted: "#B36E81",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -1094,7 +1094,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   street_food: {
-    name: "Street Food", category: "Restaurant", emoji: "🌮", tags: ["street","coloré","vivant"],
+    name: "Cuisine de rue", category: "Restaurant", emoji: "🌮", tags: ["street","coloré","vivant"],
     bg: "#141414", surface: "#1E1E1E", primary: "#FF500F", accent: "#FFD700",
     text: "#FFFFFF", muted: "#AAAAAA",
     border: "rgba(255,69,0,0.15)",
@@ -1112,7 +1112,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   thai_spice: {
-    name: "Thai Spice", category: "Restaurant", emoji: "🌶️", tags: ["thai","vert","epice"],
+    name: "Épices", category: "Restaurant", emoji: "🌶️", tags: ["thai","vert","epice"],
     bg: "#0A1400", surface: "#121E00", primary: "#7CB518", accent: "#F7B32B",
     text: "#F5FFF0", muted: "#6E9924",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1122,7 +1122,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   nordic_cafe: {
-    name: "Nordic Cafe", category: "Restaurant", emoji: "☕", tags: ["nordique","blanc","epure"],
+    name: "Café nordique", category: "Restaurant", emoji: "☕", tags: ["nordique","blanc","epure"],
     bg: "#F5F5F0", surface: "#ECEAE4", primary: "#2D2D2A", accent: "#8B6914",
     text: "#1A1A18", muted: "#616155",
     border: "rgba(45,45,42,0.1)",
@@ -1132,7 +1132,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   rooftop_bar: {
-    name: "Rooftop Bar", category: "Restaurant", emoji: "🍸", tags: ["rooftop","nuit","cocktail"],
+    name: "Bar en terrasse", category: "Restaurant", emoji: "🍸", tags: ["rooftop","nuit","cocktail"],
     bg: "#050510", surface: "#0C0C20", primary: "#A56BBE", accent: "#F39C12",
     text: "#F8F0FF", muted: "#8B7AAC",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1144,7 +1144,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── IMMOBILIER ───────────────────────────────────────────────────────────────
   prestige_immo: {
-    name: "Prestige Immo", category: "Immobilier", emoji: "🏠", tags: ["prestige","or","luxe"],
+    name: "Immobilier de prestige", category: "Immobilier", emoji: "🏠", tags: ["prestige","or","luxe"],
     bg: "#0C0C0C", surface: "#161616", primary: "#D4AF37", accent: "#C9A84C",
     text: "#F5F0E0", muted: "#9A8647",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1154,7 +1154,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   coastal_living: {
-    name: "Coastal Living", category: "Immobilier", emoji: "🌊", tags: ["mer","bleu","clair"],
+    name: "Bord de mer", category: "Immobilier", emoji: "🌊", tags: ["mer","bleu","clair"],
     bg: "#EEF8FF", surface: "#E0F2FF", primary: "#02699F", accent: "#0EA5E9",
     text: "#0C2A40", muted: "#406B85",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1163,7 +1163,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   urban_loft: {
-    name: "Urban Loft", category: "Immobilier", emoji: "🏙️", tags: ["urbain","béton","moderne"],
+    name: "Loft urbain", category: "Immobilier", emoji: "🏙️", tags: ["urbain","béton","moderne"],
     bg: "#1A1A1A", surface: "#252525", primary: "#E0E0E0", accent: "#FF5722",
     text: "#F5F5F5", muted: "#959595",
     border: "rgba(255,255,255,0.1)",
@@ -1172,7 +1172,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   manhattan_premium: {
-    name: "Manhattan Premium", category: "Immobilier", emoji: "🗽", tags: ["manhattan","noir","premium"],
+    name: "Gratte-ciel", category: "Immobilier", emoji: "🗽", tags: ["noir","premium"],
     bg: "#070707", surface: "#101010", primary: "#C8B08A", accent: "#E8D0A8",
     text: "#F8F4EC", muted: "#948270",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1183,7 +1183,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   dubai_towers: {
-    name: "Dubai Towers", category: "Immobilier", emoji: "🌇", tags: ["dubai","or","futuriste"],
+    name: "Tours dorées", category: "Immobilier", emoji: "🌇", tags: ["or","futuriste"],
     bg: "#040408", surface: "#08081A", primary: "#D4A843", accent: "#F0D080",
     text: "#F5F0E0", muted: "#838362",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1194,7 +1194,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   villa_prestige: {
-    name: "Villa Prestige", category: "Immobilier", emoji: "🌴", tags: ["villa","blanc","prestige"],
+    name: "Villa", category: "Immobilier", emoji: "🌴", tags: ["villa","blanc","prestige"],
     bg: "#FAFAF5", surface: "#F2F0E8", primary: "#1A1A10", accent: "#8B6914",
     text: "#1A1A10", muted: "#67674E",
     border: "rgba(26,26,16,0.1)",
@@ -1204,7 +1204,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   modern_architecture: {
-    name: "Modern Architecture", category: "Immobilier", emoji: "🔲", tags: ["architecture","gris","lignes"],
+    name: "Architecture moderne", category: "Immobilier", emoji: "🔲", tags: ["architecture","gris","lignes"],
     bg: "#F8F8F8", surface: "#F0F0F0", primary: "#212121", accent: "#455A64",
     text: "#212121", muted: "#646464",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1213,7 +1213,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   provence_stone: {
-    name: "Provence Stone", category: "Immobilier", emoji: "🌻", tags: ["provence","pierre","chaud"],
+    name: "Pierre de Provence", category: "Immobilier", emoji: "🌻", tags: ["provence","pierre","chaud"],
     bg: "#F5EFE0", surface: "#EDE5CC", primary: "#7C5535", accent: "#D4956A",
     text: "#3A2010", muted: "#7A5940",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -1222,7 +1222,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   sothebys_dark: {
-    name: "Sotheby's Dark", category: "Immobilier", emoji: "🏛️", tags: ["sothebys","classique","prestige"],
+    name: "Salle des ventes", category: "Immobilier", emoji: "🏛️", tags: ["classique","prestige"],
     bg: "#0A0808", surface: "#141010", primary: "#C8A870", accent: "#E0C898",
     text: "#F5F0E0", muted: "#99816F",
     fontDisplay: "Playfair Display", fontBody: "Fraunces",
@@ -1233,7 +1233,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   hamptons: {
-    name: "The Hamptons", category: "Immobilier", emoji: "⛵", tags: ["hamptons","bleu","blanc"],
+    name: "Maison de plage", category: "Immobilier", emoji: "⛵", tags: ["bleu","blanc"],
     bg: "#F0F8FF", surface: "#E5F2FF", primary: "#1B3D6B", accent: "#4A90D9",
     text: "#1B3D6B", muted: "#4C6782",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1242,7 +1242,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   tokyo_modern: {
-    name: "Tokyo Modern", category: "Immobilier", emoji: "🏯", tags: ["tokyo","blanc","epure"],
+    name: "Japon moderne", category: "Immobilier", emoji: "🏯", tags: ["tokyo","blanc","epure"],
     bg: "#FAFAFA", surface: "#F0F0F0", primary: "#1A1A1A", accent: "#E8192C",
     text: "#1A1A1A", muted: "#646464",
     border: "rgba(26,26,26,0.08)",
@@ -1251,7 +1251,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   green_architect: {
-    name: "Green Architect", category: "Immobilier", emoji: "🌿", tags: ["bio","vert","eco"],
+    name: "Architecture verte", category: "Immobilier", emoji: "🌿", tags: ["bio","vert","eco"],
     bg: "#F0F8F0", surface: "#E5F3E5", primary: "#1B5E20", accent: "#4CAF50",
     text: "#1B3020", muted: "#4E6D4E",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1260,7 +1260,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   luxury_penthouse: {
-    name: "Luxury Penthouse", category: "Immobilier", emoji: "🌆", tags: ["penthouse","nuit","ciel"],
+    name: "Dernier étage", category: "Immobilier", emoji: "🌆", tags: ["penthouse","nuit","ciel"],
     bg: "#030A14", surface: "#06121E", primary: "#C9A84C", accent: "#87CEEB",
     text: "#F0F8FF", muted: "#6987B4",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1272,7 +1272,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── FITNESS ──────────────────────────────────────────────────────────────────
   power_red: {
-    name: "Power Red", category: "Fitness", emoji: "💪", tags: ["rouge","energie","sport"],
+    name: "Rouge puissance", category: "Fitness", emoji: "💪", tags: ["rouge","energie","sport"],
     bg: "#080000", surface: "#140000", primary: "#E24A4A", accent: "#EF4444",
     text: "#FFF5F5", muted: "#D7523F",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1283,7 +1283,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   iron_black: {
-    name: "Iron Black", category: "Fitness", emoji: "🏋️", tags: ["noir","metal","muscu"],
+    name: "Fonte noire", category: "Fitness", emoji: "🏋️", tags: ["noir","metal","muscu"],
     bg: "#060606", surface: "#0F0F0F", primary: "#FFFFFF", accent: "#C9A84C",
     text: "#F5F5F5", muted: "#888888",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1293,7 +1293,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   zen_wellness: {
-    name: "Zen Wellness", category: "Fitness", emoji: "🧘", tags: ["zen","vert","calme"],
+    name: "Bien-être", category: "Fitness", emoji: "🧘", tags: ["zen","vert","calme"],
     bg: "#F5FFF5", surface: "#EAFAEA", primary: "#047855", accent: "#34D399",
     text: "#064E3B", muted: "#3C735B",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1302,7 +1302,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   orange_boost: {
-    name: "Orange Boost", category: "Fitness", emoji: "🏃", tags: ["orange","running","vitesse"],
+    name: "Course à pied", category: "Fitness", emoji: "🏃", tags: ["orange","running","vitesse"],
     bg: "#070400", surface: "#120800", primary: "#EA580C", accent: "#FBBF24",
     text: "#FFF5EE", muted: "#C9692A",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1312,7 +1312,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   spartan: {
-    name: "Spartan", category: "Fitness", emoji: "⚔️", tags: ["spartan","rouge","warrior"],
+    name: "Spartiate", category: "Fitness", emoji: "⚔️", tags: ["spartan","rouge","warrior"],
     bg: "#0A0000", surface: "#180000", primary: "#FF0000", accent: "#FF6B6B",
     text: "#FFFFFF", muted: "#C16363",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1322,7 +1322,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   ufc_arena: {
-    name: "UFC Arena", category: "Fitness", emoji: "🥊", tags: ["ufc","doré","champion"],
+    name: "Arène de combat", category: "Fitness", emoji: "🥊", tags: ["doré","champion"],
     bg: "#000000", surface: "#0A0A0A", primary: "#FFD700", accent: "#FF4500",
     text: "#FFFFFF", muted: "#AAAAAA",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1331,7 +1331,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   beast_mode: {
-    name: "Beast Mode", category: "Fitness", emoji: "💥", tags: ["beast","noir","rouge"],
+    name: "Intensité", category: "Fitness", emoji: "💥", tags: ["beast","noir","rouge"],
     bg: "#050505", surface: "#0F0505", primary: "#FF0000", accent: "#FFFFFF",
     text: "#FFFFFF", muted: "#CF5E5E",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1341,7 +1341,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   elite_performance: {
-    name: "Elite Performance", category: "Fitness", emoji: "🏆", tags: ["elite","bleu","performance"],
+    name: "Performance", category: "Fitness", emoji: "🏆", tags: ["elite","bleu","performance"],
     bg: "#050A14", surface: "#0A1525", primary: "#1E90FF", accent: "#00CFFF",
     text: "#EEF8FF", muted: "#5B8CBD",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -1351,7 +1351,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   crossfit_brutal: {
-    name: "Crossfit Brutal", category: "Fitness", emoji: "🔩", tags: ["crossfit","gris","acier"],
+    name: "Entraînement intense", category: "Fitness", emoji: "🔩", tags: ["gris","acier"],
     bg: "#1A1A1A", surface: "#252525", primary: "#FF6B35", accent: "#FFD700",
     text: "#FFFFFF", muted: "#AAAAAA",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1360,7 +1360,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   nike_dark: {
-    name: "Nike Dark", category: "Fitness", emoji: "👟", tags: ["nike","noir","blanc"],
+    name: "Sport sombre", category: "Fitness", emoji: "👟", tags: ["noir","blanc"],
     bg: "#000000", surface: "#111111", primary: "#FFFFFF", accent: "#EF4444",
     text: "#FFFFFF", muted: "#888888",
     border: "rgba(255,255,255,0.06)",
@@ -1369,7 +1369,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   yoga_sunrise: {
-    name: "Yoga Sunrise", category: "Fitness", emoji: "🌅", tags: ["yoga","rose","douceur"],
+    name: "Yoga au lever", category: "Fitness", emoji: "🌅", tags: ["yoga","rose","douceur"],
     bg: "#FFF5F0", surface: "#FFE8E0", primary: "#AC4216", accent: "#F5B5A0",
     text: "#3A1808", muted: "#964E3F",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1378,7 +1378,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   gymshark_pro: {
-    name: "Gymshark Pro", category: "Fitness", emoji: "💎", tags: ["gymshark","sombre","sleek"],
+    name: "Salle de sport", category: "Fitness", emoji: "💎", tags: ["sombre","sleek"],
     bg: "#0A0A0A", surface: "#141414", primary: "#00C2A8", accent: "#00E5C8",
     text: "#F0FFFD", muted: "#40A090",
     border: "rgba(0,194,168,0.12)",
@@ -1387,7 +1387,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   green_machine: {
-    name: "Green Machine", category: "Fitness", emoji: "💚", tags: ["vert","endurance","trail"],
+    name: "Vert énergie", category: "Fitness", emoji: "💚", tags: ["vert","endurance","trail"],
     bg: "#030A03", surface: "#061206", primary: "#22C55E", accent: "#86EFAC",
     text: "#E8FFE8", muted: "#3B953B",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1396,7 +1396,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   aqua_swim: {
-    name: "Aqua Swim", category: "Fitness", emoji: "🏊", tags: ["aqua","bleu","natation"],
+    name: "Natation", category: "Fitness", emoji: "🏊", tags: ["aqua","bleu","natation"],
     bg: "#020A14", surface: "#041525", primary: "#0EA5E9", accent: "#38BDF8",
     text: "#E0F8FF", muted: "#498DBB",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1407,7 +1407,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── EVENT ────────────────────────────────────────────────────────────────────
   festival_night: {
-    name: "Festival Night", category: "Event", emoji: "🎉", tags: ["festival","sombre","fete"],
+    name: "Nuit de festival", category: "Event", emoji: "🎉", tags: ["festival","sombre","fete"],
     bg: "#020008", surface: "#060012", primary: "#FF6B35", accent: "#FFD700",
     text: "#FFF5F0", muted: "#9C7562",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1418,7 +1418,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   celebration: {
-    name: "Celebration", category: "Event", emoji: "🥳", tags: ["fete","or","festif"],
+    name: "Fête", category: "Event", emoji: "🥳", tags: ["fete","or","festif"],
     bg: "#080400", surface: "#120800", primary: "#F59E0B", accent: "#FBBF24",
     text: "#FFFDE8", muted: "#9C7F24",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -1428,7 +1428,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   corporate_event: {
-    name: "Corporate Event", category: "Event", emoji: "🎯", tags: ["conference","bleu","pro"],
+    name: "Séminaire", category: "Event", emoji: "🎯", tags: ["conference","bleu","pro"],
     bg: "#0A1628", surface: "#142240", primary: "#5190F7", accent: "#60A5FA",
     text: "#F0F6FF", muted: "#7996B8",
     fontDisplay: "Inter", fontBody: "Inter",
@@ -1438,7 +1438,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   wedding: {
-    name: "Wedding", category: "Event", emoji: "💍", tags: ["mariage","rose","elegant"],
+    name: "Mariage", category: "Event", emoji: "💍", tags: ["mariage","rose","elegant"],
     bg: "#FDF8F5", surface: "#F5EDE8", primary: "#8B5845", accent: "#D4A090",
     text: "#3A1E18", muted: "#815D50",
     border: "rgba(184,131,111,0.12)",
@@ -1448,7 +1448,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   luxury_wedding: {
-    name: "Luxury Wedding", category: "Event", emoji: "💒", tags: ["mariage","or","luxe"],
+    name: "Mariage de prestige", category: "Event", emoji: "💒", tags: ["mariage","or","luxe"],
     bg: "#0A0808", surface: "#141010", primary: "#D4AF37", accent: "#F0D080",
     text: "#FFF8E8", muted: "#9D8049",
     fontDisplay: "Fraunces", fontBody: "Fraunces",
@@ -1459,7 +1459,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   black_tie: {
-    name: "Black Tie", category: "Event", emoji: "🎩", tags: ["gala","noir","formel"],
+    name: "Tenue de soirée", category: "Event", emoji: "🎩", tags: ["gala","noir","formel"],
     bg: "#000000", surface: "#0A0A0A", primary: "#FFFFFF", accent: "#C9A84C",
     text: "#FFFFFF", muted: "#888888",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -1469,7 +1469,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   vip_gala: {
-    name: "VIP Gala", category: "Event", emoji: "🌟", tags: ["vip","pourpre","gala"],
+    name: "Gala", category: "Event", emoji: "🌟", tags: ["vip","pourpre","gala"],
     bg: "#0A0010", surface: "#140020", primary: "#C084FC", accent: "#A855F7",
     text: "#F8F0FF", muted: "#9475B3",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1480,7 +1480,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   fashion_week: {
-    name: "Fashion Week", category: "Event", emoji: "👗", tags: ["mode","noir","fashion"],
+    name: "Défilé", category: "Event", emoji: "👗", tags: ["mode","noir","fashion"],
     bg: "#050505", surface: "#0F0F0F", primary: "#F0F0F0", accent: "#E8192C",
     text: "#F8F8F8", muted: "#858585",
     fontDisplay: "Playfair Display", fontBody: "DM Sans",
@@ -1490,7 +1490,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   music_concert: {
-    name: "Music Concert", category: "Event", emoji: "🎸", tags: ["concert","noir","rock"],
+    name: "Concert", category: "Event", emoji: "🎸", tags: ["concert","noir","rock"],
     bg: "#000000", surface: "#080808", primary: "#FF2079", accent: "#FF8C00",
     text: "#FFFFFF", muted: "#AAAAAA",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1499,7 +1499,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   rooftop_party: {
-    name: "Rooftop Party", category: "Event", emoji: "🌃", tags: ["rooftop","nuit","fete"],
+    name: "Soirée en terrasse", category: "Event", emoji: "🌃", tags: ["rooftop","nuit","fete"],
     bg: "#030615", surface: "#06101F", primary: "#846BFF", accent: "#FF6B6B",
     text: "#F0F0FF", muted: "#817DBD",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1510,7 +1510,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   summer_festival: {
-    name: "Summer Festival", category: "Event", emoji: "☀️", tags: ["ete","tropical","coloré"],
+    name: "Festival d’été", category: "Event", emoji: "☀️", tags: ["ete","tropical","coloré"],
     bg: "#FF6B35", surface: "#FF8C5A", primary: "#2E0C00", accent: "#FFD700",
     text: "#2E0C00", muted: "#4E1B00",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1519,7 +1519,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   tech_conference: {
-    name: "Tech Conference", category: "Event", emoji: "🖥️", tags: ["tech","bleu","startup"],
+    name: "Conférence", category: "Event", emoji: "🖥️", tags: ["tech","bleu","startup"],
     bg: "#0D1117", surface: "#161B22", primary: "#58A6FF", accent: "#3FB950",
     text: "#E6EDF3", muted: "#858D97",
     fontDisplay: "DM Sans", fontBody: "Inter",
@@ -1528,7 +1528,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   art_opening: {
-    name: "Art Opening", category: "Event", emoji: "🎨", tags: ["art","blanc","galerie"],
+    name: "Vernissage", category: "Event", emoji: "🎨", tags: ["art","blanc","galerie"],
     bg: "#F8F8F6", surface: "#F0F0EE", primary: "#1A1A1A", accent: "#E8192C",
     text: "#1A1A1A", muted: "#646464",
     border: "rgba(26,26,26,0.1)",
@@ -1537,7 +1537,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   charity_gala: {
-    name: "Charity Gala", category: "Event", emoji: "💛", tags: ["charité","or","elegant"],
+    name: "Gala caritatif", category: "Event", emoji: "💛", tags: ["charité","or","elegant"],
     bg: "#0A0800", surface: "#141200", primary: "#C9A84C", accent: "#F0D080",
     text: "#FFF8E0", muted: "#A08325",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -1548,7 +1548,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── MUSIC ────────────────────────────────────────────────────────────────────
   studio_dark: {
-    name: "Studio Dark", category: "Music", emoji: "🎙️", tags: ["studio","sombre","rap"],
+    name: "Studio sombre", category: "Music", emoji: "🎙️", tags: ["studio","sombre","rap"],
     bg: "#030303", surface: "#0A0A0A", primary: "#1DB954", accent: "#1ED760",
     text: "#FFFFFF", muted: "#AAAAAA",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1557,7 +1557,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   rose_luxe: {
-    name: "Rose Luxe", category: "Music", emoji: "🌸", tags: ["rose","pop","girly"],
+    name: "Rose", category: "Music", emoji: "🌸", tags: ["rose","pop","girly"],
     bg: "#0A0008", surface: "#150010", primary: "#EC4899", accent: "#F9A8D4",
     text: "#FFF0F8", muted: "#9B70AA",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1567,7 +1567,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   vinyl_club: {
-    name: "Vinyl Club", category: "Music", emoji: "🎵", tags: ["vinyle","retro","jazz"],
+    name: "Vinyle", category: "Music", emoji: "🎵", tags: ["vinyle","retro","jazz"],
     bg: "#140E06", surface: "#201608", primary: "#D97706", accent: "#F59E0B",
     text: "#FFF5DC", muted: "#B57E2A",
     fontDisplay: "Playfair Display", fontBody: "Lora",
@@ -1577,7 +1577,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   cherry_blossom: {
-    name: "Cherry Blossom", category: "Music", emoji: "🌺", tags: ["sakura","rose","doux"],
+    name: "Fleur de cerisier", category: "Music", emoji: "🌺", tags: ["sakura","rose","doux"],
     bg: "#140008", surface: "#200010", primary: "#FF6B9D", accent: "#FF99BB",
     text: "#FFF0F5", muted: "#B26B89",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1587,7 +1587,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   synthwave: {
-    name: "Synthwave", category: "Music", emoji: "🌊", tags: ["80s","synthwave","retro"],
+    name: "Synthé", category: "Music", emoji: "🌊", tags: ["80s","synthwave","retro"],
     bg: "#050015", surface: "#0A0025", primary: "#FF6AD5", accent: "#C774E8",
     text: "#FFF0FF", muted: "#8F72C7",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1598,7 +1598,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   edm_festival: {
-    name: "EDM Festival", category: "Music", emoji: "🎧", tags: ["edm","bleu","festival"],
+    name: "Électro", category: "Music", emoji: "🎧", tags: ["edm","bleu","festival"],
     bg: "#020010", surface: "#050020", primary: "#00FFFF", accent: "#FF00FF",
     text: "#F0FFFF", muted: "#40A0A0",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1609,7 +1609,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   piano_lounge: {
-    name: "Piano Lounge", category: "Music", emoji: "🎹", tags: ["piano","elegant","jazz"],
+    name: "Piano-bar", category: "Music", emoji: "🎹", tags: ["piano","elegant","jazz"],
     bg: "#0A0808", surface: "#141010", primary: "#E8D5B0", accent: "#C9A84C",
     text: "#FFF8F0", muted: "#9A7E6C",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -1620,7 +1620,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   jazz_club: {
-    name: "Jazz Club", category: "Music", emoji: "🎷", tags: ["jazz","brun","vintage"],
+    name: "Club de jazz", category: "Music", emoji: "🎷", tags: ["jazz","brun","vintage"],
     bg: "#1A1008", surface: "#261808", primary: "#D4A843", accent: "#F5C878",
     text: "#FFF5D0", muted: "#AA8547",
     fontDisplay: "Playfair Display", fontBody: "Lora",
@@ -1631,7 +1631,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   spotify_modern: {
-    name: "Spotify Modern", category: "Music", emoji: "🎵", tags: ["spotify","vert","stream"],
+    name: "Vert musique", category: "Music", emoji: "🎵", tags: ["vert","stream"],
     bg: "#121212", surface: "#181818", primary: "#1DB954", accent: "#1ED760",
     text: "#FFFFFF", muted: "#B3B3B3",
     border: "rgba(255,255,255,0.06)",
@@ -1640,7 +1640,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   hip_hop_dark: {
-    name: "Hip Hop Dark", category: "Music", emoji: "🎤", tags: ["hiphop","sombre","urban"],
+    name: "Hip-hop", category: "Music", emoji: "🎤", tags: ["hiphop","sombre","urban"],
     bg: "#050505", surface: "#0A0A0A", primary: "#FF4500", accent: "#FFD700",
     text: "#FFFFFF", muted: "#888888",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1649,7 +1649,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   lo_fi_chill: {
-    name: "Lo-Fi Chill", category: "Music", emoji: "🌙", tags: ["lofi","pastel","calme"],
+    name: "Lo-fi", category: "Music", emoji: "🌙", tags: ["lofi","pastel","calme"],
     bg: "#1E1B2E", surface: "#2A2640", primary: "#B8A8D4", accent: "#A0D4C8",
     text: "#E8E0F8", muted: "#A094B8",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1659,7 +1659,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   metal_heavy: {
-    name: "Metal Heavy", category: "Music", emoji: "🤘", tags: ["metal","sombre","puissance"],
+    name: "Métal", category: "Music", emoji: "🤘", tags: ["metal","sombre","puissance"],
     bg: "#000000", surface: "#080808", primary: "#FF0000", accent: "#FF3300",
     text: "#E8E8E8", muted: "#888888",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1669,7 +1669,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   classical_gold: {
-    name: "Classical Gold", category: "Music", emoji: "🎻", tags: ["classique","or","orchestre"],
+    name: "Classique", category: "Music", emoji: "🎻", tags: ["classique","or","orchestre"],
     bg: "#0C0A00", surface: "#181400", primary: "#C9A84C", accent: "#E8D070",
     text: "#FFF8DC", muted: "#9E8341",
     fontDisplay: "Fraunces", fontBody: "Fraunces",
@@ -1680,7 +1680,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   pop_art_music: {
-    name: "Pop Art Music", category: "Music", emoji: "🎨", tags: ["pop","coloré","vivant"],
+    name: "Pop art", category: "Music", emoji: "🎨", tags: ["pop","coloré","vivant"],
     bg: "#C80073", surface: "#784BA0", primary: "#FFFFFF", accent: "#2B86C5",
     text: "#FFFFFF", muted: "#FFEFFB",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1690,7 +1690,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── PORTFOLIO ────────────────────────────────────────────────────────────────
   pure_white: {
-    name: "Pure White", category: "Portfolio", emoji: "⬜", tags: ["blanc","minimaliste","clean"],
+    name: "Blanc pur", category: "Portfolio", emoji: "⬜", tags: ["blanc","minimaliste","clean"],
     bg: "#FFFFFF", surface: "#F8F8F8", primary: "#1A1A1A", accent: "#6366F1",
     text: "#1A1A1A", muted: "#6B6B6B",
     border: "rgba(26,26,26,0.08)",
@@ -1699,7 +1699,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   minimal_cream: {
-    name: "Minimal Cream", category: "Portfolio", emoji: "🤎", tags: ["creme","chaud","design"],
+    name: "Crème", category: "Portfolio", emoji: "🤎", tags: ["creme","chaud","design"],
     bg: "#FAF7F2", surface: "#F2EDE4", primary: "#1A1410", accent: "#C9A84C",
     text: "#1A1410", muted: "#6F604D",
     fontDisplay: "DM Sans", fontBody: "Lora",
@@ -1708,7 +1708,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   ocean_deep: {
-    name: "Ocean Deep", category: "Portfolio", emoji: "🌊", tags: ["ocean","bleu","profond"],
+    name: "Océan", category: "Portfolio", emoji: "🌊", tags: ["ocean","bleu","profond"],
     bg: "#020C18", surface: "#051828", primary: "#00B4D8", accent: "#48CAE4",
     text: "#E0F8FF", muted: "#588DC0",
     fontDisplay: "DM Sans", fontBody: "Inter",
@@ -1719,7 +1719,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   candy_pop: {
-    name: "Candy Pop", category: "Portfolio", emoji: "🍭", tags: ["coloré","fun","pop"],
+    name: "Bonbon", category: "Portfolio", emoji: "🍭", tags: ["coloré","fun","pop"],
     bg: "#FFF5FA", surface: "#FFE8F4", primary: "#C2146A", accent: "#F97316",
     text: "#1A0814", muted: "#80558F",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1728,7 +1728,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   forest_zen: {
-    name: "Forest Zen", category: "Portfolio", emoji: "🌿", tags: ["foret","vert","zen"],
+    name: "Forêt", category: "Portfolio", emoji: "🌿", tags: ["foret","vert","zen"],
     bg: "#071A0A", surface: "#0F2A10", primary: "#22C55E", accent: "#86EFAC",
     text: "#E8FFE8", muted: "#51A36D",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1738,7 +1738,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   behance_minimal: {
-    name: "Behance Minimal", category: "Portfolio", emoji: "🎨", tags: ["design","gris","minimal"],
+    name: "Galerie claire", category: "Portfolio", emoji: "🎨", tags: ["design","gris","minimal"],
     bg: "#F5F5F5", surface: "#EBEBEB", primary: "#0053EB", accent: "#0057FF",
     text: "#1A1A1A", muted: "#616161",
     border: "rgba(26,26,26,0.08)",
@@ -1747,7 +1747,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   apple_showcase: {
-    name: "Apple Showcase", category: "Portfolio", emoji: "🍎", tags: ["apple","blanc","premium"],
+    name: "Vitrine", category: "Portfolio", emoji: "🍎", tags: ["blanc","premium"],
     bg: "#FBFBFD", surface: "#F5F5F7", primary: "#1D1D1F", accent: "#0066CC",
     text: "#1D1D1F", muted: "#69696E",
     border: "rgba(29,29,31,0.06)",
@@ -1756,7 +1756,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   designer_grid: {
-    name: "Designer Grid", category: "Portfolio", emoji: "📐", tags: ["grille","gris","structure"],
+    name: "Grille", category: "Portfolio", emoji: "📐", tags: ["grille","gris","structure"],
     bg: "#111111", surface: "#1A1A1A", primary: "#FFFFFF", accent: "#00D4AA",
     text: "#F0F0F0", muted: "#8C8C8C",
     fontDisplay: "Space Grotesk", fontBody: "DM Sans",
@@ -1765,7 +1765,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   creative_studio: {
-    name: "Creative Studio", category: "Portfolio", emoji: "✏️", tags: ["creatif","sombre","agence"],
+    name: "Atelier créatif", category: "Portfolio", emoji: "✏️", tags: ["creatif","sombre","agence"],
     bg: "#0A0A0A", surface: "#141414", primary: "#FF6B35", accent: "#FFD700",
     text: "#F5F5F5", muted: "#888888",
     border: "rgba(255,107,53,0.12)",
@@ -1775,7 +1775,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   museum: {
-    name: "Museum", category: "Portfolio", emoji: "🏛️", tags: ["musee","beige","culture"],
+    name: "Musée", category: "Portfolio", emoji: "🏛️", tags: ["musee","beige","culture"],
     bg: "#F8F5F0", surface: "#EEE9E0", primary: "#2A1E10", accent: "#8B6914",
     text: "#2A1E10", muted: "#785D4A",
     border: "rgba(42,30,16,0.1)",
@@ -1785,7 +1785,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   brutalist_dark: {
-    name: "Brutalist Dark", category: "Portfolio", emoji: "⬛", tags: ["brutalisme","noir","impact"],
+    name: "Brutaliste", category: "Portfolio", emoji: "⬛", tags: ["brutalisme","noir","impact"],
     bg: "#000000", surface: "#111111", primary: "#FFFF00", accent: "#FF0000",
     text: "#FFFFFF", muted: "#888888",
     border: "rgba(255,255,255,0.15)",
@@ -1794,7 +1794,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   editorial_cream: {
-    name: "Editorial Cream", category: "Portfolio", emoji: "📰", tags: ["editorial","creme","presse"],
+    name: "Éditorial", category: "Portfolio", emoji: "📰", tags: ["editorial","creme","presse"],
     bg: "#FAF8F3", surface: "#F2EDE0", primary: "#1A1208", accent: "#8B5E3C",
     text: "#1A1208", muted: "#735F47",
     fontDisplay: "Playfair Display", fontBody: "Lora",
@@ -1803,7 +1803,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   dark_folio: {
-    name: "Dark Folio", category: "Portfolio", emoji: "🌑", tags: ["sombre","portfolio","pro"],
+    name: "Book sombre", category: "Portfolio", emoji: "🌑", tags: ["sombre","portfolio","pro"],
     bg: "#0A0A0A", surface: "#141414", primary: "#E0E0E0", accent: "#C9A84C",
     text: "#F0F0F0", muted: "#888888",
     border: "rgba(255,255,255,0.08)",
@@ -1813,7 +1813,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   pastel_dream: {
-    name: "Pastel Dream", category: "Portfolio", emoji: "🌸", tags: ["pastel","doux","artiste"],
+    name: "Rêve pastel", category: "Portfolio", emoji: "🌸", tags: ["pastel","doux","artiste"],
     bg: "#FFF5FF", surface: "#F8E8FF", primary: "#8B3FA8", accent: "#E879F9",
     text: "#1A0820", muted: "#7D538B",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1822,7 +1822,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   neon_portfolio: {
-    name: "Neon Portfolio", category: "Portfolio", emoji: "💡", tags: ["neon","sombre","coloré"],
+    name: "Book néon", category: "Portfolio", emoji: "💡", tags: ["neon","sombre","coloré"],
     bg: "#030308", surface: "#06060F", primary: "#FF00FF", accent: "#00FFFF",
     text: "#F8F0FF", muted: "#887996",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1833,7 +1833,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 
   // ── QROWG SIGNATURE ────────────────────────────────────────────────────────
   qrf_obsidian_gold: {
-    name: "QRf Obsidian Gold", category: "QRowg Signature", emoji: "✦", tags: ["signature","or","obsidien"],
+    name: "Obsidienne et or", category: "QRowg Signature", emoji: "✦", tags: ["signature","or","obsidien"],
     bg: "#030203", surface: "#080608", primary: "#C9A84C", accent: "#F0D880",
     text: "#FFF8E8", muted: "#917E43",
     border: "rgba(201,168,76,0.18)",
@@ -1846,7 +1846,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_aurora_night: {
-    name: "QRf Aurora Night", category: "QRowg Signature", emoji: "🌌", tags: ["signature","aurora","nuit"],
+    name: "Nuit aurore", category: "QRowg Signature", emoji: "🌌", tags: ["signature","aurora","nuit"],
     bg: "#020512", surface: "#050A20", primary: "#00FFB3", accent: "#7B5EA7",
     text: "#E8F8FF", muted: "#6B84AC",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -1857,7 +1857,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_crimson_silk: {
-    name: "QRf Crimson Silk", category: "QRowg Signature", emoji: "🩸", tags: ["signature","rouge","soie"],
+    name: "Soie pourpre", category: "QRowg Signature", emoji: "🩸", tags: ["signature","rouge","soie"],
     bg: "#0A0000", surface: "#160000", primary: "#ED3257", accent: "#FF6B6B",
     text: "#FFF0F0", muted: "#CD5C6D",
     fontDisplay: "Fraunces", fontBody: "Lora",
@@ -1869,7 +1869,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_ivory_noir: {
-    name: "QRf Ivory Noir", category: "QRowg Signature", emoji: "🤍", tags: ["signature","ivoire","noir"],
+    name: "Ivoire et noir", category: "QRowg Signature", emoji: "🤍", tags: ["signature","ivoire","noir"],
     bg: "#FAF8F5", surface: "#F0EDE8", primary: "#0A0808", accent: "#C9A84C",
     text: "#0A0808", muted: "#6A6153",
     border: "rgba(10,8,8,0.08)",
@@ -1879,7 +1879,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_deep_ocean: {
-    name: "QRf Deep Ocean", category: "QRowg Signature", emoji: "🌊", tags: ["signature","ocean","abyssal"],
+    name: "Grand large", category: "QRowg Signature", emoji: "🌊", tags: ["signature","ocean","abyssal"],
     bg: "#000E18", surface: "#001525", primary: "#00C8E8", accent: "#0080FF",
     text: "#E0F8FF", muted: "#528BBA",
     fontDisplay: "Space Grotesk", fontBody: "Inter",
@@ -1890,7 +1890,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_sunset_mesh: {
-    name: "QRf Sunset Mesh", category: "QRowg Signature", emoji: "🌅", tags: ["signature","sunset","dégradé"],
+    name: "Coucher de soleil", category: "QRowg Signature", emoji: "🌅", tags: ["signature","sunset","dégradé"],
     bg: "#0A0308", surface: "#140610", primary: "#FF6B9D", accent: "#FF8C00",
     text: "#FFF0F5", muted: "#A27483",
     fontDisplay: "DM Sans", fontBody: "DM Sans",
@@ -1901,7 +1901,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_matrix_gold: {
-    name: "QRf Matrix Gold", category: "QRowg Signature", emoji: "🔢", tags: ["signature","matrice","or"],
+    name: "Grille dorée", category: "QRowg Signature", emoji: "🔢", tags: ["signature","matrice","or"],
     bg: "#010501", surface: "#020A02", primary: "#C9A84C", accent: "#39FF8F",
     text: "#F0FFE0", muted: "#688A45",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",
@@ -1912,7 +1912,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_void_purple: {
-    name: "QRf Void Purple", category: "QRowg Signature", emoji: "🔮", tags: ["signature","vide","violet"],
+    name: "Violet profond", category: "QRowg Signature", emoji: "🔮", tags: ["signature","vide","violet"],
     bg: "#030008", surface: "#060010", primary: "#A367BC", accent: "#DDD6FE",
     text: "#F0E8FF", muted: "#8376BA",
     fontDisplay: "Fraunces", fontBody: "DM Sans",
@@ -1925,7 +1925,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_paper_ink: {
-    name: "QRf Paper Ink", category: "QRowg Signature", emoji: "✒️", tags: ["signature","papier","encre"],
+    name: "Papier et encre", category: "QRowg Signature", emoji: "✒️", tags: ["signature","papier","encre"],
     bg: "#F5F0E8", surface: "#EDE5D8", primary: "#1A1208", accent: "#8B5E3C",
     text: "#1A1208", muted: "#755B48",
     border: "rgba(26,18,8,0.1)",
@@ -1935,7 +1935,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
   },
 
   qrf_neon_future: {
-    name: "QRf Neon Future", category: "QRowg Signature", emoji: "🚀", tags: ["signature","neon","futur"],
+    name: "Néon futur", category: "QRowg Signature", emoji: "🚀", tags: ["signature","neon","futur"],
     bg: "#020208", surface: "#04040F", primary: "#00FFFF", accent: "#FF00FF",
     text: "#F0FFFF", muted: "#458A8A",
     fontDisplay: "Space Grotesk", fontBody: "Space Grotesk",

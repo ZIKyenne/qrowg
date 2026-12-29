@@ -1196,11 +1196,11 @@ export function themeBackgroundStyle(theme: PageTheme): Record<string, string | 
 // ── Catégories de presets ─────────────────────────────────────────────────────
 // `id` reste la clé technique des presets (editorPresets.ts) ; `label` est ce qu'on lit.
 export const PRESET_CATEGORIES = [
-  { id: "Minimal", label: "Minimal", icon: "◻️", color: "#A8A190" },
+  { id: "Minimal", label: "Sobre", icon: "◻️", color: "#A8A190" },
   { id: "Business", label: "Entreprise", icon: "💼", color: "#3B82F6" },
   { id: "Luxury", label: "Luxe", icon: "💎", color: "#C9A84C" },
   { id: "Creator", label: "Créateur", icon: "🎨", color: "#EC4899" },
-  { id: "Startup", label: "Startup", icon: "🚀", color: "#8B5CF6" },
+  { id: "Startup", label: "Technologie", icon: "🚀", color: "#8B5CF6" },
   { id: "Restaurant", label: "Restaurant", icon: "🍽️", color: "#F97316" },
   { id: "Immobilier", label: "Immobilier", icon: "🏠", color: "#10B981" },
   { id: "Fitness", label: "Sport", icon: "💪", color: "#EF4444" },
