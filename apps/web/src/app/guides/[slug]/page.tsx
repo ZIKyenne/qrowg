@@ -147,7 +147,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         {/* CTA */}
         <div style={{ ...cardCss, textAlign: "center", padding: "28px 20px", marginTop: 36, background: "rgba(255,255,255,0.02)" }}>
-          <ButtonLink href={ctaHref}>{g.cta} →</ButtonLink>
+          <ButtonLink href={ctaHref}>{g.cta}</ButtonLink>
         </div>
 
         {/* FAQ */}
@@ -178,7 +178,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {g.relatedUsages.map(s => { const v = VERTICALS[s]; return v ? (
               <ButtonLink key={s} href={`/qr-code/${s}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
             ) : null })}
-            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages →</ButtonLink>
+            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
         </section>
       </main>

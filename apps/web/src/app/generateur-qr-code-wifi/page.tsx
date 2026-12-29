@@ -146,7 +146,7 @@ export default async function WifiGeneratorPage() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             <ButtonLink href="/qr-code/wifi" variant="ghost" size="sm" leftIcon={<Icone nom="wifi" taille={15} />}>QR code Wi-Fi pour votre établissement</ButtonLink>
             <ButtonLink href="/qr-code/hotel" variant="ghost" size="sm" leftIcon={<Icone nom="hotel" taille={15} />}>Hôtels & locations</ButtonLink>
-            <ButtonLink href="/generateur-qr-code" variant="secondary" size="sm">Générateur (tous types) →</ButtonLink>
+            <ButtonLink href="/generateur-qr-code" variant="secondary" size="sm">Générateur (tous types)</ButtonLink>
           </div>
         </section>
       </main>

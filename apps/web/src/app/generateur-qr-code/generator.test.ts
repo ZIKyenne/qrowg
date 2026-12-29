@@ -41,7 +41,7 @@ describe("une suite après le téléchargement", () => {
   })
 
   it("mène à l'essai, pas à un formulaire", () => {
-    expect(src).toContain("Composer ma page →")
+    expect(src).toContain(">Composer ma page</ButtonLink>")
     expect(src).toContain('href={creerUrl(null, null, qrType === "link" ? data : null)}')
   })
 

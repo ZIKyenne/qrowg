@@ -120,8 +120,8 @@ export default async function GeneratorPage() {
               formulaire d'inscription (publicFunnel.test.ts — 18 arrivées, 0 compte) ;
               le parcours sans compte reste celui de la page, compte à la publication. */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 22 }}>
-            {authed && <ButtonLink href="/dashboard/qr-link">Créer un QR modifiable →</ButtonLink>}
-            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined} className="cta-souple">Composer ma page →</ButtonLink>
+            {authed && <ButtonLink href="/dashboard/qr-link">Créer un QR modifiable</ButtonLink>}
+            <ButtonLink href={creerUrl()} variant={authed ? "secondary" : undefined} className="cta-souple">Composer ma page</ButtonLink>
           </div>
         </section>
 
@@ -146,7 +146,7 @@ export default async function GeneratorPage() {
             {usages.map(v => (
               <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
             ))}
-            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages →</ButtonLink>
+            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
         </section>
       </main>

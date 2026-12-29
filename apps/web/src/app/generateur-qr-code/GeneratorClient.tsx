@@ -388,7 +388,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {err && (
           <div {...propsAnnonce("erreur")} style={{ ...card, padding: "12px 14px", borderColor: "rgba(255,107,107,0.35)", background: "rgba(255,107,107,0.08)" }}>
             <p style={{ color: "#FF9B9B", fontSize: 13, margin: 0, lineHeight: 1.5 }}>{err.msg}</p>
-            {err.upgrade && <Link href="/upgrade" style={{ color: G, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block", marginTop: 6 }}>Voir les plans →</Link>}
+            {err.upgrade && <Link href="/upgrade" style={{ color: G, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block", marginTop: 6 }}>Voir les formules</Link>}
           </div>
         )}
 
@@ -422,7 +422,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             <p style={{ color: MUT, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>
               Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer — un menu, des horaires, une promo — donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
             </p>
-            <ButtonLink href={creerUrl(null, null, qrType === "link" ? data : null)} variant="secondary" size="sm">Composer ma page →</ButtonLink>
+            <ButtonLink href={creerUrl(null, null, qrType === "link" ? data : null)} variant="secondary" size="sm">Composer ma page</ButtonLink>
             <p style={{ color: "var(--texte-discret)", fontSize: 11, margin: "8px 0 0", lineHeight: 1.4 }}>
               {qrType === "link" ? "Votre lien y sera déjà. " : ""}Sans compte, sans carte&nbsp;: il n&apos;est demandé qu&apos;au moment de publier.
             </p>

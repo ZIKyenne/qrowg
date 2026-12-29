@@ -44,7 +44,7 @@ const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: I
 function Cta({ label, sub, href = "/creer" }: { label: string; sub?: string; href?: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-      <ButtonLink href={href}>{label} →</ButtonLink>
+      <ButtonLink href={href}>{label}</ButtonLink>
       {sub && <span style={{ color: MUT, fontSize: 13 }}>{sub}</span>}
     </div>
   )
@@ -186,7 +186,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
             {v.related.map(slug => { const r = VERTICALS[slug]; return r ? (
               <ButtonLink key={slug} href={`/qr-code/${slug}`} variant="ghost" size="sm"><Icone nom={r.emoji} taille={16} couleur="var(--accent)" /> {r.eyebrow}</ButtonLink>
             ) : null })}
-            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages →</ButtonLink>
+            <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
         </section>
 
@@ -197,7 +197,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
             {RELATED_GUIDES.map(slug => { const g = GUIDES[slug]; return g ? (
               <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--accent)" /> {g.h1}</ButtonLink>
             ) : null })}
-            <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides →</ButtonLink>
+            <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides</ButtonLink>
           </div>
         </section>
       </main>
