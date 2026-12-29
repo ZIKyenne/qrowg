@@ -310,7 +310,7 @@ export function PricingSection() {
           <div style={{ textAlign: "center" }}>
             <Button type="button" onClick={() => setShowCmp(v => !v)} aria-expanded={showCmp} variant="secondary"
               rightIcon={<span style={{ fontSize: 12, transform: showCmp ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>}>
-              {showCmp ? "Masquer le comparatif" : "Comparer les formules en détail"}
+              {showCmp ? "Masquer le comparatif" : "Comparer les formules"}
             </Button>
           </div>
           {showCmp && (

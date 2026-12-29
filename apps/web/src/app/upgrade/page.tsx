@@ -380,14 +380,14 @@ export default function UpgradePage() {
                 ))}
               </div>
               <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: "20px auto 0", lineHeight: 1.5, maxWidth: "var(--mesure-texte)" }}>
-                Statistiques détaillées, domaine de marque et sécurité du lien à partir de la formule {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
+                Statistiques détaillées, nom de domaine et sécurité du lien à partir de la formule {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
               </p>
             </div>
           </div>
 
           {/* Tableau comparatif */}
           <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <Button onClick={() => setShowComparison(s => !s)} variant="secondary" size="sm">{showComparison ? "Masquer" : "Voir"} le tableau comparatif complet</Button>
+            <Button onClick={() => setShowComparison(s => !s)} variant="secondary" size="sm">{showComparison ? "Masquer le comparatif" : "Comparer les formules"}</Button>
           </div>
 
           {showComparison && <p className="cmp-glisser" style={{ display: "none", textAlign: "center", color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Faites glisser le tableau pour voir les {PLAN_LIST.length} formules →</p>}

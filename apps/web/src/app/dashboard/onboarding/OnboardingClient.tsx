@@ -116,9 +116,11 @@ export default function OnboardingClient() {
               <ArrowLeft size={16} /> Changer d'objectif
             </button>
           ) : (
-            <Link href="/dashboard?vue=1" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: MUT, textDecoration: "none", fontSize: 13, minHeight: 44, padding: "0 6px", marginLeft: -6 }}>
-              <ArrowLeft size={16} /> Passer cette étape
-            </Link>
+            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <Link href="/dashboard?vue=1" style={{ display: "inline-flex", alignItems: "center", color: MUT, textDecoration: "none", fontSize: 13, fontWeight: 600, minHeight: 44, padding: "0 6px", marginRight: -6 }}>
+                Plus tard
+              </Link>
+            </div>
           )}
         </div>
 
@@ -196,7 +198,7 @@ export default function OnboardingClient() {
         {!chosen && (
           <p style={{ textAlign: "center", color: MUT, fontSize: 13, marginTop: 26 }}>
             Vous préférez partir d'un modèle ?{" "}
-            <Link href="/dashboard/templates" style={{ color: G, textDecoration: "none", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 6px" }}>Voir la galerie</Link>
+            <Link href="/dashboard/templates" style={{ color: G, textDecoration: "none", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 6px" }}>Voir les modèles</Link>
           </p>
         )}
       </div>
