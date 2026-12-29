@@ -3,10 +3,15 @@
 
 export const HIDDEN_WHEN_EMPTY_NOTE = "Invisible en ligne tant qu'il est vide"
 
-export function BlockEmptyState({ icon, label, sub, muted }: { icon: string; label: string; sub?: string; muted: string }) {
+// v989 : l'émoji passé en `icon` (📞, 🍽️…) n'est plus dessiné. Il rendait le
+// canvas enfantin et différait d'un téléphone à l'autre ; un « + » au trait dit
+// la seule chose utile : « cette case attend votre contenu ». Le paramètre reste
+// accepté pour ne pas réécrire les 150 appels. SVG en ligne : la primitive est
+// aussi dans le code de la page publique, qui a un plafond de poids.
+export function BlockEmptyState({ label, sub, muted }: { icon?: string; label: string; sub?: string; muted: string }) {
   return (
     <div role="note" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "18px 12px", border: `1.5px dashed ${muted}40`, borderRadius: 12, color: muted, textAlign: "center" }}>
-      <span style={{ fontSize: 22, opacity: 0.7 }} aria-hidden>{icon}</span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ opacity: 0.7 }}><path d="M12 5v14M5 12h14" /></svg>
       <span style={{ fontSize: 12, fontWeight: 600 }}>{label}</span>
       {sub && <span style={{ fontSize: 11, fontWeight: 400, opacity: 0.75 }}>{sub}</span>}
     </div>
