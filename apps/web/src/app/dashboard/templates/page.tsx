@@ -551,7 +551,7 @@ export default function TemplatesPage() {
                       <h2 id={`tpl-nom-${template.id}`} style={{ color: "var(--ink)", fontSize: isMobile ? 12 : 15, fontWeight: 700, margin: 0, letterSpacing: "-0.2px", minWidth: 0, overflow: "hidden",
                         // Téléphone : deux lignes plutôt qu'un nom coupé (« Fast-food & Bu… »).
                         ...(isMobile ? { lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const } : { whiteSpace: "nowrap", textOverflow: "ellipsis" }) }}>{template.name}</h2>
-                      {template.variante && !isMobile && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
+                      {template.variante && !isMobile && homonyme && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
                     </div>
                     {isMobile && homonyme && template.variante && <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{varianteAffichee(template.variante)}</p>}
                     {!isMobile && <p style={{ color: MUTED, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>{template.description}</p>}

@@ -846,7 +846,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "coach_musique", group: "Coaching & Formation", label: "Prof de musique", emoji: "🎸",
+    key: "coach_musique", group: "Créatif & Média", label: "Prof de musique", emoji: "🎸",
     desc: "Cours d'instrument, tous niveaux, en présentiel ou visio",
     blocks: [
       { type: "profile", content: { name: "Atelier Mélodie", tagline: "Professeur de musique · Guitare, piano, chant", badge: "Premier cours offert" } },

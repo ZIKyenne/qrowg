@@ -87,9 +87,10 @@ describe("avatarBgStyle (partagé éditeur ↔ page publique)", () => {
     expect(r).toContain("#222222")
     expect(r).toContain("radial-gradient")
   })
-  it("défaut (dégradé) pour une valeur inconnue ou absente", () => {
-    expect(avatarBgStyle(undefined, "#111111", "#222222")).toEqual({ background: "linear-gradient(135deg, #111111, #222222)" })
-    expect(avatarBgStyle("autre", "#111111", "#222222")).toEqual({ background: "linear-gradient(135deg, #111111, #222222)" })
+  it("dégradé seulement s'il est choisi ; uni pour une valeur inconnue ou absente", () => {
+    expect(avatarBgStyle("dégradé", "#111111", "#222222")).toEqual({ background: "linear-gradient(135deg, #111111, #222222)" })
+    expect(avatarBgStyle(undefined, "#111111", "#222222")).toEqual({ background: "#111111" })
+    expect(avatarBgStyle("autre", "#111111", "#222222")).toEqual({ background: "#111111" })
   })
 })
 

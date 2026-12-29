@@ -255,10 +255,10 @@ export function isClipShape(shape?: string): boolean {
 // Fond de l'avatar quand il n'y a pas de photo (initiales). Partagé éditeur ↔ page publique.
 export function avatarBgStyle(kind: string | undefined, c1: string, c2: string): Record<string, string> {
   switch (kind) {
-    case "uni":  return { background: c1 }
+    case "dégradé": return { background: `linear-gradient(135deg, ${c1}, ${c2})` }
     case "halo": return { background: `radial-gradient(circle at 50% 32%, ${c2}, ${c1})` }
     case "mesh": return { background: `radial-gradient(circle at 18% 20%, ${c1}, transparent 60%), radial-gradient(circle at 82% 72%, ${c2}, transparent 60%), ${c1}` }
-    default:     return { background: `linear-gradient(135deg, ${c1}, ${c2})` } // dégradé
+    default:     return { background: c1 } // 29 déc. : uni sans choix (le dégradé imposé faisait gabarit)
   }
 }
 

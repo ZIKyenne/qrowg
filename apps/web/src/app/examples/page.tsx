@@ -115,8 +115,9 @@ export default function ExamplesPage() {
           font-size:13px; font-weight:600; text-decoration:none; }
         .ex-voir:hover { border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent); }
         .ex-utiliser { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-pouce); padding:0 14px;
-          border-radius:9px; background:var(--accent); color:var(--ink-on-accent); font-size:13px; font-weight:700; text-decoration:none; }
-        .ex-utiliser:hover { opacity:.92; }
+          border-radius:9px; background:transparent; border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; }
+        /* 29 déc. : contour doré, comme sur /creer — jamais d'or plein répété dans une liste. */
+        .ex-utiliser:hover { background:color-mix(in srgb, var(--accent) 10%, transparent); }
       `}</style>
 
       <EnTeteSite page="templates" />
@@ -169,7 +170,7 @@ export default function ExamplesPage() {
                     <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{familleAffichee(t.group)} · {t.blocks.length} blocs</p>
                   </div>
                 </div>
-                <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc}</p>
+                <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc.split(" — ")[0]}</p>
                 <div style={{ display: "flex", gap: 8 }}>
                   <Link href={`/examples/${t.key}`} className="ex-voir">Voir la page</Link>
                   <Link href={creerUrlModele(t.key, SECTEUR_PAR_MODELE[t.key])} className="ex-utiliser">Utiliser</Link>
