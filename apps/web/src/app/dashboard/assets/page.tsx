@@ -154,7 +154,8 @@ export default function AssetsPage() {
           {([["image", "Images", images?.length], ["file", "Fichiers", files?.length]] as const).map(([k, l, n]) => (
             <button key={k} onClick={() => { setTab(k); clearSel() }} className={`dam-tab${tab === k ? " on" : ""}`}>
               {k === "image" ? <Images size={15} /> : <FileText size={15} />}{l}
-              <span className="dam-tabpill">{typeof n === "number" ? n : "—"}</span>
+              {/* v1173 : pas de « 0 » : un onglet vide se voit déjà à son contenu. */}
+              {typeof n === "number" && n > 0 && <span className="dam-tabpill">{n}</span>}
             </button>
           ))}
         </div>
