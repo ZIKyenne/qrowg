@@ -14,7 +14,7 @@ import { dateLisible } from "@/lib/jourDuCommerce"
 import {
   ArrowRight, Plus, Trash2, Pencil, ToggleLeft,
   ToggleRight, Loader, AlertCircle, CheckCircle,
-  ExternalLink, MousePointerClick, X, Info
+  ExternalLink, X, Info
 } from "lucide-react"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 
@@ -180,7 +180,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
       <div style={{ maxWidth:860, margin:"0 auto" }}>
 
         {/* Header */}
-        <PageHeader title="Redirections" gap={28} sub="Redirigez des domaines ou chemins vers de nouvelles destinations"
+        <PageHeader title="Redirections" gap={28} sub="Envoyez une ancienne adresse vers une nouvelle."
           actions={
             /* Add dupliqué : secondaire tant que l'état vide (avec son primaire) est affiché. */
             <button type="button" onClick={() => setShowForm(true)} className={redirects.length === 0 ? "da-btn-ghost da-btn-ghost--sm" : "da-btn-primary da-btn-primary--sm"}>
@@ -320,14 +320,13 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                         {r.from_domain}{r.from_path !== "/" ? r.from_path : ""}
                       </code>
                       <ArrowRight size={13} color={MUTED}/>
-                      <code style={{ color:G, fontSize:12, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:220 }}>
+                      <code style={{ color:MUTED, fontSize:12, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:220 }}>
                         {r.to_url}
                       </code>
                     </div>
 
                     {/* Stats */}
                     <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
-                      <MousePointerClick size={11} color={MUTED} aria-hidden/>
                       <span style={{ color:MUTED, fontSize:11 }}>{r.hit_count} {r.hit_count > 1 ? "clics" : "clic"}</span>
                     </div>
 
@@ -344,7 +343,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                         {toggling === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : r.enabled ? <ToggleRight size={13}/> : <ToggleLeft size={13}/>}
                       </button>
                       <button type="button" aria-label="Modifier cette redirection" className="cible-doigt-carre" onClick={() => openEdit(r)}
-                        style={{ width:32, height:32, background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:G }}>
+                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--ink)" }}>
                         <Pencil size={14}/>
                       </button>
                       <a href={`https://${r.from_domain}${r.from_path}`} target="_blank" rel="noopener noreferrer" className="cible-doigt-carre"
@@ -353,7 +352,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                         <ExternalLink size={14}/>
                       </a>
                       <button type="button" onClick={() => del(r.id)} disabled={deleting === r.id} aria-label="Supprimer cette redirection" className="cible-doigt-carre"
-                        style={{ width:40, height:40, background:"rgba(255,100,100,0.08)", border:"1px solid rgba(255,100,100,0.15)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:"var(--danger)", opacity:deleting===r.id?0.5:1 }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:"var(--danger)", opacity:deleting===r.id?0.5:1 }}>
                         {deleting === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={12}/>}
                       </button>
                     </div>
