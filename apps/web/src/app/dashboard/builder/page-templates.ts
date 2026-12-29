@@ -581,7 +581,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
       { type: "bio", content: { text: "Sites, identités visuelles et campagnes : de la stratégie de marque à la mise en ligne.", align: "center" } },
       { type: "portfolio_work", content: { title: "Nos réalisations", w1_title: "Refonte e-commerce", w1_desc: "Boutique en ligne", w2_title: "Identité de marque", w2_desc: "Startup fintech", w3_title: "App mobile", w3_desc: "iOS et Android" } },
       { type: "services_list", content: { title: "Nos expertises", s1_icon: "", s1_name: "Branding & identité", s1_desc: "Logo, charte, guidelines", s2_icon: "", s2_name: "Développement web", s2_desc: "Sites, apps, e-commerce", s3_icon: "", s3_name: "Social & contenu", s3_desc: "Stratégie, création" } },
-      { type: "logo_wall", content: { title: "Ils nous font confiance" } },
+      { type: "logo_wall", content: { title: "Nos clients" } },
       { type: "contact_form", content: { title: "Parlons de votre projet", button_label: "Envoyer" } },
       { type: "social_links", content: social({ linkedin: "https://linkedin.com", behance: "https://behance.net" }) },
     ],

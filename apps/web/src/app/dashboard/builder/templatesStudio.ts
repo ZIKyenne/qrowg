@@ -641,8 +641,8 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       { type: "profile", content: { name: "Renard & Fils", tagline: "Plomberie · Chauffage · Reims et 30 km", badge: "Devis gratuit" } },
       { type: "icon_row", content: {
-        i1_emoji: "", i1_label: "7j/7", i2_emoji: "", i2_label: "Devis gratuit",
-        i3_emoji: "", i3_label: "Décennale", i4_emoji: "", i4_label: "4,8/5",
+        i1_emoji: "", i1_label: "7 j/7", i2_emoji: "", i2_label: "Devis gratuit",
+        i3_emoji: "", i3_label: "Décennale", i4_emoji: "", i4_label: "Sur rendez-vous",
         icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "free_grid", content: {
