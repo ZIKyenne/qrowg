@@ -148,7 +148,7 @@ async function envoyer(req: NextRequest) {
       // Le SDK Resend ne LÈVE PAS : un 429, un 403 ou une panne réseau reviennent
       // dans `error`. `sent++` était inconditionnel — la tâche annonçait « 12
       // envoyé(s) » et le journal « ok » quand rien n'était parti.
-      const html = emailShell({ preheader: "Votre activité QRowg en un coup d'œil.", content })
+      const html = emailShell({ preheader: "Vos scans et vos vues de la semaine.", content })
       const { error: echec } = await resend.emails.send({
         from: EMAIL_FROM,
         to: profile.email as string,   // écarté plus haut s’il manque (raisonDuRapportSimple)
