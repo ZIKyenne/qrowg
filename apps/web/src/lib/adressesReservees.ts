@@ -45,7 +45,7 @@
 export const SEGMENTS_SERVIS: readonly string[] = [
   "apercu", "api", "auth", "bars-et-restaurants", "contact", "creer", "dashboard", "desabonnement", "examples", "features",
   "generateur-qr-code", "generateur-qr-code-wifi", "guides", "legal", "outils",
-  "privacy", "q", "qr-code", "security", "signaler", "terms", "upgrade",
+  "pricing", "privacy", "q", "qr-code", "security", "signaler", "terms", "upgrade",
 ]
 
 /**
@@ -53,11 +53,11 @@ export const SEGMENTS_SERVIS: readonly string[] = [
  *
  * Aucune n'est un segment de premier niveau : ce sont des écrans internes
  * (`/dashboard/settings`, `/auth/login`) ou des mots qu'on ne veut pas voir
- * servir de vitrine à quelqu'un d'autre. Les garder coûte neuf adresses sur un
+ * servir de vitrine à quelqu'un d'autre. Les garder coûte huit adresses sur un
  * espace de noms immense, et évite qu'un client pris pour QRowg s'y trompe.
  */
 export const RESERVES_A_LA_MAIN: readonly string[] = [
-  "admin", "login", "new", "pricing", "profile", "qr-codes", "settings", "signup", "templates",
+  "admin", "login", "new", "profile", "qr-codes", "settings", "signup", "templates",
 ]
 
 /** Toutes les adresses interdites, triées — l'ordre rend les écarts lisibles. */
