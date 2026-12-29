@@ -263,7 +263,7 @@ export default function DashboardClient({
     if (d < 60) return "à l'instant"
     if (d < 3600) return `il y a ${Math.floor(d / 60)} min`
     if (d < 86400) return `il y a ${Math.floor(d / 3600)} h`
-    if (d < 2592000) return `il y a ${Math.floor(d / 86400)} j`
+    if (d < 2592000) { const j = Math.floor(d / 86400); return `il y a ${j} jour${j > 1 ? "s" : ""}` }
     return `il y a ${Math.floor(d / 2592000)} mois`
   }
   function copyLink(page: Page) {

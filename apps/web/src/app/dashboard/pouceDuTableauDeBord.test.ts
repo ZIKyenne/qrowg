@@ -30,7 +30,7 @@ describe("tableau de bord au pouce (relevé v695)", () => {
   })
 
   it("coller sa carte et pilotage : textes longs à 13 px", () => {
-    expect(lire("pages/[id]/carte/coller/ColleClient.tsx")).toContain('fontSize: 13, color: MUTED, textAlign: "center" }}>Elle se range')
+    expect(lire("pages/[id]/carte/coller/ColleClient.tsx")).toContain('fontSize: 13, color: MUTED, textAlign: "center" }}>Elle s&apos;ajoute')
     expect(lire("pilotage/PilotageVue.tsx")).toContain('fontSize: 13, color: MUTED }}>Le coût est donné')
   })
 })
