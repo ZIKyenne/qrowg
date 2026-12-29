@@ -44,7 +44,7 @@ const GESTES = [
     texte: "Plus de menthe ? Touchez le mojito depuis votre téléphone : il reste sur la carte, barré, avec la mention « Épuisé ». Le lendemain, un toucher le remet en vente." },
   { image: "/kit/prix.png", largeur: 716, hauteur: 582, titre: "Un prix changé, sans réimprimer",
     texte: "Tapez le nouveau prix et validez : vos clients le voient au scan suivant. Le QR imprimé sur vos tables, lui, ne change jamais." },
-  { image: "/kit/coller.png", largeur: 716, hauteur: 648, titre: "Votre carte entière, collée en une fois",
+  { image: "/kit/coller.png", largeur: 716, hauteur: 672, titre: "Votre carte entière, collée en une fois",
     texte: "Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le : QRowg reconnaît les sections, les produits et les prix. Vous vérifiez, vous validez." },
 ]
 
