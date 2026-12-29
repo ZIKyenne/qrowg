@@ -4,7 +4,7 @@
   import PanneauGenerationIa from "./PanneauGenerationIa"
   import {
   X, ChevronUp, ChevronDown, Trash2, Eye, Plus, Check, Search, Copy, EyeOff, ExternalLink,
-  MoreHorizontal, Pencil, Palette, Lightbulb, Star,
+  MoreHorizontal, Pencil, Palette, Star,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
   } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"
@@ -1927,63 +1927,29 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           )
         })()}
 
-        {/* Popover aperçu bloc */}
+        {/* Popover aperçu bloc : nom, description, un conseil — sans décor */}
         {popover && (() => {
           const def = BLOCK_DEFS[popover.type]
           const hint = BLOCK_HINTS[popover.type]
           if (!def) return null
-          const cat = BLOCK_CATEGORIES.find(c => c.id === def.category)
           // Ajustement vertical pour rester dans l'écran
-          const adjustedY = Math.min(popover.y, window.innerHeight - 200)
+          const adjustedY = Math.min(popover.y, window.innerHeight - 160)
           return (
             <div style={{
               position: "fixed", left: popover.x, top: adjustedY, zIndex: 9999,
-              width: 220, background: "var(--surface)",
-              border: `1px solid ${def.color}30`,
-              borderRadius: 14, overflow: "hidden",
-              boxShadow: `0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04)`,
+              width: 240, background: "var(--surface)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: 12, padding: "12px 14px",
+              boxShadow: "0 8px 28px rgba(0,0,0,0.5)",
               animation: "popoverIn 0.15s ease",
               pointerEvents: "none",
             }}>
-              {/* Header coloré */}
-              <div style={{ padding: "12px 14px", background: `linear-gradient(135deg, ${def.color}12, ${def.color}06)`, borderBottom: `1px solid ${def.color}20` }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: def.color+"18", border: `1px solid ${def.color}30`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: def.color }}><IconeDeBloc glyphe={def.icon} taille={16} /></div>
-                  <div>
-                    <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 1px" }}>{def.label}</p>
-                    {cat && <span style={{ background: cat.color+"15", color: cat.color, borderRadius: 10, padding: "1px 6px", fontSize: 13, fontWeight: 700 }}>{cat.label}</span>}
-                  </div>
-                </div>
-                <p style={{ color: "rgba(245,240,232,0.65)", fontSize: 12, margin: 0, lineHeight: 1.5 }}>{def.description}</p>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                <span aria-hidden="true" style={{ display: "flex", color: "var(--ink)" }}><IconeDeBloc glyphe={def.icon} taille={16} /></span>
+                <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{def.label}</p>
               </div>
-              {/* Preview + hint */}
-              <div style={{ padding: "10px 14px" }}>
-                {hint ? (
-                  <>
-                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 8, padding: "8px 10px", marginBottom: 8, fontFamily: "monospace", fontSize: 11, color: "rgba(245,240,232,0.5)", lineHeight: 1.5 }}>
-                      {hint.preview}
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                      <Lightbulb size={10} />
-                      <span style={{ color: def.color, fontSize: 11, fontWeight: 500 }}>{hint.hint}</span>
-                    </div>
-                  </>
-                ) : (
-                  <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                    <Lightbulb size={10} />
-                    <span style={{ color: MUTED, fontSize: 11 }}>Cliquez pour ajouter à la page</span>
-                  </div>
-                )}
-              </div>
-              {/* Champs disponibles */}
-              {def.fields.length > 0 && (
-                <div style={{ padding: "0 14px 10px", display: "flex", flexWrap: "wrap", gap: 4 }}>
-                  {def.fields.slice(0, 4).map(f => (
-                    <span key={f.key} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 6, padding: "2px 6px", fontSize: 11, color: "rgba(245,240,232,0.4)" }}>{f.label.split(" — ").pop()}</span>
-                  ))}
-                  {def.fields.length > 4 && <span style={{ fontSize: 11, color: MUTED }}>+{def.fields.length - 4}</span>}
-                </div>
-              )}
+              {def.description && <p style={{ color: "rgba(245,240,232,0.75)", fontSize: 12.5, margin: 0, lineHeight: 1.5 }}>{def.description}</p>}
+              {hint?.hint && <p style={{ color: MUTED, fontSize: 12, margin: "6px 0 0", lineHeight: 1.45 }}>{hint.hint}</p>}
             </div>
           )
         })()}
