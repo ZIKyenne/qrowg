@@ -85,7 +85,7 @@ function buildEmailHtml(params: {
 
   const content = `
     ${emailH1(`Bonjour ${params.userName}`)}
-    ${emailP(`Voici vos performances · ${esc(params.period)}`, 22)}
+    ${emailP(`Vos statistiques : ${esc(params.period)}.`, 22)}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
       ${statCard(`${nombreFr(params.totalViews)}${growthBadge(viewGrowth)}`, "Vues de page", "left")}
       ${statCard(`${nombreFr(params.totalScans)}${growthBadge(scanGrowth)}`, "Scans QR", "right")}
@@ -97,7 +97,7 @@ function buildEmailHtml(params: {
 
   const footer = `Vous recevez ce rapport car vous êtes abonné aux notifications QRowg.<br><a href="${params.unsubUrl}" style="color:#8A8478;text-decoration:underline;">Se désabonner</a> · <a href="${appUrl}/dashboard/settings" style="color:#8A8478;text-decoration:underline;">Gérer les notifications</a>`
 
-  return emailShell({ preheader: `Vos performances QRowg · ${params.period}`, content, footer })
+  return emailShell({ preheader: `Vos statistiques QRowg : ${params.period}`, content, footer })
 }
 
 // Nom de cette tâche dans le journal (lib/journalCron) : sans trace, personne ne
