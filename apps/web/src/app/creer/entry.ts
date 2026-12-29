@@ -61,14 +61,12 @@ export const MODELE_BY_USAGE: Record<string, string> = {
 
 /** Secteurs connus de la galerie — garde-fou contre une clé qui ne filtrerait rien. */
 export const SECTEURS = [
-  "Tous", "Restaurant", "Bar", "Cafe", "Freelance", "Consultant", "Coach", "Agence",
-  "Influenceur", "Musicien", "Photographe", "Immobilier", "Beaute", "Sante",
-  "Evenement", "SaaS", "Ecommerce", "Proximite",
-  // Trois familles du catalogue n'avaient aucun rayon : « Artisan & Services »,
-  // « Association », « Sport & Coaching ». Quatre modèles n'étaient donc
-  // atteignables ni par un filtre, ni par un lien ?metier=… (voir
-  // dashboard/templates/classementDesModeles.ts).
-  "Artisan", "Association", "Sport",
+  // Même ordre que la galerie (29 déc.) : la cible d'abord. Artisan, Association et
+  // Sport y ont été ajoutés le 19 nov. : quatre modèles n'étaient atteignables ni
+  // par un filtre, ni par un lien ?metier=… (voir classementDesModeles.ts).
+  "Tous", "Restaurant", "Bar", "Cafe", "Proximite", "Beaute", "Sante", "Artisan", "Sport",
+  "Association", "Immobilier", "Evenement", "Freelance", "Consultant", "Coach", "Agence",
+  "Influenceur", "Musicien", "Photographe", "Ecommerce", "SaaS",
 ] as const
 
 /**
@@ -248,7 +246,7 @@ export function creerUrlModele(cle?: string | null, secteur?: string | null): st
  */
 export const SECTEUR_DE: Record<string, string> = {
   Restaurant: "de la restauration", Bar: "des bars", Cafe: "des cafés",
-  Freelance: "des freelances", Consultant: "des consultants et artisans",
+  Freelance: "des indépendants", Consultant: "des consultants et artisans",
   Coach: "des coachs", Agence: "des agences", Influenceur: "des créateurs",
   Musicien: "des musiciens", Photographe: "des photographes",
   Immobilier: "de l’immobilier", Beaute: "de la beauté", Sante: "de la santé",
@@ -263,7 +261,7 @@ export const SECTEUR_DE_DEFAUT = "de votre activité"
 
 /** Libellé affiché dans le bandeau d'arrivée. */
 export const SECTEUR_LABEL: Record<string, string> = {
-  Restaurant: "restauration", Bar: "bars", Cafe: "cafés", Freelance: "freelances",
+  Restaurant: "restauration", Bar: "bars", Cafe: "cafés", Freelance: "indépendants",
   Consultant: "consultants et artisans", Coach: "coachs", Agence: "agences",
   Influenceur: "créateurs", Musicien: "musiciens", Photographe: "photographes",
   Immobilier: "immobilier", Beaute: "beauté", Sante: "santé",

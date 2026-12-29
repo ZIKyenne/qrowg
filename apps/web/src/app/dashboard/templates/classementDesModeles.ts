@@ -62,32 +62,34 @@ export interface DefinitionSecteur {
 }
 
 export const SECTEURS_GALERIE: DefinitionSecteur[] = [
+  // Ordre (29 déc.) : la cible d'abord — restauration, commerce de quartier, beauté, santé —
+  // puis le reste. « Immobilier » venait avant « Beauté » sans raison visible.
   { id: "Tous",        label: "Tous",        emoji: "✦",  color: "var(--accent)" },
   { id: "Restaurant",  label: "Restaurant",  emoji: "🍽️", color: "var(--danger)" },
   { id: "Bar",         label: "Bar",         emoji: "🍸", color: "#F97316" },
   { id: "Cafe",        label: "Café",        emoji: "☕", color: "#92400E" },
-  { id: "Freelance",   label: "Freelance",   emoji: "💼", color: "var(--accent)" },
-  { id: "Consultant",  label: "Consultant",  emoji: "🎯", color: "var(--action)" },
-  { id: "Coach",       label: "Coach",       emoji: "🧘", color: "#4ADE80" },
-  { id: "Agence",      label: "Agence",      emoji: "🏢", color: "#A78BFA" },
-  { id: "Influenceur", label: "Influenceur", emoji: "📱", color: "var(--danger)" },
-  { id: "Musicien",    label: "Musicien",    emoji: "🎵", color: "#C084FC" },
-  { id: "Photographe", label: "Photographe", emoji: "📷", color: "#67E8F9" },
-  { id: "Immobilier",  label: "Immobilier",  emoji: "🏠", color: "#34D399" },
-  { id: "Beaute",      label: "Beauté",      emoji: "💅", color: "#F472B6" },
-  { id: "Sante",       label: "Santé",       emoji: "❤️", color: "#F87171" },
-  { id: "Evenement",   label: "Événement",   emoji: "🎉", color: "#EC4899" },
-  { id: "SaaS",        label: "Logiciels",      emoji: "🚀", color: "#818CF8" },
-  { id: "Ecommerce",   label: "E-commerce",  emoji: "🛍️", color: "#FB923C" },
   // Commerce de proximité (19 nov.) : boulangerie, fleuriste, primeur — une
   // boutique de quartier n'est pas une boutique en ligne.
   { id: "Proximite",   label: "Commerce",    emoji: "🧺", color: "#D97706" },
+  { id: "Beaute",      label: "Beauté",      emoji: "💅", color: "#F472B6" },
+  { id: "Sante",       label: "Santé",       emoji: "❤️", color: "#F87171" },
   // Trois familles du catalogue n'avaient AUCUN filtre : « Artisan & Services »,
   // « Association » et « Sport & Coaching ». Quatre modèles n'étaient donc
   // atteignables que par la recherche ou en déroulant les 48.
   { id: "Artisan",     label: "Artisan",     emoji: "🔧", color: "#D9A066" },
-  { id: "Association", label: "Association", emoji: "🤝", color: "#4ADE80" },
   { id: "Sport",       label: "Sport",       emoji: "🏋️", color: "#38BDF8" },
+  { id: "Association", label: "Association", emoji: "🤝", color: "#4ADE80" },
+  { id: "Immobilier",  label: "Immobilier",  emoji: "🏠", color: "#34D399" },
+  { id: "Evenement",   label: "Événement",   emoji: "🎉", color: "#EC4899" },
+  { id: "Freelance",   label: "Indépendant", emoji: "💼", color: "var(--accent)" },
+  { id: "Consultant",  label: "Consultant",  emoji: "🎯", color: "var(--action)" },
+  { id: "Coach",       label: "Coach",       emoji: "🧘", color: "#4ADE80" },
+  { id: "Agence",      label: "Agence",      emoji: "🏢", color: "#A78BFA" },
+  { id: "Influenceur", label: "Créateur",    emoji: "📱", color: "var(--danger)" },
+  { id: "Musicien",    label: "Musicien",    emoji: "🎵", color: "#C084FC" },
+  { id: "Photographe", label: "Photographe", emoji: "📷", color: "#67E8F9" },
+  { id: "Ecommerce",   label: "Boutique en ligne", emoji: "🛍️", color: "#FB923C" },
+  { id: "SaaS",        label: "Logiciels",      emoji: "🚀", color: "#818CF8" },
 ]
 
 /** Les secteurs montrés d'emblée — les autres attendent « Plus de secteurs ».
