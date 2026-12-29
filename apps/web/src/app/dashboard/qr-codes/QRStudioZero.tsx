@@ -568,7 +568,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   {/* Pastille légère (PAS de moteur QR par ligne — cf. perfs mobile). */}
                   <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: q.background_color || "#fff", border: `1px solid ${LINE}`, display: "flex", alignItems: "center", justifyContent: "center" }}><QrCode size={16} color={q.foreground_color || "var(--field)"} /></span>
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: 13, fontWeight: 600, color: on ? INK : "#D9D3C7", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nomDeLigneQr(q)}</span>
+                    <span style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", fontSize: 13, fontWeight: 600, lineHeight: 1.3, color: on ? INK : "#D9D3C7", overflow: "hidden", overflowWrap: "anywhere" }}>{nomDeLigneQr(q)}</span>
                     <span style={{ display: "block", fontSize: 12, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {q.status === "paused" ? <span style={{ color: "#F5B74A" }}>En pause · </span> : q.status === "draft" ? <span style={{ color: "var(--accent)" }}>Brouillon · </span> : null}
                       {q.dest_override ? "Redirigé" : q.pages ? "Page" : "Lien"} · {q.short_code}
@@ -689,7 +689,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <ColorRow label="QR" value={fg || "#0A0A0A"} onChange={setFg} />
               <ColorRow label="Fond" value={bg || "#FFFFFF"} onChange={setBg} />
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 4 }}>
-                <button type="button" onClick={invert} style={{ background: "none", border: "none", color: G, fontSize: 11.5, fontWeight: 700, cursor: "pointer", padding: 0 }}>Inverser</button>
+                <button type="button" onClick={invert} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>Inverser</button>
                 <button type="button" onClick={() => setGradOpen(o => !o)} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>{gradOpen || (styleConf.gradient && styleConf.gradient !== "none") ? "− Dégradé" : "+ Dégradé"}</button>
               </div>
               {/* Palettes recommandées (contraste élevé) */}
