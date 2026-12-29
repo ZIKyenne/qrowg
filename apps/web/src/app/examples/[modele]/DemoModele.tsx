@@ -13,7 +13,7 @@ import { normalizePageTheme } from "../../dashboard/builder/types"
 import { creerUrlModele, SECTEUR_PAR_MODELE } from "../../creer/entry"
 import { Icone } from "@/components/ui/Icone"
 
-export function DemoModele({ modeleKey }: { modeleKey: string }) {
+export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: number }) {
   const tpl = PAGE_TEMPLATES.find(t => t.key === modeleKey)
   if (!tpl) return null
 
@@ -59,7 +59,7 @@ export function DemoModele({ modeleKey }: { modeleKey: string }) {
         </Link>
       </div>
 
-      <PublicPageClient page={page as any} blocks={blocks as any} montreQuelqueChose={pageQuiMontreQuelqueChose(blocks as any)} showBranding introEligible={false} />
+      <PublicPageClient page={page as any} blocks={blocks as any} montreQuelqueChose={pageQuiMontreQuelqueChose(blocks as any)} showBranding introEligible={false} renduA={renduA} />
     </div>
   )
 }

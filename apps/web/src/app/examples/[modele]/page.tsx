@@ -44,5 +44,7 @@ export default async function ExempleModele({ params }: { params: Promise<{ mode
   const { modele } = await params
   const tpl = PAGE_TEMPLATES.find(t => t.key === modele)
   if (!tpl) notFound()
-  return <DemoModele modeleKey={tpl.key} />
+  // Page statique : l'instant du rendu serveur voyage avec elle, sinon un bloc
+  // « du moment » (fournées, créneaux…) ne s'hydrate pas pareil (instantDuRendu).
+  return <DemoModele modeleKey={tpl.key} renduA={Date.now()} />
 }
