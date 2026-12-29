@@ -65,7 +65,7 @@ export function QRStudioLive() {
           color: "#F5F0E8", fontWeight: 700, margin: "0 auto 20px",
           lineHeight: 1.1, maxWidth: "var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Un QR code à votre image
+          Personnalisez votre QR code
         </h2>
         <p style={{ color: "var(--texte-discret)", fontSize: 16, maxWidth: "var(--mesure-texte)", margin: "0 auto", lineHeight: 1.7 }}>
           Choisissez la couleur et la forme des modules : l'aperçu se met à jour en direct.

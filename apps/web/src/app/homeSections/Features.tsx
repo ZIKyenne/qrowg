@@ -95,7 +95,7 @@ export function FeaturesSection() {
           color: "#F5F0E8", fontWeight: 700, margin: "0 auto",
           lineHeight: 1.1, maxWidth: "var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Ce que QRowg fait pour vous
+          Ce que fait QRowg
         </h2>
       </div>
 
