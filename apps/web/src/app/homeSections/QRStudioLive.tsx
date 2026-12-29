@@ -68,7 +68,7 @@ export function QRStudioLive() {
           Personnalisez votre QR code
         </h2>
         <p style={{ color: "var(--texte-discret)", fontSize: 16, maxWidth: "var(--mesure-texte)", margin: "0 auto", lineHeight: 1.7 }}>
-          Choisissez la couleur et la forme des modules : l'aperçu se met à jour en direct.
+          Choisissez une couleur et une forme, l'aperçu suit.
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export function QRStudioLive() {
             </div>
           </div>
           <div>
-            <p style={QRL_LABEL}>Forme des modules</p>
+            <p style={QRL_LABEL}>Forme des points</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {QRL_DOTS.map(d => (
                 <button key={d.v} type="button" className="qrl-chip" aria-pressed={dot === d.v}

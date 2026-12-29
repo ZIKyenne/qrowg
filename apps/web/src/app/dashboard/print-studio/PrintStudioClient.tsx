@@ -923,8 +923,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         </div>
         <div style={{ padding: "8px 10px 10px", display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
           <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.25 }}>{it.name}</span>
-          <span style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontVariantNumeric: "tabular-nums" }}>{it.size}</span>
-          <span className="ps2-desc" style={{ fontSize: 11.5, color: "var(--muted)", lineHeight: 1.4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as any }}>{it.plain}</span>
+          <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontVariantNumeric: "tabular-nums" }}>{it.size}</span>
+          <span className="ps2-desc" style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as any }}>{it.plain}</span>
         </div>
       </button>
     )
@@ -944,7 +944,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 620 }}>
               <h1 style={{ fontSize: 24, fontWeight: 650, letterSpacing: "-.01em", lineHeight: 1.25, margin: 0 }}>Que voulez-vous imprimer ?</h1>
-              <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Où votre QR sera-t-il vu ? Sur les tables, en vitrine ou à emporter.</p>
+              <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Choisissez un support, votre QR y est déjà placé.</p>
             </div>
             {/* 26 déc. : « 16 supports · 14 formats » ne servait pas à choisir ; retiré. */}
           </div>

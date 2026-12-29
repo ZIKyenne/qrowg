@@ -521,7 +521,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           .qz-aside { order: 3; display: flex !important; border-right: none !important }
           .qz-barre { flex-wrap: wrap }
           .qz-focus { display: none !important }
-          .qz-retour { display: inline-flex } .qz-astuce { display: block !important }
+          .qz-retour { display: inline-flex } .qz-astuce { display: block !important } .qz-shell[data-vue="liste"] .qz-titre-liste { font-size: 24px !important; color: var(--ink) !important } /* 30 déc. : la liste est l'écran, titre d'écran */
           /* Deux écrans : la liste, OU le QR ouvert. */
           .qz-shell[data-vue="liste"] .qz-center, .qz-shell[data-vue="liste"] .qz-right { display: none !important }
           .qz-shell[data-vue="qr"] .qz-aside { display: none !important }
@@ -546,7 +546,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           <div style={{ padding: "12px 12px 8px", flexShrink: 0 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: MUTED }}>{archives ? "Archives" : "Mes QR"}</span>
+                <span className="qz-titre-liste" style={{ fontSize: 13, fontWeight: 700, color: MUTED }}>{archives ? "Archives" : "Mes QR"}</span>
                 {(nbArchives > 0 || archives) && (
                   <button type="button" onClick={() => { setArchives(a => !a); setMenuId(null) }} aria-pressed={archives} className={"da-pill" + (archives ? " on" : "")} style={{ minHeight: 30, fontSize: 11.5 }}>
                     {archives ? "← Mes QR" : <><Archive size={12} /> Archives ({nbArchives})</>}
@@ -670,7 +670,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                 })}
               </div>
               {/* v913 : le nom du choix, écrit. */}<p style={{ margin: "0 0 10px", fontSize: 12, color: MUTED }}>Choisi : {DOT_STYLES.find(d => (d.id ?? "square") === (styleConf.dotStyle ?? "square"))?.label ?? "Classique"}</p>
-              <p style={miniLabel}>Forme des repères (les trois coins)</p>
+              <p style={miniLabel}>Forme des coins</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {CORNER_STYLE_LIST.filter(c => (FORMES_DE_COIN_PROPOSEES as readonly string[]).includes(c.id ?? "square")).map(c => {
                   const on = (styleConf.cornerStyle ?? "square") === c.id

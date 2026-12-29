@@ -308,7 +308,7 @@ export default function AvatarStudio({
           </div>
 
           <div className={styles.block}>
-            <span className={styles.label}>Forme des modules</span>
+            <span className={styles.label}>Forme des points</span>
             <Seg<ModuleShape>
               value={cfg.moduleShape}
               options={[
