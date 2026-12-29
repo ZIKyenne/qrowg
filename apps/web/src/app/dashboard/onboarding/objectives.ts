@@ -121,7 +121,7 @@ export const OBJECTIVES: Objective[] = [
   },
   {
     key: "vente", label: "Vendre un produit", emoji: "🛍️",
-    desc: "Présentez et vendez, paiement en un clic.",
+    desc: "Vos produits et un bouton vers votre lien de paiement.",
     cta: "Vente directe",
     blocks: [
       profile("Notre sélection"),

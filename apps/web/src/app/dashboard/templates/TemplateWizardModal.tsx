@@ -187,7 +187,6 @@ export default function TemplateWizardModal({
     }
   }
 
-  const answeredCount = seen.size
   const progress = phase === "questions"
     ? Math.round((idx / Math.max(1, steps.length)) * 100)
     : phase === "review" ? 100 : 100
@@ -218,7 +217,7 @@ export default function TemplateWizardModal({
                 d'en-tête doit garder une hauteur stable d'une question à l'autre. */}
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Personnaliser « {templateName} »</p>
             <p style={{ color: MUTED, fontSize: 11, margin: "2px 0 0" }}>
-              {phase === "questions" ? `Question ${idx + 1} sur ${steps.length} · ${answeredCount} remplie${answeredCount > 1 ? "s" : ""}`
+              {phase === "questions" ? `Question ${idx + 1} sur ${steps.length}`
                 : phase === "review" ? `${kept} bloc${kept > 1 ? "s" : ""} gardé${kept > 1 ? "s" : ""} · ${hidden} masqué${hidden > 1 ? "s" : ""} · ${removed} retiré${removed > 1 ? "s" : ""}`
                 : "Dernière étape"}
             </p>
