@@ -192,7 +192,6 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   const [suppSearch, setSuppSearch] = useState("")
   const [suppSort, setSuppSort] = useState<"pop" | "az">("pop")
   const [showOthers, setShowOthers] = useState(false)     // « Voir les N autres »
-  const [allMetiers, setAllMetiers] = useState(false)     // « + N métiers » (déplie les raccourcis)
   // Téléphone : la recherche suffit au premier regard ; métier, objectif, tri et
   // raccourcis s'ouvrent sous « Filtres » (relevé UX du 16 nov. : 3 menus et
   // 6 pastilles passaient avant le premier support).
@@ -911,7 +910,6 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     const others = hasFilter ? sortList(allItems.filter(i => !recoIds.has(i.id)).filter(match)) : []
     const othersShown = showOthers ? others : others.slice(0, 4)
     const nothing = reco.length === 0 && others.length === 0
-    const quick = allMetiers ? METIERS.slice(1) : METIERS.slice(1, 7)
     // Carte de support COMPACTE (19 nov. : « on doit voir presque tout ») : une
     // vignette de 92 px (la miniature réelle mesurait 152×120 dans un cadre 4:3
     // de 400 px — du vide), le format dans la ligne de texte, la description
@@ -931,7 +929,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     )
     return (
       <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
-        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:color-mix(in srgb, var(--accent) 45%, transparent);transform:translateY(-2px)}.ps2-card:hover .ps2-perso{color:var(--gold-light)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--accent) 40%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--accent) 34%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:color-mix(in srgb, var(--accent) 7%, transparent)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-editeur{transition:background .28s ease,color .28s ease}.ps2-editeur:hover{background:linear-gradient(135deg,var(--gold-light),var(--accent))!important;color:#1a1408!important}.ps2-more:hover{color:var(--gold-light)}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
+        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:color-mix(in srgb, var(--accent) 45%, transparent);transform:translateY(-2px)}.ps2-card:hover .ps2-perso{color:var(--gold-light)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--accent) 40%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--accent) 34%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:color-mix(in srgb, var(--accent) 7%, transparent)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-editeur{transition:background .28s ease,color .28s ease}.ps2-editeur:hover{background:linear-gradient(135deg,var(--gold-light),var(--accent))!important;color:#1a1408!important}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
         <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexDirection: "column", gap: 22 }}>
 
           {/* En-tête : fil d'Ariane + eyebrow */}
@@ -964,23 +962,13 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   {filtresOuverts ? "Fermer" : "Filtres"}{hasFilter ? ` · ${(metier !== "Tout" ? 1 : 0) + (objectif !== "Tout" ? 1 : 0)}` : ""}
                 </Button>
               )}
-              {(!petitEcran || filtresOuverts) && <>
+              {(!petitEcran || filtresOuverts) && <div id="ps2-filtres" style={{ display: "contents" }}>
               <FilterSelect label="Métier" value={metier} options={METIERS} onPick={setMetier} />
               <FilterSelect label="Objectif" value={objectif} options={OBJECTIFS} onPick={setObjectif} />
               <FilterSelect label="Trier" value={suppSort === "az" ? "A → Z" : "Conseillé"} options={["Conseillé", "A → Z"]} onPick={v => setSuppSort(v === "A → Z" ? "az" : "pop")} />
-              </>}
+              </div>}
             </div>
 
-            {(!petitEcran || filtresOuverts) && <div id="ps2-filtres" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              {quick.map(m => {
-                const on = metier === m
-                return (
-                  <button key={m} type="button" className={on ? "cible-doigt" : "ps2-chip cible-doigt"} onClick={() => setMetier(on ? "Tout" : m)}
-                    style={{ minHeight: 32, padding: "0 13px", borderRadius: 999, cursor: "pointer", fontSize: 12, fontWeight: on ? 600 : 500, background: on ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "transparent", border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "#26211a"}`, color: on ? "#e8c877" : "var(--muted)" }}>{m}</button>
-                )
-              })}
-              <button type="button" className="ps2-more cible-doigt" onClick={() => setAllMetiers(a => !a)} style={{ minHeight: 32, padding: "0 4px", background: "none", border: "none", color: "var(--muted)", fontSize: 12, fontWeight: 600, cursor: "pointer", textDecoration: "underline", textDecorationColor: "color-mix(in srgb, var(--accent) 30%, transparent)", textUnderlineOffset: 3, transition: "color .24s ease" }}>{allMetiers ? "− Réduire" : `+ ${METIERS.length - 1 - 6} métiers`}</button>
-            </div>}
 
             {hasFilter && (
               <div style={{ display: "flex", alignItems: "center", gap: 10, paddingTop: 12, borderTop: "1px solid #1c1917", flexWrap: "wrap" }}>
