@@ -53,7 +53,7 @@ export function PageEnPause({ fond, titre }: { fond: string; titre?: string | nu
         {/* Le nom du commerce d'abord : le visiteur doit savoir en un coup d'œil
             qu'il n'est pas tombé sur une page d'erreur au hasard. */}
         {nom && (
-          <p style={{ margin: "0 0 20px", fontSize: 15, letterSpacing: 1.5, textTransform: "uppercase", opacity: 0.8, color: encre }}>
+          <p style={{ margin: "0 0 20px", fontSize: 16, fontWeight: 600, opacity: 0.85, color: encre }}>
             {nom}
           </p>
         )}
