@@ -56,7 +56,7 @@ describe("la génération IA n'est vendue que quand elle tourne", () => {
   it("les autres lignes ne bougent pas", () => {
     const sans = perksAffichables("business", { iaActive: false }).map(p => p.text)
     expect(sans).toContain("5 membres d'équipe")
-    expect(sans).toContain("Création en masse par import CSV")
+    expect(sans).toContain("Plusieurs QR créés d’un coup depuis un tableur")
     expect(sans.join(" · ")).not.toMatch(/Génération IA/)
   })
   it("la grille consulte vraiment le drapeau, comme l'éditeur", () => {

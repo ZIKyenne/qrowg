@@ -48,7 +48,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
     { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
     { text: "QR Studio complet : couleurs, modules, coins", ok: true, preuve: "caps.qrStudioAdvanced" },
-    { text: "Exports PNG transparent et WEBP", ok: true, preuve: "caps.exportFormats" },
+    { text: "QR sans fond (PNG transparent)", ok: true, preuve: "caps.exportFormats" },
     { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
   ],
