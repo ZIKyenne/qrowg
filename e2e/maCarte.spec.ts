@@ -100,7 +100,7 @@ test.describe("Ma carte", () => {
 
   test("mode Modifier : corriger un nom, retirer puis « Annuler »", async ({ page }, info) => {
     await page.goto("/e2e-harness/ma-carte")
-    await page.getByRole("button", { name: "Modifier", exact: true }).click()
+    await page.getByRole("button", { name: "Corriger", exact: true }).click()
     const rubrique = page.getByRole("region", { name: "Cocktails signature" })
 
     // Corriger.

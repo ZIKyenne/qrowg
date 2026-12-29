@@ -25,7 +25,7 @@ test("Ma carte : épuiser un burger, changer le prix d'une pression, deux prix �
   await page.getByRole("region", { name: "Vins · Rouges" }).screenshot({ path: `test-results/deux-prix-${info.project.name}.png` })
   await page.screenshot({ path: `test-results/autres-cartes-prix-${info.project.name}.png`, fullPage: true })
 
-  await page.getByRole("button", { name: "Modifier", exact: true }).click()
+  await page.getByRole("button", { name: "Corriger", exact: true }).click()
   await expect(burgers.getByRole("link", { name: "Ajouter ou corriger dans l'éditeur" })).toHaveAttribute("href", /\/dashboard\/builder\//)
 })
 
