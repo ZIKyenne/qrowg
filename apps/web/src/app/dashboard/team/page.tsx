@@ -150,7 +150,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
   return (
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(20px,4vw,40px) clamp(16px,4vw,28px)", fontFamily: "DM Sans, sans-serif" }}>
       <PageHeader title="Équipe" gap={28}
-        sub={<>Invitez des collaborateurs à gérer vos pages et QR codes. <strong style={{ color: "var(--ink)" }}>Éditeur</strong> : modifie ; <strong style={{ color: "var(--ink)" }}>Administrateur</strong> : gère aussi les membres.</>} />
+        sub={<>Invitez des collaborateurs à gérer vos pages et QR codes. Un <strong style={{ color: "var(--ink)" }}>éditeur</strong> modifie vos pages et vos QR ; un <strong style={{ color: "var(--ink)" }}>administrateur</strong> peut aussi inviter ou retirer des membres.</>} />
 
       {loading ? (
         <div style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--muted)", padding: 40, justifyContent: "center" }}>

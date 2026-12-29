@@ -43,8 +43,8 @@ const MUTED = "var(--muted)"
 
 // 301/302 ne se distinguent plus par du vert/bleu mais par l'OR de sélection (301) vs neutre (302).
 const TYPE_CFG = {
-  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "Définitive (301)",  desc: "Google reporte le référencement sur la nouvelle adresse" },
-  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "Temporaire (302)", desc: "L'ancienne adresse garde son référencement" },
+  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "Définitive",  desc: "Google reporte le référencement sur la nouvelle adresse" },
+  302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "Temporaire", desc: "L'ancienne adresse garde son référencement" },
 }
 
 export default function RedirectsPanel({ userDomains, initialRedirects }: Props) {
@@ -380,10 +380,10 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
               <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>Définitive ou temporaire : laquelle choisir ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"var(--accent)" }}>Définitive (301)</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
+                  <strong style={{ color:"var(--accent)" }}>Définitive</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
                 </p>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"rgba(239,233,223,0.85)" }}>Temporaire (302)</strong> — pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.
+                  <strong style={{ color:"rgba(239,233,223,0.85)" }}>Temporaire</strong> — pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.
                 </p>
               </div>
             </div>

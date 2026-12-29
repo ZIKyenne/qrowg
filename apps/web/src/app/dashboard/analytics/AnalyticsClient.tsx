@@ -260,7 +260,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
       <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
         <PageHeader gap={14}
           title="Statistiques"
-          sub={<>{libellePeriode(period)} · {live.last ? `dernier événement ${formatAgo(live.last.t)}` : "en attente de données"}</>}
+          sub={<>{libellePeriode(period)} · {live.last ? `dernière activité ${formatAgo(live.last.t)}` : "aucune activité pour l'instant"}</>}
           actions={<>
           {/* Filtre page */}
           <select

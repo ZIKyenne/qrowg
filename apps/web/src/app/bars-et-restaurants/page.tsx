@@ -96,7 +96,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
         <section aria-labelledby="t-imprimer" style={{ ...card, marginBottom: 52, textAlign: "center" }}>
           <h2 id="t-imprimer" style={{ ...h2Css, marginBottom: 10 }}>Un seul QR, sur tout ce que vous voulez</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.6, margin: "0 auto", maxWidth: 640 }}>
-            Chevalet de table, sous-bock, affiche, vitrine : l&apos;atelier d&apos;impression prépare un fichier prêt pour l&apos;imprimeur, au bon format, avec fond perdu et traits de coupe. Vous l&apos;imprimez une fois ; c&apos;est la carte derrière qui change.
+            Chevalet de table, sous-bock, affiche, vitrine : l&apos;atelier d&apos;impression prépare un fichier prêt pour l&apos;imprimeur, au bon format, avec les marges de coupe. Vous l&apos;imprimez une fois ; c&apos;est la carte derrière qui change.
           </p>
         </section>
 
