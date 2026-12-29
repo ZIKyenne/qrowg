@@ -324,7 +324,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                         <div className="ligne-actions__actions" style={{ display:"flex", gap:6, alignItems:"center", flexShrink:0 }}>
                           {rec.verified && (
                             <a href={`https://${rec.domain}`} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir ${rec.domain} (nouvel onglet)`} className="cible-doigt-carre"
-                              style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                              style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                               <ExternalLink size={13}/>
                             </a>
                           )}
@@ -339,7 +339,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             </button>
                           )}
                           <button type="button" onClick={() => deleteDomain(rec.id)} disabled={isBusy} aria-label={`Supprimer ${rec.domain}`} className="cible-doigt-carre"
-                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
+                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED /* le rouge vit dans la confirmation */, cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
                             {deleting===rec.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={13}/>}
                           </button>
                           <button type="button" onClick={() => setExpanded(isOpen ? null : rec.id)} aria-label={isOpen ? "Replier" : "Voir les instructions DNS"} aria-expanded={isOpen} className="cible-doigt-carre"
