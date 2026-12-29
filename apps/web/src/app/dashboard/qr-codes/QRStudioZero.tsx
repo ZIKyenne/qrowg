@@ -598,7 +598,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               {status === "error" && active && <button type="button" onClick={() => sauvegarde.reessayer(active.id)} style={{ minHeight: 32, padding: "0 6px", background: "none", border: "none", color: "var(--danger)", textDecoration: "underline", fontWeight: 700, fontSize: 11.5, cursor: "pointer" }}>Réessayer</button>}
             </span>
             <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 9 }}>
-              <ButtonLink href={`/dashboard/print-studio${active ? `?qr=${active.short_code}` : ""}`} variant="secondary" size="sm"><Printer size={14} /> Créer un support</ButtonLink>
+              <ButtonLink href={`/dashboard/print-studio${active ? `?qr=${active.short_code}` : ""}`} variant="secondary" size="sm"><Printer size={14} /> Imprimer</ButtonLink>
               <button type="button" onClick={() => setDlOpen(true)} disabled={!active} className="da-btn-primary da-btn-primary--sm"><Download className="da-ic da-ic-dl" size={14} /> <span>Télécharger</span></button>
             </div>
           </div>
