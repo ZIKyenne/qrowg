@@ -13,15 +13,14 @@ import { avecCibleTactile } from "../../primitives/BlockCtaLink"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
-const ROSE = "#EC4899"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const a = agenda(c)!
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 14)}px`, fontFamily: u.FONT_B }}>
-      <div style={{ background: `${ROSE}0f`, border: `1px solid ${ROSE}33`, borderRadius: 15, padding: sz(u, 15) }}>
+      <div style={{ background: `${u.G}0f`, border: `1px solid ${u.G}33`, borderRadius: 15, padding: sz(u, 15) }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 11), marginBottom: a.liens.length ? sz(u, 13) : 0 }}>
-          <div aria-hidden style={{ width: sz(u, 44), height: sz(u, 44), borderRadius: 11, background: `${ROSE}1f`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><CalendarDays size={sz(u, 22)} color={ROSE} strokeWidth={1.8} /></div>
+          <div aria-hidden style={{ width: sz(u, 44), height: sz(u, 44), borderRadius: 11, background: `${u.G}1f`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><CalendarDays size={sz(u, 22)} color={u.lisible(u.G)} strokeWidth={1.8} /></div>
           <div>
             {a.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, margin: `0 0 ${sz(u, 2)}px`, fontFamily: u.FONT_B }}>{a.nom}</p>}
             {a.debut && <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: 0, fontFamily: u.FONT_B }}>{a.debut}</p>}

@@ -1,6 +1,7 @@
 "use client"
 // free_gift — Un cadeau à récupérer (guide, bon, fichier). Le lien EST le
 // bloc : sans destination utile, il n'y a rien à recevoir, donc rien à publier.
+import { encreSur } from "../../../couleurLisible"
 import { cadeauOffert } from "../../models/affichagesSimples"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -13,7 +14,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof cadeauO
         {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 32), display: "block", marginBottom: sz(u, 8) }}>{m.emoji}</span>}
         {m.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 11)}px`, fontFamily: u.FONT_B }}>{m.description}</p>}
         <SmartCta u={u} href={m.href} external={m.externe} label={m.label}
-          style={{ display: "block", background: "linear-gradient(90deg,#EC4899,#F472B6)", borderRadius: sz(u, 10), padding: sz(u, 12), fontSize: sz(u, 14), fontWeight: 700, color: "#fff", textDecoration: "none", fontFamily: u.FONT_B }} />
+          style={{ display: "block", background: u.G, borderRadius: sz(u, 10), padding: sz(u, 12), fontSize: sz(u, 14), fontWeight: 700, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B }} />
       </div>
     </div>
   )

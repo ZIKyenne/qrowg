@@ -114,7 +114,7 @@ export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, no
   return (
     <div style={{ padding: "10px 24px 14px" }}>
       <h2 style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 4px", lineHeight: 1.3 }}>{c.title || "S'inscrire gratuitement"}</h2>
-      {c.description && <p style={{ color: "#EC4899", fontSize: 12, margin: "0 0 13px", fontWeight: 600 }}>⚡ {c.description}</p>}
+      {c.description && <p style={{ color: MUTED, fontSize: 13, margin: "0 0 13px", lineHeight: 1.45 }}>{c.description}</p>}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} readOnly={apercu} onChange={e => setHp(e.target.value)} style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
         <input placeholder={libelle("name")} aria-label={libelle("name")} autoComplete="name" maxLength={limite("leadNom")} value={name} readOnly={apercu} onChange={e => setName(e.target.value)} style={inputStyle} />

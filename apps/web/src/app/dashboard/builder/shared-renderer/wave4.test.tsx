@@ -158,9 +158,9 @@ describe("wave4 — parité public (null si vide / items sinon)", () => {
     const out = H(createElement(PublicTestimonials, { content: { name1: "Alice" }, ctx: pCtx }))
     expect((out.match(/★/g) || []).length).toBe(0)
   })
-  it("lineup : badge HEADLINER si headliner=yes", () => {
+  it("lineup : badge « Vedette » si headliner=yes", () => {
     const out = H(createElement(PublicLineup, { content: { a1_name: "Star", a1_headliner: "yes" }, ctx: pCtx }))
-    expect(out).toContain("HEADLINER")
+    expect(out).toContain("Vedette")
   })
   it("reassurance : sans icône choisie, aucun émoji imposé", () => {
     expect(H(createElement(PublicReassurance, { content: { g1_label: "X" }, ctx: pCtx }))).not.toContain("✅")
