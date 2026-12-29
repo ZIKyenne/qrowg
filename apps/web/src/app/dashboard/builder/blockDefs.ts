@@ -594,7 +594,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "👁️", color: "#38BDF8", category: "info",
     defaultContent: { label: "visiteurs" },
     fields: [
-      { key: "label", label: "Label", type: "text", placeholder: "visiteurs ce mois" },
+      { key: "label", label: "Libellé", type: "text", placeholder: "visiteurs ce mois" },
     ],
   },
   documents: {
@@ -1058,7 +1058,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "🔥" },
       { key: "count", label: "Nombre", type: "text", placeholder: "127" },
-      { key: "label", label: "Label", type: "text", placeholder: "ventes" },
+      { key: "label", label: "Libellé", type: "text", placeholder: "ventes" },
       { key: "period", label: "Période", type: "text", placeholder: "ce mois-ci" },
       { key: "subtext", label: "Sous-texte", type: "text", placeholder: "Ex. : jusqu’à dimanche" },
     ],
@@ -1107,7 +1107,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   hero_banner: {
-    label: "Hero Banner", description: "Grande bannière d'ouverture premium",
+    label: "Hero Banner", description: "Grande bannière d'ouverture",
     icon: "🚀", color: "#C9A84C", category: "layout",
     defaultContent: { title: "", subtitle: "", cta_label: "" },
     fields: [
@@ -1374,24 +1374,24 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   participants_count: {
-    label: "Nombre de participants", description: "Compteur d'inscrits en temps réel",
+    label: "Nombre de participants", description: "Le nombre d'inscrits que vous indiquez",
     icon: "👥", color: "#EC4899", category: "event",
     defaultContent: { label: "participants inscrits", emoji: "", show_progress: "yes" },
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "👥" },
       { key: "count", label: "Nombre", type: "text", placeholder: "287" },
-      { key: "label", label: "Label", type: "text", placeholder: "participants inscrits" },
+      { key: "label", label: "Libellé", type: "text", placeholder: "participants inscrits" },
       { key: "show_progress", label: "Barre de progression", type: "select", options: ["yes", "no"] },
       { key: "max", label: "Capacité max", type: "text", placeholder: "500" },
     ],
   },
   tickets_left: {
-    label: "Places restantes", description: "Compteur d'urgence de billets restants",
+    label: "Places restantes", description: "Le nombre de places restantes, à tenir à jour",
     icon: "🎟️", color: "#EF4444", category: "event",
     defaultContent: { label: "places restantes", urgency: "high", cta_label: "Réserver maintenant" },
     fields: [
       { key: "count", label: "Nombre de places restantes", type: "text", placeholder: "14" },
-      { key: "label", label: "Label", type: "text", placeholder: "places restantes" },
+      { key: "label", label: "Libellé", type: "text", placeholder: "places restantes" },
       { key: "urgency", label: "Niveau d'urgence", type: "select", options: ["high", "medium", "low"] },
       { key: "cta_label", label: "Bouton", type: "text", placeholder: "Réserver maintenant" },
       { key: "cta_url", label: "Lien billetterie", type: "url", placeholder: "https://..." },
@@ -1732,7 +1732,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "📱" },
       { key: "count", label: "Chiffre à afficher", type: "text", placeholder: "1 240", hint: "Ex : 1 240 · 4.9/5 · 500+" },
-      { key: "label", label: "Label", type: "text", placeholder: "scans ce mois" },
+      { key: "label", label: "Libellé", type: "text", placeholder: "scans ce mois" },
     ],
   },
   timeline: {
