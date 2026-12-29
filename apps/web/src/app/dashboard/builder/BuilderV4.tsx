@@ -1481,7 +1481,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 {recentBlocks.length > 0 && (
                   <button onClick={() => { setDrawerCategory("recents"); setActiveCategory("recents") }}
                     title={`Récents (${recentBlocks.length})`} aria-label={`Blocs récents (${recentBlocks.length})`}
-                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory==="recents" || activeCategory==="recents") ? "var(--action)18" : "transparent", border: `1px solid ${(drawerCategory==="recents" || activeCategory==="recents") ? "var(--action)40" : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s" }}>
+                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory==="recents" || activeCategory==="recents") ? "color-mix(in srgb, var(--action) 9%, transparent)" : "transparent", border: `1px solid ${(drawerCategory==="recents" || activeCategory==="recents") ? "color-mix(in srgb, var(--action) 25%, transparent)" : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s" }}>
                     <IconeDeBloc glyphe="🕐" taille={17} />
                   </button>
                 )}

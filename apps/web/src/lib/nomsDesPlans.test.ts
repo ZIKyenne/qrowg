@@ -82,8 +82,8 @@ describe("les écrans lisent les noms dans lib/plans.ts", () => {
     expect(s).toContain('const PLAN_DES_MODELES_PAYANTS = "starter"')
     expect(s).not.toContain('["starter", "Starter')
   })
-  it("aperçu de modèle : « Plan … requis » vient de getPlan", () => {
-    expect(lire("dashboard/templates/TemplatePreviewModal.tsx")).toContain("Plan {getPlan(template.plan).label} requis")
+  it("aperçu de modèle : « Formule … requise » vient de getPlan", () => {
+    expect(lire("dashboard/templates/TemplatePreviewModal.tsx")).toContain("Formule {getPlan(template.plan).label} requise")
   })
   it("coquille : l'en-tête nomme le plan via getPlan, sans le déguiser en invitation", () => {
     // L'en-tête disait « Passer à Établissement » à un compte gratuit : le nom du
