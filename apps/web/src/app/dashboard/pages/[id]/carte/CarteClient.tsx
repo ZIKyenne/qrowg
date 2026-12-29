@@ -83,6 +83,8 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
 
   const total = rubriques.reduce((n, r) => n + r.plats.length, 0)
   const resume = phraseEpuises(rubriques)
+  // Un seul produit épuisé se remet en vente d'un toucher sur sa ligne : le bouton « tout » n'a de sens qu'à partir de deux.
+  const nbEpuises = rubriques.reduce((n, r) => n + r.plats.filter(p => p.epuise).length, 0)
   const q = cleDuPlat(recherche)
   const visibles = useMemo(() => q ? rubriques.map(r => ({ ...r, plats: r.plats.filter(p => cleDuPlat(p.identite).includes(q)) })).filter(r => r.plats.length) : rubriques, [rubriques, q])
   const enLigne = page.status === "published"
@@ -262,7 +264,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 ? (aRenseigner ? `${aRenseigner} produit${aRenseigner > 1 ? "s" : ""} sans allergènes renseignés` : "Allergènes renseignés pour toute la carte")
                 : resume ?? `Tout est en vente · ${total} produit${total > 1 ? "s" : ""}`}
             </p>
-            {resume && mode === "dispo" && <Button size="sm" variant="secondary" onClick={toutRemettre}>Tout remettre en vente</Button>}
+            {nbEpuises > 1 && mode === "dispo" && <Button size="sm" variant="secondary" onClick={toutRemettre}>Tout remettre en vente</Button>}
             {enLigne && <ButtonLink href={`/${page.slug}`} target="_blank" rel="noopener noreferrer" size="sm" variant="ghost">Voir ma page</ButtonLink>}
             <ButtonLink href={`/dashboard/pages/${page.id}/carte/coller`} size="sm" variant="ghost">Coller ma carte</ButtonLink>
           </div>
