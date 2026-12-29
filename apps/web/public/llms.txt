@@ -21,8 +21,9 @@
 
 ## Faits vérifiables
 
-- Plans : Starter 4,90 €/mois, Pro 12,90 €/mois, Business 29,90 €/mois (TTC), plan
-  gratuit disponible, essai sans carte bancaire, sans engagement, résiliable à tout moment.
+- Formules : Essentiel 4,90 €/mois, Établissement 12,90 €/mois, Multi-sites 29,90 €/mois
+  (TTC) ; essai gratuit de 30 jours sans carte bancaire, sans engagement, résiliable à
+  tout moment.
 - QR code DYNAMIQUE : la destination se modifie après impression, le code imprimé
   reste valable.
 - Hébergement des données en Europe, échanges et messages chiffrés, conformité RGPD.

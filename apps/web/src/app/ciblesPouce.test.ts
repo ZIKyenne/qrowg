@@ -109,7 +109,7 @@ describe("tout ce qui se tape au pouce fait au moins 44 px", () => {
     expect(src).toContain('position: "absolute", top: 8, right: 8, width: 32, height: 32, zIndex: 4')
     // Aperçu : sur téléphone, c'est la VIGNETTE (104 px de haut, toute la largeur) ;
     // le bouton « œil » en double n'existe plus que sur PC.
-    expect(src).toContain("height: isMobile ? 104 : 190")
+    expect(src).toContain("height: isMobile ? 150 : 190")
     expect(src).toContain('{!isMobile && <button type="button" onClick={() => setPreview(template.id)}')
     expect(src.match(/minHeight: isMobile \? 44 : undefined/g)?.length ?? 0).toBe(2)  // Utiliser (libre + verrouillé)
     expect(src).toContain("gap: 9, minHeight: 44")                                    // Filtrer

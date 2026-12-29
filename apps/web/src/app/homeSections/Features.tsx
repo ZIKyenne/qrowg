@@ -48,7 +48,7 @@ const FEATURES = [
     icon: "entreprise",
     tag: "Marque professionnelle",
     title: "Votre nom de domaine",
-    desc: "Sans mention QRowg dès la formule Starter, sur votre propre nom de domaine dès Établissement.",
+    desc: "Sans mention QRowg dès la formule Essentiel, sur votre propre nom de domaine dès Établissement.",
   },
 ] as const
 

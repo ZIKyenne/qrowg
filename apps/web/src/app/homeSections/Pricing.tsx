@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
 import { useInView } from "../homeUi"
-import { PLAN_LIST, PLAN_COMPARISON, fmtPrice, PLANS as PLANS_DEF, minPlanFor } from "@/lib/plans"
+import { PLAN_LIST, PLAN_COMPARISON, fmtPrice, PLANS as PLANS_DEF, minPlanFor, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { detailMesure } from "@/lib/ceQueMesureLeProduit"
 import { fmtEuros, remiseMaxPourcent, moisOffertsMax } from "@/lib/tarifs"
 import { lienVersOffre } from "@/lib/intentionDOffre"
@@ -80,7 +80,7 @@ const MOIS_OFFERTS = moisOffertsMax(PLAN_LIST)
 
 const PLANS = PLAN_LIST.map(p => ({
   id: p.id,
-  name: p.label,
+  name: nomEnVitrine(p),
   tagline: p.description,
   isFree: p.priceMonthly === 0,
   priceMonthly: fmtPrice(p.priceMonthly),
@@ -252,6 +252,9 @@ export function PricingSection() {
                       soit {fmtEuros(plan.totalAnnuel)} € / an
                     </span>
                   )}
+                  {plan.isFree && (
+                    <span style={{ color:"var(--texte-discret)", fontSize:12 }}>{DUREE_DE_L_ESSAI}</span>
+                  )}
                   {!plan.isFree && !annual && (
                     <span style={{ color:"var(--texte-discret)", fontSize:12 }}>ou {plan.priceAnnual} € / mois en annuel</span>
                   )}
@@ -349,7 +352,7 @@ export function PricingSection() {
                       <th style={{ padding: "16px 14px", textAlign: "left", fontSize: 13, color: "var(--texte-discret)", fontWeight: 600 }}>Fonctionnalité</th>
                       {PLAN_LIST.map(p => (
                         <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 800, color: p.id === "pro" ? "#C9A84C" : "#F5F0E8", background: p.id === "pro" ? "rgba(201,168,76,0.06)" : "transparent" }}>
-                          {p.label}{p.badge && <div style={{ fontSize: 12, color: "#C9A84C", fontWeight: 700, letterSpacing: 0.5 }}>{p.badge}</div>}
+                          {nomEnVitrine(p)}{p.badge && <div style={{ fontSize: 12, color: "#C9A84C", fontWeight: 700, letterSpacing: 0.5 }}>{p.badge}</div>}
                         </th>
                       ))}
                     </tr>

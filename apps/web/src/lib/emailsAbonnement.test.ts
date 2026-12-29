@@ -22,7 +22,7 @@ describe("les e-mails de la vie d'un abonnement", () => {
     expect(monte.html).toContain("statistiques détaillées")   // un vrai plus d'Établissement sur Starter
     expect(monte.html).not.toContain("Vues illimitées")
     const baisse = emailChangementDeFormule({ avant: "business", apres: "starter" })!
-    expect(baisse.subject).toContain("Starter")
+    expect(baisse.subject).toContain("Essentiel")
     expect(baisse.html).toContain("rien n'est supprimé")
     expect(emailChangementDeFormule({ avant: "pro", apres: "pro" })).toBeNull()
   })

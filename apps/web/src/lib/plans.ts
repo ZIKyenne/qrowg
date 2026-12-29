@@ -140,7 +140,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     // U1 (23 nov., décision du propriétaire) : la page gratuite est en ligne
     // DUREE_ESSAI_JOURS jours après sa première publication (lib/essaiGratuit) ;
     // la vitrine disait « sans durée ». Les QR vers un lien, eux, n'expirent pas.
-    description: `Une page et son QR, offerts ${DUREE_ESSAI_JOURS} jours`,
+    description: "Pour essayer, sans carte bancaire",
     priceMonthly: 0,
     priceAnnualTotal: 0,
     priceAnnual: 0,   // dérivé — voir PLANS, plus bas
@@ -180,9 +180,9 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
   // Pro n'aurait plus d'argument et ce palier le cannibaliserait.
   starter: {
     id: "starter",
-    label: "Starter",
+    label: "Essentiel",
     color: "#B0A07A",
-    description: "L’essentiel, à votre nom",
+    description: "Votre page, à votre nom",
     priceMonthly: 4.9,
     // 46,80 € l'année = 3,90 € par mois : 12 € d'économie, soit 2,4 mois (moisOfferts → 2).
     priceAnnualTotal: 46.8,
@@ -293,6 +293,19 @@ export const PLANS: Record<PlanId, Plan> = Object.fromEntries(
 ) as Record<PlanId, Plan>
 
 export const PLAN_LIST: Plan[] = PLAN_ORDER.map(id => PLANS[id])
+
+/**
+ * Nom d'une formule SUR LES GRILLES DE PRIX (29 déc. 2026, décision du
+ * propriétaire). La formule gratuite met la page en ligne
+ * DUREE_ESSAI_JOURS jours : sur une grille où l'on compare des prix, c'est un
+ * essai, et « Gratuit · 0 € » le cachait. Ailleurs (coquille, profil), le
+ * nom reste `label`.
+ */
+export function nomEnVitrine(p: Pick<Plan, "id" | "label">): string {
+  return p.id === "free" ? "Essai gratuit" : p.label
+}
+/** Ce qu'on lit sous « 0 € » sur la carte de l'essai. */
+export const DUREE_DE_L_ESSAI = `pendant ${DUREE_ESSAI_JOURS} jours`
 // `starter` est redevenu un palier à part entière (11 novembre 2026). Il avait
 // survécu ici comme alias d'Établissement, le temps que l'ancienne grille soit
 // retirée ; il reprend son rang propre, entre le gratuit et Établissement.

@@ -12,17 +12,13 @@ const APP = join(__dirname, "../app")
 const lire = (p: string) => readFileSync(join(APP, p), "utf8")
 
 describe("lib/plans.ts, source des noms", () => {
-  it("nomme quatre plans : Gratuit · Starter · Établissement · Multi-sites", () => {
-    expect(PLAN_ORDER.map(id => PLANS[id].label)).toEqual(["Gratuit", "Starter", "Établissement", "Multi-sites"])
+  it("nomme quatre plans : Gratuit · Essentiel · Établissement · Multi-sites", () => {
+    expect(PLAN_ORDER.map(id => PLANS[id].label)).toEqual(["Gratuit", "Essentiel", "Établissement", "Multi-sites"])
   })
 
-  // ⚠️ Le registre de ces noms n'est PAS homogène, et c'est une dette assumée,
-  // pas un oubli : « Starter » est un mot anglais posé entre deux noms français
-  // qui décrivent une situation de commerce — un établissement, plusieurs
-  // sites. Renommer les deux autres touche une vingtaine d'endroits, dont des
-  // tests, la FAQ, la description SEO et des gabarits d'impression où le mot
-  // est DESSINÉ sur le visuel exporté. C'est un lot à part, pas un détail à
-  // régler en passant.
+  // 29 déc. 2026 : « Starter », seul mot anglais de la grille, s'affiche
+  // désormais « Essentiel ». Seul le NOM AFFICHÉ change : l'identifiant
+  // `starter` reste la valeur stockée chez les abonnés et chez Stripe.
   it("chaque plan porte un nom, et deux plans n'en partagent pas", () => {
     const noms = PLAN_ORDER.map(id => PLANS[id].label)
     for (const n of noms) expect(n.trim().length, "un plan sans nom").toBeGreaterThan(0)
@@ -35,7 +31,7 @@ describe("lib/plans.ts, source des noms", () => {
     // entière : le replier donnerait à un client à 4,90 € ce qu'un client à
     // 12,90 € paie.
     expect(getPlan("starter").id).toBe("starter")
-    expect(getPlan("starter").label).toBe("Starter")
+    expect(getPlan("starter").label).toBe("Essentiel")
     expect(getPlan(undefined).label).toBe("Gratuit")
   })
 })

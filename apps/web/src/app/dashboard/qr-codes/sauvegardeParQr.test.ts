@@ -65,11 +65,11 @@ describe("droits du Studio : lus dans lib/plans", () => {
   it("gratuit : PNG oui, SVG et PDF non, avec la formule qui les ouvre", () => {
     expect(verrouDe("free", { type: "format", id: "png" })).toBeNull()
     expect(verrouDe("free", { type: "format", id: "svg" })?.nomDuPlan).toBe("Établissement")
-    expect(verrouDe("free", { type: "format", id: "png-t" })?.nomDuPlan).toBe("Starter")
+    expect(verrouDe("free", { type: "format", id: "png-t" })?.nomDuPlan).toBe("Essentiel")
     expect(verrouDe("pro", { type: "format", id: "pdf" })).toBeNull()
   })
   it("modules, coins et correction avancés : fermés en gratuit, ouverts dès Starter", () => {
-    expect(verrouDe("free", { type: "module", id: "neon" })?.phrase).toBe("Ce style de modules : inclus dès la formule Starter.")
+    expect(verrouDe("free", { type: "module", id: "neon" })?.phrase).toBe("Ce style de modules : inclus dès la formule Essentiel.")
     expect(verrouDe("free", { type: "module", id: "rounded" })).toBeNull()
     expect(verrouDe("free", { type: "coin", id: "diamond" })).not.toBeNull()
     expect(verrouDe("free", { type: "correction", id: "H" })).not.toBeNull()
@@ -84,7 +84,7 @@ describe("droits du Studio : lus dans lib/plans", () => {
 
 describe("la même règle côté serveur (/api/qr-style)", () => {
   it("refuse un réglage fermé NOUVEAU, avec la phrase de la formule", () => {
-    expect(refusDeFormule("free", { dotStyle: "pixel" })).toMatch(/formule Starter/)
+    expect(refusDeFormule("free", { dotStyle: "pixel" })).toMatch(/formule Essentiel/)
     expect(refusDeFormule("free", { ecc: "H" })).toMatch(/correction d'erreur H/)
     expect(refusDeFormule("free", { cornerStyle: "luxury" }, { cornerStyle: "square" })).not.toBeNull()
   })

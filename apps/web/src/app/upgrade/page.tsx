@@ -5,7 +5,7 @@ import { ButtonLink, Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/client"
 import { Check, ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, GROUPES_PERKS, type PlanId } from "@/lib/plans"
+import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, GROUPES_PERKS, type PlanId, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { fmtEuros, economieAnnuelle, remisePourcent, remiseMaxPourcent } from "@/lib/tarifs"
 import EnTeteSite from "@/components/EnTeteSite"
 import { perksAffichables } from "../promessesTenues"
@@ -70,7 +70,7 @@ const REMISE_MAX = remiseMaxPourcent(PLAN_LIST)
 
 const PLANS = PLAN_LIST.map(p => ({
   id: p.id,
-  name: p.label,
+  name: nomEnVitrine(p),
   price: { monthly: fmtPrice(p.priceMonthly), annual: fmtPrice(p.priceAnnual) },
   rawMonthly: p.priceMonthly,
   rawAnnual: p.priceAnnual,
@@ -286,7 +286,7 @@ export default function UpgradePage() {
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 4, margin: "18px 0 20px" }}>
                     <span style={{ color: "var(--ink)", fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{/* v903 : « Gratuit » répétait le nom de la formule juste au-dessus. */}{price + " €"}</span>
-                    <span style={{ color: MUTED, fontSize: 13 }}>/mois</span>
+                    <span style={{ color: MUTED, fontSize: 13 }}>{price === "0" ? DUREE_DE_L_ESSAI : "/mois"}</span>
                   </div>
 
                   {/* Le total annuel est écrit tel qu'il sera facturé (revue du 9 septembre). */}
@@ -330,7 +330,7 @@ export default function UpgradePage() {
 
                   {baisse[plan.id] && (
                     <p role="note" style={{ color: "var(--warning, #FBBF24)", fontSize: 12, lineHeight: 1.5, margin: "0 0 10px" }}>
-                      En passant à {plan.name} : {baisse[plan.id]}
+                      En passant à {plan.id === "free" ? "la formule gratuite" : plan.name} : {baisse[plan.id]}
                     </p>
                   )}
                   {planInconnu ? (

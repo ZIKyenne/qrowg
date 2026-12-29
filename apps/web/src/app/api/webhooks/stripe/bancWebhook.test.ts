@@ -446,7 +446,7 @@ describe("changer de formule depuis le portail Stripe", () => {
     expect(abo()[0]).toMatchObject({ plan: "starter", stripe_price_id: "price_starter_banc" })
     expect(banc.base.qr_codes.map(q => q.status)).toEqual(["active", "active", "active", "paused"])  // Starter : 3 pages
     expect(banc.base.qr_codes[3].paused_reason).toBe("quota")
-    expect(sujets()).toEqual(["Une de vos pages est en pause", expect.stringMatching(/est maintenant Starter/)])
+    expect(sujets()).toEqual(["Une de vos pages est en pause", expect.stringMatching(/est maintenant Essentiel/)])
     await recevoir(e)
     expect(sujets()).toHaveLength(2)
   })
