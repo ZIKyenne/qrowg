@@ -81,7 +81,7 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15.5, fontWeight: 700, letterSpacing: "-.01em", color: T1 }}>
           <span aria-hidden style={{ flex: "none", width: 15, height: 15, background: GOLD_DEEP, clipPath: "path(evenodd, 'M1 11.2 L4.6 6.4 L7.4 8.6 L12.4 1.8 L13.4 2.8 L7.6 10.8 L4.8 8.6 L2 12.6 Z M0.6 0.8 L2 0.8 L2 13.2 L0.6 13.2 Z')" }} />
-          Scans &amp; vues <span style={{ color: T3, fontWeight: 500 }}>— {rangeLabel}</span>
+          Scans et vues <span style={{ color: T3, fontWeight: 500 }}>— {rangeLabel}</span>
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button type="button" className="stat-cible" aria-pressed={showScans} onClick={() => setShowScans(v => !v)}

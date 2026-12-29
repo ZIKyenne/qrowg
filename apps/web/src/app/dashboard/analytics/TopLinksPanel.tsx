@@ -34,9 +34,9 @@ interface Props {
 
 // ── Config ────────────────────────────────────────────────────────────────────
 const PERIOD_OPTIONS = [
-  { label: "7j",  value: 7  },
-  { label: "30j", value: 30 },
-  { label: "90j", value: 90 },
+  { label: "7\u00a0j",  value: 7  },
+  { label: "30\u00a0j", value: 30 },
+  { label: "90\u00a0j", value: 90 },
 ]
 
 const SORT_OPTIONS = [

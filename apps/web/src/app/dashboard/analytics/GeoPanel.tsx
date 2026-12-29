@@ -40,7 +40,7 @@ const getName = (code: string | null) =>
 
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
 
-const PERIODS = [{ v: 7, l: "7j" }, { v: 30, l: "30j" }, { v: 90, l: "90j" }]
+const PERIODS = [{ v: 7, l: "7\u00a0j" }, { v: 30, l: "30\u00a0j" }, { v: 90, l: "90\u00a0j" }]
 const MODES   = [{ v: "table", l: "Tableau" }, { v: "map", l: "Carte" }]
 
 const G     = "var(--accent)"

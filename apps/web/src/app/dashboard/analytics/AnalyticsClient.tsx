@@ -278,7 +278,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           <div role="group" aria-label="Période" style={{ display: "flex", gap: 8, background: "var(--field)", border: "1px solid var(--line)", borderRadius: 10, padding: 3 }}>
             {PERIODES_JOURS.map(d => (
               <button key={d} type="button" className="stat-cible" aria-pressed={period === d} onClick={() => setPeriod(d)}
-                style={{ minHeight: 32, padding: "0 13px", borderRadius: 7, border: `1px solid ${period === d ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", fontSize: 13, fontWeight: period === d ? 600 : 500, background: period === d ? "var(--surface-2)" : "transparent", color: period === d ? "var(--ink)" : MUTED, boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none" }}>{d}j</button>
+                style={{ minHeight: 32, padding: "0 13px", borderRadius: 7, border: `1px solid ${period === d ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", fontSize: 13, fontWeight: period === d ? 600 : 500, background: period === d ? "var(--surface-2)" : "transparent", color: period === d ? "var(--ink)" : MUTED, boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none" }}>{d}&nbsp;j</button>
             ))}
           </div>
           </>} />
