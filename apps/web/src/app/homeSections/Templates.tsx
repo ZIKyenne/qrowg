@@ -240,7 +240,7 @@ function TemplateCard({ tpl, i, visible }: { tpl: typeof TEMPLATE_DATA[number]; 
           minHeight: 40, padding: "0 4px", margin: "-12px -4px",
           transition: "color 0.2s",
         }}>
-          Utiliser <span style={{ fontSize: 13 }}>→</span>
+          Utiliser ce modèle
         </a>
       </div>
     </div>
