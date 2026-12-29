@@ -25,6 +25,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
   // et dans la recherche ; deux lignes par carte faisaient lire deux fois la même idée.
   return (
     <div
+      className={mobile ? undefined : "blc-calme"}
       data-block-card={item.type}
       data-premium={item.isPremium ? "1" : "0"}
       onMouseEnter={mobile ? undefined : e => { e.currentTarget.style.background = BUILDER_UI.surface.cardHover; e.currentTarget.style.borderColor = BUILDER_UI.border.accentSoft }}
@@ -66,6 +67,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
       <button
         type="button"
         data-fav={item.type}
+        className={item.isFavorite ? undefined : "blc-sec"}
         onClick={() => onToggleFavorite(item.type)}
         aria-pressed={item.isFavorite}
         aria-label={item.isFavorite ? `Retirer ${item.title} des favoris` : `Ajouter ${item.title} aux favoris`}
@@ -84,6 +86,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
         <button
           type="button"
           data-detail={item.type}
+          className="blc-sec"
           onClick={() => onOpenDetail(item.type)}
           aria-label={`Voir les détails du bloc ${item.title}`}
           title="Détails"

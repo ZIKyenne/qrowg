@@ -135,5 +135,10 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]
   },
+  // « /pricing » est l'adresse qu'on tape de soi-même pour voir les prix : elle
+  // rendait une page introuvable. Les tarifs vivent sur l'accueil.
+  async redirects() {
+    return [{ source: "/pricing", destination: "/#pricing", permanent: true }]
+  },
 }
 export default nextConfig

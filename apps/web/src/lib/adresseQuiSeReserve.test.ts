@@ -80,7 +80,7 @@ describe("garde de classe : la liste est le reflet du dossier `app/`", () => {
     }
   })
 
-  it("les huit réservées à la main ne sont pas des routes — elles ont leur raison", () => {
+  it("les neuf réservées à la main ne sont pas des routes — elles ont leur raison", () => {
     const reels = new Set(segmentsDuProduit())
     for (const m of RESERVES_A_LA_MAIN)
       expect(reels.has(m), `${m} n'est pas un segment de premier niveau`).toBe(false)

@@ -1838,3 +1838,10 @@ a:hover { opacity: 1; }
 /* En-têtes alignés à gauche (8 septembre) : la recherche et les filtres de
    Modèles suivent le titre au lieu de se centrer sous lui. */
 .dat-search, .dat-rail { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* Bibliothèque de blocs (29 déc.) : sur ordinateur, l'étoile non choisie et « Détails »
+   n'apparaissent qu'au survol ou au focus de la carte — quarante petites icônes au
+   repos brouillaient la grille. Une étoile choisie reste visible. */
+.blc-calme .blc-sec { opacity: 0; transition: opacity .15s ease; }
+.blc-calme:hover .blc-sec, .blc-calme:focus-within .blc-sec { opacity: 1; }
+@media (hover: none) { .blc-calme .blc-sec { opacity: 1; } }
