@@ -1,4 +1,5 @@
 "use client"
+import { IconeTrait } from "../../views/IconeTrait"
 import { trustBadgeViewModel } from "../../models/trustBadge"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import type { EditorAdapterProps } from "../../renderTypes"
@@ -13,7 +14,7 @@ export function EditorTrustBadge({ content, ctx }: EditorAdapterProps) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
         {!visible ? <BlockEmptyState icon="🏆" label="Ajoutez un badge de confiance" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /> : items.map((b, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 7, background: `${A}14`, border: `1px solid ${A}33`, borderRadius: 20, padding: "7px 14px" }}>
-            {b.icon && <span style={{ color: A, fontSize: 14, fontWeight: 700 }}>{b.icon}</span>}
+            {b.icon && <IconeTrait emoji={b.icon} taille={15} couleur={A} />}
             <span style={{ color: text, fontSize: 12, fontWeight: 600 }}>{b.label}</span>
           </div>
         ))}

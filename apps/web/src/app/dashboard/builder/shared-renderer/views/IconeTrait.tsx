@@ -4,13 +4,16 @@
 // ceux qu'on reconnaît deviennent une icône sobre, dans la couleur du texte voisin ;
 // un émoji inconnu reste affiché tel quel (on ne perd jamais un choix).
 import { createElement, type CSSProperties } from "react"
-import { CalendarDays, Clock, Coffee, CreditCard, Globe, Link2, Mail, MapPin, MessageCircle, Phone, ShoppingBag, Ticket } from "lucide-react"
+import { Award, CalendarDays, CircleCheck, Clock, Coffee, CreditCard, Gift, Globe, Heart, Leaf, Link2, Lock, Mail, MapPin, MessageCircle, Package, Phone, ShieldCheck, ShoppingBag, Star, Ticket, Trophy, Truck } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 const ICONES: Record<string, LucideIcon> = {
   "📞": Phone, "☎️": Phone, "✉️": Mail, "📧": Mail, "💬": MessageCircle,
   "📍": MapPin, "🕐": Clock, "☕": Coffee, "🛒": ShoppingBag, "📅": CalendarDays,
   "💳": CreditCard, "🌐": Globe, "🔗": Link2, "🎟️": Ticket, "🎫": Ticket,
+  // 29 déc. : les badges de garantie et de réassurance (✅ Certifié, 🏆 Élu…).
+  "✅": CircleCheck, "✔️": CircleCheck, "✓": CircleCheck, "🏆": Trophy, "🥇": Award, "🏅": Award, "⭐": Star, "🌟": Star,
+  "🔒": Lock, "🛡️": ShieldCheck, "🚚": Truck, "📦": Package, "🌱": Leaf, "🌿": Leaf, "🎁": Gift, "❤️": Heart,
 }
 
 export function iconeConnue(emoji: unknown): boolean {

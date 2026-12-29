@@ -1,4 +1,5 @@
 "use client"
+import { IconeTrait } from "../../views/IconeTrait"
 import { trustBadgeViewModel } from "../../models/trustBadge"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
@@ -14,7 +15,7 @@ export function PublicTrustBadge({ content, ctx }: PublicAdapterProps) {
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: 9, justifyContent: "center" }}>
         {items.map((b, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 8, background: `${A}14`, border: `1px solid ${A}33`, borderRadius: 20, padding: "8px 15px" }}>
-            {b.icon && <span style={{ color: A, fontSize: 15, fontWeight: 700 }}>{b.icon}</span>}
+            {b.icon && <IconeTrait emoji={b.icon} taille={16} couleur={A} />}
             <span style={{ color: TEXT, fontSize: 13, fontWeight: 600, fontFamily: FONT_B }}>{b.label}</span>
           </li>
         ))}
