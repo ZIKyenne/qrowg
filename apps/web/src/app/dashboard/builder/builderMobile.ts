@@ -25,7 +25,7 @@ export const MOBILE_BOTTOM_NAV: MobileNavItem[] = [
   { id: "edit", label: "Modifier", icon: "✏️" },
   { id: "style", label: "Style", icon: "🎨" },
   { id: "preview", label: "Aperçu", icon: "👁️" },
-  { id: "publish", label: "Publier", icon: "🚀" },
+  { id: "publish", label: "Publier", icon: "📤" },
 ]
 
 // Onglets ouvrant une bottom sheet (preview = mode plein écran, pas une sheet).
