@@ -199,7 +199,7 @@ function CropEditor({ content, set, onClose }: { content: Record<string, any>; s
           <button onClick={() => quick(0)} style={miniBtn}>Haut</button>
           <button onClick={() => quick(50)} style={miniBtn}>Centre</button>
           <button onClick={() => quick(100)} style={miniBtn}>Bas</button>
-          <button onClick={reset} style={{ ...miniBtn, color: MUTED }}>Reset</button>
+          <button onClick={reset} style={{ ...miniBtn, color: MUTED }}>Réinitialiser</button>
         </div>
         <button onClick={onClose} className="da-btn-primary da-btn-primary--sm" style={{ marginTop: 14, width: "100%", justifyContent: "center" }}><span>Terminé</span></button>
       </div>

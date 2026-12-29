@@ -1498,7 +1498,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {saving ? (
                 <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
                   <input autoFocus value={saveName} onChange={e => setSaveName(e.target.value)} onKeyDown={e => { if (e.key === "Enter") saveCurrent(); if (e.key === "Escape") { setSaving(false); setSaveName("") } }} placeholder="Nom du modèle…" style={{ ...inputStyle, height: 40, width: 160 }} />
-                  <button onClick={saveCurrent} style={{ ...chipStyle(true), minHeight: 40 }}>OK</button>
+                  <button onClick={saveCurrent} style={{ ...chipStyle(true), minHeight: 40 }}>Enregistrer</button>
                   <button onClick={() => { setSaving(false); setSaveName("") }} aria-label="Annuler" style={{ ...chipStyle(false), minHeight: 40, padding: "0 12px" }}>×</button>
                 </span>
               ) : (
