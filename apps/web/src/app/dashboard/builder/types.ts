@@ -266,7 +266,7 @@ export function avatarBgStyle(kind: string | undefined, c1: string, c2: string):
 export function avatarDecoStyle(shape: string | undefined, borderKind: string | undefined, shadowKind: string | undefined, accent: string): Record<string, string> {
   const clip = isClipShape(shape)
   // 1) Contour + lueur
-  let border = clip ? "" : `3px solid ${accent}55`, glowColor = `${accent}30`, glowPx = 9
+  let border = clip ? "" : `2px solid ${accent}40`, glowColor = "", glowPx = 9 // 29 déc. : sans choix, ni lueur ni contour épais
   switch (borderKind) {
     case "aucun":    border = "none"; glowColor = ""; break
     case "or":       border = clip ? "" : "3px solid #D4AF37"; glowColor = "rgba(212,175,55,0.45)"; glowPx = 10; break

@@ -7,6 +7,7 @@
 //    quand meme le cadre et ses deux champs vides ;
 //  • l'avatar de l'apercu etait un <img> brut — l'auteur telechargeait sa photo
 //    en pleine taille pour une vignette, a chaque ouverture.
+import { encreSur } from "../../../couleurLisible"
 import { profil, initialeProfil } from "../../models/profilEtTexte"
 import { sharedImageModel } from "../../models/sharedImage"
 import { avatarShapeStyle, avatarDecoStyle, avatarBgStyle, profileBadgeStyle } from "../../../types"
@@ -32,7 +33,7 @@ function Vue({ u, c, accent, Texte }: { u: UnifiedCtx; c: Record<string, any>; a
         ? (u.mode === "public"
           ? <PublicSharedImage model={photo} width={192} height={192} sizes="96px" style={styleImg} />
           : <EditorSharedImage model={photo} width={192} height={192} sizes="96px" style={styleImg} />)
-        : <div aria-hidden style={{ width: cote, height: cote, ...forme, ...deco, ...fond, margin: `0 auto ${sz(u, 14)}px`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 38), fontWeight: 700, color: "#080808", fontFamily: u.FONT_D }}>{initialeProfil(p.nom)}</div>)}
+        : <div aria-hidden style={{ width: cote, height: cote, ...forme, ...deco, ...fond, margin: `0 auto ${sz(u, 14)}px`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 38), fontWeight: 700, color: encreSur(u.G), fontFamily: u.FONT_D }}>{initialeProfil(p.nom)}</div>)}
       {p.nom && (u.titrePrincipal
         ? <h1 style={{ color: u.TEXT, fontSize: sz(u, 26), fontWeight: 700, margin: `0 0 ${sz(u, 5)}px`, fontFamily: u.FONT_D }}>{p.nom}</h1>
         : <Texte valeur={p.nom} cle="name" balise="p" placeholder="Votre nom (masqué si vide)"
