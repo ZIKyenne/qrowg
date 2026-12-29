@@ -12,7 +12,7 @@ import CarteALaCreation from "@/components/CarteALaCreation"
 import type { SectionLue } from "../builder/shared-renderer/models/lectureDeCarte"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { useCallback, useMemo, useRef, useState, useEffect } from "react"
-import { X, ArrowRight, ArrowLeft, Check, Eye, EyeOff, Trash2, SkipForward } from "lucide-react"
+import { X, ArrowRight, ArrowLeft, Check, Eye, EyeOff, Trash2 } from "lucide-react"
 import { type Block, type PageTheme } from "../builder/types"
 import { BLOCK_DEFS } from "../builder/blockDefs"
 import {
@@ -339,7 +339,7 @@ export default function TemplateWizardModal({
                   ? <button type="button" onClick={() => setIdx(idx - 1)} style={lienPied}><ArrowLeft size={13} /> Précédent</button>
                   : <span />}
                 <button type="button" onClick={startReview} style={lienPied}>Aller au récapitulatif</button>
-                <button type="button" onClick={() => goNext(false)} style={lienPied}>Passer <SkipForward size={13} /></button>
+                <button type="button" onClick={() => goNext(false)} style={lienPied}>Passer cette question</button>
               </div>
             </div>
           )}
