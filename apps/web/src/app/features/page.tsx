@@ -269,7 +269,7 @@ export default function FeaturesPage() {
             <div className="feat-2col">
               <div>
                 <SectionHeader
-                  title="Créez votre page en quelques minutes"
+                  title="Composez votre page bloc par bloc"
                   sub="Ajoutez des blocs, réorganisez-les et voyez le résultat sur téléphone pendant que vous composez."
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
