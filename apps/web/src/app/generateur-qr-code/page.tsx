@@ -140,12 +140,11 @@ export default async function GeneratorPage() {
 
         {/* Maillage : usages */}
         <section>
+          <p style={{ textAlign: "center", color: "var(--muted)", fontSize: 14, margin: "0 0 28px" }}>Autres outils : <a href="/generateur-qr-code-wifi" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>QR code Wi-Fi</a> · <a href="/outils/testeur-qr-code" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>tester un QR code avant l&apos;impression</a></p>
           <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 650, textAlign: "center", margin: "0 0 14px" }}>QR codes par usage</h2>
-          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/generateur-qr-code-wifi" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="wifi" taille={15} />}>Besoin d'un QR code Wi-Fi ? Utilisez le générateur Wi-Fi dédié →</ButtonLink></p>
-          <p style={{ textAlign: "center", margin: "0 0 14px" }}><ButtonLink href="/outils/testeur-qr-code" variant="secondary" size="sm" className="cta-souple" leftIcon={<Icone nom="recherche" taille={15} />}>Avant d&apos;imprimer : testez votre QR code (contraste, marge, définition) →</ButtonLink></p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {usages.map(v => (
-              <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--accent)" /> {v.eyebrow}</ButtonLink>
+              <ButtonLink key={v.slug} href={`/qr-code/${v.slug}`} variant="ghost" size="sm"><Icone nom={v.emoji} taille={16} couleur="var(--muted)" /> {v.eyebrow}</ButtonLink>
             ))}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages →</ButtonLink>
           </div>
