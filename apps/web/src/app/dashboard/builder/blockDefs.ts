@@ -1128,7 +1128,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "━", color: "#C9A84C", category: "layout",
     defaultContent: { title: "MES SERVICES", style: "lines" },
     fields: [
-      { key: "title", label: "Titre", type: "text", placeholder: "MES SERVICES" },
+      { key: "title", label: "Titre", type: "text", placeholder: "Mes services" },
       { key: "style", label: "Style", type: "select", options: ["lines", "dots", "gradient", "minimal", "badge"] },
       { key: "color", label: "Couleur", type: "color" },
     ],
@@ -2544,7 +2544,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "🧱", color: "#C9A84C", category: "freeform",
     defaultContent: { align: "Centre", pad: "Normal", radius: "Arrondi", bg_type: "Carte" },
     fields: [
-      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "NOTRE MAISON", maxRecommended: 30, suggestions: ["NOTRE MAISON", "DEPUIS 1998", "NOUVEAUTÉ", "SUR RÉSERVATION"] },
+      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "Notre maison", maxRecommended: 30, suggestions: ["NOTRE MAISON", "DEPUIS 1998", "NOUVEAUTÉ", "SUR RÉSERVATION"] },
       { key: "title", label: "Titre", type: "text", placeholder: "Une cuisine de saison", maxRecommended: 60 },
       { key: "subtitle", label: "Sous-titre", type: "text", placeholder: "Produits frais, carte renouvelée chaque mois", maxRecommended: 90 },
       { key: "text", label: "Texte", type: "textarea", placeholder: "Racontez ce qui vous distingue en quelques lignes." },
@@ -2604,7 +2604,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     defaultContent: { height: "260", position: "Bas", align: "Gauche", overlay: "62", radius: "Arrondi" },
     fields: [
       { key: "image", label: "Image de fond", type: "image", cropAspect: "wide" },
-      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "LA MAISON" },
+      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "La maison" },
       { key: "title", label: "Titre", type: "text", placeholder: "Bienvenue chez nous", maxRecommended: 50 },
       { key: "subtitle", label: "Sous-titre", type: "text", placeholder: "Ouvert du mardi au samedi" },
       { key: "cta_label", label: "Bouton", type: "text", placeholder: "Réserver une table" },
@@ -3064,7 +3064,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "image", label: "Image", type: "image" },
       { key: "emoji", label: "Icône (si pas d'image)", type: "text", placeholder: "📖" },
       { key: "layout", label: "Format", type: "select", options: ["Vignette", "Couverture"] },
-      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "LA CARTE" },
+      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "La carte" },
       { key: "title", label: "Titre", type: "text", placeholder: "Voir le menu du soir" },
       { key: "text", label: "Description", type: "text", placeholder: "Mis à jour chaque semaine" },
       { key: "url", label: "Lien", type: "url", placeholder: "https://..." },
