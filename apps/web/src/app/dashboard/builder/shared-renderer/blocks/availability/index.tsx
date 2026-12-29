@@ -4,6 +4,7 @@
 // le message etait saisi annoncait donc au visiteur que le commercant EST
 // disponible — une affirmation que personne n'avait faite. Meme famille que les
 // horaires inventes du contenu par defaut.
+import { encreSur } from "../../../couleurLisible"
 import { disponibilite } from "../../models/informationsEtAnnonces"
 import { PublicCtaLink, EditorCtaShell } from "../../primitives/BlockCtaLink"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -11,7 +12,7 @@ import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, typ
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const d = disponibilite(c)!
-  const styleCta = { display: "block", background: `linear-gradient(90deg,${u.G},${u.G}cc)`, borderRadius: 10, padding: `${sz(u, 11)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 700, color: "#080808", textDecoration: "none", fontFamily: u.FONT_B }
+  const styleCta = { display: "block", background: u.G, borderRadius: 10, padding: `${sz(u, 11)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 700, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B }
   return (
     <div style={{ padding: `${sz(u, 8)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: d.fond, border: `1px solid ${d.bordure}`, borderRadius: 14, padding: `${sz(u, 14)}px ${sz(u, 16)}px` }}>

@@ -5,6 +5,7 @@
 //    180 px avec son degrade sur un bloc que la page ne publie pas ;
 //  · il rendait un <img> brut pour l'image de fond — une photo de banniere en
 //    pleine taille, sur le telephone de l'auteur, a chaque ouverture du canvas.
+import { encreSur } from "../../../couleurLisible"
 import { hero } from "../../models/structurePage"
 import { sharedImageModel } from "../../models/sharedImage"
 import { PublicSharedImage } from "../../primitives/PublicImage"
@@ -22,7 +23,7 @@ function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: 
   const alignement = h.aGauche ? "flex-start" : "center"
   const texteAligne = h.aGauche ? ("left" as const) : ("center" as const)
   const styles = [
-    { background: `linear-gradient(90deg,${u.G},${u.G}cc)`, color: "#080808", fontWeight: 700 },
+    { background: u.G, color: encreSur(u.G), fontWeight: 700 },
     { background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", fontWeight: 600 },
   ]
   return (

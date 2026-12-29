@@ -2,13 +2,14 @@
 // vcard — « Ajouter à mes contacts » : un fichier .vcf construit sur place.
 // Le lien est un `data:` téléchargé, pas une destination : il ne passe pas par
 // SmartCta (qui juge les adresses de navigation) mais il n'existe qu'en ligne.
+import { encreSur } from "../../../couleurLisible"
 import { ficheContact } from "../../models/actionsExternes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { User } from "lucide-react"
 
 function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof ficheContact>> }) {
-  const bouton = { display: "block", background: `linear-gradient(90deg,${u.G},${u.G}cc)`, borderRadius: sz(u, 9), padding: sz(u, 12), minHeight: 44, boxSizing: "border-box", textAlign: "center", fontSize: sz(u, 13), fontWeight: 700, color: "#080808", textDecoration: "none", fontFamily: u.FONT_B } as const
+  const bouton = { display: "block", background: u.G, borderRadius: sz(u, 9), padding: sz(u, 12), minHeight: 44, boxSizing: "border-box", textAlign: "center", fontSize: sz(u, 13), fontWeight: 700, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B } as const
   return (
     <div style={{ padding: `${sz(u, 6)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: `${u.G}08`, border: `1.5px solid ${u.G}25`, borderRadius: sz(u, 13), padding: `${sz(u, 13)}px ${sz(u, 15)}px` }}>

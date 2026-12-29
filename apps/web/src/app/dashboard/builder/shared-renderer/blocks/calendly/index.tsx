@@ -1,5 +1,6 @@
 "use client"
 // calendly — Une carte « réserver un créneau » vers l'agenda en ligne.
+import { encreSur } from "../../../couleurLisible"
 import { agendaEnLigne } from "../../models/actionsExternes"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -20,7 +21,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof agendaE
           </div>
         )}
         <SmartCta u={u} href={m.href} label="Réserver un créneau"
-          style={{ display: "block", background: `linear-gradient(90deg,${u.G},${u.G}cc)`, color: "#080808", textAlign: "center", padding: sz(u, 13), borderRadius: sz(u, 9), textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }} />
+          style={{ display: "block", background: u.G, color: encreSur(u.G), textAlign: "center", padding: sz(u, 13), borderRadius: sz(u, 9), textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }} />
       </div>
     </div>
   )

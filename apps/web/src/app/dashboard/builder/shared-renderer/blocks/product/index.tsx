@@ -5,6 +5,7 @@
 //    page n'affiche rien ;
 //  · l'apercu n'affichait PAS la description. Un champ que le commercant
 //    remplit, que le visiteur lit, et que l'auteur ne voyait jamais.
+import { encreSur } from "../../../couleurLisible"
 import { produit } from "../../models/produitsEtTarifs"
 import { PhotoProduit, LignePrix, EtatStock, BoutonAchat, CadreProduit } from "../../views/CarteProduit"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -12,7 +13,7 @@ import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, typ
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const p = produit(c)!
-  const bouton = { display: "block", background: `linear-gradient(90deg,${u.G},${u.G}cc)`, color: "#080808", textAlign: "center" as const, padding: `${sz(u, 12)}px`, borderRadius: 9, textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }
+  const bouton = { display: "block", background: u.G, color: encreSur(u.G), textAlign: "center" as const, padding: `${sz(u, 12)}px`, borderRadius: 9, textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }
   return (
     <div style={{ padding: `${sz(u, 6)}px ${sz(u, 24)}px ${sz(u, 16)}px`, fontFamily: u.FONT_B }}>
       <CadreProduit u={u}>

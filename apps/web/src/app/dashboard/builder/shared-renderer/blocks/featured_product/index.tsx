@@ -4,6 +4,7 @@
 // faux prix, donc l'auteur voyait un pourcentage qui n'existait pas. Meme
 // famille que le « 1 240 » du compteur de scans, mais sur un chiffre
 // commercial — celui qui decide de l'achat.
+import { encreSur } from "../../../couleurLisible"
 import { produitVedette } from "../../models/produitsEtTarifs"
 import { PhotoProduit, LignePrix, EtatStock, BoutonAchat } from "../../views/CarteProduit"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -11,7 +12,7 @@ import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, typ
 
 function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: string }) {
   const p = produitVedette(c)!
-  const bouton = { display: "block", background: `linear-gradient(90deg,${u.G},${u.G}cc)`, borderRadius: 11, padding: `${sz(u, 13)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 800, color: "#080808", textDecoration: "none", fontFamily: u.FONT_B }
+  const bouton = { display: "block", background: u.G, borderRadius: 11, padding: `${sz(u, 13)}px`, textAlign: "center" as const, fontSize: sz(u, 14), fontWeight: 800, color: encreSur(u.G), textDecoration: "none", fontFamily: u.FONT_B }
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 14)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: `linear-gradient(135deg,${u.G}12,${accent}0a)`, border: `1.5px solid ${u.G}30`, borderRadius: 16, overflow: "hidden" }}>
