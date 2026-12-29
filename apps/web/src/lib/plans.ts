@@ -156,7 +156,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
       // supports imprimés sur six, pour qui en avait six (lot v82). La promesse
       // porte sur ce qu'elle peut tenir : le nombre de vues.
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
-      { text: "QR vers un lien illimités, sans limite de durée", included: true, preuve: "limits.qr", groupe: "QR codes" },
+      { text: "QR vers un lien illimités et permanents", included: true, preuve: "limits.qr", groupe: "QR codes" },
       { text: "1 QR modifiable après impression", included: true, preuve: "limits.dyn", groupe: "QR codes" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
       { text: "Statistiques des pages : jour, appareil, pays", included: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx", groupe: "Statistiques" },
