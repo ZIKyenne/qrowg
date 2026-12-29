@@ -67,7 +67,7 @@ export function landingJsonLd(faq: ReadonlyArray<{ q: string; a: string }>) {
           "Éditeur de page no-code (blocs à glisser-déposer)",
           "Modèles par métier",
           "QR code dynamique (destination modifiable après impression)",
-          "Personnalisation du QR (couleurs, modules, coins, logo)",
+          "Personnalisation du QR (couleurs, formes, logo)",
           "QR imprimables (atelier d'impression)",
           "Export PNG, JPG, PDF, SVG",
           "Statistiques : scans, vues, clics, sources, appareils",

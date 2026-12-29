@@ -47,7 +47,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "Votre page sans la mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
     { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
-    { text: "QR Studio complet : couleurs, modules, coins", ok: true, preuve: "caps.qrStudioAdvanced" },
+    { text: "QR Studio complet : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
     { text: "QR sans fond (PNG transparent)", ok: true, preuve: "caps.exportFormats" },
     { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
