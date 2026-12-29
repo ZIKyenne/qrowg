@@ -38,11 +38,12 @@ export function PiedDeSiteCourt({ liens }: { liens: LienDePied[] }) {
       <nav
         aria-label="Liens de bas de page"
         style={{
-          marginTop: 2, display: "flex", flexWrap: "wrap", rowGap: 8,
+          marginTop: 2, display: "flex", flexWrap: "wrap", rowGap: 0, columnGap: 8,
+          // v1211 : plus de point médian — en retour à la ligne il restait seul en fin de ligne.
           justifyContent: "center", alignItems: "center",
         }}
       >
-        {liens.map((l, i) => (
+        {liens.map(l => (
           <span key={l.href} style={{ display: "inline-flex", alignItems: "center" }}>
             <Link
               href={l.href}
@@ -57,11 +58,6 @@ export function PiedDeSiteCourt({ liens }: { liens: LienDePied[] }) {
             >
               {l.libelle}
             </Link>
-            {i < liens.length - 1 && (
-              // Le point médian ne fait que 4 px : seul, il collait deux cibles
-              // à 4 px l'une de l'autre (relevé mobile). Avec ses marges, 12.
-              <span aria-hidden="true" style={{ opacity: 0.4, margin: "0 4px" }}>·</span>
-            )}
           </span>
         ))}
       </nav>
