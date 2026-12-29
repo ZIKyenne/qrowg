@@ -12,7 +12,7 @@ import CarteALaCreation from "@/components/CarteALaCreation"
 import type { SectionLue } from "../builder/shared-renderer/models/lectureDeCarte"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { useCallback, useMemo, useRef, useState, useEffect } from "react"
-import { X, ArrowRight, ArrowLeft, Check, Eye, EyeOff, Trash2, SkipForward, Sparkles } from "lucide-react"
+import { X, ArrowRight, ArrowLeft, Check, Eye, EyeOff, Trash2, SkipForward } from "lucide-react"
 import { type Block, type PageTheme } from "../builder/types"
 import { BLOCK_DEFS } from "../builder/blockDefs"
 import {

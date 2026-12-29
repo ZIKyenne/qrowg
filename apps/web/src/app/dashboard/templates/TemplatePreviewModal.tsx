@@ -3,7 +3,7 @@
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { Icone, ICONES } from "@/components/ui/Icone"
 import { Suspense, useEffect, useRef } from "react"
-import { X, ArrowRight, Lock, Check, Layers, Clock, Sparkles } from "lucide-react"
+import { X, ArrowRight, Lock, Check, Layers, Clock } from "lucide-react"
 import { type Block, type PageTheme } from "../builder/types"
 import { useCatalogueDesBlocs } from "./defsALaDemande"
 import { resolvePublicBlock } from "../builder/shared-renderer/publicRegistry"

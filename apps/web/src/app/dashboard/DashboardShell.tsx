@@ -6,7 +6,7 @@ import { useCallback, useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  QrCode, ChevronRight, Printer, Sparkles, FilePlus, Megaphone, Link2, LayoutTemplate, Image as ImageIcon,
+  QrCode, ChevronRight, Printer, FilePlus, Megaphone, Link2, LayoutTemplate, Image as ImageIcon,
   LayoutDashboard, FileText, BarChart3, Settings, MessageSquare, Users, Globe,
   CornerUpRight, User, Menu, X, LogOut, CreditCard, Target,
 } from "lucide-react"

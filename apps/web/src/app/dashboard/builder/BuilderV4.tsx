@@ -4,7 +4,7 @@
   import PanneauGenerationIa from "./PanneauGenerationIa"
   import {
   X, ChevronUp, ChevronDown, Trash2, Eye, Plus, Check, Search, Copy, EyeOff, ExternalLink,
-  MoreHorizontal, Sparkles, Pencil, Palette, Lightbulb, Star,
+  MoreHorizontal, Pencil, Palette, Lightbulb, Star,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
   } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"

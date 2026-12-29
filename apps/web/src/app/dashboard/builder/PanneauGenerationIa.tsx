@@ -11,7 +11,6 @@
 //    description puis apprenait le refus.
 
 import { useState } from "react"
-import { Sparkles } from "lucide-react"
 import { GENERATION_IA_ACTIVE, etatGenerationIa } from "@/lib/generationIa"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MUTED } from "./builderConstants"
@@ -75,7 +74,7 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
         className="da-btn-primary da-btn-primary--sm" style={{ flexShrink: 0, alignSelf: "stretch", minHeight: isMobile ? 48 : undefined, minWidth: isMobile ? undefined : 120, justifyContent: "center" }}>
         {aiGenLoading
           ? <><span style={{ width: 13, height: 13, border: "2px solid currentColor", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.7s linear infinite" }} /> Génération…</>
-          : <><Sparkles size={14} /> Générer ma page</>}
+          : "Générer ma page"}
       </button>
     </div>
     {aiGenError && (aiGenSoon || aiGenUpgrade
