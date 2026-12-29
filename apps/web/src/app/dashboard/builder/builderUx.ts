@@ -152,7 +152,7 @@ export interface SettingsSection {
 
 export const SETTINGS_SECTIONS: SettingsSection[] = [
   { id: "content",      label: "Contenu",      hint: "Textes, images, liens", advancedOnly: false },
-  { id: "design",       label: "Design",       hint: "Couleurs, fond, bordure", advancedOnly: false },
+  { id: "design",       label: "Apparence",    hint: "Couleurs, fond, bordure", advancedOnly: false },
   { id: "layout",       label: "Disposition",  hint: "Alignement, largeur, espacement", advancedOnly: false },
   { id: "interactions", label: "Interactions", hint: "Bouton d'action, lien, animation", advancedOnly: true },
   { id: "responsive",   label: "Mobile",       hint: "Ce qui s'affiche sur téléphone", advancedOnly: true },

@@ -107,7 +107,8 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
 
   const def = BLOCK_DEFS[block.type]
   const empty = isBlockEmpty(block)
-  const badges = blockStateBadges(block, { isPremium: props.isPremium, isEmpty: empty })
+  // « Visible » est l'état normal : l'afficher n'apprend rien, seuls les écarts se signalent.
+  const badges = blockStateBadges(block, { isPremium: props.isPremium, isEmpty: empty }).filter(b => b.id !== "visible")
   const pilot = isPilotBlock(block.type)
   const total = props.total ?? 1
   const index = props.index ?? 0
@@ -142,7 +143,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
           <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--ink)" }}><IconeDeBloc glyphe={def?.icon} taille={17} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{clearLabel(block.type)}</p>
-            <p style={{ margin: 0, fontSize: 11.5, color: MUTED }}>{mode === "advanced" ? `${nomDeCategorie(def?.category)} · ${block.type}` : nomDeCategorie(def?.category)}</p>
+            <p style={{ margin: 0, fontSize: 11.5, color: MUTED }}>{nomDeCategorie(def?.category)}</p>
           </div>
           {onRequestClose && (
             <button type="button" onClick={onRequestClose} aria-label="Fermer les réglages"
