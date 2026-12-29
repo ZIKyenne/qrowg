@@ -39,9 +39,10 @@ function modifieeIlYA(iso: string | null): string {
   if (!iso) return ""
   const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000)
   if (!Number.isFinite(s) || s < 0) return ""
-  if (s < 3600) return "modifiée à l'instant"
+  if (s < 60) return "modifiée à l'instant"
+  if (s < 3600) return `modifiée il y a ${Math.floor(s / 60)} min`
   if (s < 86400) return `modifiée il y a ${Math.floor(s / 3600)} h`
-  if (s < 2592000) return `modifiée il y a ${Math.floor(s / 86400)} j`
+  if (s < 2592000) { const j = Math.floor(s / 86400); return `modifiée il y a ${j} jour${j > 1 ? "s" : ""}` }
   return `modifiée il y a ${Math.floor(s / 2592000)} mois`
 }
 
