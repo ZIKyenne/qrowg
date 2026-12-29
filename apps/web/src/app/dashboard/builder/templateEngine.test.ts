@@ -234,7 +234,7 @@ describe("restyle universel de galerie (T3.b étendu — 34 cartes)", () => {
     expect(nativeGalleryStyleKey(BESPOKE)).toBe(NATIVE_STYLE_KEY)
     const choices = galleryStyleChoices(BESPOKE)
     expect(choices[0].key).toBe(NATIVE_STYLE_KEY)
-    expect(choices[0].label).toContain("original")
+    expect(choices[0].label).toBe("Style du modèle")
     expect(choices.length).toBe(TEMPLATE_STYLE_LIST.length + 1)
   })
   it("galleryComposeBlocks + __native = thème bespoke conservé, blocs identiques (zéro régression)", () => {

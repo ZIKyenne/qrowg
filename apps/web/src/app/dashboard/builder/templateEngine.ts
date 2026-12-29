@@ -177,7 +177,7 @@ export function galleryStyleChoices(
 ): { key: string; label: string; color: string }[] {
   const ambiances = TEMPLATE_STYLE_LIST.map(s => ({ key: s.key, label: s.label, color: s.theme.primary }))
   if (ambianceKeyOfTheme(currentTheme)) return ambiances // partagé : natif déjà présent
-  const label = currentTheme?.name ? `${currentTheme.name} (original)` : "Original"
+  const label = "Style du modèle"
   return [{ key: NATIVE_STYLE_KEY, label, color: currentTheme?.primary ?? "var(--accent)" }, ...ambiances]
 }
 

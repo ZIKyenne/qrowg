@@ -1,5 +1,6 @@
 "use client"
 
+import { iconeDuGlyphe } from "@/components/ui/IconeDeBloc"
 import { Reglage } from "@/components/ui/Reglage"
 import { Button } from "@/components/ui/Button"
 import { useState, useEffect, useRef, useMemo } from "react"
@@ -834,7 +835,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
           {/* `emoji` vaut parfois une CLÉ d'icône (« bar », « restaurant ») : elle s'affichait en toutes lettres. */}
-          <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 12, background: template.color + "18", border: "1px solid " + template.color + "35", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 700, color: "var(--ink)" }}>{/^[a-z_]+$/.test(String(template.emoji ?? "")) ? String(template.name ?? "?").charAt(0).toUpperCase() : template.emoji}</div>
+          <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "var(--ink)", flexShrink: 0 }}>{(() => { const I = iconeDuGlyphe(String(template.emoji ?? "")); return I ? <I size={20} strokeWidth={1.75} /> : String(template.name ?? "?").charAt(0).toUpperCase() })()}</div>
           <div style={{ flex: 1 }}>
             <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Créer une page depuis ce modèle</p>
             <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>Modèle « {template.name} » · {categorieLue(template.category)}</p>
@@ -886,7 +887,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
               background: styleOptions?.find(s => s.key === styleKey)?.color || "var(--accent)" }} />
             <span>Apparence</span>
             <span style={{ marginLeft: "auto", color: "#6f6656", fontWeight: 500 }}>
-              {lookOpen ? "Masquer" : (styleOptions?.find(s => s.key === styleKey)?.label || "Style d'origine")}
+              {lookOpen ? "Masquer" : (styleOptions?.find(s => s.key === styleKey)?.label || "Style du modèle")}
             </span>
             <span aria-hidden style={{ transform: lookOpen ? "rotate(180deg)" : "none", transition: "transform .18s", lineHeight: 1 }}>⌄</span>
           </button>
