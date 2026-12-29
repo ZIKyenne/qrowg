@@ -787,7 +787,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Horaires toujours justes", desc: "Ouvertures, fermetures annuelles, jours fériés. Un statut « ouvert / fermé » s'affiche en direct." },
       { title: "Commandes sur mesure", desc: "Un formulaire pour les gâteaux, buffets et pains spéciaux, avec date de retrait." },
       { title: "Avis Google", desc: "Un bouton dédié mène vos clients à votre fiche Google." },
-      { title: "Supports pour la vitrine", desc: "Sticker vitrine, panneau horaires, carte comptoir — prêts à imprimer avec votre QR." },
+      { title: "Supports pour la vitrine", desc: "Autocollant de vitrine, panneau horaires, carte comptoir — prêts à imprimer avec votre QR." },
     ],
     steps: [
       "Partez d'un modèle et renseignez vos horaires et vos spécialités.",
@@ -858,7 +858,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Demande de devis", desc: "Un formulaire avec véhicule, immatriculation, besoin et photos. Les demandes arrivent dans votre espace." },
       { title: "Prestations et tarifs", desc: "Vidange, freins, pneus, contrôle technique : ce que vous faites, à quel prix indicatif." },
       { title: "Horaires et itinéraire", desc: "Ouvertures, fermeture annuelle, lien direct vers l'itinéraire." },
-      { title: "Supports pour l'atelier", desc: "Sticker vitrine, carte de visite à glisser dans le véhicule, panneau horaires." },
+      { title: "Supports pour l'atelier", desc: "Autocollant de vitrine, carte de visite à glisser dans le véhicule, panneau horaires." },
     ],
     steps: [
       "Renseignez vos prestations, vos horaires et votre adresse.",

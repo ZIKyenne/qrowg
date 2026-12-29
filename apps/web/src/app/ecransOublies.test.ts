@@ -112,7 +112,7 @@ describe("l'atelier d'impression : la dispense couvrait tout le fichier", () => 
   })
   it("le champ de recherche des supports se touche", () => {
     // 34 → 36 en v396, puis le plancher du jeton (44) : relevé mobile du 9 déc.
-    expect(ps).toContain('placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)"')
+    expect(ps).toContain('placeholder="Chercher un support" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)"')
     expect(ps).not.toContain('gap: 9, padding: "10px 13px", borderRadius: 11, background: "var(--surface)"')
   })
   it("le métier se choisit à un seul endroit ; le lien retour fait 32 px", () => {

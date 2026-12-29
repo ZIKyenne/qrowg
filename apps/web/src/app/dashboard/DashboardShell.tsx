@@ -158,7 +158,7 @@ const CREATE_ACTIONS = [
   { href: "/dashboard/onboarding", icon: FilePlus, label: "Créer ma page", sub: "Guidé en quelques questions — le plus simple" },
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} designs par métier, à personnaliser` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone, fiche contact" },
-  { href: "/dashboard/print-studio", icon: Printer, label: "Un support à imprimer", sub: "Sticker de table, chevalet, affiche" },
+  { href: "/dashboard/print-studio", icon: Printer, label: "Un support à imprimer", sub: "Autocollant de table, chevalet, affiche" },
   { href: "/dashboard/assets", icon: ImageIcon, label: "Mes photos et logos", sub: "À importer une fois, réutilisables partout" },
 ]
 

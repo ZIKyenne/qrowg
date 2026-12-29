@@ -99,8 +99,8 @@ export const PRINT_SUPPORTS: PrintSupport[] = [
   { id: "a6",             label: "A6 · Carte postale", category: "flyer", ratio: 105 / 148, exportW: 1240, mm: 105, bleedMm: 3, safeMarginMm: 4, dpi: 300, shape: "rect", isScreen: false, hint: "Carte postale A6 (105 × 148 mm)" },
   { id: "us_letter",      label: "US Letter",      category: "affiche", ratio: 8.5 / 11,   exportW: 2550, mm: 216, bleedMm: 3, safeMarginMm: 6, dpi: 300, shape: "rect",   isScreen: false, hint: "Format US Letter (8,5 × 11 in)" },
   { id: "carte_portrait", label: "Carte portrait", category: "carte",   ratio: 55 / 85,    exportW: 650,  mm: 55,  bleedMm: 2, safeMarginMm: 3, dpi: 300, shape: "rect",   isScreen: false, hint: "Carte de visite portrait (55 × 85 mm)" },
-  { id: "sticker_square", label: "Sticker carré",  category: "sticker", ratio: 1,          exportW: 591,  mm: 50,  bleedMm: 2, safeMarginMm: 3, dpi: 300, shape: "square", isScreen: false, hint: "Autocollant carré (50 × 50 mm)" },
-  { id: "sticker_round",  label: "Sticker rond",   category: "sticker", ratio: 1,          exportW: 591,  mm: 50,  bleedMm: 2, safeMarginMm: 4, dpi: 300, shape: "round",  isScreen: false, hint: "Autocollant rond Ø 50 mm (zone utile ronde)" },
+  { id: "sticker_square", label: "Autocollant carré",  category: "sticker", ratio: 1,          exportW: 591,  mm: 50,  bleedMm: 2, safeMarginMm: 3, dpi: 300, shape: "square", isScreen: false, hint: "Autocollant carré (50 × 50 mm)" },
+  { id: "sticker_round",  label: "Autocollant rond",   category: "sticker", ratio: 1,          exportW: 591,  mm: 50,  bleedMm: 2, safeMarginMm: 4, dpi: 300, shape: "round",  isScreen: false, hint: "Autocollant rond Ø 50 mm (zone utile ronde)" },
   { id: "marque_page",    label: "Marque-page",    category: "signet",  ratio: 55 / 160,   exportW: 650,  mm: 55,  bleedMm: 2, safeMarginMm: 4, dpi: 300, shape: "rect",   isScreen: false, hint: "Marque-page (55 × 160 mm)" },
 ]
 

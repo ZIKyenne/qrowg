@@ -108,22 +108,22 @@ const CTA_BY_OBJECTIF: Record<string, string> = {
 const SUGGESTED: Record<string, { id: string; label: string; why: string }[]> = {
   "Restaurant": [
     { id: "i2", label: "Chevalet de table", why: "Sur chaque table, à hauteur de regard" },
-    { id: "i1", label: "Sticker de table", why: "Discret, se colle et ne bouge plus" },
+    { id: "i1", label: "Autocollant de table", why: "Discret, se colle et ne bouge plus" },
     { id: "i11", label: "Porte-menu A4", why: "À l'entrée ou sur le comptoir" },
   ],
-  "Bar":         [{ id: "i10", label: "Sous-bock", why: "Sous chaque verre" }, { id: "i2", label: "Chevalet de table", why: "Sur les tables hautes" }, { id: "i3", label: "Sticker vitrine", why: "Vu depuis la rue" }],
-  "Café":        [{ id: "i2", label: "Chevalet de table", why: "Sur chaque table" }, { id: "i1", label: "Sticker de table", why: "Ne s'envole pas en terrasse" }, { id: "i3", label: "Sticker vitrine", why: "Vu depuis la rue" }],
-  "Boulangerie": [{ id: "i3", label: "Sticker vitrine", why: "Vu depuis le trottoir" }, { id: "i16", label: "Panneau horaires", why: "Sur la porte" }, { id: "i6", label: "Carte de visite", why: "Glissée avec la commande" }],
-  "Food truck":  [{ id: "i3", label: "Sticker vitrine", why: "Sur le camion" }, { id: "i8", label: "Affiche A3", why: "Visible de loin dans la file" }, { id: "i6", label: "Carte de visite", why: "À glisser avec la commande" }],
-  "Coiffeur":    [{ id: "i13", label: "Carte de fidélité", why: "Le client la garde sur lui" }, { id: "i3", label: "Sticker vitrine", why: "Vu depuis la rue" }, { id: "i6", label: "Carte de visite", why: "Remise à l'encaissement" }],
+  "Bar":         [{ id: "i10", label: "Sous-bock", why: "Sous chaque verre" }, { id: "i2", label: "Chevalet de table", why: "Sur les tables hautes" }, { id: "i3", label: "Autocollant de vitrine", why: "Vu depuis la rue" }],
+  "Café":        [{ id: "i2", label: "Chevalet de table", why: "Sur chaque table" }, { id: "i1", label: "Autocollant de table", why: "Ne s'envole pas en terrasse" }, { id: "i3", label: "Autocollant de vitrine", why: "Vu depuis la rue" }],
+  "Boulangerie": [{ id: "i3", label: "Autocollant de vitrine", why: "Vu depuis le trottoir" }, { id: "i16", label: "Panneau horaires", why: "Sur la porte" }, { id: "i6", label: "Carte de visite", why: "Glissée avec la commande" }],
+  "Food truck":  [{ id: "i3", label: "Autocollant de vitrine", why: "Sur le camion" }, { id: "i8", label: "Affiche A3", why: "Visible de loin dans la file" }, { id: "i6", label: "Carte de visite", why: "À glisser avec la commande" }],
+  "Coiffeur":    [{ id: "i13", label: "Carte de fidélité", why: "Le client la garde sur lui" }, { id: "i3", label: "Autocollant de vitrine", why: "Vu depuis la rue" }, { id: "i6", label: "Carte de visite", why: "Remise à l'encaissement" }],
   "Beauté":      [{ id: "i13", label: "Carte de fidélité", why: "Elle revient à chaque visite" }, { id: "i6", label: "Carte de visite", why: "Remise en fin de soin" }, { id: "i7", label: "Flyer A5", why: "À laisser chez un partenaire" }],
-  "Tatoueur":    [{ id: "i6", label: "Carte de visite", why: "Le geste le plus naturel" }, { id: "i3", label: "Sticker vitrine", why: "Sur la devanture" }, { id: "i8", label: "Affiche A3", why: "Au mur du studio" }],
-  "Artisan":     [{ id: "i6", label: "Carte de visite", why: "Laissée après l'intervention" }, { id: "i3", label: "Sticker vitrine", why: "Sur le véhicule" }, { id: "i7", label: "Flyer A5", why: "En boîte aux lettres du quartier" }],
-  "Salle de sport": [{ id: "i8", label: "Affiche A3", why: "Au mur, près des machines" }, { id: "i6", label: "Carte de visite", why: "À l'accueil" }, { id: "i3", label: "Sticker vitrine", why: "Sur la porte d'entrée" }],
+  "Tatoueur":    [{ id: "i6", label: "Carte de visite", why: "Le geste le plus naturel" }, { id: "i3", label: "Autocollant de vitrine", why: "Sur la devanture" }, { id: "i8", label: "Affiche A3", why: "Au mur du studio" }],
+  "Artisan":     [{ id: "i6", label: "Carte de visite", why: "Laissée après l'intervention" }, { id: "i3", label: "Autocollant de vitrine", why: "Sur le véhicule" }, { id: "i7", label: "Flyer A5", why: "En boîte aux lettres du quartier" }],
+  "Salle de sport": [{ id: "i8", label: "Affiche A3", why: "Au mur, près des machines" }, { id: "i6", label: "Carte de visite", why: "À l'accueil" }, { id: "i3", label: "Autocollant de vitrine", why: "Sur la porte d'entrée" }],
   "Événement":   [{ id: "i8", label: "Affiche A3", why: "Sur les lieux de passage" }, { id: "i7", label: "Flyer A5", why: "Distribué à l'entrée" }, { id: "i6", label: "Carte de visite", why: "Glissée dans les sacs" }],
   "Hôtel":       [{ id: "i4", label: "Panneau Wi-Fi", why: "Le premier réflexe d'un client" }, { id: "i2", label: "Chevalet de table", why: "Dans chaque chambre" }, { id: "i16", label: "Panneau horaires", why: "À la réception" }],
-  "Boutique":    [{ id: "i3", label: "Sticker vitrine", why: "Vu depuis la rue" }, { id: "i9", label: "Marque-page", why: "Glissé dans chaque sac" }, { id: "i6", label: "Carte de visite", why: "À côté de la caisse" }],
-  "Fleuriste":   [{ id: "i3", label: "Sticker vitrine", why: "Sur la devanture" }, { id: "i9", label: "Marque-page", why: "Piqué dans le bouquet" }, { id: "i6", label: "Carte de visite", why: "À l'encaissement" }],
+  "Boutique":    [{ id: "i3", label: "Autocollant de vitrine", why: "Vu depuis la rue" }, { id: "i9", label: "Marque-page", why: "Glissé dans chaque sac" }, { id: "i6", label: "Carte de visite", why: "À côté de la caisse" }],
+  "Fleuriste":   [{ id: "i3", label: "Autocollant de vitrine", why: "Sur la devanture" }, { id: "i9", label: "Marque-page", why: "Piqué dans le bouquet" }, { id: "i6", label: "Carte de visite", why: "À l'encaissement" }],
   "Immobilier":  [{ id: "i6", label: "Carte de visite", why: "Remise en visite" }, { id: "i8", label: "Affiche A3", why: "En vitrine d'agence" }, { id: "i7", label: "Flyer A5", why: "En boîte aux lettres" }],
   "Coach":       [{ id: "i6", label: "Carte de visite", why: "Le geste le plus naturel" }, { id: "i7", label: "Flyer A5", why: "À laisser chez un partenaire" }, { id: "i8", label: "Affiche A3", why: "Au mur de la salle" }],
   "Photographe": [{ id: "i6", label: "Carte de visite", why: "Remise après la séance" }, { id: "i9", label: "Marque-page", why: "Glissé dans le tirage" }, { id: "i8", label: "Affiche A3", why: "En exposition" }],
@@ -131,7 +131,7 @@ const SUGGESTED: Record<string, { id: string; label: string; why: string }[]> = 
 
 const DEFAULT_SUGGESTED = [
   { id: "i6", label: "Carte de visite", why: "Le support le plus universel" },
-  { id: "i3", label: "Sticker vitrine", why: "Se colle où on veut" },
+  { id: "i3", label: "Autocollant de vitrine", why: "Se colle où on veut" },
   { id: "i7", label: "Flyer A5", why: "À distribuer ou à laisser" },
 ]
 

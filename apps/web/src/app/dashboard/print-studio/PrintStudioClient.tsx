@@ -902,7 +902,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     // Données réelles dérivées du catalogue (jamais de chiffres inventés).
     const allItems = filterItems("Tout", "Tout")
     const q = suppSearch.trim().toLowerCase()
-    const match = (i: Item) => correspondAuxChamps([i.name, i.support, i.size, i.place, i.plain], q)
+    // v1136 : « Sticker » est devenu « Autocollant » ; qui tape encore « sticker » le trouve.
+    const match = (i: Item) => correspondAuxChamps([i.name, i.support, i.size, i.place, i.plain, /^Autocollant/.test(i.name) ? "sticker" : ""], q)
     const sortList = (l: Item[]) => (suppSort === "az" ? l.slice().sort((a, b) => a.name.localeCompare(b.name, "fr")) : l)
     const hasFilter = metier !== "Tout" || objectif !== "Tout"
     const reco = sortList(filterItems(metier, objectif).filter(match))
@@ -953,7 +954,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 220px", minWidth: 180, display: "flex", alignItems: "center", gap: 9, padding: "4px 13px", borderRadius: 11, background: "var(--surface)", border: "1px solid #26211a" }}>
                 <span aria-hidden style={{ position: "relative", width: 11, height: 11, flex: "none", border: "1.5px solid var(--accent)", borderRadius: "50%" }}><span style={{ position: "absolute", right: -4, bottom: -3, width: 5, height: 1.5, background: "var(--accent)", transform: "rotate(45deg)" }} /></span>
-                <input className="ps2-search" type="search" inputMode="search" aria-label="Chercher un support" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Sticker, chevalet, carte…" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)", background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, caretColor: "var(--gold-light)" }} />
+                <input className="ps2-search" type="search" inputMode="search" aria-label="Chercher un support" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Chercher un support" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)", background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, caretColor: "var(--gold-light)" }} />
                 {suppSearch && <button type="button" aria-label="Effacer" onClick={() => setSuppSearch("")} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0, minWidth: 36, minHeight: 36, margin: "0 -10px 0 0", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>×</button>}
               </div>
               {petitEcran && (
@@ -1019,9 +1020,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 12, background: "#17140f", border: "1px solid #2e281f", flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 1 220px" }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>Vous ne trouvez pas votre support ?</span>
-              <span style={{ fontSize: 13, color: "var(--muted)" }}>L'éditeur libre part d'un format A4 : vous posez le QR où vous voulez.</span>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>Partez d'une page A4 vierge et placez le QR où vous voulez.</span>
             </div>
-            <Button type="button" onClick={() => { setMode("studio"); ecrire("qrowg-print-mode", "studio"); openItem("i11") }} variant="secondary" size="sm">Éditeur libre</Button>
+            <Button type="button" onClick={() => { setMode("studio"); ecrire("qrowg-print-mode", "studio"); openItem("i11") }} variant="secondary" size="sm">Page A4 vierge</Button>
           </div>
         </div>
       </div>
