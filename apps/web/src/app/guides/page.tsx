@@ -34,7 +34,6 @@ export default function GuidesHub() {
 
       <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "24px 22px 80px" }}>
         <section style={{ textAlign: "center", maxWidth: 680, margin: "10px auto 40px" }}>
-          <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>Guides</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Tout comprendre sur les QR codes</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>Des guides clairs et honnêtes pour créer, imprimer et piloter vos QR codes — du choix statique/dynamique au suivi des scans.</p>
         </section>

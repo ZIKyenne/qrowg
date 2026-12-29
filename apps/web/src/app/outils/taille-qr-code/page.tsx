@@ -68,7 +68,6 @@ export default function TaillePage() {
         <FilDAriane marge={18} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Outils", href: "/outils" }, { libelle: "Taille d'impression" }]} />
 
         <section style={{ textAlign: "center", maxWidth: 740, margin: "0 auto 30px" }}>
-          <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>Outil gratuit</p>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(28px,5.6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Quelle taille imprimer un QR code</h1>
           {/* Réponse directe en tête de page : c'est ce paragraphe qu'un moteur ou
               un assistant reprendra pour répondre à la question. */}

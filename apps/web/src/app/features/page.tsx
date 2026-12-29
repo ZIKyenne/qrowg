@@ -18,16 +18,6 @@ const BOR = "rgba(201,168,76,0.18)"
 
 // ── Sous-composants ──────────────────────────────────────────────────────────
 
-// Surtitre de section (revue du 9 septembre) : du texte, pas une pastille à contour
-// qui ressemblait à un filtre cliquable.
-function Chip({ label }: { label: string }) {
-  return (
-    <span style={{ display: "inline-block", color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>
-      {label}
-    </span>
-  )
-}
-
 function Check({ text }: { text: string }) {
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
@@ -37,10 +27,9 @@ function Check({ text }: { text: string }) {
   )
 }
 
-function SectionHeader({ chip, title, sub }: { chip: string; title: React.ReactNode; sub: string }) {
+function SectionHeader({ title, sub }: { title: React.ReactNode; sub: string }) {
   return (
     <div style={{ maxWidth: 600, marginBottom: 32 }}>
-      <div style={{ marginBottom: 16 }}><Chip label={chip} /></div>
       <h2 style={{
         fontFamily: "var(--police-titre)",
         fontSize: "clamp(26px, 3vw, 36px)",
@@ -277,7 +266,6 @@ export default function FeaturesPage() {
             <div className="feat-2col">
               <div>
                 <SectionHeader
-                  chip="Éditeur visuel"
                   title="Créez votre page en quelques minutes"
                   sub="Ajoutez des blocs, réorganisez-les et voyez le résultat sur téléphone pendant que vous composez."
                 />
@@ -300,7 +288,6 @@ export default function FeaturesPage() {
             <div className="feat-2col" style={{direction:"rtl" as const}}>
               <div style={{direction:"ltr" as const}}>
                 <SectionHeader
-                  chip="QR modifiable"
                   title="Changez la destination sans réimprimer"
                   sub="Le QR code imprimé reste identique. Vous changez le contenu quand vous voulez."
                 />
@@ -325,7 +312,6 @@ export default function FeaturesPage() {
             <div className="feat-2col">
               <div>
                 <SectionHeader
-                  chip="Statistiques"
                   title="Comprenez ce qui se passe après chaque scan"
                   sub={`Vues, scans, sources et pages les plus consultées. Statistiques de base incluses, détail par appareil dès ${PLANS.pro.label}.`}
                 />
@@ -345,7 +331,6 @@ export default function FeaturesPage() {
         <section style={{padding:"72px 48px",position:"relative",zIndex:2,background:"rgba(255,255,255,0.012)"}} className="feat-sec">
           <div style={{maxWidth:1100,margin:"0 auto"}}>
             <div style={{textAlign:"center",marginBottom:36}}>
-              <div style={{marginBottom:16}}><Chip label="Modèles" /></div>
               <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3vw,36px)",color:INK,fontWeight:600,lineHeight:1.15,letterSpacing: "var(--approche-titre)",margin:"0 auto 16px",maxWidth:560}}>
                 Partez d'un modèle fait pour votre métier
               </h2>
@@ -388,7 +373,6 @@ export default function FeaturesPage() {
         <section style={{padding:"72px 48px",position:"relative",zIndex:2}} className="feat-sec">
           <div style={{maxWidth:1100,margin:"0 auto"}}>
             <div style={{textAlign:"center",marginBottom:36}}>
-              <div style={{marginBottom:16}}><Chip label="Et aussi" /></div>
               <h2 style={{fontFamily: "var(--police-titre)",fontSize:"clamp(26px,3vw,36px)",color:INK,fontWeight:600,lineHeight:1.15,letterSpacing: "var(--approche-titre)",margin:"0 auto",maxWidth:480}}>
                 Pour aller plus loin
               </h2>

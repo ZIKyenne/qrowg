@@ -85,7 +85,9 @@ describe("fonctionnalités", () => {
   })
   it("marges resserrées et « Modèles » plutôt que « Templates »", () => {
     expect(f).not.toContain('padding:"100px')
-    expect(f).toContain('<Chip label="Modèles" />')
+    // 29 déc. : plus aucun surtitre ; le mot anglais ne revient pas pour autant.
+    expect(f).not.toContain("Chip")
+    expect(f).not.toContain(">Templates<")
   })
 })
 
