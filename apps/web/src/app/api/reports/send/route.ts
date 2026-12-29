@@ -60,7 +60,7 @@ function buildEmailHtml(params: {
     return `<td width="50%" valign="top" style="padding:${pad};">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);border-radius:12px;"><tr><td align="center" style="padding:20px 12px;">
         <div style="font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:700;color:#C9A84C;line-height:1;">${valueHtml}</div>
-        <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8A8478;text-transform:uppercase;letter-spacing:1px;margin-top:7px;">${label}</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8A8478;margin-top:7px;">${label}</div>
       </td></tr></table>
     </td>`
   }

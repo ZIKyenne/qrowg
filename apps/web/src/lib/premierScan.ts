@@ -41,7 +41,7 @@ export function contenuPremierScan(opts: { nom?: string | null; titrePage?: stri
     ? `<strong style="color:#F5F0E8;">&laquo;&nbsp;${escapeHtml(titre)}&nbsp;&raquo;</strong>`
     : "votre page"
   return `
-      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;">Premier scan</div>
+      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;margin-bottom:18px;">Premier scan</div>
       ${emailH1("On vient de scanner votre QR code")}
       ${emailP(salut)}
       ${emailP(`Quelqu'un a scanné ${page} pour la première fois. Votre support fonctionne : à partir de maintenant, chaque scan est compté.`, 28)}

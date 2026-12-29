@@ -103,7 +103,7 @@ export async function notifierProprietaireLead(brut: LeadPourEmail): Promise<{ e
     })
 
     const content = `
-      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">${esc(label)}</div>
+      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;margin-bottom:16px;">${esc(label)}</div>
       ${emailH1("Nouveau message reçu")}
       <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;">Depuis votre page <strong style="color:#B8B2A4;">« ${esc(enLigne.title)} »</strong></p>
       ${message ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;margin:0 0 18px;"><tr><td style="padding:16px 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;white-space:pre-wrap;">${esc(message)}</td></tr></table>` : ""}

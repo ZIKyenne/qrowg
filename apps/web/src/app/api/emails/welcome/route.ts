@@ -61,7 +61,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
           <td class="px" style="padding:38px 40px 6px;">
             <h1 class="h1" style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:#F5F0E8;line-height:1.15;">Bienvenue chez QRowg</h1>
             <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Bonjour<strong style="color:#F5F0E8;">{{name}}</strong>,</p>
-            <p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Votre compte est prêt. En quelques minutes, créez votre page professionnelle, générez votre <strong style="color:#F5F0E8;">QR code dynamique</strong> et rassemblez tout votre univers derrière un seul lien.</p>
+            <p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Votre compte est prêt. Composez votre page, imprimez son QR code : vous pourrez ensuite modifier la page sans réimprimer le QR.</p>
           </td>
         </tr>
         <!-- Steps box -->
@@ -70,7 +70,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);border-radius:12px;">
               <tr>
                 <td style="padding:22px 24px;">
-                  <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C9A84C;">3 étapes pour démarrer</p>
+                  <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#F5F0E8;">3 étapes pour démarrer</p>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stepRows}
                   </table>
                 </td>

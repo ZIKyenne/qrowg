@@ -25,7 +25,7 @@ function corpsDuMessage(m: { name: string; email: string; subject: string; messa
   return emailShell({
     preheader: `Message de ${m.name}`,
     content: `
-      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Formulaire de contact</div>
+      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;margin-bottom:16px;">Formulaire de contact</div>
       ${emailH1("Nouveau message de contact")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 0 18px;">
         <tr><td style="color:#8A8478;padding:4px 0;">Nom</td><td style="color:#F5F0E8;text-align:right;font-weight:600;">${esc(m.name)}</td></tr>

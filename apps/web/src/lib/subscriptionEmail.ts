@@ -67,12 +67,12 @@ export function buildSubscriptionEmail(opts: {
     : `Vous êtes facturé <strong style="color:#F5F0E8;">${price}&nbsp;€/${periode}</strong>. Résiliable en ligne à tout moment, depuis Paramètres.`
 
   const content = `
-      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;">Plan ${label}</div>
+      <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;margin-bottom:18px;">Formule ${label}</div>
       ${emailH1(`Bienvenue dans QRowg ${label}`)}
       ${emailP(greeting)}
       ${emailP(intro, 22)}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);border-radius:12px;margin:0 0 24px;"><tr><td style="padding:20px 22px;">
-        <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C9A84C;">Ce qui est inclus</p>
+        <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#C9A84C;">Ce qui est inclus</p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${perks}
         </table>
       </td></tr></table>
