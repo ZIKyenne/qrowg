@@ -19,7 +19,7 @@ import { useCallback, useMemo, useRef, useState, useEffect } from "react"
 import Link from "next/link"
 import { ArrowLeft, Download, Check, QrCode as QrIcon, ShieldCheck, AlertTriangle, Upload, X, Link2, Wifi, Type, Contact, Phone, Mail, Save, Trash2, ChevronDown, Zap, BarChart3, Clock, Calendar, TrendingUp, Activity, Pencil, Lock, Pause, Play, MessageSquare } from "lucide-react"
 import { countryFlag, DEVICE_LABEL } from "@/lib/scanStats"
-import { canDynSecurite, canDynMasse } from "@/lib/plans"
+import { canDynSecurite, canDynMasse, PLANS } from "@/lib/plans"
 import { etatQuota } from "./quotaQr"
 import { parseBulkCsv } from "@/lib/bulkCsv"
 import QRCanvas from "../qr-codes/QRCanvas"
@@ -877,7 +877,7 @@ export default function QrLinkPage() {
                 ) : (
                   <a href="/upgrade" style={{ display: "block", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, textDecoration: "none" }}>
                     <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
-                    <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir du plan <strong style={{ color: "var(--ink)" }}>Pro</strong> →</p>
+                    <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong> →</p>
                   </a>
                 )}
               </div>
