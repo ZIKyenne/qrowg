@@ -1,4 +1,4 @@
-import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"
+import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"; import { LIBELLES_D_OPTIONS_EN_PLUS } from "./libellesDOptions"
 import { SCHEMA_ECRIT, SCHEMAS_ADMIS, schemaAdmis } from "@/lib/schemaDeLien"
 import { EMBED_HOTES } from "@/lib/hotesDeCadre.mjs"
 import { construireVCard, echapperVCard, separerNom } from "@/lib/vcard"
@@ -1345,7 +1345,7 @@ export const OPTION_LABELS: Record<string, string> = {
   // Dispositions
   list: "Liste", grid: "Grille", cards: "Cartes", carousel: "Carrousel", columns: "Colonnes",
   // Styles de bouton / séparateur
-  outline: "Contour", solid: "Plein", ghost: "Discret", gold: "Or", line: "Ligne", dots: "Points", stars: "Étoiles",
+  outline: "Contour", solid: "Plein", ghost: "Discret", gold: "Or", line: "Ligne", dots: "Points", stars: "Étoiles", ...LIBELLES_D_OPTIONS_EN_PLUS,
 }
 
 // Libellé FR d'une option de select (repli sur la valeur brute si non traduite).
