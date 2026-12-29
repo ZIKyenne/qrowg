@@ -239,8 +239,8 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
-                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Phone size={13} /> <span>{l.phone}</span></a>}
-                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Mail size={13} /> <span>{l.email}</span></a>}
+                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Phone size={13} /> <span>{l.phone}</span></a>}
+                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Mail size={13} /> <span>{l.email}</span></a>}
                     {/* Pipeline : statut du lead, rangé à droite des gestes. */}
                     <div role="radiogroup" aria-label="Statut de ce message"
                       style={{ display: "inline-flex", gap: 8, marginLeft: "auto", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
