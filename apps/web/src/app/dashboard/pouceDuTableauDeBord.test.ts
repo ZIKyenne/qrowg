@@ -11,7 +11,7 @@ const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
 describe("tableau de bord au pouce (relevé v695)", () => {
   it("Mes pages : filtres et actions mobiles à 8 px", () => {
     const src = lire("pages/PagesClient.tsx")
-    expect(src).toContain('aria-label="Filtrer par état" style={{ display: "flex", gap: 8 }}')
+    expect(src).toContain('aria-label="Filtrer par état" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}')
     expect(src).not.toMatch(/repeat\(3, minmax\(0, 1fr\)\)", gap: 6/)
   })
 

@@ -13,7 +13,7 @@ const lisible = (s: string) => s.split("\n").filter(l => !l.trim().startsWith("/
 describe("vouvoiement", () => {
   it("fonctionnalités : « Créez », « Comprenez », plus d'« outil business »", () => {
     const s = lire("features/page.tsx")
-    expect(s).toContain("Créez une page mobile, générez un QR dynamique et mesurez chaque interaction.")
+    expect(s).toContain("Composez votre page, imprimez son QR code, modifiez la page sans réimprimer.")
     expect(s).toContain("Comprenez ce qui se passe")
     expect(s).not.toContain("Comprends ce qui")
     expect(s).not.toContain("outil business")

@@ -90,7 +90,7 @@ const PLAN_FILTERS: [string, string][] = [["all", "Toutes les formules"], ["free
 // 17 nov. : la cible, ce sont les bars et restaurants — ils ouvrent la galerie
 // (un gérant de bar y voyait d'abord « Freelance / Consultant »). Les autres
 // métiers suivent, puis « Voir les N autres modèles ».
-const RECOMMANDES = ["resto_bar", "resto_bistrot", "studio_coffee", "resto_fastfood", "event_soiree", "beaute_coiffure", "shop_boutique", "biz_freelance"]
+const RECOMMANDES = ["resto_bar", "resto_bistrot", "studio_coffee", "resto_fastfood", "resto_brasserie", "resto_pizzeria", "resto_cocktail", "resto_vins"]
 
 export default function TemplatesPage() {
   // ?metier=… : quelqu'un venu de « QR code restaurant » doit voir des restaurants,

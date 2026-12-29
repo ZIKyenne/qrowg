@@ -103,7 +103,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
       ) : (
         <section className="qd-carte" aria-label="Liste de mes pages">
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", padding: "14px 16px", borderBottom: "1px solid var(--qd-line-fine, var(--line))" }}>
-            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: isMobile ? 4 : 8, flexWrap: "wrap" }}>
+            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {FILTRES.filter(f => f.cle !== "en_pause" || compte("en_pause") > 0 || filtre === "en_pause").map(f => (
                 <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
                   style={{ minHeight: 44, padding: isMobile ? "0 10px" : "0 14px", whiteSpace: "nowrap", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,

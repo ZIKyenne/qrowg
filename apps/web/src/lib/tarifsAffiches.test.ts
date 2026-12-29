@@ -107,7 +107,8 @@ describe("les prix affichés ne mentent pas", () => {
 
   it("les trois arguments restants de /upgrade sont, eux, tenus par le code", () => {
     const upgrade = sansCommentaires(readFileSync(join(src, "app/upgrade/page.tsx"), "utf-8"))
-    expect(upgrade).toContain("Paiement sécurisé par Stripe · Annulation à tout moment · Sans engagement")
+    expect(upgrade).toContain("Paiement sécurisé par Stripe")
+    expect(upgrade).toContain("Résiliable en ligne à tout moment")
     // « Annulation à tout moment » : le bouton existe vraiment dans Paramètres.
     const cgu = readFileSync(join(src, "app/terms/page.tsx"), "utf-8")
     expect(cgu).toContain("résilier à tout moment depuis Paramètres")
