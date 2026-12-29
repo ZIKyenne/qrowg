@@ -234,7 +234,7 @@ describe("ce que Fonctionnalités et Exemples promettent existe", () => {
   it("plus de « 5 styles visuels » inventés ; l'export SVG/PDF est daté du bon plan", () => {
     expect(fonctionnalites).not.toContain("5 styles visuels")
     expect(PLANS.free.caps.exportFormats).toEqual(["png"])
-    expect(fonctionnalites).toContain("SVG et PDF pour l'impression dès ${PLANS.pro.label}")
+    expect(fonctionnalites).toContain("fichiers pour l'imprimeur (SVG, PDF) avec la formule ${PLANS.pro.label}")
   })
 
   it("Exemples ne promet aucun plan : elle montre les modèles, pas une offre", () => {

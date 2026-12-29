@@ -26,7 +26,8 @@ function vercelHeaders() {
 // ── Ajouter le domaine sur Vercel ──────────────────────────────────────────────
 async function addToVercel(domain: string): Promise<{ ok: boolean; error?: string }> {
   if (!VERCEL_TOKEN || !VERCEL_PROJECT_ID) {
-    return { ok: false, error: "VERCEL_TOKEN ou VERCEL_PROJECT_ID manquant" }
+    console.error("[domains] VERCEL_TOKEN ou VERCEL_PROJECT_ID manquant")
+    return { ok: false, error: "L’ajout de domaine est momentanément indisponible. Réessayez plus tard ou écrivez-nous." }
   }
   const url = `https://api.vercel.com/v10/projects/${VERCEL_PROJECT_ID}/domains`
     + (VERCEL_TEAM_ID ? `?teamId=${VERCEL_TEAM_ID}` : "")

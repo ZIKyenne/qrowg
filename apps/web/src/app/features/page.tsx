@@ -297,7 +297,7 @@ export default function FeaturesPage() {
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Destination modifiable à tout moment depuis votre tableau de bord" />
                                     <Check text="Couleurs, forme des points et des coins" />
-                  <Check text={`Export PNG HD ; SVG et PDF pour l'impression dès ${PLANS.pro.label}`} />
+                  <Check text={`Image PNG haute définition ; fichiers pour l'imprimeur (SVG, PDF) avec la formule ${PLANS.pro.label}`} />
                   <Check text="Votre logo intégré au centre du QR code" />
                 </div>
                 <div style={{marginTop:32}}><CtaInline action="qr" secondaire /></div>
@@ -321,7 +321,7 @@ export default function FeaturesPage() {
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />
                   <Check text="Détail par appareil : mobile, tablette, ordinateur" />
-                  <Check text="Sources de trafic : direct QR, réseaux, e-mail" />
+                  <Check text="D’où viennent vos visiteurs : QR code, réseaux sociaux, e-mail" />
                   <Check text="Pages les plus visitées" />
                                   </div>
               </div>
@@ -344,12 +344,12 @@ export default function FeaturesPage() {
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,maxWidth:860,margin:"0 auto"}} className="tpl-grid">
               <style>{`@media(max-width:700px){.tpl-grid{grid-template-columns:1fr !important;}}`}</style>
               {[
-                { icon:"restaurant", name:"Restaurant & Bar", secteur:"Restaurant" },
-                { icon:"freelance", name:"Freelance", secteur:"Freelance" },
-                { icon:"musique", name:"Artiste & Musicien", secteur:"Musicien" },
-                { icon:"immobilier", name:"Agent Immobilier", secteur:"Immobilier" },
+                { icon:"restaurant", name:"Restaurant", secteur:"Restaurant" },
+                { icon:"bar", name:"Bar", secteur:"Bar" },
+                { icon:"cafe", name:"Café", secteur:"Cafe" },
+                { icon:"commerce",  name:"Commerce de quartier", secteur:"Proximite" },
+                { icon:"coiffeur", name:"Beauté et coiffure", secteur:"Beaute" },
                 { icon:"evenement", name:"Événement", secteur:"Evenement" },
-                { icon:"commerce",  name:"Commerce local", secteur:"Ecommerce" },
               ].map(t => (
                 <Link key={t.name} href={creerUrlSecteur(t.secteur)} style={{
                   display:"flex",alignItems:"center",gap:12,color:INK,
@@ -398,7 +398,7 @@ export default function FeaturesPage() {
                   <div>
                     <h3 style={{color:INK,fontSize:16,fontWeight:650,margin:"0 0 6px"}}>{f.title}</h3>
                     <p style={{color:MUT,fontSize:14,lineHeight:1.6,margin:"0 0 10px"}}>{f.desc}</p>
-                    <p style={{color:"var(--muted)",fontSize:13,margin:0}}>Inclus dès la formule {f.tag}</p>
+                    <p style={{color:"var(--muted)",fontSize:13,margin:0}}>{f.tag === PLANS.business.label ? "Inclus dans la formule" : "Inclus dès la formule"} {f.tag}</p>
                   </div>
                 </div>
               ))}
