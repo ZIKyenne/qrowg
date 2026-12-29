@@ -935,7 +935,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           {/* En-tête : fil d'Ariane + eyebrow */}
           <header style={{ padding: "18px 0 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <Link href="/dashboard/qr-codes" className="ps2-chip cible-doigt" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 13px 0 10px", borderRadius: 999, border: "1px solid #26211a", color: "var(--muted)", fontSize: 12, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
-              <span aria-hidden style={{ width: 6, height: 6, borderLeft: "1.5px solid currentColor", borderBottom: "1.5px solid currentColor", transform: "rotate(45deg)" }} /> QR codes
+              <span aria-hidden style={{ width: 6, height: 6, borderLeft: "1.5px solid currentColor", borderBottom: "1.5px solid currentColor", transform: "rotate(45deg)" }} /> QR de mes pages
             </Link>
           </header>
 
@@ -1373,7 +1373,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   <select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} style={{ ...inputStyle, appearance: "none", cursor: "pointer" }}>
                     {myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}
                   </select>
-                  <p style={{ margin: "8px 0 0", fontSize: 11, color: C.fgFaint, lineHeight: 1.45 }}>On met en scène ce QR existant — il reste pilotable depuis vos QR codes (destination modifiable) même après impression.</p>
+                  <p style={{ margin: "8px 0 0", fontSize: 11, color: C.fgFaint, lineHeight: 1.45 }}>Sa destination reste modifiable après impression.</p>
                   {blocAlerteQr}
                 </Field>
               ) : (
