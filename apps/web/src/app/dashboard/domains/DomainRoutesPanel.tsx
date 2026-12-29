@@ -89,7 +89,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
   function subLabel(sub: string | null): string {
     if (sub === null)  return "Racine"
-    if (sub === "*")   return "Wildcard *"
+    if (sub === "*")   return "Tous les autres sous-domaines"
     if (sub === "www") return "www"
     return sub
   }
@@ -233,7 +233,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                 <option value="blog">blog.{fDomain}</option>
                 <option value="events">events.{fDomain}</option>
                 <option value="contact">contact.{fDomain}</option>
-                <option value="*">*.{fDomain} (wildcard)</option>
+                <option value="*">*.{fDomain} (tous les autres)</option>
                 <option value="__custom__">Autre (saisie libre)</option>
               </select>}</Reglage>
               {fSub === "__custom__" && (
@@ -329,7 +329,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                           <p style={{ color:MUTED, fontSize:11.5, margin:"2px 0 0" }}>
                             {subLabel(route.subdomain)}
                             {route.subdomain === null && " · priorité racine"}
-                            {route.subdomain === "*" && " · fallback"}
+                            {route.subdomain === "*" && " · par défaut"}
                           </p>
                         </div>
 
