@@ -291,8 +291,7 @@
   .grid > * { min-width: 0; max-width: 100%; }
   .settings .block { min-width: 0; }
 
-  /* En-tête compact (le grand titre serif mangeait un écran entier) */
-  .eyebrow { font-size: 10px; letter-spacing: 0.18em; }
+  /* En-tête compact sur téléphone */
   .title { font-size: 22px; line-height: 1.1; margin: 8px 0 6px; }
   .lede { display: none; }
 
