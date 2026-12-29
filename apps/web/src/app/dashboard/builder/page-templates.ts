@@ -690,13 +690,12 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
   },
   {
     key: "asso_ong", group: "Association", label: "Association / ONG", emoji: "association",
-    desc: "Mission, valeurs, actions, équipe, don",
+    desc: "Mission, histoire, dons, réseaux",
     theme: T.forest,
     blocks: [
-      { type: "profile", content: { name: "Les Mains Solidaires", tagline: "Ensemble pour un impact durable", badge: "Depuis 2015" } },
-      { type: "bio", content: { text: "Notre association agit pour l'accès à l'éducation et à l'eau potable. Chaque don compte.", align: "center" } },
+      { type: "profile", content: { name: "Les Mains Solidaires", tagline: "Éducation et eau potable", badge: "Depuis 2015" } },
+      { type: "bio", content: { text: "Nous finançons des salles de classe et des points d'eau dans les villages partenaires. Chaque don est rattaché à un projet précis.", align: "center" } },
       { type: "stats_block", content: { s1_icon: "", s1_value: "", s1_label: "Pays", s2_icon: "", s2_value: "", s2_label: "Bénéficiaires", s3_icon: "", s3_value: "", s3_label: "Bénévoles" } },
-      { type: "values", content: { title: "Nos valeurs", v1_icon: "", v1_label: "Solidarité", v2_icon: "", v2_label: "Transparence", v3_icon: "", v3_label: "Durabilité" } },
       { type: "timeline", content: { title: "Notre histoire", e1_date: "2015", e1_title: "Création", e2_date: "2019", e2_title: "1er programme international", e3_date: "2024", e3_title: "8 000 bénéficiaires" } },
       { type: "cta_button", content: { label: "Faire un don", url: "#", style: "gold", icon: "", full_width: "yes" } },
       { type: "social_links", content: social({ facebook: "https://facebook.com", linkedin: "https://linkedin.com" }) },

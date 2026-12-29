@@ -7,13 +7,13 @@ import { createElement } from "react"
 import {
   Accessibility, Baby, Beef, BedDouble, Check, CigaretteOff, CookingPot, Croissant, Flame, Footprints,
   Landmark, Pill, PlugZap, Snowflake, TrainFront, Trees, Tv, Umbrella, UtensilsCrossed, WashingMachine,
-  Waves, Wheat, Wifi as SignalSansFil, PawPrint,
+  SquareParking, Waves, Wheat, Wifi as SignalSansFil, PawPrint,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { IconeTrait } from "./IconeTrait"
 
 const ICONES: Record<string, LucideIcon> = {
-  "📶": SignalSansFil, "🏊": Waves, "❄️": Snowflake, "🔥": Flame, "🍳": CookingPot, "🧺": WashingMachine,
+  "📶": SignalSansFil, "🅿️": SquareParking, "🏊": Waves, "❄️": Snowflake, "🔥": Flame, "🍳": CookingPot, "🧺": WashingMachine,
   "🍽️": UtensilsCrossed, "📺": Tv, "🛏️": BedDouble, "🥐": Croissant, "🌿": Trees, "🍖": Beef,
   "🐾": PawPrint, "♿": Accessibility, "🔌": PlugZap, "🍼": Baby, "🚭": CigaretteOff, "✓": Check,
   "🥖": Wheat, "🏖️": Umbrella, "🏛️": Landmark, "🥾": Footprints, "💊": Pill, "🚉": TrainFront,
