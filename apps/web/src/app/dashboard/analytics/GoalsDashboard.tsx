@@ -335,10 +335,10 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
       {goals.length > 0 && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, marginBottom: 22 }}>
           {[
-            { icon: <TrendingUp size={15} color={G} />,               label: "Clics mesurés", value: totalConv.toLocaleString() },
-            { icon: <Target size={15} color="#818CF8" />,             label: "Objectifs actifs",    value: String(goals.length) },
-            { icon: <CheckCircle size={15} color="var(--success)" />, label: "En bonne voie",       value: String(goalsOnTrack) },
-            { icon: <Zap size={15} color="var(--danger)" />,          label: "Meilleur objectif",   value: bestGoal?.name ?? "—" },
+            { icon: <TrendingUp size={15} color="var(--muted)" />,               label: "Clics mesurés", value: totalConv.toLocaleString() },
+            { icon: <Target size={15} color="var(--muted)" />,             label: "Objectifs actifs",    value: String(goals.length) },
+            { icon: <CheckCircle size={15} color="var(--muted)" />, label: "En bonne voie",       value: String(goalsOnTrack) },
+            { icon: <Zap size={15} color="var(--muted)" />,          label: "Meilleur objectif",   value: bestGoal?.name ?? "—" },
           ].map((k, i) => (
             <div key={i} style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", gap: 11 }}>
               {k.icon}
