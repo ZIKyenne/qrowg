@@ -175,10 +175,10 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
       {/* KPIs */}
       <div className="az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
         {[
-          { icon: <Globe size={13} color={G} />,          label: "Pays",        value: String(byCountry.filter(c => c.code !== "??").length) },
-          { icon: <Eye size={13} color="var(--success)" />,       label: "Vues",        value: fViews.length.toLocaleString() },
-          { icon: <QrCode size={13} color="var(--accent)" />,    label: "Scans QR",    value: fScans.length.toLocaleString() },
-          { icon: <MapPin size={13} color="#F472B6" />,    label: "Villes",      value: String(byCity.length) },
+          { icon: <Globe size={13} color="var(--muted)" />,          label: "Pays",        value: String(byCountry.filter(c => c.code !== "??").length) },
+          { icon: <Eye size={13} color="var(--muted)" />,       label: "Vues",        value: fViews.length.toLocaleString() },
+          { icon: <QrCode size={13} color="var(--muted)" />,    label: "Scans QR",    value: fScans.length.toLocaleString() },
+          { icon: <MapPin size={13} color="var(--muted)" />,    label: "Villes",      value: String(byCity.length) },
         ].map((k, i) => (
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}

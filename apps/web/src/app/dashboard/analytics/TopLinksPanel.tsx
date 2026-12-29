@@ -234,9 +234,9 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
       {/* ── Stats rapides ─────────────────────────────────────────────────── */}
       <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
         {[
-          { label: "Clics totaux",  value: totalClicks.toLocaleString(),                    icon: <MousePointerClick size={13} color={G} /> },
-          { label: "Vues totales",  value: totalViews.toLocaleString(), icon: <TrendingUp size={13} color="var(--success)" /> },
-          { label: "Liens uniques", value: linkData.length,                                  icon: <Hash size={13} color="#7B61FF" /> },
+          { label: "Clics totaux",  value: totalClicks.toLocaleString(),                    icon: <MousePointerClick size={13} color="var(--muted)" /> },
+          { label: "Vues totales",  value: totalViews.toLocaleString(), icon: <TrendingUp size={13} color="var(--muted)" /> },
+          { label: "Liens différents", value: linkData.length,                                  icon: <Hash size={13} color="var(--muted)" /> },
         ].map((stat, i) => (
           <div key={i} style={{ background: SURFACE, border: "1px solid " + BORDER, borderRadius: 10, padding: "10px 16px", display: "flex", alignItems: "center", gap: 8, flex: "1 1 120px" }}>
             {stat.icon}
