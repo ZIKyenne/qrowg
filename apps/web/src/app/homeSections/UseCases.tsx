@@ -60,7 +60,7 @@ const USE_CASES = [
   {
     id: "freelance",
     icon: "freelance",
-    label: "Freelance",
+    label: "Indépendant",
     title: "Vos services, vos réalisations et un moyen de vous joindre.",
     desc: "Un seul QR sur vos cartes pro. Le client arrive sur votre portfolio, vos services et votre contact.",
     blocks: [

@@ -8,7 +8,7 @@ const ANALYTICS_DEMO = {
   stats: [
     { label: "Scans ce mois", value: "847",  color: "#C9A84C",  icon: "scans" },
     { label: "Vues de page",  value: "2 341", color: "#C9A84C",  icon: "vues" },
-    { label: "Taux de clic",  value: "36%",   color: "#C9A84C",  icon: "cible" },
+    { label: "Taux de clic",  value: "36\u00a0%", color: "#C9A84C",  icon: "cible" },
     { label: "QR actifs",     value: "5",     color: "#C9A84C",  icon: "actif" },
   ],
   chart: [
@@ -164,7 +164,7 @@ function AnalyticsMockup() {
                 <div key={d.label}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
                     <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11 }}>{d.label}</span>
-                    <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{d.pct}%</span>
+                    <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{d.pct}&nbsp;%</span>
                   </div>
                   <div style={{ height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 2 }}>
                     <div style={{ height: "100%", width: d.pct + "%", background: d.color, borderRadius: 2, opacity: 0.8 }}/>
@@ -186,7 +186,7 @@ function AnalyticsMockup() {
                 <div key={s.label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: s.color, flexShrink: 0 }}/>
                   <span style={{ color: "rgba(245,240,232,0.75)", fontSize: 11, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
-                  <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{s.pct}%</span>
+                  <span style={{ color: "#E8E2D4", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{s.pct}&nbsp;%</span>
                 </div>
               ))}
             </div>
