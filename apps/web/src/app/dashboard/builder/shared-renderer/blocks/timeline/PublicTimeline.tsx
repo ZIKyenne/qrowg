@@ -25,7 +25,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
       {horizontal ? (
         <ol style={{ listStyle: "none", margin: 0, display: "flex", gap: 11, overflowX: "auto", padding: "2px 0 8px", WebkitOverflowScrolling: "touch", scrollSnapType: "x mandatory" }}>
           {items.map((e, i) => (
-            <li key={i} style={{ scrollSnapAlign: "start", flex: "1 0 140px", /* v922 : deux étapes remplissent la largeur ; au-delà, un tiers de la suivante dépasse et dit « ça défile » */ background: "rgba(255,255,255,0.03)", border: `1px solid ${i === items.length - 1 ? "var(--success)30" : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "14px 14px" }}>
+            <li key={i} style={{ scrollSnapAlign: "start", flex: "1 0 140px", /* v922 : deux étapes remplissent la largeur ; au-delà, un tiers de la suivante dépasse et dit « ça défile » */ background: "rgba(255,255,255,0.03)", border: `1px solid ${i === items.length - 1 ? `${G}30` : "rgba(255,255,255,0.07)"}`, borderRadius: 13, padding: "14px 14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 {e.icon && <div style={{ width: 30, height: 30, borderRadius: 8, background: `${G}12`, border: `1px solid ${G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 }}>{e.icon}</div>}
                 <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: 0 }}>{e.date}</p>
@@ -41,7 +41,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
           <div style={{ position: "absolute", left: 6, top: 8, bottom: 8, width: 2, background: `linear-gradient(180deg,${G},${G}40)`, borderRadius: 1 }} />
           {items.map((e, i) => (
             <div key={i} style={{ position: "relative", marginBottom: i < items.length - 1 ? 18 : 0 }}>
-              <div style={{ position: "absolute", left: -19, top: 4, width: 11, height: 11, borderRadius: "50%", background: i === items.length - 1 ? "var(--success)" : G, border: `2px solid ${i === items.length - 1 ? "var(--success)40" : `${G}40`}` }} />
+              <div style={{ position: "absolute", left: -19, top: 4, width: 11, height: 11, borderRadius: "50%", background: i === items.length - 1 ? G : G, border: `2px solid ${i === items.length - 1 ? `${G}40` : `${G}40`}` }} />
               <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{e.date}</p>
               <p style={{ color: TEXT, fontSize: 14, fontWeight: 600, margin: "0 0 2px", fontFamily: FONT_B, display: "flex", alignItems: "center", gap: 6 }}>{e.icon && <span aria-hidden style={{ fontSize: 15 }}>{e.icon}</span>}{e.title}</p>
               {e.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: 0 }}>{e.desc}</p>}
