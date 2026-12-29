@@ -465,7 +465,7 @@ export default function QrLinkPage() {
     <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: 1000, margin: "0 auto", padding: "18px 18px calc(40px + env(safe-area-inset-bottom))" }}>
       <AbonnementActive />
       <PageHeader back={retour} title="Créer un QR code" gap={18}
-        sub="Vers un lien, votre Wi-Fi, un contact, un numéro. Illimités et gratuits — modifiables après impression si vous voulez." />
+        sub="Vers un lien, votre Wi-Fi, un contact ou un numéro. Illimités et gratuits." />
 
 
       {/* Mise en page : saisie (gauche) · panneau résultat collant (droite) sur desktop. */}
@@ -493,7 +493,7 @@ export default function QrLinkPage() {
               au-dessus n'était qu'un paragraphe. C'est un vrai intitulé, cliquable. */}
           <label htmlFor="qr-lien" style={secTitle}>{accentBar} Lien à encoder</label>
           <input id="qr-lien" value={url} onChange={e => setUrl(e.target.value)} inputMode="url" autoComplete="url"
-            placeholder="ex : monsite.fr  ou  instagram.com/moncompte" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : monsite.fr  ou  instagram.com/moncompte" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
           {url.trim() && normalizeUrl(url) !== url.trim() && (
             <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: G, fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
           )}
@@ -511,7 +511,7 @@ export default function QrLinkPage() {
                 style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "var(--ink-on-accent)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
             ))}
           </div>
-          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau — idéal sur une table ou une affiche.</p>
+          <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau.</p>
         </>)}
 
         {qrType === "text" && (<>
@@ -538,7 +538,7 @@ export default function QrLinkPage() {
         {qrType === "phone" && (<>
           <p style={secTitle}>{accentBar} Numéro à appeler</p>
           <input aria-label="Numéro à appeler" value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" type="tel"
-            placeholder="ex : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de composer le numéro directement.</p>
         </>)}
 
@@ -555,7 +555,7 @@ export default function QrLinkPage() {
         {qrType === "sms" && (<>
           <p style={secTitle}>{accentBar} SMS à envoyer</p>
           <input value={sms.to} onChange={e => setSms(v => ({ ...v, to: e.target.value }))} inputMode="tel" autoComplete="tel" type="tel" aria-label="Numéro du destinataire SMS"
-            placeholder="ex : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           <textarea value={sms.body} onChange={e => setSms(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)" aria-label="Message du SMS"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 60, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un SMS pré-rempli vers ce numéro. Fonctionne hors ligne.</p>
