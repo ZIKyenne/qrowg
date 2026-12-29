@@ -836,24 +836,22 @@ export default function ProfilePage() {
               </div>
               <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 3px", lineHeight: 1.4 }}>
                 {(profile?.total_scans || 0) > 0
-                  ? <><strong style={{ color: pc }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> — continuez sur votre lancée.</>
+                  ? <><strong style={{ color: pc }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> au total.</>
                   : totalPages > 0
-                  ? <><strong style={{ color: G }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> prête{totalPages > 1 ? "s" : ""} — partagez pour décoller.</>
-                  : <>Créez votre première page pour démarrer.</>}
+                  ? <><strong style={{ color: G }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> créée{totalPages > 1 ? "s" : ""}.</>
+                  : <>Créez votre première page pour commencer.</>}
               </p>
               <p style={{ color: MUTED, fontSize: 11, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {profile?.email}{form.username ? ` · @${form.username}` : ""} · Membre depuis {memberMonths > 0 ? `${memberMonths} mois` : "auj."}
+                {profile?.email}{form.username ? ` · @${form.username}` : ""} · {memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"}
               </p>
             </div>
           </div>
 
           {/* Ligne 2 : actions sur une seule ligne, pleine largeur */}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
-            <span className="da-halo-wrap" style={{ flexShrink: 0 }}>
-              <a href="/dashboard/avatar" className="da-btn-primary da-btn-primary--sm">
-                <QrCode className="da-ic" size={14}/> <span>Créer mon avatar</span>
-              </a>
-            </span>
+            <a href="/dashboard/avatar" className="da-btn-ghost da-btn-ghost--sm" style={{ flexShrink: 0 }}>
+              <QrCode size={14}/> <span>Composer ma photo de profil</span>
+            </a>
             {publicUrl && (
               <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="da-btn-ghost da-btn-ghost--sm">
                 <Globe size={14}/> Voir ma page
@@ -940,7 +938,7 @@ export default function ProfilePage() {
       {/* -- Assistant : profil incomplet (prochaine étape) --------------------- */}
       {(() => {
         const m =
-          !profile?.avatar_url ? { icon: <ImageIcon size={17} />, text: <>Composez votre <strong style={{ color: "var(--ink)" }}>avatar QR-art</strong> pour vous démarquer.</>, label: "Composer", href: "/dashboard/avatar" as string | null, onClick: null as (() => void) | null }
+          !profile?.avatar_url ? { icon: <ImageIcon size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>photo de profil</strong>.</>, label: "Composer", href: "/dashboard/avatar" as string | null, onClick: null as (() => void) | null }
           : !profile?.username ? { icon: <AtSign size={17} />, text: <>Choisissez votre <strong style={{ color: "var(--ink)" }}>identifiant public</strong> (qrowg.com/@vous).</>, href: null, onClick: () => setPtab("identite"), label: "Définir" }
           : !profile?.bio ? { icon: <FileEdit size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>bio</strong> pour vous présenter en quelques mots.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
           : !profile?.website ? { icon: <Link2 size={17} />, text: <>Ajoutez votre <strong style={{ color: "var(--ink)" }}>site web</strong> ou lien principal.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
@@ -1124,7 +1122,7 @@ export default function ProfilePage() {
                   <span className="da-halo-wrap" style={{ gridColumn:"1 / -1", display:"flex" }}>
                     <button onClick={saveProfile} disabled={saving} className="da-btn-primary" style={{ flex:1, justifyContent:"center" }}>
                       {saving ? <span aria-hidden style={{ width:16, height:16, border:"2px solid currentColor", borderTopColor:"transparent", borderRadius:"50%", animation:"mo-spin .8s linear infinite" }} /> : saved ? <Check size={16}/> : <Save size={16}/>}
-                      <span>{saved ? "Enregistré" : "Sauvegarder les modifications"}</span>
+                      <span>{saved ? "Enregistré" : "Enregistrer les modifications"}</span>
                     </button>
                   </span>
                 )
@@ -1367,7 +1365,7 @@ export default function ProfilePage() {
                   </p>
                   <span className="da-halo-wrap">
                     <button onClick={copyReferral} className="da-btn-primary da-btn-primary--sm">
-                      <Share2 className="da-ic" size={13}/> <span>Partager maintenant</span>
+                      <Share2 className="da-ic" size={13}/> <span>Partager mon lien</span>
                     </button>
                   </span>
                 </div>
