@@ -52,6 +52,6 @@ describe("la démo Restaurant ouvre le modèle qui tient ses promesses", () => {
   it("collecte d'avis et avis affichés sont deux choses distinctes", async () => {
     const { BLOC_DE_LA_DEMO } = await import("./UseCases")
     expect(BLOC_DE_LA_DEMO["Avis Google"]).toBe("google_review")
-    expect(BLOC_DE_LA_DEMO["Avis affichés"]).toBe("testimonials")
+    expect(BLOC_DE_LA_DEMO["Avis clients"]).toBe("testimonials")
   })
 })

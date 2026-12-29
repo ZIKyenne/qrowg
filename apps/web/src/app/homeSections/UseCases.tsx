@@ -15,8 +15,8 @@ export const MODELE_DU_CAS: Record<string, string> = { restaurant: "resto_bistro
 
 /** Ce que la démo annonce → le type de bloc du modèle qui le tient. */
 export const BLOC_DE_LA_DEMO: Record<string, string> = {
-  "Menu interactif": "menu_section", "Réservations": "table_booking", "Avis Google": "google_review",
-  "Avis affichés": "testimonials", "Horaires": "opening_hours", "Itinéraire": "google_maps_embed",
+  "Carte des plats": "menu_section", "Réservations": "table_booking", "Avis Google": "google_review",
+  "Avis clients": "testimonials", "Horaires": "opening_hours", "Itinéraire": "google_maps_embed",
 }
 
 export const USAGE_DU_CAS: Record<string, string> = {
@@ -32,10 +32,10 @@ const USE_CASES = [
     title: "Votre carte, vos réservations et vos avis sur une page.",
     desc: "Vos clients scannent, consultent votre menu à jour, réservent et laissent un avis.",
     blocks: [
-      { icon:"menu", label:"Menu interactif",   note:"Mis à jour sans réimprimer" },
+      { icon:"menu", label:"Carte des plats",   note:"Mise à jour sans réimprimer" },
       { icon:"reservation", label:"Réservations",      note:"Lien direct vers votre système" },
       { icon:"avis", label:"Avis Google",        note:"Un bouton pour en laisser un" },
-      { icon:"avis", label:"Avis affichés",      note:"Ceux que vous choisissez de montrer" },
+      { icon:"avis", label:"Avis clients",      note:"Les avis laissés par vos clients" },
       { icon:"horaires", label:"Horaires",          note:"Modifiables à tout moment" },
       { icon:"lieu", label:"Itinéraire",         note:"Google Maps intégré" },
     ],

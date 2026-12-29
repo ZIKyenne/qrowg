@@ -8,7 +8,7 @@ const ANALYTICS_DEMO = {
   stats: [
     { label: "Scans ce mois", value: "847",  color: "#C9A84C",  icon: "scans" },
     { label: "Vues de page",  value: "2 341", color: "#C9A84C",  icon: "vues" },
-    { label: "Taux de clic",  value: "36\u00a0%", color: "#C9A84C",  icon: "cible" },
+    { label: "Vues avec un clic",  value: "36\u00a0%", color: "#C9A84C",  icon: "cible" },
     { label: "QR actifs",     value: "5",     color: "#C9A84C",  icon: "actif" },
   ],
   chart: [

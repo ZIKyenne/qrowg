@@ -971,7 +971,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     defaultContent: { title: "Offrez une expérience", cta_label: "Acheter un bon cadeau" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Offrez une expérience" },
-      { key: "description", label: "Description", type: "text", placeholder: "Le cadeau parfait pour vos proches" },
+      { key: "description", label: "Description", type: "text", placeholder: "Valable 1 an sur toutes les prestations" },
       { key: "amount1", label: "Montant 1", type: "text", placeholder: "25€" },
       { key: "amount2", label: "Montant 2", type: "text", placeholder: "50€" },
       { key: "amount3", label: "Montant 3", type: "text", placeholder: "100€" },
