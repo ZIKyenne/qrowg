@@ -335,9 +335,8 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
                 {!q && r.edition === false && mode !== "allergenes" && (
                   <div style={{ padding: "10px 16px 12px", borderTop: "1px solid var(--line)" }}>
-                    {/* v1135 : la raison, avant le lien — sans elle, rien ne disait pourquoi cette rubrique-ci n'a pas « Ajouter un produit ». */}
-                    <p style={{ margin: "0 0 2px", color: MUTED, fontSize: 13, lineHeight: 1.45 }}>Rubrique avec photos ou badges : elle se modifie dans l&apos;éditeur.</p>
-                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Ouvrir l&apos;éditeur</a>
+                    {/* v1162 : le lien dit lui-même où se fait le geste — la phrase de v1135 se répétait sous chaque rubrique. */}
+                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Ajouter ou modifier dans l&apos;éditeur</a>
                   </div>
                 )}
               </section>
