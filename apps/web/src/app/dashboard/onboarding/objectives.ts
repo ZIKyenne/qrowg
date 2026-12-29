@@ -58,11 +58,11 @@ export const OBJECTIVES: Objective[] = [
   },
   {
     key: "avis", label: "Recueillir des avis", emoji: "⭐",
-    desc: "Raccourcissez le chemin entre votre client et votre fiche Google.",
+    desc: "Un bouton qui mène droit à votre fiche Google.",
     cta: "Plus d'avis Google",
     blocks: [
       profile("Merci de votre visite ! Votre avis compte énormément."),
-      { type: "google_review", content: { label: "Laisser un avis ⭐", url: "" } },
+      { type: "google_review", content: { label: "Laisser un avis", url: "" } },
       { type: "testimonials", content: { title: "Ils nous recommandent", name1: "", text1: "", stars1: "", name2: "", text2: "", stars2: "" } },
       { type: "reassurance", content: { title: "Pourquoi nous faire confiance" } },
     ],
@@ -108,7 +108,7 @@ export const OBJECTIVES: Objective[] = [
     ],
   },
   {
-    key: "reseaux", label: "Regrouper mes réseaux", emoji: "🔗",
+    key: "reseaux", label: "Regrouper vos réseaux", emoji: "🔗",
     desc: "Tous vos liens et réseaux sur une seule page.",
     cta: "Tous vos liens",
     blocks: [
@@ -133,7 +133,7 @@ export const OBJECTIVES: Objective[] = [
     goal: { name: "Ventes", goal_type: "stripe_product", target_match: "stripe" },
   },
   {
-    key: "portfolio", label: "Montrer mon travail", emoji: "🎨",
+    key: "portfolio", label: "Montrer votre travail", emoji: "🎨",
     desc: "Vos réalisations, vos avis et un moyen de vous joindre.",
     cta: "Réalisations et contact",
     blocks: [
