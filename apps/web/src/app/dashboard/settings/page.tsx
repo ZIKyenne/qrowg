@@ -333,7 +333,7 @@ export default function SettingsPage() {
             <Button variant="primary" fullWidth onClick={changePassword} loading={pwdSaving}
               disabled={!newPwd || !confirmPwd}
               leftIcon={pwdSaved ? <Check size={14} /> : <Key size={14} />}>
-              {pwdSaved ? "Mot de passe modifié !" : "Changer le mot de passe"}
+              {pwdSaved ? "Mot de passe modifié" : "Changer le mot de passe"}
             </Button>
           </div>
         </Section>
@@ -356,7 +356,7 @@ export default function SettingsPage() {
             <div style={{ paddingTop: 14 }}>
               <Button variant="secondary" size="sm" onClick={saveNotifications} disabled={notifSaving}
                 leftIcon={notifSaved ? <Check size={12} /> : <Save size={12} />}>
-                {notifSaving ? "Enregistrement…" : notifSaved ? "Préférences enregistrées !" : "Sauvegarder les préférences"}
+                {notifSaving ? "Enregistrement…" : notifSaved ? "Préférences enregistrées" : "Sauvegarder les préférences"}
               </Button>
               {notifError && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 13, margin: "10px 0 0", lineHeight: 1.5 }}>{notifError}</p>}
             </div>

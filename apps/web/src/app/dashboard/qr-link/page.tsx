@@ -890,7 +890,7 @@ export default function QrLinkPage() {
 
             <div style={{ display: "flex", gap: 9, marginTop: 16 }}>
               <button onClick={copyDetail} style={{ flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", color: detailCopied ? "var(--success)" : "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-                {detailCopied ? <><Check size={15} /> Copié !</> : <><Link2 size={15} /> Copier</>}
+                {detailCopied ? <><Check size={15} /> Copié</> : <><Link2 size={15} /> Copier</>}
               </button>
               <Button onClick={downloadDetail} variant="secondary" size="sm"><Download size={15} /> PNG</Button>
             </div>

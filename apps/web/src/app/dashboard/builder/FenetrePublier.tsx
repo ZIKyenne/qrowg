@@ -105,7 +105,7 @@ export function FenetrePublier({
             </span>
           ) : publishSuccess ? (
             <span style={{display:"flex",alignItems:"center",gap:8,justifyContent:"center"}}>
-              <Check size={15} /> {publishWasUpdate ? "Page à jour !" : "Page publiée !"}
+              <Check size={15} /> {publishWasUpdate ? "Page à jour" : "Page publiée"}
             </span>
           ) : pageStatus==="published" ? <><RefreshCw size={14} /> {libelleEnLigne(enLigne)}</> : <><Send size={14} /> Publier maintenant</>}
         </button>

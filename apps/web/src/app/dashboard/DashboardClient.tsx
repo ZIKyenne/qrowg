@@ -627,7 +627,7 @@ export default function DashboardClient({
       <ActionSheet open={menuPage !== null} titre={menuPage?.title ?? ""} onFermer={() => setMenuPage(null)}
         actions={menuPage ? [
           ...(menuPage.status === "published" ? [{ icone: <ExternalLink size={17} />, libelle: "Voir la page", href: "/" + menuPage.slug, externe: true }] : []),
-          { icone: copiedId === menuPage.id ? <Check size={17} color="var(--qd-ok)" /> : <Globe size={17} />, libelle: copiedId === menuPage.id ? "Lien copié !" : "Copier le lien", onClick: () => copyLink(menuPage) },
+          { icone: copiedId === menuPage.id ? <Check size={17} color="var(--qd-ok)" /> : <Globe size={17} />, libelle: copiedId === menuPage.id ? "Lien copié" : "Copier le lien", onClick: () => copyLink(menuPage) },
           { icone: <Eye size={17} />, libelle: menuPage.status === "published" ? "Dépublier" : "Publier", onClick: () => { togglePublish(menuPage); setMenuPage(null) } },
           { icone: <Trash2 size={17} />, libelle: "Supprimer", danger: true, onClick: () => { setPageToDelete(menuPage); setMenuPage(null) } },
         ] : []} />

@@ -76,6 +76,6 @@ describe("aucun nom de composant n'est lu par l'utilisateur", () => {
   it("« ImageIcon trop lourde » est redevenu « Image trop lourde »", () => {
     const src = lire("./profile/page.tsx")
     expect(src).not.toContain("ImageIcon trop lourde")
-    expect(src).toContain('"Image trop lourde (max 5 Mo)"')
+    expect(src).toContain('"Image trop lourde (5 Mo maximum)"')
   })
 })

@@ -205,7 +205,7 @@ export default function AvatarStudio({
   };
 
   const copyShareLink = async () => {
-    try { await navigator.clipboard.writeText(`${SHARE_TEXT} ${SHARE_URL}`); setStatus("Lien copié — partagez-le pour faire découvrir QRowg !"); } catch { /* noop */ }
+    try { await navigator.clipboard.writeText(`${SHARE_TEXT} ${SHARE_URL}`); setStatus("Lien copié"); } catch { /* noop */ }
   };
 
   return (

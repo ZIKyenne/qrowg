@@ -229,7 +229,7 @@ export default function AssetsPage() {
       {/* Menu « ⋯ » d'un média : LE menu d'actions du produit (components/mobile/ActionSheet). */}
       <ActionSheet open={menuAsset !== null} titre={menuAsset ? pretty(menuAsset.name) : ""} onFermer={() => setMenuAsset(null)}
         actions={menuAsset ? [
-          { icone: copied === menuAsset.url ? <Check size={17} color="var(--success)" /> : <Link2 size={17} />, libelle: copied === menuAsset.url ? "Lien copié !" : "Copier le lien", onClick: () => copy(menuAsset.url) },
+          { icone: copied === menuAsset.url ? <Check size={17} color="var(--success)" /> : <Link2 size={17} />, libelle: copied === menuAsset.url ? "Lien copié" : "Copier le lien", onClick: () => copy(menuAsset.url) },
           { icone: <ExternalLink size={17} />, libelle: "Ouvrir", href: menuAsset.url, externe: true },
           { icone: <Trash2 size={17} />, libelle: "Supprimer", danger: true, onClick: () => { const x = menuAsset; setMenuAsset(null); onDelete(x) } },
         ] : []} />

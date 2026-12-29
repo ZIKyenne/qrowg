@@ -318,7 +318,7 @@ export default function ProfilePage() {
       const { error } = await sb.from("profiles")
         .update({ preferences: updated })
         .eq("id", profile.id)
-      if (error) { showToast("Erreur sauvegarde preferences", "err") }
+      if (error) { showToast("Les préférences n'ont pas pu être enregistrées.", "err") }
       else { setPrefsSaved(true); setTimeout(() => setPrefsSaved(false), 2000) }
       setPrefsSaving(false)
     }, 800)  // 800ms debounce pour les toggles
@@ -375,8 +375,8 @@ export default function ProfilePage() {
       const d = await res.json()
       if (d.ok || d.success) {
         setDomains(prev => prev.map(dm => ({ ...dm, is_primary: dm.id === id })))
-        showToast("Domaine principal defini")
-      } else { showToast(d.error || "Erreur", "err") }
+        showToast("Domaine principal défini")
+      } else { showToast(d.error || "Le domaine principal n'a pas pu être changé.", "err") }
     } catch { showToast("Erreur réseau", "err") }
     setSettingPrimary(null)
   }
@@ -417,8 +417,8 @@ export default function ProfilePage() {
     try {
       const { error } = await sb.auth.updateUser({ password: newPwd })
       if (error) { showToast(erreurLisible(error, "Le mot de passe n'a pas pu être changé."), "err") }
-      else { showToast("Mot de passe mis a jour !"); setShowPwdChange(false); setNewPwd(""); setNewPwdConfirm("") }
-    } catch { showToast("Erreur", "err") }
+      else { showToast("Mot de passe mis à jour"); setShowPwdChange(false); setNewPwd(""); setNewPwdConfirm("") }
+    } catch { showToast("Le mot de passe n'a pas pu être modifié.", "err") }
     setPwdLoading(false)
   }
 
@@ -428,7 +428,7 @@ export default function ProfilePage() {
     try {
       await sb.auth.signOut({ scope: "global" })
       window.location.href = "/auth/login"
-    } catch { showToast("Erreur deconnexion globale", "err") }
+    } catch { showToast("La déconnexion des autres appareils a échoué.", "err") }
     setSignOutAllLoading(false)
   }
 
@@ -476,9 +476,9 @@ export default function ProfilePage() {
 
   async function saveProfile() {
     if (!profile || !hasChanges) return
-    if (usernameStatus === "taken") { showToast("Username déjà utilise", "err"); return }
-    if (usernameStatus === "invalid") { showToast("Username invalide", "err"); return }
-    if (form.username && form.username.length < 3) { showToast("Username trop court", "err"); return }
+    if (usernameStatus === "taken") { showToast("Ce nom d'utilisateur est déjà pris", "err"); return }
+    if (usernameStatus === "invalid") { showToast("Nom d'utilisateur invalide", "err"); return }
+    if (form.username && form.username.length < 3) { showToast("Nom d'utilisateur trop court", "err"); return }
     setSaving(true)
     const sb = createClient()
     const { error } = await sb.from("profiles").update({
@@ -497,14 +497,14 @@ export default function ProfilePage() {
     setProfile(p => p ? { ...p, ...updated } : p)
     setFormOriginal(updated)
     setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2500)
-    showToast("Profil sauvegarde avec succès")
-    logActivity("profile_updated", "Profil mis a jour", { entity_type: "profile" })
+    showToast("Profil enregistré")
+    logActivity("profile_updated", "Profil mis à jour", { entity_type: "profile" })
   }
 
   // Ouvre le crop preview
   function handleAvatarFile(file: File) {
-    if (!file.type.startsWith("image/")) { showToast("Format non supporte (PNG, JPG, WEBP)", "err"); return }
-    if (file.size > 5 * 1024 * 1024) { showToast("Image trop lourde (max 5 Mo)", "err"); return }
+    if (!file.type.startsWith("image/")) { showToast("Format non pris en charge (PNG, JPG ou WEBP)", "err"); return }
+    if (file.size > 5 * 1024 * 1024) { showToast("Image trop lourde (5 Mo maximum)", "err"); return }
     const reader = new FileReader()
     reader.onload = e => { setCropSrc(e.target?.result as string); setCropMode(true) }
     reader.readAsDataURL(file)
@@ -580,7 +580,7 @@ export default function ProfilePage() {
     setNewKeyCreated(d.key)  // afficher UNE FOIS la cle complete (generee serveur, hashee)
     setNewKeyName("")
     setShowNewKey(false)
-    showToast("Clé API créée — copiez-la maintenant !")
+    showToast("Clé API créée. Copiez-la maintenant : elle ne sera plus affichée.")
     logActivity("api_key_created", "Clé API créée", { entity_label: nm, entity_type: "api_key" })
   }
 
@@ -588,11 +588,11 @@ export default function ProfilePage() {
     setRegenKeyId(id)
     const res = await fetch("/api/keys", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
     const d   = await res.json().catch(() => ({}))
-    if (!res.ok) { showToast(d.error || "Erreur regeneration", "err") }
+    if (!res.ok) { showToast(d.error || "La clé n'a pas pu être régénérée.", "err") }
     else {
       setApiKeys(prev => prev.map(k => k.id === id ? { ...k, key_preview: d.record.key_preview } : k))
       setNewKeyCreated(d.key)
-      showToast("Clé regeneree -- copiez-la maintenant !")
+      showToast("Clé régénérée. Copiez-la maintenant : elle ne sera plus affichée.")
     }
     setRegenKeyId(null)
     setConfirmRegen(null)
@@ -602,10 +602,10 @@ export default function ProfilePage() {
     setDeletingKey(id)
     const sb = createClient()
     const { error } = await sb.from("api_keys").update({ is_active: false }).eq("id", id).eq("user_id", profile!.id)
-    if (error) { showToast("Erreur revocation", "err") }
+    if (error) { showToast("La clé n'a pas pu être révoquée.", "err") }
     else {
       setApiKeys(prev => prev.map(k => k.id === id ? { ...k, is_active: false } : k))
-      showToast("Clé revoquee")
+      showToast("Clé révoquée")
     }
     setDeletingKey(null)
     setConfirmRevoke(null)
@@ -1119,12 +1119,12 @@ export default function ProfilePage() {
               {(() => {
                 const blocked = !hasChanges || usernameStatus==="taken" || usernameStatus==="invalid" || usernameStatus==="checking"
                 return blocked && !saving ? (
-                  <Button variant="ghost">{saved ? "Enregistré !" : "Aucune modification"}</Button>
+                  <Button variant="ghost">{saved ? "Enregistré" : "Aucune modification"}</Button>
                 ) : (
                   <span className="da-halo-wrap" style={{ gridColumn:"1 / -1", display:"flex" }}>
                     <button onClick={saveProfile} disabled={saving} className="da-btn-primary" style={{ flex:1, justifyContent:"center" }}>
                       {saving ? <span aria-hidden style={{ width:16, height:16, border:"2px solid currentColor", borderTopColor:"transparent", borderRadius:"50%", animation:"mo-spin .8s linear infinite" }} /> : saved ? <Check size={16}/> : <Save size={16}/>}
-                      <span>{saved ? "Enregistré !" : "Sauvegarder les modifications"}</span>
+                      <span>{saved ? "Enregistré" : "Sauvegarder les modifications"}</span>
                     </button>
                   </span>
                 )
@@ -1336,7 +1336,7 @@ export default function ProfilePage() {
                   </div>
                   <button onClick={copyReferral}
                     style={{ flexShrink:0, display:"flex", alignItems:"center", gap:5, background:copiedRef?"rgba(57,255,143,0.1)":"color-mix(in srgb, var(--accent) 7%, transparent)", border:`1px solid ${copiedRef?"rgba(57,255,143,0.3)":"color-mix(in srgb, var(--accent) 15%, transparent)"}`, borderRadius:9, padding:"9px 14px", color:copiedRef?"var(--success)":G, fontSize:11, fontWeight:600, cursor:"pointer" }}>
-                    {copiedRef ? <><Check size={12}/> Copie !</> : <><Copy size={12}/> Copier</>}
+                    {copiedRef ? <><Check size={12}/> Copié</> : <><Copy size={12}/> Copier</>}
                   </button>
                 </div>
 
@@ -1681,7 +1681,7 @@ export default function ProfilePage() {
                       <p style={{ color:MUTED, fontSize:12, margin:"0 0 16px", lineHeight:1.6 }}>
                         {confirmRevoke
                           ? "La clé sera immediatement invalide. Les applications qui l'utilisent cesseront de fonctionner."
-                          : "L'ancienne clé sera invalide immediatement. Mettez a jour vos applications avant de regenerer."}
+                          : "L'ancienne clé cessera de fonctionner immédiatement. Mettez à jour vos applications avant de la régénérer."}
                       </p>
                       <div style={{ display:"flex", gap:8 }}>
                         <Button type="button" onClick={() => { setConfirmRegen(null); setConfirmRevoke(null) }} variant="ghost" size="sm">Annuler</Button>
@@ -1713,9 +1713,9 @@ export default function ProfilePage() {
                       </code>
                     </div>
                     <button type="button"
-                      onClick={() => { navigator.clipboard.writeText(newKeyCreated); setCopiedKey("new"); showToast("Cle copiee !") }}
+                      onClick={() => { navigator.clipboard.writeText(newKeyCreated); setCopiedKey("new"); showToast("Clé copiée") }}
                       style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:copiedKey==="new"?"rgba(57,255,143,0.12)":"rgba(255,255,255,0.06)", border:`1px solid ${copiedKey==="new"?"rgba(57,255,143,0.3)":"rgba(255,255,255,0.1)"}`, borderRadius:8, color:copiedKey==="new"?"var(--success)":"var(--ink)", fontSize:11, fontWeight:600, cursor:"pointer" }}>
-                      {copiedKey==="new" ? <><Check size={12}/> Copiee !</> : <><Copy size={12}/> Copier la clé</>}
+                      {copiedKey==="new" ? <><Check size={12}/> Copiée</> : <><Copy size={12}/> Copier la clé</>}
                     </button>
                     <p style={{ color:"rgba(57,255,143,0.5)", fontSize:11, margin:"8px 0 0" }}>
                       Cette cle complete ne sera plus visible apres fermeture. Stockez-la dans votre gestionnaire de secrets.

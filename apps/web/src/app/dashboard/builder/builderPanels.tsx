@@ -87,7 +87,7 @@ Tiramisu;6,50€;Fait maison`
                 <button type="button" onClick={copyPrompt}
                   className={copied ? undefined : "da-btn-primary da-btn-primary--sm"}
                   style={copied ? { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "none", background: "rgba(57,255,143,0.15)", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" } : { flex: 1, justifyContent: "center" }}>
-                  {copied ? <><Check size={15} /> Copié !</> : <><Copy size={15} /> <span>Copier le prompt</span></>}
+                  {copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> <span>Copier le prompt</span></>}
                 </button>
                 <ButtonLink href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" variant="ghost" size="sm">Ouvrir ChatGPT ↗</ButtonLink>
               </div>
