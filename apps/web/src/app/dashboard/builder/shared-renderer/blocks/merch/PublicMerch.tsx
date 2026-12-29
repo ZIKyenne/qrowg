@@ -4,6 +4,7 @@ import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
 import { surTitreLong } from "../../surTitre"
+import { Shirt } from "lucide-react"
 
 export function PublicMerch({ content, ctx }: PublicAdapterProps) {
   const { items, title, description, ctaLabel, link } = merchViewModel(content)
@@ -18,7 +19,7 @@ export function PublicMerch({ content, ctx }: PublicAdapterProps) {
           <li key={i} style={{ background: "rgba(145,70,255,0.06)", border: "1px solid rgba(145,70,255,0.15)", borderRadius: 11, overflow: "hidden" }}>
             {p.img
               ? <SmartImage onError={e => { e.currentTarget.style.display = 'none' }} src={p.img} alt="" width={220} height={220} sizes="(max-width: 640px) 33vw, 220px" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
-              : <div style={{ aspectRatio: "1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>👕</div>}
+              : <div style={{ aspectRatio: "1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}><Shirt aria-hidden size={21} strokeWidth={1.6} /></div>}
             <div style={{ padding: "7px 9px" }}>
               <p style={{ color: TEXT, fontSize: 11, fontWeight: 700, margin: "0 0 1px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: FONT_B }}>{p.name}</p>
               <p style={{ color: "#9146FF", fontSize: 12, fontWeight: 700, margin: 0 }}>{p.price}</p>

@@ -3,6 +3,7 @@ import { productCatalogViewModel } from "../../models/productCatalog"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
+import { ShoppingBag } from "lucide-react"
 
 export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
   const { visible, title, items, ctaLabel } = productCatalogViewModel(content)
@@ -22,7 +23,7 @@ export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
             <>
               {p.img.src
                 ? <PublicSharedImage model={p.img} width={84} height={84} sizes="84px" style={{ width: 84, height: 84, objectFit: "cover", flexShrink: 0 }} />
-                : <div style={{ width: 84, height: 84, background: "rgba(249,115,22,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}>🛍️</div>}
+                : <div style={{ width: 84, height: 84, background: "rgba(249,115,22,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}><ShoppingBag aria-hidden size={22} strokeWidth={1.6} /></div>}
               <div style={{ flex: 1, minWidth: 0, padding: "10px 12px 10px 0" }}>
                 <p style={{ color: TEXT, fontSize: 14, fontWeight: 700, margin: "0 0 2px", fontFamily: FONT_B }}>{p.name}</p>
                 {p.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: "0 0 5px" }}>{p.desc}</p>}

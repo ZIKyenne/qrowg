@@ -41,7 +41,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: AvisGoogle }) {
         </ul>
       )}
       {m.lienGoogle && (
-        <SmartCta u={u} href={m.lienGoogle} label={<><span aria-hidden>📍</span> Voir sur Google</>}
+        <SmartCta u={u} href={m.lienGoogle} label={<>Voir sur Google</>}
           style={{ marginTop: sz(u, 11), display: "flex", alignItems: "center", justifyContent: "center", gap: 7, color: u.lisible("#4285F4"), fontSize: sz(u, 12), fontWeight: 600, textDecoration: "none" }} />
       )}
     </div>

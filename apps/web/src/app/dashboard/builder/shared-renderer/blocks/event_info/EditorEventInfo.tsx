@@ -20,7 +20,7 @@ export function EditorEventInfo({ content, ctx }: EditorAdapterProps) {
       <div style={{ background: "rgba(236,72,153,0.08)", border: "1px solid rgba(236,72,153,0.2)", borderRadius: 12, padding: "14px" }}>
         <h2 style={{ color: text, fontSize: 16, fontWeight: 700, margin: "0 0 10px", fontFamily: theme.fontDisplay }}>{name}</h2>
         {rows.map((r) => (
-          <p key={r.icon} style={{ color: muted, fontSize: 12, margin: "0 0 4px" }}>{r.icon} {r.val}</p>
+          <p key={r.icon} style={{ color: muted, fontSize: 12, margin: "0 0 4px" }}>{r.val}</p>
         ))}
         {ctaLabel && <EditorCtaShell style={{ background: "#EC4899", color: "#fff", textAlign: "center", padding: "9px", borderRadius: 7, fontSize: 12, fontWeight: 700, marginTop: 10 }}>{ctaLabel}</EditorCtaShell>}
       </div>

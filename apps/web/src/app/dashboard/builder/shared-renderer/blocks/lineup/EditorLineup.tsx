@@ -17,7 +17,7 @@ export function EditorLineup({ content, ctx }: EditorAdapterProps) {
                 <p style={{ color: a.headliner === "yes" ? "#EC4899" : text, fontSize: a.headliner === "yes" ? 15 : 13, fontWeight: 700, margin: 0 }}>{a.name}</p>
                 {a.headliner === "yes" && <span style={{ background: "#EC4899", color: "#fff", borderRadius: 10, padding: "1px 7px", fontSize: 8, fontWeight: 700 }}>HEADLINER</span>}
               </div>
-              {a.stage && <p style={{ color: muted, fontSize: 10, margin: "2px 0 0" }}>🎭 {a.stage}</p>}
+              {a.stage && <p style={{ color: muted, fontSize: 10, margin: "2px 0 0" }}>{a.stage}</p>}
             </div>
             {a.time && <span style={{ color: a.headliner === "yes" ? "#EC4899" : muted, fontSize: 12, fontWeight: 700, flexShrink: 0 }}>{a.time}</span>}
           </div>

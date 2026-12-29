@@ -2,6 +2,7 @@
 import { giftCardViewModel } from "../../models/giftCard"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
+import { Gift } from "lucide-react"
 
 export function PublicGiftCard({ content, ctx }: PublicAdapterProps) {
   const { visible, title, description, amounts, ctaLabel, link } = giftCardViewModel(content)
@@ -11,7 +12,7 @@ export function PublicGiftCard({ content, ctx }: PublicAdapterProps) {
     <div style={{ padding: "10px 24px 14px" }}>
       <div style={{ background: "linear-gradient(135deg,#EC489915,#F472B610)", border: "1.5px solid rgba(236,72,153,0.3)", borderRadius: 15, padding: "17px" }}>
         <div style={{ textAlign: "center", marginBottom: 13 }}>
-          <span style={{ fontSize: 34 }}>🎁</span>
+          <span style={{ fontSize: 34 }}><Gift aria-hidden size={27} strokeWidth={1.6} /></span>
           <h2 style={{ color: TEXT, fontSize: 16, fontWeight: 700, margin: "6px 0 3px", fontFamily: FONT_B }}>{title || "Offrez une expérience"}</h2>
           {description && <p style={{ color: MUTED, fontSize: 13.5, margin: 0 }}>{description}</p>}
         </div>

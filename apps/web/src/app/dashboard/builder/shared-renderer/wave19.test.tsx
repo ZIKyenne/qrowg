@@ -73,7 +73,7 @@ describe("vague 19 - tiktok_feed : les six fausses vignettes ont disparu", () =>
   const c = { username: "@atelier", cta_url: "https://tiktok.com/@atelier" }
   it("l'apercu ne dessine plus de mur de videos", () => {
     const h = H(<EditorTiktokFeed content={c} ctx={eCtx()} />)
-    expect((h.match(/🎵/g) ?? []).length, "il en dessinait six, plus une").toBe(1)
+    expect((h.match(/lucide-music/g) ?? []).length, "il en dessinait six, plus une").toBe(1)
     expect(h).not.toContain("9/16")
   })
   it("et il montre exactement ce que la page publie", () => {

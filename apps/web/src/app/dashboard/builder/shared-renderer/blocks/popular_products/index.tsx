@@ -6,6 +6,7 @@ import { produitsPopulaires, type ProduitPopulaire } from "../../models/affichag
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { Trophy } from "lucide-react"
 
 function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier: boolean }) {
   const cote = sz(u, 44)
@@ -14,7 +15,7 @@ function Ligne({ u, p, premier }: { u: UnifiedCtx; p: ProduitPopulaire; premier:
       {p.rang && <span aria-hidden style={{ fontSize: sz(u, 19), flexShrink: 0 }}>{p.rang}</span>}
       {p.img
         ? <SmartImage onError={e => { e.currentTarget.style.display = "none" }} src={p.img} alt="" width={88} height={88} sizes="44px" style={{ width: cote, height: cote, objectFit: "cover", borderRadius: sz(u, 8), flexShrink: 0 }} />
-        : <div aria-hidden style={{ width: cote, height: cote, background: `${u.G}10`, borderRadius: sz(u, 8), display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 21), flexShrink: 0 }}>🏆</div>}
+        : <div aria-hidden style={{ width: cote, height: cote, background: `${u.G}10`, borderRadius: sz(u, 8), display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 21), flexShrink: 0 }}><Trophy aria-hidden size={sz(u, 17)} strokeWidth={1.6} /></div>}
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 1)}px`, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{p.nom}</p>
         {p.ventes && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{p.ventes}</p>}

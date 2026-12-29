@@ -8,6 +8,7 @@ import { SmartCta } from "../../primitives/LayoutSurface"
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { Music } from "lucide-react"
 
 type M = NonNullable<ReturnType<typeof galerieTiktok>>
 
@@ -21,7 +22,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: M }) {
           {/* Les tuiles se ressemblent : le nom accessible dit laquelle on ouvre. */}
           {m.videos.map((href, i) => (
             <li key={i} style={{ display: "flex" }}>
-              <SmartCta u={u} href={href} nomAccessible={`${m.pseudo ? `${m.pseudo} — ` : ""}TikTok ${i + 1} sur ${m.videos.length}`} label={<span aria-hidden>🎵</span>}
+              <SmartCta u={u} href={href} nomAccessible={`${m.pseudo ? `${m.pseudo} — ` : ""}TikTok ${i + 1} sur ${m.videos.length}`} label={<span aria-hidden><Music aria-hidden size={20} strokeWidth={1.6} /></span>}
                 style={{ flex: 1, aspectRatio: "9/16", background: "linear-gradient(135deg,rgba(255,0,80,0.15),rgba(0,242,234,0.15))", border: `1px solid ${u.LINE}`, borderRadius: sz(u, 9), display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 22), textDecoration: "none" }} />
             </li>
           ))}

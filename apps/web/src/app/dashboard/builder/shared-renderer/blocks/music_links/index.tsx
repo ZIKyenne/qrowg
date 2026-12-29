@@ -24,7 +24,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           })
           const dedans = (
             <>
-              <span aria-hidden style={{ fontSize: sz(u, 20) }}>{p.icone}</span>
+              <span aria-hidden style={{ width: sz(u, 10), height: sz(u, 10), borderRadius: 99, background: p.couleur, flexShrink: 0 }} />
               <span style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 600, flex: 1, fontFamily: u.FONT_B }}>{p.label}</span>
               <ExternalLink size={sz(u, 13)} color={p.couleur} style={{ opacity: 0.7, flexShrink: 0 }} />
             </>

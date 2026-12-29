@@ -6,11 +6,12 @@ import { documentsListe, documentsEnLigne, type Document } from "../../models/st
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { FileText } from "lucide-react"
 
 function Ligne({ u, d }: { u: UnifiedCtx; d: Document }) {
   const corps = (
     <>
-      <div aria-hidden style={{ width: sz(u, 42), height: sz(u, 42), borderRadius: sz(u, 10), background: `${d.couleur}14`, border: `1px solid ${d.couleur}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 20), flexShrink: 0 }}>{d.icone}</div>
+      <div aria-hidden style={{ width: sz(u, 42), height: sz(u, 42), borderRadius: sz(u, 10), background: `${d.couleur}14`, border: `1px solid ${d.couleur}30`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: d.couleur }}><FileText aria-hidden size={sz(u, 19)} strokeWidth={1.6} /></div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ color: u.TEXT, fontSize: sz(u, 13.5), fontWeight: 700, margin: `0 0 ${sz(u, 1)}px`, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{d.nom}</p>
         {d.desc && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), margin: 0, lineHeight: 1.4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.desc}</p>}

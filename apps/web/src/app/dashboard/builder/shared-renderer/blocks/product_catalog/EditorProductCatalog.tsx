@@ -3,6 +3,7 @@ import { productCatalogViewModel } from "../../models/productCatalog"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import type { EditorAdapterProps } from "../../renderTypes"
+import { ShoppingBag } from "lucide-react"
 
 export function EditorProductCatalog({ content, ctx }: EditorAdapterProps) {
   const { visible, title, items, ctaLabel } = productCatalogViewModel(content)
@@ -20,7 +21,7 @@ export function EditorProductCatalog({ content, ctx }: EditorAdapterProps) {
             <div key={i} style={{ display: "flex", gap: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, overflow: "hidden" }}>
               {p.img.src
                 ? <EditorSharedImage model={p.img} width={70} height={70} sizes="70px" style={{ width: 70, height: 70, objectFit: "cover", flexShrink: 0 }} />
-                : <div style={{ width: 70, height: 70, background: "rgba(249,115,22,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>🛍️</div>}
+                : <div style={{ width: 70, height: 70, background: "rgba(249,115,22,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}><ShoppingBag aria-hidden size={19} strokeWidth={1.6} /></div>}
               <div style={{ flex: 1, padding: "8px 10px 8px 0" }}>
                 <p style={{ color: text, fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{p.name}</p>
                 {p.desc && <p style={{ color: muted, fontSize: 12.5, margin: "0 0 4px" }}>{p.desc}</p>}

@@ -3,6 +3,7 @@ import { albumBlockViewModel } from "../../models/albumBlock"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
+import { Disc3 } from "lucide-react"
 
 export function PublicAlbumBlock({ content, ctx }: PublicAdapterProps) {
   const { visible, cover, title, artist, year, tracks, description, platforms, cta } = albumBlockViewModel(content)
@@ -13,7 +14,7 @@ export function PublicAlbumBlock({ content, ctx }: PublicAdapterProps) {
       <div style={{ background: "rgba(29,185,84,0.06)", border: "1px solid rgba(29,185,84,0.2)", borderRadius: 15, overflow: "hidden" }}>
         {cover.src
           ? <PublicSharedImage model={cover} width={800} height={200} sizes="(max-width: 640px) 100vw, 800px" style={{ width: "100%", height: 200, objectFit: "cover", display: "block" }} />
-          : <div style={{ height: 150, background: "rgba(29,185,84,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 52 }}>💿</div>}
+          : <div style={{ height: 150, background: "rgba(29,185,84,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 52 }}><Disc3 aria-hidden size={42} strokeWidth={1.6} /></div>}
         <div style={{ padding: "15px" }}>
           <h2 style={{ color: TEXT, fontSize: 19, fontWeight: 700, margin: "0 0 3px", fontFamily: FONT_D }}>{title}</h2>
           {artist && <p style={{ color: MUTED, fontSize: 13, margin: "0 0 3px" }}>{artist}</p>}

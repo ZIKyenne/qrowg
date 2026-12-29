@@ -18,7 +18,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       <div style={{ background: `linear-gradient(135deg,${VERT}1a,${VERT}0d)`, border: `1.5px solid ${VERT}4d`, borderRadius: 16, padding: sz(u, 17), textAlign: "center" }}>
         <Pochette u={u} src={p.pochette} cote={110} rayon={13} ombre="0 4px 20px rgba(0,0,0,0.4)" repli="💾" marge={`0 auto ${sz(u, 13)}px`} />
         {p.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 17), fontWeight: 700, margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_D }}>{p.nom}</p>}
-        {p.date && <p style={{ color: VERT, fontSize: sz(u, 13), fontWeight: 600, margin: `0 0 ${sz(u, 15)}px`, fontFamily: u.FONT_B }}>📅 Sortie le {p.date}</p>}
+        {p.date && <p style={{ color: VERT, fontSize: sz(u, 13), fontWeight: 600, margin: `0 0 ${sz(u, 15)}px`, fontFamily: u.FONT_B }}>Sortie le {p.date}</p>}
         {p.plateformes.length > 0 && (
           <div style={{ display: "flex", gap: sz(u, 8) }}>
             {p.plateformes.map(x => (

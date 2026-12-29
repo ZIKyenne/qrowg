@@ -7,6 +7,7 @@ import { acces } from "../../models/evenement"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { surTitreLong } from "../../surTitre"
+import { Map as Carte } from "lucide-react"
 
 const ROSE = "#EC4899"
 
@@ -19,8 +20,8 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
         ? <iframe src={a.plan} title={a.titre || "Plan d’accès"} width="100%" height={sz(u, 180)} style={{ border: "none", borderRadius: 13, display: "block", marginBottom: sz(u, 11) }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         : a.adresse
           ? <div style={{ background: `${ROSE}0f`, border: `1px solid ${ROSE}33`, borderRadius: 13, padding: sz(u, 18), display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 7), marginBottom: sz(u, 11) }}>
-              <span aria-hidden style={{ fontSize: sz(u, 30) }}>🗺️</span>
-              <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: 0, textAlign: "center", fontFamily: u.FONT_B }}>📍 {a.adresse}</p>
+              <span aria-hidden style={{ fontSize: sz(u, 30) }}><Carte aria-hidden size={sz(u, 24)} strokeWidth={1.6} /></span>
+              <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: 0, textAlign: "center", fontFamily: u.FONT_B }}>{a.adresse}</p>
             </div>
           : null}
       {a.transports.length > 0 && (

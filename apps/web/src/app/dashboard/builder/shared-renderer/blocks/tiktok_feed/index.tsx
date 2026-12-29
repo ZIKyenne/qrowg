@@ -11,6 +11,7 @@ import { chaine, REGLAGES } from "../../models/chaines"
 import { BoutonChaine } from "../../views/CarteChaine"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { Music } from "lucide-react"
 
 // Lot v167 : le réglage vient du modèle, pour que la liste d'avant
 // publication pose la MÊME question que la page — sans le réécrire.
@@ -21,7 +22,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   return (
     <div style={{ padding: `${sz(u, 10)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: "rgba(0,0,0,0.25)", border: `1px solid ${u.LINE}`, borderRadius: 13, padding: sz(u, 15), textAlign: "center" }}>
-        <span aria-hidden style={{ fontSize: sz(u, 30), display: "block", marginBottom: sz(u, 8) }}>🎵</span>
+        <span aria-hidden style={{ fontSize: sz(u, 30), display: "block", marginBottom: sz(u, 8) }}><Music aria-hidden size={sz(u, 24)} strokeWidth={1.6} /></span>
         {ch.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B }}>{ch.nom}</p>}
         <BoutonChaine u={u} ch={ch} style={{ display: "block", background: "linear-gradient(90deg,#ff0050,#00f2ea)", color: "#fff", padding: `${sz(u, 11)}px`, borderRadius: 9, fontSize: sz(u, 13), fontWeight: 700, textDecoration: "none", fontFamily: u.FONT_B }} />
       </div>

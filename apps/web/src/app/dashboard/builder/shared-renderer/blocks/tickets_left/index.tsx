@@ -7,6 +7,7 @@ import { pagePad } from "../../views/TitreSection"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { Ticket } from "lucide-react"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const m = placesRestantes(c)!
@@ -14,7 +15,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
     <div style={{ padding: pagePad(u), fontFamily: u.FONT_B }}>
       <div style={{ background: m.style.bg, border: `1.5px solid ${m.style.border}`, borderRadius: sz(u, 15), padding: sz(u, 17), textAlign: "center" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 11), marginBottom: m.cta ? sz(u, 13) : 0 }}>
-          <span aria-hidden style={{ fontSize: sz(u, 30) }}>🎟️</span>
+          <span aria-hidden style={{ fontSize: sz(u, 30) }}><Ticket aria-hidden size={sz(u, 24)} strokeWidth={1.6} /></span>
           <div style={{ textAlign: "left" }}>
             <p style={{ color: m.style.color, fontSize: sz(u, 34), fontWeight: 700, margin: 0, fontFamily: u.FONT_D, lineHeight: 1 }}>{m.count}</p>
             <p style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `${sz(u, 3)}px 0 0` }}>{m.label}</p>

@@ -41,7 +41,7 @@ export function EditorStickyBar({ content, ctx }: EditorAdapterProps) {
   return (
     <div style={{ padding: "8px 16px" }}>
       <div style={{ border: `1px dashed ${u.G}4d`, borderRadius: 12, padding: "8px 10px", background: `${u.G}0a` }}>
-        <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: "0 0 7px", textTransform: "uppercase", letterSpacing: 1 }}>📌 Barre fixe · {content.position === "top" ? "haut" : "bas"} de l&apos;écran (mobile)</p>
+        <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: "0 0 7px" }}>Barre fixe · {content.position === "top" ? "haut" : "bas"} de l&apos;écran (mobile)</p>
         <ul style={{ listStyle: "none", margin: 0, display: "flex", justifyContent: "space-around", alignItems: "stretch", background: fondDeBarre(content, u.G), borderRadius: 12, padding: "4px 6px" }}>
           {actions.map((a, i) => <li key={i} style={{ flex: 1, display: "flex" }}><Action u={u} a={a} c={content} /></li>)}
         </ul>

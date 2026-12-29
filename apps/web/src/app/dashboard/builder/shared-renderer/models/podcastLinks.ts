@@ -11,7 +11,7 @@ export type PodcastLinksViewModel = {
 
 const PLATS: [string, string, string, string][] = [
   ["spotify_url", "🟢", "#1DB954", "Spotify Podcasts"], ["apple_url", "🍎", "#B150E2", "Apple Podcasts"],
-  ["pocket_url", "📻", "#F43E37", "Pocket Casts"], ["rss_url", "📡", "#F97316", "RSS Feed"],
+  ["pocket_url", "📻", "#F43E37", "Pocket Casts"], ["rss_url", "📡", "#F97316", "Flux RSS"],
 ]
 
 export function podcastLinksViewModel(content: Record<string, any> | null | undefined): PodcastLinksViewModel {

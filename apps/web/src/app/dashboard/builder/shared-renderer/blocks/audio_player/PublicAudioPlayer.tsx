@@ -3,6 +3,7 @@ import SmartImage from "@/components/SmartImage"
 import { audioPlayerViewModel } from "../../models/audioPlayer"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
+import { Headphones } from "lucide-react"
 
 // Public : <audio> natif (controls, preload=none) ; téléchargement optionnel tracké.
 export function PublicAudioPlayer({ content, ctx }: PublicAdapterProps) {
@@ -15,7 +16,7 @@ export function PublicAudioPlayer({ content, ctx }: PublicAdapterProps) {
         <div style={{ display: "flex", alignItems: "center", gap: 13, marginBottom: 13 }}>
           {cover
             ? <SmartImage onError={e => { e.currentTarget.style.display = 'none' }} src={cover} alt="" width={60} height={60} sizes="60px" style={{ width: 60, height: 60, borderRadius: 11, objectFit: "cover", flexShrink: 0 }} />
-            : <div style={{ width: 60, height: 60, borderRadius: 11, background: "rgba(167,139,250,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}>🎧</div>}
+            : <div style={{ width: 60, height: 60, borderRadius: 11, background: "rgba(167,139,250,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}><Headphones aria-hidden size={22} strokeWidth={1.6} /></div>}
           <div style={{ minWidth: 0 }}>
             <h2 style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 2px", fontFamily: FONT_B, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</h2>
             {artist && <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{artist}</p>}

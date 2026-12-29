@@ -15,7 +15,7 @@ export function PublicEventInfo({ content, ctx }: PublicAdapterProps) {
         <h2 style={{ color: TEXT, fontSize: 19, fontWeight: 700, margin: "0 0 12px", fontFamily: FONT_D }}>{name}</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: ctaLabel ? "14px" : "0" }}>
           {rows.map((r) => (
-            <p key={r.icon} style={{ color: MUTED, fontSize: 13, margin: 0, fontFamily: FONT_B }}>{r.icon} {r.val}</p>
+            <p key={r.icon} style={{ color: MUTED, fontSize: 13, margin: 0, fontFamily: FONT_B }}>{r.val}</p>
           ))}
         </div>
         {link.visible && <PublicCtaLink href={link.href} external={link.external} trackTarget={link.trackTarget} trackClick={trackClick} style={{ display: "block", background: "#EC4899", color: "#fff", textAlign: "center", padding: "12px", borderRadius: 9, textDecoration: "none", fontSize: 14, fontWeight: 700, fontFamily: FONT_B }}>{ctaLabel}</PublicCtaLink>}

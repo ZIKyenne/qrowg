@@ -17,7 +17,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           {p.titre && <h2 style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_B }}>{p.titre}</h2>}
           {p.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_B }}>{p.description}</p>}
-          {p.titres && <p style={{ color: VERT, fontSize: sz(u, 12), margin: 0, fontWeight: 600, fontFamily: u.FONT_B }}>🎵 {p.titres}</p>}
+          {p.titres && <p style={{ color: VERT, fontSize: sz(u, 12), margin: 0, fontWeight: 600, fontFamily: u.FONT_B }}>{p.titres}</p>}
         </div>
       </div>
       {p.plateformes.length > 0 && (

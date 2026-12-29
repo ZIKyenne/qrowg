@@ -113,9 +113,9 @@ describe("wave8 — contrat image + CTA + parité", () => {
     expect(H(createElement(PublicAlbumBlock, { content, ctx: pCtx }))).not.toContain("<a ")
     expect(H(createElement(EditorAlbumBlock, { content, ctx: eCtx }))).not.toContain("<a ")
   })
-  it("album : cover dangereuse → placeholder 💿 (aucun img avec javascript)", () => {
+  it("album : cover dangereuse → pictogramme disque (aucun img avec javascript)", () => {
     const out = H(createElement(PublicAlbumBlock, { content: { title: "Al", cover: "javascript:x" }, ctx: pCtx }))
-    expect(out).not.toContain("javascript:"); expect(out).toContain("💿")
+    expect(out).not.toContain("javascript:"); expect(out).toContain("lucide-disc")
   })
   it("discography : éditeur vide → état vide ; public null ; rempli → rows + lien", () => {
     expect(H(createElement(EditorDiscography, { content: {}, ctx: eCtx }))).toContain('role="note"')

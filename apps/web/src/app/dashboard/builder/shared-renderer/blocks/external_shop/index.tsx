@@ -5,6 +5,7 @@ import { boutiqueEnLigne } from "../../models/actionsExternes"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { ShoppingCart } from "lucide-react"
 
 function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof boutiqueEnLigne>> }) {
   return (
@@ -12,7 +13,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof boutiqu
       {m.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 11)}px`, textAlign: "center" }}>{m.description}</p>}
       <SmartCta u={u} href={m.href} external={m.externe} label={
         <>
-          <span aria-hidden style={{ fontSize: sz(u, 21) }}>🛒</span>
+          <span aria-hidden style={{ fontSize: sz(u, 21) }}><ShoppingCart aria-hidden size={sz(u, 17)} strokeWidth={1.6} /></span>
           <span><span style={{ display: "block", color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }}>{m.label}</span>{m.plateforme && <span style={{ display: "block", color: u.MUTED, fontSize: sz(u, 11) }}>via {m.plateforme}</span>}</span>
           <ExternalLink aria-hidden size={sz(u, 14)} color={u.G} style={{ marginLeft: "auto" }} />
         </>

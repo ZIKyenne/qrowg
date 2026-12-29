@@ -3,6 +3,7 @@ import { eventTicketingViewModel } from "../../models/eventTicketing"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { EditorCtaShell } from "../../primitives/BlockCtaLink"
 import type { EditorAdapterProps } from "../../renderTypes"
+import { Ticket } from "lucide-react"
 
 // Legacy sans gate : carte toujours rendue, CTA toujours présent (neutralisé en éditeur).
 export function EditorEventTicketing({ content, ctx }: EditorAdapterProps) {
@@ -15,12 +16,12 @@ export function EditorEventTicketing({ content, ctx }: EditorAdapterProps) {
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
       <div style={{ background: "rgba(236,72,153,0.08)", border: "1.5px solid rgba(236,72,153,0.3)", borderRadius: 14, padding: "16px" }}>
         <div style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 14 }}>
-          <span style={{ fontSize: 32, flexShrink: 0 }}>🎟️</span>
+          <span style={{ fontSize: 32, flexShrink: 0 }}><Ticket aria-hidden size={26} strokeWidth={1.6} /></span>
           <div style={{ flex: 1 }}>
             <p style={{ color: text, fontSize: 14, fontWeight: 700, margin: "0 0 3px" }}>{eventName || "Mon événement"}</p>
-            {date && <p style={{ color: muted, fontSize: 11, margin: "0 0 2px" }}>📅 {date}</p>}
-            {location && <p style={{ color: muted, fontSize: 11, margin: "0 0 2px" }}>📍 {location}</p>}
-            {price && <p style={{ color: "#EC4899", fontSize: 12, fontWeight: 700, margin: 0 }}>💶 {price}</p>}
+            {date && <p style={{ color: muted, fontSize: 11, margin: "0 0 2px" }}>{date}</p>}
+            {location && <p style={{ color: muted, fontSize: 11, margin: "0 0 2px" }}>{location}</p>}
+            {price && <p style={{ color: "#EC4899", fontSize: 12, fontWeight: 700, margin: 0 }}>{price}</p>}
           </div>
         </div>
         <EditorCtaShell style={{ background: "linear-gradient(90deg,#EC4899,#F472B6)", borderRadius: 10, padding: "12px", textAlign: "center", fontSize: 13, fontWeight: 700, color: "#fff" }}>{ctaText}</EditorCtaShell>

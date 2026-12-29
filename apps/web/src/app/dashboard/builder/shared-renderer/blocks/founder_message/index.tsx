@@ -11,6 +11,7 @@ import { PublicSharedImage } from "../../primitives/PublicImage"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { User } from "lucide-react"
 
 function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: string }) {
   const f = messageFondateur(c)!
@@ -25,7 +26,7 @@ function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: 
             ? (u.mode === "public"
               ? <PublicSharedImage model={photo} width={104} height={104} sizes="52px" style={styleP} />
               : <EditorSharedImage model={photo} width={104} height={104} sizes="52px" style={styleP} />)
-            : <div aria-hidden style={{ ...styleP, border: "none", background: `linear-gradient(135deg,${u.G},${accent})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 23) }}>👤</div>}
+            : <div aria-hidden style={{ ...styleP, border: "none", background: `linear-gradient(135deg,${u.G},${accent})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 23) }}><User aria-hidden size={sz(u, 18)} strokeWidth={1.6} /></div>}
           <div style={{ minWidth: 0 }}>
             {f.name && <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: `0 0 2px`, fontFamily: u.FONT_D }}>{f.name}</p>}
             {f.role && <p style={{ color: u.G, fontSize: sz(u, 13), margin: 0 }}>{f.role}</p>}

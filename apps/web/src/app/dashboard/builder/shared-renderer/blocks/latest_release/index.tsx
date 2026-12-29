@@ -20,7 +20,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           <div style={{ flex: 1, minWidth: 0 }}>
             {s.titre && <h2 style={{ color: u.TEXT, fontSize: sz(u, 17), fontWeight: 700, margin: `0 0 ${sz(u, 3)}px`, fontFamily: u.FONT_D }}>{s.titre}</h2>}
             {s.artiste && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_B }}>{s.artiste}</p>}
-            {s.date && <p style={{ color: VERT, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 10)}px`, fontWeight: 600, fontFamily: u.FONT_B }}>📅 {s.date}</p>}
+            {s.date && <p style={{ color: VERT, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 10)}px`, fontWeight: 600, fontFamily: u.FONT_B }}>{s.date}</p>}
             <div style={{ display: "flex", gap: sz(u, 6), flexWrap: "wrap" }}>
               {s.plateformes.map(p => (
                 <BoutonPlateforme key={p.cle} u={u} p={p} plein={false}

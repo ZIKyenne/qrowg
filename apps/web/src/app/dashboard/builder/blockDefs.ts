@@ -2143,7 +2143,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "cover_url", label: "Image de couverture", type: "image" },
       { key: "spotify_url", label: "Spotify Podcasts", type: "url", placeholder: "https://open.spotify.com/show/..." },
       { key: "apple_url", label: "Apple Podcasts", type: "url", placeholder: "https://podcasts.apple.com/..." },
-      { key: "rss_url", label: "RSS Feed", type: "url", placeholder: "https://..." },
+      { key: "rss_url", label: "Flux RSS", type: "url", placeholder: "https://..." },
       { key: "pocket_url", label: "Pocket Casts", type: "url", placeholder: "https://pca.st/..." },
     ],
   },

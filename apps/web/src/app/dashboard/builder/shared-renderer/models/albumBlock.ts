@@ -12,7 +12,7 @@ export type AlbumBlockViewModel = {
   year?: string; tracks?: string; description?: string; platforms: AlbumPlatform[]; cta: AlbumBlockCtaModel
 }
 
-const PLATS: [string, string, string][] = [["spotify_url", "🎧 Spotify", "#1DB954"], ["apple_url", "🍎 Apple", "#FC3C44"], ["deezer_url", "🎶 Deezer", "#A238FF"]]
+const PLATS: [string, string, string][] = [["spotify_url", "Spotify", "#1DB954"], ["apple_url", "Apple Music", "#FC3C44"], ["deezer_url", "Deezer", "#A238FF"]]
 
 export function albumBlockViewModel(content: Record<string, any> | null | undefined): AlbumBlockViewModel {
   const c = content || {}

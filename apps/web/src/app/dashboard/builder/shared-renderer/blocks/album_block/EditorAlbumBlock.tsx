@@ -4,6 +4,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { albumBlockViewModel } from "../../models/albumBlock"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import type { EditorAdapterProps } from "../../renderTypes"
+import { Disc3 } from "lucide-react"
 
 // Badges plateformes : styles bespoke par plateforme (fidèle au legacy éditeur).
 const ED_BADGE: Record<string, CSSProperties> = {
@@ -23,7 +24,7 @@ export function EditorAlbumBlock({ content, ctx }: EditorAdapterProps) {
       <div style={{ background: "rgba(29,185,84,0.06)", border: "1px solid rgba(29,185,84,0.2)", borderRadius: 14, overflow: "hidden" }}>
         {cover.src
           ? <EditorSharedImage model={cover} width={480} height={160} sizes="(max-width: 640px) 100vw, 480px" style={{ width: "100%", height: 160, objectFit: "cover", display: "block" }} />
-          : <div style={{ height: 140, background: "rgba(29,185,84,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 48 }}>💿</div>}
+          : <div style={{ height: 140, background: "rgba(29,185,84,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 48 }}><Disc3 aria-hidden size={38} strokeWidth={1.6} /></div>}
         <div style={{ padding: "14px" }}>
           <p style={{ color: text, fontSize: 18, fontWeight: 700, margin: "0 0 3px", fontFamily: theme.fontDisplay }}>{title}</p>
           {artist && <p style={{ color: muted, fontSize: 12, margin: "0 0 3px" }}>{artist}</p>}

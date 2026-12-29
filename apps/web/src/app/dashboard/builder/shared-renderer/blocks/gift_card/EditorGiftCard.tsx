@@ -3,6 +3,7 @@ import { giftCardViewModel } from "../../models/giftCard"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { EditorCtaShell } from "../../primitives/BlockCtaLink"
 import type { EditorAdapterProps } from "../../renderTypes"
+import { Gift } from "lucide-react"
 
 // Legacy sans gate éditeur : carte toujours rendue (titre par défaut affiché).
 export function EditorGiftCard({ content, ctx }: EditorAdapterProps) {
@@ -15,7 +16,7 @@ export function EditorGiftCard({ content, ctx }: EditorAdapterProps) {
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
       <div style={{ background: `linear-gradient(135deg,#EC489915,#F472B610)`, border: "1.5px solid rgba(236,72,153,0.3)", borderRadius: 14, padding: "16px" }}>
         <div style={{ textAlign: "center", marginBottom: 12 }}>
-          <span style={{ fontSize: 32 }}>🎁</span>
+          <span style={{ fontSize: 32 }}><Gift aria-hidden size={26} strokeWidth={1.6} /></span>
           <p style={{ color: text, fontSize: 15, fontWeight: 700, margin: "6px 0 3px" }}>{title || "Offrez une expérience"}</p>
           {description && <p style={{ color: muted, fontSize: 12.5, margin: 0 }}>{description}</p>}
         </div>

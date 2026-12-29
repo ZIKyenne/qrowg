@@ -8,6 +8,7 @@ import { PublicSharedImage } from "../../primitives/PublicImage"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { Building2 } from "lucide-react"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const f = ficheEntreprise(c)!
@@ -21,7 +22,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           ? (u.mode === "public"
             ? <PublicSharedImage model={logo} width={88} height={88} sizes="44px" style={styleL} />
             : <EditorSharedImage model={logo} width={88} height={88} sizes="44px" style={styleL} />)
-          : <div aria-hidden style={{ ...styleL, background: `${u.G}15`, border: `1px solid ${u.G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 21) }}>🏢</div>}
+          : <div aria-hidden style={{ ...styleL, background: `${u.G}15`, border: `1px solid ${u.G}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 21) }}><Building2 aria-hidden size={sz(u, 17)} strokeWidth={1.6} /></div>}
         <div style={{ flex: 1, minWidth: 0 }}>
           {f.name && <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: "0 0 1px", fontFamily: u.FONT_D }}>{f.name}</p>}
           {f.sousTitre && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{f.sousTitre}</p>}

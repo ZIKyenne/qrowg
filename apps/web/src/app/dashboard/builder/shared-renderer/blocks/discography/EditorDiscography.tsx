@@ -3,6 +3,7 @@ import { discographyViewModel } from "../../models/discography"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import type { EditorAdapterProps } from "../../renderTypes"
+import { Disc3 } from "lucide-react"
 
 export function EditorDiscography({ content, ctx }: EditorAdapterProps) {
   const { visible, title, items } = discographyViewModel(content)
@@ -17,7 +18,7 @@ export function EditorDiscography({ content, ctx }: EditorAdapterProps) {
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
               {a.cover.src
                 ? <EditorSharedImage model={a.cover} width={52} height={52} sizes="52px" style={{ width: 52, height: 52, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
-                : <div style={{ width: 52, height: 52, borderRadius: 8, background: "rgba(29,185,84,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>💿</div>}
+                : <div style={{ width: 52, height: 52, borderRadius: 8, background: "rgba(29,185,84,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}><Disc3 aria-hidden size={19} strokeWidth={1.6} /></div>}
               <div style={{ flex: 1 }}>
                 <p style={{ color: text, fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>{a.title}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
