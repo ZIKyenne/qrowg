@@ -6,15 +6,14 @@ import { pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
-const ORANGE = "#F97316"
 
 function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const m = codePromo(c)!
   return (
     <div style={{ padding: pagePad(u, 6, 12), fontFamily: u.FONT_B }}>
-      <div style={{ background: "rgba(249,115,22,0.08)", border: "2px dashed rgba(249,115,22,0.3)", borderRadius: sz(u, 13), padding: sz(u, 16), textAlign: "center" }}>
+      <div style={{ background: `${u.G}14`, border: `2px dashed ${u.G}4c`, borderRadius: sz(u, 13), padding: sz(u, 16), textAlign: "center" }}>
         {m.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 9)}px`, fontFamily: u.FONT_B }}>{m.description}</p>}
-        <div style={{ display: "inline-block", background: "rgba(249,115,22,0.15)", border: "2px solid rgba(249,115,22,0.4)", borderRadius: sz(u, 9), padding: `${sz(u, 10)}px ${sz(u, 18)}px`, fontFamily: "monospace", fontSize: sz(u, 20), fontWeight: 700, color: ORANGE, letterSpacing: 3 }}>{m.code}</div>
+        <div style={{ display: "inline-block", background: `${u.G}26`, border: `2px solid ${u.G}66`, borderRadius: sz(u, 9), padding: `${sz(u, 10)}px ${sz(u, 18)}px`, fontFamily: "monospace", fontSize: sz(u, 20), fontWeight: 700, color: u.lisible(u.G), letterSpacing: 3 }}>{m.code}</div>
         {m.expires && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: `${sz(u, 7)}px 0 0` }}>Expire le {m.expires}</p>}
       </div>
     </div>
