@@ -746,7 +746,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                     <div style={{ display: "flex", gap: 4, background: SURF, borderRadius: 9, padding: 3 }}>
                       {(["L", "M", "Q", "H"] as const).map(l => {
                         const v = verrouDe(userPlan, { type: "correction", id: l })
-                        return <Button key={l} type="button" aria-pressed={ecc === l} onClick={() => siOuvert(v, () => setEcc(l))} variant={ecc === l ? "primary" : "secondary"} size="sm" title={v ? `Formule ${v.nomDuPlan}` : undefined}>{l}{v ? " 🔒" : ""}</Button>
+                        return <Button key={l} type="button" aria-pressed={ecc === l} onClick={() => siOuvert(v, () => setEcc(l))} variant={ecc === l ? "primary" : "secondary"} size="sm" title={v ? `Formule ${v.nomDuPlan}` : undefined}>{l}{v ? <Lock size={11} aria-label="Réservé à une formule supérieure" style={{ marginLeft: 3 }} /> : null}</Button>
                       })}
                     </div>
                   </div>

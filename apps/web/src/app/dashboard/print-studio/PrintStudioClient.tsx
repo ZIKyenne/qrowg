@@ -1732,9 +1732,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               ne promet rien, et il faut le dire. */}
           {/* Audit C7 : sans QR, une note n'a pas d'objet — elle n'est plus affichée. */}
           {qrReady && <div style={{ fontSize: 42, fontWeight: 700, lineHeight: 1, color: hasFail ? C.bad : preflight.score >= 90 ? C.ok : C.gold }}>{preflight.score}<span style={{ fontSize: 17, fontWeight: 700, color: C.fgMuted }}> / 100</span></div>}
-          {/* Étoiles ternes tant que le QR manque : cinq étoiles pleines sous
-              « Il manque votre QR », c'était se contredire dans la même phrase. */}
-          {qrReady && <div aria-hidden="true" style={{ fontSize: 16, letterSpacing: 2, margin: "6px 0 4px", color: C.gold }}>{"★".repeat(preflight.stars)}<span style={{ color: C.fgFaint }}>{"☆".repeat(5 - preflight.stars)}</span></div>}
+          {/* 29 déc. : plus d'étoiles sous la note — elles répétaient le score sur 100. */}
           <div style={{ fontSize: 17, fontWeight: 600, color: C.fg }}>{hasFail ? "Un réglage à corriger" : !qrReady ? "Il manque votre QR" : "Votre création est prête"}</div>
           {!qrReady && <p style={{ margin: "8px auto 0", maxWidth: 340, fontSize: 13, color: C.fgMuted, lineHeight: 1.4 }}>Les contrôles ci-dessous portent sur la mise en page ; ils seront refaits avec votre QR.</p>}
           {preflight.scanDistanceM && !hasFail && qrReady && <p style={{ margin: "8px auto 0", maxWidth: 340, fontSize: 13, color: C.fgMuted, lineHeight: 1.4 }}>Estimation : lisible jusqu'à ~{preflight.scanDistanceM} m à cette taille. Validez en scannant le support imprimé, à sa taille réelle.</p>}

@@ -147,7 +147,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
               }
               <div>
                 <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 2px" }}>
-                  {result.allOk ? "Configuration DNS complète ✓" : `${okCount}/${total} vérifications réussies`}
+                  {result.allOk ? "Votre domaine est bien branché" : `${okCount}/${total} vérifications réussies`}
                 </p>
                 <p style={{ color:MUTED, fontSize:11, margin:0 }}>
                   {result.allOk

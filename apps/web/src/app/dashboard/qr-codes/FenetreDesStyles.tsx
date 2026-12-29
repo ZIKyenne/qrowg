@@ -80,7 +80,7 @@ export default function FenetreDesStyles({ open, onClose, userPlan, presetActif,
 
   const parId = (id: string) => PRESETS.find(p => p.id === id)
   const rangees: { cle: string; titre: string; styles: Preset[] }[] = [
-    { cle: "favoris", titre: "★ Vos favoris", styles: favoris.map(parId).filter((p): p is Preset => !!p) },
+    { cle: "favoris", titre: "Vos favoris", styles: favoris.map(parId).filter((p): p is Preset => !!p) },
     { cle: "recents", titre: "Récemment utilisés", styles: recents.map(parId).filter((p): p is Preset => !!p) },
   ].filter(r => r.styles.length > 0)
 
