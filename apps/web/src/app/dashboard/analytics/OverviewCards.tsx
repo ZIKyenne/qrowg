@@ -80,7 +80,7 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
       {/* En-tete */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15.5, fontWeight: 700, letterSpacing: "-.01em", color: T1 }}>
-          <span aria-hidden style={{ flex: "none", width: 15, height: 15, background: GOLD_DEEP, clipPath: "path(evenodd, 'M1 11.2 L4.6 6.4 L7.4 8.6 L12.4 1.8 L13.4 2.8 L7.6 10.8 L4.8 8.6 L2 12.6 Z M0.6 0.8 L2 0.8 L2 13.2 L0.6 13.2 Z')" }} />
+          <span aria-hidden style={{ flex: "none", width: 15, height: 15, background: T3, clipPath: "path(evenodd, 'M1 11.2 L4.6 6.4 L7.4 8.6 L12.4 1.8 L13.4 2.8 L7.6 10.8 L4.8 8.6 L2 12.6 Z M0.6 0.8 L2 0.8 L2 13.2 L0.6 13.2 Z')" }} />
           Scans et vues <span style={{ color: T3, fontWeight: 500 }}>— {rangeLabel}</span>
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -185,14 +185,14 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {top.map((p, i) => {
             const v = p.total_views || 0
-            const rankBg = i === 0 ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "transparent"
-            const rankCol = i === 0 ? GOLD : i < 3 ? GOLD_DEEP : T3
+            // 29 déc. 2026 : le rang n'est plus « médaillé » (or pour le premier, bronze pour les suivants) :
+            // un classement de pages se lit à la barre et au nombre, pas à un podium.
             const w = v ? `${Math.max(3, (v / pMax) * 100)}%` : "0%"
             return (
               <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 13, padding: 10, borderRadius: 10, margin: "0 -10px", cursor: "default", transition: "background .2s ease" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 5%, transparent)" }}
+                onMouseEnter={e => { e.currentTarget.style.background = "var(--surface-2)" }}
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent" }}>
-                <span style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: 7, background: rankBg, fontSize: 11.5, fontWeight: 700, color: rankCol, fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: 7, fontSize: 13, fontWeight: 600, color: T3, fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                   <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
                     <span style={{ fontSize: 13.5, fontWeight: 600, color: T1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.title || "Page sans titre"}</span>
