@@ -45,7 +45,7 @@ export function contenuPremierScan(opts: { nom?: string | null; titrePage?: stri
       ${emailH1("On vient de scanner votre QR code")}
       ${emailP(salut)}
       ${emailP(`Quelqu'un a scanné ${page} pour la première fois. Votre support fonctionne : à partir de maintenant, chaque scan est compté.`, 28)}
-      ${emailButton("Voir mes statistiques →", "https://qrowg.com/dashboard/analytics")}
+      ${emailButton("Voir mes statistiques", "https://qrowg.com/dashboard/analytics")}
   `
 }
 

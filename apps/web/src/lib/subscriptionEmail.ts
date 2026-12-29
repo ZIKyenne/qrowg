@@ -77,7 +77,7 @@ export function buildSubscriptionEmail(opts: {
         </table>
       </td></tr></table>
       ${emailP(billingNote, 26)}
-      ${emailButton("Accéder à mon espace →", `${APP}/dashboard`)}
+      ${emailButton("Accéder à mon espace", `${APP}/dashboard`)}
       ${gestesApresAbonnement(p.id).length ? emailP(`<span style="font-size:13px;color:#8A8478;">Pour commencer : ${gestesApresAbonnement(p.id).map(g => `<a href="${APP}${g.href}" style="color:#C9A84C;">${escapeHtml(g.libelle.toLowerCase())}</a>`).join(" · ")}.</span>`, 0) : ""}
   `
 

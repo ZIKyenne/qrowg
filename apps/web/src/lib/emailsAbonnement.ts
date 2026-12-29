@@ -35,7 +35,7 @@ export function emailPaiementRefuse(o: { nom?: string | null; plan: string }): E
     ${emailP(bonjour(o.nom))}
     ${emailP(`Le dernier prélèvement de votre formule <strong style="color:#F5F0E8;">${label}</strong> a été refusé par votre banque. Il sera retenté automatiquement pendant quelques jours.`)}
     ${emailP("Sans carte valide, votre compte repassera au plan gratuit : ce qui dépasse ses limites sera mis en pause, y compris des QR déjà imprimés. Mettre à jour la carte suffit, rien d'autre à faire.", 24)}
-    ${emailButton("Mettre à jour ma carte →", FACTURATION)}
+    ${emailButton("Mettre à jour ma carte", FACTURATION)}
   `
   return {
     subject: "Votre paiement QRowg n'est pas passé",
@@ -55,7 +55,7 @@ export function emailResiliationProgrammee(o: { nom?: string | null; plan: strin
     ${emailP(bonjour(o.nom))}
     ${emailP(`Votre formule <strong style="color:#F5F0E8;">${label}</strong> reste active jusqu'à son terme, puis s'arrête ${quand}. Aucun autre prélèvement ne sera fait.`)}
     ${emailP("À cette date, votre compte passera au plan gratuit : ce qui dépasse ses limites sera mis en pause (rien n'est supprimé). Vous pouvez choisir dès maintenant ce qui reste actif.", 24)}
-    ${emailButton("Annuler la résiliation →", FACTURATION)}
+    ${emailButton("Annuler la résiliation", FACTURATION)}
     ${emailP('<span style="font-size:13px;color:#8A8478;">Vous avez changé d\'avis ? Annuler la résiliation garde votre formule, sans rien ressaisir.</span>', 0)}
   `
   return {
@@ -75,13 +75,13 @@ export function emailChangementDeFormule(o: { nom?: string | null; avant: string
     ${emailP(bonjour(o.nom))}
     ${emailP(`Votre formule passe de <strong style="color:#F5F0E8;">${escapeHtml(a.label)}</strong> à <strong style="color:#F5F0E8;">${escapeHtml(b.label)}</strong>. Ce qui est débloqué dès maintenant :`)}
     ${liste(avantagesEnPlus(a.id, b.id))}
-    ${emailButton("Accéder à mon espace →", `${APP}/dashboard`)}
+    ${emailButton("Accéder à mon espace", `${APP}/dashboard`)}
   `
     : `
     ${emailH1(`Votre formule est maintenant ${b.label}`)}
     ${emailP(bonjour(o.nom))}
     ${emailP(`Votre formule passe de <strong style="color:#F5F0E8;">${escapeHtml(a.label)}</strong> à <strong style="color:#F5F0E8;">${escapeHtml(b.label)}</strong>. Si des pages ou des QR dépassent ses limites, ils sont mis en pause et un autre message vous le précise — rien n'est supprimé.`, 24)}
-    ${emailButton("Voir mon abonnement →", FACTURATION)}
+    ${emailButton("Voir mon abonnement", FACTURATION)}
   `
   return {
     subject: monte ? `Bienvenue dans QRowg ${b.label}` : `Votre formule QRowg est maintenant ${b.label}`,

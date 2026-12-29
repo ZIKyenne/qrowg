@@ -108,7 +108,7 @@ export async function notifierProprietaireLead(brut: LeadPourEmail): Promise<{ e
       <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;">Depuis votre page <strong style="color:#B8B2A4;">« ${esc(enLigne.title)} »</strong></p>
       ${message ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;margin:0 0 18px;"><tr><td style="padding:16px 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;white-space:pre-wrap;">${esc(message)}</td></tr></table>` : ""}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 0 28px;">${rows.join("")}</table>
-      ${emailButton("Voir dans mes messages →", "https://qrowg.com/dashboard/leads")}
+      ${emailButton("Voir dans mes messages", "https://qrowg.com/dashboard/leads")}
     `
     const html = emailShell({ preheader: `${label} sur votre page « ${enLigne.title} »`, content })
 

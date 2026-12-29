@@ -17,7 +17,7 @@ export function corpsDuSignalement(s: Signalement, appUrl: string): string {
       s.details ? emailP(`« ${escapeHtml(s.details)} »`) : "",
       s.contact ? emailP(`Contact laissé : ${escapeHtml(s.contact)}`) : emailP("Aucun contact laissé."),
       emailP("Ouvrez l'adresse avec prudence. La modération suspend ou classe le signalement en un clic : le contenu suspendu ne s'affiche plus et ne redirige plus."),
-      emailButton("Modérer →", `${appUrl}/dashboard/signalements`),
+      emailButton("Modérer", `${appUrl}/dashboard/signalements`),
     ].join(""),
   })
 }

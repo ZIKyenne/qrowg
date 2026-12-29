@@ -142,7 +142,7 @@ async function envoyer(req: NextRequest) {
           ${statCard(pages, "Visites cette semaine", "right")}
         </tr></table>`}
         ${emailP(`Depuis le début : <strong style="color:#F5F0E8;">${nombre(profile.total_scans ?? 0)}</strong> scan${(profile.total_scans ?? 0) > 1 ? "s" : ""} au total.`, 26)}
-        ${emailButton("Voir mes statistiques →", "https://qrowg.com/dashboard/analytics")}
+        ${emailButton("Voir mes statistiques", "https://qrowg.com/dashboard/analytics")}
       `
 
       // Le SDK Resend ne LÈVE PAS : un 429, un 403 ou une panne réseau reviennent

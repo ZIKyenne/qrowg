@@ -84,7 +84,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="center" bgcolor="#C9A84C" style="border-radius:12px;">
-                  <a href="${APP}/dashboard/templates" style="display:inline-block;padding:15px 36px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#0A0A0A;text-decoration:none;border-radius:12px;">Créer ma première page&nbsp;→</a>
+                  <a href="${APP}/dashboard/templates" style="display:inline-block;padding:15px 36px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#0A0A0A;text-decoration:none;border-radius:12px;">Créer ma première page</a>
                 </td>
               </tr>
             </table>

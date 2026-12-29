@@ -35,7 +35,7 @@ function expiryHtml(name: string, label: string, daysLeft: number, appUrl: strin
     ${emailP(greeting)}
     ${emailP(`L'expiration que vous avez programmée sur ce QR${which} arrive à échéance. Passé ce délai, il <strong style="color:#F5F0E8;">cessera de rediriger</strong> : le support déjà imprimé ne fonctionnera plus.`)}
     ${emailP(`Si ce n'est pas ce que vous voulez, retirez la date d'expiration — le QR restera actif.`, 24)}
-    ${emailButton("Voir mes QR codes →", `${appUrl}/dashboard/qr-link`)}
+    ${emailButton("Voir mes QR codes", `${appUrl}/dashboard/qr-link`)}
   `
   return emailShell({ preheader: `Votre QR modifiable expire ${when}.`, content })
 }

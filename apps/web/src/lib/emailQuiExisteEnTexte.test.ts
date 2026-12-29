@@ -116,7 +116,7 @@ describe("la version texte, tirée du même HTML", () => {
   it("sur un vrai e-mail du produit, elle dit ce que dit la page", () => {
     const html = emailShell({
       preheader: "Nouveau message sur votre page",
-      content: `${emailH1("Nouveau message")}${emailP("Jean vous a écrit.")}${emailButton("Voir dans mes messages →", "https://qrowg.com/dashboard/leads")}`,
+      content: `${emailH1("Nouveau message")}${emailP("Jean vous a écrit.")}${emailButton("Voir dans mes messages", "https://qrowg.com/dashboard/leads")}`,
     })
     const t = texteDeLEmail(html)
     expect(t).toContain("Nouveau message")

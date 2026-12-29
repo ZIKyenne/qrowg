@@ -109,7 +109,7 @@ async function prevenirPagesCoupees(userId: string, nb: number, plan: string) {
       content: `${emailH1(nb > 1 ? "Des pages ont été mises en pause" : "Une page a été mise en pause")}
         <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;">${phrase}</p>
         <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;line-height:1.6;">Rien n'est supprimé. Reprendre une formule qui les couvre les remet en ligne automatiquement.</p>
-        ${emailButton("Choisir mes pages actives →", "https://qrowg.com/dashboard/qr-codes")}`,
+        ${emailButton("Choisir mes pages actives", "https://qrowg.com/dashboard/qr-codes")}`,
     })
     await envoyerEmail({ to: prof.email, subject: nb > 1 ? `${nb} de vos pages sont en pause` : "Une de vos pages est en pause", html }, "/api/webhooks/stripe")
   } catch (e) {
@@ -133,7 +133,7 @@ async function prevenirQrCoupes(userId: string, nb: number, plan: string) {
         content: `${emailH1("Des QR imprimés se sont arrêtés")}
           <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#F5F0E8;line-height:1.6;">${phrase}</p>
           <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A8478;line-height:1.6;">Les codes déjà collés ou distribués restent valables : reprendre une formule qui les couvre les rallume, sans rien réimprimer.</p>
-          ${emailButton("Voir mes QR →", "https://qrowg.com/dashboard/qr-link")}`,
+          ${emailButton("Voir mes QR", "https://qrowg.com/dashboard/qr-link")}`,
     })
     await envoyerEmail({ to: prof.email, subject: nb > 1 ? `${nb} de vos QR imprimés ne fonctionnent plus` : "Un de vos QR imprimés ne fonctionne plus", html }, "/api/webhooks/stripe")
   } catch (e) {
