@@ -2034,14 +2034,14 @@ Tiramisu;6,50€;Fait maison`
                     setTimeout(() => setCopiedStyle(false), 2000)
                   }} variant="ghost" size="sm">{copiedStyle ? "Copié" : "Copier le style"}</Button>
                   <Button onClick={() => {
-                    const input = prompt("Collez le JSON du style:")
+                    const input = prompt("Collez le style copié depuis une autre page (bouton « Copier le style ») :")
                     if (input) {
                       try {
                         const parsed = JSON.parse(input)
                         onThemeChange({...theme, ...parsed} as any)
-                      } catch { toast.error("JSON invalide") }
+                      } catch { toast.error("Ce texte n'est pas un style copié depuis QRowg.") }
                     }
-                  }} variant="ghost" size="sm">Importer</Button>
+                  }} variant="ghost" size="sm">Coller un style</Button>
                 </div>
                 <Button onClick={() => {
                   const exportData = {
