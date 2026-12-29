@@ -12,7 +12,7 @@ import { PLAN_RANK, getPlan, PLANS } from "@/lib/plans"
 import { slugifyBase } from "@/lib/slug"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { LayoutGrid, ArrowRight, X, Lock, Search, Heart, Eye, SlidersHorizontal,
-  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Link2 as LinkIcon } from "lucide-react"
+  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Store, Link2 as LinkIcon } from "lucide-react"
 import TemplatePreviewModal from "./TemplatePreviewModal"
 // L'assistant de création n'existe qu'après un clic : chargé à son ouverture
 // (il tire le catalogue des blocs, ~195 Ko — 20 nov.).
@@ -60,7 +60,7 @@ const CATEGORY_ICON: Record<string, any> = {
   Freelance: Laptop, Consultant: Target, Coach: User, Agence: Building2,
   Influenceur: Megaphone, Musicien: Music, Photographe: Camera, Immobilier: Home,
   Beaute: Brush, Sante: Heart, Evenement: PartyPopper, SaaS: Rocket, Ecommerce: ShoppingBag,
-  Artisan: Hammer, Association: HeartHandshake, Sport: Dumbbell,
+  Proximite: Store, Artisan: Hammer, Association: HeartHandshake, Sport: Dumbbell,
 }
 // Noms de plans : UNE source (lib/plans.ts). L'offre vend « Tous les modèles »
 // dès la première formule payante ; un modèle marqué `starter` ou `pro` dans les
