@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
@@ -315,32 +315,28 @@ export function PricingSection() {
           </div>
           {showCmp && (
           <>
-          <p style={{ color: "rgba(200,194,178,0.88)", fontSize: 15, textAlign: "center", margin: "22px 0 26px", lineHeight: 1.6 }}>
-            Survolez le <span style={{ color: "#C9A84C" }}>?</span> de chaque ligne pour plus d'explications.
-          </p>
+          <div style={{ height: 24 }} />
           {(() => {
             const INFO: Record<string, string> = {
-              "Pages": "Nombre de pages publiables en même temps.",
-              "Vues / mois": "Nombre de visites comptabilisées chaque mois sur vos pages.",
-              "QR codes": "Nombre de QR codes que vous pouvez générer.",
-              "QR Studio": "Personnalisation avancée du QR : couleurs, formes des modules et des coins.",
-              "Atelier d'impression": "Éditeur d'imprimables : affiches, flyers, cartes, autocollants.",
-              "IA": "Génération de design et recommandations automatiques.",
-              "Formats d'export": "Les formats proposés par l'atelier avec cette formule.",
-              "Templates": "Bibliothèque de modèles prêts à l'emploi.",
+              "QR de page actifs": "Nombre de pages en ligne en même temps, chacune avec son QR code.",
+              "QR vers un lien": "QR codes qui mènent à un lien, un Wi-Fi, un contact ou un numéro.",
+              "…dont modifiables après impression": "QR dont vous pouvez changer la destination une fois imprimés.",
+              "QR Studio": "Couleurs, formes des points et des repères, logo au centre.",
+              "Atelier d'impression": "Affiches, flyers, cartes et autocollants prêts à imprimer.",
+              "Génération de page par IA": "Une première version de votre page rédigée à partir de quelques informations.",
+              "Formats d'export": "Les fichiers que vous pouvez télécharger avec cette formule.",
+              "Modèles": "Pages prêtes à remplir, classées par métier.",
               "Mention QRowg sur la page": `Mention QRowg en bas de page (retirée dès la formule ${PLANS_DEF[minPlanFor("removeBranding")].label}).`,
-              "Domaine perso": "Utiliser votre propre nom de domaine.",
-              "Analytics": "Niveau de détail des statistiques.",
-              "Equipe": "Nombre de membres pouvant collaborer sur le compte.",
-              "API": "Accès programmatique pour automatiser vos QR codes.",
-              "Marque blanche": "Aucune trace de QRowg : votre marque uniquement.",
-              "Support": "Niveau et rapidité de l'assistance.",
+              "Domaine personnalisé": "Vos pages à votre propre adresse, par exemple carte.monrestaurant.fr.",
+              "Équipe": "Nombre de personnes qui peuvent travailler sur le compte.",
+              "API": "Pour relier QRowg à vos propres outils (développeurs).",
+              "Support": "Une question ? Écrivez-nous, nous répondons par e-mail.",
             }
             const cell = (v: string, hl: boolean) => {
               const ok = v === "✓" || v === "Oui"
               const no = v === "❌" || v === "—" || v === "Non"
               return (
-                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "#C9A84C" : no ? "var(--texte-discret)" : hl ? "#C9A84C" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
+                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "#C9A84C" : no ? "var(--texte-discret)" : hl ? "#F5F0E8" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
                   {ok ? "✓" : no ? "—" : v}
                 </td>
               )
@@ -363,11 +359,9 @@ export function PricingSection() {
                       <tr key={row.feature}>
                         <td style={{ padding: "12px 14px", textAlign: "left", fontSize: 13, color: "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                           {row.feature}
-                          {INFO[row.feature] && <span title={INFO[row.feature]} style={{ marginLeft: 6, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 14, height: 14, borderRadius: "50%", background: "rgba(201,168,76,0.15)", color: "#C9A84C", fontSize: 11, fontWeight: 800, cursor: "help" }}>?</span>}
+                          {INFO[row.feature] && <div style={{ marginTop: 3, fontSize: 12, lineHeight: 1.45, color: "var(--texte-discret)", fontWeight: 400 }}>{INFO[row.feature]}</div>}
                         </td>
-                        {cell(row.free, false)}
-                        {cell(row.pro, true)}
-                        {cell(row.business, false)}
+                        {PLAN_LIST.map(p => <Fragment key={p.id}>{cell((row as Record<string, string>)[p.id], p.id === "pro")}</Fragment>)}
                       </tr>
                     ))}
                   </tbody>

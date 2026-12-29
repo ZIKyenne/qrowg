@@ -416,7 +416,6 @@ const LIGNES_COMPARATIF: LigneComparatif[] = [
   { feature: "QR de page actifs", lire: p => p.limits.pages === null ? "Jusqu'à 300" : String(p.limits.pages) },
   { feature: "QR vers un lien", lire: p => p.limits.qr === null ? "Illimités" : String(p.limits.qr) },
   { feature: "…dont modifiables après impression", lire: p => p.limits.dyn === null ? "Illimités" : String(p.limits.dyn) },
-  { feature: "Changer la destination sans réimprimer", lire: p => p.limits.dyn === null ? "Illimité" : `${p.limits.dyn} QR` },
   { feature: "QR Studio", lire: p => p.caps.qrStudioAdvanced ? "Complet" : "De base" },
   { feature: "Atelier d'impression", lire: p => p.caps.printStudio ? "Inclus" : NON },
   { feature: "Statistiques des pages", lire: () => "Jour, appareil, pays" },

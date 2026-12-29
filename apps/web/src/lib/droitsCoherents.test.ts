@@ -182,7 +182,9 @@ describe("Q07 — plus aucune ligne écrite à la main", () => {
   it("le tableau garde toutes ses lignes : on n'a rien supprimé pour simplifier", () => {
     // 18 depuis le 17 nov. : « Vues / mois » (Illimitées partout, ne distinguait rien) et
     // « Marque blanche » (doublon de la mention QRowg) retirées ; « Statistiques des QR
-    // vers un lien » ajoutée. Une suppression de plus doit s'expliquer ici.
-    expect(PLAN_COMPARISON.length).toBe(18)
+    // vers un lien » ajoutée. 17 depuis le 29 déc. : « Changer la destination sans
+    // réimprimer » répétait mot pour mot la ligne « …dont modifiables après impression »
+    // (1 / 1 QR, 5 / 5 QR…). Une suppression de plus doit s'expliquer ici.
+    expect(PLAN_COMPARISON.length).toBe(17)
   })
 })
