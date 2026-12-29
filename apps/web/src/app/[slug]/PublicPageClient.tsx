@@ -27,7 +27,6 @@ import { languesDeLaPage, languesDuBloc, BLOCS_TRADUISIBLES } from "../dashboard
 import { BandeauFermeture } from "./BandeauFermeture"
 import { InstantDuRendu } from "../dashboard/builder/shared-renderer/primitives/instantDuRendu"
 import { themeBackgroundStyle, blockDecoration } from "../dashboard/builder/types"
-import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 import { initialeDuNom } from "@/lib/initiale"
 
 type Block = { id: string; type: string; content: Record<string, any>; position: number }
@@ -381,19 +380,22 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
         {/* Footer branding — boucle virale. Un vrai CTA (pas juste un backlink discret)
             qui invite le visiteur à créer sa propre page. Retiré sur les plans payants. */}
         {/* Lot v156 : ce qui n'est pas le contenu du commerçant se dit. */}
+        {/* 29 déc. 2026 : un bouton « Créez votre page… 30 jours offerts » puis
+            « Créé avec QRowg » en dessous faisaient DEUX pieds de page publicitaires
+            sous le contenu du commerçant. Une seule ligne discrète, la même invitation. */}
         {showBranding && (
-          <footer style={{ padding: "22px 24px 34px", textAlign: "center", borderTop: `1px solid ${theme.primary}10`, marginTop: 8 }}>
+          <footer style={{ padding: "18px 24px 0", textAlign: "center", borderTop: `1px solid ${theme.primary}10`, marginTop: 8, fontFamily: theme.fontBody, fontSize: 12, color: theme.muted || "#8A8478" }}>
+            Créé avec QRowg{" · "}
             <a href={ADRESSE_SIGNATURE} target="_blank" rel="noopener noreferrer"
               onClick={() => trackSignature(page.id, REF_PIED_DE_PAGE)}
-              style={{ /* v856 : neutre — à la couleur du commerce, on la prenait pour une offre du restaurant */ display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 999, background: "transparent", border: `1px solid ${theme.muted || "#8A8478"}55`, color: theme.muted || "#8A8478", fontSize: 12.5, fontWeight: 600, textDecoration: "none", fontFamily: theme.fontBody }}>
-              Créez votre page et son QR code, {DUREE_ESSAI_JOURS} jours offerts
+              style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "inherit", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Créer la vôtre
             </a>
-            <div style={{ marginTop: 8, fontSize: 12, color: theme.muted, opacity: 0.85, fontFamily: theme.fontBody }}>Créé avec QRowg</div>
           </footer>
         )}
         {/* « Signaler ce contenu » (vague 2, pt 6) : sur CHAQUE page, branding retiré
             ou non — c'est une obligation d'hébergeur, pas une publicité. */}
-        <p style={{ margin: 0, padding: showBranding ? "0 24px 28px" : "22px 24px 28px", textAlign: "center", fontFamily: theme.fontBody }}>
+        <p style={{ margin: 0, padding: showBranding ? "0 24px 24px" : "22px 24px 28px", textAlign: "center", fontFamily: theme.fontBody }}>
           <a href={lienDeSignalement("page", page.slug)} rel="nofollow" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 12, color: theme.muted, textDecoration: "underline", textUnderlineOffset: 3 }}>Signaler ce contenu</a>
         </p>
       </div>

@@ -181,7 +181,8 @@ const PLAFONDS: Record<Zone, number> = {
   // 12 en v1003 : les tuiles du menu « Partager » ont perdu leur rond-émoji (🟢 🔵) ;
   // il ne leur reste que le libellé, et le balayage les compte désormais. Même rendu
   // aux couleurs du thème du commerçant — pas un retour de bouton « produit ».
-  "page publiée": 12,
+  // 11 le 29 déc. 2026 : le bouton « Créez votre page… » du pied de page devient un lien dans la ligne « Créé avec QRowg ».
+  "page publiée": 11,
   dashboard: 0,
   composants: 1,
   "banc d'essai": 1,

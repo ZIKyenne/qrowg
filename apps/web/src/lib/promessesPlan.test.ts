@@ -124,7 +124,9 @@ describe("le plan gratuit annonce partout ce que la source de vérité contient"
       ["bars-et-restaurants", lire("../app/bars-et-restaurants/page.tsx")],
       ["FAQ de l'accueil", lire("../app/homeSections/faqData.ts")],
       ["FAQ contact", contact],
-      ["pied de page publique", lire("../app/[slug]/PublicPageClient.tsx")],
+      // Le pied de page des pages publiques n'y est plus (29 déc. 2026) : il ne
+      // vend plus rien, il dit « Créé avec QRowg · Créer la vôtre » et mène à
+      // l'inscription, qui, elle, dit la durée.
       ["CGU", lire("../app/terms/page.tsx")],
     ] as const) {
       expect(src, `${nom} doit dire la durée de la page gratuite`).toContain("DUREE_ESSAI_JOURS")
