@@ -316,11 +316,11 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
 
                     {/* Source → Destination */}
                     <div className="ligne-actions__texte" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-                      <code style={{ color:"var(--ink)", fontSize:12, fontWeight:600, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:220 }}>
+                      <code style={{ color:"var(--ink)", fontSize:12, fontWeight:600, overflowWrap:"anywhere", maxWidth:"100%" }}>
                         {r.from_domain}{r.from_path !== "/" ? r.from_path : ""}
                       </code>
                       <ArrowRight size={13} color={MUTED}/>
-                      <code style={{ color:MUTED, fontSize:12, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:220 }}>
+                      <code style={{ color:MUTED, fontSize:12, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:"100%", minWidth:0 }} title={r.to_url}>
                         {r.to_url}
                       </code>
                     </div>
