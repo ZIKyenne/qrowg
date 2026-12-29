@@ -68,7 +68,7 @@ export function introCSS(): string { return `
 .pi-stroke rect{fill:none;stroke:var(--pi-accent);stroke-width:2.5;stroke-linejoin:round}
 .pi-meta{display:flex;flex-direction:column;align-items:center;gap:7px}
 .pi-name{font-size:26px;font-weight:600;letter-spacing:-.025em;color:var(--pi-text)}
-.pi-sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--pi-dim)}
+.pi-sub{font-size:14px;letter-spacing:0;color:var(--pi-dim)}
 .pi-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pi-cmeta{position:absolute;left:0;right:0;top:calc(50% + 74px);display:flex;flex-direction:column;
  align-items:center;gap:7px;padding:0 24px;text-align:center;
