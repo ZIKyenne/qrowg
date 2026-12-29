@@ -18,20 +18,11 @@ const T1 = "var(--ink)", T2 = "#C9C3B6", T3 = "var(--muted)", T4 = "var(--faint)
 type DailyPoint = { date: string; scans: number; views: number }
 type PageRow = { id: string; title: string; total_views: number }
 
-// Lissage normatif (handoff) : Catmull-Rom converti en cubiques de Bezier,
-// points de controle bornes au cadre pour que la courbe ne plonge jamais sous 0.
-function smooth(pts: [number, number][], H: number): string {
-  if (pts.length < 2) return pts.length ? `M${pts[0][0]} ${pts[0][1]}` : ""
-  const clamp = (y: number) => Math.max(0, Math.min(H, y))
-  let d = `M${pts[0][0]} ${pts[0][1]}`
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2
-    const k = 0.28
-    const c1x = p1[0] + (p2[0] - p0[0]) * k, c1y = clamp(p1[1] + (p2[1] - p0[1]) * k)
-    const c2x = p2[0] - (p3[0] - p1[0]) * k, c2y = clamp(p2[1] - (p3[1] - p1[1]) * k)
-    d += ` C${c1x} ${c1y} ${c2x} ${c2y} ${p2[0]} ${p2[1]}`
-  }
-  return d
+// Tracé point à point : un lissage (Catmull-Rom) dessinait des creux et des
+// bosses entre deux jours qui n'existaient pas dans les chiffres.
+function smooth(pts: [number, number][], _H: number): string {
+  if (!pts.length) return ""
+  return pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ")
 }
 
 const cardStyle: CSSProperties = {
