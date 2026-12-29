@@ -263,7 +263,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
           <p style={{ color: MUTED, fontSize: 13, margin: "0 0 20px" }}>
             Exportez visites, scans, liens, blocs et géographie en CSV
           </p>
-          <a href={urlDOffre(PALIER_EXPORT, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer au plan {PLANS[PALIER_EXPORT].label}</span></a>
+          <a href={urlDOffre(PALIER_EXPORT, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer à la formule {PLANS[PALIER_EXPORT].label}</span></a>
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

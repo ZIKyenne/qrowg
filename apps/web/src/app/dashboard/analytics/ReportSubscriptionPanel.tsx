@@ -134,7 +134,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
           <p style={{ color: MUTED, fontSize: 12, margin: "0 0 20px", lineHeight: 1.6 }}>
             Visites, scans, top liens et croissance<br />directement dans votre boîte mail
           </p>
-          <a href={urlDOffre(PALIER_RAPPORTS, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer au plan {PLANS[PALIER_RAPPORTS].label}</span></a>
+          <a href={urlDOffre(PALIER_RAPPORTS, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer à la formule {PLANS[PALIER_RAPPORTS].label}</span></a>
         </div>
       ) : (
         <div>

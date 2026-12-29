@@ -257,7 +257,7 @@ describe("les CGU décrivent la résiliation telle qu'elle se passe", () => {
   it("ni « Free », ni purge à 30 jours qui n'existe pas", () => {
     expect(cgu).not.toContain("passe en Free")
     expect(cgu).not.toContain("conservées 30 jours avant suppression")
-    expect(cgu).toContain("passe au plan {PLANS.free.label}")
+    expect(cgu).toContain("passe à la formule {PLANS.free.label}")
     expect(cgu).toContain("{PLANS.free.limits.pages} page active")
   })
 })

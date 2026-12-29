@@ -63,7 +63,7 @@ export default function AvisAbonnement() {
         {etat.echeance && <p style={{ color: fin ? "var(--muted)" : "var(--danger)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>{etat.echeance}</p>}
         {!fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Le prélèvement est retenté automatiquement pendant quelques jours. Sans carte valide, votre compte repassera au plan gratuit et ce qui dépasse ses limites sera mis en pause.</p>}
         {refus && <p role="alert" style={{ color: "var(--danger)", fontSize: 13, margin: "4px 0 0" }}>{refus}</p>}
-        {fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Au retour au plan gratuit, ce qui dépasse ses limites sera mis en pause. Choisissez dès maintenant ce qui reste actif.</p>}
+        {fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Au retour à la formule gratuite, ce qui dépasse ses limites sera mis en pause. Choisissez dès maintenant ce qui reste actif.</p>}
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {fin && <ButtonLink href="/dashboard/qr-codes" variant="secondary" size="sm">Choisir ce qui reste actif</ButtonLink>}

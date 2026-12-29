@@ -1660,7 +1660,7 @@ export default function ProfilePage() {
                   ))}
                 </div>
                 <a href="/upgrade" className="da-btn-primary da-btn-primary--sm">
-                  <Activity className="da-ic" size={13}/> <span>Passer au plan {PLANS.pro.label} ou {PLANS.business.label}</span>
+                  <Activity className="da-ic" size={13}/> <span>Passer à la formule {PLANS.pro.label} ou {PLANS.business.label}</span>
                 </a>
               </div>
             ) : (

@@ -398,7 +398,7 @@ export default function FeaturesPage() {
                   <div>
                     <h3 style={{color:INK,fontSize:16,fontWeight:650,margin:"0 0 6px"}}>{f.title}</h3>
                     <p style={{color:MUT,fontSize:14,lineHeight:1.6,margin:"0 0 10px"}}>{f.desc}</p>
-                    <p style={{color:"var(--muted)",fontSize:13,margin:0}}>Inclus dès le plan {f.tag}</p>
+                    <p style={{color:"var(--muted)",fontSize:13,margin:0}}>Inclus dès la formule {f.tag}</p>
                   </div>
                 </div>
               ))}

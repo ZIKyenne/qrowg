@@ -96,7 +96,7 @@ export default function ChoixAuRetour({ pagesEnPauseAuRetour = false }: { pagesE
   ] : []
 
   return (
-    <div aria-label="Ce qui reste actif au retour au plan gratuit" style={{ display: "flex", flexDirection: "column", gap: 14, padding: 14, borderRadius: 12, border: "1px solid var(--border, rgba(255,255,255,.12))", maxWidth: 520 }}>
+    <div aria-label="Ce qui reste actif au retour à la formule gratuite" style={{ display: "flex", flexDirection: "column", gap: 14, padding: 14, borderRadius: 12, border: "1px solid var(--border, rgba(255,255,255,.12))", maxWidth: 520 }}>
       {etat === "chargement" && <div className="skeleton" aria-hidden="true" style={{ height: 88, borderRadius: 12 }} />}
 
       {donnees && !donnees.disponible && (
@@ -113,7 +113,7 @@ export default function ChoixAuRetour({ pagesEnPauseAuRetour = false }: { pagesE
           {groupePages && <Groupe titre="Page qui reste en ligne" nom="garde-page" candidats={donnees.pages} places={donnees.places.pages} choisis={pages} changer={ids => { setPages(ids); setEtat("repos") }} libelle={nomDeLaPage} />}
           {groupeLiens && <Groupe titre="QR modifiable qui reste actif" nom="garde-lien" candidats={donnees.liens} places={donnees.places.liens} choisis={liens} changer={ids => { setLiens(ids); setEtat("repos") }} libelle={nomDuLien} />}
           {!groupePages && !groupeLiens && (
-            <p style={{ color: "var(--ink)", fontSize: 13, margin: 0 }}>Tout ce qui est actif aujourd&apos;hui tient dans le plan gratuit : rien ne serait mis en pause.</p>
+            <p style={{ color: "var(--ink)", fontSize: 13, margin: 0 }}>Tout ce qui est actif aujourd&apos;hui tient dans la formule gratuite : rien ne serait mis en pause.</p>
           )}
           {(groupePages || groupeLiens) && (
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
