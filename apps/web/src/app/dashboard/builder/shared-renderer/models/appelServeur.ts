@@ -13,9 +13,9 @@ import { texteUtile } from "./repeaterExtract"
 export const TYPE_APPEL = "serveur"
 
 export const DEMANDES = [
-  { cle: "serveur", reglage: "show_serveur", libelle: "Appeler un serveur", icone: "🙋" },
-  { cle: "addition", reglage: "show_addition", libelle: "L'addition, s'il vous plaît", icone: "🧾" },
-  { cle: "commande", reglage: "show_commande", libelle: "Je suis prêt à commander", icone: "📝" },
+  { cle: "serveur", reglage: "show_serveur", libelle: "Appeler un serveur" },
+  { cle: "addition", reglage: "show_addition", libelle: "L'addition, s'il vous plaît" },
+  { cle: "commande", reglage: "show_commande", libelle: "Je suis prêt à commander" },
 ] as const
 export type Demande = typeof DEMANDES[number]
 

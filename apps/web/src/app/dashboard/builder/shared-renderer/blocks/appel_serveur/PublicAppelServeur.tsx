@@ -72,7 +72,7 @@ export function AppelServeurVue({ content: c, u, pageId, blockId }: { content: R
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
           {demandes.map(d => {
             const enCours = etat.phase === "envoi" && etat.cle === d.cle
-            const contenu = <><span aria-hidden="true">{d.icone}</span>{enCours ? "Envoi…" : d.libelle}</>
+            const contenu = <>{enCours ? "Envoi…" : d.libelle}</>
             return publicMode
               ? <button key={d.cle} type="button" className="appel-bouton" data-demande={d.cle}
                   disabled={etat.phase === "envoi" || pause > 0} onClick={() => envoyer(d)}>{contenu}</button>
