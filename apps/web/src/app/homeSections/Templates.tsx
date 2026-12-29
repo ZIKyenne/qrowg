@@ -9,7 +9,7 @@ import { Icone } from "@/components/ui/Icone"
 const TEMPLATE_DATA = [
   {
     id: "restaurant",
-    name: "Restaurant & Bar",
+    name: "Restaurant et bar",
     category: "Restauration",
     includes: ["Menu", "Réservation", "Avis Google"],
     blocks: 7,
@@ -26,7 +26,7 @@ const TEMPLATE_DATA = [
   },
   {
     id: "freelance",
-    name: "Freelance",
+    name: "Indépendant",
     category: "Services",
     includes: ["Portfolio", "Contact", "Réseaux"],
     blocks: 6,
@@ -43,7 +43,7 @@ const TEMPLATE_DATA = [
   },
   {
     id: "coach",
-    name: "Coach & Thérapeute",
+    name: "Coach et thérapeute",
     category: "Bien-être",
     includes: ["Prestations", "Prise de RDV", "Avis"],
     blocks: 8,
@@ -60,7 +60,7 @@ const TEMPLATE_DATA = [
   },
   {
     id: "artist",
-    name: "Artiste & Musicien",
+    name: "Artiste et musicien",
     category: "Créatif",
     includes: ["Musique", "Galerie", "Dates"],
     blocks: 7,
@@ -77,7 +77,7 @@ const TEMPLATE_DATA = [
   },
   {
     id: "immo",
-    name: "Agent Immobilier",
+    name: "Agent immobilier",
     category: "Immobilier",
     includes: ["Biens", "Estimation", "Contact"],
     blocks: 6,
@@ -94,7 +94,7 @@ const TEMPLATE_DATA = [
   },
   {
     id: "boutique",
-    name: "Boutique E-commerce",
+    name: "Boutique en ligne",
     category: "Commerce",
     includes: ["Catalogue", "Paiement", "Promos"],
     blocks: 9,
