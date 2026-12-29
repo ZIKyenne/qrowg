@@ -32,11 +32,11 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
   free: [
     { text: `1 page en ligne avec son QR, pendant ${DUREE_ESSAI_JOURS} jours`, ok: true, preuve: "limits.pages" },
     { text: "QR vers un lien illimités, dont 1 modifiable après impression", ok: true, preuve: "limits.qr" },
-    { text: "Vues illimitées, sans compteur qui s'arrête", ok: true, preuve: "limits.views" },
+    { text: "Vues illimitées", ok: true, preuve: "limits.views" },
     { text: "Statistiques des pages : jour, appareil, pays", ok: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx" },
     // L'atelier d'impression est gratuit pour tous : il était vendu dans la
     // colonne payante, à un commerçant qui l'avait déjà (lot v130).
-    { text: "Concevez vos supports : stickers, chevalets, affiches", ok: true, preuve: "caps.printStudio" },
+    { text: "Imprimez vos QR : chevalets, affiches, autocollants", ok: true, preuve: "caps.printStudio" },
     { text: "Sans la mention QRowg", ok: false },
     { text: "Votre nom de domaine", ok: false },
   ],
@@ -48,7 +48,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
     { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
     { text: "QR Studio complet : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
-    { text: "QR sans fond (PNG transparent)", ok: true, preuve: "caps.exportFormats" },
+    { text: "QR sans fond, à poser sur vos visuels", ok: true, preuve: "caps.exportFormats" },
     { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
   ],
@@ -66,7 +66,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
     { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },
     { text: "Plusieurs QR créés d’un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
-    { text: "Travaillez à plusieurs · 5 membres", ok: true, preuve: "limits.team" },
+    { text: "Travaillez à plusieurs, jusqu’à 5 membres", ok: true, preuve: "limits.team" },
   ],
 }
 
