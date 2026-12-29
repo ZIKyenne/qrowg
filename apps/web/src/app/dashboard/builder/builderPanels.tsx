@@ -1840,7 +1840,7 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                     </div>
                     <div>
-                      <Reglage nom={<>Voile : {Math.round(((theme as any).bgOverlayOpacity||0.5)*100)}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Overlay" min="0" max="100" value={Math.round(((theme as any).bgOverlayOpacity||0.5)*100)} onChange={e => onThemeChange({...theme, bgOverlayOpacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Voile : {Math.round(((theme as any).bgOverlayOpacity||0.5)*100)}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Voile" min="0" max="100" value={Math.round(((theme as any).bgOverlayOpacity||0.5)*100)} onChange={e => onThemeChange({...theme, bgOverlayOpacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                     <div>
                       <Reglage nom={<>Flou : {(theme as any).bgBlur||0}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Flou" min="0" max="20" value={(theme as any).bgBlur||0} onChange={e => onThemeChange({...theme, bgBlur: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>

@@ -442,7 +442,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
       </Section>
 
       {/* COULEURS & OVERLAY — cartes illustrées */}
-      <Section title="Couleurs & Overlay" icon={<Palette size={15} />} open={open === "overlay"} onToggle={() => toggle("overlay")}>
+      <Section title="Couleurs et voile" icon={<Palette size={15} />} open={open === "overlay"} onToggle={() => toggle("overlay")}>
         <div>
           <label style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 7 }}>Voile de lisibilité</label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6 }}>
@@ -477,8 +477,8 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               { key: "none", label: "Aucun", prev: <div style={{ position: "absolute", inset: 0, background: "#2a2a2a" }} /> },
               { key: "glass", label: "Verre", prev: <div style={{ position: "absolute", inset: 0, backdropFilter: "blur(3px)", background: "linear-gradient(135deg,rgba(255,255,255,0.25),rgba(255,255,255,0.05))" }} /> },
               { key: "noise", label: "Grain", prev: <div style={{ position: "absolute", inset: 0, backgroundImage: `url("${NOISE_URL}")`, opacity: 0.35 }} /> },
-              { key: "mesh", label: "Mesh", prev: <div style={{ position: "absolute", inset: 0, background: `radial-gradient(at 20% 20%,${G}99,transparent 50%),radial-gradient(at 80% 80%,#9146FF99,transparent 50%)` }} /> },
-              { key: "aurora", label: "Aurora", prev: <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(57,255,143,0.6),rgba(145,70,255,0.5),rgba(56,189,248,0.6))", filter: "blur(3px)" }} /> },
+              { key: "mesh", label: "Halos", prev: <div style={{ position: "absolute", inset: 0, background: `radial-gradient(at 20% 20%,${G}99,transparent 50%),radial-gradient(at 80% 80%,#9146FF99,transparent 50%)` }} /> },
+              { key: "aurora", label: "Aurore", prev: <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(57,255,143,0.6),rgba(145,70,255,0.5),rgba(56,189,248,0.6))", filter: "blur(3px)" }} /> },
             ].map(o => {
               const on = (c.fx_overlay || "none") === o.key
               return (
@@ -489,7 +489,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               )
             })}
           </div>
-          <p style={{ color: MUTED, fontSize: 11.5, margin: "6px 0 0" }}>Verre = flou dépoli · Grain = texture ciné · Mesh = halos colorés · Aurora = lueur animée.</p>
+          <p style={{ color: MUTED, fontSize: 11.5, margin: "6px 0 0" }}>Verre : flou dépoli · Grain : texture de film · Halos : taches de couleur · Aurore : lueur animée.</p>
         </div>
       </Section>
 
