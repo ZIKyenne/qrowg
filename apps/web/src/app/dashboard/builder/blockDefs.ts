@@ -728,7 +728,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "title", label: "Titre", type: "text", placeholder: "Offre limitée -30%" },
       { key: "subtitle", label: "Sous-titre", type: "text", placeholder: "Profitez-en avant la fin" },
       { key: "target", label: "Date et heure de fin", type: "datetime", hint: "Le décompte s'arrête à cette date (jour + heure)" },
-      { key: "expired_text", label: "Message une fois termine", type: "text", placeholder: "Offre terminée" },
+      { key: "expired_text", label: "Message une fois terminé", type: "text", placeholder: "Offre terminée" },
       { key: "cta_label", label: "Bouton (optionnel)", type: "text", placeholder: "En profiter" },
       { key: "cta_url", label: "Lien du bouton", type: "url", placeholder: "https://" },
       { key: "accent", label: "Couleur d'accent", type: "color", placeholder: "#EF4444" },
