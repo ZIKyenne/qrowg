@@ -424,7 +424,7 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
         <div role="group" aria-labelledby="dates-lues" data-dates-groupees className="qd-carte" style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
           <span id="dates-lues" style={{ fontSize: 14, fontWeight: 600 }}>{datesLues.length} dates trouvées sur votre page</span>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, display: "flex", flexDirection: "column", gap: 2 }}>
-            {datesLues0.map(({ c, e }) => <li key={c.id}><strong style={{ fontWeight: 600 }}>{c.faits.titre?.trim() || titreCreation(c)}</strong> : {jourEcrit(c.faits.date)}{c.faits.heure ? ` à ${c.faits.heure}` : ""} · <Link href={lienDEtape(c.id, e)} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>Vérifier la date</Link></li>)}
+            {datesLues0.map(({ c, e }) => <li key={c.id}><strong style={{ fontWeight: 600 }}>{c.faits.titre?.trim() || titreCreation(c)}</strong> : <Link href={lienDEtape(c.id, e)} title="Revoir cette annonce" style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3 }}>{jourEcrit(c.faits.date)}{c.faits.heure ? ` à ${c.faits.heure}` : ""}</Link></li>)}
           </ul>
           <div><Button size="sm" variant="primary" loading={enCours === "dates"} disabled={!!enCours} onClick={confirmerLesDates}>{`Confirmer les ${datesLues.length} dates`}</Button></div>
         </div>

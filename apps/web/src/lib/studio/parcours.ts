@@ -313,10 +313,11 @@ export function resumeDeLaSemaine<T extends { usage: string; faits: Record<strin
   const fermetures = semaine.filter(x => x.c.usage === "fermeture").length
   // v849 : des ANNONCES, comme la liste « À faire » dessous (« 5 visuels » ne se retrouvait nulle part à l'écran).
   // v854 : une annonce qui attend une vérification n'est pas « à publier » (le résumé contredisait la liste dessous).
-  const aVerifier = semaine.filter(x => ["a_confirmer", "a_relire", "conflit", "source_annulee"].includes(x.c.etat)).length
   const aPublier = semaine.filter(x => x.c.aFaire.length && !["a_confirmer", "a_relire", "conflit", "source_annulee"].includes(x.c.etat)).length
   const quoi = [soirees && pluriel(soirees, "soirée", "soirées"), fermetures && pluriel(fermetures, "fermeture", "fermetures")].filter(Boolean)
-  const parties = [quoi.join(", "), aVerifier ? `${pluriel(aVerifier, "annonce", "annonces")} à vérifier` : "", aPublier ? `${pluriel(aPublier, "annonce", "annonces")} à publier` : ""].filter(Boolean)
+  // 29 déc. 2026 : « N annonces à vérifier » ne s'écrit plus ici — le cadre des dates et la liste
+  // « À faire », juste dessous, le disent avec leur nombre ; l'écran le répétait jusqu'à sept fois.
+  const parties = [quoi.join(", "), aPublier ? `${pluriel(aPublier, "annonce", "annonces")} à publier` : ""].filter(Boolean)
   return parties.length ? `Cette semaine · ${parties.join(" · ")}` : null
 }
 

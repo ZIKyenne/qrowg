@@ -158,8 +158,14 @@ export function moisDuCalendrier(mois: string, o: { creations: readonly Creation
   return { mois, titre: `${NOMS[+m[2] - 1]} ${m[1]}`, semaines, compte }
 }
 
+const MOTS_DU_COMPTE: Record<EtatDuJour, [string, string]> = { manque: ["sans annonce", "sans annonce"], bloque: ["à vérifier", "à vérifier"], a_publier: ["à publier", "à publier"], publie: ["publiée", "publiées"] }
+
+/** « 3 à vérifier », « 4 publiées » — un état et son nombre, pour la légende du mois. */
+export function compteDeLEtat(e: EtatDuJour, n: number): string {
+  return `${n} ${MOTS_DU_COMPTE[e][n > 1 ? 1 : 0]}`
+}
+
 /** « 2 sans annonce · 1 à vérifier · 3 à publier · 4 publiées » — ce que le mois demande, le plus pressant d'abord. */
 export function resumeDuMois(c: Compte): string {
-  const n = (v: number, un: string, plusieurs: string) => (v ? `${v} ${v > 1 ? plusieurs : un}` : "")
-  return [n(c.manque, "sans annonce", "sans annonce"), n(c.bloque, "à vérifier", "à vérifier"), n(c.a_publier, "à publier", "à publier"), n(c.publie, "publiée", "publiées")].filter(Boolean).join(" · ")
+  return (["manque", "bloque", "a_publier", "publie"] as const).filter(e => c[e]).map(e => compteDeLEtat(e, c[e])).join(" · ")
 }

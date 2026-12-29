@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { useToast } from "@/components/Toast"
 import { jourEcrit } from "@/lib/studio/modeles"
-import { moisDuCalendrier, moisVoisin, resumeDuMois, ORDRE_DES_ETATS, type CreationDuCalendrier, type EcheanceDuCalendrier, type EtatDuJour, type JourDuMois, type Manque } from "@/lib/studio/calendrier"
+import { moisDuCalendrier, moisVoisin, resumeDuMois, compteDeLEtat, ORDRE_DES_ETATS, type CreationDuCalendrier, type EcheanceDuCalendrier, type EtatDuJour, type JourDuMois, type Manque } from "@/lib/studio/calendrier"
 import { rendezVousDuMois } from "@/lib/studio/banque/saison"
 import { themeDe } from "@/lib/studio/banque"
 import { lienVersCreer } from "@/lib/studio/depuisLeCalendrier"
@@ -77,7 +77,10 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
           <button type="button" className="studio-cal__aller" aria-label="Mois suivant" onClick={() => aller(1)}><span aria-hidden>›</span></button>
         </span>
       </div>
-      <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>{resume || "Rien de daté ce mois-ci."}</p>
+      {/* 29 déc. 2026 : le compte du mois (« 3 à vérifier ») et la légende sous la grille
+          (« ◆ À vérifier ») disaient deux fois la même chose : la légende porte désormais
+          le nombre, et cette ligne ne reste que pour dire qu'il n'y a rien. */}
+      {!resume && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Rien de daté ce mois-ci.</p>}
 
       <div className="qd-carte studio-cal__carte">
         <div className="studio-cal__grille" aria-hidden>
@@ -103,7 +106,7 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
         {/* v908 : la légende ne nomme que les marques présentes dans la grille du mois. */}
         {(() => { const presents = ORDRE_DES_ETATS.filter(e => jours.some(j => j.entrees.some(x => x.etat === e))); return presents.length > 0 && (
         <ul className="studio-cal__legende" aria-label="Légende">
-          {presents.map(e => <li key={e}><Marque etat={e} />{MOT[e]}</li>)}
+          {presents.map(e => <li key={e}><Marque etat={e} />{vue.compte[e] ? compteDeLEtat(e, vue.compte[e]) : MOT[e]}</li>)}
         </ul>) })()}
 
         {montre && (

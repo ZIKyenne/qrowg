@@ -177,7 +177,7 @@ describe("P2 — la semaine, l'échéance de l'annonce, le dernier brouillon", (
     const cs = [c("soiree", { date: "2026-12-12" }, ["story"]), c("soiree", { date: "2026-12-16" }, []), c("soiree", { date: "2026-12-30" }, ["story", "post"]), c("soiree", { date: "2026-12-13" }, ["post"], "ecarte")]
     expect(resumeDeLaSemaine(cs, "2026-12-11")).toBe("Cette semaine · 2 soirées · 1 annonce à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-30" })], "2026-12-11")).toBeNull()
-    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story"], "a_confirmer"), c("soiree", { date: "2026-12-13" }, ["post"])], "2026-12-11"), "à vérifier n'est pas à publier").toBe("Cette semaine · 2 soirées · 1 annonce à vérifier · 1 annonce à publier")
+    expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story"], "a_confirmer"), c("soiree", { date: "2026-12-13" }, ["post"])], "2026-12-11"), "à vérifier n'est pas à publier, et se dit dans « À faire »").toBe("Cette semaine · 2 soirées · 1 annonce à publier")
     expect(resumeDeLaSemaine([c("soiree", { date: "2026-12-12" }, ["story", "rappel", "post"])], "2026-12-11")).toBe("Cette semaine · 1 soirée · 1 annonce à publier")
   })
   it("échéance de l'annonce : J-3, jamais avant aujourd'hui", () => {
