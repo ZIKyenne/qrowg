@@ -10,6 +10,7 @@ import type { Entry } from "../../models/listesDeMiseEnPage"
 import { anchorEntries } from "../../models/listesDeMiseEnPage"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
+import { IconeTrait } from "../../views/IconeTrait"
 
 
 
@@ -29,7 +30,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         paddingBottom: scroll ? Math.round(4 * u.scale) : undefined,
       }}>
         {entries.map((e, i) => (
-          <SmartCta key={i} u={u} href={e.target ? `#${e.target}` : ""} external={false} label={<>{e.emoji ? `${e.emoji} ` : ""}{e.label}</>} style={{
+          <SmartCta key={i} u={u} href={e.target ? `#${e.target}` : ""} external={false} label={<>{e.emoji ? <IconeTrait emoji={e.emoji} taille={Math.round(14 * u.scale)} style={{ marginRight: Math.round(6 * u.scale) }} /> : null}{e.label}</>} style={{
             display: "inline-flex", alignItems: "center", whiteSpace: "nowrap", textDecoration: "none",
             padding: `${Math.round(8 * u.scale)}px ${Math.round(14 * u.scale)}px`,
             borderRadius: pill ? 999 : 9,

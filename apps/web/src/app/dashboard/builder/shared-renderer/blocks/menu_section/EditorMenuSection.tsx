@@ -33,7 +33,7 @@ export function EditorMenuSection({ content, ctx }: EditorAdapterProps) {
   }
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {category && <p style={{ color: primary, fontSize: 12, fontWeight: 700, margin: "0 0 8px", letterSpacing: 0 }}>{category}</p>}
+      {category && <p style={{ color: primary, fontSize: 13, fontWeight: 700, margin: "0 0 8px", letterSpacing: 0 }}>{category}</p>}
       {rows}
     </div>
   )

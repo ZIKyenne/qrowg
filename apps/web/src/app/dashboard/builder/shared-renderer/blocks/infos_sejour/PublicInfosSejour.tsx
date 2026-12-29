@@ -13,7 +13,7 @@ export function InfosSejourVue({ content: c, u }: { content: Record<string, any>
   const publicMode = u.mode === "public"
   const [visible, setVisible] = useState(false)
   const s = (n: number) => Math.round(n * u.scale)
-  const titreDeSection = (t: string) => <h3 style={{ margin: `${s(4)}px 0 ${s(6)}px`, color: u.MUTED, fontSize: s(12), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_B }}>{t}</h3>
+  const titreDeSection = (t: string) => <h3 style={{ margin: `${s(4)}px 0 ${s(6)}px`, color: u.MUTED, fontSize: s(14), fontWeight: 700, letterSpacing: 0, fontFamily: u.FONT_B }}>{t}</h3>
   const tuile = (etiquette: string, valeur: string) => (
     <div style={{ flex: "1 1 140px", background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 14, padding: s(12) }}>
       <p style={{ margin: 0, color: u.MUTED, fontSize: s(12), fontWeight: 700, fontFamily: u.FONT_B }}>{etiquette}</p>

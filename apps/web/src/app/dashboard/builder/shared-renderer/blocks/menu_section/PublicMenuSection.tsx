@@ -51,7 +51,7 @@ export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
 
   return (
     <div {...tr.attrs} style={{ padding: "6px 24px 16px" }}>
-      {category && <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 10px", letterSpacing: 0, fontFamily: FONT_B }}>{category}</p>}
+      {category && <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "0 0 10px", letterSpacing: 0, fontFamily: FONT_B }}>{category}</p>}
       {rows}
     </div>
   )

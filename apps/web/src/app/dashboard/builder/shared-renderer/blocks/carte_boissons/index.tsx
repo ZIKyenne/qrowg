@@ -48,7 +48,7 @@ function Vue({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
           </colgroup>
           <caption style={{ textAlign: "start", captionSide: "top", color: u.TEXT, fontSize: s(17), fontWeight: 800, fontFamily: u.FONT_D, paddingBottom: s(4) }}>{g.nom}</caption>
           <thead>
-            <tr style={{ color: u.MUTED, fontSize: s(11), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_B }}>
+            <tr style={{ color: u.MUTED, fontSize: s(12), fontWeight: 700, letterSpacing: 0, fontFamily: u.FONT_B }}>
               <th scope="col" style={{ textAlign: "start", fontWeight: 800, paddingBottom: s(4) }}><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Boisson</span></th>
               <th scope="col" style={{ textAlign: "end", fontWeight: 800, paddingBottom: s(4) }}>{g.deuxPrix ? col1 : <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Prix</span>}</th>
               {g.deuxPrix && <th scope="col" style={{ textAlign: "end", fontWeight: 800, paddingBottom: s(4), paddingInlineStart: s(12) }}>{col2}</th>}
