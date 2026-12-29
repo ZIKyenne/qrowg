@@ -182,7 +182,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     id: "starter",
     label: "Starter",
     color: "#B0A07A",
-    description: "Une vitrine sans la marque d'un autre",
+    description: "L’essentiel, à votre nom",
     priceMonthly: 4.9,
     // 46,80 € l'année = 3,90 € par mois : 12 € d'économie, soit 2,4 mois (moisOfferts → 2).
     priceAnnualTotal: 46.8,
@@ -212,7 +212,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     id: "pro",
     label: "Établissement",
     color: "#C9A84C",
-    description: "Un commerce, tout ce qu'il lui faut",
+    description: "Pour un commerce : QR modifiables, statistiques, impression",
     priceMonthly: 12.9,
     // 118,80 € l'année = 9,90 € par mois : 36 € d'économie, soit 2,8 mois (moisOfferts → 2).
     priceAnnualTotal: 118.8,
