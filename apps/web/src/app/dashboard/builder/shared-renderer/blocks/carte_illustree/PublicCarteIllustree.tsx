@@ -40,7 +40,7 @@ function Badge({ badge, u, petit, L }: { badge: ProduitDeCarte["badge"]; u: Unif
       background: `color-mix(in srgb, ${s.teinte} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${s.teinte} 38%, transparent)`,
       color: teinte, fontSize: px(u, petit ? 11 : 12), fontWeight: 700, fontFamily: u.FONT_B, lineHeight: 1.3,
     }}>
-      <span aria-hidden="true">{s.icone}</span>{L.badges[badge]}
+      {L.badges[badge]}
     </span>
   )
 }

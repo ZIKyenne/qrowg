@@ -5,6 +5,7 @@
 // croyait deja. Le rail de la barre suit le theme au lieu d'un blanc en dur.
 import { niveauxExpertise } from "../../models/presentationEtEncadres"
 import { TitreSection, pagePad } from "../../views/TitreSection"
+import { IconeTrait } from "../../views/IconeTrait"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
@@ -17,7 +18,7 @@ function Vue({ u, c, accent }: { u: UnifiedCtx; c: Record<string, any>; accent: 
         {skills.map((s, i) => (
           <li key={i}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: sz(u, 8), marginBottom: sz(u, 4) }}>
-              <span style={{ color: u.TEXT, fontSize: sz(u, 13), display: "flex", alignItems: "center", gap: sz(u, 6), fontFamily: u.FONT_B, minWidth: 0 }}>{s.icone && <span aria-hidden>{s.icone}</span>}{s.nom}</span>
+              <span style={{ color: u.TEXT, fontSize: sz(u, 13), display: "flex", alignItems: "center", gap: sz(u, 6), fontFamily: u.FONT_B, minWidth: 0 }}>{s.icone && <IconeTrait emoji={s.icone} taille={sz(u, 15)} couleur={accent} />}{s.nom}</span>
               <span style={{ color: u.G, fontSize: sz(u, 11), fontWeight: 700, flexShrink: 0 }}>{s.pct}&nbsp;%</span>
             </div>
             <div role="img" aria-label={`${s.nom} : ${s.pct}%`} style={{ height: sz(u, 5), background: u.LINE, borderRadius: sz(u, 3), overflow: "hidden" }}>
