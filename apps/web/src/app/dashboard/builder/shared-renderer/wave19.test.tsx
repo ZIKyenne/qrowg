@@ -105,8 +105,8 @@ describe("vague 19 - twitch : le direct ne s'annonce que s'il a lieu", () => {
     const horsDirect = chaine({ username: "a", viewers: "42", game: "Bois", cta_url: "https://twitch.tv/a" }, { cleNom: "username", labelParDefaut: "X", lignes: [{ champ: "game", icone: "🎯" }, { champ: "viewers", siEnDirect: true }] })!
     expect(horsDirect.enDirect).toBe(false)
     expect(horsDirect.lignes.map(l => l.texte)).toEqual(["Bois"])
-    expect(H(<PublicTwitchLive content={{ username: "a", viewers: "42", cta_url: "https://twitch.tv/a" }} ctx={pCtx()} />)).not.toContain("LIVE")
-    expect(H(<PublicTwitchLive content={{ username: "a", viewers: "42", status: "live", cta_url: "https://twitch.tv/a" }} ctx={pCtx()} />)).toContain("LIVE")
+    expect(H(<PublicTwitchLive content={{ username: "a", viewers: "42", cta_url: "https://twitch.tv/a" }} ctx={pCtx()} />)).not.toContain("En direct")
+    expect(H(<PublicTwitchLive content={{ username: "a", viewers: "42", status: "live", cta_url: "https://twitch.tv/a" }} ctx={pCtx()} />)).toContain("En direct")
   })
 })
 

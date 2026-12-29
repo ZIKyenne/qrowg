@@ -1505,7 +1505,7 @@ Tiramisu;6,50€;Fait maison`
             {/* Aperçu des couleurs appliquées */}
             <div style={{ marginTop: 14, background: theme.surface || theme.bg, borderRadius: 12, overflow: "hidden", border: "1px solid rgba(255,255,255,0.06)" }}>
               <div style={{ padding: "12px 14px" }}>
-                <p style={{ color: theme.text, fontSize: 13, fontWeight: 700, margin: "0 0 3px", fontFamily: theme.fontDisplay }}>Aperçu live</p>
+                <p style={{ color: theme.text, fontSize: 13, fontWeight: 700, margin: "0 0 3px", fontFamily: theme.fontDisplay }}>Aperçu en direct</p>
                 <p style={{ color: theme.muted, fontSize: 11, margin: "0 0 10px" }}>Texte secondaire exemple</p>
                 <div style={{ display: "flex", gap: 7 }}>
                   <div style={{ flex: 1, background: theme.primary, borderRadius: 7, padding: "7px", textAlign: "center", fontSize: 11, fontWeight: 700, color: contrastRatio(theme.primary, "#ffffff") > 4.5 ? "#ffffff" : "#000000" }}>Bouton primaire</div>
