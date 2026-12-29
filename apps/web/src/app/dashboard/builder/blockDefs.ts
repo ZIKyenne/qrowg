@@ -723,7 +723,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   countdown: {
     label: "Compte à rebours", description: "Le temps restant avant une offre, un lancement, un événement",
     icon: "⏳", color: "#EF4444", category: "event",
-    defaultContent: { title: "Offre limitée", subtitle: "Profitez-en avant la fin", target: "", expired_text: "C est termine", cta_label: "", cta_url: "", accent: "#EF4444" },
+    defaultContent: { title: "Offre limitée", subtitle: "Profitez-en avant la fin", target: "", expired_text: "C'est terminé", cta_label: "", cta_url: "", accent: "" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Offre limitée -30%" },
       { key: "subtitle", label: "Sous-titre", type: "text", placeholder: "Profitez-en avant la fin" },
@@ -731,7 +731,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "expired_text", label: "Message une fois terminé", type: "text", placeholder: "Offre terminée" },
       { key: "cta_label", label: "Bouton (optionnel)", type: "text", placeholder: "En profiter" },
       { key: "cta_url", label: "Lien du bouton", type: "url", placeholder: "https://" },
-      { key: "accent", label: "Couleur d'accent", type: "color", placeholder: "#EF4444" },
+      { key: "accent", label: "Couleur d'accent", type: "color", placeholder: "Couleur du thème" },
     ],
   },
   event_info: {

@@ -69,7 +69,7 @@ describe("countdown", () => {
     expect(H(<PublicCountdown content={sans} ctx={pCtx()} />)).not.toContain("J'en profite")
   })
   it("une couleur hors format retombe sur le rouge d'origine", () => {
-    expect(compteARebours({ target: "2030-01-01", accent: "red;background:url(x)" })!.accent).toBe("#EF4444")
+    expect(compteARebours({ target: "2030-01-01", accent: "red;background:url(x)" })!.accent).toBe("")
   })
   it("le premier rendu ne lit pas l'horloge : des tirets, jamais « Offre terminée » depuis un cache", () => {
     const passe = { target: "2001-01-01", title: "Soldes" }

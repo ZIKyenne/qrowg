@@ -42,7 +42,7 @@ export function compteARebours(c: C): CompteARebours | null {
   const href = destinationUtile(c?.cta_url)
   return {
     cibleMs,
-    accent: safeColor(c?.accent, "#EF4444"),
+    accent: safeColor(c?.accent, ""),
     titre: texteUtile(c?.title),
     sousTitre: texteUtile(c?.subtitle),
     fin: texteUtile(c?.expired_text) || "Offre terminée",

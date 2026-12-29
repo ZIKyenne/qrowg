@@ -14,6 +14,7 @@ import { compteARebours, type CompteARebours } from "../../models/affichagesSimp
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
+import { encreSur } from "../../../couleurLisible"
 
 function Vue({ u, m }: { u: UnifiedCtx; m: CompteARebours }) {
   const targetMs = m.cibleMs
@@ -25,7 +26,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: CompteARebours }) {
   }, [targetMs])
   const p = now === null ? null : countdownParts(targetMs, now)
   const units: [string, number | null][] = [["Jours", p && p.days], ["Heures", p && p.hours], ["Min", p && p.mins], ["Sec", p && p.secs]]
-  const a = m.accent
+  const a = m.accent || u.G
   return (
     <div style={{ padding: `${sz(u, 14)}px ${sz(u, 16)}px` }}>
       <div style={{ background: `linear-gradient(135deg,${a}22,${a}0d)`, border: `1px solid ${a}55`, borderRadius: sz(u, 14), padding: `${sz(u, 18)}px ${sz(u, 16)}px`, textAlign: "center" }}>
@@ -44,7 +45,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: CompteARebours }) {
             </div>}
         {!p?.expired && m.cta && (
           <SmartCta u={u} href={m.cta.href} external={false} trackTarget={m.cta.href} label={m.cta.label}
-            style={{ display: "inline-block", marginTop: sz(u, 16), background: a, color: "#fff", padding: `${sz(u, 11)}px ${sz(u, 24)}px`, borderRadius: sz(u, 9), textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }} />
+            style={{ display: "inline-block", marginTop: sz(u, 16), background: a, color: encreSur(a), padding: `${sz(u, 11)}px ${sz(u, 24)}px`, borderRadius: sz(u, 9), textDecoration: "none", fontSize: sz(u, 14), fontWeight: 700, fontFamily: u.FONT_B }} />
         )}
       </div>
     </div>
