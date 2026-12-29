@@ -1635,7 +1635,7 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                     ))}
                     <div>
-                      <Reglage nom={<>Angle: {(theme as any).grad_angle||135}°</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Angle" min="0" max="360" value={(theme as any).grad_angle||135}
+                      <Reglage nom={<>Angle : {(theme as any).grad_angle||135}°</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Angle" min="0" max="360" value={(theme as any).grad_angle||135}
                         onChange={e => {
                           const angle = parseInt(e.target.value)
                           const c1 = (theme as any).grad_c1||theme.bg||"#080808"
@@ -1758,7 +1758,7 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                     ))}
                     <div>
-                      <Reglage nom={<>Flou: {(theme as any).mesh_blur||40}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Flou" min="0" max="100" value={(theme as any).mesh_blur||40}
+                      <Reglage nom={<>Flou : {(theme as any).mesh_blur||40}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Flou" min="0" max="100" value={(theme as any).mesh_blur||40}
                         onChange={e => onThemeChange({...theme, mesh_blur: parseInt(e.target.value)} as any)}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
@@ -1779,10 +1779,10 @@ Tiramisu;6,50€;Fait maison`
                       ))}
                     </div>
                     <div>
-                      <Reglage nom={<>Taille: {(theme as any).pattern_size||20}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Taille" min="5" max="80" value={(theme as any).pattern_size||20} onChange={e => onThemeChange({...theme, pattern_size: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Taille : {(theme as any).pattern_size||20}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Taille" min="5" max="80" value={(theme as any).pattern_size||20} onChange={e => onThemeChange({...theme, pattern_size: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                     <div>
-                      <Reglage nom={<>Opacité: {Math.round((((theme as any).pattern_opacity ?? 0.15))*100)}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="100" value={Math.round((((theme as any).pattern_opacity ?? 0.15))*100)} onChange={e => onThemeChange({...theme, pattern_opacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Opacité : {Math.round((((theme as any).pattern_opacity ?? 0.15))*100)}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="100" value={Math.round((((theme as any).pattern_opacity ?? 0.15))*100)} onChange={e => onThemeChange({...theme, pattern_opacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                     <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
                       <input type="color" aria-label="Opacité" value={(theme as any).pattern_color||"#C9A84C"} onChange={e => onThemeChange({...theme, pattern_color: e.target.value} as any)} style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
@@ -1840,10 +1840,10 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                     </div>
                     <div>
-                      <Reglage nom={<>Overlay: {Math.round(((theme as any).bgOverlayOpacity||0.5)*100)}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Overlay" min="0" max="100" value={Math.round(((theme as any).bgOverlayOpacity||0.5)*100)} onChange={e => onThemeChange({...theme, bgOverlayOpacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Voile : {Math.round(((theme as any).bgOverlayOpacity||0.5)*100)}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Overlay" min="0" max="100" value={Math.round(((theme as any).bgOverlayOpacity||0.5)*100)} onChange={e => onThemeChange({...theme, bgOverlayOpacity: parseInt(e.target.value)/100} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                     <div>
-                      <Reglage nom={<>Flou: {(theme as any).bgBlur||0}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Flou" min="0" max="20" value={(theme as any).bgBlur||0} onChange={e => onThemeChange({...theme, bgBlur: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Flou : {(theme as any).bgBlur||0}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Flou" min="0" max="20" value={(theme as any).bgBlur||0} onChange={e => onThemeChange({...theme, bgBlur: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                   </div>
                 )}
@@ -1873,7 +1873,7 @@ Tiramisu;6,50€;Fait maison`
                   </div>
                   {(theme as any).effect_noise && (
                     <div>
-                      <Reglage nom={<>Opacité: {(theme as any).noise_opacity||20}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="80" value={(theme as any).noise_opacity||20} onChange={e => onThemeChange({...theme, noise_opacity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Opacité : {(theme as any).noise_opacity||20}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="80" value={(theme as any).noise_opacity||20} onChange={e => onThemeChange({...theme, noise_opacity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                   )}
                 </div>
@@ -1893,10 +1893,10 @@ Tiramisu;6,50€;Fait maison`
                         <span style={{ color: MUTED, fontSize: 11 }}>Couleur</span>
                       </div>
                       <div>
-                        <Reglage nom={<>Intensité: {(theme as any).glow_intensity||30}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="5" max="100" value={(theme as any).glow_intensity||30} onChange={e => onThemeChange({...theme, glow_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                        <Reglage nom={<>Intensité : {(theme as any).glow_intensity||30}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="5" max="100" value={(theme as any).glow_intensity||30} onChange={e => onThemeChange({...theme, glow_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                       </div>
                       <div>
-                        <Reglage nom={<>Taille: {(theme as any).glow_size||200}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Taille" min="50" max="600" value={(theme as any).glow_size||200} onChange={e => onThemeChange({...theme, glow_size: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                        <Reglage nom={<>Taille : {(theme as any).glow_size||200}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Taille" min="50" max="600" value={(theme as any).glow_size||200} onChange={e => onThemeChange({...theme, glow_size: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                       </div>
                     </div>
                   )}
@@ -1912,7 +1912,7 @@ Tiramisu;6,50€;Fait maison`
                   </div>
                   {(theme as any).effect_vignette && (
                     <div>
-                      <Reglage nom={<>Intensité: {(theme as any).vignette_intensity||40}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="5" max="100" value={(theme as any).vignette_intensity||40} onChange={e => onThemeChange({...theme, vignette_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Intensité : {(theme as any).vignette_intensity||40}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="5" max="100" value={(theme as any).vignette_intensity||40} onChange={e => onThemeChange({...theme, vignette_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                   )}
                 </div>
@@ -1954,7 +1954,7 @@ Tiramisu;6,50€;Fait maison`
                   </div>
                   {(theme as any).effect_blur && (
                     <div>
-                      <Reglage nom={<>Intensité: {(theme as any).blur_amount||4}px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="1" max="20" value={(theme as any).blur_amount||4}
+                      <Reglage nom={<>Intensité : {(theme as any).blur_amount||4}&nbsp;px</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="1" max="20" value={(theme as any).blur_amount||4}
                         onChange={e => onThemeChange({...theme, blur_amount: parseInt(e.target.value)} as any)}
                         style={{ width: "100%", accentColor: G }} />}</Reglage>
                       <p style={{ color: MUTED, fontSize: 11, margin: "5px 0 0" }}>S’applique au fond : les blocs restent nets</p>
@@ -2000,16 +2000,16 @@ Tiramisu;6,50€;Fait maison`
                 ))}
                 {animation==="gradient-flow" && (
                   <div style={{ marginTop: 6 }}>
-                    <Reglage nom={<>Vitesse: {(theme as any).anim_speed||8}s</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Vitesse" min="2" max="30" value={(theme as any).anim_speed||8} onChange={e => onThemeChange({...theme, anim_speed: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                    <Reglage nom={<>Vitesse : {(theme as any).anim_speed||8}&nbsp;s</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Vitesse" min="2" max="30" value={(theme as any).anim_speed||8} onChange={e => onThemeChange({...theme, anim_speed: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                   </div>
                 )}
                 {animation==="aurora" && (
                   <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }}>
                     <div>
-                      <Reglage nom={<>Vitesse: {(theme as any).anim_speed||12}s</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Vitesse" min="4" max="40" value={(theme as any).anim_speed||12} onChange={e => onThemeChange({...theme, anim_speed: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Vitesse : {(theme as any).anim_speed||12}&nbsp;s</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Vitesse" min="4" max="40" value={(theme as any).anim_speed||12} onChange={e => onThemeChange({...theme, anim_speed: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                     <div>
-                      <Reglage nom={<>Intensité: {(theme as any).anim_intensity||60}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="10" max="100" value={(theme as any).anim_intensity||60} onChange={e => onThemeChange({...theme, anim_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
+                      <Reglage nom={<>Intensité : {(theme as any).anim_intensity||60}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Intensité" min="10" max="100" value={(theme as any).anim_intensity||60} onChange={e => onThemeChange({...theme, anim_intensity: parseInt(e.target.value)} as any)} style={{ width: "100%", accentColor: G }} />}</Reglage>
                     </div>
                   </div>
                 )}
