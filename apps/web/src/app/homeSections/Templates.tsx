@@ -123,15 +123,6 @@ function TemplateMiniPreview({ preview, accent, hovered = false }: { preview: re
       transformOrigin: "center",
       transition: "transform 0.3s var(--mo-ease-spring), border-color 0.25s",
     }}>
-      {/* Balayage lumineux au survol : donne vie à l'aperçu (façon page réelle) */}
-      {hovered && (
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2 }}>
-          <div className="tpl-sweep" style={{
-            position: "absolute", top: 0, bottom: 0, width: "55%", left: "-60%",
-            background: "linear-gradient(105deg, transparent, rgba(255,255,255,0.10), transparent)",
-          }} />
-        </div>
-      )}
       {preview.map((p, i) => {
         if (p.type === "avatar") return (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 7 }}>
@@ -276,9 +267,6 @@ export function TemplatesSection() {
         .tpl-grid::-webkit-scrollbar-track { background:rgba(255,255,255,0.04); border-radius:2px; }
         .tpl-grid::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:2px; }
         
-        .tpl-sweep { animation: tpl-sweep 0.9s ease forwards; }
-        @keyframes tpl-sweep { to { left: 120%; } }
-        @media(prefers-reduced-motion:reduce){ .tpl-sweep { animation: none !important; display:none !important; } }
       `}</style>
 
       {/* Header */}
