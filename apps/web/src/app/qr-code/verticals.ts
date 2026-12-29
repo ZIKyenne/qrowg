@@ -73,7 +73,7 @@ export const VERTICALS: Record<string, Vertical> = {
     emoji: "restaurant",
     eyebrow: "Restaurants",
     metaTitle: "QR code pour restaurant : menu, réservation et avis",
-    metaDescription: "Créez un QR code pour votre restaurant : menu numérique modifiable sans réimprimer, réservation, avis Google et suivi des scans. Prêt à imprimer en 5 minutes.",
+    metaDescription: "Créez un QR code pour votre restaurant : menu numérique modifiable sans réimprimer, réservation, avis Google et suivi des scans. Prêt à imprimer.",
     h1: "Un QR code pour votre restaurant, une carte toujours à jour",
     intro: "Un seul QR code sur vos tables et votre vitrine : vos clients consultent votre menu à jour, réservent, vous appellent et laissent un avis. Vous voyez combien de clients scannent, et quand.",
     problems: [

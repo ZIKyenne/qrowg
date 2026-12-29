@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "QRowg — Carte de visite numérique & QR code dynamique pro",
     description:
-      "Page mobile pro + QR code dynamique + statistiques. En 5 minutes, sans rien coder.",
+      "Une page pour téléphone, son QR code modifiable et ses statistiques, sans rien coder.",
   },
   robots: {
     index: true,

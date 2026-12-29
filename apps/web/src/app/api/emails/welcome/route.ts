@@ -43,7 +43,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
 </style>
 </head>
 <body style="margin:0;padding:0;background:#080808;">
-<div style="display:none;font-size:1px;color:#080808;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Votre compte est prêt — créez votre première page en 5 minutes.</div>
+<div style="display:none;font-size:1px;color:#080808;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Votre compte est prêt : vous pouvez créer votre première page.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#080808;">
   <tr>
     <td align="center" style="padding:32px 12px;">
