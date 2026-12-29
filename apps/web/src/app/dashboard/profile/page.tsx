@@ -1624,7 +1624,7 @@ export default function ProfilePage() {
           {/* 8. API BUSINESS */}
           {ptab === "abonnement" && (
           <SectionCard title="API" icon={Code} color="var(--accent)"
-            tag={currentPlan==="business"||currentPlan==="pro"||currentPlan==="starter"?PLANS[currentPlan==="business"?"business":"pro"].label:"Verrouillé"}
+            tag={currentPlan === "free" || currentPlan === "starter" ? PLANS.pro.label : undefined}
             action={
               <a href="https://docs.qrowg.com" target="_blank" rel="noopener noreferrer"
                 style={{ display:"flex", alignItems:"center", gap:4, color:MUTED, fontSize:11, textDecoration:"none" }}>

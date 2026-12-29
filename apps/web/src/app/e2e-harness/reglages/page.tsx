@@ -17,7 +17,7 @@ export default async function E2EReglagesPage() {
         <label htmlFor="reglages-email" style={etiquetteStyle}>E-mail</label>
         <input id="reglages-email" readOnly value="demo@qrowg.fr" style={champStyle} />
       </SettingsSection>
-      <SettingsSection title="Notifications" sub="Gérez les e-mails que vous recevez" icon={<Bell size={15} />} tag="Pro">
+      <SettingsSection title="Notifications" sub="Gérez les e-mails que vous recevez" icon={<Bell size={15} />}>
         {["Nouveau message reçu", "Rapport hebdomadaire", "Premier scan d'un QR"].map((l, i) => (
           <div key={l} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "12px 0", borderBottom: i < 2 ? "1px solid var(--line)" : "none" }}>
             <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 500, margin: 0 }}>{l}</p>
