@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { ButtonLink, Button } from "@/components/ui/Button"
+import { Shuffle } from "lucide-react"
 import styles from "./AvatarStudio.module.css";
 import {
   buildExportSvg,
@@ -214,13 +215,12 @@ export default function AvatarStudio({
         <a href="/dashboard/profile" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#A8A29A", textDecoration: "none", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
           <span style={{ fontSize: 16, lineHeight: 1 }}>←</span> Retour au profil
         </a>
-        <div className={styles.eyebrow}>QRowg · Studio d&apos;avatar</div>
         <h1 className={styles.title}>
-          Composez votre <em>photo de profil</em>.
+          Votre photo de profil
         </h1>
         <p className={styles.lede}>
-          Choisissez un modèle, ajustez les modules et les couleurs, puis
-          enregistrez votre avatar en QR-art sur votre profil.
+          Choisissez un modèle et des couleurs, puis enregistrez l&apos;image
+          sur votre profil.
         </p>
       </header>
 
@@ -241,11 +241,11 @@ export default function AvatarStudio({
             </button>
             <button
               className={`${styles.btn} ${styles.ghost}`}
-              aria-label="Tout aléatoire (formes, couleurs, modèle)"
-              title="Surprends-moi — tout aléatoire"
+              aria-label="Modèle, formes et couleurs au hasard"
+              title="Au hasard"
               onClick={() => setCfg(randomAvatar())}
             >
-              ⤮
+              <Shuffle size={17} aria-hidden="true" />
             </button>
           </div>
           {status && (
@@ -388,8 +388,8 @@ export default function AvatarStudio({
         {/* Export + partage — en bas sur mobile (l'aperçu et les réglages passent avant) */}
         <div className={`${styles.panel} ${styles.secondaryActions}`}>
           <div className={styles.actions}>
-            <button className={styles.btn} onClick={onPng}>Télécharger PNG</button>
-            <button className={styles.btn} onClick={onSvg}>SVG</button>
+            <button className={styles.btn} onClick={onPng}>Télécharger en PNG</button>
+            <button className={styles.btn} onClick={onSvg}>Télécharger en SVG</button>
           </div>
 
           {/* Partage — met en avant QRowg (croissance / trafic) */}
@@ -397,7 +397,6 @@ export default function AvatarStudio({
             <button
               className={styles.btn}
               onClick={() => setShareOpen((v) => !v)}
-              style={{ borderColor: "rgba(57,255,143,0.35)", background: "rgba(57,255,143,0.10)", color: "var(--success)", fontWeight: 700 }}
             >
               Partager mon avatar
             </button>
