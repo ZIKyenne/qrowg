@@ -578,10 +578,10 @@ describe("SOCIAL_NETWORKS_MAP (parité éditeur <-> public)", () => {
 })
 
 describe("productBadgeStyle", () => {
-  it("Promo -> rouge + icône", () => {
+  it("Promo -> rouge, sans émoji ajouté", () => {
     const b = productBadgeStyle("Promo -30%", "#C9A84C")
     expect(b.color).toBe("#EF4444")
-    expect(b.icon).toBe("🏷️")
+    expect(b.icon).toBe("")
     expect(b.fg).toBe("#fff")
   })
   it("Nouveau -> vert", () => {

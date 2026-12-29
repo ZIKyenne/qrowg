@@ -88,7 +88,9 @@ describe("vague 18 - featured_product : plus de prix invente", () => {
     expect(produitVedette({ image: "https://x.co/a.jpg" })).not.toBeNull()
   })
   it("le badge prend sa couleur du mot employe", () => {
-    expect(produitVedette({ name: "A", badge: "Signature" })!.badge!.icone).toBe("⭐")
+    const b = produitVedette({ name: "A", badge: "Signature" })!.badge!
+    expect(b.fond).toBe("#C9A84C")
+    expect(b.icone, "plus d’émoji ajouté d’office").toBe("")
     expect(produitVedette({ name: "A" })!.badge).toBeNull()
   })
 })

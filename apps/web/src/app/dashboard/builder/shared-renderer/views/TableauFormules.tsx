@@ -16,7 +16,7 @@ export function TableauFormules({ u, t, compact }: { u: UnifiedCtx; t: Tableau; 
       <div style={{ display: "flex", gap: sz(u, 8), flexWrap: compact ? "wrap" : "nowrap" }}>
         {t.formules.map((f, i) => (
           <div key={i} style={{ flex: 1, minWidth: sz(u, 90), background: f.vedette ? `${u.G}12` : u.FILL, border: `1.5px solid ${f.vedette ? `${u.G}50` : u.LINE}`, borderRadius: 13, padding: `${sz(u, 14)}px ${sz(u, 10)}px`, position: "relative", textAlign: "center" }}>
-            {f.vedette && !compact && <div style={{ position: "absolute", top: -sz(u, 9), left: "50%", transform: "translateX(-50%)", background: u.G, color: "#080808", borderRadius: 20, padding: `${sz(u, 2)}px ${sz(u, 10)}px`, fontSize: sz(u, 9), fontWeight: 700, whiteSpace: "nowrap", fontFamily: u.FONT_B }}>⭐ Populaire</div>}
+            {f.vedette && !compact && <div style={{ position: "absolute", top: -sz(u, 9), left: "50%", transform: "translateX(-50%)", background: u.G, color: "#080808", borderRadius: 20, padding: `${sz(u, 2)}px ${sz(u, 10)}px`, fontSize: sz(u, 9), fontWeight: 700, whiteSpace: "nowrap", fontFamily: u.FONT_B }}>Populaire</div>}
             <p style={{ color: f.vedette ? u.G : u.TEXT, fontSize: sz(u, 12), fontWeight: 700, margin: `0 0 ${sz(u, 5)}px`, fontFamily: u.FONT_B, textTransform: compact ? "uppercase" : undefined, letterSpacing: compact ? 1 : undefined }}>{f.nom}</p>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", margin: `0 0 ${sz(u, 9)}px` }}>
               {f.prix && <p style={{ color: u.G, fontSize: sz(u, 19), fontWeight: 700, margin: 0, fontFamily: u.FONT_D }}>{f.prix}</p>}

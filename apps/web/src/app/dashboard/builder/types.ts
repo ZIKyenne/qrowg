@@ -585,23 +585,23 @@ export function youtubeId(url?: string): string {
 // Style d'un badge produit (Nouveau, Promo, Signature, Épuisé…) selon son libellé. Parité builder <-> public.
 export function productBadgeStyle(label: string, accent: string): { color: string; fg: string; icon: string } {
   const l = (label || "").toLowerCase()
-  const map: { kw: string[]; color: string; icon: string }[] = [
-    { kw: ["promo", "solde", "réduction", "reduction"], color: "#EF4444", icon: "🏷️" },
-    { kw: ["nouveau", "new "], color: "#39FF8F", icon: "✨" },
-    { kw: ["populaire", "best", "meilleur"], color: "#F97316", icon: "🔥" },
-    { kw: ["signature", "coup de c"], color: "#C9A84C", icon: "⭐" },
-    { kw: ["épuisé", "epuise", "rupture", "complet"], color: "#A8A190", icon: "⛔" },
-    { kw: ["bientôt", "bientot"], color: "#38BDF8", icon: "⏳" },
-    { kw: ["limité", "limite", "dernièr", "dernier", "stock"], color: "#F97316", icon: "⏰" },
-    { kw: ["fait maison", "maison"], color: "#FBBF24", icon: "🏠" },
-    { kw: ["local"], color: "#39FF8F", icon: "📍" },
-    { kw: ["bio", "vegan", "végan"], color: "#39FF8F", icon: "🌿" },
-    { kw: ["offre"], color: "#EF4444", icon: "⚡" },
+  const map: { kw: string[]; color: string }[] = [
+    { kw: ["promo", "solde", "réduction", "reduction"], color: "#EF4444" },
+    { kw: ["nouveau", "new "], color: "#39FF8F" },
+    { kw: ["populaire", "best", "meilleur"], color: "#F97316" },
+    { kw: ["signature", "coup de c"], color: "#C9A84C" },
+    { kw: ["épuisé", "epuise", "rupture", "complet"], color: "#A8A190" },
+    { kw: ["bientôt", "bientot"], color: "#38BDF8" },
+    { kw: ["limité", "limite", "dernièr", "dernier", "stock"], color: "#F97316" },
+    { kw: ["fait maison", "maison"], color: "#FBBF24" },
+    { kw: ["local"], color: "#39FF8F" },
+    { kw: ["bio", "vegan", "végan"], color: "#39FF8F" },
+    { kw: ["offre"], color: "#EF4444" },
   ]
   const found = map.find(m => m.kw.some(k => l.includes(k)))
   const color = found?.color || accent
-  const first = (label || "").trim().codePointAt(0) || 0
-  const icon = (found?.icon && first < 0x2000) ? found.icon : ""
+  // L’étiquette s’affiche telle qu’écrite : plus d’émoji ajouté d’office (« 🔥 Populaire »).
+  const icon = ""
   const fg = (color === "#A8A190" || color === "#EF4444") ? "#fff" : "#080808"
   return { color, fg, icon }
 }
