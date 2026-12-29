@@ -55,16 +55,16 @@ export default function PublishedScreen({
 
         {/* Le moment mérite d'être marqué : c'est là que le travail devient utile. */}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
-          <div style={{ width: 46, height: 46, borderRadius: 14, margin: "0 auto 12px", background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Check size={22} color="var(--success,#39FF8F)" />
+          <div style={{ width: 46, height: 46, borderRadius: 14, margin: "0 auto 12px", background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Check size={22} color={G} />
           </div>
           <h2 style={{ fontSize: mobile ? 20 : 23, fontWeight: 700, color: INK, margin: "0 0 6px" }}>Votre page est en ligne</h2>
-          <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>Il reste trois gestes pour qu'un client puisse la scanner.</p>
+          <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>Avant que vos clients la scannent : testez, imprimez, posez.</p>
         </div>
 
         {/* L'adresse, lisible et copiable — c'est ce qu'on dicte au téléphone. */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--field)", border: `1px solid ${G}33`, borderRadius: 11, padding: "10px 12px", marginBottom: 20 }}>
-          <span style={{ flex: 1, minWidth: 0, color: G, fontSize: 12.5, fontFamily: "JetBrains Mono, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{adresseLisible(pageUrl)}</span>
+          <span style={{ flex: 1, minWidth: 0, color: G, fontSize: 12.5, fontFamily: "JetBrains Mono, monospace", overflowWrap: "anywhere", lineHeight: 1.45 }}>{adresseLisible(pageUrl)}</span>
           <button type="button" onClick={copier} aria-label="Copier l'adresse"
             style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: `${G}1A`, border: `1px solid ${G}40`, borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
             {copie ? <Check size={12} /> : <Copy size={12} />} {copie ? "Copié" : "Copier"}
