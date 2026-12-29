@@ -87,7 +87,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
       <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
         style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", background: "none", border: "none", padding: "9px 0", cursor: "pointer", fontFamily: "inherit", lineHeight: 1 }}>
         <span className="fc-title" style={{ marginBottom: 0 }}>{title}</span>
-        <span style={{ color: "#C9A84C", fontSize: 13, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>
+        <span style={{ color: "var(--texte-discret)", fontSize: 13, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>
       </button>
       <div style={{ overflow: "hidden", maxHeight: open ? 400 : 0, opacity: open ? 1 : 0, transition: "max-height 0.32s ease, opacity 0.25s ease", paddingBottom: open ? 8 : 0 }}>
         {children}
@@ -374,7 +374,7 @@ export default function HomeClient() {
       <footer style={{ borderTop:"1px solid rgba(201,168,76,0.1)", position:"relative", zIndex:2 }} aria-label="Pied de page">
         <style>{`
           .fg { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:36px; padding:44px 48px 40px; }
-          .fc-title { color:#C9A84C; font-size:13px; font-weight:600; margin-bottom:18px; }
+          .fc-title { color:#F5F0E8; font-size:13px; font-weight:600; margin-bottom:18px; }
           .fl { display:flex; align-items:center; min-height:var(--cible-pouce); color:var(--muted); text-decoration:none; font-size:14px; line-height:1.4; transition:color 0.2s; }
           .fl:hover { color:#F5F0E8; }
           .fl:focus-visible { outline:2px solid rgba(201,168,76,0.5); outline-offset:3px; border-radius:4px; }

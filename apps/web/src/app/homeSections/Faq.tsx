@@ -42,12 +42,9 @@ export function FAQSection() {
         transition:"opacity 0.6s ease,transform 0.6s ease" }}>
         <h2 id="faq-title" style={{ fontFamily: "var(--police-titre)",
           fontSize:"clamp(28px,3.4vw,44px)", color:"#F5F0E8", fontWeight:700,
-          margin:"0 auto 16px", lineHeight:1.1, letterSpacing: "var(--approche-titre)" }}>
+          margin:0, lineHeight:1.1, letterSpacing: "var(--approche-titre)" }}>
           Questions fréquentes
         </h2>
-        <p style={{ color:"var(--texte-discret)", fontSize:16, lineHeight:1.65, margin:0 }}>
-          Une question sans réponse ? Écrivez-nous, on est là.
-        </p>
       </div>
       <div style={{ maxWidth:"var(--largeur-etroite)", margin:"0 auto",
         opacity:visible?1:0, transition:"opacity 0.6s ease 0.15s" }}>
