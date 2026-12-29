@@ -312,7 +312,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
               Vos statistiques apparaîtront ici dès le premier scan
             </h2>
             <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 14px", lineHeight: 1.55, maxWidth: 620 }}>
-              Vous verrez en temps réel : <strong style={{ color: "var(--ink)" }}>scans &amp; vues</strong>, <strong style={{ color: "var(--ink)" }}>pays &amp; villes</strong>, <strong style={{ color: "var(--ink)" }}>appareils</strong>, <strong style={{ color: "var(--ink)" }}>sources de trafic</strong> et vos <strong style={{ color: "var(--ink)" }}>pages les plus performantes</strong>. Lancez-vous pour activer le suivi.
+              Vous y verrez les scans et les vues, les pays et les villes, les appareils, d&apos;où viennent vos visiteurs et vos pages les plus vues. Scannez votre QR pour faire le premier essai.
             </p>
             <div style={{ display: "flex", gap: 9, flexWrap: "wrap" }}>
               <a href={lienQrDeLaPage(pages.find(p => p.status === "published")?.id)} className="da-btn-primary da-btn-primary--sm">
