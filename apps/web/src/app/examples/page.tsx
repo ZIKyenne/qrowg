@@ -11,6 +11,7 @@
 // source que la galerie et l'éditeur), et chacun s'ouvre sur une vraie page rendue
 // par le moteur public — /examples/<clé>.
 
+import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import { useMemo, useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
@@ -196,6 +197,8 @@ export default function ExamplesPage() {
           </div>
         </section>
       </main>
+      {/* v982 : la page finissait sur du noir, sans retour ni contact. */}
+      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/features", libelle: "Fonctionnalités" }, { href: "/upgrade", libelle: "Tarifs" }, { href: "/contact", libelle: "Contact" }]} />
     </div>
   )
 }

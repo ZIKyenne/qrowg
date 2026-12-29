@@ -1,4 +1,5 @@
 "use client"
+import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import Link from "next/link"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { useState } from "react"
@@ -421,6 +422,8 @@ export default function FeaturesPage() {
           </div>
         </section>
       </main>
+      {/* v982 : la page finissait sur du noir, sans retour ni contact. */}
+      <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/examples", libelle: "Modèles" }, { href: "/upgrade", libelle: "Tarifs" }, { href: "/contact", libelle: "Contact" }]} />
 
     </div>
   )

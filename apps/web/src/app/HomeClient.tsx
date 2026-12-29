@@ -416,12 +416,7 @@ export default function HomeClient() {
           <FooterCol title="Produit">
             <Link href="/features"          className="fl">Fonctionnalités</Link>
             <Link href="/examples"          className="fl">Modèles</Link>
-            {/* /dashboard/* est bloqué aux robots : un lien de pied de page vers
-                l'éditeur envoyait Google dans un cul-de-sac, et un visiteur sans
-                compte sur un écran de connexion. /creer est la même porte, ouverte. */}
-            <Link href="/creer"             className="fl">Composer ma page</Link>
             <Link href="/#analytics"        className="fl">Statistiques</Link>
-            <Link href="/#features"         className="fl">QR codes</Link>
             <Link href="/#pricing"          className="fl">Tarifs</Link>
           </FooterCol>
 
@@ -469,15 +464,7 @@ export default function HomeClient() {
             {/* Un feu vert « tout fonctionne » était écrit en dur :
                 vert même en panne, relié à aucune supervision. Retiré, comme le
                 « v1.0.0 » qui ne correspondait à aucune version. */}
-            <div style={{ display:"flex",gap:14 }}>
-              {([["Confidentialité","/privacy"],["Conditions","/terms"]] as const).map(([lbl,href])=>(
-                <Link key={href} href={href} style={{ color:"var(--texte-discret)",fontSize:12,textDecoration:"none",transition:"color 0.2s",display:"inline-flex",alignItems:"center",minHeight: "var(--cible-pouce)",margin:"-13px 0" }}
-                  onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.color="#C9A84C"}}
-                  onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.color="var(--texte-discret)"}}>
-                  {lbl}
-                </Link>
-              ))}
-            </div>
+            {/* v982 : Confidentialité et Conditions sont déjà dans la colonne « Légal ». */}
           </div>
         </div>
       </footer>
