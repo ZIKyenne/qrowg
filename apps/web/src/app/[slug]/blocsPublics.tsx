@@ -340,14 +340,15 @@ export function AnnouncementPublic({ c, theme, pageId, blockId }: { c: any; them
   if (dismissed) return null
   const meta = announcementMeta(c.type)
   const color = (typeof c.color === "string" && /^#[0-9a-fA-F]{6}$/.test(c.color.trim())) ? c.color.trim() : meta.color
-  const icon = (c.emoji || "").trim() || meta.icon
+  // Seule l'icône choisie par le commerçant ; plus d'émoji ajouté d'office selon le type (refonte sobre).
+  const icon = (c.emoji || "").trim()
   const compact = c.style === "Compact"
   const dismiss = () => { setDismissed(true); ecrire("qf-ann-" + blockId, "1") }
   return (
     <div style={{ padding: compact ? "6px 24px" : "8px 24px" }}>
       <div role="status" style={{ background: `${color}14`, border: `1.5px solid ${color}44`, borderRadius: 13, padding: compact ? "10px 13px" : "15px 17px", position: "relative" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 11 }}>
-          <span style={{ fontSize: compact ? 18 : 23, flexShrink: 0, lineHeight: 1.2 }} aria-hidden>{icon}</span>
+          {icon && <span style={{ fontSize: compact ? 18 : 23, flexShrink: 0, lineHeight: 1.2 }} aria-hidden>{icon}</span>}
           <div style={{ flex: 1, minWidth: 0 }}>
             {c.title && <p style={{ color, fontSize: compact ? 13 : 14, fontWeight: 700, margin: c.message || (c.cta_label && c.cta_url) ? "0 0 4px" : "0", fontFamily: FONT_B, paddingRight: c.dismissible === "Oui" ? 20 : 0 }}>{c.title}</p>}
             {c.message && <p style={{ color: TEXT, fontSize: 13, margin: 0, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{c.message}</p>}

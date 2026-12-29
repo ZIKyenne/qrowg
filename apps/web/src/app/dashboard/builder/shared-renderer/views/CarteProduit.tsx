@@ -33,8 +33,8 @@ export function LignePrix({ u, prix, ancienPrix, remise, taille, marge }: { u: U
 
 export function EtatStock({ u, stock }: { u: UnifiedCtx; stock: Stock }) {
   if (!stock) return null
-  const prefixe = stock.state === "in" ? "✓ " : stock.state === "out" ? "⛔ " : "🔥 "
-  return <p style={{ color: stock.color, fontSize: sz(u, 12), fontWeight: 700, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B }}>{prefixe}{stock.label}</p>
+  // La couleur et le libellé disent l'état ; plus de ✓ / ⛔ / 🔥 devant.
+  return <p style={{ color: stock.color, fontSize: sz(u, 12), fontWeight: 700, margin: `0 0 ${sz(u, 10)}px`, fontFamily: u.FONT_B }}>{stock.label}</p>
 }
 
 /** Le bouton d'achat, ou la mention « Épuisé » qui le remplace. */

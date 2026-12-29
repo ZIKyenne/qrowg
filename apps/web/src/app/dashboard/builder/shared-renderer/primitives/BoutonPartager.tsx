@@ -59,13 +59,12 @@ export function BoutonPartager({ u, style, contenu, barreEnHaut = false }: { u: 
           <div role="menu" style={{ position: "fixed", ...(barreEnHaut ? { top: 78 } : { bottom: "calc(78px + env(safe-area-inset-bottom))" }), left: "50%", transform: "translateX(-50%)", zIndex: 71, maxWidth: "calc(100vw - 24px)", boxSizing: "border-box", background: u.SURFACE, border: `1px solid ${u.LINE}`, borderRadius: 14, padding: 10, boxShadow: "0 12px 40px rgba(0,0,0,0.6)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6, width: 252 }}>
             {shareLinks(url(), titre()).map(t => (
               <a key={t.key} role="menuitem" href={t.href} target="_blank" rel="noopener noreferrer" onClick={() => { setOuvert(false); trace(`share:${t.key}`) }}
-                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "8px 4px", borderRadius: 9, textDecoration: "none", background: u.FILL }}>
-                <span aria-hidden style={{ fontSize: 18 }}>{t.icon}</span>
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 4px", borderRadius: 9, textDecoration: "none", background: u.FILL }}>
                 <span style={{ color: u.TEXT, fontSize: 11, fontWeight: 600, fontFamily: u.FONT_B }}>{t.label}</span>
               </a>
             ))}
             <button type="button" role="menuitem" onClick={copier} style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", background: copie ? "rgba(57,255,143,0.14)" : `${u.G}1f`, color: copie ? "var(--success)" : u.G, fontSize: 11, fontWeight: 700 }}>
-              {copie ? "✓ Lien copié" : "🔗 Copier le lien"}
+              {copie ? "Lien copié" : "Copier le lien"}
             </button>
           </div>
         </>

@@ -8,7 +8,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
 
 const vue = (u: UnifiedCtx, c: Record<string, any>) => (
-  <ListeCertifications u={u} titre={c?.title} certs={listeCertifications(c, "cert_")} iconDefaut="🏆"
+  <ListeCertifications u={u} titre={c?.title} certs={listeCertifications(c, "cert_")}
     fond={`${u.G}0a`} bord={`${u.G}18`} margeTitre={9} />
 )
 
