@@ -5,7 +5,7 @@
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { Info, Star } from "lucide-react"
-import { astuceAffichee, type BlockLibraryItem } from "./builderLibrary"
+import { type BlockLibraryItem } from "./builderLibrary"
 import { BUILDER_UI } from "./builderUi"
 import { styleDeDescription } from "./descriptionQuiTient"
 
@@ -21,8 +21,8 @@ export interface BlockLibraryCardProps {
 
 export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpenDetail }: BlockLibraryCardProps) {
   const tap = mobile ? 44 : 34
-  // Seulement si elle dit autre chose que la description (builderLibrary.astuceAffichee).
-  const astuce = astuceAffichee(item)
+  // v986 : une seule ligne sous le nom. L'astuce (useCases) reste dans la fiche (i)
+  // et dans la recherche ; deux lignes par carte faisaient lire deux fois la même idée.
   return (
     <div
       data-block-card={item.type}
@@ -59,9 +59,6 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
             )}
           </span>
           <span style={{ ...styleDeDescription(), color: MUTED }}>{item.description}</span>
-          {astuce && (
-            <span style={{ fontSize: 11.5, color: "var(--faint, var(--muted))", marginTop: 1 }}>{astuce}</span>
-          )}
         </span>
       </button>
 

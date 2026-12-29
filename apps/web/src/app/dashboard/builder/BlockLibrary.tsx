@@ -157,7 +157,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
 
       {/* ONGLETS D'ACCÈS RAPIDE + CATÉGORIES (scroll horizontal) */}
       <div role="tablist" aria-label="Filtrer les blocs"
-        style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "0 12px 10px", scrollbarWidth: "none" as const }}>
+        style={{ flexShrink: 0, display: "flex", gap: 8, overflowX: "auto", padding: "0 12px 10px", scrollbarWidth: "none" as const, WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 40px), transparent)", maskImage: "linear-gradient(to right, #000 calc(100% - 40px), transparent)" }}>
         {quickTabs.filter(t => t.show).map(t => tabBtn(t.id, t.label))}
         <span aria-hidden="true" style={{ width: 1, background: "rgba(255,255,255,0.1)", flexShrink: 0, margin: "2px 2px" }} />
         {cats.map(c => tabBtn(c.id, c.label, c.count))}

@@ -677,7 +677,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   contact_form: {
-    label: "Formulaire contact", description: "Formulaire nom, email, message",
+    label: "Formulaire contact", description: "Formulaire nom, e-mail, message",
     icon: "📬", color: "#EC4899", category: "business",
     defaultContent: { title: "Contactez-moi", button_label: "Envoyer" },
     fields: [
