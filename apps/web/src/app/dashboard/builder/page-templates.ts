@@ -631,7 +631,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "creatif_createur", group: "Créatif & Média", label: "Créateur de contenu", emoji: "etincelle",
+    key: "creatif_createur", group: "Créatif & Média", label: "Créateur de contenu", emoji: "video",
     desc: "Réseaux, code promo, collab, media kit",
     theme: T.coral,
     blocks: [
