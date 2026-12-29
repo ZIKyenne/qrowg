@@ -32,7 +32,7 @@ const FREQ_CONFIG = {
     label:   "Hebdomadaire",
     desc:    "Chaque lundi — résumé de la semaine passée",
     icon:    <Calendar size={16} />,
-    detail:  "Visites · Scans · Liens · Croissance",
+    detail:  "Visites, scans et liens de la semaine, comparés à la précédente",
     color:   "var(--accent)",
   },
   monthly: {
