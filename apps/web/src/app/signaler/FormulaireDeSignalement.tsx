@@ -39,7 +39,7 @@ export default function FormulaireDeSignalement({ cible, reference }: { cible: C
   return (
     <form onSubmit={envoyer} noValidate>
       <p style={{ fontSize: 13, color: "#9A927F", margin: "0 0 22px" }}>
-        Vous signalez {cible === "page" ? "la page" : "le QR Code"} <code style={{ color: "#F5F0E8" }}>{reference}</code>.
+        Vous signalez {cible === "page" ? "la page" : "le QR code"} <code style={{ color: "#F5F0E8" }}>{reference}</code>.
       </p>
       <fieldset style={{ border: 0, padding: 0, margin: "0 0 22px" }}>
         <legend style={ETIQUETTE}>Motif</legend>

@@ -77,12 +77,12 @@ export function PanneauQrDeLaPage({ qrTarget, pageStatus, qrShortCode, onPng }: 
   useFermetureEchap(showQrPanel, () => setShowQrPanel(false))
   return (
       <div style={{ position: "relative" }}>
-        <Button onClick={() => setShowQrPanel(p => !p)} size="sm"><QrCode size={11} /> QR Code</Button>
+        <Button onClick={() => setShowQrPanel(p => !p)} size="sm"><QrCode size={11} /> QR code</Button>
         {showQrPanel && (
           <>
             <div onClick={() => setShowQrPanel(false)} style={{ position: "fixed", inset: 0, zIndex: 199 }} />
             <div style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 16, padding: "18px", zIndex: 200, boxShadow: "0 8px 40px rgba(0,0,0,0.6)", width: 200 }}>
-              <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 10px", textAlign: "center" }}>Mon QR Code</p>
+              <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 10px", textAlign: "center" }}>Mon QR code</p>
               {pageStatus !== "published" && <p style={{ color: "var(--warning)", fontSize: 11, fontWeight: 700, textAlign: "center", margin: "0 0 8px", lineHeight: 1.35 }}>Publiez votre page pour activer ce QR (sinon il mène à une page vide).</p>}
               <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <QRCanvas value={qrTarget} size={120} />
