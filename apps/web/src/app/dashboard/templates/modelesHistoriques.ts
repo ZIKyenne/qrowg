@@ -116,7 +116,7 @@ export const MODELES_HISTORIQUES: Record<string, { type: string; content: Record
   ],
   "event": [
     {"type":"profile","content":{"name":"Gala de fin d’année","tagline":"La soirée de l’année","badge":""}},
-    {"type":"countdown","content":{"title":"La soirée commence dans","target":"2026-12-31T21:00","subtitle":"Soyez prêts pour une nuit inoubliable !"}},
+    {"type":"countdown","content":{"title":"La soirée commence dans","target":"2027-12-31T21:00","subtitle":"Soyez prêts pour une nuit inoubliable !"}},
     {"type":"event_info","content":{"name":"Gala de fin d’année","date":"","time":"21h00 - 6h00","location":"Palais Brongniart, Paris 2e","price":"À partir de 80 €","cta_label":"Réserver mes billets","cta_url":"#"}},
     {"type":"promo_banner","content":{"emoji":"","text":"Premières places : -20 %","subtext":"","cta_label":"Profiter de l’offre","cta_url":"#"}},
     {"type":"social_links","content":{"instagram":"https://instagram.com","facebook":"https://facebook.com"}},
