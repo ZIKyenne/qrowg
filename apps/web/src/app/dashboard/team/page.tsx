@@ -4,7 +4,7 @@ import { getPlan, minPlanFor, PLANS } from "@/lib/plans"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { useEffect, useState, useCallback } from "react"
 import Link from "next/link"
-import { Users, Mail, Trash2, ShieldCheck, Pencil, Crown, Loader2, LogOut, ArrowRight, RefreshCw } from "lucide-react"
+import { Users, Mail, Trash2, Loader2, LogOut, ArrowRight, RefreshCw } from "lucide-react"
 import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
 import { Button } from "@/components/ui/Button"
@@ -31,11 +31,11 @@ const GOLD = "var(--accent)"
 const ROLE_LABEL: Record<Role, string> = { owner: "Propriétaire", admin: "Administrateur", editor: "Éditeur", viewer: "Lecture" }
 
 function RoleBadge({ role }: { role: Role }) {
-  const c = role === "owner" ? GOLD : role === "admin" ? "#A78BFA" : "var(--success)"
+  // v1050 : une étiquette neutre — le rôle est une information, pas un statut à colorer
+  // (le vert dit « réussi », l'or dit « agir » ; ni l'un ni l'autre ici).
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 700, letterSpacing: 0.5,
-      padding: "3px 10px", borderRadius: 20, background: `${c}1e`, border: `1px solid ${c}55`, color: c }}>
-      {role === "owner" ? <Crown size={11} /> : role === "admin" ? <ShieldCheck size={11} /> : <Pencil size={11} />}
+    <span style={{ display: "inline-flex", alignItems: "center", fontSize: 12, fontWeight: 600,
+      padding: "3px 10px", borderRadius: 20, background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--muted)" }}>
       {ROLE_LABEL[role]}
     </span>
   )
