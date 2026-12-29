@@ -77,7 +77,7 @@ export const SECTEURS_GALERIE: DefinitionSecteur[] = [
   { id: "Beaute",      label: "Beauté",      emoji: "💅", color: "#F472B6" },
   { id: "Sante",       label: "Santé",       emoji: "❤️", color: "#F87171" },
   { id: "Evenement",   label: "Événement",   emoji: "🎉", color: "#EC4899" },
-  { id: "SaaS",        label: "SaaS",        emoji: "🚀", color: "#818CF8" },
+  { id: "SaaS",        label: "Logiciels",      emoji: "🚀", color: "#818CF8" },
   { id: "Ecommerce",   label: "E-commerce",  emoji: "🛍️", color: "#FB923C" },
   // Commerce de proximité (19 nov.) : boulangerie, fleuriste, primeur — une
   // boutique de quartier n'est pas une boutique en ligne.

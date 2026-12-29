@@ -381,7 +381,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
 
       {/* CONTENU */}
       <Section title="Contenu" icon={<Type size={15} />} open={open === "content"} onToggle={() => toggle("content")}>
-        <Field label="Badge (optionnel)" value={c.badge} placeholder="Nouveau · Premium…" onChange={v => set("badge", v)} />
+        <Field label="Badge (optionnel)" value={c.badge} placeholder="Ex. : Nouveau" onChange={v => set("badge", v)} />
         <Field label="Titre" value={c.cover_title} placeholder="Mon titre…" max={40} onChange={v => set("cover_title", v)} />
         <Field label="Sous-titre" value={c.cover_subtitle} placeholder="Une phrase d'accroche…" max={70} onChange={v => set("cover_subtitle", v)} />
         <ColorStudio label="Couleur du texte" value={c.text_color} fallback="#ffffff" onChange={v => set("text_color", v)} />
