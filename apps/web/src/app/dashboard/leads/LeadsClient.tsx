@@ -143,7 +143,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
       <PageHeader title="Messages" gap={14}
         sub={`${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}
         actions={leads.length > 0 && !auTelephone && (
-          <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm">↓ Exporter CSV</button>
+          <button onClick={exportCsv} className="da-btn-ghost da-btn-ghost--sm">↓ Exporter ces messages (tableur)</button>
         )} />
 
       {setupNeeded && (
@@ -179,9 +179,9 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   {t === "all" ? "Tous" : t === "unread" ? `Non lus${unreadCount ? ` (${unreadCount})` : ""}` : TYPE_LABELS[t] || t}
                 </button>
               ))}
-              {/* Au téléphone, les statuts rejoignent cette rangée (une rangée au lieu de deux). */}
-              {auTelephone && <span aria-hidden style={{ width: 1, alignSelf: "stretch", margin: "6px 2px", background: "var(--line)", flexShrink: 0 }} />}
-              {auTelephone && STATUSES.map(s => (
+              {/* v974 : une seule rangée de filtres, au téléphone comme au bureau. */}
+              <span aria-hidden style={{ width: 1, alignSelf: "stretch", margin: "6px 2px", background: "var(--line)", flexShrink: 0 }} />
+              {STATUSES.map(s => (
                 <button key={s.key} className="msg-puce" aria-pressed={statusFilter === s.key}
                   onClick={() => setStatusFilter(statusFilter === s.key ? "all" : s.key)} style={{
                   display: "inline-flex", alignItems: "center", gap: 6,
@@ -200,24 +200,6 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
             </div>}
           </div>
 
-          {/* Filtre par statut (pipeline) — au téléphone, il a rejoint la rangée du dessus. */}
-          {!auTelephone && <div className="msg-rangee" style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-            {[{ key: "all", label: "Tous les statuts", color: MUTED }, ...STATUSES].map(s => {
-              const n = s.key === "all" ? leads.length : leads.filter(l => (l.status || "new") === s.key).length
-              return (
-                <button key={s.key} className="msg-puce" onClick={() => setStatusFilter(s.key)} style={{
-                  display: "inline-flex", alignItems: "center", gap: 6,
-                  background: statusFilter === s.key ? "var(--surface-2)" : "transparent",
-                  border: `1px solid ${statusFilter === s.key ? "var(--line-strong)" : "var(--line)"}`,
-                  borderRadius: 9, minHeight: 32, padding: "6px 12px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
-                }}>
-                  {s.key !== "all" && <span style={{ width: 7, height: 7, borderRadius: "50%", background: s.color }} />}
-                  {s.label} <span style={{ opacity: 0.7 }}>· {n}</span>
-                </button>
-              )
-            })}
-          </div>}
-
           {/* Liste */}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {auTelephone && filtered.map(l => (
@@ -233,53 +215,48 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                   border: `1px solid ${l.is_read ? "var(--line)" : "var(--line-strong)"}`,
                   borderRadius: 14, padding: "15px 16px",
                 }}>
-                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 9, flexWrap: "wrap" }}>
-                      {!l.is_read && <span style={{ width: 8, height: 8, borderRadius: "50%", background: tc, flexShrink: 0 }} />}
-                      <span style={{ background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 20, padding: "3px 10px", color: "var(--ink)", fontSize: 11.5, fontWeight: 600 }}>{TYPE_LABELS[l.type] || l.type}</span>
-                      <span style={{ color: MUTED, fontSize: 12 }}>{pageTitle(l.page_id)}</span>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-                      <span style={{ color: MUTED, fontSize: 11 }}>{dateALEcran(l.created_at)}</span>
-                      <button title="Supprimer" aria-label="Supprimer ce message" className="msg-cible" onClick={() => remove(l.id)} style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 8, flexShrink: 0 }}><Trash2 size={15} /></button>
-                    </div>
+                  {/* v974 : même ordre qu'au téléphone — qui et quand, puis quoi, puis les gestes. */}
+                  <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+                    {!l.is_read && <span role="img" aria-label="Non lu" style={{ width: 8, height: 8, borderRadius: "50%", background: tc, flexShrink: 0 }} />}
+                    <p style={{ flex: 1, minWidth: 0, margin: 0, color: TEXT, fontSize: 15, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.email || l.phone || "Sans nom"}</p>
+                    <span style={{ color: MUTED, fontSize: 12, flexShrink: 0 }}>{dateALEcran(l.created_at)}</span>
+                    <button title="Supprimer" aria-label="Supprimer ce message" className="msg-cible" onClick={() => remove(l.id)} style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 8, flexShrink: 0, marginRight: -6 }}><Trash2 size={15} /></button>
                   </div>
-
-                  {/* Pipeline : statut du lead */}
-                  <div role="radiogroup" aria-label="Statut de ce message"
-                    style={{ display: "inline-flex", gap: 8, marginBottom: (l.name || l.message) ? 10 : 0, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
-                    {STATUSES.map(s => {
-                      const on = (l.status || "new") === s.key
-                      return (
-                        <button key={s.key} role="radio" aria-checked={on} className="msg-puce" onClick={() => setStatus(l.id, s.key)} style={{
-                          display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5,
-                          minHeight: 32, background: on ? "var(--surface-2)" : "transparent",
-                          border: "1px solid " + (on ? "var(--line-strong)" : "transparent"),
-                          boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none",
-                          borderRadius: 7, padding: "0 11px", color: on ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer",
-                        }}>
-                          {on && <Check size={12} />}{s.label}
-                        </button>
-                      )
-                    })}
-                  </div>
-
-                  {l.name && <p style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 4px" }}>{l.name}</p>}
-                  {l.message && <p style={{ color: TEXT, fontSize: 13, margin: "0 0 8px", lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{l.message}</p>}
-
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: extra.length ? 8 : 0 }}>
-                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Mail size={13} /> <span>{l.email}</span></a>}
-                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Phone size={13} /> <span>{l.phone}</span></a>}
-                  </div>
+                  <p style={{ margin: "0 0 0", color: MUTED, fontSize: 13 }}>{TYPE_LABELS[l.type] || l.type} · {pageTitle(l.page_id)}</p>
+                  {l.message && <p style={{ color: TEXT, fontSize: 14, margin: "10px 0 0", lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{l.message}</p>}
 
                   {extra.length > 0 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 3, background: "rgba(0,0,0,0.2)", borderRadius: 9, padding: "9px 12px" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 3, background: "rgba(0,0,0,0.2)", borderRadius: 9, padding: "9px 12px", marginTop: 10 }}>
                       {extra.map(([k, v]) => (
                         // Même phrase qu'au téléphone : « 4 personnes », « Date souhaitée : lundi 4 mars à 19 h 30 ».
                         <div key={k} style={{ fontSize: 13, color: TEXT }}>{phraseDuDetail(k, v)}</div>
                       ))}
                     </div>
                   )}
+
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+                    {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Phone size={13} /> <span>{l.phone}</span></a>}
+                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Mail size={13} /> <span>{l.email}</span></a>}
+                    {/* Pipeline : statut du lead, rangé à droite des gestes. */}
+                    <div role="radiogroup" aria-label="Statut de ce message"
+                      style={{ display: "inline-flex", gap: 8, marginLeft: "auto", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
+                      {STATUSES.map(s => {
+                        const on = (l.status || "new") === s.key
+                        return (
+                          <button key={s.key} role="radio" aria-checked={on} className="msg-puce" onClick={() => setStatus(l.id, s.key)} style={{
+                            display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5,
+                            minHeight: 32, background: on ? "var(--surface-2)" : "transparent",
+                            border: "1px solid " + (on ? "var(--line-strong)" : "transparent"),
+                            boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none",
+                            borderRadius: 7, padding: "0 11px", color: on ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer",
+                          }}>
+                            {on && <Check size={12} />}{s.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
                 </div>
               )
             })}

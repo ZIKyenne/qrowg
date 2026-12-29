@@ -54,5 +54,5 @@ test("au bureau : rien ne change (sélecteur de statut et corbeille sur la carte
   await expect(page.locator("article[data-message]")).toHaveCount(0)
   await expect(page.getByRole("radiogroup", { name: "Statut de ce message" })).toHaveCount(3)
   await expect(page.getByRole("button", { name: "Supprimer ce message" })).toHaveCount(3)
-  await expect(page.getByRole("button", { name: "Tous les statuts" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Tous les statuts" })).toHaveCount(0)
 })

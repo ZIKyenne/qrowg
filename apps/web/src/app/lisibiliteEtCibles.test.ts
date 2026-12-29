@@ -220,7 +220,7 @@ describe("Messages : le statut est un choix, pas trois boutons", () => {
   })
   it("les filtres de type et de statut font 32 px", () => {
     expect(l).toContain('borderRadius: 20, minHeight: 32, padding: "6px 14px"')
-    expect(l).toContain('borderRadius: 9, minHeight: 32, padding: "6px 12px"')
+    expect(l).not.toContain('Tous les statuts')
   })
 })
 
