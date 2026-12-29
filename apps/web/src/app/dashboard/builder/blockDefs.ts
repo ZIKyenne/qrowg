@@ -397,7 +397,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   // Programme (événement, 20 nov.) : heure par heure ; le jour J, « En ce moment »
   // suit l'horloge du lieu ; terminé, il disparaît de la page publiée.
   programme_live: {
-    label: "Programme", description: "Le déroulé heure par heure, « En ce moment » le jour J",
+    label: "Programme en direct", description: "Le déroulé heure par heure, « En ce moment » le jour J",
     icon: "🎤", color: "#EC4899", category: "commerce",
     defaultContent: { title: "Programme" },
     fields: [
@@ -698,7 +698,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   // ── Musique ───────────────────────────────────────────────────────────────
   spotify_player: {
-    label: "Spotify", description: "Lien vers Spotify",
+    label: "Lien Spotify", description: "Lien vers Spotify",
     icon: "🎧", color: "#1DB954", category: "music",
     defaultContent: { title: "Écouter ma musique", url: "" },
     fields: [
@@ -1237,7 +1237,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Event ──────────────────────────────────────────────────
   event_program: {
-    label: "Programme", description: "Planning détaillé de l'événement",
+    label: "Programme de l'événement", description: "Planning détaillé de l'événement",
     icon: "📋", color: "#EC4899", category: "event",
     defaultContent: { title: "Programme" },
     fields: [
@@ -1657,7 +1657,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   business_certifications: {
-    label: "Certifications", description: "Labels et agréments professionnels",
+    label: "Labels et agréments", description: "Labels et agréments professionnels",
     icon: "🏅", color: "#FBBF24", category: "business",
     defaultContent: { title: "Nos certifications" },
     fields: [
@@ -1726,7 +1726,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   scan_counter: {
-    label: "Grand chiffre", description: "Un chiffre mis en avant",
+    label: "Compteur", description: "Un chiffre, son libellé et une icône",
     icon: "📈", color: "#38BDF8", category: "info",
     defaultContent: { label: "scans ce mois", emoji: "" },
     fields: [
@@ -3173,7 +3173,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "📈", color: "#C9A84C", category: "freeform",
     defaultContent: { size: "58", align: "Centre", fill: "Uni", pad: "Normal", bg_type: "Carte" },
     fields: [
-      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "DEPUIS 2009" },
+      { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "Depuis 2009" },
       { key: "value", label: "Chiffre", type: "text", placeholder: "15", maxRecommended: 8 },
       { key: "unit", label: "Unité", type: "text", placeholder: "ans" },
       { key: "label", label: "Libellé", type: "text", placeholder: "au service du quartier" },
