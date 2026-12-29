@@ -105,12 +105,12 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
         <section className="qd-carte" aria-label="Liste de mes pages">
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", padding: isMobile ? "12px 10px" : "14px 16px", borderBottom: "1px solid var(--qd-line-fine, var(--line))" }}>
             <div role="group" aria-label="Filtrer par état" style={isMobile
-              // Sur téléphone, les filtres tiennent sur UNE ligne (« Brouillons » passait seul à la ligne) ; s'il manque quelques pixels, la rangée glisse.
-              ? { display: "flex", gap: 2, flexWrap: "nowrap", overflowX: "auto", width: "100%", scrollbarWidth: "none" }
+              // Sur téléphone, les filtres restent sur UNE ligne (« Brouillons » passait seul à la ligne) et gardent 8 px entre eux (pouce) ; à quatre, la rangée glisse.
+              ? { display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto", width: "100%", scrollbarWidth: "none" }
               : { display: "flex", gap: 8, flexWrap: "wrap" }}>
               {FILTRES.filter(f => f.cle !== "en_pause" || compte("en_pause") > 0 || filtre === "en_pause").map(f => (
                 <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
-                  style={{ minHeight: 44, padding: isMobile ? "0 7px" : "0 14px", flexShrink: 0, whiteSpace: "nowrap", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
+                  style={{ minHeight: 44, padding: isMobile ? "0 8px" : "0 14px", flexShrink: 0, whiteSpace: "nowrap", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
                     border: `1px solid ${filtre === f.cle ? "var(--line-strong)" : "transparent"}`,
                     background: filtre === f.cle ? "var(--surface-2)" : "transparent", color: filtre === f.cle ? "var(--ink)" : MUTED }}>
                   {f.libelle} <span style={{ color: MUTED, fontVariantNumeric: "tabular-nums" }}>{compte(f.cle)}</span>
