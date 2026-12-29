@@ -95,7 +95,7 @@ function PieTip({ active, payload }: any) {
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 12px" }}>
       <p style={{ color: d.payload.color || G, fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{d.name}</p>
-      <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{d.value} · {d.payload.pct}%</p>
+      <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{d.value} · {d.payload.pct}&nbsp;%</p>
     </div>
   )
 }
@@ -278,7 +278,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
                 <div key={d.key} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <div style={{ width: 10, height: 10, borderRadius: "50%", background: d.color, flexShrink: 0 }} />
                   <span style={{ color: "var(--ink)", fontSize: 12, flex: 1 }}>{d.name}</span>
-                  <span style={{ color: d.color, fontSize: 12, fontWeight: 700 }}>{d.pct}%</span>
+                  <span style={{ color: d.color, fontSize: 12, fontWeight: 700 }}>{d.pct}&nbsp;%</span>
                   <span style={{ color: MUTED, fontSize: 11 }}>{d.count.toLocaleString()}</span>
                 </div>
               ))}

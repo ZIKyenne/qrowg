@@ -288,7 +288,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clics}</span>
                 <span title={row.ctrIsReal ? "Taux de clic réel : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
                   style={{ color: (row.effCtr ?? 0) >= 10 ? "var(--success)" : (row.effCtr ?? 0) >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
-                  {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${row.effCtr}%`}
+                  {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${row.effCtr}\u00a0%`}
                 </span>
                 <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: (row.clics / maxClics * 100) + "%", background: row.cfg.color, borderRadius: 3, opacity: 0.75, transition: "width 0.6s" }} />

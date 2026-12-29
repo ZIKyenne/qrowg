@@ -31,7 +31,7 @@ export default function ScrollDepthPanel({ funnel }: Props) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>{s.depth} de la page</span>
                 <span style={{ color: MUTED, fontSize: 12 }}>
-                  <span style={{ color: GOLD, fontWeight: 700 }}>{s.pct}%</span> · {s.count} visite{s.count > 1 ? "s" : ""}
+                  <span style={{ color: GOLD, fontWeight: 700 }}>{s.pct}&nbsp;%</span> · {s.count} visite{s.count > 1 ? "s" : ""}
                 </span>
               </div>
               <div style={{ height: 10, background: "rgba(255,255,255,0.05)", borderRadius: 6, overflow: "hidden" }}>

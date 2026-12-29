@@ -24,7 +24,7 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
         </div>
         {views > 0 && (
           <div style={{ textAlign: "right" }}>
-            <span style={{ color: NEON, fontSize: 20, fontWeight: 700 }}>{conversionRate}%</span>
+            <span style={{ color: NEON, fontSize: 20, fontWeight: 700 }}>{conversionRate}&nbsp;%</span>
             <span style={{ color: MUTED, fontSize: 11, marginLeft: 6 }}>taux de conversion</span>
           </div>
         )}
@@ -44,7 +44,7 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
                 <div style={{ position: "absolute", inset: 0, width: `${Math.max(s.pctOfTop, 6)}%`, background: COLORS[i] || GOLD, borderRadius: 10, transition: "width .45s" }} />
                 <div style={{ position: "relative", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px" }}>
                   <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{s.label}</span>
-                  <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{s.count}<span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 500, fontSize: 11 }}> · {s.pctOfTop}%</span></span>
+                  <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>{s.count}<span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 500, fontSize: 11 }}> · {s.pctOfTop}&nbsp;%</span></span>
                 </div>
               </div>
             </div>

@@ -603,7 +603,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                       <span style={{ color: MUTED, fontSize: 11 }}>Progression vers l'objectif</span>
-                      <span style={{ color: goal.color, fontSize: 11, fontWeight: 700 }}>{stats.progress}%</span>
+                      <span style={{ color: goal.color, fontSize: 11, fontWeight: 700 }}>{stats.progress}&nbsp;%</span>
                     </div>
                     <div style={{ position: "relative", height: 9, background: "rgba(255,255,255,0.06)", borderRadius: 5, overflow: "visible" }}>
                       <div style={{ height: "100%", width: stats.progress + "%", background: `linear-gradient(90deg, ${goal.color}, color-mix(in srgb, ${goal.color} 70%, #000))`, borderRadius: 5, transition: "width 0.8s ease" }} />

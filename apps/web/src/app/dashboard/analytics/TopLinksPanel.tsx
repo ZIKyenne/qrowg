@@ -106,7 +106,7 @@ function CustomTooltip({ active, payload }: any) {
         {d.label}
       </p>
       <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>{d.clicks} clics</p>
-      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Taux de clic : {d.ctr == null ? "—" : `${d.ctr}%`}</p>
+      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Taux de clic : {d.ctr == null ? "—" : `${d.ctr}\u00a0%`}</p>
     </div>
   )
 }
@@ -317,7 +317,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
 
               {/* CTR — « — » quand aucune vue pistée (jamais un pourcentage inventé) */}
               <span title={row.ctr == null ? "Taux non calculable : aucune vue de page mesurée" : undefined} style={{ color: row.ctr == null ? MUTED : row.ctr >= 10 ? "var(--success)" : row.ctr >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
-                {row.ctr == null ? "—" : `${row.ctr}%`}
+                {row.ctr == null ? "—" : `${row.ctr}\u00a0%`}
               </span>
 
               {/* Barre */}

@@ -1701,7 +1701,7 @@ Tiramisu;6,50€;Fait maison`
                     {/* Position du centre */}
                     <div style={{ display: "flex", gap: 10 }}>
                       <div style={{ flex: 1 }}>
-                        <Reglage nom={<>Centre X: {(theme as any).radial_x||50}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Centre X" min="0" max="100" value={(theme as any).radial_x||50}
+                        <Reglage nom={<>Centre X : {(theme as any).radial_x||50}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Centre X" min="0" max="100" value={(theme as any).radial_x||50}
                           onChange={e => {
                             const x = parseInt(e.target.value)
                             const c1 = (theme as any).radial_c1||"#C9A84C"
@@ -1713,7 +1713,7 @@ Tiramisu;6,50€;Fait maison`
                           style={{ width: "100%", accentColor: G }} />}</Reglage>
                       </div>
                       <div style={{ flex: 1 }}>
-                        <Reglage nom={<>Centre Y: {(theme as any).radial_y||50}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Centre Y" min="0" max="100" value={(theme as any).radial_y||50}
+                        <Reglage nom={<>Centre Y : {(theme as any).radial_y||50}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Centre Y" min="0" max="100" value={(theme as any).radial_y||50}
                           onChange={e => {
                             const y = parseInt(e.target.value)
                             const c1 = (theme as any).radial_c1||"#C9A84C"
@@ -1935,7 +1935,7 @@ Tiramisu;6,50€;Fait maison`
                         <span style={{ color: MUTED, fontSize: 11 }}>Couleur du voile</span>
                       </div>
                       <div>
-                        <Reglage nom={<>Opacité: {(theme as any).overlay_opacity||30}%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="90" value={(theme as any).overlay_opacity||30}
+                        <Reglage nom={<>Opacité : {(theme as any).overlay_opacity||30}&nbsp;%</>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 4 }}>{id => <input id={id} type="range" aria-label="Opacité" min="1" max="90" value={(theme as any).overlay_opacity||30}
                           onChange={e => onThemeChange({...theme, overlay_opacity: parseInt(e.target.value)} as any)}
                           style={{ width: "100%", accentColor: G }} />}</Reglage>
                       </div>
