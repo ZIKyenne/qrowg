@@ -551,10 +551,10 @@ export default function ProfilePage() {
 
   // Partage vers les reseaux
   function shareRef(platform: "whatsapp"|"email"|"twitter"|"linkedin") {
-    const msg = `Rejoins QRowg, la plateforme de QR codes dynamiques professionnels ! Crée ta première page gratuitement : ${referralLink}`
+    const msg = `J'utilise QRowg pour ma page et mes QR codes. Tu peux créer la tienne gratuitement : ${referralLink}`
     const urls: Record<string, string> = {
       whatsapp:  lienPartageWhatsApp(msg),
-      email:     lienPartageEmail("Rejoins QRowg !", msg),
+      email:     lienPartageEmail("QRowg, pour ta page et tes QR codes", msg),
       twitter:   `https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}`,
       linkedin:  `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralLink)}`,
     }

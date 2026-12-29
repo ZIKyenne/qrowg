@@ -181,7 +181,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
             {i > 0 && (
               <Button onClick={() => setI(i - 1)} variant="ghost" size="sm">Précédent</Button>
             )}
-            <Button onClick={() => (last ? finish() : setI(i + 1))} size="sm">{last ? "C'est parti !" : "Suivant"}</Button>
+            <Button onClick={() => (last ? finish() : setI(i + 1))} size="sm">{last ? "Commencer" : "Suivant"}</Button>
           </div>
         </div>
       </div>

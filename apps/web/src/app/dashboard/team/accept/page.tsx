@@ -46,7 +46,7 @@ export default function AcceptInvitePage() {
         {status === "ok" && (
           <>
             <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(57,255,143,0.14)", border: "1px solid rgba(57,255,143,0.4)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Check size={26} color="var(--success)" /></div>
-            <h1 style={{ fontSize: 23, color: "var(--ink)", margin: "18px 0 8px" }}>Bienvenue dans l'équipe !</h1>
+            <h1 style={{ fontSize: 23, color: "var(--ink)", margin: "18px 0 8px" }}>Vous avez rejoint l'équipe</h1>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Vous avez désormais accès aux pages et QR codes partagés.</p>
             <Link href="/dashboard" style={btn}><Users size={16} /> Voir les pages de l'équipe</Link>
           </>

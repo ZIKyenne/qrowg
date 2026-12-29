@@ -82,7 +82,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
 
     if (d.available) {
       setStatus("available")
-      setMessage(`${adresseAffichee(FORME, clean)} est disponible !`)
+      setMessage(`${adresseAffichee(FORME, clean)} est disponible.`)
     } else if (d.isOwn) {
       setStatus("own")
       setMessage("C'est votre sous-domaine actuel")

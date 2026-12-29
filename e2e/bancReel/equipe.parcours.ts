@@ -53,7 +53,7 @@ test("inviter, travailler à plusieurs, retirer un accès", async ({ page, brows
     await serveuse.getByLabel("E-mail").fill(emailServeuse)
     await serveuse.getByLabel("Mot de passe", { exact: true }).fill(`Comptoir-${Date.now()}`)
     await serveuse.getByRole("button", { name: /Créer mon compte/ }).click()
-    await expect(serveuse.getByRole("heading", { name: "Bienvenue dans l'équipe !" }), "sans rouvrir l'e-mail").toBeVisible()
+    await expect(serveuse.getByRole("heading", { name: "Vous avez rejoint l'équipe" }), "sans rouvrir l'e-mail").toBeVisible()
     await voir(serveuse, "e3-bienvenue")
   })
 
@@ -103,7 +103,7 @@ test("inviter, travailler à plusieurs, retirer un accès", async ({ page, brows
     await expect(gerant.getByText("Aucun membre pour l'instant", { exact: false })).toBeVisible()
     await inviter(page, emailGerant, "Administrateur")
     await gerant.goto(await lienDInvitation(emailGerant))
-    await expect(gerant.getByRole("heading", { name: "Bienvenue dans l'équipe !" })).toBeVisible()
+    await expect(gerant.getByRole("heading", { name: "Vous avez rejoint l'équipe" })).toBeVisible()
     await gerant.goto("/dashboard/team")
     await expect(gerant.getByText(emailServeuse).first(), "il gère les membres de l'équipe rejointe").toBeVisible()
     await voir(gerant, "e7-gerant")
