@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button"
 
 const TONE_COLOR: Record<UxTone, string> = {
   neutral: "#8A8478",
-  success: "var(--success)",
+  success: "var(--muted)", // v980 : « Enregistré » est un état calme, pas une alerte verte
   warning: "var(--warning)",
   danger: "var(--danger)",
   accent: "var(--accent)",

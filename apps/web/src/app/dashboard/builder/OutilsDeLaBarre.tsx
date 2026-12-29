@@ -110,7 +110,7 @@ export function EtatDeSauvegarde({ isMobile, saving, saved, hasUnsaved, saveErro
     <>
       {/* Sur téléphone, un signe de largeur fixe : les mots chassaient le nom de la page à chaque frappe. */}
       {saving && <span role="status" aria-label="Enregistrement…" style={{ color: MUTED, fontSize: 11, ...(isMobile ? { width: 14, flexShrink: 0, textAlign: "center" } : {}) }}>{isMobile ? "…" : "Enregistrement…"}</span>}
-      {saved && !saveError && !saving && <span style={{ color: "var(--success)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}><Check size={isMobile ? 14 : 10} aria-label={isMobile ? "Enregistré" : undefined} />{!isMobile && " Enregistré"}</span>}
+      {saved && !saveError && !saving && <span style={{ color: "var(--muted)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }}><Check size={isMobile ? 14 : 10} aria-label={isMobile ? "Enregistré" : undefined} />{!isMobile && " Enregistré"}</span>}
       {hasUnsaved && !saving && !saved && !saveError && (
         isMobile
           // L'enregistrement part seul dans la seconde ; un échec, lui, garde son bouton « Réessayer ».

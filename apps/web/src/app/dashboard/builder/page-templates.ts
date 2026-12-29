@@ -528,7 +528,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Le logement, équipements, avis, réservation, accès",
     theme: T.slate,
     blocks: [
-      { type: "profile", content: { name: "Villa Azur", tagline: "Location vue mer · 6 personnes", badge: "Superhost" } },
+      { type: "profile", content: { name: "Villa Azur", tagline: "Location vue mer · 6 personnes", badge: "Location à la semaine" } },
       { type: "cta_button", content: { label: "Réserver mon séjour", url: "#", style: "gold", icon: "", full_width: "yes" } },
       { type: "values", content: { title: "Les équipements", v1_icon: "", v1_label: "Wi-Fi fibre", v2_icon: "", v2_label: "Parking privé", v3_icon: "", v3_label: "Piscine chauffée", v4_icon: "", v4_label: "Terrasse vue mer" } },
       { type: "stats_block", content: { s1_icon: "", s1_value: "", s1_label: "Note voyageurs", s2_icon: "", s2_value: "", s2_label: "6 couchages", s3_icon: "", s3_value: "", s3_label: "Surface" } },
@@ -591,7 +591,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Pitch, fonctionnalités, preuve, tarifs, essai gratuit",
     theme: T.slate,
     blocks: [
-      { type: "profile", content: { name: "TechVision AI", tagline: "Transformez vos données en décisions", badge: "Beta gratuite" } },
+      { type: "profile", content: { name: "TechVision AI", tagline: "Transformez vos données en décisions", badge: "Essai gratuit" } },
       { type: "bio", content: { text: "TechVision utilise le machine learning pour générer des insights actionnables en temps réel. +500 entreprises nous font confiance.", align: "center" } },
       { type: "stats_block", content: { s1_icon: "", s1_value: "", s1_label: "Entreprises", s2_icon: "", s2_value: "", s2_label: "Plus rapide", s3_icon: "", s3_value: "", s3_label: "Satisfaction" } },
       { type: "services_list", content: { title: "Fonctionnalités clés", s1_icon: "", s1_name: "Analyse prédictive", s1_desc: "Anticipez les tendances", s2_icon: "", s2_name: "Tableaux de bord IA", s2_desc: "Temps réel", s3_icon: "", s3_name: "50+ intégrations", s3_desc: "Salesforce, Notion, HubSpot" } },
@@ -607,7 +607,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Galerie, prestations, tarifs, réservation",
     theme: T.ink,
     blocks: [
-      { type: "profile", content: { name: "Studio Lumière", tagline: "Photographe portrait & mariage", badge: "Book 2026 ouvert" } },
+      { type: "profile", content: { name: "Studio Lumière", tagline: "Photographe portrait & mariage", badge: "Dates 2026 ouvertes" } },
       { type: "gallery", content: { title: "Portfolio" } },
       { type: "services_pricing", content: { title: "Prestations", s1_name: "Séance portrait (1h)", s1_price: "180€", s2_name: "Reportage mariage", s2_price: "à partir de 1 400€", s3_name: "Shooting produit", s3_price: "sur devis" } },
       { type: "process_steps", content: { title: "Comment ça se passe", s1_icon: "", s1_title: "Échange", s1_desc: "On cadre votre projet", s2_icon: "", s2_title: "Séance", s2_desc: "En studio ou extérieur", s3_icon: "", s3_title: "Retouche & livraison", s3_desc: "Galerie privée HD" } },
@@ -664,7 +664,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Le jour J, programme, RSVP, plan, liste",
     theme: T.rose,
     blocks: [
-      { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin 2026", badge: "Save the date" } },
+      { type: "profile", content: { name: "Julie & Marc", tagline: "Se marient le 12 juin 2026", badge: "Réservez la date" } },
       { type: "countdown", content: { title: "Jour J dans", target: "2026-06-12T15:00", subtitle: "On a hâte de vous voir !" } },
       { type: "timeline", content: { title: "Le programme", layout: "Verticale", e1_icon: "", e1_date: "15h", e1_title: "Cérémonie", e2_icon: "", e2_date: "17h", e2_title: "Cocktail", e3_icon: "", e3_date: "20h", e3_title: "Dîner", e4_icon: "", e4_date: "23h", e4_title: "Soirée dansante" } },
       { type: "rsvp", content: { title: "Confirmez votre présence" } },

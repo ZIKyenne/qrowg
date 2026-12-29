@@ -79,3 +79,10 @@ describe("une heure de pic est un créneau, pas un instant", () => {
   })
 })
 
+
+describe("evolutionJournaliere se tait sur une petite base (v980)", () => {
+  it("2 contre 7 ne donne pas « −71 % »", () => {
+    expect(evolutionJournaliere(2, 7)).toBeNull()
+    expect(evolutionJournaliere(9, 9)).toBeNull()
+  })
+})

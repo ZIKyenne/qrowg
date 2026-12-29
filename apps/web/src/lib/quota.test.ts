@@ -85,3 +85,12 @@ describe("initialQrStatus — actif si sous le quota, brouillon sinon", () => {
     expect(await initialQrStatus(fakeSupabase(3).supa, "u", undefined)).toBe("draft")
   })
 })
+
+describe("Multi-sites annonce le vrai plafond (v980)", () => {
+  it("« Jusqu'à 300 pages » suit MAX_PAGES, pas « illimitées »", async () => {
+    const { PLANS } = await import("./plans")
+    const textes = PLANS.business.perks.map(f => f.text)
+    expect(textes).toContain(`Jusqu'à ${MAX_PAGES} pages`)
+    expect(textes.join(" ")).not.toContain("Pages illimitées")
+  })
+})

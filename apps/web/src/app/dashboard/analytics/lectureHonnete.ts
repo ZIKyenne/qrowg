@@ -37,7 +37,9 @@ export function assezPourConclure(evenements: number): boolean {
 // être affiché : arrondi, il écrit « +0 % » sur un écart réel. Son écriture vit
 // dans `lib/chiffresLisibles.evolution` (lot v102).
 export function evolutionJournaliere(aujourdhui: number, hier: number): number | null {
-  if (hier <= 0) return null
+  // v980 : sous 10 visites la veille, un pourcentage ne dit rien (« −71 % » pour
+  // 2 contre 7) : on ne l'affiche pas.
+  if (hier < 10) return null
   return Math.round(((aujourdhui - hier) / hier) * 100)
 }
 

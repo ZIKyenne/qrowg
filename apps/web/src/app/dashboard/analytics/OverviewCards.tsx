@@ -49,7 +49,6 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
     const scanPts = scans.map((v, i) => [px(i), py(v)] as [number, number])
     const viewPts = views.map((v, i) => [px(i), py(v)] as [number, number])
     const lineScans = smooth(scanPts, H)
-    const areaScans = `${lineScans} L${W} ${H} L0 ${H} Z`
     const lineViews = anyViews ? smooth(viewPts, H) : `M0 ${H - 1} L${W} ${H - 1}`
     let peakI = 0
     for (let i = 1; i < scans.length; i++) if (scans[i] > scans[peakI]) peakI = i
@@ -57,7 +56,7 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
     const xTicks = [3, 8, 13, 18, 23, 28].filter(i => i < n).map(i => ({
       label: dates[i], left: `${(i / (n - 1)) * 100}%`, shift: i === 0 ? "0%" : i === n - 1 ? "-100%" : "-50%",
     }))
-    return { W, H, n, scans, views, dates, anyViews, max, py, lineScans, areaScans, lineViews, peakI, yTicks, xTicks }
+    return { W, H, n, scans, views, dates, anyViews, max, py, lineScans, lineViews, peakI, yTicks, xTicks }
   }, [daily])
 
   const totalScans = g.scans.reduce((a, b) => a + b, 0)
@@ -111,18 +110,10 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
         {/* Aire de trace */}
         <div style={{ position: "absolute", left: 38, right: 6, top: 8, bottom: 26 }}>
           <svg viewBox="0 0 1000 220" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
-            <defs>
-              <linearGradient id="ovScanGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={GOLD} stopOpacity={0.28} />
-                <stop offset="70%" stopColor={GOLD} stopOpacity={0.04} />
-                <stop offset="100%" stopColor={GOLD} stopOpacity={0} />
-              </linearGradient>
-            </defs>
             {showViews && (g.anyViews
               ? <path d={g.lineViews} fill="none" stroke={GREEN} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               : <path d={g.lineViews} fill="none" stroke={GREEN} strokeWidth={1.5} strokeOpacity={0.55} strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
             {showScans && <>
-              <path d={g.areaScans} fill="url(#ovScanGrad)" />
               <path d={g.lineScans} fill="none" stroke={GOLD} strokeWidth={2.25} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </>}
           </svg>

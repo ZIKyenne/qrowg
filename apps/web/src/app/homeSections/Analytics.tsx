@@ -21,9 +21,9 @@ const ANALYTICS_DEMO = {
     { day: "D",  scans: 93,  views: 248 },
   ],
   pages: [
-    { name: "Ma carte pro",    scans: 312, bar: 100, color: "#C9A84C" },
-    { name: "Menu restaurant", scans: 198, bar: 63,  color: "#C9A84C" },
-    { name: "Portfolio",       scans: 142, bar: 45,  color: "#C9A84C" },
+    { name: "Carte du restaurant", scans: 312, bar: 100, color: "#C9A84C" },
+    { name: "Avis Google", scans: 198, bar: 63,  color: "#C9A84C" },
+    { name: "Réservation",    scans: 142, bar: 45,  color: "#C9A84C" },
   ],
   devices: [
     { label: "Mobile", pct: 72, color: "#C9A84C"  },

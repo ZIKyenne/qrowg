@@ -31,9 +31,9 @@ type Page = { id: string; title: string; slug: string }
 
 // Statuts = états sémantiques -> tokens du design system (action / alerte / succès)
 const STATUSES: { key: string; label: string; color: string }[] = [
-  { key: "new", label: "Nouveau", color: "var(--action)" },
-  { key: "in_progress", label: "En cours", color: "var(--warning)" },
-  { key: "done", label: "Traité", color: "var(--success)" },
+  { key: "new", label: "Nouveau", color: "var(--accent)" },
+  { key: "in_progress", label: "En cours", color: "var(--muted)" },
+  { key: "done", label: "Traité", color: "var(--faint)" },
 ]
 
 const TYPE_LABELS: Record<string, string> = {

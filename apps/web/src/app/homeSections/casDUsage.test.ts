@@ -40,7 +40,7 @@ describe("la démo Restaurant ouvre le modèle qui tient ses promesses", () => {
     expect(modele).toBeTruthy()
     expect(new URL(creerUrlModele(modele.key, "Restaurant"), "https://x").searchParams.get("modele")).toBe("resto_bistrot")
     const src = readFileSync(join(__dirname, "UseCases.tsx"), "utf8")
-    const resto = src.slice(src.indexOf('id: "restaurant"'), src.indexOf('id: "freelance"'))
+    const resto = src.slice(src.indexOf('id: "restaurant"'), src.indexOf('id: "commerce"'))
     const annonces = [...resto.matchAll(/label:"([^"]+)"/g)].map(m => m[1])
     expect(annonces.length).toBe(6)
     const types = modele.blocks.map(b => b.type)

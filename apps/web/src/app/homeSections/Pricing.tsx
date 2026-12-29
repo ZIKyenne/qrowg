@@ -156,8 +156,7 @@ export function PricingSection() {
           margin:"0 auto 16px", lineHeight:1.1,
           maxWidth:"var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Simple, transparent,{" "}
-          sans surprise.
+          Tarifs
         </h2>
         <p style={{ color:"var(--texte-discret)", fontSize:16,
           maxWidth:"var(--mesure-texte)", margin:"0 auto", lineHeight:1.65 }}>
@@ -327,7 +326,7 @@ export function PricingSection() {
               "Vues / mois": "Nombre de visites comptabilisées chaque mois sur vos pages.",
               "QR codes": "Nombre de QR codes que vous pouvez générer.",
               "QR Studio": "Personnalisation avancée du QR : couleurs, formes des modules et des coins.",
-              "Atelier d'impression": "Éditeur d'imprimables (affiches, flyers, cartes, stickers) façon Canva.",
+              "Atelier d'impression": "Éditeur d'imprimables : affiches, flyers, cartes, autocollants.",
               "IA": "Génération de design et recommandations automatiques.",
               "Formats d'export": "Les formats que l'atelier propose vraiment pour ce plan.",
               "Templates": "Bibliothèque de modèles prêts à l'emploi.",

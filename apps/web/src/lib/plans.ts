@@ -255,11 +255,11 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
     limits: { pages: null, views: null, qr: null, dyn: null, team: 5 },
     caps: { printStudio: true, qrStudioAdvanced: true, ai: true, removeBranding: true, pageIntro: true, exportFormats: ["png", "png-t", "webp", "svg", "pdf"],
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: true, apiAppelsMois: 10000 },
-    features: ["Tout Établissement, plus :", "Pages et QR illimités", "Équipe · 5 membres", "Domaines personnalisés illimités", "Import CSV en masse", "API · 10 000 appels / mois"],
+    features: ["Tout Établissement, plus :", "Jusqu'à 300 pages, QR illimités", "Équipe · 5 membres", "Domaines personnalisés illimités", "Import CSV en masse", "API · 10 000 appels / mois"],
     perks: [
       // Tout ce qu'Établissement liste, sans exception (revue du 17 nov. : la carte
       // la plus chère en affichait six de moins). Gardé par promessesTenues.test.ts.
-      { text: "Pages illimitées", included: true, preuve: "limits.pages", groupe: "Pages" },
+      { text: "Jusqu'à 300 pages", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
       { text: "Tous les modèles", included: true, preuve: "produit:app/dashboard/templates/page.tsx", groupe: "Pages" },
@@ -413,7 +413,7 @@ export const MODELES_TOTAL = 127
 type LigneComparatif = { feature: string; lire: (p: Plan) => string }
 
 const LIGNES_COMPARATIF: LigneComparatif[] = [
-  { feature: "QR de page actifs", lire: p => p.limits.pages === null ? "Illimités" : String(p.limits.pages) },
+  { feature: "QR de page actifs", lire: p => p.limits.pages === null ? "Jusqu'à 300" : String(p.limits.pages) },
   { feature: "QR vers un lien", lire: p => p.limits.qr === null ? "Illimités" : String(p.limits.qr) },
   { feature: "…dont modifiables après impression", lire: p => p.limits.dyn === null ? "Illimités" : String(p.limits.dyn) },
   { feature: "Changer la destination sans réimprimer", lire: p => p.limits.dyn === null ? "Illimité" : `${p.limits.dyn} QR` },

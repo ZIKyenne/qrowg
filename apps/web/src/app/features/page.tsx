@@ -313,11 +313,11 @@ export default function FeaturesPage() {
               <div>
                 <SectionHeader
                   title="Comprenez ce qui se passe après chaque scan"
-                  sub={`Vues, scans, sources et pages les plus consultées. Statistiques de base incluses, détail par appareil dès ${PLANS.pro.label}.`}
+                  sub={`Vues, scans, sources et pages les plus consultées, par jour, appareil et pays — avec toutes les formules. Les statistiques des QR vers un lien et les exports viennent avec ${PLANS.pro.label}.`}
                 />
                 <div style={{display:"flex",flexDirection:"column",gap:12}}>
                   <Check text="Suivi des scans et vues par jour, semaine, mois" />
-                  <Check text={`Détail par appareil (mobile, tablette, ordinateur) — dès ${PLANS.pro.label}`} />
+                  <Check text="Détail par appareil : mobile, tablette, ordinateur" />
                   <Check text="Sources de trafic : direct QR, réseaux, e-mail" />
                   <Check text="Pages les plus visitées" />
                                   </div>
@@ -335,7 +335,7 @@ export default function FeaturesPage() {
                 Partez d'un modèle fait pour votre métier
               </h2>
               <p style={{color:MUT,fontSize:16,lineHeight:1.7,margin:"0 auto",maxWidth:480}}>
-                Restaurant, freelance, artiste, immobilier, événement, commerce — une page structurée prête en 1 clic.
+                Restaurant, bar, commerce, artisan, immobilier, événement : la page est déjà construite, vous remplacez les textes et les photos.
               </p>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,maxWidth:860,margin:"0 auto"}} className="tpl-grid">

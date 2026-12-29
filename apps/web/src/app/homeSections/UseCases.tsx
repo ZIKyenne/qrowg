@@ -29,7 +29,7 @@ const USE_CASES = [
     id: "restaurant",
     icon: "restaurant",
     label: "Restaurant",
-    title: "Transformez votre table en expérience connectée.",
+    title: "Votre carte, vos réservations et vos avis sur une page.",
     desc: "Vos clients scannent, consultent votre menu à jour, réservent et laissent un avis en 2 gestes.",
     blocks: [
       { icon:"menu", label:"Menu interactif",   note:"Mis à jour sans réimprimer" },
@@ -42,10 +42,26 @@ const USE_CASES = [
     cta: "Composer ma page restaurant",
   },
   {
+    id: "commerce",
+    icon: "commerce",
+    label: "Commerce local",
+    title: "Vos horaires, vos offres et votre itinéraire depuis la vitrine.",
+    desc: "Vos promotions, vos produits et vos horaires toujours à jour. Un scan depuis la rue suffit.",
+    blocks: [
+      { icon:"promotion",  label:"Promotions",        note:"Offres du moment" },
+      { icon:"catalogue", label:"Catalogue produits", note:"Mis à jour facilement" },
+      { icon:"horaires", label:"Horaires",           note:"Jours fériés inclus" },
+      { icon:"avis", label:"Avis clients",        note:"Lien Google / Tripadvisor" },
+      { icon:"lieu", label:"Itinéraire",          note:"Depuis n'importe où" },
+      { icon:"message", label:"Contact rapide",      note:"WhatsApp ou appel" },
+    ],
+    cta: "Composer ma page commerce",
+  },
+  {
     id: "freelance",
     icon: "freelance",
     label: "Freelance",
-    title: "Votre carte de visite devient une vitrine interactive.",
+    title: "Vos services, vos réalisations et un moyen de vous joindre.",
     desc: "Un seul QR sur vos cartes pro. Le client arrive sur votre portfolio, vos services et votre contact.",
     blocks: [
       { icon:"portfolio",  label:"Portfolio",       note:"Galerie de projets" },
@@ -61,7 +77,7 @@ const USE_CASES = [
     id: "creator",
     icon: "musique",
     label: "Créateur",
-    title: "Un lien unique pour tous vos contenus.",
+    title: "Tous vos liens et vos contenus sur une page.",
     desc: "Centralisez vos réseaux, musiques, vidéos et collaborations sur une page élégante.",
     blocks: [
       { icon:"galerie", label:"Instagram / TikTok", note:"Vos dernières publications" },
@@ -77,7 +93,7 @@ const USE_CASES = [
     id: "immo",
     icon: "immobilier",
     label: "Immobilier",
-    title: "Chaque panneau devient un outil de vente.",
+    title: "Le QR du panneau mène à la fiche du bien.",
     desc: "Collez votre QR sur vos panneaux et brochures. L'acheteur accède à tous les détails en 1 scan.",
     blocks: [
       { icon:"immobilier", label:"Fiche du bien",      note:"Photos, surface, prix" },
@@ -93,7 +109,7 @@ const USE_CASES = [
     id: "event",
     icon: "evenement",
     label: "Événement",
-    title: "Tenez vos participants informés en temps réel.",
+    title: "Le programme, le lieu et les inscriptions au même endroit.",
     desc: "Programme, billets, accès et mises à jour — tout sur une page modifiable même la veille.",
     blocks: [
       { icon:"menu", label:"Programme",          note:"Mis à jour en direct" },
@@ -104,22 +120,6 @@ const USE_CASES = [
       { icon:"annonce", label:"Intervenants",       note:"Biographies et horaires" },
     ],
     cta: "Composer ma page événement",
-  },
-  {
-    id: "commerce",
-    icon: "commerce",
-    label: "Commerce local",
-    title: "Attirez plus de clients avec un QR sur votre vitrine.",
-    desc: "Vos promotions, vos produits et vos horaires toujours à jour. Un scan depuis la rue suffit.",
-    blocks: [
-      { icon:"promotion",  label:"Promotions",        note:"Offres du moment" },
-      { icon:"catalogue", label:"Catalogue produits", note:"Mis à jour facilement" },
-      { icon:"horaires", label:"Horaires",           note:"Jours fériés inclus" },
-      { icon:"avis", label:"Avis clients",        note:"Lien Google / Tripadvisor" },
-      { icon:"lieu", label:"Itinéraire",          note:"Depuis n'importe où" },
-      { icon:"message", label:"Contact rapide",      note:"WhatsApp ou appel" },
-    ],
-    cta: "Composer ma page commerce",
   },
 ] as const
 

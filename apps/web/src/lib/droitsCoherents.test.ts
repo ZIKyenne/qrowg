@@ -47,7 +47,7 @@ describe("Q07 — chaque ligne du tableau se déduit d'un champ", () => {
   it("les quantités sont celles des limites, sans recopie", () => {
     // « QR de page actifs » : c'est ce que le quota compte (lib/quota.ts), pas des pages.
     expect(ligne("QR de page actifs")?.free).toBe(String(PLANS.free.limits.pages))
-    expect(ligne("QR de page actifs")?.business).toBe("Illimités")
+    expect(ligne("QR de page actifs")?.business).toBe("Jusqu'à 300") // v980 : la création est plafonnée par MAX_PAGES (lib/quota.ts)
     // QR vers un lien : illimités pour tous depuis le 18 nov. (limits.qr = null).
     expect(ligne("QR vers un lien")?.pro).toBe("Illimités")
     expect(PLANS.pro.limits.qr).toBeNull()

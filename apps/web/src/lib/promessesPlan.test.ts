@@ -226,7 +226,9 @@ describe("ce que Fonctionnalités et Exemples promettent existe", () => {
   it("les statistiques détaillées ne sont plus « dans tous les plans »", () => {
     expect(fonctionnalites).not.toContain("inclus dans tous les plans")
     expect(PLANS.free.caps.dynStatsDetaillees).toBe(false)
-    expect(fonctionnalites).toContain("détail par appareil dès ${PLANS.pro.label}")
+    // v980 : le détail par appareil des PAGES est inclus partout ; ce qui attend Établissement, ce sont les QR vers un lien (caps.dynStatsDetaillees).
+    expect(fonctionnalites).toContain("Les statistiques des QR vers un lien et les exports viennent avec ${PLANS.pro.label}")
+    expect(fonctionnalites).not.toContain("détail par appareil dès")
   })
 
   it("plus de « 5 styles visuels » inventés ; l'export SVG/PDF est daté du bon plan", () => {

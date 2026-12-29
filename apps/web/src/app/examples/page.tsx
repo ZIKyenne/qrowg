@@ -187,10 +187,10 @@ export default function ExamplesPage() {
             border: "1px solid var(--line-strong)", borderRadius: 18, padding: "36px 32px",
           }}>
             <h2 style={{ fontFamily: "var(--police-titre)", fontSize: "clamp(22px,2.6vw,32px)", color: INK, fontWeight: 700, margin: "0 0 12px", lineHeight: 1.2 }}>
-              La vôtre ressemblera à ça, avec vos mots.
+              Partez d'un modèle
             </h2>
             <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "0 0 24px" }}>
-              Partez d'un modèle, remplacez les textes et les photos, publiez. Le QR code se génère avec la page.
+              Remplacez les textes et les photos, puis publiez. Le QR code se génère avec la page.
             </p>
             <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page <span aria-hidden="true">→</span></ButtonLink>
           </div>
