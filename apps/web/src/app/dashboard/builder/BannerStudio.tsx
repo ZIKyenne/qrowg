@@ -393,7 +393,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               <span style={{ color: MUTED, fontSize: 11 }}>Ouvrir dans un nouvel onglet</span>
             </label>
           )}
-          {c.link_url && <p style={{ color: G, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable (clic tracké dans les stats).</p>}
+          {c.link_url && <p style={{ color: G, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable ; les clics sont comptés dans vos statistiques.</p>}
         </div>
       </Section>
 

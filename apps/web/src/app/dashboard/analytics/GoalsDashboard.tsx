@@ -508,8 +508,8 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
               <Target size={20} color={G} />
             </span>
             <div>
-              <p style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 2px" }}>Suivez ce qui compte vraiment</p>
-              <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>Choisissez une conversion à mesurer — vous verrez son taux et votre allure.</p>
+              <p style={{ color: TEXT, fontSize: 15, fontWeight: 700, margin: "0 0 2px" }}>Fixer un objectif</p>
+              <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>Choisissez ce que vous voulez compter : appels, réservations, messages…</p>
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginTop: 16 }}>
