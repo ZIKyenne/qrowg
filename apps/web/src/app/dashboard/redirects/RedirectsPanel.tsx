@@ -192,7 +192,6 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
             répétaient la liste juste en dessous. Une phrase dit la même chose. */}
         {redirects.length > 0 && (
           <p style={{ color:MUTED, fontSize:13, margin:"0 0 18px", display:"flex", alignItems:"center", gap:7, flexWrap:"wrap" }}>
-            <MousePointerClick size={14} color={G} aria-hidden/>
             {active} active{active > 1 ? "s" : ""}{inactive > 0 ? ` · ${inactive} désactivée${inactive > 1 ? "s" : ""}` : ""} · {totalClics.toLocaleString("fr-FR")} clic{totalClics > 1 ? "s" : ""} au total
           </p>
         )}
@@ -255,7 +254,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                 style={{ width:"100%", background:"var(--surface)", border:`1px solid ${fTo ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const, transition:"border-color 0.15s" }}/>}</Reglage>
               {fTo && (
                 <p style={{ color:MUTED, fontSize:11.5, margin:"5px 0 0" }}>
-                  ↳ <code style={{ color:"var(--success)" }}>{fTo}</code>
+                  ↳ <code style={{ color:"var(--ink)" }}>{fTo}</code>
                 </p>
               )}
             </div>
@@ -341,7 +340,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                       <button type="button" onClick={() => toggle(r)} disabled={toggling === r.id} className="cible-doigt-carre"
                         aria-label={r.enabled ? "Désactiver cette redirection" : "Réactiver cette redirection"} aria-pressed={r.enabled}
                         title={r.enabled ? phraseDesactivation(r.redirect_type) : "Réactiver cette redirection"}
-                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:toggling===r.id?"wait":"pointer", color:r.enabled?"var(--success)":MUTED }}>
+                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:toggling===r.id?"wait":"pointer", color:r.enabled?"var(--ink)":MUTED }}>
                         {toggling === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : r.enabled ? <ToggleRight size={13}/> : <ToggleLeft size={13}/>}
                       </button>
                       <button type="button" aria-label="Modifier cette redirection" className="cible-doigt-carre" onClick={() => openEdit(r)}

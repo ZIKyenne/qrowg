@@ -302,12 +302,12 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                   const isBusy    = verifying === rec.id || deleting === rec.id
 
                   return (
-                    <div key={rec.id} style={{ background:"var(--surface)", border:`1px solid ${rec.verified ? "rgba(57,255,143,0.15)" : "rgba(255,255,255,0.07)"}`, borderRadius:14, overflow:"hidden" }}>
+                    <div key={rec.id} style={{ background:"var(--surface)", border:"1px solid var(--line)", borderRadius:14, overflow:"hidden" }}>
 
                       {/* Ligne principale */}
                       <div className="ligne-actions" style={{ display:"flex", alignItems:"center", gap:12, padding:"16px 18px" }}>
-                        <div style={{ width:36, height:36, background:rec.verified?"rgba(57,255,143,0.1)":"rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <Globe size={16} color={rec.verified?"var(--success)":MUTED}/>
+                        <div style={{ width:36, height:36, background:"rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                          <Globe size={16} color={rec.verified?"var(--ink)":MUTED}/>
                         </div>
                         <div className="ligne-actions__texte" style={{ flex:1, minWidth:0 }}>
                           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:2, flexWrap:"wrap" }}>
