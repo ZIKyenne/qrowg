@@ -324,7 +324,7 @@ export function ListeDeLaBibliotheque({
                             const INFO_GROUPS: { label: string; keys: string[] }[] = [
                               { label: "Présentation",           keys: ["heading", "rich_text", "quote_block", "about", "announcement"] },
                               { label: "Organisation",           keys: ["process_steps", "timeline", "values", "engagements"] },
-                              { label: "Preuves & confiance",     keys: ["testimonials", "stats_block", "trust_badge", "visit_counter", "scan_counter"] },
+                              { label: "Preuves et confiance",     keys: ["testimonials", "stats_block", "trust_badge", "visit_counter", "scan_counter"] },
                               { label: "Entreprise",              keys: ["team", "founder_message", "info_table"] },
                               { label: "Informations pratiques",  keys: ["opening_hours", "google_maps_embed", "service_area", "on_site_services"] },
                               { label: "Questions fréquentes",    keys: ["faq"] },

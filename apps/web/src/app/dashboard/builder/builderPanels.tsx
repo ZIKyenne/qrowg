@@ -1824,7 +1824,7 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                     )}
                     <div>
-                      <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6 }}>Taille & position</label>
+                      <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6 }}>Taille et position</label>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                         {[
                           { val: "cover", label: "Remplir", desc: "Couvre tout le fond" },

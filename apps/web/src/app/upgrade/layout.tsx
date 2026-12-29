@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Comparez les formules QRowg, de la page gratuite au multi-sites : pages, QR modifiables, statistiques et domaine. Sans engagement, résiliable en un clic.",
   alternates: { canonical: `${APP}/upgrade` },
-  ...ogFor({ url: `${APP}/upgrade`, title: "Tarifs & abonnements | QRowg", description: "Comparez les formules QRowg, de la page gratuite au multi-sites : pages, QR modifiables, statistiques et domaine. Sans engagement, résiliable en un clic." }),
+  ...ogFor({ url: `${APP}/upgrade`, title: "Tarifs QRowg : quelle formule pour votre activité ?", description: "Comparez les formules QRowg, de la page gratuite au multi-sites : pages, QR modifiables, statistiques et domaine. Sans engagement, résiliable en un clic." }),
 }
 
 export default function UpgradeLayout({ children }: { children: React.ReactNode }) {

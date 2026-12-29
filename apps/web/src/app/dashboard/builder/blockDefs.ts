@@ -1858,7 +1858,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   trust_badge: {
     label: "Badge de confiance", description: "Labels qualité et certifications",
     icon: "🛡️", color: "#38BDF8", category: "info",
-    defaultContent: { title: "Certifié & Vérifié", b1_icon: "", b2_icon: "", b3_icon: "" },
+    defaultContent: { title: "Certifié et vérifié", b1_icon: "", b2_icon: "", b3_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Certifié & Vérifié" },
       { key: "b1_icon", label: "Badge 1 — Icône", type: "text", placeholder: "✔" },
