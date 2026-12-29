@@ -95,7 +95,7 @@ export const GUIDES: Record<string, Guide> = {
     sections: [
       { h2: "1. Choisissez le type de contenu", body: ["Un QR code peut encoder différents contenus. Les plus courants :"], bullets: ["Lien vers un site, une page ou un réseau social", "Réseau Wi-Fi (connexion automatique)", "Texte libre", "Adresse e-mail ou numéro de téléphone", "Carte de visite (vCard)"] },
       { h2: "2. Générez le QR code", body: ["Utilisez un générateur en ligne : saisissez votre contenu, le QR se génère en direct. Un générateur gratuit suffit pour un QR statique."] },
-      { h2: "3. Personnalisez (sans casser la scannabilité)", body: ["Vous pouvez changer les couleurs, le style des modules et ajouter un logo au centre. Gardez toujours un contraste fort et une marge blanche."] },
+      { h2: "3. Personnalisez sans le rendre illisible", body: ["Vous pouvez changer les couleurs, le style des modules et ajouter un logo au centre. Gardez toujours un contraste fort et une marge blanche."] },
       { h2: "4. Vérifiez et téléchargez", body: ["Testez le QR sur plusieurs téléphones avant impression. Téléchargez-le en PNG haute résolution ou en SVG (vectoriel) pour une impression nette à toute taille."] },
       { h2: "Statique ou dynamique ?", body: ["Pour un QR que vous imprimerez et pourriez vouloir modifier ensuite (ou mesurer), préférez un QR code dynamique. Sinon, un QR statique gratuit suffit."] },
     ],
@@ -118,9 +118,9 @@ export const GUIDES: Record<string, Guide> = {
     metaDescription: "Taille d'un QR code à imprimer : la règle du 1:10 (taille ≈ distance de scan ÷ 10), un tableau distance/taille, la marge blanche et la résolution recommandée.",
     h1: "Quelle taille pour un QR code à imprimer ?",
     lede: "Un QR trop petit ne se scanne pas ; trop grand, il gâche votre support. Voici comment trouver la bonne taille.",
-    tldr: "Règle simple (1:10) : la taille du QR ≈ la distance de scan ÷ 10. Pour un scan à 30 cm, visez ~3 cm ; pour une affiche lue à 3 m, ~30 cm. Minimum recommandé : 2 × 2 cm.",
+    tldr: "Comptez 1 cm de QR pour 10 cm de distance : environ 3 cm pour un scan à 30 cm, 30 cm pour une affiche lue à 3 m. Minimum : 2 × 2 cm.",
     sections: [
-      { h2: "La règle du 1:10", body: ["La distance de lecture d'un QR code est environ 10 fois sa taille. Autrement dit : taille minimale ≈ distance de scan ÷ 10. Prévoyez une marge de sécurité en imprimant un peu plus grand."] },
+      { h2: "La règle du 1:10", body: ["La distance de lecture d'un QR code est environ 10 fois sa taille. Autrement dit : 1 cm de QR pour 10 cm de distance. Prévoyez une marge de sécurité en imprimant un peu plus grand."] },
       { h2: "Quelle taille pour quelle distance", table: { head: ["Support (distance de scan)", "Taille recommandée"], rows: [["Table, menu, carte (~30 cm)", "2,5 – 3 cm"], ["Flyer, brochure (~40 cm)", "3 cm"], ["Vitrine, chevalet (~1 m)", "8 – 12 cm"], ["Affiche (~3 m)", "~30 cm"], ["Panneau, façade (~5 m)", "~50 cm"]] } },
       { h2: "N'oubliez pas la marge blanche", body: ["Laissez une zone de silence (quiet zone) autour du QR, d'au moins 4 modules (l'équivalent d'un petit cadre vide). Sans elle, de nombreux lecteurs échouent."] },
       { h2: "Résolution et format", body: ["Pour l'impression, exportez en haute résolution (300 DPI) ou, mieux, en SVG vectoriel qui reste net à toute taille. Évitez d'agrandir un petit PNG : il devient flou."] },
@@ -226,7 +226,7 @@ export const GUIDES: Record<string, Guide> = {
     category: "Bonnes pratiques",
     metaTitle: "Personnaliser un QR code : couleurs, logo et style",
     metaDescription: "Comment personnaliser un QR code (couleurs, logo, forme des modules) sans casser la scannabilité : les règles de contraste, de marge et de correction d'erreur.",
-    h1: "Personnaliser un QR code sans casser la scannabilité",
+    h1: "Personnaliser un QR code sans le rendre illisible",
     lede: "Un QR code à votre image inspire plus confiance qu'un carré noir générique — à condition de respecter quelques règles.",
     tldr: "Vous pouvez changer les couleurs, la forme des modules et ajouter un logo au centre d'un QR code. La règle d'or : garder un contraste fort, une marge blanche et une correction d'erreur élevée si vous ajoutez un logo.",
     sections: [
@@ -234,7 +234,7 @@ export const GUIDES: Record<string, Guide> = {
       { h2: "La règle du contraste", body: ["Les modules doivent rester nettement plus foncés que le fond. Foncé sur clair est le plus sûr ; évitez l'inversion (clair sur foncé) et les couleurs trop proches."] },
       { h2: "Ajouter un logo sans casser le scan", body: ["Un logo masque des modules au centre. Gardez-le petit (environ 20 % de la largeur) et montez la correction d'erreur (Q ou H) pour compenser la zone couverte."] },
       { h2: "Garder la marge blanche", body: ["La zone de silence autour du QR (au moins 4 modules) reste indispensable, même avec un design travaillé. Sans elle, de nombreux lecteurs échouent."] },
-      { h2: "Toujours tester", body: ["Après personnalisation, scannez le QR sur plusieurs téléphones à la distance réelle. Une jauge de scannabilité, comme celle de QRowg, aide à rester dans le vert."] },
+      { h2: "Toujours tester", body: ["Après personnalisation, scannez le QR sur plusieurs téléphones à la distance réelle. Un indicateur de lisibilité, comme celui de QRowg, aide à rester dans le vert."] },
     ],
     faq: [
       { q: "Un QR code de couleur se scanne-t-il aussi bien ?", a: "Oui, tant que le contraste entre modules et fond reste fort. Des couleurs proches ou une inversion clair/foncé réduisent la fiabilité." },
@@ -281,12 +281,12 @@ export const GUIDES: Record<string, Guide> = {
     metaDescription: "QR code qui ne scanne pas : les huit causes réelles, dans l'ordre où les vérifier — contraste, taille, marge, pliure, reflet, logo, impression, lien mort.",
     h1: "Mon QR code ne fonctionne pas : que faire ?",
     lede: "Un QR qui refuse de se scanner a presque toujours l'une de ces huit causes. Vérifiez-les dans cet ordre : les premières sont les plus fréquentes.",
-    tldr: "Dans neuf cas sur dix : contraste insuffisant, QR trop petit pour la distance, ou marge blanche supprimée. Testez d'abord à l'écran ; si ça marche à l'écran mais pas sur papier, le problème vient de l'impression.",
+    tldr: "Le plus souvent : contraste insuffisant, QR trop petit pour la distance, ou marge blanche supprimée. Testez d'abord à l'écran ; si ça marche à l'écran mais pas sur papier, le problème vient de l'impression.",
     sections: [
       { h2: "D'abord : à l'écran ou sur papier ?", body: ["Affichez le QR sur un écran et scannez-le. S'il fonctionne là et pas sur votre support imprimé, le code est bon : le problème vient de l'impression, de la taille ou du placement. S'il échoue déjà à l'écran, c'est le code ou sa destination."] },
       { h2: "Les huit causes, par fréquence", table: { head: ["Cause", "Comment la reconnaître", "Correction"], rows: [
         ["Contraste trop faible", "Couleurs proches, ou QR clair sur fond clair", "Foncez les modules, éclaircissez le fond"],
-        ["QR trop petit", "Il faut coller le téléphone pour que ça marche", "Taille ≈ distance de scan ÷ 10"],
+        ["QR trop petit", "Il faut coller le téléphone pour que ça marche", "1 cm de QR pour 10 cm de distance"],
         ["Marge blanche supprimée", "Le QR touche un bord, une image ou du texte", "Laissez une zone vide d'au moins 4 modules autour"],
         ["Logo central trop grand", "Un logo mange le centre du code", "Réduisez-le : au-delà d'environ 30 %, la correction d'erreur ne suffit plus"],
         ["Pliure ou courbure", "Le QR est sur un pli, un angle ou une bouteille", "Déplacez-le sur une zone plane"],

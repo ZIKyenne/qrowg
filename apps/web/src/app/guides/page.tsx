@@ -18,15 +18,11 @@ export const metadata: Metadata = {
   ...ogFor({ url: `${APP}/guides`, title: "Guides QR code : créer, imprimer, suivre les scans | QRowg", description: "Guides pratiques : dynamique vs statique, création, taille d'impression, scannabilité, statistiques." }),
 }
 
-// Résumé d'une carte : la première phrase du guide, jamais un mot coupé en deux.
+// Résumé d'une carte : la première phrase du guide, ENTIÈRE (v1164 : couper à
+// 150 caractères laissait « vérifiez qu'il est… » — une phrase sans fin).
 function resume(t: string): string {
   const m = t.match(/^.+?[.!?](?=\s|$)/)
-  let r = (m ? m[0] : t).trim()
-  if (r.length > 150) {
-    r = r.slice(0, 148)
-    r = r.slice(0, r.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "") + "…"
-  }
-  return r
+  return (m ? m[0] : t).trim()
 }
 
 export default function GuidesHub() {
