@@ -266,7 +266,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               Domaines illimités avec la formule <strong style={{ color:"var(--ink)" }}>{PLANS.business.label}</strong>
             </span>
           </div>
-          <ButtonLink href="/upgrade" size="sm">Upgrade <ArrowUpRight size={11}/></ButtonLink>
+          <ButtonLink href="/upgrade" size="sm">Voir les formules <ArrowUpRight size={11}/></ButtonLink>
         </div>
       )}
 

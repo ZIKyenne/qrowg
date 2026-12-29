@@ -386,8 +386,8 @@ describe("profileBadgeStyle", () => {
     expect(b.color).toBe("#38BDF8")
     expect(b.icon).toBe("✓")
   })
-  it("Premium -> or + 👑", () => {
-    expect(profileBadgeStyle("Premium", "#C9A84C").icon).toBe("👑")
+  it("Premium -> or, sans émoji ajouté", () => {
+    expect(profileBadgeStyle("Premium", "#C9A84C").icon, "plus d’émoji ajouté d’office").toBe("")
   })
   it("inconnu -> accent, pas d'icône", () => {
     const b = profileBadgeStyle("MonTrucPerso", "#C9A84C")

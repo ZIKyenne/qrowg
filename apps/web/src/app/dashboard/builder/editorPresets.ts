@@ -1954,7 +1954,7 @@ export const PRESET_THEMES: Record<string, PageTheme> = {
 // preset sont remises à "" pour repartir d'un état propre).
 export const BLOCK_STYLE_PRESETS: { key: string; label: string; emoji: string; apply: Record<string, string> }[] = [
   { key: "card",       label: "Carte",      emoji: "🃏", apply: { __border: "Oui", __radius: "M", __shadow: "Douce", __bg: "", __grad: "", __glow: "", __glass: "", __intensity: "" } },
-  { key: "premium",    label: "Premium",    emoji: "👑", apply: { __grad: "Or nuit", __radius: "L", __shadow: "Douce", __border: "Oui", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
+  { key: "premium",    label: "Or nuit",    emoji: "👑", apply: { __grad: "Or nuit", __radius: "L", __shadow: "Douce", __border: "Oui", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
   { key: "luxe",       label: "Luxe noir",  emoji: "🖤", apply: { __bg: "#0a0a0a", __border: "Oui", __radius: "L", __shadow: "Forte", __grad: "", __glow: "", __glass: "", __intensity: "" } },
   { key: "corporate",  label: "Bleu nuit",  emoji: "🏢", apply: { __grad: "Nuit bleue", __radius: "M", __border: "Oui", __shadow: "Douce", __intensity: "Moyen", __bg: "", __glow: "", __glass: "" } },
   { key: "chaleureux", label: "Chaleureux", emoji: "🔥", apply: { __grad: "Cuivre", __radius: "L", __shadow: "Douce", __intensity: "Moyen", __border: "", __bg: "", __glow: "", __glass: "" } },

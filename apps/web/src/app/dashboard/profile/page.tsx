@@ -1029,7 +1029,7 @@ export default function ProfilePage() {
                     <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:16, marginBottom:18 }}>
                       <img src={cropSrc} alt="preview" style={{ width:120, height:120, objectFit:"cover", borderRadius:"50%", border:"2px solid color-mix(in srgb, var(--accent) 30%, transparent)" }}/>
                       <div>
-                        <p style={{ color:"var(--muted)", fontSize:11, margin:"0 0 6px" }}>L'image sera recadree<br/>en carre 400x400 px.</p>
+                        <p style={{ color:"var(--muted)", fontSize:11, margin:"0 0 6px" }}>L'image sera recadrée<br/>en carré de 400 × 400 px.</p>
                         <p style={{ color:"var(--muted)", fontSize:11.5, margin:0 }}>Format: JPEG 92%</p>
                       </div>
                     </div>
@@ -1486,7 +1486,7 @@ export default function ProfilePage() {
                 {/* Ligne de conversion */}
                 <div className="rcols-2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Taux conversion</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Taux de conversion</p>
                     <div style={{ display:"flex", alignItems:"flex-end", gap:6 }}>
                       <p style={{ color:convRate > 10 ? "var(--success)" : convRate > 5 ? G : MUTED, fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>{convTexte}</p>
                       <span style={{ color:MUTED, fontSize:11, paddingBottom:2 }}>scans / vues</span>
@@ -1496,7 +1496,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
                   <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues / page moy.</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues par page, en moyenne</p>
                     <p style={{ color:"var(--ink)", fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>
                       {avgViews.toLocaleString("fr-FR")}
                     </p>
@@ -1506,7 +1506,7 @@ export default function ProfilePage() {
                 {/* Top page / Top QR -- Pro+ */}
                 {(profile?.plan === "pro" || profile?.plan === "business") && (topPage || topQR) && (
                   <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>Top performers</p>
+                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>En tête</p>
                     {topPage && (
                       <a href={`/dashboard/builder/${topPage.id}`} style={{ display:"flex", alignItems:"center", gap:9, padding:"9px 11px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, textDecoration:"none" }}>
                         <div style={{ width:28, height:28, borderRadius:7, background:"color-mix(in srgb, var(--accent) 10%, transparent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
@@ -1518,7 +1518,7 @@ export default function ProfilePage() {
                           </p>
                           <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>{topPage.total_views.toLocaleString("fr-FR")} vues</p>
                         </div>
-                        <span style={{ color:G, fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>Top page</span>
+                        <span style={{ color:G, fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>Page la plus vue</span>
                       </a>
                     )}
                     {topQR && topQR.total_scans > 0 && (
@@ -1530,9 +1530,9 @@ export default function ProfilePage() {
                           <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
                             {(topQR.pages as any)?.title || topQR.short_code}
                           </p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>/{topQR.short_code} . {topQR.total_scans.toLocaleString("fr-FR")} scans</p>
+                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>/{topQR.short_code} · {topQR.total_scans.toLocaleString("fr-FR")} scans</p>
                         </div>
-                        <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>Top QR</span>
+                        <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>QR le plus scanné</span>
                       </div>
                     )}
                   </div>
@@ -1542,11 +1542,11 @@ export default function ProfilePage() {
                 {profile?.plan === "free" && (
                   <div style={{ padding:"10px 12px", background:"color-mix(in srgb, var(--accent) 4%, transparent)", border:"1px dashed color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
                     <div>
-                      <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 2px" }}>Top page & Top QR</p>
+                      <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 2px" }}>Votre page la plus vue et votre QR le plus scanné</p>
                       <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>Inclus dès la formule {PLANS.pro.label}</p>
                     </div>
                     <a href="/upgrade" className="da-btn-primary da-btn-primary--sm" style={{ flexShrink:0 }}>
-                      <span>Upgrade</span>
+                      <span>Voir les formules</span>
                     </a>
                   </div>
                 )}
