@@ -417,7 +417,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                 {/* Colonne gauche */}
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                   <div>
-                    <Reglage nom="Nom de l'objectif *" style={fieldLabel}>{id => <input id={id} value={fName} onChange={e => setFName(e.target.value)} placeholder="ex : Clics WhatsApp"
+                    <Reglage nom="Nom de l'objectif *" style={fieldLabel}>{id => <input id={id} value={fName} onChange={e => setFName(e.target.value)} placeholder="Ex. : Clics WhatsApp"
                       style={inputStyle} />}</Reglage>
                   </div>
                   <div>
@@ -440,7 +440,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                   <div>
                     <label style={fieldLabel}>Objectif cible (optionnel)</label>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                      <input value={fTarget} onChange={e => setFTarget(e.target.value.replace(/[^0-9]/g, ""))} inputMode="numeric" placeholder="ex : 50"
+                      <input value={fTarget} onChange={e => setFTarget(e.target.value.replace(/[^0-9]/g, ""))} inputMode="numeric" placeholder="Ex. : 50"
                         style={{ ...inputStyle, width: 92, fontSize: 13 }} />
                       <div style={{ display: "flex", gap: 6 }}>
                         {TARGETS.map(t => {

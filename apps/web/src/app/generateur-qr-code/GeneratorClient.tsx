@@ -271,7 +271,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {/* Saisie */}
         <div style={card}>
           {qrType === "link" && (
-            <input value={url} onChange={e => setUrl(e.target.value)} inputMode="url" placeholder="ex : monsite.fr  ou  instagram.com/moi" aria-label="Lien à encoder" style={{ ...field, borderColor: ready ? G + "80" : BOR }} />
+            <input value={url} onChange={e => setUrl(e.target.value)} inputMode="url" placeholder="Ex. : monsite.fr ou instagram.com/moi" aria-label="Lien à encoder" style={{ ...field, borderColor: ready ? G + "80" : BOR }} />
           )}
           {qrType === "text" && (
             <textarea value={text} onChange={e => setText(e.target.value)} rows={3} placeholder="N'importe quel texte à encoder…" aria-label="Texte à encoder"
@@ -280,7 +280,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           {qrType === "wifi" && (<>
             {/* v907 : un titre qui reste une fois le champ rempli (le texte indicatif disparaissait). */}
             <label htmlFor="gen-ssid" style={{ display: "block", color: MUT, fontSize: 13, fontWeight: 600, margin: "0 0 6px" }}>Nom du Wi-Fi (celui affiché sur votre box)</label>
-            <input id="gen-ssid" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="ex : Bar-Invites" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
+            <input id="gen-ssid" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Ex. : Bar-Invites" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : BOR }} />
             {wifiEnc !== "nopass" && <><label htmlFor="gen-wifi-pass" style={{ display: "block", color: MUT, fontSize: 13, fontWeight: 600, margin: "0 0 6px" }}>Mot de passe du Wi-Fi</label><input id="gen-wifi-pass" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} /></>}
             <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {([["WPA", "Avec mot de passe"], ["nopass", "Sans mot de passe"], ["WEP", "Ancienne box (WEP)"]] as [WifiEnc, string][]).map(([k, l]) => (
@@ -293,10 +293,10 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             <input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Objet (optionnel)" aria-label="Objet de l'e-mail" style={field} />
           </>)}
           {qrType === "phone" && (
-            <input value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" type="tel" placeholder="ex : +33 6 12 34 56 78" aria-label="Numéro de téléphone" style={{ ...field, borderColor: phone.trim() ? G + "80" : BOR }} />
+            <input value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" type="tel" placeholder="Ex. : +33 6 12 34 56 78" aria-label="Numéro de téléphone" style={{ ...field, borderColor: phone.trim() ? G + "80" : BOR }} />
           )}
           {qrType === "sms" && (<>
-            <input value={smsPhone} onChange={e => setSmsPhone(e.target.value)} inputMode="tel" type="tel" placeholder="ex : +33 6 12 34 56 78" aria-label="Numéro du destinataire SMS" style={{ ...field, marginBottom: 10, borderColor: smsPhone.trim() ? G + "80" : BOR }} />
+            <input value={smsPhone} onChange={e => setSmsPhone(e.target.value)} inputMode="tel" type="tel" placeholder="Ex. : +33 6 12 34 56 78" aria-label="Numéro du destinataire SMS" style={{ ...field, marginBottom: 10, borderColor: smsPhone.trim() ? G + "80" : BOR }} />
             <textarea value={smsBody} onChange={e => setSmsBody(e.target.value)} rows={2} placeholder="Message pré-rempli (optionnel)" aria-label="Message du SMS"
               style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 56, background: "#0A0A0A", border: `1px solid ${BOR}`, borderRadius: 12, color: INK, fontSize: 15, padding: "12px 14px", outline: "none", fontFamily: "inherit" }} />
           </>)}

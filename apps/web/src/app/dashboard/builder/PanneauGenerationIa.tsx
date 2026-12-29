@@ -66,7 +66,7 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
         value={aiGenPrompt}
         onChange={e => { setAiGenPrompt(e.target.value); if (aiGenError) { setAiGenError(null); setAiGenSoon(false) } }}
         disabled={aiGenLoading}
-        placeholder="Ex : Salon de coiffure haut de gamme à Lyon, coupe, coloration, barbier. Réservation en ligne, ambiance chaleureuse."
+        placeholder="Ex. : Salon de coiffure haut de gamme à Lyon, coupe, coloration, barbier. Réservation en ligne, ambiance chaleureuse."
         rows={3}
         style={{ flex: 1, resize: "vertical", minHeight: isMobile ? 76 : 60, background: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 10, color: "var(--ink)", fontSize: 12.5, padding: "10px 12px", lineHeight: 1.45, fontFamily: "inherit", width: "100%", boxSizing: "border-box" as const }}
       />

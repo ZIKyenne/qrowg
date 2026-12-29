@@ -493,7 +493,7 @@ export default function QrLinkPage() {
               au-dessus n'était qu'un paragraphe. C'est un vrai intitulé, cliquable. */}
           <label htmlFor="qr-lien" style={secTitle}>{accentBar} Lien à encoder</label>
           <input id="qr-lien" value={url} onChange={e => setUrl(e.target.value)} inputMode="url" autoComplete="url"
-            placeholder="Ex. : monsite.fr  ou  instagram.com/moncompte" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : monsite.fr ou instagram.com/moncompte" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
           {url.trim() && normalizeUrl(url) !== url.trim() && (
             <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: G, fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
           )}

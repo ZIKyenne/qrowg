@@ -236,7 +236,7 @@ export function ReglagesDuBloc({
           </div>
           <div>
             <p style={secTitle}>Nom interne</p>
-            <input type="text" value={bc.__name || ""} onChange={e => set("__name", e.target.value)} placeholder="Ex : Section horaires (privé)" aria-label="Nom interne du bloc" style={{ ...selStyle, cursor: "text" }} />
+            <input type="text" value={bc.__name || ""} onChange={e => set("__name", e.target.value)} placeholder="Ex. : Section horaires (privé)" aria-label="Nom interne du bloc" style={{ ...selStyle, cursor: "text" }} />
             <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0" }}>Aide-mémoire visible uniquement par vous.</p>
           </div>
           <div>

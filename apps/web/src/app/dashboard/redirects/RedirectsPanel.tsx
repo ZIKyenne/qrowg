@@ -262,7 +262,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
             {/* Label */}
             <div style={{ marginBottom:16 }}>
               <Reglage nom="Note interne (optionnel)" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:7 }}>{id => <input id={id} value={fLabel} onChange={e => setFLabel(e.target.value)}
-                placeholder="ex: Ancien site migré vers nouveau domaine"
+                placeholder="Ex. : Ancien site migré vers nouveau domaine"
                 style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
             </div>
 
