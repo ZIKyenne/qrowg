@@ -900,7 +900,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
 // Palettes recommandées — paires à contraste élevé.
 const PALETTES: [string, string][] = [
   ["#0A0A0A", "#FFFFFF"], ["#1E3A5F", "#FFFFFF"], ["#B91C1C", "#FFF7ED"],
-  ["#047857", "#ECFDF5"], ["#4F46E5", "#FFFFFF"], ["#C9A84C", "#0A0A0A"], ["#2D2D2D", "#F5F0E8"],
+  ["#047857", "#ECFDF5"], ["#7A1E2C", "#FFF7ED"], ["#C9A84C", "#0A0A0A"], ["#2D2D2D", "#F5F0E8"],
 ]
 const secH: React.CSSProperties = { fontSize: 15, fontWeight: 700, color: INK, margin: "0 0 10px" }
 const miniLabel: React.CSSProperties = { margin: "0 0 6px", fontSize: 11.5, fontWeight: 600, color: MUTED }
