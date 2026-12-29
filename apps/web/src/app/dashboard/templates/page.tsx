@@ -366,7 +366,7 @@ export default function TemplatesPage() {
         <div className="dat-search" style={{ marginBottom: 20 }}>
           <label htmlFor="tpl-recherche" className="sr-only">Rechercher un modèle par nom, secteur ou activité</label>
           <Search size={15} className="dat-searchicon" aria-hidden="true" />
-          <input id="tpl-recherche" type="search" inputMode="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un modèle, un secteur…" />
+          <input id="tpl-recherche" type="search" inputMode="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un modèle ou un métier" />
           {search && <button type="button" onClick={() => setSearch("")} aria-label="Effacer la recherche" className="dam-clear" style={{ width: 44, height: 44, display: "grid", placeItems: "center", flexShrink: 0 }}><X size={14} /></button>}
         </div>
 
