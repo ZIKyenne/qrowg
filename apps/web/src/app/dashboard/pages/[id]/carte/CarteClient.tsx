@@ -21,7 +21,7 @@
 
 import { prixAffiche } from "@/lib/prixAffiche"
 import { useMemo, useRef, useState } from "react"
-import { Search, Plus, Pencil, Trash2 } from "lucide-react"
+import { Search, Plus, Pencil, Trash2, ArrowUpRight } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -248,7 +248,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
         <>
           {/* Deux gestes, deux modes : pas de bouton dans un bouton sur chaque ligne. */}
           <div role="group" aria-label="Ce que je modifie" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(128px, 1fr))", gap: 8, padding: 4, margin: "0 0 12px", borderRadius: 12, background: "var(--surface-2)" }}>
-            {([["dispo", "Disponibilité"], ["prix", "Prix"], ["modifier", "Corriger"], ["allergenes", "Allergènes"]] as [Mode, string][]).map(([m, l]) => (
+            {([["dispo", "Disponibilité"], ["prix", "Prix"], ["modifier", "Textes"], ["allergenes", "Allergènes"]] as [Mode, string][]).map(([m, l]) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
                 style={{ minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",
                   background: mode === m ? "var(--surface)" : "transparent", color: mode === m ? "var(--ink)" : MUTED,
@@ -333,7 +333,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
                 {!q && r.edition === false && mode !== "allergenes" && (
                   <div style={{ padding: "6px 12px 12px", borderTop: "1px solid var(--line)" }}>
-                    <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">{mode === "modifier" ? <>Ajouter ou corriger dans l&apos;éditeur</> : <>Ajouter un produit dans l&apos;éditeur</>}</ButtonLink>
+                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Modifier cette rubrique dans l&apos;éditeur <ArrowUpRight size={14} aria-hidden="true" /></a>
                   </div>
                 )}
               </section>
