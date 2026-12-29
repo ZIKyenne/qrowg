@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
             to: [email],
             // « gratuit » : un reste de l'essai de 30 jours, qui n'existe plus — l'échéance
             // est celle qu'a posée le propriétaire, payant ou non (v414).
-            subject: daysLeft <= 1 ? "⏳ Votre QR modifiable expire demain — QRowg" : `⏳ Votre QR modifiable expire dans ${daysLeft} jours — QRowg`,
+            subject: daysLeft <= 1 ? "Votre QR modifiable expire demain — QRowg" : `Votre QR modifiable expire dans ${daysLeft} jours — QRowg`,
             html,
             text: texteDeLEmail(html),
           }),

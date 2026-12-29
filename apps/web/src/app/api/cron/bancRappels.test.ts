@@ -216,8 +216,8 @@ describe("l'échéance d'un QR modifiable", () => {
     qr(4, 1)
     await tache(echeance, "/api/cron/dynamic-expiry")
     expect(banc.envois).toHaveLength(5)
-    expect(banc.envois.find(e => e.to === "c4@exemple.fr")?.sujet).toBe("⏳ Votre QR modifiable expire demain — QRowg")
-    expect(banc.envois.find(e => e.to === "c0@exemple.fr")?.sujet).toBe("⏳ Votre QR modifiable expire dans 3 jours — QRowg")
+    expect(banc.envois.find(e => e.to === "c4@exemple.fr")?.sujet).toBe("Votre QR modifiable expire demain — QRowg")
+    expect(banc.envois.find(e => e.to === "c0@exemple.fr")?.sujet).toBe("Votre QR modifiable expire dans 3 jours — QRowg")
     expect(banc.envois.every(e => !/gratuit/i.test(e.sujet))).toBe(true)
     expect(banc.base.instant_qrs.map(q => q.expiry_alert_stage)).toEqual(["d3", "d3", "d3", "d3", "d1"])
     // Rejoué : le palier est noté, personne n'est réalerté.
