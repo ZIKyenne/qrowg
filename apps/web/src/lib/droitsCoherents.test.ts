@@ -86,7 +86,7 @@ describe("Q07 — chaque ligne du tableau se déduit d'un champ", () => {
   it("aucune cellule ne promet une capacité que le plan n'a pas", () => {
     const BOOLEENS: [string, (p: typeof PLANS.free) => boolean][] = [
       ["Mot de passe · expiration d'un lien", p => p.caps.dynSecuriteLien],
-      ["Import CSV en masse", p => p.caps.dynEnMasse],
+      ["QR créés depuis un tableur", p => p.caps.dynEnMasse],
       ["Génération de page par IA", p => p.caps.ai],
     ]
     // Domaine : 1 en Établissement, illimités en Multi-sites — plus un simple ✓.

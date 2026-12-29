@@ -422,7 +422,7 @@ const LIGNES_COMPARATIF: LigneComparatif[] = [
   { feature: "Statistiques des pages", lire: () => "Jour, appareil, pays" },
   { feature: "Statistiques des QR vers un lien", lire: p => p.caps.dynStatsDetaillees ? "Détaillées + export" : "Total et dernier scan" },
   { feature: "Mot de passe · expiration d'un lien", lire: p => p.caps.dynSecuriteLien ? OUI : NON },
-  { feature: "Import CSV en masse", lire: p => p.caps.dynEnMasse ? OUI : NON },
+  { feature: "QR créés depuis un tableur", lire: p => p.caps.dynEnMasse ? OUI : NON },
   { feature: "Génération de page par IA", lire: p => p.caps.ai ? OUI : NON },
   { feature: "Formats d'export", lire: p => p.caps.exportFormats.map(f => FORMAT_LABEL[f]).join(" + ") },
   { feature: "Modèles", lire: p => p.id === "free" ? `${MODELES_GRATUITS} sur ${MODELES_TOTAL}` : "Tous" },

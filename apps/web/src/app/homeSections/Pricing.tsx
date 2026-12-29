@@ -57,7 +57,7 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
     // quand et avec quoi. C'est déjà ce que la capacité recouvre.
     { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
-    { text: "Exports PNG transparent, WEBP, SVG et PDF\u00a0HD", ok: true, preuve: "caps.exportFormats" },
+    { text: "Fichiers pour l’imprimeur : PDF HD, SVG, PNG sans fond", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre marque, sans mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
     { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
@@ -65,10 +65,8 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
   business: [
     { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
     { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },
-    { text: "Création en masse par import CSV", ok: true, preuve: "caps.dynEnMasse" },
+    { text: "Plusieurs QR créés d’un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
     { text: "Travaillez à plusieurs · 5 membres", ok: true, preuve: "limits.team" },
-    { text: "Marque blanche", ok: true, preuve: "caps.removeBranding" },
-    { text: "Accès API · 10 000 appels / mois", ok: true, preuve: "caps.apiAppelsMois" },
   ],
 }
 
@@ -330,7 +328,7 @@ export function PricingSection() {
               "IA": "Génération de design et recommandations automatiques.",
               "Formats d'export": "Les formats que l'atelier propose vraiment pour ce plan.",
               "Templates": "Bibliothèque de modèles prêts à l'emploi.",
-              "Mention QRowg sur la page": `Mention QRowg en bas de page (retirée dès le plan ${PLANS_DEF[minPlanFor("removeBranding")].label}).`,
+              "Mention QRowg sur la page": `Mention QRowg en bas de page (retirée dès la formule ${PLANS_DEF[minPlanFor("removeBranding")].label}).`,
               "Domaine perso": "Utiliser votre propre nom de domaine.",
               "Analytics": "Niveau de détail des statistiques.",
               "Equipe": "Nombre de membres pouvant collaborer sur le compte.",
