@@ -10,13 +10,13 @@ export function EditorTimeline({ content, ctx }: EditorAdapterProps) {
   const { text, muted, primary, surfaceStyle, canEdit, edit } = ctx
   if (!visible) return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px" }}>{title}</p>}
       <BlockEmptyState icon="📅" label="Ajoutez une étape" muted={muted} />
     </div>
   )
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 14px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 14px" }}>{title}</p>}
       {horizontal ? (
         <div style={{ display: "flex", gap: 9, overflowX: "auto", padding: "2px 0 6px" }}>
           {items.map((e, pos) => (

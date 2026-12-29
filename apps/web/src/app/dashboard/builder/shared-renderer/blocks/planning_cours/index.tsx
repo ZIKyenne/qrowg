@@ -38,7 +38,7 @@ function Vue({ c, u, e }: { c: Record<string, any>; u: UnifiedCtx; e: EtatPlanni
           const auj = g.jour === e.aujourdhui
           return (
             <div key={g.jour} data-jour={g.jour} style={{ display: "flex", flexDirection: "column" }}>
-              <h3 style={{ margin: `0 0 ${s(4)}px`, display: "flex", alignItems: "center", gap: s(8), color: auj ? u.TEXT : u.MUTED, fontSize: s(13), fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", fontFamily: u.FONT_B }}>
+              <h3 style={{ margin: `0 0 ${s(4)}px`, display: "flex", alignItems: "center", gap: s(8), color: auj ? u.TEXT : u.MUTED, fontSize: s(13), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_B }}>
                 {NOMS_JOURS[g.jour]}
                 {auj && <span suppressHydrationWarning style={{ padding: `${s(2)}px ${s(8)}px`, borderRadius: 999, border: `1px solid ${accent}`, color: accent, fontSize: s(11), letterSpacing: ".04em" }}>Aujourd'hui</span>}
               </h3>

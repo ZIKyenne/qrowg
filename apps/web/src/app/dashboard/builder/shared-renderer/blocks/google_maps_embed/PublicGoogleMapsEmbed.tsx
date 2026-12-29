@@ -10,7 +10,7 @@ export function PublicGoogleMapsEmbed({ content, ctx }: PublicAdapterProps) {
   const { MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {label && <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px", fontFamily: FONT_B }}>{label}</p>}
+      {label && <p style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px", fontFamily: FONT_B }}>{label}</p>}
       {embed.src
         ? <iframe src={embed.src} title={embed.title} width="100%" height={height === "lg" ? 240 : height === "sm" ? 140 : 190} style={{ border: "none", borderRadius: 13, display: "block" }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         : <div style={{ height: 190, background: "rgba(66,133,244,0.06)", border: "1px solid rgba(66,133,244,0.2)", borderRadius: 13, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}><span style={{ fontSize: 34 }}><Carte aria-hidden size={27} strokeWidth={1.6} /></span><p style={{ color: MUTED, fontSize: 12, margin: 0, textAlign: "center" }}>{address}</p></div>}

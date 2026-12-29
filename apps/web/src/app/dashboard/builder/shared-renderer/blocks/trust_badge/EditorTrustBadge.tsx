@@ -10,7 +10,7 @@ export function EditorTrustBadge({ content, ctx }: EditorAdapterProps) {
   const A = ctx.primary
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px", textAlign: "center" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px", textAlign: "center" }}>{title}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
         {!visible ? <BlockEmptyState icon="🏆" label="Ajoutez un badge de confiance" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /> : items.map((b, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 7, background: `${A}14`, border: `1px solid ${A}33`, borderRadius: 20, padding: "7px 14px" }}>

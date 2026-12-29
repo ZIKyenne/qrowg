@@ -99,7 +99,7 @@ export function FAQPublic({ c, theme, pageId, blockId }: { c: any; theme: any; p
   const chip = (active: boolean): any => ({ padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 600, cursor: "pointer", border: `1px solid ${active ? theme.primary + "60" : "rgba(255,255,255,0.1)"}`, background: active ? `${theme.primary}14` : "transparent", color: active ? theme.primary : MUTED, whiteSpace: "nowrap" })
   return (
     <div style={{ padding: "6px 24px 16px" }}>
-      {c.title && <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 4px", fontFamily: FONT_B }}>{c.title}</p>}
+      {c.title && <p style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 4px", fontFamily: FONT_B }}>{c.title}</p>}
       {c.subtitle && <p style={{ color: theme.text, fontSize: 14, fontWeight: 600, margin: "0 0 12px", fontFamily: FONT_B }}>{c.subtitle}</p>}
       {searchOn && (
         <input value={query} onChange={e => setQuery(e.target.value)} type="search" inputMode="search" placeholder="Rechercher une question…" aria-label="Rechercher dans la FAQ"
@@ -199,7 +199,7 @@ export function HoursPublic({ c, theme }: { c: any; theme: any }) {
   return (
     <div style={{ padding: "6px 24px 16px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "0 0 10px", flexWrap: "wrap" }}>
-        {c.title ? <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: 0, fontFamily: FONT_B }}>{c.title}</p> : <span />}
+        {c.title ? <p style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: 0, fontFamily: FONT_B }}>{c.title}</p> : <span />}
         <OpenBadge c={c} FONT_B={FONT_B} />
       </div>
       {exceptionAffichee && (
@@ -260,7 +260,7 @@ export function GalleryPublic({ imgs, legendes = [], layout, cols, colsMobile, t
   const fermerLightbox = useCallback(() => setIdx(null), [])
   const { ref: refLightbox, props: propsLightbox } = useDialogue(idx !== null, fermerLightbox, { label: title || "Photo agrandie" })
 
-  const titleEl = title && <p style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px", fontFamily: FONT_B }}>{title}</p>
+  const titleEl = title && <p style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px", fontFamily: FONT_B }}>{title}</p>
   const open = (i: number) => setIdx(i)
 
   const lightbox = idx !== null && (

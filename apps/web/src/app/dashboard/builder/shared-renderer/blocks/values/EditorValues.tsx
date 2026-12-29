@@ -12,7 +12,7 @@ export function EditorValues({ content, ctx }: EditorAdapterProps) {
   const { text, primary, muted, surfaceStyle, canEdit, edit } = ctx
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {vm.title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px" }}>{vm.title}</p>}
+      {vm.title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{vm.title}</p>}
       {!vm.visible ? <BlockEmptyState icon="🎯" label="Ajoutez une valeur" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /> : (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {vm.items.map((v, pos) => (

@@ -39,7 +39,7 @@ export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
         <div style={{ border: `1px solid ${G}2e`, borderRadius: 16, background: SURF.FILL, overflow: "hidden" }}>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "15px 16px", background: `${G}0f`, border: "none", cursor: "pointer", textAlign: "left" }}>
-            <span style={{ flex: 1, color: G, fontSize: 14, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, fontFamily: FONT_B }}>{category || "Menu"}</span>
+            <span style={{ flex: 1, color: G, fontSize: 14, fontWeight: 700, letterSpacing: 0, fontFamily: FONT_B }}>{category || "Menu"}</span>
             <span style={{ color: MUTED, fontSize: 12, fontWeight: 600, fontFamily: FONT_B }}>{items.length}</span>
             <span aria-hidden style={{ color: G, fontSize: 13, transform: open ? "rotate(180deg)" : "none", transition: "transform .25s" }}>▾</span>
           </button>
@@ -51,7 +51,7 @@ export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
 
   return (
     <div {...tr.attrs} style={{ padding: "6px 24px 16px" }}>
-      {category && <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 10px", textTransform: "uppercase", letterSpacing: 1.5, fontFamily: FONT_B }}>{category}</p>}
+      {category && <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 10px", letterSpacing: 0, fontFamily: FONT_B }}>{category}</p>}
       {rows}
     </div>
   )

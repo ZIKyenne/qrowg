@@ -22,7 +22,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
     <div style={{ padding: `${Math.round(clampInt(c.space, 0, 60, 14) * u.scale)}px 24px` }}>
       <div style={{ display: "flex", alignItems: "center", gap: Math.round(11 * u.scale), width: `${width}%`, margin: "0 auto" }}>
         <div style={{ flex: 1, ...line }} />
-        {center && <span style={{ color, fontSize: Math.round((center.length > 2 ? 11 : 16) * u.scale), fontWeight: 700, letterSpacing: center.length > 2 ? 2 : 0, textTransform: center.length > 2 ? "uppercase" : "none", whiteSpace: "nowrap", fontFamily: u.FONT_B }}>{center}</span>}
+        {center && <span style={{ color, fontSize: Math.round((center.length > 2 ? 13 : 16) * u.scale), fontWeight: 600, letterSpacing: 0, whiteSpace: "nowrap", fontFamily: u.FONT_B }}>{center}</span>}
         {center && <div style={{ flex: 1, ...line }} />}
       </div>
     </div>

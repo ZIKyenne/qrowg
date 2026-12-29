@@ -29,7 +29,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         <div style={{ position: "relative", padding: `${Math.round(20 * u.scale)}px ${Math.round(18 * u.scale)}px`, textAlign: align }}>
           {/* v900 : le surtitre est posé sur une photo assombrie : la couleur de la page seule
               (brun « mocha », bordeaux…) y disparaissait. Sa teinte, éclaircie de blanc. */}
-          {c.eyebrow && <p style={{ color: `color-mix(in srgb, ${u.G} 40%, #FFFFFF)`, textShadow: "0 1px 8px rgba(0,0,0,0.45)", fontSize: Math.round(11 * u.scale), fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", margin: `0 0 ${Math.round(6 * u.scale)}px`, fontFamily: u.FONT_B }}>{c.eyebrow}</p>}
+          {c.eyebrow && <p style={{ color: `color-mix(in srgb, ${u.G} 40%, #FFFFFF)`, textShadow: "0 1px 8px rgba(0,0,0,0.45)", fontSize: Math.round(13 * u.scale), fontWeight: 700, letterSpacing: 0, margin: `0 0 ${Math.round(6 * u.scale)}px`, fontFamily: u.FONT_B }}>{c.eyebrow}</p>}
           {c.title && <h2 style={{ color: "#FFFFFF", fontSize: Math.round(23 * u.scale), fontWeight: 800, margin: 0, lineHeight: 1.2, fontFamily: u.FONT_D, textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>{c.title}</h2>}
           {c.subtitle && <p style={{ color: "rgba(255,255,255,0.85)", fontSize: Math.round(13.5 * u.scale), margin: `${Math.round(7 * u.scale)}px 0 0`, lineHeight: 1.55, fontFamily: u.FONT_B }}>{c.subtitle}</p>}
           {c.cta_label && (

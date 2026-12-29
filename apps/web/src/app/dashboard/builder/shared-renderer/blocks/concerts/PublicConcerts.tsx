@@ -3,7 +3,6 @@ import { encreSur } from "../../../couleurLisible"
 import { concertsViewModel } from "../../models/concerts"
 import type { PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
-import { surTitreLong } from "../../surTitre"
 
 export function PublicConcerts({ content, ctx }: PublicAdapterProps) {
   const { title, items } = concertsViewModel(content)
@@ -12,7 +11,7 @@ export function PublicConcerts({ content, ctx }: PublicAdapterProps) {
   const A = ctx.G
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((sh, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, background: `${A}0f`, border: `1px solid ${A}33`, borderRadius: 13, padding: "12px 15px" }}>

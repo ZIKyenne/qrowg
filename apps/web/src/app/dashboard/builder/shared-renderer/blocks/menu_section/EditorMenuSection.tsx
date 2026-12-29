@@ -22,7 +22,7 @@ export function EditorMenuSection({ content, ctx }: EditorAdapterProps) {
       <div style={{ padding: "10px 16px", ...surfaceStyle }}>
         <div style={{ border: `1px solid ${primary}2e`, borderRadius: 14, overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: `${primary}0f` }}>
-            <span style={{ flex: 1, color: primary, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1 }}>{category || "Menu"}</span>
+            <span style={{ flex: 1, color: primary, fontSize: 12, fontWeight: 700, letterSpacing: 0 }}>{category || "Menu"}</span>
             <span style={{ color: muted, fontSize: 11, fontWeight: 600 }}>{items.length}</span>
             <span aria-hidden style={{ color: primary, fontSize: 12 }}>▾</span>
           </div>
@@ -33,7 +33,7 @@ export function EditorMenuSection({ content, ctx }: EditorAdapterProps) {
   }
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {category && <p style={{ color: primary, fontSize: 12, fontWeight: 700, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: 1 }}>{category}</p>}
+      {category && <p style={{ color: primary, fontSize: 12, fontWeight: 700, margin: "0 0 8px", letterSpacing: 0 }}>{category}</p>}
       {rows}
     </div>
   )

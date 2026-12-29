@@ -13,7 +13,7 @@ export function EditorLanguages({ content, ctx }: EditorAdapterProps) {
   if (!visible) return <div style={{ padding: "10px 16px", ...surfaceStyle }}><BlockEmptyState icon="🗣️" label="Ajoutez une langue" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /></div>
   return (
     <div style={{ padding: "8px 16px 12px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 8px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 8px" }}>{title}</p>}
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {items.map((l, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 9 }}>

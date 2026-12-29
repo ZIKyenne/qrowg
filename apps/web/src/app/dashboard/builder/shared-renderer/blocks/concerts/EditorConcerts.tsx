@@ -10,7 +10,7 @@ export function EditorConcerts({ content, ctx }: EditorAdapterProps) {
   const A = ctx.primary
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px" }}>{title}</p>}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {!visible
           ? <BlockEmptyState icon="🎫" label="Ajoutez une date de concert" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} />

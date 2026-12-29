@@ -1,7 +1,6 @@
 "use client"
 import { servicesListViewModel } from "../../models/servicesList"
 import type { PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 
 export function PublicServicesList({ content, ctx }: PublicAdapterProps) {
   const A = ctx.G
@@ -10,7 +9,7 @@ export function PublicServicesList({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, FONT_B } = ctx
   return (
     <div style={{ padding: "6px 24px 16px", display: "flex", flexDirection: "column", gap: 9 }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 4px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 4px", fontFamily: FONT_B }}>{title}</h2>}
       {items.map((it, i) => (
         <div key={i} style={{ display: "flex", gap: 13, background: `${A}0f`, border: `1px solid ${A}1f`, borderRadius: 13, padding: "13px 15px", transition: "transform 0.15s" }}
           onMouseEnter={e => (e.currentTarget.style.transform = "translateX(4px)")}

@@ -95,7 +95,7 @@ function Fiche({ p, u, refDialog, onFermer, L }: { p: ProduitDeCarte | null; u: 
             {p.description && <p style={{ margin: 0, color: u.MUTED, fontSize: 14, lineHeight: 1.55, fontFamily: u.FONT_B }}>{p.description}</p>}
             {p.supplements.length > 0 && (
               <div>
-                <p style={{ margin: "6px 0 6px", fontSize: 12, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: u.MUTED, fontFamily: u.FONT_B }}>{L.supplements}</p>
+                <p style={{ margin: "6px 0 6px", fontSize: 12, fontWeight: 800, letterSpacing: 0, color: u.MUTED, fontFamily: u.FONT_B }}>{L.supplements}</p>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>
                   {p.supplements.map((s, i) => (
                     <li key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 14, fontFamily: u.FONT_B, padding: "6px 0", borderBottom: `1px solid ${u.LINE}` }}>
@@ -107,7 +107,7 @@ function Fiche({ p, u, refDialog, onFermer, L }: { p: ProduitDeCarte | null; u: 
             )}
             {p.allergenes.length > 0 && (
               <div>
-                <p style={{ margin: "6px 0 6px", fontSize: 12, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: u.MUTED, fontFamily: u.FONT_B }}>{L.allergenes}</p>
+                <p style={{ margin: "6px 0 6px", fontSize: 12, fontWeight: 800, letterSpacing: 0, color: u.MUTED, fontFamily: u.FONT_B }}>{L.allergenes}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {p.allergenes.map(a => <span key={a} style={{ padding: "3px 10px", borderRadius: 999, border: `1px solid ${u.LINE_STRONG}`, fontSize: 13, fontFamily: u.FONT_B }}>{a}</span>)}
                 </div>

@@ -24,7 +24,7 @@ export function EditorMenuTabs({ content, ctx }: EditorAdapterProps) {
             <span style={{ color: muted, fontSize: 10.5, fontWeight: 600 }}>{totalItems} produit{totalItems > 1 ? "s" : ""}</span>
             <span aria-hidden style={{ color: primary, fontSize: 12 }}>▾</span>
           </div>
-        : title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px" }}>{title}</p>}
+        : title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{title}</p>}
       <div style={{ display: "flex", gap: 6, overflowX: "auto", padding: "0 0 9px" }}>
         {sections.map((s, i) => (
           <span key={s.i} style={{ flexShrink: 0, padding: "5px 11px", borderRadius: 999, fontSize: 11.5, fontWeight: 700, whiteSpace: "nowrap", background: i === 0 ? primary : SURF.FILL, color: i === 0 ? "#080808" : text, border: i === 0 ? `1px solid ${primary}` : `1px solid ${SURF.LINE}` }}>

@@ -39,7 +39,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: CompteARebours }) {
                 // Un voile noir sur un thème clair donnait des cases gris sale.
                 <div key={lbl} style={{ minWidth: sz(u, 62), background: u.light ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.28)", border: `1px solid ${a}33`, borderRadius: sz(u, 11), padding: `${sz(u, 10)}px ${sz(u, 6)}px` }}>
                   <div style={{ color: a, fontSize: sz(u, 26), fontWeight: 800, fontVariantNumeric: "tabular-nums", lineHeight: 1, fontFamily: u.FONT_D }}>{val === null ? "––" : String(val).padStart(2, "0")}</div>
-                  <div style={{ color: u.MUTED, fontSize: sz(u, 11), marginTop: sz(u, 4), textTransform: "uppercase", letterSpacing: 0.6, fontFamily: u.FONT_B }}>{lbl}</div>
+                  <div style={{ color: u.MUTED, fontSize: sz(u, 11), marginTop: sz(u, 4), letterSpacing: 0, fontFamily: u.FONT_B }}>{lbl}</div>
                 </div>
               ))}
             </div>}

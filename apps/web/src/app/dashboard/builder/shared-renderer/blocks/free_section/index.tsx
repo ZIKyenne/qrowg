@@ -22,7 +22,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   return (
     <LayoutSurface content={c} u={u} style={minH ? { minHeight: Math.round(minH * u.scale) } : undefined}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", minHeight: minH ? Math.round((minH - 44) * u.scale) : undefined, textAlign: align }}>
-        {c.eyebrow && <p style={{ color: u.G, fontSize: Math.round(11 * u.scale), fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", margin: `0 0 ${Math.round(8 * u.scale)}px`, fontFamily: u.FONT_B }}>{c.eyebrow}</p>}
+        {c.eyebrow && <p style={{ color: u.G, fontSize: Math.round(13 * u.scale), fontWeight: 700, letterSpacing: 0, margin: `0 0 ${Math.round(8 * u.scale)}px`, fontFamily: u.FONT_B }}>{c.eyebrow}</p>}
         <SurfaceHeading u={u} title={c.title} subtitle={c.subtitle} align={align} color={color} mutedColor={muted} titleSize={24} />
         {c.text && <p style={{ color: muted, fontSize: Math.round(14 * u.scale), lineHeight: 1.7, margin: `${Math.round(12 * u.scale)}px 0 0`, fontFamily: u.FONT_B, whiteSpace: "pre-line" }}>{c.text}</p>}
         {ctas.length > 0 && (

@@ -16,7 +16,7 @@ export function EditorGoogleMapsEmbed({ content, ctx }: EditorAdapterProps) {
   }
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {label && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px" }}>{label}</p>}
+      {label && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{label}</p>}
       {embed.src
         ? <iframe src={embed.src} title={embed.title} width="100%" height={height === "lg" ? 200 : height === "sm" ? 120 : 160} style={{ border: "none", borderRadius: 12, display: "block" }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         : <div style={{ height: 160, background: "rgba(66,133,244,0.06)", border: "1px solid rgba(66,133,244,0.2)", borderRadius: 12, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}>

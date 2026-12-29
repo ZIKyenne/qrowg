@@ -29,7 +29,7 @@ function Ardoise({ c, u, etat }: { c: Record<string, any>; u: UnifiedCtx; etat: 
       <div style={{ background: `color-mix(in srgb, ${u.FILL} 70%, #10120f)`, border: `1px solid ${u.LINE_STRONG}`, borderRadius: 16, padding: `${s(16)}px ${s(18)}px` }}>
         {/* La date en surtitre, seulement pour l'ardoise DU JOUR ; le titre, toujours. */}
         {etat !== "permanente" && (
-          <p style={{ margin: 0, color: u.G, fontSize: s(12), fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase", fontFamily: u.FONT_B }}>
+          <p style={{ margin: 0, color: u.G, fontSize: s(12), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_B }}>
             {aujourdhuiLisible(c)}
           </p>
         )}

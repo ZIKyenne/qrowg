@@ -5,7 +5,6 @@ import { useState } from "react"
 import { menuTabsViewModel } from "../../models/menuTabs"
 import { MenuItemList } from "../../primitives/MenuItemList"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 import { textOn } from "../../models/layoutStyle"
 
 // Grande carte à onglets : barre d'onglets (sections) + produits de l'onglet actif. Compact pour les
@@ -68,7 +67,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
 
   return (
     <div {...tr.attrs} style={{ padding: "6px 24px 16px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
       {body}
     </div>
   )

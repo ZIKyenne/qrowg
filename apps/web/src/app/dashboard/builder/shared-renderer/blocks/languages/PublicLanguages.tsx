@@ -1,7 +1,6 @@
 "use client"
 import { languagesViewModel } from "../../models/languages"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 
 export function PublicLanguages({ content, ctx }: PublicAdapterProps) {
   const SURF = publicCtx(ctx)
@@ -10,7 +9,7 @@ export function PublicLanguages({ content, ctx }: PublicAdapterProps) {
   const { TEXT, MUTED, G, FONT_B } = ctx
   return (
     <div style={{ padding: "8px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 9px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 9px", fontFamily: FONT_B }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 7 }}>
         {items.map((l, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 12px", background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 11 }}>

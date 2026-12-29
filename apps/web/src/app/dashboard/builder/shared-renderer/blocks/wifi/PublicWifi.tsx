@@ -17,7 +17,7 @@ export function WifiVue({ content: c, u }: { content: Record<string, any>; u: Un
   }
   const ligne = (etiquette: string, valeur: React.ReactNode) => (
     <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-      <span style={{ color: u.MUTED, fontSize: 12, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", fontFamily: u.FONT_B }}>{etiquette}</span>
+      <span style={{ color: u.MUTED, fontSize: 12, fontWeight: 700, letterSpacing: 0, fontFamily: u.FONT_B }}>{etiquette}</span>
       <span style={{ color: u.TEXT, fontSize: 18, fontWeight: 700, fontFamily: u.FONT_B, overflowWrap: "anywhere" }}>{valeur}</span>
     </div>
   )

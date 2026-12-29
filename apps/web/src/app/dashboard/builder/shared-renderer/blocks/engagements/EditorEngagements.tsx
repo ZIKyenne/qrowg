@@ -9,7 +9,7 @@ export function EditorEngagements({ content, ctx }: EditorAdapterProps) {
   const A = ctx.primary
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{title}</p>}
       <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
         {!visible ? <BlockEmptyState icon="✅" label="Ajoutez un engagement" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /> : items.map((eng, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: `${A}0d`, border: `1px solid ${A}26`, borderRadius: 10 }}>

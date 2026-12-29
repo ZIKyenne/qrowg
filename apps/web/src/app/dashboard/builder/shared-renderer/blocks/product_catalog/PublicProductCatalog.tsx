@@ -3,7 +3,6 @@ import { encreSur } from "../../../couleurLisible"
 import { productCatalogViewModel } from "../../models/productCatalog"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 import { ShoppingBag } from "lucide-react"
 
 export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
@@ -13,7 +12,7 @@ export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
   const { G, TEXT, MUTED, FONT_B, trackClick } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
       <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
         {items.map((p, i) => {
           // Lot v174 : un produit sans adresse reste publié — nom, photo, prix,

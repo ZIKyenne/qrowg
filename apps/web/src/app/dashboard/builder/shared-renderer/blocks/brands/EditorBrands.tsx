@@ -11,7 +11,7 @@ export function EditorBrands({ content, ctx }: EditorAdapterProps) {
   const { text, muted, surfaceStyle } = ctx
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 10px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{title}</p>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
         {items.map((b, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 20, padding: "5px 12px" }}>

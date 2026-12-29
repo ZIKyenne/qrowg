@@ -21,7 +21,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
         display: "inline-flex", alignItems: "center", gap: Math.round(8 * u.scale), maxWidth: "100%",
       }}>
         {c.emoji && <span style={{ fontSize: Math.round(16 * u.scale) }}>{c.emoji}</span>}
-        <span style={{ fontSize: Math.round(14 * u.scale), fontWeight: 800, letterSpacing: 1, textTransform: "uppercase", fontFamily: u.FONT_D }}>{c.text}</span>
+        <span style={{ fontSize: Math.round(14 * u.scale), fontWeight: 800, letterSpacing: 0, fontFamily: u.FONT_D }}>{c.text}</span>
       </div>
     </div>
   )

@@ -15,7 +15,7 @@ export function EditorPortfolioWork({ content, ctx }: EditorAdapterProps) {
   if (!visible) return <div style={{ padding: "10px 16px", ...surfaceStyle }}><BlockEmptyState icon="📂" label="Ajoutez une réalisation" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /></div>
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
-      {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px" }}>{title}</p>}
+      {title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px" }}>{title}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {items.map((w, i) => (
           <div key={i} style={{ borderRadius: 10, overflow: "hidden", background: SURF.FILL, border: `1px solid ${SURF.LINE}` }}>

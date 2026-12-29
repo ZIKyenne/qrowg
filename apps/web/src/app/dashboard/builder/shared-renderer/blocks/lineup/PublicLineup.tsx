@@ -2,7 +2,6 @@
 import { encreSur } from "../../../couleurLisible"
 import { lineupViewModel } from "../../models/lineup"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 
 export function PublicLineup({ content, ctx }: PublicAdapterProps) {
   const SURF = publicCtx(ctx)
@@ -12,7 +11,7 @@ export function PublicLineup({ content, ctx }: PublicAdapterProps) {
   const A = ctx.G
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(title) }}>{title}</h2>}
+      {title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px", fontFamily: FONT_B }}>{title}</h2>}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((a, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, background: a.headliner === "yes" ? `${A}1a` : SURF.FILL, border: `1.5px solid ${a.headliner === "yes" ? `${A}66` : SURF.LINE}`, borderRadius: 13, padding: "12px 15px" }}>

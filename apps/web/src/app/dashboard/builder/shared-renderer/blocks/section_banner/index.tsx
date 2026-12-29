@@ -19,11 +19,11 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
   const points = <div aria-hidden style={{ display: "flex", gap: sz(u, 3) }}>{[0, 1, 2].map(i => <div key={i} style={{ width: sz(u, 4), height: sz(u, 4), borderRadius: "50%", background: col }} />)}</div>
   return (
     <div style={{ padding: `${sz(u, 12)}px ${sz(u, 24)}px`, fontFamily: u.FONT_B }}>
-      {s.style === "lines" && <div style={{ display: "flex", alignItems: "center", gap: sz(u, 12) }}>{filet("gauche")}<span style={{ color: col, fontSize: sz(u, 13), fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", whiteSpace: "nowrap", fontFamily: u.FONT_B }}>{s.titre}</span>{filet("droite")}</div>}
+      {s.style === "lines" && <div style={{ display: "flex", alignItems: "center", gap: sz(u, 12) }}>{filet("gauche")}<span style={{ color: col, fontSize: sz(u, 13), fontWeight: 700, letterSpacing: 0, whiteSpace: "nowrap", fontFamily: u.FONT_B }}>{s.titre}</span>{filet("droite")}</div>}
       {s.style === "dots" && <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 9) }}>{points}<span style={{ color: col, fontSize: sz(u, 13), fontWeight: 700, letterSpacing: 3, fontFamily: u.FONT_B }}>{s.titre}</span>{points}</div>}
-      {s.style === "gradient" && <div style={{ background: `linear-gradient(90deg,${col}15,${col}08)`, borderRadius: 9, padding: `${sz(u, 11)}px ${sz(u, 16)}px`, textAlign: "center" }}><span style={{ color: col, fontSize: sz(u, 14), fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", fontFamily: u.FONT_B }}>{s.titre}</span></div>}
-      {s.style === "minimal" && <p style={{ color: col, fontSize: sz(u, 14), fontWeight: 700, letterSpacing: 4, textTransform: "uppercase", textAlign: "center", margin: 0, fontFamily: u.FONT_B }}>{s.titre}</p>}
-      {s.style === "badge" && <div style={{ textAlign: "center" }}><span style={{ background: `${col}18`, border: `1px solid ${col}35`, borderRadius: 20, padding: `${sz(u, 7)}px ${sz(u, 19)}px`, color: col, fontSize: sz(u, 13), fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", fontFamily: u.FONT_B }}>{s.titre}</span></div>}
+      {s.style === "gradient" && <div style={{ background: `linear-gradient(90deg,${col}15,${col}08)`, borderRadius: 9, padding: `${sz(u, 11)}px ${sz(u, 16)}px`, textAlign: "center" }}><span style={{ color: col, fontSize: sz(u, 14), fontWeight: 700, letterSpacing: 0, fontFamily: u.FONT_B }}>{s.titre}</span></div>}
+      {s.style === "minimal" && <p style={{ color: col, fontSize: sz(u, 14), fontWeight: 700, letterSpacing: 0, textAlign: "center", margin: 0, fontFamily: u.FONT_B }}>{s.titre}</p>}
+      {s.style === "badge" && <div style={{ textAlign: "center" }}><span style={{ background: `${col}18`, border: `1px solid ${col}35`, borderRadius: 20, padding: `${sz(u, 7)}px ${sz(u, 19)}px`, color: col, fontSize: sz(u, 13), fontWeight: 700, letterSpacing: 0, fontFamily: u.FONT_B }}>{s.titre}</span></div>}
     </div>
   )
 }

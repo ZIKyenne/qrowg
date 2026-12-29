@@ -3,7 +3,6 @@
 // sinon grille de cartes. N'importe AUCUN symbole éditeur.
 import { valuesViewModel } from "../../models/values"
 import type { PublicAdapterProps } from "../../renderTypes"
-import { surTitreLong } from "../../surTitre"
 import { IconeTrait } from "../../views/IconeTrait"
 
 export function PublicValues({ content, ctx }: PublicAdapterProps) {
@@ -12,7 +11,7 @@ export function PublicValues({ content, ctx }: PublicAdapterProps) {
   const { G, TEXT, MUTED, FONT_B } = ctx
   return (
     <div style={{ padding: "10px 24px 14px" }}>
-      {vm.title && <h2 style={{ color: MUTED, fontSize: 11, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px", fontFamily: FONT_B, ...surTitreLong(vm.title) }}>{vm.title}</h2>}
+      {vm.title && <h2 style={{ color: MUTED, fontSize: 14, fontWeight: 600, letterSpacing: 0, margin: "0 0 12px", fontFamily: FONT_B }}>{vm.title}</h2>}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9 }}>
         {vm.items.map((v, i) => (
           <div key={i} style={{ background: `${G}08`, border: `1px solid ${G}15`, borderRadius: 13, padding: "14px 11px", textAlign: "center", gridColumn: vm.items.length % 2 && i === vm.items.length - 1 ? "1 / -1" : undefined }}>
