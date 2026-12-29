@@ -18,7 +18,7 @@ export const IDENTITY_PRESETS: { key: string; label: string; emoji: string; bloc
   {
     key: "artiste", label: "Artiste / Musicien", emoji: "🎤",
     blocks: [
-      { type: "profile", content: { name: "Nom d'artiste", tagline: "Artiste & Producteur", badge: "Disponible booking" } },
+      { type: "profile", content: { name: "Nom d'artiste", tagline: "Artiste & Producteur", badge: "Disponible pour des dates" } },
       { type: "cover_banner", content: { banner_type: "gradient", grad_preset: "violet", overlay_gradient: "bottom", animation: "gradient_flow", cover_title: "En tournée 2025" } },
       { type: "bio", content: { text: "Je crée des univers sonores qui font vibrer. Écoutez, ressentez, partagez.", align: "center" } },
       { type: "business_stats", content: { stat1_icon: "", stat1_value: "120k", stat1_label: "Écoutes", stat2_icon: "", stat2_value: "45", stat2_label: "Concerts", stat3_icon: "", stat3_value: "12k", stat3_label: "Abonnés" } },
@@ -104,7 +104,7 @@ export const MEDIA_PRESETS: { key: string; label: string; emoji: string; blocks:
     blocks: [
       { type: "youtube_gallery", content: { title: "Mes clips" } },
       { type: "gallery", content: { title: "En concert" } },
-      { type: "pdf_viewer", content: { title: "Press kit" } },
+      { type: "pdf_viewer", content: { title: "Dossier de presse" } },
     ],
   },
   {
@@ -246,8 +246,8 @@ export const ACTION_PRESETS: { key: string; label: string; emoji: string; blocks
     key: "artiste", label: "Artiste / Musicien", emoji: "🎤",
     blocks: [
       { type: "cta_button", content: { label: "Écouter sur Spotify", icon: "", style: "gold" } },
-      { type: "booking_button", content: { label: "Booking / me contacter", platform: "Adresse personnalisée" } },
-      { type: "download_file", content: { label: "Télécharger le press kit", type_doc: "Brochure" } },
+      { type: "booking_button", content: { label: "Réserver une date", platform: "Adresse personnalisée" } },
+      { type: "download_file", content: { label: "Télécharger le dossier de presse", type_doc: "Brochure" } },
       { type: "cta_button", content: { label: "Mes prochaines dates", icon: "", style: "outline" } },
     ],
   },

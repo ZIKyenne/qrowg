@@ -1536,7 +1536,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Réserver pour un événement" },
       { key: "description", label: "Description", type: "text", placeholder: "DJ set, concert, festival..." },
-      { key: "email_dest", label: "E-mail de contact booking", type: "text", placeholder: "booking@monagence.com" },
+      { key: "email_dest", label: "E-mail pour les demandes de dates", type: "text", placeholder: "booking@monagence.com" },
       { key: "button_label", label: "Bouton", type: "text", placeholder: "Envoyer ma demande" },
     ],
   },
