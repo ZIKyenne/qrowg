@@ -171,12 +171,12 @@ export default function ExamplesPage() {
                   <Icone nom={t.emoji} taille={18} />
                   <div style={{ minWidth: 0 }}>
                     <h2 id={`ex-${t.key}`} style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{t.label}</h2>
-                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{[libelleDuSecteur(t.key), `${t.blocks.length} blocs`].filter(Boolean).join(" · ")}</p>
+                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{libelleDuSecteur(t.key)}</p>
                   </div>
                 </div>
                 <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc.split(" — ")[0]}</p>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <Link href={`/examples/${t.key}`} className="ex-voir">Voir la page</Link>
+                  <Link href={`/examples/${t.key}`} className="ex-voir">Aperçu</Link>
                   <Link href={creerUrlModele(t.key, SECTEUR_PAR_MODELE[t.key])} className="ex-utiliser">Utiliser</Link>
                 </div>
               </article>

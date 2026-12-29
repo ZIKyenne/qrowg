@@ -1033,7 +1033,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>Vous ne trouvez pas votre support ?</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>L'éditeur libre part d'un format A4 : vous posez le QR où vous voulez.</span>
             </div>
-            <Button type="button" onClick={() => { setMode("studio"); ecrire("qrowg-print-mode", "studio"); openItem("i11") }} size="sm">Éditeur libre</Button>
+            <Button type="button" onClick={() => { setMode("studio"); ecrire("qrowg-print-mode", "studio"); openItem("i11") }} variant="secondary" size="sm">Éditeur libre</Button>
           </div>
         </div>
       </div>

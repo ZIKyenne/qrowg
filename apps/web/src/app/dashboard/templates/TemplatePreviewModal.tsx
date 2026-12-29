@@ -393,7 +393,7 @@ export default function TemplatePreviewModal({
             {!canUse && blocks.length > 3 && (
               <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", marginTop: 5, background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 8 }}>
                 <Lock size={11} color={template.color} />
-                <span style={{ color: MUTED, fontSize: 11, fontWeight: 500, flex: 1 }}>+{blocks.length - 3} blocs reserves au plan superieur</span>
+                <span style={{ color: MUTED, fontSize: 11, fontWeight: 500, flex: 1 }}>+{blocks.length - 3} blocs réservés à une formule supérieure</span>
               </div>
             )}
           </div>

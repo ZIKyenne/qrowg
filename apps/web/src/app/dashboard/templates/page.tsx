@@ -326,7 +326,7 @@ export default function TemplatesPage() {
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{ padding: "22px 20px 0", maxWidth: LARGEUR_COLONNE, margin: "0 auto" }}>
         <PageHeader
-          title={fromEntry ? "Vos modèles sont prêts" : "Choisissez votre secteur"}
+          title={fromEntry ? "Vos modèles sont prêts" : "Choisissez un modèle"}
           gap={14}
           // Le titre de la galerie lisait la serif du produit (Lora) au-dessus
           // d'une interface composée en Inter. Ce variant n'échange QUE la
