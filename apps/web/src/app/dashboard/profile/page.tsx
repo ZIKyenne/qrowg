@@ -459,7 +459,7 @@ export default function ProfilePage() {
     // La règle du sous-domaine, noms réservés compris (le même nom sert nom.qrowg.com, v415).
     const verdict = verifierNom(clean2)
     if (!verdict.ok) { setUsernameStatus("invalid"); setUsernameMsg(verdict.raison); return }
-    setUsernameStatus("checking"); setUsernameMsg("Verification...")
+    setUsernameStatus("checking"); setUsernameMsg("Vérification…")
     usernameTimer.current = setTimeout(async () => {
       // Passe par le serveur : la version d'avant lisait la table `profiles`
       // avec la clé publique, ce qui obligeait à la laisser ouverte en lecture

@@ -1410,7 +1410,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div style={{ padding: "10px 8px 10px 10px", borderBottom: "1px solid rgba(255,255,255,0.04)", flexShrink: 0 }}>
                 <div style={{ position: "relative", marginRight: isMobile ? 0 : 38 }}>
                   <Search size={isMobile ? 15 : 13} style={{ position: "absolute", left: isMobile ? 12 : 10, top: "50%", transform: "translateY(-50%)", color: MUTED }} />
-                  <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un bloc..."
+                  <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un bloc"
                     style={{ width: "100%", height: isMobile ? 46 : 36, background: "var(--field)", border: "1px solid var(--line)", borderRadius: isMobile ? 11 : 9, padding: isMobile ? "0 34px 0 36px" : "0 28px 0 28px", color: "var(--ink)", fontSize: isMobile ? 15 : 12.5, outline: "none", boxSizing: "border-box" }}
                     onFocus={e => { e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"; setBlockSearchFocus(true) }}
                     onBlur={e => { e.target.style.borderColor = "var(--line)"; setBlockSearchFocus(false) }} />

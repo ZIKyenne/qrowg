@@ -208,7 +208,7 @@ export default function ContactPage() {
                         color:form.subject?INK:"rgba(138,132,120,0.45)",
                         fontSize:14,fontFamily:"DM Sans,sans-serif",outline:"none",cursor:"pointer",
                       }}>
-                        <option value="" disabled>Choisir un sujet...</option>
+                        <option value="" disabled>Choisir un sujet</option>
                         {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                       {errors.subject && <span style={{color:ERR,fontSize:13}}>{errors.subject}</span>}

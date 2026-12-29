@@ -332,7 +332,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             </div>
             <button type="button" onClick={doExport} disabled={exporting || selected.size === 0} className="da-btn-primary da-btn-primary--sm">
               {exporting
-                ? <><Loader size={14} style={{ animation: "mo-spin 0.8s linear infinite" }} /> <span>Export...</span></>
+                ? <><Loader size={14} style={{ animation: "mo-spin 0.8s linear infinite" }} /> <span>Export en cours…</span></>
                 : <><Download className="da-ic da-ic-dl" size={14} /> <span>Télécharger</span></>
               }
             </button>
