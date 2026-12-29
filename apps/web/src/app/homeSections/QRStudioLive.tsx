@@ -65,7 +65,7 @@ export function QRStudioLive() {
           color: "#F5F0E8", fontWeight: 700, margin: "0 auto 20px",
           lineHeight: 1.1, maxWidth: "var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Un QR code{" "}à votre image.
+          Un QR code à votre image
         </h2>
         <p style={{ color: "var(--texte-discret)", fontSize: 16, maxWidth: "var(--mesure-texte)", margin: "0 auto", lineHeight: 1.7 }}>
           Couleur, forme des modules : personnalisez, l'aperçu se met à jour en direct. Et c'est un vrai QR — scannez-le.
@@ -98,7 +98,7 @@ export function QRStudioLive() {
               ))}
             </div>
           </div>
-          <ButtonLink href="/generateur-qr-code" className="qrl-cta" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Créer mon QR code</ButtonLink>
+          <ButtonLink href="/generateur-qr-code" className="qrl-cta" variant="secondary" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Créer mon QR code</ButtonLink>
         </div>
 
         {/* Aperçu live — au téléphone, en premier : on voit ce que les réglages changent (v988). */}

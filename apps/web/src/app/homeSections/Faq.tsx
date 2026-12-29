@@ -43,7 +43,7 @@ export function FAQSection() {
         <h2 id="faq-title" style={{ fontFamily: "var(--police-titre)",
           fontSize:"clamp(28px,3.4vw,44px)", color:"#F5F0E8", fontWeight:700,
           margin:"0 auto 16px", lineHeight:1.1, letterSpacing: "var(--approche-titre)" }}>
-          Les questions{" "}les plus fréquentes.
+          Questions fréquentes
         </h2>
         <p style={{ color:"var(--texte-discret)", fontSize:16, lineHeight:1.65, margin:0 }}>
           Une question sans réponse ? Écrivez-nous, on est là.

@@ -346,7 +346,7 @@ export default function HomeClient() {
               margin:"0 0 16px", lineHeight:1.12,
               letterSpacing: "var(--approche-titre)",
             }}>
-              Votre page en ligne en quelques minutes.
+              Votre page en ligne en quelques minutes
             </h2>
 
             <p style={{

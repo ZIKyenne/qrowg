@@ -160,11 +160,11 @@ export function UseCasesSection() {
           margin: "0 auto 16px", lineHeight: 1.1,
           maxWidth: "var(--mesure-titre)", letterSpacing: "var(--approche-titre)",
         }}>
-          Fait pour votre métier.
+          Fait pour votre métier
         </h2>
         <p style={{ color: "var(--texte-discret)", fontSize: 16,
           maxWidth: "var(--mesure-texte)", margin: "0 auto", lineHeight: 1.65 }}>
-          Sélectionnez votre activité et voyez exactement ce que QRowg peut faire pour vous.
+          Les blocs prévus pour votre activité.
         </p>
       </div>
 
@@ -184,17 +184,18 @@ export function UseCasesSection() {
               aria-label={uc_item.label}
               className="uc-tab"
               style={{
-                color: active === i ? "#080808" : "rgba(245,240,232,0.65)",
+                color: active === i ? "var(--ink)" : "rgba(245,240,232,0.65)",
                 // L'onglet, la carte et son étiquette appartiennent au PRODUIT.
                 // Ils prenaient la couleur du métier sélectionné : orange pour
                 // Restaurant, violet pour Artiste, rose pour Événement… Six
                 // teintes étrangères à la charte, et le site changeait d'identité
                 // à chaque clic. La maquette du téléphone, elle, GARDE la couleur
                 // du métier : c'est l'aperçu de SA page, et c'est vrai.
-                borderColor: active === i ? "var(--accent)" : "rgba(255,255,255,0.1)",
+                borderColor: active === i ? "var(--line-strong)" : "rgba(255,255,255,0.1)",
                 background: active === i
-                  ? "var(--accent)"
+                  ? "var(--surface-2)"
                   : "rgba(255,255,255,0.02)",
+                boxShadow: active === i ? "inset 0 -2px 0 var(--accent)" : "none",
                 fontFamily: "inherit",
               }}
             >
@@ -236,7 +237,6 @@ export function UseCasesSection() {
                 fontSize: 24,
               }}><Icone nom={uc.icon} taille={19} /></div>
               <div>
-                <p style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, margin: "0 0 4px" }}>{uc.label}</p>
                 <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700,
                   margin: 0, lineHeight: 1.3 }}>{uc.title}</h3>
               </div>
@@ -251,7 +251,7 @@ export function UseCasesSection() {
               background: "color-mix(in srgb, var(--accent) 32%, transparent)",
             }} />
 
-            <ButtonLink href={MODELE_DU_CAS[uc.id] ? creerUrlModele(MODELE_DU_CAS[uc.id], uc.label) : creerUrl(USAGE_DU_CAS[uc.id])} size="sm" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>{uc.cta}</ButtonLink>
+            <ButtonLink href={MODELE_DU_CAS[uc.id] ? creerUrlModele(MODELE_DU_CAS[uc.id], uc.label) : creerUrl(USAGE_DU_CAS[uc.id])} size="sm" variant="secondary" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>{uc.cta}</ButtonLink>
           </div>
 
           {/* Grille de blocs droite */}

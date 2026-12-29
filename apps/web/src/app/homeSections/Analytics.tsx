@@ -234,7 +234,7 @@ export function AnalyticsSection() {
               letterSpacing: "var(--approche-titre)",
             }}>
               Comprenez ce qui se passe{" "}
-              après chaque scan.
+              après chaque scan
             </h2>
             <p style={{ color: "var(--texte-discret)", fontSize: 15,
               lineHeight: 1.75, marginBottom: 36, maxWidth: "var(--mesure-texte)" }}>

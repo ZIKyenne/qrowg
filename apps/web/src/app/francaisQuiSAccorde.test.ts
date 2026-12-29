@@ -94,7 +94,7 @@ describe("Q19 — le produit vouvoie, d'un bout à l'autre", () => {
     // l'utilisateur qui écrit à un proche. Ce qui était fautif, ce sont les
     // accents manquants.
     const profil = lire("dashboard/profile/page.tsx")
-    expect(profil).toContain("Crée ta première page gratuitement")
+    expect(profil).toContain("Tu peux créer la tienne gratuitement") // v992 : recommandation simple, accents gardés
     expect(profil, "« Cree ta premiere » est revenu").not.toContain("Cree ta premiere")
   })
 })

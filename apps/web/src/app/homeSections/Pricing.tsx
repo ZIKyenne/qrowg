@@ -233,16 +233,16 @@ export function PricingSection() {
                 margin:"0 0 4px",
               }}>{plan.name}</p>
               <p style={{ color:"var(--texte-discret)", fontSize:12,
-                margin:"0 0 20px", lineHeight:1.4 }}>{plan.tagline}</p>
+                margin:"0 0 20px", lineHeight:1.4, minHeight:"2.8em" }}>{plan.tagline}</p>
 
               {/* Prix */}
               <div style={{ marginBottom:24 }}>
                 <div style={{ display:"flex", alignItems:"baseline", gap:4 }}>
+                  {/* v993 : même écriture que la page Tarifs — « 12,90 € » d'un bloc, sans
+                      empattement ni petit « € » doré à part. */}
                   <span style={{
-                    fontFamily: "var(--police-titre)",
-                    color:"#F5F0E8", fontSize:48, fontWeight:700, lineHeight:1,
-                  }}>{annual ? plan.priceAnnual : plan.priceMonthly}</span>
-                  <span style={{ color:"rgba(201,168,76,0.7)", fontSize:15, fontWeight:600 }}>€</span>
+                    color:"#F5F0E8", fontSize:40, fontWeight:700, lineHeight:1, letterSpacing:"-.02em",
+                  }}>{annual ? plan.priceAnnual : plan.priceMonthly} €</span>
                   {!plan.isFree && (
                     <span style={{ color:"var(--texte-discret)", fontSize:13, marginLeft:2 }}>/ mois</span>
                   )}
