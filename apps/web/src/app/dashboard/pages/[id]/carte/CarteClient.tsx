@@ -21,7 +21,7 @@
 
 import { prixAffiche } from "@/lib/prixAffiche"
 import { useMemo, useRef, useState } from "react"
-import { Search, Plus, Pencil, Trash2, ArrowUpRight } from "lucide-react"
+import { Search, Plus, Pencil, Trash2 } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -332,8 +332,10 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {/* Photo, badges, deux prix, prix barré : ce bloc se compose dans l'éditeur. */}
                 {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
                 {!q && r.edition === false && mode !== "allergenes" && (
-                  <div style={{ padding: "6px 12px 12px", borderTop: "1px solid var(--line)" }}>
-                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Modifier cette rubrique dans l&apos;éditeur <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  <div style={{ padding: "10px 16px 12px", borderTop: "1px solid var(--line)" }}>
+                    {/* v1135 : la raison, avant le lien — sans elle, rien ne disait pourquoi cette rubrique-ci n'a pas « Ajouter un produit ». */}
+                    <p style={{ margin: "0 0 2px", color: MUTED, fontSize: 13, lineHeight: 1.45 }}>Rubrique avec photos ou badges : elle se modifie dans l&apos;éditeur.</p>
+                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Ouvrir l&apos;éditeur</a>
                   </div>
                 )}
               </section>
