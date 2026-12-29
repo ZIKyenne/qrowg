@@ -120,7 +120,7 @@ export default function TesteurPage() {
           </ol>
         </section>
 
-        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.1), transparent 60%), rgba(255,255,255,0.02)" }}>
+        <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)" }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>Un code qu&apos;on peut corriger après impression</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "14px auto 0", maxWidth: 620, textAlign: "center" }}>
             La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez — un menu qui change, une offre qui se termine, un numéro qui bouge.

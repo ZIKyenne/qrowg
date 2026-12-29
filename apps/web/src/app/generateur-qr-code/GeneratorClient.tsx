@@ -222,6 +222,8 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           .gen-grid{grid-template-columns:1fr 380px !important;align-items:start}
           .gen-aside{position:sticky;top:16px}
           .gen-main{display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:4px}
+          /* Une carte en overflow:hidden rétrécissait dans cette colonne et coupait son bas (« Avancé ») au lieu de défiler. */
+          .gen-main > *{flex-shrink:0}
         }
         /* Téléphone (revue du 9 septembre, parcours mobile) : contenu → aperçu + PNG/SVG → réglages.
            L'action principale arrive juste après la saisie, pas après trois écrans de réglages. */

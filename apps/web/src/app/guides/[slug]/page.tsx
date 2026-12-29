@@ -146,7 +146,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </article>
 
         {/* CTA */}
-        <div style={{ ...cardCss, textAlign: "center", padding: "28px 20px", marginTop: 36, background: "radial-gradient(120% 90% at 50% 0%, rgba(201,168,76,0.1), transparent 60%), rgba(255,255,255,0.02)" }}>
+        <div style={{ ...cardCss, textAlign: "center", padding: "28px 20px", marginTop: 36, background: "rgba(255,255,255,0.02)" }}>
           <ButtonLink href={ctaHref}>{g.cta} →</ButtonLink>
         </div>
 
