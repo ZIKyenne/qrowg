@@ -38,7 +38,7 @@ const STATUSES: { key: string; label: string; color: string }[] = [
 
 const TYPE_LABELS: Record<string, string> = {
   contact: "Contact", quote: "Devis", reservation: "Réservation", booking: "Réservation événement",
-  register: "Inscription", rsvp: "RSVP", form: "Message",
+  register: "Inscription", rsvp: "Réponse à une invitation", form: "Message",
   serveur: "Appel en salle",
 }
 

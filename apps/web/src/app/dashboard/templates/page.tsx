@@ -845,7 +845,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {/* Nom */}
         <div style={{ marginBottom: 14 }}>
           <Reglage nom="Nom affiché sur la page" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={name} onChange={e => setName(e.target.value)} placeholder="Ex. : Le Comptoir" autoComplete="organization" style={inputStyle} autoFocus />}</Reglage>
-          {!nameValid && name.length > 0 && <p style={{ color: "#F87171", fontSize: 11, margin: "4px 0 0" }}>Le nom doit faire 2 a 80 caracteres.</p>}
+          {!nameValid && name.length > 0 && <p style={{ color: "#F87171", fontSize: 11, margin: "4px 0 0" }}>Le nom doit faire de 2 à 80 caractères.</p>}
         </div>
 
         {/* Adresse de la page (« slug ») — masquée sans compte : elle se choisit au moment de publier. */}

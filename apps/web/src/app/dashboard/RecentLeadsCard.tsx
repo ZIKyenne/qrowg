@@ -12,11 +12,7 @@ type Lead = { id: string; type: string; name: string | null; message: string | n
 
 const TYPE_LABELS: Record<string, string> = {
   quote: "Devis", reservation: "Réservation", booking: "Réservation événement",
-  register: "Inscription", rsvp: "RSVP", form: "Message",
-}
-const TYPE_COLORS: Record<string, string> = {
-  quote: "#C9A84C", reservation: "#EF4444", booking: "#9146FF",
-  register: "#EC4899", rsvp: "var(--success)", form: "var(--action)",
+  register: "Inscription", rsvp: "Réponse à une invitation", form: "Message",
 }
 
 function ago(iso: string) {
@@ -62,11 +58,10 @@ export default function RecentLeadsCard({ place = "bas" }: { place?: "haut" | "b
       </div>
       <div>
         {leads.map((l, i) => {
-          const tc = TYPE_COLORS[l.type] || "#C9A84C"
           return (
             <Link key={l.id} href="/dashboard/leads" style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 20px", borderBottom: i < leads.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none", textDecoration: "none" }}>
-              {!l.is_read && <span style={{ width: 7, height: 7, borderRadius: "50%", background: tc, flexShrink: 0 }} />}
-              <span style={{ background: `color-mix(in srgb, ${tc} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${tc} 30%, transparent)`, borderRadius: 20, padding: "2px 9px", color: tc, fontSize: 11.5, fontWeight: 700, flexShrink: 0 }}>{TYPE_LABELS[l.type] || l.type}</span>
+              {!l.is_read && <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />}
+              <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: "2px 9px", color: "var(--muted)", fontSize: 11.5, fontWeight: 600, flexShrink: 0 }}>{TYPE_LABELS[l.type] || l.type}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: l.is_read ? 500 : 700, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.name || l.message || "Nouveau message"}</p>
               </div>

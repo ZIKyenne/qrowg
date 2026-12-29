@@ -1349,7 +1349,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   rsvp: {
-    label: "RSVP", description: "Confirmation de présence",
+    label: "Confirmation de présence", description: "Les invités répondent oui ou non",
     icon: "✉️", color: "#EC4899", category: "event",
     defaultContent: { title: "Serez-vous présent ?", yes_label: "Oui, je viens", maybe_label: "Peut-être", no_label: "Non" },
     fields: [
