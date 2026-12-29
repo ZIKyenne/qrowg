@@ -444,7 +444,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   services_list: {
     label: "Liste de services", description: "Vos services en quelques lignes",
-    icon: "⚙️", color: "#7B61FF", category: "commerce",
+    icon: "📋", color: "#7B61FF", category: "commerce",
     defaultContent: { title: "Mes services", s1_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Mes services" },
@@ -833,7 +833,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   packs: {
     label: "Packs / Formules", description: "Vente de packs de services",
-    icon: "🚀", color: "#F97316", category: "commerce",
+    icon: "📦", color: "#F97316", category: "commerce",
     defaultContent: { title: "Nos packs" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Nos packs" },
@@ -1098,7 +1098,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   // ── Nouveaux blocs Mise en page ───────────────────────────────────────────
   qr_code_block: {
     label: "Bloc QR Code", description: "Affiche le QR code de la page",
-    icon: "⬛", color: "#C9A84C", category: "layout",
+    icon: "🔳", color: "#C9A84C", category: "layout",
     defaultContent: { size: "md", label: "Scannez-moi", show_url: "yes" },
     fields: [
       { key: "size", label: "Taille", type: "select", options: ["sm", "md", "lg"] },
@@ -1108,7 +1108,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   hero_banner: {
     label: "Grande bannière", description: "Grande bannière d'ouverture",
-    icon: "🚀", color: "#C9A84C", category: "layout",
+    icon: "🖼️", color: "#C9A84C", category: "layout",
     defaultContent: { title: "", subtitle: "", cta_label: "" },
     fields: [
       { key: "bg_image", label: "Image de fond", type: "image" },
@@ -1209,7 +1209,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   accordion_block: {
     label: "Accordéon", description: "Sections repliables pour longues pages",
-    icon: "🪗", color: "#C9A84C", category: "layout",
+    icon: "🔽", color: "#C9A84C", category: "layout",
     defaultContent: { title: "En savoir plus" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "En savoir plus" },
@@ -1275,7 +1275,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   event_guests: {
     label: "Invités / Artistes", description: "Présentation des intervenants",
-    icon: "🌟", color: "#EC4899", category: "event",
+    icon: "👥", color: "#EC4899", category: "event",
     defaultContent: { title: "Nos invités" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Nos invités" },
@@ -1727,7 +1727,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   scan_counter: {
     label: "Grand chiffre", description: "Un chiffre mis en avant",
-    icon: "📱", color: "#38BDF8", category: "info",
+    icon: "📈", color: "#38BDF8", category: "info",
     defaultContent: { label: "scans ce mois", emoji: "" },
     fields: [
       { key: "emoji", label: "Icône", type: "text", placeholder: "📱" },
@@ -2442,7 +2442,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   journey: {
     label: "Parcours", description: "Chiffres clés et faits marquants",
-    icon: "🚀", color: "#C9A84C", category: "identity",
+    icon: "📅", color: "#C9A84C", category: "identity",
     defaultContent: { title: "Mon parcours" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Mon parcours" },
@@ -2636,7 +2636,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   banner_strip: {
     label: "Bande d'annonce", description: "Un message court sur toute la largeur",
-    icon: "🎗️", color: "#C9A84C", category: "freeform",
+    icon: "📢", color: "#C9A84C", category: "freeform",
     defaultContent: { style: "Plein", radius: "Doux", edge: "Marges" },
     fields: [
       { key: "emoji", label: "Icône", type: "text", placeholder: "🚚" },
@@ -2709,7 +2709,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   free_grid: {
     label: "Grille libre", description: "De 1 à 3 colonnes de cases, tout est optionnel",
-    icon: "🔳", color: "#C9A84C", category: "freeform",
+    icon: "⊞", color: "#C9A84C", category: "freeform",
     defaultContent: { columns: "2", cell_style: "Carte", align: "Centre", pad: "Compact", bg_type: "Aucun" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Nos spécialités" },
@@ -2762,7 +2762,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   columns_text: {
     label: "Colonnes de texte", description: "Deux ou trois colonnes courtes côte à côte",
-    icon: "🧾", color: "#C9A84C", category: "freeform",
+    icon: "📰", color: "#C9A84C", category: "freeform",
     defaultContent: { columns: "2", align: "Gauche", divider: "Non", pad: "Compact", bg_type: "Aucun" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Infos pratiques" },
@@ -2784,7 +2784,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   image_mosaic: {
     label: "Mosaïque d'images", description: "Une grande photo et quatre petites",
-    icon: "🧩", color: "#C9A84C", category: "freeform",
+    icon: "⊞", color: "#C9A84C", category: "freeform",
     defaultContent: { layout: "Grande à gauche", pad: "Compact", bg_type: "Aucun" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "En images" },
@@ -2867,7 +2867,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   decor_line: {
     label: "Ligne décorative", description: "Un filet fin, avec un mot ou un emoji au centre",
-    icon: "✧", color: "#C9A84C", category: "freeform",
+    icon: "━", color: "#C9A84C", category: "freeform",
     defaultContent: { line_style: "Dégradé", width: "70", thickness: "1", space: "14" },
     fields: [
       { key: "center", label: "Au centre", type: "text", placeholder: "✦", hint: "Un emoji, ou un mot court qui s'affichera en majuscules." },
@@ -3170,7 +3170,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   stat_hero: {
     label: "Chiffre en grand", description: "Un seul chiffre, mis en scène",
-    icon: "💯", color: "#C9A84C", category: "freeform",
+    icon: "📈", color: "#C9A84C", category: "freeform",
     defaultContent: { size: "58", align: "Centre", fill: "Uni", pad: "Normal", bg_type: "Carte" },
     fields: [
       { key: "eyebrow", label: "Sur-titre", type: "text", placeholder: "DEPUIS 2009" },
@@ -3264,7 +3264,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   progress_bars: {
     label: "Barres de progression", description: "Des jauges avec pourcentage",
-    icon: "📶", color: "#C9A84C", category: "freeform",
+    icon: "📊", color: "#C9A84C", category: "freeform",
     defaultContent: { thickness: "8", show_value: "Oui", pad: "Compact", bg_type: "Aucun" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Où en est le projet" },
