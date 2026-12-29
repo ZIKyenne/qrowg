@@ -475,7 +475,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   },
   gallery: {
     label: "Galerie photos", description: "Grille de 2 à 6 photos",
-    icon: "🎨", color: "#A78BFA", category: "media",
+    icon: "📸", color: "#A78BFA", category: "media",
     defaultContent: { columns: "3", layout: "grid" },
     fields: [
       { key: "title", label: "Titre (optionnel)", type: "text", placeholder: "Ma galerie" },
