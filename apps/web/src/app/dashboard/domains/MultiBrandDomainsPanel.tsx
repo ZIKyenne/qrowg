@@ -117,13 +117,13 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               )}
               {!isPrimary && rec.verified && hasPrimary && (
                 <span style={{ background:"rgba(56,189,248,0.1)", border:"1px solid rgba(56,189,248,0.2)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--action)", fontWeight:600 }}>
-                  → 301 vers principal
+                  Renvoie vers le principal
                 </span>
               )}
               <StatusBadge status={rec.vercel_status} verified={rec.verified}/>
             </div>
             <p style={{ color:MUTED, fontSize:11, margin:0 }}>
-              → {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · {dateLisible(rec.created_at, { day: "2-digit", month: "2-digit", year: "numeric" })}
+              Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · {dateLisible(rec.created_at, { day: "2-digit", month: "2-digit", year: "numeric" })}
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               Domaines secondaires ({secondary.length})
             </p>
             {primary && (
-              <span style={{ color:G, fontSize:11.5 }}>301 → {primary.domain}</span>
+              <span style={{ color:G, fontSize:11.5 }}>Renvoient vers {primary.domain}</span>
             )}
           </div>
           <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
