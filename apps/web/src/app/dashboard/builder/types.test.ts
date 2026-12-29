@@ -518,9 +518,12 @@ describe("directionsLink", () => {
 
 describe("ctaButtonStyle", () => {
   const opt = { G: "#C9A84C", accent: "#39FF8F", text: "#F5F0E8" }
-  it("gold : ombre dorée, pas de classe", () => {
+  it("gold : aplat de la couleur du thème, sans lueur ni dégradé, encre lisible", () => {
     const r = ctaButtonStyle("gold", opt)
-    expect(String(r.style.boxShadow)).toContain("#C9A84C")
+    expect(r.style.background).toBe("#C9A84C")
+    expect(r.style.boxShadow).toBeUndefined()
+    expect(r.style.color).toBe("#0A0A0A")
+    expect(ctaButtonStyle("gold", { ...opt, G: "#1D3557" }).style.color).toBe("#FFFFFF")
     expect(r.className).toBeUndefined()
   })
   it("gradient : classe animée", () => {
@@ -533,7 +536,7 @@ describe("ctaButtonStyle", () => {
     expect(String(ctaButtonStyle("luxe", opt).style.border)).toContain("#C9A84C")
   })
   it("style inconnu -> gold", () => {
-    expect(ctaButtonStyle("inconnu", opt).style.color).toBe("#080808")
+    expect(ctaButtonStyle("inconnu", opt).style.background).toBe("#C9A84C")
   })
 })
 

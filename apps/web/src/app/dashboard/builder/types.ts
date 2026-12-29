@@ -1,4 +1,4 @@
-import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"; import { LIBELLES_D_OPTIONS_EN_PLUS } from "./libellesDOptions"
+import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"; import { LIBELLES_D_OPTIONS_EN_PLUS } from "./libellesDOptions"; import { encreSur } from "./couleurLisible"
 import { SCHEMA_ECRIT, SCHEMAS_ADMIS, schemaAdmis } from "@/lib/schemaDeLien"
 import { EMBED_HOTES } from "@/lib/hotesDeCadre.mjs"
 import { construireVCard, echapperVCard, separerNom } from "@/lib/vcard"
@@ -516,7 +516,7 @@ export const CTA_STYLE_OPTIONS = ["gold", "luxe", "neon", "glass", "gradient", "
 export function ctaButtonStyle(style: string | undefined, opt: { G: string; accent?: string; text?: string }): { style: Record<string, any>; className?: string } {
   const G = opt.G, acc = opt.accent || "#39FF8F", text = opt.text || "#F5F0E8"
   const map: Record<string, { style: Record<string, any>; className?: string }> = {
-    gold: { style: { background: `linear-gradient(90deg,${G},${G}cc)`, color: "#080808", border: "none", boxShadow: `0 4px 20px ${G}35` } },
+    gold: { style: { background: G, color: encreSur(G), border: "none" } },
     luxe: { style: { background: "#0b0b0f", color: G, border: `1.5px solid ${G}`, boxShadow: `inset 0 0 0 1px ${G}22, 0 4px 18px rgba(0,0,0,0.5)` } },
     neon: { style: { background: `${acc}12`, border: `1.5px solid ${acc}`, color: acc, boxShadow: `0 0 18px ${acc}40` } },
     glass: { style: { background: "rgba(255,255,255,0.08)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.2)", color: text } },
