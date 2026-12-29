@@ -162,7 +162,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
               <button key={m} type="button" data-mode-btn={m} aria-pressed={mode === m}
                 onClick={() => setModePersist(m)}
                 title={m === "simple" ? "L’essentiel pour aller vite" : "Tous les réglages"}
-                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 11.5, fontWeight: mode === m ? 800 : 600, background: mode === m ? "var(--accent)" : "transparent", color: mode === m ? "var(--ink-on-accent)" : "var(--muted)" }}>
+                style={{ minHeight: mobile ? 44 : 26, padding: "0 12px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 11.5, fontWeight: mode === m ? 800 : 600, background: mode === m ? "var(--surface-2)" : "transparent", boxShadow: mode === m ? "inset 0 -2px 0 var(--accent)" : "none", color: mode === m ? "var(--ink)" : "var(--muted)" }}>
                 {m === "simple" ? "Simple" : "Avancé"}
               </button>
             ))}
@@ -186,10 +186,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
         })}
       </div>
 
-      {/* AIDE DE SECTION (§6) */}
-      <p style={{ flexShrink: 0, margin: 0, padding: "0 12px 8px", fontSize: 11, color: MUTED }}>
-        {sections.find(s => s.id === activeSection)?.description}
-      </p>
+      {/* v991 : plus de phrase d'aide sous les onglets (« Textes, images, liens ») : le nom de l'onglet et les champs suffisent. */}
 
       {/* CORPS (scroll unique) */}
       <div data-testid="settings-body" style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: mobile ? "0 12px calc(env(safe-area-inset-bottom) + 20px)" : "0 12px 20px" }}>
