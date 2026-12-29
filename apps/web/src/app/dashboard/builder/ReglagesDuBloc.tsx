@@ -193,7 +193,7 @@ export function ReglagesDuBloc({
       {editTab === "effets" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <p style={secTitle}>Animations</p>
-          {sel("__anim", "À l'apparition (au scroll)", BLOCK_ANIM_OPTIONS, "Aucune")}
+          {sel("__anim", "Animation à l'apparition", BLOCK_ANIM_OPTIONS, "Aucune")}
           {bc.__anim && bc.__anim !== "Aucune" && sel("__anim_speed", "Vitesse d'apparition", BLOCK_ANIM_SPEED_OPTIONS, "Normal")}
           {sel("__hover", "Au survol", BLOCK_HOVER_OPTIONS, "Aucun")}
           {sel("__loop", "En boucle (emphase)", BLOCK_LOOP_OPTIONS, "Aucune")}
