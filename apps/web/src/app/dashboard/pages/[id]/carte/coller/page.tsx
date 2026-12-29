@@ -4,7 +4,7 @@ import { redirect, notFound } from "next/navigation"
 import type { Metadata } from "next"
 import ColleClient from "./ColleClient"
 
-export const metadata: Metadata = { title: "Coller ma carte - QRowg" }
+export const metadata: Metadata = { title: "Importer une carte - QRowg" }
 export const dynamic = "force-dynamic"
 
 // « Coller ma carte » : le texte d'une carte (PDF, Word, site, photo lue), lu

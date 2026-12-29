@@ -313,11 +313,11 @@ export default function DashboardClient({
       <div className="qd-stats" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
         {[
           {
-            icon: <QrCode size={15} strokeWidth={1.6} />, label: "Scans totaux",
+            icon: <QrCode size={15} strokeWidth={1.6} />, label: "Scans de vos QR",
             valeur: texteDeCompte(profile ? totalScans : null), precision: "Depuis le début",
           },
           {
-            icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues ce mois",
+            icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues de vos pages",
             valeur: texteDeCompte(monthViews), precision: precisionDesVues(getPlan(profile?.plan).limits.views, monthViews),
             spark: true,
           },

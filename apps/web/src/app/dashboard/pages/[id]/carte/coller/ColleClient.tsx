@@ -59,7 +59,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
 
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "16px 16px 140px" }}>
-      <PageHeader back={{ href: retour, label: "Ma carte" }} title="Coller ma carte"
+      <PageHeader back={{ href: retour, label: "Ma carte" }} title="Importer une carte"
         sub="Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le ici. QRowg reconnaît les sections, les produits et les prix." />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
