@@ -1052,7 +1052,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   sales_counter: {
-    label: "Compteur de ventes", description: "Preuve sociale en temps réel",
+    label: "Compteur de ventes", description: "Un nombre de ventes que vous indiquez",
     icon: "🔥", color: "#EF4444", category: "commerce",
     defaultContent: { label: "ventes", emoji: "" },
     fields: [
@@ -1060,7 +1060,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "count", label: "Nombre", type: "text", placeholder: "127" },
       { key: "label", label: "Label", type: "text", placeholder: "ventes" },
       { key: "period", label: "Période", type: "text", placeholder: "ce mois-ci" },
-      { key: "subtext", label: "Sous-texte", type: "text", placeholder: "Plus que 23 disponibles !" },
+      { key: "subtext", label: "Sous-texte", type: "text", placeholder: "Ex. : jusqu’à dimanche" },
     ],
   },
   popular_products: {
@@ -2116,7 +2116,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     fields: [
       { key: "server_name", label: "Nom du serveur", type: "text", placeholder: "Mon Serveur" },
       { key: "members", label: "Membres (affiché)", type: "text", placeholder: "250 membres" },
-      { key: "description", label: "Description", type: "text", placeholder: "Rejoins notre communauté !" },
+      { key: "description", label: "Description", type: "text", placeholder: "Ex. : entraide et actualités du club" },
       { key: "cta_label", label: "Texte bouton", type: "text", placeholder: "Rejoindre le Discord" },
       { key: "cta_url", label: "Lien d'invitation", type: "url", placeholder: "https://discord.gg/..." },
     ],
