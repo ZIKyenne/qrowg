@@ -71,7 +71,7 @@ export const VERTICALS: Record<string, Vertical> = {
     slug: "restaurant",
     famille: "Restauration",
     emoji: "restaurant",
-    eyebrow: "Restaurants & bars",
+    eyebrow: "Restaurants",
     metaTitle: "QR code pour restaurant : menu, réservation et avis",
     metaDescription: "Créez un QR code pour votre restaurant : menu numérique modifiable sans réimprimer, réservation, avis Google et suivi des scans. Prêt à imprimer en 5 minutes.",
     h1: "Un QR code pour votre restaurant, une carte toujours à jour",
@@ -183,7 +183,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code Wi-Fi : connexion en un scan (gratuit)",
     metaDescription: "Créez un QR code Wi-Fi : vos visiteurs se connectent en un scan, sans taper le mot de passe. Fonctionne hors ligne, prêt à imprimer sur une affiche.",
     h1: "Vos invités se connectent au Wi-Fi en un scan",
-    intro: "Fini le mot de passe à dicter ou à afficher en gros. Un QR code Wi-Fi connecte vos clients au réseau instantanément — idéal sur une table, un mur ou une affiche.",
+    intro: "Un QR code Wi-Fi connecte vos clients au réseau sans qu'ils aient à taper le mot de passe. À poser sur une table, un mur ou une affiche.",
     problems: [
       { pain: "Répéter le mot de passe Wi-Fi toute la journée.", gain: "Un scan connecte automatiquement, sans rien taper." },
       { pain: "Un mot de passe compliqué mal recopié.", gain: "Plus d'erreur de saisie : la connexion est automatique." },
@@ -391,9 +391,9 @@ export const VERTICALS: Record<string, Vertical> = {
     emoji: "hotel",
     eyebrow: "Hôtels & locations",
     metaTitle: "QR code hôtel & location : Wi-Fi, services et infos",
-    metaDescription: "Créez un QR code pour votre hôtel ou location (Airbnb) : Wi-Fi, check-in, services et recommandations en un scan. Modifiable, prêt à imprimer en chambre.",
+    metaDescription: "Créez un QR code pour votre hôtel ou location (Airbnb) : Wi-Fi, arrivée, services et recommandations en un scan. Modifiable, prêt à imprimer en chambre.",
     h1: "Tout ce que vos voyageurs doivent savoir, en un scan",
-    intro: "Wi-Fi, check-in, équipements, règles, bonnes adresses : rassemblez toutes les infos de votre hôtel ou de votre location sur une page, accessible d'un scan en chambre.",
+    intro: "Wi-Fi, arrivée, équipements, règles, bonnes adresses : rassemblez toutes les infos de votre hôtel ou de votre location sur une page, accessible d'un scan en chambre.",
     problems: [
       { pain: "Répondre sans cesse aux mêmes questions.", gain: "Toutes les réponses sur une page, en libre-service." },
       { pain: "Un livret d'accueil papier vite périmé.", gain: "Mettez à jour horaires, codes et infos en direct." },
@@ -406,7 +406,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Avis en fin de séjour", desc: "Un bouton pour laisser un avis Google ou Airbnb." },
     ],
     steps: [
-      "Composez votre livret (Wi-Fi, check-in, services, adresses).",
+      "Composez votre livret (Wi-Fi, arrivée, services, adresses).",
       "Personnalisez-le à votre image.",
       "Imprimez le QR en chambre et à l'accueil.",
       "Mettez à jour les infos quand vous voulez.",
@@ -437,7 +437,7 @@ export const VERTICALS: Record<string, Vertical> = {
     features: [
       { title: "Prestations & tarifs", desc: "Coupe, couleur, soin, barbe… avec descriptions et prix." },
       { title: "Prise de rendez-vous", desc: "Lien vers votre agenda ou votre plateforme de réservation." },
-      { title: "Réseaux & portfolio", desc: "Instagram, photos avant/après, galerie de réalisations." },
+      { title: "Réseaux et réalisations", desc: "Instagram, photos avant/après, galerie de réalisations." },
       { title: "Avis en un geste", desc: "Un bouton mène vos clients à votre fiche Google, en un scan." },
     ],
     steps: [
