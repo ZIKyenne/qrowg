@@ -63,10 +63,10 @@ describe("un inconnu ne s'écrit pas « 0 »", () => {
   })
 
   it("les vues d'une page, avec l'accord français", () => {
-    expect(phraseVues(0)).toBe("0 vue")
-    expect(phraseVues(1)).toBe("1 vue")
-    expect(phraseVues(2)).toBe("2 vues")
-    expect(phraseVues(1500)).toBe(`${nombreFr(1500)} vues`)
+    expect(phraseVues(0)).toBe("0 vue au total")
+    expect(phraseVues(1)).toBe("1 vue au total")
+    expect(phraseVues(2)).toBe("2 vues au total")
+    expect(phraseVues(1500)).toBe(`${nombreFr(1500)} vues au total`)
     expect(phraseVues(null)).toBe("—")
   })
 })

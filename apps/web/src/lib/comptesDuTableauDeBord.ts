@@ -80,7 +80,9 @@ export function texteDeCompte(n: Compte, inconnu = "—"): string {
 /** « 1 vue », « 2 vues », « — » : l'accord ne se réécrit pas à chaque ligne. */
 export function phraseVues(n: Compte): string {
   if (n === null) return "—"
-  return compte(n, "vue")
+  // « au total » : ce compte court depuis la création de la page, alors que la
+  // tuile du haut dit « Vues ce mois » — sans précision, les deux se confondaient.
+  return compte(n, "vue") + " au total"
 }
 
 /**
