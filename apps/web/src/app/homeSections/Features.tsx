@@ -16,22 +16,12 @@ const FEATURES = [
     tag: "Éditeur simple",
     title: "Une page sans rien coder",
     desc: "Assemblez des blocs prêts à l'emploi (carte, horaires, photos, liens) depuis votre téléphone ou votre ordinateur.",
-    detail: {
-      role: "Un éditeur visuel où vous assemblez votre page en glissant des blocs (titre, photo, liens, boutons) — aucune ligne de code.",
-      example: "Un coach ajoute sa photo, ses tarifs et un bouton « Réserver » en quelques clics, depuis son téléphone.",
-      benefit: "Vous êtes autonome : plus besoin d'un développeur ni d'attendre des semaines pour publier.",
-    },
   },
   {
     icon: "dynamique",
     tag: "QR dynamique",
     title: "Un QR code qu'on ne réimprime pas",
     desc: "Le QR imprimé mène à votre page. Vous changez la page, le QR reste le même.",
-    detail: {
-      role: "Le QR code pointe vers votre page QRowg. Vous modifiez la page, le QR code imprimé reste valable.",
-      example: "Un restaurant imprime le QR sur ses tables une seule fois, puis change son menu chaque semaine.",
-      benefit: "Vous économisez les réimpressions et vous corrigez une erreur en 30 secondes.",
-    },
   },
   {
     icon: "statistiques",
@@ -40,45 +30,25 @@ const FEATURES = [
     // produit ne connaît pas : il mesure des tendances agrégées. Le titre et le
     // détail viennent maintenant de lib/ceQueMesureLeProduit.
     title: promesseMesure(),
-    desc: `${detailMesure()}.`,
-    detail: {
-      role: `Un tableau de bord qui mesure les scans, les vues, les appareils et d'où viennent vos visiteurs. ${limiteMesure()}`,
-      example: "Un commerce voit que 70 % des scans viennent de sa vitrine le week-end, et adapte ses promos.",
-      benefit: "Vous prenez des décisions sur des chiffres réels, pas au feeling.",
-    },
+    desc: `${detailMesure()}. ${limiteMesure()}`,
   },
   {
     icon: "cible",
     tag: "Conversion",
     title: "Appeler, réserver, écrire",
     desc: "Boutons d'appel, WhatsApp, réservation et formulaire de contact, au même endroit.",
-    detail: {
-      role: "Des boutons d'action prêts à l'emploi : appel, WhatsApp, réservation, paiement, formulaire de contact.",
-      example: "Un artisan place un bouton « Demander un devis » qui ouvre directement WhatsApp.",
-      benefit: "Chaque visite a une chance de devenir un contact ou une vente.",
-    },
   },
   {
     icon: "creatif",
     tag: "Modèles",
     title: "Des modèles par métier",
     desc: "Restaurant, bar, café, commerce, beauté, santé : partez d'une page déjà construite.",
-    detail: {
-      role: "Des modèles déjà conçus par métier, qu'il suffit de personnaliser avec vos informations.",
-      example: "Une agence immobilière part du modèle « fiche de bien » et publie une annonce en 5 minutes.",
-      benefit: "Vous ne partez jamais d'une page blanche et le résultat est pro dès le départ.",
-    },
   },
   {
     icon: "entreprise",
     tag: "Marque professionnelle",
-    title: "Votre marque, pas la nôtre",
+    title: "Votre propre adresse",
     desc: "Votre nom de domaine et aucune mention QRowg, avec les formules payantes.",
-    detail: {
-      role: "Votre page sur votre propre nom de domaine, sans aucune mention QRowg.",
-      example: "Un cabinet utilise carte.soncabinet.fr : ses clients ne voient que sa marque.",
-      benefit: "Une image 100 % professionnelle qui inspire confiance et crédibilité.",
-    },
   },
 ] as const
 
