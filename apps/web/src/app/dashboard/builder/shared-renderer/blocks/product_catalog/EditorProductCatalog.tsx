@@ -1,4 +1,5 @@
 "use client"
+import { encreSur } from "../../../couleurLisible"
 import { productCatalogViewModel } from "../../models/productCatalog"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -27,7 +28,7 @@ export function EditorProductCatalog({ content, ctx }: EditorAdapterProps) {
                 {p.desc && <p style={{ color: muted, fontSize: 12.5, margin: "0 0 4px" }}>{p.desc}</p>}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <span style={{ color: primary, fontSize: 14, fontWeight: 700 }}>{p.price}</span>
-                  {ctaLabel && <span style={{ background: primary, color: "#080808", borderRadius: 6, padding: "3px 9px", fontSize: 10, fontWeight: 700 }}>{ctaLabel}</span>}
+                  {ctaLabel && <span style={{ background: primary, color: encreSur(primary), borderRadius: 6, padding: "3px 9px", fontSize: 10, fontWeight: 700 }}>{ctaLabel}</span>}
                 </div>
               </div>
             </div>

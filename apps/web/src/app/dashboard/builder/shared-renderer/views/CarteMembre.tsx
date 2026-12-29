@@ -6,6 +6,7 @@
 // L'avatar sans photo n'etait pas le meme des deux cotes : un « 👤 » gris dans
 // l'apercu, l'initiale du nom sur un degrade en ligne. C'est l'initiale qui
 // gagne — elle distingue les membres les uns des autres.
+import { encreSur } from "../../couleurLisible"
 import { sharedImageModel } from "../models/sharedImage"
 import { initiale, type Jointure } from "../models/equipeEtContacts"
 import { PublicSharedImage } from "../primitives/PublicImage"
@@ -24,7 +25,7 @@ export function Avatar({ u, photo, nom, taille, accent }: { u: UnifiedCtx; photo
       : <EditorSharedImage model={m} width={taille * 2} height={taille * 2} sizes={`${taille}px`} style={base} />
   }
   return (
-    <div aria-hidden style={{ ...base, border: "none", background: `linear-gradient(135deg,${u.G},${accent})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: Math.round(cote * 0.42), fontWeight: 700, color: "#080808" }}>
+    <div aria-hidden style={{ ...base, border: "none", background: u.G, display: "flex", alignItems: "center", justifyContent: "center", fontSize: Math.round(cote * 0.42), fontWeight: 700, color: encreSur(u.G) }}>
       {initiale(nom)}
     </div>
   )

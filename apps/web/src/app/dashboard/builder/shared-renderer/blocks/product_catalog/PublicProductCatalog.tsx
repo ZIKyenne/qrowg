@@ -1,4 +1,5 @@
 "use client"
+import { encreSur } from "../../../couleurLisible"
 import { productCatalogViewModel } from "../../models/productCatalog"
 import { PublicSharedImage } from "../../primitives/PublicImage"
 import type { PublicAdapterProps } from "../../renderTypes"
@@ -29,7 +30,7 @@ export function PublicProductCatalog({ content, ctx }: PublicAdapterProps) {
                 {p.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: "0 0 5px" }}>{p.desc}</p>}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <span style={{ color: G, fontSize: 16, fontWeight: 700 }}>{p.price}</span>
-                  {ctaLabel && <span style={{ background: G, color: "#080808", borderRadius: 7, padding: "4px 11px", fontSize: 11, fontWeight: 700 }}>{ctaLabel}</span>}
+                  {ctaLabel && <span style={{ background: G, color: encreSur(G), borderRadius: 7, padding: "4px 11px", fontSize: 11, fontWeight: 700 }}>{ctaLabel}</span>}
                 </div>
               </div>
             </>

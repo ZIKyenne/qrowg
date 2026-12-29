@@ -8,6 +8,7 @@
 // côté du nom du réseau. C'est une notion d'éditeur (« mon réseau principal ») :
 // au client qui scanne, il n'apprenait rien. Retiré ici, dans le rendu legacy et
 // dans l'aperçu de l'éditeur (garde : clientAttable.test.ts).
+import { encreSur } from "../../../couleurLisible"
 import { reseauVedette } from "../../models/chaines"
 import { sharedImageModel } from "../../models/sharedImage"
 import { PublicSharedImage } from "../../primitives/PublicImage"
@@ -33,7 +34,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
         <h2 style={{ color: u.TEXT, fontSize: sz(u, 18), fontWeight: 700, margin: `0 0 ${sz(u, 4)}px`, fontFamily: u.FONT_D }}>{r.titre}</h2>
         {r.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: `0 0 ${sz(u, 6)}px`, lineHeight: 1.5, fontFamily: u.FONT_B }}>{r.description}</p>}
         {r.compte && <p style={{ color: r.couleur, fontSize: sz(u, 13), fontWeight: 700, margin: `0 0 ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>{r.compte}</p>}
-        <div style={avecCibleTactile({ background: r.couleur, color: "#080808", borderRadius: 11, padding: `${sz(u, 12)}px`, textAlign: "center", fontSize: sz(u, 14), fontWeight: 800, marginTop: r.compte ? 0 : sz(u, 12), fontFamily: u.FONT_B })}>{r.cta.label}</div>
+        <div style={avecCibleTactile({ background: r.couleur, color: encreSur(r.couleur), borderRadius: 11, padding: `${sz(u, 12)}px`, textAlign: "center", fontSize: sz(u, 14), fontWeight: 800, marginTop: r.compte ? 0 : sz(u, 12), fontFamily: u.FONT_B })}>{r.cta.label}</div>
       </div>
     </>
   )
