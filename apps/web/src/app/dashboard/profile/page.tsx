@@ -809,7 +809,7 @@ export default function ProfilePage() {
           {/* Ligne 1 : avatar + identite compacte (avatar aligne en haut, pas de vide) */}
           <div className="hero-in" style={{ display: "flex", alignItems: "flex-start", gap: 13, marginBottom: 12 }}>
             <div style={{ position: "relative", flexShrink: 0 }}>
-              <div style={{ width: 62, height: 62, borderRadius: "50%", background: profile?.avatar_url ? "transparent" : `linear-gradient(135deg,${pc},color-mix(in srgb, var(--accent) 55%, #000))`, border: `2px solid ${pc}66`, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: 62, height: 62, borderRadius: "50%", background: profile?.avatar_url ? "transparent" : pc, border: `2px solid ${pc}66`, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {profile?.avatar_url
                   ? <Vignette src={profile.avatar_url} alt="" sizes="96px" style={{ width: "100%", height: "100%", objectFit: "cover" }}/>
                   : <span style={{ fontSize: 26, fontWeight: 700, color: "var(--ink-on-accent)" }}>{(form.full_name || profile?.email || "?")[0]?.toUpperCase()}</span>}
@@ -979,7 +979,7 @@ export default function ProfilePage() {
               <div style={{ display:"flex", alignItems:"center", gap:14, padding:"14px", background:"var(--surface)", borderRadius:12, border:"1px solid rgba(255,255,255,0.06)" }}>
                 {/* Avatar */}
                 <div style={{ position:"relative", flexShrink:0 }}>
-                  <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":`linear-gradient(135deg,${pc},${pc}80)`, border:`2px solid ${pc}40`, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:`0 0 20px ${pc}15` }}>
+                  <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":pc, border:`2px solid ${pc}40`, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
                     {uploadingAvatar ? (
                       <div style={{ width:22, height:22, border:`2px solid ${pc}30`, borderTopColor:pc, borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/>
                     ) : profile?.avatar_url ? (
@@ -1925,7 +1925,7 @@ export default function ProfilePage() {
                         style={{ position:"absolute" as const, inset:0, opacity:0, cursor:"pointer", width:"100%", height:"100%" }}/>
                     </label>
                   </div>
-                  <div style={{ flex:1, height:6, borderRadius:3, background:`linear-gradient(90deg,${prefs.accent_color},${prefs.accent_color}40)`, transition:"background 0.3s" }}/>
+                  <div style={{ flex:1, height:6, borderRadius:3, background:prefs.accent_color, transition:"background 0.3s" }}/>
                   <code style={{ color:prefs.accent_color, fontSize:11.5, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
                 </div>
                 <p style={{ color:MUTED, fontSize:11, margin:"6px 0 0" }}>
