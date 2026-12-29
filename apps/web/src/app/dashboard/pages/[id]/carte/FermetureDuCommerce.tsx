@@ -36,7 +36,10 @@ export function FermetureDuCommerce({ fermeture: depart, actions, lienEditeur }:
   // Sans horaires, rien à fermer : on dit où les ajouter, en une ligne.
   if (!f) return (
     <section className="qd-carte" aria-labelledby="fermeture-titre" style={{ margin: "0 0 16px", padding: "12px 16px", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-      <h2 id="fermeture-titre" style={{ flex: 1, minWidth: 180, margin: 0, fontSize: 14, fontWeight: 600, color: MUTED }}>Fermetures : ajoutez d&apos;abord vos horaires à la page.</h2>
+      <div style={{ flex: 1, minWidth: 180 }}>
+        <h2 id="fermeture-titre" style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>Fermetures</h2>
+        <p style={{ margin: "2px 0 0", fontSize: 13, color: MUTED }}>Ajoutez d&apos;abord vos horaires à la page.</p>
+      </div>
       <ButtonLink href={lienEditeur} size="sm" variant="ghost">Ajouter mes horaires</ButtonLink>
     </section>
   )
