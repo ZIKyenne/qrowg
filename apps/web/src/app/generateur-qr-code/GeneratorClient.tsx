@@ -146,7 +146,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
     // Quota atteint : on ne tente même pas la création/téléchargement (défense en
     // profondeur ; le serveur renvoie de toute façon 403). Re-download d'un QR déjà
     // créé (isSavedCurrent) autorisé car `blocked` est déjà faux dans ce cas.
-    if (blocked) { setErr({ msg: isDyn ? `Limite de ${dynLimit(plan) ?? 0} QR modifiable${(dynLimit(plan) ?? 0) > 1 ? "s" : ""} atteinte sur votre plan.` : "Limite de QR atteinte sur votre plan.", upgrade: true, dyn: isDyn }); return }
+    if (blocked) { setErr({ msg: isDyn ? `Limite de ${dynLimit(plan) ?? 0} QR modifiable${(dynLimit(plan) ?? 0) > 1 ? "s" : ""} atteinte avec votre formule.` : "Limite de QR atteinte avec votre formule.", upgrade: true, dyn: isDyn }); return }
     setErr(null); setBusy(ext)
     try {
       let enc = data
@@ -242,7 +242,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         <div role="radiogroup" aria-label="Statique ou dynamique" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {([
             { k: false, titre: "Statique", sous: "Illimité, téléchargement immédiat. Figé une fois imprimé, fonctionne hors ligne." },
-            { k: true, titre: "Dynamique", sous: authed ? `Modifiable après impression, scans comptés. ${dynLimit(plan) === null ? "Illimité" : `${dynLimit(plan)} inclus`} dans votre plan.` : "Modifiable après impression, scans comptés. Avec un compte." },
+            { k: true, titre: "Dynamique", sous: authed ? `Modifiable après impression, scans comptés. ${dynLimit(plan) === null ? "Illimité" : `${dynLimit(plan)} inclus`} dans votre formule.` : "Modifiable après impression, scans comptés. Avec un compte." },
           ] as const).map(o => {
             // v907 : « Dynamique » ne s'applique qu'aux liens. Il se sélectionnait quand même
             // pour un Wi-Fi ou un contact, puis une note disait qu'il ne servait à rien.
@@ -433,11 +433,11 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             prend le relais : les deux diraient la même chose. */}
         {!justDownloaded && (
         <div style={{ ...card, borderColor: "rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.06)" }}>
-          <p style={{ color: INK, fontSize: 14, fontWeight: 800, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={G} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre plan" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
+          <p style={{ color: INK, fontSize: 14, fontWeight: 800, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={G} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
             ? <>Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une <strong style={{ color: MUT }}>page modifiable</strong> rend le même service — le QR imprimé ne change jamais, son contenu, si.</>
             : isDyn
-            ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>votre plan</Link>.</>
+            ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>votre formule</Link>.</>
             : qrType === "link"
               ? <>Choisissez <strong style={{ color: MUT }}>« Dynamique »</strong> en haut de la colonne de gauche pour changer la destination sans réimprimer et suivre les scans.</>
               : <>Le contenu est encodé directement : il <strong style={{ color: MUT }}>fonctionne hors ligne</strong> et ne périme jamais. Les liens peuvent, eux, être rendus dynamiques.</>}</p>

@@ -262,13 +262,13 @@ export async function POST(req: NextRequest) {
   // pour une même promesse. La capacité décide, la limite compte (lot v130).
   if (!canDynDomaine(userPlan)) {
     return NextResponse.json({
-      error: `Les domaines personnalisés sont inclus à partir du plan ${PLANS[minPlanFor("dynDomaineMarque")].label}.`,
+      error: `Les domaines personnalisés sont inclus à partir de la formule ${PLANS[minPlanFor("dynDomaineMarque")].label}.`,
       upgrade_required: true,
     }, { status: 403 })
   }
   if (maxDomains === 0) {
     return NextResponse.json({
-      error: `Les domaines personnalisés sont inclus à partir du plan ${PLANS[minPlanFor("dynDomaineMarque")].label}.`,
+      error: `Les domaines personnalisés sont inclus à partir de la formule ${PLANS[minPlanFor("dynDomaineMarque")].label}.`,
       upgrade_required: true,
     }, { status: 403 })
   }
@@ -280,7 +280,7 @@ export async function POST(req: NextRequest) {
       .eq("user_id", user.id)
     if ((count ?? 0) >= maxDomains) {
       return NextResponse.json({
-        error: `Limite atteinte (${maxDomains} domaine${maxDomains > 1 ? "s" : ""} max sur votre plan). Le plan ${PLANS.business.label} n'a pas de limite.`,
+        error: `Limite atteinte (${maxDomains} domaine${maxDomains > 1 ? "s" : ""} max avec votre formule). La formule ${PLANS.business.label} n'a pas de limite.`,
         upgrade_required: true,
         limit: maxDomains,
       }, { status: 403 })

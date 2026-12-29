@@ -57,8 +57,8 @@ export function raisonDeProposer(c: EtatCompte): RaisonOffre {
 
 /** La phrase d'accroche : elle dit POURQUOI on en parle, pas « passez à Pro ». */
 export function accrocheOffre(raison: RaisonOffre): string | null {
-  if (raison === "limite_pages") return "Vous avez plus de pages que votre plan gratuit n'en garde en ligne"
-  if (raison === "trafic") return "Votre QR tourne — voici ce que le plan supérieur ajoute"
+  if (raison === "limite_pages") return "Vous avez plus de pages que votre formule gratuite n'en garde en ligne"
+  if (raison === "trafic") return "Votre QR tourne — voici ce que la formule supérieure ajoute"
   return null
 }
 

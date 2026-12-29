@@ -243,7 +243,7 @@ export default function QrLinkPage() {
     // Sans session, le serveur répondra 401 : autant le dire tout de suite, et
     // surtout ranger la composition avant de quitter l'écran (Q08).
     if (confirmee && !signedIn) { allerSIdentifier(); return }
-    if (staticBlocked) { annoncer(quota.raison ?? "Limite atteinte sur votre plan.", false, 4500); return }
+    if (staticBlocked) { annoncer(quota.raison ?? "Limite atteinte avec votre formule.", false, 4500); return }
     setBusy(ext)
     try {
       // Le QR statique téléchargé est enregistré via l'API, qui applique le quota du plan
@@ -261,7 +261,7 @@ export default function QrLinkPage() {
         // traitement, la composition part avec nous.
         if (res.status === 401) { allerSIdentifier(); return }
         const d = await res.json().catch(() => ({}))
-        if (!res.ok) { annoncer(d.error || quota.raison || "Limite atteinte sur votre plan.", false, 4500); return }
+        if (!res.ok) { annoncer(d.error || quota.raison || "Limite atteinte avec votre formule.", false, 4500); return }
         if (d.item) setSaved(prev => [d.item, ...prev])
         setDlSig(sig)
       }
@@ -287,7 +287,7 @@ export default function QrLinkPage() {
     // Le contrôle manquait ici : le bouton restait cliquable au quota, partait en
     // 403, et la limite se découvrait APRÈS le clic — pendant que le bouton de
     // téléchargement, lui, était déjà verrouillé juste au-dessus.
-    if (!quota.peutEnregistrer) { annoncer(quota.raison ?? "Limite atteinte sur votre plan.", false, 4500); return }
+    if (!quota.peutEnregistrer) { annoncer(quota.raison ?? "Limite atteinte avec votre formule.", false, 4500); return }
     setSaveBusy(true); setSaveMsg(null)
     try {
       // On ne stocke pas le mot de passe Wifi en clair dans `inputs` (il figure de
@@ -314,7 +314,7 @@ export default function QrLinkPage() {
   // QR DYNAMIQUE (lien/texte/appel/email) : le QR encode qrowg.com/q/<code>, expirable (essai 30 j).
   async function createDynamic() {
     if (!ready || saveBusy) return
-    if (dynBlocked) { annoncer(quota.raisonModifiable ?? "Limite atteinte sur votre plan.", false, 4500); return }
+    if (dynBlocked) { annoncer(quota.raisonModifiable ?? "Limite atteinte avec votre formule.", false, 4500); return }
     setSaveBusy(true); setSaveMsg(null)
     try {
       const inputs = { type: qrType, url, ssid, wifiEnc, text, vc, phone, em, sms }
@@ -696,7 +696,7 @@ export default function QrLinkPage() {
           <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0", lineHeight: 1.5 }}>
             {dynBlocked
               ? <>{quota.raisonModifiable} <Link href="/upgrade" style={{ color: G, fontWeight: 700, textDecoration: "none" }}>Voir les plans →</Link></>
-              : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> sur ce plan.</>}</>}
+              : <>Vous changerez la destination après l&apos;impression, et vous verrez les scans. Sans expiration.{quota.restantsModifiables !== null && <> Il vous en reste <strong style={{ color: "var(--ink)" }}>{quota.restantsModifiables}</strong> avec cette formule.</>}</>}
             {qrType === "text" && <span style={{ display: "block", color: "#6E685E", fontSize: 11, marginTop: 3 }}>Ouvre une page au scan (Internet requis).</span>}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "15px 0 13px" }}>

@@ -100,7 +100,7 @@ export const GUIDES: Record<string, Guide> = {
       { h2: "Statique ou dynamique ?", body: ["Pour un QR que vous imprimerez et pourriez vouloir modifier ensuite (ou mesurer), préférez un QR code dynamique. Sinon, un QR statique gratuit suffit."] },
     ],
     faq: [
-      { q: "Créer un QR code est-il gratuit ?", a: `Oui pour un QR code statique : un générateur gratuit permet de le créer et de le télécharger sans compte. Le QR dynamique (modifiable après impression, avec statistiques) est aussi accessible sans payer : le plan ${PLANS.free.label} en inclut ${PLANS.free.limits.dyn}, les plans payants davantage (${PLANS.pro.limits.dyn} en ${PLANS.pro.label}).` },
+      { q: "Créer un QR code est-il gratuit ?", a: `Oui pour un QR code statique : un générateur gratuit permet de le créer et de le télécharger sans compte. Le QR dynamique (modifiable après impression, avec statistiques) est aussi accessible sans payer : la formule ${PLANS.free.label} en inclut ${PLANS.free.limits.dyn}, les formules payantes davantage (${PLANS.pro.limits.dyn} en ${PLANS.pro.label}).` },
       { q: "Quel format choisir pour l'impression ?", a: "Le PNG haute résolution convient à la plupart des usages ; le SVG (vectoriel) reste net à n'importe quelle taille, idéal pour les grands formats." },
       { q: "Faut-il un logo sur le QR code ?", a: "C'est optionnel. Si vous en ajoutez un, augmentez le niveau de correction d'erreur pour que le QR reste lisible." },
     ],
@@ -184,7 +184,7 @@ export const GUIDES: Record<string, Guide> = {
       // Cette réponse disait « Non » — et le même fichier, ligne 91, dit
       // l'inverse en lisant la grille. C'est celle qui récitait qui se trompait
       // (lot v116, point P1-20 de la revue du 4 septembre).
-      { q: "Peut-on suivre les scans d'un QR code gratuit ?", a: `Un QR statique n'est jamais mesurable : son contenu est dans le dessin, rien ne passe par nous. Le suivi demande un QR dynamique — et le plan ${PLANS.free.label} en inclut ${PLANS.free.limits.dyn}, avec ses statistiques.` },
+      { q: "Peut-on suivre les scans d'un QR code gratuit ?", a: `Un QR statique n'est jamais mesurable : son contenu est dans le dessin, rien ne passe par nous. Le suivi demande un QR dynamique — et la formule ${PLANS.free.label} en inclut ${PLANS.free.limits.dyn}, avec ses statistiques.` },
       { q: "Le suivi ralentit-il l'ouverture de la page ?", a: "Non de façon perceptible : la redirection est quasi instantanée, le comptage se fait en arrière-plan." },
       { q: "Puis-je savoir quel support fonctionne le mieux ?", a: "Oui, en utilisant un QR différent par support ou emplacement, puis en comparant leurs scans." },
     ],
@@ -265,7 +265,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
     faq: [
       { q: "Un QR code statique peut-il expirer ?", a: "Non. Son contenu est encodé directement dans le motif : il fonctionne indéfiniment, sans dépendre d'un service en ligne." },
-      { q: "Que se passe-t-il si j'arrête mon abonnement dynamique ?", a: `Chez QRowg, le plan ${PLANS.free.label} garde ${PLANS.free.limits.dyn} QR modifiable : au-delà, les autres sont mis en pause plutôt que supprimés, et vous êtes prévenu. Rien n'est effacé — reprendre un plan les réactive.` },
+      { q: "Que se passe-t-il si j'arrête mon abonnement dynamique ?", a: `Chez QRowg, la formule ${PLANS.free.label} garde ${PLANS.free.limits.dyn} QR modifiable : au-delà, les autres sont mis en pause plutôt que supprimés, et vous êtes prévenu. Rien n'est effacé — reprendre un plan les réactive.` },
       { q: "Combien de temps un QR code dynamique reste-t-il valable ?", a: `Tant que sa redirection est active. Chez QRowg, ${PLANS.free.limits.dyn} le reste sans payer ; le QR imprimé, lui, ne change jamais.` },
     ],
     related: ["qr-code-dynamique-vs-statique", "qr-code-avec-statistiques"],

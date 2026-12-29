@@ -277,13 +277,13 @@ export default function SettingsPage() {
               <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>L'e-mail ne peut pas être modifié pour des raisons de sécurité.</p>
             </div>
             <div>
-              <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Plan actuel</label>
+              <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Formule actuelle</label>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ background: "color-mix(in srgb, var(--accent) 7%, transparent)", border:"1px solid var(--line-strong)", borderRadius: 8, padding: "6px 14px", color: G, fontSize: 13, fontWeight: 700 }}>
                   {getPlan(profile?.plan).label}
                 </span>
                 {profile?.plan !== "business" && (
-                  <a href="/upgrade" style={{ color: G, fontSize: 12, textDecoration: "none", opacity: 0.8 }}>Changer de plan →</a>
+                  <a href="/upgrade" style={{ color: G, fontSize: 12, textDecoration: "none", opacity: 0.8 }}>Changer de formule →</a>
                 )}
               </div>
             </div>

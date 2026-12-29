@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     const limit = qrLimit(prof?.plan as string)
     if (limit !== null && (await countInstantQrs(supabase, user.id)) >= limit) {
       return NextResponse.json(
-        { error: `Limite de ${limit} QR atteinte sur votre plan.`, upgrade: true },
+        { error: `Limite de ${limit} QR atteinte avec votre formule.`, upgrade: true },
         { status: 403 },
       )
     }
@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
       const dejaModifiables = await countDynamicQrs(supabase, user.id)
       if (dejaModifiables >= limiteDyn) {
         return NextResponse.json(
-          { error: `Limite de ${limiteDyn} QR modifiable${limiteDyn > 1 ? "s" : ""} atteinte sur votre plan. Les QR non modifiables restent disponibles.`, upgrade: true },
+          { error: `Limite de ${limiteDyn} QR modifiable${limiteDyn > 1 ? "s" : ""} atteinte avec votre formule. Les QR non modifiables restent disponibles.`, upgrade: true },
           { status: 403 },
         )
       }

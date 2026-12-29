@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     if (planSur && annual && !ANNUAL_PRICE_IDS[planSur]) {
       console.error("[stripe] prix annuel non configuré pour", planSur, "— vérifier NEXT_PUBLIC_STRIPE_*_ANNUAL_PRICE_ID")
       return NextResponse.json(
-        { error: "La formule annuelle n'est pas encore disponible pour ce plan. Choisissez le mensuel, ou écrivez-nous." },
+        { error: "La formule annuelle n'est pas encore disponible pour cette formule. Choisissez le mensuel, ou écrivez-nous." },
         { status: 503 },
       )
     }

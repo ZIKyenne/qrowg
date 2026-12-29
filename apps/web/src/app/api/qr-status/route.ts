@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
       const active = await countActiveQrs(lecteur, proprietaire)
       if (active >= limit) {
         return NextResponse.json({
-          error: `Limite de ${limit} QR actif${limit > 1 ? "s" : ""} atteinte sur votre plan. Mettez-en un autre en pause (ou passez à un plan supérieur) pour activer celui-ci.`,
+          error: `Limite de ${limit} QR actif${limit > 1 ? "s" : ""} atteinte avec votre formule. Mettez-en un autre en pause (ou passez à une formule supérieure) pour activer celui-ci.`,
         }, { status: 403 })
       }
     }

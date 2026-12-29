@@ -49,7 +49,7 @@ export async function persistPublishedStatus(client: SupabaseLike, pageId: strin
 // fini (déclencheur garde_essai_publication, « ESSAI_TERMINE », code 23514).
 // Classé « contrainte », ce refus s'affichait « format invalide » (avant v403) :
 // le commerçant cherchait une faute dans sa page au lieu de choisir un plan.
-export const ESSAI_TERMINE_MSG = `Les ${DUREE_ESSAI_JOURS} jours offerts du plan gratuit sont écoulés : choisissez un plan pour remettre une page en ligne.`
+export const ESSAI_TERMINE_MSG = `Les ${DUREE_ESSAI_JOURS} jours offerts de la formule gratuite sont écoulés : choisissez une formule pour remettre une page en ligne.`
 export const VERSION_REFUSEE_MSG = "Vos modifications sont enregistrées, mais la page en ligne n'a pas pu être mise à jour. Réessayez dans un instant."
 function messageDeRefus(error: any): string {
   if (/ESSAI_TERMINE/.test(String(error?.message ?? ""))) return ESSAI_TERMINE_MSG

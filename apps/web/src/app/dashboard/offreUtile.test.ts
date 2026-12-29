@@ -57,7 +57,7 @@ describe("l'offre attend d'avoir une raison", () => {
     expect(raisonDeProposer({ plan: "business", pages: 99, scans: 9999 })).toBeNull()
   })
   it("l'accroche dit pourquoi on en parle, pas « passez à Pro »", () => {
-    expect(accrocheOffre("limite_pages")).toContain("plus de pages que votre plan gratuit")
+    expect(accrocheOffre("limite_pages")).toContain("plus de pages que votre formule gratuite")
     expect(accrocheOffre("trafic")).toContain("Votre QR tourne")
     expect(accrocheOffre(null)).toBeNull()
     for (const r of ["limite_pages", "trafic"] as const)

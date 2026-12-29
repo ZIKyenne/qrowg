@@ -48,13 +48,13 @@ export function etatQuota(plan: string | null | undefined, enregistres: QrEnregi
 
   const raison = peutEnregistrer
     ? null
-    : `Vous avez atteint les ${pluriel(limite as number, "QR")} du plan ${nomPlan}. Supprimez-en un, ou changez de plan.`
+    : `Vous avez atteint les ${pluriel(limite as number, "QR")} de la formule ${nomPlan}. Supprimez-en un, ou changez de formule.`
 
   const raisonModifiable = peutCreerModifiable
     ? null
     : !peutEnregistrer
       ? raison
-      : `Vous avez atteint ${limiteModifiables === 1 ? "le QR modifiable" : `les ${pluriel(limiteModifiables as number, "QR modifiable")}`} du plan ${nomPlan}. Vous pouvez encore créer un QR non modifiable.`
+      : `Vous avez atteint ${limiteModifiables === 1 ? "le QR modifiable" : `les ${pluriel(limiteModifiables as number, "QR modifiable")}`} de la formule ${nomPlan}. Vous pouvez encore créer un QR non modifiable.`
 
   return { restants, restantsModifiables, peutEnregistrer, peutCreerModifiable, raison, raisonModifiable }
 }
