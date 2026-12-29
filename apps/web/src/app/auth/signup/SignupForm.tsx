@@ -58,7 +58,7 @@ export default function SignupForm({ refCode }: { refCode?: string }) {
       <div>
         <label htmlFor="password" style={LABEL}>Mot de passe</label>
         <div style={{ position: "relative" }}>
-          <input id="password" type={show ? "text" : "password"} name="password" placeholder="8 caractères minimum"
+          <input id="password" type={show ? "text" : "password"} name="password" aria-describedby="aide-mdp"
             required minLength={8} autoComplete="new-password" style={{ ...FIELD, paddingRight: 52 }}
             onInvalid={e => e.currentTarget.setCustomValidity(e.currentTarget.value ? "Le mot de passe doit faire au moins 8 caractères." : "Choisissez un mot de passe.")}
             onInput={e => e.currentTarget.setCustomValidity("")} />
@@ -69,6 +69,7 @@ export default function SignupForm({ refCode }: { refCode?: string }) {
             {show ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
+        <p id="aide-mdp" style={{ margin: "6px 0 0", fontSize: 13, color: "#8A8478" }}>Au moins 8 caractères.</p>
       </div>
 
       <SubmitButton />

@@ -50,7 +50,7 @@ export default function LoginForm() {
       <div>
         <label htmlFor="password" style={LABEL}>Mot de passe</label>
         <div style={{ position: "relative" }}>
-          <input id="password" type={show ? "text" : "password"} name="password" placeholder="••••••••"
+          <input id="password" type={show ? "text" : "password"} name="password"
             required autoComplete="current-password" style={{ ...FIELD, paddingRight: 52 }} />
           <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
             style={{ position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)", width: 44, height: 44,
