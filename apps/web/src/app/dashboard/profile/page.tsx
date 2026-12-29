@@ -252,10 +252,10 @@ export default function ProfilePage() {
     const m = Math.floor(diff / 60000)
     const h = Math.floor(diff / 3600000)
     const d = Math.floor(diff / 86400000)
-    if (m < 2)  return "a l'instant"
-    if (m < 60) return `il y a ${m}min`
-    if (h < 24) return `il y a ${h}h`
-    if (d < 7)  return `il y a ${d}j`
+    if (m < 2)  return "à l'instant"
+    if (m < 60) return `il y a ${m} min`
+    if (h < 24) return `il y a ${h} h`
+    if (d < 7)  return `il y a ${d} j`
     return dateLisible(iso, { day:"numeric", month:"short" })
   }
 
