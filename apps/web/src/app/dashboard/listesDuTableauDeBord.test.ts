@@ -23,7 +23,7 @@ describe("Domaines : un domaine n'apparaît qu'une fois", () => {
     expect(d).toContain("<MultiBrandDomainsPanel\n                vueCompacte")
     expect(m).toContain("{!vueCompacte && isBusiness && secondary.length > 0 && (")
     expect(m).toContain("{!vueCompacte && !isBusiness && domains.length > 0 && !primary && (")
-    expect(d).toContain("fontWeight:700 }}>Principal</span>")
+    expect(d).toContain("fontWeight:600 }}>Principal</span>")
     expect(d).toContain('onClick={() => setPrimaryDomain(rec.domain)} className="da-btn-neutral da-btn-neutral--sm"')
   })
   it("un domaine vérifié se dit « Vérifié », jamais « verified »", () => {

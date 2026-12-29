@@ -315,7 +315,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             <span style={{ display:"flex", alignItems:"center", gap:4, background:`${statusCfg.color}15`, border:`1px solid ${statusCfg.color}30`, borderRadius:6, padding:"2px 8px", fontSize:11.5, color:statusCfg.color, fontWeight:600 }}>
                               {statusCfg.icon}{statusCfg.label}
                             </span>
-                            {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:G, fontWeight:700 }}>Principal</span>}
+                            {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:12, color:"var(--ink)", fontWeight:600 }}>Principal</span>}
                           </div>
                           <p style={{ color:MUTED, fontSize:11, margin:0 }}>
                             Page : {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · Ajouté le {formatDate(rec.created_at)}
