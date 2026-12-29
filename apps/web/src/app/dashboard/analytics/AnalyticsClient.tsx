@@ -308,10 +308,6 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         {noData && (
           <div className="az" style={{ marginBottom: 14, padding: "22px 24px", borderRadius: 16, position: "relative", overflow: "hidden",
             background: "var(--surface)", border: "1px solid var(--line-strong)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 6 }}>
-              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 8, background: "var(--surface-2)", color: "var(--accent)" }}><BarChart2 size={15} /></span>
-              <span style={{ color: "var(--faint)", fontSize: 13, fontWeight: 700 }}>Bientôt vos données</span>
-            </div>
             <h2 style={{ color: "var(--ink)", fontSize: 18, fontWeight: 600, margin: "0 0 4px", letterSpacing: "-.01em" }}>
               Vos statistiques apparaîtront ici dès le premier scan
             </h2>
