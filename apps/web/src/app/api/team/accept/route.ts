@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   let body: { token?: string } = {}
   try { body = await req.json() } catch {}
   const token = (body.token ?? "").trim()
-  if (!token) return NextResponse.json({ error: "Token manquant." }, { status: 400 })
+  if (!token) return NextResponse.json({ error: "Lien d’invitation incomplet : ouvrez le lien reçu par e-mail." }, { status: 400 })
 
   const admin = createAdminClient()
   const { data: inv } = await admin.from("team_invitations")
