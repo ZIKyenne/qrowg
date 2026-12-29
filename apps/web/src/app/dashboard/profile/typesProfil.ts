@@ -55,7 +55,7 @@ export const ACTIVITY_CFG: Record<ActivityEventType, { icon: any; color: string;
 export const ACTIVITY_FILTER_OPTS = [
   { id: "all",       label: "Tout"       },
   { id: "pages",     label: "Pages"      },
-  { id: "qr",        label: "QR Codes"   },
+  { id: "qr",        label: "QR codes"   },
   { id: "account",   label: "Compte"     },
 ]
 

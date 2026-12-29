@@ -46,6 +46,15 @@ export function dansLaPeriode(iso: string | null | undefined, jours: number, now
   return Number.isFinite(t) && t <= now + 60_000 && now - t <= jours * 864e5
 }
 
+/** v976 : un horodatage tombe-t-il dans les `jours` derniers JOURS DU CALENDRIER
+ *  (aujourd'hui compris) — exactement les jours que trace la courbe ? La fenêtre
+ *  glissante de `dansLaPeriode` comptait 90 scans quand la courbe en montrait 87. */
+export function dansLesJoursAffiches(iso: string | null | undefined, jours: number, now: number = Date.now(), fuseau?: string | null): boolean {
+  const t = iso ? Date.parse(iso) : NaN
+  if (!Number.isFinite(t) || t > now + 60_000) return false
+  return serieDeJours(jours, fuseau, now).includes(jourDuCommerce(iso!, fuseau))
+}
+
 /** Le sous-titre de l'écran : il nomme la période ACTIVE, pas une période écrite en dur. */
 export const libellePeriode = (jours: number): string => `${jours} derniers jours`
 

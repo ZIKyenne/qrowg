@@ -17,7 +17,7 @@ import ExportPanel from "./ExportPanel"
 import DefinitionsPanel from "./DefinitionsPanel"
 import ReportSubscriptionPanel from "./ReportSubscriptionPanel"
 import { assezPourConclure, conseilLecture, evolutionJournaliere, pluriel, titreSynthese, visitesDuJour } from "./lectureHonnete"
-import { buildDailyData, buildDeviceData, buildSourceData, buildScrollFunnel, buildFunnel, buildTapGrid, buildTapsByBlock, countTaps, dansLaPeriode, libellePeriode, PERIODES_JOURS } from "./analyticsAgg"
+import { buildDailyData, buildDeviceData, buildSourceData, buildScrollFunnel, buildFunnel, buildTapGrid, buildTapsByBlock, countTaps, dansLesJoursAffiches, libellePeriode, PERIODES_JOURS } from "./analyticsAgg"
 import { OverviewChart, TopPagesCard } from "./OverviewCards"
 import ScrollDepthPanel from "./ScrollDepthPanel"
 import ConversionFunnelPanel from "./ConversionFunnelPanel"
@@ -138,8 +138,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   // ...puis la PÉRIODE choisie. Avant l'audit du 14 novembre, la période ne
   // filtrait que deux cartes : le graphe, la synthèse et le tunnel restaient
   // sur 30 jours quel que soit le bouton enfoncé.
-  const filteredScans = useMemo(() => scansDeLaPage.filter(s => dansLaPeriode(s.scanned_at, period)), [scansDeLaPage, period])
-  const filteredViews = useMemo(() => vuesDeLaPage.filter(v => dansLaPeriode(v.viewed_at, period)), [vuesDeLaPage, period])
+  const filteredScans = useMemo(() => scansDeLaPage.filter(s => dansLesJoursAffiches(s.scanned_at, period)), [scansDeLaPage, period])
+  const filteredViews = useMemo(() => vuesDeLaPage.filter(v => dansLesJoursAffiches(v.viewed_at, period)), [vuesDeLaPage, period])
 
   // QR de la sélection = supports (vitrine/table/flyer…). Le funnel par support est calculé
   // dans SupportPanel via lib/supportFunnel (scans par qr_code_id, vue/clic/conv par qr_source).
@@ -168,7 +168,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
     const views = filteredViews.length
     const engaged = filteredEvents.filter(e => e.kind === "scroll" && e.ref === "50").length
     const clicked = clicks.filter(c =>
-      (selectedPage === "all" || c.page_id === selectedPage) && dansLaPeriode(c.clicked_at, period)
+      (selectedPage === "all" || c.page_id === selectedPage) && dansLesJoursAffiches(c.clicked_at, period)
     ).length
     const steps = buildFunnel([
       { label: "Vues de la page", count: views },
@@ -186,8 +186,11 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
     (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch { return null } })(),
     (profile as any)?.timezone), [profile])
   const trancheScans = phraseTranche(recentScans)
-  const totalScans30 = filteredScans.length   // sur la période choisie (le nom est historique)
-  const totalViews30 = filteredViews.length
+  // v976 : UNE source pour la phrase, les cartes et le graphique — la série jour par
+  // jour. Compter d'un côté sur 30 × 24 h glissantes et de l'autre sur 30 jours du
+  // calendrier affichait 90 scans en carte et 87 sous la courbe.
+  const totalScans30 = dailyData.reduce((n: number, d: any) => n + (d.scans as number), 0)   // sur la période choisie (le nom est historique)
+  const totalViews30 = dailyData.reduce((n: number, d: any) => n + (d.views as number), 0)
   // Aucune donnée : on masque les sections détaillées (sinon = pile de cartes vides)
   const noData = scansDeLaPage.length === 0 && vuesDeLaPage.length === 0 && (profile?.total_scans || 0) === 0
 
@@ -398,8 +401,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           {[
             // Sparkline = série PROPRE à la métrique (README #5). Pages actives / Total scans n'ont pas de
             // série journalière -> pas de sparkline (elles n'empruntent pas la courbe des scans).
-            { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: filteredScans.filter(s => Date.now() - new Date(s.scanned_at).getTime() <= period * 864e5).length, color: GOLD, spark: dailyData.map((d: any) => d.scans as number) },
-            { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: filteredViews.filter(v => Date.now() - new Date(v.viewed_at).getTime() <= period * 864e5).length, color: "#A7A69F", spark: dailyData.map((d: any) => d.views as number) },
+            { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: totalScans30, color: GOLD, spark: dailyData.map((d: any) => d.scans as number) },
+            { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: totalViews30, color: "#A7A69F", spark: dailyData.map((d: any) => d.views as number) },
             { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD, spark: undefined as number[] | undefined },
             { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD, spark: undefined as number[] | undefined },
           ].map((kpi, i) => (

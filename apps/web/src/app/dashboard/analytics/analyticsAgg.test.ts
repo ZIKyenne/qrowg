@@ -239,7 +239,7 @@ describe("buildTapsByBlock / countTaps", () => {
 })
 
 // ── Audit du 14 novembre 2026, lot B : « 90j » sous-titré « 30 derniers jours » ──
-import { dansLaPeriode, libellePeriode, PERIODES_JOURS, PERIODE_MAX_JOURS } from "./analyticsAgg"
+import { dansLaPeriode, dansLesJoursAffiches, libellePeriode, PERIODES_JOURS, PERIODE_MAX_JOURS } from "./analyticsAgg"
 import { readFileSync as lireB } from "node:fs"
 import { join as joinB } from "node:path"
 
@@ -267,3 +267,22 @@ describe("la période choisie est celle qu'on lit", () => {
     expect(client).not.toContain("since30")
   })
 })
+
+describe("dansLesJoursAffiches (v976) : les mêmes jours que la courbe", () => {
+  it("compte aujourd'hui et les jours du calendrier, pas 30 × 24 h glissantes", () => {
+    const now = Date.parse("2026-12-29T12:00:00Z")
+    const jours = serieDeJoursPourTest(now)
+    const scans = Array.from({ length: 40 }, (_, i) => ({ scanned_at: new Date(now - i * 864e5 + 3600e3 * (i % 2 ? -11 : 0)).toISOString() }))
+    const gardes = scans.filter(s => dansLesJoursAffiches(s.scanned_at, 30, now, "UTC"))
+    const courbe = buildDailyData(scans as never, [], now, "UTC", 30).reduce((n, d) => n + d.scans, 0)
+    expect(gardes.length).toBe(courbe)
+    expect(jours).toBe(30)
+  })
+  it("refuse le futur et l'invalide", () => {
+    const now = Date.parse("2026-12-29T12:00:00Z")
+    expect(dansLesJoursAffiches(new Date(now + 3600e3).toISOString(), 30, now, "UTC")).toBe(false)
+    expect(dansLesJoursAffiches("n'importe quoi", 30, now, "UTC")).toBe(false)
+    expect(dansLesJoursAffiches(null, 30, now, "UTC")).toBe(false)
+  })
+})
+function serieDeJoursPourTest(now: number) { return buildDailyData([], [], now, "UTC", 30).length }

@@ -410,7 +410,7 @@ export default function TemplatesPage() {
         hauteurAuContenu safeAreaBasse onFermer={() => setFiltersOpen(false)}
         piedDePage={
           <button type="button" onClick={() => setFiltersOpen(false)} className="da-btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-            <span>Voir {filtered.length} template{filtered.length > 1 ? "s" : ""}</span>
+            <span>Voir {filtered.length} modèle{filtered.length > 1 ? "s" : ""}</span>
           </button>
         }>
           <div style={{ padding: "0 18px 16px" }}>

@@ -1535,7 +1535,9 @@ img, video, canvas { max-width: 100%; }
   .stat-onglets::-webkit-scrollbar { display: none; }
   /* v859 : un fondu à droite dit qu'il y a d'autres onglets (« Audien… » coupé net passait pour une faute). */
   .stat-onglets, .msg-rangee { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
-  .stat-onglets > .stat-cible { flex-shrink: 0; }
+  .stat-onglets > .stat-cible { flex-shrink: 0; padding-inline: 11px !important; gap: 0 !important; }
+  /* v976 : sans les icônes, les cinq onglets tiennent presque sur un écran de 390 px. */
+  .stat-onglets > .stat-cible > svg { display: none; }
 }
 
 /* Les lignes du menu « ⋯ » (components/mobile/ActionSheet) : survol à la souris,

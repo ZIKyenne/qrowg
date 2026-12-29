@@ -686,7 +686,7 @@ export default function ProfilePage() {
           const fn   = `qrowg-qrcodes-${slug}-${ts}.csv`
           downloadBlob(arrayToCsv(rows), fn, TYPE_CSV)
           setJobStatus(jobId, "done", fn)
-          setExportHistory(h => [{ date:new Date().toISOString(), label:"QR Codes", format:"CSV" }, ...h].slice(0,10))
+          setExportHistory(h => [{ date:new Date().toISOString(), label:"QR codes", format:"CSV" }, ...h].slice(0,10))
           break
         }
 
@@ -1461,7 +1461,7 @@ export default function ProfilePage() {
                   {[
                     { icon:Eye,        label:"Pages",        value:totalPages,              color:G,          tooltip:"Nombre total de pages créées" },
                     { icon:CheckCircle,label:"Publiees",      value:publishedPages,          color:"var(--success)",  tooltip:"Pages avec statut Publié" },
-                    { icon:QrCode,     label:"QR actifs",     value:activeQR,                color:"var(--accent)",  tooltip:"QR Codes avec statut Actif" },
+                    { icon:QrCode,     label:"QR actifs",     value:activeQR,                color:"var(--accent)",  tooltip:"QR codes actifs" },
                     { icon:TrendingUp, label:"Vues total",    value:totalViews.toLocaleString("fr-FR"), color:"var(--accent)", tooltip:"Total des vues sur toutes les pages" },
                     { icon:Users,      label:libelleVisiteursUniques(),value:uniqueViews.toLocaleString("fr-FR"),color:"var(--accent)", tooltip:infobulleVisiteursUniques() },
                     { icon:QrCode,     label:"Scans QR",      value:totalScansQR.toLocaleString("fr-FR"),color:"var(--accent)",tooltip:"Total des scans sur tous les QR" },

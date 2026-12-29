@@ -421,7 +421,7 @@ export default function HomeClient() {
                 compte sur un écran de connexion. /creer est la même porte, ouverte. */}
             <Link href="/creer"             className="fl">Composer ma page</Link>
             <Link href="/#analytics"        className="fl">Statistiques</Link>
-            <Link href="/#features"         className="fl">QR Codes</Link>
+            <Link href="/#features"         className="fl">QR codes</Link>
             <Link href="/#pricing"          className="fl">Tarifs</Link>
           </FooterCol>
 
