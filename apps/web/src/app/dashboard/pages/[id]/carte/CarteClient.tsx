@@ -281,7 +281,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {visibles.map((r, k) => (
               <section key={`${r.blocId}-${k}`} className="qd-carte" aria-label={r.titre} style={{ overflow: "hidden" }}>
-                <h2 style={{ margin: 0, padding: "12px 16px 8px", fontSize: 13, color: MUTED, fontWeight: 700 }}>{r.titre}</h2>
+                <h2 style={{ margin: 0, padding: "14px 16px 8px", fontSize: 15, color: "var(--ink)", fontWeight: 600 }}>{r.titre}</h2>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {r.plats.map((p, i) => {
                     const cle = `${r.blocId}/${cleDuPlat(p.identite)}`
@@ -320,8 +320,9 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                           </span>
                           <span aria-hidden="true" style={{ flexShrink: 0, minWidth: 84, textAlign: "center", padding: "6px 10px", borderRadius: 999, fontSize: 13,
                             /* v857 : l'état normal se tait, seul « Épuisé » se voit (onze pastilles vertes noyaient la seule info utile). */
-                            border: `1px solid ${p.epuise ? "color-mix(in srgb, var(--warning) 50%, transparent)" : "var(--line)"}`,
-                            color: p.epuise ? "var(--warning)" : MUTED, background: p.epuise ? "color-mix(in srgb, var(--warning) 12%, transparent)" : "transparent", fontWeight: p.epuise ? 700 : 500 }}>
+                            /* 30 déc. 2026 : « Épuisé » en rouge discret — l'ambre se confondait avec l'or des actions. */
+                            border: `1px solid ${p.epuise ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "var(--line)"}`,
+                            color: p.epuise ? "var(--danger)" : MUTED, background: "transparent", fontWeight: p.epuise ? 700 : 500 }}>
                             {p.epuise ? "Épuisé" : "En vente"}
                           </span>
                         </button>

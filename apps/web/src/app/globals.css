@@ -611,8 +611,12 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .da-ic-dl { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
 .da-btn-link:hover .da-ic-arrow { transform:translateX(4px); }
 /* 02 — Secondaire contour doré (actions de liste) */
-.da-btn-ghost { cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border:1px solid rgba(232,200,119,.28); border-radius:9px; background-color:color-mix(in srgb, var(--accent) 7%, var(--surface)); color:var(--gold-light); font-family:inherit; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; transition:background-color .2s ease, border-color .2s ease; }
-.da-btn-ghost:hover { background-color:color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color:rgba(232,200,119,.55); color:var(--gold-light); }
+/* 30 déc. 2026 (revue sévère) : le secondaire était « brun-or » (fond or 7 %, texte or) et se
+   posait partout — « Utiliser », « Imprimer », « Traduire »… L'or ne signalait plus l'action
+   principale. Le secondaire est désormais NEUTRE : contour gris, texte ivoire ; l'or plein reste
+   à l'action principale, une fois par zone. */
+.da-btn-ghost { cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border:1px solid var(--line-strong); border-radius:9px; background-color:transparent; color:var(--ink); font-family:inherit; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; transition:background-color .2s ease, border-color .2s ease; }
+.da-btn-ghost:hover { background-color:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
 .da-btn-ghost:active { transform:scale(.97); }
 .da-btn-ghost--sm { padding:10px 16px; font-size:13px; }
 /* 03 — Tertiaire : bouton icône (« ... ») */
@@ -745,11 +749,7 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .dat-planpill { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:none; cursor:pointer; background:transparent; color:var(--muted); font-size:14px; font-weight:500; white-space:nowrap; font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
 .dat-planpill:hover { color:var(--gold-light); }
 .dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }
-.dat-fav { display:flex; align-items:center; justify-content:center; border-radius:50%; cursor:pointer; background:rgba(13,11,9,.6); border:1px solid rgba(255,255,255,.16); color:#c8bfb2; backdrop-filter:blur(6px); transition:background .22s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.dat-fav:hover { background:rgba(232,200,119,.22); border-color:var(--gold-light); color:var(--gold-light); }
-.dat-fav:active { transform:scale(.9); }
-.dat-fav.on { background:rgba(232,200,119,.18); border-color:var(--gold-light); color:var(--gold-light); }
-@media (prefers-reduced-motion: reduce) { .dat-chip:hover, .dat-chip:active, .dat-fav:active { transform:none; } }
+@media (prefers-reduced-motion: reduce) { .dat-chip:hover, .dat-chip:active { transform:none; } }
 /* Vignette de modèle = bouton « Aperçu » (revue du 9 septembre) : focus dessiné à l'intérieur, la carte coupe ce qui dépasse. */
 .tpl-vignette:focus-visible { outline:none; box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--accent) 70%, transparent); }
 .tpl-vignette:hover { filter:brightness(1.06); }
@@ -1718,13 +1718,9 @@ img, video, canvas { max-width: 100%; }
 .da-btn-primary.qd-btn:hover { transform: translateY(-1px); box-shadow: none; }
 .da-btn-ghost.qd-btn {
   background-image: none;
-  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 .da-btn-ghost.qd-btn:hover {
   background-image: none;
-  background-color: color-mix(in srgb, var(--accent) 13%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   transform: translateY(-1px);
   box-shadow: none;
 }

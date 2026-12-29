@@ -103,10 +103,8 @@ describe("tout ce qui se tape au pouce fait au moins 44 px", () => {
 
   it("les commandes des cartes de modèles font 44 px sur téléphone", () => {
     const src = lire("dashboard", "templates", "page.tsx")
-    // Favori : cible de 44 px sur téléphone (le cœur visible, lui, fait 26 px
-    // depuis la carte compacte du 19 nov.) ; 32 px sur PC depuis le lot P2.
-    expect(src).toContain('position: "absolute", top: 0, right: 0, width: 44, height: 44, zIndex: 4')
-    expect(src).toContain('position: "absolute", top: 8, right: 8, width: 32, height: 32, zIndex: 4')
+    // Le cœur « favori » est retiré le 30 déc. 2026 (rien ne relisait le choix) : plus de cible à mesurer.
+    expect(src).not.toContain("dat-fav")
     // Aperçu : sur téléphone, c'est la VIGNETTE (104 px de haut, toute la largeur) ;
     // le bouton « œil » en double n'existe plus que sur PC.
     expect(src).toContain("height: isMobile ? 150 : 190")

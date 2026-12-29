@@ -23,10 +23,10 @@ describe("carte de modèle", () => {
     expect(carte).toContain('<button type="button" className="tpl-vignette" aria-label={`Aperçu de ${template.name}`}')
     expect(carte).toContain("onClick={() => setPreview(template.id)}\n                      style={{ display: \"block\", width: \"100%\"")
   })
-  it("Favori et badge de plan sont des frères de la vignette, jamais dedans", () => {
+  it("le badge de plan est un frère de la vignette, jamais dedans ; plus de cœur favori", () => {
     const finVignette = carte.indexOf("</button>")
     expect(finVignette).toBeGreaterThan(0)
-    expect(carte.indexOf('className={`dat-fav')).toBeGreaterThan(finVignette)
+    expect(carte).not.toContain("dat-fav")   // 30 déc. 2026 : favori sans usage, retiré
     expect(carte.indexOf("Badge plan (haut gauche)")).toBeGreaterThan(finVignette)
     // Aucun bouton dans le bouton : entre l'ouverture de la vignette et sa fermeture, pas de <button ni de <a
     const corps = carte.slice(carte.indexOf('className="tpl-vignette"'), finVignette)

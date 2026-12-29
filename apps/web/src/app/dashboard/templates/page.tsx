@@ -35,7 +35,6 @@ import { useDialogue } from "@/components/ui/useDialogue"
 import { SECTEURS_GALERIE, SECTEURS_PRINCIPAUX, appartientAuSecteur, compteParSecteur, correspondALaRecherche, nomsEnDouble, estHomonyme, ordreDepuisLeMetier, varianteAffichee } from "./classementDesModeles"
 import { MiniApercu } from "./MiniApercu"
 import { attente } from "@/lib/reponseAttendue"
-import { ecrireJson, lireJson } from "@/lib/memoireDuNavigateur"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MobileSheet } from "@/components/mobile/MobileSheet"
 import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
@@ -75,7 +74,6 @@ const TEMPLATES = MODELES_DE_GALERIE
 const PLAN_COULEUR: Record<string, string> = { free: "var(--muted)", starter: "var(--accent)", pro: "var(--accent)", business: "var(--success)" }
 /** Étiquette et couleur d'un plan, quel que soit l'identifiant écrit dans les données (`starter` → Établissement). */
 const planConfig = (plan: string) => { const p = getPlan(plan); return { label: p.label, color: PLAN_COULEUR[p.id] } }
-const FAV_KEY = "qrfolio_fav_templates"
 // Titre, recherche, filtres et grille tenaient dans trois largeurs différentes
 // (1080 pour l'en-tête, 1280 pour la grille) avec deux paddings : les chips
 // commençaient 4 px à droite de la première carte, et la barre de recherche était
@@ -125,7 +123,6 @@ export default function TemplatesPage() {
   // Le forfait arrive du réseau. Tant qu'il est inconnu, on n'ouvre rien sur
   // un ?modele=… : ce serait décider d'un droit avant de le connaître.
   const [planConnu,    setPlanConnu]    = useState(false)
-  const [favs,         setFavs]         = useState<string[]>([])
   const [preview,      setPreview]      = useState<string | null>(null)
   const [hoveredCard,  setHoveredCard]  = useState<string | null>(null)
   const [isCreating,   setIsCreating]   = useState(false)
@@ -199,10 +196,6 @@ export default function TemplatesPage() {
     })()
   }, [])
 
-  useEffect(() => {
-    setFavs(lireJson(FAV_KEY, []))
-  }, [])
-
   // ── Le modèle choisi ailleurs s'ouvre ici ────────────────────────────────
   //
   // On rejoue EXACTEMENT ce que fait le bouton « Utiliser » de sa carte : même
@@ -227,12 +220,6 @@ export default function TemplatesPage() {
   const [branchee, setBranchee] = useState(false)
   useEffect(() => { setBranchee(true) }, [])
 
-  function toggleFav(id: string, e: React.MouseEvent) {
-    e.stopPropagation()
-    const next = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id]
-    setFavs(next)
-    ecrireJson(FAV_KEY, next)
-  }
 
   // ── Filtrage ──────────────────────────────────────────────────────────────
   // Secteur, recherche et compteurs : un seul juge (`classementDesModeles`).
@@ -467,7 +454,6 @@ export default function TemplatesPage() {
             {affiches.map((template: any, idx: number) => {
               const planCfg = planConfig(getPlan(template.plan).id === "free" ? "free" : PLAN_DES_MODELES_PAYANTS)
               const locked = !canUse(template.plan)
-              const isFav = favs.includes(template.id)
               const homonyme = estHomonyme(template, homonymes)
               const isHovered = hoveredCard === template.id
               const isCreating = creating === template.id
@@ -522,18 +508,8 @@ export default function TemplatesPage() {
                       <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600, letterSpacing: ".04em" }}>{planCfg.label}</span>
                     </div>}
 
-                    {/* Favori (haut droit) — frère du bouton Aperçu, jamais dedans */}
-                    <button type="button" aria-pressed={isFav} aria-label={isFav ? "Retirer des favoris" : "Ajouter aux favoris"} onClick={(e) => toggleFav(template.id, e)}
-                      className={`dat-fav${isFav ? " on" : ""}`}
-                      style={isMobile
-                        // Cible de 44 px, mais un cœur discret : sur une carte de
-                        // 110 px, une pastille de 44 px masquait la miniature.
-                        ? { position: "absolute", top: 0, right: 0, width: 44, height: 44, zIndex: 4, background: "transparent", border: "none", boxShadow: "none", backdropFilter: "none", WebkitBackdropFilter: "none" }
-                        : { position: "absolute", top: 8, right: 8, width: 32, height: 32, zIndex: 4 }}>
-                      {isMobile
-                        ? <span aria-hidden="true" style={{ width: 26, height: 26, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "color-mix(in srgb, var(--bg) 70%, transparent)", border: "1px solid var(--line-strong)" }}><Heart size={12} fill={isFav ? "currentColor" : "none"} /></span>
-                        : <Heart size={14} fill={isFav ? "currentColor" : "none"} />}
-                    </button>
+                    {/* 30 déc. 2026 : le cœur « favori » est retiré — il enregistrait un choix que rien
+                        ne relisait (aucun filtre, aucune liste « Mes favoris »). */}
                   </div>
 
                   {/* ── Infos ─────────────────────────────────────────────── */}
