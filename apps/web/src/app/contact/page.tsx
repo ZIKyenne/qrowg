@@ -256,7 +256,7 @@ export default function ContactPage() {
                       <Mail size={16} color="var(--muted)" aria-hidden="true" style={{ flexShrink:0 }} />
                       <span style={{ display:"flex",flexDirection:"column",minWidth:0 }}>
                         <span style={{ color:INK,fontSize:14,fontWeight:500 }}>{c.label}</span>
-                        <span style={{ color:G,fontSize:13 }}>{c.email}</span>
+                        <span style={{ color:"var(--ink)",fontSize:13 }}>{c.email}</span>
                       </span>
                     </a>
                   ))}
