@@ -106,7 +106,7 @@ export default function ExamplesPage() {
         @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; }
           /* v928 : au téléphone, les 13 métiers sur une rangée qui défile — sur plusieurs lignes,
              ils remplissaient tout l'écran avant le premier exemple. */
-          .ex-filtres { flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; scrollbar-width:none; margin:0 -22px !important; padding:0 22px 4px; -webkit-mask-image:linear-gradient(to right,#000 88%,transparent); mask-image:linear-gradient(to right,#000 88%,transparent); }
+          .ex-filtres { flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; scrollbar-width:none; margin:0 -22px !important; padding:0 22px 4px; }
           .ex-filtres::-webkit-scrollbar { display:none; }
           .ex-sec.ex-sec-filtres { padding-bottom:18px !important; }
           .ex-filtres .filter-btn { flex-shrink:0; white-space:nowrap; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
