@@ -43,7 +43,7 @@ export function DemoModele({ modeleKey }: { modeleKey: string }) {
         .demo-utiliser:hover { opacity:.92; }
         /* Sur téléphone c'est le nom du modèle qui s'efface, jamais la mention :
            elle est ce qui empêche de prendre la démonstration pour un vrai établissement. */
-        @media(max-width:600px){ .demo-bandeau { padding:8px 14px; gap:8px; } .demo-nom { display:none; } .demo-mention::after { content:" (démo)"; } }
+        @media(max-width:600px){ .demo-bandeau { padding:8px 14px; gap:8px; } .demo-nom { display:none; } }
       `}</style>
 
       <div className="demo-bandeau" role="region" aria-label="Page de démonstration">

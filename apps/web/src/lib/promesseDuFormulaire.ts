@@ -100,7 +100,8 @@ export const COULEUR_DU_TON: Record<Confirmation["ton"], string> = {
 
 /** L'emoji qui va avec. Une coche verte sur un message qui n'est pas parti, non. */
 export const EMOJI_DU_TON: Record<Confirmation["ton"], string> = {
-  ok: "✅",
-  attention: "✉️",
-  erreur: "⚠️",
+  // Un repère typographique, pas un émoji : il s'affiche pareil sur tous les téléphones.
+  ok: "✓",
+  attention: "",
+  erreur: "!",
 }

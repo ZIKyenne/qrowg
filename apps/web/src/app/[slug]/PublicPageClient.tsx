@@ -82,6 +82,9 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
   // Les profils suivants (une page peut en contenir plusieurs) rendent un simple
   // paragraphe de même apparence — le rendu ne bouge pas, la structure devient valide.
   const h1Owner = blocks.find(b => b.type === "profile" && (b.content?.name || "").trim())?.id
+  // Le formulaire nomme le destinataire : le nom du profil (« AquaPro Plomberie »),
+  // pas le titre de la page, qui peut être un métier (« Plombier chauffagiste »).
+  const nomCommerce = String(blocks.find(x => x.id === h1Owner)?.content?.name || "").trim() || page.title
   // Vague 2 : les langues que les cartes de la page offrent, et où poser leur barre.
   const languesOffertes = languesDeLaPage(blocks as any)
   const indexBarreLangues = languesOffertes.length ? blocks.findIndex(b => languesDuBloc(b.content).length > 0 && (BLOCS_TRADUISIBLES as readonly string[]).includes(b.type)) : -1
@@ -352,7 +355,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
               {idx === indexBarreLangues && <BarreDesLangues theme={theme} />}
               <div className={cls || undefined} style={deco.style} data-qf-block={block.id}>
                 <BlockBoundary>
-                  <RenderBlock block={block} theme={theme} pageId={page.id} ownerEmail={page.profiles?.contact_email || page.profiles?.email} totalViews={page.total_views} h1Owner={h1Owner} nomCommerce={page.title} carteRepliee={block.type === "menu_tabs" && premiereCarte !== block.id} />
+                  <RenderBlock block={block} theme={theme} pageId={page.id} ownerEmail={page.profiles?.contact_email || page.profiles?.email} totalViews={page.total_views} h1Owner={h1Owner} nomCommerce={nomCommerce} carteRepliee={block.type === "menu_tabs" && premiereCarte !== block.id} />
                 </BlockBoundary>
               </div>
               {idx < 3 && <BandeauFermeture blocks={blocks} place={idx} police={theme.fontBody} />}
