@@ -2882,10 +2882,10 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   marquee_text: {
     label: "Texte défilant", description: "Un bandeau de messages qui défile en continu",
     icon: "📢", color: "#C9A84C", category: "freeform",
-    defaultContent: { separator: "✦", speed: "24", direction: "Gauche", size: "14" },
+    defaultContent: { separator: "·", speed: "24", direction: "Gauche", size: "14" },
     fields: [
       { key: "items", label: "Messages (séparés par une virgule)", type: "text", placeholder: "Ouvert 7j/7, Terrasse chauffée, Wi-Fi gratuit", suggestions: ["Ouvert 7j/7, Terrasse chauffée, Wi-Fi gratuit", "Fait maison, Produits locaux, Sans additifs", "Devis gratuit, Intervention en 24 heures, Garantie 2 ans"] },
-      { key: "separator", label: "Symbole de séparation", type: "text", placeholder: "✦" },
+      { key: "separator", label: "Symbole de séparation", type: "text", placeholder: "·" },
       { key: "bg_color", label: "Couleur du bandeau", type: "color" },
       { key: "text_color", label: "Couleur du texte", type: "color" },
       { key: "size", label: "Taille du texte (px)", type: "text", placeholder: "14" },

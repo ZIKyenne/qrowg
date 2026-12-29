@@ -14,7 +14,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   if (items.length === 0) return null
   const bg = safeColor(c.bg_color, u.G)
   const fg = safeColor(c.text_color, textOn(bg))
-  const sep = String(c.separator || "✦")
+  const sep = String(c.separator || "·")
   const size = clampInt(c.size, 10, 30, 14)
   return (
     <div style={{ background: bg, padding: `${Math.round(10 * u.scale)}px 0` }}>

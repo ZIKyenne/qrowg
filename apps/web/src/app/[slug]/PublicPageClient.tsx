@@ -372,8 +372,7 @@ export default function PublicPageClient({ page, blocks, montreQuelqueChose, sho
             y répondre depuis les lots v166 à v171. */}
         {!montreQuelqueChose && (
           <div style={{ padding: "84px 28px", textAlign: "center", fontFamily: theme.fontBody }}>
-            <p style={{ fontSize: 30, margin: "0 0 12px", color: theme.primary, opacity: 0.6 }}>✦</p>
-            <p style={{ fontSize: 15.5, fontWeight: 700, margin: "0 0 6px", color: theme.primary }}>Cette page est en préparation</p>
+            <p style={{ fontSize: 16, fontWeight: 700, margin: "0 0 6px", color: theme.text }}>Cette page est en préparation</p>
             <p style={{ fontSize: 13, margin: 0, color: theme.muted }}>Revenez bientôt, le contenu arrive.</p>
           </div>
         )}

@@ -134,7 +134,7 @@ const contentArt = (t: PageTheme, kind: SectorArt, variant = 0, w = 600, h = 600
 }
 
 // Bandeau défilant : les trois informations qu'un passant doit voir tout de suite.
-const marquee = (items: string, bg: string, sep = "✦") => ({
+const marquee = (items: string, bg: string, sep = "·") => ({
   type: "marquee_text", content: { items, bg_color: bg, separator: sep, speed: "26", size: "13" },
 })
 
