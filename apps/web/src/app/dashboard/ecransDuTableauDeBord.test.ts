@@ -69,7 +69,7 @@ describe("écrans calmés", () => {
   })
   it("Domaines : un seul état vide, nom du plan depuis lib/plans, plus de « registrar »", () => {
     const m = lire("domains/MultiBrandDomainsPanel.tsx")
-    expect(m).toContain("{getPlan(plan).label} — {planInfo.label}")
+    expect(m).toContain("Formule {getPlan(plan).label} · {planInfo.label}")
     expect(m).not.toContain("plan?.toUpperCase()} —")
     expect(m).not.toContain(">Aucun domaine</p>")
     const d = lire("domains/DomainsPage.tsx")

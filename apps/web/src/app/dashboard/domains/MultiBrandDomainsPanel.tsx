@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button"
 import { useState, useEffect } from "react"
 import { dateLisible } from "@/lib/jourDuCommerce"
 import {
-  Globe, Star, StarOff, Crown, Plus, Trash2,
+  Globe, Star, StarOff, Plus, Trash2,
   CheckCircle, AlertCircle, Clock, ExternalLink,
   ArrowUpRight, Loader, Shield
 } from "lucide-react"
@@ -39,7 +39,7 @@ const PLAN_LIMITS: Record<string, { max: number; label: string }> = {
   free:     { max: 0,  label: "Non disponible" },
   starter:  { max: 0,  label: "Non disponible" },
   pro:      { max: 1,  label: "1 domaine" },
-  business: { max: -1, label: "Illimité" },
+  business: { max: -1, label: "domaines illimités" },
 }
 
 const G     = "var(--accent)"
@@ -147,7 +147,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
 
             {/* Supprimer */}
             <button type="button" onClick={() => handleDelete(rec.id)} disabled={deleting === rec.id}
-              style={{ width:30, height:30, background:"rgba(255,100,100,0.08)", border:"1px solid rgba(255,100,100,0.15)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:deleting===rec.id?"wait":"pointer", opacity:deleting===rec.id?0.5:1 }}>
+              style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:deleting===rec.id?"wait":"pointer", opacity:deleting===rec.id?0.5:1 }}>
               {deleting === rec.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={12}/>}
             </button>
           </div>
@@ -162,10 +162,9 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {/* Header plan + compteur */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16, flexWrap:"wrap", gap:10 }}>
         <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <div style={{ display:"flex", alignItems:"center", gap:6, padding:"5px 12px", background: isBusiness ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "rgba(255,255,255,0.04)", border: isBusiness ? "1px solid color-mix(in srgb, var(--accent) 25%, transparent)" : "1px solid rgba(255,255,255,0.08)", borderRadius:8 }}>
-            {isBusiness && <Crown size={12} color={G}/>}
-            <span style={{ color: isBusiness ? G : MUTED, fontSize:11, fontWeight:700 }}>
-              {getPlan(plan).label} — {planInfo.label}
+          <div style={{ display:"flex", alignItems:"center", gap:6, padding:"5px 12px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius:8 }}>
+            <span style={{ color: MUTED, fontSize:11, fontWeight:700 }}>
+              Formule {getPlan(plan).label} · {planInfo.label}
             </span>
           </div>
           <span style={{ color:MUTED, fontSize:12 }}>
@@ -197,9 +196,8 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
           </div>
           {atLimit && (
             <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:7, padding:"8px 12px", background:"color-mix(in srgb, var(--accent) 6%, transparent)", border:"1px solid var(--line-strong)", borderRadius:8 }}>
-              <Crown size={13} color={G}/>
               <span style={{ color:MUTED, fontSize:11 }}>
-                Limite atteinte · <a href="/upgrade" style={{ color:G, textDecoration:"none", fontWeight:600 }}>Passer au Business pour des domaines illimités →</a>
+                Limite atteinte · <a href="/upgrade" style={{ color:G, textDecoration:"none", fontWeight:600 }}>Passer à la formule {PLANS.business.label} pour des domaines illimités</a>
               </span>
             </div>
           )}
@@ -214,7 +212,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
           </p>
           {primary ? (
             vueCompacte
-              ? <p style={{ color:"var(--ink)", fontSize:13, margin:0, display:"flex", alignItems:"center", gap:7 }}><Star size={13} color={G}/> {primary.domain}{isBusiness && secondary.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>· {secondary.length} autre{secondary.length > 1 ? "s" : ""} mène{secondary.length > 1 ? "nt" : ""} au principal</span>}</p>
+              ? <p style={{ color:"var(--ink)", fontSize:13, margin:0, display:"flex", alignItems:"center", gap:7 }}>{primary.domain}{isBusiness && secondary.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>· {secondary.length} autre{secondary.length > 1 ? "s" : ""} mène{secondary.length > 1 ? "nt" : ""} au principal</span>}</p>
               : <DomainCard rec={primary} isPrimary={true} hasPrimary={true}/>
           ) : (
             <div style={{ padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px dashed rgba(255,255,255,0.08)", borderRadius:10 }}>
@@ -263,9 +261,8 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {!isBusiness && plan?.toLowerCase() === "pro" && domains.length > 0 && (
         <div style={{ marginTop:14, padding:"12px 14px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:10, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-            <Crown size={14} color={G}/>
             <span style={{ color:MUTED, fontSize:12 }}>
-              Domaines illimités + multi-marques avec la formule <strong style={{ color:"var(--ink)" }}>{PLANS.business.label}</strong>
+              Domaines illimités avec la formule <strong style={{ color:"var(--ink)" }}>{PLANS.business.label}</strong>
             </span>
           </div>
           <ButtonLink href="/upgrade" size="sm">Upgrade <ArrowUpRight size={11}/></ButtonLink>

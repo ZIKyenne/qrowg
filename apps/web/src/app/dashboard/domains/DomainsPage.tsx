@@ -192,18 +192,18 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
       <div style={{ maxWidth:800, margin:"0 auto" }}>
 
         {/* Header */}
-        <PageHeader title="Domaines personnalisés" gap={28} sub="Connectez votre propre domaine à vos pages QRowg" />
+        <PageHeader title="Domaines personnalisés" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr." />
 
         {!isPaid ? (
           /* Paywall */
           <div style={{ textAlign:"center", padding:"48px 20px", background:"var(--surface)", border:"1px dashed rgba(255,255,255,0.1)", borderRadius:14 }}>
             <Globe size={40} color={MUTED} style={{ marginBottom:14 }}/>
-            <p style={{ color:"var(--ink)", fontSize:15, fontWeight:600, margin:"0 0 6px" }}>Domaines personnalisés — dès le plan {PLANS[PALIER_DOMAINE].label}</p>
+            <p style={{ color:"var(--ink)", fontSize:15, fontWeight:600, margin:"0 0 6px" }}>Domaines personnalisés : formule {PLANS[PALIER_DOMAINE].label}</p>
             <p style={{ color:MUTED, fontSize:13, margin:"0 0 24px", lineHeight:1.6 }}>
-              Connectez emilien.fr, monrestaurant.com…<br/>directement à vos pages QRowg.
+              Par exemple carte.monrestaurant.fr, relié directement à votre page.
             </p>
             <span className="da-halo-wrap">
-              <a href={urlDOffre(PALIER_DOMAINE, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer au plan {PLANS[PALIER_DOMAINE].label}</span></a>
+              <a href={urlDOffre(PALIER_DOMAINE, false)} className="da-btn-primary da-btn-primary--sm"><span>Passer à la formule {PLANS[PALIER_DOMAINE].label}</span></a>
             </span>
           </div>
         ) : (
@@ -315,7 +315,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             <span style={{ display:"flex", alignItems:"center", gap:4, background:`${statusCfg.color}15`, border:`1px solid ${statusCfg.color}30`, borderRadius:6, padding:"2px 8px", fontSize:11.5, color:statusCfg.color, fontWeight:600 }}>
                               {statusCfg.icon}{statusCfg.label}
                             </span>
-                            {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:G, fontWeight:700 }}><Star size={10}/> Principal</span>}
+                            {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:G, fontWeight:700 }}>Principal</span>}
                           </div>
                           <p style={{ color:MUTED, fontSize:11, margin:0 }}>
                             → {rec.pages?.title ?? pages.find(p => p.id === rec.page_id)?.title ?? "Page non liée"} · Ajouté le {formatDate(rec.created_at)}
@@ -339,7 +339,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             </button>
                           )}
                           <button type="button" onClick={() => deleteDomain(rec.id)} disabled={isBusy} aria-label={`Supprimer ${rec.domain}`} className="cible-doigt-carre"
-                            style={{ width:40, height:40, background:"rgba(255,100,100,0.08)", border:"1px solid rgba(255,100,100,0.15)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
+                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
                             {deleting===rec.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={13}/>}
                           </button>
                           <button type="button" onClick={() => setExpanded(isOpen ? null : rec.id)} aria-label={isOpen ? "Replier" : "Voir les instructions DNS"} aria-expanded={isOpen} className="cible-doigt-carre"
