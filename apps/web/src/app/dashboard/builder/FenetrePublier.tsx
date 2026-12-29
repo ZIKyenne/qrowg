@@ -73,7 +73,7 @@ export function FenetrePublier({
           <div style={{ marginBottom: 16 }}>
             <p style={{ color: MUTED, fontSize: 13, margin: "0 0 6px" }}>Adresse de la page</p>
             <div style={{ background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", gap: 8 }}>
-              <p style={{ color: G, fontSize: 12, margin: 0, fontFamily: "JetBrains Mono, monospace", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <p style={{ color: "var(--ink)", fontSize: 13, margin: 0, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {typeof window !== "undefined" ? window.location.origin : ""}/{pageSlug}
               </p>
               <Button onClick={() => { navigator.clipboard.writeText((typeof window !== "undefined" ? window.location.origin : "")+"/"+pageSlug) }} size="sm">Copier</Button>

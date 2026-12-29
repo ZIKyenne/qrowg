@@ -87,10 +87,6 @@ export function PanneauQrDeLaPage({ qrTarget, pageStatus, qrShortCode, onPng }: 
               <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <QRCanvas value={qrTarget} size={120} />
               </div>
-              <div style={{ background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", borderRadius: 7, padding: "6px 9px", marginBottom: 8 }}>
-                <p style={{ color: MUTED, fontSize: 13, margin: "0 0 1px" }}>Adresse du scan</p>
-                <p style={{ color: G, fontSize: 11, margin: 0, fontFamily: "monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>/q/{qrShortCode}</p>
-              </div>
               <div style={{ display: "flex", gap: 5 }}>
                 <Button onClick={onPng} size="sm">PNG</Button>
                 <ButtonLink href="/dashboard/qr-codes" variant="ghost" size="sm">Personnaliser</ButtonLink>

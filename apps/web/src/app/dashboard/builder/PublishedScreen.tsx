@@ -64,7 +64,7 @@ export default function PublishedScreen({
 
         {/* L'adresse, lisible et copiable — c'est ce qu'on dicte au téléphone. */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--field)", border: `1px solid ${G}33`, borderRadius: 11, padding: "10px 12px", marginBottom: 20 }}>
-          <span style={{ flex: 1, minWidth: 0, color: G, fontSize: 12.5, fontFamily: "JetBrains Mono, monospace", overflowWrap: "anywhere", lineHeight: 1.45 }}>{adresseLisible(pageUrl)}</span>
+          <span style={{ flex: 1, minWidth: 0, color: "var(--ink)", fontSize: 13.5, overflowWrap: "anywhere", lineHeight: 1.45 }}>{adresseLisible(pageUrl)}</span>
           <button type="button" onClick={copier} aria-label="Copier l'adresse"
             style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: `${G}1A`, border: `1px solid ${G}40`, borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
             {copie ? <Check size={12} /> : <Copy size={12} />} {copie ? "Copié" : "Copier"}

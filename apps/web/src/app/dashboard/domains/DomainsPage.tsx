@@ -282,12 +282,12 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 <Globe size={30} color={MUTED} style={{ marginBottom:10 }}/>
                 <p style={{ color:"var(--ink)", fontSize:14.5, fontWeight:700, margin:"0 0 6px" }}>Utilisez votre propre nom de domaine</p>
                 <p style={{ color:MUTED, fontSize: 13, margin:"0 auto 14px", lineHeight:1.55, maxWidth:330 }}>
-                  Remplacez l'adresse <span style={{ color:"var(--muted)", fontFamily:"monospace" }}>qrowg.com</span> par la vôtre — vos clients ne voient que votre marque.
+                  Remplacez l'adresse <span style={{ color:"var(--ink)" }}>qrowg.com</span> par la vôtre — vos clients ne voient que votre marque.
                 </p>
                 {/* Exemple concret */}
                 <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"7px 14px", background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, marginBottom:18 }}>
                   <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--success)", flexShrink:0 }}/>
-                  <span style={{ color:"var(--ink)", fontSize:13, fontWeight:600, fontFamily:"monospace" }}>votreentreprise.fr</span>
+                  <span style={{ color:"var(--ink)", fontSize:13, fontWeight:600 }}>votreentreprise.fr</span>
                 </div>
                 <span className="da-halo-wrap">
                   <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm"><Plus className="da-ic da-ic-plus" size={14} /> <span>Ajouter mon domaine</span></button>

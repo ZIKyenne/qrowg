@@ -246,8 +246,8 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
               )}
               {/* Aperçu URL */}
               {(effectiveSub !== "__custom__") && (
-                <p style={{ color:G, fontSize:11, margin:"5px 0 0" }}>
-                  → <code>{fullUrl(fDomain, effectiveSub || null)}</code>
+                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"5px 0 0" }}>
+                  Adresse : <span style={{ color:"var(--ink)" }}>{fullUrl(fDomain, effectiveSub || null)}</span>
                 </p>
               )}
             </div>
