@@ -66,7 +66,7 @@ export function cadeauOffert(c: C): { emoji: string; description: string; label:
   const href = destinationUtile(c?.url)
   if (!href) return null
   return {
-    emoji: texteUtile(c?.emoji) || "🎁",
+    emoji: texteUtile(c?.emoji),
     description: texteUtile(c?.description),
     label: texteUtile(c?.label) || "Recevoir mon guide gratuit",
     href,

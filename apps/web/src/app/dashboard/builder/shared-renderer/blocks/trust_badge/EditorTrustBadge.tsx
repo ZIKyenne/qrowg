@@ -12,7 +12,7 @@ export function EditorTrustBadge({ content, ctx }: EditorAdapterProps) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
         {!visible ? <BlockEmptyState icon="🏆" label="Ajoutez un badge de confiance" sub={HIDDEN_WHEN_EMPTY_NOTE} muted={muted} /> : items.map((b, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 7, background: "rgba(57,255,143,0.08)", border: "1px solid rgba(57,255,143,0.2)", borderRadius: 20, padding: "7px 14px" }}>
-            <span style={{ color: "var(--success)", fontSize: 14, fontWeight: 700 }}>{b.icon}</span>
+            {b.icon && <span style={{ color: "var(--success)", fontSize: 14, fontWeight: 700 }}>{b.icon}</span>}
             <span style={{ color: text, fontSize: 12, fontWeight: 600 }}>{b.label}</span>
           </div>
         ))}

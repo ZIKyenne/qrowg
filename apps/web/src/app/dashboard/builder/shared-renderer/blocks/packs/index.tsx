@@ -12,7 +12,7 @@ function Carte({ u, p, phare }: { u: UnifiedCtx; p: ReturnType<typeof listePacks
     <div style={{ background: phare ? `${u.G}10` : u.FILL, border: `1.5px solid ${phare ? `${u.G}35` : u.LINE}`, borderRadius: sz(u, 13), padding: `${sz(u, 14)}px ${sz(u, 15)}px` }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: sz(u, 10), marginBottom: sz(u, 9) }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 9), minWidth: 0 }}>
-          <span aria-hidden style={{ fontSize: sz(u, 22) }}>{p.icone}</span>
+          {p.icone && <span aria-hidden style={{ fontSize: sz(u, 22) }}>{p.icone}</span>}
           <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{p.nom}</p>
         </div>
         {/* Plafonné comme tous les prix de la page (contenuReel.test.ts) : « 1 290 € / an »

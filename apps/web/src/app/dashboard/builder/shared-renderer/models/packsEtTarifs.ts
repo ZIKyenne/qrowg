@@ -33,7 +33,7 @@ export function listePacks(c: Record<string, any> | null | undefined, max = 50):
     const nom = txt(src[`pack${i}_name`])
     if (!nom) continue
     out.push({
-      icone: txt(src[`pack${i}_icon`]) || "🚀",
+      icone: txt(src[`pack${i}_icon`]),
       nom,
       prix: txt(src[`pack${i}_price`]),
       lignes: txt(src[`pack${i}_content`]).split("\n").map(l => l.trim()).filter(Boolean),

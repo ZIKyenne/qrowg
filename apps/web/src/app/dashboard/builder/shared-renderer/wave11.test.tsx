@@ -47,7 +47,7 @@ describe("vague 11 - modeles purs", () => {
   it("compteurVentes : libelle et emoji par defaut, chiffre obligatoire", () => {
     expect(compteurVentes({})).toBeNull()
     const m = compteurVentes({ count: "127" })!
-    expect([m.emoji, m.label]).toEqual(["🔥", "ventes"])
+    expect([m.emoji, m.label]).toEqual(["", "ventes"])
     expect(compteurVentes({ count: "1", label: "commandes", emoji: "📦" })!.label).toBe("commandes")
   })
   it("participants : la jauge exige un objectif reel", () => {

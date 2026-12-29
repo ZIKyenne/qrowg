@@ -36,7 +36,7 @@ const BILLETS = { event_name: "Concert d'été", date: "15 août", venue: "La Ca
 describe("vague 20 - add_to_calendar : deux boutons, pas trois", () => {
   it("le fichier .ics sert a la fois a Apple et a Outlook", () => {
     const a = agenda(AGENDA)!
-    expect(a.liens.map(l => l.label)).toEqual(["📅 Google Agenda", "🍎 Apple / Outlook"])
+    expect(a.liens.map(l => l.label)).toEqual(["Google Agenda", "Apple / Outlook"])
   })
   it("l'apercu en dessine exactement autant que la page", () => {
     const ed = H(<EditorAddToCalendar content={AGENDA} ctx={eCtx()} />)

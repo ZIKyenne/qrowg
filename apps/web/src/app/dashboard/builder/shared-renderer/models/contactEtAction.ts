@@ -24,7 +24,7 @@ export function boutonAppel(c: Record<string, any> | null | undefined): BoutonAp
   const src = c || {}
   const href = telLink(txt(src.phone))
   if (!href) return null
-  return { href, icone: txt(src.icon) || "📞", label: txt(src.label) || "Appeler maintenant", sous: txt(src.sub) }
+  return { href, icone: txt(src.icon), label: txt(src.label) || "Appeler maintenant", sous: txt(src.sub) }
 }
 
 // ── Bouton d'itineraire ─────────────────────────────────────────────────────

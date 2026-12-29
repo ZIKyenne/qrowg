@@ -48,7 +48,7 @@ export function compteurVentes(c: Record<string, any> | null | undefined): Compt
   const src = c || {}
   const count = txt(src.count)
   if (!count) return null
-  return { emoji: txt(src.emoji) || "🔥", count, label: txt(src.label) || "ventes", period: txt(src.period), subtext: txt(src.subtext) }
+  return { emoji: txt(src.emoji), count, label: txt(src.label) || "ventes", period: txt(src.period), subtext: txt(src.subtext) }
 }
 
 // ── Participants, avec jauge facultative ────────────────────────────────────
@@ -63,7 +63,7 @@ export function participants(c: Record<string, any> | null | undefined): Partici
   // dessinait quand meme, sous un commentaire qui affirmait le contraire.
   const montrer = txt(src.show_progress) !== "no" && max > 0
   return {
-    emoji: txt(src.emoji) || "👥", count, label: txt(src.label) || "participants inscrits",
+    emoji: txt(src.emoji), count, label: txt(src.label) || "participants inscrits",
     jauge: montrer ? { total, max, pct: Math.min(100, Math.round((total / max) * 100)) } : null,
   }
 }

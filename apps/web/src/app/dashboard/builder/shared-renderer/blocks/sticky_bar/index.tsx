@@ -20,7 +20,7 @@ function Action({ u, a, c }: { u: UnifiedCtx; a: ActionDeBarre; c: Record<string
   const couleur = c.bar_style === "gold" ? "#080808" : a.couleur
   const contenu = (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 3) }}>
-      <span aria-hidden style={{ fontSize: sz(u, 20) }}>{a.icone}</span>
+      {a.icone && <span aria-hidden style={{ fontSize: sz(u, 20) }}>{a.icone}</span>}
       {c.show_labels !== "no"
         ? <span style={{ color: couleur, fontSize: sz(u, 11), fontWeight: 700 }}>{a.label}</span>
         // Libellés masqués : l'icône seule ne dit rien à un lecteur d'écran.

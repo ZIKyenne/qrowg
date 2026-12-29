@@ -12,7 +12,8 @@ export function promoBannerViewModel(content: Record<string, any> | null | undef
   const url = typeof c.cta_url === "string" ? c.cta_url : ""
   const dit = (v: any) => typeof v === "string" && v.trim() ? v : undefined
   return {
-    visible: !!(dit(c.emoji) || dit(c.text) || dit(c.subtext) || dit(c.cta_label)),
+    // Un émoji ou un libellé de bouton seuls n'annoncent rien (29 déc.).
+    visible: !!(dit(c.text) || dit(c.subtext)),
     emoji: c.emoji, text: c.text, subtext: c.subtext, ctaLabel: c.cta_label,
     // Ce lien menait le visiteur AILLEURS sans ouvrir d'onglet : il quittait la
     // page du commerçant et n'y revenait pas. Soixante autres blocs ouvrent déjà

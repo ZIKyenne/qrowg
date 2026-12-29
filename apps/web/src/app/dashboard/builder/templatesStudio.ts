@@ -161,9 +161,9 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       marquee("Menu du marché chaque midi, Terrasse chauffée, Voiturier le soir", "#C9A227"),
       { type: "anchor_nav", content: {
-        i1_label: "La carte", i1_emoji: "🍽️", i1_target: "carte",
-        i2_label: "La maison", i2_emoji: "✨", i2_target: "maison",
-        i3_label: "Nous trouver", i3_emoji: "📍", i3_target: "acces",
+        i1_label: "La carte", i1_emoji: "", i1_target: "carte",
+        i2_label: "La maison", i2_emoji: "", i2_target: "maison",
+        i3_label: "Nous trouver", i3_emoji: "", i3_target: "acces",
         style: "Contour", align: "Centre", pad: "Compact",
       } },
       { type: "big_statement", content: {
@@ -238,28 +238,28 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       marquee("Livraison en 30 min, Sur place ou à emporter, Ouvert 7j/7", "#E2603F", "•"),
       { type: "split_panel", content: {
         layout: "Côte à côte",
-        l_emoji: "🍽️", l_title: "Sur place", l_text: "Service continu 11h30 – 23h", l_color: "#E2603F", l_cta_label: "Réserver", l_cta_url: "#",
-        r_emoji: "🛵", r_title: "Livraison", r_text: "Sous 30 min dans un rayon de 5 km", r_color: "#2A1512", r_cta_label: "Commander", r_cta_url: "#",
+        l_emoji: "", l_title: "Sur place", l_text: "Service continu 11h30 – 23h", l_color: "#E2603F", l_cta_label: "Réserver", l_cta_url: "#",
+        r_emoji: "", r_title: "Livraison", r_text: "Sous 30 min dans un rayon de 5 km", r_color: "#2A1512", r_cta_label: "Commander", r_cta_url: "#",
         pad: "Compact", bg_type: "Aucun",
       } },
       { type: "highlight_box", content: {
-        emoji: "🔥", title: "L'ardoise du jour", text: "Pizza du chef : burrata, courge rôtie, huile de romarin — 15 €.\nJusqu'à épuisement.",
+        emoji: "", title: "L'ardoise du jour", text: "Pizza du chef : burrata, courge rôtie, huile de romarin — 15 €.\nJusqu'à épuisement.",
         color: "#F2C14E", bar_side: "Gauche", background: "Teinté", align: "Gauche",
       } },
       { type: "free_grid", content: {
         title: "Les incontournables", columns: "2", cell_style: "Carte",
-        c1_emoji: "🍕", c1_title: "Margherita", c1_text: "San Marzano, fior di latte, basilic — 11 €",
-        c2_emoji: "🌶️", c2_title: "Diavola", c2_text: "Nduja, piment, mozzarella — 14 €",
-        c3_emoji: "🧀", c3_title: "Quattro formaggi", c3_text: "Gorgonzola, parmesan, pecorino — 15 €",
-        c4_emoji: "🥬", c4_title: "Ortolana", c4_text: "Légumes grillés du marché — 13 €",
+        c1_emoji: "", c1_title: "Margherita", c1_text: "San Marzano, fior di latte, basilic — 11 €",
+        c2_emoji: "", c2_title: "Diavola", c2_text: "Nduja, piment, mozzarella — 14 €",
+        c3_emoji: "", c3_title: "Quattro formaggi", c3_text: "Gorgonzola, parmesan, pecorino — 15 €",
+        c4_emoji: "", c4_title: "Ortolana", c4_text: "Légumes grillés du marché — 13 €",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       shape("#1F1012", "Zigzag", "36"),
       { type: "steps_horizontal", content: {
         title: "Commander en 3 étapes",
-        s1_emoji: "📱", s1_title: "Scannez", s1_text: "Depuis la table ou la vitrine",
-        s2_emoji: "🍕", s2_title: "Choisissez", s2_text: "La carte est toujours à jour",
-        s3_emoji: "🛵", s3_title: "C'est parti", s3_text: "Sur place ou livré",
+        s1_emoji: "", s1_title: "Scannez", s1_text: "Depuis la table ou la vitrine",
+        s2_emoji: "", s2_title: "Choisissez", s2_text: "La carte est toujours à jour",
+        s3_emoji: "", s3_title: "C'est parti", s3_text: "Sur place ou livré",
         markers: "Numéros", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "badge_row", content: {
@@ -297,9 +297,9 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       { type: "timeline", content: {
         title: "La soirée", layout: "Horizontale",
-        e1_icon: "🍸", e1_date: "18h", e1_title: "Happy hour",
-        e2_icon: "🎧", e2_date: "21h", e2_title: "DJ set",
-        e3_icon: "✨", e3_date: "23h", e3_title: "Ambiance club",
+        e1_icon: "", e1_date: "18h", e1_title: "Happy hour",
+        e2_icon: "", e2_date: "21h", e2_title: "DJ set",
+        e3_icon: "", e3_date: "23h", e3_title: "Ambiance club",
       } },
       shape("#0F211A", "Vague", "44"),
       { type: "compare_two", content: {
@@ -310,8 +310,8 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         marks: "Oui", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "icon_row", content: {
-        title: "Sur place", i1_emoji: "🎵", i1_label: "DJ résident", i2_emoji: "🌿", i2_label: "Terrasse",
-        i3_emoji: "🎉", i3_label: "Privatisation", i4_emoji: "💳", i4_label: "Sans contact",
+        title: "Sur place", i1_emoji: "", i1_label: "DJ résident", i2_emoji: "", i2_label: "Terrasse",
+        i3_emoji: "", i3_label: "Privatisation", i4_emoji: "", i4_label: "Sans contact",
         icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "free_section", content: {
@@ -339,21 +339,21 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       { type: "profile", content: { name: "Maison Perrin", tagline: "Boulangerie artisanale depuis 1954", badge: "Levain naturel" } },
       marquee("Fournée à 7h, 12h et 17h, Pain au levain, Farine de meule", "#B07D3A"),
       { type: "highlight_box", content: {
-        emoji: "🥖", title: "Aujourd'hui", text: "Pain aux figues et noix — sortie de four à 16h30.\nQuantité limitée.",
+        emoji: "", title: "Aujourd'hui", text: "Pain aux figues et noix — sortie de four à 16h30.\nQuantité limitée.",
         color: "#B07D3A", bar_side: "Gauche", background: "Teinté",
       } },
       { type: "steps_horizontal", content: {
-        title: "Les fournées", s1_emoji: "🌅", s1_title: "7h00", s1_text: "Baguettes et viennoiseries",
-        s2_emoji: "☀️", s2_title: "12h00", s2_text: "Pains spéciaux", s3_emoji: "🌇", s3_title: "17h00", s3_text: "Dernière fournée",
+        title: "Les fournées", s1_emoji: "", s1_title: "7h00", s1_text: "Baguettes et viennoiseries",
+        s2_emoji: "", s2_title: "12h00", s2_text: "Pains spéciaux", s3_emoji: "", s3_title: "17h00", s3_text: "Dernière fournée",
         markers: "Emojis", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       shape("#FFFFFF", "Vague douce", "44"),
       { type: "free_grid", content: {
         title: "Nos pains", columns: "2", cell_style: "Carte",
-        c1_emoji: "🥖", c1_title: "Tradition", c1_text: "Levain, 24 h de pousse — 1,30 €",
-        c2_emoji: "🌾", c2_title: "Meule T80", c2_text: "Farine de meule bio — 3,80 €",
-        c3_emoji: "🫒", c3_title: "Olives & romarin", c3_text: "Le samedi uniquement — 4,20 €",
-        c4_emoji: "🥐", c4_title: "Viennoiseries", c4_text: "Pur beurre AOP — dès 1,20 €",
+        c1_emoji: "", c1_title: "Tradition", c1_text: "Levain, 24 h de pousse — 1,30 €",
+        c2_emoji: "", c2_title: "Meule T80", c2_text: "Farine de meule bio — 3,80 €",
+        c3_emoji: "", c3_title: "Olives & romarin", c3_text: "Le samedi uniquement — 4,20 €",
+        c4_emoji: "", c4_title: "Viennoiseries", c4_text: "Pur beurre AOP — dès 1,20 €",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "checklist", content: {
@@ -392,8 +392,8 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         overlay: "45", radius: "Aucun", edge: "Bord à bord",
       } },
       { type: "icon_row", content: {
-        i1_emoji: "📶", i1_label: "Wi-Fi", i2_emoji: "🔌", i2_label: "Prises", i3_emoji: "🌿", i3_label: "Terrasse",
-        i4_emoji: "🐕", i4_label: "Chiens acceptés", icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Aucun",
+        i1_emoji: "", i1_label: "Wi-Fi", i2_emoji: "", i2_label: "Prises", i3_emoji: "", i3_label: "Terrasse",
+        i4_emoji: "", i4_label: "Chiens acceptés", icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "big_statement", content: {
         text: "On torréfie ici.\nChaque mardi.", subtext: "Origines uniques, rotation toutes les six semaines.",
@@ -440,9 +440,9 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       marquee("Coloriste certifiée, Produits véganes, Devis avant chaque couleur", "#EC6BA0"),
       { type: "anchor_nav", content: {
-        i1_label: "Tarifs", i1_emoji: "💰", i1_target: "tarifs",
-        i2_label: "L'équipe", i2_emoji: "✂️", i2_target: "equipe",
-        i3_label: "Rendez-vous", i3_emoji: "📅", i3_target: "rdv",
+        i1_label: "Tarifs", i1_emoji: "", i1_target: "tarifs",
+        i2_label: "L'équipe", i2_emoji: "", i2_target: "equipe",
+        i3_label: "Rendez-vous", i3_emoji: "", i3_target: "rdv",
         style: "Pastilles", align: "Centre", pad: "Compact",
       } },
       anchor("tarifs"),
@@ -495,7 +495,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         cta_label: "Réserver", cta_url: "#", height: "260", position: "Bas", align: "Gauche",
         overlay: "46", radius: "Aucun", edge: "Bord à bord",
       } },
-      { type: "banner_strip", content: { emoji: "⏱️", text: "Sans rendez-vous · attente estimée 20 min", style: "Plein", color: "#C0844A", radius: "Doux" } },
+      { type: "banner_strip", content: { emoji: "", text: "Sans rendez-vous · attente estimée 20 min", style: "Plein", color: "#C0844A", radius: "Doux" } },
       { type: "definition_list", content: {
         title: "La carte", layout: "En ligne", dots: "Oui",
         r1_label: "Coupe", r1_value: "26 €", r2_label: "Barbe", r2_value: "18 €",
@@ -516,8 +516,8 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       shape("#191D21", "Pente", "40"),
       { type: "icon_row", content: {
-        title: "Sur place", i1_emoji: "🍺", i1_label: "Bière offerte", i2_emoji: "📺", i2_label: "Sport en direct",
-        i3_emoji: "💳", i3_label: "Sans contact", i4_emoji: "🅿️", i4_label: "Parking",
+        title: "Sur place", i1_emoji: "", i1_label: "Bière offerte", i2_emoji: "", i2_label: "Sport en direct",
+        i3_emoji: "", i3_label: "Sans contact", i4_emoji: "", i4_label: "Parking",
         icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "opening_hours", content: { title: "Horaires", mon_fri: "10h – 19h", saturday: "9h – 18h", sunday: "Fermé" } },
@@ -564,7 +564,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         amount1: "50 €", amount2: "80 €", amount3: "120 €", cta_label: "Offrir", cta_url: "#",
       } },
       { type: "highlight_box", content: {
-        emoji: "🕊️", title: "Annulation", text: "Prévenez-nous au moins 24 h à l'avance : le créneau profitera à quelqu'un d'autre.",
+        emoji: "", title: "Annulation", text: "Prévenez-nous au moins 24 h à l'avance : le créneau profitera à quelqu'un d'autre.",
         color: "#C2557E", bar_side: "Gauche", background: "Teinté",
       } },
       { type: "opening_hours", content: { title: "Horaires", mon_fri: "9h30 – 19h", saturday: "9h – 17h", sunday: "Fermé" } },
@@ -592,10 +592,10 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       } },
       { type: "free_grid", content: {
         title: "Le planning", columns: "2", cell_style: "Carte",
-        c1_emoji: "🏃", c1_title: "Cross training", c1_text: "Lun · Mer · Ven — 18h30",
-        c2_emoji: "🧘", c2_title: "Yoga", c2_text: "Mar · Jeu — 12h15",
-        c3_emoji: "🥊", c3_title: "Boxe", c3_text: "Mar · Sam — 19h",
-        c4_emoji: "🚴", c4_title: "Cycling", c4_text: "Tous les jours — 7h",
+        c1_emoji: "", c1_title: "Cross training", c1_text: "Lun · Mer · Ven — 18h30",
+        c2_emoji: "", c2_title: "Yoga", c2_text: "Mar · Jeu — 12h15",
+        c3_emoji: "", c3_title: "Boxe", c3_text: "Mar · Sam — 19h",
+        c4_emoji: "", c4_title: "Cycling", c4_text: "Tous les jours — 7h",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       shape("#111938", "Pente inversée", "40"),
@@ -618,9 +618,9 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         thickness: "10", show_value: "Oui", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "steps_horizontal", content: {
-        title: "Commencer", s1_emoji: "📅", s1_title: "Essai", s1_text: "Gratuit, sans carte",
-        s2_emoji: "📋", s2_title: "Bilan", s2_text: "30 min avec un coach",
-        s3_emoji: "💪", s3_title: "Programme", s3_text: "Adapté à votre objectif",
+        title: "Commencer", s1_emoji: "", s1_title: "Essai", s1_text: "Gratuit, sans carte",
+        s2_emoji: "", s2_title: "Bilan", s2_text: "30 min avec un coach",
+        s3_emoji: "", s3_title: "Programme", s3_text: "Adapté à votre objectif",
         markers: "Numéros", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "opening_hours", content: { title: "Horaires", mon_fri: "6h – 23h", saturday: "8h – 20h", sunday: "9h – 18h" } },
@@ -636,21 +636,21 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     theme: STUDIO_THEMES.ardoise_claire,
     blocks: [
       { type: "banner_strip", content: {
-        emoji: "🚨", text: "Urgence ? Intervention sous 2 h", cta_label: "Appeler", cta_url: "",
+        emoji: "", text: "Urgence ? Intervention sous 2 h", cta_label: "Appeler", cta_url: "",
         style: "Plein", color: "#D98324", radius: "Doux", edge: "Bord à bord",
       } },
       { type: "profile", content: { name: "Renard & Fils", tagline: "Plomberie · Chauffage · Reims et 30 km", badge: "Devis gratuit" } },
       { type: "icon_row", content: {
-        i1_emoji: "🕐", i1_label: "7j/7", i2_emoji: "🧾", i2_label: "Devis gratuit",
-        i3_emoji: "🛡️", i3_label: "Décennale", i4_emoji: "⭐", i4_label: "4,8/5",
+        i1_emoji: "", i1_label: "7j/7", i2_emoji: "", i2_label: "Devis gratuit",
+        i3_emoji: "", i3_label: "Décennale", i4_emoji: "", i4_label: "4,8/5",
         icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "free_grid", content: {
         title: "Nos interventions", columns: "2", cell_style: "Carte",
-        c1_emoji: "🚰", c1_title: "Fuite & débouchage", c1_text: "Intervention rapide",
-        c2_emoji: "🔥", c2_title: "Chaudière", c2_text: "Entretien et dépannage",
-        c3_emoji: "🚿", c3_title: "Salle de bain", c3_text: "Rénovation complète",
-        c4_emoji: "💧", c4_title: "Adoucisseur", c4_text: "Pose et entretien",
+        c1_emoji: "", c1_title: "Fuite & débouchage", c1_text: "Intervention rapide",
+        c2_emoji: "", c2_title: "Chaudière", c2_text: "Entretien et dépannage",
+        c3_emoji: "", c3_title: "Salle de bain", c3_text: "Rénovation complète",
+        c4_emoji: "", c4_title: "Adoucisseur", c4_text: "Pose et entretien",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "definition_list", content: {
@@ -663,10 +663,10 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
       shape("#FFFFFF", "Marche", "36"),
       { type: "steps_horizontal", content: {
         title: "Comment ça se passe",
-        s1_emoji: "📞", s1_title: "Vous appelez", s1_text: "On évalue au téléphone",
-        s2_emoji: "🧾", s2_title: "Devis", s2_text: "Écrit, avant tout travaux",
-        s3_emoji: "🔧", s3_title: "Intervention", s3_text: "Au jour convenu",
-        s4_emoji: "🛡️", s4_title: "Garantie", s4_text: "2 ans sur la pose",
+        s1_emoji: "", s1_title: "Vous appelez", s1_text: "On évalue au téléphone",
+        s2_emoji: "", s2_title: "Devis", s2_text: "Écrit, avant tout travaux",
+        s3_emoji: "", s3_title: "Intervention", s3_text: "Au jour convenu",
+        s4_emoji: "", s4_title: "Garantie", s4_text: "2 ans sur la pose",
         markers: "Numéros", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "compare_two", content: {
@@ -695,8 +695,8 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         overlay: "42", radius: "Aucun", edge: "Bord à bord",
       } },
       { type: "icon_row", content: {
-        i1_emoji: "🛏️", i1_label: "3 chambres", i2_emoji: "🏊", i2_label: "Piscine", i3_emoji: "📶", i3_label: "Wi-Fi fibre",
-        i4_emoji: "🚗", i4_label: "Parking", i5_emoji: "🐕", i5_label: "Animaux OK", i6_emoji: "🔥", i6_label: "Cheminée",
+        i1_emoji: "", i1_label: "3 chambres", i2_emoji: "", i2_label: "Piscine", i3_emoji: "", i3_label: "Wi-Fi fibre",
+        i4_emoji: "", i4_label: "Parking", i5_emoji: "", i5_label: "Animaux OK", i6_emoji: "", i6_label: "Cheminée",
         icon_style: "Cercle", per_row: "3", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "image_mosaic", content: {
@@ -749,11 +749,11 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         cta_label: "Voir les arrivages", cta_url: "#", height: "280", position: "Centre", align: "Centre",
         overlay: "42", radius: "Aucun", edge: "Bord à bord",
       } },
-      { type: "banner_strip", content: { emoji: "📦", text: "Click & collect en 2 h", style: "Contour", color: "#F5C3D8", radius: "Arrondi" } },
+      { type: "banner_strip", content: { emoji: "", text: "Click & collect en 2 h", style: "Contour", color: "#F5C3D8", radius: "Arrondi" } },
       { type: "free_grid", content: {
         title: "Les rayons", columns: "3", cell_style: "Nu",
-        c1_emoji: "👗", c1_title: "Mode", c2_emoji: "🕯️", c2_title: "Déco", c3_emoji: "🎁", c3_title: "Cadeaux",
-        c4_emoji: "📚", c4_title: "Papeterie", c5_emoji: "🧴", c5_title: "Soins", c6_emoji: "🍫", c6_title: "Épicerie fine",
+        c1_emoji: "", c1_title: "Mode", c2_emoji: "", c2_title: "Déco", c3_emoji: "", c3_title: "Cadeaux",
+        c4_emoji: "", c4_title: "Papeterie", c5_emoji: "", c5_title: "Soins", c6_emoji: "", c6_title: "Épicerie fine",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "stack_cards", content: {
@@ -806,7 +806,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         align: "Gauche", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "highlight_box", content: {
-        emoji: "🌱", title: "Notre parti pris", text: "Pas de fleurs importées par avion. La saison décide de la couleur du bouquet.",
+        emoji: "", title: "Notre parti pris", text: "Pas de fleurs importées par avion. La saison décide de la couleur du bouquet.",
         color: "#4F7B4A", bar_side: "Gauche", background: "Teinté",
       } },
       shape("#FFFFFF", "Vague douce", "44"),
@@ -816,9 +816,9 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         size: "52", fill: "Uni", align: "Centre", pad: "Aéré", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "steps_horizontal", content: {
-        title: "Livraison", s1_emoji: "📱", s1_title: "Commande", s1_text: "Avant 14h",
-        s2_emoji: "💐", s2_title: "Composition", s2_text: "Le jour même",
-        s3_emoji: "🚲", s3_title: "Livraison", s3_text: "À vélo dans Reims",
+        title: "Livraison", s1_emoji: "", s1_title: "Commande", s1_text: "Avant 14h",
+        s2_emoji: "", s2_title: "Composition", s2_text: "Le jour même",
+        s3_emoji: "", s3_title: "Livraison", s3_text: "À vélo dans Reims",
         markers: "Emojis", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "definition_list", content: {
@@ -842,15 +842,15 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "profile", content: { name: "Cabinet Saint-Rémi", tagline: "Ostéopathie · Reims", badge: "Nouveaux patients acceptés" } },
       { type: "banner_strip", content: {
-        emoji: "📅", text: "Prochain créneau : jeudi 14h", cta_label: "Réserver", cta_url: "#",
+        emoji: "", text: "Prochain créneau : jeudi 14h", cta_label: "Réserver", cta_url: "#",
         style: "Doux", color: "#12756A", radius: "Doux",
       } },
       { type: "free_grid", content: {
         title: "Motifs de consultation", columns: "2", cell_style: "Carte",
-        c1_emoji: "🦴", c1_title: "Dos et nuque", c1_text: "Lombalgie, cervicalgie",
-        c2_emoji: "🤰", c2_title: "Femme enceinte", c2_text: "Suivi de grossesse",
-        c3_emoji: "👶", c3_title: "Nourrisson", c3_text: "Coliques, plagiocéphalie",
-        c4_emoji: "🏃", c4_title: "Sportif", c4_text: "Prévention et récupération",
+        c1_emoji: "", c1_title: "Dos et nuque", c1_text: "Lombalgie, cervicalgie",
+        c2_emoji: "", c2_title: "Femme enceinte", c2_text: "Suivi de grossesse",
+        c3_emoji: "", c3_title: "Nourrisson", c3_text: "Coliques, plagiocéphalie",
+        c4_emoji: "", c4_title: "Sportif", c4_text: "Prévention et récupération",
         align: "Centre", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "definition_list", content: {
@@ -869,12 +869,12 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
         number_style: "Contour", align: "Gauche", pad: "Compact", bg_type: "Aucun",
       } },
       { type: "icon_row", content: {
-        title: "Accès", i1_emoji: "🚊", i1_label: "Tram Opéra", i2_emoji: "🅿️", i2_label: "Parking",
-        i3_emoji: "♿", i3_label: "Accès PMR", i4_emoji: "🛗", i4_label: "Ascenseur",
+        title: "Accès", i1_emoji: "", i1_label: "Tram Opéra", i2_emoji: "", i2_label: "Parking",
+        i3_emoji: "", i3_label: "Accès PMR", i4_emoji: "", i4_label: "Ascenseur",
         icon_style: "Cercle", per_row: "4", pad: "Compact", bg_type: "Carte", radius: "Arrondi",
       } },
       { type: "highlight_box", content: {
-        emoji: "⚠️", title: "En cas d'urgence", text: "L'ostéopathie ne remplace pas un avis médical. En cas de douleur intense ou soudaine, contactez le 15.",
+        emoji: "", title: "En cas d'urgence", text: "L'ostéopathie ne remplace pas un avis médical. En cas de douleur intense ou soudaine, contactez le 15.",
         color: "#12756A", bar_side: "Gauche", background: "Teinté",
       } },
       { type: "opening_hours", content: { title: "Horaires", mon_fri: "8h30 – 19h", saturday: "9h – 13h", sunday: "Fermé" } },

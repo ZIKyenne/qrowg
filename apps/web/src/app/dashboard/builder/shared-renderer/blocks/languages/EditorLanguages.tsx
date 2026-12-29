@@ -16,7 +16,7 @@ export function EditorLanguages({ content, ctx }: EditorAdapterProps) {
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {items.map((l, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 9 }}>
-            <span style={{ fontSize: 18 }}>{l.flag || "🌐"}</span>
+            {l.flag && <span style={{ fontSize: 18 }}>{l.flag}</span>}
             <span style={{ color: text, fontSize: 12, fontWeight: 600, flex: 1 }}>{l.name}</span>
             <span style={{ background: primary + "15", border: `1px solid ${primary}25`, borderRadius: 20, padding: "2px 8px", color: primary, fontSize: 9, fontWeight: 600 }}>{l.level || "Courant"}</span>
           </div>

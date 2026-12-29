@@ -13,7 +13,7 @@ export function PublicOnSiteServices({ content, ctx }: PublicAdapterProps) {
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9 }}>
         {items.map((svc, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(66,133,244,0.06)", border: "1px solid rgba(66,133,244,0.15)", borderRadius: 11, padding: "11px 13px" }}>
-            <span style={{ fontSize: 21, flexShrink: 0 }}>{svc.icon}</span>
+            {svc.icon && <span style={{ fontSize: 21, flexShrink: 0 }}>{svc.icon}</span>}
             <span style={{ color: TEXT, fontSize: 12, fontWeight: 600, fontFamily: FONT_B }}>{svc.label}</span>
           </li>
         ))}

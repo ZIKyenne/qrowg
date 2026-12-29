@@ -28,7 +28,7 @@ export function WifiVue({ content: c, u }: { content: Record<string, any>; u: Un
     }}>
       <div style={{ background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 16, padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
         <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, color: u.TEXT, fontSize: 17, fontWeight: 800, fontFamily: u.FONT_D }}>
-          <span aria-hidden="true">📶</span>{c.title || "Wi-Fi"}
+          {c.title || "Wi-Fi"}
         </p>
         {ligne("Réseau", w.reseau)}
         {w.ouvert

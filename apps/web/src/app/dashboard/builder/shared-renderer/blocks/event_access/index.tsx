@@ -26,7 +26,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
         <div style={{ display: "flex", flexDirection: "column", gap: sz(u, 7) }}>
           {a.transports.map((t, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: sz(u, 11), background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 10, padding: `${sz(u, 10)}px ${sz(u, 13)}px` }}>
-              <span aria-hidden style={{ fontSize: sz(u, 19) }}>{t.icone}</span>
+              {t.icone && <span aria-hidden style={{ fontSize: sz(u, 19) }}>{t.icone}</span>}
               <span style={{ color: u.TEXT, fontSize: sz(u, 13), fontFamily: u.FONT_B }}>{t.label}</span>
             </div>
           ))}

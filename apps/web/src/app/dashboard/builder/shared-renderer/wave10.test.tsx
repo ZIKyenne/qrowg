@@ -45,7 +45,7 @@ describe("vague 10 - modeles purs", () => {
     expect(encadre({ title: "Attention" })!.style).toBe(STYLES_ENCADRE.info)
     expect(encadre({ message: "x", type: "warning" })!.style).toBe(STYLES_ENCADRE.warning)
     expect(encadre({ message: "x", type: "inconnu" })!.style).toBe(STYLES_ENCADRE.info)
-    expect(encadre({ message: "x" })!.emoji).toBe("💡")
+    expect(encadre({ message: "x" })!.emoji).toBe("") // plus d'émoji imposé (29 déc.)
     expect(encadre({ message: "x", emoji: "🚚" })!.emoji).toBe("🚚")
   })
   it("messageFondateur : le message porte le bloc, rien n'est invente", () => {

@@ -14,7 +14,7 @@ export function PublicServicesList({ content, ctx }: PublicAdapterProps) {
         <div key={i} style={{ display: "flex", gap: 13, background: "rgba(139,92,246,0.06)", border: "1px solid rgba(139,92,246,0.12)", borderRadius: 13, padding: "13px 15px", transition: "transform 0.15s" }}
           onMouseEnter={e => (e.currentTarget.style.transform = "translateX(4px)")}
           onMouseLeave={e => (e.currentTarget.style.transform = "translateX(0)")}>
-          <span style={{ fontSize: 24, flexShrink: 0 }}>{it.icon}</span>
+          {it.icon && <span style={{ fontSize: 24, flexShrink: 0 }}>{it.icon}</span>}
           <div>
             <p style={{ color: TEXT, fontSize: 14, fontWeight: 700, margin: 0, fontFamily: FONT_B }}>{it.name}</p>
             {it.desc && <p style={{ color: MUTED, fontSize: 13.5, margin: 0, lineHeight: 1.5, fontFamily: FONT_B }}>{it.desc}</p>}

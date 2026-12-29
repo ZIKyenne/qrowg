@@ -72,9 +72,9 @@ export function rsvpFormModel(content: C): SharedRsvpModel {
     kind: "choice", visible: true, blockType: "rsvp", leadType: "rsvp",
     title: c.title || "Serez-vous présent ?", description: c.description || undefined,
     choices: [
-      { value: "oui", label: c.yes_label || "✅ Oui, je viens" },
-      { value: "peut-etre", label: c.maybe_label || "🤔 Peut-être" },
-      { value: "non", label: c.no_label || "❌ Non" },
+      { value: "oui", label: c.yes_label || "Oui, je viens" },
+      { value: "peut-etre", label: c.maybe_label || "Peut-être" },
+      { value: "non", label: c.no_label || "Non" },
     ],
     // Ce champ n'est lu nulle part aujourd'hui, mais il porte la même promesse
     // que le bandeau supprimé du RSVP : il vient donc du module, comme elle.

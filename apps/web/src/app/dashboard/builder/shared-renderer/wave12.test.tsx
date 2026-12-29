@@ -28,7 +28,7 @@ describe("vague 12 - modeles purs", () => {
   it("listePacks : le nom porte la formule, le contenu se decoupe en lignes", () => {
     const p = listePacks({ pack1_name: "Essentiel", pack1_price: "49 €", pack1_content: "Une chose\n\nDeux choses\n " })[0]
     expect(p.lignes).toEqual(["Une chose", "Deux choses"])
-    expect(p.icone).toBe("🚀")
+    expect(p.icone).toBe("")
     expect(listePacks({ pack1_price: "49 €" })).toEqual([])
     expect(listePacks({ pack1_name: "A", pack3_name: "C" }).map(x => x.nom)).toEqual(["A", "C"])
   })

@@ -151,7 +151,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   promo_banner: {
     label: "Bannière promo", description: "Offre spéciale ou réduction",
     icon: "🎁", color: "#F97316", category: "commerce",
-    defaultContent: { emoji: "🎉", cta_label: "Profiter" },
+    defaultContent: { emoji: "", cta_label: "Profiter" },
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "🎉" },
       { key: "text", label: "Titre", type: "text", placeholder: "Offre spéciale -50%" },
@@ -445,7 +445,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   services_list: {
     label: "Liste de services", description: "3 services avec icônes",
     icon: "⚙️", color: "#7B61FF", category: "commerce",
-    defaultContent: { title: "Mes services", s1_icon: "💻" },
+    defaultContent: { title: "Mes services", s1_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Mes services" },
       { key: "s1_icon", label: "Service 1 — Emoji", type: "text", placeholder: "💻" },
@@ -1035,7 +1035,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   reassurance: {
     label: "Garantie / Réassurance", description: "Rassurer avant l'achat",
     icon: "🔒", color: "#39FF8F", category: "commerce",
-    defaultContent: { g1_icon: "🔒", g2_icon: "↩️", g3_icon: "🚚", g4_icon: "⭐" },
+    defaultContent: { g1_icon: "", g2_icon: "", g3_icon: "", g4_icon: "" },
     fields: [
       { key: "g1_icon", label: "Garantie 1 — Emoji", type: "text", placeholder: "🔒" },
       { key: "g1_label", label: "Garantie 1 — Texte", type: "text", placeholder: "Paiement sécurisé" },
@@ -1054,7 +1054,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   sales_counter: {
     label: "Compteur de ventes", description: "Preuve sociale en temps réel",
     icon: "🔥", color: "#EF4444", category: "commerce",
-    defaultContent: { label: "ventes", emoji: "🔥" },
+    defaultContent: { label: "ventes", emoji: "" },
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "🔥" },
       { key: "count", label: "Nombre", type: "text", placeholder: "127" },
@@ -1226,7 +1226,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   info_box: {
     label: "Encadré info", description: "Mettre un texte important en avant",
     icon: "💡", color: "#C9A84C", category: "layout",
-    defaultContent: { type: "info", emoji: "💡" },
+    defaultContent: { type: "info", emoji: "" },
     fields: [
       { key: "type", label: "Style", type: "select", options: ["info", "warning", "success", "tip", "important"] },
       { key: "emoji", label: "Emoji", type: "text", placeholder: "💡" },
@@ -1351,7 +1351,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   rsvp: {
     label: "RSVP", description: "Confirmation de présence",
     icon: "✉️", color: "#EC4899", category: "event",
-    defaultContent: { title: "Serez-vous présent ?", yes_label: "✅ Oui, je viens", maybe_label: "🤔 Peut-être", no_label: "❌ Non" },
+    defaultContent: { title: "Serez-vous présent ?", yes_label: "Oui, je viens", maybe_label: "Peut-être", no_label: "Non" },
     fields: [
       { key: "title", label: "Titre", type: "text", placeholder: "Serez-vous présent ?" },
       { key: "description", label: "Description", type: "text", placeholder: "Merci de confirmer avant le 10 juin" },
@@ -1376,7 +1376,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   participants_count: {
     label: "Nombre de participants", description: "Compteur d'inscrits en temps réel",
     icon: "👥", color: "#EC4899", category: "event",
-    defaultContent: { label: "participants inscrits", emoji: "👥", show_progress: "yes" },
+    defaultContent: { label: "participants inscrits", emoji: "", show_progress: "yes" },
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "👥" },
       { key: "count", label: "Nombre", type: "text", placeholder: "287" },
@@ -1709,7 +1709,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   stats_block: {
     label: "Statistiques", description: "Chiffres clés de votre activité",
     icon: "📊", color: "#38BDF8", category: "info",
-    defaultContent: { s1_icon: "👥", s2_icon: "⭐", s3_icon: "🏆" },
+    defaultContent: { s1_icon: "", s2_icon: "", s3_icon: "" },
     fields: [
       { key: "s1_icon", label: "Stat 1 — Emoji", type: "text", placeholder: "👥" },
       { key: "s1_value", label: "Stat 1 — Valeur", type: "text", placeholder: "500+" },
@@ -1728,7 +1728,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   scan_counter: {
     label: "Compteur (preuve sociale)", description: "Un grand chiffre mis en avant",
     icon: "📱", color: "#38BDF8", category: "info",
-    defaultContent: { label: "scans ce mois", emoji: "📱" },
+    defaultContent: { label: "scans ce mois", emoji: "" },
     fields: [
       { key: "emoji", label: "Emoji", type: "text", placeholder: "📱" },
       { key: "count", label: "Chiffre à afficher", type: "text", placeholder: "1 240", hint: "Ex : 1 240 · 4.9/5 · 500+" },
@@ -1738,7 +1738,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   timeline: {
     label: "Timeline", description: "Étapes chronologiques",
     icon: "📅", color: "#38BDF8", category: "info",
-    defaultContent: { title: "Notre histoire", layout: "Verticale", e1_icon: "🚀" },
+    defaultContent: { title: "Notre histoire", layout: "Verticale", e1_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Notre histoire" },
       { key: "layout", label: "Disposition", type: "select", options: ["Verticale", "Horizontale"], hint: "Horizontale : défilement latéral de cartes" },
@@ -1787,7 +1787,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   values: {
     label: "Valeurs", description: "Les valeurs de la marque",
     icon: "💎", color: "#38BDF8", category: "info",
-    defaultContent: { title: "Nos valeurs", v1_icon: "🤝", v2_icon: "⚡", v3_icon: "🎯" },
+    defaultContent: { title: "Nos valeurs", v1_icon: "", v2_icon: "", v3_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Nos valeurs" },
       { key: "v1_icon", label: "Valeur 1 — Emoji", type: "text", placeholder: "🤝" },
@@ -1858,7 +1858,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   trust_badge: {
     label: "Badge de confiance", description: "Labels qualité et certifications",
     icon: "🛡️", color: "#38BDF8", category: "info",
-    defaultContent: { title: "Certifié & Vérifié", b1_icon: "✔", b2_icon: "🏆", b3_icon: "⭐" },
+    defaultContent: { title: "Certifié & Vérifié", b1_icon: "", b2_icon: "", b3_icon: "" },
     fields: [
       { key: "title", label: "Titre section", type: "text", placeholder: "Certifié & Vérifié" },
       { key: "b1_icon", label: "Badge 1 — Emoji", type: "text", placeholder: "✔" },
@@ -2315,7 +2315,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   multi_cta: {
     label: "Boutons d'action", description: "Plusieurs actions dans un seul bloc",
     icon: "⚡", color: "#39FF8F", category: "actions",
-    defaultContent: { btn1_icon: "📞", btn2_icon: "💬" },
+    defaultContent: { btn1_icon: "", btn2_icon: "" },
     fields: [
       { key: "btn1_icon", label: "Btn 1 — Emoji", type: "text", placeholder: "📞" },
       { key: "btn1_label", label: "Btn 1 — Texte", type: "text", placeholder: "Appeler" },
@@ -2421,7 +2421,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
   about: {
     label: "A propos", description: "Histoire et texte narratif long",
     icon: "📖", color: "#C9A84C", category: "identity",
-    defaultContent: { title: "Mon histoire", emoji: "📖", collapsible: "yes" },
+    defaultContent: { title: "Mon histoire", emoji: "", collapsible: "yes" },
     fields: [
       { key: "emoji", label: "Emoji décoratif", type: "text", placeholder: "📖" },
       { key: "title", label: "Titre", type: "text", placeholder: "Mon histoire" },

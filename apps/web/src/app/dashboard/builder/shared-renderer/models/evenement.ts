@@ -90,13 +90,13 @@ export function agenda(c: Record<string, any> | null | undefined): Agenda | null
   const google = destinationUtile(txt(src.google_url)) || cal?.google || ""
   if (!nom && !google) return null
   const liens: LienAgenda[] = []
-  if (google) liens.push({ label: "📅 Google Agenda", href: google, fichier: null, couleur: "#4285F4", fond: "rgba(66,133,244,0.12)", bordure: "rgba(66,133,244,0.3)" })
+  if (google) liens.push({ label: "Google Agenda", href: google, fichier: null, couleur: "#4285F4", fond: "rgba(66,133,244,0.12)", bordure: "rgba(66,133,244,0.3)" })
   // Un seul fichier .ics, qu'Apple Agenda ET Outlook ouvrent : c'est pour cela
   // que le troisieme bouton de l'apercu n'avait pas lieu d'etre.
   // Le nom du fichier telecharge : « Concert d'ete » donnait « Concert_d_t_.ics »
   // — les accents etaient supprimes, pas translitteres, et le visiteur retrouvait
   // ca dans son dossier de telechargements. `slugifyBase` sait le faire.
-  if (cal) liens.push({ label: "🍎 Apple / Outlook", href: cal.ics, fichier: `${slugifyBase(nom) || NOM_FICHIER_SECOURS}.ics`, couleur: "", fond: "", bordure: "" })
+  if (cal) liens.push({ label: "Apple / Outlook", href: cal.ics, fichier: `${slugifyBase(nom) || NOM_FICHIER_SECOURS}.ics`, couleur: "", fond: "", bordure: "" })
   return { nom, debut: dateLisible(src.start_date), lieu: txt(src.location), liens }
 }
 

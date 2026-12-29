@@ -47,7 +47,7 @@ export function encadre(c: Record<string, any> | null | undefined): Encadre | nu
   if (!title && !message) return null
   // Un type inconnu (donnee ancienne, faute de frappe) retombe sur « info » plutot
   // que de faire planter la lecture d'un style indefini.
-  return { emoji: txt(src.emoji) || "💡", title, message, style: STYLES_ENCADRE[txt(src.type)] ?? STYLES_ENCADRE.info }
+  return { emoji: txt(src.emoji), title, message, style: STYLES_ENCADRE[txt(src.type)] ?? STYLES_ENCADRE.info }
 }
 
 // ── Message du fondateur ────────────────────────────────────────────────────

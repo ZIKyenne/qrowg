@@ -14,7 +14,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
     <div style={{ padding: pagePad(u), fontFamily: u.FONT_B }}>
       <div style={{ background: "rgba(239,68,68,0.08)", border: `1.5px solid rgba(239,68,68,0.25)`, borderRadius: sz(u, 15), padding: sz(u, 17), textAlign: "center" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: sz(u, 11), marginBottom: m.subtext ? sz(u, 7) : 0 }}>
-          <span aria-hidden style={{ fontSize: sz(u, 30) }}>{m.emoji}</span>
+          {m.emoji && <span aria-hidden style={{ fontSize: sz(u, 30) }}>{m.emoji}</span>}
           <div style={{ textAlign: "left" }}>
             <p style={{ margin: 0, lineHeight: 1, fontFamily: u.FONT_D }}>
               <span style={{ color: u.TEXT, fontSize: sz(u, 30), fontWeight: 700 }}>{m.count}</span>{" "}

@@ -162,8 +162,8 @@ describe("wave4 — parité public (null si vide / items sinon)", () => {
     const out = H(createElement(PublicLineup, { content: { a1_name: "Star", a1_headliner: "yes" }, ctx: pCtx }))
     expect(out).toContain("HEADLINER")
   })
-  it("reassurance : icône par défaut ✅ si absente", () => {
-    expect(H(createElement(PublicReassurance, { content: { g1_label: "X" }, ctx: pCtx }))).toContain("✅")
+  it("reassurance : sans icône choisie, aucun émoji imposé", () => {
+    expect(H(createElement(PublicReassurance, { content: { g1_label: "X" }, ctx: pCtx }))).not.toContain("✅")
   })
   it("timeline horizontale : scroll-snap actif", () => {
     const out = H(createElement(PublicTimeline, { content: { e1_title: "A", layout: "Horizontale" }, ctx: pCtx }))

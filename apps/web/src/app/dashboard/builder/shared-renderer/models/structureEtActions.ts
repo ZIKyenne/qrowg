@@ -60,7 +60,7 @@ export function boutonsMultiples(c: C): { icone: string; label: string; href: st
     const label = texteUtile(s[`btn${i}_label`])
     const href = destinationUtile(s[`btn${i}_url`])
     if (!label || !href) return null
-    return { icone: texteUtile(s[`btn${i}_icon`]) || "⚡", label, href, externe: /^https?:/i.test(href) }
+    return { icone: texteUtile(s[`btn${i}_icon`]), label, href, externe: /^https?:/i.test(href) }
   })
 }
 

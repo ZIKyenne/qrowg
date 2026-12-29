@@ -13,7 +13,7 @@ export function PublicTrustBadge({ content, ctx }: PublicAdapterProps) {
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: 9, justifyContent: "center" }}>
         {items.map((b, i) => (
           <li key={i} style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(57,255,143,0.08)", border: "1px solid rgba(57,255,143,0.2)", borderRadius: 20, padding: "8px 15px" }}>
-            <span style={{ color: "var(--success)", fontSize: 15, fontWeight: 700 }}>{b.icon}</span>
+            {b.icon && <span style={{ color: "var(--success)", fontSize: 15, fontWeight: 700 }}>{b.icon}</span>}
             <span style={{ color: TEXT, fontSize: 13, fontWeight: 600, fontFamily: FONT_B }}>{b.label}</span>
           </li>
         ))}

@@ -13,7 +13,7 @@ export function EditorOnSiteServices({ content, ctx }: EditorAdapterProps) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {items.map((svc, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, background: "rgba(66,133,244,0.06)", border: "1px solid rgba(66,133,244,0.15)", borderRadius: 10, padding: "10px 12px" }}>
-              <span style={{ fontSize: 20, flexShrink: 0 }}>{svc.icon}</span>
+              {svc.icon && <span style={{ fontSize: 20, flexShrink: 0 }}>{svc.icon}</span>}
               <span style={{ color: text, fontSize: 11, fontWeight: 600 }}>{svc.label}</span>
             </div>
           ))}

@@ -15,7 +15,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           <li key={i} style={{ display: "flex" }}>
             <SmartCta u={u} href={b.href} external={b.externe} label={
               <>
-                <span aria-hidden style={{ fontSize: sz(u, 22) }}>{b.icone}</span>
+                {b.icone && <span aria-hidden style={{ fontSize: sz(u, 22) }}>{b.icone}</span>}
                 <span style={{ color: u.TEXT, fontSize: sz(u, 12), fontWeight: 600, textAlign: "center", fontFamily: u.FONT_B }}>{b.label}</span>
               </>
             } style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 5), background: `${u.G}10`, border: `1px solid ${u.G}22`, borderRadius: sz(u, 12), padding: `${sz(u, 13)}px ${sz(u, 8)}px`, textDecoration: "none" }} />
