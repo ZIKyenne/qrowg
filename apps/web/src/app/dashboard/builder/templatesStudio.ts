@@ -381,7 +381,7 @@ const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
   },
 
   {
-    key: "studio_coffee", group: "Restauration", label: "Coffee shop", emoji: "cafe",
+    key: "studio_coffee", group: "Restauration", label: "Café de spécialité", emoji: "cafe",
     desc: "Torréfaction, carte du jour, Wi-Fi et travail sur place — clair et chaleureux",
     theme: STUDIO_THEMES.mocha,
     blocks: [

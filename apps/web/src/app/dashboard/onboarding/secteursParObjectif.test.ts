@@ -16,7 +16,7 @@ describe("les secteurs suivent l'objectif", () => {
     // U3 (23 nov.) : plus de « Le Comptoir — … » inventé par le secteur.
     expect(r.templateName).toBe("Ma page — Présenter un menu")
     expect(r.blocks.find(b => b.type === "profile")!.content.name).toBe("")
-    expect((r.theme as any).name).toBe("Nuit Cocktail")
+    expect((r.theme as any).name).toBe("Nuit violette")
   })
 })
 

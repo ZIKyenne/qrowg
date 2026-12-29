@@ -24,7 +24,7 @@ const T = {
   mexico:   { name: "Salsa",          bg: "#0B0A06", surface: "#17140B", primary: "#FACC15", accent: "#22C55E", text: "#FEFCE8", muted: "#A8A07A", fontDisplay: "Poppins", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(150deg,#0B0A06,#1A0F05)", effect_glow: true, glow_color: "#FACC15", glow_intensity: 20, glow_size: 300 } as PageTheme,
   tomate:   { name: "Four à bois",    bg: "#100706", surface: "#1C0E0B", primary: "#EF4444", accent: "#22C55E", text: "#FFF5F2", muted: "#B8918A", fontDisplay: "Playfair Display", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(155deg,#100706,#200A06)", effect_glow: true, glow_color: "#EF4444", glow_intensity: 18, glow_size: 300 } as PageTheme,
   neon:     { name: "Neon Punch",     bg: "#0A0A0F", surface: "#12121C", primary: "#F59E0B", accent: "#EF4444", text: "#FFF7ED", muted: "#9A8478", fontDisplay: "Poppins", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(145deg,#0A0A0F,#16040A)", effect_glow: true, glow_color: "#F59E0B", glow_intensity: 24, glow_size: 340 } as PageTheme,
-  cocktail: { name: "Nuit Cocktail",  bg: "#0B0616", surface: "#160C26", primary: "#A78BFA", accent: "#F472B6", text: "#F5EEFF", muted: "#9E8FB8", fontDisplay: "Playfair Display", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#0B0616,#160C26)", effect_glow: true, glow_color: "#A78BFA", glow_intensity: 24, glow_size: 350 } as PageTheme,
+  cocktail: { name: "Nuit violette",  bg: "#0B0616", surface: "#160C26", primary: "#A78BFA", accent: "#F472B6", text: "#F5EEFF", muted: "#9E8FB8", fontDisplay: "Playfair Display", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#0B0616,#160C26)", effect_glow: true, glow_color: "#A78BFA", glow_intensity: 24, glow_size: 350 } as PageTheme,
   rose:     { name: "Rose Poudré",    bg: "#140A10", surface: "#20101A", primary: "#F472B6", accent: "#C9A84C", text: "#FFF0F7", muted: "#C08FA8", fontDisplay: "Fraunces", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(145deg,#140A10,#20101A)", effect_glow: true, glow_color: "#F472B6", glow_intensity: 22, glow_size: 340 } as PageTheme,
   spa:      { name: "Zen Émeraude",   bg: "#04120E", surface: "#0A1F19", primary: "#34D399", accent: "#C9A84C", text: "#ECFDF5", muted: "#7FA898", fontDisplay: "Fraunces", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#04120E,#0A1F19)", effect_glow: true, glow_color: "#34D399", glow_intensity: 16, glow_size: 360 } as PageTheme,
   calm:     { name: "Bleu Sérénité",  bg: "#060B14", surface: "#0C1524", primary: "#60A5FA", accent: "#34D399", text: "#EFF6FF", muted: "#7E93B8", fontDisplay: "Poppins", fontBody: "DM Sans", bgMode: "gradient", bgGradient: "linear-gradient(160deg,#060B14,#0C1524)", effect_glow: true, glow_color: "#60A5FA", glow_intensity: 16, glow_size: 360 } as PageTheme,
@@ -142,7 +142,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "resto_fastfood", group: "Restauration", label: "Fast-food & Burger", emoji: "fastfood",
+    key: "resto_fastfood", group: "Restauration", label: "Burgers et fast-food", emoji: "fastfood",
     desc: "Carte en photos, badges, commande en ligne, horaires",
     theme: T.neon,
     blocks: [
@@ -184,7 +184,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "resto_pizza", group: "Restauration", label: "Pizzeria", emoji: "restaurant",
+    key: "resto_pizza", group: "Restauration", label: "Pizzeria de quartier", emoji: "restaurant",
     desc: "Pizzas en photos, base tomate ou crème, horaires",
     theme: T.tomate,
     blocks: [

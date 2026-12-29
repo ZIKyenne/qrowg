@@ -68,9 +68,9 @@ describe("les modèles constatés manquants sont revenus (audit visiteur du 29 s
     expect(nom("resto_bar")).toBe("Bar à cocktails")
     expect(nom("studio_bar_nuit")).toBe("Bar de nuit")
   })
-  it("« Café » contient « Coffee shop »", () => {
+  it("« Café » contient « Café de spécialité »", () => {
     expect(idsDuSecteur("Cafe")).toContain("studio_coffee")
-    expect(nom("studio_coffee")).toBe("Coffee shop")
+    expect(nom("studio_coffee")).toBe("Café de spécialité")
   })
   it("« Restaurant » remonte toute la famille Restauration, pas le seul modèle historique", () => {
     const attendus = PARTAGES.filter(t => t.category === "Restauration").map(t => t.id)
@@ -139,12 +139,12 @@ describe("compteurs et filtre disent la même chose", () => {
 describe("recherche : accents, casse et synonymes", () => {
   const trouve = (q: string) => CATALOGUE.filter(t => correspondALaRecherche(t, q)).map(t => t.id)
 
-  it("« cafe » et « café » trouvent Coffee shop", () => {
+  it("« cafe » et « café » trouvent Café de spécialité", () => {
     expect(trouve("cafe")).toContain("studio_coffee")
     expect(trouve("café")).toContain("studio_coffee")
     expect(trouve("CAFÉ")).toContain("studio_coffee")
   })
-  it("« coffee » trouve Coffee shop par son nom", () => {
+  it("« coffee » trouve Café de spécialité par son nom", () => {
     expect(trouve("coffee")).toContain("studio_coffee")
   })
   it("« bar » trouve les deux bars", () => {

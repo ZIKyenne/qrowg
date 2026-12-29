@@ -124,7 +124,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
 
   // ── Restauration (variantes) ────────────────────────────────────────────────
   {
-    key: "resto_pizzeria", group: "Restauration", label: "Pizzeria", emoji: "🍕",
+    key: "resto_pizzeria", group: "Restauration", label: "Pizzeria à emporter", emoji: "🍕",
     desc: "Menu, commande en ligne, horaires et localisation",
     blocks: [
       { type: "profile", content: { name: "Bella Napoli", tagline: "Pizzeria napolitaine · Feu de bois", badge: "Commande en ligne" } },
@@ -137,8 +137,8 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "resto_coffee", group: "Restauration", label: "Coffee shop", emoji: "☕",
-    desc: "Carte, ambiance et horaires d'un coffee shop de quartier",
+    key: "resto_coffee", group: "Restauration", label: "Café de quartier", emoji: "☕",
+    desc: "Carte, ambiance et horaires d'un café de quartier",
     blocks: [
       { type: "profile", content: { name: "Grain & Cie", tagline: "Coffee shop · Torréfaction artisanale", badge: "Wi-Fi & cosy" } },
       { type: "bio", content: { text: "Un café de spécialité torréfié maison, des pâtisseries fraîches et un coin cosy pour travailler ou se retrouver.", align: "center" } },
@@ -413,7 +413,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
 
   // ── Restauration (compléments) ──────────────────────────────────────────────
   {
-    key: "resto_cocktail", group: "Restauration", label: "Bar à cocktails", emoji: "🍸",
+    key: "resto_cocktail", group: "Restauration", label: "Bar de mixologie", emoji: "🍸",
     desc: "Carte, ambiance, réservation, happy hour",
     blocks: [
       { type: "profile", content: { name: "Le Comptoir Noir", tagline: "Bar à cocktails · Mixologie & ambiance", badge: "Happy hour 18h-20h" } },
