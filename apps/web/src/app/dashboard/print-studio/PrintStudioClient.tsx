@@ -1724,7 +1724,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
 
       {/* Écran de VALIDATION & export — moment de satisfaction : score mis en scène + bénéfices + CTA clair. */}
       <Modal open={control} onClose={() => setControl(false)} title="Votre création" maxWidth={520}>
-        {/* Score mis en scène (§8/§27) : gros chiffre + étoiles + titre + bénéfice de lecture. */}
+        {/* Score (§8/§27) : chiffre sur 100 + titre + bénéfice de lecture. */}
         <div className="mo-pop-in" style={{ textAlign: "center", padding: "4px 0 16px" }}>
           {/* « 100 / 100 — Votre création est prête » s'affichait alors qu'AUCUN QR
               n'avait été choisi et que le téléchargement était bloqué. Les contrôles
