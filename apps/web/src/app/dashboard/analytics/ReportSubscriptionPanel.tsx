@@ -39,7 +39,7 @@ const FREQ_CONFIG = {
     label:   "Mensuel",
     desc:    "Le 1er de chaque mois — bilan du mois",
     icon:    <BarChart2 size={16} />,
-    detail:  "Tendances · Top pages · Top liens · Évolution",
+    detail:  "Évolution du mois, pages et liens les plus consultés",
     color:   "var(--success)",
   },
 } as const

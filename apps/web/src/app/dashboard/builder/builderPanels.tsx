@@ -847,7 +847,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "popular_products") {
       return <RepeaterEditor block={block} onChange={onChange} prefix="p" noun="Produit" addLabel="Ajouter un produit"
         topFields={[{ key: "title", label: "Titre de la section", placeholder: "Nos best-sellers" }]}
-        fields={[{ suffix: "rank", placeholder: "Badge (ex : 🥇 Best-seller)" }, { suffix: "img", kind: "image" }, { suffix: "name", placeholder: "Nom du produit" }, { suffix: "price", placeholder: "Prix" }, { suffix: "sales", placeholder: "Ventes (ex : 1200 vendus)" }, { suffix: "url", kind: "url", placeholder: "Lien (optionnel)" }]} />
+        fields={[{ suffix: "rank", placeholder: "Badge (ex. : Meilleure vente)" }, { suffix: "img", kind: "image" }, { suffix: "name", placeholder: "Nom du produit" }, { suffix: "price", placeholder: "Prix" }, { suffix: "sales", placeholder: "Ventes (ex : 1200 vendus)" }, { suffix: "url", kind: "url", placeholder: "Lien (optionnel)" }]} />
     }
 
     if (block.type === "discography") {
