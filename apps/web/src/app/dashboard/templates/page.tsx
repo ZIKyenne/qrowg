@@ -162,7 +162,7 @@ export default function TemplatesPage() {
         ? "Ce modèle est trop lourd pour être gardé sans compte. Créez un compte pour l'utiliser."
         : "Ce navigateur refuse d'enregistrer (navigation privée ?). Créez un compte pour garder votre page." }
     }
-    toast.success("À vous de jouer — votre page est gardée dans ce navigateur")
+    toast.success("Votre page est gardée dans ce navigateur")
     setTimeout(() => router.push("/dashboard/builder?draft=1"), 400)
     return { ok: true }
   }

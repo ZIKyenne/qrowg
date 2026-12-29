@@ -127,7 +127,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
           r.id === rec.id ? { ...r, verified: true, vercel_status: d.vercel_ok ? "active" : "error", vercel_error: d.vercel_error } : r
         ))
         if (d.vercel_ok) toast.success(`${rec.domain} est actif.`)
-        else toast.error(`DNS validé, mais le rattachement a échoué : ${d.vercel_error || "réessayez dans quelques minutes"}.`)
+        else toast.error("Les lignes DNS sont bonnes, mais l'activation du domaine a échoué. Réessayez dans quelques minutes.")
       } else {
         toast.error(messageDeRoute(res.status, d, "Le DNS ne pointe pas encore vers QRowg. Réessayez dans quelques minutes."))
       }

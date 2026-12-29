@@ -23,7 +23,7 @@ describe("vérification d'un domaine", () => {
     const i = src.indexOf("async function verifyDomain")
     const bloc = src.slice(i, src.indexOf("\n  }\n", i))
     expect(bloc).toContain("finally {")
-    expect(bloc).toContain("le rattachement a échoué")
+    expect(bloc).toContain("l'activation du domaine a échoué")
     expect(bloc).toContain("Connexion impossible. Réessayez.")
   })
 })

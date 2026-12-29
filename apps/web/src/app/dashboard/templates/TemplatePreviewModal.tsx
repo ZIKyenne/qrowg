@@ -460,7 +460,7 @@ export default function TemplatePreviewModal({
                     ? <><span style={{ width: 12, height: 12, border: "2px solid currentColor", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} /> <span>Création…</span></>
                     : canUse
                       ? <><span>Utiliser ce modèle</span> <ArrowRight className="da-ic da-ic-arrow" size={14} /></>
-                      : <><Lock size={12} /> <span>Plan {getPlan(template.plan).label} requis</span></>
+                      : <><Lock size={12} /> <span>Formule {getPlan(template.plan).label} requise</span></>
                   }
                 </button>
             }
