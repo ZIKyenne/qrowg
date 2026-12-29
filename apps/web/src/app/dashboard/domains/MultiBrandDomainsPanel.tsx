@@ -204,8 +204,9 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
         </div>
       )}
 
-      {/* Domaine principal */}
-      {domains.length > 0 && (
+      {/* Domaine principal — v1125 : en vue compacte, la liste juste dessous le marque
+          déjà « Principal » ; la ligne « Domaine principal : … · et 1 autre » la répétait. */}
+      {domains.length > 0 && !(vueCompacte && primary) && (
         <div style={{ marginBottom:16 }}>
           <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
             Domaine principal
