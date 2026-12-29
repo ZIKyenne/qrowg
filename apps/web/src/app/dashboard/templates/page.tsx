@@ -31,7 +31,7 @@ import { safeMetier, safeModele, SECTEUR_DE, SECTEUR_DE_DEFAUT, safeEntryLink, a
 import { compte } from "@/lib/chiffresLisibles"
 import { FUNNEL, marque, origine, etiquette } from "@/lib/funnel"
 import { useDialogue } from "@/components/ui/useDialogue"
-import { SECTEURS_GALERIE, appartientAuSecteur, compteParSecteur, correspondALaRecherche, nomsEnDouble, estHomonyme, ordreDepuisLeMetier, varianteAffichee } from "./classementDesModeles"
+import { SECTEURS_GALERIE, SECTEURS_PRINCIPAUX, appartientAuSecteur, compteParSecteur, correspondALaRecherche, nomsEnDouble, estHomonyme, ordreDepuisLeMetier, varianteAffichee } from "./classementDesModeles"
 import { MiniApercu } from "./MiniApercu"
 import { attente } from "@/lib/reponseAttendue"
 import { ecrireJson, lireJson } from "@/lib/memoireDuNavigateur"
@@ -53,7 +53,6 @@ import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
 // formule du filtre. Résultat mesuré le 29 septembre : « Restaurant » sans
 // « Bistrot français », « Bar » sans ses deux bars, « Café » sans « Coffee shop ».
 const BUSINESS_CATEGORIES = SECTEURS_GALERIE
-const SECTEURS_PRINCIPAUX = new Set(["Tous", "Restaurant", "Bar", "Cafe", "Proximite", "Beaute", "Sante", "Immobilier", "Artisan", "Association", "Sport"])
 
 // Icônes du design system (lucide) par catégorie et par plan — DA dorée, currentColor (handoff Templates).
 const CATEGORY_ICON: Record<string, any> = {

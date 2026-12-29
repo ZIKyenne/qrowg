@@ -30,7 +30,7 @@ describe("plus aucun client inventé", () => {
   })
   it("la page lit la même source que la galerie et l'éditeur", () => {
     // Point 5 de la vague 4, lot 2 : le catalogue unique (galerie = éditeur = /examples).
-    expect(hub).toContain('import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES } from "../dashboard/templates/registreDesModeles"')
+    expect(hub).toContain('import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES, MODELES_DE_GALERIE, modeleDeGalerie } from "../dashboard/templates/registreDesModeles"')
     expect(PAGE_TEMPLATES.length).toBeGreaterThanOrEqual(20)
   })
 })

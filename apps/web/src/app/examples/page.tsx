@@ -17,7 +17,8 @@ import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
 import EnTeteSite from "@/components/EnTeteSite"
 // Un seul catalogue de modèles, le même que la galerie et l'éditeur (vague 4, point 5, lot 2).
-import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES } from "../dashboard/templates/registreDesModeles"
+import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES, MODELES_DE_GALERIE, modeleDeGalerie } from "../dashboard/templates/registreDesModeles"
+import { SECTEURS_GALERIE, SECTEURS_PRINCIPAUX, appartientAuSecteur, compteParSecteur, secteursDuModele } from "../dashboard/templates/classementDesModeles"
 import { creerUrl, creerUrlModele, SECTEUR_PAR_MODELE } from "../creer/entry"
 import { Icone } from "@/components/ui/Icone"
 
@@ -26,18 +27,17 @@ const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG = "#080808"
 
-// 28 déc. : le catalogue range ses modèles dans 16 groupes, dont des quasi-doublons
-// (« Santé » et « Santé & bien-être », « Commerce » et « Commerce de proximité »,
-// « Sport & Coaching » et « Coaching & Formation »). Affichés tels quels, ils
-// faisaient chercher le même métier à deux endroits. Le filtre les regroupe.
-const FAMILLE_AFFICHEE: Record<string, string> = {
-  "Santé & bien-être": "Santé",
-  "Commerce de proximité": "Commerce",
-  "Sport & Coaching": "Sport & coaching",
-  "Coaching & Formation": "Sport & coaching",
+// v985 : la même grille de secteurs que la galerie (/creer), avec le même
+// prédicat et les mêmes compteurs. /examples avait son propre regroupement
+// (« Restauration 25 ») quand la galerie disait « Restaurant 24 · Bar 6 · Café 3 ».
+const classable = (cle: string) => modeleDeGalerie(cle)
+const COMPTES = compteParSecteur(MODELES_DE_GALERIE)
+const GROUPES = SECTEURS_GALERIE.filter(s => s.id === "Tous" || (COMPTES[s.id] ?? 0) > 0)
+const libelleDuSecteur = (cle: string) => {
+  const m = classable(cle)
+  const id = m ? secteursDuModele(m)[0] : undefined
+  return SECTEURS_GALERIE.find(s => s.id === id)?.label ?? ""
 }
-const familleAffichee = (groupe: string) => FAMILLE_AFFICHEE[groupe] ?? groupe
-const GROUPES = ["Tous", ...Array.from(new Set(PAGE_TEMPLATES.map(t => familleAffichee(t.group))))]
 
 /**
  * L'aperçu d'un modèle : sa VRAIE page, capturée.
@@ -83,8 +83,10 @@ function Vignette({ cle, theme }: { cle: string; theme: { bg: string } }) {
 
 export default function ExamplesPage() {
   const [groupe, setGroupe] = useState("Tous")
+  const [plusDeSecteurs, setPlusDeSecteurs] = useState(false)
+  const nbEnPlus = GROUPES.filter(g => !SECTEURS_PRINCIPAUX.has(g.id)).length
   const liste = useMemo(
-    () => groupe === "Tous" ? PAGE_TEMPLATES : PAGE_TEMPLATES.filter(t => familleAffichee(t.group) === groupe),
+    () => groupe === "Tous" ? PAGE_TEMPLATES : PAGE_TEMPLATES.filter(t => { const m = classable(t.key); return !!m && appartientAuSecteur(m, groupe) }),
     [groupe],
   )
 
@@ -149,12 +151,13 @@ export default function ExamplesPage() {
           <div role="group" aria-label="Filtrer par métier" className="ex-filtres" style={{
             display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", maxWidth: 1100, margin: "0 auto",
           }}>
-            {GROUPES.map(g => (
-              <button key={g} type="button" className="filter-btn" aria-pressed={groupe === g} onClick={() => setGroupe(g)}>
-                {g}
-                {g !== "Tous" && <span style={{ marginLeft: 6, opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>{PAGE_TEMPLATES.filter(t => familleAffichee(t.group) === g).length}</span>}
+            {GROUPES.filter(g => plusDeSecteurs || SECTEURS_PRINCIPAUX.has(g.id) || g.id === groupe).map(g => (
+              <button key={g.id} type="button" className="filter-btn" aria-pressed={groupe === g.id} onClick={() => setGroupe(g.id)}>
+                {g.label}
+                {g.id !== "Tous" && <span style={{ marginLeft: 6, opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>{COMPTES[g.id]}</span>}
               </button>
             ))}
+            {nbEnPlus > 0 && <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)} style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3, flexShrink: 0 }}>{plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbEnPlus})`}</button>}
           </div>
         </section>
 
@@ -168,7 +171,7 @@ export default function ExamplesPage() {
                   <Icone nom={t.emoji} taille={18} />
                   <div style={{ minWidth: 0 }}>
                     <h2 id={`ex-${t.key}`} style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{t.label}</h2>
-                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{familleAffichee(t.group)} · {t.blocks.length} blocs</p>
+                    <p style={{ color: "var(--faint)", fontSize: 12, margin: "2px 0 0" }}>{[libelleDuSecteur(t.key), `${t.blocks.length} blocs`].filter(Boolean).join(" · ")}</p>
                   </div>
                 </div>
                 <p style={{ color: MUT, fontSize: 13, lineHeight: 1.55, margin: 0, flex: 1 }}>{t.desc.split(" — ")[0]}</p>

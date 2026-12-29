@@ -90,6 +90,10 @@ export const SECTEURS_GALERIE: DefinitionSecteur[] = [
   { id: "Sport",       label: "Sport",       emoji: "🏋️", color: "#38BDF8" },
 ]
 
+/** Les secteurs montrés d'emblée — les autres attendent « Plus de secteurs ».
+ *  Partagé par la galerie (/creer) et la vitrine (/examples) depuis v985. */
+export const SECTEURS_PRINCIPAUX: ReadonlySet<string> = new Set(["Tous", "Restaurant", "Bar", "Cafe", "Proximite", "Beaute", "Sante", "Immobilier", "Artisan", "Association", "Sport"])
+
 /** Les secteurs filtrables (sans « Tous »). */
 export const SECTEURS_FILTRABLES = SECTEURS_GALERIE.filter(s => s.id !== "Tous").map(s => s.id)
 
