@@ -249,7 +249,7 @@ describe("les rendus à l'échelle sont nommés, pas oubliés", () => {
     // La vignette de statistiques de l'accueil : trois panneaux de trois lignes, pas quatre de quatre.
     const a = lire("homeSections/Analytics.tsx")
     expect((a.match(/\{ name: "/g) ?? []).length).toBe(3)
-    expect((a.match(/\{ label: "(Direct QR|Réseaux|E-mail)"/g) ?? []).length).toBe(3)
+    expect((a.match(/\{ label: "(QR code|Instagram|E-mail)"/g) ?? []).length).toBe(3)
     expect(a).not.toContain("Réseaux soc.")
     expect(a).toContain('@media(max-width:720px){ .an-kpis{ grid-template-columns:repeat(2,1fr)!important; } .an-bas{ grid-template-columns:1fr!important; } }')
   })

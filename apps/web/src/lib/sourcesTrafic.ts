@@ -10,7 +10,7 @@
 export const SOURCE_LABELS: Record<string, string> = {
   qr_scan:   "QR code",
   qr:        "QR code",   // même chose, clé courte relevée en base
-  direct:    "Direct",
+  direct:    "Accès direct",
   interne:   "Votre site",
   instagram: "Instagram",
   tiktok:    "TikTok",
@@ -21,7 +21,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   telegram:  "Telegram",
   email:     "E-mail",
   google:    "Google",
-  referral:  "Référent",
+  referral:  "Autre site",
 }
 
 /** Nom lisible d'une source ; une valeur inconnue est rendue telle quelle plutôt que masquée. */

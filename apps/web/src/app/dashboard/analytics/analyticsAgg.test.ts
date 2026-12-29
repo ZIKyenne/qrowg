@@ -82,7 +82,7 @@ describe("buildSourceData", () => {
   })
   it("source absente/vide -> 'direct'", () => {
     const r = buildSourceData([{ viewed_at: "x" }, { viewed_at: "x", source: "" }, { viewed_at: "x", source: null }])
-    expect(r).toContainEqual({ name: "Direct", value: 3 })
+    expect(r).toContainEqual({ name: "Accès direct", value: 3 })
   })
 })
 

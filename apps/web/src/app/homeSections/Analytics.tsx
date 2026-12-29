@@ -31,8 +31,8 @@ const ANALYTICS_DEMO = {
     { label: "Ordinateur", pct: 10, color: "#C9A84C" },
   ],
   sources: [
-    { label: "Direct QR", pct: 58, color: "#C9A84C" },
-    { label: "Réseaux",   pct: 24, color: "#C9A84C" },
+    { label: "QR code", pct: 58, color: "#C9A84C" },
+    { label: "Instagram", pct: 24, color: "#C9A84C" },
     { label: "E-mail",     pct: 18, color: "#C9A84C" },
   ],
 }
