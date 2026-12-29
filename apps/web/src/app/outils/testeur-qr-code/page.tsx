@@ -15,7 +15,7 @@ const URL = `${APP}/outils/testeur-qr-code`
 
 export const metadata: Metadata = {
   title: "Testeur de QR code — vérifiez avant d'imprimer",
-  description: "Déposez l'image de votre QR code : contraste, marge, définition et destination vérifiés en quelques secondes. L'image ne quitte pas votre appareil.",
+  description: "Déposez l'image de votre QR code : contraste, marge, définition et destination vérifiés. L'image ne quitte pas votre appareil.",
   alternates: { canonical: URL },
   ...ogFor({ url: URL, title: "Testeur de QR code gratuit | QRowg", description: "Vérifiez qu'un QR code passera l'impression : contraste, marge, définition, destination." }),
 }

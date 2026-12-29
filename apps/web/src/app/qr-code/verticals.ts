@@ -112,7 +112,7 @@ export const VERTICALS: Record<string, Vertical> = {
     h1: "Votre carte, en QR code — modifiable à volonté",
     intro: "Affichez un menu numérique clair et à jour d'un simple scan. Changez un prix, ajoutez un plat du jour, masquez une rupture : le QR imprimé ne bouge pas.",
     problems: [
-      { pain: "Des cartes plastifiées coûteuses et vite périmées.", gain: "Une carte numérique mise à jour en quelques secondes." },
+      { pain: "Des cartes plastifiées coûteuses et vite périmées.", gain: "Une carte en ligne que vous modifiez quand vous voulez." },
       { pain: "Un PDF lourd qui s'ouvre mal sur mobile.", gain: "Une page mobile rapide, lisible et cliquable." },
       { pain: "Impossible de signaler un plat du jour facilement.", gain: "Ajoutez, masquez ou réorganisez vos plats à tout moment." },
     ],
@@ -711,7 +711,7 @@ export const VERTICALS: Record<string, Vertical> = {
     intro: "Sur l'addition, le comptoir ou un badge, un QR code amène vos clients droit à votre lien de paiement ou de pourboire — vous encaissez avec l'outil que vous utilisez déjà.",
     problems: [
       { pain: "Un lien de paiement trop long à taper.", gain: "Un scan ouvre directement la page de règlement." },
-      { pain: "Des pourboires en baisse faute d'espèces.", gain: "Un QR pourboire, réglé en quelques secondes." },
+      { pain: "Des pourboires en baisse faute d'espèces.", gain: "Un QR pourboire : le client donne depuis son téléphone." },
       { pain: "Devoir changer le support à chaque évolution.", gain: "Modifiez la destination sans réimprimer." },
     ],
     features: [
@@ -729,7 +729,7 @@ export const VERTICALS: Record<string, Vertical> = {
     faq: [
       { q: "QRowg encaisse-t-il les paiements ?", a: "Non. QRowg ne traite aucun paiement : le QR code renvoie vers votre lien de paiement existant (Stripe, PayPal, SumUp, Lydia…), où le règlement a lieu." },
       { q: "Puis-je changer le montant sans réimprimer ?", a: "Oui, si votre lien le permet : vous mettez à jour la destination du QR dynamique sans réimprimer le support." },
-      { q: "Est-ce adapté aux pourboires ?", a: "Oui. Un QR pointant vers votre page de pourboire permet de laisser un montant en quelques secondes, sans espèces." },
+      { q: "Est-ce adapté aux pourboires ?", a: "Oui. Un QR pointant vers votre page de pourboire permet de laisser un montant depuis le téléphone, sans espèces." },
     ],
     ctaTitle: "Créez votre QR code de paiement",
     related: ["restaurant", "salon", "boutique"],

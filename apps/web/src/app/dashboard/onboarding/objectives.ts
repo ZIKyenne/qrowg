@@ -48,7 +48,7 @@ export const OBJECTIVES: Objective[] = [
     desc: "Vos clients réservent directement depuis le QR.",
     cta: "Réservations en direct",
     blocks: [
-      profile("Réservez votre table en quelques secondes"),
+      profile("Réservez votre table en ligne"),
       { type: "table_booking", content: { label: "Réserver une table", platform: "TheFork" } },
       { type: "reservation_form", content: { title: "Ou demandez par message" } },
       { type: "opening_hours", content: { title: "Horaires d'ouverture" } },
