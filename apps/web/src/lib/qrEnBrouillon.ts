@@ -37,7 +37,7 @@ export const CHAMP_LIMITE = "atActiveLimit"
 function complementDuPlan(plan?: string | null): string {
   const limite = pageLimit(plan)
   return typeof limite === "number" && limite > 0
-    ? ` Votre plan permet ${limite} QR actif${limite > 1 ? "s" : ""}.`
+    ? ` Votre formule permet ${limite} QR actif${limite > 1 ? "s" : ""}.`
     : ""
 }
 

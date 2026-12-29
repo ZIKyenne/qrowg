@@ -83,8 +83,8 @@ export function phrasePagesAvant(nb: number): string | null {
 export function phrasePagesEssaiEcoule(nbPages: number, jours: number): string | null {
   if (nbPages <= 0) return null
   return nbPages === 1
-    ? `Les ${jours} jours de page offerts par le plan gratuit sont écoulés : votre page n'est plus visible, et son QR mène à un écran d'attente. Rien n'est supprimé : choisir un plan la remet en ligne, sans rien réimprimer.`
-    : `Les ${jours} jours de page offerts par le plan gratuit sont écoulés : vos ${nbPages} pages ne sont plus visibles, et leurs QR mènent à un écran d'attente. Rien n'est supprimé : choisir un plan les remet en ligne, sans rien réimprimer.`
+    ? `Les ${jours} jours de page offerts par la formule gratuite sont écoulés : votre page n'est plus visible, et son QR mène à un écran d'attente. Rien n'est supprimé : choisir une formule la remet en ligne, sans rien réimprimer.`
+    : `Les ${jours} jours de page offerts par la formule gratuite sont écoulés : vos ${nbPages} pages ne sont plus visibles, et leurs QR mènent à un écran d'attente. Rien n'est supprimé : choisir une formule les remet en ligne, sans rien réimprimer.`
 }
 
 /** Ce qu'on écrit APRÈS la bascule. */
@@ -92,6 +92,6 @@ export function phrasePagesApres(nb: number, limite: number | null): string | nu
   if (nb <= 0) return null
   const couvertes = limite === null ? "toutes" : limite === 1 ? "une seule" : `${limite}`
   return nb === 1
-    ? `1 de vos pages a été mise en pause : votre plan n'en couvre plus que ${couvertes} active${limite === 1 ? "" : "s"}. Choisissez celle que vous gardez en ligne depuis « Mes pages », bouton « QR » ; le QR imprimé reste valable.`
-    : `${nb} de vos pages ont été mises en pause : votre plan n'en couvre plus que ${couvertes} active${limite === 1 ? "" : "s"}. Choisissez celles que vous gardez en ligne depuis « Mes pages », bouton « QR » ; les QR imprimés restent valables.`
+    ? `1 de vos pages a été mise en pause : votre formule n'en couvre plus que ${couvertes} active${limite === 1 ? "" : "s"}. Choisissez celle que vous gardez en ligne depuis « Mes pages », bouton « QR » ; le QR imprimé reste valable.`
+    : `${nb} de vos pages ont été mises en pause : votre formule n'en couvre plus que ${couvertes} active${limite === 1 ? "" : "s"}. Choisissez celles que vous gardez en ligne depuis « Mes pages », bouton « QR » ; les QR imprimés restent valables.`
 }

@@ -307,7 +307,7 @@ describe("retour au gratuit, jours offerts déjà écoulés (U1)", () => {
     expect((await recevoir(abonnement("customer.subscription.deleted", "sub_A", "canceled"))).status).toBe(200)
     expect(sujets()).toEqual(["Vos 2 pages sont en pause"])
     const html = banc.envoyes[0].html ?? ""
-    expect(html).toContain("Choisir un plan")
+    expect(html).toContain("Choisir une formule")
     expect(html).toContain("https://qrowg.com/upgrade")
     expect(html).not.toContain("Choisir mes pages actives")
   })

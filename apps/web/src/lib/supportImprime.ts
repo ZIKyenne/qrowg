@@ -55,8 +55,8 @@ export function peutAjouterUnSupport(q: EtatDuQuota): VerdictSupport {
     possible: false,
     raison: "quota",
     phrase: q.limite === 1
-      ? "Votre plan couvre un seul QR actif : un deuxième support demande un plan supérieur."
-      : `Votre plan couvre ${q.limite} QR actifs, et ils le sont tous. Mettez-en un en pause, ou passez au plan supérieur.`,
+      ? "Votre formule couvre un seul QR actif : un deuxième support demande une formule supérieure."
+      : `Votre formule couvre ${q.limite} QR actifs, et ils le sont tous. Mettez-en un en pause, ou passez à la formule supérieure.`,
   }
 }
 

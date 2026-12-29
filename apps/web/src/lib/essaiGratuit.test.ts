@@ -152,7 +152,7 @@ describe("ce qu'on écrit, et à qui", () => {
   it("le commerçant, lui, apprend exactement ce qui s'est passé et quoi faire", () => {
     const texte = `${MESSAGE_PROPRIETAIRE.titre} ${MESSAGE_PROPRIETAIRE.corps}`.toLowerCase()
     expect(texte).toContain("essai")
-    expect(texte).toContain("plan")
+    expect(texte).toContain("formule")
     // Et surtout : que rien n'est perdu. C'est ce qui décide un achat plutôt
     // qu'un abandon.
     expect(texte).toContain("intact")

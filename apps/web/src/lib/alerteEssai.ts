@@ -200,7 +200,7 @@ export function fenetreDesJalons(maintenant: Date): { depuis: string; jusqua: st
  *    pousse à l'achat est une escroquerie.
  */
 export const RASSURANCE =
-  "Rien n'est perdu : vos pages, vos blocs et vos QR codes restent intacts. Choisir un plan les remet en ligne immédiatement, sans rien réimprimer."
+  "Rien n'est perdu : vos pages, vos blocs et vos QR codes restent intacts. Choisir une formule les remet en ligne immédiatement, sans rien réimprimer."
 
 export type Message = { objet: string; titre: string; corps: string; bouton: string }
 

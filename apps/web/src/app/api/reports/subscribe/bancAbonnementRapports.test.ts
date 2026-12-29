@@ -83,7 +83,7 @@ describe("POST /api/reports/subscribe", () => {
     banc.base.profiles[0].plan = "free"
     const r = await poster({ frequency: "weekly", enabled: true })
     expect(r.status).toBe(403)
-    expect((await r.json()).error).toMatch(/inclus dès le plan/)
+    expect((await r.json()).error).toMatch(/inclus dès la formule/)
     expect(lignes()).toEqual([])
   })
 

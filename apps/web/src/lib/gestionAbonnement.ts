@@ -69,7 +69,7 @@ export function etatFacturation(e: EntreeFacturation, maintenant: number = Date.
   if (a?.status === "past_due" || a?.status === "unpaid") {
     return {
       plan, statut: "impaye", portail: true, monter,
-      echeance: "Le dernier paiement a été refusé. Mettez à jour votre carte pour garder ce plan.",
+      echeance: "Le dernier paiement a été refusé. Mettez à jour votre carte pour garder cette formule.",
     }
   }
   if (a?.cancel_at_period_end) {
@@ -92,7 +92,7 @@ export const LIBELLES_FACTURATION = {
   portail: "Factures et moyen de paiement",
   resilier: "Résilier en fin de période",
   reprendre: "Annuler la résiliation",
-  horsStripe: "Votre plan a été attribué hors paiement en ligne : pour le modifier ou l'arrêter, écrivez-nous.",
+  horsStripe: "Votre formule a été attribuée hors paiement en ligne : pour le modifier ou l'arrêter, écrivez-nous.",
 } as const
 
 /**

@@ -59,7 +59,7 @@ export function buildSubscriptionEmail(opts: {
         <td valign="top" style="padding:0 0 10px 10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#E4DED0;">${escapeHtml(f)}</td></tr>`).join("")
 
   const intro = trial
-    ? `votre essai gratuit de ${trial}&nbsp;jours du plan <strong style="color:#F5F0E8;">${label}</strong> vient de commencer. Toutes les fonctionnalités sont débloquées dès maintenant.`
+    ? `votre essai gratuit de ${trial}&nbsp;jours de la formule <strong style="color:#F5F0E8;">${label}</strong> vient de commencer. Toutes les fonctionnalités sont débloquées dès maintenant.`
     : `votre abonnement <strong style="color:#F5F0E8;">${label}</strong> est actif. Toutes les fonctionnalités sont débloquées.`
 
   const billingNote = trial

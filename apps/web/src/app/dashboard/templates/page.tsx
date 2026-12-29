@@ -423,7 +423,7 @@ export default function TemplatesPage() {
             <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 12px" }}>Secteur</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 26 }}>{secteurChipEls}</div>
 
-            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 12px" }}>Plan</p>
+            <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 12px" }}>Formule</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{planChipEls}</div>
           </div>
       </MobileSheet>

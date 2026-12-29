@@ -890,7 +890,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         <div style={{ maxWidth: 400, textAlign: "center" }}>
           <div style={{ width: 54, height: 54, borderRadius: 16, background: C.goldSoft, border: `1px solid ${C.goldA55}`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}><Lock size={22} color={C.gold} /></div>
           <h1 style={{ fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>Atelier d'impression</h1>
-          <p style={{ color: C.fgMuted, fontSize: 14.5, lineHeight: 1.6, margin: "0 0 20px" }}>Concevez des supports imprimables prêts à poser — stickers, chevalets, affiches, cartes — avec votre QR. Inclus dès le plan Établissement.</p>
+          <p style={{ color: C.fgMuted, fontSize: 14.5, lineHeight: 1.6, margin: "0 0 20px" }}>Concevez des supports imprimables prêts à poser — autocollants, chevalets, affiches, cartes — avec votre QR. Inclus dès la formule Établissement.</p>
           <ButtonLink href="/upgrade" variant="secondary">Voir les formules</ButtonLink>
         </div>
       </div>

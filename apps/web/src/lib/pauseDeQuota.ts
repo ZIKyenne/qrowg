@@ -53,9 +53,9 @@ export type EtatDePause = {
 export function etatDePause(raison: string | null | undefined): EtatDePause {
   if ((raison || "").toLowerCase() === PAUSE_QUOTA) {
     return {
-      badge: "Coupé par le plan",
-      phrase: "Votre plan ne couvre plus ce QR : imprimé ou non, il ne mène plus nulle part.",
-      action: "Reprenez un plan qui le couvre pour le rallumer — le code imprimé reste valable.",
+      badge: "Coupé par la formule",
+      phrase: "Votre formule ne couvre plus ce QR : imprimé ou non, il ne mène plus nulle part.",
+      action: "Reprenez une formule qui le couvre pour le rallumer — le code imprimé reste valable.",
     }
   }
   return {
@@ -116,6 +116,6 @@ export function phraseApresLaBascule(nb: number, limite: number | null): string 
   if (nb <= 0) return null
   const couverts = limite === null ? "tous" : limite === 1 ? "un seul" : `${limite}`
   return nb === 1
-    ? `1 de vos QR modifiables a été mis en pause : votre plan n'en couvre plus que ${couverts}. Il ne mène plus nulle part, même imprimé.`
-    : `${nb} de vos QR modifiables ont été mis en pause : votre plan n'en couvre plus que ${couverts}. Ils ne mènent plus nulle part, même imprimés.`
+    ? `1 de vos QR modifiables a été mis en pause : votre formule n'en couvre plus que ${couverts}. Il ne mène plus nulle part, même imprimé.`
+    : `${nb} de vos QR modifiables ont été mis en pause : votre formule n'en couvre plus que ${couverts}. Ils ne mènent plus nulle part, même imprimés.`
 }

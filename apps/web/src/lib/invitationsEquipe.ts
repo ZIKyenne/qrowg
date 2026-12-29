@@ -159,7 +159,7 @@ export function phraseSiegesMorts(nbExpirees: number): string | null {
 
 /** Le refus quand la limite est vraiment atteinte — avec ce qu'il reste à faire. */
 export function phraseLimiteAtteinte(limite: number, nbExpirees = 0): string {
-  const base = `Limite de ${limite} membre${limite > 1 ? "s" : ""} atteinte pour votre plan.`
+  const base = `Limite de ${limite} membre${limite > 1 ? "s" : ""} atteinte pour votre formule.`
   return nbExpirees > 0
     ? `${base} Les invitations expirées ne comptent plus : retirez un membre ou attendez une place.`
     : base

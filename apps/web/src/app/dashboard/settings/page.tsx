@@ -458,7 +458,7 @@ export default function SettingsPage() {
                 de payer n'est pas supprimer : on le dit ici, à l'endroit du doute. */}
             {profile?.plan && profile.plan !== "free" && (
               <p style={{ color: "var(--ink)", fontSize: 13, margin: 0, lineHeight: 1.55 }}>
-                Pour seulement arrêter votre abonnement, utilisez « Résilier en fin de période » dans Facturation : votre plan reste actif jusqu'à la fin de la période payée, et vos pages et QR restent dans votre compte.
+                Pour seulement arrêter votre abonnement, utilisez « Résilier en fin de période » dans Facturation : votre formule reste active jusqu'à la fin de la période payée, et vos pages et QR restent dans votre compte.
               </p>
             )}
             {/* Une page supprimée annonce cinq lignes chiffrées depuis le lot v84 ;

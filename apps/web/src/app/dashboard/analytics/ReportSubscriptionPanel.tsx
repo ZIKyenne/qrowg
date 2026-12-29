@@ -129,7 +129,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
         <div style={{ textAlign: "center", padding: "32px 20px", background: "rgba(255,255,255,0.02)", borderRadius: 12, border: "1px dashed rgba(255,255,255,0.1)" }}>
           <div style={{ marginBottom: 12, color: "var(--faint)" }}><Mail size={30} /></div>
           <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600, margin: "0 0 6px" }}>
-            Rapports disponibles dès le plan {PLANS[PALIER_RAPPORTS].label}
+            Rapports disponibles dès la formule {PLANS[PALIER_RAPPORTS].label}
           </p>
           <p style={{ color: MUTED, fontSize: 12, margin: "0 0 20px", lineHeight: 1.6 }}>
             Visites, scans, top liens et croissance<br />directement dans votre boîte mail

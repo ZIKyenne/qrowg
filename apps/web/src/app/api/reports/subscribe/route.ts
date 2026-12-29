@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     // Audit du 14 novembre 2026 (E) : seul l'écran vérifiait le plan. Un appel
     // direct abonnait n'importe quel compte. Se DÉSABONNER reste toujours permis.
     if (enabled && !canDynStats((profile as any)?.plan)) {
-      return NextResponse.json({ error: `Les rapports automatiques sont inclus dès le plan ${PLANS[minPlanFor("dynStatsDetaillees")].label}.` }, { status: 403 })
+      return NextResponse.json({ error: `Les rapports automatiques sont inclus dès la formule ${PLANS[minPlanFor("dynStatsDetaillees")].label}.` }, { status: 403 })
     }
 
     if (!targetEmail) {

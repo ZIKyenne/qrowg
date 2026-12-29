@@ -40,7 +40,7 @@ describe("la règle de quota est dite, pas inventée", () => {
   it("refuse quand tout est pris, et dit quoi faire", () => {
     const v1 = peutAjouterUnSupport({ actifs: 1, limite: 1 })
     expect(v1.possible).toBe(false)
-    expect(!v1.possible && v1.phrase).toContain("plan supérieur")
+    expect(!v1.possible && v1.phrase).toContain("formule supérieure")
     const v10 = peutAjouterUnSupport({ actifs: 10, limite: 10 })
     expect(!v10.possible && v10.phrase).toContain("en pause")
     expect(!v10.possible && v10.phrase).toContain("10")

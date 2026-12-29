@@ -58,10 +58,10 @@ export default function AvisAbonnement() {
     <section role="status" className="qd-carte" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", padding: "16px 20px", borderColor: fin ? "var(--line-strong)" : "color-mix(in srgb, var(--danger) 40%, transparent)" }}>
       <div style={{ flex: "1 1 260px", minWidth: 0 }}>
         <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600, margin: 0 }}>
-          {fin ? `Votre plan ${etat.plan.label} s'arrête bientôt` : "Paiement refusé"}
+          {fin ? `Votre formule ${etat.plan.label} s'arrête bientôt` : "Paiement refusé"}
         </p>
         {etat.echeance && <p style={{ color: fin ? "var(--muted)" : "var(--danger)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>{etat.echeance}</p>}
-        {!fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Le prélèvement est retenté automatiquement pendant quelques jours. Sans carte valide, votre compte repassera au plan gratuit et ce qui dépasse ses limites sera mis en pause.</p>}
+        {!fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Le prélèvement est retenté automatiquement pendant quelques jours. Sans carte valide, votre compte repassera à la formule gratuite et ce qui dépasse ses limites sera mis en pause.</p>}
         {refus && <p role="alert" style={{ color: "var(--danger)", fontSize: 13, margin: "4px 0 0" }}>{refus}</p>}
         {fin && <p style={{ color: "var(--muted)", fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>Au retour à la formule gratuite, ce qui dépasse ses limites sera mis en pause. Choisissez dès maintenant ce qui reste actif.</p>}
       </div>

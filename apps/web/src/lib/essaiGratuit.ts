@@ -150,5 +150,5 @@ export const MESSAGE_VISITEUR = {
 
 export const MESSAGE_PROPRIETAIRE = {
   titre: "Vos trente jours d'essai sont terminés",
-  corps: "Votre page n'est plus visible par vos clients, et le QR que vous avez imprimé mène à un écran d'attente. Vos pages, vos blocs et vos QR sont intacts : choisir un plan les remet en ligne immédiatement, sans rien réimprimer.",
+  corps: "Votre page n'est plus visible par vos clients, et le QR que vous avez imprimé mène à un écran d'attente. Vos pages, vos blocs et vos QR sont intacts : choisir une formule les remet en ligne immédiatement, sans rien réimprimer.",
 } as const

@@ -38,7 +38,7 @@ export default function TermsPage() {
       </div>
       <div className="ls">
         <h2>3. Abonnements et facturation</h2>
-        <h3>Plans disponibles</h3>
+        <h3>Formules disponibles</h3>
         {/* Prix LUS depuis lib/plans.ts, jamais recopiés : les conditions
             annonçaient encore « Starter 4,90 € / Pro 12,90 € / Business 29,90 € »
             — quatre montants faux et un palier supprimé, dans le document qui

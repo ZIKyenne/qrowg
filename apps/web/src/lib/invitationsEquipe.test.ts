@@ -136,7 +136,7 @@ describe("ce que le propriétaire lit enfin dans sa liste", () => {
   })
 
   it("le refus de la limite reste vrai : il ne promet pas une place qui n'existe pas", () => {
-    expect(phraseLimiteAtteinte(5)).toBe("Limite de 5 membres atteinte pour votre plan.")
+    expect(phraseLimiteAtteinte(5)).toBe("Limite de 5 membres atteinte pour votre formule.")
     expect(phraseLimiteAtteinte(5, 2)).toContain("ne comptent plus")
     expect(phraseLimiteAtteinte(1)).toContain("1 membre atteinte")
   })

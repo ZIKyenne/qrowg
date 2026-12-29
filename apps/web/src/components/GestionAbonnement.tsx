@@ -102,7 +102,7 @@ export default function GestionAbonnement({ retour, compact = false }: {
   const avertissement = etat.statut === "actif" || etat.statut === "impaye" || etat.statut === "fin_programmee"
     ? [
         joursOffertsEcoules && aDesPages
-          ? `Vos pages ne seraient plus visibles : les ${DUREE_ESSAI_JOURS} jours de page offerts par le plan gratuit sont écoulés, et leurs QR mèneraient à un écran d'attente.`
+          ? `Vos pages ne seraient plus visibles : les ${DUREE_ESSAI_JOURS} jours de page offerts par la formule gratuite sont écoulés, et leurs QR mèneraient à un écran d'attente.`
           : phrasePagesAvant(pagesCoupees),
         phraseAvantDeRetomber(qrCoupes),
       ].filter(Boolean).join(" ") || null
