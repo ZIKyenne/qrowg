@@ -688,9 +688,9 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <h3 style={secH}>Couleurs</h3>
               <ColorRow label="QR" value={fg || "#0A0A0A"} onChange={setFg} />
               <ColorRow label="Fond" value={bg || "#FFFFFF"} onChange={setBg} />
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 4 }}>
-                <button type="button" onClick={invert} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>Inverser</button>
-                <button type="button" onClick={() => setGradOpen(o => !o)} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>{gradOpen || (styleConf.gradient && styleConf.gradient !== "none") ? "− Dégradé" : "+ Dégradé"}</button>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, rowGap: 6, flexWrap: "wrap", marginTop: 4 }}>
+                <button type="button" onClick={invert} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>Échanger les couleurs</button>
+                <button type="button" onClick={() => setGradOpen(o => !o)} style={{ background: "none", border: "none", color: MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: 0 }}>{gradOpen || (styleConf.gradient && styleConf.gradient !== "none") ? "Retirer le dégradé" : "Ajouter un dégradé"}</button>
               </div>
               {/* Palettes recommandées (contraste élevé) */}
               <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginTop: 10 }}>
