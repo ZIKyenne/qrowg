@@ -1673,12 +1673,12 @@ export default function ProfilePage() {
                       <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
                         <AlertTriangle size={18} color={confirmRevoke?"var(--danger)":"var(--accent)"}/>
                         <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0 }}>
-                          {confirmRevoke ? "Revoquer la clé ?" : "Regenerer la clé ?"}
+                          {confirmRevoke ? "Révoquer la clé ?" : "Régénérer la clé ?"}
                         </p>
                       </div>
                       <p style={{ color:MUTED, fontSize:12, margin:"0 0 16px", lineHeight:1.6 }}>
                         {confirmRevoke
-                          ? "La clé sera immediatement invalide. Les applications qui l'utilisent cesseront de fonctionner."
+                          ? "La clé sera immédiatement invalide. Les applications qui l'utilisent cesseront de fonctionner."
                           : "L'ancienne clé cessera de fonctionner immédiatement. Mettez à jour vos applications avant de la régénérer."}
                       </p>
                       <div style={{ display:"flex", gap:8 }}>
@@ -1688,8 +1688,8 @@ export default function ProfilePage() {
                           className={confirmRevoke ? undefined : "da-btn-primary da-btn-primary--sm"}
                           style={confirmRevoke ? { flex:2, padding:"9px", background:"var(--danger)", border:"none", borderRadius:9, color:"var(--ink)", fontSize:12, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:7 } : { flex:2, justifyContent:"center", fontSize:12 }}>
                           {regenKeyId || deletingKey
-                            ? <><div style={{ width:13, height:13, border:"2px solid rgba(255,255,255,0.3)", borderTopColor:"var(--ink)", borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/> Traitement...</>
-                            : confirmRevoke ? "Revoquer" : "Regenerer"}
+                            ? <><div style={{ width:13, height:13, border:"2px solid rgba(255,255,255,0.3)", borderTopColor:"var(--ink)", borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/> Traitement…</>
+                            : confirmRevoke ? "Révoquer" : "Régénérer"}
                         </button>
                       </div>
                     </div>
@@ -1702,7 +1702,7 @@ export default function ProfilePage() {
                     <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:8 }}>
                       <ShieldCheck size={14} color="var(--success)"/>
                       <p style={{ color:"var(--success)", fontSize:12, fontWeight:700, margin:0 }}>
-                        Cle creee -- copiez-la maintenant, elle ne sera plus affichee
+                        Clé créée : copiez-la maintenant, elle ne sera plus affichée.
                       </p>
                     </div>
                     <div style={{ display:"flex", alignItems:"center", gap:8, background:SURF2, borderRadius:8, padding:"8px 11px", marginBottom:8 }}>
@@ -1716,7 +1716,7 @@ export default function ProfilePage() {
                       {copiedKey==="new" ? <><Check size={12}/> Copiée</> : <><Copy size={12}/> Copier la clé</>}
                     </button>
                     <p style={{ color:"rgba(57,255,143,0.5)", fontSize:11, margin:"8px 0 0" }}>
-                      Cette cle complete ne sera plus visible apres fermeture. Stockez-la dans votre gestionnaire de secrets.
+                      Une fois cette fenêtre fermée, la clé complète ne s'affiche plus. Gardez-la dans un endroit sûr.
                     </p>
                   </div>
                 )}
@@ -1780,13 +1780,13 @@ export default function ProfilePage() {
                               </button>
                               <button type="button"
                                 onClick={() => setConfirmRegen(key.id)}
-                                title="Regenerer"
+                                title="Régénérer"
                                 style={{ width:28, height:28, background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:G }}>
                                 <RotateCcw size={12}/>
                               </button>
                               <button type="button"
                                 onClick={() => setConfirmRevoke(key.id)}
-                                title="Revoquer"
+                                title="Révoquer"
                                 style={{ width:28, height:28, background:"rgba(255,107,107,0.06)", border:"1px solid rgba(255,107,107,0.15)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--danger)" }}>
                                 <Trash2 size={12}/>
                               </button>
@@ -1818,11 +1818,11 @@ export default function ProfilePage() {
                 {showNewKey ? (
                   <div style={{ display:"flex", gap:7 }}>
                     <input value={newKeyName} onChange={e => setNewKeyName(e.target.value)}
-                      placeholder="Nom de la clé (ex: Production App)"
+                      placeholder="Nom de la clé (ex. : logiciel de caisse)"
                       style={{ flex:1, background:"var(--surface)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:9, padding:"10px 12px", color:"var(--ink)", fontSize:12, outline:"none", boxSizing:"border-box" as const }}
                       onKeyDown={e => e.key==="Enter" && createApiKey()}/>
                     <button type="button" onClick={createApiKey} disabled={!newKeyName.trim()} className="da-btn-primary da-btn-primary--sm" style={{ flexShrink:0 }}>
-                      <span>Creer</span>
+                      <span>Créer la clé</span>
                     </button>
                     <button type="button" onClick={() => setShowNewKey(false)} aria-label="Annuler" className="da-btn-icon" style={{ width:38, height:"auto", flexShrink:0 }}>
                       <X className="da-ic da-ic-x" size={14}/>
@@ -1838,9 +1838,9 @@ export default function ProfilePage() {
                 <div style={{ padding:"10px 13px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9 }}>
                   <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                     {([
-                      { icon:Shield,     text:"La clé complete n'est affichee qu'une seule fois a la création" },
-                      { icon:Key,        text:"Seul un hash SHA-256 est stocke en base de données" },
-                      { icon:AlertTriangle, text:"Revoquez immediatement toute clé compromise" },
+                      { icon:Shield,     text:"La clé complète n'est affichée qu'une seule fois, à sa création" },
+                      { icon:Key,        text:"Nous ne gardons qu'une empreinte chiffrée de la clé, jamais la clé elle-même" },
+                      { icon:AlertTriangle, text:"Révoquez tout de suite une clé qui aurait fuité" },
                     ] as const).map((info, i) => (
                       <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:8 }}>
                         <info.icon size={11} color={MUTED} style={{ flexShrink:0, marginTop:1 }}/>
@@ -1928,7 +1928,7 @@ export default function ProfilePage() {
                   <code style={{ color:prefs.accent_color, fontSize:11.5, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
                 </div>
                 <p style={{ color:MUTED, fontSize:11, margin:"6px 0 0" }}>
-                  S'applique immediatement au tableau de bord (menu lateral, logo, elements actifs).
+                  S'applique tout de suite au tableau de bord (menu, logo, éléments actifs).
                 </p>
               </div>
             </div>
