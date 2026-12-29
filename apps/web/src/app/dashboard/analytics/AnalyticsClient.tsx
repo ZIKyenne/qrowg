@@ -387,7 +387,10 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
               <span style={{ color: MUTED }}> (un même client n&apos;est compté qu&apos;une fois)</span>
               {live.evo != null
                 ? <> · {evolutionChiffree(live.todayN, live.ydayN).texte} par rapport à hier ({nombreFr(live.ydayN)})</>
-                : <> · aucune hier</>}
+                : live.ydayN > 0
+                  // v994 : sous 10 visites la veille, pas de pourcentage (v980) — le nombre seul.
+                  ? <> · {pluriel(live.ydayN, "visite")} hier</>
+                  : <> · aucune hier</>}
               {live.active > 0 ? <> · <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{nombreFr(live.active)}</strong> dans les 10 dernières minutes</> : null}
             </span>
           </p>
