@@ -262,7 +262,7 @@ export default function TemplatesPage() {
     return ordreDepuisLeMetier(filtered as any[], fromEntry, (t: any) => canUse(t.plan))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtered, fromEntry, userPlan, accueil])
-  const affiches = accueil && !voirTout ? ordonnes.slice(0, RECOMMANDES.length) : ordonnes
+  const affiches = accueil && !voirTout ? ordonnes.slice(0, isMobile ? 8 : RECOMMANDES.length) : ordonnes
   const autres = ordonnes.length - affiches.length
 
   // Compteur par catégorie — MÊME prédicat que le filtre, sinon une chip annonce
@@ -459,10 +459,10 @@ export default function TemplatesPage() {
             <Button type="button" onClick={() => { setSearch(""); setActiveMetier("Tous"); setActivePlan("all") }} size="sm">Voir tous les modèles</Button>
           </div>
         ) : (
-          // Téléphone (19 nov., « trop de scroll ») : 3 colonnes, vignette basse, pas
-          // de bouton Aperçu en double (la vignette l'est déjà) — 59 modèles en
-          // ~3 500 px au lieu de ~7 500.
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(3, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(290px,100%), 1fr))", gap: isMobile ? 8 : 18 }}>
+          // Téléphone : 2 colonnes (v1227 — à 3, aperçus de 104 px illisibles et noms coupés),
+          // pas de bouton Aperçu en double (la vignette l'est déjà). Le défilement reste
+          // contenu : modèles conseillés d'abord (8 au téléphone, pour des rangées pleines), les autres sur demande.
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(min(290px,100%), 1fr))", gap: isMobile ? 10 : 18 }}>
             <style>{`@keyframes tplUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}`}</style>
             {affiches.map((template: any, idx: number) => {
               const planCfg = planConfig(getPlan(template.plan).id === "free" ? "free" : PLAN_DES_MODELES_PAYANTS)
@@ -502,10 +502,10 @@ export default function TemplatesPage() {
                       lien ou un bouton dans un bouton est interdit (leçon du
                       9 septembre sur cette même carte). */}
                   <div style={{ position: "relative", background: template.surface, borderBottom: "1px solid var(--line)", overflow: "hidden" }}>
-                    <MiniApercu cle={template.id} theme={template.theme} blocs={template.blocs} hauteur={isMobile ? 104 : 190} immediat={idx < CARTES_DESSINEES_DOFFICE} />
+                    <MiniApercu cle={template.id} theme={template.theme} blocs={template.blocs} hauteur={isMobile ? 150 : 190} immediat={idx < CARTES_DESSINEES_DOFFICE} />
                     <button type="button" className="tpl-vignette" aria-label={`Aperçu de ${template.name}`}
                       onClick={() => setPreview(template.id)}
-                      style={{ display: "block", width: "100%", height: isMobile ? 104 : 190, background: "transparent", border: 0, borderRadius: 0, padding: 0, margin: 0, position: "relative", overflow: "hidden", cursor: "pointer", font: "inherit" }}>
+                      style={{ display: "block", width: "100%", height: isMobile ? 150 : 190, background: "transparent", border: 0, borderRadius: 0, padding: 0, margin: 0, position: "relative", overflow: "hidden", cursor: "pointer", font: "inherit" }}>
                       {/* Voile si verrouillé (l'aperçu reste ouvrable : c'est « Utiliser » qui mène à l'offre) */}
                       {locked && (
                         <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "rgba(8,8,8,0.65)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, zIndex: 3 }}>
@@ -537,7 +537,7 @@ export default function TemplatesPage() {
                   </div>
 
                   {/* ── Infos ─────────────────────────────────────────────── */}
-                  <div style={{ padding: isMobile ? "6px 6px 7px" : "14px 16px", flex: 1, display: "flex", flexDirection: "column" }}>
+                  <div style={{ padding: isMobile ? "10px 10px 10px" : "14px 16px", flex: 1, display: "flex", flexDirection: "column" }}>
                     {/* Revue du 9 septembre : la carte ne porte que l'essentiel — plan (sur la
                         vignette), nom, une phrase, actions. Blocs, durée, étiquettes et accroche
                         vivent dans l'aperçu. La « variante » distingue deux modèles homonymes. */}
@@ -548,7 +548,7 @@ export default function TemplatesPage() {
                         littéralement indiscernables. Les identifiants, eux, ne
                         bougent pas : favoris et forfaits suivent. */}
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: isMobile && !homonyme ? 6 : 4, minWidth: 0 }}>
-                      <h2 id={`tpl-nom-${template.id}`} style={{ color: "var(--ink)", fontSize: isMobile ? 12 : 15, fontWeight: 700, margin: 0, letterSpacing: "-0.2px", minWidth: 0, overflow: "hidden",
+                      <h2 id={`tpl-nom-${template.id}`} style={{ color: "var(--ink)", fontSize: isMobile ? 14 : 15, fontWeight: 700, margin: 0, letterSpacing: "-0.2px", minWidth: 0, overflow: "hidden",
                         // Téléphone : deux lignes plutôt qu'un nom coupé (« Fast-food & Bu… »).
                         ...(isMobile ? { lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const } : { whiteSpace: "nowrap", textOverflow: "ellipsis" }) }}>{template.name}</h2>
                       {template.variante && !isMobile && homonyme && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 7px", fontSize: 11, color: "var(--muted)", fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}

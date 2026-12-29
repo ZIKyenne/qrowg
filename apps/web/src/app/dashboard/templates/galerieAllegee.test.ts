@@ -51,7 +51,7 @@ describe("recommandés d'abord", () => {
   it("8 modèles gratuits, bars et restaurants d'abord, puis « Voir les N autres modèles »", () => {
     expect(src).toContain('const RECOMMANDES = ["resto_bar", "resto_bistrot", "studio_coffee", "resto_fastfood", "resto_brasserie", "resto_pizzeria", "resto_pub", "resto_vins", "resto_creperie"]')
     expect(src).toContain('const accueil = !fromEntry && activeMetier === "Tous" && activePlan === "all" && !search.trim()')
-    expect(src).toContain("const affiches = accueil && !voirTout ? ordonnes.slice(0, RECOMMANDES.length) : ordonnes")
+    expect(src).toContain("const affiches = accueil && !voirTout ? ordonnes.slice(0, isMobile ? 8 : RECOMMANDES.length) : ordonnes")
     expect(src).toContain("Voir les {autres} autres modèles")
     expect(src).toContain('"Pour bien démarrer"')
     expect(src).toContain("{affiches.map((template: any, idx: number) => {")
