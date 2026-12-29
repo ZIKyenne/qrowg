@@ -238,24 +238,14 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
   const anim = c.animation || "none"
   const heightPx = parseInt(c.height_px) || 180
 
-  // ── Score de qualité visuelle + conseils ──────────────────────────────────
-  const hasBg = type === "image" ? !!c.src : true
+  // ── Un conseil, s'il y en a un (29 déc. : plus de « qualité visuelle » notée
+  // en % et en étoiles — une note inventée, qui poussait à animer « pour l'effet premium »).
   const hasOverlayOnImage = type === "image" && (c.overlay_gradient && c.overlay_gradient !== "none")
-  let score = 0
-  if (hasBg) score += 30
-  if (c.cover_title) score += 22
-  if (c.cover_subtitle) score += 12
-  if (type !== "image" || hasOverlayOnImage) score += 16
-  if (anim !== "none") score += 12
-  if (c.badge) score += 8
-  score = Math.min(100, score)
   const tips: string[] = []
   if (type === "image" && !c.src) tips.push("Ajoutez une image de fond.")
-  if (type === "image" && c.src && !hasOverlayOnImage) tips.push("Ajoutez un voile pour la lisibilité du texte.")
-  if (!c.cover_title) tips.push("Ajoutez un titre percutant.")
-  if ((c.cover_title || "").length > 40) tips.push("Titre un peu long, raccourcissez pour l'impact.")
-  if (anim === "none") tips.push("Une animation légère renforce l'effet premium.")
-  const stars = Math.round(score / 20)
+  if (type === "image" && c.src && !hasOverlayOnImage) tips.push("Ajoutez un voile pour que le texte reste lisible sur l'image.")
+  if (!c.cover_title) tips.push("Ajoutez un titre.")
+  if ((c.cover_title || "").length > 40) tips.push("Titre long : raccourcissez-le pour qu'il tienne sur téléphone.")
 
   const typeLabel = type === "image" ? "Image" : type === "gradient" ? "Dégradé" : "Couleur"
   const animLabel = ANIM_OPTS.find(a => a.key === anim)?.label || "Aucune"
@@ -286,17 +276,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
             {anim === "shimmer" && <div className="qfb-shine" />}
           </div>
         </div>
-        {/* Score qualité */}
-        <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-            <span style={{ color: MUTED, fontSize: 11.5, fontWeight: 600 }}>Qualité visuelle</span>
-            <span style={{ color: score >= 80 ? "var(--success)" : score >= 55 ? G : "#FBBF24", fontSize: 11, fontWeight: 700 }}>{score}% · {"★".repeat(stars)}{"☆".repeat(5 - stars)}</span>
-          </div>
-          <div style={{ height: 5, background: "rgba(255,255,255,0.08)", borderRadius: 3, overflow: "hidden" }}>
-            <div style={{ height: "100%", width: `${score}%`, background: `linear-gradient(90deg,${G},var(--success))`, borderRadius: 3, transition: "width .3s ease" }} />
-          </div>
-          {tips[0] && <p style={{ color: MUTED, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>{tips[0]}</p>}
-        </div>
+        {tips[0] && <p style={{ color: MUTED, fontSize: 12, margin: "0 0 2px", lineHeight: 1.45 }}>{tips[0]}</p>}
         {/* Style : copier / coller / réinitialiser */}
         <div style={{ display: "flex", gap: 6, marginTop: 11, alignItems: "center" }}>
           <button onClick={copyStyle} title="Copier le style de cette bannière" style={styleBtn}>Copier</button>
