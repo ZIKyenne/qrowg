@@ -53,7 +53,7 @@ const CFG: Record<string, { label: string; icon: ReactNode; color: string; inter
 const getCfg = (type: string) => CFG[type] ?? { label: libelleDeBloc(type), icon: <Package size={13} />, color: "var(--accent)", interactive: true }
 
 const PERIODS = [{ v: 7, l: "7\u00a0j" }, { v: 30, l: "30\u00a0j" }, { v: 90, l: "90\u00a0j" }]
-const SORTS   = [{ v: "clicks", l: "Clics" }, { v: "ctr", l: "Taux de clic" }, { v: "count", l: "Blocs" }]
+const SORTS   = [{ v: "clicks", l: "Clics" }, { v: "ctr", l: "Part de clics" }, { v: "count", l: "Blocs" }]
 
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
@@ -224,10 +224,10 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
       {/* KPIs */}
       <div className="az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
         {[
-          { icon: <MousePointerClick size={13} color={G} />,   label: "Interactions",    value: totalClicks.toLocaleString() },
-          { icon: <Eye size={13} color="var(--success)" />,           label: "Vues",            value: fViews.length.toLocaleString() },
-          { icon: <Layers size={13} color="#A78BFA" />,        label: "Interactifs",     value: String(interactCount) },
-          { icon: <TrendingUp size={13} color="#67E8F9" />,    label: "Taux de clic",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
+          { icon: <MousePointerClick size={13} color={MUTED} />,   label: "Clics",    value: totalClicks.toLocaleString() },
+          { icon: <Eye size={13} color={MUTED} />,           label: "Vues",            value: fViews.length.toLocaleString() },
+          { icon: <Layers size={13} color={MUTED} />,        label: "Blocs cliquables",     value: String(interactCount) },
+          { icon: <TrendingUp size={13} color={MUTED} />,    label: "Vues avec un clic",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
         ].map((k, i) => (
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
@@ -286,7 +286,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
                 </div>
                 <span className="az-cache" style={{ color: MUTED, fontSize: 11 }}>{row.count > 1 ? `${row.count} fois` : "1 fois"}</span>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clics}</span>
-                <span title={row.ctrIsReal ? "Taux de clic réel : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
+                <span title={row.ctrIsReal ? "Part réelle : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
                   style={{ color: (row.effCtr ?? 0) >= 10 ? "var(--success)" : (row.effCtr ?? 0) >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
                   {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${row.effCtr}\u00a0%`}
                 </span>
@@ -311,7 +311,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
             </ResponsiveContainer>
           </div>
           <div style={{ display: "flex", gap: 20, justifyContent: "center", marginTop: 8 }}>
-            {[{ color: G, label: "Clics (normalisé)" }, { color: "var(--success)", label: "Taux de clic (agrandi ×4)" }].map((l, i) => (
+            {[{ color: G, label: "Clics" }, { color: "var(--success)", label: "Part de clics" }].map((l, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 10, height: 10, borderRadius: "50%", background: l.color }} />
                 <span style={{ color: MUTED, fontSize: 11 }}>{l.label}</span>

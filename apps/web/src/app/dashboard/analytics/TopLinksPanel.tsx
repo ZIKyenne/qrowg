@@ -106,7 +106,7 @@ function CustomTooltip({ active, payload }: any) {
         {d.label}
       </p>
       <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>{d.clicks} clics</p>
-      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Taux de clic : {d.ctr == null ? "—" : `${d.ctr}\u00a0%`}</p>
+      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Part de clics : {d.ctr == null ? "—" : `${d.ctr}\u00a0%`}</p>
     </div>
   )
 }
