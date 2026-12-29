@@ -36,16 +36,16 @@ function relanceHtml(nom: string, appUrl: string): string {
   const p = prenom(nom)
   const bonjour = p ? `Bonjour ${escapeHtml(p)},` : "Bonjour,"
   const content = `
-    ${emailH1("Votre page vous attend")}
+    ${emailH1("Votre première page n'est pas encore créée")}
     ${emailP(bonjour)}
-    ${emailP("Vous avez créé votre compte QRowg il y a deux jours, et votre première page n'est pas encore là. C'est trois minutes, et vous n'avez rien à rédiger : choisissez ce que la page doit faire, elle arrive déjà remplie.")}
+    ${emailP("Vous avez créé votre compte QRowg il y a deux jours, et votre première page n'est pas encore là. Vous n'avez rien à rédiger : choisissez ce que la page doit faire, elle arrive déjà remplie.")}
     ${emailP("Une carte de restaurant, une page d'avis Google, une carte de visite : vous n'aurez plus qu'à changer les textes.", 24)}
     ${emailButton("Créer ma page", `${appUrl}/dashboard/onboarding`)}
     ${emailP("Si vous préférez voir avant de vous lancer, le <a href=\"${APP}/examples\" style=\"color:#C9A84C;\">catalogue d'exemples</a> montre ce que ça donne.".replace("${APP}", appUrl), 0)}
     ${emailP(`Un seul rappel est envoyé, et jamais un deuxième. Vous pouvez régler ce que QRowg vous envoie depuis vos <a href="${lienDeSortie(appUrl)}" style="color:#C9A84C;">Réglages</a>.`, 24)}
   `
   return emailShell({
-    preheader: "Votre première page QRowg en trois minutes, sans rien rédiger.",
+    preheader: "Votre première page QRowg, déjà remplie : il ne reste qu'à changer les textes.",
     content,
   })
 }
