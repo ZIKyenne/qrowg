@@ -42,7 +42,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   skills: {
-    label: "Compétences", description: "Tags de compétences ou intérêts",
+    label: "Compétences", description: "Mots-clés : compétences ou centres d’intérêt",
     icon: "🏷️", color: "#C9A84C", category: "identity",
     defaultContent: { title: "", tags: "" },
     fields: [
@@ -66,7 +66,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   calendly: {
-    label: "Calendly", description: "Bouton de prise de RDV",
+    label: "Calendly", description: "Bouton de prise de rendez-vous",
     icon: "📅", color: "#39FF8F", category: "actions",
     // Le bouton porte désormais son propre libellé fixe (« Réserver un créneau ») :
     // pré-remplir le TITRE avec la même phrase le faisait écrire deux fois. (Vague 24.)
@@ -101,7 +101,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   instagram_feed: {
-    label: "Instagram Feed", description: "Grille de photos Instagram",
+    label: "Fil Instagram", description: "Grille de photos Instagram",
     icon: "📸", color: "#E1306C", category: "social",
     defaultContent: { cta_label: "Me suivre" },
     fields: [
@@ -907,7 +907,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   business_stats: {
-    label: "Statistiques business", description: "Chiffres clés et preuves sociales",
+    label: "Chiffres de l’activité", description: "Quelques chiffres clés, que vous saisissez",
     icon: "📈", color: "#F97316", category: "commerce",
     defaultContent: {},
     fields: [
@@ -1107,7 +1107,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   hero_banner: {
-    label: "Hero Banner", description: "Grande bannière d'ouverture",
+    label: "Grande bannière", description: "Grande bannière d'ouverture",
     icon: "🚀", color: "#C9A84C", category: "layout",
     defaultContent: { title: "", subtitle: "", cta_label: "" },
     fields: [
@@ -1185,7 +1185,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   embed_block: {
-    label: "Embed", description: "Intégration iframe (Forms, Typeform, Notion...)",
+    label: "Contenu intégré", description: "Un formulaire ou un document d’un autre site (Typeform, Notion…)",
     icon: "🔗", color: "#C9A84C", category: "layout",
     defaultContent: { height: "400", title: "Formulaire" },
     fields: [
@@ -1195,7 +1195,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   tabs_block: {
-    label: "Onglets", description: "Contenu organisé par tabs",
+    label: "Onglets", description: "Contenu organisé en onglets",
     icon: "📑", color: "#C9A84C", category: "layout",
     defaultContent: {},
     fields: [
@@ -1448,7 +1448,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   album_block: {
-    label: "Album", description: "Mise en avant d un album complet",
+    label: "Album", description: "Mise en avant d’un album complet",
     icon: "🎵", color: "#1DB954", category: "music",
     defaultContent: { cta_label: "Écouter l'album" },
     fields: [
@@ -1530,7 +1530,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   booking_request: {
-    label: "Demande de booking", description: "Formulaire de réservation artiste",
+    label: "Demande de réservation", description: "Formulaire pour réserver l’artiste",
     icon: "🎤", color: "#9146FF", category: "music",
     defaultContent: { title: "Réserver pour un événement", button_label: "Envoyer ma demande" },
     fields: [
@@ -1726,7 +1726,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   scan_counter: {
-    label: "Compteur (preuve sociale)", description: "Un grand chiffre mis en avant",
+    label: "Grand chiffre", description: "Un chiffre mis en avant",
     icon: "📱", color: "#38BDF8", category: "info",
     defaultContent: { label: "scans ce mois", emoji: "" },
     fields: [
@@ -1736,7 +1736,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   timeline: {
-    label: "Timeline", description: "Étapes chronologiques",
+    label: "Frise chronologique", description: "Étapes dans l’ordre du temps",
     icon: "📅", color: "#38BDF8", category: "info",
     defaultContent: { title: "Notre histoire", layout: "Verticale", e1_icon: "" },
     fields: [
@@ -1963,7 +1963,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   video_local: {
-    label: "Vidéo locale", description: "Vidéo uploadée directement (MP4, MOV, WEBM)",
+    label: "Vidéo importée", description: "Une vidéo envoyée depuis votre appareil (MP4, MOV, WEBM)",
     icon: "🎥", color: "#4ECDC4", category: "media",
     defaultContent: { autoplay: "no", loop: "no", muted: "yes" },
     fields: [
@@ -1989,7 +1989,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   pdf_viewer: {
-    label: "PDF Viewer", description: "Afficher un PDF directement sur la page",
+    label: "Lecteur PDF", description: "Afficher un PDF directement sur la page",
     icon: "📄", color: "#4ECDC4", category: "media",
     defaultContent: { cta_label: "Voir en plein écran" },
     fields: [
@@ -2076,7 +2076,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Réseaux ────────────────────────────────────────────────
   tiktok_feed: {
-    label: "TikTok Feed", description: "Dernières vidéos TikTok",
+    label: "Fil TikTok", description: "Dernières vidéos TikTok",
     icon: "🎵", color: "#F5F0E8", category: "social",
     defaultContent: { cta_label: "Me suivre sur TikTok" },
     fields: [
@@ -2097,7 +2097,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   twitch_live: {
-    label: "Twitch Live", description: "Statut live Twitch",
+    label: "Twitch", description: "Votre direct Twitch, quand vous êtes en ligne",
     icon: "🎮", color: "#9146FF", category: "social",
     defaultContent: { status: "offline", game: "", cta_label: "Rejoindre le live" },
     fields: [
@@ -2262,7 +2262,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   google_review: {
-    label: "Laisser un avis Google", description: "Redirection vers Google Reviews",
+    label: "Laisser un avis Google", description: "Un bouton vers votre fiche Google",
     icon: "⭐", color: "#FBBF24", category: "actions",
     defaultContent: { label: "Donner un avis", url: "" },
     fields: [
@@ -2352,7 +2352,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   limited_offer: {
-    label: "Offre limitée", description: "Promotion temporaire urgente",
+    label: "Offre limitée", description: "Une promotion avec une date de fin",
     icon: "⚡", color: "#EF4444", category: "actions",
     defaultContent: { title: "Offre limitée", cta_label: "Profiter de l'offre" },
     fields: [
@@ -2399,7 +2399,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
 
   // ── Nouveaux blocs Identite ───────────────────────────────────────────────
   cover_banner: {
-    label: "Bannière / Cover", description: "Image de fond en haut de page",
+    label: "Bannière de couverture", description: "Image de fond en haut de page",
     icon: "🖼️", color: "#C9A84C", category: "identity",
     defaultContent: { banner_type: "image", height: "md", overlay_opacity: "0.2", overlay_gradient: "none", text_position: "bottom-left", grad_preset: "or_nuit" },
     fields: [
@@ -2419,7 +2419,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   about: {
-    label: "A propos", description: "Histoire et texte narratif long",
+    label: "À propos", description: "Histoire et texte narratif long",
     icon: "📖", color: "#C9A84C", category: "identity",
     defaultContent: { title: "Mon histoire", emoji: "", collapsible: "yes" },
     fields: [
@@ -2429,7 +2429,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   availability: {
-    label: "Disponibilité", description: "Statut de disponibilité pour freelances",
+    label: "Disponibilité", description: "Disponible ou non, en ce moment",
     icon: "🟢", color: "#39FF8F", category: "identity",
     defaultContent: { status: "available", cta_label: "Prendre contact" },
     fields: [
@@ -2476,7 +2476,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     ],
   },
   languages: {
-    label: "Langues", description: "Langues parles avec niveau",
+    label: "Langues", description: "Langues parlées, avec le niveau",
     icon: "🌍", color: "#38BDF8", category: "identity",
     defaultContent: { title: "Langues" },
     fields: [
