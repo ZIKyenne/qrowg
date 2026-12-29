@@ -18,8 +18,8 @@ describe("Statistiques", () => {
     // Les deux phrases ont migré (lot v66) : le conseil vit dans lectureHonnete.ts,
     // et « contre hier » ne s'affiche plus que lorsque la veille existe — sinon
     // le pourcentage serait une division par zéro maquillée en « +100 % ».
-    // v859 : le conseil dit au patron quand sa carte doit être juste (rien à « publier » pour un bar).
-    expect(lire("analytics/lectureHonnete.ts")).toContain("Vos clients scannent surtout ${creneauHoraire(opts.heurePic)}")
+    // v1009 : le constat de l'heure de pointe, sans leçon.
+    expect(lire("analytics/lectureHonnete.ts")).toContain("Le plus de scans : ${creneauHoraire(opts.heurePic)}.")
     // Ancré sur l'INTENTION, pas sur l'écriture du nombre : depuis le lot v102
     // la veille passe par `nombreFr` (« 1 240 » et non « 1240 »).
     // v936 : une ligne « … par rapport à hier (7) », toujours sous condition.

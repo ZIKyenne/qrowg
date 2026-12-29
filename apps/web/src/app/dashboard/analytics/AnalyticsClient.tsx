@@ -8,7 +8,7 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from "recharts"
-import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, Lightbulb } from "lucide-react"
+import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar } from "lucide-react"
 import TopLinksPanel from "./TopLinksPanel"
 import BlockPerformancePanel from "./BlockPerformancePanel"
 import GeoPanel from "./GeoPanel"
@@ -356,9 +356,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                 {(() => {
                   const advice = conseilLecture(story.evenements, { heurePic: story.peakHour, sourcePrincipale: story.topSource })
                   return advice ? (
-                    <p style={{ display: "flex", alignItems: "baseline", gap: 7, color: "var(--ink)", fontSize: 13.5, fontWeight: 500, margin: "9px 0 0", lineHeight: 1.5 }}>
-                      <Lightbulb size={13} style={{ flexShrink: 0, color: "var(--muted)" }} /> {advice}
-                    </p>
+                    <p style={{ color: "var(--muted)", fontSize: 13.5, margin: "6px 0 0", lineHeight: 1.5 }}>{advice}</p>
                   ) : null
                 })()}
               </div>
@@ -402,12 +400,10 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         // faisaient défiler deux écrans avant la courbe.
         <div className="az-kpis az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: 10, marginBottom: 22 }}>
           {[
-            // Sparkline = série PROPRE à la métrique (README #5). Pages actives / Total scans n'ont pas de
-            // série journalière -> pas de sparkline (elles n'empruntent pas la courbe des scans).
-            { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: totalScans30, color: GOLD, spark: dailyData.map((d: any) => d.scans as number) },
-            { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: totalViews30, color: "#A7A69F", spark: dailyData.map((d: any) => d.views as number) },
-            { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD, spark: undefined as number[] | undefined },
-            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD, spark: undefined as number[] | undefined },
+            { icon: <QrCode size={18} />, label: `Scans (${period}j)`, value: totalScans30, color: GOLD },
+            { icon: <Eye size={18} />, label: `Vues (${period}j)`, value: totalViews30, color: "#A7A69F" },
+            { icon: <BarChart2 size={18} />, label: "Pages actives", value: pages.filter(p => p.status === "published").length, color: GOLD },
+            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: GOLD },
           ].map((kpi, i) => (
             <div key={i} className="az az-card" style={{
               animationDelay: `${120 + i * 60}ms`,
@@ -422,14 +418,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
                 <p style={{ color: "var(--muted)", fontSize: 11.5, margin: 0, fontWeight: 500 }}>{kpi.label}</p>
                 <p style={{ color: "var(--ink)", fontSize: 26, fontWeight: 600, margin: 0, lineHeight: 1.1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{(kpi.value as number).toLocaleString("fr-FR")}</p>
               </div>
-              {kpi.spark && (() => {
-                const arr = kpi.spark.slice(-14); const m = Math.max(...arr, 1)
-                return (
-                  <div aria-hidden className="az-kpi-spark" style={{ marginLeft: "auto", display: "flex", alignItems: "flex-end", gap: 2, height: 30 }}>
-                    {arr.map((v, j) => <span key={j} style={{ width: 4, height: Math.max(2, (v / m) * 30), borderRadius: 1.5, background: v ? kpi.color : "var(--surface-2)" }} />)}
-                  </div>
-                )
-              })()}
+              {/* v1009 : plus de mini-histogramme sans échelle — le graphique juste dessous montre la même série. */}
             </div>
           ))}
         </div>

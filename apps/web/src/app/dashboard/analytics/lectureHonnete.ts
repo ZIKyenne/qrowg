@@ -81,7 +81,9 @@ export function titreSynthese(evenements: number, evo: number | null): string {
   if (!assezPourConclure(evenements)) return "Vos premières mesures arrivent."
   if (evo != null && evo > 5) return "Votre trafic augmente."
   if (evo != null && evo < -5) return "Votre trafic ralentit un peu."
-  return "Votre QR est suivi en temps réel."
+  // v1009 : plus d'autocompliment (« suivi en temps réel ») — un constat, ou un titre neutre.
+  if (evo != null) return "Votre trafic est stable."
+  return "Résumé de la période."
 }
 
 /** Ce qu'on conseille : amorcer tant qu'il n'y a rien à lire, optimiser ensuite. */
@@ -92,9 +94,9 @@ export function conseilLecture(
   if (!assezPourConclure(evenements)) {
     return "Partagez votre QR sur vos réseaux et imprimez-le : c'est ce qui fait venir les premiers scans."
   }
-  // v859 : « publiez vos contenus » ne voulait rien dire pour un bar — l'heure de pic dit quand la carte doit être juste.
-  if (opts.heurePic != null) return `Vos clients scannent surtout ${creneauHoraire(opts.heurePic)} : à cette heure-là, votre carte et vos horaires doivent être à jour.`
-  if (opts.sourcePrincipale) return `L'essentiel vient de ${opts.sourcePrincipale} — testez un autre canal pour diversifier.`
+  // v1009 : un constat, pas une leçon. « Votre carte doit être à jour à cette heure-là » vaut à toute
+  // heure ; « testez un autre canal » était un conseil de manuel, et la source est déjà dite au-dessus.
+  if (opts.heurePic != null) return `Le plus de scans : ${creneauHoraire(opts.heurePic)}.`
   return null
 }
 

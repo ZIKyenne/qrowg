@@ -31,8 +31,8 @@ describe("on n'interprète pas trois scans", () => {
   it("au-dessus : la tendance redevient légitime", () => {
     expect(titreSynthese(40, 30)).toBe("Votre trafic augmente.")
     expect(titreSynthese(40, -30)).toBe("Votre trafic ralentit un peu.")
-    expect(titreSynthese(40, 0)).toBe("Votre QR est suivi en temps réel.")
-    expect(titreSynthese(40, null)).toBe("Votre QR est suivi en temps réel.")
+    expect(titreSynthese(40, 0)).toBe("Votre trafic est stable.")
+    expect(titreSynthese(40, null)).toBe("Résumé de la période.")
   })
   it("sous le seuil, le conseil fait venir des scans au lieu d'optimiser le vide", () => {
     const c = conseilLecture(3, { heurePic: 0, sourcePrincipale: "QR code" })!
@@ -41,7 +41,8 @@ describe("on n'interprète pas trois scans", () => {
   })
   it("au-dessus, il porte sur ce qui est mesuré", () => {
     expect(conseilLecture(40, { heurePic: 19 })).toContain("19 h")
-    expect(conseilLecture(40, { sourcePrincipale: "Instagram" })).toContain("Instagram")
+    // v1009 : la source est déjà dite dans la phrase du résumé ; pas de conseil générique.
+    expect(conseilLecture(40, { sourcePrincipale: "Instagram" })).toBeNull()
     expect(conseilLecture(40, {})).toBeNull()
   })
 })
@@ -75,7 +76,7 @@ describe("une heure de pic est un créneau, pas un instant", () => {
     expect(creneauHoraire(14)).toBe("entre 14 h et 15 h")
   })
   it("le conseil reprend le créneau, pas le nombre nu", () => {
-    expect(conseilLecture(40, { heurePic: 0 })).toBe("Vos clients scannent surtout entre 0 h et 1 h : à cette heure-là, votre carte et vos horaires doivent être à jour.")
+    expect(conseilLecture(40, { heurePic: 0 })).toBe("Le plus de scans : entre 0 h et 1 h.")
   })
 })
 
