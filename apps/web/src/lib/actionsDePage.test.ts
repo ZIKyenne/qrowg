@@ -35,6 +35,14 @@ describe("filtrerPages", () => {
     expect(filtrerPages(pages, "en_ligne")).toEqual([enLigne])
     expect(filtrerPages(pages, "brouillons")).toEqual([brouillon])
   })
+  it("une page dont le QR est en pause n'est pas comptée « en ligne » (v1008)", () => {
+    const enPause = { ...enLigne, id: "p3", qrStatut: "paused" }
+    const trois = [enLigne, enPause, brouillon]
+    expect(filtrerPages(trois, "en_ligne")).toEqual([enLigne])
+    expect(filtrerPages(trois, "en_pause")).toEqual([enPause])
+    expect(filtrerPages(trois, "brouillons")).toEqual([brouillon])
+    expect(filtrerPages(trois, "toutes")).toHaveLength(3)
+  })
   it("cherche dans le titre et l'adresse, sans casse", () => {
     expect(filtrerPages(pages, "toutes", "red")).toEqual([brouillon])
     expect(filtrerPages(pages, "toutes", "BISTR")).toEqual([enLigne])

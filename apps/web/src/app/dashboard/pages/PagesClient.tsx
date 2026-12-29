@@ -31,6 +31,7 @@ const ICONES: Record<ActionDePage["cle"], typeof Pencil> = { modifier: Pencil, o
 const FILTRES: { cle: FiltrePages; libelle: string }[] = [
   { cle: "toutes", libelle: "Toutes" },
   { cle: "en_ligne", libelle: "En ligne" },
+  { cle: "en_pause", libelle: "En pause" },
   { cle: "brouillons", libelle: "Brouillons" },
 ]
 
@@ -102,10 +103,10 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
       ) : (
         <section className="qd-carte" aria-label="Liste de mes pages">
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", padding: "14px 16px", borderBottom: "1px solid var(--qd-line-fine, var(--line))" }}>
-            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: 8 }}>
-              {FILTRES.map(f => (
+            <div role="group" aria-label="Filtrer par état" style={{ display: "flex", gap: isMobile ? 4 : 8, flexWrap: "wrap" }}>
+              {FILTRES.filter(f => f.cle !== "en_pause" || compte("en_pause") > 0 || filtre === "en_pause").map(f => (
                 <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
-                  style={{ minHeight: 44, padding: "0 14px", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
+                  style={{ minHeight: 44, padding: isMobile ? "0 10px" : "0 14px", whiteSpace: "nowrap", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
                     border: `1px solid ${filtre === f.cle ? "var(--line-strong)" : "transparent"}`,
                     background: filtre === f.cle ? "var(--surface-2)" : "transparent", color: filtre === f.cle ? "var(--ink)" : MUTED }}>
                   {f.libelle} <span style={{ color: MUTED, fontVariantNumeric: "tabular-nums" }}>{compte(f.cle)}</span>

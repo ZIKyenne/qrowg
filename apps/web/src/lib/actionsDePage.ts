@@ -117,12 +117,15 @@ export function separerActions(actions: readonly ActionDePage[]): { principales:
   return { principales, autres: actions.filter(a => !principales.includes(a)) }
 }
 
-export type FiltrePages ="toutes" | "en_ligne" | "brouillons"
+export type FiltrePages = "toutes" | "en_ligne" | "en_pause" | "brouillons"
 
 export function filtrerPages<T extends PageListee & { title?: string | null }>(pages: readonly T[], filtre: FiltrePages, recherche = ""): T[] {
   const q = recherche.trim().toLocaleLowerCase("fr")
   return pages.filter(p => {
-    if (filtre === "en_ligne" && !estEnLigne(p)) return false
+    // v1008 : une page dont le QR est en pause n'est pas « en ligne » pour ses clients — elle avait
+    // pourtant sa place dans ce filtre, et le compteur disait 2 quand la liste montrait « En pause ».
+    if (filtre === "en_ligne" && (!estEnLigne(p) || qrEnPause(p))) return false
+    if (filtre === "en_pause" && !(estEnLigne(p) && qrEnPause(p))) return false
     if (filtre === "brouillons" && estEnLigne(p)) return false
     if (!q) return true
     return `${p.title ?? ""} ${p.slug}`.toLocaleLowerCase("fr").includes(q)
