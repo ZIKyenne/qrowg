@@ -332,7 +332,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
                 {!q && r.edition === false && mode !== "allergenes" && (
                   <div style={{ padding: "6px 12px 12px", borderTop: "1px solid var(--line)" }}>
-                    <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">{mode === "modifier" ? <>Ajouter ou corriger dans l&apos;éditeur</> : <>Ajouter un produit (dans l&apos;éditeur)</>}</ButtonLink>
+                    <ButtonLink href={`/dashboard/builder/${page.id}`} size="sm" variant="ghost">{mode === "modifier" ? <>Ajouter ou corriger dans l&apos;éditeur</> : <>Ajouter un produit dans l&apos;éditeur</>}</ButtonLink>
                   </div>
                 )}
               </section>

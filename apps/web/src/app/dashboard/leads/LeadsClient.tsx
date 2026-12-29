@@ -42,10 +42,15 @@ const TYPE_LABELS: Record<string, string> = {
   serveur: "Appel en salle",
 }
 
+/** L'heure à la française : « 4 h 57 », pas « 04:57 ». */
+function heure(d: Date) {
+  return dateLisible(d, { hour: "2-digit", minute: "2-digit" }).replace(/^0(\d)/, "$1").replace(":", "\u00a0h\u00a0")
+}
+
 /** Au téléphone, la date tient sur une ligne : l'année ne sert qu'à l'export. */
 function fmtDateCourte(iso: string) {
   const d = new Date(iso)
-  return dateLisible(d, { day: "numeric", month: "short" }) + " · " + dateLisible(d, { hour: "2-digit", minute: "2-digit" })
+  return dateLisible(d, { day: "numeric", month: "short" }) + " à " + heure(d)
 }
 
 /** À l'écran, l'année n'est écrite que si ce n'est pas l'année en cours (comme au téléphone, 26 déc.). */
@@ -56,8 +61,7 @@ function dateALEcran(iso: string) {
 
 function fmtDate(iso: string) {
   const d = new Date(iso)
-  return dateLisible(d, { day: "2-digit", month: "short", year: "numeric" }) + " · " +
-    dateLisible(d, { hour: "2-digit", minute: "2-digit" })
+  return dateLisible(d, { day: "numeric", month: "short", year: "numeric" }) + " à " + heure(d)
 }
 
 export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }: { leads: Lead[]; pages: Page[]; setupNeeded?: boolean }) {
