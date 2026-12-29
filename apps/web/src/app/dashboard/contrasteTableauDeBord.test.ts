@@ -27,6 +27,6 @@ describe("contraste du tableau de bord (relevé v693)", () => {
   })
 
   it("réglages de bloc : le mode inactif est lu en --muted", () => {
-    expect(lire("builder/BlockSettingsPanel.tsx")).toContain('color: mode === m ? "var(--ink-on-accent)" : "var(--muted)"')
+    expect(lire("builder/BlockSettingsPanel.tsx")).toContain('color: mode === m ? "var(--ink)" : "var(--muted)"')
   })
 })
