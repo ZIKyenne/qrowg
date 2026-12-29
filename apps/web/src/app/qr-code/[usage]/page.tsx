@@ -103,8 +103,8 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
             {v.problems.map((p, i) => (
               <div key={i} style={card}>
-                <p style={{ color: "#FF8A8A", fontSize: 14, margin: "0 0 10px", lineHeight: 1.5 }}>✕ {p.pain}</p>
-                <p style={{ color: INK, fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.5 }}><span style={{ color: "var(--success,#39FF8F)" }}>✓</span> {p.gain}</p>
+                <p style={{ color: MUT, fontSize: 14, margin: "0 0 10px", lineHeight: 1.5 }}>Avant : {p.pain.charAt(0).toLowerCase() + p.pain.slice(1)}</p>
+                <p style={{ color: INK, fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{p.gain}</p>
               </div>
             ))}
           </div>

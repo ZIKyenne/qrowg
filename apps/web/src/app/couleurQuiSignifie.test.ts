@@ -75,8 +75,6 @@ const EMPLOIS: Record<string, string> = {
     "les pastilles sont des choix de couleur : la teinte est le contenu du bouton",
   "homeSections/Templates.tsx":
     "chaque vignette porte le vrai thème de son modèle",
-  "qr-code/[usage]/page.tsx":
-    "le point de douleur est écrit en rouge, la solution en clair : la couleur dit lequel est lequel",
   "outils/testeur-qr-code/TesteurClient.tsx":
     "rouge et vert disent si le QR passe le test",
   "contact/page.tsx":
