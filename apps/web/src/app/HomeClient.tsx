@@ -109,7 +109,11 @@ export default function HomeClient() {
     const onScroll = () => {
       const y = window.scrollY
       const nearBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 260
-      setShowSticky(y > 620 && !nearBottom)
+      // 29 déc. : la barre doublait le bouton du héros encore visible (seuil fixe
+      // de 620 px) et couvrait la carte. Elle attend que ce bouton ait quitté l'écran.
+      const ctas = document.querySelector(".hero-ctas")
+      const herosPasse = ctas ? ctas.getBoundingClientRect().bottom < 0 : y > 620
+      setShowSticky(herosPasse && !nearBottom)
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
@@ -222,7 +226,7 @@ export default function HomeClient() {
               color: "rgba(226,220,206,0.92)", fontSize: 17, lineHeight: 1.58,
               margin: "0 0 26px", maxWidth: "var(--mesure-texte)", fontWeight: 400,
             }}>
-              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez. Essayez sans compte : un compte gratuit suffit pour la mettre en ligne avec son QR.
+              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez. Composez-la sans compte ; vous en créez un, gratuit, au moment de la publier.
             </p>
 
             {/* CTAs */}

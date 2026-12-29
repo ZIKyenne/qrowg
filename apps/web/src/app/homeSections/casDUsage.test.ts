@@ -25,7 +25,7 @@ describe("la promesse « sans compte » dit où elle s'arrête", () => {
   it("l'accroche du héros nomme le compte gratuit pour publier", () => {
     const src = readFileSync(join(__dirname, "../HomeClient.tsx"), "utf8")
     expect(src).not.toContain("Prêt en cinq minutes, sans créer de compte.")
-    expect(src).toContain("un compte gratuit suffit pour la mettre en ligne avec son QR")
+    expect(src).toContain("vous en créez un, gratuit, au moment de la publier")
   })
 })
 

@@ -31,7 +31,6 @@ const USE_CASES = [
     label: "Restaurant",
     title: "Transformez votre table en expérience connectée.",
     desc: "Vos clients scannent, consultent votre menu à jour, réservent et laissent un avis en 2 gestes.",
-    color: "#F97316",
     blocks: [
       { icon:"menu", label:"Menu interactif",   note:"Mis à jour sans réimprimer" },
       { icon:"reservation", label:"Réservations",      note:"Lien direct vers votre système" },
@@ -48,7 +47,6 @@ const USE_CASES = [
     label: "Freelance",
     title: "Votre carte de visite devient une vitrine interactive.",
     desc: "Un seul QR sur vos cartes pro. Le client arrive sur votre portfolio, vos services et votre contact.",
-    color: "var(--action)",
     blocks: [
       { icon:"portfolio",  label:"Portfolio",       note:"Galerie de projets" },
       { icon:"services",  label:"Services & tarifs",note:"Vos prestations" },
@@ -65,7 +63,6 @@ const USE_CASES = [
     label: "Créateur",
     title: "Un lien unique pour tous vos contenus.",
     desc: "Centralisez vos réseaux, musiques, vidéos et collaborations sur une page élégante.",
-    color: "#A78BFA",
     blocks: [
       { icon:"galerie", label:"Instagram / TikTok", note:"Vos dernières publications" },
       { icon:"video", label:"YouTube / Twitch",   note:"Lien vers votre chaîne" },
@@ -82,7 +79,6 @@ const USE_CASES = [
     label: "Immobilier",
     title: "Chaque panneau devient un outil de vente.",
     desc: "Collez votre QR sur vos panneaux et brochures. L'acheteur accède à tous les détails en 1 scan.",
-    color: "#C9A84C",
     blocks: [
       { icon:"immobilier", label:"Fiche du bien",      note:"Photos, surface, prix" },
       { icon:"telephone", label:"Contact direct",     note:"Appel ou message" },
@@ -99,7 +95,6 @@ const USE_CASES = [
     label: "Événement",
     title: "Tenez vos participants informés en temps réel.",
     desc: "Programme, billets, accès et mises à jour — tout sur une page modifiable même la veille.",
-    color: "var(--success)",
     blocks: [
       { icon:"menu", label:"Programme",          note:"Mis à jour en direct" },
       { icon:"billetterie", label:"Billetterie",        note:"Lien d'achat direct" },
@@ -116,7 +111,6 @@ const USE_CASES = [
     label: "Commerce local",
     title: "Attirez plus de clients avec un QR sur votre vitrine.",
     desc: "Vos promotions, vos produits et vos horaires toujours à jour. Un scan depuis la rue suffit.",
-    color: "#F43F5E",
     blocks: [
       { icon:"promotion",  label:"Promotions",        note:"Offres du moment" },
       { icon:"catalogue", label:"Catalogue produits", note:"Mis à jour facilement" },
@@ -250,30 +244,6 @@ export function UseCasesSection() {
 
             <p style={{ color: "var(--texte-discret)", fontSize: 14,
               lineHeight: 1.65, marginBottom: 16 }}>{uc.desc}</p>
-
-            {/* Aperçu du rendu : mini-téléphone (Pb 9) */}
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-              <div style={{ width: 148, borderRadius: 20, padding: 6, background: "#080705", border: "1px solid rgba(255,255,255,0.12)", boxShadow: `0 18px 50px rgba(0,0,0,0.5), 0 0 0 1px ${uc.color}14` }}>
-                <div style={{ borderRadius: 16, overflow: "hidden", background: "#0E0D0B" }}>
-                  {/* en-tête coloré + encoche */}
-                  <div style={{ position: "relative", height: 58, background: uc.color, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <div style={{ position: "absolute", top: 6, left: "50%", transform: "translateX(-50%)", width: 36, height: 4, borderRadius: 4, background: "rgba(0,0,0,0.35)" }} />
-                    <div style={{ width: 34, height: 34, borderRadius: "50%", background: "rgba(255,255,255,0.92)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, marginTop: 6 }}><Icone nom={uc.icon} taille={19} /></div>
-                  </div>
-                  {/* corps */}
-                  <div style={{ padding: "12px 13px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 7 }}>
-                    <div style={{ height: 6, width: "62%", borderRadius: 4, background: "rgba(245,240,232,0.9)" }} />
-                    <div style={{ height: 4, width: "44%", borderRadius: 4, background: "rgba(188,182,166,0.55)" }} />
-                    {/* mini QR */}
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 1.5, width: 40, height: 40, marginTop: 4, padding: 4, background: "#fff", borderRadius: 6 }}>
-                      {Array.from({ length: 25 }).map((_, k) => <div key={k} style={{ background: (k * 7 + 3) % 3 === 0 ? "#0E0D0B" : "transparent", borderRadius: 2 }} />)}
-                    </div>
-                    {/* CTA */}
-                    <div style={{ marginTop: 6, minHeight: 26, width: "86%", borderRadius: 6, background: uc.color, display: "flex", alignItems: "center", justifyContent: "center", color: "#080808", fontSize: 11, fontWeight: 800, padding: "3px 5px", textAlign: "center", lineHeight: 1.15 }}>{uc.cta.replace(/^Composer ma page /i, "").replace(/^./, c => c.toUpperCase())}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             {/* Ligne d'accent */}
             <div style={{

@@ -16,13 +16,14 @@ describe("/upgrade", () => {
     expect(src).not.toContain("radial-gradient")
     expect(src).toContain('background: "var(--bg)"')
   })
-  it("en-tête calme (kicker + titre ≤ 32 px, sans Fraunces) et cartes plates", () => {
+  it("en-tête calme (titre seul ≤ 32 px, sans Fraunces) et cartes plates", () => {
     // Le sur-titre est un `<div>` calme, pas un titre : c'est l'intention, et
     // elle ne dépend pas de l'indentation. La forme épinglée ici comptait ses
     // espaces ; le lot v158 a posé un `<main>` autour du contenu et décalé la
     // page de deux colonnes, ce qui suffisait à la faire échouer.
-    // Kicker : « Votre abonnement » pour un abonné, « Tarifs » pour les autres (17 nov.).
-    expect(src).toContain('{currentPlan && currentPlan !== "free" ? "Votre abonnement" : "Tarifs"}')
+    // 29 déc. : plus de surtitre « Tarifs » au-dessus du titre ; le titre suffit.
+    expect(src).not.toContain('"Votre abonnement" : "Tarifs"')
+    expect(src).toContain("Choisissez votre formule")
     expect(src).not.toContain("Fraunces")
     expect(src).not.toMatch(/transform: plan\.highlight \? "scale\(1\.04\)"/)
     expect(src).toContain('background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--accent) 60%, transparent)"')
@@ -37,7 +38,7 @@ describe("/upgrade", () => {
 describe("SubscribeButton", () => {
   const src = readFileSync(join(__dirname, "../components/SubscribeButton.tsx"), "utf8")
   it("à plat, sans halo ni relief, et sans attente artificielle avant le paiement", () => {
-    expect(src).toContain("background: accent,")
+    expect(src).toContain("{ background: accent }")
     expect(src).toContain('boxShadow: "none",')
     expect(src).not.toContain("0 20px 42px")
     // v957 : la séquence « scan » imposait plus de trois secondes avant le paiement.

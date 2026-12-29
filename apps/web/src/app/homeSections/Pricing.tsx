@@ -9,6 +9,7 @@ import { PLAN_LIST, PLAN_COMPARISON, fmtPrice, PLANS as PLANS_DEF, minPlanFor } 
 import { detailMesure } from "@/lib/ceQueMesureLeProduit"
 import { fmtEuros, remiseMaxPourcent, moisOffertsMax } from "@/lib/tarifs"
 import { lienVersOffre } from "@/lib/intentionDOffre"
+import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 
 const PLAN_LANDING_UI = {
   free:     { cta: "Composer ma page",     href: "/creer",                       badge: null,                note: "Compte demandé seulement pour publier" },
@@ -29,10 +30,10 @@ const PLAN_LANDING_UI = {
 // qu'elle affirme, non.
 export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuve?: string }[]> = {
   free: [
-    { text: "Votre page en ligne en 5 minutes", ok: true, preuve: "limits.pages" },
+    { text: `1 page en ligne avec son QR, pendant ${DUREE_ESSAI_JOURS} jours`, ok: true, preuve: "limits.pages" },
     { text: "QR vers un lien illimités, dont 1 modifiable après impression", ok: true, preuve: "limits.qr" },
     { text: "Vues illimitées, sans compteur qui s'arrête", ok: true, preuve: "limits.views" },
-    { text: "Suivez vos premières visites", ok: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx" },
+    { text: "Statistiques des pages : jour, appareil, pays", ok: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx" },
     // L'atelier d'impression est gratuit pour tous : il était vendu dans la
     // colonne payante, à un commerçant qui l'avait déjà (lot v130).
     { text: "Concevez vos supports : stickers, chevalets, affiches", ok: true, preuve: "caps.printStudio" },
@@ -44,11 +45,11 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
   // ligne-là qui fait payer le premier euro.
   starter: [
     { text: "Votre page sans la mention QRowg", ok: true, preuve: "caps.removeBranding" },
-    { text: "3 pages · 10 QR dont 5 modifiables", ok: true, preuve: "limits.pages" },
+    { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
     { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
     { text: "QR Studio complet : couleurs, modules, coins", ok: true, preuve: "caps.qrStudioAdvanced" },
     { text: "Exports PNG transparent et WEBP", ok: true, preuve: "caps.exportFormats" },
-    { text: "Statistiques détaillées : jour, appareil, pays", ok: false },
+    { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
   ],
   pro: [
@@ -59,11 +60,11 @@ export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuv
     { text: "Exports PNG transparent, WEBP, SVG et PDF\u00a0HD", ok: true, preuve: "caps.exportFormats" },
     { text: "Votre marque, sans mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
-    { text: "10 pages · 30 QR dont 20 modifiables", ok: true, preuve: "limits.pages" },
+    { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
   ],
   business: [
     { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
-    { text: "Tout le plan Établissement inclus", ok: true, preuve: "caps.printStudio" },
+    { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },
     { text: "Création en masse par import CSV", ok: true, preuve: "caps.dynEnMasse" },
     { text: "Travaillez à plusieurs · 5 membres", ok: true, preuve: "limits.team" },
     { text: "Marque blanche", ok: true, preuve: "caps.removeBranding" },
@@ -93,7 +94,6 @@ const PLANS = PLAN_LIST.map(p => ({
   totalAnnuel: p.priceAnnualTotal,
   highlight: p.id === "pro",
   badge: PLAN_LANDING_UI[p.id].badge,
-  color: p.color,
   cta: PLAN_LANDING_UI[p.id].cta,
   ctaHref: PLAN_LANDING_UI[p.id].href,
   features: LANDING_BENEFITS[p.id] ?? p.perks.slice(0, 6).map(k => ({ text: k.text, ok: k.included })),
@@ -161,7 +161,7 @@ export function PricingSection() {
         </h2>
         <p style={{ color:"var(--texte-discret)", fontSize:16,
           maxWidth:"var(--mesure-texte)", margin:"0 auto", lineHeight:1.65 }}>
-          Commencez gratuitement. Passez au plan {PLANS_DEF.pro.label} quand vous êtes prêt.
+          Commencez gratuitement. Passez à la formule {PLANS_DEF.pro.label} quand vous êtes prêt.
         </p>
 
         {/* Toggle mensuel / annuel */}
@@ -179,8 +179,7 @@ export function PricingSection() {
             </span>
           </button>
           <span style={{ color: annual ? "#F5F0E8" : "var(--texte-discret)", fontSize:14, fontWeight: annual ? 600 : 400, transition:"color 0.2s" }}>Annuel</span>
-          <span style={{ display:"inline-flex", alignItems:"center", gap:5, background:"rgba(57,255,143,0.12)", border:"1px solid rgba(57,255,143,0.3)",
-            color:"var(--success)", fontSize:12, fontWeight:700, padding:"3px 10px", borderRadius:20, letterSpacing:0.2 }}>
+          <span style={{ color:"var(--texte-discret)", fontSize:13, fontWeight:600 }}>
             {MOIS_OFFERTS > 0 ? `Jusqu'à ${MOIS_OFFERTS} mois offerts` : `Jusqu'à −${REMISE_MAX} %`}
           </span>
         </div>
@@ -231,7 +230,7 @@ export function PricingSection() {
 
               {/* Plan name */}
               <p style={{
-                color: plan.color, fontSize: 13, fontWeight:700,
+                color: "#F5F0E8", fontSize: 15, fontWeight:700,
                 margin:"0 0 4px",
               }}>{plan.name}</p>
               <p style={{ color:"var(--texte-discret)", fontSize:12,
@@ -278,10 +277,8 @@ export function PricingSection() {
                       width:16, height:16, borderRadius:"50%", flexShrink:0,
                       display:"flex", alignItems:"center", justifyContent:"center",
                       fontSize:11,
-                      background: f.ok
-                        ? "rgba(57,255,143,0.15)"
-                        : "rgba(188,182,166,0.08)",
-                      color: f.ok ? "var(--success)" : "rgba(188,182,166,0.4)",
+                      background: "transparent",
+                      color: f.ok ? "#C9A84C" : "rgba(188,182,166,0.4)",
                     }}>{f.ok ? "✓" : "✕"}</span>
                     <span style={{
                       color: f.ok ? "rgba(245,240,232,0.85)" : "var(--texte-discret)",
@@ -316,7 +313,7 @@ export function PricingSection() {
           <div style={{ textAlign: "center" }}>
             <Button type="button" onClick={() => setShowCmp(v => !v)} aria-expanded={showCmp} variant="secondary"
               rightIcon={<span style={{ fontSize: 12, transform: showCmp ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>}>
-              {showCmp ? "Masquer le comparatif" : "Comparer les plans en détail"}
+              {showCmp ? "Masquer le comparatif" : "Comparer les formules en détail"}
             </Button>
           </div>
           {showCmp && (
@@ -346,7 +343,7 @@ export function PricingSection() {
               const ok = v === "✓" || v === "Oui"
               const no = v === "❌" || v === "—" || v === "Non"
               return (
-                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "var(--success)" : no ? "var(--texte-discret)" : hl ? "#C9A84C" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
+                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "#C9A84C" : no ? "var(--texte-discret)" : hl ? "#C9A84C" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
                   {ok ? "✓" : no ? "—" : v}
                 </td>
               )

@@ -86,7 +86,7 @@ export function phraseVues(n: Compte): string {
 /**
  * La précision sous « Vues ce mois ».
  *
- * `limits.views` vaut `null` sur tous les plans depuis que le produit a cessé
+ * `limits.views` vaut `null` avec toutes les formules depuis que le produit a cessé
  * de promettre l'arrêt d'un sticker imprimé (lib/plans). La phrase ne doit donc
  * pas annoncer un quota qui n'existe pas — ni inventer « illimité » quand un
  * plan en aurait un. Sans quota, la précision dit la période, comme « Depuis le

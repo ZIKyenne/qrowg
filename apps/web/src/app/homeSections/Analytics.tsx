@@ -6,10 +6,10 @@ import { Icone } from "@/components/ui/Icone"
 
 const ANALYTICS_DEMO = {
   stats: [
-    { label: "Scans ce mois", value: "847",  delta: "+12%", color: "#C9A84C",  icon: "scans" },
-    { label: "Vues de page",  value: "2 341", delta: "+8%",  color: "#C9A84C",  icon: "vues" },
-    { label: "Taux de clic",  value: "36%",   delta: "+4 pts", color: "#C9A84C",  icon: "cible" },
-    { label: "QR actifs",     value: "5",     delta: "",      color: "#C9A84C",  icon: "actif" },
+    { label: "Scans ce mois", value: "847",  color: "#C9A84C",  icon: "scans" },
+    { label: "Vues de page",  value: "2 341", color: "#C9A84C",  icon: "vues" },
+    { label: "Taux de clic",  value: "36%",   color: "#C9A84C",  icon: "cible" },
+    { label: "QR actifs",     value: "5",     color: "#C9A84C",  icon: "actif" },
   ],
   chart: [
     { day: "L",  scans: 38,  views: 102 },
@@ -89,9 +89,6 @@ function AnalyticsMockup() {
               <Icone nom={s.icon} taille={15} />
               <p style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1 }}>{s.value}</p>
               <p style={{ color: "var(--muted)", fontSize: 11, margin: 0, lineHeight: 1.3 }}>{s.label}</p>
-              {s.delta && (
-                <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>{s.delta}</span>
-              )}
             </div>
           ))}
         </div>
@@ -268,14 +265,14 @@ export function AnalyticsSection() {
             <div style={{
               display: "flex", gap: 12, alignItems: "flex-start",
               padding: "14px 16px", borderRadius: 14, marginBottom: 32,
-              background: "rgba(201,168,76,0.06)",
-              border: "1px solid var(--line-strong)",
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid var(--line)",
               opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)",
               transition: "opacity 0.55s ease 0.5s, transform 0.55s ease 0.5s",
             }}>
               <span style={{ flexShrink: 0, lineHeight: 1.2, color: "var(--accent)" }}><Icone nom="idee" taille={18} /></span>
               <div>
-                <p style={{ color: "#C9A84C", fontSize: 13, fontWeight: 800, margin: "0 0 4px" }}>Recommandation · exemple</p>
+                <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 600, margin: "0 0 4px" }}>Exemple de conseil</p>
                 <p style={{ color: "#E8E6E0", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                   Votre QR <strong style={{ color: "#F5F0E8" }}>Restaurant</strong> fonctionne mieux entre <strong style={{ color: "#F5F0E8" }}>18h et 21h</strong>. Partagez-le juste avant le service.
                 </p>

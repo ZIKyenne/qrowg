@@ -120,6 +120,6 @@ describe("les prix affichés ne mentent pas", () => {
     // chargées à part : on lit la page et ses sections comme un tout.
     const accueil = [readFileSync(join(src, "app/HomeClient.tsx"), "utf-8"),
       ...fichiersDe("app/homeSections").map(f => readFileSync(f, "utf-8"))].join("\n")
-    expect(accueil).toContain(`plan ${PLANS.pro.label}`)
+    expect(accueil).toContain(`Tout ce que comprend ${PLANS.pro.label}`)
   })
 })

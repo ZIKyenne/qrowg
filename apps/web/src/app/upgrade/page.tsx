@@ -57,7 +57,7 @@ type HabillageDePlan = {
 // s'affiche, tout vient de `lib/plans` — reste juste même maintenant que le
 // palier est revenu. Dériver la satisfait sans l'affaiblir.
 const PLAN_UI: Record<PlanId, HabillageDePlan> = {
-  free:     { cta: "Plan gratuit",                         ctaDisabled: true,  highlight: false, priceId: undefined },
+  free:     { cta: "Formule gratuite",                         ctaDisabled: true,  highlight: false, priceId: undefined },
   starter:  { cta: `Choisir ${PLANS_DEF.starter.label}`,    ctaDisabled: false, highlight: false, priceId: "starter"  },
   pro:      { cta: `Choisir ${PLANS_DEF.pro.label}`,        ctaDisabled: false, highlight: true,  priceId: "pro"      },
   business: { cta: `Choisir ${PLANS_DEF.business.label}`,   ctaDisabled: false, highlight: false, priceId: "business" },
@@ -216,20 +216,16 @@ export default function UpgradePage() {
         <main id="contenu" tabIndex={-1}>
           {/* Header */}
           <div style={{ textAlign: "center", marginBottom: 44 }}>
-            <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700, marginBottom: 10 }}>
-              {/* « Votre abonnement » s'affichait aussi au visiteur qui n'en a pas. */}
-              {currentPlan && currentPlan !== "free" ? "Votre abonnement" : "Tarifs"}
-            </div>
             <h1 style={{ fontFamily: "var(--police-titre)", fontSize: "clamp(24px,3.2vw,32px)", color: "var(--ink)", fontWeight: 600, margin: "0 0 10px", lineHeight: 1.15, letterSpacing: "var(--approche-titre)" }}>
-              Choisissez le plan adapté à votre activité
+              Choisissez votre formule
             </h1>
             <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 540, margin: "0 auto 18px", lineHeight: 1.6 }}>
               Créez vos pages, personnalisez vos QR codes et suivez vos performances. Sans engagement, annulez à tout moment.
             </p>
             <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 26 }}>
-              {[`Page offerte ${DUREE_ESSAI_JOURS} jours, sans carte`, "Vues illimitées sur tous les plans", "Résiliable en ligne à tout moment", "Prix TTC"].map((r, i) => (
+              {[`Page offerte ${DUREE_ESSAI_JOURS} jours, sans carte`, "Vues illimitées avec toutes les formules", "Résiliable en ligne à tout moment", "Prix TTC"].map((r, i) => (
                 <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 13 }}>
-                  <Check size={13} color="var(--success)" /> {r}
+                  <Check size={13} color="#C9A84C" /> {r}
                 </span>
               ))}
             </div>
@@ -247,7 +243,7 @@ export default function UpgradePage() {
                 </span>
               </button>
               <span style={{ color: annual ? "var(--ink)" : MUTED, fontSize: 14, fontWeight: annual ? 600 : 400 }}>Annuel</span>
-              {annual && <span style={{ background: "rgba(57,255,143,0.15)", border: "1px solid rgba(57,255,143,0.3)", borderRadius: 9, padding: "2px 8px", fontSize: 11, color: "var(--success)", fontWeight: 700 }}>jusqu'à −{REMISE_MAX} %</span>}
+              {annual && <span style={{ color: "var(--muted)", fontSize: 12, fontWeight: 600 }}>jusqu'à −{REMISE_MAX} %</span>}
             </div>
           </div>
 
@@ -269,7 +265,6 @@ export default function UpgradePage() {
               const planInconnu = signedIn === null || (signedIn === true && currentPlan === null)
               const vise = planVise === plan.id && !isCurrentPlan
               const price = annual ? plan.price.annual : plan.price.monthly
-              const pc = plan.color
 
               return (
                 <div key={plan.id} id={`offre-${plan.id}`}
@@ -279,7 +274,7 @@ export default function UpgradePage() {
                     <div style={{ position: "absolute", top: 14, left: "50%", transform: "translateX(-50%)", background: "var(--accent)", borderRadius: 999, padding: "4px 12px", fontSize: 12, fontWeight: 700, color: "var(--ink-on-accent)", whiteSpace: "nowrap", zIndex: 3 }}>{plan.badge}</div>
                   )}
                   {isCurrentPlan && (
-                    <div style={{ position: "absolute", top: 16, right: 16, background: "rgba(57,255,143,0.15)", border: "1px solid rgba(57,255,143,0.3)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 700, color: "var(--success)" }}>Votre plan</div>
+                    <div style={{ position: "absolute", top: 16, right: 16, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 600, color: "var(--ink)" }}>Votre formule</div>
                   )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
@@ -298,7 +293,7 @@ export default function UpgradePage() {
                   {annual && price !== "0" && (
                     <p style={{ color: MUTED, fontSize: 13, margin: "-14px 0 16px", fontWeight: 500, lineHeight: 1.5 }}>
                       <span style={{ color: "var(--ink)", fontWeight: 600 }}>{price} €/mois, facturé {fmtEuros(plan.totalAnnuel)} €/an</span>
-                      {" · "}<span style={{ color: "var(--success)", fontWeight: 600 }}>vous économisez {fmtEuros(economieAnnuelle(plan.rawMonthly, plan.totalAnnuel))} € ({remisePourcent(plan.rawMonthly, plan.totalAnnuel)} %)</span>
+                      {" · "}<span style={{ color: "var(--ink)", fontWeight: 600 }}>vous économisez {fmtEuros(economieAnnuelle(plan.rawMonthly, plan.totalAnnuel))} € ({remisePourcent(plan.rawMonthly, plan.totalAnnuel)} %)</span>
                     </p>
                   )}
 
@@ -319,8 +314,8 @@ export default function UpgradePage() {
                             illisible : 1,98:1, mesuré au navigateur, sur la page même où un
                             visiteur compare ce qu'il achète. Retirée, le texte remonte à
                             7,66:1 sans que la distinction perde quoi que ce soit. */}
-                        <div style={{ width: 16, height: 16, borderRadius: "50%", background: perk.included ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--surface-2)", border: "1px solid " + (perk.included ? "color-mix(in srgb, var(--success) 35%, transparent)" : "rgba(255,255,255,0.08)"), display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                          {perk.included ? <Check size={11} color={pc} /> : <span aria-hidden="true" style={{ color: MUTED, fontSize: 11, lineHeight: 1 }}>—</span>}
+                        <div style={{ width: 16, height: 16, borderRadius: "50%", background: "transparent", border: "1px solid " + (perk.included ? "transparent" : "rgba(255,255,255,0.08)"), display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          {perk.included ? <Check size={13} color="#C9A84C" /> : <span aria-hidden="true" style={{ color: MUTED, fontSize: 11, lineHeight: 1 }}>—</span>}
                         </div>
                         <span style={{ color: perk.included ? "var(--ink)" : MUTED, fontSize: 13 }}>{perk.text}</span>
                         {perk.soon && (
@@ -350,11 +345,14 @@ export default function UpgradePage() {
                       accent="#D4AF45"
                       successLabel={currentPlan && currentPlan !== "free" ? "Ouverture du changement de formule" : "Redirection vers le paiement"}
                       height={48}
+                      variant={plan.highlight ? "primary" : "secondary"}
                       onSubscribe={() => checkoutUrl(plan)}
                       onError={(e) => { setLoading(null); setPayErr(phraseDeLaCaisse(e, REPLI_PAIEMENT)) }}
                     />
                   ) : (
-                    <Button onClick={() => handleUpgrade(plan)} disabled={loading === plan.id || isCurrentPlan || plan.ctaDisabled} fullWidth>{loading === plan.id ? "Chargement..." : isCurrentPlan ? "Plan actuel" : plan.cta}</Button>
+                    plan.id === "free" && signedIn === false
+                      ? <ButtonLink href="/creer" variant="secondary" fullWidth>Composer ma page</ButtonLink>
+                      : <Button onClick={() => handleUpgrade(plan)} disabled={loading === plan.id || isCurrentPlan || plan.ctaDisabled} variant="secondary" fullWidth>{loading === plan.id ? "Chargement…" : isCurrentPlan ? "Votre formule actuelle" : plan.cta}</Button>
                   )}
                 </div>
               )
@@ -370,7 +368,7 @@ export default function UpgradePage() {
             <div style={{ textAlign: "center", maxWidth: 660, margin: "0 auto" }}>
               <h2 style={{ fontFamily: "var(--police-titre)", color: "var(--ink)", fontSize: 22, fontWeight: 600, margin: "0 0 10px", letterSpacing: "var(--approche-titre)", lineHeight: 1.2 }}>Des QR modifiables après impression</h2>
               <p style={{ color: MUTED, fontSize: 15, margin: "0 0 22px", lineHeight: 1.55 }}>
-                Changez la destination d'un QR déjà collé sur une table, et suivez les scans. Pas d'abonnement séparé, pas d'expiration&nbsp;: le nombre est compris dans votre plan.
+                Changez la destination d'un QR déjà collé sur une table, et suivez les scans. Pas d'abonnement séparé, pas d'expiration&nbsp;: le nombre est compris dans votre formule.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, maxWidth: 560, margin: "0 auto" }}>
                 {PLAN_LIST.map(pl => (
@@ -382,7 +380,7 @@ export default function UpgradePage() {
                 ))}
               </div>
               <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: "20px auto 0", lineHeight: 1.5, maxWidth: "var(--mesure-texte)" }}>
-                Statistiques détaillées, domaine de marque et sécurité du lien à partir du plan {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
+                Statistiques détaillées, domaine de marque et sécurité du lien à partir de la formule {PLANS_DEF.pro.label}&nbsp;; création en masse en {PLANS_DEF.business.label}.
               </p>
             </div>
           </div>
@@ -401,7 +399,7 @@ export default function UpgradePage() {
                 <div style={{ padding: "14px 20px" }}><span style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>Fonctionnalité</span></div>
                 {PLAN_LIST.map((pl, i) => (
                   <div key={pl.id} style={{ padding: "14px 6px", textAlign: "center" }}>
-                    <span style={{ color: ["var(--muted)","var(--action)","#C9A84C","var(--success)"][i], fontSize: 12, fontWeight: 700 }}>{pl.label}</span>
+                    <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>{pl.label}</span>
                   </div>
                 ))}
               </div>
@@ -410,7 +408,7 @@ export default function UpgradePage() {
                   <div style={{ padding: "11px 20px" }}><span style={{ color: "var(--ink)", fontSize: 13 }}>{row.feature}</span></div>
                   {PLAN_LIST.map(pl => row[pl.id]).map((val, j) => (
                     <div key={j} style={{ padding: "11px 6px", textAlign: "center" }}>
-                      <span style={{ color: val === "—" ? "rgba(255,255,255,0.15)" : val === "✓" ? ["var(--muted)","var(--action)","#C9A84C","var(--success)"][j] : "var(--ink)", fontSize: 12 }}>{val}</span>
+                      <span style={{ color: val === "—" ? "rgba(255,255,255,0.15)" : val === "✓" ? "#C9A84C" : "var(--ink)", fontSize: 12 }}>{val}</span>
                     </div>
                   ))}
                 </div>

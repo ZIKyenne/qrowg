@@ -100,7 +100,7 @@ describe("un seul vocabulaire d'appel à l'action", () => {
     expect(home).toMatch(/href="\/examples"/)
     const uc = lire("homeSections/UseCases.tsx")
     expect(uc.match(/cta: "[^"]+"/g)!.every(l => l.startsWith('cta: "Composer ma page '))).toBe(true)
-    expect(uc).toContain('uc.cta.replace(/^Composer ma page /i, "")')
+    // 29 déc. : la maquette de téléphone (et son bouton recopié du CTA) est retirée.
     // la section fusionnée n'ajoute pas un appel à l'action sous le héros
     expect(lire("homeSections/Features.tsx")).not.toMatch(/<a href="\/creer"/)
   })

@@ -71,8 +71,6 @@ export function estChromatique(hex: string): boolean {
  * sens ou appartient au commerçant.
  */
 const EMPLOIS: Record<string, string> = {
-  "homeSections/UseCases.tsx":
-    "la maquette de téléphone montre la page du commerçant, avec SA couleur ; l'habillage autour est doré",
   "homeSections/QRStudioLive.tsx":
     "les pastilles sont des choix de couleur : la teinte est le contenu du bouton",
   "homeSections/Templates.tsx":

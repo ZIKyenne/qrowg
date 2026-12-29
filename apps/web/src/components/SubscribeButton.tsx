@@ -43,6 +43,8 @@ export type SubscribeButtonProps = {
   className?: string;
   style?: React.CSSProperties;
   disabled?: boolean;
+  /** « primary » : or plein (une seule formule par grille). « secondary » : contour. */
+  variant?: "primary" | "secondary";
 };
 
 export default function SubscribeButton({
@@ -61,6 +63,7 @@ export default function SubscribeButton({
   className,
   style,
   disabled = false,
+  variant = "primary",
 }: SubscribeButtonProps) {
   const [busy, setBusy] = useState(false);
 
@@ -83,12 +86,13 @@ export default function SubscribeButton({
       onClick={run}
       disabled={disabled}
       loading={busy}
+      variant={variant}
       fullWidth={width === "100%"}
       className={className}
       style={{
         height, width: width === "100%" ? undefined : width,
         // L'or du bouton de paiement, à plat.
-        background: accent,
+        ...(variant === "primary" ? { background: accent } : null),
         boxShadow: "none",
         ...style,
       }}
