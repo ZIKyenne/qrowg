@@ -11,8 +11,9 @@ const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
 describe("tableau de bord au pouce (relevé v695)", () => {
   it("Mes pages : filtres et actions mobiles à 8 px", () => {
     const src = lire("pages/PagesClient.tsx")
-    // v1148 : sur téléphone, une seule rangée qui glisse — l'écart de 8 px reste.
-    expect(src).toContain('? { display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto"')
+    // v1216 : sur téléphone, une grille (deux lignes de deux à quatre) — rien de caché hors de l'écran, l'écart de 8 px reste.
+    expect(src).toContain('? { display: "grid", gap: 8, gridTemplateColumns:')
+    expect(src).not.toContain('flexWrap: "nowrap", overflowX: "auto", width: "100%", scrollbarWidth: "none"')
     expect(src).toContain(': { display: "flex", gap: 8, flexWrap: "wrap" }}>')
     expect(src).not.toMatch(/repeat\(3, minmax\(0, 1fr\)\)", gap: 6/)
   })
