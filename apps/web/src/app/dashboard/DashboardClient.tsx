@@ -256,7 +256,6 @@ export default function DashboardClient({
   }
 
   // Miniature deterministe (pas de theme stocke) : teinte derivee du titre.
-  function pageHue(s: string) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h }
   // Temps relatif court (fr) a partir d'une date ISO.
   function relTime(iso?: string) {
     if (!iso) return ""
@@ -476,13 +475,12 @@ export default function DashboardClient({
           <div>
             {pages.slice(0, 5).map(page => {
               const pub = page.status === "published"
-              const hue = pageHue(page.title || page.slug)
               return (
                 <div key={page.id} className="qd-ligne">
-                  {/* Miniature : initiale sur une teinte dérivée du titre. Le contour
+                  {/* Miniature : initiale sur fond neutre (29 déc. : la teinte par titre colorait la liste au hasard). Le contour
                       est NEUTRE — l'anneau vert disait « en ligne » sans un mot, et
                       le même vert servait de décor sur les trois autres lignes. */}
-                  <div aria-hidden="true" style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 9, background: `hsl(${hue} 22% 20%)`, border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-ink)", fontWeight: 600, fontSize: 16 }}>
+                  <div aria-hidden="true" style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-ink)", fontWeight: 600, fontSize: 16 }}>
                     {(page.title || page.slug || "?").trim()[0]?.toUpperCase() || "?"}
                   </div>
 

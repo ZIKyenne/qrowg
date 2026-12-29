@@ -60,7 +60,7 @@ export function BlockLibraryCard({ item, mobile, onAdd, onToggleFavorite, onOpen
           </span>
           <span style={{ ...styleDeDescription(), color: MUTED }}>{item.description}</span>
           {astuce && (
-            <span style={{ fontSize: 11.5, color: "color-mix(in srgb, var(--accent) 75%, var(--muted))", marginTop: 1 }}>{astuce}</span>
+            <span style={{ fontSize: 11.5, color: "var(--faint, var(--muted))", marginTop: 1 }}>{astuce}</span>
           )}
         </span>
       </button>

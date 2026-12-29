@@ -43,11 +43,13 @@ export default function JaugeDeLisibilite({ scan, ouvert, onBasculer, gestes, on
   return (
     <div style={{ flexShrink: 0, width: "100%", maxWidth: 460 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 13px", borderRadius: 11,
-        background: `color-mix(in srgb, ${teinte} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${teinte} 30%, transparent)` }}>
-        <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: teinte, flexShrink: 0, boxShadow: `0 0 8px ${teinte}` }} />
+        // 29 déc. : un QR lisible n'a pas besoin d'un encadré vert ; la teinte
+        // n'habille l'encadré que s'il y a quelque chose à corriger.
+        background: gestes ? `color-mix(in srgb, ${teinte} 8%, transparent)` : surface, border: `1px solid ${gestes ? `color-mix(in srgb, ${teinte} 30%, transparent)` : line}` }}>
+        <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: teinte, flexShrink: 0 }} />
         <button type="button" onClick={onBasculer} aria-expanded={ouvert} aria-controls="qz-lisibilite"
           style={{ flex: 1, display: "flex", alignItems: "center", gap: 9, minHeight: 36, padding: 0, background: "none", border: "none", cursor: "pointer", textAlign: "left", color: ink }}>
-          <span style={{ flex: 1, fontSize: 12.5, fontWeight: 700, color: teinte }}>{scan.label}</span>
+          <span style={{ flex: 1, fontSize: 12.5, fontWeight: 600, color: gestes ? teinte : ink }}>{scan.label}</span>
           <ChevronDown size={15} color={muted} aria-hidden="true" style={{ transform: ouvert ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
         </button>
         {gestes && (

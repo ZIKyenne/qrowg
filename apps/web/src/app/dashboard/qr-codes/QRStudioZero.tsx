@@ -475,7 +475,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
   const status: EtatDeQr = active ? (etats[active.id] ?? "idle") : "idle"
   const enCours = status === "attente" || status === "saving"
   const statusText = enCours ? "Enregistrement…" : status === "error" ? "Non enregistré" : "Enregistré"
-  const statusColor = status === "error" ? "var(--danger)" : enCours ? MUTED : "var(--success)"
+  const statusColor = status === "error" ? "var(--danger)" : MUTED // 29 déc. : « Enregistré » est un état calme, pas une réussite verte
 
   // Presets recommandés d'abord (catégorie détectée) puis le reste, limité pour rester compact.
   const detectedCat = useMemo(() => {

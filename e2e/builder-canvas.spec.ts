@@ -50,7 +50,7 @@ test.describe("canvas responsive (harness)", () => {
     await page.getByTestId("zoom-out").click()
     await page.getByTestId("zoom-out").click()
     await expect(page.getByTestId("zoom-value")).toHaveText("90 %")
-    await page.getByTestId("zoom-reset").click()
+    await page.getByTestId("zoom-value").click()
     await expect(page.getByTestId("zoom-value")).toHaveText("100 %")
     await page.getByTestId("zoom-fit").click()
     // desktop 1280 dans un canvas plus étroit → < 100 %

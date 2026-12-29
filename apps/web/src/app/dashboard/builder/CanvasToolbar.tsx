@@ -1,5 +1,5 @@
 // CanvasToolbar.tsx — Barre d'outils du canvas responsive (mission C04). Présentational, props-driven.
-// Sélecteur d'appareil, orientation, zoom (−/valeur/+/ajuster/100 %), centrer, mode aperçu, plein écran.
+// Sélecteur d'appareil, orientation, zoom (−/valeur = 100 %/+/ajuster), centrer, mode aperçu, plein écran.
 // A11y : boutons nommés, aria-pressed, valeur de zoom annoncée (aria-live).
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
@@ -77,10 +77,10 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
       {p.showZoom && (
         <div role="group" aria-label="Zoom" style={{ display: "flex", alignItems: "center", gap: 3 }}>
           <button type="button" data-testid="zoom-out" aria-label="Dézoomer" title="Zoom − (Ctrl −)" onClick={p.onZoomOut} style={ctrl(p.mobile)}>−</button>
-          <span data-testid="zoom-value" aria-live="polite" style={{ fontSize: 11, color: "var(--ink, var(--ink))", fontWeight: 700, minWidth: 40, textAlign: "center" }}>{zoomPercent(p.zoom)} %</span>
+          {/* 29 déc. : la valeur EST le retour à 100 % — un second bouton « 100 % » la doublait. */}
+          <button type="button" data-testid="zoom-value" aria-live="polite" aria-label={`Zoom ${zoomPercent(p.zoom)} % — revenir à 100 %`} title="Revenir à 100 % (Ctrl 0)" onClick={p.onReset} style={{ ...ctrl(p.mobile), color: "var(--ink, var(--ink))", fontWeight: 700, minWidth: 48 }}>{zoomPercent(p.zoom)} %</button>
           <button type="button" data-testid="zoom-in" aria-label="Zoomer" title="Zoom + (Ctrl +)" onClick={p.onZoomIn} style={ctrl(p.mobile)}>+</button>
           <button type="button" data-testid="zoom-fit" aria-label="Ajuster à la largeur" title="Ajuster" onClick={p.onFit} style={ctrl(p.mobile)}>Ajuster</button>
-          <button type="button" data-testid="zoom-reset" aria-label="Zoom 100 %" title="100 % (Ctrl 0)" onClick={p.onReset} style={ctrl(p.mobile)}>100 %</button>
         </div>
       )}
 

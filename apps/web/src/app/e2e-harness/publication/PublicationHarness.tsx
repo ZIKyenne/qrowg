@@ -9,7 +9,7 @@ export function PublicationHarness({ metier, mobile }: { metier?: string; mobile
       metier={metier || "Restaurant"}
       supports={[
         { id: "i2", label: "Chevalet de table", why: "Sur chaque table, à hauteur des yeux" },
-        { id: "i1", label: "Sticker de table", why: "À coller sur la vitrine ou le comptoir" },
+        { id: "i1", label: "Sticker de table", why: "Discret, se colle et ne bouge plus" },
         { id: "carte-visite", label: "Carte de visite", why: "À glisser avec l'addition" },
       ]}
       printUrl={(id) => `/dashboard/print-studio?item=${id}`}

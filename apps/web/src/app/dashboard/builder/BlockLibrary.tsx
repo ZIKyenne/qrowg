@@ -205,7 +205,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
           </div>
           <p style={{ margin: "0 0 12px", fontSize: 13.5, lineHeight: 1.5, color: "var(--ink, var(--ink))" }}>{detailItem.description}</p>
           {detailItem.useCases.length > 0 && (
-            <p style={{ margin: "0 0 12px", fontSize: 12.5, color: "color-mix(in srgb, var(--accent) 80%, var(--muted))" }}>{detailItem.useCases.join(" · ")}</p>
+            <p style={{ margin: "0 0 12px", fontSize: 12.5, color: MUTED }}>{detailItem.useCases.join(" · ")}</p>
           )}
           {detailItem.isPremium && (
             <p style={{ margin: "0 0 12px", fontSize: 12, color: MUTED }}>

@@ -143,14 +143,14 @@ export default function OnboardingClient() {
         {!chosen && (
           <div className="ob-objectifs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
             {/* Téléphone (26 déc.) : neuf cartes de 165 px faisaient 1 900 px. En ligne — icône à gauche,
-                sans l'accroche qui redisait la description — la liste tient en deux écrans. */}
-            <style>{`@media(max-width:620px){.ob-objectifs{gap:8px!important}.ob-objectif{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:0!important;padding:14px 16px!important}.ob-objectif>.ob-emoji{grid-row:span 2}.ob-objectif>.ob-cta{display:none}}`}</style>
+                sans l'accroche qui redisait la description — la liste tient en deux écrans.
+                29 déc. : l'accroche dorée est retirée aussi sur ordinateur. */}
+            <style>{`@media(max-width:620px){.ob-objectifs{gap:8px!important}.ob-objectif{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:0!important;padding:14px 16px!important}.ob-objectif>.ob-emoji{grid-row:span 2}}`}</style>
             {OBJECTIVES.map(o => (
               <button key={o.key} type="button" className="ob-objectif" onClick={() => setChosen(o)} style={{ ...tile, minHeight: 150 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
                 <span className="ob-emoji" style={{ color: G, lineHeight: 0 }}><IconeDuChoix cle={o.key} taille={24} /></span>
                 <span style={{ color: INK, fontSize: 16.5, fontWeight: 700 }}>{o.label}</span>
                 <span style={{ color: MUT, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{o.desc}</span>
-                <span className="ob-cta" style={{ color: G, fontSize: 13, fontWeight: 700, marginTop: 2 }}>{o.cta}</span>
               </button>
             ))}
           </div>
