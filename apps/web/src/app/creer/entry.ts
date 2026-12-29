@@ -86,7 +86,7 @@ export const SECTEUR_PAR_MODELE: Record<string, string> = {
   sport_studio: "Sport", sport_salle: "Sport", fete_programme: "Evenement",
   coach_vie: "Coach", coach_formateur: "Coach",
   immo_agence: "Immobilier", immo_location: "Immobilier",
-  artisan_batiment: "Consultant",
+  artisan_batiment: "Artisan",
   biz_freelance: "Freelance", biz_agence: "Agence", biz_startup: "SaaS",
   creatif_photo: "Photographe", creatif_artiste: "Musicien", creatif_createur: "Influenceur",
   event_soiree: "Evenement", event_mariage: "Evenement",
@@ -96,10 +96,10 @@ export const SECTEUR_PAR_MODELE: Record<string, string> = {
   studio_gastro: "Restaurant", studio_pizzeria: "Restaurant", studio_bar_nuit: "Bar",
   studio_boulangerie: "Restaurant", studio_coffee: "Cafe",
   studio_coiffure: "Beaute", studio_barbier: "Beaute", studio_institut: "Beaute",
-  studio_salle_sport: "Coach",
-  studio_artisan: "Consultant",
+  studio_salle_sport: "Sport",
+  studio_artisan: "Artisan",
   studio_gite: "Immobilier",
-  studio_boutique: "Ecommerce", studio_fleuriste: "Ecommerce",
+  studio_boutique: "Ecommerce", studio_fleuriste: "Proximite",
   studio_sante: "Sante",
 }
 
