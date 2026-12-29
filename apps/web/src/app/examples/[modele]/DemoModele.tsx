@@ -47,7 +47,7 @@ export function DemoModele({ modeleKey }: { modeleKey: string }) {
       `}</style>
 
       <div className="demo-bandeau" role="region" aria-label="Page de démonstration">
-        <Link href="/examples" className="demo-retour cible-doigt">← Tous les exemples</Link>
+        <Link href="/examples" className="demo-retour cible-doigt">← Tous les modèles</Link>
         <span className="demo-nom" style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>
           <Icone nom={tpl.emoji} taille={15} />{tpl.label}
         </span>

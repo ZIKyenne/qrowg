@@ -88,7 +88,8 @@ export function annonce(c: Record<string, any> | null | undefined): Annonce | nu
   const ctaLabel = txt(src.cta_label)
   const href = destinationUtile(txt(src.cta_url))
   return {
-    icone: txt(src.emoji) || meta.icon,
+    // v981 : plus d'émoji ajouté d'office par type (🎉 sur une promo) ; seule l'icône choisie s'affiche.
+    icone: txt(src.emoji),
     couleur: /^#[0-9a-fA-F]{6}$/.test(perso) ? perso : meta.color,
     couleurDuTheme: !/^#[0-9a-fA-F]{6}$/.test(perso) && meta.label === "Information",
     titre, message,

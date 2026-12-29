@@ -113,7 +113,7 @@ describe("vague 17 - announcement : la fenetre de dates est enfin visible de l'a
     expect(h).not.toContain("🚨")
   })
   it("le type choisit l'icone et la couleur, l'emoji saisi les remplace", () => {
-    expect(annonce({ title: "T", type: "Urgent" })!.icone).toBe("🚨")
+    expect(annonce({ title: "T", type: "Urgent" })!.icone).toBe("")
     expect(annonce({ title: "T", type: "Urgent", emoji: "🎉" })!.icone).toBe("🎉")
     expect(annonce({ title: "T", type: "Urgent", color: "#123456" })!.couleur).toBe("#123456")
     expect(annonce({ title: "T", type: "Urgent", color: "rouge" })!.couleur).toBe("#EF4444")

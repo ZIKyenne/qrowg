@@ -21,7 +21,7 @@ export function EditorTimeline({ content, ctx }: EditorAdapterProps) {
           {items.map((e, pos) => (
             <div key={e.i} style={{ flexShrink: 0, width: 150, background: "rgba(255,255,255,0.03)", border: `1px solid ${pos === items.length - 1 ? "var(--success)30" : "rgba(255,255,255,0.07)"}`, borderRadius: 12, padding: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
-                <div style={{ width: 26, height: 26, borderRadius: 7, background: `${primary}12`, border: `1px solid ${primary}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13 }}>{e.icon || "•"}</div>
+                {e.icon && <div style={{ width: 26, height: 26, borderRadius: 7, background: `${primary}12`, border: `1px solid ${primary}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13 }}>{e.icon}</div>}
                 <InlineEditable as="p" editable={canEdit} value={e.date} onCommit={edit(`e${e.i}_date`)} style={{ color: primary, fontSize: 11, fontWeight: 700, margin: 0 }} />
               </div>
               <InlineEditable as="p" editable={canEdit} value={e.title} onCommit={edit(`e${e.i}_title`)} style={{ color: text, fontSize: 12, fontWeight: 600, margin: "0 0 2px" }} />

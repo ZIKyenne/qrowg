@@ -8,7 +8,7 @@ export function downloadFileViewModel(content: Record<string, any> | null | unde
   const url = typeof c.url === "string" ? c.url.trim() : ""
   const href = destinationUtile(url)
   return {
-    icon: c.icon || "📄",
+    icon: typeof c.icon === "string" ? c.icon.trim() : "", // v981 : plus d'émoji d'office, la vue pose une icône de trait
     label: c.label || "Télécharger",
     typeDoc: typeof c.type_doc === "string" ? c.type_doc : "",
     link: { href, external: true, trackTarget: "download", visible: href != null },
