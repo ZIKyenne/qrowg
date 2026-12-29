@@ -3,11 +3,12 @@ import { encreSur } from "../../../couleurLisible"
 import { giftCardViewModel } from "../../models/giftCard"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { EditorCtaShell } from "../../primitives/BlockCtaLink"
-import type { EditorAdapterProps } from "../../renderTypes"
+import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import { Gift } from "lucide-react"
 
 // Legacy sans gate éditeur : carte toujours rendue (titre par défaut affiché).
 export function EditorGiftCard({ content, ctx }: EditorAdapterProps) {
+  const SURF = editorCtx(ctx)
   const { visible, title, description, amounts, ctaLabel } = giftCardViewModel(content)
   const { text, muted, surfaceStyle } = ctx
   const A = ctx.primary
@@ -24,7 +25,7 @@ export function EditorGiftCard({ content, ctx }: EditorAdapterProps) {
         </div>
         <div style={{ display: "flex", gap: 7, justifyContent: "center", marginBottom: 12 }}>
           {amounts.map((amount, i) => (
-            <div key={i} style={{ background: i === 1 ? `${A}33` : "rgba(255,255,255,0.06)", border: `1.5px solid ${i === 1 ? `${A}66` : "rgba(255,255,255,0.1)"}`, borderRadius: 10, padding: "10px 14px", textAlign: "center" }}>
+            <div key={i} style={{ background: i === 1 ? `${A}33` : SURF.FILL, border: `1.5px solid ${i === 1 ? `${A}66` : SURF.LINE}`, borderRadius: 10, padding: "10px 14px", textAlign: "center" }}>
               <p style={{ color: i === 1 ? A : text, fontSize: 16, fontWeight: 700, margin: 0 }}>{amount}</p>
             </div>
           ))}

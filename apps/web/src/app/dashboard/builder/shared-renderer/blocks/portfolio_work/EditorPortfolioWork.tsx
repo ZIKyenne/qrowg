@@ -2,11 +2,12 @@
 import { portfolioWorkViewModel } from "../../models/portfolioWork"
 import { EditorCtaShell } from "../../primitives/BlockCtaLink"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
-import type { EditorAdapterProps } from "../../renderTypes"
+import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
 import { FolderOpen } from "lucide-react"
 
 export function EditorPortfolioWork({ content, ctx }: EditorAdapterProps) {
+  const SURF = editorCtx(ctx)
   const { visible, title, items, ctaLabel } = portfolioWorkViewModel(content)
   const { text, muted, primary, surfaceStyle } = ctx
   // Lot v166 : ce bloc disparaît de la page quand il est vide, et l'éditeur
@@ -17,7 +18,7 @@ export function EditorPortfolioWork({ content, ctx }: EditorAdapterProps) {
       {title && <p style={{ color: muted, fontSize: 10, textTransform: "uppercase", letterSpacing: 2, margin: "0 0 12px" }}>{title}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {items.map((w, i) => (
-          <div key={i} style={{ borderRadius: 10, overflow: "hidden", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+          <div key={i} style={{ borderRadius: 10, overflow: "hidden", background: SURF.FILL, border: `1px solid ${SURF.LINE}` }}>
             {w.img
               ? <SmartImage src={w.img} alt="" width={200} height={80} sizes="(max-width: 640px) 50vw, 200px" style={{ width: "100%", height: 80, objectFit: "cover", display: "block" }} />
               : <div style={{ height: 80, background: primary + "08", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}><FolderOpen aria-hidden size={19} strokeWidth={1.6} /></div>}

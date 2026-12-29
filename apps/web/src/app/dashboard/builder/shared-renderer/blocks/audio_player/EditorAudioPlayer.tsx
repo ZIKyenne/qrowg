@@ -2,12 +2,13 @@
 import { audioPlayerViewModel } from "../../models/audioPlayer"
 import { texteUtile } from "../../models/repeaterExtract"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
-import type { EditorAdapterProps } from "../../renderTypes"
+import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
 import { Headphones } from "lucide-react"
 
 // Éditeur : carte représentative (barre de progression décorative), aucun lecteur réel — fidèle legacy.
 export function EditorAudioPlayer({ content, ctx }: EditorAdapterProps) {
+  const SURF = editorCtx(ctx)
   // Lot v72 : sans src, la page publiée ne rend RIEN. L'éditeur le dit
   // au lieu de dessiner un bouton que le visiteur n'aura jamais.
   if (!texteUtile((content as any)?.src)) {
@@ -25,7 +26,7 @@ export function EditorAudioPlayer({ content, ctx }: EditorAdapterProps) {
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ color: text, fontSize: 13, fontWeight: 700, margin: "0 0 1px" }}>{title}</p>
             {artist && <p style={{ color: muted, fontSize: 11, margin: 0 }}>{artist}</p>}
-            <div style={{ height: 4, background: "rgba(255,255,255,0.1)", borderRadius: 2, marginTop: 6 }}><div style={{ width: "35%", height: "100%", background: "#A78BFA", borderRadius: 2 }} /></div>
+            <div style={{ height: 4, background: SURF.LINE, borderRadius: 2, marginTop: 6 }}><div style={{ width: "35%", height: "100%", background: "#A78BFA", borderRadius: 2 }} /></div>
           </div>
           <span style={{ fontSize: 18 }}>▶️</span>
         </div>
