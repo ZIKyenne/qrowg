@@ -85,8 +85,8 @@ const FAQ = [
     a: `Oui, dès le plan ${PLANS.pro.label} : votre domaine ou sous-domaine (carte.votresite.fr) mène directement à votre page, en quelques clics.`,
   },
   {
-    q: "Comment fonctionne le QR dynamique ?",
-    a: "Le QR code reste identique à l'impression. Vous modifiez votre page ou sa destination à tout moment depuis votre tableau de bord — sans réimprimer.",
+    q: "Puis-je modifier ma page après avoir imprimé le QR code ?",
+    a: "Oui. Le QR code imprimé ne change pas : vous modifiez votre page ou sa destination à tout moment depuis votre tableau de bord — sans réimprimer.",
   },
 ]
 
@@ -157,7 +157,7 @@ export default function ContactPage() {
         <section style={{ padding:"120px 48px 100px" }} className="contact-main">
           <div style={{ maxWidth:1060,margin:"0 auto" }}>
             <header style={{ marginBottom:36 }}>
-              <h1 style={{ fontSize:"clamp(28px,3vw,36px)",color:INK,fontWeight:650,lineHeight:1.2,letterSpacing:"-0.01em",margin:"0 0 10px" }}>
+              <h1 style={{ fontFamily:"var(--police-titre)",fontSize:"clamp(28px,3vw,36px)",color:INK,fontWeight:700,lineHeight:1.15,letterSpacing:"var(--approche-titre)",margin:"0 0 12px" }}>
                 Nous contacter
               </h1>
               <p style={{ color:MUT,fontSize:16,lineHeight:1.6,margin:0 }}>
@@ -192,8 +192,8 @@ export default function ContactPage() {
 
                     <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:16 }} className="name-email">
                       <style>{`@media(max-width:500px){.name-email{grid-template-columns:1fr !important;}}`}</style>
-                      <InputField id="name"    label="Votre nom"          value={form.name}    onChange={set("name")}    error={errors.name}    placeholder="Jean Dupont" />
-                      <InputField id="email"   label="Votre e-mail"        type="email"         value={form.email}   onChange={set("email")}   error={errors.email}   placeholder="jean@exemple.fr" />
+                      <InputField id="name"    label="Votre nom"          value={form.name}    onChange={set("name")}    error={errors.name}    />
+                      <InputField id="email"   label="Votre e-mail"        type="email"         value={form.email}   onChange={set("email")}   error={errors.email}   />
                     </div>
 
                     {/* Sujet select */}
