@@ -171,7 +171,7 @@ export function repetitionDeclaree(fields: BlockField[]): Repetition | null {
 export const ARTICLE_DES_LIGNES: Readonly<Record<string, "un" | "une">> = {
   Action: "une", Artiste: "un", Avis: "un", Carte: "une", Case: "une", Colonne: "une",
   Engagement: "un", "Entrée": "une", Formule: "une", Ligne: "une", Logo: "un",
-  Montant: "un", Photo: "une", Plan: "un", Produit: "un", Question: "une",
+  Montant: "un", Photo: "une", Produit: "un", Question: "une",
   TikTok: "un", Transport: "un", "Ville": "une", "Étape": "une",
 }
 
