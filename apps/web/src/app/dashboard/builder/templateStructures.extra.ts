@@ -140,7 +140,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     key: "resto_coffee", group: "Restauration", label: "Café de quartier", emoji: "☕",
     desc: "Carte, ambiance et horaires d'un café de quartier",
     blocks: [
-      { type: "profile", content: { name: "Grain & Cie", tagline: "Coffee shop · Torréfaction artisanale", badge: "Wi-Fi & cosy" } },
+      { type: "profile", content: { name: "Grain & Cie", tagline: "Café · Torréfaction artisanale", badge: "Wi-Fi & cosy" } },
       { type: "bio", content: { text: "Un café de spécialité torréfié maison, des pâtisseries fraîches et un coin cosy pour travailler ou se retrouver.", align: "center" } },
       { type: "menu_section", content: { category: "La carte", item1_name: "Flat white", item1_price: "4,20 €", item1_desc: "Espresso doux, lait micro-moussé", item2_name: "Cappuccino", item2_price: "3,80 €", item2_desc: "Grains de saison", item3_name: "Cookie maison", item3_price: "3 €", item3_desc: "Chocolat noir 70%" } },
       { type: "opening_hours", content: { title: "Horaires", mon_fri: "8h - 18h", saturday: "9h - 19h", sunday: "10h - 17h", note: "" } },
@@ -544,7 +544,7 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
       { type: "profile", content: { name: "Alex Martin", tagline: "Développeur web freelance · React & Node", badge: "Disponible pour missions" } },
       { type: "bio", content: { text: "Je conçois des applications web performantes et sur-mesure. De l'idée au déploiement, un interlocuteur unique et un code propre.", align: "left" } },
       { type: "skills", content: { title: "Stack", tags: "React, Next.js, Node.js, TypeScript, PostgreSQL, Docker, AWS" } },
-      { type: "services_list", content: { title: "Mes services", s1_icon: "", s1_name: "Développement web", s1_desc: "Sites, apps, SaaS", s2_icon: "", s2_name: "API & intégrations", s2_desc: "Stripe, Supabase, tierces", s3_icon: "", s3_name: "Conseil technique", s3_desc: "Audit, architecture" } },
+      { type: "services_list", content: { title: "Mes services", s1_icon: "", s1_name: "Développement web", s1_desc: "Sites, applications, logiciels", s2_icon: "", s2_name: "API & intégrations", s2_desc: "Stripe, Supabase, tierces", s3_icon: "", s3_name: "Conseil technique", s3_desc: "Audit, architecture" } },
       { type: "pricing", content: { title: "Tarifs", title1: "TJM", price1: "500 €", desc1: "Journée", title2: "Site vitrine", price2: "dès 2 500 €", desc2: "Forfait", title3: "Retainer", price3: "1 800 €/mois", desc3: "20h/mois", cta_label: "Demander un devis", cta_url: "" } },
       { type: "calendly", content: { label: "Réserver un appel", url: "", description: "30 min · découverte projet" } },
       { type: "social_links", content: { github: "https://github.com", linkedin: "https://linkedin.com", website: "" } },
@@ -819,10 +819,10 @@ export const EXTRA_STRUCTURES: TemplateStructure[] = [
     ],
   },
   {
-    key: "crea_streamer", group: "Créatif & Média", label: "Streamer / Gaming", emoji: "🎮",
+    key: "crea_streamer", group: "Créatif & Média", label: "Jeux vidéo en direct", emoji: "🎮",
     desc: "Chaînes, planning de live, communauté + soutien",
     blocks: [
-      { type: "profile", content: { name: "NovaPlays", tagline: "Streamer · Gaming & variété", badge: "" } },
+      { type: "profile", content: { name: "NovaPlays", tagline: "Diffusion en direct · Jeux vidéo et variété", badge: "" } },
       { type: "bio", content: { text: "Lives gaming, chill et interactions avec la communauté. Rejoins-nous en direct et sur les réseaux !", align: "center" } },
       { type: "social_links", content: { twitch: "https://twitch.tv", youtube: "https://youtube.com", tiktok: "https://tiktok.com", twitter: "https://twitter.com", discord: "https://discord.gg" } },
       { type: "visit_counter", content: { label: "visites" } },

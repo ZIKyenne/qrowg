@@ -437,7 +437,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
   },
   {
     key: "coach_formateur", group: "Coaching & Formation", label: "Formateur en ligne", emoji: "formation",
-    desc: "Formations, programme, preuve sociale, inscription",
+    desc: "Formations, programme, avis d’élèves, inscription",
     theme: T.gold,
     blocks: [
       { type: "profile", content: { name: "Digital Academy", tagline: "Formations pratiques pour entrepreneurs", badge: "" } },
@@ -558,11 +558,11 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
 
   // ── Freelance & Entreprise ───────────────────────────────────────────────────
   {
-    key: "biz_freelance", group: "Freelance & Entreprise", label: "Freelance / Consultant", emoji: "freelance",
+    key: "biz_freelance", group: "Freelance & Entreprise", label: "Indépendant / Consultant", emoji: "freelance",
     desc: "Bio, expertises, services, tarifs, appel, avis",
     theme: T.gold,
     blocks: [
-      { type: "profile", content: { name: "Jean Dupont", tagline: "Développeur Full-Stack & Consultant", badge: "Disponible" } },
+      { type: "profile", content: { name: "Jean Dupont", tagline: "Développeur web et consultant", badge: "Disponible" } },
       { type: "bio", content: { text: "10 ans d'expérience. Je transforme vos idées en produits digitaux performants. Spécialisé React, Node.js et architecture cloud.", align: "left" } },
       { type: "skills", content: { title: "Mes expertises", tags: "React, Next.js, Node.js, TypeScript, AWS, UX Design" } },
       { type: "services_list", content: { title: "Mes services", s1_icon: "", s1_name: "Développement sur mesure", s1_desc: "Web & mobile performants", s2_icon: "", s2_name: "Design & prototypage", s2_desc: "Figma, design system", s3_icon: "", s3_name: "Conseil & architecture", s3_desc: "Audit, roadmap, stack" } },
@@ -577,7 +577,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Expertises, réalisations, offres, contact projet",
     theme: T.violet,
     blocks: [
-      { type: "profile", content: { name: "Studio PIXEL", tagline: "Agence créative · Web · Brand · Motion", badge: "" } },
+      { type: "profile", content: { name: "Studio PIXEL", tagline: "Agence de création · Site · Identité · Vidéo", badge: "" } },
       { type: "bio", content: { text: "Nous créons des expériences digitales mémorables, de la stratégie de marque au développement.", align: "center" } },
       { type: "portfolio_work", content: { title: "Nos réalisations", w1_title: "Refonte e-commerce", w1_desc: "Boutique en ligne", w2_title: "Identité de marque", w2_desc: "Startup fintech", w3_title: "App mobile", w3_desc: "iOS et Android" } },
       { type: "services_list", content: { title: "Nos expertises", s1_icon: "", s1_name: "Branding & identité", s1_desc: "Logo, charte, guidelines", s2_icon: "", s2_name: "Développement web", s2_desc: "Sites, apps, e-commerce", s3_icon: "", s3_name: "Social & contenu", s3_desc: "Stratégie, création" } },
@@ -587,8 +587,8 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     ],
   },
   {
-    key: "biz_startup", group: "Freelance & Entreprise", label: "Startup / SaaS", emoji: "startup",
-    desc: "Pitch, fonctionnalités, preuve, tarifs, essai gratuit",
+    key: "biz_startup", group: "Freelance & Entreprise", label: "Jeune entreprise / Logiciel", emoji: "startup",
+    desc: "Présentation, fonctionnalités, avis clients, tarifs, essai gratuit",
     theme: T.slate,
     blocks: [
       { type: "profile", content: { name: "TechVision AI", tagline: "Transformez vos données en décisions", badge: "Essai gratuit" } },
@@ -635,7 +635,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Réseaux, code promo, collab, media kit",
     theme: T.coral,
     blocks: [
-      { type: "profile", content: { name: "Alex Créa", tagline: "Créateur lifestyle & tech", badge: "" } },
+      { type: "profile", content: { name: "Alex Créa", tagline: "Créateur · Vie quotidienne et technologie", badge: "" } },
       { type: "bio", content: { text: "Je crée du contenu autour du lifestyle, de la tech et de la productivité. Rejoins ma communauté !", align: "center" } },
       { type: "social_links", content: social({ tiktok: "https://tiktok.com", youtube: "https://youtube.com", twitter: "https://twitter.com" }) },
       { type: "promo_banner", content: { emoji: "", text: "Mon code promo -15%", subtext: "", cta_label: "En profiter", cta_url: "#" } },

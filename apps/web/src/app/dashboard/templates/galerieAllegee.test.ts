@@ -88,9 +88,9 @@ describe("quasi-doublons clarifiés", () => {
   })
   it("« Freelance Pro » ne dit plus « Pro » (ce n'est pas un plan) ; « Personal Brand » est traduit", () => {
     expect(historiques).not.toContain('name: "Freelance Pro"')
-    expect(historiques).toContain('name: "Freelance", variante: "noir & or"')
+    expect(historiques).toContain('name: "Indépendant", variante: "noir & or"')
     expect(historiques).not.toContain("Personal Brand")
-    expect(historiques).toContain('name: "Influenceur & Marque personnelle"')
+    expect(historiques).toContain('name: "Influenceur et marque personnelle"')
   })
 })
 

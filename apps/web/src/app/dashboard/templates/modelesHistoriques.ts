@@ -21,7 +21,7 @@ import type { PageTheme } from "../builder/types"
 export type MetaDeModele = { id: string; name: string; variante?: string; category: string; plan: string; description: string; emoji: string; tags: string[]; /** Accroche courte (galerie → aperçu). */ highlight?: string }
 
 export const META_HISTORIQUES: MetaDeModele[] = [
-  { id: "freelance", name: "Freelance", variante: "noir & or", category: "Business", plan: "free", description: "Portfolio, services, tarifs, prise de contact", emoji: "💼", tags: ["Services", "Tarifs", "Contact", "Calendly"] },
+  { id: "freelance", name: "Indépendant", variante: "noir & or", category: "Business", plan: "free", description: "Portfolio, services, tarifs, prise de contact", emoji: "💼", tags: ["Services", "Tarifs", "Contact", "Calendly"] },
   { id: "restaurant", name: "Restaurant & Bar", variante: "braise", category: "Food", plan: "free", description: "Menu, horaires, réservation, réseaux", emoji: "🍽️", tags: ["Menu", "Horaires", "Carte", "Réservation"] },
   { id: "artiste", name: "Artiste & Musicien", variante: "velours", category: "Creatif", plan: "free", description: "Bio, musique, concerts, réseaux sociaux", emoji: "🎵", tags: ["Spotify", "Concerts", "Réseaux", "Bio"] },
   { id: "coach", name: "Coach & Thérapeute", variante: "vert clair", category: "Bien-etre", plan: "free", description: "Présentation, méthode, témoignages, RDV", emoji: "🧘", tags: ["Services", "Témoignages", "Tarifs", "RDV"] },
@@ -33,8 +33,8 @@ export const META_HISTORIQUES: MetaDeModele[] = [
   { id: "medecin", name: "Médecin & Praticien", variante: "vert clair", category: "Sante", plan: "starter", description: "Cabinet, spécialités, horaires, RDV", emoji: "🏥", tags: ["Cabinet", "Spécialités", "Horaires", "RDV"], highlight: "Intégration Doctolib + infos cabinet" },
   { id: "vente_produits", name: "Vente de produits numériques", variante: "velours", category: "Commerce", plan: "pro", description: "Formations, livres numériques, modèles, accès membres", emoji: "📦", tags: ["Formations", "Produits", "Témoignages", "Accès"], highlight: "Tunnel de vente complet" },
   { id: "immobilier", name: "Agent immobilier", variante: "prestige or", category: "Immobilier", plan: "pro", description: "Biens, expertises, contact, avis clients", emoji: "🏠", tags: ["Biens", "Expertise", "Avis", "Contact"], highlight: "Vitrine biens + avis Google" },
-  { id: "startup", name: "Startup & SaaS", variante: "aurore", category: "Tech", plan: "pro", description: "Présentation, fonctionnalités, tarifs, liste d'attente", emoji: "🚀", tags: ["Fonctionnalités", "Tarifs", "Liste d'attente", "Stats"], highlight: "Page SaaS avec liste d'attente" },
-  { id: "influenceur", name: "Influenceur & Marque personnelle", variante: "or luxe", category: "Creatif", plan: "pro", description: "Kit média, statistiques, partenariats", emoji: "⭐", tags: ["Kit média", "Stats", "Partenariats", "Fil"], highlight: "Kit média professionnel" },
+  { id: "startup", name: "Jeune entreprise et logiciel", variante: "aurore", category: "Tech", plan: "pro", description: "Présentation, fonctionnalités, tarifs, liste d'attente", emoji: "🚀", tags: ["Fonctionnalités", "Tarifs", "Liste d'attente", "Stats"], highlight: "Page SaaS avec liste d'attente" },
+  { id: "influenceur", name: "Influenceur et marque personnelle", variante: "or luxe", category: "Creatif", plan: "pro", description: "Kit média, statistiques, partenariats", emoji: "⭐", tags: ["Kit média", "Stats", "Partenariats", "Fil"], highlight: "Kit média professionnel" },
 ]
 
 /** Les thèmes des modèles historiques. Les variables CSS du site (`var(--accent)`…)
