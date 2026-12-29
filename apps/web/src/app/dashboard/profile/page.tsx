@@ -706,7 +706,7 @@ export default function ProfilePage() {
           const fn   = `qrowg-activite-${slug}-${ts}.json`
           downloadBlob(JSON.stringify(data, null, 2), fn, "application/json")
           setJobStatus(jobId, "done", fn)
-          setExportHistory(h => [{ date:new Date().toISOString(), label:"Activite", format:"JSON" }, ...h].slice(0,10))
+          setExportHistory(h => [{ date:new Date().toISOString(), label:"Activité", format:"JSON" }, ...h].slice(0,10))
           break
         }
       }
@@ -1078,7 +1078,7 @@ export default function ProfilePage() {
                     {usernameMsg}
                   </p>
                 )}
-                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>3-30 caracteres -- lettres, chiffres, _ et -</p>
+                <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>De 3 à 30 caractères : lettres, chiffres, _ et -</p>
               </div>
 
               {/* URL publique */}
@@ -1136,7 +1136,7 @@ export default function ProfilePage() {
 
           {/* 2. ACTIVITE RECENTE */}
           {ptab === "identite" && (
-          <SectionCard title="Activite recente" icon={Clock} color="var(--accent)"
+          <SectionCard title="Activité récente" icon={Clock} color="var(--accent)"
             action={
               <a href="/dashboard/analytics" style={{ color:MUTED, fontSize:11, display:"flex", alignItems:"center", gap:3, textDecoration:"none" }}>
                 Tout voir <ChevronRight size={12}/>
@@ -1193,10 +1193,10 @@ export default function ProfilePage() {
                     /* Empty state */
                     <div style={{ textAlign:"center" as const, padding:"24px 0" }}>
                       <Clock size={28} color={MUTED} style={{ marginBottom:10 }}/>
-                      <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune activite</p>
+                      <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune activité</p>
                       <p style={{ color:MUTED, fontSize:11, margin:0, lineHeight:1.5 }}>
                         {activityFilter === "all"
-                          ? "Vos actions apparaitront ici au fur et a mesure"
+                          ? "Vos actions apparaîtront ici au fur et à mesure."
                           : "Aucun événement de ce type"}
                       </p>
                     </div>

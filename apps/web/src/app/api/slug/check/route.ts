@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ status: "invalid", reason: "Adresse vide." })
   }
   if (!/^[a-z0-9_-]{2,60}$/.test(slug)) {
-    return NextResponse.json({ status: "invalid", reason: "2-60 caracteres, lettres minuscules, chiffres et tirets." })
+    return NextResponse.json({ status: "invalid", reason: "De 2 à 60 caractères : lettres minuscules, chiffres et tirets." })
   }
   if (adresseReservee(slug)) {
     return NextResponse.json({ status: "reserved", reason: "Cette adresse est réservée." })

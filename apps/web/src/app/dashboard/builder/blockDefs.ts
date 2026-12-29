@@ -2434,7 +2434,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     defaultContent: { status: "available", cta_label: "Prendre contact" },
     fields: [
       { key: "status", label: "Statut", type: "select", options: ["available", "busy", "closed"] },
-      { key: "available_from", label: "Disponible a partir de", type: "text", placeholder: "Janvier 2025" },
+      { key: "available_from", label: "Disponible à partir de", type: "text", placeholder: "Janvier 2027" },
       { key: "message", label: "Message", type: "text", placeholder: "Ouvert aux missions freelance", suggestions: ["Ouvert aux nouvelles missions", "Disponible cette semaine", "Complet ce mois-ci", "Réponse en moins de 24 heures"] },
       { key: "cta_label", label: "Bouton", type: "text", placeholder: "Prendre contact" },
       { key: "cta_url", label: "Lien", type: "url", placeholder: "https://calendly.com/..." },
