@@ -72,7 +72,7 @@ export function RsvpPublic({ block, pageId, TEXT, MUTED, nomCommerce, apercu = f
 }
 
 // ── Inscription événement public (enregistrée en base) ───────────────────────
-export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, nomCommerce, apercu = false, champ = CHAMP_SOMBRE }: { block: Block; pageId: string; TEXT: string; MUTED: string; ownerEmail?: string; nomCommerce?: string | null; apercu?: boolean; champ?: CouleursDeChamp }) {
+export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, nomCommerce, apercu = false, champ = CHAMP_SOMBRE, accent = "#C9A84C", encre = "#0A0A0A" }: { block: Block; pageId: string; TEXT: string; MUTED: string; ownerEmail?: string; nomCommerce?: string | null; apercu?: boolean; champ?: CouleursDeChamp; accent?: string; encre?: string }) {
   const c = block.content
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -97,12 +97,12 @@ export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, no
     const data: Record<string, any> = { nom: name, email }
     if (demande("phone")) data.telephone = phone
     if (demande("company")) data.societe = company
-    const ok = await submitLead({ pageId, blockId: block.id, type: "register", name, email, phone: demande("phone") ? phone : undefined, message: `Inscription: ${c.title || "événement"}`, data })
+    const ok = await submitLead({ pageId, blockId: block.id, type: "register", name, email, phone: demande("phone") ? phone : undefined, message: `Inscription : ${c.title || "événement"}`, data })
     if (ok) { setStatus("enregistre"); return }
     // Repli mailto : un brouillon ouvert n'est pas une inscription enregistrée.
     if (ownerEmail) {
       const body = encodeURIComponent(Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n"))
-      const brouillon = lienEmail(ownerEmail, { sujet: `Inscription: ${c.title || "événement"}`, corps: decodeURIComponent(body) })
+      const brouillon = lienEmail(ownerEmail, { sujet: `Inscription : ${c.title || "événement"}`, corps: decodeURIComponent(body) })
       if (!brouillon) { setStatus("error"); return }
       window.location.href = brouillon
       setStatus("courrier")
@@ -122,7 +122,7 @@ export function EventRegisterPublic({ block, pageId, TEXT, MUTED, ownerEmail, no
         {demande("phone") && <input placeholder={libelle("phone")} aria-label={libelle("phone")} type="tel" inputMode="tel" autoComplete="tel" maxLength={limite("leadTelephone")} value={phone} readOnly={apercu} onChange={e => setPhone(e.target.value)} style={inputStyle} />}
         {demande("company") && <input placeholder={libelle("company")} aria-label={libelle("company")} autoComplete="organization" maxLength={limite("champDeFormulaire")} value={company} readOnly={apercu} onChange={e => setCompany(e.target.value)} style={inputStyle} />}
         {email.trim() && !emailOk && <p style={{ color: "#F59E0B", fontSize: 12, margin: 0 }}>Adresse e-mail invalide.</p>}
-        <button onClick={submit} disabled={!canSubmit} style={{ background: "linear-gradient(90deg,#EC4899,#F472B6)", borderRadius: 10, padding: "13px", minHeight: 44, textAlign: "center", fontSize: 14, fontWeight: 700, color: "#fff", border: "none", cursor: canSubmit ? "pointer" : "not-allowed", opacity: canSubmit ? 1 : 0.55 }}>{status === "sending" ? "Envoi…" : (c.button_label || "Je m'inscris")}</button>
+        <button onClick={submit} disabled={!canSubmit} style={{ background: accent, borderRadius: 10, padding: "13px", minHeight: 44, textAlign: "center", fontSize: 14, fontWeight: 700, color: encre, border: "none", cursor: canSubmit ? "pointer" : "not-allowed", opacity: canSubmit ? 1 : 0.55 }}>{status === "sending" ? "Envoi…" : (c.button_label || "Je m'inscris")}</button>
         <p style={{ color: MUTED, fontSize: 13, margin: "2px 0 0", lineHeight: 1.5 }}>{mentionDestinataire(nomCommerce)}</p>
       </div>
     </div>

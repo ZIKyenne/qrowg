@@ -21,7 +21,7 @@ import { useIsMobile } from "@/lib/useIsMobile"
 
 const A5 = { l: 148, h: 210 }
 const OR = "#B08A2E", NOIR = "#111111", GRIS = "#555555"
-// v694 : l'or du décor (3,2:1 sur blanc) ne porte pas de texte ; le sur-titre prend un or foncé à 4,9:1.
+// v694 : l'or du décor (3,2:1 sur blanc) ne porte pas de texte (le sur-titre est parti en v1006).
 
 function QR({ valeur, mm }: { valeur: string; mm: number }) {
   const ref = useRef<HTMLDivElement>(null)

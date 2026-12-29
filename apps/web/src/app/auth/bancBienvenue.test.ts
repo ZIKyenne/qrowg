@@ -125,7 +125,7 @@ beforeEach(() => {
 describe("la bienvenue part une fois, et à tout nouvel inscrit", () => {
   it("inscription sans confirmation : l'action l'envoie, à la bonne adresse", async () => {
     await inscrire()
-    expect(banc.envois.map(e => [e.to, e.sujet])).toEqual([["neuf@exemple.fr", "Bienvenue sur QRowg !"]])
+    expect(banc.envois.map(e => [e.to, e.sujet])).toEqual([["neuf@exemple.fr", "Bienvenue sur QRowg"]])
     expect(banc.redirige).toBe("/dashboard/onboarding")
   })
 

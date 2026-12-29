@@ -178,7 +178,10 @@ const PLAFONDS: Record<Zone, number> = {
   // (vague 4, point 4) a emporté cinq boutons écrits à la main.
   // 13 au lot 2 du rendu unique : le bouton du cadeau passe par SmartCta.
   // 11 au lot 5 : les liens des actions externes passent par SmartCta.
-  "page publiée": 11,
+  // 12 en v1003 : les tuiles du menu « Partager » ont perdu leur rond-émoji (🟢 🔵) ;
+  // il ne leur reste que le libellé, et le balayage les compte désormais. Même rendu
+  // aux couleurs du thème du commerçant — pas un retour de bouton « produit ».
+  "page publiée": 12,
   dashboard: 0,
   composants: 1,
   "banc d'essai": 1,

@@ -554,7 +554,7 @@ export default function ProfilePage() {
     const msg = `J'utilise QRowg pour ma page et mes QR codes. Tu peux créer la tienne gratuitement : ${referralLink}`
     const urls: Record<string, string> = {
       whatsapp:  lienPartageWhatsApp(msg),
-      email:     lienPartageEmail("QRowg, pour ta page et tes QR codes", msg),
+      email:     lienPartageEmail("Une page et des QR codes avec QRowg", msg),
       twitter:   `https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}`,
       linkedin:  `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralLink)}`,
     }

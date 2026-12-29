@@ -10,6 +10,7 @@
 import type { ReactNode } from "react"
 import { contactFormFields, reservationFormFields, quoteFormFields, bookingRequestFields, telephoneDirect } from "@/lib/leadForms"
 import { telLink } from "../../types"
+import { encreSur } from "../../couleurLisible"
 import { LeadFormPublic, EventRegisterPublic, RsvpPublic } from "./FormulairesEnLigne"
 import { editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../renderTypes"
 
@@ -31,15 +32,15 @@ function commun(c: Record<string, any>, x: Contexte) {
 
 const contact: Rendu = (c, x) => (
   <LeadFormPublic {...commun(c, x)} leadType="contact" title={c.title || "Contact"} fields={contactFormFields(c)} button={c.button_label || "Envoyer"}
-    accent={`linear-gradient(90deg,${x.u.G},${x.u.G}cc)`} buttonTextColor="#080808" subject="Nouveau message de contact" />
+    accent={x.u.G} buttonTextColor={encreSur(x.u.G)} subject="Nouveau message de contact" />
 )
 const devis: Rendu = (c, x) => (
   <LeadFormPublic {...commun(c, x)} leadType="quote" title={c.title || "Demander un devis"} description={c.description} fields={quoteFormFields(c)} button={c.button_label || "Envoyer ma demande"}
-    accent={`linear-gradient(90deg,${x.u.G},${x.u.G}cc)`} buttonTextColor="#080808" subject="Demande de devis" />
+    accent={x.u.G} buttonTextColor={encreSur(x.u.G)} subject="Demande de devis" />
 )
 const evenement: Rendu = (c, x) => (
   <LeadFormPublic {...commun(c, x)} leadType="booking" title={c.title || "Réserver pour un événement"} description={c.description} fields={bookingRequestFields(c)} button={c.button_label || "Envoyer ma demande"}
-    accent="linear-gradient(90deg,#9146FF,#7B3FCC)" subject="Demande de réservation événement" />
+    accent={x.u.G} buttonTextColor={encreSur(x.u.G)} subject="Demande de réservation événement" />
 )
 // Le « Téléphone direct » du panneau : un restaurant qui le renseigne veut
 // qu'on l'appelle (vague 23). En ligne c'est un lien ; dans l'aperçu, un texte.
@@ -50,7 +51,7 @@ const reservation: Rendu = (c, x) => {
   return (
     <>
       <LeadFormPublic {...commun(c, x)} leadType="reservation" title={c.title || "Réserver"} fields={reservationFormFields(c)} button={c.button_label || "Réserver"}
-        accent="linear-gradient(90deg,#EF4444,#dc2626)" subject={`Réservation: ${c.title || ""}`} />
+        accent={x.u.G} buttonTextColor={encreSur(x.u.G)} subject={`Réservation : ${c.title || ""}`} />
       {appel && (
         <p style={{ textAlign: "center", margin: "8px 0 0", fontSize: 13 }}>
           {x.apercu
@@ -61,7 +62,7 @@ const reservation: Rendu = (c, x) => {
     </>
   )
 }
-const inscription: Rendu = (c, x) => <EventRegisterPublic {...commun(c, x)} />
+const inscription: Rendu = (c, x) => <EventRegisterPublic {...commun(c, x)} accent={x.u.G} encre={encreSur(x.u.G)} />
 const rsvp: Rendu = (c, x) => { const { champ: _champ, ownerEmail: _o, ...reste } = commun(c, x); return <RsvpPublic {...reste} /> }
 
 function adapter(rendu: Rendu) {

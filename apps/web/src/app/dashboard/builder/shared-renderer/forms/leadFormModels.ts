@@ -50,7 +50,7 @@ export function reservationFormModel(content: C): SharedLeadFormModel {
   // Champs VISITEUR. Le réglage `phone` du panneau est un AUTRE numéro — celui du
   // commerce, que le visiteur peut appeler ; il est rendu à part depuis la vague 23.
   const fields = depuis(reservationFormFields(c))
-  return { kind: "fields", visible: true, blockType: "reservation_form", leadType: "reservation", title: c.title || "Réserver", fields, submitLabel: c.button_label || "Réserver", successMessage: "Demande envoyée, merci !", subject: `Réservation: ${c.title || ""}` }
+  return { kind: "fields", visible: true, blockType: "reservation_form", leadType: "reservation", title: c.title || "Réserver", fields, submitLabel: c.button_label || "Réserver", successMessage: "Demande envoyée, merci !", subject: `Réservation : ${c.title || ""}` }
 }
 
 export function bookingRequestFormModel(content: C): SharedLeadFormModel {
@@ -63,7 +63,7 @@ export function registerFormModel(content: C): SharedLeadFormModel {
   const c = content || {}
   // EventRegisterPublic : prénom&nom + email requis, téléphone/société conditionnels.
   const fields = depuis(registerFormFields(c))
-  return { kind: "fields", visible: true, blockType: "event_register", leadType: "register", title: c.title || "S'inscrire gratuitement", description: c.description || undefined, fields, submitLabel: c.button_label || "Je m'inscris", successMessage: "Inscription enregistrée, merci !", subject: `Inscription: ${c.title || "événement"}` }
+  return { kind: "fields", visible: true, blockType: "event_register", leadType: "register", title: c.title || "S'inscrire gratuitement", description: c.description || undefined, fields, submitLabel: c.button_label || "Je m'inscris", successMessage: "Inscription enregistrée, merci !", subject: `Inscription : ${c.title || "événement"}` }
 }
 
 export function rsvpFormModel(content: C): SharedRsvpModel {

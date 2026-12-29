@@ -88,7 +88,7 @@ describe("la logique d'envoi est celle de la production, intacte", () => {
     for (const ligne of [
       'if (hp) { setStatus("enregistre"); return } // honeypot rempli = bot',
       "const ok = await submitLead({ pageId, blockId: block.id, type: leadType, name: vals.name, email: vals.email, phone: vals.phone, message: vals.message || vals.project || subject, data })",
-      'const ok = await submitLead({ pageId, blockId: block.id, type: "register", name, email, phone: demande("phone") ? phone : undefined, message: `Inscription: ${c.title || "événement"}`, data })',
+      'const ok = await submitLead({ pageId, blockId: block.id, type: "register", name, email, phone: demande("phone") ? phone : undefined, message: `Inscription : ${c.title || "événement"}`, data })',
       'const ok = await submitLead({ pageId, blockId: block.id, type: "rsvp", message: val, data: { question: c.title || "RSVP", reponse: val } })',
       "const dest = adresseEmailValide((block.content as any)?.email_dest) || ownerEmail",
       "const required = fields.slice(0, 2).map(f => f.key)",

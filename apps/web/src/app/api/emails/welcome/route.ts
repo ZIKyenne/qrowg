@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
     const { data, error } = await resend.emails.send({
       from: EMAIL_FROM,
       to: email,
-      subject: "Bienvenue sur QRowg !",
+      subject: "Bienvenue sur QRowg",
       html,
       text: texteDeLEmail(html),
     // Deux chemins l'envoient (l'action d'inscription, le retour de lien ou de

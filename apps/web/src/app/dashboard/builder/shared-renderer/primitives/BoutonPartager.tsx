@@ -59,7 +59,7 @@ export function BoutonPartager({ u, style, contenu, barreEnHaut = false }: { u: 
           <div role="menu" style={{ position: "fixed", ...(barreEnHaut ? { top: 78 } : { bottom: "calc(78px + env(safe-area-inset-bottom))" }), left: "50%", transform: "translateX(-50%)", zIndex: 71, maxWidth: "calc(100vw - 24px)", boxSizing: "border-box", background: u.SURFACE, border: `1px solid ${u.LINE}`, borderRadius: 14, padding: 10, boxShadow: "0 12px 40px rgba(0,0,0,0.6)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6, width: 252 }}>
             {shareLinks(url(), titre()).map(t => (
               <a key={t.key} role="menuitem" href={t.href} target="_blank" rel="noopener noreferrer" onClick={() => { setOuvert(false); trace(`share:${t.key}`) }}
-                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "11px 4px", borderRadius: 9, textDecoration: "none", background: u.FILL }}>
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "8px 4px", borderRadius: 9, textDecoration: "none", background: u.FILL }}>
                 <span style={{ color: u.TEXT, fontSize: 11, fontWeight: 600, fontFamily: u.FONT_B }}>{t.label}</span>
               </a>
             ))}

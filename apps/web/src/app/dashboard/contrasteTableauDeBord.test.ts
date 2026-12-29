@@ -20,10 +20,14 @@ describe("contraste du tableau de bord (relevé v693)", () => {
     expect(lire("onboarding/OnboardingClient.tsx")).not.toContain('color: "#6E685E"')
   })
 
-  it("fiche A5 du kit (v694) : le sur-titre est en or foncé, l'or clair reste au décor", () => {
+  it("fiche A5 du kit : plus de sur-titre (v1006), l'or clair reste au décor", () => {
     const src = lire("kit/KitClient.tsx")
-    expect(src).toContain('color: OR_TEXTE }}>Bars & restaurants')
-    expect(src).toContain('const OR_TEXTE = "#8C6C22"')
+    expect(src).not.toContain('textTransform: "uppercase"')
+    expect(src).not.toContain("OR_TEXTE")
+    // L'or clair (3,2:1 sur blanc) ne porte qu'un point décoratif, jamais une phrase.
+    const enOr = [...src.matchAll(/color: OR \}\}>([^<]*)</g)].map(m => m[1])
+    expect(enOr.length).toBeGreaterThan(0)
+    expect(enOr.filter(t => !/^[.●]$/.test(t))).toEqual([])
   })
 
   it("réglages de bloc : le mode inactif est lu en --muted", () => {
