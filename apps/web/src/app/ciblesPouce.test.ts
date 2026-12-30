@@ -226,7 +226,6 @@ export function contradictions() {
  */
 const DEROGATIONS: Record<string, string> = {
   ".da-btn-icon": "bouton-icône dense, double une action libellée ailleurs (≥ 24 px, WCAG 2.5.8)",
-  ".da-btn-icon--lg": "idem, taille intermédiaire",
 }
 
 describe("le plancher du pouce est dit une seule fois, et rien ne le contredit", () => {

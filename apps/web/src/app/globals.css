@@ -628,7 +628,6 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-btn-link:hover { color:var(--gold-light); }
 /* Bouton icône — variantes : taille + DANGER (Supprimer = seule action rouge du site :
    gris au repos, ne rougit qu'au survol) */
-.da-btn-icon--lg { width:40px; height:40px; border-radius:12px; }
 .da-btn-icon:hover .da-ic-edit { transform:rotate(-12deg) scale(1.08); }
 .da-btn-icon--danger { border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.02); color:rgba(239,233,223,.45); }
 .da-btn-icon--danger:hover { border-color:rgba(224,107,95,.5); color:#e06b5f; background:rgba(224,107,95,.12); }

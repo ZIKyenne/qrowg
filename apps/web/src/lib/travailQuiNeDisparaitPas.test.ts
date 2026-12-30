@@ -157,7 +157,9 @@ describe("garde de classe : un atelier ne perd pas le travail en silence", () =>
 
   it("le balayage voit bien les ateliers — sinon il ne prouve rien", () => {
     const tous = ateliers()
-    expect(tous.length, "des écrans de composition dans le produit").toBeGreaterThan(6)
+    // 6 depuis v1349 : le profil (7 réglages) passe sous le seuil en perdant un champ de
+    // fichier EN DOUBLE (deux <input ref={fileRef}>) ; il reste gardé nommément plus bas.
+    expect(tous.length, "des écrans de composition dans le produit").toBeGreaterThan(5)
     expect(tous[0].reglages, "et le plus gros en compte beaucoup").toBeGreaterThan(30)
     expect(tous.filter(a => a.retient).length, "et presque tous retiennent maintenant").toBeGreaterThan(5)
     // Le seuil ne doit pas être monté si haut qu'il ne garde plus personne.

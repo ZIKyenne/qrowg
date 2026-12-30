@@ -20,7 +20,7 @@ import {
   Copy, Check, Gift, TrendingUp, Users,
   QrCode, Eye, Crown, Camera, Save, ExternalLink,
   Shield, Key, Bell, Globe, Trash2, Download, User,
-  ChevronRight, Lock, LogOut, AlertTriangle, Plus, X,
+  ChevronRight, Lock, AlertTriangle, Plus, X,
   RotateCcw, Activity, CreditCard, Code, Settings, CheckCircle,
   Link, Link2, ImageOff, Crop, UserCheck,
   UserX, Clock, Filter, Calendar, ScanLine,
@@ -718,12 +718,6 @@ export default function ProfilePage() {
   // Compat ancien export
   async function exportData() { runExport("full") }
 
-  async function signOut() {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    window.location.href = "/auth/login"
-  }
-
   // -- Donnees calculees --------------------------------------------------------
   // -- Stats calculees ------------------------------------------------------
   const totalPages     = allPages.length
@@ -790,25 +784,14 @@ export default function ProfilePage() {
       {/* Notifications : toast global unifié (voir components/Toast). */}
 
       {/* ====================== HERO — centre de contrôle ====================== */}
-      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "30px var(--qd-gouttiere) 20px" }}>
+      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 20px" }}>
         {/* 9 septembre : plus de halos flous animés derrière le héros — aplat --bg. */}
         <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
 
           {/* Ligne 1 : avatar + identite compacte (avatar aligne en haut, pas de vide) */}
           <div className="hero-in" style={{ display: "flex", alignItems: "flex-start", gap: 13, marginBottom: 12 }}>
-            <div style={{ position: "relative", flexShrink: 0 }}>
-              <div style={{ width: 62, height: 62, borderRadius: "50%", background: profile?.avatar_url ? "transparent" : "var(--surface-2)", border: "1px solid var(--line-strong)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {profile?.avatar_url
-                  ? <Vignette src={profile.avatar_url} alt="" sizes="96px" style={{ width: "100%", height: "100%", objectFit: "cover" }}/>
-                  : (form.full_name || profile?.email)
-                    ? <span style={{ fontSize: 24, fontWeight: 650, color: "var(--ink)" }}>{(form.full_name || profile?.email || "")[0]?.toUpperCase()}</span>
-                    : <User size={24} color="var(--muted)" aria-hidden="true" />}
-              </div>
-              {/* 30 déc. : plus d'appareil photo ici — la carte Identité, juste dessous, est le
-                  seul chemin vers la photo (deux appareils l'un au-dessus de l'autre). */}
-              <input ref={fileRef} type="file" aria-label="Choisir une photo" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) handleAvatarFile(f); e.target.value="" }}/>
-            </div>
-
+            {/* v1349 : plus de photo ici — la carte « Photo et nom », juste dessous, la montre
+                et la change ; deux photos l'une au-dessus de l'autre disaient deux fois la même chose. */}
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
                 <h1 style={{ fontSize: 24, color: "var(--ink)", fontWeight: 650, margin: 0, lineHeight: 1.25, letterSpacing: "-.01em" }}>
@@ -830,9 +813,7 @@ export default function ProfilePage() {
                 {[profile?.email, form.username ? `@${form.username}` : "", memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"].filter(Boolean).join(" · ")}
               </p>
             </div>
-            <button onClick={signOut} title="Se déconnecter" aria-label="Se déconnecter" className="da-btn-icon da-btn-icon--lg" style={{ flexShrink: 0 }}>
-              <LogOut size={16}/>
-            </button>
+            {/* v1349 : « Se déconnecter » vit dans le menu du compte (en haut à droite), un seul endroit. */}
           </div>
 
           {/* Ligne 2 : actions sur une seule ligne, pleine largeur */}
@@ -917,9 +898,9 @@ export default function ProfilePage() {
                 </div>
                 {/* Infos preview + actions */}
                 <div style={{ flex:1, minWidth:0 }}>
-                  <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:"0 0 2px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
-                    {form.full_name || "Sans nom"}
-                  </p>
+                  {form.full_name && <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:"0 0 2px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
+                    {form.full_name}
+                  </p>}
                   {form.username && (
                     <p style={{ color:"var(--muted)", fontSize:12, margin:"0 0 8px", fontFamily:"monospace" }}>@{form.username}</p>
                   )}
