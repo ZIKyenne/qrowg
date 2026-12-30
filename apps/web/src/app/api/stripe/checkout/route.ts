@@ -61,11 +61,11 @@ export async function POST(req: NextRequest) {
       if (planConnu) {
         console.error("[stripe] tarif non configuré pour le plan", plan, "— vérifier NEXT_PUBLIC_STRIPE_*_PRICE_ID")
         return NextResponse.json(
-          { error: "Ce plan n'est pas encore disponible à la souscription. Écrivez-nous, on s'en occupe tout de suite." },
+          { error: "Cette formule n'est pas encore disponible à la souscription. Écrivez-nous, on s'en occupe tout de suite." },
           { status: 503 },
         )
       }
-      return NextResponse.json({ error: "Plan invalide" }, { status: 400 })
+      return NextResponse.json({ error: "Formule inconnue" }, { status: 400 })
     }
     const billing = annual ? "annual" : "monthly"
 

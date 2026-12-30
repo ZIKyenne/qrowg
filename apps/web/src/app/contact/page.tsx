@@ -78,11 +78,11 @@ const SUBJECTS = [
 const FAQ = [
   {
     q: "Puis-je utiliser QRowg gratuitement ?",
-    a: `Oui. Le plan ${PLANS.free.label} met ${PLANS.free.limits.pages} page en ligne pendant ${DUREE_ESSAI_JOURS} jours à partir de sa première publication, avec des vues illimitées ; ensuite la page se met en pause jusqu'au choix d'une formule. Les QR vers un lien restent gratuits sans limite de durée — dont ${PLANS.free.limits.dyn} modifiable après impression — et aucune carte bancaire n'est demandée.`,
+    a: `Oui. Sans payer, vous mettez ${PLANS.free.limits.pages} page en ligne pendant ${DUREE_ESSAI_JOURS} jours à partir de sa première publication, avec des vues illimitées ; ensuite la page se met en pause jusqu'au choix d'une formule. Les QR vers un lien restent gratuits sans limite de durée — dont ${PLANS.free.limits.dyn} modifiable après impression — et aucune carte bancaire n'est demandée.`,
   },
   {
     q: "Puis-je connecter mon propre domaine ?",
-    a: `Oui, dès le plan ${PLANS.pro.label} : votre domaine ou sous-domaine (carte.votresite.fr) mène directement à votre page, en quelques clics.`,
+    a: `Oui, dès la formule ${PLANS.pro.label} : votre domaine ou sous-domaine (carte.votresite.fr) mène directement à votre page, en quelques clics.`,
   },
   {
     q: "Puis-je modifier ma page après avoir imprimé le QR code ?",
