@@ -218,8 +218,9 @@ describe("Messages : le statut est un choix, pas trois boutons", () => {
     expect(l).not.toContain("inset 0 -2px 0") // v1330 : segment actif sur surface, sans filet doré
     expect(l).toContain("minHeight: 32, background: on ?")
   })
-  it("les filtres de type et de statut font 32 px", () => {
-    expect(l).toContain('borderRadius: 20, minHeight: 32, padding: "6px 14px"')
+  it("les filtres de type et de statut prennent la forme commune des filtres (v1387)", () => {
+    expect(l).toContain('className="msg-puce qd-filtre" aria-pressed={filter === t}')
+    expect(l).toContain('className="msg-puce qd-filtre" aria-pressed={statusFilter === s.key}')
     expect(l).not.toContain('Tous les statuts')
   })
 })

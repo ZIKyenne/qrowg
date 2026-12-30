@@ -196,25 +196,16 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
           <div className="msg-filtres" style={{ display: "flex", gap: 8, alignItems: "center", margin: "20px 0 16px", flexWrap: "wrap" }}>
             <div className="msg-rangee" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {types.map(t => (
-                <button key={t} className="msg-puce" onClick={() => setFilter(t)} style={{
-                  background: filter === t ? "var(--surface-2)" : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${filter === t ? "var(--line-strong)" : "rgba(255,255,255,0.08)"}`,
-                  borderRadius: 20, minHeight: 32, padding: "6px 14px", color: filter === t ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
-                }}>
-                  {t === "all" ? "Tous" : t === "unread" ? <>Non lus{unreadCount ? <> <span style={{ color: filter === t ? undefined : MUTED, opacity: 0.85, fontVariantNumeric: "tabular-nums" }}>{unreadCount}</span></> : null}</> : TYPE_LABELS[t] || t}
+                <button key={t} type="button" className="msg-puce qd-filtre" aria-pressed={filter === t} onClick={() => setFilter(t)}>
+                  {t === "all" ? "Tous" : t === "unread" ? <>Non lus{unreadCount ? <span className="qd-filtre__compte">{unreadCount}</span> : null}</> : TYPE_LABELS[t] || t}
                 </button>
               ))}
               {/* v974 : une seule rangée de filtres, au téléphone comme au bureau. */}
               <span aria-hidden style={{ width: 1, alignSelf: "stretch", margin: "6px 2px", background: "var(--line)", flexShrink: 0 }} />
               {STATUSES.map(s => (
-                <button key={s.key} className="msg-puce" aria-pressed={statusFilter === s.key}
-                  onClick={() => setStatusFilter(statusFilter === s.key ? "all" : s.key)} style={{
-                  display: "inline-flex", alignItems: "center", gap: 6,
-                  background: statusFilter === s.key ? "var(--surface-2)" : "transparent",
-                  border: `1px solid ${statusFilter === s.key ? "var(--line-strong)" : "var(--line)"}`,
-                  borderRadius: 20, padding: "6px 14px", color: statusFilter === s.key ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer",
-                }}>
-                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: s.color }} />{s.label}
+                <button key={s.key} type="button" className="msg-puce qd-filtre" aria-pressed={statusFilter === s.key}
+                  onClick={() => setStatusFilter(statusFilter === s.key ? "all" : s.key)}>
+                  <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: s.color }} />{s.label}
                 </button>
               ))}
             </div>

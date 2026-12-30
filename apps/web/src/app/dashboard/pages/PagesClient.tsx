@@ -113,11 +113,9 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
               ? { display: "grid", gap: 8, gridTemplateColumns: filtresVisibles.length > 3 ? "repeat(2, minmax(0, 1fr))" : `repeat(${filtresVisibles.length}, minmax(0, 1fr))`, width: "100%" }
               : { display: "flex", gap: 8, flexWrap: "wrap" }}>
               {filtresVisibles.map(f => (
-                <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
-                  style={{ minHeight: 44, padding: isMobile ? "0 8px" : "0 14px", flexShrink: 0, whiteSpace: "nowrap", borderRadius: 9, cursor: "pointer", fontSize: 13, fontWeight: filtre === f.cle ? 600 : 500,
-                    border: `1px solid ${filtre === f.cle ? "var(--line-strong)" : "transparent"}`,
-                    background: filtre === f.cle ? "var(--surface-2)" : "transparent", color: filtre === f.cle ? "var(--ink)" : MUTED }}>
-                  {f.libelle} <span style={{ color: MUTED, fontVariantNumeric: "tabular-nums" }}>{compte(f.cle)}</span>
+                <button key={f.cle} type="button" className="qd-filtre" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}
+                  style={isMobile ? { padding: "0 8px" } : undefined}>
+                  {f.libelle} <span className="qd-filtre__compte">{compte(f.cle)}</span>
                 </button>
               ))}
             </div>

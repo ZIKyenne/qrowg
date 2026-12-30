@@ -30,6 +30,7 @@ vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
 | La police est héritée (Inter). Pas de `fontFamily: "DM Sans"`. | idem |
 | Un écran du menu n'a pas de lien retour en accès direct. Le retour n'existe que si l'on vient d'un autre écran (voir `lib/retourDeQrLien.ts`). | revue |
 | Des sections dans un écran = la barre commune `Tabs` (`components/ui/Tabs`) : souligné doré, flèches du clavier, rôle `tablist`, nombre facultatif (`compte`). Pas de segmenté maison (Médias en avait un jusqu’à v1385). | `app/dashboard/modelesEtMedias.test.ts` |
+| Des filtres de liste = la classe `.qd-filtre` (+ `aria-pressed`, nombre dans `.qd-filtre__compte`) : choisi sur surface, les autres à plat. Pas de pilule maison. | `app/lisibiliteEtCibles.test.ts` |
 | Les boutons passent par `Button` ou `ButtonLink` (primary, secondary, ghost, danger). Un seul bouton doré par zone. | `components/ui/unSeulBouton.test.ts` |
 | Les champs passent par `.ui-input` / `.ui-textarea` / `.ui-select`. Un menu dans l'en-tête d'un panneau prend `.ui-select--compact` ; un menu court dans une ligne, `.ui-select--ajuste`. Jamais de `background:` en ligne sur un menu (le raccourci efface le chevron) : `backgroundColor`. | `components/ui/menuQuiSeReconnait.test.ts`, `champQuiNeZoomePas.test.ts` |
 | Une liste dans une carte : un trait entre deux lignes, pas sous la dernière. | revue |

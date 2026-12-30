@@ -1716,6 +1716,17 @@ img, video, canvas { max-width: 100%; }
    reflet posé sur l'or, le relief interne et le halo au survol. La couleur, la
    graisse et les micro-animations d'icône restent celles de la famille. */
 .qd-btn { border-radius: 9px; min-height: 44px; text-decoration: none; }
+/* v1387 — Un filtre de liste (Mes pages, Messages…) : UNE forme. Mes pages posait des
+   rectangles à plat, Messages des pilules cernées de 32 px, et les filtres de type de
+   Messages ne disaient pas lequel était choisi (pas d'aria-pressed). Choisi = surface
+   et bord encre ; les autres à plat. Le nombre suit, en gris. */
+.qd-filtre { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; flex-shrink: 0;
+  border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.qd-filtre:hover { color: var(--ink); }
+.qd-filtre[aria-pressed="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }
+.qd-filtre__compte { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 /* v1384 — Le bouton d'action d'un en-tête de page a UNE hauteur : 44 px, celle de
    l'accueil (.qd-btn) et du plancher du pouce. 38 (Médias, doré --sm) et 35
    (Messages, neutre --sm) se côtoyaient d'un onglet à l'autre, à la même place. */
