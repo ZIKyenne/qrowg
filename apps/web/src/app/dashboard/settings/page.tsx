@@ -345,7 +345,7 @@ export default function SettingsPage() {
             <div style={{ paddingTop: 14 }}>
               <Button variant="secondary" size="sm" onClick={saveNotifications} disabled={notifSaving}
                 leftIcon={notifSaved ? <Check size={12} /> : <Save size={12} />}>
-                {notifSaving ? "Enregistrement…" : notifSaved ? "Préférences enregistrées" : "Sauvegarder les préférences"}
+                {notifSaving ? "Enregistrement…" : notifSaved ? "Préférences enregistrées" : "Enregistrer les préférences"}
               </Button>
               {notifError && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", fontSize: 13, margin: "10px 0 0", lineHeight: 1.5 }}>{notifError}</p>}
             </div>
