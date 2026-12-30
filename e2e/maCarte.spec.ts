@@ -38,8 +38,8 @@ test.describe("Ma carte", () => {
 
   test("mode Prix : « 11 » devient « 11 € », enregistré à la validation", async ({ page }, info) => {
     await page.goto("/e2e-harness/ma-carte")
-    await page.getByRole("button", { name: "Prix", exact: true }).click()
-    await expect(page.getByRole("button", { name: "Prix", exact: true })).toHaveAttribute("aria-pressed", "true")
+    await page.getByRole("tab", { name: "Prix", exact: true }).click()
+    await expect(page.getByRole("tab", { name: "Prix", exact: true })).toHaveAttribute("aria-selected", "true")
     const champ = page.getByRole("textbox", { name: "Prix de Mojito (démo)" })
     await expect(champ).toHaveValue("9 €")
     await expect(champ).toHaveAttribute("inputmode", "decimal")
@@ -48,13 +48,13 @@ test.describe("Ma carte", () => {
     await expect(champ).toHaveValue("11 €")
     // De retour en Disponibilité, la ligne affiche le nouveau prix.
     await page.screenshot({ path: `test-results/ma-carte-prix-${info.project.name}.png`, fullPage: true })
-    await page.getByRole("button", { name: "Disponibilité" }).click()
+    await page.getByRole("tab", { name: "Disponibilité" }).click()
     await expect(page.getByRole("switch", { name: "Mojito (démo) en vente" })).toContainText("11 €")
   })
 
   test("mode Prix : un refus du serveur rétablit l'ancien prix", async ({ page }) => {
     await page.goto("/e2e-harness/ma-carte?refus=1")
-    await page.getByRole("button", { name: "Prix", exact: true }).click()
+    await page.getByRole("tab", { name: "Prix", exact: true }).click()
     const champ = page.getByRole("textbox", { name: "Prix de Mojito (démo)" })
     await champ.fill("12")
     await champ.press("Enter")
@@ -123,7 +123,7 @@ test.describe("Ma carte", () => {
     expect(noms[1]).toMatch(/^Spritz \(démo\)/)
 
     // Le Spritz était épuisé : il revient épuisé.
-    await page.getByRole("button", { name: "Disponibilité" }).click()
+    await page.getByRole("tab", { name: "Disponibilité" }).click()
     await expect(page.getByRole("switch", { name: "Spritz (démo) en vente" })).toHaveAttribute("aria-checked", "false")
     // Le Mojito renommé reste en vente et garde son prix.
     await expect(page.getByRole("switch", { name: "Mojito classique (démo), Menthe fraîche en vente" })).toContainText("9 €")

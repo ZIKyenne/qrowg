@@ -15,7 +15,7 @@ test("Ma carte : épuiser un burger, changer le prix d'une pression, deux prix �
   // Ces cartes se composent dans l'éditeur : pas d'« Ajouter un produit » ici.
   await expect(burgers.getByRole("button", { name: /Ajouter un produit/ })).toHaveCount(0)
 
-  await page.getByRole("button", { name: "Prix", exact: true }).click()
+  await page.getByRole("tab", { name: "Prix", exact: true }).click()
   const bieres = page.getByRole("region", { name: "Vins · Bières" })
   const prix = bieres.getByLabel("Prix de Pression (démo)")
   await prix.fill("5,5")
@@ -26,7 +26,7 @@ test("Ma carte : épuiser un burger, changer le prix d'une pression, deux prix �
   await page.screenshot({ path: `test-results/autres-cartes-prix-${info.project.name}.png`, fullPage: true })
 
   // v1110 : l'onglet s'appelle « Textes » ; la rubrique composée dans l'éditeur y renvoie.
-  await page.getByRole("button", { name: "Textes", exact: true }).click()
+  await page.getByRole("tab", { name: "Textes", exact: true }).click()
   await expect(burgers.getByRole("link", { name: /dans l'éditeur/ })).toHaveAttribute("href", /\/dashboard\/builder\//)
 })
 

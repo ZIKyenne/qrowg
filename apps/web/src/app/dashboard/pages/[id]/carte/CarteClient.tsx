@@ -25,6 +25,7 @@ import { Search, Plus, Pencil, Trash2, Check } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
+import { Tabs } from "@/components/ui/Tabs"
 import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
@@ -249,14 +250,12 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
         </section>
       ) : (
         <>
-          {/* Deux gestes, deux modes : pas de bouton dans un bouton sur chaque ligne. */}
-          <div role="group" aria-label="Ce que je modifie" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(128px, 1fr))", gap: 8, padding: 4, margin: "0 0 12px", borderRadius: 12, background: "var(--surface-2)" }}>
-            {([["dispo", "Disponibilité"], ["prix", "Prix"], ["modifier", "Textes"], ["allergenes", "Allergènes"]] as [Mode, string][]).map(([m, l]) => (
-              <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
-                style={{ minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",
-                  background: mode === m ? "var(--surface)" : "transparent", color: mode === m ? "var(--ink)" : MUTED,
-                  boxShadow: mode === m ? "0 1px 3px rgba(0,0,0,.35)" : "none" }}>{l}</button>
-            ))}
+          {/* Deux gestes, deux modes : pas de bouton dans un bouton sur chaque ligne.
+              v1399 : les onglets communs (soulignement doré), comme Profil, Médias, Statistiques ;
+              la boîte à quatre cases était la seule de son espèce. */}
+          <div style={{ margin: "0 0 12px" }}>
+            <Tabs label="Ce que je modifie" value={mode} onChange={v => setMode(v as Mode)}
+              items={[{ id: "dispo", label: "Disponibilité" }, { id: "prix", label: "Prix" }, { id: "modifier", label: "Textes" }, { id: "allergenes", label: "Allergènes" }]} />
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}>

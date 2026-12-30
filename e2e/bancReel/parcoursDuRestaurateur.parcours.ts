@@ -66,7 +66,7 @@ test("s'inscrire, coller sa carte, publier, être scanné, changer un prix", asy
 
   await test.step("un prix changé dans Ma carte arrive chez le client sans republier", async () => {
     await page.goto(`/dashboard/pages/${idPage}/carte`)
-    await page.getByRole("button", { name: "Prix", exact: true }).click()
+    await page.getByRole("tab", { name: "Prix", exact: true }).click()
     const prix = page.getByLabel("Prix de Mojito")
     await prix.fill("11")
     await prix.press("Enter")

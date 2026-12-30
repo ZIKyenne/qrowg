@@ -18,8 +18,8 @@ describe("tableau de bord au pouce (relevé v695)", () => {
     expect(src).not.toMatch(/repeat\(3, minmax\(0, 1fr\)\)", gap: 6/)
   })
 
-  it("Ma carte : les quatre modes à 8 px", () => {
-    expect(lire("pages/[id]/carte/CarteClient.tsx")).toContain('minmax(128px, 1fr))", gap: 8, padding: 4')
+  it("Ma carte : les quatre modes sont les onglets communs (46 px, v1399)", () => {
+    expect(lire("pages/[id]/carte/CarteClient.tsx")).toContain('<Tabs label="Ce que je modifie" value={mode}')
   })
 
   it("recadrage : formats à 8 px, curseur de zoom de 44 px", () => {

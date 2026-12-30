@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test"
 
 test("Ma carte : renseigner les allergènes d'un cocktail, puis « aucun » pour un autre", async ({ page }, info) => {
   await page.goto("/e2e-harness/ma-carte")
-  await page.getByRole("button", { name: "Allergènes", exact: true }).click()
+  await page.getByRole("tab", { name: "Allergènes", exact: true }).click()
   await expect(page.getByText(/^\d+ produits sans allergènes renseignés$/)).toBeVisible()
   const avant = Number((await page.getByText(/^\d+ produits sans allergènes renseignés$/).textContent())!.split(" ")[0])
 
