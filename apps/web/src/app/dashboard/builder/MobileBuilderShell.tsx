@@ -7,7 +7,7 @@
 // arrière. Rendu derrière BUILDER_REDESIGN ou dans le harness. Ne duplique aucune logique métier.
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
-import { Pencil, Lock, EyeOff } from "lucide-react"
+import { Pencil, Lock, EyeOff, ArrowUp, ArrowDown } from "lucide-react"
 import { useEffect, useMemo, useState, useCallback, type ReactNode } from "react"
 import { BUILDER_UI } from "./builderUi"
 import {
@@ -232,8 +232,8 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
                       {b.locked && <span aria-label="Verrouillé" style={{ display: "inline-flex" }}><Lock size={12} aria-hidden="true" /></span>}
                       {!b.visible && <span aria-label="Masqué" style={{ display: "inline-flex" }}><EyeOff size={12} aria-hidden="true" /></span>}
                     </button>
-                    <button type="button" aria-label="Monter" disabled={idx === 0 || !!b.locked} onClick={() => p.onMove(b.id, -1)} style={miniBtn(idx === 0 || !!b.locked)}>↑</button>
-                    <button type="button" aria-label="Descendre" disabled={idx === p.blocks.length - 1 || !!b.locked} onClick={() => p.onMove(b.id, 1)} style={miniBtn(idx === p.blocks.length - 1 || !!b.locked)}>↓</button>
+                    <button type="button" aria-label="Monter" disabled={idx === 0 || !!b.locked} onClick={() => p.onMove(b.id, -1)} style={miniBtn(idx === 0 || !!b.locked)}><ArrowUp size={15} aria-hidden="true" /></button>
+                    <button type="button" aria-label="Descendre" disabled={idx === p.blocks.length - 1 || !!b.locked} onClick={() => p.onMove(b.id, 1)} style={miniBtn(idx === p.blocks.length - 1 || !!b.locked)}><ArrowDown size={15} aria-hidden="true" /></button>
                   </div>
                 )
               })}
