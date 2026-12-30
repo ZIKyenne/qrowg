@@ -456,7 +456,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           {occupeId === q.id ? <span className="mo-spin ui-btn__spin" aria-hidden /> : <MoreVertical size={17} />}
         </button>
         {ouvert && !auDoigt && (
-          <div role="menu" onClick={e => e.stopPropagation()} style={{ position: "fixed", ...menuPos, overflowY: "auto", boxSizing: "border-box", zIndex: 120, padding: 5, background: "#1A1710", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 12, boxShadow: "0 12px 36px rgba(0,0,0,0.7)" }}>
+          <div role="menu" onClick={e => e.stopPropagation()} style={{ position: "fixed", ...menuPos, overflowY: "auto", boxSizing: "border-box", zIndex: 120, padding: 5, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 12, boxShadow: "0 12px 36px rgba(0,0,0,0.7)" }}>
             {entreesDuMenu(q).map((e, i, tout) => (
               <span key={e.libelle} style={{ display: "contents" }}>
                 {e.geste && i > 0 && !tout[i - 1].geste && <div aria-hidden="true" style={{ height: 1, background: LINE, margin: "4px 6px" }} />}
@@ -553,7 +553,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   </button>
                 )}
               </span>
-              <Link href="/dashboard/templates" title="Nouveau QR" aria-label="Nouveau QR" className="qz-cible" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 8, background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`, color: G }}><Plus size={15} /></Link>
+              <Link href="/dashboard/templates" title="Nouveau QR" aria-label="Nouveau QR" className="qz-cible" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 8, background: "transparent", border: "1px solid var(--line-strong)", color: "var(--ink)" }}><Plus size={15} /></Link>
             </div>
             {/* v895 : recherche à partir de 7 QR (ou si elle sert déjà). */}{(search || qrCodes.length > 6) && <div style={{ position: "relative" }}>
               <Search size={13} color={FAINT} style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
@@ -563,7 +563,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             {list.map(q => {
               const on = q.id === activeId
               return (
-                <div key={q.id} className="qz-row" style={{ display: "flex", alignItems: "center", gap: 2, marginBottom: 3, borderRadius: 10, background: on ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "transparent", border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "transparent"}` }}>
+                <div key={q.id} className="qz-row" style={{ display: "flex", alignItems: "center", gap: 2, marginBottom: 3, borderRadius: 10, background: on ? "var(--surface-2)" : "transparent", border: `1px solid ${on ? "var(--line-strong)" : "transparent"}` }}>
                 <button type="button" onClick={() => { setActiveId(q.id); setVue("qr"); setMenuId(null) }} style={{ flex: 1, minWidth: 0, alignSelf: "stretch", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "none", border: "none", borderRadius: 10, cursor: "pointer", textAlign: "left", color: "inherit" }}>
                   {/* Pastille légère (PAS de moteur QR par ligne — cf. perfs mobile). */}
                   <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: q.background_color || "#fff", border: `1px solid ${LINE}`, display: "flex", alignItems: "center", justifyContent: "center" }}><QrCode size={16} color={q.foreground_color || "var(--field)"} /></span>
@@ -646,7 +646,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   const on = presetActive(p)
                   const dotR = p.dotStyle === "dot" ? "50%" : p.dotStyle === "rounded" ? "34%" : "2px"
                   return (
-                    <button key={p.id} type="button" onClick={() => applyPreset(p)} className="qz-preset" title={p.label} style={{ position: "relative", padding: 8, borderRadius: 11, cursor: "pointer", background: p.bg, border: `2px solid ${on ? G : "transparent"}`, boxShadow: on ? `0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent)` : "none", opacity: locked ? 0.55 : 1 }}>
+                    <button key={p.id} type="button" onClick={() => applyPreset(p)} className="qz-preset" title={p.label} style={{ position: "relative", padding: 8, borderRadius: 11, cursor: "pointer", background: p.bg, border: `2px solid ${on ? "var(--ink)" : "transparent"}`, boxShadow: "none", opacity: locked ? 0.55 : 1 }}>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 2, width: 30, height: 30, margin: "0 auto" }}>
                         {Array.from({ length: 9 }).map((_, i) => <span key={i} style={{ background: [0, 2, 4, 6, 8, 3, 5].includes(i) ? p.fg : "transparent", borderRadius: dotR }} />)}
                       </div>
@@ -797,8 +797,8 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                     {TAILLES_PROPOSEES.map(t => (
                       <button key={t} type="button" aria-pressed={taillePx === t} onClick={() => setTaillePx(t)}
                         style={{ minHeight: 44, borderRadius: 10, cursor: "pointer", fontSize: 13, fontWeight: 700, fontVariantNumeric: "tabular-nums",
-                          background: taillePx === t ? "color-mix(in srgb, var(--accent) 14%, transparent)" : SURF,
-                          border: `1px solid ${taillePx === t ? G : LINE}`, color: taillePx === t ? INK : MUTED }}>
+                          background: taillePx === t ? "var(--surface-2)" : SURF,
+                          border: `1px solid ${taillePx === t ? "var(--ink)" : LINE}`, color: taillePx === t ? INK : MUTED }}>
                         {t} px
                       </button>
                     ))}
@@ -906,7 +906,7 @@ const secH: React.CSSProperties = { fontSize: 15, fontWeight: 700, color: INK, m
 const miniLabel: React.CSSProperties = { margin: "0 0 6px", fontSize: 11.5, fontWeight: 600, color: MUTED }
 const smallBtn: React.CSSProperties = { minHeight: 34, padding: "0 12px", borderRadius: 9, background: SURF, border: `1px solid ${LINE}`, color: INK, fontSize: 12, fontWeight: 600, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }
 function shapeBtn(on: boolean): React.CSSProperties {
-  return { width: 38, height: 38, borderRadius: 9, cursor: "pointer", fontSize: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", background: on ? "color-mix(in srgb, var(--accent) 16%, transparent)" : SURF, border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 45%, transparent)" : LINE}`, color: INK }
+  return { width: 38, height: 38, borderRadius: 9, cursor: "pointer", fontSize: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", background: on ? "var(--surface-2)" : SURF, border: `1px solid ${on ? "var(--ink)" : LINE}`, color: INK }
 }
 function Cadenas() {
   return <span aria-hidden="true" style={{ position: "absolute", top: -5, right: -5, display: "inline-flex", padding: 3, borderRadius: 4, background: "rgba(0,0,0,0.75)", color: INK }}><Lock size={10} strokeWidth={2} /></span>
