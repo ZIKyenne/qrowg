@@ -40,10 +40,10 @@ describe("cartes de modèles", () => {
     expect(src).not.toContain('className="dam-selbar-sec"')
     expect(src).not.toContain('className="dam-gloss"')
   })
-  it("les filtres actifs sont sur surface-2 avec un filet d'accent, pas en or plein", () => {
-    expect(css).toContain(".dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent)")
+  it("les filtres actifs sont sur surface-2, en encre (30 déc. : plus de filet ni de texte doré)", () => {
+    expect(css).toContain(".dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 40%, transparent); color:var(--ink)")
     expect(css).toContain(".dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }")
-    expect(css).toContain(".dat-chip.on .dat-chippill { background:var(--surface); color:var(--accent); }")
+    expect(css).toContain(".dat-chip.on .dat-chippill { background:var(--surface); color:var(--ink); }")
   })
 })
 

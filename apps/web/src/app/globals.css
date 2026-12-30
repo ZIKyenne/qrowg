@@ -578,8 +578,8 @@ details[open] > .studio-pli::before { transform: rotate(90deg); }
 
 /* Corrections DA §07 — famille de pills unique (compteur liste + bascule Archives) */
 .da-pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; min-height:32px; padding:4px 12px; font-size:11px; font-weight:600; letter-spacing:.02em; border:1px solid var(--line-strong); background:transparent; color:var(--muted); cursor:pointer; transition:border-color .2s ease, color .2s ease, background .2s ease; white-space:nowrap; }
-button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); }
-.da-pill.on { background:rgba(232,200,119,.1); border-color:rgba(232,200,119,.34); color:var(--gold-light); }
+button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
+.da-pill.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 40%, transparent); color:var(--ink); }
 .da-pill:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(201,162,77,.3); }
 
 /* ── Boutons DA dorée — famille canonique app-wide (handoff « Boutons Dashboard ») ──
@@ -735,18 +735,18 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 .dat-chip { display:inline-flex; align-items:center; gap:9px; padding:10px 17px; border-radius:999px; border:1px solid rgba(255,255,255,.08); cursor:pointer; background:var(--surface); color:rgba(239,233,223,.72); font-size:14px; font-weight:600; white-space:nowrap; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 /* Vingt chips qui se soulèvent et projettent une ombre dorée au survol : le
    relief se lisait avant le libellé. La couleur suffit à dire « survolé ». */
-.dat-chip:hover { background:rgba(232,200,119,.1); border-color:rgba(232,200,119,.5); color:var(--gold-light); transform:none; box-shadow:none; }
+.dat-chip:hover { background:rgba(255,255,255,.05); border-color:var(--line-strong); color:var(--ink); transform:none; box-shadow:none; }
 .dat-chip:active { transform:scale(.985); }
-.dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent); font-weight:600; box-shadow:none; }
+.dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 40%, transparent); color:var(--ink); font-weight:600; box-shadow:none; }
 .dat-chip svg { color:rgba(239,233,223,.45); flex:none; transition:color .2s ease; }
-.dat-chip:hover svg { color:var(--gold-light); }
-.dat-chip.on svg { color:var(--accent); }
+.dat-chip:hover svg { color:var(--ink); }
+.dat-chip.on svg { color:var(--ink); }
 .dat-chippill { padding:1px 7px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(255,255,255,.06); color:rgba(239,233,223,.5); transition:background .22s ease, color .22s ease; }
-.dat-chip:hover .dat-chippill { background:rgba(232,200,119,.16); color:var(--gold-light); }
-.dat-chip.on .dat-chippill { background:var(--surface); color:var(--accent); }
+.dat-chip:hover .dat-chippill { background:rgba(255,255,255,.08); color:var(--ink); }
+.dat-chip.on .dat-chippill { background:var(--surface); color:var(--ink); }
 .dat-rail { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-2); width:fit-content; margin:0; }
 .dat-planpill { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:none; cursor:pointer; background:transparent; color:var(--muted); font-size:14px; font-weight:500; white-space:nowrap; font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
-.dat-planpill:hover { color:var(--gold-light); }
+.dat-planpill:hover { color:var(--ink); }
 .dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }
 @media (prefers-reduced-motion: reduce) { .dat-chip:hover, .dat-chip:active { transform:none; } }
 /* Vignette de modèle = bouton « Aperçu » (revue du 9 septembre) : focus dessiné à l'intérieur, la carte coupe ce qui dépasse. */
