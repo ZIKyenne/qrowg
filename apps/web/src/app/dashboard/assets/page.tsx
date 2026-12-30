@@ -57,6 +57,8 @@ export default function AssetsPage() {
       if (user) setBiblio(await lireBibliotheque(supabase as any, user.id))
     } catch (e) {
       // Un stockage injoignable n'est pas « aucun média » (v55) : l'écran le dit et propose de réessayer.
+      // Le détail technique va à la console, jamais à l'écran (v1285).
+      console.error("[médias]", e)
       setErreurChargement(e instanceof Error && e.message ? e.message : "Lecture des médias impossible")
       setImages([]); setFiles([])
     }
@@ -171,7 +173,7 @@ export default function AssetsPage() {
         <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "50px 0" }}>Chargement…</p>
       ) : erreurChargement ? (
         <div role="alert" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", padding: "18px 20px", border: "1px solid var(--line-strong)", borderRadius: 14, background: "var(--surface)", color: "var(--muted)", fontSize: 13.5 }}>
-          <span>Impossible de charger vos médias ({erreurChargement}). Vérifiez votre connexion, puis réessayez.</span>
+          <span>Impossible de charger vos médias. Vérifiez votre connexion, puis réessayez.</span>
           <button type="button" onClick={() => { setImages(null); setFiles(null); void load() }} className="da-btn-neutral da-btn-neutral--sm">Réessayer</button>
         </div>
       ) : assets.length === 0 ? (
