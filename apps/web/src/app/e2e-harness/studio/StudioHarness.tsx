@@ -8,7 +8,7 @@ export default function StudioHarness({ vide, jour, demo = false, taches = false
   const identites = deuxPages ? [...IDENTITES_DEUX].sort((a, b) => Number(b.id === pageSuivie) - Number(a.id === pageSuivie)) : undefined
   return (
     <ToastProvider>
-      <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
+      <div style={{ padding: "var(--qd-gouttiere)", maxWidth: 1180, marginRight: "auto" }}>
         {demo ? <StudioAccueil demo /> : <StudioAccueil essai={essai} instagram={instagram ? { compte: instagram === "aucun" ? null : { nom: "lecomptoirdessai", expireLe: "2027-02-15T10:00:00Z", expire: instagram === "expire" } } : null} creations={vide ? [] : calendrier ? CREATIONS_DU_MOIS : CREATIONS} manques={calendrier ? MANQUES_DU_MOIS : []} annonces={calendrier ? ANNONCES_DU_MOIS : []} taches={taches ? TACHES_EXEMPLE : TACHES} preferences={PREFERENCES} destinataireBrut="" emailDuCompte="gerant@exemple.fr" pages={deuxPages ? PAGES_DEUX : PAGES} envois={[]} pageSuivie={pageSuivie} rappels={calendrier ? RAPPELS_DU_MOIS : RAPPELS} aujourdhui={jour} pageDeReference={{ identite: IDENTITE, titre: PAGES[0].titre }} identitesDesPages={identites} />}
       </div>
     </ToastProvider>
