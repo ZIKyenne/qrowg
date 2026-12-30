@@ -49,6 +49,12 @@ describe("l'or ne revient pas en décoration", () => {
     expect(trouver(/(1px solid |2px dashed )color-mix\(in srgb, var\(--accent\) \d+%, transparent\)/)).toEqual([])
   })
 
+  // v1389 : la sélection cerclée d'or plein (Studio : carte de style, type d'annonce, photo,
+  // format) — une sélection est grise, encre à 45 %. Le souligné d'onglet (`borderBottom`) reste.
+  it("aucune sélection cerclée d'or : `choisi ? \"2px solid var(--gold|--accent)\"`", () => {
+    expect(trouver(/(border|outline): [\w.?=!"' ]+\? ?"\d+px solid var\(--(gold|accent)/)).toEqual([])
+  })
+
   it("ni sous sa forme brute rgba(201,168,76,…) — seuls les anneaux de focus la gardent", () => {
     // v1320 : 24 bords dorés écrits en rgba avaient échappé à la règle color-mix
     // (champs de l'éditeur, en-tête du site, tableau des formules, pastilles du Studio).

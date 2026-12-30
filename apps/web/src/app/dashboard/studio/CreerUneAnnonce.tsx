@@ -313,7 +313,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
             const grise = sansPage && !a.main
             return (
               <button key={a.usage} type="button" role="radio" aria-checked={actif} data-choix-id={a.usage} tabIndex={arretDuChoix(ORDRE_DES_ANNONCES, usage, a.usage)} onClick={() => choisir(a.usage)}
-                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "var(--surface-2)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
+                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "var(--surface-2)" : "transparent", border: actif ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
                 data-sans-page={grise || undefined}>
                 <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25, ...(grise && !actif ? { color: MUTED, fontWeight: 600 } : {}) }}>{LIBELLE_USAGE[a.usage]}</strong>
                 {!compact && <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.35 }}>{grise ? "Demande une page publiée." : a.dit}</span>}

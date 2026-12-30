@@ -104,7 +104,7 @@ export function ChoixDesCouleurs({ valeur, onChange, desactive, libelles = { sty
         const actif = valeur === v
         return (
           <button key={v} type="button" role="radio" aria-checked={actif} data-choix-id={v} tabIndex={arretDuChoix(VUES_COULEURS, valeur, v)} disabled={desactive} onClick={() => onChange(v)}
-            style={{ minHeight: 44, padding: "0 14px", borderRadius: 9, border: 0, cursor: desactive ? "default" : "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "#14110A" : desactive ? "var(--muted)" : "var(--ink)", background: actif ? "var(--gold, #C9A84C)" : "transparent" }}>
+            style={{ minHeight: 44, padding: "0 14px", borderRadius: 9, border: 0, cursor: desactive ? "default" : "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: actif ? "var(--ink)" : "var(--muted)", background: actif ? "var(--surface-2)" : "transparent", boxShadow: actif ? "inset 0 0 0 1px var(--line-strong)" : "none" }}>
             {libelles[v]}
           </button>
         )
@@ -234,8 +234,8 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const actif = filtreVu === a
           return (
             <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtreVu, a)} onClick={() => setFiltre(a)}
-              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "var(--surface-2)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)" }}>
-              {libelleAmbiance(a)} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
+              className="qd-filtre">
+              {libelleAmbiance(a)} <span className="qd-filtre__compte">{n}</span>
             </button>
           )
         })}
@@ -244,7 +244,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
         {visibles.slice(0, montres).map(c => {
           const estActuel = actuel?.id === c.id
           if (compact) return (
-            <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", position: "relative", outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+            <li key={c.id} className="qd-carte" style={{ padding: 0, overflow: "hidden", position: "relative", outline: estActuel ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined }}>
               {/* v842 : l'étoile sous la vignette, à hauteur du nom (posée sur l'affiche, elle en cachait un coin). */}
               <EtoileFavori c={c} favori={favoris.includes(c.id)} onBasculer={basculerFavori} style={{ position: "absolute", bottom: 2, right: 2, zIndex: 1 }} />
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom}`} style={{ ...SANS_HABIT, cursor: "pointer", display: "flex", flexDirection: "column", gap: 6, padding: 8, width: "100%", boxSizing: "border-box" }}>
@@ -253,13 +253,13 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 </span>
                 <strong style={{ fontSize: 14, paddingRight: 36 }}>{c.nom}</strong>
                 <span style={{ display: "flex", gap: 4, flexWrap: "wrap", paddingRight: 36 }}>
-                  {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : troisPremiers.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                  {estActuel ? <Badge>Style par défaut</Badge> : c.id === saison?.id ? <Badge>De saison</Badge> : troisPremiers.has(c.id) ? <Badge>Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                 </span>
               </button>
             </li>
           )
           return (
-            <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid var(--gold, #C9A84C)" : undefined }}>
+            <li key={c.id} className="qd-carte" style={{ padding: 8, display: "flex", flexDirection: "column", gap: 8, outline: estActuel ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined }}>
               {/* Toute l'image ouvre le détail : plus de bouton « Voir en grand » à côté. */}
               {/* UX §5 : un format principal, le même sur toutes les cartes (le post), en grand ; les autres dans le détail. */}
               <button type="button" onClick={() => setOuvert(c)} aria-label={`Voir le style ${c.nom} sur toutes les annonces`} title="Voir le style" style={{ ...SANS_HABIT, cursor: "zoom-in", display: "block", borderRadius: 10 }}>
@@ -273,7 +273,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
                 <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 0 100%" }}>
                   <span style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                     <strong style={{ fontSize: 14 }}>{c.nom}</strong>
-                    {estActuel ? <Badge tone="accent">Style par défaut</Badge> : c.id === saison?.id ? <Badge tone="accent">De saison</Badge> : troisPremiers.has(c.id) ? <Badge tone="success">Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
+                    {estActuel ? <Badge>Style par défaut</Badge> : c.id === saison?.id ? <Badge>De saison</Badge> : troisPremiers.has(c.id) ? <Badge>Conseillé</Badge> : <span data-ambiance style={{ fontSize: 13, color: "var(--muted)" }}>{libelleAmbiance(ambianceDe(c))}</span>}
                   </span>
                 </span>
                 {/* La raison du conseil se lit à la demande, dans le détail. */}
@@ -398,7 +398,7 @@ export function ChoixDuStyle({ usage, valeur, onChange, identite, faits, saisie,
           const actif = m.id === valeur
           return (
             <button key={m.id} type="button" role="radio" aria-checked={actif} disabled={desactive} data-choix-id={m.id} tabIndex={arretDuChoix(modeles.map(x => x.id), valeur, m.id)} onClick={() => onChange(m.id)}
-              style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", minHeight: 44 }}>
+              style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: 6, borderRadius: 10, cursor: desactive ? "default" : "pointer", background: "transparent", color: "var(--ink)", border: actif ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)", minHeight: 44 }}>
               <Apercu modeleId={m.id} usage={usage} format="story" identite={identite} faits={faits} saisie={saisie} largeur={largeur} />
               <span style={{ fontSize: 13, maxWidth: largeur + 16, textAlign: "center", lineHeight: 1.25 }}>{m.theme && favoris.includes(m.theme) && <Star size={11} aria-label="favori" fill="currentColor" style={{ color: "var(--gold, #C9A84C)", marginRight: 3, verticalAlign: -1 }} />}{m.palette ? m.nom : `${m.nom} · vos couleurs`}</span>
             </button>

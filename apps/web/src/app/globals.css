@@ -1710,7 +1710,7 @@ img, video, canvas { max-width: 100%; }
   font-family: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
 .qd-filtre:hover { color: var(--ink); }
-.qd-filtre[aria-pressed="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }
+.qd-filtre[aria-pressed="true"], .qd-filtre[aria-checked="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }
 .qd-filtre__compte { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 /* v1384 — Le bouton d'action d'un en-tête de page a UNE hauteur : 44 px, celle de
    l'accueil (.qd-btn) et du plancher du pouce. 38 (Médias, doré --sm) et 35

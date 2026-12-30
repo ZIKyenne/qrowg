@@ -271,7 +271,7 @@ export default function UpgradePage() {
 
               return (
                 <div key={plan.id} id={`offre-${plan.id}`}
-                  style={{ outline: vise ? "2px solid var(--accent)" : undefined, outlineOffset: 3, background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--accent) 60%, transparent)" : isCurrentPlan ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--line-strong)"), borderRadius: 14, padding: plan.badge ? "46px 22px 26px" : "26px 22px", position: "relative", overflow: "hidden" }}>
+                  style={{ outline: vise ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined, outlineOffset: 3, background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--accent) 60%, transparent)" : isCurrentPlan ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--line-strong)"), borderRadius: 14, padding: plan.badge ? "46px 22px 26px" : "26px 22px", position: "relative", overflow: "hidden" }}>
 
                   {plan.badge && (
                     <div style={{ position: "absolute", top: 14, left: "50%", transform: "translateX(-50%)", background: "var(--accent)", borderRadius: 999, padding: "4px 12px", fontSize: 12, fontWeight: 700, color: "var(--ink-on-accent)", whiteSpace: "nowrap", zIndex: 3 }}>{plan.badge}</div>

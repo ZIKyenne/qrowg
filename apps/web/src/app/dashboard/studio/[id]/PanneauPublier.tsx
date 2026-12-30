@@ -113,7 +113,7 @@ export function PanneauPublier(c: PublierProps) {
             <li key={f} data-cible={`format:${f}`} style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: i ? "1px solid var(--line)" : undefined, alignItems: "flex-start" }}>
               {/* La vignette du fichier : un clic le montre en grand dans l'aperçu. */}
               <button type="button" onClick={() => { setFormat(f); setSelection(null) }} aria-label={`Voir « ${nomDuFormat(f)} » dans l'aperçu`} aria-pressed={format === f}
-                style={{ flexShrink: 0, width: 56, minHeight: 44, display: "flex", justifyContent: "center", alignItems: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid var(--gold, #C9A84C)" : "2px solid transparent" }}>
+                style={{ flexShrink: 0, width: 56, minHeight: 44, display: "flex", justifyContent: "center", alignItems: "center", padding: 0, lineHeight: 0, cursor: "pointer", background: "none", borderRadius: 5, overflow: "hidden", border: format === f ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "2px solid transparent" }}>
                 <RenduScene scene={(sc => (depart.essai ? avecFiligrane(sc) : sc))(sceneDuProjet(modeleCourant, f, serveur.faits, depart.identite, serveur.retouches, { ecran: 1, aConfirmer: serveur.a_confirmer }))} largeur={f === "story" || f === "rappel" ? 40 : f === "paysage" ? 56 : 52} polices={POLICES_APERCU} />
               </button>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>

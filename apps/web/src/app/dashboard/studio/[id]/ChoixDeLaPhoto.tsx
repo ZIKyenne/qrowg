@@ -77,7 +77,7 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
             {vignettes.length > 0 && <Button size="sm" variant={!faits.photo ? "primary" : "ghost"} aria-pressed={!faits.photo} disabled={fige} onClick={() => choisir({ photo: "" })}>Sans photo</Button>}
             {vignettes.map(({ src, nom }) => (
               <button key={src} type="button" aria-label={nom} aria-pressed={faits.photo === src} disabled={fige || enCours} aria-expanded={proposee === src} onClick={() => faits.photo === src ? undefined : faits.photo_droits === src ? choisir({ photo: src }) : onProposee(src)}
-                style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: faits.photo === src ? "2px solid var(--gold, #C9A84C)" : "1px solid var(--line)", background: "none" }}>
+                style={{ width: 56, height: 56, padding: 0, borderRadius: 8, overflow: "hidden", cursor: "pointer", border: faits.photo === src ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)", background: "none" }}>
                 <Vignette src={src} alt="" style={{ width: 56, height: 56, objectFit: "cover" }} />
               </button>
             ))}
