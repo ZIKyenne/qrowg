@@ -525,7 +525,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           /* Deux écrans : la liste, OU le QR ouvert. */
           .qz-shell[data-vue="liste"] .qz-center, .qz-shell[data-vue="liste"] .qz-right { display: none !important }
           .qz-shell[data-vue="qr"] .qz-aside { display: none !important }
-          .qz-row { min-height: 56px; gap: 8px !important; margin-bottom: 8px !important }
+          .qz-row { min-height: 56px; gap: 8px !important; margin-bottom: 8px !important } .qz-shell[data-vue="liste"] .qz-row[data-actif] { background: transparent !important; border-color: transparent !important } /* liste seule au téléphone : aucun QR « ouvert » */
           /* Au doigt : 44 px partout, et 16 px dans le champ pour qu'iOS ne zoome pas. */
           .qz-cible { width: 44px !important; height: 44px !important }
           .qz-recherche { height: 44px !important; font-size: 16px !important }
@@ -563,7 +563,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
             {list.map(q => {
               const on = q.id === activeId
               return (
-                <div key={q.id} className="qz-row" style={{ display: "flex", alignItems: "center", gap: 2, marginBottom: 3, borderRadius: 10, background: on ? "var(--surface-2)" : "transparent", border: `1px solid ${on ? "var(--line-strong)" : "transparent"}` }}>
+                <div key={q.id} className="qz-row" data-actif={on ? "" : undefined} style={{ display: "flex", alignItems: "center", gap: 2, marginBottom: 3, borderRadius: 10, background: on ? "var(--surface-2)" : "transparent", border: `1px solid ${on ? "var(--line-strong)" : "transparent"}` }}>
                 <button type="button" onClick={() => { setActiveId(q.id); setVue("qr"); setMenuId(null) }} style={{ flex: 1, minWidth: 0, alignSelf: "stretch", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "none", border: "none", borderRadius: 10, cursor: "pointer", textAlign: "left", color: "inherit" }}>
                   {/* Pastille légère (PAS de moteur QR par ligne — cf. perfs mobile). */}
                   <span style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: q.background_color || "#fff", border: `1px solid ${LINE}`, display: "flex", alignItems: "center", justifyContent: "center" }}><QrCode size={16} color={q.foreground_color || "var(--field)"} /></span>
