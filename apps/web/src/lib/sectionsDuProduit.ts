@@ -39,7 +39,15 @@ export type EntreeDeSection = {
   enBarre?: boolean
 }
 
-export type Section = { key: string; label: string; kicker: string; glyph: string; items: EntreeDeSection[] }
+export type Section = {
+  key: string
+  label: string
+  /** Le MÉTIER de la section (« Vos clients »). Titre de la section dans la feuille
+   *  « Plus » quand elle s'y réduit à un écran du même nom (voir SECTIONS_DU_PLUS). */
+  kicker: string
+  glyph: string
+  items: EntreeDeSection[]
+}
 
 /** Ce que contient l'écran Paramètres (sections Facturation, Sécurité, Notifications). */
 export const SOUS_TITRE_PARAMETRES = "Formule, mot de passe, notifications"

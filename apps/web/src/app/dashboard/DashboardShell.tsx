@@ -83,7 +83,7 @@ function NavGlyph({ name }: { name: string }) {
 // autres écrans (Profil, Équipe, Domaines, Redirections) restent listés dessous.
 // `aussi` : d'autres écrans qui allument cette entrée (le studio QR s'ouvre depuis « Mes pages »).
 type NavItem = { href: string; glyph: string; label: string; exact?: boolean; aussi?: string[] }
-type NavGroup = { key: string; label: string; kicker: string; glyph: string; items: NavItem[] }
+type NavGroup = { key: string; label: string; glyph: string; items: NavItem[] }
 // Une seule liste pour l'ordinateur et le téléphone : lib/sectionsDuProduit.
 const NAV_GROUPS: NavGroup[] = SECTIONS
 
@@ -92,13 +92,13 @@ const NAV_GROUPS: NavGroup[] = SECTIONS
 // Messages, Équipe, Domaines ou Facturation revient à lui présenter douze portes
 // dont neuf sont fermées à clé. On ne garde que ce qui marche vraiment sans session.
 const GUEST_NAV: NavGroup[] = [
-  { key: "modeles", label: "Modèles", kicker: "Construire", glyph: "templates", items: [
+  { key: "modeles", label: "Modèles", glyph: "templates", items: [
     { href: "/dashboard/templates", glyph: "templates", label: "Modèles" },
   ] },
-  { key: "page", label: "Ma page", kicker: "Construire", glyph: "dashboard", items: [
+  { key: "page", label: "Ma page", glyph: "dashboard", items: [
     { href: "/dashboard/builder", glyph: "dashboard", label: "Ma page" },
   ] },
-  { key: "qr", label: "QR codes", kicker: "Mes QR codes", glyph: "qr", items: [
+  { key: "qr", label: "QR codes", glyph: "qr", items: [
     { href: "/dashboard/qr-link", glyph: "dynamic", label: "QR vers un lien" },
   ] },
 ]
