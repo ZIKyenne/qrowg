@@ -27,7 +27,7 @@ import { POLICES_APERCU } from "./polices"
 import { IDENTITE_DEMO } from "./demo"
 import { PHRASE_DE_L_ESSAI } from "@/lib/studio/acces"
 import { GalerieDesStyles, Apercu } from "./GalerieDesStyles"
-import { GuideDuStudio, ToutCeQueFaitLeStudio } from "./GuideDuStudio"
+import { GuideDuStudio, RouvrirLeGuide, ToutCeQueFaitLeStudio, useGuideOuvert } from "./GuideDuStudio"
 import { PHRASE_DES_ONGLETS, type OngletDeLAccueil } from "@/lib/studio/guideDuStudio"
 import { ReglagesDuStudio } from "./ReglagesDuStudio"
 import { lire, ecrire } from "@/lib/memoireDuNavigateur"
@@ -160,6 +160,10 @@ export function StudioAccueil(props: {
   const changerOnglet = (v: string) => { setOnglet(v); retenir("studio:onglet", v) }
   // En-tête court : le fil d'Ariane dit déjà « Studio » ; l'explication vit dans
   // l'écran vide et la démonstration, pas au-dessus de chaque onglet.
+  // v1412 : « Comment ça marche ? » dans l'en-tête, à côté de la page — il flottait
+  // seul sur sa ligne entre le titre et les onglets.
+  const guide = useGuideOuvert(false)
+  const avecGuide = !props.demo && (props.creations?.length ?? 0) > 0
   const entete = (
     // v1358 : l'en-tête commun (24 px), la page source à la place des actions.
     <PageHeader title="Studio" gap={0} actions={<>
@@ -173,6 +177,7 @@ export function StudioAccueil(props: {
           </select>
         </label>
       )}
+      {avecGuide && guide.ouvert === false && <RouvrirLeGuide onOuvrir={() => guide.basculer(true)} />}
     </>} />
   )
   if (props.demo) {
@@ -217,7 +222,7 @@ export function StudioAccueil(props: {
           <ButtonLink href="/upgrade?reason=studio" size="sm">Voir la formule Multi-sites</ButtonLink>
         </div>
       )}
-      {(props.creations?.length ?? 0) > 0 && <GuideDuStudio onAller={changerOnglet} envoi={!!props.envoiDisponible} />}
+      {avecGuide && <GuideDuStudio onAller={changerOnglet} envoi={!!props.envoiDisponible} etat={guide} />}
       <Tabs fill={false} label="Studio" panneau={PANNEAU_ACCUEIL} items={[{ id: "creations", label: "Annonces" }, { id: "creer", label: "Créer" }, { id: "modeles", label: "Styles" }, { id: "identite", label: "Réglages" }]} value={onglet} onChange={changerOnglet} />
       {PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil] && <p data-phrase-onglet style={{ margin: 0, fontSize: 13, color: MUTED }}>{PHRASE_DES_ONGLETS[onglet as OngletDeLAccueil]}</p>}
       <div {...proprietesDuPanneau(PANNEAU_ACCUEIL, onglet)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
