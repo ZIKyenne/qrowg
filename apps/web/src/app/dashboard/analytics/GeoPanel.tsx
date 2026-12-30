@@ -271,7 +271,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                 { icon: <ZoomOut size={14} />, action: () => setZoom(z => Math.max(z - 0.5, 1)) },
               ].map((btn, i) => (
                 <button key={i} type="button" onClick={btn.action}
-                  style={{ width: 28, height: 28, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 7, color: G, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  style={{ width: 28, height: 28, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 7, color: "var(--muted)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {btn.icon}
                 </button>
               ))}

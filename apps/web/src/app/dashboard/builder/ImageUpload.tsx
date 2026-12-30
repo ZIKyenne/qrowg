@@ -142,7 +142,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
             </div>
           ) : (
             <>
-              <div style={{ width: 40, height: 40, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
+              <div style={{ width: 40, height: 40, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
                 <ImageIcon size={18} color="var(--muted)" />
               </div>
               {/* Au doigt, on ne « dépose » rien et on ne « clique » pas (20 nov.). */}

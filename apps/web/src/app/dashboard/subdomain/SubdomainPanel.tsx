@@ -202,7 +202,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
                   {copied ? <Check size={13}/> : <Copy size={13}/>}
                 </button>
                 <button type="button" aria-label="Modifier l'adresse" onClick={() => { setInput(currentUsername); setEditing(true) }}
-                  style={{ width:30, height:30, background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:G, cursor:"pointer" }}>
+                  style={{ width:30, height:30, background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color: "var(--muted)", cursor:"pointer" }}>
                   <Pencil size={13}/>
                 </button>
                 <button type="button" onClick={release} disabled={deleting}

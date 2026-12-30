@@ -315,7 +315,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22, gap: 16, flexWrap: "wrap", paddingTop: 8 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-            <span style={{ width: 34, height: 34, borderRadius: 10, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ width: 34, height: 34, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
               <Target size={18} color="var(--muted)" />
             </span>
             <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>Objectifs</h2>
@@ -504,7 +504,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
         // ── État vide compact + démarrage rapide ──
         <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: "26px 24px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
-            <span style={{ width: 40, height: 40, borderRadius: 12, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <span style={{ width: 40, height: 40, borderRadius: 12, background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <Target size={20} color="var(--muted)" />
             </span>
             <div>

@@ -54,7 +54,7 @@ export default function AcceptInvitePage() {
         )}
         {status === "auth" && (
           <>
-            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Users size={24} color={GOLD} /></div>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Users size={24} color="var(--muted)" /></div>
             <h1 style={{ fontSize: 22, color: "var(--ink)", margin: "18px 0 8px" }}>Rejoindre l'équipe</h1>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Il vous faut un compte à l'adresse qui a reçu l'invitation. Vous revenez ici juste après.</p>
             <Link href={`/auth/signup?redirect=${retour}`} style={btn}>Créer mon compte</Link>

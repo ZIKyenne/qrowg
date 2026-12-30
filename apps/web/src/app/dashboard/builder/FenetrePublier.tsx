@@ -170,7 +170,7 @@ export function FenetrePublier({
                 {handoff.suggested.map(sg => (
                   <a key={sg.id} href={printStudioUrl(qrShortCode, handoff, sg.id)}
                     style={{ display: "flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "9px 10px", textDecoration: "none" }}>
-                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Printer size={14} strokeWidth={1.8} /></span>
+                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)" }}><Printer size={14} strokeWidth={1.8} /></span>
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", color: "var(--ink)", fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sg.label}</span>
                       <span style={{ display: "block", color: MUTED, fontSize: 11, lineHeight: 1.3 }}>{sg.why}</span>

@@ -22,7 +22,7 @@ export function InviteInstallation({ onPlusTard }: {
     <section aria-label="Installer QRowg sur ce téléphone" className="qd-carte"
       style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, border: "1px solid var(--line-strong)" }}>
       <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-        <span aria-hidden="true" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>
+        <span aria-hidden="true" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", color: "var(--muted)" }}>
           <Smartphone size={20} strokeWidth={1.7} />
         </span>
         <div style={{ minWidth: 0 }}>

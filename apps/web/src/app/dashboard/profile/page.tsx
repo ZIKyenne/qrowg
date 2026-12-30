@@ -1405,8 +1405,8 @@ export default function ProfilePage() {
             {currentPlan === "free" || currentPlan === "starter" ? (
               /* Plans insuffisants */
               <div style={{ textAlign:"center" as const, padding:"20px 0" }}>
-                <div style={{ width:48, height:48, borderRadius:14, background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 12px" }}>
-                  <Lock size={20} color="var(--accent)"/>
+                <div style={{ width:48, height:48, borderRadius:14, background: "var(--surface-2)", border:"1px solid var(--line-strong)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 12px" }}>
+                  <Lock size={20} color="var(--muted)"/>
                 </div>
                 <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 5px" }}>Accès API</p>
                 <p style={{ color:MUTED, fontSize:11, margin:"0 0 14px", lineHeight:1.5 }}>
@@ -1554,7 +1554,7 @@ export default function ProfilePage() {
                               <button type="button"
                                 onClick={() => setConfirmRegen(key.id)}
                                 title="Régénérer"
-                                style={{ width:28, height:28, background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:G }}>
+                                style={{ width:28, height:28, background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color: "var(--muted)" }}>
                                 <RotateCcw size={12}/>
                               </button>
                               <button type="button"
