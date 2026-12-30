@@ -100,7 +100,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
         <p style={{ margin: 0, fontSize: 12, color: MUTED, maxWidth: 240, lineHeight: 1.5 }}>{mobile ? "Touchez" : "Cliquez"} un bloc sur la page, ou ajoutez-en un depuis la bibliothèque.</p>
         <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
           {props.onOpenLibrary && <button type="button" onClick={props.onOpenLibrary} style={btn("accent")}>Ajouter un bloc</button>}
-          {props.onOpenOutline && <button type="button" onClick={props.onOpenOutline} style={btn()}>Voir le plan</button>}
+          {props.onOpenOutline && <button type="button" onClick={props.onOpenOutline} style={btn()}>Voir la structure</button>}
         </div>
       </div>
     )

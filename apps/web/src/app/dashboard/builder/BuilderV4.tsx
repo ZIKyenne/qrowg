@@ -2050,7 +2050,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             { id: "duplicate", label: "Dupliquer la sélection", hint: "Ctrl+D", keywords: "dupliquer clone copie", icon: <CopyPlus size={15} strokeWidth={1.75} aria-hidden="true" />, run: duplicateSelection },
             { id: "copy", label: "Copier la sélection", hint: "Ctrl+C", keywords: "copier", icon: <Copy size={15} strokeWidth={1.75} aria-hidden="true" />, run: copySelection },
             { id: "paste", label: "Coller", hint: "Ctrl+V", keywords: "coller paste", icon: <ClipboardPaste size={15} strokeWidth={1.75} aria-hidden="true" />, run: pasteClipboard },
-            { id: "outline", label: "Plan de la page", keywords: "plan structure calques navigation sommaire", icon: <ListTree size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setOutlineOpen(true) },
+            { id: "outline", label: "Structure de la page", keywords: "plan structure calques navigation sommaire", icon: <ListTree size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setOutlineOpen(true) },
             { id: "theme", label: "Ouvrir le thème", keywords: "thème couleur police design", icon: <Palette size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setRightTab("theme") },
             { id: "focus", label: "Mode Focus", hint: "Ctrl+F", keywords: "focus concentration", icon: <Maximize2 size={15} strokeWidth={1.75} aria-hidden="true" />, run: toggleFocus },
             { id: "expert", label: expertMode ? "Replier les réglages avancés" : "Déplier les réglages avancés", keywords: "simple expert avancé réglages", icon: <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => { setExpertMode(v => !v); setAvanceOuvert(v => !v) } },
