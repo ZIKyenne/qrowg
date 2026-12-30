@@ -170,9 +170,13 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             Chaque sous-domaine mène à la page de votre choix
           </p>
         </div>
-        <button type="button" onClick={() => setShowForm(true)} className="da-btn-ghost da-btn-ghost--sm">
-          <Plus className="da-ic da-ic-plus" size={13}/> Ajouter un sous-domaine
-        </button>
+        {/* Masqué tant que la liste n'a pas pu se lire (v1295) : on n'ajoute pas à une liste
+            qu'on ne voit pas — le seul geste proposé est « Réessayer ». */}
+        {!refusLecture && !loading && (
+          <button type="button" onClick={() => setShowForm(true)} className="da-btn-ghost da-btn-ghost--sm">
+            <Plus className="da-ic da-ic-plus" size={13}/> Ajouter un sous-domaine
+          </button>
+        )}
       </div>
 
       {/* Exemple visuel */}
@@ -188,7 +192,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             { url: "*.restaurant.fr",        page: "Page principale", special: "wildcard" },
           ].map((ex, i) => (
             <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"5px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
-              <code style={{ color:G, fontSize:11, flex:1 }}>{ex.url}</code>
+              <code style={{ color:"var(--ink)", fontSize:11, flex:1 }}>{ex.url}</code>
               <ArrowRight size={11} color={MUTED}/>
               <span style={{ color:"var(--ink)", fontSize:11 }}>{ex.page}</span>
               {ex.special === "wildcard" && (
