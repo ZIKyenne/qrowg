@@ -495,7 +495,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
                         <User size={16} strokeWidth={1.6} aria-hidden="true" /> Mon profil
                       </Link>
                       <Link href="/dashboard/settings" role="menuitem" className="qd-menu-ligne" onClick={() => setMenuCompte(false)}>
-                        <Settings size={16} strokeWidth={1.6} aria-hidden="true" /> Paramètres
+                        <Settings size={16} strokeWidth={1.6} aria-hidden="true" /> Compte
                       </Link>
                       <Link href="/upgrade" role="menuitem" className="qd-menu-ligne" onClick={() => setMenuCompte(false)}>
                         <CreditCard size={16} strokeWidth={1.6} aria-hidden="true" /> Voir les offres

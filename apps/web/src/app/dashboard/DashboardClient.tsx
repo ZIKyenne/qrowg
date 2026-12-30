@@ -575,7 +575,7 @@ export default function DashboardClient({
           ne reste qu'au téléphone, où le menu la range sous « Plus ». */}
       {isMobile && <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 16 }}>
         {[
-          { icon: <Settings size={16} strokeWidth={1.6} />, label: "Paramètres", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
+          { icon: <Settings size={16} strokeWidth={1.6} />, label: "Compte", sub: SOUS_TITRE_PARAMETRES, href: "/dashboard/settings" },
         ].map(a => (
           <Link key={a.href} href={a.href} className="qd-carte qd-raccourci">
             <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, background: "var(--qd-hover)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: MUTED }}>{a.icon}</span>

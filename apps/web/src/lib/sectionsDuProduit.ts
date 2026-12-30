@@ -72,7 +72,8 @@ export const SECTIONS: Section[] = [
     { href: "/dashboard/team", glyph: "team", label: "Équipe", sub: "Inviter des collaborateurs" },
   ] },
   { key: "reglages", label: "Paramètres", kicker: "Espace", glyph: "settings", items: [
-    { href: "/dashboard/settings", glyph: "settings", label: "Paramètres", sub: SOUS_TITRE_PARAMETRES },
+    // « Compte » (v1303) : « Paramètres › Paramètres » se lisait dans le menu et le fil d'Ariane.
+    { href: "/dashboard/settings", glyph: "settings", label: "Compte", sub: SOUS_TITRE_PARAMETRES },
     { href: "/dashboard/profile", glyph: "profile", label: "Profil", sub: "Identité, consommation, parrainage" },
     { href: "/dashboard/domains", glyph: "domains", label: "Domaines", sub: "Votre propre adresse" },
     // Le sous-domaine n'était atteignable par aucun lien (seulement son fil d'Ariane).

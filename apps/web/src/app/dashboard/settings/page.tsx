@@ -262,7 +262,7 @@ export default function SettingsPage() {
       {/* Particules dorées en fond (comble le vide, comme la landing) */}
 
       <div style={{ maxWidth: 680, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <PageHeader title="Paramètres" gap={28} />
+        <PageHeader title="Compte" gap={28} />
 
         {/* Compte */}
         <Section title="Informations du compte" subtitle="Votre adresse de connexion" icon={<Shield size={16} />}>
