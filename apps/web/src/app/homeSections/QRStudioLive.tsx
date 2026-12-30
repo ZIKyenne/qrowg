@@ -105,7 +105,7 @@ export function QRStudioLive() {
         <div className="qrl-apercu" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
           <div style={{
             padding: 20, borderRadius: 20, background: "#FFFFFF",
-            boxShadow: "0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.15)",
+            boxShadow: "0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px var(--line)",
           }}>
             {visible
               ? <QRCanvasLive value="https://qrowg.com" size={232} fg={fg} bg="#FFFFFF" ecc="M" style={{ dotStyle: dot, cornerStyle: "rounded" }} />

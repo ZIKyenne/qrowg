@@ -848,7 +848,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
             effet visible sur la page (parcours du 17 nov.). */}
 
         {/* Erreur */}
-        {error && <div {...propsAnnonce("erreur")} style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 9, padding: "9px 12px", color: "#F87171", fontSize: 12, marginBottom: 14 }}>⚠ {error}</div>}
+        {error && <div {...propsAnnonce("erreur")} style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 9, padding: "9px 12px", color: "#F87171", fontSize: 12, marginBottom: 14 }}>{error}</div>}
 
         {/* Apparence, APRÈS le nom (revue du 9 septembre : on nomme le projet, puis on
             choisit l'ambiance). Repliable : sur mobile, ces deux réglages enterraient le

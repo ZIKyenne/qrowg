@@ -19,6 +19,7 @@ import { etatDesConges } from "@/lib/congesDates"
 import { correspondAuxChamps } from "@/lib/rechercheSouple"
 import { ecrire, lire } from "@/lib/memoireDuNavigateur"
 import { initialeDuNom } from "@/lib/initiale"
+import { CalendarDays } from "lucide-react"
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null)
@@ -204,7 +205,7 @@ export function HoursPublic({ c, theme }: { c: any; theme: any }) {
       </div>
       {exceptionAffichee && (
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 11, padding: "10px 13px", marginBottom: 10 }}>
-          <span style={{ fontSize: 16, flexShrink: 0 }}>📅</span>
+          <CalendarDays aria-hidden size={16} color="#FBBF24" style={{ flexShrink: 0 }} />
           <p style={{ color: "#FBBF24", fontSize: 12.5, fontWeight: 600, margin: 0, fontFamily: FONT_B }}>{c.exception}</p>
         </div>
       )}

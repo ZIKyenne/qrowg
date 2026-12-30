@@ -1143,7 +1143,7 @@ Tiramisu;6,50€;Fait maison`
               if (!j) return null
               return (
                 <div {...propsAnnonce(j.ton === "refus" ? "erreur" : "info")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: 4 }}>
-                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "#F59E0B", fontSize: 12, fontWeight: 600 }}>{j.ton === "ok" ? `✓ ${j.phrase}` : `⚠ ${j.phrase}`}</span>
+                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "#F59E0B", fontSize: 12, fontWeight: 600 }}>{j.ton === "ok" ? `✓ ${j.phrase}` : `${j.phrase}`}</span>
                   {j.tester && <a href={j.tester} target="_blank" rel="noopener noreferrer" style={{ color: G, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>Tester ↗</a>}
                 </div>
               )

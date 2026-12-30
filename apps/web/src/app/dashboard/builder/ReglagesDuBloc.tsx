@@ -231,7 +231,7 @@ export function ReglagesDuBloc({
               )
             })}
             {(bc.hide_mobile === "yes" || bc.hide_desktop === "yes") && (
-              <p style={{ color: "var(--warning)", fontSize: 11, margin: "4px 0 0" }}>⚠ Ce bloc est masqué sur {bc.hide_mobile === "yes" ? "mobile" : ""}{bc.hide_mobile === "yes" && bc.hide_desktop === "yes" ? " et " : ""}{bc.hide_desktop === "yes" ? "ordinateur" : ""} (page publiée).</p>
+              <p style={{ color: "var(--warning)", fontSize: 11, margin: "4px 0 0" }}>Ce bloc est masqué sur {bc.hide_mobile === "yes" ? "mobile" : ""}{bc.hide_mobile === "yes" && bc.hide_desktop === "yes" ? " et " : ""}{bc.hide_desktop === "yes" ? "ordinateur" : ""} (page publiée).</p>
             )}
           </div>
           <div>

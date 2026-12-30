@@ -20,7 +20,7 @@ class BlockBoundary extends Component<{ children: ReactNode; label: string }, { 
   constructor(p: any) { super(p); this.state = { err: false } }
   static getDerivedStateFromError() { return { err: true } }
   render() {
-    if (this.state.err) return <div data-block-error style={{ padding: 10, color: "var(--danger, #EF4444)", fontSize: 12 }}>⚠ bloc « {this.props.label} » non rendu</div>
+    if (this.state.err) return <div data-block-error style={{ padding: 10, color: "var(--danger, #EF4444)", fontSize: 12 }}>Bloc « {this.props.label} » non rendu</div>
     return this.props.children
   }
 }

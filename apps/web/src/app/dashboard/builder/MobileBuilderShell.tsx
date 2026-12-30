@@ -264,8 +264,8 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
               {/* « 📦 9 blocs » retiré : du vocabulaire d'éditeur, pas une information pour publier. */}
               {p.guest && <li style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Pour la mettre en ligne, créez votre compte gratuit : votre page est reprise telle quelle.</li>}
-              {summary.warnings.map((w, i) => <li key={i} data-testid="publish-warning" style={{ fontSize: 13, color: "var(--warning)" }}>⚠ {w}</li>)}
-              {p.saveError && <li data-testid="publish-save-error" style={{ fontSize: 13, color: "var(--danger)" }}>⚠ Sauvegarde en erreur — réessayez avant de publier.</li>}
+              {summary.warnings.map((w, i) => <li key={i} data-testid="publish-warning" style={{ fontSize: 13, color: "var(--warning)" }}>{w}</li>)}
+              {p.saveError && <li data-testid="publish-save-error" style={{ fontSize: 13, color: "var(--danger)" }}>Sauvegarde en erreur — réessayez avant de publier.</li>}
             </ul>
             <button type="button" data-testid="mobile-publish" disabled={!p.onPublish || p.publishing || p.saveError} onClick={() => p.onPublish?.()}
               style={{ minHeight: 48, borderRadius: 12, border: "none", background: "var(--accent)", color: "var(--ink-on-accent)", fontSize: 14, fontWeight: 700, cursor: p.onPublish && !p.publishing && !p.saveError ? "pointer" : "not-allowed", opacity: p.onPublish && !p.saveError ? 1 : 0.5 }}>

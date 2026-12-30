@@ -1332,8 +1332,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               et le nom de la page se coupait au milieu d'un mot. Le bandeau du canvas,
               juste en dessous, porte déjà la même information — celle-ci est en trop. */}
           {guest && !isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
-          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder — créez un compte pour ne rien perdre.">⚠ {isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
-          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?) — créez un compte pour garder votre page.">⚠ {isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
+          {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder — créez un compte pour ne rien perdre.">{isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
+          {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?) — créez un compte pour garder votre page.">{isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
           {!guest && !pageId && !isMobile && <span style={{ color: "var(--muted)", fontSize: 11 }}>Mode démo</span>}
           {/* Ce vide extensible partageait la place restante avec le champ du nom :
               mesure au navigateur sur un ecran de 360 px, le nom de la page tombait
@@ -1676,8 +1676,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     )}
 
                     {/* Indicateur d'insertion du glisser-déposer (ligne dorée) */}
-                    {dragIdx !== null && dropBefore === idx && <div style={{ position: "absolute", left: 0, right: 0, top: -1, height: 3, background: G, borderRadius: 2, zIndex: 20, boxShadow: `0 0 6px ${G}`, pointerEvents: "none" }} />}
-                    {dragIdx !== null && idx === blocks.length - 1 && dropBefore === blocks.length && <div style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: 3, background: G, borderRadius: 2, zIndex: 20, boxShadow: `0 0 6px ${G}`, pointerEvents: "none" }} />}
+                    {dragIdx !== null && dropBefore === idx && <div style={{ position: "absolute", left: 0, right: 0, top: -1, height: 3, background: G, borderRadius: 2, zIndex: 20, pointerEvents: "none" }} />}
+                    {dragIdx !== null && idx === blocks.length - 1 && dropBefore === blocks.length && <div style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: 3, background: G, borderRadius: 2, zIndex: 20, pointerEvents: "none" }} />}
 
                     {/* Poignée de glisser-déposer (Phase 2, §2.14). draggable natif ; les blocs
                         verrouillés ne se glissent pas. Réordonnancement clavier (chevrons /

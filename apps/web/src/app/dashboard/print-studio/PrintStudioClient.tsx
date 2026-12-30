@@ -21,7 +21,7 @@ import { bornesCurseur, distanceLisible, MM_MIN_SCANNABLE } from "./tailleQrImpr
 import { useIsMobile } from "@/lib/useIsMobile"
 import Link from "next/link"
 import {
-  ArrowLeft, Lock, Unlock, Eye, EyeOff, ChevronUp, Check, X, Download, ShieldCheck, AlertTriangle, ChevronDown, Copy, Layers, Undo2, Redo2, Plus, MoreVertical, Type, Wand2, Move,
+  ArrowLeft, Lock, Unlock, Eye, EyeOff, ChevronUp, Check, X, Download, ShieldCheck, AlertTriangle, ChevronDown, Copy, Layers, Undo2, Redo2, Plus, MoreVertical, Type, Wand2, Move, Maximize2,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { Modal } from "@/components/ui/Modal"
@@ -1182,7 +1182,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           {/* Dans la légende, il disparaissait dès que le panneau de réglages
               s'ouvrait : la vue « en situation » devenait inatteignable sans tout
               refermer. Dans l'entête, elle est toujours à un tap. */}
-          {isMobile && <button onClick={() => setFsOpen(true)} aria-label="Voir en situation (plein écran)" style={{ flexShrink: 0, background: "none", border: "none", color: C.gold, cursor: "pointer", fontSize: 16, lineHeight: 1, minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", marginRight: -10 }}>⛶</button>}
+          {isMobile && <button onClick={() => setFsOpen(true)} aria-label="Voir en situation (plein écran)" style={{ flexShrink: 0, background: "none", border: "none", color: C.gold, cursor: "pointer", fontSize: 16, lineHeight: 1, minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", marginRight: -10 }}><Maximize2 aria-hidden size={16} /></button>}
         </div>
       </header>
 
@@ -1255,7 +1255,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             : <div style={{ position: "relative", ...(isMobile ? {} : { background: "radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.05), transparent 70%)", border: `1px solid ${C.hairline}`, borderRadius: 24, padding: 22 }) }}>
                 {(() => {
                   // Aperçu PLAT au VRAI ratio du support (portrait = haut, paysage = large, rond = cercle),
-                  // grand et lisible, avec son propre fond. Le rendu « en situation » 3D reste dans le plein écran (⛶).
+                  // grand et lisible, avec son propre fond. Le rendu « en situation » 3D reste dans le plein écran.
                   const r = item.shape === "round" ? 1 : item.ratio
                   let w: number, h: number
                   if (isMobile) {
@@ -1280,7 +1280,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                     </div>
                   )
                 })()}
-                {!isMobile && <button onClick={e => { e.stopPropagation(); setFsOpen(true) }} aria-label="Voir en situation (plein écran)" title="Voir en situation" style={{ position: "absolute", top: 16, right: 16, width: 40, height: 40, borderRadius: 11, background: "rgba(0,0,0,0.45)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)", fontSize: 17, lineHeight: 1, zIndex: 2 }}>⛶</button>}
+                {!isMobile && <button onClick={e => { e.stopPropagation(); setFsOpen(true) }} aria-label="Voir en situation (plein écran)" title="Voir en situation" style={{ position: "absolute", top: 16, right: 16, width: 40, height: 40, borderRadius: 11, background: "rgba(0,0,0,0.45)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)", fontSize: 17, lineHeight: 1, zIndex: 2 }}><Maximize2 aria-hidden size={16} /></button>}
               </div>}
           {/* Bascule « Aperçu / Édition libre » retirée : en Studio, l'édition libre est active d'office. */}
           {!showFlat && (!isMobile || legendeVisible(bandeApercu)) && (isMobile

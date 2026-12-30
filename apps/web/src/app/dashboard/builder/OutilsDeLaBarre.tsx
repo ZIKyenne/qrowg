@@ -113,7 +113,7 @@ export function EtatDeSauvegarde({ isMobile, saving, saved, hasUnsaved, saveErro
           ? <span role="img" aria-label="Modifications pas encore enregistrées" style={{ width: 8, height: 8, margin: "0 3px", flexShrink: 0, borderRadius: "50%", background: "var(--warning)" }} />
           : <Button onClick={onSave} title="Enregistrer maintenant (sinon sauvegarde auto après ~1s)" variant="secondary" size="sm"><span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--warning)" }} /> Modifications non enregistrées · Enregistrer</Button>
       )}
-      {saveError && <Button onClick={onRetry} title={saveErrorMsg ? `Erreur : ${saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">⚠ {isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} — Réessayer`}</Button>}
+      {saveError && <Button onClick={onRetry} title={saveErrorMsg ? `Erreur : ${saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">{isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} — Réessayer`}</Button>}
     </>
   )
 }
