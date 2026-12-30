@@ -9,6 +9,7 @@ import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
 import { Button } from "@/components/ui/Button"
 import { erreurLisible, MessageUtilisateur } from "@/lib/erreurLisible"
+import { messageDeRoute } from "@/lib/messageDeRoute"
 import { etatInvitation, phraseInvitation, phraseSiegesMorts, COULEUR_ETAT } from "@/lib/invitationsEquipe"
 
 type Role = "owner" | "admin" | "editor" | "viewer"
@@ -54,7 +55,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team")
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "Impossible de charger l'équipe.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "Impossible de charger l'équipe."))
       setData(d)
     } catch {
       // 30 déc. : pas de notification en plus — l'écran affiche déjà « Impossible de
@@ -81,7 +82,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, role }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "L'invitation n'a pas pu être envoyée.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "L'invitation n'a pas pu être envoyée."))
       annoncerInvitation(d.emailEnvoye, "Invitation envoyée à " + email)
       setEmail("")
       load()
@@ -92,7 +93,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team/member", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ memberId, role: newRole }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "Le rôle n'a pas pu être changé.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "Le rôle n'a pas pu être changé."))
       toast.success("Rôle mis à jour")
       load()
     } catch (e) { toast.error(erreurLisible(e, "Le rôle n'a pas pu être changé.")) }
@@ -103,7 +104,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team/member", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ memberId }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "Le membre n'a pas pu être retiré.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "Le membre n'a pas pu être retiré."))
       toast.success("Membre retiré")
       load()
     } catch (e) { toast.error(erreurLisible(e, "Le membre n'a pas pu être retiré.")) }
@@ -113,7 +114,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team/member", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ invitationId }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "L'invitation n'a pas pu être annulée.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "L'invitation n'a pas pu être annulée."))
       toast.success("Invitation annulée")
       load()
     } catch (e) { toast.error(erreurLisible(e, "L'invitation n'a pas pu être annulée.")) }
@@ -125,7 +126,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: inv.email, role: inv.role }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "L'invitation n'a pas pu être renvoyée.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "L'invitation n'a pas pu être renvoyée."))
       annoncerInvitation(d.emailEnvoye, "Nouvelle invitation envoyée à " + inv.email)
       load()
     } catch (e) { toast.error(erreurLisible(e, "L'invitation n'a pas pu être renvoyée.")) }
@@ -136,7 +137,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
     try {
       const res = await fetch("/api/team/member", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leave: true }) })
       const d = await res.json()
-      if (!res.ok) throw new MessageUtilisateur(d.error || "Impossible de quitter l'équipe pour le moment.")
+      if (!res.ok) throw new MessageUtilisateur(messageDeRoute(res.status, d, "Impossible de quitter l'équipe pour le moment."))
       toast.success("Vous avez quitté l'équipe")
       window.location.href = "/dashboard"
     } catch (e) { toast.error(erreurLisible(e, "Impossible de quitter l'équipe pour le moment.")) }
