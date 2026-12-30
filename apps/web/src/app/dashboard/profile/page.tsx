@@ -784,7 +784,7 @@ export default function ProfilePage() {
       {/* Notifications : toast global unifié (voir components/Toast). */}
 
       {/* ====================== HERO — centre de contrôle ====================== */}
-      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 20px" }}>
+      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 12px" }}>
         {/* 9 septembre : plus de halos flous animés derrière le héros — aplat --bg. */}
         <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
 
@@ -829,7 +829,6 @@ export default function ProfilePage() {
               </button>
             )}
           </div>}
-          {!publicUrl && <div style={{ height: 14 }} />}
 
           {/* 30 déc. : plus de tuiles ni de carte « Mon utilisation » ici — la barre latérale
               montre le quota, l'onglet « Consommation et API » en donne le détail. */}
@@ -888,11 +887,8 @@ export default function ProfilePage() {
                         : <User size={26} color="var(--muted)" aria-hidden="true" />
                     )}
                   </div>
-                  {/* Bouton camera */}
-                  <button aria-label="Changer la photo de profil" onClick={() => fileRef.current?.click()} disabled={uploadingAvatar}
-                    style={{ position:"absolute", bottom:0, right:0, width:24, height:24, borderRadius:"50%", background:"var(--surface)", border:"1px solid var(--line-strong)", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
-                    <Camera size={10} color="var(--ink)"/>
-                  </button>
+                  {/* v1376 : plus de pastille appareil photo sur l'avatar (24 px, sous la cible du pouce) —
+                      « Ajouter une photo », juste à côté, fait la même chose. */}
                   <input ref={fileRef} type="file" aria-label="Choisir une photo" accept="image/*" style={{ display:"none" }}
                     onChange={e => { const f = e.target.files?.[0]; if (f) handleAvatarFile(f); e.target.value="" }}/>
                 </div>
