@@ -4,6 +4,7 @@
 // En démonstration (formule sans Studio) : la galerie et un aperçu sur un
 // commerce fictif, rien n'est enregistré.
 
+import { PageHeader } from "@/components/ui/PageHeader"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { causeDeLEchec, CAUSE_INCONNUE } from "@/lib/studio/causeDEchec"
 import { useEffect, useRef, useState } from "react"
@@ -160,10 +161,8 @@ export function StudioAccueil(props: {
   // En-tête court : le fil d'Ariane dit déjà « Studio » ; l'explication vit dans
   // l'écran vide et la démonstration, pas au-dessus de chaque onglet.
   const entete = (
-    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <h1 style={{ margin: 0, fontSize: 22, lineHeight: 1.2 }}>Studio</h1>
-      </div>
+    // v1358 : l'en-tête commun (24 px), la page source à la place des actions.
+    <PageHeader title="Studio" gap={0} actions={<>
       {/* UX §3 : la page source se lit dès l'entrée (sélecteur s'il y en a plusieurs). */}
       {choixDePages.length <= 1 && (choixDePages[0]?.titre ?? props.pageDeReference?.titre) && <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Page : <strong style={{ color: "var(--ink)" }}>{choixDePages[0]?.titre ?? props.pageDeReference?.titre}</strong></p>}
       {choixDePages.length > 1 && (
@@ -174,7 +173,7 @@ export function StudioAccueil(props: {
           </select>
         </label>
       )}
-    </div>
+    </>} />
   )
   if (props.demo) {
     return (

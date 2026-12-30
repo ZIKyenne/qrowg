@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useState } from "react"
 import { Button } from "@/components/ui/Button"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { effetDe, refusDuServeur } from "@/lib/effetConfirme"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MOTIFS, estUrgent, type Motif } from "@/lib/signalement"
@@ -33,10 +34,7 @@ export default function Moderation() {
 
   return (
     <div style={{ maxWidth: 860, marginRight: "auto", padding: "var(--qd-gouttiere)" }}>
-      <h1 style={{ fontSize: 24, margin: "0 0 6px" }}>Signalements</h1>
-      <p style={{ color: "var(--texte-discret)", margin: "0 0 22px", fontSize: 14 }}>
-        Suspendre : la page ou le QR ne s&apos;affiche plus et ne redirige plus, pour tout le monde. Ouvrez les adresses avec prudence.
-      </p>
+      <PageHeader title="Signalements" sub="Suspendre : la page ou le QR ne s'affiche plus et ne redirige plus, pour tout le monde. Ouvrez les adresses avec prudence." />
       {refus && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", margin: "0 0 16px" }}>{refus}</p>}
       {lignes === null && !refus && <p {...propsAnnonce("info")}>Chargement…</p>}
       {lignes?.length === 0 && <p {...propsAnnonce("info")}>Aucun signalement.</p>}
