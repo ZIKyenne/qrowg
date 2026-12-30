@@ -6,6 +6,7 @@
 // blocs non pilotes — aucune logique métier dupliquée, aucune valeur perdue. Derrière BUILDER_REDESIGN
 // ou dans le harness. Présentational, props-driven.
 
+import { X } from "lucide-react"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useMemo, useState, useCallback, useEffect, type ReactNode } from "react"
 import { type Block, BLOCK_CATEGORIES } from "./types"
@@ -147,7 +148,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
           </div>
           {onRequestClose && (
             <button type="button" onClick={onRequestClose} aria-label="Fermer les réglages"
-              style={{ width: mobile ? 44 : 30, height: mobile ? 44 : 30, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, cursor: "pointer", color: MUTED, fontSize: 15, flexShrink: 0 }}>✕</button>
+              style={{ width: mobile ? 44 : 30, height: mobile ? 44 : 30, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, cursor: "pointer", color: MUTED, fontSize: 15, flexShrink: 0 }}><X size={16} aria-hidden="true" /></button>
           )}
         </div>
 

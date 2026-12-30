@@ -1,0 +1,39 @@
+import { describe, it, expect } from "vitest"
+import { readdirSync, readFileSync, statSync } from "node:fs"
+import { join, relative } from "node:path"
+
+/**
+ * v1373 — Une flèche ou une coche d'interface est une icône au trait (lucide),
+ * pas un caractère tapé. « ← », « › », « ✓ » se dessinent avec la police du
+ * moment : épaisseur, taille et alignement changent d'un écran à l'autre, et
+ * ils jurent à côté des icônes (v1366-1372 : retour de l'éditeur mobile, toasts,
+ * calendrier du Studio, repli des panneaux, boutons de la vitrine…).
+ *
+ * Restent permis : le séparateur du fil d'Ariane (« Groupe › Écran », du texte),
+ * les blocs de la page publique (budget de poids, leurs propres règles) et le
+ * texte courant (« A → Z », une phrase).
+ */
+const RACINE = join(__dirname, "..")
+const EXCLUS = ["shared-renderer", "e2e-harness", "[slug]", "homeSectionsRetirees"]
+const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕]\s*</
+const PERMIS = ["qd-fil-racine"]
+
+function fichiers(d: string): string[] {
+  return readdirSync(d).sort().flatMap(n => {
+    const p = join(d, n)
+    if (statSync(p).isDirectory()) return EXCLUS.includes(n) ? [] : fichiers(p)
+    return /\.tsx$/.test(n) && !/\.test\./.test(n) && !EXCLUS.some(e => n.startsWith(e)) ? [p] : []
+  })
+}
+
+describe("flèches et coches en icônes", () => {
+  it("aucun élément ne contient une flèche ou une coche tapée seule", () => {
+    const fautifs: string[] = []
+    for (const f of [...fichiers(join(RACINE, "app")), ...fichiers(join(RACINE, "components"))]) {
+      readFileSync(f, "utf8").split("\n").forEach((l, i) => {
+        if (GLYPHE_SEUL.test(l) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
+      })
+    }
+    expect(fautifs).toEqual([])
+  })
+})

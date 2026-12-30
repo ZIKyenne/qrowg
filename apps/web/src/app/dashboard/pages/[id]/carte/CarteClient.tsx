@@ -21,7 +21,7 @@
 
 import { prixAffiche } from "@/lib/prixAffiche"
 import { useMemo, useRef, useState } from "react"
-import { Search, Plus, Pencil, Trash2 } from "lucide-react"
+import { Search, Plus, Pencil, Trash2, Check } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -389,7 +389,7 @@ function LignePrix({ plat, onEnregistrer }: { plat: RubriqueDeLaCarte["plats"][n
           inputMode="decimal" enterKeyHint="done" autoComplete="off" disabled={etat === "envoi"}
           onBlur={valider} onKeyDown={e => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); if (e.key === "Escape") setBrouillon(plat.prix) }}
           style={{ textAlign: "right", fontWeight: 700 }}
-          rightSlot={etat === "fait" ? <span aria-hidden="true" style={{ color: "var(--success)", fontWeight: 700 }}>✓</span> : undefined} />
+          rightSlot={etat === "fait" ? <Check size={16} aria-hidden="true" color="var(--success)" /> : undefined} />
       </span>
     </div>
   )

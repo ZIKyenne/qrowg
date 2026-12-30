@@ -16,6 +16,7 @@
 // L'aperçu est calculé par `composer` (lib/studio/scene), comme les fichiers :
 // ce qu'on voit ici est ce que le serveur produira.
 
+import { Check } from "lucide-react"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { attenteDeLEnregistrement, ceQuiDiffere, phraseDuBrouillon } from "@/lib/studio/sauvegarde"
 import { attente } from "@/lib/reponseAttendue"
@@ -446,7 +447,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       {/* v838 : la déclaration ne se retire pas ; le bouton disparaissait sans trace — l'état se lit. */}
       {(serveur.alcool || !!(local.faits.mention ?? "").trim()) && modeleCourant.champs.some(c => c.id === "mention") && (
         <p role="note" data-alcool-declare style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>
-          <span aria-hidden="true" style={{ color: "var(--success, #3fb950)" }}>✓ </span>Annonce liée à l&apos;alcool : la mention sanitaire figure sur les visuels et dans la légende.
+          <Check size={14} aria-hidden="true" color="var(--success)" style={{ verticalAlign: -2, marginRight: 4 }} />Annonce liée à l&apos;alcool : la mention sanitaire figure sur les visuels et dans la légende.
         </p>
       )}
       {secondaires.length > 0 && (

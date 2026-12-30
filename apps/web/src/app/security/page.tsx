@@ -1,3 +1,4 @@
+import { Check } from "lucide-react"
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
@@ -96,7 +97,7 @@ export default function SecurityPage() {
               <ul style={{ margin: "14px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                 {s.points.map((p, j) => (
                   <li key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.55, paddingLeft: 22, position: "relative" }}>
-                    <span style={{ position: "absolute", left: 0, color: G }}>✓</span>{p}
+                    <Check size={14} aria-hidden="true" color={G} style={{ position: "absolute", left: 0, top: 3 }} />{p}
                   </li>
                 ))}
               </ul>

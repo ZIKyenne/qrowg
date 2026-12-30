@@ -10,7 +10,7 @@
 import React from "react"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { Button } from "@/components/ui/Button"
-import { ChevronDown, Copy, Layers, Settings, Smartphone, Square, Sun, Trash2, X } from "lucide-react"
+import { ChevronDown, Copy, Layers, Settings, Smartphone, Square, Sun, Trash2, X, Check } from "lucide-react"
 import {
   BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS,
   BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS,
@@ -126,7 +126,7 @@ export function ReglagesDuBloc({
                     <button key={name} onClick={() => set("__grad", name === "Aucun" ? "" : name)} title={name}
                       style={{ height: 34, borderRadius: 8, cursor: "pointer", border: sel ? `2px solid ${G}` : "1px solid rgba(255,255,255,0.12)", background: name === "Aucun" ? "repeating-conic-gradient(rgba(255,255,255,0.06) 0% 25%, transparent 0% 50%) 50% / 10px 10px" : val, position: "relative", padding: 0 }}>
                       {name === "Aucun" && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: MUTED }}>Aucun</span>}
-                      {sel && name !== "Aucun" && <span style={{ position: "absolute", top: 2, right: 3, color: "#fff", fontSize: 11, textShadow: "0 1px 2px rgba(0,0,0,0.6)" }}>✓</span>}
+                      {sel && name !== "Aucun" && <span style={{ position: "absolute", top: 2, right: 3, color: "#fff", fontSize: 11, filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.6))", lineHeight: 0 }}><Check size={11} strokeWidth={3} aria-hidden="true" /></span>}
                     </button>
                   )
                 })}

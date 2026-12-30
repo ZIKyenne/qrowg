@@ -43,6 +43,7 @@
 //    plus cher qu'une poignée absente. Les boutons de palier restent : le geste
 //    n'est jamais le SEUL chemin, conformément au brief.
 
+import { X } from "lucide-react"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react"
 import {
@@ -289,7 +290,7 @@ export function MobileSheet({
           )}
           <button
             ref={refFermeture} type="button" data-testid="mobile-sheet-close" onClick={onFermer} aria-label="Fermer"
-            style={{ width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 9, cursor: "pointer", color: "var(--muted)", fontSize: 16, flexShrink: 0 }}>✕</button>
+            style={{ width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 9, cursor: "pointer", color: "var(--muted)", fontSize: 16, flexShrink: 0 }}><X size={16} aria-hidden="true" /></button>
         </div>
 
         {/* Un seul défilement vertical. `minHeight: 0` est obligatoire : sans

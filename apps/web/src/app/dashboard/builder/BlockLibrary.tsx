@@ -5,6 +5,7 @@
 // (favoris, récents) + les callbacks (ajout, favori) de la coquille — AUCUNE logique métier
 // dupliquée (§24). Rendu derrière le flag BUILDER_REDESIGN ou dans le harness. Desktop + mobile.
 
+import { X } from "lucide-react"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { useDialogue } from "@/components/ui/useDialogue"
 import { Button } from "@/components/ui/Button"
@@ -132,7 +133,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
         <h2 style={{ margin: 0, fontSize: mobile ? 16 : 13, fontWeight: 700, color: "var(--ink, var(--ink))", flex: 1 }}>{props.title ?? "Ajouter un bloc"}</h2>
         {onRequestClose && (
           <button type="button" onClick={onRequestClose} aria-label="Fermer la bibliothèque"
-            style={{ width: mobile ? 44 : 30, height: mobile ? 44 : 30, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, cursor: "pointer", color: MUTED, fontSize: 15 }}>✕</button>
+            style={{ width: mobile ? 44 : 30, height: mobile ? 44 : 30, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, cursor: "pointer", color: MUTED, fontSize: 15 }}><X size={16} aria-hidden="true" /></button>
         )}
       </div>
       )}
@@ -151,7 +152,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
         />
         {query && (
           <button type="button" onClick={() => { setQuery(""); searchRef.current?.focus() }} aria-label="Effacer la recherche"
-            style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: MUTED, cursor: "pointer" }}>✕</button>
+            style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: MUTED, cursor: "pointer" }}><X size={16} aria-hidden="true" /></button>
         )}
       </div>
 
@@ -201,7 +202,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
               <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{detailItem.categoryLabel}{detailItem.isPremium ? " · Avancé" : ""}</p>
             </div>
             <button type="button" onClick={() => setDetail(null)} aria-label="Fermer les détails"
-              style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer", color: MUTED, fontSize: 16 }}>✕</button>
+              style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer", color: MUTED, fontSize: 16 }}><X size={16} aria-hidden="true" /></button>
           </div>
           <p style={{ margin: "0 0 12px", fontSize: 13.5, lineHeight: 1.5, color: "var(--ink, var(--ink))" }}>{detailItem.description}</p>
           {detailItem.useCases.length > 0 && (
