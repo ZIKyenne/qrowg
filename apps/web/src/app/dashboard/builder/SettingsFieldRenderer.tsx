@@ -3,6 +3,7 @@
 // pilotes (tous leurs champs sont des types de base). A11y : chaque champ a un <label htmlFor>
 // (jamais décrit uniquement par un placeholder). Aucune dépendance Supabase.
 
+import { menuDeroulant } from "@/components/ui/menuDeroulant"
 import { optionLabel, type BlockField } from "./types"
 import { BUILDER_UI } from "./builderUi"
 
@@ -40,7 +41,7 @@ export function SettingsFieldRenderer({ blockId, fields, content, onChange, mobi
               <textarea id={id} value={val} placeholder={f.placeholder} rows={mobile ? 4 : 3}
                 onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), resize: "vertical", minHeight: mobile ? 90 : 70 }} />
             ) : f.type === "select" ? (
-              <select id={id} value={val} onChange={e => onChange(f.key, e.target.value)} style={{ ...inputStyle(mobile), cursor: "pointer", minHeight: mobile ? 46 : undefined }}>
+              <select id={id} value={val} onChange={e => onChange(f.key, e.target.value)} style={menuDeroulant({ ...inputStyle(mobile), minHeight: mobile ? 46 : undefined })}>
                 {(f.options ?? []).map(o => <option key={o} value={o}>{optionLabel(o)}</option>)}
               </select>
             ) : f.type === "color" ? (

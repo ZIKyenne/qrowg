@@ -1,5 +1,6 @@
 "use client"
 
+import { menuDeroulant } from "@/components/ui/menuDeroulant"
 import { Reglage } from "@/components/ui/Reglage"
 import { Button } from "@/components/ui/Button"
 import Vignette from "@/components/Vignette"
@@ -444,7 +445,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <Slider label="Opacité voile" value={Math.round((parseFloat(c.overlay_opacity ?? "0") || 0) * 100)} min={0} max={90} unit=" %" def={0} onChange={v => set("overlay_opacity", (v / 100).toFixed(2))} />
         {(parseFloat(c.overlay_opacity || "0") > 0) && (
           <div>
-            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" }}>
+            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={menuDeroulant({ width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" })}>
               {([["normal", "Normal"], ["multiply", "Produit"], ["screen", "Superposition claire"], ["overlay", "Incrustation"], ["soft-light", "Lumière douce"], ["color-burn", "Densité couleur"], ["darken", "Assombrir"], ["lighten", "Éclaircir"]] as const).map(([m, nom]) => <option key={m} value={m}>{nom}</option>)}
             </select>}</Reglage>
           </div>

@@ -1,4 +1,5 @@
 "use client"
+import { menuDeroulant } from "@/components/ui/menuDeroulant"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { ButtonLink, Button } from "@/components/ui/Button"
@@ -1112,7 +1113,7 @@ Tiramisu;6,50€;Fait maison`
               : field.type === "select"
               ? (field.options && field.options.length <= 5
                   ? <Segmented ariaLabel={nom} value={block.content[field.key] || field.options[0]} options={field.options} onChange={v => onChange(field.key, v)} />
-                  : <select aria-label={nom} value={block.content[field.key]||field.options?.[0]} onChange={e => onChange(field.key, e.target.value)} style={inputStyle}>
+                  : <select aria-label={nom} value={block.content[field.key]||field.options?.[0]} onChange={e => onChange(field.key, e.target.value)} style={menuDeroulant(inputStyle)}>
                       {field.options?.map(o => <option key={o} value={o}>{optionLabel(o)}</option>)}
                     </select>)
               : field.type === "color"
