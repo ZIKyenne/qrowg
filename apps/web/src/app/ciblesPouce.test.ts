@@ -66,10 +66,11 @@ const lire = (...p: string[]) => readFileSync(join(ici, ...p), "utf8")
 
 describe("tout ce qui se tape au pouce fait au moins 44 px", () => {
   it("les filtres métier d'Exemples ne font plus 32 px", () => {
-    const css = lire("examples", "page.tsx")
-    const regle = css.split("\n").find(l => l.includes(".filter-btn {"))
-    expect(regle, "règle .filter-btn introuvable").toBeTruthy()
-    expect(regle).toContain("min-height:44px")
+    // v1391 : la forme commune .qd-filtre (globals), 44 px, remplace .filter-btn.
+    expect(lire("examples", "page.tsx")).toContain('className="qd-filtre"')
+    const regle = lire("globals.css").split("\n").find(l => l.startsWith(".qd-filtre {"))
+    expect(regle, "règle .qd-filtre introuvable").toBeTruthy()
+    expect(regle).toContain("min-height: 44px")
   })
 
   it("les styles de QR de la page Fonctionnalités ne font plus 28 px", () => {

@@ -21,6 +21,7 @@ import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES, MODELES_DE_GALERIE, modeleDeGa
 import { SECTEURS_GALERIE, SECTEURS_PRINCIPAUX, appartientAuSecteur, compteParSecteur, secteursDuModele } from "../dashboard/templates/classementDesModeles"
 import { creerUrl, creerUrlModele, SECTEUR_PAR_MODELE } from "../creer/entry"
 import { Icone } from "@/components/ui/Icone"
+import { ChevronDown, ChevronUp } from "lucide-react"
 
 const G = "#C9A84C"
 const INK = "#F5F0E8"
@@ -96,12 +97,6 @@ export default function ExamplesPage() {
       <style>{`
         * { box-sizing:border-box; }
         body { background:${BG}; }
-        .filter-btn { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:9px;
-          font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap;
-          background:transparent; border:1px solid var(--line); color:var(--muted); transition:border-color .2s, color .2s, background .2s; }
-        .filter-btn:hover { border-color:var(--line-strong); color:var(--ink); }
-        .filter-btn[aria-pressed="true"] { background:var(--surface-2); border-color:var(--line-strong); color:var(--ink); }
-        .filter-btn:focus-visible { outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; }
         .ex-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto; }
         @media(max-width:900px){ .ex-grid { grid-template-columns:repeat(2,1fr); } }
         @media(max-width:600px){ .ex-grid { grid-template-columns:1fr; }
@@ -110,7 +105,7 @@ export default function ExamplesPage() {
           .ex-filtres { flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; scrollbar-width:none; margin:0 -22px !important; padding:0 22px 4px; }
           .ex-filtres::-webkit-scrollbar { display:none; }
           .ex-sec.ex-sec-filtres { padding-bottom:18px !important; }
-          .ex-filtres .filter-btn { flex-shrink:0; white-space:nowrap; } .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
+          .ex-hero { padding:110px 22px 44px !important; } .ex-sec { padding:0 22px 56px !important; } .ex-fin { padding-left:22px !important; padding-right:22px !important; } }
         .ex-card { display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:14px;
           background:var(--surface); border:1px solid var(--line); transition:border-color .2s, background .2s; }
         .ex-card:hover { border-color:var(--line-strong); background:var(--surface-2); }
@@ -153,12 +148,12 @@ export default function ExamplesPage() {
             display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", maxWidth: 1100, margin: "0 auto",
           }}>
             {GROUPES.filter(g => plusDeSecteurs || SECTEURS_PRINCIPAUX.has(g.id) || g.id === groupe).map(g => (
-              <button key={g.id} type="button" className="filter-btn" aria-pressed={groupe === g.id} onClick={() => setGroupe(g.id)}>
+              <button key={g.id} type="button" className="qd-filtre" aria-pressed={groupe === g.id} onClick={() => setGroupe(g.id)}>
                 {g.label}
-                {g.id !== "Tous" && <span style={{ marginLeft: 6, opacity: 0.6, fontVariantNumeric: "tabular-nums" }}>{COMPTES[g.id]}</span>}
+                {g.id !== "Tous" && <span className="qd-filtre__compte">{COMPTES[g.id]}</span>}
               </button>
             ))}
-            {nbEnPlus > 0 && <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)} style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3, flexShrink: 0 }}>{plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbEnPlus})`}</button>}
+            {nbEnPlus > 0 && <button type="button" className="qd-filtre" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)}>{plusDeSecteurs ? "Moins de secteurs" : <>Autres secteurs<span className="qd-filtre__compte">{nbEnPlus}</span></>}{plusDeSecteurs ? <ChevronUp size={15} aria-hidden /> : <ChevronDown size={15} aria-hidden />}</button>}
           </div>
         </section>
 

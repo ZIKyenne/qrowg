@@ -53,10 +53,10 @@ const TEMPLATE_DATA = [
     icon: "bienEtre",
     preview: [
       { type: "avatar", label: "Portrait" },
-      { type: "bar",    color: "rgba(57,255,143,0.45)", w: "80%" },
-      { type: "bar",    color: "rgba(57,255,143,0.2)",  w: "60%" },
-      { type: "bar",    color: "rgba(57,255,143,0.15)", w: "75%" },
-      { type: "btn",    color: "rgba(57,255,143,0.3)", label: "Prendre RDV" },
+      { type: "bar",    color: "color-mix(in srgb, var(--success) 45%, transparent)", w: "80%" },
+      { type: "bar",    color: "color-mix(in srgb, var(--success) 20%, transparent)",  w: "60%" },
+      { type: "bar",    color: "color-mix(in srgb, var(--success) 15%, transparent)", w: "75%" },
+      { type: "btn",    color: "color-mix(in srgb, var(--success) 30%, transparent)", label: "Prendre RDV" },
     ],
   },
   {
@@ -198,8 +198,8 @@ function TemplateCard({ tpl, i, visible }: { tpl: typeof TEMPLATE_DATA[number]; 
         <span style={{
           fontSize: 11, fontWeight: 700, letterSpacing: 1.2,
           padding: "3px 9px", borderRadius: 20,
-          background: tpl.isPro ? "rgba(167,139,250,0.15)" : "rgba(57,255,143,0.12)",
-          border: `1px solid ${tpl.isPro ? "rgba(167,139,250,0.35)" : "rgba(57,255,143,0.3)"}`,
+          background: tpl.isPro ? "rgba(167,139,250,0.15)" : "color-mix(in srgb, var(--success) 12%, transparent)",
+          border: `1px solid ${tpl.isPro ? "rgba(167,139,250,0.35)" : "color-mix(in srgb, var(--success) 30%, transparent)"}`,
           color: tpl.isPro ? "#A78BFA" : "var(--success)",
         }}>{tpl.isPro ? PLANS_DEF.pro.label.toUpperCase() : PLANS_DEF.free.label.toUpperCase()}</span>
       </div>

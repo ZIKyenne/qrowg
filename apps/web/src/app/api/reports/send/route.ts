@@ -46,7 +46,7 @@ function buildEmailHtml(params: {
 
   const growthBadge = (g: { texte: string; up: boolean } | null) => {
     if (!g) return ""
-    const color = g.up ? "#39FF8F" : "#FF6B6B"
+    const color = g.up ? "#4CC38A" : "#FF6B6B"
     const arrow = g.up ? "↑" : "↓"
     // Le signe est porté par la flèche : le texte du module le porte déjà, on
     // ne le répète pas.

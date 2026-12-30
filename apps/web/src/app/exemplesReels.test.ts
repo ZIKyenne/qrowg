@@ -104,7 +104,8 @@ describe("le hub respecte les règles de la maison", () => {
     // Elle balaie maintenant le bloc de styles de la page au lieu de citer deux
     // nombres. Une commande ajoutée demain est couverte sans qu'on y pense.
     const hauteurs = [...hub.matchAll(/min-height:\s*(\d+(?:\.\d+)?)px/g)].map(m => parseFloat(m[1]))
-    expect(hauteurs.length, "plus aucune hauteur dans la page — le balayage est aveugle").toBeGreaterThan(0)
+    // v1391 : les filtres lisent la forme commune .qd-filtre (44 px, globals) ;
+    // il peut ne plus rester aucun nombre ici, le jeton ci-dessous fait foi.
     const sous = hauteurs.filter(h => h < 44)
     expect(sous, "une commande de la page Exemples est sous le plancher du pouce").toEqual([])
     // Les boutons de carte lisent le jeton plutôt que de redire le nombre.
