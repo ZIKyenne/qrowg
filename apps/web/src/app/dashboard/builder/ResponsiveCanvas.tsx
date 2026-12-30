@@ -104,7 +104,7 @@ export function ResponsiveCanvas({ children, mobile, initialDevice = "fluid", se
           <span style={{ fontSize: 11, color: "var(--accent)", fontWeight: 700 }} data-testid="preview-banner">Aperçu</span>
           <span style={{ fontSize: 11, color: MUTED }}>{DEVICE_LABEL[device]}</span>
           <div style={{ flex: 1 }} />
-          <Button type="button" data-testid="exit-preview" onClick={() => setModeAndNotify("edit")} variant="ghost" size="sm">Éditer</Button>
+          <Button type="button" data-testid="exit-preview" onClick={() => setModeAndNotify("edit")} variant="ghost" size="sm">Quitter l&apos;aperçu</Button>
         </div>
       )}
 

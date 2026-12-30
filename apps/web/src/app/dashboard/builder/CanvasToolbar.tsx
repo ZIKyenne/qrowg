@@ -88,9 +88,9 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
         <span aria-hidden="true">◎</span>
       </button>
 
-      <button type="button" data-testid="preview-toggle" aria-pressed={p.mode === "preview"} aria-label={p.mode === "preview" ? "Quitter l'aperçu" : "Aperçu (sans outils)"}
+      <button type="button" data-testid="preview-toggle" aria-pressed={p.mode === "preview"} aria-label={p.mode === "preview" ? "Modifier (quitter l'aperçu)" : "Aperçu (sans outils)"}
         title="Aperçu" onClick={p.onToggleMode} style={seg(p.mode === "preview")}>
-        <Eye size={14} aria-hidden="true" />{!p.mobile && <span style={{ fontSize: 11 }}>{p.mode === "preview" ? "Éditer" : "Aperçu"}</span>}
+        <Eye size={14} aria-hidden="true" />{!p.mobile && <span style={{ fontSize: 11 }}>{p.mode === "preview" ? "Modifier" : "Aperçu"}</span>}
       </button>
 
       {p.onFullscreen && (

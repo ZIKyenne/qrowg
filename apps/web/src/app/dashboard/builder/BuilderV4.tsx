@@ -1607,7 +1607,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               <div data-barre-collante="" style={{ position: "sticky", top: 0, zIndex: 25, marginBottom: 12, display: "flex", alignItems: "center", gap: 10, padding: "7px 12px", background: "rgba(12,12,12,0.92)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10 }}>
                 <span style={{ fontSize: 11, color: "var(--muted)", fontWeight: 700 }}>Aperçu</span>
                 <div style={{ flex: 1 }} />
-                <Button onClick={() => setCanvasMode("edit")} variant="ghost" size="sm">Éditer</Button>
+                <Button onClick={() => setCanvasMode("edit")} variant="ghost" size="sm">Quitter l&apos;aperçu</Button>
               </div>
             )}
             <div style={BUILDER_REDESIGN && !isMobile
