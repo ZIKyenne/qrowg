@@ -358,7 +358,7 @@ export default function FeaturesPage() {
                   border:"1px solid rgba(255,255,255,0.07)",
                   transition:"all 0.2s ease",
                 }}
-                  onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.background="color-mix(in srgb, var(--accent) 5%, transparent)";el.style.borderColor="color-mix(in srgb, var(--accent) 34%, transparent)"+"40"}}
+                  onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.background="color-mix(in srgb, var(--ink) 6%, transparent)";el.style.borderColor="color-mix(in srgb, var(--ink) 17%, transparent)"}}
                   onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.background="rgba(255,255,255,0.02)";el.style.borderColor="rgba(255,255,255,0.07)"}}>
                   <Icone nom={t.icon} taille={20} couleur="var(--muted)" />
                   <span style={{color:INK,fontSize:15,fontWeight:600}}>{t.name}</span>

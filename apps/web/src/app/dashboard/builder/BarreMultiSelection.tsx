@@ -65,7 +65,7 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
             }}
             title={allLocked ? "Déverrouiller" : `Verrouiller${lockedCount>0?` (${lockedCount} déjà verrouillé${lockedCount>1?"s":""})`:""}`}
             style={{ display: "flex", alignItems: "center", gap: 5, background: allLocked ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "rgba(255,255,255,0.05)", border: `1px solid ${allLocked ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius: 8, padding: "6px 11px", color: allLocked ? G : MUTED, fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
-            onMouseEnter={e => { e.currentTarget.style.background="color-mix(in srgb, var(--accent) 15%, transparent)"; e.currentTarget.style.color=G }}
+            onMouseEnter={e => { e.currentTarget.style.background="color-mix(in srgb, var(--ink) 7%, transparent)"; e.currentTarget.style.color = "var(--ink)" }}
             onMouseLeave={e => { e.currentTarget.style.background=allLocked?"color-mix(in srgb, var(--accent) 12%, transparent)":"rgba(255,255,255,0.05)"; e.currentTarget.style.color=allLocked?G:MUTED }}>
             {allLocked ? <Unlock size={11} /> : <Lock size={11} />}
             <span>{allLocked ? "Déverrouiller" : "Verrouiller"}</span>

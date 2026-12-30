@@ -25,7 +25,7 @@ export function AnnulerRetablir({ isMobile, peutAnnuler, peutRetablir, onAnnuler
         disabled={!peutAnnuler}
         title="Annuler — Ctrl+Z"
         style={{ width: isMobile ? 40 : 32, height: isMobile ? 40 : 32, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, cursor: peutAnnuler ? "pointer" : "default", color: peutAnnuler ? "var(--ink)" : "var(--faint)", fontSize: 13, transition: "all 0.15s" }}
-        onMouseEnter={e => { if(peutAnnuler) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--accent) 40%, transparent)" }}}
+        onMouseEnter={e => { if(peutAnnuler) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--ink) 20%, transparent)" }}}
         onMouseLeave={e => { e.currentTarget.style.background="var(--surface-2)"; e.currentTarget.style.borderColor="var(--line-strong)" }}>
         <Undo2 size={15} />
       </button>
@@ -33,7 +33,7 @@ export function AnnulerRetablir({ isMobile, peutAnnuler, peutRetablir, onAnnuler
         disabled={!peutRetablir}
         title="Rétablir — Ctrl+Shift+Z"
         style={{ width: isMobile ? 40 : 32, height: isMobile ? 40 : 32, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, cursor: peutRetablir ? "pointer" : "default", color: peutRetablir ? "var(--ink)" : "var(--faint)", fontSize: 13, transition: "all 0.15s" }}
-        onMouseEnter={e => { if(peutRetablir) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--accent) 40%, transparent)" }}}
+        onMouseEnter={e => { if(peutRetablir) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--ink) 20%, transparent)" }}}
         onMouseLeave={e => { e.currentTarget.style.background="var(--surface-2)"; e.currentTarget.style.borderColor="var(--line-strong)" }}>
         <Redo2 size={15} />
       </button>

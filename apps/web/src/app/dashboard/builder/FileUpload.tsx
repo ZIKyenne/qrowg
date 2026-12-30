@@ -86,7 +86,7 @@ export default function FileUpload({ value, onChange, hint }: Props) {
 
       <button type="button" onClick={openLibrary}
         style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 7, background: "none", border: "none", color: MUTED, fontSize: 11, cursor: "pointer", padding: 0 }}
-        onMouseEnter={e => e.currentTarget.style.color = G} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
+        onMouseEnter={e => e.currentTarget.style.color = "var(--ink)"} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
         <FolderOpen size={12} /> Choisir dans ma bibliothèque
       </button>
       {hint && <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0", lineHeight: 1.4 }}>{hint}</p>}

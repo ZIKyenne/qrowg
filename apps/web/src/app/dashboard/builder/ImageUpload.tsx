@@ -160,7 +160,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           l'image faisait un troisième chemin vers la même feuille. */}
       {value && <button type="button" className="cible-doigt" onClick={() => setPickerOpen(true)}
         style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 2, minHeight: 32, background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", padding: 0 }}
-        onMouseEnter={e => e.currentTarget.style.color = G} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
+        onMouseEnter={e => e.currentTarget.style.color = "var(--ink)"} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
         <FolderOpen size={12} /> Changer d'image…
       </button>}
 

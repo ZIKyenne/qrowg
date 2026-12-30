@@ -1525,7 +1525,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"
               }}
-              onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 40%, transparent)"}
+              onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--ink) 20%, transparent)"}
               onMouseLeave={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 10%, transparent)"}
             >
               {/* Indicateur visuel */}
@@ -1769,7 +1769,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               </button>}
               {!preview && <button onClick={() => setShowTemplates(true)}
                 style={{ width: "100%", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "transparent", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", marginTop: 10 }}
-                onMouseEnter={e => e.currentTarget.style.color = G} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
+                onMouseEnter={e => e.currentTarget.style.color = "var(--ink)"} onMouseLeave={e => e.currentTarget.style.color = MUTED}>
                 <LayoutTemplate size={13} /> Ou partir d&apos;un modèle de page complet
               </button>}
               </div>
@@ -1787,7 +1787,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"
               }}
-              onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 40%, transparent)"}
+              onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--ink) 20%, transparent)"}
               onMouseLeave={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 10%, transparent)"}
             >
               <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", gap: 3 }}>
