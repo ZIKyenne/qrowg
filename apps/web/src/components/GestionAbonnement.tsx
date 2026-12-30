@@ -112,7 +112,7 @@ export default function GestionAbonnement({ retour, compact = false }: {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }} data-statut-facturation={etat.statut}>
       <div>
-        <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: "0 0 2px" }}>Plan {etat.plan.label}</p>
+        <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: "0 0 2px" }}>Formule {etat.plan.label}</p>
         {/* Ce que le client paie, et à quel rythme (revue du 17 nov. : seul le nom du plan s'affichait). */}
         {cycle && etat.statut !== "gratuit" && etat.statut !== "hors_stripe" && (
           <p style={{ color: "var(--ink)", fontSize: 13, margin: "0 0 2px" }}>

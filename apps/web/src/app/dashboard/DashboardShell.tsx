@@ -335,7 +335,8 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
   const nomCompte = profile?.full_name || user?.email || ""
   const initiale = (profile?.full_name || user?.email || "?")[0].toUpperCase()
   const plan = profile?.plan || "free"
-  const planLabel = `Plan ${getPlan(plan).label}`
+  // « Formule », le mot des tarifs et de la facturation (v1308 ; « Plan » ne vivait qu'ici).
+  const planLabel = `Formule ${getPlan(plan).label}`
   // La jauge du plan compte les QR DE PAGE ACTIFS (lib/quota) : c'est ce que le
   // quota borne. Elle s'appelait « Pages publiées » et affichait 13 pendant que le
   // cockpit en annonçait 8 sur 13 — deux nombres, un seul nom (lot du 28 septembre).

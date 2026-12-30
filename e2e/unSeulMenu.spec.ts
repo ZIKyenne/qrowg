@@ -22,7 +22,7 @@ test("connecté : un seul menu, la barre du bas ; le forfait reste dans le menu 
   // Ce que le tiroir montrait en plus — le forfait et son quota — est à un toucher.
   await page.getByRole("button", { name: "Mon compte" }).click()
   const compte = page.getByRole("menu", { name: "Mon compte" })
-  await expect(compte).toContainText(/Plan /)
+  await expect(compte).toContainText(/Formule /)
   await expect(compte.getByRole("menuitem", { name: "Voir les offres" })).toBeVisible()
 })
 

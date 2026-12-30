@@ -37,7 +37,7 @@ describe("A1 · état de facturation", () => {
     const e = etatFacturation({ plan: "pro", clientStripe: true, abonnement: { status: "active", cancel_at_period_end: true, current_period_end: "2026-12-01T00:00:00Z" } }, now)
     expect(e.statut).toBe("fin_programmee")
     expect(e.echeance).toContain("jusqu'au 1 décembre 2026")
-    expect(e.echeance).toContain(`plan ${PLANS.free.label}`)
+    expect(e.echeance).toContain(`formule ${PLANS.free.label}`)
     expect(e.echeance).not.toMatch(/renouvellement/i)
   })
   it("paiement refusé : le dit, et mène à la carte", () => {

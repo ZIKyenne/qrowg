@@ -495,7 +495,7 @@ export default function TemplatesPage() {
                       {locked && (
                         <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "rgba(8,8,8,0.65)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, zIndex: 3 }}>
                           <Lock size={20} color={planCfg.color} />
-                          <span style={{ color: planCfg.color, fontSize: 11, fontWeight: 700 }}>Plan {planCfg.label}</span>
+                          <span style={{ color: planCfg.color, fontSize: 11, fontWeight: 700 }}>Formule {planCfg.label}</span>
                         </span>
                       )}
                     </button>

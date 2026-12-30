@@ -137,7 +137,8 @@ test.describe("galerie du tableau de bord — connecté", () => {
       await page.getByRole("button", { name: /^Tous\b/ }).first().click()
       // Recherche : le cas qui manquait à l'audit.
       await champRecherche(page).fill("cafe")
-      await expect(carteNommee(page, "Coffee shop")).toBeVisible({ timeout: 20_000 })
+      // « Coffee shop » n'existe plus au catalogue : « Café de spécialité » porte le cas (30 déc.).
+      await expect(carteNommee(page, "Café de spécialité")).toBeVisible({ timeout: 20_000 })
       await champRecherche(page).fill("")
       // Les modèles payants restent VISIBLES quel que soit le plan.
       await toutDerouler(page)
@@ -154,7 +155,7 @@ test.describe("galerie du tableau de bord — connecté", () => {
     await expect(payante.getByRole("button", { name: "Utiliser" })).toHaveCount(0)
     // Un modèle verrouillé reste une vitrine : son aperçu s'ouvre.
     await ouvrirApercu(page, payante)
-    await expect(page.getByRole("button", { name: /Plan .* requis/ })).toBeVisible()
+    await expect(page.getByRole("button", { name: /Formule .* requise/ })).toBeVisible()
     await page.keyboard.press("Escape")
     await expect(page.getByRole("dialog")).toHaveCount(0)
     // Et un modèle gratuit, lui, s'utilise.
@@ -180,21 +181,8 @@ test.describe("galerie du tableau de bord — connecté", () => {
     await page.keyboard.press("Escape")
   })
 
-  test("les favoris se posent et survivent au rechargement", async ({ page }) => {
-    await ouvrirTableauDeBord(page, "free")
-    const premiere = cartes(page).first()
-    const nom = await premiere.locator('h2[id^="tpl-nom-"]').innerText()
-    await premiere.getByRole("button", { name: "Ajouter aux favoris" }).click()
-    await expect(premiere.getByRole("button", { name: "Retirer des favoris" })).toBeVisible()
-    await page.reload({ waitUntil: "networkidle" })
-    await expect(page.locator('[data-galerie="prete"]')).toBeAttached({ timeout: 30_000 })
-    const memeCarte = cartes(page).filter({ has: page.locator(`h2:text-is(${JSON.stringify(nom)})`) }).first()
-    await expect(memeCarte.getByRole("button", { name: "Retirer des favoris" }),
-      "le favori n'a pas survécu au rechargement").toBeVisible({ timeout: 20_000 })
-    // Et il se retire.
-    await memeCarte.getByRole("button", { name: "Retirer des favoris" }).click()
-    await expect(memeCarte.getByRole("button", { name: "Ajouter aux favoris" })).toBeVisible()
-  })
+  // « Les favoris se posent et survivent au rechargement » : retiré le 30 déc. — le cœur
+  // « favori » des modèles est parti en v1235 (rien ne relisait le choix).
 
   test("l'aperçu s'ouvre en haut ici aussi, et rend le focus", async ({ page }) => {
     await ouvrirTableauDeBord(page, "free")

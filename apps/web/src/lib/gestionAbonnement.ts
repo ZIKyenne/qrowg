@@ -76,8 +76,8 @@ export function etatFacturation(e: EntreeFacturation, maintenant: number = Date.
     return {
       plan, statut: "fin_programmee", portail: true, monter,
       echeance: finConnue
-        ? `Résiliation programmée : le plan reste actif jusqu'au ${jour(fin)}, puis votre compte passe au plan ${gratuit}.`
-        : `Résiliation programmée : à la fin de la période payée, votre compte passe au plan ${gratuit}.`,
+        ? `Résiliation programmée : la formule reste active jusqu'au ${jour(fin)}, puis votre compte passe à la formule ${gratuit}.`
+        : `Résiliation programmée : à la fin de la période payée, votre compte passe à la formule ${gratuit}.`,
     }
   }
   return {
@@ -92,7 +92,7 @@ export const LIBELLES_FACTURATION = {
   portail: "Factures et moyen de paiement",
   resilier: "Résilier en fin de période",
   reprendre: "Annuler la résiliation",
-  horsStripe: "Votre formule a été attribuée hors paiement en ligne : pour le modifier ou l'arrêter, écrivez-nous.",
+  horsStripe: "Votre formule vous a été attribuée directement, sans paiement en ligne : pour l'arrêter, écrivez-nous.",
 } as const
 
 /**

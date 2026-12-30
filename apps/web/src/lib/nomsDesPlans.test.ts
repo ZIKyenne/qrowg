@@ -88,7 +88,7 @@ describe("les écrans lisent les noms dans lib/plans.ts", () => {
     // tel quel, et l'invitation vit là où elle a une raison — la carte d'offre du
     // tableau de bord (offreUtile.ts) et « Voir les offres » dans le menu de compte.
     const shell = lire("dashboard/DashboardShell.tsx")
-    expect(shell).toContain("const planLabel = `Plan ${getPlan(plan).label}`")
+    expect(shell).toContain("const planLabel = `Formule ${getPlan(plan).label}`")
     expect(shell).toContain('aria-label="Voir les offres"')
   })
   it("accueil connecté : l'invitation cite le plan Établissement et ne promet plus un quota de vues (illimitées)", () => {
