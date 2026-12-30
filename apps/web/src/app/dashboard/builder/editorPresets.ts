@@ -1973,12 +1973,12 @@ export const BLOCK_STYLE_PRESETS: { key: string; label: string; emoji: string; a
 // Cas d usage pour les blocs clés
 export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   profile:        { hint: "Idéal en premier bloc", preview: "Photo · Nom · Accroche" },
-  bio:            { hint: "Présentez-vous en 2-3 phrases", preview: "Dev passionne..." },
+  bio:            { hint: "Présentez-vous en 2-3 phrases", preview: "Dev passionne…" },
   cta_button:     { hint: "Votre action principale", preview: "[ Me contacter → ]" },
   social_links:   { hint: "Tous vos réseaux en un clic", preview: "Instagram · TikTok · LinkedIn" },
   link_button:    { hint: "Lien vers n'importe quelle adresse web", preview: "[ Mon site web → ]" },
   image_block:    { hint: "Photo ou illustration", preview: "🖼 Image pleine largeur" },
-  video_embed:    { hint: "YouTube, Vimeo, TikTok...", preview: "▶ Lecture directe" },
+  video_embed:    { hint: "YouTube, Vimeo, TikTok…", preview: "▶ Lecture directe" },
   gallery:        { hint: "Grille de photos 2x ou 3x", preview: "📷 📷 📷" },
   product:        { hint: "Fiche produit avec prix et bouton", preview: "Produit · 29€ · [Acheter]" },
   pricing:        { hint: "Grille de tarifs / abonnements", preview: "Free · Pro · Business" },
@@ -1997,14 +1997,14 @@ export const BLOCK_HINTS: Record<string, { hint: string; preview: string }> = {
   qr_code_block:  { hint: "Affiche le QR code de la page", preview: "⬛⬛ QR Code ⬛⬛" },
   tabs_block:     { hint: "Contenu organisé par onglets", preview: "| Tab 1 | Tab 2 | Tab 3 |" },
   accordion_block:{ hint: "Sections repliables (FAQ, infos)", preview: "▸ Section 1  ▸ Section 2" },
-  embed_block:    { hint: "Intégrer Google Forms, Typeform...", preview: "🔗 iframe externe" },
+  embed_block:    { hint: "Intégrer Google Forms, Typeform…", preview: "🔗 iframe externe" },
   two_columns:    { hint: "Mise en page côte à côte", preview: "| Col 1 | Col 2 |" },
   grid_section:   { hint: "Grille de cartes 2/3/4 colonnes", preview: "⬜⬜⬜ cartes" },
   merch:          { hint: "Boutique de produits dérivés", preview: "👕 T-shirt · 🧢 Cap · 💿 Vinyle" },
   presave:        { hint: "Pré-save avant une sortie", preview: "💾 Sort le 15 juin · [Pré-save]" },
   rsvp:           { hint: "Confirmation de présence", preview: "[✅ Oui] [🤔 Peut-être] [❌ Non]" },
-  lineup:         { hint: "Liste des artistes festival", preview: "HEADLINER · Artiste 2 · ..." },
-  info_box:       { hint: "Mettre un texte important en avant", preview: "💡 À savoir : ..." },
+  lineup:         { hint: "Liste des artistes festival", preview: "HEADLINER · Artiste 2 · …" },
+  info_box:       { hint: "Mettre un texte important en avant", preview: "💡 À savoir : …" },
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
