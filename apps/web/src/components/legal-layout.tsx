@@ -43,7 +43,7 @@ export function LegalLayout({ children, title, updated }: {
         </div>
         {children}
       </main>
-      <footer style={{ borderTop:"1px solid rgba(255,255,255,0.05)",padding:"24px 48px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:12 }} className="lfooter">
+      <footer style={{ borderTop:"1px solid var(--line)",padding:"24px 48px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:12 }} className="lfooter">
         <p style={{ color:"var(--texte-discret)",fontSize:12 }}>© 2026 QRowg.</p>
         <div style={{ display:"flex",gap:20 }}>
           {([["Confidentialité","/privacy"],["Conditions","/terms"],["Mentions légales","/legal"]] as const).map(([lbl,href])=>(

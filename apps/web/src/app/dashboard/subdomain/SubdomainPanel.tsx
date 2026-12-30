@@ -181,11 +181,11 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               </div>
               <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                 <a href={principale.url} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir votre adresse"
-                  style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                  style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                   <ExternalLink size={13}/>
                 </a>
                 <button type="button" onClick={copySubdomain}
-                  style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:copied?"var(--success)":MUTED, cursor:"pointer" }}>
+                  style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:copied?"var(--success)":MUTED, cursor:"pointer" }}>
                   {copied ? <Check size={13}/> : <Copy size={13}/>}
                 </button>
                 <button type="button" aria-label="Modifier l'adresse" onClick={() => { setInput(currentUsername); setEditing(true) }}
@@ -201,7 +201,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           </div>
 
           {/* URL complète copiable */}
-          <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:9 }}>
+          <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:9 }}>
             <span style={{ color:MUTED, fontSize:11 }}>Adresse :</span>
             <code style={{ color:"var(--ink)", fontSize:12, flex:1 }}>{principale.url}</code>
             <button type="button" onClick={copySubdomain} aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
@@ -229,7 +229,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
             </label>
             <div style={{ display:"flex", alignItems:"center", gap:0, background:"var(--surface)", border:`1px solid ${status==="available"?"color-mix(in srgb, var(--success) 40%, transparent)":status==="taken"||status==="invalid"?"color-mix(in srgb, var(--danger) 30%, transparent)":"color-mix(in srgb, var(--accent) 20%, transparent)"}`, borderRadius:10, overflow:"hidden", transition:"border-color 0.15s" }}>
               {/* Préfixe */}
-              <div style={{ display:"flex", alignItems:"center", padding:"10px 12px", borderRight:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
+              <div style={{ display:"flex", alignItems:"center", padding:"10px 12px", borderRight:"1px solid var(--line)", flexShrink:0 }}>
                 <Globe size={13} color={MUTED} style={{ marginRight:4 }}/>
                 <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>https://{SOUS_DOMAINES_ACTIFS ? "" : `${APP}/@`}</span>
               </div>
@@ -244,7 +244,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               />
               {/* Suffixe — seulement quand l'adresse en a un */}
               {SOUS_DOMAINES_ACTIFS && (
-                <div style={{ padding:"10px 12px", borderLeft:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
+                <div style={{ padding:"10px 12px", borderLeft:"1px solid var(--line)", flexShrink:0 }}>
                   <span style={{ color:MUTED, fontSize:12, whiteSpace:"nowrap" }}>.{APP}</span>
                 </div>
               )}

@@ -551,7 +551,7 @@ export default function TemplatesPage() {
                         aria-describedby={`tpl-nom-${template.id}`}
                         className={locked ? undefined : "da-btn-ghost da-btn-ghost--sm qd-btn"}
                         style={locked
-                          ? { flex: isMobile ? 1 : 2, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: isMobile ? "0 4px" : "11px 16px", minHeight: isMobile ? 44 : undefined, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: isMobile ? 10 : 12, color: MUTED, fontSize: isMobile ? 12 : 14, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }
+                          ? { flex: isMobile ? 1 : 2, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: isMobile ? "0 4px" : "11px 16px", minHeight: isMobile ? 44 : undefined, background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)", borderRadius: isMobile ? 10 : 12, color: MUTED, fontSize: isMobile ? 12 : 14, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }
                           : { flex: isMobile ? 1 : 2, padding: isMobile ? "0 4px" : "11px 16px", minHeight: isMobile ? 44 : undefined, justifyContent: "center", fontSize: isMobile ? 12.5 : 14, fontWeight: 700, opacity: creating && !isCreating ? 0.5 : 1, cursor: creating ? "not-allowed" : "pointer" }}>
                         <span style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
                           {isCreating ? <><span style={{ width: 12, height: 12, border: "1.5px solid currentColor", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} /> Création…</> : locked ? <><Lock size={isMobile ? 11 : 13} /> Débloquer</> : <>Utiliser {!isMobile && <ArrowRight size={14} />}</>}
@@ -852,7 +852,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {(styleOptions?.length || layoutOptions?.length) ? (
           <button type="button" onClick={() => setLookOpen(v => !v)} aria-expanded={lookOpen}
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, marginBottom: lookOpen ? 12 : 16,
-              background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 9,
+              background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 9,
               padding: "10px 12px", color: MUTED, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
             <span style={{ width: 12, height: 12, borderRadius: "50%", flexShrink: 0, border: "1px solid rgba(255,255,255,0.2)",
               background: styleOptions?.find(s => s.key === styleKey)?.color || "var(--accent)" }} />

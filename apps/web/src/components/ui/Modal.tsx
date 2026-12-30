@@ -80,7 +80,7 @@ function FenetreCentree({ open, onClose, title, children, footer, maxWidth = 460
         ref={dialogRef}
         {...dialogProps}
         className="mo-pop-in"
-        style={{ width: "100%", maxWidth, maxHeight: "90dvh", overflowY: "auto", background: "var(--surface)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 18, boxShadow: "0 24px 70px rgba(0,0,0,0.6)", outline: "none" }}
+        style={{ width: "100%", maxWidth, maxHeight: "90dvh", overflowY: "auto", background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 18, boxShadow: "0 24px 70px rgba(0,0,0,0.6)", outline: "none" }}
       >
         {title && (
           <div style={{ padding: "18px 22px 0" }}>

@@ -229,7 +229,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           { icon: <Layers size={13} color={MUTED} />,        label: "Blocs cliquables",     value: String(interactCount) },
           { icon: <TrendingUp size={13} color={MUTED} />,    label: "Vues avec un clic",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
         ].map((k, i) => (
-          <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
+          <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
             <div>
               <p style={{ color: MUTED, fontSize: 13, margin: "0 0 2px" }}>{k.label}</p>
@@ -269,8 +269,8 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           </div>
 
           {/* Tableau */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 14 }}>
-            <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+          <div style={{ borderTop: "1px solid var(--line)", paddingTop: 14 }}>
+            <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid var(--line)" }}>
               {["#", "Bloc", "Sur la page", "Clics", "Taux", ""].map((h, i) => (
                 <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
               ))}

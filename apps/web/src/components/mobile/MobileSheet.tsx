@@ -304,7 +304,7 @@ export function MobileSheet({
 
         {/* Pied hors du défilement : la validation ne part jamais sous le pli. */}
         {piedDePage && (
-          <div style={{ flexShrink: 0, borderTop: "1px solid rgba(255,255,255,0.08)", padding: "12px 16px", display: "flex", gap: 10, justifyContent: "flex-end", flexWrap: "wrap" }}>
+          <div style={{ flexShrink: 0, borderTop: "1px solid var(--line)", padding: "12px 16px", display: "flex", gap: 10, justifyContent: "flex-end", flexWrap: "wrap" }}>
             {piedDePage}
           </div>
         )}

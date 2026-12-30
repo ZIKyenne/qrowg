@@ -244,7 +244,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
 
           {/* Guide fournisseurs */}
           {!result.allOk && (
-            <div style={{ marginTop:14, padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:10 }}>
+            <div style={{ marginTop:14, padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:10 }}>
               <p style={{ color:"var(--ink)", fontSize:11, fontWeight:700, margin:"0 0 8px" }}>Où modifier vos DNS ?</p>
               <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
                 {[

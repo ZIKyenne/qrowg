@@ -212,7 +212,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
             {/* v919 : pas de recherche pour une poignée de messages (même règle que QR et Médias). */}
             {(query || leads.length > 8) && <div className="msg-recherche-boite" style={{ position: "relative", marginLeft: "auto", minWidth: 180 }}>
               <Search size={14} color={MUTED} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }} />
-              <input className="msg-recherche" type="search" inputMode="search" enterKeyHint="search" aria-label="Rechercher un message" value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher…" style={{ width: "100%", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 9, padding: "8px 12px 8px 32px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+              <input className="msg-recherche" type="search" inputMode="search" enterKeyHint="search" aria-label="Rechercher un message" value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher…" style={{ width: "100%", background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)", borderRadius: 9, padding: "8px 12px 8px 32px", color: TEXT, fontSize: 13, outline: "none", boxSizing: "border-box" }} />
             </div>}
           </div>
 

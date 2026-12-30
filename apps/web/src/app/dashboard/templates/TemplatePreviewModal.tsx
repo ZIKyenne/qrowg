@@ -364,7 +364,7 @@ export default function TemplatePreviewModal({
               { icon: <Layers size={14} color={template.color} />, label: "Blocs inclus", value: blockCount + " blocs" },
               { icon: <Clock size={14} color={template.color} />, label: "Prêt en", value: "≈ " + setupTime },
             ].map((stat, i) => (
-              <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "12px" }}>
+              <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                   {stat.icon}
                   <span style={{ color: MUTED, fontSize: 11 }}>{stat.label}</span>
@@ -381,7 +381,7 @@ export default function TemplatePreviewModal({
             {(canUse ? blocks : blocks.slice(0, 3)).map((block, i) => {
                 const def = catalogue?.[block.type]
                 return (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 8 }}>
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: "rgba(255,255,255,0.02)", border: "1px solid var(--line)", borderRadius: 8 }}>
                     <Check size={10} color={template.color} />
                     <span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={def?.icon || "📦"} taille={14} /></span>
                     <span style={{ color: "#F5F0E8", fontSize: 11, fontWeight: 500, flex: 1 }}>{def?.label || block.type}</span>
@@ -431,7 +431,7 @@ export default function TemplatePreviewModal({
             // Sur mobile les actions s'empilent : côte à côte, les deux boutons
             // secondaires ne se comprimaient pas et écrasaient l'action principale,
             // dont le libellé finissait tronqué au milieu d'un mot.
-            ...(isMobile ? { flexDirection: "column" as const, position: "sticky" as const, bottom: 0, margin: "12px -20px 0", padding: "12px 20px calc(4px + env(safe-area-inset-bottom))", background: "rgba(16,15,10,0.92)", backdropFilter: "blur(8px)", borderTop: "1px solid rgba(255,255,255,0.08)", zIndex: 3 } : {}) }}>
+            ...(isMobile ? { flexDirection: "column" as const, position: "sticky" as const, bottom: 0, margin: "12px -20px 0", padding: "12px 20px calc(4px + env(safe-area-inset-bottom))", background: "rgba(16,15,10,0.92)", backdropFilter: "blur(8px)", borderTop: "1px solid var(--line)", zIndex: 3 } : {}) }}>
             {/* « Fermer » ferait une troisième ligne sur mobile alors que la croix
                 de l'en-tête est juste au-dessus, toujours visible. */}
             {!isMobile && (

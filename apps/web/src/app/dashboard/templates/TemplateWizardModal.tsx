@@ -205,7 +205,7 @@ export default function TemplateWizardModal({
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         {/* En-tête + progression */}
-        <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12 }}>
           <Icone nom={templateEmoji} taille={20} couleur="var(--muted)" />
           <div style={{ flex: 1, minWidth: 0 }}>
             {/* Le titre se coupe plutôt que de passer sur deux lignes : la ligne
@@ -231,7 +231,7 @@ export default function TemplateWizardModal({
         {/* Corps : aperçu + panneau */}
         <div style={{ flex: 1, display: "flex", flexDirection: isMobile ? "column" : "row", minHeight: 0 }}>
           {!isMobile && (
-            <div style={{ width: 340, borderRight: "1px solid rgba(255,255,255,0.07)", background: "#070707", padding: 16, display: "flex", flexDirection: "column", minHeight: 0 }}>
+            <div style={{ width: 340, borderRight: "1px solid var(--line)", background: "#070707", padding: 16, display: "flex", flexDirection: "column", minHeight: 0 }}>
               <p style={{ color: MUTED, fontSize: 13, margin: "0 0 10px", textAlign: "center" }}>Aperçu en direct</p>
               <div ref={previewRef} style={{ flex: 1, overflowY: "auto", borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)", ...bg }}>
                 {previewBlocks.map(b => (
@@ -258,7 +258,7 @@ export default function TemplateWizardModal({
               la page entière dans une vignette de téléphone n'aiderait pas ; voir
               le bloc qu'on est en train de remplir, si. */}
           {isMobile && phase === "questions" && (
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", background: "#070707", padding: "10px 16px 12px", flexShrink: 0 }}>
+            <div style={{ borderBottom: "1px solid var(--line)", background: "#070707", padding: "10px 16px 12px", flexShrink: 0 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
                 <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
                   {pageEntiere ? "Votre page" : blocsQuestion.length ? "Ce que cette question modifie" : "Votre page"}
@@ -324,7 +324,7 @@ export default function TemplateWizardModal({
         </div>
 
         {/* Pied : navigation */}
-        <div style={{ padding: "12px 18px", borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div style={{ padding: "12px 18px", borderTop: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           {phase === "questions" && (
             // v916 : une disposition fixe. « Suivant » en pleine largeur, toujours au même
             // endroit ; dessous, les gestes secondaires. « Passer » changeait de place d'une

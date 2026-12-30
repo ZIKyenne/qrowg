@@ -220,7 +220,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                   const sel = fType === t
                   return (
                     <button key={t} type="button" onClick={() => setFType(t)}
-                      style={{ flex:1, padding:"12px 14px", background: sel ? "var(--surface-2)" : "rgba(255,255,255,0.02)", border: sel ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid rgba(255,255,255,0.07)", borderRadius:10, cursor:"pointer", textAlign:"left" as const, transition:"all 0.15s" }}>
+                      style={{ flex:1, padding:"12px 14px", background: sel ? "var(--surface-2)" : "rgba(255,255,255,0.02)", border: sel ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)", borderRadius:10, cursor:"pointer", textAlign:"left" as const, transition:"all 0.15s" }}>
                       <p style={{ color: sel ? "#f0d590" : "var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 3px" }}>{cfg.label}</p>
                       <p style={{ color:MUTED, fontSize:12, margin:0 }}>{cfg.desc}</p>
                     </button>
@@ -265,7 +265,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
             <div style={{ marginBottom:16 }}>
               <Reglage nom="Note interne (optionnel)" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:7 }}>{id => <input id={id} value={fLabel} onChange={e => setFLabel(e.target.value)}
                 placeholder="Ex. : Ancien site migré vers nouveau domaine"
-                style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
+                style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
             </div>
 
             {error && (
@@ -341,16 +341,16 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                           seule commande d'une redirection désactivée qui ne s'estompe pas : c'est elle qui la réactive. */}
                       <Switch checked={r.enabled} onChange={() => toggle(r)} disabled={toggling === r.id} ariaLabel="Redirection active" />
                       <button type="button" aria-label="Modifier cette redirection" className="cible-doigt-carre" onClick={() => openEdit(r)}
-                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--ink)" }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--ink)" }}>
                         <Pencil size={14}/>
                       </button>
                       <a href={`https://${r.from_domain}${r.from_path}`} target="_blank" rel="noopener noreferrer" className="cible-doigt-carre"
                         aria-label={`Ouvrir ${r.from_domain}${r.from_path} (nouvel onglet)`}
-                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                         <ExternalLink size={14}/>
                       </a>
                       <button type="button" onClick={() => del(r.id)} disabled={deleting === r.id} aria-label="Supprimer cette redirection" className="cible-doigt-carre"
-                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:MUTED, opacity:deleting===r.id?0.5:1 }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:MUTED, opacity:deleting===r.id?0.5:1 }}>
                         {deleting === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={14}/>}
                       </button>
                     </div>
@@ -373,7 +373,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
         )}
 
         {/* Guide SEO */}
-        <div style={{ marginTop:24, padding:"14px 18px", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:12 }}>
+        <div style={{ marginTop:24, padding:"14px 18px", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:12 }}>
           <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
             <Info size={14} color={MUTED} style={{ flexShrink:0, marginTop:1 }}/>
             <div>

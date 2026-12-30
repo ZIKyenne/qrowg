@@ -93,7 +93,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           {/* Détail */}
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             {rows.map((r, i) => { const Icon = r.icon; return (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 11, padding: "11px 2px", borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.06)" }}>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 11, padding: "11px 2px", borderTop: i === 0 ? "none" : "1px solid var(--line)" }}>
                 <Icon size={16} color={MUTED} style={{ flexShrink: 0 }} />
                 <span style={{ flex: 1, color: MUTED, fontSize: 13 }}>{r.label}</span>
                 <span style={{ color: r.color || "var(--ink)", fontSize: 13, fontWeight: 700, textAlign: "right" }}>{r.value}</span>
@@ -178,7 +178,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
             </a>
           )}
 
-          <div style={{ marginTop: 16, padding: "11px 13px", borderRadius: 12, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+          <div style={{ marginTop: 16, padding: "11px 13px", borderRadius: 12, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)" }}>
             <p style={{ color: "#6E685E", fontSize: 13, margin: "0 0 3px" }}>Lien suivi</p>
             <p style={{ color: "var(--ink)", fontSize: 12, margin: 0, wordBreak: "break-all", fontFamily: "monospace" }}>{stats.payload}</p>
           </div>

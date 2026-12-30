@@ -138,7 +138,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
       ) : (
         <div>
           {/* Email de destination */}
-          <div style={{ marginBottom: 20, padding: "14px 16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10 }}>
+          <div style={{ marginBottom: 20, padding: "14px 16px", background: "rgba(255,255,255,0.02)", border: "1px solid var(--line)", borderRadius: 10 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Mail size={13} color={MUTED} />
@@ -167,7 +167,7 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
                 const ok   = saved === freq
 
                 return (
-                  <div key={freq} style={{ padding: "16px 18px", background: on ? `color-mix(in srgb, ${cfg.color} 3%, transparent)` : "rgba(255,255,255,0.02)", border: on ? `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` : "1px solid rgba(255,255,255,0.07)", borderRadius: 12, transition: "all 0.2s" }}>
+                  <div key={freq} style={{ padding: "16px 18px", background: on ? `color-mix(in srgb, ${cfg.color} 3%, transparent)` : "rgba(255,255,255,0.02)", border: on ? `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` : "1px solid var(--line)", borderRadius: 12, transition: "all 0.2s" }}>
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
 
                       <div style={{ display: "flex", gap: 12, flex: 1 }}>

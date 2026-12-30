@@ -180,7 +180,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           { icon: <QrCode size={13} color="var(--muted)" />,    label: "Scans QR",    value: fScans.length.toLocaleString() },
           { icon: <MapPin size={13} color="var(--muted)" />,    label: "Villes",      value: String(byCity.length) },
         ].map((k, i) => (
-          <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
+          <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
             <div>
               <p style={{ color: MUTED, fontSize: 13, margin: "0 0 2px" }}>{k.label}</p>
@@ -204,7 +204,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
             <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Par pays
             </p>
-            <div className="az-ligne3" style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, padding: "0 6px 8px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+            <div className="az-ligne3" style={{ display: "grid", gridTemplateColumns: "1fr 60px 60px 90px", gap: 6, padding: "0 6px 8px", borderBottom: "1px solid var(--line)" }}>
               {["Pays", "Vues", "Scans", ""].map((h, i) => (
                 <span key={i} className={i === 3 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
               ))}
@@ -341,7 +341,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
           {/* Top 5 pays sous la carte */}
           <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
             {byCountry.slice(0, 5).map((c, i) => (
-              <div key={c.code} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 8, padding: "6px 10px" }}>
+              <div key={c.code} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 8, padding: "6px 10px" }}>
                 <span style={{ color: i === 0 ? G : MUTED, fontSize: 11, fontWeight: 700 }}>#{i + 1}</span>
                 <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 600 }}>{c.name}</span>
                 <span style={{ color: "var(--ink)", fontSize: 11 }}>{c.total}</span>

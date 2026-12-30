@@ -325,7 +325,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                         <div className="ligne-actions__actions" style={{ display:"flex", gap:6, alignItems:"center", flexShrink:0 }}>
                           {rec.verified && (
                             <a href={`https://${rec.domain}`} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir ${rec.domain} (nouvel onglet)`} className="cible-doigt-carre"
-                              style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                              style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                               <ExternalLink size={13}/>
                             </a>
                           )}
@@ -340,11 +340,11 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             </button>
                           )}
                           <button type="button" onClick={() => deleteDomain(rec.id)} disabled={isBusy} aria-label={`Supprimer ${rec.domain}`} className="cible-doigt-carre"
-                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED /* le rouge vit dans la confirmation */, cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
+                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED /* le rouge vit dans la confirmation */, cursor:isBusy?"wait":"pointer", opacity:isBusy?0.5:1 }}>
                             {deleting===rec.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={13}/>}
                           </button>
                           <button type="button" onClick={() => setExpanded(isOpen ? null : rec.id)} aria-label={isOpen ? "Replier" : "Voir les instructions DNS"} aria-expanded={isOpen} className="cible-doigt-carre"
-                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, cursor:"pointer" }}>
+                            style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, cursor:"pointer" }}>
                             {isOpen ? <ChevronUp size={13}/> : <ChevronDown size={13}/>}
                           </button>
                         </div>
@@ -352,7 +352,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                       {/* Instructions DNS (accordéon) */}
                       {isOpen && (
-                        <div style={{ borderTop:"1px solid rgba(255,255,255,0.06)", padding:"18px 18px 20px", background:"rgba(255,255,255,0.01)" }}>
+                        <div style={{ borderTop:"1px solid var(--line)", padding:"18px 18px 20px", background:"rgba(255,255,255,0.01)" }}>
                           {showChecker === rec.id && !rec.verified && (
                         <DnsChecker
                           domain={rec.domain}
@@ -377,7 +377,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                 <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
                                   Étape 1 — Vérification : Enregistrement TXT
                                 </p>
-                                <div style={{ background:"var(--bg)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, padding:"12px 14px" }}>
+                                <div style={{ background:"var(--bg)", border:"1px solid var(--line)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>
                                     {["Type","Nom","TTL","Valeur"].map((h,i) => (
                                       <span key={i} style={{ color:MUTED, fontSize: 13, fontWeight:700 }}>{h}</span>
@@ -405,7 +405,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                 <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
                                   Étape 2 — Pointage : Enregistrement CNAME
                                 </p>
-                                <div style={{ background:"var(--bg)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, padding:"12px 14px" }}>
+                                <div style={{ background:"var(--bg)", border:"1px solid var(--line)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>
                                     {["Type","Nom","TTL","Valeur"].map((h,i) => (
                                       <span key={i} style={{ color:MUTED, fontSize: 13, fontWeight:700 }}>{h}</span>
@@ -471,7 +471,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
             )}
 
             {/* Guide rapide */}
-            <div style={{ marginTop:24, background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:12, padding:"16px 18px" }}>
+            <div style={{ marginTop:24, background:"var(--surface)", border:"1px solid var(--line)", borderRadius:12, padding:"16px 18px" }}>
               <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 10px" }}>Comment ça fonctionne ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
                 {[

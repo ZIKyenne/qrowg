@@ -97,16 +97,16 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
           <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontVariantNumeric: "tabular-nums" }}>
             <thead>
               <tr>
-                <th style={{ textAlign: "left", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Support</th>
+                <th style={{ textAlign: "left", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid var(--line)" }}>Support</th>
                 {STAGES.map(s => (
-                  <th key={s.key} style={{ textAlign: "right", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid rgba(255,255,255,0.07)", whiteSpace: "nowrap" }}>{s.label}</th>
+                  <th key={s.key} style={{ textAlign: "right", padding: "8px 10px", fontSize: 13, fontWeight: 700, color: MUTED, borderBottom: "1px solid var(--line)", whiteSpace: "nowrap" }}>{s.label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {rows.map(r => (
                 <tr key={r.id}>
-                  <td style={{ padding: "11px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)", maxWidth: 240 }}>
+                  <td style={{ padding: "11px 10px", borderBottom: "1px solid var(--line)", maxWidth: 240 }}>
                     {editing === r.id ? (
                       <input autoFocus value={draft} maxLength={limite("nomDeSupport")}
                         onChange={e => setDraft(e.target.value)}
@@ -131,7 +131,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
                     const val = r[s.key]
                     const rate = i === 1 ? r.viewRate : i === 2 ? r.clickRate : i === 3 ? r.convRate : null
                     return (
-                      <td key={s.key} style={{ padding: "11px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)", textAlign: "right", whiteSpace: "nowrap" }}>
+                      <td key={s.key} style={{ padding: "11px 10px", borderBottom: "1px solid var(--line)", textAlign: "right", whiteSpace: "nowrap" }}>
                         <span style={{ color: val > 0 ? "var(--ink)" : DIM, fontSize: 14, fontWeight: 700 }}>{val.toLocaleString("fr-FR")}</span>
                         {i > 0 && <span style={{ color: DIM, fontSize: 11, marginLeft: 6 }}>{pct(rate)}</span>}
                       </td>

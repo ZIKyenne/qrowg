@@ -411,7 +411,7 @@ export default function QrLinkPage() {
 
   const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 7, marginBottom: 11 }
   const subLabel: React.CSSProperties = { color: "#6E685E", fontSize: 13, fontWeight: 700, margin: "0 0 9px 2px" }
-  const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: 18 }
+  const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: "1px solid var(--line)", borderRadius: 18, padding: 18 }
   const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", height: 50, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 16, padding: "0 15px", outline: "none" }
   const dot = (c: string): React.CSSProperties => ({ width: 15, height: 15, borderRadius: 5, background: c, border: "1px solid rgba(255,255,255,0.22)", flexShrink: 0 })
   // Couleur d'avant-plan sûre pour les MINI-vignettes (toujours sur fond blanc) : si le QR enregistré
@@ -750,7 +750,7 @@ export default function QrLinkPage() {
             <p style={subLabel}>Liens dynamiques</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 9, marginBottom: staticQrs.length > 0 ? 18 : 0 }}>
               {dynamicLinks.map(s => { const st = etatLien(s); return (
-                <div key={s.id} {...carteCliquable(() => setDetail(s))} title="Voir le détail" aria-label={`Voir le détail de ${s.label || s.dest_url || "ce QR"}`} style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 16, padding: 12, cursor: "pointer" }}>
+                <div key={s.id} {...carteCliquable(() => setDetail(s))} title="Voir le détail" aria-label={`Voir le détail de ${s.label || s.dest_url || "ce QR"}`} style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 16, padding: 12, cursor: "pointer" }}>
                   <div style={{ background: "#fff", borderRadius: 12, padding: 8, lineHeight: 0, flexShrink: 0, boxShadow: "0 3px 14px rgba(0,0,0,0.32)" }}>
                     <QRCanvas value={s.payload || "https://qrowg.com"} size={92} fg={safeFg(s.style?.fg)} bg="#FFFFFF" />
                   </div>
@@ -776,7 +776,7 @@ export default function QrLinkPage() {
             <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 6 }}>
               {staticQrs.map(s => (
                 <div key={s.id} {...carteCliquable(() => setDetail(s))} title="Voir le détail" aria-label={`Voir le détail de ${s.label || libelleTypeQr(s.kind)}`}
-                  style={{ position: "relative", flexShrink: 0, width: 124, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: 11, cursor: "pointer" }}>
+                  style={{ position: "relative", flexShrink: 0, width: 124, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 14, padding: 11, cursor: "pointer" }}>
                   <div style={{ background: "#fff", borderRadius: 10, padding: 7, lineHeight: 0, boxShadow: "0 2px 10px rgba(0,0,0,0.3)" }}>
                     <QRCanvas value={s.payload || "https://qrowg.com"} size={82} fg={safeFg(s.style?.fg)} bg="#FFFFFF" />
                   </div>
@@ -797,7 +797,7 @@ export default function QrLinkPage() {
           <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 6 }}>
             {history.map((h, i) => (
               <button key={i} title={`Réutiliser : ${histLabel(h)}`} onClick={() => loadEntry(h)}
-                style={{ flexShrink: 0, width: 98, display: "flex", flexDirection: "column", alignItems: "center", gap: 7, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: 9, cursor: "pointer" }}>
+                style={{ flexShrink: 0, width: 98, display: "flex", flexDirection: "column", alignItems: "center", gap: 7, background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 13, padding: 9, cursor: "pointer" }}>
                 <div style={{ background: "#fff", borderRadius: 9, padding: 6, lineHeight: 0, boxShadow: "0 2px 8px rgba(0,0,0,0.25)" }}>
                   <div style={{ position: "relative", lineHeight: 0, borderRadius: 4, overflow: "hidden" }}>
                     <QRCanvas value={payload(h) || "https://qrowg.com"} size={58} fg={safeFg(h.fg)} bg="#FFFFFF" />
@@ -856,7 +856,7 @@ export default function QrLinkPage() {
 
                 {/* Sécurité du lien (Pro+) : mot de passe, expiration programmée, pause manuelle. */}
                 {canDynSecurite(plan) ? (
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, display: "flex", flexDirection: "column", gap: 11 }}>
+                  <div style={{ borderTop: "1px solid var(--line)", paddingTop: 13, display: "flex", flexDirection: "column", gap: 11 }}>
                     <p style={{ color: MUTED, fontSize: 13, margin: 0, display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={13} /> Sécurité</p>
                     <div style={secRow}>
                       <span style={secRowLabel}><Lock size={14} /> Mot de passe</span>
@@ -875,7 +875,7 @@ export default function QrLinkPage() {
                     </div>
                   </div>
                 ) : (
-                  <a href="/upgrade" style={{ display: "block", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, textDecoration: "none" }}>
+                  <a href="/upgrade" style={{ display: "block", borderTop: "1px solid var(--line)", paddingTop: 13, textDecoration: "none" }}>
                     <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
                     <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong>.</p>
                   </a>

@@ -43,7 +43,7 @@ export function Tabs({ items, value, onChange, fill = true, label, panneau }: Ta
   const arret = ids.includes(value) ? value : ids[0]
   return (
     // Marge qui se resserre sous 560 px : quatre onglets tiennent à 320 px ; au-delà, défilement plutôt que rognage.
-    <div role="tablist" aria-label={label} onKeyDown={auClavierDesOnglets(ids, value, onChange)} style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.08)", overflowX: "auto", scrollbarWidth: "none" }}>
+    <div role="tablist" aria-label={label} onKeyDown={auClavierDesOnglets(ids, value, onChange)} style={{ display: "flex", borderBottom: "1px solid var(--line)", overflowX: "auto", scrollbarWidth: "none" }}>
       {items.map((t) => {
         const on = t.id === value
         return (

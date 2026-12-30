@@ -885,7 +885,7 @@ export default function ProfilePage() {
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 
               {/* Avatar premium */}
-              <div style={{ display:"flex", alignItems:"center", gap:14, padding:"14px", background:"var(--surface)", borderRadius:12, border:"1px solid rgba(255,255,255,0.06)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:14, padding:"14px", background:"var(--surface)", borderRadius:12, border:"1px solid var(--line)" }}>
                 {/* Avatar */}
                 <div style={{ position:"relative", flexShrink:0 }}>
                   <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":"var(--surface-2)", border:"1px solid var(--line-strong)", overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
@@ -960,7 +960,7 @@ export default function ProfilePage() {
               <div>
                 <Reglage nom="Nom complet" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))}
                   placeholder="Jean Dupont"
-                  style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
+                  style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
               </div>
 
               {/* Username avec validation live */}
@@ -1010,7 +1010,7 @@ export default function ProfilePage() {
               <div>
                 <Reglage nom="Bio" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <textarea id={id} value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
                   placeholder="Décrivez-vous en quelques mots…" rows={2}
-                  style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const, resize:"vertical" as const, lineHeight:1.6 }}/>}</Reglage>
+                  style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const, resize:"vertical" as const, lineHeight:1.6 }}/>}</Reglage>
                 <p style={{ color:"var(--muted)", fontSize:11.5, margin:"3px 0 0" }}>{form.bio.length}/160</p>
               </div>
 
@@ -1018,7 +1018,7 @@ export default function ProfilePage() {
               <div>
                 <Reglage nom="Site web" style={{ color:"var(--muted)", fontSize:11, display:"block", marginBottom:5, fontWeight:500 }}>{id => <input id={id} value={form.website} onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
                   placeholder="https://mon-site.com"
-                  style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
+                  style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 13px", color:"var(--ink)", fontSize:13, outline:"none", boxSizing:"border-box" as const }}/>}</Reglage>
               </div>
 
               {/* Bouton save — DÉSACTIVÉ ≠ DORÉ : l'or annonce une action possible.
@@ -1220,7 +1220,7 @@ export default function ProfilePage() {
                   { value:validatedRefs,     label:"Validés",      color:"var(--ink)" },
                   { value:totalMonths,       label:"Mois offerts", color:"var(--ink)" },
                 ] as const).map((k, i) => (
-                  <div key={i} style={{ background:SURF2, border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
+                  <div key={i} style={{ background:SURF2, border:"1px solid var(--line)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
                     <p style={{ color:k.color, fontSize:20, fontWeight:600, margin:0, lineHeight:1 }}>{k.value}</p>
                     <p style={{ color:MUTED, fontSize:11, margin:"3px 0 0", lineHeight:1.3 }}>{k.label}</p>
                   </div>
@@ -1528,7 +1528,7 @@ export default function ProfilePage() {
                               <button type="button"
                                 onClick={() => { navigator.clipboard.writeText(key.key_preview); setCopiedKey(key.id); setTimeout(()=>setCopiedKey(null),2000) }}
                                 title="Copier l'aperçu"
-                                style={{ width:28, height:28, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:copiedKey===key.id?"var(--success)":MUTED }}>
+                                style={{ width:28, height:28, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:7, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:copiedKey===key.id?"var(--success)":MUTED }}>
                                 {copiedKey===key.id ? <Check size={12}/> : <Copy size={12}/>}
                               </button>
                               <button type="button"
@@ -1572,7 +1572,7 @@ export default function ProfilePage() {
                   <div style={{ display:"flex", gap:7 }}>
                     <input value={newKeyName} onChange={e => setNewKeyName(e.target.value)}
                       placeholder="Nom de la clé (ex. : logiciel de caisse)"
-                      style={{ flex:1, background:"var(--surface)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:9, padding:"10px 12px", color:"var(--ink)", fontSize:12, outline:"none", boxSizing:"border-box" as const }}
+                      style={{ flex:1, background:"var(--surface)", border:"1px solid var(--line)", borderRadius:9, padding:"10px 12px", color:"var(--ink)", fontSize:12, outline:"none", boxSizing:"border-box" as const }}
                       onKeyDown={e => e.key==="Enter" && createApiKey()}/>
                     <button type="button" onClick={createApiKey} disabled={!newKeyName.trim()} className="da-btn-primary da-btn-primary--sm" style={{ flexShrink:0 }}>
                       <span>Créer la clé</span>
@@ -1588,7 +1588,7 @@ export default function ProfilePage() {
                 )}
 
                 {/* Infos securite */}
-                <div style={{ padding:"10px 13px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9 }}>
+                <div style={{ padding:"10px 13px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:9 }}>
                   <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                     {([
                       { icon:Shield,     text:"La clé complète n'est affichée qu'une seule fois, à sa création" },
@@ -1604,7 +1604,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Documentation API — exemples pour développeurs */}
-                <div style={{ padding:"14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:9 }}>
+                <div style={{ padding:"14px", background:"rgba(255,255,255,0.02)", border:"1px solid var(--line)", borderRadius:9 }}>
                   <p style={{ color:"var(--ink)", fontSize:12, fontWeight:700, margin:"0 0 4px" }}>Documentation API</p>
                   <p style={{ color:MUTED, fontSize:12, margin:"0 0 12px", lineHeight:1.6 }}>
                     Base <code style={{ color:"var(--muted)" }}>https://qrowg.com/api/v1</code> · en-tête <code style={{ color:"var(--muted)" }}>Authorization: Bearer &lt;clé&gt;</code> · 120 req/min par clé.
@@ -1620,7 +1620,7 @@ export default function ProfilePage() {
                         <code style={{ color:"var(--ink)", fontSize:11 }}>{e.p}</code>
                         <span style={{ color:MUTED, fontSize:11.5 }}>· {e.d}</span>
                       </div>
-                      <pre style={{ margin:0, padding:"8px 10px", background:"#0A0908", border:"1px solid rgba(255,255,255,0.06)", borderRadius:7, color:"#B8B2A4", fontSize:11, lineHeight:1.6, overflowX:"auto", whiteSpace:"pre" }}>{e.cmd}</pre>
+                      <pre style={{ margin:0, padding:"8px 10px", background:"#0A0908", border:"1px solid var(--line)", borderRadius:7, color:"#B8B2A4", fontSize:11, lineHeight:1.6, overflowX:"auto", whiteSpace:"pre" }}>{e.cmd}</pre>
                     </div>
                   ))}
                 </div>

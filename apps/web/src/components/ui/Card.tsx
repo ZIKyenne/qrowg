@@ -22,7 +22,7 @@ export function Card({ children, title, icon, action, elevated = false, padding 
       className={className}
       style={{
         background: "var(--surface)",
-        border: "1px solid rgba(255,255,255,0.07)",
+        border: "1px solid var(--line)",
         borderRadius: 16,
         boxShadow: elevated ? "0 12px 34px rgba(0,0,0,0.45)" : "0 4px 14px rgba(0,0,0,0.25)",
         overflow: "hidden",

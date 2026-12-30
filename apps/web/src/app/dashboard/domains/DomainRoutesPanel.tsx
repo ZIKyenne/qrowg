@@ -142,7 +142,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
   if (verifiedDomains.length === 0) {
     return (
-      <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:14, padding:24, fontFamily: "inherit" }}>
+      <div style={{ background:"var(--surface)", border:"1px solid var(--line)", borderRadius:14, padding:24, fontFamily: "inherit" }}>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
           <Layers size={16} color={MUTED}/>
           <h3 style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0 }}>Une page par sous-domaine</h3>
@@ -320,7 +320,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                 ) : (
                   <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                     {domRoutes.map((route, i) => (
-                      <div key={route.id} style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 14px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9 }}>
+                      <div key={route.id} style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 14px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", border:"1px solid var(--line)", borderRadius:9 }}>
                         {/* URL source */}
                         <div style={{ flex:1, minWidth:0 }}>
                           <div style={{ display:"flex", alignItems:"center", gap:6 }}>

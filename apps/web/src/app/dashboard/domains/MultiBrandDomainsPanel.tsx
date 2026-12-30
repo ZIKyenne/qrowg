@@ -98,7 +98,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
 
   function DomainCard({ rec, isPrimary, hasPrimary }: { rec: DomainRecord; isPrimary: boolean; hasPrimary: boolean }) {
     return (
-      <div style={{ background: isPrimary ? "color-mix(in srgb, var(--accent) 6%, transparent)" : "rgba(255,255,255,0.02)", border: isPrimary ? "1px solid var(--line-strong)" : "1px solid rgba(255,255,255,0.07)", borderRadius:12, padding:"14px 16px", transition:"all 0.15s" }}>
+      <div style={{ background: isPrimary ? "color-mix(in srgb, var(--accent) 6%, transparent)" : "rgba(255,255,255,0.02)", border: isPrimary ? "1px solid var(--line-strong)" : "1px solid var(--line)", borderRadius:12, padding:"14px 16px", transition:"all 0.15s" }}>
         <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
 
           {/* Icône */}
@@ -131,7 +131,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
           <div style={{ display:"flex", gap:6, alignItems:"center", flexShrink:0 }}>
             {rec.verified && (
               <a href={`https://${rec.domain}`} target="_blank" rel="noopener noreferrer"
-                style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                 <ExternalLink size={12}/>
               </a>
             )}
@@ -147,7 +147,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
 
             {/* Supprimer */}
             <button type="button" onClick={() => handleDelete(rec.id)} disabled={deleting === rec.id}
-              style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:deleting===rec.id?"wait":"pointer", opacity:deleting===rec.id?0.5:1 }}>
+              style={{ width:30, height:30, background:"rgba(255,255,255,0.04)", border:"1px solid var(--line)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--danger)", cursor:deleting===rec.id?"wait":"pointer", opacity:deleting===rec.id?0.5:1 }}>
               {deleting === rec.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={12}/>}
             </button>
           </div>
@@ -162,7 +162,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
       {/* Header plan + compteur */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16, flexWrap:"wrap", gap:10 }}>
         <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <div style={{ display:"flex", alignItems:"center", gap:6, padding:"5px 12px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius:8 }}>
+          <div style={{ display:"flex", alignItems:"center", gap:6, padding:"5px 12px", background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)", borderRadius:8 }}>
             <span style={{ color: MUTED, fontSize:11, fontWeight:700 }}>
               Formule {getPlan(plan).label} · {planInfo.label}
             </span>

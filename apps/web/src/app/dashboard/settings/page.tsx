@@ -353,13 +353,13 @@ export default function SettingsPage() {
             {/* Les envois automatiques, et la preuve qu'ils tournent. Sans cette
                 ligne, un interrupteur allumé ne garantissait rien du tout. */}
             {refusJournal && (
-              <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+              <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                 <LectureRatee message={refusJournal} />
               </div>
             )}
 
             {passages && (
-              <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+              <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                 <p style={{ color: "var(--muted)", fontSize:12, fontWeight: 700, margin: "0 0 10px" }}>Envois automatiques</p>
                 {!journalOuvert ? (
                   <p style={{ color: "#6E685E", fontSize: 12, lineHeight: 1.55, margin: 0 }}>
@@ -411,7 +411,7 @@ export default function SettingsPage() {
         {/* Session */}
         <Section title="Session" subtitle="Connexion et déconnexion" icon={<LogOut size={16} />}>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "12px 14px", display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 14px", display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--success)", animation: "mo-pulse 2s infinite" }} />
               <div style={{ flex: 1 }}>
                 <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: 0 }}>Session active</p>
