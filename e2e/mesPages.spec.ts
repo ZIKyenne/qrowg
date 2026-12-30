@@ -29,11 +29,15 @@ test.describe("Mes pages", () => {
     await expect(bar.getByRole("link", { name: /^Imprimer — / })).toHaveAttribute("href", "/dashboard/print-studio?qr=demo01")
     await expect(bar.getByRole("link", { name: /^Stats — / })).toHaveAttribute("href", "/dashboard/analytics?page=demo-1")
 
-    // Brouillon : seulement Reprendre.
+    // Brouillon : Reprendre, et « Plus » qui ne porte que « Supprimer » (v1423 : un
+    // brouillon ne se supprimait nulle part depuis Mes pages).
     const brouillon = lignes.filter({ hasText: "Menu du soir" })
     await expect(brouillon.getByRole("link")).toHaveCount(1)
     await expect(brouillon.getByRole("link", { name: /^Reprendre — / })).toBeVisible()
-    await expect(brouillon.getByRole("button")).toHaveCount(0)
+    await expect(brouillon.getByRole("button")).toHaveCount(1)
+    await brouillon.getByRole("button", { name: /^Plus d'actions — / }).click()
+    await expect(brouillon.getByRole("button", { name: /^Supprimer — / })).toBeVisible()
+    await brouillon.getByRole("button", { name: /^Moins d'actions — / }).click()
 
     // Un seul bouton de création (v868) : la création guidée propose aussi les modèles.
     await expect(page.getByRole("link", { name: "Nouvelle page" })).toHaveAttribute("href", "/dashboard/onboarding")
@@ -47,11 +51,10 @@ test.describe("Mes pages", () => {
     await page.getByRole("button", { name: /^Brouillons/ }).click()
     await expect(lignes).toHaveCount(1)
     await page.getByRole("button", { name: /^Toutes/ }).click()
-    await page.getByRole("searchbox", { name: "Rechercher une page" }).fill("avis")
-    await expect(lignes).toHaveCount(1)
-    await expect(lignes.first()).toContainText("Avis Google")
-    await page.getByRole("searchbox", { name: "Rechercher une page" }).fill("zzz")
-    await expect(page.getByRole("status")).toContainText("Aucune page ne correspond.")
+    await expect(lignes).toHaveCount(3)
+    // v919 : pas de recherche pour une poignée de pages (elle paraît au-delà de 8).
+    // Le filtrage par texte est couvert par filtrerPages (lib/actionsDePage.test.ts).
+    await expect(page.getByRole("searchbox", { name: "Rechercher une page" })).toHaveCount(0)
   })
 
   test("compte vide : une invitation à créer, pas une liste vide", async ({ page }) => {
