@@ -154,8 +154,8 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
         {/* Burger — sibling direct de <nav> (hors .dNav, sinon masqué par display:none parent en mobile) */}
         <button onClick={()=>setMenuOpen(o=>!o)} aria-label={menuOpen?"Fermer le menu":"Ouvrir le menu"}
           aria-expanded={menuOpen} aria-controls="mobileMenu" className="brg"
-          style={{display:"none",background:menuOpen?"rgba(201,168,76,0.14)":"rgba(255,255,255,0.05)",
-            border:"1px solid rgba(201,168,76,0.28)",borderRadius:12,cursor:"pointer",
+          style={{display:"none",background:menuOpen?"rgba(255,255,255,0.10)":"rgba(255,255,255,0.05)",
+            border:"1px solid rgba(255,255,255,0.14)",borderRadius:12,cursor:"pointer",
             width:44,height:44,flexDirection:"column",gap:5,alignItems:"center",justifyContent:"center",
             transition:"background 0.2s,border-color 0.2s"}}>
           {[
@@ -163,7 +163,7 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
             {tf:"none",op:menuOpen?0:1},
             {tf:menuOpen?"rotate(-45deg) translate(5px,-5px)":"none",op:1},
           ].map((s,i)=>(
-            <span key={i} style={{display:"block",width:22,height:2,background:"var(--accent)",
+            <span key={i} style={{display:"block",width:22,height:2,background:"var(--ink, #F1F1E9)",
               borderRadius:2,transform:s.tf,opacity:s.op,transition:"transform 0.25s,opacity 0.2s"}}/>
           ))}
         </button>

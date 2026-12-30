@@ -557,7 +557,7 @@ export default function DashboardClient({
 
       {/* 4 · IMPRESSION — sous les pages, et plus discret qu'elles. */}
       <section className="qd-carte" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", padding: "18px 20px" }}>
-        <span aria-hidden="true" style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, background: "var(--qd-hover)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-gold)" }}>
+        <span aria-hidden="true" style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, background: "var(--qd-hover)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-muted, var(--muted))" }}>
           <Printer size={18} strokeWidth={1.6} />
         </span>
         <div style={{ flex: 1, minWidth: 180 }}>
