@@ -369,7 +369,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
               <div style={{ position: "relative", lineHeight: 0, borderRadius: 9, overflow: "hidden" }}>
                 <QRCanvas value={blocked ? "https://qrowg.com" : (encodedValue || "https://qrowg.com")} size={196} fg={fg} bg={bg} style={qrStyle} ecc={effectiveEcc} />
                 {blocked
-                  ? <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(8,8,8,0.82)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)", color: "#F5F0E8", textAlign: "center", padding: 10 }}><Lock size={22} color={G} /><span style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.3 }}>Limite atteinte</span></div>
+                  ? <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, background: "rgba(8,8,8,0.82)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)", color: "#F5F0E8", textAlign: "center", padding: 10 }}><Lock size={22} color="rgba(245,240,232,0.6)" /><span style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.3 }}>Limite atteinte</span></div>
                   : <QrWatermark size={196} />}
               </div>
             </div>

@@ -53,7 +53,7 @@ export function FenetrePublier({
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
           <div style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 12, background: pageStatus==="published" ? "rgba(57,255,143,0.12)" : "color-mix(in srgb, var(--accent) 12%, transparent)", border: `1px solid ${pageStatus==="published" ? "rgba(57,255,143,0.3)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            {pageStatus==="published" ? <Globe size={20} color="var(--success)" /> : <Send size={20} color={G} />}
+            {pageStatus==="published" ? <Globe size={20} color="var(--success)" /> : <Send size={20} color="var(--muted)" />}
           </div>
           <div>
             <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>{guest ? "Mettre en ligne" : pageStatus==="published" ? "Page en ligne" : "Publier la page"}</p>

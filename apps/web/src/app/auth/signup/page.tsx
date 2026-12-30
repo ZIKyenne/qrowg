@@ -48,7 +48,7 @@ export default async function SignupPage({
               bord, qui la renvoyait au formulaire de connexion sans un mot. */}
           {sp.confirmer && !erreur && (
             <div role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 9, background: 'color-mix(in srgb, var(--accent) 10%, transparent)', border: '1px solid var(--line-strong)', borderRadius: 12, padding: '13px 15px', marginBottom: 18, lineHeight: 1.5 }}>
-              <Mail size={16} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <Mail size={16} color="var(--muted)" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
                 <p style={{ color: '#F8F4EC', fontSize: 14, fontWeight: 700, margin: '0 0 4px' }}>Vérifiez votre boîte mail</p>
                 <p style={{ color: '#C9C3B6', fontSize: 13, margin: 0 }}>{phraseConfirmation(sp.confirmer === '1' ? '' : sp.confirmer)}</p>

@@ -39,7 +39,7 @@ export default function AcceptInvitePage() {
       <div style={card}>
         {status === "loading" && (
           <>
-            <Loader2 size={30} color={GOLD} style={{ animation: "qfspin 1s linear infinite" }} />
+            <Loader2 size={30} color="var(--muted)" style={{ animation: "qfspin 1s linear infinite" }} />
             <style>{`@keyframes qfspin{to{transform:rotate(360deg)}}`}</style>
             <p style={{ color: "var(--muted)", marginTop: 16 }}>Validation de l'invitation…</p>
           </>

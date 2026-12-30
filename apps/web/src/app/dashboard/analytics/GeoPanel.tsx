@@ -251,7 +251,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                       <span style={{ color: MUTED, fontSize: 11.5, marginLeft: 6 }}>{city.country}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                      <QrCode size={10} color="var(--accent)" />
+                      <QrCode size={10} color="var(--muted)" />
                       <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>{city.scans}</span>
                     </div>
                   </div>

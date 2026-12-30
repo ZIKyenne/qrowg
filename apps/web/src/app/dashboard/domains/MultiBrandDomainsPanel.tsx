@@ -103,7 +103,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
 
           {/* Icône */}
           <div style={{ width:38, height:38, background: isPrimary ? "color-mix(in srgb, var(--accent) 12%, transparent)" : rec.verified ? "rgba(57,255,143,0.08)" : "rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-            {isPrimary ? <Star size={17} color={G}/> : <Globe size={17} color={rec.verified ? "var(--success)" : MUTED}/>}
+            {isPrimary ? <Star size={17} color="var(--ink)"/> : <Globe size={17} color={rec.verified ? "var(--success)" : MUTED}/>}
           </div>
 
           {/* Infos */}

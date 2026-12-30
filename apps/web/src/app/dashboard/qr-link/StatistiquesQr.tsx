@@ -72,7 +72,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
         {isMobile && <div style={{ position: "absolute", bottom: "calc(85dvh - 4px)", left: "50%", transform: "translateX(-50%)", width: 40, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.25)" }} />}
         <div onClick={e => e.stopPropagation()} style={panel}>
           <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 16 }}>
-            <BarChart3 size={18} color={G} />
+            <BarChart3 size={18} color="var(--muted)" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Statistiques</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{stats.label || stats.dest_url || "Lien dynamique"}</p>
