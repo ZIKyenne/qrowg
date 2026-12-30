@@ -201,12 +201,12 @@ export default function TemplateWizardModal({
         padding: isMobile ? "0 0 max(8px, env(safe-area-inset-bottom))" : 20 }}>
       <div style={{
         width: "100%", maxWidth: 1080, height: isMobile ? "100%" : "min(92vh, 860px)",
-        background: "#0B0B0A", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: isMobile ? 0 : 20,
+        background: "#0B0B0A", border: "1px solid var(--line-strong)", borderRadius: isMobile ? 0 : 20,
         display: "flex", flexDirection: "column", overflow: "hidden",
       }}>
         {/* En-tête + progression */}
         <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 12 }}>
-          <Icone nom={templateEmoji} taille={20} couleur="var(--accent)" />
+          <Icone nom={templateEmoji} taille={20} couleur="var(--muted)" />
           <div style={{ flex: 1, minWidth: 0 }}>
             {/* Le titre se coupe plutôt que de passer sur deux lignes : la ligne
                 d'en-tête doit garder une hauteur stable d'une question à l'autre. */}

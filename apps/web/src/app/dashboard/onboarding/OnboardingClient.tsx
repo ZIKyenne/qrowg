@@ -91,12 +91,12 @@ export default function OnboardingClient() {
 
   const tile: React.CSSProperties = {
     position: "relative", textAlign: "left", background: "rgba(255,255,255,0.025)",
-    border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", borderRadius: 18, padding: "20px 20px 18px",
+    border: "1px solid var(--line)", borderRadius: 18, padding: "20px 20px 18px",
     cursor: "pointer", transition: "transform .15s var(--mo-ease-spring), border-color .15s, background .15s",
     display: "flex", flexDirection: "column", gap: 8,
   }
-  const hoverIn = (e: React.MouseEvent) => { if (busy) return; const el = e.currentTarget as HTMLElement; el.style.transform = "translateY(-3px)"; el.style.borderColor = "color-mix(in srgb, var(--accent) 45%, transparent)"; el.style.background = "color-mix(in srgb, var(--accent) 6%, transparent)" }
-  const hoverOut = (e: React.MouseEvent) => { const el = e.currentTarget as HTMLElement; el.style.transform = "none"; el.style.borderColor = "color-mix(in srgb, var(--accent) 16%, transparent)"; el.style.background = "rgba(255,255,255,0.025)" }
+  const hoverIn = (e: React.MouseEvent) => { if (busy) return; const el = e.currentTarget as HTMLElement; el.style.borderColor = "var(--line-strong)"; el.style.background = "var(--surface-2)" }
+  const hoverOut = (e: React.MouseEvent) => { const el = e.currentTarget as HTMLElement; el.style.transform = "none"; el.style.borderColor = "var(--line)"; el.style.background = "rgba(255,255,255,0.025)" }
 
   return (
     <div style={{ position: "relative", minHeight: "100dvh", padding: "0 22px 60px", overflowX: "hidden" }}>
@@ -130,7 +130,7 @@ export default function OnboardingClient() {
             {chosen ? "Étape 2 sur 2" : "Étape 1 sur 2"}
           </p>
           <h1 style={{ color: INK, fontSize: "clamp(24px,4.6vw,38px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, margin: "12px 0 12px", textWrap: "balance" }}>
-            {chosen ? <>Votre objectif : <span style={{ color: G }}>{chosen.label.toLowerCase()}</span></> : "Que voulez-vous faire ?"}
+            {chosen ? <>Votre objectif : {chosen.label.toLowerCase()}</> : "Que voulez-vous faire ?"}
           </h1>
           <p style={{ color: MUT, fontSize: "clamp(14px,2.2vw,16px)", lineHeight: 1.6, margin: 0 }}>
             {chosen ? "Choisissez votre type de commerce : la page arrive remplie d'exemples qui vous ressemblent." : "Choisissez ce qui compte le plus : on prépare votre page et son QR."}

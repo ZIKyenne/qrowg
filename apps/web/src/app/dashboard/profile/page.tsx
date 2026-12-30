@@ -1691,7 +1691,7 @@ export default function ProfilePage() {
                       "#F97316","#A78BFA","#FF6B6B","#F4F1E8",
                     ].map(color => (
                       <button key={color} type="button" aria-label={`Couleur ${color}`} aria-pressed={prefs.accent_color === color} onClick={() => setPrefField("accent_color", color)}
-                        style={{ width:28, height:28, borderRadius:8, background:color, border:prefs.accent_color===color?`2px solid var(--ink)`:"2px solid transparent", cursor:"pointer", transition:"border 0.15s", boxShadow:prefs.accent_color===color?`0 0 10px ${color}60`:"none" }}/>
+                        style={{ width:28, height:28, borderRadius:8, background:color, border:prefs.accent_color===color?`2px solid var(--ink)`:"2px solid transparent", cursor:"pointer", transition:"border 0.15s", boxShadow:prefs.accent_color===color?"0 0 0 2px var(--bg)":"none" }}/>
                     ))}
                     <label style={{ width:28, height:28, borderRadius:8, border:"1px dashed rgba(255,255,255,0.2)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", position:"relative" as const, overflow:"hidden" as const }}
                       title="Couleur personnalisée">
