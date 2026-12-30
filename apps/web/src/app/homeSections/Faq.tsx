@@ -61,11 +61,11 @@ export function FAQSection() {
                   transition:"color 0.2s" }}>{item.q}</span>
                 <span className="faq-icon" aria-hidden="true" style={{
                   transform:isOpen?"rotate(45deg)":"rotate(0deg)",
-                  background:isOpen?"rgba(201,168,76,0.12)":"transparent",
-                  borderColor:isOpen?"rgba(201,168,76,0.5)":"rgba(201,168,76,0.25)" }}>
+                  background:"transparent",
+                  borderColor:isOpen?"rgba(245,240,232,0.35)":"rgba(245,240,232,0.18)" }}>
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                    <line x1="5" y1="1" x2="5" y2="9" stroke="#C9A84C" strokeWidth="1.5" strokeLinecap="round"/>
-                    <line x1="1" y1="5" x2="9" y2="5" stroke="#C9A84C" strokeWidth="1.5" strokeLinecap="round"/>
+                    <line x1="5" y1="1" x2="5" y2="9" stroke="rgba(245,240,232,0.7)" strokeWidth="1.5" strokeLinecap="round"/>
+                    <line x1="1" y1="5" x2="9" y2="5" stroke="rgba(245,240,232,0.7)" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
                 </span>
               </button>

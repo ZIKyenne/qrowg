@@ -16,7 +16,7 @@ export const MODELE_DU_CAS: Record<string, string> = { restaurant: "resto_bistro
 /** Ce que la démo annonce → le type de bloc du modèle qui le tient. */
 export const BLOC_DE_LA_DEMO: Record<string, string> = {
   "Carte des plats": "menu_section", "Réservations": "table_booking", "Avis Google": "google_review",
-  "Avis clients": "testimonials", "Horaires": "opening_hours", "Itinéraire": "google_maps_embed",
+  "Avis clients": "testimonials", "Réseaux sociaux": "social_links", "Horaires": "opening_hours", "Itinéraire": "google_maps_embed",
 }
 
 export const USAGE_DU_CAS: Record<string, string> = {
@@ -35,7 +35,7 @@ const USE_CASES = [
       { icon:"menu", label:"Carte des plats",   note:"Mise à jour sans réimprimer" },
       { icon:"reservation", label:"Réservations",      note:"Lien direct vers votre système" },
       { icon:"avis", label:"Avis Google",        note:"Un bouton pour en laisser un" },
-      { icon:"avis", label:"Avis clients",      note:"Les avis laissés par vos clients" },
+      { icon:"lien", label:"Réseaux sociaux",   note:"Instagram, Facebook en un geste" },
       { icon:"horaires", label:"Horaires",          note:"Modifiables à tout moment" },
       { icon:"lieu", label:"Itinéraire",         note:"Google Maps intégré" },
     ],
