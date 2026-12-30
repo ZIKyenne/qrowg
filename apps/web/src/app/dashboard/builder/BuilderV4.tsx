@@ -6,7 +6,8 @@
   X, ChevronUp, ChevronDown, Trash2, Eye, Plus, Check, Search, Copy, EyeOff, ExternalLink,
   MoreHorizontal, Pencil, Palette, Star, AlertTriangle,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
-  , PanelLeftOpen, PanelLeftClose, PanelRightOpen, PanelRightClose } from "lucide-react"
+  , PanelLeftOpen, PanelLeftClose, PanelRightOpen, PanelRightClose,
+  Undo2, Redo2, Save, Upload, CopyPlus, ClipboardPaste, ListTree, SlidersHorizontal } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { LIGNES_AGREGEES } from "@/lib/perimetreDeMesure"
@@ -2040,19 +2041,19 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           recentBlockTypes={recentBlocks}
           onInsertBlock={(t) => addBlock(t)}
           commands={[
-            { id: "undo", label: "Annuler", hint: "Ctrl+Z", keywords: "undo revenir historique", icon: "↶", run: () => { const p = undoRedo.undo(); if (p) applySnapshot(p) } },
-            { id: "redo", label: "Rétablir", hint: "Ctrl+⇧+Z", keywords: "redo refaire", icon: "↷", run: () => { const n = undoRedo.redo(); if (n) applySnapshot(n) } },
-            { id: "save", label: "Enregistrer maintenant", hint: "Ctrl+S", keywords: "sauvegarder save", icon: "💾", run: saveNow },
-            { id: "publish", label: "Publier la page", keywords: "publier ligne", icon: "✅", run: () => { void handlePublish() } },
-            { id: "preview", label: "Aperçu plein écran", hint: "Ctrl+P", keywords: "prévisualiser voir", icon: "👁", run: () => setPreview(true) },
-            { id: "templates", label: "Modèles de page", keywords: "template modèle gabarit", icon: "✨", run: () => setShowTemplates(true) },
-            { id: "duplicate", label: "Dupliquer la sélection", hint: "Ctrl+D", keywords: "dupliquer clone copie", icon: "⧉", run: duplicateSelection },
-            { id: "copy", label: "Copier la sélection", hint: "Ctrl+C", keywords: "copier", icon: "⎘", run: copySelection },
-            { id: "paste", label: "Coller", hint: "Ctrl+V", keywords: "coller paste", icon: "📋", run: pasteClipboard },
-            { id: "outline", label: "Plan de la page", keywords: "plan structure calques navigation sommaire", icon: "☰", run: () => setOutlineOpen(true) },
-            { id: "theme", label: "Ouvrir le thème", keywords: "thème couleur police design", icon: "🎨", run: () => setRightTab("theme") },
-            { id: "focus", label: "Mode Focus", hint: "Ctrl+F", keywords: "focus concentration", icon: "◱", run: toggleFocus },
-            { id: "expert", label: expertMode ? "Replier les réglages avancés" : "Déplier les réglages avancés", keywords: "simple expert avancé réglages", icon: "⚙", run: () => { setExpertMode(v => !v); setAvanceOuvert(v => !v) } },
+            { id: "undo", label: "Annuler", hint: "Ctrl+Z", keywords: "undo revenir historique", icon: <Undo2 size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => { const p = undoRedo.undo(); if (p) applySnapshot(p) } },
+            { id: "redo", label: "Rétablir", hint: "Ctrl+⇧+Z", keywords: "redo refaire", icon: <Redo2 size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => { const n = undoRedo.redo(); if (n) applySnapshot(n) } },
+            { id: "save", label: "Enregistrer maintenant", hint: "Ctrl+S", keywords: "sauvegarder save", icon: <Save size={15} strokeWidth={1.75} aria-hidden="true" />, run: saveNow },
+            { id: "publish", label: "Publier la page", keywords: "publier ligne", icon: <Upload size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => { void handlePublish() } },
+            { id: "preview", label: "Aperçu plein écran", hint: "Ctrl+P", keywords: "prévisualiser voir", icon: <Eye size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setPreview(true) },
+            { id: "templates", label: "Modèles de page", keywords: "template modèle gabarit", icon: <LayoutTemplate size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setShowTemplates(true) },
+            { id: "duplicate", label: "Dupliquer la sélection", hint: "Ctrl+D", keywords: "dupliquer clone copie", icon: <CopyPlus size={15} strokeWidth={1.75} aria-hidden="true" />, run: duplicateSelection },
+            { id: "copy", label: "Copier la sélection", hint: "Ctrl+C", keywords: "copier", icon: <Copy size={15} strokeWidth={1.75} aria-hidden="true" />, run: copySelection },
+            { id: "paste", label: "Coller", hint: "Ctrl+V", keywords: "coller paste", icon: <ClipboardPaste size={15} strokeWidth={1.75} aria-hidden="true" />, run: pasteClipboard },
+            { id: "outline", label: "Plan de la page", keywords: "plan structure calques navigation sommaire", icon: <ListTree size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setOutlineOpen(true) },
+            { id: "theme", label: "Ouvrir le thème", keywords: "thème couleur police design", icon: <Palette size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => setRightTab("theme") },
+            { id: "focus", label: "Mode Focus", hint: "Ctrl+F", keywords: "focus concentration", icon: <Maximize2 size={15} strokeWidth={1.75} aria-hidden="true" />, run: toggleFocus },
+            { id: "expert", label: expertMode ? "Replier les réglages avancés" : "Déplier les réglages avancés", keywords: "simple expert avancé réglages", icon: <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden="true" />, run: () => { setExpertMode(v => !v); setAvanceOuvert(v => !v) } },
           ] as PaletteCommand[]}
         />
 
