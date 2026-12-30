@@ -60,7 +60,7 @@ export function TemplateComposer({ initialStructureKey, initialStyleKey = "gold"
     <label style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 11, color: MUTED }}>
       {label}
       <select data-testid={testid} value={value} onChange={e => onChange(e.target.value)}
-        style={{ background: "#111", color: "var(--ink, #F5F0E8)", border: "1px solid rgba(201,168,76,0.3)", borderRadius: 9, padding: "6px 8px", fontSize: 12, minWidth: 150 }}>
+        style={{ background: "#111", color: "var(--ink, #F5F0E8)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: "6px 8px", fontSize: 12, minWidth: 150 }}>
         {opts.map(o => <option key={o.key} value={o.key}>{o.label}</option>)}
       </select>
     </label>
@@ -69,7 +69,7 @@ export function TemplateComposer({ initialStructureKey, initialStyleKey = "gold"
   return (
     <div data-testid="template-composer" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, background: "#080808", color: "var(--ink, #F5F0E8)", fontFamily: "DM Sans, sans-serif" }}>
       <div data-barre-collante="" data-testid="composer-controls" data-key={composed.key} data-blocks={blocks.length}
-        style={{ position: "sticky", top: 0, zIndex: 10, display: "flex", gap: 14, alignItems: "flex-end", flexWrap: "wrap", padding: "10px 14px", background: "rgba(12,12,12,0.95)", borderBottom: "1px solid rgba(201,168,76,0.2)", backdropFilter: "blur(8px)" }}>
+        style={{ position: "sticky", top: 0, zIndex: 10, display: "flex", gap: 14, alignItems: "flex-end", flexWrap: "wrap", padding: "10px 14px", background: "rgba(12,12,12,0.95)", borderBottom: "1px solid var(--line-strong)", backdropFilter: "blur(8px)" }}>
         {sel("Structure (métier)", structureKey, setStructureKey, TEMPLATE_STRUCTURES.map(s => ({ key: s.key, label: `${s.emoji} ${s.group} — ${s.label}` })), "sel-structure")}
         {sel("Style", styleKey, setStyleKey, TEMPLATE_STYLE_LIST.map(s => ({ key: s.key, label: s.label })), "sel-style")}
         {sel("Layout", layoutKey, setLayoutKey, TEMPLATE_LAYOUT_LIST.map(l => ({ key: l.key, label: l.label })), "sel-layout")}

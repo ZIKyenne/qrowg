@@ -90,7 +90,7 @@ export function ApercuPropose({ apercu }: { apercu: ApercuStocke }) {
         data-barre-collante=""
         style={{
           position: "sticky", top: 0, zIndex: 50,
-          background: "#1A1407", borderBottom: "1px solid rgba(201,168,76,0.35)",
+          background: "#1A1407", borderBottom: "1px solid var(--line-strong)",
           color: "#F5F0E8", padding: "12px 16px", fontSize: 13, lineHeight: 1.5, textAlign: "center",
         }}>
         <strong style={{ color: "#C9A84C" }}>Proposition non officielle créée par QRowg.</strong>{" "}

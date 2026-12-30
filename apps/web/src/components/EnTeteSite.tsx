@@ -106,7 +106,7 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
         .nl:hover{color:var(--ink) !important;}
         .nl:focus-visible,.nct:focus-visible{outline:2px solid rgba(201,168,76,0.6);outline-offset:4px;border-radius:4px;}
         .ml{display:block;color:var(--muted);text-decoration:none;font-size:18px;padding:16px 0;
-          border-bottom:1px solid rgba(201,168,76,0.08);transition:color 0.2s;}
+          border-bottom:1px solid var(--line);transition:color 0.2s;}
         .ml:hover,.ml.act{color:var(--ink);}
         @keyframes slideMenu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
         @media(max-width:900px){.dNav{display:none !important;}.brg{display:flex !important;}}
@@ -123,7 +123,7 @@ export default function EnTeteSite({ page = "accueil", cta, reserve = false }: {
         // travers le logo. Le flou adoucit, il ne masque pas.
         background:scrolled?"rgba(8,8,8,0.97)":"rgba(8,8,8,0.97)",
         backdropFilter:"blur(28px)",WebkitBackdropFilter:"blur(28px)",
-        borderBottom:scrolled?"1px solid rgba(201,168,76,0.2)":"1px solid rgba(201,168,76,0.07)",
+        borderBottom:scrolled?"1px solid var(--line-strong)":"1px solid var(--line)",
         boxShadow:scrolled?"0 4px 32px rgba(0,0,0,0.5)":"none",
         transition:"background 0.3s,border-color 0.3s,box-shadow 0.3s",
       }}>

@@ -11,7 +11,7 @@ import { FilDAriane } from "@/components/FilDAriane"
 import { Icone } from "@/components/ui/Icone"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "rgba(201,168,76,0.18)"
+const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 const URL = `${APP}/outils`
 
 export const metadata: Metadata = {
@@ -96,10 +96,10 @@ export default function OutilsPage() {
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14, marginBottom: 48 }}>
           {OUTILS.map(o => (
             <Link key={o.href} href={o.href} style={{ ...cardCss, textDecoration: "none", display: "block" }}>
-              <p style={{ margin: "0 0 10px", color: "var(--accent)" }}><Icone nom={o.emoji} taille={24} /></p>
+              <p style={{ margin: "0 0 10px", color: "var(--muted)" }}><Icone nom={o.emoji} taille={24} /></p>
               <p style={{ color: INK, fontSize: 17, fontWeight: 800, margin: "0 0 8px" }}>{o.nom}</p>
               <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: "0 0 10px" }}>{o.quoi}</p>
-              <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: 0 }}>{o.quand}</p>
+              <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: 0 }}>{o.quand}</p>
             </Link>
           ))}
         </section>

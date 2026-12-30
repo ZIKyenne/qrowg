@@ -234,7 +234,7 @@ export function GalerieDesStyles({ identite, modelesActuels, peutChoisir, consei
           const actif = filtreVu === a
           return (
             <button key={a} type="button" role="radio" aria-checked={actif} data-choix-id={a} tabIndex={arretDuChoix(ambiances, filtreVu, a)} onClick={() => setFiltre(a)}
-              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.16)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid rgba(201,168,76,0.75)" : "1px solid var(--line)" }}>
+              style={{ flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 99, cursor: "pointer", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ink)", background: actif ? "var(--surface-2)" : "rgba(255,255,255,0.05)", border: actif ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)" }}>
               {libelleAmbiance(a)} <span style={{ color: MUTED, fontWeight: 400 }}>{n}</span>
             </button>
           )

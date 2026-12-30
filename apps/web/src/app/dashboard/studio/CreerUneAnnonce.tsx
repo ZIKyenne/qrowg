@@ -313,7 +313,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
             const grise = sansPage && !a.main
             return (
               <button key={a.usage} type="button" role="radio" aria-checked={actif} data-choix-id={a.usage} tabIndex={arretDuChoix(ORDRE_DES_ANNONCES, usage, a.usage)} onClick={() => choisir(a.usage)}
-                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "rgba(201,168,76,0.10)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
+                style={{ textAlign: "left", padding: compact ? "8px 10px" : "10px 12px", minHeight: compact ? 44 : 64, borderRadius: 12, cursor: "pointer", color: "var(--ink)", background: actif ? "var(--surface-2)" : "transparent", border: actif ? "2px solid var(--gold, #C9A84C)" : grise ? "1px dashed var(--line)" : "1px solid var(--line)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 3 }}
                 data-sans-page={grise || undefined}>
                 <strong style={{ fontSize: compact ? 13 : 14, lineHeight: 1.25, ...(grise && !actif ? { color: MUTED, fontWeight: 600 } : {}) }}>{LIBELLE_USAGE[a.usage]}</strong>
                 {!compact && <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.35 }}>{grise ? "Demande une page publiée." : a.dit}</span>}
@@ -343,7 +343,7 @@ export function Creer({ styleEnCreant = false, pages, pageSuivie, pageChoisie, o
             <div role="radiogroup" aria-label="Source de l'annonce" onKeyDown={auClavierDuChoix(SOURCES, sourceEffective, v => { setSource(v as "page" | "main"); setRefus("") })} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, padding: 4, borderRadius: 12, background: "rgba(255,255,255,0.04)" }}>
               {([["page", "Le Studio lit ma page"], ["main", "J'écris moi-même"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={sourceEffective === v} data-choix-id={v} tabIndex={arretDuChoix(SOURCES, sourceEffective, v)} onClick={() => { setSource(v); setRefus("") }}
-                  style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "rgba(201,168,76,0.16)" : "transparent", border: sourceEffective === v ? "1px solid rgba(201,168,76,0.7)" : "1px solid transparent" }}>{l}</button>
+                  style={{ padding: "10px 8px", minHeight: 44, borderRadius: 9, cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--ink)", background: sourceEffective === v ? "var(--surface-2)" : "transparent", border: sourceEffective === v ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid transparent" }}>{l}</button>
               ))}
             </div>
           )}

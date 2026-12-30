@@ -403,7 +403,7 @@ export default function AvatarStudio({
 
             {shareOpen && (
               <div
-                style={{ position: "absolute", left: 0, right: 0, bottom: "calc(100% + 8px)", zIndex: 20, background: "#15130b", border: "1px solid rgba(201,168,76,0.25)", borderRadius: 14, padding: 12, boxShadow: "0 16px 40px rgba(0,0,0,0.55)" }}
+                style={{ position: "absolute", left: 0, right: 0, bottom: "calc(100% + 8px)", zIndex: 20, background: "#15130b", border: "1px solid var(--line-strong)", borderRadius: 14, padding: 12, boxShadow: "0 16px 40px rgba(0,0,0,0.55)" }}
               >
                 <p style={{ margin: "0 0 4px", color: "#F5F0E8", fontSize: 13, fontWeight: 700 }}>Faites découvrir QRowg</p>
                 <p style={{ margin: "0 0 10px", color: "#A8A190", fontSize: 11, lineHeight: 1.5 }}>Partagez votre avatar avec le lien.</p>

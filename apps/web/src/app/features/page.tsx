@@ -82,7 +82,7 @@ function BuilderMockupSvg() {
         <span style={{ color: "var(--muted)", fontSize: 12 }}>Ma page</span>
         <div style={{
           marginLeft: "auto", padding: "3px 10px", borderRadius: 6,
-          background: "rgba(201,168,76,0.12)", border: "1px solid rgba(201,168,76,0.25)",
+          background: "rgba(201,168,76,0.12)", border: "1px solid var(--line-strong)",
           fontSize: 13, color: G, fontWeight: 600,
         }}>Publier</div>
       </div>
@@ -104,7 +104,7 @@ function BuilderMockupSvg() {
             <div style={{ height: 6, width: "65%", borderRadius: 4, background: "rgba(245,240,232,0.2)" }} />
             <div style={{ height: 4, width: "45%", borderRadius: 4, background: "rgba(245,240,232,0.1)" }} />
           </div>
-          <div style={{ padding: "8px 10px", borderRadius: 6, background: "rgba(201,168,76,0.15)", border: "1px solid rgba(201,168,76,0.3)", display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ padding: "8px 10px", borderRadius: 6, background: "rgba(201,168,76,0.15)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", gap: 6 }}>
             <Icone nom="message" taille={13} />
             <div style={{ height: 5, width: "55%", borderRadius: 4, background: "rgba(201,168,76,0.6)" }} />
           </div>

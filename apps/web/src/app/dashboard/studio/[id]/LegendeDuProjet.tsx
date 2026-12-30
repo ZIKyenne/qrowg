@@ -15,7 +15,7 @@ import { aLeMotDiese, basculerMotDiese, faitsAvecLegende, legendeFinale, LEGENDE
 
 const PASTILLE = { minHeight: 44, padding: "4px 14px", borderRadius: 999, borderWidth: 1, borderStyle: "solid", borderColor: "var(--line)", background: "transparent", color: "inherit", fontSize: 13, cursor: "pointer" } as const
 /** v849 : l'état « dans la légende » se lit (or, coche). */
-const ACTIVE = { borderColor: "rgba(201,168,76,0.8)", background: "rgba(201,168,76,0.14)", color: "var(--ink)", fontWeight: 600 } as const
+const ACTIVE = { borderColor: "color-mix(in srgb, var(--ink) 45%, transparent)", background: "var(--surface-2)", color: "var(--ink)", fontWeight: 600 } as const
 
 export function LegendeDuProjet({ usage, faits, aConfirmer, alcool, modifiable, onChange }: {
   usage: Usage; faits: Record<string, string>; aConfirmer: readonly string[]; alcool: boolean

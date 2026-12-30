@@ -49,6 +49,18 @@ describe("l'or ne revient pas en décoration", () => {
     expect(trouver(/(1px solid |2px dashed )color-mix\(in srgb, var\(--accent\) \d+%, transparent\)/)).toEqual([])
   })
 
+  it("ni sous sa forme brute rgba(201,168,76,…) — seuls les anneaux de focus la gardent", () => {
+    // v1320 : 24 bords dorés écrits en rgba avaient échappé à la règle color-mix
+    // (champs de l'éditeur, en-tête du site, tableau des formules, pastilles du Studio).
+    const bruts = trouver(/\dpx solid rgba\(201, ?168, ?76, ?[0-9.]+\)/)
+    const horsFocus = bruts.filter(ref => {
+      const [f, n] = [ref.replace(/:\d+$/, ""), Number(ref.split(":").pop())]
+      const ligne = fs.readFileSync(path.join(RACINE, f), "utf8").split("\n")[n - 1]
+      return !/outline/.test(ligne)
+    })
+    expect(horsFocus).toEqual([])
+  })
+
   it("aucun fond légèrement doré, sauf le repère de la question en cours (assistant de modèle)", () => {
     const fonds = trouver(/background: ?"color-mix\(in srgb, var\(--accent\) ([0-9]|1[0-6])%, transparent\)"/)
     // Ce liseré montre, dans l'aperçu AUX COULEURS DU COMMERÇANT, le bloc que la

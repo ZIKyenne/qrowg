@@ -61,8 +61,8 @@ export function PricingSection() {
       style={{
         padding: "var(--rythme-section) var(--gouttiere)", position: "relative", zIndex: 1,
         background: "rgba(255,255,255,0.015)",
-        borderTop: "1px solid rgba(201,168,76,0.13)",
-        borderBottom: "1px solid rgba(201,168,76,0.13)",
+        borderTop: "1px solid var(--line)",
+        borderBottom: "1px solid var(--line)",
       }}>
       <style>{`
         /* Le nombre de colonnes était écrit « 3 ». Il se compte maintenant :
@@ -303,7 +303,7 @@ export function PricingSection() {
               )
             }
             return (
-              <div style={{ overflowX: "auto", maxWidth: "var(--largeur-page)", margin: "0 auto", border: "1px solid rgba(201,168,76,0.14)", borderRadius: 16, background: "rgba(255,255,255,0.02)" }}>
+              <div style={{ overflowX: "auto", maxWidth: "var(--largeur-page)", margin: "0 auto", border: "1px solid var(--line)", borderRadius: 16, background: "rgba(255,255,255,0.02)" }}>
                 <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse" }}>
                   <thead>
                     <tr>

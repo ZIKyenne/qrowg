@@ -44,7 +44,7 @@ function InputField({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
       <label htmlFor={id} style={{ color: "rgba(245,240,232,0.75)", fontSize: 13, fontWeight: 500 }}>
-        {label}{required && <span style={{ color: G, marginLeft: 2 }}>*</span>}
+        {label}{!required && <span style={{ color: "var(--muted)", fontWeight: 400 }}> (facultatif)</span>}
       </label>
       {isArea ? (
         <textarea
@@ -199,7 +199,7 @@ export default function ContactPage() {
                     {/* Sujet select */}
                     <div style={{ display:"flex",flexDirection:"column",gap:6 }}>
                       <label htmlFor="subject" style={{ color:"rgba(245,240,232,0.75)",fontSize:13,fontWeight:500 }}>
-                        Sujet<span style={{color:G,marginLeft:2}}>*</span>
+                        Sujet
                       </label>
                       <select id="subject" value={form.subject} onChange={e=>set("subject")(e.target.value)} style={{
                         width:"100%",background:"rgba(255,255,255,0.03)",
@@ -232,7 +232,7 @@ export default function ContactPage() {
                     <Button type="submit" disabled={status==="loading"}>{status==="loading" ? "Envoi en cours…" : "Envoyer le message"}</Button>
                     <p style={{ color:MUT.replace("0.8","0.45"),fontSize:13,textAlign:"center" }}>
                       En envoyant ce message, vous acceptez notre{" "}
-                      <Link href="/privacy" style={{color:G,textDecoration:"none"}}>politique de confidentialité</Link>.
+                      <Link href="/privacy" style={{color:"inherit",textDecoration:"underline",textUnderlineOffset:3}}>politique de confidentialité</Link>.
                     </p>
                   </form>
                 )}

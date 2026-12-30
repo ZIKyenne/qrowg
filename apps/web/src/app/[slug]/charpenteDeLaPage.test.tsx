@@ -268,7 +268,7 @@ describe("garde de classe : l'accueil aussi", () => {
     // et elle est fermée.
     expect(home, "<main> ouvert").toMatch(/<main[\s>]/)
     expect(home, "…et fermé").toContain("</main>")
-    expect(home, "le pied de page, lui, portait déjà son nom").toContain('<footer style={{ borderTop:"1px solid rgba(201,168,76,0.1)", position:"relative", zIndex:2 }} aria-label="Pied de page">')
+    expect(home, "le pied de page, lui, portait déjà son nom").toContain('<footer style={{ borderTop:"1px solid var(--line)", position:"relative", zIndex:2 }} aria-label="Pied de page">')
     // `indexOf("<main>")` cherchait la balise SANS attribut : depuis qu'elle en
     // porte un, il rendait -1 et la tranche était vide. La garde passait alors
     // au vert pour la mauvaise raison — elle ne vérifiait plus rien.

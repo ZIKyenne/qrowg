@@ -10,7 +10,7 @@ const GoalsDashboardLazy = dynamic(() => import("../analytics/GoalsDashboard"), 
   ssr: false,
   loading: () => (
     <div style={{ minHeight: "50vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, color: "var(--muted)", fontFamily: "Inter, system-ui, sans-serif" }}>
-      <div style={{ width: 26, height: 26, border: "2px solid rgba(201,168,76,0.25)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} />
+      <div style={{ width: 26, height: 26, border: "2px solid var(--line-strong)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} />
       <span style={{ fontSize: 13 }}>Chargement des objectifs…</span>
       <style>{``}</style>
     </div>

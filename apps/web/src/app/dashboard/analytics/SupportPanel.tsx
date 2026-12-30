@@ -56,7 +56,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
     else setRefus(refusDuServeur(rep, "Ce nom n'a pas pu être enregistré.")!)
   }
 
-  const card: React.CSSProperties = { background: "rgba(255,255,255,0.02)", border: "1px solid rgba(201,168,76,0.14)", borderRadius: 18, padding: 20 }
+  const card: React.CSSProperties = { background: "rgba(255,255,255,0.02)", border: "1px solid var(--line)", borderRadius: 18, padding: 20 }
 
   return (
     <div style={card}>

@@ -30,7 +30,7 @@ export default function FormulaireDeSignalement({ cible, reference }: { cible: C
 
   if (envoi === "fait") {
     return (
-      <p {...propsAnnonce("info")} style={{ fontSize: 16, lineHeight: 1.65, color: "#E6C766", border: "1px solid rgba(201,168,76,0.3)", borderRadius: 12, padding: "18px 20px" }}>
+      <p {...propsAnnonce("info")} style={{ fontSize: 16, lineHeight: 1.65, color: "var(--ink)", border: "1px solid var(--line-strong)", borderRadius: 12, padding: "18px 20px" }}>
         Merci, votre signalement est enregistré. Il sera examiné ; si le contenu est dangereux, il sera suspendu.
       </p>
     )

@@ -31,7 +31,7 @@ export function FAQSection() {
         .faq-more:focus-visible{ outline:2px solid rgba(201,168,76,0.5); outline-offset:4px; border-radius:4px; }
         .faq-btn:hover .fq{ color:#F5F0E8 !important; }
         .faq-icon{ width:20px; height:20px; border-radius:50%;
-          border:1px solid rgba(201,168,76,0.25); display:flex; align-items:center;
+          border:1px solid var(--line-strong); display:flex; align-items:center;
           justify-content:center; flex-shrink:0;
           transition:transform 0.3s ease, background 0.2s, border-color 0.2s; }
         .faq-ans{ overflow:hidden; transition:max-height 0.35s var(--mo-ease-emphasized), opacity 0.3s; }

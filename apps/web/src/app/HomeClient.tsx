@@ -403,7 +403,7 @@ export default function HomeClient() {
 
       </main>
       {/* FOOTER */}
-      <footer style={{ borderTop:"1px solid rgba(201,168,76,0.1)", position:"relative", zIndex:2 }} aria-label="Pied de page">
+      <footer style={{ borderTop:"1px solid var(--line)", position:"relative", zIndex:2 }} aria-label="Pied de page">
         <style>{`
           .fg { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:36px; padding:44px 48px 40px; }
           .fc-title { color:#F5F0E8; font-size:13px; font-weight:600; margin-bottom:18px; }

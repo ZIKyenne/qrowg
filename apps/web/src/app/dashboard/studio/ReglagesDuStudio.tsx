@@ -106,7 +106,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         const seul = actif && (p.formats[u] ?? []).length === 1
         return (
           <button key={f} type="button" aria-pressed={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
-            style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "rgba(201,168,76,0.14)" : "transparent", border: actif ? "1px solid rgba(201,168,76,0.55)" : "1px solid var(--line)" }}>
+            style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "var(--surface-2)" : "transparent", border: actif ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)" }}>
             {actif ? "✓ " : ""}{FORMATS[f].libelle}
           </button>
         )
@@ -337,7 +337,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
           {DUREES_DE_L_ECRAN.map(d => {
             const mis = (p.ecranSecondes ?? SECONDES_PAR_DEFAUT) === d
             return <button key={d} type="button" role="radio" aria-checked={mis} data-duree={d} onClick={() => setP({ ...p, ecranSecondes: d })}
-              style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: "pointer", color: mis ? "var(--ink)" : MUTED, background: mis ? "rgba(201,168,76,0.14)" : "transparent", border: mis ? "1px solid rgba(201,168,76,0.55)" : "1px solid var(--line)" }}>{d} s</button>
+              style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: "pointer", color: mis ? "var(--ink)" : MUTED, background: mis ? "var(--surface-2)" : "transparent", border: mis ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)" }}>{d} s</button>
           })}
         </div>
         <p style={aide}>Pour retirer une annonce de l&apos;écran sans la supprimer : dans l&apos;annonce, onglet Publier, sur la ligne « Écran de la salle », « Retirer de l&apos;écran de la salle ». « Remettre sur l&apos;écran » l&apos;y ramène.</p>
