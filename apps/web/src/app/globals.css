@@ -283,7 +283,7 @@ body::before {
   position: absolute; left: 50%; top: 50%; width: 480px; height: 480px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  background: transparent; /* plus de halo doré (v1305) */
   filter: blur(70px);
   pointer-events: none;
 }
@@ -648,13 +648,13 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-swatch.on { border-color:rgba(232,200,119,.9); box-shadow:0 0 0 3px rgba(201,162,77,.28); }
 
 /* Upload en pointillés doré */
-.da-btn-dashed { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; box-sizing:border-box; padding:18px; border:1px dashed rgba(232,200,119,.26); border-radius:12px; cursor:pointer; background:rgba(255,255,255,.015); color:rgba(232,200,119,.8); font-family:inherit; font-size:14px; font-weight:600; transition:background .24s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
+.da-btn-dashed { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; box-sizing:border-box; padding:18px; border:1px dashed var(--line-strong); border-radius:12px; cursor:pointer; background:rgba(255,255,255,.015); color:var(--ink); font-family:inherit; font-size:14px; font-weight:600; transition:background .24s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
 .da-btn-dashed:hover { background:rgba(255,255,255,.04); border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
 .da-btn-dashed svg { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
 .da-btn-dashed:hover svg { transform:translateY(-3px); }
 
 /* Primaire VERROUILLÉ : teinte dorée désaturée, sans hover ni ombre — annonce une limite, pas une action */
-.da-btn-locked { display:flex; align-items:center; justify-content:center; gap:11px; box-sizing:border-box; padding:16px 20px; border:1px solid rgba(232,200,119,.22); border-radius:12px; background:rgba(232,200,119,.09); color:rgba(232,200,119,.5); font-family:inherit; font-size:15px; font-weight:600; cursor:not-allowed; }
+.da-btn-locked { display:flex; align-items:center; justify-content:center; gap:11px; box-sizing:border-box; padding:16px 20px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.03); color:var(--muted); font-family:inherit; font-size:15px; font-weight:600; cursor:not-allowed; }
 
 /* 05 — Neutre en contour (Annuler / Fermer) — jamais d'or, se réchauffe en blanc au survol */
 .da-btn-neutral { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:14px 24px; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:transparent; color:rgba(239,233,223,.6); font-family:inherit; font-size:15px; font-weight:600; white-space:nowrap; transition:color .2s ease, border-color .22s ease, background .22s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
@@ -687,7 +687,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .dam-tab { display:flex; align-items:center; gap:9px; padding:9px 17px; border-radius:9px; border:none; cursor:pointer; font-size:14px; font-weight:500; background:transparent; color:var(--muted); font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
 .dam-tab:hover { color:var(--gold-light); }
 .dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }
-.dam-tabpill { padding:1px 7px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(232,200,119,.12); color:var(--accent); }
+.dam-tabpill { padding:1px 7px; border-radius:999px; font-size:11px; font-weight:700; background:var(--surface-2); color:var(--muted); }
 .dam-tab.on .dam-tabpill { background:var(--surface); color:var(--accent); }
 /* Recherche */
 .dam-search { flex:1; min-width:240px; display:flex; align-items:center; gap:10px; padding:0 15px; height:46px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); transition:border-color .22s ease; box-sizing:border-box; }
@@ -708,7 +708,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .dam-card { border:1px solid var(--line); transition:border-color .15s ease; }
 .dam-card:hover { border-color:var(--line-strong); }
 /* Barre de sélection */
-.dam-selbar-sec { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:color-mix(in srgb, var(--accent) 7%, var(--surface)); border:1px solid rgba(232,200,119,.28); color:var(--gold-light); font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
+.dam-selbar-sec { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:var(--surface); border:1px solid var(--line-strong); color:var(--ink); font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 .dam-selbar-sec:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); background-color:var(--surface-2); }
 .dam-selbar-sec:active { transform:scale(.97); }
 .dam-selbar-del { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:#170f0e; background-image:linear-gradient(135deg, rgba(212,72,59,.12), rgba(212,72,59,.05)); border:1px solid rgba(212,72,59,.3); color:#e08b82; font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
@@ -890,7 +890,7 @@ a.studio-cal__jour--libre:hover { border-color: color-mix(in srgb, var(--ink) 30
 .studio-recherche { width: 100%; max-width: 440px; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--ink); font: inherit; font-size: 16px; }
 .studio-pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
 .studio-pastille { min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
-.studio-pastille[aria-pressed="true"] { border-color: var(--gold, #C9A84C); background: rgba(232,200,119,.12); }
+.studio-pastille[aria-pressed="true"] { border-color: color-mix(in srgb, var(--ink) 45%, transparent); background: var(--surface-2); }
 .studio-recherche:focus-visible, .studio-pastille:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
 .studio-cal__jour--hors { visibility: hidden; }
 .studio-cal__jour--passe .studio-cal__numero { color: var(--muted); }
@@ -1002,7 +1002,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
   background: rgba(10, 9, 7, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top: 1px solid var(--line);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
   transform: translateY(110%);
   transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1016,7 +1016,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 /* Scrollbar premium */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: #0d0b08; }
-::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
 
 /* L'ancien correctif du zoom iOS vivait ici : quatorze sélecteurs écrits à la
@@ -1398,8 +1398,8 @@ img, video, canvas { max-width: 100%; }
   font-size: 13px; font-weight: 600; font-family: inherit;
 }
 .trad-langue[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--ink);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent); color: var(--ink);
+  background: var(--surface-2);
 }
 .trad-langue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
