@@ -1817,7 +1817,7 @@ Tiramisu;6,50€;Fait maison`
                       <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.1)" }} />
                     </div>
                     <input type="url" aria-label="Adresse de l'image de fond" inputMode="url" autoCapitalize="off" value={(theme as any).bgImage?.startsWith("data:") ? "" : (theme as any).bgImage||""} onChange={e => onThemeChange({...theme, bgImage: e.target.value} as any)}
-                      placeholder="https://..." style={{ ...inputStyle }} />
+                      placeholder="https://…" style={{ ...inputStyle }} />
                     {(theme as any).bgImage && (
                       <div style={{ position: "relative" }}>
                         <Vignette src={(theme as any).bgImage} alt="" sizes="260px" style={{ width: "100%", height: 80, objectFit: "cover", borderRadius: 8, display: "block" }} />
