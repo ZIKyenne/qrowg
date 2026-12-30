@@ -83,9 +83,14 @@ function Vignette({ cle, theme }: { cle: string; theme: { bg: string } }) {
   )
 }
 
+const PREMIERS = 9
+
 export default function ExamplesPage() {
   const [groupe, setGroupe] = useState("Tous")
   const [plusDeSecteurs, setPlusDeSecteurs] = useState(false)
+  // 30 déc. : « Tous » affichait les 127 modèles d'un coup — 52 000 px à faire défiler sur
+  // téléphone. Comme la galerie (/creer) : les premiers, puis « Voir les N autres ».
+  const [voirTout, setVoirTout] = useState(false)
   const nbEnPlus = GROUPES.filter(g => !SECTEURS_PRINCIPAUX.has(g.id)).length
   const liste = useMemo(
     () => groupe === "Tous" ? PAGE_TEMPLATES : PAGE_TEMPLATES.filter(t => { const m = classable(t.key); return !!m && appartientAuSecteur(m, groupe) }),
@@ -160,7 +165,7 @@ export default function ExamplesPage() {
         {/* Grille */}
         <section className="ex-sec" style={{ padding: "0 48px 72px" }}>
           <div className="ex-grid">
-            {liste.map(t => (
+            {(groupe === "Tous" && !voirTout ? liste.slice(0, PREMIERS) : liste).map(t => (
               <article key={t.key} className="ex-card" aria-labelledby={`ex-${t.key}`}>
                 <Vignette cle={t.key} theme={t.theme as any} />
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -178,6 +183,13 @@ export default function ExamplesPage() {
               </article>
             ))}
           </div>
+          {groupe === "Tous" && !voirTout && liste.length > PREMIERS && (
+            <div style={{ textAlign: "center", marginTop: 24 }}>
+              <button type="button" onClick={() => setVoirTout(true)} className="da-btn-neutral" style={{ padding: "12px 22px", minHeight: "var(--cible-pouce)" }}>
+                Voir les {liste.length - PREMIERS} autres modèles
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Fin */}
