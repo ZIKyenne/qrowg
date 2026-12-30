@@ -38,7 +38,7 @@ export function GuideDuStudio({ onAller, envoi = false, ongletsOuverts, ouvertPa
   if (ouvert === null) return null
   const basculer = (v: boolean) => { setOuvert(v); ecrire(CLE, v ? "oui" : "non") }
   if (!ouvert) return (
-    <button type="button" className="da-btn-link" data-guide-rouvrir aria-expanded={false} onClick={() => basculer(true)} style={{ alignSelf: "flex-start", minHeight: 44, fontSize: 13 }}>
+    <button type="button" className="da-btn-link" data-guide-rouvrir aria-expanded={false} onClick={() => basculer(true)} style={{ alignSelf: "flex-start", minHeight: 44, fontSize: 13, color: "var(--muted)", textDecoration: "underline", textUnderlineOffset: 3 }}>
       Comment ça marche ?
     </button>
   )
