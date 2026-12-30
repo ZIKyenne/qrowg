@@ -13,6 +13,7 @@ import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import EnTeteSite from "@/components/EnTeteSite"
 import { Check, ChevronDown, Mail } from "lucide-react"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
+import { espacesInsecables } from "@/lib/espacesInsecables"
 
 const G   = "#C9A84C"
 const INK = "#F5F0E8"
@@ -275,11 +276,11 @@ export default function ContactPage() {
                           gap:12,padding:"14px 18px",background:"none",border:"none",
                           cursor:"pointer",textAlign:"left",fontFamily:"inherit",
                         }}>
-                          <span style={{color:INK,fontSize:14,fontWeight:500,lineHeight:1.4}}>{item.q}</span>
+                          <span style={{color:INK,fontSize:14,fontWeight:500,lineHeight:1.4}}>{espacesInsecables(item.q)}</span>
                           <ChevronDown size={16} color="var(--muted)" aria-hidden="true" style={{ flexShrink:0,transition:"transform 0.2s",transform:isOpen?"rotate(180deg)":"none" }} />
                         </button>
                         <div className="faq-ans" style={{ maxHeight:isOpen?"240px":"0px",opacity:isOpen?1:0 }}>
-                          <p style={{color:MUT,fontSize:14,lineHeight:1.65,margin:0,padding:"0 18px 14px"}}>{item.a}</p>
+                          <p style={{color:MUT,fontSize:14,lineHeight:1.65,margin:0,padding:"0 18px 14px"}}>{espacesInsecables(item.a)}</p>
                         </div>
                       </div>
                     )

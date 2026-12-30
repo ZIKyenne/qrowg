@@ -5,6 +5,7 @@ import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import { useInView } from "../homeUi"
 import { FAQ_ITEMS } from "./faqData"
+import { espacesInsecables } from "@/lib/espacesInsecables"
 
 export function FAQSection() {
   const { ref, visible } = useInView(0.06)
@@ -59,7 +60,7 @@ export function FAQSection() {
                 <span className="fq" style={{
                   color:isOpen?"#F5F0E8":"rgba(245,240,232,0.8)",
                   fontSize:15, fontWeight:isOpen?600:500, lineHeight:1.45,
-                  transition:"color 0.2s" }}>{item.q}</span>
+                  transition:"color 0.2s" }}>{espacesInsecables(item.q)}</span>
                 <span className="faq-icon" aria-hidden="true" style={{
                   transform:isOpen?"rotate(45deg)":"rotate(0deg)",
                   background:"transparent",
@@ -74,7 +75,7 @@ export function FAQSection() {
                 className="faq-ans"
                 style={{ maxHeight:isOpen?"500px":"0px", opacity:isOpen?1:0 }}>
                 <p style={{ color:"var(--texte-discret)", fontSize:15,
-                  lineHeight:1.75, margin:"0 0 20px", paddingRight:40 }}>{item.a}</p>
+                  lineHeight:1.75, margin:"0 0 20px", paddingRight:40 }}>{espacesInsecables(item.a)}</p>
               </div>
             </div>
           )
