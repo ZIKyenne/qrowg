@@ -1342,7 +1342,7 @@ export default function ProfilePage() {
               Le Profil garde ce qui dit QUI vous êtes : identité, parrainage, consommation, API. */}
           {ptab === "abonnement" && (
           <SectionCard title="Votre formule" icon={CreditCard} color={pc}>
-            <p style={{ color:MUTED, fontSize:13, margin:"0 0 12px", lineHeight:1.5 }}>Formule {getPlan(currentPlan).label}. Factures, moyen de paiement, changement de formule et résiliation se gèrent dans Paramètres.</p>
+            <p style={{ color:MUTED, fontSize:13, margin:"0 0 12px", lineHeight:1.5 }}>Formule {getPlan(currentPlan).label}. Factures, moyen de paiement, changement de formule et résiliation se gèrent dans Compte, rubrique Facturation.</p>
             <a href="/dashboard/settings" className="da-btn-ghost da-btn-ghost--sm" style={{ justifyContent:"center" }}><CreditCard size={13}/> <span>Gérer l&apos;abonnement</span></a>
           </SectionCard>
           )}
