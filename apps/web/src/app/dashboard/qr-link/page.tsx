@@ -410,7 +410,6 @@ export default function QrLinkPage() {
 
   const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 7, marginBottom: 11 }
   const subLabel: React.CSSProperties = { color: "#6E685E", fontSize: 13, fontWeight: 700, margin: "0 0 9px 2px" }
-  const accentBar = <span style={{ width: 3, height: 13, borderRadius: 2, background: G, flexShrink: 0 }} />
   const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: 18 }
   const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", height: 50, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 16, padding: "0 15px", outline: "none" }
   const dot = (c: string): React.CSSProperties => ({ width: 15, height: 15, borderRadius: 5, background: c, border: "1px solid rgba(255,255,255,0.22)", flexShrink: 0 })
@@ -491,16 +490,16 @@ export default function QrLinkPage() {
           {/* Q09 — ce champ n'avait pour nom que son exemple de valeur : un lecteur
               d'écran annonçait « ex : monsite.fr », et le titre visible juste
               au-dessus n'était qu'un paragraphe. C'est un vrai intitulé, cliquable. */}
-          <label htmlFor="qr-lien" style={secTitle}>{accentBar} Lien à encoder</label>
+          <label htmlFor="qr-lien" style={secTitle}>Lien à encoder</label>
           <input id="qr-lien" value={url} onChange={e => setUrl(e.target.value)} inputMode="url" autoComplete="url"
             placeholder="Ex. : monsite.fr ou instagram.com/moncompte" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
           {url.trim() && normalizeUrl(url) !== url.trim() && (
-            <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: G, fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
+            <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
           )}
         </>)}
 
         {qrType === "wifi" && (<>
-          <p style={secTitle}>{accentBar} Réseau Wi-Fi</p>
+          <p style={secTitle}>Réseau Wi-Fi</p>
           <input aria-label="Nom du réseau Wi-Fi" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Nom du réseau (SSID)" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           {wifiEnc !== "nopass" && (
             <input aria-label="Mot de passe du réseau" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} />
@@ -508,20 +507,20 @@ export default function QrLinkPage() {
           <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 11, padding: 3 }}>
             {([["WPA", "WPA/WPA2"], ["WEP", "WEP"], ["nopass", "Ouvert"]] as [WifiEnc, string][]).map(([k, l]) => (
               <button key={k} onClick={() => setWifiEnc(k)} aria-pressed={wifiEnc === k}
-                style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "var(--ink-on-accent)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
+                style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? "var(--surface-2)" : "transparent", color: wifiEnc === k ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
             ))}
           </div>
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau.</p>
         </>)}
 
         {qrType === "text" && (<>
-          <p style={secTitle}>{accentBar} Texte</p>
+          <p style={secTitle}>Texte</p>
           <textarea aria-label="Texte à encoder" value={text} onChange={e => setText(e.target.value)} rows={3} placeholder="N'importe quel texte à encoder…"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 76, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
         </>)}
 
         {qrType === "contact" && (<>
-          <p style={secTitle}>{accentBar} Carte de visite</p>
+          <p style={secTitle}>Carte de visite</p>
           <div style={{ display: "flex", gap: 10, marginBottom: 10 }}>
             <input aria-label="Prénom" value={vc.firstName} onChange={e => setVc(v => ({ ...v, firstName: e.target.value }))} placeholder="Prénom" autoComplete="given-name"
               style={{ ...field, borderColor: nomDeLaFiche(vc) ? G + "80" : "rgba(255,255,255,0.14)" }} />
@@ -536,14 +535,14 @@ export default function QrLinkPage() {
         </>)}
 
         {qrType === "phone" && (<>
-          <p style={secTitle}>{accentBar} Numéro à appeler</p>
+          <p style={secTitle}>Numéro à appeler</p>
           <input aria-label="Numéro à appeler" value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" type="tel"
             placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de composer le numéro directement.</p>
         </>)}
 
         {qrType === "email" && (<>
-          <p style={secTitle}>{accentBar} Email à contacter</p>
+          <p style={secTitle}>E-mail à contacter</p>
           <input aria-label="Destinataire" value={em.to} onChange={e => setEm(v => ({ ...v, to: e.target.value }))} inputMode="email" autoComplete="email" type="email"
             placeholder="contact@monentreprise.fr" style={{ ...field, marginBottom: 10, borderColor: (em.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           <input aria-label="Objet du message" value={em.subject} onChange={e => setEm(v => ({ ...v, subject: e.target.value }))} placeholder="Objet (optionnel)" style={{ ...field, marginBottom: 10 }} />
@@ -553,7 +552,7 @@ export default function QrLinkPage() {
         </>)}
 
         {qrType === "sms" && (<>
-          <p style={secTitle}>{accentBar} SMS à envoyer</p>
+          <p style={secTitle}>SMS à envoyer</p>
           <input value={sms.to} onChange={e => setSms(v => ({ ...v, to: e.target.value }))} inputMode="tel" autoComplete="tel" type="tel" aria-label="Numéro du destinataire SMS"
             placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
           <textarea value={sms.body} onChange={e => setSms(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)" aria-label="Message du SMS"
@@ -566,7 +565,7 @@ export default function QrLinkPage() {
       <div style={{ ...card, padding: 0, marginBottom: 14, overflow: "hidden" }}>
         <button onClick={() => setShowStyle(v => !v)} aria-expanded={showStyle}
           style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "15px 18px", background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
-          <span style={{ ...secTitle, marginBottom: 0 }}>{accentBar} Apparence</span>
+          <span style={{ ...secTitle, marginBottom: 0 }}>Apparence</span>
           <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 9 }}>
             {!showStyle && (
               <span style={{ display: "flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 11.5 }}>
@@ -580,18 +579,18 @@ export default function QrLinkPage() {
 
         {showStyle && (
           <div style={{ padding: "0 18px 18px" }}>
-            <p style={secTitle}>{accentBar} Style</p>
+            <p style={secTitle}>Style</p>
             <div style={{ display: "flex", gap: 7, marginBottom: 4 }}>
               {STYLES_QR.map(p => {
                 const on = styleKey === p.k
                 return (
                   <button key={p.k} onClick={() => setStyleKey(p.k)} aria-pressed={on}
-                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? G + "66" : "rgba(255,255,255,0.1)"}`, color: on ? G : MUTED, fontSize: 11.5, fontWeight: on ? 800 : 600, transition: "all .15s" }}>{p.label}</button>
+                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, color: on ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: on ? 800 : 600, transition: "all .15s" }}>{p.label}</button>
                 )
               })}
             </div>
 
-            <p style={{ ...secTitle, marginTop: 20 }}>{accentBar} Couleur du QR</p>
+            <p style={{ ...secTitle, marginTop: 20 }}>Couleur du QR</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginBottom: 4 }}>
               {ENCRES_QR.map(c => swatch(c, fg === c, () => setFg(c), `QR en ${nommerCouleur(c)}`))}
               <label style={{ width: 38, height: 38, borderRadius: 11, border: "2px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", flexShrink: 0, background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
@@ -599,7 +598,7 @@ export default function QrLinkPage() {
               </label>
             </div>
 
-            <p style={{ ...secTitle, marginTop: 20 }}>{accentBar} Couleur du fond</p>
+            <p style={{ ...secTitle, marginTop: 20 }}>Couleur du fond</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
               {FONDS_QR.map(c => swatch(c, bg === c, () => setBg(c), `Fond ${nommerCouleur(c)}`))}
               <label style={{ width: 38, height: 38, borderRadius: 11, border: "2px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", flexShrink: 0, background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
@@ -607,16 +606,16 @@ export default function QrLinkPage() {
               </label>
             </div>
 
-            <p style={{ ...secTitle, marginTop: 20 }}>{accentBar} Correction d&apos;erreur</p>
+            <p style={{ ...secTitle, marginTop: 20 }}>Correction d&apos;erreur</p>
             <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 11, padding: 3 }}>
               {NIVEAUX_ECC.map(o => (
                 <button key={o.k} onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k}
-                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? G : "transparent", color: ecc === o.k ? "var(--ink-on-accent)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 800 : 600, transition: "all .15s" }}>{o.label}</button>
+                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? "var(--surface-2)" : "transparent", color: ecc === o.k ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 800 : 600, transition: "all .15s" }}>{o.label}</button>
               ))}
             </div>
             <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
 
-            <p style={{ ...secTitle, marginTop: 20 }}>{accentBar} Logo au centre <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0, color: "#6E685E" }}>· optionnel</span></p>
+            <p style={{ ...secTitle, marginTop: 20 }}>Logo au centre <span style={{ fontWeight: 500, textTransform: "none", letterSpacing: 0, color: "#6E685E" }}>· optionnel</span></p>
             {logo ? (
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 46, height: 46, borderRadius: 10, background: "#fff", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.12)" }}>
@@ -729,7 +728,7 @@ export default function QrLinkPage() {
       {/* Génération en masse (Business) : créer plusieurs liens dynamiques depuis un CSV. */}
       {canDynMasse(plan) && (
         <button onClick={() => setBulkOpen(true)}
-          style={{ marginTop: 22, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 46, borderRadius: 12, border: "1.5px dashed color-mix(in srgb, var(--accent) 35%, transparent)", background: "color-mix(in srgb, var(--accent) 5%, transparent)", color: G, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>
+          style={{ marginTop: 22, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 46, borderRadius: 12, border: "1.5px dashed rgba(255,255,255,0.18)", background: "transparent", color: "var(--ink)", fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>
           <Upload size={16} /> Importer des liens en masse (CSV)
         </button>
       )}
@@ -737,14 +736,14 @@ export default function QrLinkPage() {
       {/* 6 · Mes QR codes — liens dynamiques + QR enregistrés, regroupés sous un seul titre. */}
       {refusSaved && !hasSaved && (
         <div style={{ marginTop: 22 }}>
-          <p style={secTitle}>{accentBar} Mes QR codes</p>
+          <p style={secTitle}>Mes QR codes</p>
           <LectureRatee message={refusSaved} />
         </div>
       )}
 
       {hasSaved && (
         <div style={{ marginTop: 22 }}>
-          <p style={secTitle}>{accentBar} Mes QR codes</p>
+          <p style={secTitle}>Mes QR codes</p>
 
           {dynamicLinks.length > 0 && (<>
             <p style={subLabel}>Liens dynamiques</p>
@@ -793,7 +792,7 @@ export default function QrLinkPage() {
       {/* Brouillons récents (locaux, non enregistrés — cliquer pour réutiliser le design) */}
       {history.length > 0 && (
         <div style={{ marginTop: 22 }}>
-          <p style={secTitle}>{accentBar} Brouillons récents</p>
+          <p style={secTitle}>Brouillons récents</p>
           <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 6 }}>
             {history.map((h, i) => (
               <button key={i} title={`Réutiliser : ${histLabel(h)}`} onClick={() => loadEntry(h)}
@@ -876,7 +875,7 @@ export default function QrLinkPage() {
                   </div>
                 ) : (
                   <a href="/upgrade" style={{ display: "block", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 13, textDecoration: "none" }}>
-                    <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
+                    <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><ShieldCheck size={14} /> Sécurité du lien</p>
                     <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Mot de passe, expiration programmée et pause à partir de la formule <strong style={{ color: "var(--ink)" }}>{PLANS.pro.label}</strong>.</p>
                   </a>
                 )}

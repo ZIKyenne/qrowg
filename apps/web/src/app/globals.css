@@ -637,11 +637,10 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
 
 /* Tuile de type (choix unique) — repos neutre, actif or */
 .da-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:16px 12px; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,.07); background:var(--surface); color:rgba(239,233,223,.62); font-family:inherit; font-size:13px; font-weight:600; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.da-tile:hover { background:rgba(255,255,255,.05); border-color:rgba(232,200,119,.38); color:var(--ink); transform:translateY(-2px); box-shadow:0 10px 22px -16px rgba(0,0,0,.9); }
+.da-tile:hover { background:rgba(255,255,255,.05); border-color:var(--line-strong); color:var(--ink); }
 .da-tile svg { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
 .da-tile:hover svg { transform:translateY(-1px); }
-.da-tile.on { background:rgba(232,200,119,.14); border-color:rgba(232,200,119,.7); color:var(--gold-light); }
-.da-tile.on svg { transform:scale(1.08); }
+.da-tile.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 45%, transparent); color:var(--ink); }
 
 /* Pastille couleur (swatch) */
 .da-swatch { padding:0; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,.14); transition:box-shadow .24s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
@@ -1173,10 +1172,11 @@ img, video, canvas { max-width: 100%; }
                                     au statut, jamais décoratif */
   --qd-gold: var(--accent);
   --qd-on-gold: var(--ink-on-accent);
-  /* Actif : un or très atténué sur le fond de la navigation, et un or clair pour
-     le texte. Dérivés de l'accent, ils valent #252115 / #E0C579 avec l'or par défaut. */
-  --qd-actif-bg: color-mix(in srgb, var(--accent) 12%, var(--qd-chrome));
-  --qd-actif-ink: color-mix(in srgb, var(--accent) 72%, #FFFFFF);
+  /* Actif (30 déc.) : fond gris et texte en encre, comme toute navigation du produit ;
+     seul le trait vertical de 2 px reste doré (même rôle que le trait sous un onglet).
+     Avant : fond et texte dorés — l'entrée active était la tache d'or de chaque écran. */
+  --qd-actif-bg: color-mix(in srgb, #FFFFFF 7%, var(--qd-chrome));
+  --qd-actif-ink: var(--qd-ink);
 
 }
 /* La coquille peint le fond ; les JETONS, eux, vivent sur `:root` pour qu'un banc

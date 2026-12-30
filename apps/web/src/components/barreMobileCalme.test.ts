@@ -18,10 +18,12 @@ describe("la barre du bas", () => {
     for (const t of ["qrf-goo", "feGaussianBlur", "blob(", "burst", "notchMask", "Liquid Nav", "filter: 'blur"]) expect(nav, t).not.toContain(t)
     expect(css).not.toContain("qrf-burst")
   })
-  it("est plate : --bg + filet, tuile active sur surface-2 avec contour d'accent", () => {
+  it("est plate : --bg + filet, tuile active sur surface-2, contour et texte neutres (30 déc.)", () => {
     expect(nav).toContain("background: 'var(--bg)', borderTop: '1px solid var(--line)'")
     expect(nav).toContain("background: isActive ? 'var(--surface-2)' : 'transparent'")
-    expect(nav).toContain("color-mix(in srgb, var(--accent) 45%, transparent)")
+    // L'or de la barre est réservé à « Créer » : l'onglet actif s'écrit en encre.
+    expect(nav).toContain("border: `1px solid ${isActive ? 'var(--line-strong)' : 'transparent'}`")
+    expect(nav).toContain("color: isActive ? 'var(--ink)' : MUTED")
   })
   it("« Créer » est la seule tuile pleine (accent + encre sombre)", () => {
     expect(nav).toContain("background: 'var(--accent)', color: 'var(--ink-on-accent)'")

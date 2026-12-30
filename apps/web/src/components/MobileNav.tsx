@@ -103,7 +103,6 @@ const GUEST_TABS: Tab[] = [
   { key: 'account', label: 'Compte', href: '/auth/signup', icon: Icon.user },
 ]
 
-const GOLD = 'var(--accent)'
 const MUTED = 'var(--muted)'
 
 export default function MobileNav({ onCreate, unread = 0, guest = false }: { onCreate?: () => void; unread?: number; guest?: boolean }) {
@@ -143,8 +142,10 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
               display: 'flex', minHeight: 52, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
               textDecoration: 'none', cursor: 'pointer', padding: '6px 2px', borderRadius: 9, fontFamily: 'inherit',
               background: isActive ? 'var(--surface-2)' : 'transparent',
-              border: `1px solid ${isActive ? 'color-mix(in srgb, var(--accent) 45%, transparent)' : 'transparent'}`,
-              color: isActive ? GOLD : MUTED, transition: 'background .15s, color .15s, border-color .15s',
+              // 30 déc. : onglet actif en encre, comme le rail du bureau — l'or reste au seul
+              // bouton « Créer » de la barre (deux taches dorées côte à côte sinon).
+              border: `1px solid ${isActive ? 'var(--line-strong)' : 'transparent'}`,
+              color: isActive ? 'var(--ink)' : MUTED, transition: 'background .15s, color .15s, border-color .15s',
             }
             const inner = (
               <>
@@ -197,7 +198,7 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
                     <Link key={it.href} href={it.href} aria-current={courant ? 'page' : undefined} onClick={() => setMoreOpen(false)}
                       style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 50, padding: '6px 10px', marginBottom: 2, borderRadius: 9, textDecoration: 'none', background: courant ? 'var(--surface-2)' : 'transparent', border: `1px solid ${courant ? 'var(--line-strong)' : 'transparent'}` }}>
                       <span style={{ display: 'flex', flexDirection: 'column', gap: 1, flex: 1, minWidth: 0 }}>
-                        <span style={{ color: courant ? GOLD : 'var(--ink)', fontSize: 15, fontWeight: 600 }}>{it.label}</span>
+                        <span style={{ color: 'var(--ink)', fontSize: 15, fontWeight: 600 }}>{it.label}</span>
                         <span style={{ color: MUTED, fontSize: 12, lineHeight: 1.35 }}>{it.sub}</span>
                       </span>
                       {badge && <span style={{ minWidth: 22, height: 22, padding: '0 7px', borderRadius: 12, background: 'var(--danger)', color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{unread > 99 ? '99+' : unread}</span>}
