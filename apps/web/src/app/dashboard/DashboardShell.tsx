@@ -98,7 +98,7 @@ const GUEST_NAV: NavGroup[] = [
   { key: "page", label: "Ma page", glyph: "dashboard", items: [
     { href: "/dashboard/builder", glyph: "dashboard", label: "Ma page" },
   ] },
-  { key: "qr", label: "QR codes", glyph: "qr", items: [
+  { key: "qr", label: "QR vers un lien", glyph: "qr", items: [
     { href: "/dashboard/qr-link", glyph: "dynamic", label: "QR vers un lien" },
   ] },
 ]

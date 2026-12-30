@@ -65,7 +65,10 @@ export const SECTIONS: Section[] = [
     { href: "/dashboard/assets", glyph: "media", label: "Médias", sub: "Photos et fichiers réutilisables" },
   ] },
   // Le QR d'une page vit avec sa page ; ici, le QR qui mène ailleurs.
-  { key: "qr", label: "QR codes", kicker: "Mes QR codes", glyph: "qr", items: [
+  // v1374 : un seul nom pour cet écran — la barre latérale, le fil d'Ariane et le titre disaient
+  // « QR codes », « QR vers un lien » et « Créer un QR code ». On garde celui de « Créer » et des tarifs,
+  // qui dit où le QR mène (le QR d'une page, lui, vit avec sa page).
+  { key: "qr", label: "QR vers un lien", kicker: "Vos QR codes", glyph: "qr", items: [
     { href: "/dashboard/qr-link", glyph: "dynamic", label: "QR vers un lien", sub: "Site, Wi-Fi, téléphone" },
   ] },
   // Tout ce qui se DIFFUSE à partir de la page : visuels des réseaux, boucle de

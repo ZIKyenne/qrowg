@@ -36,7 +36,7 @@ vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
 |---|---|
 | L'or reste au bouton principal, aux cases cochées, aux interrupteurs, aux pastilles de couleur, au souligné d'un onglet plat et aux données d'un graphique. Une sélection est grise : `var(--surface-2)` et un bord encre à 45 %. | `app/orDecoratif.test.ts` |
 | Les couleurs d'état passent par leurs jetons : `var(--success)`, `var(--warning)`, `var(--danger)`. Une teinte transparente s'écrit `color-mix(in srgb, var(--success) 12%, transparent)` — **jamais** `${couleur}15` (collé derrière un jeton, ça ne marche pas et le fond disparaît). Exception : une couleur **enregistrée dans une page** (thème, palette proposée, nuancier) reste en hexadécimal, la page publique ne connaît pas les jetons. | `app/couleursDEtatParJeton.test.ts` |
-| Pas d'émoji, de « ⚠ » ni de « ... » dans le texte : des icônes au trait (lucide) et « … ». | `lib/messagesSansPictogramme.test.ts`, `lib/pointsDeSuspension.test.ts` |
+| Pas d'émoji, de « ⚠ » ni de « ... » dans le texte : des icônes au trait (lucide) et « … ». Une flèche, un chevron, une croix de fermeture ou une coche d'interface est une icône (`ArrowRight`, `ChevronLeft`, `X`, `Check`), jamais un caractère tapé (← › ✕ ✓). | `lib/messagesSansPictogramme.test.ts`, `lib/pointsDeSuspension.test.ts`, `app/glyphesEnIcones.test.ts` |
 | Pas de petit sur-titre au-dessus d'un titre, pas de majuscules décoratives, pas de lueur. | `orDecoratif`, revue |
 | Le vocabulaire : on dit « formule », jamais « plan ». L'écran du compte s'appelle « Compte ». Au téléphone, on ne dit pas « cliquez ». | revue |
 | Un état vide propose **un seul** geste ; le bouton d'en-tête reste masqué tant que la liste est vide. | revue |

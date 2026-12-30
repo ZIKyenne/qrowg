@@ -151,7 +151,7 @@ describe("chaque page a un nom, et un seul", () => {
 
   it("la page ne se présente plus sous le nom de l'abonnement qu'elle vendait", () => {
     const page = lire("./qr-link/page.tsx")
-    expect(page).toContain('title="Créer un QR code"')
+    expect(page).toContain('title="QR vers un lien"')
     expect(page).not.toMatch(/title="QR Dynamique"/)
   })
 

@@ -52,7 +52,7 @@ describe("la feuille « Plus »", () => {
     // Une section réduite à un écran du même nom (Messages, Équipe) prend pour titre
     // son métier (v1310) : sans titre, elle semblait rangée sous « Visuels ».
     const labels = SECTIONS_DU_PLUS.map(g => g.label)
-    expect(labels).toEqual(["Pages", "QR codes", "Visuels", "Vos clients", "Votre équipe", "Paramètres"])
+    expect(labels).toEqual(["Pages", "Vos QR codes", "Visuels", "Vos clients", "Votre équipe", "Paramètres"])
     expect(SECTIONS_DU_PLUS[3].items.map(i => i.label)).toEqual(["Messages"])
     expect(SECTIONS_DU_PLUS[4].items.map(i => i.label)).toEqual(["Équipe"])
     const ordrePc = SECTIONS.flatMap(s => s.items).filter(i => !i.enBarre).map(i => i.href)
