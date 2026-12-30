@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/client"
-import { Check, ArrowLeft } from "lucide-react"
+import { Check, ArrowLeft, X } from "lucide-react"
 import Link from "next/link"
 import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, type PlanId, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { fmtEuros, economieAnnuelle, remisePourcent, remiseMaxPourcent } from "@/lib/tarifs"
@@ -226,7 +226,7 @@ export default function UpgradePage() {
               Créez vos pages, personnalisez vos QR codes et suivez vos scans.
             </p>
             <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 26 }}>
-              {[`Page offerte ${DUREE_ESSAI_JOURS} jours, sans carte`, "Vues illimitées avec toutes les formules", "Résiliable en ligne à tout moment", "Prix TTC"].map((r, i) => (
+              {[`Page offerte ${DUREE_ESSAI_JOURS} jours, sans carte bancaire`, "Vues illimitées avec toutes les formules", "Résiliable en ligne à tout moment", "Prix TTC"].map((r, i) => (
                 <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: MUTED, fontSize: 13 }}>
                   <Check size={13} color="#C9A84C" /> {r}
                 </span>
@@ -310,10 +310,10 @@ export default function UpgradePage() {
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 24px", display: "flex", flexDirection: "column", gap: 9 }}>
                     {(ARGUMENTS_DES_FORMULES[plan.id] ?? []).map((arg, i) => (
                       <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
-                        {/* Une ligne non incluse se dit par l'icône (— au lieu de ✓) et la couleur du
+                        {/* Une ligne non incluse se dit par l'icône (croix au lieu de coche, comme la grille de l'accueil — v1432) et la couleur du
                             texte ; jamais par une opacité qui la rendait illisible (1,98:1). */}
                         <span aria-hidden="true" style={{ width: 16, height: 16, marginTop: 2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                          {arg.ok ? <Check size={13} color="#C9A84C" /> : <span style={{ color: MUTED, fontSize: 11, lineHeight: 1 }}>—</span>}
+                          {arg.ok ? <Check size={13} color="#C9A84C" /> : <X size={13} strokeWidth={2} color={MUTED} />}
                         </span>
                         <span style={{ color: arg.ok ? "var(--ink)" : MUTED, fontSize: 14, lineHeight: 1.45 }}>{arg.ok ? null : <span className="sr-only">Non inclus : </span>}{arg.text}</span>
                       </li>
