@@ -149,7 +149,7 @@ const anchor = (name: string) => ({ type: "anchor_target", content: { name, offs
 const STUDIO_TEMPLATES_ECRITS: PageTemplate[] = [
   // ══ Restauration ══════════════════════════════════════════════════════════
   {
-    key: "studio_gastro", group: "Restauration", label: "Table gastronomique", emoji: "bar",
+    key: "studio_gastro", group: "Restauration", label: "Table gastronomique", emoji: "restaurant",
     desc: "Ouverture pleine page, carte, chiffres, réservation — noir et or",
     theme: STUDIO_THEMES.noir_or,
     blocks: [
