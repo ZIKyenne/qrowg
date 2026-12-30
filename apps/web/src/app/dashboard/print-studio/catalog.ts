@@ -154,7 +154,7 @@ const LAYOUTS: Layout[] = [
   { id: 'centre', label: 'Centré', content: 'stack', deco: null },
   { id: 'bandeau', label: 'Bandeau', content: 'band', deco: null },
   { id: 'cadre', label: 'Cadre', content: 'center', deco: 'frame' },
-  { id: 'footer', label: 'Footer', content: 'center', deco: 'footer' },
+  { id: 'footer', label: 'Pied de page', content: 'center', deco: 'footer' },
   { id: 'qrgeant', label: 'QR géant', content: 'qrbig', deco: null },
   { id: 'diagonale', label: 'Diagonale', content: 'center', deco: 'diagonal' },
   { id: 'orne', label: 'Orné', content: 'center', deco: 'ornate' },

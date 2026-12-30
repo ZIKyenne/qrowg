@@ -476,6 +476,10 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     cfg: currentCfg, brandText, subtitle, message, ctaText, logoUrl, bgImage, freeEls,
   })
   const ambiances = useMemo(() => ambiancesFor(metier), [metier])
+  // L'ambiance qui CONTIENT le coloris courant (son représentant) : sans quoi aucune
+  // vignette n'était marquée dès que le coloris n'était pas lui-même un représentant
+  // (Autocollant de vitrine : « inkedit », dans « Épuré », représenté par « minimal »).
+  const ambianceDuStyle = (ambiances.find(a => a.rep === styleId) ?? ambiances.find(a => a.styles.includes(styleId)))?.rep
   // Taille EFFECTIVE du QR = palier × curseur fin. Sert au rendu ET au contrôle (guard ≥ 20 mm honnête).
   const effSize = { ...size, factor: +(size.factor * qrScale).toFixed(3) }
   // Pré-vol impression (moteur pur `printPreflight`, testé) — mesures HONNÊTES du design courant.
@@ -1466,9 +1470,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               )}
               <div style={{ display: "flex", gap: 7, alignItems: "center", flexWrap: "wrap" }}>
                 {brandKit && <button onClick={applyBrandKit} style={chipStyle(false)}>Appliquer</button>}
-                <button onClick={saveBrandKit} style={{ ...chipStyle(false), whiteSpace: "nowrap" }}>{brandKit ? "Mettre à jour la charte" : "Enregistrer ma charte (logo · couleurs · police)"}</button>
+                <button onClick={saveBrandKit} style={{ ...chipStyle(false), whiteSpace: "nowrap" }}>{brandKit ? "Mettre à jour la charte" : "Enregistrer ma charte"}</button>
               </div>
-              <p style={{ margin: "6px 0 0", fontSize: 11.5, color: C.fgFaint }}>Capture le look courant — logo, couleur principale (accent), secondaire (bouton), police.</p>
+              <p style={{ margin: "6px 0 0", fontSize: 11.5, color: C.fgFaint }}>Garde le logo, les couleurs et la police de cette création pour les suivantes.</p>
             </div>
             {/* « Mes modèles » : l'enregistrement du style courant (le choix d'un
                 modèle se fait AVANT l'éditeur, voir phase « modele »). */}
@@ -1478,27 +1482,26 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {savedPresets.map(p => (
                 <span key={p.id} style={{ ...chipStyle(activeSavedId === p.id), padding: "0 4px 0 12px", gap: 2 }}>
                   <button onClick={() => applyCfg(p.cfg)} style={{ background: "none", border: "none", color: "inherit", font: "inherit", fontWeight: "inherit", cursor: "pointer", padding: "8px 2px 8px 0" }}>{p.name}</button>
-                  <button onClick={() => deletePreset(p.id)} aria-label="Supprimer ce modèle" style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", padding: "0 8px", opacity: 0.6, fontSize: 15, lineHeight: 1 }}>×</button>
+                  <button onClick={() => deletePreset(p.id)} aria-label="Supprimer ce modèle" style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", padding: "0 8px", opacity: 0.6, lineHeight: 0, display: "inline-flex", alignItems: "center" }}><X size={14} aria-hidden /></button>
                 </span>
               ))}
               {saving ? (
                 <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
                   <input autoFocus value={saveName} onChange={e => setSaveName(e.target.value)} onKeyDown={e => { if (e.key === "Enter") saveCurrent(); if (e.key === "Escape") { setSaving(false); setSaveName("") } }} placeholder="Nom du modèle…" style={{ ...inputStyle, height: 40, width: 160 }} />
                   <button onClick={saveCurrent} style={{ ...chipStyle(true), minHeight: 40 }}>Enregistrer</button>
-                  <button onClick={() => { setSaving(false); setSaveName("") }} aria-label="Annuler" style={{ ...chipStyle(false), minHeight: 40, padding: "0 12px" }}>×</button>
+                  <button onClick={() => { setSaving(false); setSaveName("") }} aria-label="Annuler" style={{ ...chipStyle(false), minHeight: 40, padding: "0 12px" }}><X size={14} aria-hidden /></button>
                 </span>
               ) : (
-                <button onClick={() => setSaving(true)} style={{ ...chipStyle(false), whiteSpace: "nowrap", flexShrink: 0 }}>＋ Enregistrer ce style</button>
+                <button onClick={() => setSaving(true)} style={{ ...chipStyle(false), whiteSpace: "nowrap", flexShrink: 0, gap: 6 }}><Plus size={14} aria-hidden />Enregistrer comme modèle</button>
               )}
             </div>
           </div>
             <div style={{ height: 1, background: C.hairline, margin: "8px 0 2px" }} />
-            <p style={secLabel}>Ambiance &amp; accent</p>
             </>}
             <Field label="Ambiance">
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8 }}>
                 {(showAllColors ? STYLES : ambiances.map(a => STYLE_BY_ID[a.rep])).map(s => (
-                  <Swatch key={s.id} s={s} on={styleId === s.id} label={showAllColors ? s.label : undefined} onClick={() => { setStyleId(s.id); setFond("") }} />
+                  <Swatch key={s.id} s={s} on={showAllColors ? styleId === s.id : s.id === ambianceDuStyle} label={showAllColors ? s.label : undefined} onClick={() => { setStyleId(s.id); setFond("") }} />
                 ))}
               </div>
               <button onClick={() => setShowAllColors(v => !v)} style={{ background: "none", border: "none", color: C.fgMuted, textDecoration: "underline", cursor: "pointer", fontSize: 12, marginTop: 8, padding: 0 }}>{showAllColors ? "Voir les ambiances" : `Voir les ${STYLES.length} coloris détaillés`}</button>
@@ -1597,7 +1600,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {mobileTab === "couleurs" && <>
               <p style={secLabel}>Ambiance</p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8 }}>
-                {(showAllColors ? STYLES : ambiances.map(a => STYLE_BY_ID[a.rep])).map(s => <Swatch key={s.id} s={s} on={styleId === s.id} label={showAllColors ? s.label : undefined} onClick={() => { setStyleId(s.id); setFond("") }} />)}
+                {(showAllColors ? STYLES : ambiances.map(a => STYLE_BY_ID[a.rep])).map(s => <Swatch key={s.id} s={s} on={showAllColors ? styleId === s.id : s.id === ambianceDuStyle} label={showAllColors ? s.label : undefined} onClick={() => { setStyleId(s.id); setFond("") }} />)}
               </div>
               <button onClick={() => setShowAllColors(v => !v)} style={{ alignSelf: "flex-start", background: "none", border: "none", color: C.fgMuted, textDecoration: "underline", cursor: "pointer", fontSize: 12, minHeight: 36, padding: 0, textAlign: "left" as const }}>{showAllColors ? "Voir les ambiances" : `Voir les ${STYLES.length} coloris`}</button>
               <p style={secLabel}>Couleur d'accent</p>
@@ -1724,8 +1727,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {preflight.checks.filter(c => c.status !== "na").map(c => {
-            const col = c.status === "ok" ? C.ok : c.status === "warn" ? C.gold : C.bad
-            const bgA = c.status === "ok" ? C.okA22 : c.status === "warn" ? C.goldA22 : C.badA22
+            const col = c.status === "ok" ? C.ok : c.status === "warn" ? "var(--warning)" : C.bad
+            const bgA = c.status === "ok" ? C.okA22 : c.status === "warn" ? "var(--warning-bg)" : C.badA22
             const canFix = c.status !== "ok" && ["contrast", "qrsize", "quiet", "margin"].includes(c.id)
             return (
               <div key={c.id} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 11, background: C.surfaceUp, border: `1px solid ${c.status === "ok" ? "transparent" : (c.status === "fail" ? C.badA55 : "color-mix(in srgb, var(--warning) 45%, transparent)")}` }}>
@@ -1763,7 +1766,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           <p style={{ margin: "0 0 14px", fontSize: 13, color: C.fgMuted }}>Le design, les textes et le QR sont conservés — même campagne, autre format.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(130px,1fr))", gap: 10 }}>
             {filterItems("Tout", "Tout").map(it => (
-              <button key={it.id} className="ps-card" onClick={() => switchSupport(it.id)} style={{ textAlign: "left", background: it.id === item.id ? C.goldSoft : C.surfaceUp, border: `1px solid ${it.id === item.id ? `${C.goldA88}` : C.hairline}`, borderRadius: R.card, padding: 10, cursor: "pointer", color: C.fg, display: "flex", flexDirection: "column", gap: 8 }}>
+              <button key={it.id} className="ps-card" onClick={() => switchSupport(it.id)} style={{ textAlign: "left", background: it.id === item.id ? "var(--surface-2)" : C.surfaceUp, border: `1px solid ${it.id === item.id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}`, borderRadius: R.card, padding: 10, cursor: "pointer", color: C.fg, display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ height: 96, borderRadius: 9, background: "radial-gradient(80% 70% at 50% 8%, #2a2e34, #16181c)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
                   <MiniSupport item={it} style={style} />
                 </div>
@@ -1786,7 +1789,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {filterItems("Tout", "Tout").map(it => {
               const on = campaign.includes(it.id)
               return (
-                <button key={it.id} className="ps-card" onClick={() => setCampaign(cur => on ? cur.filter(x => x !== it.id) : [...cur, it.id])} style={{ position: "relative", textAlign: "left", background: on ? C.goldSoft : C.surfaceUp, border: `1px solid ${on ? `${C.goldA88}` : C.hairline}`, borderRadius: R.card, padding: 10, cursor: "pointer", color: C.fg, display: "flex", flexDirection: "column", gap: 8 }}>
+                <button key={it.id} className="ps-card" onClick={() => setCampaign(cur => on ? cur.filter(x => x !== it.id) : [...cur, it.id])} style={{ position: "relative", textAlign: "left", background: on ? "var(--surface-2)" : C.surfaceUp, border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}`, borderRadius: R.card, padding: 10, cursor: "pointer", color: C.fg, display: "flex", flexDirection: "column", gap: 8 }}>
                   {on && <span style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: C.gold, color: "var(--ink-on-accent)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}><Check size={13} /></span>}
                   <div style={{ height: 96, borderRadius: 9, background: "radial-gradient(80% 70% at 50% 8%, #2a2e34, #16181c)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
                     <MiniSupport item={it} style={style} />

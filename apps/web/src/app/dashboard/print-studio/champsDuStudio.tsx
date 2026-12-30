@@ -80,7 +80,7 @@ export function chipStyle(on: boolean): React.CSSProperties {
   // minHeight 44 = cible tactile mobile (§12). alignItems center pour centrer le texte à cette hauteur.
   // Hiérarchie de l'or (review G) : SÉLECTION = or FAIBLE (fond doux + texte/bord or), jamais l'or plein
   // (réservé à l'action primaire « Vérifier & exporter »). Inactif = neutre.
-  return { flexShrink: 0, minHeight: 44, padding: "10px 14px", borderRadius: R.chip, cursor: "pointer", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", border: `1px solid ${on ? C.gold : C.hairline}`, background: on ? C.goldSoft : C.surfaceUp, color: on ? C.gold : C.fg, display: "inline-flex", alignItems: "center", justifyContent: "center" }
+  return { flexShrink: 0, minHeight: 44, padding: "10px 14px", borderRadius: R.chip, cursor: "pointer", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}`, background: on ? "var(--surface-2)" : C.surfaceUp, color: C.fg, display: "inline-flex", alignItems: "center", justifyContent: "center" }
 }
 
 export function Field({ label, children, affiche }: { label: string; children: React.ReactNode; affiche?: { on: boolean; basculer: () => void } }) {
@@ -108,7 +108,7 @@ export function SuggRow({ items, active, onPick }: { items: string[]; active: st
       {items.map(m => {
         const on = active === m
         // 24 px de haut : impossible à viser au doigt. Le minimum tenable est 36.
-        return <button key={m} className="ps-chip" onClick={() => onPick(m)} style={{ padding: "0 12px", minHeight: 36, display: "inline-flex", alignItems: "center", borderRadius: 8, cursor: "pointer", fontSize: 11.5, fontWeight: 600, border: `1px solid ${on ? C.gold : C.hairline}`, background: on ? C.goldSoft : "transparent", color: on ? C.gold : C.fgMuted, whiteSpace: "nowrap" }}>{m}</button>
+        return <button key={m} className="ps-chip" onClick={() => onPick(m)} style={{ padding: "0 12px", minHeight: 36, display: "inline-flex", alignItems: "center", borderRadius: 8, cursor: "pointer", fontSize: 11.5, fontWeight: 600, border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}`, background: on ? "var(--surface-2)" : "transparent", color: on ? C.fg : C.fgMuted, whiteSpace: "nowrap" }}>{m}</button>
       })}
     </div>
   )
@@ -157,7 +157,7 @@ export function Range({ value, min, max, step, onChange, hint, label }: { label?
 }
 export function Swatch({ s, on, label, onClick }: { s: Style; on: boolean; label?: string; onClick: () => void }) {
   return (
-    <button onClick={onClick} title={s.label} style={{ borderRadius: 12, overflow: "hidden", border: `2px solid ${on ? C.gold : "transparent"}`, cursor: "pointer", background: "none", padding: 0 }}>
+    <button onClick={onClick} title={s.label} aria-pressed={on} style={{ borderRadius: 12, overflow: "hidden", border: `2px solid ${on ? C.gold : "transparent"}`, cursor: "pointer", background: "none", padding: 0 }}>
       <div style={{ height: 46, background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
         <span style={{ width: 12, height: 12, borderRadius: "50%", background: s.accent }} />
         <span style={{ width: 12, height: 12, borderRadius: 3, background: s.ink }} />

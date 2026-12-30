@@ -26,13 +26,13 @@ export function PresetThumb({ preset, item, on, onClick }: { preset: Preset; ite
   const align = preset.eAlign === "left" ? "flex-start" : preset.eAlign === "right" ? "flex-end" : "center"
   const titleTxt = preset.titleCase === "upper" ? "TITRE" : "Titre"
   return (
-    <button onClick={onClick} title={preset.label} style={{ borderRadius: 12, overflow: "hidden", border: `2px solid ${on ? C.gold : "transparent"}`, background: "none", padding: 0, cursor: "pointer" }}>
+    <button onClick={onClick} title={preset.label} style={{ borderRadius: 12, overflow: "hidden", border: `2px solid ${on ? "color-mix(in srgb, var(--ink) 70%, transparent)" : "transparent"}`, background: "none", padding: 0, cursor: "pointer" }}>
       <div style={{ height: 72, background: pal.bg, display: "flex", flexDirection: "column", alignItems: align, justifyContent: "center", gap: 5, padding: 8 }}>
         <span style={{ fontFamily: pal.titleFont, fontSize: 11, fontWeight: 700, color: pal.fg, lineHeight: 1, letterSpacing: pal.titleLs }}>{titleTxt}</span>
         <FauxQR size={22} fg={pal.ink} bg={pal.qrBg} />
         <span style={{ width: 26, height: 6, borderRadius: preset.eCorner === "rond" ? 999 : 2, background: accHex }} />
       </div>
-      <div style={{ fontSize: 11, fontWeight: 700, color: on ? C.gold : C.fgMuted, padding: "4px 6px", background: C.surface, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{preset.label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: on ? C.fg : C.fgMuted, padding: "4px 6px", background: C.surface, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" }}>{preset.label}</div>
     </button>
   )
 }
