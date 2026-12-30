@@ -236,7 +236,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
               )
             })}
             {data.members.length === 0 && (
-              <p style={{ color: "var(--muted)", fontSize: 13, margin: "14px 0 2px" }}>Aucun membre pour l'instant. Invitez quelqu'un ci-dessus.</p>
+              <p style={{ color: "var(--muted)", fontSize: 13, margin: "14px 0 2px" }}>Vous êtes seul pour l'instant. Invitez quelqu'un ci-dessus.</p>
             )}
           </div>
 

@@ -183,10 +183,10 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
         {/* Header */}
         <PageHeader title="Redirections" gap={28} sub="Envoyez une ancienne adresse vers une nouvelle."
           actions={
-            /* Add dupliqué : secondaire tant que l'état vide (avec son primaire) est affiché. */
-            <button type="button" onClick={() => setShowForm(true)} className={redirects.length === 0 ? "da-btn-ghost da-btn-ghost--sm" : "da-btn-primary da-btn-primary--sm"}>
+            /* 30 déc. : absent tant que la liste est vide — l'écran vide porte le même bouton. */
+            redirects.length > 0 ? <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm">
               <Plus className="da-ic da-ic-plus" size={15}/> Ajouter une redirection
-            </button>
+            </button> : undefined
           } />
 
         {/* v897 : quatre tuiles (Total, Actives, Inactives, Clics) pour une poignée de lignes

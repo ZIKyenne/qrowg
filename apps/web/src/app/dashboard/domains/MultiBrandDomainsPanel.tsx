@@ -167,16 +167,16 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               Formule {getPlan(plan).label} · {planInfo.label}
             </span>
           </div>
-          <span style={{ color:MUTED, fontSize:12 }}>
+          {domains.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>
             {domains.length} domaine{domains.length !== 1 ? "s" : ""}
             {planInfo.max !== -1 && ` / ${planInfo.max}`}
-          </span>
+          </span>}
         </div>
 
-        {/* Action dupliquée : secondaire tant qu'un état vide (avec son primaire) est affiché,
-            redevient primaire dès qu'une liste existe. */}
-        {canAdd && (
-          <button type="button" onClick={onAddClick} className={domains.length === 0 ? "da-btn-ghost da-btn-ghost--sm" : "da-btn-primary da-btn-primary--sm"}>
+        {/* 30 déc. : absente tant que la liste est vide — l'écran vide porte déjà
+            « Ajouter mon domaine » ; deux boutons pour le même geste se superposaient. */}
+        {canAdd && domains.length > 0 && (
+          <button type="button" onClick={onAddClick} className="da-btn-primary da-btn-primary--sm">
             <Plus className="da-ic da-ic-plus" size={13}/> Ajouter un domaine
           </button>
         )}
