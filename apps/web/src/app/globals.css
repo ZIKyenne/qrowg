@@ -1813,7 +1813,10 @@ a:focus-visible,
 
 /* Champs : fond de champ, contour fin, focus à l'accent. */
 .ui-input, .ui-textarea, .ui-select {
-  background: var(--field) !important;
+  /* v1332 : background-COLOR, pas le raccourci `background` — celui-ci remettait
+     aussi background-image à zéro et effaçait la flèche de tous les .ui-select
+     (dessinée plus haut, v840) : un menu déroulant ne se reconnaissait plus. */
+  background-color: var(--field) !important;
   border: 1px solid var(--line) !important;
   border-radius: 9px !important;
   color: var(--ink) !important;
