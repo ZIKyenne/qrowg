@@ -120,7 +120,8 @@ describe("les prix affichés ne mentent pas", () => {
     // Les sections de l'accueil vivent dans app/homeSections depuis qu'elles sont
     // chargées à part : on lit la page et ses sections comme un tout.
     const accueil = [readFileSync(join(src, "app/HomeClient.tsx"), "utf-8"),
-      ...fichiersDe("app/homeSections").map(f => readFileSync(f, "utf-8"))].join("\n")
+      ...fichiersDe("app/homeSections").map(f => readFileSync(f, "utf-8")),
+      readFileSync(join(src, "lib/argumentsDesFormules.ts"), "utf-8")].join("\n")
     expect(accueil).toContain(`Tout ce que comprend ${PLANS.pro.label}`)
   })
 })

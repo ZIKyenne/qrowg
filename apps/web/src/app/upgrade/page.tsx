@@ -5,10 +5,11 @@ import { ButtonLink, Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/client"
 import { Check, ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, GROUPES_PERKS, type PlanId, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
+import { PLAN_LIST, PLAN_COMPARISON, PLANS as PLANS_DEF, fmtPrice, type PlanId, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { fmtEuros, economieAnnuelle, remisePourcent, remiseMaxPourcent } from "@/lib/tarifs"
 import EnTeteSite from "@/components/EnTeteSite"
 import { perksAffichables } from "../promessesTenues"
+import { ARGUMENTS_DES_FORMULES } from "@/lib/argumentsDesFormules"
 import { GENERATION_IA_ACTIVE } from "@/lib/generationIa"
 import { useAccent } from "@/lib/useAccent"
 import SubscribeButton from "@/components/SubscribeButton"
@@ -85,7 +86,9 @@ const PLANS = PLAN_LIST.map(p => ({
   ...PLAN_UI[p.id],
 }))
 
-const COMPARISON = PLAN_COMPARISON
+// La ligne « Génération de page par IA » ne se vend que si la fonction est allumée
+// (même règle que les cartes, app/promessesTenues).
+const COMPARISON = PLAN_COMPARISON.filter(l => GENERATION_IA_ACTIVE || l.feature !== "Génération de page par IA")
 
 export default function UpgradePage() {
   // null = pas encore lu. Valait "free" par défaut : un abonné voyait un
@@ -297,36 +300,21 @@ export default function UpgradePage() {
                     </p>
                   )}
 
-                  {/* Avantages regroupés par thème, dans un ordre fixe d'une carte à l'autre. */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
-                    {GROUPES_PERKS.map(groupe => {
-                      const perks = plan.perks.filter((p: { groupe: string }) => p.groupe === groupe)
-                      if (perks.length === 0) return null
-                      return (
-                        <div key={groupe} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                          <p style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, margin: "8px 0 0" }}>{groupe}</p>
-                          {perks.map((perk: { text: string; included: boolean; soon?: boolean }, i: number) => (
-                                            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        {/* Il y avait ici `opacity: perk.included ? 1 : 0.35`. Une fonction
-                            NON incluse se dit déjà trois fois : l'icône (— au lieu de ✓), le
-                            fond de cette icône, et la couleur du texte. L'opacité était un
-                            quatrième signal, redondant — et le seul à rendre la ligne
-                            illisible : 1,98:1, mesuré au navigateur, sur la page même où un
-                            visiteur compare ce qu'il achète. Retirée, le texte remonte à
-                            7,66:1 sans que la distinction perde quoi que ce soit. */}
-                        <div style={{ width: 16, height: 16, borderRadius: "50%", background: "transparent", border: "1px solid " + (perk.included ? "transparent" : "rgba(255,255,255,0.08)"), display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                          {perk.included ? <Check size={13} color="#C9A84C" /> : <span aria-hidden="true" style={{ color: MUTED, fontSize: 11, lineHeight: 1 }}>—</span>}
-                        </div>
-                        <span style={{ color: perk.included ? "var(--ink)" : MUTED, fontSize: 13 }}>{perk.text}</span>
-                        {perk.soon && (
-                          <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent)", background: "var(--surface-2)", border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)", borderRadius: 6, padding: "1px 6px", whiteSpace: "nowrap" }}>Bientôt</span>
-                        )}
-                      </div>
-                          ))}
-                        </div>
-                      )
-                    })}
-                  </div>
+                  {/* Les mêmes arguments courts que l'accueil (lib/argumentsDesFormules, 30 déc.) :
+                      seize lignes par carte faisaient 3 700 px sur téléphone, et les deux grilles
+                      ne disaient pas la même chose. Le détail complet est dans le comparatif. */}
+                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 24px", display: "flex", flexDirection: "column", gap: 9 }}>
+                    {(ARGUMENTS_DES_FORMULES[plan.id] ?? []).map((arg, i) => (
+                      <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                        {/* Une ligne non incluse se dit par l'icône (— au lieu de ✓) et la couleur du
+                            texte ; jamais par une opacité qui la rendait illisible (1,98:1). */}
+                        <span aria-hidden="true" style={{ width: 16, height: 16, marginTop: 2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          {arg.ok ? <Check size={13} color="#C9A84C" /> : <span style={{ color: MUTED, fontSize: 11, lineHeight: 1 }}>—</span>}
+                        </span>
+                        <span style={{ color: arg.ok ? "var(--ink)" : MUTED, fontSize: 14, lineHeight: 1.45 }}>{arg.ok ? null : <span className="sr-only">Non inclus : </span>}{arg.text}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   {baisse[plan.id] && (
                     <p role="note" style={{ color: "var(--warning, #FBBF24)", fontSize: 12, lineHeight: 1.5, margin: "0 0 10px" }}>

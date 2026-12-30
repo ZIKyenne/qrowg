@@ -28,7 +28,9 @@ describe("tarification", () => {
     expect(up).not.toContain("plan.rawAnnual * 12")
   })
   it("les avantages sont regroupés par thème, dans le même ordre sur chaque carte", () => {
-    expect(up).toContain("{GROUPES_PERKS.map(groupe => {")
+    // 30 déc. : les cartes de /upgrade montrent les arguments courts de l'accueil
+    // (lib/argumentsDesFormules) ; la liste groupée complète reste la source du comparatif.
+    expect(up).toContain("ARGUMENTS_DES_FORMULES[plan.id]")
     for (const p of PLAN_LIST) for (const perk of p.perks) expect(GROUPES_PERKS, `${p.id} : ${perk.text}`).toContain(perk.groupe)
   })
   it("capitalisation uniforme : chaque avantage commence par une majuscule ou un chiffre", () => {

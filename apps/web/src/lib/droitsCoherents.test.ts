@@ -185,6 +185,8 @@ describe("Q07 — plus aucune ligne écrite à la main", () => {
     // vers un lien » ajoutée. 17 depuis le 29 déc. : « Changer la destination sans
     // réimprimer » répétait mot pour mot la ligne « …dont modifiables après impression »
     // (1 / 1 QR, 5 / 5 QR…). Une suppression de plus doit s'expliquer ici.
-    expect(PLAN_COMPARISON.length).toBe(17)
+    // 18 depuis le 30 déc. : « Visuels réseaux et écran TV (Studio) », la promesse de
+    // l'accueil, n'avait pas de ligne pour dire quelle formule la contient.
+    expect(PLAN_COMPARISON.length).toBe(18)
   })
 })

@@ -6,10 +6,9 @@ import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
 import { useInView } from "../homeUi"
 import { PLAN_LIST, PLAN_COMPARISON, fmtPrice, PLANS as PLANS_DEF, minPlanFor, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
-import { detailMesure } from "@/lib/ceQueMesureLeProduit"
 import { fmtEuros, remiseMaxPourcent, moisOffertsMax } from "@/lib/tarifs"
 import { lienVersOffre } from "@/lib/intentionDOffre"
-import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
+import { GENERATION_IA_ACTIVE } from "@/lib/generationIa"
 
 const PLAN_LANDING_UI = {
   free:     { cta: "Composer ma page",     href: "/creer",                       badge: null,                note: "Compte demandé seulement pour publier" },
@@ -19,56 +18,10 @@ const PLAN_LANDING_UI = {
   business: { cta: `Choisir ${PLANS_DEF.business.label}`,            href: "/auth/signup", badge: null,                note: null },
 } as Record<string, { cta: string; href: string; badge: string | null; note: string | null }>
 
-// Bénéfices orientés résultat (Pb 12) — on vend ce que ça apporte, pas une liste de specs.
-//
-// Cette liste est écrite à la main, en prose commerciale : c'est voulu, l'accueil
-// ne parle pas comme une fiche technique. Mais elle avait divergé de lib/plans.ts
-// sans que rien ne le signale (relevé du 11 septembre : /upgrade vendait la
-// génération IA, l'accueil n'en parlait pas). Chaque ligne porte donc désormais
-// la même PREUVE que la grille détaillée, et `app/promessesTenues.test.ts`
-// vérifie qu'elle se résout sur le plan concerné. La prose reste libre ; ce
-// qu'elle affirme, non.
-export const LANDING_BENEFITS: Record<string, { text: string; ok: boolean; preuve?: string }[]> = {
-  free: [
-    { text: `1 page en ligne avec son QR, pendant ${DUREE_ESSAI_JOURS} jours`, ok: true, preuve: "limits.pages" },
-    { text: "QR vers un lien illimités, dont 1 modifiable après impression", ok: true, preuve: "limits.qr" },
-    { text: "Vues illimitées", ok: true, preuve: "limits.views" },
-    { text: "Statistiques des pages : jour, appareil, pays", ok: true, preuve: "produit:app/dashboard/analytics/AnalyticsClient.tsx" },
-    // L'atelier d'impression est gratuit pour tous : il était vendu dans la
-    // colonne payante, à un commerçant qui l'avait déjà (lot v130).
-    { text: "Imprimez vos QR : chevalets, affiches, autocollants", ok: true, preuve: "caps.printStudio" },
-    { text: "Retrait de la mention QRowg", ok: false },
-    { text: "Votre nom de domaine", ok: false },
-  ],
-  // Starter vend UNE chose, et la grille doit la dire en premier : la page cesse
-  // de porter le nom d'un autre. Le reste du palier est un confort ; c'est cette
-  // ligne-là qui fait payer le premier euro.
-  starter: [
-    { text: "Votre page sans la mention QRowg", ok: true, preuve: "caps.removeBranding" },
-    { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
-    { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
-    { text: "QR personnalisé : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
-    { text: "QR transparent, à poser sur vos propres visuels", ok: true, preuve: "caps.exportFormats" },
-    { text: "Statistiques des QR vers un lien et exports", ok: false },
-    { text: "Votre propre nom de domaine", ok: false },
-  ],
-  pro: [
-    { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
-    // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
-    // quand et avec quoi. C'est déjà ce que la capacité recouvre.
-    { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
-    { text: "Fichiers prêts pour l’imprimeur : PDF, SVG, PNG transparent", ok: true, preuve: "caps.exportFormats" },
-    { text: "Votre marque, sans mention QRowg", ok: true, preuve: "caps.removeBranding" },
-    { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
-    { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
-  ],
-  business: [
-    { text: "Plusieurs établissements, une seule facture", ok: true, preuve: "limits.pages" },
-    { text: "Tout ce que comprend Établissement", ok: true, preuve: "caps.printStudio" },
-    { text: "Plusieurs QR créés d’un coup depuis un tableur", ok: true, preuve: "caps.dynEnMasse" },
-    { text: "Travaillez à plusieurs, jusqu’à 5 membres", ok: true, preuve: "limits.team" },
-  ],
-}
+// Les arguments des cartes vivent dans lib/argumentsDesFormules : l'accueil et
+// /upgrade montrent la MÊME liste courte (30 déc.), le détail est dans le comparatif.
+export { ARGUMENTS_DES_FORMULES as LANDING_BENEFITS } from "@/lib/argumentsDesFormules"
+import { ARGUMENTS_DES_FORMULES as LANDING_BENEFITS } from "@/lib/argumentsDesFormules"
 
 
 // Les deux chiffres que la grille annonçait à la main — « -20 % » sur la page
@@ -358,7 +311,7 @@ export function PricingSection() {
                     </tr>
                   </thead>
                   <tbody>
-                    {PLAN_COMPARISON.map(row => (
+                    {PLAN_COMPARISON.filter(l => GENERATION_IA_ACTIVE || l.feature !== "Génération de page par IA").map(row => (
                       <tr key={row.feature}>
                         <td style={{ padding: "12px 14px", textAlign: "left", fontSize: 13, color: "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                           {row.feature}
