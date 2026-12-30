@@ -383,7 +383,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     ))}
                                   </div>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, alignItems:"center" }}>
-                                    <span style={{ color:G, fontSize:12, fontWeight:700 }}>TXT</span>
+                                    <span style={{ color:"var(--ink)", fontSize:12, fontWeight:700 }}>TXT</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>@</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>
@@ -411,7 +411,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     ))}
                                   </div>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, alignItems:"center" }}>
-                                    <span style={{ color:G, fontSize:12, fontWeight:700 }}>CNAME</span>
+                                    <span style={{ color:"var(--ink)", fontSize:12, fontWeight:700 }}>CNAME</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>www</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>

@@ -1007,7 +1007,7 @@ export default function ProfilePage() {
               {publicUrl && (
                 <div style={{ gridColumn:"1 / -1", display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
                   <Link size={12} color="var(--muted)" style={{ flexShrink:0 }}/>
-                  <span style={{ flex:1, color:G, fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
+                  <span style={{ flex:1, color:"var(--ink)", fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
                     {publicUrl}
                   </span>
                   <button onClick={copyPublicUrl}
@@ -1304,9 +1304,9 @@ export default function ProfilePage() {
                   <div style={{ display:"flex", flexDirection:"column", gap:0 }}>
                     {filteredRefs.slice(0, 8).map((r, i) => {
                       const STATUS_CFG2: Record<string, { label:string; color:string; bg:string }> = {
-                        pending:   { label:"Inscrit",  color:"var(--accent)", bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
+                        pending:   { label:"Inscrit",  color:"var(--muted)", bg:"var(--surface-2)"  },
                         validated: { label:"Validé",   color:"var(--success)", bg:"rgba(57,255,143,0.1)"  },
-                        rewarded:  { label:"Récompensé",color:"var(--accent)",bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
+                        rewarded:  { label:"Récompensé",color:"var(--ink)",bg:"var(--surface-2)"  },
                         expired:   { label:"Expiré",   color:"var(--danger)", bg:"rgba(255,107,107,0.1)" },
                       }
                       const scfg = STATUS_CFG2[r.status] ?? STATUS_CFG2.pending

@@ -51,7 +51,7 @@ export default function PublishedScreen({
   return (
     <div ref={refPublie} {...propsPublie}
       style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.78)", backdropFilter: "blur(8px)", overflowY: "auto", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: mobile ? "16px 12px 40px" : "40px 20px" }}>
-      <div style={{ width: "100%", maxWidth: 460, background: "var(--surface)", border: `1px solid ${G}38`, borderRadius: 20, padding: mobile ? "22px 18px" : "28px 26px", boxShadow: "0 30px 90px rgba(0,0,0,0.6)" }}>
+      <div style={{ width: "100%", maxWidth: 460, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: mobile ? "22px 18px" : "28px 26px", boxShadow: "0 30px 90px rgba(0,0,0,0.6)" }}>
 
         {/* Le moment mérite d'être marqué : c'est là que le travail devient utile. */}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
@@ -63,10 +63,10 @@ export default function PublishedScreen({
         </div>
 
         {/* L'adresse, lisible et copiable — c'est ce qu'on dicte au téléphone. */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--field)", border: `1px solid ${G}33`, borderRadius: 11, padding: "10px 12px", marginBottom: 20 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 11, padding: "10px 12px", marginBottom: 20 }}>
           <span style={{ flex: 1, minWidth: 0, color: "var(--ink)", fontSize: 13.5, overflowWrap: "anywhere", lineHeight: 1.45 }}>{adresseLisible(pageUrl)}</span>
           <button type="button" onClick={copier} aria-label="Copier l'adresse"
-            style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: `${G}1A`, border: `1px solid ${G}40`, borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+            style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, minHeight: "var(--cible-pouce)", padding: "0 12px", color: "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
             {copie ? <Check size={12} /> : <Copy size={12} />} {copie ? "Copié" : "Copier"}
           </button>
         </div>
@@ -125,15 +125,16 @@ const boutonPrincipal: React.CSSProperties = {
 }
 const boutonSecondaire: React.CSSProperties = {
   display: "flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%",
-  minHeight: 42, borderRadius: 10, background: `${G}1A`, border: `1px solid ${G}40`,
-  color: G, fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+  // Neutre (v1296) : un bouton secondaire ne porte pas l'or (règle v1235).
+  minHeight: 42, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line-strong)",
+  color: "var(--ink)", fontSize: 12.5, fontWeight: 700, cursor: "pointer",
 }
 
 function Etape({ e, dernier = false, children }: { e: { n: number; titre: string; pourquoi: string }; dernier?: boolean; children?: React.ReactNode }) {
   return (
     <div style={{ marginBottom: dernier ? 0 : 18 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 9, marginBottom: 4 }}>
-        <span aria-hidden style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: `${G}1F`, border: `1px solid ${G}45`, color: G, fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{e.n}</span>
+        <span aria-hidden style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--muted)", fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{e.n}</span>
         <h3 style={{ color: INK, fontSize: 14, fontWeight: 700, margin: 0 }}>{e.titre}</h3>
       </div>
       <p style={{ color: MUT, fontSize: 13, lineHeight: 1.5, margin: "0 0 10px", paddingLeft: 29 }}>{e.pourquoi}</p>
