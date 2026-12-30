@@ -92,6 +92,8 @@ type DashProps = {
   initialProfile?: Profile | null
   initialPages?: Page[]
   initialMonthViews?: number
+  /** Scans du mois en cours (même période que les vues). */
+  initialMonthScans?: number
   initialTodayViews?: number
   initialWeekViews?: number[]
   // Les DEUX comptes exacts. `undefined` = le serveur n'a rien passé (banc
@@ -112,7 +114,7 @@ export function prenomDe(nom: string | null | undefined): string {
 }
 
 export default function DashboardClient({
-  initialProfile = null, initialPages = [], initialMonthViews = 0, initialTodayViews = 0, initialWeekViews = [],
+  initialProfile = null, initialPages = [], initialMonthViews = 0, initialMonthScans = 0, initialTodayViews = 0, initialWeekViews = [],
   initialPagesTotal = null, initialPubliees = null,
 }: DashProps = {}) {
   const isMobile = useIsMobile(620)
@@ -127,6 +129,7 @@ export default function DashboardClient({
   // « Bonjour » / « Bonsoir » : l'heure du commerce, comme tout le reste (v108).
   const [hour] = useState(() => heureDuCommerce(Date.now()) ?? 12)
   const [monthViews, setMonthViews] = useState(initialMonthViews) // vues du mois en cours
+  const [monthScans, setMonthScans] = useState(initialMonthScans) // scans du mois en cours
   const [todayViews, setTodayViews] = useState(initialTodayViews) // vues aujourd'hui (vie du dashboard)
   const [weekViews, setWeekViews] = useState<number[]>(initialWeekViews) // 7 derniers jours (mini-sparkline)
   // Les deux compteurs exacts, distincts de la liste affichée : `null` veut dire
@@ -168,12 +171,14 @@ export default function DashboardClient({
       const monthStart = debutDuMois()
       const todayStart = debutDuJour()
       const weekStart  = debutDuJourIlYA(6)
-      const [{ count: mCount }, { count: tCount }, { data: wRows }] = await Promise.all([
+      const [{ count: mCount }, { count: tCount }, { data: wRows }, { count: sCount }] = await Promise.all([
         supabase.from("page_views").select("id", { count: "exact", head: true }).in("page_id", ids).gte("viewed_at", monthStart).in("device", APPAREILS_HUMAINS),
         supabase.from("page_views").select("id", { count: "exact", head: true }).in("page_id", ids).gte("viewed_at", todayStart).in("device", APPAREILS_HUMAINS),
         supabase.from("page_views").select("viewed_at").in("page_id", ids).gte("viewed_at", weekStart).in("device", APPAREILS_HUMAINS).order("viewed_at", { ascending: false }).limit(LIGNES_AGREGEES),
+        supabase.from("scans").select("scanned_at", { count: "exact", head: true }).in("page_id", ids).gte("scanned_at", monthStart).in("device", APPAREILS_HUMAINS),
       ])
       setMonthViews(mCount ?? 0)
+      setMonthScans(sCount ?? 0)
       setTodayViews(tCount ?? 0)
       // Répartition sur 7 jours pour la mini-courbe
       // Le rang se lit sur le JOUR, pas sur un écart de 24 h : les deux dimanches
@@ -186,7 +191,7 @@ export default function DashboardClient({
         if (idx >= 0) buckets[idx]++
       }
       setWeekViews(buckets)
-    } else { setMonthViews(0); setTodayViews(0); setWeekViews([]) }
+    } else { setMonthViews(0); setMonthScans(0); setTodayViews(0); setWeekViews([]) }
     setLoading(false)
   }
 
@@ -314,7 +319,8 @@ export default function DashboardClient({
         {[
           {
             icon: <QrCode size={15} strokeWidth={1.6} />, label: "Scans de vos QR",
-            valeur: texteDeCompte(profile ? totalScans : null), precision: "Depuis le début",
+            // Même période que les vues (30 déc.) : « depuis le début » à côté de « depuis le 1er du mois ».
+            valeur: texteDeCompte(profile ? monthScans : null), precision: "Depuis le 1er du mois",
           },
           {
             icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues de vos pages",
@@ -476,13 +482,8 @@ export default function DashboardClient({
               const pub = page.status === "published"
               return (
                 <div key={page.id} className="qd-ligne">
-                  {/* Miniature : initiale sur fond neutre (29 déc. : la teinte par titre colorait la liste au hasard). Le contour
-                      est NEUTRE — l'anneau vert disait « en ligne » sans un mot, et
-                      le même vert servait de décor sur les trois autres lignes. */}
-                  <div aria-hidden="true" style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid var(--qd-line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--qd-ink)", fontWeight: 600, fontSize: 16 }}>
-                    {(page.title || page.slug || "?").trim()[0]?.toUpperCase() || "?"}
-                  </div>
-
+                  {/* 30 déc. : plus de pastille à initiale (C, A, M) — « Mes pages » n'en a pas,
+                      et une lettre n'apprenait rien que le nom, juste à côté, ne dise déjà. */}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {/* Un nom long revient à la ligne (deux au plus) au lieu d'être
                         coupé net : c'est le nom que le commerçant a écrit. */}

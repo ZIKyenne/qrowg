@@ -34,6 +34,7 @@ export default async function E2EAccueilPage({ searchParams }: { searchParams?: 
       initialProfile={profil}
       initialPages={pages}
       initialMonthViews={lance ? 88 : jeune ? 4 : 507}
+      initialMonthScans={lance ? 31 : jeune ? 1 : 142}
       initialTodayViews={lance ? 6 : jeune ? 0 : 23}
       initialWeekViews={lance ? [7, 9, 12, 8, 15, 11, 6] : jeune ? [0, 0, 0, 1, 2, 1, 0] : [41, 58, 73, 66, 90, 102, 77]} /></ConfirmProvider></ToastProvider>
 }
