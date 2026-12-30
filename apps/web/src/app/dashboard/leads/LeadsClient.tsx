@@ -5,7 +5,9 @@ import { useState, useMemo, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { fusionnerMessages, RAFRAICHIR_TOUTES_LES_MS } from "@/lib/messagesAJour"
 import { createClient } from "@/lib/supabase/client"
-import { Inbox, Mail, Phone, Trash2, Check, Search, ChevronDown, Download } from "lucide-react"
+import { Inbox, Mail, Phone, Trash2, Check, Search, ChevronDown, Download, Reply } from "lucide-react"
+import { peutRepondre, reponsesParMessage, type Reponse } from "@/lib/reponseAuMessage"
+import { ReponsesDuMessage, RedigerUneReponse, type ReponseEnvoyee } from "./FilDuMessage"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { ActionSheet } from "@/components/mobile/ActionSheet"
 import { useConfirm } from "@/components/ui/Confirm"
@@ -64,8 +66,27 @@ function fmtDate(iso: string) {
   return dateLisible(d, { day: "numeric", month: "short", year: "numeric" }) + " à " + heure(d)
 }
 
-export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }: { leads: Lead[]; pages: Page[]; setupNeeded?: boolean }) {
+export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, reponses: initialReponses = [], repondreDispo = false }: { leads: Lead[]; pages: Page[]; setupNeeded?: boolean; reponses?: Reponse[]; repondreDispo?: boolean }) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads)
+  // Étape 4 : répondre depuis QRowg. Une seule rédaction ouverte à la fois ; le
+  // texte commencé reste si on la referme (brouillon par message).
+  const [reponses, setReponses] = useState<Reponse[]>(initialReponses)
+  useEffect(() => { setReponses(prev => { const ids = new Set(prev.map(r => r.id)); return [...prev, ...initialReponses.filter(r => !ids.has(r.id))] }) }, [initialReponses])
+  const filDe = useMemo(() => reponsesParMessage(reponses), [reponses])
+  const [redactionDe, setRedactionDe] = useState<string | null>(null)
+  const [brouillons, setBrouillons] = useState<Record<string, string>>({})
+  const repondre = (l: Lead) => repondreDispo && peutRepondre(l)
+  const apresEnvoi = (id: string, r: ReponseEnvoyee) => {
+    if (r.reponse) setReponses(prev => [...prev, r.reponse!])
+    setLeads(prev => prev.map(l => l.id === id ? { ...l, is_read: true, status: r.statut || l.status } : l))
+    setBrouillons(prev => { const n = { ...prev }; delete n[id]; return n })
+    setRedactionDe(null)
+  }
+  const redaction = (l: Lead) => redactionDe === l.id && (
+    <RedigerUneReponse leadId={l.id} email={l.email!} prenom={(l.name || "").trim().slice(0, 60) || null}
+      brouillon={brouillons[l.id] ?? ""} onBrouillon={t => setBrouillons(prev => ({ ...prev, [l.id]: t }))}
+      onFermer={() => setRedactionDe(null)} onEnvoyee={r => apresEnvoi(l.id, r)} />
+  )
   // Messages se tient à jour (lot fast-food 2) : un « Appel en salle » doit
   // apparaître sans recharger. Le serveur relit la liste toutes les 30 s tant
   // que l'écran est visible ; les nouveaux arrivent en tête, rien n'est écrasé.
@@ -207,7 +228,8 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
           {/* Liste */}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {auTelephone && filtered.map(l => (
-              <CarteMessage key={l.id} l={l} page={pageTitle(l.page_id)} onActions={() => setFeuilleDe(l.id)} />
+              <CarteMessage key={l.id} l={l} page={pageTitle(l.page_id)} onActions={() => setFeuilleDe(l.id)}
+                fil={filDe.get(l.id) ?? []} onRepondre={repondre(l) ? () => setRedactionDe(redactionDe === l.id ? null : l.id) : undefined} redaction={redaction(l)} />
             ))}
             {!auTelephone && filtered.map(l => {
               // Couche « Calme » (v55) : le type n'a plus sa couleur — une carte lisible, un seul accent.
@@ -238,9 +260,12 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                     </div>
                   )}
 
+                  <ReponsesDuMessage reponses={filDe.get(l.id) ?? []} />
+
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+                    {repondre(l) && redactionDe !== l.id && <button type="button" onClick={() => setRedactionDe(l.id)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13 }}><Reply size={13} aria-hidden="true" /> Répondre</button>}
                     {lienTelephone(l.phone) && <a href={lienTelephone(l.phone)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Phone size={13} /> <span>{l.phone}</span></a>}
-                    {lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Mail size={13} /> <span>{l.email}</span></a>}
+                    {!repondre(l) && lienEmail(l.email) && <a href={lienEmail(l.email)!} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Mail size={13} /> <span>{l.email}</span></a>}
                     {/* Pipeline : statut du lead, rangé à droite des gestes. */}
                     <div role="radiogroup" aria-label="Statut de ce message"
                       style={{ display: "inline-flex", gap: 8, marginLeft: "auto", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}>
@@ -260,6 +285,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
                       })}
                     </div>
                   </div>
+                  {redaction(l)}
 
                 </div>
               )
@@ -292,7 +318,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded }:
 
 /** Un message au téléphone : qui, quoi, quand — et les deux gestes du métier
  *  (rappeler, répondre) à un toucher. Statut et suppression : feuille d'actions. */
-function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions: () => void }) {
+function CarteMessage({ l, page, onActions, fil, onRepondre, redaction }: { l: Lead; page: string; onActions: () => void; fil: Reponse[]; onRepondre?: () => void; redaction?: React.ReactNode }) {
   const statut = STATUSES.find(s => s.key === (l.status || "new")) ?? STATUSES[0]
   const extra = detailsDuMessage(l)
   const tel = lienTelephone(l.phone)
@@ -318,18 +344,22 @@ function CarteMessage({ l, page, onActions }: { l: Lead; page: string; onActions
           ))}
         </div>
       )}
+      <ReponsesDuMessage reponses={fil} />
       {/* v930 : à 320 px, Appeler + Écrire + statut dépassaient la carte de 44 px : le statut passe dessous. */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
         {tel && <a href={tel} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Phone size={15} /> Appeler</a>}
-        {mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Mail size={15} /> Écrire</a>}
+        {onRepondre
+          ? <button type="button" onClick={onRepondre} aria-expanded={!!redaction} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center" }}><Reply size={15} aria-hidden="true" /> Répondre</button>
+          : mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Mail size={15} /> Écrire</a>}
         <button onClick={onActions} aria-haspopup="menu" aria-label={`Statut : ${statut.label}. Changer ou supprimer`} className="msg-puce" style={{
-          flex: tel || mail ? "0 0 auto" : 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+          flex: tel || mail || onRepondre ? "0 0 auto" : 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
           background: "transparent", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "0 12px",
           color: TEXT, fontSize: 13, fontWeight: 600, cursor: "pointer",
         }}>
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: statut.color }} />{statut.label}<ChevronDown size={14} color={MUTED} />
         </button>
       </div>
+      {redaction}
     </article>
   )
 }

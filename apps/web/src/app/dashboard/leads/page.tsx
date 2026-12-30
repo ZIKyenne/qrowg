@@ -28,5 +28,15 @@ export default async function LeadsPage() {
   // Table absente (migration 016 non appliquee) -> on signale la config a faire au lieu d'un vide muet.
   const setupNeeded = !!error && (error.code === "42P01" || error.code === "PGRST205" || /relation .*leads.* does not exist|could not find the table/i.test(error.message || ""))
 
-  return <LeadsClient leads={(leads || []).map(l => ({ ...l, data: (l.data ?? {}) as Record<string, any> }))} pages={pages || []} setupNeeded={setupNeeded} />
+  // Les réponses envoyées depuis QRowg (Étape 4). Table absente (migration
+  // 20261230090000 non appliquée) : « Répondre » ne s'affiche pas, « Écrire »
+  // (messagerie du téléphone) reste le geste, comme avant.
+  const { data: reponses, error: errReponses } = await (supabase.from("lead_reponses" as any) as any)
+    .select("id, lead_id, corps, created_at")
+    .in("owner_id", ownerIds)
+    .order("created_at", { ascending: true })
+    .limit(2000)
+
+  return <LeadsClient leads={(leads || []).map(l => ({ ...l, data: (l.data ?? {}) as Record<string, any> }))} pages={pages || []} setupNeeded={setupNeeded}
+    reponses={errReponses ? [] : (reponses || [])} repondreDispo={!errReponses} />
 }

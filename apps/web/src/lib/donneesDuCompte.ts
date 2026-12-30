@@ -38,6 +38,7 @@ export type Rattachement =
   | { par: "qr_code_id" }      // via ses QR de page
   | { par: "instant_qr_id" }   // via ses QR directs
   | { par: "revendique_par" }  // via l'aperçu qu'un compte a repris (moteur de croissance)
+  | { par: "owner_id" }        // colonne directe du propriétaire (réponses aux messages)
 
 export type TableDuCompte = {
   table: string
@@ -80,6 +81,7 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
     // vingt-trois (v420).
     colonnesRetirees: ["password_hash"] },
   { table: "leads",                quoi: "Les messages reçus sur vos pages",      rattachement: { par: "page_id" } },
+  { table: "lead_reponses",        quoi: "Vos réponses à ces messages",           rattachement: { par: "owner_id" } },
   { table: "scans",                quoi: "Les scans de vos QR",                   rattachement: { par: "page_id" },
     // `ip_hash` est l’empreinte de l’adresse IP du VISITEUR — pas une donnée du
     // commerçant. Elle n’ouvre aucune porte (ce n’est pas un moyen d’accès), mais
@@ -155,7 +157,7 @@ export const DONNEES_DU_COMPTE: TableDuCompte[] = [
  * compile pas.
  */
 const FORMES: Record<Rattachement["par"], true> = {
-  id: true, user_id: true, page_id: true, qr_code_id: true, instant_qr_id: true, revendique_par: true,
+  id: true, user_id: true, page_id: true, qr_code_id: true, instant_qr_id: true, revendique_par: true, owner_id: true,
 }
 export const FORMES_DE_RATTACHEMENT = Object.keys(FORMES) as Rattachement["par"][]
 
@@ -194,6 +196,7 @@ export function filtreDuRattachement(r: Rattachement, p: Perimetre): Filtre {
     case "id":             return { colonne: "id", valeur: p.uid }
     case "user_id":        return { colonne: "user_id", valeur: p.uid }
     case "revendique_par": return { colonne: "revendique_par", valeur: p.uid }
+    case "owner_id": return { colonne: "owner_id", valeur: p.uid }
     case "page_id":        return p.pageIds.length ? { colonne: "page_id", valeurs: p.pageIds } : { rien: true }
     case "qr_code_id":     return p.qrIds.length ? { colonne: "qr_code_id", valeurs: p.qrIds } : { rien: true }
     case "instant_qr_id":  return p.instantIds.length ? { colonne: "instant_qr_id", valeurs: p.instantIds } : { rien: true }
@@ -223,7 +226,7 @@ export const FAMILLES: { nom: string; tables: string[] }[] = [
   { nom: "profil",             tables: ["profiles"] },
   { nom: "pages et contenus",  tables: ["pages", "blocks"] },
   { nom: "QR codes",           tables: ["qr_codes", "instant_qrs"] },
-  { nom: "messages reçus",     tables: ["leads"] },
+  { nom: "messages reçus",     tables: ["leads", "lead_reponses"] },
   { nom: "statistiques",       tables: ["scans", "instant_scan_events", "page_views", "block_clicks", "page_events", "conversion_goals"] },
   { nom: "domaines",           tables: ["domain_verifications", "domain_redirects", "domain_routes"] },
   { nom: "impressions",        tables: ["print_presets", "print_brand_kit"] },
