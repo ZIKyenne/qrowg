@@ -101,6 +101,8 @@ const SHARED: Record<string, Partial<Record<string, SharedVar>>> = {
   calendly:           { label: "bookingLabel", url: "bookingUrl" },
   order_online:       { url: "bookingUrl" },
   call_button:        { phone: "phone" },
+  // La barre d'actions des modèles de restauration (barreDActions) : mêmes réponses, aucune question de plus.
+  sticky_bar:         { a1_value: "phone", a2_value: "bookingUrl", a3_value: "address" },
   quick_contact:      { phone: "phone", email: "email" },
   multi_contact:      { phone: "phone", email: "email", website: "website" },
   email_button:       { email: "email" },

@@ -1,6 +1,7 @@
 // QRowg — Modèles de PAGE complets (multi-sections) par métier + sous-variantes.
 // Appliqué depuis le builder : pose un thème cohérent + un jeu de blocs prêts à personnaliser.
 // N'utilise QUE des types de blocs existants et des clés de contenu réelles (mêmes clés que le rendu).
+import { avecBarreDActions } from "./barreDActions"
 import type { PageTheme } from "./types"
 import { avecMoyenDeJoindre } from "./blocJoindre"
 import { STUDIO_TEMPLATES, STUDIO_THEMES } from "./templatesStudio"
@@ -716,6 +717,13 @@ export const PAGE_TEMPLATES: PageTemplate[] = PAGE_TEMPLATES_ECRITS.map(t => ({ 
 // libre, avec leurs thèmes sur mesure. Concaténés ici pour qu'ils alimentent d'un coup le
 // sélecteur du builder ET la galerie, sans toucher à leur code.
 PAGE_TEMPLATES.push(...STUDIO_TEMPLATES)
+
+// 30 déc. 2026 : la barre « Appeler · Réserver · Itinéraire » des modèles de restauration
+// (barreDActions) — même porte pour tous, galerie et studio, y compris les modèles à venir.
+for (let i = 0; i < PAGE_TEMPLATES.length; i++) {
+  const t = PAGE_TEMPLATES[i]
+  PAGE_TEMPLATES[i] = { ...t, blocks: avecBarreDActions(t.group, t.blocks as any) as any }
+}
 
 // Groupes ordonnés pour l'affichage (dérivé, garde l'ordre d'apparition).
 export const PAGE_TEMPLATE_GROUPS: string[] = PAGE_TEMPLATES.reduce<string[]>((acc, t) => {

@@ -18,7 +18,9 @@ function fondDeBarre(c: Record<string, any>, G: string): string {
 }
 
 function Action({ u, a, c }: { u: UnifiedCtx; a: ActionDeBarre; c: Record<string, any> }) {
-  const couleur = c.bar_style === "gold" ? "#080808" : a.couleur
+  // 30 déc. 2026 : ivoire pour tous — vert néon pour « Appeler », bleu Google pour « Itinéraire »
+  // faisaient une barre multicolore ; l'icône et le mot suffisent à distinguer.
+  const couleur = c.bar_style === "gold" ? "#080808" : "#F4EFE4"
   const contenu = (
     <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: sz(u, 3) }}>
       {a.icone && <IconeTrait emoji={a.icone} taille={sz(u, 19)} />}
@@ -28,7 +30,7 @@ function Action({ u, a, c }: { u: UnifiedCtx; a: ActionDeBarre; c: Record<string
         : <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{a.label}</span>}
     </span>
   )
-  const st = { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: `${sz(u, 6)}px ${sz(u, 4)}px`, textDecoration: "none", background: "transparent", border: "none", cursor: "pointer", minHeight: 44 } as const
+  const st = { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: `${sz(u, 6)}px ${sz(u, 4)}px`, textDecoration: "none", color: couleur, background: "transparent", border: "none", cursor: "pointer", minHeight: 44 } as const
   if (u.mode === "editor") return <div style={st}>{contenu}</div>
   if (a.partage) return <BoutonPartager u={u} style={st} contenu={contenu} barreEnHaut={c.position === "top"} />
   return <a href={a.href!} target={a.externe ? "_blank" : undefined} rel="noopener noreferrer" onClick={() => { try { u.trackClick(`bar:${a.type}`) } catch {} }} style={st}>{contenu}</a>
