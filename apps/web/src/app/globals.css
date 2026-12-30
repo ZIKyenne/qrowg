@@ -624,7 +624,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-btn-icon:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); background:rgba(255,255,255,.05); }
 .da-btn-icon:active { transform:scale(.94); }
 /* 04 — Lien doré (« Voir toutes ») */
-.da-btn-link { cursor:pointer; display:inline-flex; align-items:center; gap:9px; padding:10px 4px; border:none; background:transparent; font-family:inherit; font-size:14px; font-weight:600; color:var(--gold-light); text-decoration:none; transition:color .2s ease; }
+.da-btn-link { cursor:pointer; display:inline-flex; align-items:center; gap:9px; padding:10px 0; border:none; background:transparent; font-family:inherit; font-size:14px; font-weight:600; color:var(--gold-light); text-decoration:none; transition:color .2s ease; }
 .da-btn-link:hover { color:var(--gold-light); }
 /* Bouton icône — variantes : taille + DANGER (Supprimer = seule action rouge du site :
    gris au repos, ne rougit qu'au survol) */
