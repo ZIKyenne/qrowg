@@ -1412,7 +1412,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <Search size={isMobile ? 15 : 13} style={{ position: "absolute", left: isMobile ? 12 : 10, top: "50%", transform: "translateY(-50%)", color: MUTED }} />
                   <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un bloc"
                     style={{ width: "100%", height: isMobile ? 46 : 36, background: "var(--field)", border: "1px solid var(--line)", borderRadius: isMobile ? 11 : 9, padding: isMobile ? "0 34px 0 36px" : "0 28px 0 28px", color: "var(--ink)", fontSize: isMobile ? 15 : 12.5, outline: "none", boxSizing: "border-box" }}
-                    onFocus={e => { e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"; setBlockSearchFocus(true) }}
+                    onFocus={e => { e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"; setBlockSearchFocus(true) }}
                     onBlur={e => { e.target.style.borderColor = "var(--line)"; setBlockSearchFocus(false) }} />
                   {search && <button onClick={() => setSearch("")} aria-label="Effacer" style={{ position: "absolute", right: isMobile ? 8 : 7, top: "50%", transform: "translateY(-50%)", width: isMobile ? 30 : undefined, height: isMobile ? 30 : undefined, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: MUTED, cursor: "pointer", padding: 0 }}><X size={isMobile ? 15 : 10} /></button>}
                 </div>
@@ -1526,7 +1526,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 transition: "background 0.15s"
               }}
               onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--ink) 20%, transparent)"}
-              onMouseLeave={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 10%, transparent)"}
+              onMouseLeave={e => e.currentTarget.style.background = "var(--surface-2)"}
             >
               {/* Indicateur visuel */}
               <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", gap: 3 }}>
@@ -1788,7 +1788,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 transition: "background 0.15s"
               }}
               onMouseEnter={e => e.currentTarget.style.background = "color-mix(in srgb, var(--ink) 20%, transparent)"}
-              onMouseLeave={e => e.currentTarget.style.background = "color-mix(in srgb, var(--accent) 10%, transparent)"}
+              onMouseLeave={e => e.currentTarget.style.background = "var(--surface-2)"}
             >
               <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", display: "flex", flexDirection: "column", gap: 3 }}>
                 {[0,1,2].map(i => <div key={i} style={{ width: 2, height: 2, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 60%, transparent)" }} />)}

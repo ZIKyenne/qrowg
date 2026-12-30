@@ -245,11 +245,7 @@ export function UseCasesSection() {
             <p style={{ color: "var(--texte-discret)", fontSize: 14,
               lineHeight: 1.65, marginBottom: 16 }}>{uc.desc}</p>
 
-            {/* Ligne d'accent */}
-            <div style={{
-              height: 1, marginBottom: 16,
-              background: "color-mix(in srgb, var(--accent) 32%, transparent)",
-            }} />
+            <div style={{ height: 1, marginBottom: 16, background: "var(--line)" }} />
 
             <ButtonLink href={MODELE_DU_CAS[uc.id] ? creerUrlModele(MODELE_DU_CAS[uc.id], uc.label) : creerUrl(USAGE_DU_CAS[uc.id])} size="sm" variant="secondary" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>{uc.cta}</ButtonLink>
           </div>
@@ -266,21 +262,10 @@ export function UseCasesSection() {
                   border: "1px solid rgba(255,255,255,0.07)",
                   borderRadius: 12, padding: "14px 14px",
                   display: "flex", flexDirection: "column", gap: 6,
-                  transition: "border-color 0.2s, background 0.2s",
                   animationDelay: i * 0.04 + "s",
                   animation: "ucFade 0.35s ease both",
-                }}
-                  onMouseEnter={e => {
-                    const el = e.currentTarget as HTMLElement
-                    // Survol d'une carte de bloc : commande du produit, donc or.
-                    el.style.borderColor = "color-mix(in srgb, var(--accent) 34%, transparent)"
-                    el.style.background = "color-mix(in srgb, var(--accent) 5%, transparent)"
-                  }}
-                  onMouseLeave={e => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.borderColor = "rgba(255,255,255,0.07)"
-                    el.style.background = "rgba(255,255,255,0.025)"
-                  }}>
+                }}>
+                  {/* v1336 : plus de survol doré — la carte n'est pas cliquable, le survol le laissait croire. */}
                   <Icone nom={block.icon} taille={18} />
                   <p style={{ color: "#F5F0E8", fontSize: 12, fontWeight: 700, margin: 0 }}>{block.label}</p>
                   <p style={{ color: "var(--texte-discret)", fontSize: 11, margin: 0, lineHeight: 1.4 }}>{block.note}</p>
