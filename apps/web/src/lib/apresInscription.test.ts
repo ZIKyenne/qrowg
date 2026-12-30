@@ -130,7 +130,7 @@ describe("ce que l'écran dit", () => {
   it("il nomme l'adresse, et dit quoi faire", () => {
     const p = phraseConfirmation("jean@ex.fr")
     expect(p).toContain("jean@ex.fr")
-    expect(p).toContain("cliquez sur le lien")
+    expect(p).toContain("suivez le lien")
     expect(phraseConfirmation("")).toContain("Un e-mail vient de partir.")
     expect(phraseConfirmation(null)).not.toContain("null")
   })

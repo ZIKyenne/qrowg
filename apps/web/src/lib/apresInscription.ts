@@ -88,8 +88,8 @@ export function doitEnvoyerBienvenue(r: ReponseInscription): boolean {
 export function phraseConfirmation(email: string | null | undefined): string {
   const e = (email ?? "").trim()
   return e
-    ? `Un e-mail vient de partir à ${e}. Ouvrez-le et cliquez sur le lien pour activer votre compte.`
-    : "Un e-mail vient de partir. Ouvrez-le et cliquez sur le lien pour activer votre compte."
+    ? `Un e-mail vient de partir à ${e}. Ouvrez-le et suivez le lien pour activer votre compte.`
+    : "Un e-mail vient de partir. Ouvrez-le et suivez le lien pour activer votre compte."
 }
 
 /** Et la ligne d'à côté, pour celui qui ne le trouve pas. */
