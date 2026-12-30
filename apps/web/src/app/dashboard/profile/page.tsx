@@ -56,6 +56,14 @@ const SURF2 = "var(--surface-2)"
 // Les plans, leurs limites et leurs icônes : typesProfil.ts.
 
 // -- Composants utilitaires ----------------------------------------------------
+// v1329 : des comptes plus anciens ont gardé l'ancien or (#C9A84C) en
+// préférence ; aucune pastille ne s'allumait chez eux. Les deux ors valent la même pastille.
+const ANCIEN_OR = "#C9A84C", OR_ACTUEL = "#D4AF45"
+function memeAccent(a: string | undefined, b: string): boolean {
+  const n = (c?: string) => { const u = (c || "").toUpperCase(); return u === ANCIEN_OR ? OR_ACTUEL : u }
+  return n(a) === n(b)
+}
+
 export default function ProfilePage() {
   const [profile, setProfile]           = useState<Profile | null>(null)
   const [referrals, setReferrals]       = useState<any[]>([])
@@ -1669,8 +1677,8 @@ export default function ProfilePage() {
                       "#D4AF45","#39FF8F","#38BDF8","#EC4899",
                       "#F97316","#A78BFA","#FF6B6B","#F4F1E8",
                     ].map(color => (
-                      <button key={color} type="button" aria-label={`Couleur ${color}`} aria-pressed={prefs.accent_color === color} onClick={() => setPrefField("accent_color", color)}
-                        style={{ width:28, height:28, borderRadius:8, background:color, border:prefs.accent_color===color?`2px solid var(--ink)`:"2px solid transparent", cursor:"pointer", transition:"border 0.15s", boxShadow:prefs.accent_color===color?"0 0 0 2px var(--bg)":"none" }}/>
+                      <button key={color} type="button" aria-label={`Couleur ${color}`} aria-pressed={memeAccent(prefs.accent_color, color)} onClick={() => setPrefField("accent_color", color)}
+                        style={{ width:28, height:28, borderRadius:8, background:color, border:memeAccent(prefs.accent_color, color)?`2px solid var(--ink)`:"2px solid transparent", cursor:"pointer", transition:"border 0.15s", boxShadow:prefs.accent_color===color?"0 0 0 2px var(--bg)":"none" }}/>
                     ))}
                     <label style={{ width:28, height:28, borderRadius:8, border:"1px dashed rgba(255,255,255,0.2)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", position:"relative" as const, overflow:"hidden" as const }}
                       title="Couleur personnalisée">
