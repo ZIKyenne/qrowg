@@ -5,7 +5,7 @@ import { urlDOffre } from "@/lib/intentionDOffre"
 import { Reglage } from "@/components/ui/Reglage"
 import { COMPTEURS } from "@/lib/ceQueMesureLeProduit"
 import { useState, useCallback } from "react"
-import { Download, Calendar, Lock, CheckCircle, Loader, Eye, QrCode, Link2, Layers, Globe } from "lucide-react"
+import { Download, Calendar, Lock, CheckCircle, Loader, Eye, QrCode, Link2, Layers, Globe, Check } from "lucide-react"
 import { construireCsv, TYPE_CSV } from "@/lib/exportCsv"
 import { aujourdHuiDuCommerce, serieDeJours } from "@/lib/jourDuCommerce"
 import { dateLisible } from "@/lib/jourDuCommerce"
@@ -280,7 +280,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
                   <button key={ds.id} type="button" onClick={() => toggleDataset(ds.id)}
                     style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 14px", background: active ? "var(--surface-2)" : "rgba(255,255,255,0.02)", border: active ? "1px solid color-mix(in srgb, var(--ink) 40%, transparent)" : "1px solid rgba(255,255,255,0.07)", borderRadius: 10, cursor: "pointer", textAlign: "left", transition: "all 0.15s" }}>
                     <div style={{ width: 18, height: 18, borderRadius: 5, background: active ? G : "rgba(255,255,255,0.08)", border: active ? "none" : "1px solid rgba(255,255,255,0.15)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 1 }}>
-                      {active && <span style={{ color: "var(--ink-on-accent)", fontSize: 12, fontWeight: 900, lineHeight: 1 }}>✓</span>}
+                      {active && <Check size={12} strokeWidth={3} color="var(--ink-on-accent)" aria-hidden />}
                     </div>
                     <div>
                       <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, margin: "0 0 2px" }}>

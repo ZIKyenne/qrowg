@@ -13,7 +13,7 @@ import { PLAN_RANK, getPlan, PLANS } from "@/lib/plans"
 import { slugifyBase } from "@/lib/slug"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { LayoutGrid, ArrowRight, X, Lock, Search, Heart, Eye, SlidersHorizontal,
-  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Store, Link2 as LinkIcon } from "lucide-react"
+  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Store, Link2 as LinkIcon, Check } from "lucide-react"
 import TemplatePreviewModal from "./TemplatePreviewModal"
 // L'assistant de création n'existe qu'après un clic : chargé à son ouverture
 // (il tire le catalogue des blocs, ~195 Ko — 20 nov.).
@@ -824,9 +824,9 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
           <Reglage nom="Adresse de la page" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={slug} onChange={e => { setSlugTouched(true); setSlug(slugify(e.target.value)) }} placeholder="le-bistrot-parisien" style={{ ...inputStyle, fontFamily: "monospace" }} />}</Reglage>
           <div style={{ display: "flex", alignItems: "center", gap: 6, margin: "5px 0 0", minHeight: 16 }}>
             {slugStatus === "checking" && <span style={{ color: MUTED, fontSize: 11 }}>Vérification…</span>}
-            {slugStatus === "available" && <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 600 }}>✓ Disponible</span>}
-            {slugStatus === "taken" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600 }}>✗ Déjà pris</span>}
-            {slugStatus === "reserved" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600 }}>✗ Adresse réservée</span>}
+            {slugStatus === "available" && <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={12} aria-hidden /> Disponible</span>}
+            {slugStatus === "taken" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Déjà pris</span>}
+            {slugStatus === "reserved" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}><X size={12} aria-hidden /> Adresse réservée</span>}
             {slugStatus === "invalid" && <span style={{ color: "var(--warning)", fontSize: 11, fontWeight: 600 }}>2 à 60 caractères : minuscules, chiffres et tirets</span>}
           </div>
           <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0", fontFamily: "monospace" }}>qrowg.com/{slug || "..."}</p>

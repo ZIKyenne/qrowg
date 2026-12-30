@@ -1,4 +1,5 @@
 "use client"
+import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
 import React from "react"
 
@@ -31,7 +32,7 @@ export function LegalLayout({ children, title, updated }: {
         <Link href="/" style={{ display:"flex",alignItems:"center",gap:6,color:"var(--texte-discret)",textDecoration:"none",fontSize:13,transition:"color 0.2s" }}
           onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.color="var(--ink)"}}
           onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.color="var(--texte-discret)"}}>
-          ← Retour
+          <ChevronLeft size={15} aria-hidden /> Retour
         </Link>
       </header>
       <main id="contenu" tabIndex={-1} style={{ maxWidth:740,margin:"0 auto",padding:"100px 48px 80px" }} className="lcontent">

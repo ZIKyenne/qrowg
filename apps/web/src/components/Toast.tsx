@@ -3,6 +3,7 @@
 // Système de notifications global unifié (remplace les alert() bloquants et les
 // toasts dispersés). Monté une fois dans le layout dashboard ; s'utilise partout
 // via useToast(). Accessible : conteneur aria-live, fermeture clavier, auto-dismiss.
+import { Check, AlertCircle, Info } from "lucide-react"
 import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from "react"
 import { typoFr } from "@/lib/typographieFr"
 
@@ -26,10 +27,10 @@ export function useToast(): ToastApi {
 
 let seq = 0
 
-const STYLES: Record<ToastKind, { bar: string; icon: string; ico: string }> = {
-  success: { bar: "var(--success)", ico: "✓", icon: "color-mix(in srgb, var(--success) 14%, transparent)" },
-  error:   { bar: "var(--danger)", ico: "!", icon: "color-mix(in srgb, var(--danger) 14%, transparent)" },
-  info:    { bar: "var(--accent)", ico: "i", icon: "color-mix(in srgb, var(--accent) 14%, transparent)" },
+const STYLES: Record<ToastKind, { bar: string; icon: string; ico: ReactNode }> = {
+  success: { bar: "var(--success)", ico: <Check size={13} strokeWidth={2.6} aria-hidden />, icon: "color-mix(in srgb, var(--success) 14%, transparent)" },
+  error:   { bar: "var(--danger)", ico: <AlertCircle size={13} strokeWidth={2.4} aria-hidden />, icon: "color-mix(in srgb, var(--danger) 14%, transparent)" },
+  info:    { bar: "var(--accent)", ico: <Info size={13} strokeWidth={2.4} aria-hidden />, icon: "color-mix(in srgb, var(--accent) 14%, transparent)" },
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {

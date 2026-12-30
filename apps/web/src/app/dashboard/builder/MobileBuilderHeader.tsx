@@ -1,6 +1,7 @@
 // MobileBuilderHeader.tsx — Header mobile compact (mission C05, §5). Retour dashboard, nom de page,
 // statut de sauvegarde (réutilise BuilderStatus), undo/redo, menu secondaire. Safe area haute, ≥ 44 px.
 
+import { ChevronLeft } from "lucide-react"
 import { BuilderStatus } from "./BuilderStatus"
 import { BUILDER_UI } from "./builderUi"
 
@@ -35,7 +36,7 @@ export function MobileBuilderHeader(p: MobileBuilderHeaderProps) {
   return (
     <header data-testid="mobile-header"
       style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "calc(env(safe-area-inset-top) + 8px) 10px 8px", background: "#0D0D0D", borderBottom: "1px solid var(--line)" }}>
-      <button type="button" onClick={p.onBack} aria-label="Retour au tableau de bord" style={iconBtn()}>←</button>
+      <button type="button" onClick={p.onBack} aria-label="Retour au tableau de bord" style={iconBtn()}><ChevronLeft size={20} aria-hidden="true" /></button>
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         {p.onRename
           // 28 px de haut (au-delà des 24 px du WCAG 2.5.8) : à 22 px, le doigt tombait

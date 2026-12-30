@@ -10,7 +10,7 @@
 import React from "react"
 import { propsInterrupteur } from "@/components/ui/interrupteur"
 import { Button } from "@/components/ui/Button"
-import { ChevronDown, Copy, Layers, Settings, Smartphone, Square, Sun, Trash2 } from "lucide-react"
+import { ChevronDown, Copy, Layers, Settings, Smartphone, Square, Sun, Trash2, X } from "lucide-react"
 import {
   BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS,
   BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS,
@@ -138,7 +138,7 @@ export function ReglagesDuBloc({
                 <div style={{ display: "flex", gap: 7 }}>
                   <input type="color" aria-label="Couleur de fond du bloc" value={bc.__bg || "#111111"} onChange={e => set("__bg", e.target.value)} style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0, background: "none" }} />
                   <input type="text" value={bc.__bg || ""} onChange={e => set("__bg", e.target.value)} placeholder="Aucun (transparent)" style={{ ...selStyle, flex: 1, cursor: "text" }} />
-                  {bc.__bg && <Button onClick={() => set("__bg", "")} title="Retirer le fond" variant="ghost" size="sm">✕</Button>}
+                  {bc.__bg && <Button onClick={() => set("__bg", "")} title="Retirer le fond" aria-label="Retirer le fond" variant="ghost" size="sm"><X size={14} aria-hidden /></Button>}
                 </div>
               </div>
             )}

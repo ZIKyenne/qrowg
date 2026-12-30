@@ -6,7 +6,7 @@
 // coupait en bas sur 700-768 px de haut), le rôle dialog, Échap et le piège de focus.
 import { Modal } from "@/components/ui/Modal"
 import { ButtonLink, Button } from "@/components/ui/Button"
-import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone } from "lucide-react"
+import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone, Download } from "lucide-react"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { printStudioUrl, type printHandoff } from "../print-studio/handoff"
 import { AlertesPublication } from "./AlertesPublication"
@@ -156,7 +156,7 @@ export function FenetrePublier({
             <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <QRCanvas value={qrTarget} size={132} />
             </div>
-            <Button onClick={downloadQrPng} size="sm" fullWidth>↓ Télécharger le QR (PNG)</Button>
+            <Button onClick={downloadQrPng} size="sm" fullWidth leftIcon={<Download size={14} aria-hidden />}>Télécharger le QR (PNG)</Button>
 
             {/* Un QR en PNG ne sert à rien tant qu'il n'est pas posé quelque part.
                 On propose donc les 3 supports les plus évidents pour ce métier, avec

@@ -6,6 +6,7 @@
 // actif. 🎉 », affiché avant même l'activation, et à chaque actualisation
 // (revue du 17 novembre, voir lib/apresAbonnement).
 
+import { Check } from "lucide-react"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
@@ -71,7 +72,7 @@ export default function AbonnementActive() {
   return (
     <section role="status" aria-label="Votre formule est active" style={carte}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-        <p style={{ flex: 1, margin: 0, color: "var(--ink)", fontSize: 15, fontWeight: 700 }}>✓ {phraseAbonnementActif(etat.plan)}</p>
+        <p style={{ flex: 1, margin: 0, color: "var(--ink)", fontSize: 15, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}><Check size={17} color="var(--success)" aria-hidden />{phraseAbonnementActif(etat.plan)}</p>
         <button type="button" onClick={() => setEtat({ phase: "rien" })} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, margin: "-12px -10px 0 0", background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 18 }}>×</button>
       </div>
       {avantages.length > 0 && <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>Débloqué : {avantages.join(" · ")}.</p>}
