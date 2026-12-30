@@ -155,7 +155,7 @@ function MiniTip({ active, payload, label }: any) {
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 7, padding: "6px 10px" }}>
       <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 2px" }}>{label}</p>
-      <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: 0 }}>{payload[0].value} conv.</p>
+      <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{payload[0].value} conv.</p>
     </div>
   )
 }

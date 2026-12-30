@@ -2149,7 +2149,7 @@ Tiramisu;6,50€;Fait maison`
                 </div>
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", color: MUTED, fontSize: 13, marginBottom: 6 }}>
-                    <span>Durée</span><span style={{ color: G }}>{(curDur / 1000).toFixed(1)} s</span>
+                    <span>Durée</span><span style={{ color: "var(--ink)" }}>{(curDur / 1000).toFixed(1)} s</span>
                   </div>
                   <input type="range" aria-label="Durée de l'animation" min={800} max={3000} step={100} value={curDur} onChange={e => setIntro({ intro_duration: parseInt(e.target.value, 10) })} style={{ width: "100%", accentColor: G }} />
                 </div>

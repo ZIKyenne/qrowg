@@ -157,7 +157,7 @@ export function MobileBuilderShell(p: MobileBuilderShellProps) {
         onClick={e => { if (e.target === e.currentTarget) p.onSelect(null) }}>
         {preview && (
           <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 12px 10px" }}>
-            <span style={{ fontSize: 12, color: "var(--accent)", fontWeight: 700 }} data-testid="mobile-preview-banner">Aperçu</span>
+            <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }} data-testid="mobile-preview-banner">Aperçu</span>
             <div style={{ flex: 1 }} />
             <button type="button" data-testid="mobile-exit-preview" onClick={() => setPreview(false)} style={{ padding: "8px 14px", minHeight: 40, borderRadius: 9, border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.05)", color: "var(--ink)", fontSize: 13, cursor: "pointer" }}>Éditer</button>
           </div>

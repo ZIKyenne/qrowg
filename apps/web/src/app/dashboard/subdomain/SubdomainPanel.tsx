@@ -216,7 +216,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           {/* URL complète copiable */}
           <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,255,255,0.02)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:9 }}>
             <span style={{ color:MUTED, fontSize:11 }}>Adresse :</span>
-            <code style={{ color:G, fontSize:12, flex:1 }}>{principale.url}</code>
+            <code style={{ color:"var(--ink)", fontSize:12, flex:1 }}>{principale.url}</code>
             <button type="button" onClick={copySubdomain} aria-label={copied ? "Adresse copiée" : "Copier l'adresse"}
               style={{ background:"none", border:"none", color:copied?"var(--success)":MUTED, cursor:"pointer", display:"flex" }}>
               {copied ? <Check size={12}/> : <Copy size={12}/>}
@@ -227,7 +227,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
               cette liste n'apparaît que le jour où le joker DNS existe. */}
           {adresses.slice(1).map(a => (
             <p key={a.forme} style={{ color:MUTED, fontSize:11, margin:"8px 0 0" }}>
-              Aussi joignable à <code style={{ color:G }}>{a.url}</code>
+              Aussi joignable à <code style={{ color:"var(--ink)" }}>{a.url}</code>
             </p>
           ))}
         </div>

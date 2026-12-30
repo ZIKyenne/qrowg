@@ -104,7 +104,7 @@ function BarTip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 12px" }}>
-      <p style={{ color: G, fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{label}</p>
+      <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} style={{ color: p.color, fontSize: 12, fontWeight: 600, margin: "2px 0" }}>
           {p.name} : {p.value}

@@ -181,7 +181,7 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
       </>}>
       <p style={{ margin: "0 0 10px", lineHeight: 1.6, fontSize: 13.5 }}>
         Une adresse par ligne. Après une virgule, le nom de la table ou du support :{" "}
-        <code style={{ color: "var(--accent)" }}>https://…, Table 1</code>. Chaque QR reprend
+        <code style={{ color: "var(--ink)" }}>https://…, Table 1</code>. Chaque QR reprend
         le <strong>style de celui que vous venez de régler</strong>.
       </p>
 

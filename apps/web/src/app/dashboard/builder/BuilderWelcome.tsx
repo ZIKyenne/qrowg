@@ -110,7 +110,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
         <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
           {gestes(redessine).map(g => (
             <li key={g.geste} style={{ display: "flex", gap: 12, color: MUT, fontSize: 15, lineHeight: 1.5 }}>
-              <span aria-hidden style={{ color: G, lineHeight: 0, paddingTop: 3, flexShrink: 0 }}><g.icon size={18} strokeWidth={1.75} /></span>
+              <span aria-hidden style={{ color: "var(--muted)", lineHeight: 0, paddingTop: 3, flexShrink: 0 }}><g.icon size={18} strokeWidth={1.75} /></span>
               <span><strong style={{ color: INK }}>{g.geste}</strong> {g.effet}</span>
             </li>
           ))}
@@ -137,7 +137,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
       }}>
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: G }}>Bienvenue dans votre éditeur</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: "var(--ink)" }}>Bienvenue dans votre éditeur</span>
           <button onClick={finish} aria-label="Passer le guide"
             style={{ background: "transparent", border: "none", color: MUT, fontSize: 13, cursor: "pointer", minHeight: 44, padding: "0 8px", margin: "-10px -8px -10px 0", display: "inline-flex", alignItems: "center" }}>
             Passer
@@ -152,7 +152,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: 0, letterSpacing: "-0.01em" }}>{step.title}</h2>
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: G, background: `${G}18`, border: `1px solid ${G}33`, borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>
+              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--muted)", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>
                 {step.hintD}
               </span>
             </div>

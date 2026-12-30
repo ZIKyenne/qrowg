@@ -236,7 +236,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
               Domaines secondaires ({secondary.length})
             </p>
             {primary && (
-              <span style={{ color:G, fontSize:11.5 }}>Renvoient vers {primary.domain}</span>
+              <span style={{ color:"var(--muted)", fontSize:11.5 }}>Renvoient vers {primary.domain}</span>
             )}
           </div>
           <div style={{ display:"flex", flexDirection:"column", gap:8 }}>

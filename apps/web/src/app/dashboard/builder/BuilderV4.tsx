@@ -482,7 +482,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     // En mode Focus, les 3 sections (Aperçu/Éditeur/Thème) s'affichent EMPILÉES en même temps ; ce
     // petit en-tête collant les distingue et reste visible pendant le scroll de chaque section.
     const focusSectionHeader = (label: string) => focusMode ? (
-      <div data-barre-collante="" style={{ position: "sticky" as const, top: 0, zIndex: 6, padding: "8px 12px", background: "#1B1B1B", borderBottom: `1px solid ${G}40`, color: G, fontSize: 13, fontWeight: 600, flexShrink: 0 }}>{label}</div>
+      <div data-barre-collante="" style={{ position: "sticky" as const, top: 0, zIndex: 6, padding: "8px 12px", background: "#1B1B1B", borderBottom: "1px solid var(--line)", color: G, fontSize: 13, fontWeight: 600, flexShrink: 0 }}>{label}</div>
     ) : null
 
 
@@ -1604,7 +1604,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             })()}
             {BUILDER_REDESIGN && !isMobile && canvasMode === "preview" && (
               <div data-barre-collante="" style={{ position: "sticky", top: 0, zIndex: 25, marginBottom: 12, display: "flex", alignItems: "center", gap: 10, padding: "7px 12px", background: "rgba(12,12,12,0.92)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10 }}>
-                <span style={{ fontSize: 11, color: G, fontWeight: 700 }}>Aperçu</span>
+                <span style={{ fontSize: 11, color: "var(--muted)", fontWeight: 700 }}>Aperçu</span>
                 <div style={{ flex: 1 }} />
                 <Button onClick={() => setCanvasMode("edit")} variant="ghost" size="sm">Éditer</Button>
               </div>
@@ -1704,7 +1704,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     {!preview && isSelected && !isMobile && (rightCollapsed || !(focusMode || rightTab === "edit")) && (
                       <div data-etiquette-bloc="" style={{ position: "absolute", bottom: -11, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(8,8,8,0.88)", backdropFilter: "blur(4px)", border: `1px solid ${G}25`, borderRadius: 6, padding: "2px 7px", zIndex: 12, pointerEvents: "none" }}>
                         <IconeDeBloc glyphe={def?.icon} taille={12} />
-                        <span style={{ color: G, fontSize: 11, fontWeight: 700 }}>{def?.label}</span>
+                        <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 700 }}>{def?.label}</span>
                       </div>
                     )}
                     {block.draft && !block.locked && (

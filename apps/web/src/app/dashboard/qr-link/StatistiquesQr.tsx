@@ -82,7 +82,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
 
           {/* Total (chiffre héro) */}
           <div style={{ textAlign: "center", padding: "18px 12px", borderRadius: 16, background: "radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%), rgba(255,255,255,0.02)", border: "1px solid var(--line-strong)", marginBottom: 14 }}>
-            <p style={{ color: G, fontSize: 44, fontWeight: 700, margin: 0, lineHeight: 1, letterSpacing: -1 }}>{total.toLocaleString("fr-FR")}</p>
+            <p style={{ color: "var(--ink)", fontSize: 44, fontWeight: 700, margin: 0, lineHeight: 1, letterSpacing: -1 }}>{total.toLocaleString("fr-FR")}</p>
             <p style={{ color: MUTED, fontSize: 13, fontWeight: 600, margin: "7px 0 0" }}>scan{total > 1 ? "s" : ""} au total</p>
           </div>
 
@@ -173,7 +173,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           {/* Upsell : stats détaillées réservées au Pro */}
           {details && details.detailed === false && (
             <a href="/upgrade" style={{ display: "block", marginTop: 16, padding: "13px 14px", borderRadius: 12, background: "var(--surface-2)", border: "1px solid var(--line-strong)", textDecoration: "none" }}>
-              <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={14} /> Statistiques détaillées</p>
+              <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 3px", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={14} /> Statistiques détaillées</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>Scans par jour, appareil et pays dès la formule <strong style={{ color: "var(--ink)" }}>{getPlan(minPlanFor("dynStatsDetaillees")).label}</strong>.</p>
             </a>
           )}
