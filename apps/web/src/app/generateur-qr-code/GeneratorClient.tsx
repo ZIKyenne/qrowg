@@ -439,7 +439,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             : isDyn
             ? <>Ce QR pointera vers un lien <strong style={{ color: MUT }}>traçable et modifiable après impression</strong>, sans expiration. Le nombre est compris dans <Link href="/upgrade" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>votre formule</Link>.</>
             : qrType === "link"
-              ? <>Choisissez <strong style={{ color: MUT }}>« Dynamique »</strong> en haut de la colonne de gauche pour changer la destination sans réimprimer et suivre les scans.</>
+              ? <>Choisissez <strong style={{ color: MUT }}>« Dynamique »</strong> en haut du générateur pour changer la destination sans réimprimer et suivre les scans.</>
               : <>Le contenu est encodé directement : il <strong style={{ color: MUT }}>fonctionne hors ligne</strong> et ne périme jamais. Les liens peuvent, eux, être rendus dynamiques.</>}</p>
         </div>
         )}
