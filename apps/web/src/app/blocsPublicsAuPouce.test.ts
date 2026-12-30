@@ -18,7 +18,7 @@ describe("pages publiques : cibles et mentions (v686, v688)", () => {
   it("les mentions dues au client (allergènes, alcool, avertissement) s'écrivent en 13 px", () => {
     expect(lire(R + "blocks/carte_illustree/PublicCarteIllustree.tsx")).toMatch(/fontSize: px\(u, 13\), fontFamily: u\.FONT_B, textAlign: "center" \}\}>\s*\{L\.mention\}/)
     expect(lire(R + "blocks/carte_boissons/index.tsx")).toContain('fontSize: s(13), fontFamily: u.FONT_B, textAlign: "center" }}>{c.note}')
-    expect(lire(R + "blocks/announcement/index.tsx")).toContain("fontSize: sz(u, 13), textAlign: \"center\", fontFamily: u.FONT_B }}>⚠︎ {mention}")
+    expect(lire(R + "blocks/announcement/index.tsx")).toContain("fontSize: sz(u, 13), textAlign: \"center\", fontFamily: u.FONT_B }}>{mention}")
     for (const f of ["forms/FormulairesEnLigne.tsx", "forms/SharedLeadFormView.tsx"]) expect(lire(R + f), f).not.toMatch(/fontSize: 11\.5/)
   })
   it("les onglets du menu, les champs et les boutons d'envoi des formulaires font 44 px ; 8 px entre deux onglets", () => {
