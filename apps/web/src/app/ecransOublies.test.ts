@@ -120,12 +120,12 @@ describe("l'atelier d'impression : la dispense couvrait tout le fichier", () => 
     expect(ps).toContain('placeholder="Chercher un support" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)"')
     expect(ps).not.toContain('gap: 9, padding: "10px 13px", borderRadius: 11, background: "var(--surface)"')
   })
-  it("le métier se choisit à un seul endroit ; le lien retour fait 32 px", () => {
+  it("le métier se choisit à un seul endroit ; plus de pastille de retour (v1356 : écran du menu)", () => {
     // v1124 : la rangée de puces Restaurant / Café… « + 19 métiers » doublait la
     // liste « Métier » ; elle est retirée, la liste reste.
     expect(ps).not.toContain("setAllMetiers")
     expect(ps).toContain('<FilterSelect label="Métier"')
-    expect(ps).toContain('gap: 8, minHeight: 32, padding: "0 13px 0 10px", borderRadius: 999')
+    expect(ps).not.toContain('gap: 8, minHeight: 32, padding: "0 13px 0 10px", borderRadius: 999')
   })
 })
 

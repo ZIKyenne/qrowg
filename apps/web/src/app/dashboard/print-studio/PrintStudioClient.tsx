@@ -20,8 +20,9 @@ import { useConfirm } from "@/components/ui/Confirm"
 import { bornesCurseur, distanceLisible, MM_MIN_SCANNABLE } from "./tailleQrImprimable"
 import { useIsMobile } from "@/lib/useIsMobile"
 import Link from "next/link"
+import { PageHeader } from "@/components/ui/PageHeader"
 import {
-  ArrowLeft, Lock, Unlock, Eye, EyeOff, ChevronUp, Check, X, Download, ShieldCheck, AlertTriangle, ChevronDown, Copy, Layers, Undo2, Redo2, Plus, MoreVertical, Type, Wand2, Move, Maximize2,
+  ArrowLeft, Lock, Unlock, Eye, EyeOff, ChevronUp, Check, X, Download, ShieldCheck, AlertTriangle, ChevronDown, Copy, Layers, Undo2, Redo2, Plus, MoreVertical, Type, Wand2, Move, Maximize2, Search,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { Modal } from "@/components/ui/Modal"
@@ -930,31 +931,20 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       </button>
     )
     return (
-      <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
+      <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "inherit", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 56px" }}>
         <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong)}.ps2-card:hover .ps2-perso{color:var(--ink)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:rgba(255,255,255,.05)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
         <div style={{ maxWidth: 1180, marginRight: "auto", display: "flex", flexDirection: "column", gap: 22 }}>
 
-          {/* En-tête : fil d'Ariane + eyebrow */}
-          <header style={{ padding: "18px 0 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-            <Link href="/dashboard/qr-codes" className="ps2-chip cible-doigt" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 32, padding: "0 13px 0 10px", borderRadius: 999, border: "1px solid #26211a", color: "var(--muted)", fontSize: 12, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
-              <span aria-hidden style={{ width: 6, height: 6, borderLeft: "1.5px solid currentColor", borderBottom: "1.5px solid currentColor", transform: "rotate(45deg)" }} /> QR de mes pages
-            </Link>
-          </header>
-
-          {/* Titre — même en-tête que les autres écrans (titre 24 px · sous-titre, sans surtitre) */}
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 620 }}>
-              <h1 style={{ fontSize: 24, fontWeight: 650, letterSpacing: "-.01em", lineHeight: 1.25, margin: 0 }}>Que voulez-vous imprimer ?</h1>
-              <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)", margin: 0, textWrap: "pretty" as any }}>Choisissez un support, votre QR y est déjà placé.</p>
-            </div>
-            {/* 26 déc. : « 16 supports · 14 formats » ne servait pas à choisir ; retiré. */}
-          </div>
+          {/* v1356 : l'en-tête commun. L'atelier est un écran du menu (Visuels) : plus de
+              pastille « ‹ QR de mes pages » en accès direct — elle menait toujours à un écran
+              hors menu, d'où qu'on vienne. */}
+          <PageHeader title="Que voulez-vous imprimer ?" sub="Choisissez un support, votre QR y est déjà placé." gap={0} />
 
           {/* Barre de filtres collante */}
           <div data-barre-collante="" style={{ position: "sticky", top: 0, zIndex: 5, background: "rgba(20,18,16,.95)", backdropFilter: "blur(10px)", border: "1px solid var(--surface-2)", borderRadius: 14, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 220px", minWidth: 180, display: "flex", alignItems: "center", gap: 9, padding: "4px 13px", borderRadius: 11, background: "var(--surface)", border: "1px solid #26211a" }}>
-                <span aria-hidden style={{ position: "relative", width: 11, height: 11, flex: "none", border: "1.5px solid var(--accent)", borderRadius: "50%" }}><span style={{ position: "absolute", right: -4, bottom: -3, width: 5, height: 1.5, background: "var(--accent)", transform: "rotate(45deg)" }} /></span>
+                <Search aria-hidden size={15} color="var(--muted)" style={{ flex: "none" }} />
                 <input className="ps2-search" type="search" inputMode="search" aria-label="Chercher un support" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Chercher un support" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)", background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, caretColor: "var(--gold-light)" }} />
                 {suppSearch && <button type="button" aria-label="Effacer" onClick={() => setSuppSearch("")} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0, minWidth: 36, minHeight: 36, margin: "0 -10px 0 0", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>×</button>}
               </div>
@@ -1039,9 +1029,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     // un modèle change le look, jamais ce que la page a déjà dit.
     const choisir = (appliquer: () => void) => { appliquer(); applyHandoff(); setPhase("studio") }
     return (
-      <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
+      <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "inherit", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 56px" }}>
         <div style={{ maxWidth: 1180, marginRight: "auto", display: "flex", flexDirection: "column", gap: 18 }}>
-          <header style={{ padding: "18px 0 0" }}>
+          <header>
             <button type="button" onClick={() => setPhase("library")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 13, minHeight: 44, padding: "0 6px 0 0", marginLeft: -2 }}><ArrowLeft size={16} aria-hidden="true" /> Supports</button>
           </header>
           <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 620 }}>

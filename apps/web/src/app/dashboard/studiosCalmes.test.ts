@@ -47,7 +47,8 @@ describe("Atelier d'impression", () => {
   it("son en-tête a la même forme que les autres écrans (titre 24 px, sans surtitre)", () => {
     const src = lire("print-studio/PrintStudioClient.tsx")
     expect(src).not.toContain("Imprimer · Atelier d'impression")
-    expect(src).toMatch(/<h1 style=\{\{ fontSize: 24, fontWeight: 650[^}]*\}\}>Que voulez-vous imprimer \?<\/h1>/)
+    // v1356 : l'en-tête commun lui-même (24 px, une seule forme — garde colonneDesEcrans).
+    expect(src).toContain('<PageHeader title="Que voulez-vous imprimer ?"')
     expect(src).not.toContain('fontFamily: "Fraunces, Georgia, serif", fontSize: "clamp(26px,4vw,34px)"')
   })
 })
