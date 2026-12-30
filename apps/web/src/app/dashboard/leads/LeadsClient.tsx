@@ -336,9 +336,9 @@ function CarteMessage({ l, page, onActions, fil, onRepondre, redaction }: { l: L
         </div>
       )}
       <ReponsesDuMessage reponses={fil} />
-      {/* v930 : à 320 px, Appeler + Écrire + statut dépassaient la carte de 44 px : le statut passe dessous. */}
+      {/* v930 : à 320 px, Appeler + Écrire + statut dépassaient la carte ; v1393 : au téléphone, Appeler se réduit à son icône (globals .msg-appeler). */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
-        {tel && <a href={tel} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Phone size={15} /> Appeler</a>}
+        {tel && <a href={tel} className={`da-btn-neutral da-btn-neutral--sm cible-doigt${onRepondre || mail ? " msg-appeler" : ""}`} style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Phone size={15} aria-hidden="true" /> <span className="msg-appeler__libelle">Appeler</span></a>}
         {onRepondre
           ? <button type="button" onClick={onRepondre} aria-expanded={!!redaction} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center" }}><Reply size={15} aria-hidden="true" /> Répondre</button>
           : mail && <a href={mail} className="da-btn-neutral da-btn-neutral--sm cible-doigt" style={{ flex: 1, justifyContent: "center", textDecoration: "none" }}><Mail size={15} /> Écrire</a>}
