@@ -15,7 +15,7 @@ const G   = "#C9A84C"
 const INK = "#F5F0E8"
 const MUT = "var(--texte-discret)"
 const BG  = "#080808"
-const BOR = "rgba(201,168,76,0.18)"
+const BOR = "rgba(255,255,255,0.1)"
 
 // ── Sous-composants ──────────────────────────────────────────────────────────
 
@@ -89,7 +89,7 @@ function BuilderMockupSvg() {
       <div style={{ display: "grid", gridTemplateColumns: "112px 1fr 92px", gap: 10 }}>
         {/* Blocs */}
         <div style={{ background: "rgba(255,255,255,0.025)", borderRadius: 12, padding: "10px 8px", display: "flex", flexDirection: "column", gap: 6 }}>
-          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 13, marginBottom: 4 }}>Blocs</p>
+          <p style={{ color: "rgba(245,240,232,0.55)", fontSize: 13, marginBottom: 4 }}>Blocs</p>
           {BLOCKS.map(b => (
             <div key={b.label} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", borderRadius: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
               <Icone nom={b.icon} taille={14} couleur="var(--muted)" />
@@ -98,7 +98,7 @@ function BuilderMockupSvg() {
           ))}
         </div>
         {/* Canvas */}
-        <div style={{ background: "rgba(255,255,255,0.018)", border: "1px solid rgba(201,168,76,0.12)", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ background: "rgba(255,255,255,0.018)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "12px 10px", background: "rgba(201,168,76,0.04)", border: "1px dashed rgba(201,168,76,0.18)", borderRadius: 9 }}>
             <div style={{ width: 36, height: 36, borderRadius: "50%", background: G, display: "flex", alignItems: "center", justifyContent: "center", color: "#080808" }}><Icone nom="profil" taille={18} /></div>
             <div style={{ height: 6, width: "65%", borderRadius: 4, background: "rgba(245,240,232,0.2)" }} />
@@ -114,8 +114,8 @@ function BuilderMockupSvg() {
         </div>
         {/* Preview */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-          <p style={{ color: "rgba(201,168,76,0.6)", fontSize: 13 }}>Aperçu</p>
-          <div style={{ width: 60, border: "2px solid rgba(201,168,76,0.25)", borderRadius: 14, padding: "8px 5px", background: "rgba(8,8,8,0.8)" }}>
+          <p style={{ color: "rgba(245,240,232,0.55)", fontSize: 13 }}>Aperçu</p>
+          <div style={{ width: 60, border: "2px solid rgba(255,255,255,0.18)", borderRadius: 14, padding: "8px 5px", background: "rgba(8,8,8,0.8)" }}>
             <div style={{ width: 18, height: 3, borderRadius: 2, background: "rgba(255,255,255,0.1)", margin: "0 auto 6px" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "center" }}>
               <div style={{ width: 22, height: 22, borderRadius: "50%", background: G }} />

@@ -777,6 +777,9 @@ button.da-pill:hover { border-color:rgba(232,200,119,.34); color:var(--accent); 
    lisaient comme du texte posé. La variante secondaire garde le trait de `.da-btn-ghost`. */
 .ui-btn.da-btn-ghost { border-color: var(--line-strong); }
 .ui-btn.da-btn-ghost:not(:disabled):hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+/* Un bouton secondaire qui sert d'interrupteur (aria-pressed) montre son état : sans
+   cela « Classique / Or » de la page Fonctionnalités se ressemblaient trait pour trait. */
+.ui-btn.da-btn-ghost[aria-pressed="true"] { background-color: var(--surface-2); border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .ui-btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none !important; transform: none !important; filter: none !important; }
 /* Ce survol générique écrasait le soulèvement de 2 px de `.da-btn-primary` —
    `.ui-btn:not(:disabled):hover` pèse plus lourd que `.da-btn-primary:hover`.
