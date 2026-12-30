@@ -250,8 +250,8 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             const on = (dyn && qrType === "link") === o.k
             return (
               <button key={String(o.k)} type="button" role="radio" aria-checked={on} aria-disabled={impossible || undefined} onClick={() => { if (impossible) return; setDyn(o.k); setErr(null) }}
-                style={{ ...card, padding: "12px 14px", textAlign: "left", cursor: impossible ? "not-allowed" : "pointer", opacity: impossible ? 0.55 : 1, borderColor: on ? G + "66" : BOR, background: on ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.025)", display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
-                <span style={{ display: "flex", alignItems: "center", gap: 6, color: on ? G : INK, fontSize: 14, fontWeight: 700 }}>{o.k ? <Zap size={14} /> : <Download size={14} />} {o.titre}</span>
+                style={{ ...card, padding: "12px 14px", textAlign: "left", cursor: impossible ? "not-allowed" : "pointer", opacity: impossible ? 0.55 : 1, borderColor: on ? "rgba(255,255,255,0.32)" : BOR, background: on ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.025)", display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
+                <span style={{ display: "flex", alignItems: "center", gap: 6, color: INK, fontSize: 14, fontWeight: 700 }}>{o.k ? <Zap size={14} /> : <Download size={14} />} {o.titre}</span>
                 <span style={{ color: MUT, fontSize: 13, lineHeight: 1.4 }}>{impossible ? "Pour les liens seulement : ce type de QR reste fixe." : o.sous}</span>
               </button>
             )
@@ -262,7 +262,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(66px, 1fr))", gap: 8 }}>
           {TYPES_QR.map(t => { const on = qrType === t.k; const Icon = ICONES[t.k]; return (
             <button key={t.k} type="button" onClick={() => setQrType(t.k)} aria-pressed={on}
-              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, minHeight: 56, borderRadius: 12, cursor: "pointer", background: on ? "rgba(201,168,76,0.14)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? G + "66" : BOR}`, color: on ? G : MUT, fontSize: 12, fontWeight: on ? 800 : 600 }}>
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, minHeight: 56, borderRadius: 12, cursor: "pointer", background: on ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "rgba(255,255,255,0.32)" : BOR}`, color: on ? INK : MUT, fontSize: 12, fontWeight: on ? 800 : 600 }}>
               <Icon size={17} /> {t.label}
             </button>
           ) })}
@@ -284,7 +284,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             {wifiEnc !== "nopass" && <><label htmlFor="gen-wifi-pass" style={{ display: "block", color: MUT, fontSize: 13, fontWeight: 600, margin: "0 0 6px" }}>Mot de passe du Wi-Fi</label><input id="gen-wifi-pass" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} /></>}
             <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {([["WPA", "Avec mot de passe"], ["nopass", "Sans mot de passe"], ["WEP", "Ancienne box (WEP)"]] as [WifiEnc, string][]).map(([k, l]) => (
-                <button key={k} type="button" onClick={() => setWifiEnc(k)} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", background: wifiEnc === k ? G : "transparent", color: wifiEnc === k ? "#080808" : MUT, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
+                <button key={k} type="button" onClick={() => setWifiEnc(k)} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", background: wifiEnc === k ? "rgba(255,255,255,0.12)" : "transparent", color: wifiEnc === k ? INK : MUT, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
               ))}
             </div>
           </>)}
@@ -319,7 +319,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           {section("Style", "La forme des modules.", (
             <div style={{ display: "flex", gap: 8 }}>
               {STYLES_QR.map(p => { const on = styleKey === p.k; return (
-                <button key={p.k} type="button" onClick={() => setStyleKey(p.k)} aria-pressed={on} style={{ flex: 1, minHeight: 44, borderRadius: 9, cursor: "pointer", background: on ? "rgba(201,168,76,0.14)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? G + "66" : BOR}`, color: on ? G : MUT, fontSize: 12, fontWeight: on ? 800 : 600 }}>{p.label}</button>
+                <button key={p.k} type="button" onClick={() => setStyleKey(p.k)} aria-pressed={on} style={{ flex: 1, minHeight: 44, borderRadius: 9, cursor: "pointer", background: on ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "rgba(255,255,255,0.32)" : BOR}`, color: on ? INK : MUT, fontSize: 12, fontWeight: on ? 800 : 600 }}>{p.label}</button>
               ) })}
             </div>
           ))}
@@ -346,7 +346,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
               <button type="button" onClick={() => setLogo(null)} aria-label="Retirer le logo" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 9, width: 38, height: 38, color: "#FF6B6B", cursor: "pointer" }}><X size={16} /></button>
             </div>
           ) : (
-            <button type="button" onClick={() => logoInput.current?.click()} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 44, borderRadius: 12, border: "1.5px dashed rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.04)", color: G, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+            <button type="button" onClick={() => logoInput.current?.click()} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 44, borderRadius: 12, border: "1.5px dashed rgba(255,255,255,0.18)", background: "transparent", color: INK, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
               <Upload size={16} /> Ajouter un logo
             </button>
           ))}
@@ -354,7 +354,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           {section("Avancé", "Correction d'erreur : plus elle est élevée, plus le QR reste lisible abîmé ou partiellement couvert.", (
             <div style={{ display: "flex", gap: 8, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 3 }}>
               {NIVEAUX_ECC.map(o => (
-                <button key={o.k} type="button" onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k} disabled={!!logo} title={logo ? "Avec un logo, la correction est au maximum" : undefined} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: logo ? "default" : "pointer", background: effectiveEcc === o.k ? G : "transparent", color: effectiveEcc === o.k ? "#080808" : MUT, fontSize: 12, fontWeight: effectiveEcc === o.k ? 800 : 600, opacity: logo && effectiveEcc !== o.k ? 0.5 : 1 }}>{o.label}</button>
+                <button key={o.k} type="button" onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k} disabled={!!logo} title={logo ? "Avec un logo, la correction est au maximum" : undefined} style={{ flex: 1, minHeight: 44, borderRadius: 9, border: "none", cursor: logo ? "default" : "pointer", background: effectiveEcc === o.k ? "rgba(255,255,255,0.12)" : "transparent", color: effectiveEcc === o.k ? INK : MUT, fontSize: 12, fontWeight: effectiveEcc === o.k ? 800 : 600, opacity: logo && effectiveEcc !== o.k ? 0.5 : 1 }}>{o.label}</button>
               ))}
             </div>
           ))}
@@ -432,8 +432,8 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         {/* Explication contextuelle — masquée quand la suite après téléchargement
             prend le relais : les deux diraient la même chose. */}
         {!justDownloaded && (
-        <div style={{ ...card, borderColor: "rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.06)" }}>
-          <p style={{ color: INK, fontSize: 14, fontWeight: 800, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={G} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
+        <div style={{ ...card, borderColor: BOR }}>
+          <p style={{ color: INK, fontSize: 14, fontWeight: 800, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
             ? <>Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une <strong style={{ color: MUT }}>page modifiable</strong> rend le même service — le QR imprimé ne change jamais, son contenu, si.</>
             : isDyn
