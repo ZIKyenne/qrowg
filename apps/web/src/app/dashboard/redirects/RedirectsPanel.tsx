@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { largeurDuContenu } from "@/lib/largeurDesEcrans"
+import { typoFr } from "@/lib/typographieFr"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type Redirect = {
@@ -380,10 +381,10 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
               <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>Définitive ou temporaire : laquelle choisir ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"var(--ink)" }}>Définitive</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
+                  <strong style={{ color:"var(--ink)" }}>Définitive</strong> {typoFr(`— l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. ${phraseCacheNavigateur(301)}`)}
                 </p>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"rgba(239,233,223,0.85)" }}>Temporaire</strong> — pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.
+                  <strong style={{ color:"var(--ink)" }}>Temporaire</strong> {typoFr("— pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.")}
                 </p>
               </div>
             </div>
@@ -391,7 +392,6 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
         </div>
       </div>
 
-      <style>{``}</style>
     </div>
   )
 }
