@@ -1187,7 +1187,7 @@ img, video, canvas { max-width: 100%; }
 }
 /* Entre 621 et 860 px : la colonne se resserre, les gouttières avec elle. */
 @media (max-width: 860px) {
-  :root { --qd-nav: 190px; --qd-gouttiere: 24px; }
+  :root { --qd-nav: 200px; --qd-gouttiere: 24px; }
 }
 @media (max-width: 620px) {
   :root { --qd-nav: 0px; --qd-head: 64px; --qd-gouttiere: 16px; }
