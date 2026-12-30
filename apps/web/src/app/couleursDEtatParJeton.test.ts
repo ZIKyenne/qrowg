@@ -41,7 +41,7 @@ describe("couleurs d'état par jeton", () => {
   })
 
   it("une teinte transparente se fait par color-mix, jamais en collant deux chiffres derrière une couleur (« ${c}15 » ne marche pas quand c est un jeton : le fond disparaît)", () => {
-    const COLLAGE = /\$\{[a-zA-Z_.]+\}[0-9a-fA-F]{2}[`"]/
+    const COLLAGE = /\$\{[a-zA-Z_.]+\}[0-9a-fA-F]{2}[`"]|\b[A-Z_]{2,}\s*\+\s*"[0-9a-fA-F]{2}"/
     const fautifs = [...DOSSIERS, join(RACINE, "..", "components")].flatMap(fichiers)
       .filter(f => !f.includes("shared-renderer"))
       .filter(f => COLLAGE.test(readFileSync(f, "utf8")))

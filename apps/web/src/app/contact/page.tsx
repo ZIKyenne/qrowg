@@ -1,4 +1,5 @@
 "use client"
+import { menuDeroulant } from "@/components/ui/menuDeroulant"
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import { messageDeRoute } from "@/lib/messageDeRoute"
@@ -34,7 +35,7 @@ function InputField({
   const isArea = type === "textarea"
   const baseStyle: React.CSSProperties = {
     width: "100%", background: "rgba(255,255,255,0.03)",
-    border: "1px solid " + (error ? ERR + "60" : focused ? "rgba(201,168,76,0.45)" : "rgba(255,255,255,0.1)"),
+    border: "1px solid " + (error ? "color-mix(in srgb, var(--danger) 38%, transparent)" : focused ? "rgba(201,168,76,0.45)" : "rgba(255,255,255,0.1)"),
     borderRadius: 9, padding: isArea ? "12px 14px" : "11px 14px",
     color: INK, fontSize: 14, fontFamily: "DM Sans, sans-serif",
     outline: "none", resize: isArea ? "vertical" : "none",
@@ -201,13 +202,13 @@ export default function ContactPage() {
                       <label htmlFor="subject" style={{ color:"rgba(245,240,232,0.75)",fontSize:13,fontWeight:500 }}>
                         Sujet
                       </label>
-                      <select id="subject" value={form.subject} onChange={e=>set("subject")(e.target.value)} style={{
+                      <select id="subject" value={form.subject} onChange={e=>set("subject")(e.target.value)} style={menuDeroulant({
                         width:"100%",background:"rgba(255,255,255,0.03)",
-                        border:"1px solid "+(errors.subject?ERR+"60":"rgba(255,255,255,0.1)"),
+                        border:"1px solid "+(errors.subject?"color-mix(in srgb, var(--danger) 38%, transparent)":"rgba(255,255,255,0.1)"),
                         borderRadius:9,padding:"11px 14px",
                         color:form.subject?INK:"rgba(138,132,120,0.45)",
-                        fontSize:14,fontFamily:"DM Sans,sans-serif",outline:"none",cursor:"pointer",
-                      }}>
+                        fontSize:14,fontFamily:"inherit",outline:"none",
+                      })}>
                         <option value="" disabled>Choisir un sujet</option>
                         {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
