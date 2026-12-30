@@ -423,7 +423,7 @@ export default function QrLinkPage() {
   const secBtn: React.CSSProperties = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 8, color: "var(--ink)", fontSize: 11.5, fontWeight: 600, cursor: "pointer", padding: "6px 10px", flexShrink: 0 }
   const swatch = (c: string, on: boolean, onClick: () => void, aria: string) => (
     <button key={c} onClick={onClick} aria-label={aria} aria-pressed={on} title={aria} className={`da-swatch${on ? " on" : ""}`}
-      style={{ width: 44, height: 44, background: c, flexShrink: 0 }} />
+      style={{ width: "100%", aspectRatio: "1 / 1", background: c }} />
   )
 
   // Même formule que les vignettes de l'historique — une seule, dans qrLinkUtils.
@@ -473,12 +473,12 @@ export default function QrLinkPage() {
         <div className="qrdyn-main">
 
       {/* 1 · Type de QR */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(68px, 1fr))", gap: 8, marginBottom: 14 }}>
+      <div className="qrl-types" style={{ marginBottom: 14 }}>
         {TYPES.map(t => {
           const on = qrType === t.k
           const Icon = ICONES[t.k]
           return (
-            <button key={t.k} onClick={() => setQrType(t.k)} aria-pressed={on} className={`da-tile${on ? " on" : ""}`} style={{ minHeight: 60 }}>
+            <button key={t.k} onClick={() => setQrType(t.k)} aria-pressed={on} className={`da-tile${on ? " on" : ""}`} style={{ minHeight: 60, padding: "12px 4px" }}>
               <Icon size={19} /> {t.label}
             </button>
           )
@@ -592,17 +592,17 @@ export default function QrLinkPage() {
             </div>
 
             <p style={{ ...secTitle, marginTop: 20 }}>Couleur du QR</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginBottom: 4 }}>
+            <div className="qrl-nuancier" style={{ marginBottom: 4 }}>
               {ENCRES_QR.map(c => swatch(c, fg === c, () => setFg(c), `QR en ${nommerCouleur(c)}`))}
-              <label style={{ width: 38, height: 38, borderRadius: 11, border: "2px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", flexShrink: 0, background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
+              <label style={{ width: "100%", aspectRatio: "1 / 1", boxSizing: "border-box", borderRadius: 12, border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
                 <input type="color" aria-label="Couleur du QR, choix libre" title="Couleur du QR" value={fg} onChange={e => setFg(e.target.value)} style={{ position: "absolute", inset: -4, opacity: 0, cursor: "pointer" }} />
               </label>
             </div>
 
             <p style={{ ...secTitle, marginTop: 20 }}>Couleur du fond</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
+            <div className="qrl-nuancier">
               {FONDS_QR.map(c => swatch(c, bg === c, () => setBg(c), `Fond ${nommerCouleur(c)}`))}
-              <label style={{ width: 38, height: 38, borderRadius: 11, border: "2px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", flexShrink: 0, background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
+              <label style={{ width: "100%", aspectRatio: "1 / 1", boxSizing: "border-box", borderRadius: 12, border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", overflow: "hidden", position: "relative", background: "conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}>
                 <input type="color" aria-label="Couleur du fond, choix libre" title="Couleur du fond" value={bg} onChange={e => setBg(e.target.value)} style={{ position: "absolute", inset: -4, opacity: 0, cursor: "pointer" }} />
               </label>
             </div>

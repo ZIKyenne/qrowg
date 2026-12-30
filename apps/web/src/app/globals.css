@@ -636,6 +636,15 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-ic-trash, .da-ic-edit { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
 
 /* Tuile de type (choix unique) — repos neutre, actif or */
+/* v1385 — Les sept types du QR vers un lien : une ligne de 7 au bureau, 4 + 3 au
+   téléphone. Calculé (auto-fit), le nombre de colonnes suivait la largeur de la
+   colonne et « SMS » retombait seul dès qu'elle changeait (v1377, puis v1384). */
+.qrl-types { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 620px) { .qrl-types { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Même raison pour le nuancier : 8 encres + le choix libre tenaient sur 8, le 9ᵉ seul
+   dessous ; et le choix libre faisait 38 px à côté de pastilles de 44. Une grille fixe. */
+.qrl-nuancier { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; max-width: 460px; }
+@media (max-width: 620px) { .qrl-nuancier { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: none; } }
 .da-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:16px 12px; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,.07); background:var(--surface); color:rgba(239,233,223,.62); font-family:inherit; font-size:13px; font-weight:600; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 .da-tile:hover { background:rgba(255,255,255,.05); border-color:var(--line-strong); color:var(--ink); }
 .da-tile svg { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
@@ -1301,11 +1310,11 @@ img, video, canvas { max-width: 100%; }
 /* Onglets du profil (v1342) : une rangée au bureau ; au téléphone, une grille de
    deux — la rangée qui glissait coupait « Parrainage » sans rien pour le dire
    (même règle que les filtres de Mes pages, v1216). */
-.profil-onglets { display: flex; overflow-x: auto; }
+.profil-onglets__rangee { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); }
 @media (max-width: 620px) {
-  .profil-onglets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
-  .profil-onglets > button { justify-content: center; padding: 0 8px !important; }
-  .profil-onglets > button > svg { flex-shrink: 0; }
+  .profil-onglets__rangee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .profil-onglets__rangee > button { justify-content: center; padding: 0 8px !important; }
+  .profil-onglets__rangee > button > svg { flex-shrink: 0; }
 }
 .qd-nav-sous {
   display: flex;

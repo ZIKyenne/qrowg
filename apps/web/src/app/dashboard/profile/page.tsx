@@ -46,6 +46,7 @@ import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { useFermetureModale } from "@/lib/useFermetureModale"
 import { verifierNom } from "@/lib/sousDomaine"
 import { largeurDuContenu, largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
+import { auClavierDesOnglets } from "@/components/ui/Tabs"
 
 // -- Constantes ---------------------------------------------------------------
 const G = "var(--accent)"
@@ -837,24 +838,34 @@ export default function ProfilePage() {
       </div>
 
       {/* -- Onglets profil ------------------------------------------------------ */}
-      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
-        {([
+      {/* v1385 : la forme des onglets communs (souligné doré, rôle tab, flèches du clavier),
+          plus le segmenté encadré des filtres de Mes pages — ce sont des sections, pas des filtres.
+          Au téléphone, la grille de deux reste (v1342) : la rangée qui glissait coupait « Parrainage ». */}
+      {(() => {
+        const ONGLETS_PROFIL = [
           ["identite", "Identité", User],
           ["abonnement", "Consommation et API", TrendingUp],
           ["parrainage", "Parrainage", Gift],
           ["preferences", "Apparence", Settings],
-        ] as const).map(([k, label, Icon]) => {
-          const on = ptab === k
-          return (
-            // Même onglet que « Mes pages » : l'actif éclairé et cerné, les autres posés à plat (30 déc.).
-            <button key={k} type="button" onClick={() => setPtab(k)} aria-pressed={on} style={{
-              display: "inline-flex", alignItems: "center", gap: 7, flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 9, cursor: "pointer",
-              fontSize: 13, fontWeight: on ? 600 : 500, whiteSpace: "nowrap", fontFamily: "inherit",
-              border: `1px solid ${on ? "var(--line-strong)" : "transparent"}`, background: on ? "var(--surface-2)" : "transparent", color: on ? "var(--ink)" : "var(--muted)",
-            }}><Icon size={15} aria-hidden="true" /> {label}</button>
-          )
-        })}
-      </div>
+        ] as const
+        const ids = ONGLETS_PROFIL.map(([k]) => k)
+        return (
+          <div className="rpad profil-onglets" style={{ maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto", padding: "4px var(--qd-gouttiere) 0" }}>
+            <div role="tablist" aria-label="Sections du profil" onKeyDown={auClavierDesOnglets(ids, ptab, k => setPtab(k as typeof ptab))} className="profil-onglets__rangee">
+              {ONGLETS_PROFIL.map(([k, label, Icon]) => {
+                const on = ptab === k
+                return (
+                  <button key={k} type="button" role="tab" aria-selected={on} data-onglet-id={k} tabIndex={on ? 0 : -1} onClick={() => setPtab(k)} style={{
+                    display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0, minHeight: 46, padding: "0 14px", cursor: "pointer",
+                    fontSize: 13, fontWeight: on ? 700 : 600, whiteSpace: "nowrap", fontFamily: "inherit", background: "transparent",
+                    border: "none", borderBottom: `3px solid ${on ? "var(--accent)" : "transparent"}`, color: on ? "var(--ink)" : "var(--muted)",
+                  }}><Icon size={15} aria-hidden="true" /> {label}</button>
+                )
+              })}
+            </div>
+          </div>
+        )
+      })()}
 
       {/* v1327 : plus de bandeau « prochaine étape » ici — il ne s'affichait que sur
           l'onglet Identité, où la photo, l'identifiant, la bio et le site se remplissent
