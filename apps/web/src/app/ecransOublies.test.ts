@@ -37,7 +37,8 @@ describe("les trois écrans que la règle n'avait jamais visités", () => {
   })
   it("Équipe : le menu de rôle d'un membre se touche au doigt (plancher du jeton, plus 32 px)", () => {
     const t = lire("dashboard/team/page.tsx")
-    expect(t).toContain('minHeight: "var(--cible-pouce)", padding: "0 10px"')
+    // 30 déc. : le menu prend la classe commune .ui-select (46 px, au-dessus du plancher).
+    expect(t).toMatch(/changeRole\(m\.id[^\n]*\n\s*className="ui-select ui-select--ajuste"/)
     expect(t).not.toContain('minHeight: 32, padding: "0 10px"')
   })
 })

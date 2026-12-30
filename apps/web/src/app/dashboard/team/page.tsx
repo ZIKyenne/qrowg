@@ -150,7 +150,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
   return (
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(20px,4vw,40px) clamp(16px,4vw,28px)", fontFamily: "DM Sans, sans-serif" }}>
       <PageHeader title="Équipe" gap={28}
-        sub={<>Invitez des collaborateurs à gérer vos pages et QR codes. Un <strong style={{ color: "var(--ink)" }}>éditeur</strong> modifie vos pages et vos QR ; un <strong style={{ color: "var(--ink)" }}>administrateur</strong> peut aussi inviter ou retirer des membres.</>} />
+        sub={<>Un <strong style={{ color: "var(--ink)" }}>éditeur</strong> modifie vos pages et vos QR ; un <strong style={{ color: "var(--ink)" }}>administrateur</strong> peut aussi inviter ou retirer des membres.</>} />
 
       {loading ? (
         <div style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--muted)", padding: 40, justifyContent: "center" }}>
@@ -181,12 +181,12 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
           {/* Invitation */}
           {canManage && data.teamEnabled && (
             <form onSubmit={invite} style={card}>
-              <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: "0 0 14px", display: "flex", alignItems: "center", gap: 8 }}><Mail size={15} color={GOLD} /> Inviter un membre</p>
+              <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 700, margin: "0 0 14px" }}>Inviter un membre</p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <input type="email" inputMode="email" autoCapitalize="off" required value={email} onChange={e => setEmail(e.target.value)} placeholder="prenom@exemple.fr" aria-label="Adresse e-mail de la personne à inviter"
-                  style={{ flex: "1 1 220px", minWidth: 0, padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "#0A0908", color: "var(--ink)", fontSize: 14 }} />
+                  className="ui-input" style={{ flex: "1 1 220px", minWidth: 0, width: "auto" }} />
                 <select aria-label="Rôle de la personne invitée" value={role} onChange={e => setRole(e.target.value as "editor" | "admin")}
-                  style={{ minHeight: "var(--cible-pouce)", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "#0A0908", color: "var(--ink)", fontSize: 14, cursor: "pointer" }}>
+                  className="ui-select ui-select--ajuste">
                   <option value="editor">Éditeur</option>
                   <option value="admin">Administrateur</option>
                 </select>
@@ -224,7 +224,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                   </div>
                   {canManage && (m.role === "editor" || m.role === "admin") ? (
                     <select aria-label={`Rôle de ${m.profiles?.full_name || m.profiles?.email || "ce membre"}`} value={m.role} onChange={e => changeRole(m.id, e.target.value as "editor" | "admin")}
-                      style={{ minHeight: "var(--cible-pouce)", padding: "0 10px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.14)", background: "#0A0908", color: "var(--ink)", fontSize: 13, cursor: "pointer" }}>
+                      className="ui-select ui-select--ajuste">
                       <option value="editor">Éditeur</option>
                       <option value="admin">Administrateur</option>
                     </select>
@@ -251,9 +251,9 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
                 const etat = etatInvitation(inv)
                 const delai = phraseInvitation(inv)
                 return (
-                  <div key={inv.id} style={rowStyle}>
+                  <div key={inv.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
                     <Mail size={15} color={etat === "expiree" ? "var(--danger)" : "var(--muted)"} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                       <div style={{ color: "var(--ink)", fontSize: 14, overflowWrap: "anywhere" }}>{inv.email}</div>
                       <div style={{ color: "var(--muted)", fontSize: 12 }}>
                         Invitation envoyée · {ROLE_LABEL[inv.role]}

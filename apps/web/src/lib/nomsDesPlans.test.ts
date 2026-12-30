@@ -44,7 +44,8 @@ const ECRANS = [
   "dashboard/DashboardClient.tsx",
   "dashboard/profile/page.tsx",
   "dashboard/qr-codes/QRStudioZero.tsx",
-  "dashboard/settings/page.tsx",
+  // Paramètres ne nomme plus la formule lui-même (30 déc.) : le bloc Facturation
+  // partagé la lit (components/GestionAbonnement, gardé par listesDuTableauDeBord).
   "dashboard/domains/MultiBrandDomainsPanel.tsx",
 ]
 const EN_DUR = [

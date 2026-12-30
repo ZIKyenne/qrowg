@@ -59,7 +59,8 @@ describe("Équipe, Profil, Paramètres", () => {
   })
   it("Paramètres : nom du plan depuis lib/plans", () => {
     const s = lire("settings/page.tsx")
-    expect(s).toContain("{getPlan(profile?.plan).label}")
+    // 30 déc. : la formule ne s'écrit plus deux fois (compte + facturation) — seul le bloc Facturation la nomme.
+    expect(s).not.toContain("Formule actuelle")
     // Le bloc Facturation est partagé depuis l'audit A1 : il lit le plan par getPlan (lib/gestionAbonnement).
     expect(s).toContain("<GestionAbonnement")
     expect(lire("../../components/GestionAbonnement.tsx")).toContain("Plan {etat.plan.label}</p>")

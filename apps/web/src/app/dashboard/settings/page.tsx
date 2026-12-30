@@ -3,7 +3,6 @@
 import { Reglage } from "@/components/ui/Reglage"
 import { refusDuMotDePasse, LONGUEUR_MIN } from "@/lib/motDePasseAcceptable"
 import { useEcartAvecLEnregistre } from "@/lib/useTravailNonEnregistre"
-import { getPlan } from "@/lib/plans"
 import GestionAbonnement from "@/components/GestionAbonnement"
 import { consequencesDuCompte, avertissementsDuCompte, type CeQuiDisparaitDuCompte } from "@/lib/suppressionDeCompte"
 import { lireCeQuiDisparait } from "./ceQuiDisparaitDuCompte"
@@ -263,10 +262,10 @@ export default function SettingsPage() {
       {/* Particules dorées en fond (comble le vide, comme la landing) */}
 
       <div style={{ maxWidth: 680, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <PageHeader title="Paramètres" gap={28} sub="Gérez votre compte et vos préférences." />
+        <PageHeader title="Paramètres" gap={28} />
 
         {/* Compte */}
-        <Section title="Informations du compte" subtitle="Votre adresse e-mail et votre formule" icon={<Shield size={16} />}>
+        <Section title="Informations du compte" subtitle="Votre adresse de connexion" icon={<Shield size={16} />}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
               <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>E-mail</label>
@@ -275,17 +274,6 @@ export default function SettingsPage() {
                 <span style={{ marginLeft: "auto", color: "var(--success)", fontSize:11.5, background: "rgba(57,255,143,0.1)", border: "1px solid rgba(57,255,143,0.2)", borderRadius: 6, padding: "2px 7px" }}>Vérifié</span>
               </div>
               <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>L'e-mail ne peut pas être modifié pour des raisons de sécurité.</p>
-            </div>
-            <div>
-              <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>Formule actuelle</label>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ background: "color-mix(in srgb, var(--accent) 7%, transparent)", border:"1px solid var(--line-strong)", borderRadius: 8, padding: "6px 14px", color: G, fontSize: 13, fontWeight: 700 }}>
-                  {getPlan(profile?.plan).label}
-                </span>
-                {profile?.plan !== "business" && (
-                  <a href="/upgrade" style={{ color: G, fontSize: 12, textDecoration: "none", opacity: 0.8 }}>Changer de formule</a>
-                )}
-              </div>
             </div>
           </div>
         </Section>
