@@ -122,7 +122,7 @@ export function FeaturesSection() {
                   width: 36, height: 36, borderRadius: 12, flexShrink: 0,
                   background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)",
                   display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20,
-                }} aria-hidden><Icone nom={f.icon} taille={18} couleur="var(--accent)" /></div>
+                }} aria-hidden><Icone nom={f.icon} taille={18} couleur="rgba(245,240,232,0.72)" /></div>
                 {/* L'étiquette « ÉDITEUR SIMPLE » a été retirée au lot v189 : elle
                     répétait le titre juste en dessous (« Créez votre page sans rien
                     coder »). Deux titres par carte, six fois de suite, c'est ce qui

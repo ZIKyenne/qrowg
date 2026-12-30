@@ -45,9 +45,9 @@ function AnalyticsMockup() {
   return (
     <div style={{
       background: "var(--surface)",
-      border: "1px solid rgba(201,168,76,0.18)",
+      border: "1px solid rgba(255,255,255,0.1)",
       borderRadius: 20, overflow: "hidden",
-      boxShadow: "0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.08)",
+      boxShadow: "0 24px 80px rgba(0,0,0,0.5)",
     }}>
       {/* Top bar */}
       <div style={{
@@ -60,11 +60,11 @@ function AnalyticsMockup() {
           <span style={{ color:"#C8C2B6", fontSize:13, fontWeight:600 }}>Statistiques</span>
         </div>
         <div style={{
-          background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.28)",
+          background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.14)",
           borderRadius: 6, padding: "3px 10px",
           display: "flex", alignItems: "center", gap: 5,
         }} title="Données de démonstration — pas vos chiffres réels">
-          <span style={{ color:"#C9A84C", fontSize: 13, fontWeight:600 }}>Exemple</span>
+          <span style={{ color:"#C8C2B6", fontSize: 13, fontWeight:600 }}>Exemple</span>
         </div>
       </div>
 

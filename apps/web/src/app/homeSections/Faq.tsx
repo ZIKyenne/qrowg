@@ -26,7 +26,7 @@ export function FAQSection() {
         .faq-btn:focus-visible{ outline:2px solid rgba(201,168,76,0.5); outline-offset:4px; border-radius:4px; }
         .faq-more{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px;
           margin-top:8px; background:none; border:none; border-bottom:1px solid rgba(255,255,255,0.06);
-          color:#C9A84C; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:12px 0; }
+          color:#C8C2B6; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:12px 0; }
         .faq-more:hover{ color:#F5F0E8; }
         .faq-more:focus-visible{ outline:2px solid rgba(201,168,76,0.5); outline-offset:4px; border-radius:4px; }
         .faq-btn:hover .fq{ color:#F5F0E8 !important; }
