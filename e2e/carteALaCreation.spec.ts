@@ -41,7 +41,7 @@ test("sans rien coller : le modèle est créé exactement comme avant", async ({
 
 test("un modèle sans carte ne propose pas de coller une carte", async ({ page }) => {
   await page.goto("/creer?metier=Freelance")
-  await carteDuModele(page, "Freelance").getByRole("button", { name: "Utiliser" }).first().click()
+  await carteDuModele(page, "Indépendant").getByRole("button", { name: "Utiliser" }).first().click()
   await expect(page.getByRole("dialog")).toBeVisible()
   await expect(page.getByRole("button", { name: "Vous avez déjà une carte ? Collez-la" })).toHaveCount(0)
 })

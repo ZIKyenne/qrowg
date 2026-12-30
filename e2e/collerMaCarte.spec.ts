@@ -21,7 +21,7 @@ Café gourmand
 
 test("coller, voir l'aperçu, renommer une section, ajouter", async ({ page }, info) => {
   await page.goto("/e2e-harness/coller-carte")
-  await expect(page.getByRole("heading", { level: 1, name: "Coller ma carte" })).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1, name: "Importer une carte" })).toBeVisible()
   const ajouter = page.getByRole("button", { name: /^Ajouter cette carte à ma page/ })
   await expect(ajouter).toBeDisabled()
 
