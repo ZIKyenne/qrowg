@@ -76,11 +76,9 @@ const BLOCK_TYPE_ICON: Record<string, ReactNode> = {
   video:          <Play size={13} />,
 }
 
-const CLICK_COLORS = [
-  "var(--accent)", "var(--success)", "#7B61FF", "var(--danger)",
-  "#4ECDC4", "#FFE66D", "#F97316", "#E1306C",
-  "#26A5E4", "#A78BFA",
-]
+// v1403 : une seule couleur de données — dix couleurs pour dix liens faisaient un arc-en-ciel
+// qui ne codait rien (le rang est déjà écrit).
+const CLICK_COLORS = ["var(--accent)"]
 
 const G = "var(--accent)"
 const MUTED = "var(--muted)"
@@ -106,7 +104,7 @@ function CustomTooltip({ active, payload }: any) {
         {d.label}
       </p>
       <p style={{ color: G, fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>{d.clicks} clics</p>
-      <p style={{ color: "var(--success)", fontSize: 11, margin: 0 }}>Part de clics : {d.ctr == null ? "—" : `${d.ctr}\u00a0%`}</p>
+      <p style={{ color: "var(--muted)", fontSize: 11, margin: 0 }}>Part de clics : {d.ctr == null ? "—" : `${d.ctr}\u00a0%`}</p>
     </div>
   )
 }
@@ -291,7 +289,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
               style={{ display: "grid", gridTemplateColumns: "28px 1fr 90px 80px 80px 120px", gap: 8, alignItems: "center", padding: "10px 8px", background: i % 2 === 0 ? SURFACE : "transparent", borderRadius: 8, marginTop: 3 }}>
 
               {/* Rang */}
-              <span style={{ color: i < 3 ? G : MUTED, fontSize: 12, fontWeight: 700, textAlign: "center" }}>
+              <span style={{ color: MUTED, fontSize: 12, fontWeight: 600, textAlign: "center" }}>
                 {`#${i + 1}`}
               </span>
 
@@ -316,7 +314,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
               <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clicks.toLocaleString()}</span>
 
               {/* CTR — « — » quand aucune vue pistée (jamais un pourcentage inventé) */}
-              <span title={row.ctr == null ? "Taux non calculable : aucune vue de page mesurée" : undefined} style={{ color: row.ctr == null ? MUTED : row.ctr >= 10 ? "var(--success)" : row.ctr >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
+              <span title={row.ctr == null ? "Taux non calculable : aucune vue de page mesurée" : undefined} style={{ color: row.ctr == null ? MUTED : "var(--ink)", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
                 {row.ctr == null ? "—" : `${row.ctr}\u00a0%`}
               </span>
 

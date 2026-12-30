@@ -29,9 +29,9 @@ export default function ScrollDepthPanel({ funnel }: Props) {
           {funnel.map((s, i) => (
             <div key={s.depth}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
-                <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>{s.depth} de la page</span>
+                <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>{s.depth.replace("%", "\u00a0%")} de la page</span>
                 <span style={{ color: MUTED, fontSize: 12 }}>
-                  <span style={{ color: GOLD, fontWeight: 700 }}>{s.pct}&nbsp;%</span> · {s.count} visite{s.count > 1 ? "s" : ""}
+                  <span style={{ color: "var(--ink)", fontWeight: 600 }}>{s.pct}&nbsp;%</span> · {s.count} visite{s.count > 1 ? "s" : ""}
                 </span>
               </div>
               <div style={{ height: 10, background: "rgba(255,255,255,0.05)", borderRadius: 6, overflow: "hidden" }}>
@@ -42,8 +42,8 @@ export default function ScrollDepthPanel({ funnel }: Props) {
           {(() => {
             const drop = base > 0 ? Math.round((1 - (funnel[3]?.count || 0) / base) * 100) : 0
             return drop >= 40 ? (
-              <p style={{ color: "var(--warning)", fontSize: 11.5, margin: "4px 0 0", lineHeight: 1.5 }}>
-<AlignLeft size={12} style={{ verticalAlign: "-1px", marginRight: 4, opacity: .8 }} />{drop}% des visiteurs n&apos;atteignent pas le bas de page — placez vos blocs importants (CTA, contact) plus haut.
+              <p style={{ color: "var(--ink)", fontSize: 13, margin: "4px 0 0", lineHeight: 1.5 }}>
+{drop}&nbsp;% des visiteurs n&apos;atteignent pas le bas de la page : placez vos blocs importants (bouton d&apos;action, contact) plus haut.
               </p>
             ) : null
           })()}

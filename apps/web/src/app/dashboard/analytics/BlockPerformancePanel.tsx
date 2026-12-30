@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, type ReactNode } from "react"
 import { libelleDeBloc } from "@/lib/libelleDeBloc"
 import {
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
+  Tooltip, ResponsiveContainer,
 } from "recharts"
 import { Layers, MousePointerClick, Eye, TrendingUp, Share2, MessageCircle, Package, Calendar, Mail, Play, MapPin, Camera, Images, User, FileText, Star, BarChart2, Type, AlignLeft, MoveVertical, Minus } from "lucide-react"
 import { buildBlockImpressions, buildBlockDwell, type PageEvent } from "./analyticsAgg"
@@ -64,7 +64,7 @@ function Tip({ active, payload, label }: any) {
   const cfg = getCfg(label)
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "10px 14px" }}>
-      <p style={{ color: cfg.color, fontWeight: 700, fontSize: 12, margin: "0 0 6px" }}>
+      <p style={{ color: "var(--ink)", fontWeight: 700, fontSize: 12, margin: "0 0 6px" }}>
         {cfg.icon} {cfg.label}
       </p>
       {payload.map((p: any, i: number) => (
@@ -185,8 +185,8 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
             {interactCount} blocs interactifs
-            {best && <span> · Top : <span style={{ color: best.cfg.color, fontWeight: 600 }}>{best.cfg.icon} {best.cfg.label}</span>{best.realCtr != null && <span> ({best.realCtr} % des personnes qui l'ont vu ont cliqué)</span>}</span>}
-            {mostRead?.dwellAvg != null && <span> · Le plus lu : <span style={{ color: mostRead.cfg.color, fontWeight: 600 }}>{mostRead.cfg.icon} {mostRead.cfg.label}</span> ({mostRead.dwellAvg}s)</span>}
+            {best && <span> · Top : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{best.cfg.label}</span>{best.realCtr != null && <span> ({Math.round(best.realCtr)}&nbsp;% de ceux qui l&apos;ont vu ont cliqué)</span>}</span>}
+            {mostRead?.dwellAvg != null && <span> · Le plus lu : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{mostRead.cfg.label}</span> ({mostRead.dwellAvg}s)</span>}
           </p>
         </div>
 
@@ -227,7 +227,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
           { icon: <MousePointerClick size={13} color={MUTED} />,   label: "Clics",    value: totalClicks.toLocaleString() },
           { icon: <Eye size={13} color={MUTED} />,           label: "Vues",            value: fViews.length.toLocaleString() },
           { icon: <Layers size={13} color={MUTED} />,        label: "Blocs cliquables",     value: String(interactCount) },
-          { icon: <TrendingUp size={13} color={MUTED} />,    label: "Vues avec un clic",      value: totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) + "%" : "—" },
+          { icon: <TrendingUp size={13} color={MUTED} />,    label: "Vues avec un clic",      value: totalViews > 0 ? Math.round((totalClicks / totalViews) * 100) + "\u00a0%" : "—" },
         ].map((k, i) => (
           <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 8 }}>
             {k.icon}
@@ -247,29 +247,10 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
         </div>
       ) : mode === "ranking" ? (
         <div>
-          {/* Graphique barres */}
-          <div style={{ height: Math.min(sorted.length, 8) * 44 + 20, marginBottom: 20 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={sorted.slice(0, 8).map(s => ({ name: s.type, Clics: s.clics }))}
-                layout="vertical"
-                margin={{ top: 0, right: 32, bottom: 0, left: 82 }}>
-                <XAxis type="number" tick={{ fill: MUTED, fontSize: 11.5 }} axisLine={false} tickLine={false} />
-                <YAxis type="category" dataKey="name" width={80}
-                  tickFormatter={n => getCfg(n).label}
-                  tick={{ fill: "var(--ink)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip content={<Tip />} cursor={{ fill: "color-mix(in srgb, var(--accent) 5%, transparent)" }} />
-                <Bar dataKey="Clics" radius={[0, 6, 6, 0]}>
-                  {sorted.slice(0, 8).map((s, i) => (
-                    <Cell key={i} fill={s.cfg.color} fillOpacity={0.82} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
+          {/* v1403 : le graphique en barres qui précédait répétait ce tableau (mêmes blocs, mêmes clics,
+              ses propres barres) — et restait vide tant que l'animation n'avait pas joué. */}
           {/* Tableau */}
-          <div style={{ borderTop: "1px solid var(--line)", paddingTop: 14 }}>
+          <div>
             <div className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, padding: "0 8px 8px", borderBottom: "1px solid var(--line)" }}>
               {["#", "Bloc", "Sur la page", "Clics", "Taux", ""].map((h, i) => (
                 <span key={i} className={i === 2 || i === 5 ? "az-cache" : undefined} style={{ color: MUTED, fontSize: 13, fontWeight: 700 }}>{h}</span>
@@ -277,21 +258,21 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
             </div>
             {sorted.slice(0, 8).map((row, i) => (
               <div key={row.type} className="az-ligne" style={{ display: "grid", gridTemplateColumns: "28px 1fr 60px 70px 70px 110px", gap: 8, alignItems: "center", padding: "9px 8px", background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent", borderRadius: 8, marginTop: 2 }}>
-                <span style={{ color: i < 3 ? G : MUTED, fontSize: 11, fontWeight: 700, textAlign: "center" }}>
+                <span style={{ color: MUTED, fontSize: 11, fontWeight: 600, textAlign: "center" }}>
                   {"#" + (i + 1)}
                 </span>
                 <div style={{ display: "flex", alignItems: "center", gap: 7, overflow: "hidden" }}>
-                  <span style={{ flexShrink: 0, display: "inline-flex", color: row.cfg.color }}>{row.cfg.icon}</span>
+                  <span style={{ flexShrink: 0, display: "inline-flex", color: MUTED }}>{row.cfg.icon}</span>
                   <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.cfg.label}</span>
                 </div>
                 <span className="az-cache" style={{ color: MUTED, fontSize: 11 }}>{row.count > 1 ? `${row.count} fois` : "1 fois"}</span>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>{row.clics}</span>
                 <span title={row.ctrIsReal ? "Part réelle : clics ÷ fois où le bloc a été vu" : "Estimation : clics ÷ vues de page (pas encore d'impressions mesurées)"}
-                  style={{ color: (row.effCtr ?? 0) >= 10 ? "var(--success)" : (row.effCtr ?? 0) >= 5 ? G : MUTED, fontSize: 12, fontWeight: 600 }}>
-                  {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${row.effCtr}\u00a0%`}
+                  style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+                  {row.effCtr == null ? "—" : `${row.ctrIsReal ? "" : "~"}${Math.round(row.effCtr)}\u00a0%`}
                 </span>
                 <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
-                  <div style={{ height: "100%", width: (row.clics / maxClics * 100) + "%", background: row.cfg.color, borderRadius: 3, opacity: 0.75, transition: "width 0.6s" }} />
+                  <div style={{ height: "100%", width: (row.clics / maxClics * 100) + "%", background: G, borderRadius: 3, opacity: 0.75, transition: "width 0.6s" }} />
                 </div>
               </div>
             ))}
