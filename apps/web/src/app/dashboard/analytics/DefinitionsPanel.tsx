@@ -14,6 +14,7 @@
 // `lib/ceQueMesureLeProduit`, la même source que la vitrine. Les chiffres et les
 // mots qui les expliquent ne peuvent donc pas diverger.
 
+import { ChevronRight } from "lucide-react"
 import { COMPTEURS_ORDONNES, DIMENSIONS_MESUREES, NON_MESURE, limiteMesure } from "@/lib/ceQueMesureLeProduit"
 
 const MUTED = "var(--muted)"
@@ -34,7 +35,7 @@ export default function DefinitionsPanel() {
         <h2 id="definitions-titre" style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0, flex: 1 }}>
           Ce que ces chiffres veulent dire
         </h2>
-        <span aria-hidden="true" className="definitions-chevron" style={{ color: MUTED, fontSize: 18, lineHeight: 1 }}>›</span>
+        <ChevronRight size={17} aria-hidden="true" className="definitions-chevron" color={MUTED} />
       </summary>
       <p style={{ color: MUTED, fontSize: 13, margin: "10px 0 18px", lineHeight: 1.5 }}>
         {limiteMesure()}

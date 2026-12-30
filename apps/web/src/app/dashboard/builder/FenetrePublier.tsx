@@ -6,7 +6,7 @@
 // coupait en bas sur 700-768 px de haut), le rôle dialog, Échap et le piège de focus.
 import { Modal } from "@/components/ui/Modal"
 import { ButtonLink, Button } from "@/components/ui/Button"
-import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone, Download } from "lucide-react"
+import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone, Download , ChevronRight } from "lucide-react"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { printStudioUrl, type printHandoff } from "../print-studio/handoff"
 import { AlertesPublication } from "./AlertesPublication"
@@ -175,7 +175,7 @@ export function FenetrePublier({
                       <span style={{ display: "block", color: "var(--ink)", fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sg.label}</span>
                       <span style={{ display: "block", color: MUTED, fontSize: 11, lineHeight: 1.3 }}>{sg.why}</span>
                     </span>
-                    <span aria-hidden style={{ marginLeft: "auto", color: MUTED, fontSize: 13 }}>›</span>
+                    <ChevronRight size={15} aria-hidden color={MUTED} style={{ marginLeft: "auto", flexShrink: 0 }} />
                   </a>
                 ))}
               </div>

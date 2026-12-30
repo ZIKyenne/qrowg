@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import dynamic from "next/dynamic"
@@ -98,7 +99,7 @@ export function QRStudioLive() {
               ))}
             </div>
           </div>
-          <ButtonLink href="/generateur-qr-code" className="qrl-cta" variant="secondary" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Créer mon QR code</ButtonLink>
+          <ButtonLink href="/generateur-qr-code" className="qrl-cta" variant="secondary" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>Créer mon QR code</ButtonLink>
         </div>
 
         {/* Aperçu live — au téléphone, en premier : on voit ce que les réglages changent (v988). */}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check } from "lucide-react"
+import { Check , ArrowRight } from "lucide-react"
 import { Icone } from "@/components/ui/Icone"
 import Link from "next/link"
 import dynamic from "next/dynamic"
@@ -271,7 +271,7 @@ export default function HomeClient() {
                   qui pulse attire l'œil sans rien dire ; il signale qu'on cherche
                   le clic, pas qu'on a quelque chose à montrer. Les deux prennent
                   maintenant la primitive du produit (lot v181). */}
-              <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
+              <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>
                 Composer ma page
               </ButtonLink>
               <ButtonLink href="/examples" variant="secondary" size="lg" className="cta-souple">
@@ -389,7 +389,7 @@ export default function HomeClient() {
               Partez d'un modèle de votre métier, ajoutez votre carte et vos horaires, imprimez le QR.
             </p>
 
-            <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page</ButtonLink>
+            <ButtonLink href="/creer" size="lg" className="cta-souple" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>Composer ma page</ButtonLink>
 
             <p style={{
               color:"var(--texte-discret)", fontSize:13,
@@ -510,7 +510,7 @@ export default function HomeClient() {
           hors du parcours ET hors de l'arbre d'accessibilité — et c'est
           exactement ce qu'il veut dire : ce sous-arbre n'est pas actif. */}
       <div className={`m-sticky-cta${showSticky ? " show" : ""}`} aria-hidden={!showSticky} inert={!showSticky}>
-        <ButtonLink href="/creer" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Composer ma page</ButtonLink>
+        <ButtonLink href="/creer" fullWidth rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>Composer ma page</ButtonLink>
       </div>
     </div>
   )

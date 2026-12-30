@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import { useInView } from "../homeUi"
@@ -307,7 +308,7 @@ export function TemplatesSection() {
         textAlign: "center", marginTop: 40,
         opacity: visible ? 1 : 0, transition: "opacity 0.6s ease 0.65s",
       }}>
-        <ButtonLink href="/creer" variant="secondary" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>Choisir un modèle</ButtonLink>
+        <ButtonLink href="/creer" variant="secondary" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>Choisir un modèle</ButtonLink>
       </div>
     </section>
   )

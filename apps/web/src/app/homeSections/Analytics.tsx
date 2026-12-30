@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import { useInView } from "../homeUi"
 import { ButtonLink } from "@/components/ui/Button"
 import { Icone } from "@/components/ui/Icone"
@@ -234,7 +235,7 @@ export function AnalyticsSection() {
               Scans et vues par jour, par appareil, par source et par page.
             </p>
 
-            <ButtonLink href="/creer" variant="secondary" className="cta-souple" rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>
+            <ButtonLink href="/creer" variant="secondary" className="cta-souple" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>
               Composer ma page
             </ButtonLink>
           </div>

@@ -13,7 +13,7 @@
 import { useDialogue } from "@/components/ui/useDialogue"
 import { Button } from "@/components/ui/Button"
 import { useCallback, useState } from "react"
-import { Check, Copy, ExternalLink, Download } from "lucide-react"
+import { Check, Copy, ExternalLink, Download , ChevronRight } from "lucide-react"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { etapes, adresseLisible } from "./firstPublish"
 import { InviteInstallation } from "@/components/mobile/InviteInstallation"
@@ -99,7 +99,7 @@ export default function PublishedScreen({
                   <span style={{ display: "block", color: INK, fontSize: 12.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
                   <span style={{ display: "block", color: MUT, fontSize: 11.5, lineHeight: 1.35 }}>{s.why}</span>
                 </span>
-                <span aria-hidden style={{ color: MUT, fontSize: 14 }}>›</span>
+                <ChevronRight size={15} aria-hidden color={MUT} style={{ flexShrink: 0 }} />
               </a>
             ))}
           </div>

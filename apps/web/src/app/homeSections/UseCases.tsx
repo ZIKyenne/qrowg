@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import { useInView } from "../homeUi"
@@ -247,7 +248,7 @@ export function UseCasesSection() {
 
             <div style={{ height: 1, marginBottom: 16, background: "var(--line)" }} />
 
-            <ButtonLink href={MODELE_DU_CAS[uc.id] ? creerUrlModele(MODELE_DU_CAS[uc.id], uc.label) : creerUrl(USAGE_DU_CAS[uc.id])} size="sm" variant="secondary" fullWidth rightIcon={<span aria-hidden="true" className="da-ic da-ic-arrow">→</span>}>{uc.cta}</ButtonLink>
+            <ButtonLink href={MODELE_DU_CAS[uc.id] ? creerUrlModele(MODELE_DU_CAS[uc.id], uc.label) : creerUrl(USAGE_DU_CAS[uc.id])} size="sm" variant="secondary" fullWidth rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>{uc.cta}</ButtonLink>
           </div>
 
           {/* Grille de blocs droite */}

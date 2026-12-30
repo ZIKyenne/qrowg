@@ -13,6 +13,7 @@
  * l'éditeur sont gérés PAR LE LAYOUT.
  */
 
+import { ChevronRight } from "lucide-react"
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MobileSheet } from "@/components/mobile/MobileSheet"
@@ -204,7 +205,7 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
                         <span style={{ color: MUTED, fontSize: 12, lineHeight: 1.35 }}>{it.sub}</span>
                       </span>
                       {badge && <span style={{ minWidth: 22, height: 22, padding: '0 7px', borderRadius: 12, background: 'var(--danger)', color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{unread > 99 ? '99+' : unread}</span>}
-                      <span aria-hidden style={{ color: MUTED, fontSize: 18, flexShrink: 0 }}>›</span>
+                      <ChevronRight size={18} aria-hidden color={MUTED} style={{ flexShrink: 0 }} />
                     </Link>
                   )
                 })}
