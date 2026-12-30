@@ -256,7 +256,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                 style={{ width:"100%", background:"var(--surface)", border:`1px solid ${fTo ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", boxSizing:"border-box" as const, transition:"border-color 0.15s" }}/>}</Reglage>
               {fTo && (
                 <p style={{ color:MUTED, fontSize:11.5, margin:"5px 0 0" }}>
-                  ↳ <code style={{ color:"var(--ink)" }}>{fTo}</code>
+                  Destination : <code style={{ color:"var(--ink)" }}>{fTo}</code>
                 </p>
               )}
             </div>

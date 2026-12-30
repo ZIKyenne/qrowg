@@ -31,7 +31,7 @@ const STEPS: Step[] = [
     zone: "library",
     title: "Ajoutez des blocs",
     body: "Choisissez un bloc, il s'ajoute à votre page. Les plus utiles sont proposés en premier ; vous pouvez aussi chercher un bloc précis ou parcourir les catégories.",
-    hintD: "← à gauche",
+    hintD: "à gauche",
   },
   {
     zone: "panel",
@@ -43,7 +43,7 @@ const STEPS: Step[] = [
     zone: "topbar",
     title: "Déplacez, annulez, prévisualisez",
     body: "Glissez un bloc pour le déplacer. Tout est enregistré au fur et à mesure, et une erreur s'annule. « Aperçu » montre la page telle que la verront vos visiteurs.",
-    hintD: "↑ en haut",
+    hintD: "en haut",
   },
   {
     zone: "theme",
@@ -55,7 +55,7 @@ const STEPS: Step[] = [
     zone: "publish",
     title: "Publiez quand vous voulez",
     body: "« Publier », et la page est en ligne. Votre QR code, lui, ne change jamais : vous pouvez modifier et republier autant de fois que vous voulez, sans réimprimer.",
-    hintD: "↑ en haut à droite",
+    hintD: "en haut à droite",
   },
 ]
 

@@ -6,7 +6,8 @@ import { ButtonLink, Button } from "@/components/ui/Button"
 import { Reglage } from "@/components/ui/Reglage"
 import Vignette from "@/components/Vignette"
 import { useState, useRef } from "react"
-import { Camera, Check, ChevronDown, ChevronUp, Plus, Trash2, Copy, X, ExternalLink } from "lucide-react"
+import { zoneDeTouche } from "@/lib/cibleTactile"
+import { Camera, Check, ChevronDown, ChevronUp, Play, Plus, Trash2, Copy, X, ExternalLink } from "lucide-react"
 import { BLOCK_CATEGORIES, PRESET_CATEGORIES, SOCIAL_NETWORKS, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, AVAILABILITY_STATUSES, availabilityStatus, profileBadgeStyle, productBadgeStyle, priceDiscount, countdownParts, stockStatus, paymentBrand, paymentLink, starRow, openStatus, DAY_KEYS, mapEmbedUrl, calendarLinks, spotifyEmbedUrl, youtubeId, docTypeMeta, docActionLabel, announcementMeta, optionLabel, blockDecoration, BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS, BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS, ctaButtonStyle, CTA_ANIM_CSS, stickyActionHref, GOOGLE_FONTS, hexToRgb, rgbToHsl, contrastRatio, wcagLevel, avatarShapeStyle, avatarDecoStyle, avatarBgStyle, bannerBackgroundStyle, bannerHeight, bannerImageStyle, bannerTitleStyle, bannerOverlayLayers, bannerFrame, BANNER_ANIM_CSS, motifDeFond, type Block, type BlockContent, type PageTheme } from "./types"
 import { ANCIENS_NOMS_THEMES } from "./anciensNomsThemes"
 import { BLOCK_HINTS, PRESET_THEMES, IDENTITY_PRESETS, ACTION_PRESETS, COMMERCE_PRESETS, MEDIA_PRESETS, INFO_PRESETS, BLOCK_STYLE_PRESETS } from "./editorPresets"
@@ -216,9 +217,9 @@ Tiramisu;6,50€;Fait maison`
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {imgs.map((img, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Monter" style={{ background: "none", border: "none", cursor: i === 0 ? "default" : "pointer", color: i === 0 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▲</button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === imgs.length - 1} title="Descendre" style={{ background: "none", border: "none", cursor: i === imgs.length - 1 ? "default" : "pointer", color: i === imgs.length - 1 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▼</button>
+                <span style={{ display: "flex" }}>
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Monter" aria-label="Monter" style={{ ...zoneDeTouche(), cursor: (i === 0) ? "default" : "pointer", color: (i === 0) ? "rgba(255,255,255,0.15)" : M }}><ChevronUp size={14} aria-hidden /></button>
+                  <button type="button" onClick={() => move(i, 1)} disabled={i === imgs.length - 1} title="Descendre" aria-label="Descendre" style={{ ...zoneDeTouche(), cursor: (i === imgs.length - 1) ? "default" : "pointer", color: (i === imgs.length - 1) ? "rgba(255,255,255,0.15)" : M }}><ChevronDown size={14} aria-hidden /></button>
                 </span>
                 <Vignette src={img} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
                 <span style={{ flex: 1, color: M, fontSize: 11 }}>Image {i + 1}</span>
@@ -260,9 +261,9 @@ Tiramisu;6,50€;Fait maison`
           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
             {tags.map((t, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "6px 8px" }}>
-                <span style={{ display: "flex", flexDirection: "column", gap: 1 }}>
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Monter" style={{ background: "none", border: "none", cursor: i === 0 ? "default" : "pointer", color: i === 0 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▲</button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === tags.length - 1} title="Descendre" style={{ background: "none", border: "none", cursor: i === tags.length - 1 ? "default" : "pointer", color: i === tags.length - 1 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▼</button>
+                <span style={{ display: "flex" }}>
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Monter" aria-label="Monter" style={{ ...zoneDeTouche(), cursor: (i === 0) ? "default" : "pointer", color: (i === 0) ? "rgba(255,255,255,0.15)" : M }}><ChevronUp size={14} aria-hidden /></button>
+                  <button type="button" onClick={() => move(i, 1)} disabled={i === tags.length - 1} title="Descendre" aria-label="Descendre" style={{ ...zoneDeTouche(), cursor: (i === tags.length - 1) ? "default" : "pointer", color: (i === tags.length - 1) ? "rgba(255,255,255,0.15)" : M }}><ChevronDown size={14} aria-hidden /></button>
                 </span>
                 <span style={{ flex: 1, color: TXT, fontSize: 13, fontWeight: 600 }}>{t}</span>
                 <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
@@ -2158,7 +2159,7 @@ Tiramisu;6,50€;Fait maison`
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                     <span style={{ color: MUTED, fontSize: 13 }}>Aperçu</span>
-                    <Button onClick={() => setIntroReplay(r => r + 1)} variant="secondary" size="sm">▶ Rejouer</Button>
+                    <Button onClick={() => setIntroReplay(r => r + 1)} variant="secondary" size="sm" leftIcon={<Play size={14} aria-hidden />}>Rejouer</Button>
                   </div>
                   <div ref={introPreviewRef} style={{ position: "relative", width: "100%", height: 300, borderRadius: 14, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", background: theme.bg }}>
                     {/* Faux contenu de page derrière — pour juger la transition de révélation. */}

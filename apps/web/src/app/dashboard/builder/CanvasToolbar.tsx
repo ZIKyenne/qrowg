@@ -3,7 +3,7 @@
 // A11y : boutons nommés, aria-pressed, valeur de zoom annoncée (aria-live).
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
-import { Eye, Maximize2, Minimize2 } from "lucide-react"
+import { Eye, Maximize2, Minimize2, RotateCw } from "lucide-react"
 import type { CanvasDevice, CanvasOrientation, CanvasMode } from "./builderCanvas"
 import { DEVICE_LABEL, zoomPercent } from "./builderCanvas"
 import { BUILDER_UI } from "./builderUi"
@@ -65,7 +65,7 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
       {p.showOrientation && (
         <button type="button" data-testid="orientation" aria-label={`Orientation : ${p.orientation === "portrait" ? "portrait" : "paysage"} (basculer)`}
           title="Pivoter (portrait/paysage)" onClick={p.onToggleOrientation} style={ctrl(p.mobile)}>
-          <span aria-hidden="true">{p.orientation === "portrait" ? "⤢" : "⤡"}</span>
+          <RotateCw size={15} aria-hidden />
         </button>
       )}
 
