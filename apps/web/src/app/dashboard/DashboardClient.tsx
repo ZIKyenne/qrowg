@@ -17,14 +17,14 @@ import RecentLeadsCard from "./RecentLeadsCard"
 import { SOUS_TITRE_PARAMETRES } from "@/components/MobileNav"
 import { useToast } from "@/components/Toast"
 import { APPAREILS_HUMAINS } from "@/lib/robots"
-import { PAGES_LISTE, PAGES_MESUREES, LIGNES_AGREGEES } from "@/lib/perimetreDeMesure"
+import { PAGES_LISTE, PAGES_MESUREES } from "@/lib/perimetreDeMesure"
 import { SupprimerLaPage } from "./SupprimerLaPage"
 import AbonnementActive from "@/components/AbonnementActive"
 import AvisAbonnement from "@/components/AvisAbonnement"
 import { erreurLisible } from "@/lib/erreurLisible"
 import { prochaineEtape } from "./prochaineEtape"
 import { raisonDeProposer, accrocheOffre, avantagesEnPlus } from "./offreUtile"
-import { debutDuMois, debutDuJour, debutDuJourIlYA, serieDeJours, jourDuCommerce, heureDuCommerce } from "@/lib/jourDuCommerce"
+import { debutDuMois, debutDuJour, heureDuCommerce } from "@/lib/jourDuCommerce"
 import { ActionSheet } from "@/components/mobile/ActionSheet"
 import { InvitationAccueil } from "@/components/mobile/InviteInstallation"
 import {
@@ -44,7 +44,6 @@ type DashProps = {
   /** Scans du mois en cours (même période que les vues). */
   initialMonthScans?: number
   initialTodayViews?: number
-  initialWeekViews?: number[]
   // Les DEUX comptes exacts. `undefined` = le serveur n'a rien passé (banc
   // d'essai, ancien appel) : on retombe alors sur la longueur de la liste, et
   // seulement si elle est plus courte que son plafond (comptesDuTableauDeBord).
@@ -63,7 +62,7 @@ export function prenomDe(nom: string | null | undefined): string {
 }
 
 export default function DashboardClient({
-  initialProfile = null, initialPages = [], initialMonthViews = 0, initialMonthScans = 0, initialTodayViews = 0, initialWeekViews = [],
+  initialProfile = null, initialPages = [], initialMonthViews = 0, initialMonthScans = 0, initialTodayViews = 0,
   initialPagesTotal = null, initialPubliees = null,
 }: DashProps = {}) {
   const isMobile = useIsMobile(620)
@@ -77,7 +76,6 @@ export default function DashboardClient({
   const [monthViews, setMonthViews] = useState(initialMonthViews) // vues du mois en cours
   const [monthScans, setMonthScans] = useState(initialMonthScans) // scans du mois en cours
   const [todayViews, setTodayViews] = useState(initialTodayViews) // vues aujourd'hui (vie du dashboard)
-  const [weekViews, setWeekViews] = useState<number[]>(initialWeekViews) // 7 derniers jours (mini-sparkline)
   // Les deux compteurs exacts, distincts de la liste affichée : `null` veut dire
   // « pas encore lu », et s'écrit « — » plutôt que « 0 ».
   const [pagesTotalBrut, setPagesTotalBrut] = useState<number | null>(initialPagesTotal)
@@ -116,28 +114,15 @@ export default function DashboardClient({
       // « ce mois-ci » ne veut pas dire la même chose des deux côtés (lot v108).
       const monthStart = debutDuMois()
       const todayStart = debutDuJour()
-      const weekStart  = debutDuJourIlYA(6)
-      const [{ count: mCount }, { count: tCount }, { data: wRows }, { count: sCount }] = await Promise.all([
+      const [{ count: mCount }, { count: tCount }, { count: sCount }] = await Promise.all([
         supabase.from("page_views").select("id", { count: "exact", head: true }).in("page_id", ids).gte("viewed_at", monthStart).in("device", APPAREILS_HUMAINS),
         supabase.from("page_views").select("id", { count: "exact", head: true }).in("page_id", ids).gte("viewed_at", todayStart).in("device", APPAREILS_HUMAINS),
-        supabase.from("page_views").select("viewed_at").in("page_id", ids).gte("viewed_at", weekStart).in("device", APPAREILS_HUMAINS).order("viewed_at", { ascending: false }).limit(LIGNES_AGREGEES),
         supabase.from("scans").select("scanned_at", { count: "exact", head: true }).in("page_id", ids).gte("scanned_at", monthStart).in("device", APPAREILS_HUMAINS),
       ])
       setMonthViews(mCount ?? 0)
       setMonthScans(sCount ?? 0)
       setTodayViews(tCount ?? 0)
-      // Répartition sur 7 jours pour la mini-courbe
-      // Le rang se lit sur le JOUR, pas sur un écart de 24 h : les deux dimanches
-      // de changement d'heure durent 23 h et 25 h, et un pas fixe y décale toute
-      // la courbe (lot v108).
-      const jours = serieDeJours(7)
-      const buckets = Array(jours.length).fill(0)
-      for (const r of (wRows ?? [])) {
-        const idx = jours.indexOf(jourDuCommerce((r as any).viewed_at))
-        if (idx >= 0) buckets[idx]++
-      }
-      setWeekViews(buckets)
-    } else { setMonthViews(0); setMonthScans(0); setTodayViews(0); setWeekViews([]) }
+    } else { setMonthViews(0); setMonthScans(0); setTodayViews(0) }
     setLoading(false)
   }
 
@@ -193,7 +178,6 @@ export default function DashboardClient({
   const publishedCount = publiees ?? pages.filter(p => p.status === "published").length
   const totalScans = profile?.total_scans || 0
   const guide: null | "nopage" | "noscan" = pages.length === 0 ? "nopage" : totalScans === 0 ? "noscan" : null
-  const maxToday = Math.max(1, ...weekViews)
 
   if (loading) return (
     <div className="qd-page">
@@ -227,23 +211,14 @@ export default function DashboardClient({
           {
             icon: <BarChart2 size={15} strokeWidth={1.6} />, label: "Vues de vos pages",
             valeur: texteDeCompte(monthViews), precision: precisionDesVues(getPlan(profile?.plan).limits.views, monthViews),
-            spark: true,
           },
         ].map((s, i) => (
           <div key={i} className="qd-stat">
-            {/* minHeight = hauteur de la courbe des vues : sans elle, « 142 » tombait 2 px plus haut que « 507 ». */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 18 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                 <span style={{ color: MUTED, display: "flex", flexShrink: 0 }}>{s.icon}</span>
                 <span className="qd-stat-libelle" style={{ color: MUTED, fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.label}</span>
               </div>
-              {s.spark && !isMobile && weekViews.length === 7 && (
-                <div aria-hidden="true" title="7 derniers jours" style={{ display: "flex", alignItems: "flex-end", gap: 2, height: 18, flexShrink: 0 }}>
-                  {weekViews.map((v, j) => (
-                    <div key={j} style={{ width: 3, height: Math.max(2, Math.round((v / maxToday) * 18)), borderRadius: 2, background: j === 6 ? "var(--ink)" : "color-mix(in srgb, var(--ink) 28%, transparent)" }} />
-                  ))}
-                </div>
-              )}
             </div>
             <p className="qd-stat-nombre" style={{ color: "var(--qd-ink)", fontSize: 30, fontWeight: 600, margin: "10px 0 0", lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" }}>{s.valeur}</p>
             <p className="qd-stat-precision" style={{ color: MUTED, fontSize: 12, margin: "6px 0 0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.precision}</p>

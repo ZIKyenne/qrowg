@@ -55,18 +55,17 @@ describe("écrans calmés", () => {
     expect(l).toContain('className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize: 13, textDecoration: "none" }}><Phone size={13} />')
     expect(l).not.toContain('background: "var(--action-bg)"')
   })
-  it("Accueil : les chiffres sur une grille partagée, sparkline en couleur mélangée (plus de « var(--accent)55 » invalide)", () => {
+  it("Accueil : les chiffres sur une grille partagée, sans mini-courbe", () => {
     const d = lire("DashboardClient.tsx")
     // Trois chiffres depuis la refonte du 28 septembre, sur une seule surface
     // (`.qd-stats`) : « Publiées » et « Pages créées » disaient deux fois la même
     // chose, l'une en total, l'autre en sous-ensemble.
     expect(d).toContain('className="qd-stats"')
-    // 30 déc. (v1294) : la mini-courbe est neutre (encre mélangée), plus dorée.
-    expect(d).toContain('"color-mix(in srgb, var(--ink) 28%, transparent)"')
     expect(d).not.toContain('s.color + "55"')
     expect(d, "v857 : les domaines vivent dans Paramètres, plus sur l'accueil").not.toContain('label: "Domaines personnalisés"')
     expect(d).not.toContain("booster")
-    expect(d).toContain("{s.spark && !isMobile && weekViews.length === 7 && (")
+    // v1425 : plus de mini-courbe (7 jours sans légende à côté d'un total du mois).
+    expect(d).not.toContain("weekViews")
   })
   it("Domaines : un seul état vide, nom du plan depuis lib/plans, plus de « registrar »", () => {
     const m = lire("domains/MultiBrandDomainsPanel.tsx")

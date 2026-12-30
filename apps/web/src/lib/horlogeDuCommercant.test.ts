@@ -146,10 +146,10 @@ describe("les cinq endroits du relevé sont branchés", () => {
       .not.toContain("new Date(now.getFullYear(), now.getMonth(), 1)")
   })
 
-  it("et le tableau de bord range ses sept jours par JOUR, pas par pas de 24 h", () => {
+  it("et le tableau de bord ne compte jamais ses jours par pas de 24 h", () => {
+    // v1425 : la mini-courbe des 7 jours est retirée de l'accueil (sans légende, à
+    // côté d'un total du mois). La règle reste : jamais de jour à 86 400 000 ms.
     const bord = lire("app/dashboard/DashboardClient.tsx")
-    expect(bord).toContain("const jours = serieDeJours(7)")
-    expect(bord).toContain("jours.indexOf(jourDuCommerce((r as any).viewed_at))")
     expect(bord).not.toContain("/ 86400000")
   })
 

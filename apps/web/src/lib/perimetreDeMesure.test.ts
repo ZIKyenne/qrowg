@@ -188,7 +188,7 @@ describe("garde de classe : un périmètre annoncé est un périmètre lu", () =
       const src = lire(f)
       // `.eq("page_id", …)` vise UNE page nommée : ce n'est pas un périmètre.
       const lignes = src.split("\n").filter(l => /from\("(?:block_clicks|page_views)"\)/.test(l) && /\.in\("page_id",/.test(l))
-      expect(lignes.length, `${f} : aucune requête de comptage trouvée`).toBeGreaterThanOrEqual(3)
+      expect(lignes.length, `${f} : aucune requête de comptage trouvée`).toBeGreaterThanOrEqual(2)  // v1425 : mois + jour (la courbe des 7 jours est retirée)
       for (const l of lignes) expect(l, `${f} : un comptage lit un autre périmètre`).toContain('.in("page_id", ids)')
     }
   })
