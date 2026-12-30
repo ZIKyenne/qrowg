@@ -96,7 +96,7 @@ export default async function GeneratorPage() {
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, maxWidth: 640, marginInline: "auto" }}>
             {STEPS.map((s, i) => (
               <li key={i} style={{ display: "flex", gap: 14, alignItems: "center", ...cardCss, padding: "14px 18px" }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "rgba(201,168,76,0.12)", border: `1px solid ${BOR}`, color: G, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <span style={{ color: INK, fontSize: 15 }}>{s}</span>
               </li>
             ))}
@@ -112,7 +112,7 @@ export default async function GeneratorPage() {
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le contenu est encodé directement dans le QR. Gratuit, illimité, permanent, fonctionne hors ligne — mais la destination ne peut plus changer une fois imprimé.</p>
             </div>
             <div>
-              <p style={{ color: G, fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Dynamique (avec un compte)</p>
+              <p style={{ color: INK, fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Dynamique (avec un compte)</p>
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le QR pointe vers une adresse que vous pouvez <strong style={{ color: INK }}>modifier à tout moment sans réimprimer</strong>, avec le <strong style={{ color: INK }}>suivi des scans</strong>. Idéal pour un usage professionnel. Ouvrir un compte ne coûte rien, et en inclut {PLANS.free.limits.dyn}.</p>
             </div>
           </div>

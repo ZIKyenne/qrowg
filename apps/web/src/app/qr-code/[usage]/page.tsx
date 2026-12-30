@@ -129,7 +129,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <ol style={{ listStyle: "none", counterReset: "s", margin: 0, padding: 0, display: "grid", gap: 12, maxWidth: 620, marginInline: "auto" }}>
             {v.steps.map((s, i) => (
               <li key={i} style={{ counterIncrement: "s", display: "flex", gap: 14, alignItems: "center", ...card, padding: "14px 18px" }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "rgba(201,168,76,0.12)", border: `1px solid ${BOR}`, color: G, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <span style={{ color: INK, fontSize: 15 }}>{s}</span>
               </li>
             ))}
@@ -150,7 +150,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
                   <ul style={{ margin: "6px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                     {s.puces.map((b, j) => (
                       <li key={j} style={{ color: INK, fontSize: 15, lineHeight: 1.6, display: "flex", gap: 10 }}>
-                        <span style={{ color: G, flexShrink: 0 }}>—</span><span>{b}</span>
+                        <span style={{ color: MUT, flexShrink: 0 }}>—</span><span>{b}</span>
                       </li>
                     ))}
                   </ul>
