@@ -6,15 +6,19 @@
 // classée se lit d'un coup d'œil et tient aussi au téléphone. Toute répartition
 // « qui pèse combien » des statistiques passe par ici.
 
+import { partsArrondies } from "@/lib/partsArrondies"
+
 export type LigneClassee = { cle: string; nom: string; nombre: number }
 
 export function ListeClassee({ lignes, total }: { lignes: LigneClassee[]; total?: number }) {
   const somme = total ?? lignes.reduce((t, l) => t + l.nombre, 0)
   const triees = [...lignes].sort((a, b) => b.nombre - a.nombre)
+  // Arrondies ensemble : la somme des parts affichées tombe juste (v1421).
+  const parts = partsArrondies(triees.map(l => l.nombre), somme)
   return (
     <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-      {triees.map(l => {
-        const part = somme > 0 ? Math.round((l.nombre / somme) * 100) : 0
+      {triees.map((l, i) => {
+        const part = parts[i]
         return (
           <li key={l.cle}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 6 }}>

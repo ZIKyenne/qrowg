@@ -8,6 +8,7 @@
 import { useMemo, useState, type CSSProperties } from "react"
 import { pluriel, picLisible } from "./lectureHonnete"
 import { nombreFr } from "@/lib/chiffresLisibles"
+import { partsArrondies } from "@/lib/partsArrondies"
 
 // ── Palette du design (tokens du handoff) ───────────────────────────────────
 const CARD_BG = "var(--surface)", CARD_BC = "var(--line-strong)"
@@ -171,6 +172,8 @@ export function TopPagesCard({ pages, periode }: { pages: PageRow[]; periode: nu
   const top = sorted.slice(0, 5)
   const pMax = top[0]?.total_views || 1
   const pSum = pages.reduce((a, p) => a + (p.total_views || 0), 0)
+  // Arrondies ensemble (v1421) : 133 et 67 vues sur 200 faisaient 67 % + 34 %.
+  const partsDesPages = partsArrondies(top.map(p => p.total_views || 0), pSum)
   const nb = pages.length
 
   return (
@@ -186,6 +189,7 @@ export function TopPagesCard({ pages, periode }: { pages: PageRow[]; periode: nu
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {top.map((p, i) => {
             const v = p.total_views || 0
+            const part = partsDesPages[i] ?? 0
             // 29 déc. 2026 : le rang n'est plus « médaillé » (or pour le premier, bronze pour les suivants) :
             // un classement de pages se lit à la barre et au nombre, pas à un podium.
             const w = v ? `${Math.max(3, (v / pMax) * 100)}%` : "0%"
@@ -200,7 +204,7 @@ export function TopPagesCard({ pages, periode }: { pages: PageRow[]; periode: nu
                     <span style={{ flex: "none", display: "flex", alignItems: "baseline", gap: 7 }}>
                       <span style={{ fontSize: 14, fontWeight: 700, color: v ? T1 : T3, fontVariantNumeric: "tabular-nums" }}>{v}</span>
                       <span style={{ fontSize: 11.5, color: T3 }}>{v === 1 ? "vue" : "vues"}</span>
-                      <span style={{ width: 38, textAlign: "right", fontSize: 11.5, color: T4, fontVariantNumeric: "tabular-nums" }}>{pSum ? Math.round((v / pSum) * 100) : 0} %</span>
+                      <span style={{ width: 38, textAlign: "right", fontSize: 11.5, color: T4, fontVariantNumeric: "tabular-nums" }}>{part} %</span>
                     </span>
                   </div>
                   <span style={{ position: "relative", height: 6, borderRadius: 3, background: "#1e1b18", overflow: "hidden" }}>
