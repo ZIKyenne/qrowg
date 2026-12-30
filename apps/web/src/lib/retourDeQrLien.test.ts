@@ -9,14 +9,14 @@ describe("Retour de /dashboard/qr-link", () => {
     const url = new URL(lienQrLienDepuis("qr-codes"), "https://x")
     expect(retourDeQrLien(url.searchParams.get("depuis"))).toEqual({ href: "/dashboard/qr-codes", label: "Retour aux QR de mes pages" })
   })
-  it("accès direct ou valeur inconnue : destination nommée", () => {
-    expect(retourDeQrLien(null)).toEqual({ href: "/dashboard", label: "Tableau de bord" })
-    expect(retourDeQrLien("https://evil")).toEqual({ href: "/dashboard", label: "Tableau de bord" })
-    expect(retourDeQrLien("toString")).toEqual({ href: "/dashboard", label: "Tableau de bord" })
+  it("accès direct ou valeur inconnue : pas de lien retour (écran du menu)", () => {
+    expect(retourDeQrLien(null)).toBeNull()
+    expect(retourDeQrLien("https://evil")).toBeNull()
+    expect(retourDeQrLien("toString")).toBeNull()
   })
   it("les deux écrans sont câblés", () => {
     const lien = readFileSync(join(__dirname, "../app/dashboard/qr-link/page.tsx"), "utf8")
-    expect(lien).toContain("<PageHeader back={retour}")
+    expect(lien).toContain("<PageHeader back={retour ?? undefined}")
     const liste = readFileSync(join(__dirname, "../app/dashboard/qr-codes/page.tsx"), "utf8")
     expect(liste).toContain('lienQrLienDepuis("qr-codes")')
   })
