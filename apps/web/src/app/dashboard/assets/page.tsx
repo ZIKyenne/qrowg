@@ -121,7 +121,7 @@ export default function AssetsPage() {
       style={{ padding: "clamp(16px, 4vw, 34px)", maxWidth: 1100, margin: "0 auto", position: "relative" }}>
       {dragOver && (
         <div style={{ position: "absolute", inset: 12, zIndex: 20, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: `2px dashed ${G}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, pointerEvents: "none" }}>
-          <Upload size={28} color={G} />
+          <Upload size={28} color="var(--muted)" />
           <p style={{ color: G, fontSize: 15, fontWeight: 700, margin: 0 }}>Déposez vos fichiers pour les importer</p>
         </div>
       )}
@@ -206,7 +206,7 @@ export default function AssetsPage() {
               <div aria-hidden style={{ width: 22, height: 22, flexShrink: 0, borderRadius: "50%", background: isSel(a) ? G : "transparent", border: `1.5px solid ${isSel(a) ? G : "rgba(255,255,255,0.35)"}`, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-on-accent)" }}>
                 {isSel(a) && <Check size={14} />}
               </div>
-              <FileText size={17} color={G} style={{ flexShrink: 0 }} />
+              <FileText size={17} color="var(--muted)" style={{ flexShrink: 0 }} />
               <span style={{ flex: 1, color: "var(--ink)", fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{pretty(a.name)}</span>
               <button onClick={e => { e.stopPropagation(); setMenuAsset(a) }} aria-label="Actions du fichier" style={{ ...rowBtn, width: 38, height: 38 }}><MoreHorizontal size={16} /></button>
             </div>

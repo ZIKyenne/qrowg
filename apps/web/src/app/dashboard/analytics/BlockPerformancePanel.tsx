@@ -178,7 +178,7 @@ export default function BlockPerformancePanel({ blocks, clicks, pageViews, pages
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <Layers size={16} color={G} />
+            <Layers size={16} color="var(--muted)" />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>
               Performance des blocs
             </h3>

@@ -188,7 +188,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20, gap: 12, flexWrap: "wrap" }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <MousePointerClick size={16} color={G} />
+            <MousePointerClick size={16} color="var(--muted)" />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Les 10 liens les plus cliqués</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>

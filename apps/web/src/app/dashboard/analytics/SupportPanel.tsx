@@ -64,7 +64,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <div>
           <p style={{ color: "var(--ink)", fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Store size={17} color={GOLD} /> Résultats par support
+            <Store size={17} color="var(--muted)" /> Résultats par support
           </p>
           <p style={{ color: MUTED, fontSize: 13, margin: "4px 0 0", lineHeight: 1.5 }}>
             Pour chaque support imprimé : scans, vues, clics et demandes. Cliquez sur un nom pour le renommer (« Vitrine », « Table 4 »…).

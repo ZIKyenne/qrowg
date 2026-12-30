@@ -143,7 +143,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           ) : (
             <>
               <div style={{ width: 40, height: 40, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
-                <ImageIcon size={18} color={G} />
+                <ImageIcon size={18} color="var(--muted)" />
               </div>
               {/* Au doigt, on ne « dépose » rien et on ne « clique » pas (20 nov.). */}
               <div>
@@ -169,9 +169,9 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           pas annoncée comme fenêtre. Le sélecteur de fichier s'ouvre dans le
           même geste (`onClick` synchrone) : iOS l'exige. */}
       <ActionSheet open={pickerOpen} titre="Ajouter une image" onFermer={() => setPickerOpen(false)} actions={[
-        { libelle: "Depuis mon téléphone", detail: "Photo, photothèque ou fichier", icone: <Upload size={19} color={G} />,
+        { libelle: "Depuis mon téléphone", detail: "Photo, photothèque ou fichier", icone: <Upload size={19} color="var(--muted)" />,
           onClick: () => { setPickerOpen(false); inputRef.current?.click() } },
-        { libelle: "Ma bibliothèque QRowg", detail: "Images déjà importées", icone: <FolderOpen size={19} color={G} />,
+        { libelle: "Ma bibliothèque QRowg", detail: "Images déjà importées", icone: <FolderOpen size={19} color="var(--muted)" />,
           onClick: () => { setPickerOpen(false); openLibrary() } },
       ]} />
 
@@ -186,7 +186,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           <div onClick={e => e.stopPropagation()}
             style={{ width: "100%", maxWidth: 620, maxHeight: "80vh", background: "#141414", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 14, overflow: "hidden", display: "flex", flexDirection: "column" }}>
             <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 9 }}>
-              <FolderOpen size={16} color={G} />
+              <FolderOpen size={16} color="var(--muted)" />
               <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 700, flex: 1 }}>Ma bibliothèque{libAssets && libAssets.length > 0 ? <span style={{ color: MUTED, fontWeight: 400 }}> · {libAssets.length}</span> : ""}</p>
               {libBusy && <div style={{ width: 15, height: 15, border: "2px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderTopColor: G, borderRadius: "50%", animation: "mo-spin 0.8s linear infinite" }} />}
               <button onClick={() => setLibOpen(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 28, height: 28 }}><X size={14} /></button>

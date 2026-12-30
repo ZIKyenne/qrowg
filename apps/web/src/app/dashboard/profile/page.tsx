@@ -1083,7 +1083,7 @@ export default function ProfilePage() {
               {/* URL publique */}
               {publicUrl && (
                 <div style={{ gridColumn:"1 / -1", display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
-                  <Link size={12} color={G} style={{ flexShrink:0 }}/>
+                  <Link size={12} color="var(--muted)" style={{ flexShrink:0 }}/>
                   <span style={{ flex:1, color:G, fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
                     {publicUrl}
                   </span>
@@ -1511,7 +1511,7 @@ export default function ProfilePage() {
                     {topPage && (
                       <a href={`/dashboard/builder/${topPage.id}`} style={{ display:"flex", alignItems:"center", gap:9, padding:"9px 11px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, textDecoration:"none" }}>
                         <div style={{ width:28, height:28, borderRadius:7, background:"color-mix(in srgb, var(--accent) 10%, transparent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <Eye size={13} color={G}/>
+                          <Eye size={13} color="var(--muted)"/>
                         </div>
                         <div style={{ flex:1, minWidth:0 }}>
                           <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>

@@ -19,7 +19,7 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
     <div style={{ background: "var(--surface)", border: "1px solid var(--surface-2)", borderRadius: 16, padding: "20px 22px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <Target size={16} color={GOLD} />
+          <Target size={16} color="var(--muted)" />
           <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>De la vue à l&apos;action</h3>
         </div>
         {views > 0 && (

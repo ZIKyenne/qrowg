@@ -201,7 +201,7 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <Smartphone size={16} color={G} />
+            <Smartphone size={16} color="var(--muted)" />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Appareils</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>

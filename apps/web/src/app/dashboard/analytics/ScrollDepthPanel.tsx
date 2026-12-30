@@ -15,7 +15,7 @@ export default function ScrollDepthPanel({ funnel }: Props) {
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--surface-2)", borderRadius: 16, padding: "20px 22px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 4 }}>
-        <AlignLeft size={16} color={GOLD} />
+        <AlignLeft size={16} color="var(--muted)" />
         <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Profondeur de lecture</h3>
       </div>
       <p style={{ color: MUTED, fontSize: 12, margin: "0 0 16px" }}>Jusqu&apos;où vos visiteurs font défiler la page.</p>

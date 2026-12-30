@@ -164,7 +164,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
 
       {/* Header */}
       <div style={{ display:"flex", alignItems:"flex-start", gap:10, marginBottom:20 }}>
-        <Globe size={16} color={G} style={{ marginTop:2, flexShrink:0 }}/>
+        <Globe size={16} color="var(--muted)" style={{ marginTop:2, flexShrink:0 }}/>
         <div>
           <h3 style={{ color:"var(--ink)", fontSize:15, fontWeight:700, margin:"0 0 3px" }}>
             {SOUS_DOMAINES_ACTIFS ? "Sous-domaine personnalisé" : "Votre adresse publique"}

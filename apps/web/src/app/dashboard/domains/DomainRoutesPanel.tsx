@@ -304,8 +304,8 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
               <div key={rootDomain}>
                 {/* En-tête domaine */}
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:8 }}>
-                  <Globe size={13} color={G}/>
-                  <span style={{ color:G, fontSize:12, fontWeight:700 }}>{rootDomain}</span>
+                  <Globe size={13} color="var(--muted)"/>
+                  <span style={{ color:"var(--ink)", fontSize:12, fontWeight:700 }}>{rootDomain}</span>
                   {verif?.verified && <CheckCircle size={11} color="var(--success)"/>}
                   <span style={{ color:MUTED, fontSize:11.5 }}>{domRoutes.length} sous-domaine{domRoutes.length !== 1 ? "s" : ""}</span>
                 </div>
