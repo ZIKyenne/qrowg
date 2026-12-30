@@ -97,7 +97,7 @@ export default async function WifiGeneratorPage() {
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, maxWidth: 640, marginInline: "auto" }}>
             {STEPS.map((s, i) => (
               <li key={i} style={{ display: "flex", gap: 14, alignItems: "center", ...cardCss, padding: "14px 18px" }}>
-                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: `1px solid ${BOR}`, color: INK, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                 <span style={{ color: INK, fontSize: 15 }}>{s}</span>
               </li>
             ))}
@@ -124,7 +124,7 @@ export default async function WifiGeneratorPage() {
 
         {/* Sécurité */}
         <section style={{ ...cardCss, marginBottom: 48, padding: "24px 22px", background: "rgba(251,191,36,0.05)", borderColor: "rgba(251,191,36,0.25)" }}>
-          <p style={{ color: "#FBBF24", fontSize: 15, fontWeight: 800, margin: "0 0 8px", display: "inline-flex", alignItems: "center", gap: 7 }}><Icone nom="alerte" taille={16} /> Conseil sécurité pour un lieu public</p>
+          <p style={{ color: "var(--warning)", fontSize: 15, fontWeight: 700, margin: "0 0 8px", display: "inline-flex", alignItems: "center", gap: 7 }}><Icone nom="alerte" taille={16} /> Conseil sécurité pour un lieu public</p>
           <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>Un QR code Wi-Fi contient votre mot de passe. Dans un commerce ou un hôtel, créez de préférence un <strong style={{ color: INK }}>réseau invité dédié</strong> (séparé de votre réseau principal) : vous partagez la connexion sans exposer vos appareils internes.</p>
         </section>
 

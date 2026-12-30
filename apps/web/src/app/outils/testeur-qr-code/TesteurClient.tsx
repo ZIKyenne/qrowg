@@ -142,7 +142,7 @@ export default function TesteurClient() {
               <img src={apercu} alt="Le QR code testé" style={{ width: 128, height: 128, objectFit: "contain", background: "#fff", borderRadius: 12, border: `1px solid ${BOR}`, flexShrink: 0 }} />
             )}
             <div style={{ flex: "1 1 240px" }}>
-              <p style={{ color: INK, fontSize: "clamp(17px,3vw,20px)", fontWeight: 800, lineHeight: 1.4, margin: 0 }}>
+              <p style={{ color: INK, fontSize: "clamp(17px,3vw,20px)", fontWeight: 700, lineHeight: 1.4, margin: 0 }}>
                 {diag.verdict}
               </p>
               {/* Q21 — le verdict portait « prêt à imprimer » et s'arrêtait là.

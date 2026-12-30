@@ -179,7 +179,7 @@ export function PricingSection() {
                   position:"absolute", top:14, left:"50%", transform:"translateX(-50%)",
                   background:"var(--accent)",
                   borderRadius:20, padding:"4px 14px",
-                  fontSize:11, fontWeight:800, color:"var(--ink-on-accent)",
+                  fontSize:11, fontWeight: 700, color:"var(--ink-on-accent)",
                   letterSpacing:0.5, whiteSpace:"nowrap", zIndex:3,
                 }}>{plan.badge}</div>
               )}
@@ -309,7 +309,7 @@ export function PricingSection() {
                     <tr>
                       <th style={{ padding: "16px 14px", textAlign: "left", fontSize: 13, color: "var(--texte-discret)", fontWeight: 600 }}>Fonctionnalité</th>
                       {PLAN_LIST.map(p => (
-                        <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 800, color: p.id === "pro" ? "#C9A84C" : "#F5F0E8", background: p.id === "pro" ? "rgba(201,168,76,0.06)" : "transparent" }}>
+                        <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 700, color: p.id === "pro" ? "#C9A84C" : "#F5F0E8", background: p.id === "pro" ? "rgba(201,168,76,0.06)" : "transparent" }}>
                           {nomEnVitrine(p)}{p.badge && <div style={{ fontSize: 12, color: "#C9A84C", fontWeight: 700, letterSpacing: 0.5 }}>{p.badge}</div>}
                         </th>
                       ))}

@@ -108,11 +108,11 @@ export default async function GeneratorPage() {
           <h2 style={{ ...h2, marginBottom: 14 }}>QR code statique ou dynamique ?</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14, marginTop: 18 }}>
             <div>
-              <p style={{ color: INK, fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Statique (cet outil)</p>
+              <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 8px" }}>Statique (cet outil)</p>
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le contenu est encodé directement dans le QR. Gratuit, illimité, permanent, fonctionne hors ligne — mais la destination ne peut plus changer une fois imprimé.</p>
             </div>
             <div>
-              <p style={{ color: INK, fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Dynamique (avec un compte)</p>
+              <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 8px" }}>Dynamique (avec un compte)</p>
               <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.6 }}>Le QR pointe vers une adresse que vous pouvez <strong style={{ color: INK }}>modifier à tout moment sans réimprimer</strong>, avec le <strong style={{ color: INK }}>suivi des scans</strong>. Idéal pour un usage professionnel. Ouvrir un compte ne coûte rien, et en inclut {PLANS.free.limits.dyn}.</p>
             </div>
           </div>

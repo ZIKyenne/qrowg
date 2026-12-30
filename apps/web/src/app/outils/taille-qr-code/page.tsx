@@ -103,7 +103,7 @@ export default function TaillePage() {
                   <tr key={l.cle}>
                     <td style={td}>{l.nom}</td>
                     <td style={{ ...td, color: MUT }}>{l.distanceCm} cm</td>
-                    <td style={{ ...td, color: G, fontWeight: 800 }}>{Math.round(l.calcul.coteMm) / 10} cm</td>
+                    <td style={{ ...td, color: G, fontWeight: 700 }}>{Math.round(l.calcul.coteMm) / 10} cm</td>
                   </tr>
                 ))}
               </tbody>

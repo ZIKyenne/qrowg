@@ -196,7 +196,7 @@ function TemplateCard({ tpl, i, visible }: { tpl: typeof TEMPLATE_DATA[number]; 
       {/* Badge Pro/Free */}
       <div style={{ position: "absolute", top: 14, right: 14 }}>
         <span style={{
-          fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
+          fontSize: 11, fontWeight: 700, letterSpacing: 1.2,
           padding: "3px 9px", borderRadius: 20,
           background: tpl.isPro ? "rgba(167,139,250,0.15)" : "rgba(57,255,143,0.12)",
           border: `1px solid ${tpl.isPro ? "rgba(167,139,250,0.35)" : "rgba(57,255,143,0.3)"}`,

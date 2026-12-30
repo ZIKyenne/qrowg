@@ -95,7 +95,7 @@ export default function TailleClient() {
           il se voit encore, et le texte repasse au-dessus. Mesuré au pixel. */}
       <div style={{ ...carte, background: "rgba(255,255,255,0.03)", textAlign: "center" }}>
         <p style={{ color: MUT, fontSize: 13, fontWeight: 700, margin: 0 }}>Côté minimal conseillé</p>
-        <p style={{ color: G, fontSize: "clamp(40px,9vw,62px)", fontWeight: 800, letterSpacing: "-0.02em", margin: "8px 0 4px", lineHeight: 1 }}>
+        <p style={{ color: G, fontSize: "clamp(40px,9vw,62px)", fontWeight: 700, letterSpacing: "-0.02em", margin: "8px 0 4px", lineHeight: 1 }}>
           {cm(calcul.coteMm)}
         </p>
         <p style={{ color: INK, fontSize: 15, margin: "0 0 14px" }}>

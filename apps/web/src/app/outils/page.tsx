@@ -97,7 +97,7 @@ export default function OutilsPage() {
           {OUTILS.map(o => (
             <Link key={o.href} href={o.href} style={{ ...cardCss, textDecoration: "none", display: "block" }}>
               <p style={{ margin: "0 0 10px", color: "var(--muted)" }}><Icone nom={o.emoji} taille={24} /></p>
-              <p style={{ color: INK, fontSize: 17, fontWeight: 800, margin: "0 0 8px" }}>{o.nom}</p>
+              <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 8px" }}>{o.nom}</p>
               <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: "0 0 10px" }}>{o.quoi}</p>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: 0 }}>{o.quand}</p>
             </Link>

@@ -210,9 +210,9 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
       : verdictContraste(ratio) === "fail"
         ? pastille("var(--danger)", "color-mix(in srgb, var(--danger) 10%, transparent)", "color-mix(in srgb, var(--danger) 30%, transparent)", <><AlertTriangle size={14} /> Contraste insuffisant — corriger</>, () => { setFg("#080808"); setBg("#FFFFFF") })
         : inverted
-          ? pastille("#FBBF24", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Clair sur fond sombre — inverser</>, () => { const f = fg; setFg(bg); setBg(f) })
+          ? pastille("var(--warning)", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Clair sur fond sombre — inverser</>, () => { const f = fg; setFg(bg); setBg(f) })
           : verdictContraste(ratio) === "warn"
-            ? pastille("#FBBF24", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Contraste limite — testez avant d'imprimer</>)
+            ? pastille("var(--warning)", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Contraste limite — testez avant d'imprimer</>)
             : pastille("var(--success)", "color-mix(in srgb, var(--success) 9%, transparent)", "color-mix(in srgb, var(--success) 28%, transparent)", <><ShieldCheck size={14} /> Excellente lisibilité</>)
 
   return (
@@ -400,7 +400,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             // l'etat qu'un visiteur voit EN ARRIVANT, avant d'avoir saisi quoi
             // que ce soit — le premier bouton de la page etait illisible.
             // L'or du produit y donne 5,07:1, et dit « meme famille, pas actif ».
-            color: (ready && !blocked) ? "#080808" : G, fontSize: 15, fontWeight: 800, cursor: (ready && !blocked) ? "pointer" : "default" }}>
+            color: (ready && !blocked) ? "#080808" : G, fontSize: 15, fontWeight: 700, cursor: (ready && !blocked) ? "pointer" : "default" }}>
             {blocked ? <Lock size={18} /> : dynGuest ? <Zap size={18} /> : done ? <Check size={18} /> : <Download size={18} />} {blocked ? "Limite atteinte" : dynGuest ? "Composer ma page" : busy === "png" ? "…" : done ? "Téléchargé" : isDyn ? "Créer & télécharger" : "Télécharger PNG"}
           </button>
           {/* Sans compte + dynamique : il n'y a pas de fichier à produire, donc pas de SVG. */}
@@ -417,7 +417,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             la limite d'un QR figé mérite d'être dite. */}
         {justDownloaded && (
           <div style={{ ...card, borderColor: "color-mix(in srgb, var(--success) 28%, transparent)", background: "color-mix(in srgb, var(--success) 6%, transparent)" }}>
-            <p style={{ color: "var(--success)", fontSize: 12, fontWeight: 800, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
+            <p style={{ color: "var(--success)", fontSize: 12, fontWeight: 700, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Ce QR est figé pour toujours.</p>
             <p style={{ color: MUT, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>
               Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer — un menu, des horaires, une promo — donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
@@ -433,7 +433,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             prend le relais : les deux diraient la même chose. */}
         {!justDownloaded && (
         <div style={{ ...card, borderColor: BOR }}>
-          <p style={{ color: INK, fontSize: 14, fontWeight: 800, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
+          <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours"}</p>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
             ? <>Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une <strong style={{ color: MUT }}>page modifiable</strong> rend le même service — le QR imprimé ne change jamais, son contenu, si.</>
             : isDyn

@@ -63,7 +63,7 @@ export default function QrCodeHub() {
               {items.filter(v => v.famille === famille).map(v => (
                 <Link key={v.slug} href={`/qr-code/${v.slug}`} style={{ textDecoration: "none", display: "flex", flexDirection: "column", background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: "20px 18px" }}>
                   <div style={{ marginBottom: 10, color: "var(--muted)" }}><Icone nom={v.emoji} taille={26} /></div>
-                  <p style={{ color: INK, fontSize: 17, fontWeight: 800, margin: "0 0 6px" }}>{v.eyebrow}</p>
+                  <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 6px" }}>{v.eyebrow}</p>
                   {/* La troncature à 110 caractères coupait les vingt-six intros en
                       plein mot — elles font 138 à 207 caractères. Certaines
                       finissaient déjà par « … », d'où le « .... » visible en capture.
