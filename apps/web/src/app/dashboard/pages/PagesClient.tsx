@@ -96,7 +96,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
 
       {pages.length === 0 ? (
         <section className="qd-carte" style={{ padding: "40px 20px", textAlign: "center" }}>
-          <FileText size={22} color="var(--qd-gold, var(--accent))" strokeWidth={1.6} aria-hidden="true" />
+          <FileText size={22} color="var(--muted)" strokeWidth={1.6} aria-hidden="true" />
           <p style={{ color: "var(--ink)", fontSize: 15, fontWeight: 600, margin: "10px 0 6px" }}>Aucune page pour l&apos;instant</p>
           <p style={{ color: MUTED, fontSize: 13, margin: "0 0 16px" }}>Créez votre première page : guidée en quelques questions, ou à partir d&apos;un modèle.</p>
           <ButtonLink href="/dashboard/onboarding" size="sm">Créer ma première page</ButtonLink>
@@ -118,11 +118,12 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                 </button>
               ))}
             </div>
-            <div style={{ flex: "1 1 200px", maxWidth: 320, marginLeft: isMobile ? 0 : "auto" }}>
+            {/* Même règle que Messages, QR et Médias (v919) : pas de recherche pour une poignée de pages. */}
+            {(recherche || pages.length > 8) && <div style={{ flex: "1 1 200px", maxWidth: 320, marginLeft: isMobile ? 0 : "auto" }}>
               <Input type="search" inputMode="search" enterKeyHint="search" aria-label="Rechercher une page" placeholder="Rechercher une page"
                 value={recherche} onChange={e => setRecherche(e.target.value)}
                 rightSlot={<Search size={15} aria-hidden="true" style={{ color: MUTED }} />} />
-            </div>
+            </div>}
           </div>
 
           {visibles.length === 0 ? (
