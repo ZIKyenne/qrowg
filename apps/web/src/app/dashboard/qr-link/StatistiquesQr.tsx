@@ -81,7 +81,7 @@ export default function StatistiquesQr({ qr, onFermer }: { qr: InstantQr | null;
           </div>
 
           {/* Total (chiffre héro) */}
-          <div style={{ textAlign: "center", padding: "18px 12px", borderRadius: 16, background: "radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%), rgba(255,255,255,0.02)", border: "1px solid var(--line-strong)", marginBottom: 14 }}>
+          <div style={{ textAlign: "center", padding: "18px 12px", borderRadius: 16, background: "rgba(255,255,255,0.02)", border: "1px solid var(--line-strong)", marginBottom: 14 }}>
             <p style={{ color: "var(--ink)", fontSize: 44, fontWeight: 700, margin: 0, lineHeight: 1, letterSpacing: -1 }}>{total.toLocaleString("fr-FR")}</p>
             <p style={{ color: MUTED, fontSize: 13, fontWeight: 600, margin: "7px 0 0" }}>scan{total > 1 ? "s" : ""} au total</p>
           </div>
