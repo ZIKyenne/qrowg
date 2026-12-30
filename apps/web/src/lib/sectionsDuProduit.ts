@@ -1,0 +1,99 @@
+// sectionsDuProduit.ts — LA liste des sections de l'espace connecté.
+//
+// Le menu de l'ordinateur (DashboardShell) et la feuille « Plus » du téléphone
+// (MobileNav) la lisent tous les deux. Avant le 30 déc., chacun avait sa copie et
+// elles avaient divergé (sous-titres différents, un module sans entrée d'un côté).
+//
+// Rangement par MÉTIER du commerçant, pas par outil — c'est ce qui permet d'ajouter
+// les modules à venir sans désordre :
+//
+//   Tableau de bord   la journée en un coup d'œil
+//   Pages             ma présence en ligne (pages, modèles, médias)
+//   QR codes          les QR qui mènent ailleurs qu'à une page
+//   Visuels           ce que je diffuse : réseaux, écran TV, impression
+//   Statistiques      ce que ça rapporte
+//   Messages          ce que mes clients me demandent (→ messagerie complète)
+//   Équipe            les gens qui travaillent avec moi (→ planning, pointeuse)
+//   Paramètres        le compte et ses réglages
+//
+// Ajouter un module : une ligne dans la section de son métier. Une section ne
+// gagne une entrée de plus que si aucun métier existant ne la contient. Un module
+// pas encore construit n'apparaît PAS (aucune porte vers un écran vide).
+
+import { MODELES_TOTAL } from "./plans"
+
+export type EntreeDeSection = {
+  href: string
+  /** Nom de l'icône (GLYPHES de DashboardShell). */
+  glyph: string
+  label: string
+  /** Ce que l'écran contient, dit dans la feuille « Plus » du téléphone. */
+  sub: string
+  exact?: boolean
+  /** D'autres routes qui allument cette entrée (le studio QR s'ouvre depuis « Mes pages »). */
+  aussi?: string[]
+  /** A déjà son onglet dans la barre du bas du téléphone : absent de « Plus ». */
+  enBarre?: boolean
+}
+
+export type Section = { key: string; label: string; kicker: string; glyph: string; items: EntreeDeSection[] }
+
+/** Ce que contient l'écran Paramètres (sections Facturation, Sécurité, Notifications). */
+export const SOUS_TITRE_PARAMETRES = "Abonnement, mot de passe, notifications"
+
+export const SECTIONS: Section[] = [
+  { key: "accueil", label: "Tableau de bord", kicker: "Votre espace", glyph: "dashboard", items: [
+    { href: "/dashboard", glyph: "dashboard", label: "Tableau de bord", sub: "Votre journée en un coup d'œil", exact: true, enBarre: true },
+  ] },
+  { key: "pages", label: "Pages", kicker: "Construire", glyph: "templates", items: [
+    { href: "/dashboard/pages", glyph: "templates", label: "Mes pages", sub: "Vos pages et leurs QR codes", aussi: ["/dashboard/qr-codes"], enBarre: true },
+    { href: "/dashboard/templates", glyph: "templates", label: "Modèles", sub: `${MODELES_TOTAL} modèles par métier` },
+    { href: "/dashboard/assets", glyph: "media", label: "Médias", sub: "Photos et fichiers réutilisables" },
+  ] },
+  // Le QR d'une page vit avec sa page ; ici, le QR qui mène ailleurs.
+  { key: "qr", label: "QR codes", kicker: "Mes QR codes", glyph: "qr", items: [
+    { href: "/dashboard/qr-link", glyph: "dynamic", label: "QR vers un lien", sub: "Site, Wi-Fi, téléphone" },
+  ] },
+  // Tout ce qui se DIFFUSE à partir de la page : visuels des réseaux, boucle de
+  // l'écran TV (dans le Studio), supports imprimés.
+  { key: "visuels", label: "Visuels", kicker: "Diffuser", glyph: "diffusion", items: [
+    { href: "/dashboard/studio", glyph: "diffusion", label: "Studio", sub: "Stories, posts et boucle de l'écran TV" },
+    { href: "/dashboard/print-studio", glyph: "print", label: "Atelier d'impression", sub: "Autocollants, chevalets, affiches" },
+  ] },
+  { key: "stats", label: "Statistiques", kicker: "Mesurer", glyph: "analytics", items: [
+    { href: "/dashboard/analytics", glyph: "analytics", label: "Statistiques", sub: "Scans, visites et clics", enBarre: true },
+  ] },
+  // Des demandes de clients, pas une statistique (revue du 17 nov.).
+  { key: "messages", label: "Messages", kicker: "Vos clients", glyph: "messages", items: [
+    { href: "/dashboard/leads", glyph: "messages", label: "Messages", sub: "Demandes reçues depuis vos pages" },
+  ] },
+  // Sorti des Paramètres le 30 déc. : c'est ici que viendront le planning et la pointeuse.
+  { key: "equipe", label: "Équipe", kicker: "Votre équipe", glyph: "team", items: [
+    { href: "/dashboard/team", glyph: "team", label: "Équipe", sub: "Inviter des collaborateurs" },
+  ] },
+  { key: "reglages", label: "Paramètres", kicker: "Espace", glyph: "settings", items: [
+    { href: "/dashboard/settings", glyph: "settings", label: "Paramètres", sub: SOUS_TITRE_PARAMETRES },
+    { href: "/dashboard/profile", glyph: "profile", label: "Profil", sub: "Identité, consommation, parrainage" },
+    { href: "/dashboard/domains", glyph: "domains", label: "Domaines", sub: "Votre propre adresse" },
+    // Le sous-domaine n'était atteignable par aucun lien (seulement son fil d'Ariane).
+    { href: "/dashboard/subdomain", glyph: "domains", label: "Sous-domaine", sub: "votre-nom.qrowg.com" },
+    { href: "/dashboard/redirects", glyph: "redirects", label: "Redirections", sub: "Anciennes adresses" },
+  ] },
+]
+
+/**
+ * La feuille « Plus » du téléphone : chaque section, sans les écrans qui ont déjà
+ * leur onglet. Une section réduite à un écran du même nom (Messages, Équipe) n'a
+ * pas de titre : « Messages » puis « Messages » juste dessous disait deux fois la
+ * même chose. Ces écrans seuls se regroupent sous un titre vide.
+ */
+export const SECTIONS_DU_PLUS: { label: string; items: EntreeDeSection[] }[] = SECTIONS
+  .map(s => ({ label: s.label, items: s.items.filter(i => !i.enBarre) }))
+  .filter(g => g.items.length > 0)
+  .reduce<{ label: string; items: EntreeDeSection[] }[]>((acc, g) => {
+    const seul = g.items.length === 1 && g.items[0].label === g.label
+    if (!seul) return [...acc, g]
+    const avant = acc[acc.length - 1]
+    if (avant && avant.label === "") { avant.items.push(g.items[0]); return acc }
+    return [...acc, { label: "", items: [g.items[0]] }]
+  }, [])

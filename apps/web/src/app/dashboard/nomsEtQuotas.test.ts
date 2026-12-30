@@ -14,7 +14,8 @@ import { PLANS, PLAN_LIST, PLAN_COMPARISON } from "@/lib/plans"
 
 const RACINE = join(__dirname, "../../..")
 const lire = (p: string) => readFileSync(join(__dirname, p), "utf8")
-const shell = lire("./DashboardShell.tsx")
+// Le menu lui-même vit dans lib/sectionsDuProduit (30 déc.) : lu avec le shell.
+const shell = lire("./DashboardShell.tsx") + lire("../../lib/sectionsDuProduit.ts")
 
 describe("un seul abonnement", () => {
   it("aucun palier ne porte le nom d'un autre", () => {
@@ -134,7 +135,7 @@ describe("chaque page a un nom, et un seul", () => {
 
   it("« QR de mes pages » n'a plus d'entrée : il s'ouvre depuis « Mes pages »", () => {
     expect(nomsDe("/dashboard/qr-codes")).toEqual([])
-    expect(shell).toContain('label: "Mes pages", aussi: ["/dashboard/qr-codes"]')
+    expect(shell).toMatch(/label: "Mes pages",[^\n]*aussi: \["\/dashboard\/qr-codes"\]/)
   })
 
   it("deux entrées de menu ne peuvent pas porter le même nom", () => {

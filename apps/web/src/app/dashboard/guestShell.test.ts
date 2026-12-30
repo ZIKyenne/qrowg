@@ -1,3 +1,4 @@
+import { SECTIONS } from "@/lib/sectionsDuProduit"
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -42,7 +43,9 @@ describe("le menu d'un visiteur ne mène jamais à un mur", () => {
   })
 
   it("le menu complet, lui, reste intact pour un utilisateur connecté", () => {
-    const complet = hrefsOf(SHELL, "NAV_GROUPS")
+    // Depuis le 30 déc., le menu complet vit dans lib/sectionsDuProduit (une liste pour PC et téléphone).
+    expect(SHELL).toContain("const NAV_GROUPS: NavGroup[] = SECTIONS")
+    const complet = SECTIONS.flatMap(s => s.items.map(i => i.href))
     expect(complet.length).toBeGreaterThanOrEqual(12)
     for (const h of ["/dashboard", "/dashboard/analytics", "/dashboard/team", "/dashboard/settings"]) {
       expect(complet, `${h} a disparu du menu complet`).toContain(h)

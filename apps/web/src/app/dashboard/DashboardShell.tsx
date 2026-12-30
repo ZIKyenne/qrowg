@@ -1,5 +1,6 @@
 "use client"
 
+import { SECTIONS } from "@/lib/sectionsDuProduit"
 import { useDialogue, useFermetureEchap } from "@/components/ui/useDialogue"
 import { ButtonLink } from "@/components/ui/Button"
 import { useCallback, useState, useEffect, useRef } from "react"
@@ -52,6 +53,7 @@ const GLYPHES = {
   qr: QrCode,
   dynamic: Link2,
   print: Printer,
+  diffusion: Megaphone,
   analytics: BarChart3,
   goals: Target,
   messages: MessageSquare,
@@ -81,47 +83,8 @@ function NavGlyph({ name }: { name: string }) {
 // `aussi` : d'autres écrans qui allument cette entrée (le studio QR s'ouvre depuis « Mes pages »).
 type NavItem = { href: string; glyph: string; label: string; exact?: boolean; aussi?: string[] }
 type NavGroup = { key: string; label: string; kicker: string; glyph: string; items: NavItem[] }
-const NAV_GROUPS: NavGroup[] = [
-  { key: "accueil", label: "Tableau de bord", kicker: "Votre espace", glyph: "dashboard", items: [
-    { href: "/dashboard", glyph: "dashboard", label: "Tableau de bord", exact: true },
-  ] },
-  { key: "pages", label: "Pages", kicker: "Construire", glyph: "templates", items: [
-    // « Pages » ouvre la liste des projets (audit C1) ; les modèles restent dessous.
-    // Une seule liste des pages (fusion du 18 nov.) : le QR d'une page s'ouvre
-    // depuis sa ligne, et le studio QR allume cette entrée.
-    { href: "/dashboard/pages", glyph: "templates", label: "Mes pages", aussi: ["/dashboard/qr-codes"] },
-    { href: "/dashboard/templates", glyph: "templates", label: "Modèles" },
-    { href: "/dashboard/assets", glyph: "media", label: "Médias" },
-  ] },
-  // Le QR d'une page vit avec sa page (« Mes pages » → QR). Ici, le QR qui
-  // mène AILLEURS qu'à une page QRowg.
-  { key: "qr", label: "QR codes", kicker: "Mes QR codes", glyph: "qr", items: [
-    { href: "/dashboard/qr-link", glyph: "dynamic", label: "QR vers un lien" },
-  ] },
-  { key: "print", label: "Impression", kicker: "Imprimer", glyph: "print", items: [
-    { href: "/dashboard/print-studio", glyph: "print", label: "Atelier d'impression" },
-    // Studio QRowg : les visuels qui suivent la page (story, post, affiche A4).
-    { href: "/dashboard/studio", glyph: "print", label: "Studio" },
-  ] },
-  { key: "stats", label: "Statistiques", kicker: "Mesurer", glyph: "analytics", items: [
-    { href: "/dashboard/analytics", glyph: "analytics", label: "Statistiques" },
-    // « Objectifs » n'est plus une page : la section vit en bas de l'Accueil (#objectifs).
-  ] },
-  // Les messages sont des DEMANDES DE CLIENTS, pas une statistique : rangés sous
-  // « Statistiques », ils se cherchaient (revue du 17 nov.). Entrée à part, badge compris.
-  { key: "messages", label: "Messages", kicker: "Vos clients", glyph: "messages", items: [
-    { href: "/dashboard/leads", glyph: "messages", label: "Messages" },
-  ] },
-  { key: "reglages", label: "Paramètres", kicker: "Espace", glyph: "settings", items: [
-    { href: "/dashboard/settings", glyph: "settings", label: "Paramètres" },
-    { href: "/dashboard/profile", glyph: "profile", label: "Profil" },
-    { href: "/dashboard/team", glyph: "team", label: "Équipe" },
-    { href: "/dashboard/domains", glyph: "domains", label: "Domaines" },
-    // Le sous-domaine n'était atteignable par aucun lien (seulement son fil d'Ariane).
-    { href: "/dashboard/subdomain", glyph: "domains", label: "Sous-domaine" },
-    { href: "/dashboard/redirects", glyph: "redirects", label: "Redirections" },
-  ] },
-]
+// Une seule liste pour l'ordinateur et le téléphone : lib/sectionsDuProduit.
+const NAV_GROUPS: NavGroup[] = SECTIONS
 
 // Navigation d'un VISITEUR SANS COMPTE. Depuis l'essai sans inscription, cette
 // personne atterrit ici avant même d'avoir un compte : lui montrer Analytics,

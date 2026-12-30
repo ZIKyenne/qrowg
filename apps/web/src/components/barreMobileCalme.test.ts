@@ -1,3 +1,4 @@
+import { SECTIONS, SECTIONS_DU_PLUS } from "@/lib/sectionsDuProduit"
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -43,16 +44,15 @@ describe("la barre du bas", () => {
 
 describe("la feuille « Plus »", () => {
   it("range les sections par module, dans l'ordre du rail PC", () => {
-    const labels = [...nav.slice(nav.indexOf("export const MORE_GROUPS"), nav.indexOf("export const MORE_ITEMS")).matchAll(/\{ label: '([^']+)', items: \[/g)].map(m => m[1])
-    // « Réglages » est devenu « Paramètres » des DEUX côtés (refonte du 28
-    // septembre) : le module portait un nom que son écran principal ne portait pas.
-    // L'invariant tenu ici — mêmes modules, même ordre — ne change pas.
-    // 17 nov. : « Messages » est un module à part entière (ce sont des demandes de
-    // clients, pas une statistique). « Statistiques » a son onglet dans la barre du
-    // bas, et plus rien sous « Plus ».
-    expect(labels).toEqual(["Pages", "QR codes", "Impression", "Messages", "Paramètres"])
-    const rail = [...shell.slice(shell.indexOf("const NAV_GROUPS"), shell.indexOf("const GUEST_NAV")).matchAll(/label: "([^"]+)", kicker/g)].map(m => m[1])
-    expect(rail.slice(1).filter(l => l !== "Statistiques")).toEqual(labels)
+    // 30 déc. : une seule liste (lib/sectionsDuProduit) pour le rail PC et la feuille.
+    // La feuille reprend chaque section, sans les écrans qui ont déjà leur onglet.
+    expect(nav).toContain("= SECTIONS_DU_PLUS")
+    // Une section réduite à un écran du même nom (Messages, Équipe) n'a pas de titre.
+    const labels = SECTIONS_DU_PLUS.map(g => g.label)
+    expect(labels).toEqual(["Pages", "QR codes", "Visuels", "", "Paramètres"])
+    expect(SECTIONS_DU_PLUS[3].items.map(i => i.label)).toEqual(["Messages", "Équipe"])
+    const ordrePc = SECTIONS.flatMap(s => s.items).filter(i => !i.enBarre).map(i => i.href)
+    expect(SECTIONS_DU_PLUS.flatMap(g => g.items).map(i => i.href)).toEqual(ordrePc)
   })
   it("MORE_ITEMS reste la liste à plat (badge, routes actives) et couvre chaque groupe", () => {
     expect(nav).toContain("export const MORE_ITEMS: { href: string; label: string; sub: string }[] = MORE_GROUPS.flatMap(g => g.items)")

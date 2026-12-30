@@ -1,3 +1,4 @@
+import { MORE_ITEMS } from "@/components/MobileNav"
 import { describe, it, expect } from "vitest"
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
@@ -108,7 +109,9 @@ describe("les mots du produit sont français, partout", () => {
 })
 
 describe("la barre mobile et la barre latérale donnent le même nom aux mêmes écrans", () => {
-  const shell = readFileSync(join(SRC, "app/dashboard/DashboardShell.tsx"), "utf8")
+  // Le menu complet vit dans lib/sectionsDuProduit depuis le 30 déc. (lu avant le shell,
+  // qui garde le menu de l'invité — même ordre qu'avant).
+  const shell = readFileSync(join(SRC, "lib/sectionsDuProduit.ts"), "utf8") + readFileSync(join(SRC, "app/dashboard/DashboardShell.tsx"), "utf8")
   const mobile = readFileSync(join(SRC, "components/MobileNav.tsx"), "utf8")
 
   const libelles = (src: string, re: RegExp) =>
@@ -119,6 +122,8 @@ describe("la barre mobile et la barre latérale donnent le même nom aux mêmes 
     const tel = new Map<string, string>([
       ...[...mobile.matchAll(/label: '([^']+)', href: '([^']+)'/g)].map(m => [m[2], m[1]] as const),
       ...[...mobile.matchAll(/href: '([^']+)', label: '([^']+)'/g)].map(m => [m[1], m[2]] as const),
+      // La feuille « Plus » (lue de lib/sectionsDuProduit) passe après les onglets, comme avant.
+      ...MORE_ITEMS.map(i => [i.href, i.label] as const),
     ])
     const divergents: string[] = []
     for (const [href, nomTel] of tel) {

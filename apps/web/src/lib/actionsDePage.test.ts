@@ -55,7 +55,7 @@ describe("destination commune (audit C1/C2)", () => {
     const { readFileSync } = await import("node:fs")
     const { join } = await import("node:path")
     const lire = (p: string) => readFileSync(join(__dirname, "..", p), "utf8")
-    const shell = lire("app/dashboard/DashboardShell.tsx")
+    const shell = lire("lib/sectionsDuProduit.ts") // le menu, depuis le 30 déc.
     const i = shell.indexOf('key: "pages"')
     expect(shell.slice(i, i + 500)).toContain('href: "/dashboard/pages"')
     expect(lire("app/dashboard/DashboardClient.tsx")).toContain("href={LIEN_MES_PAGES}")

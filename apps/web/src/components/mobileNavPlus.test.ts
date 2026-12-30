@@ -1,3 +1,5 @@
+import { SECTIONS } from "@/lib/sectionsDuProduit"
+import { MORE_ITEMS } from "./MobileNav"
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -10,11 +12,15 @@ const nav = readFileSync(join(__dirname, "MobileNav.tsx"), "utf8")
 const shell = readFileSync(join(__dirname, "../app/dashboard/DashboardShell.tsx"), "utf8")
 
 // Toutes les routes de la barre latérale PC (hors invité).
-const routesPc = [...shell.slice(shell.indexOf("const NAV_GROUPS"), shell.indexOf("const GUEST_NAV")).matchAll(/href: "([^"]+)"/g)].map(m => m[1])
-const routesMobile = [...nav.matchAll(/href: '([^']+)'/g)].map(m => m[1])
+// Depuis le 30 déc., le rail PC lit lib/sectionsDuProduit ; la barre du bas a ses
+// onglets fixes, et « Plus » lit la même liste (SECTIONS_DU_PLUS).
+const routesPc = SECTIONS.flatMap(s => s.items.map(i => i.href))
+const routesMobile = [...[...nav.matchAll(/href: '([^']+)'/g)].map(m => m[1]), ...MORE_ITEMS.map(i => i.href)]
 
 describe("la barre mobile", () => {
   it("donne une entrée à CHAQUE section de la barre latérale PC", () => {
+    expect(shell).toContain("const NAV_GROUPS: NavGroup[] = SECTIONS")
+    expect(routesPc.length).toBeGreaterThanOrEqual(12)
     const manquantes = routesPc.filter(r => !routesMobile.includes(r))
     expect(manquantes).toEqual([])
   })

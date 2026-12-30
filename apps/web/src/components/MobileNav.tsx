@@ -16,7 +16,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MobileSheet } from "@/components/mobile/MobileSheet"
-import { MODELES_TOTAL } from "@/lib/plans"
+import { SECTIONS_DU_PLUS } from "@/lib/sectionsDuProduit"
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CSSProperties, ReactElement } from 'react'
 
@@ -74,35 +74,10 @@ const Icon = {
 // Médias, Équipe, Domaines, Redirections, Paramètres… n'avaient AUCUNE entrée sur
 // téléphone. La feuille « Plus » les liste toutes, rangées par module comme le
 // rail PC (Pages · QR codes · Impression · Statistiques · Paramètres).
-/** Ce que contient l'écran Paramètres (sections Facturation, Sécurité, Notifications). */
-export const SOUS_TITRE_PARAMETRES = 'Abonnement, mot de passe, notifications'
-
-export const MORE_GROUPS: { label: string; items: { href: string; label: string; sub: string }[] }[] = [
-  { label: 'Pages', items: [
-    { href: '/dashboard/templates', label: 'Modèles', sub: `${MODELES_TOTAL} modèles par métier` },
-    { href: '/dashboard/assets', label: 'Médias', sub: 'Photos et fichiers réutilisables' },
-  ] },
-  { label: 'QR codes', items: [
-    { href: '/dashboard/qr-link', label: 'QR vers un lien', sub: 'Site, Wi-Fi, téléphone' },
-  ] },
-  { label: 'Impression', items: [
-    { href: '/dashboard/print-studio', label: "Atelier d'impression", sub: 'Supports à imprimer' },
-    { href: '/dashboard/studio', label: 'Studio', sub: 'Stories et affiches qui suivent votre page' },
-  ] },
-  { label: 'Messages', items: [
-    { href: '/dashboard/leads', label: 'Messages', sub: 'Demandes reçues depuis vos pages' },
-  ] },
-  { label: 'Paramètres', items: [
-    // Même ordre qu'à gauche, et chaque sous-titre dit ce que l'écran contient
-    // VRAIMENT : l'abonnement est dans Paramètres (Facturation), pas dans Profil.
-    { href: '/dashboard/settings', label: 'Paramètres', sub: SOUS_TITRE_PARAMETRES },
-    { href: '/dashboard/profile', label: 'Profil', sub: 'Identité, consommation, parrainage' },
-    { href: '/dashboard/team', label: 'Équipe', sub: 'Inviter des collaborateurs' },
-    { href: '/dashboard/domains', label: 'Domaines', sub: 'Votre propre adresse' },
-    { href: '/dashboard/subdomain', label: 'Sous-domaine', sub: 'votre-nom.qrowg.com' },
-    { href: '/dashboard/redirects', label: 'Redirections', sub: 'Anciennes adresses' },
-  ] },
-]
+// La feuille « Plus » liste chaque section du rail PC, dans le même ordre, sans
+// les écrans qui ont déjà leur onglet en bas — une seule source : lib/sectionsDuProduit.
+export { SOUS_TITRE_PARAMETRES } from "@/lib/sectionsDuProduit"
+export const MORE_GROUPS: { label: string; items: { href: string; label: string; sub: string }[] }[] = SECTIONS_DU_PLUS
 export const MORE_ITEMS: { href: string; label: string; sub: string }[] = MORE_GROUPS.flatMap(g => g.items)
 
 // Routes réelles du projet (cf. dashboard/layout.tsx). "Créer" = sheet, pas de href.
@@ -212,9 +187,9 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
       <MobileSheet open={moreOpen} titre="Toutes les sections" taille="compact" onTaille={() => {}}
         paliers={false} hauteurAuContenu safeAreaBasse onFermer={fermerPlus}>
           <div style={{ pointerEvents: 'auto', padding: '0 14px 12px' }}>
-            {MORE_GROUPS.map(g => (
-              <div key={g.label} style={{ marginBottom: 10 }}>
-                <p style={{ margin: '8px 4px 2px', color: 'var(--faint)', fontSize: 13, fontWeight: 700 }}>{g.label}</p>
+            {MORE_GROUPS.map((g, i) => (
+              <div key={g.label || `seuls-${i}`} style={{ marginBottom: 10 }}>
+                {g.label && <p style={{ margin: '8px 4px 2px', color: 'var(--faint)', fontSize: 13, fontWeight: 700 }}>{g.label}</p>}
                 {g.items.map(it => {
                   const courant = pathname === it.href || pathname.startsWith(it.href + '/')
                   const badge = it.href === '/dashboard/leads' && unread > 0
