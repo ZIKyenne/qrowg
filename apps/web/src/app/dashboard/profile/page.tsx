@@ -765,7 +765,7 @@ export default function ProfilePage() {
         @keyframes heroIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
         .hero-in{animation:heroIn .6s var(--mo-ease-standard) backwards}
         .hero-tile{transition:transform .2s var(--mo-ease-standard), border-color .2s, background .2s}
-        .hero-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 35%, transparent)!important}
+        .hero-tile:hover{border-color:var(--line-strong)!important}
         .qf-profil input:focus,.qf-profil textarea:focus,.qf-profil select:focus{border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
         .section-card{animation:profileFadeIn 0.3s ease}
         /* Carte "prochaine etape" masquee sur mobile (redondante avec le reste du profil) */

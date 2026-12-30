@@ -644,7 +644,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 
 /* Pastille couleur (swatch) */
 .da-swatch { padding:0; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,.14); transition:box-shadow .24s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.da-swatch:hover { border-color:rgba(232,200,119,.5); box-shadow:0 0 0 3px rgba(201,162,77,.12); transform:translateY(-2px); }
+.da-swatch:hover { border-color:rgba(255,255,255,.4); }
 .da-swatch.on { border-color:rgba(232,200,119,.9); box-shadow:0 0 0 3px rgba(201,162,77,.28); }
 
 /* Upload en pointillés doré */
@@ -671,7 +671,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-btn-neutral:hover .da-ic-x { transform:rotate(90deg); }
 /* 06 — Destructif (Supprimer mon compte, déconnecter tous les appareils) — rouge qui s'intensifie */
 .da-btn-danger { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 20px; border:1px solid rgba(224,107,95,.3); border-radius:12px; background:rgba(224,107,95,.08); color:#e06b5f; font-family:inherit; font-size:14px; font-weight:600; white-space:nowrap; transition:background .22s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.da-btn-danger:hover { background:rgba(224,107,95,.16); border-color:rgba(224,107,95,.6); color:#f08478; transform:translateY(-2px); box-shadow:0 10px 22px -12px rgba(224,107,95,.55); }
+.da-btn-danger:hover { background:rgba(224,107,95,.16); border-color:rgba(224,107,95,.6); color:#f08478; }
 .da-btn-danger:active { transform:scale(.97); }
 .da-btn-danger--sm { padding:8px 14px; font-size:12px; border-radius:9px; }
 .da-btn-danger:hover .da-ic-trash { transform:rotate(-8deg) scale(1.06); }
@@ -712,7 +712,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .dam-selbar-sec:hover { border-color:rgba(232,200,119,.55); color:var(--gold-light); background-color:color-mix(in srgb, var(--accent) 14%, var(--surface)); }
 .dam-selbar-sec:active { transform:scale(.97); }
 .dam-selbar-del { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:#170f0e; background-image:linear-gradient(135deg, rgba(212,72,59,.12), rgba(212,72,59,.05)); border:1px solid rgba(212,72,59,.3); color:#e08b82; font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.dam-selbar-del:hover { border-color:rgba(212,72,59,.75); color:#ff9b91; background-image:linear-gradient(135deg, rgba(212,72,59,.24), rgba(212,72,59,.12)); transform:translateY(-2px); box-shadow:0 10px 22px -12px rgba(212,72,59,.55); }
+.dam-selbar-del:hover { border-color:rgba(212,72,59,.75); color:#ff9b91; background-image:linear-gradient(135deg, rgba(212,72,59,.24), rgba(212,72,59,.12)); }
 .dam-selbar-del:active { transform:scale(.97); }
 .dam-selbar-del[aria-disabled="true"] { opacity:.5; cursor:default; transform:none; box-shadow:none; }
 @media (prefers-reduced-motion: reduce) {

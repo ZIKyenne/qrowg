@@ -508,7 +508,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
         .qz-row { transition: background var(--mo-fast,.12s) var(--mo-ease-standard,ease), border-color var(--mo-fast,.12s) }
         .qz-row:hover { background: rgba(255,255,255,0.04) }
         .qz-preset { transition: transform var(--mo-fast,.12s) var(--mo-ease-standard,ease), border-color var(--mo-fast,.12s) }
-        .qz-preset:hover { transform: translateY(-2px) }
+        .qz-preset:hover { border-color: var(--line-strong) }
         .qz-row:focus-visible, .qz-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
         @media (prefers-reduced-motion: reduce) { .qz-preset:hover { transform: none } }
         .qz-retour { display: none }
