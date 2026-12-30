@@ -138,7 +138,8 @@ const nextConfig = {
   // « /pricing » est l'adresse qu'on tape de soi-même pour voir les prix : elle
   // rendait une page introuvable. Les tarifs vivent sur l'accueil.
   async redirects() {
-    return [{ source: "/pricing", destination: "/#pricing", permanent: true }]
+    // v1426 : les adresses qu'on tape en français (qrowg.com/tarifs) menaient à « Page introuvable ».
+    return ["/pricing", "/tarifs", "/prix"].map(source => ({ source, destination: "/#pricing", permanent: true }))
   },
 }
 export default nextConfig

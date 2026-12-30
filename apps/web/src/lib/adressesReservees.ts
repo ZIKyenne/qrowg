@@ -53,12 +53,12 @@ export const SEGMENTS_SERVIS: readonly string[] = [
  *
  * Aucune n'est un segment de premier niveau : ce sont des écrans internes
  * (`/dashboard/settings`, `/auth/login`) ou des mots qu'on ne veut pas voir
- * servir de vitrine à quelqu'un d'autre. Les garder coûte neuf adresses sur un
+ * servir de vitrine à quelqu'un d'autre. Les garder coûte onze adresses sur un
  * espace de noms immense, et évite qu'un client pris pour QRowg s'y trompe.
  */
 export const RESERVES_A_LA_MAIN: readonly string[] = [
-  "admin", "login", "new", "pricing", "profile", "qr-codes", "settings", "signup", "templates",
-]
+  "admin", "login", "new", "pricing", "prix", "profile", "qr-codes", "settings", "signup", "tarifs", "templates",
+]  // v1426 : « tarifs » et « prix » redirigent vers les tarifs (next.config), comme « pricing »
 
 /** Toutes les adresses interdites, triées — l'ordre rend les écarts lisibles. */
 export const ADRESSES_RESERVEES: readonly string[] =
