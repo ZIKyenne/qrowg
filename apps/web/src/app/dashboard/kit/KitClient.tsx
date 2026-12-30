@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button"
 import { createQRSvg } from "@/app/dashboard/qr-codes/qrRender"
 import { cssDImpression } from "@/app/dashboard/print-studio/formatImpression"
 import { liensDuKit, type PageDeDemo } from "@/lib/kitDemarchage"
-import { PLANS } from "@/lib/plans"
+import { PLANS, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { Select } from "@/components/ui/Input"
 import { useIsMobile } from "@/lib/useIsMobile"
 import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
@@ -52,7 +52,7 @@ function Fiche({ exemple, inscription }: { exemple: string; inscription: string 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/kit/epuise.png" alt="« Ma carte » : un cocktail indiqué épuisé" style={{ display: "block", width: p(52), margin: `${p(5)} auto ${p(5)}`, borderRadius: p(3) }} />
       <div style={{ marginTop: "auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: p(8) }}>
-        {[{ v: exemple, t: "Voir une carte", s: "Scannez : c'est une vraie carte" }, { v: inscription, t: "Créer ma carte", s: "Gratuit, sans carte bancaire" }].map(q => (
+        {[{ v: exemple, t: "Voir une carte", s: "Scannez : c'est une vraie carte" }, { v: inscription, t: "Créer ma carte", s: "Essai gratuit, sans carte bancaire" }].map(q => (
           <div key={q.t} style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", border: `0.4mm solid ${OR}`, borderRadius: p(4), padding: p(4) }}>
             <QR valeur={q.v} mm={36} />
             <p style={{ margin: `${p(3)} 0 0`, fontSize: "12pt", fontWeight: 700 }}>{q.t}</p>
@@ -61,7 +61,7 @@ function Fiche({ exemple, inscription }: { exemple: string; inscription: string 
         ))}
       </div>
       <p style={{ margin: `${p(6)} 0 0`, fontSize: "8.5pt", color: GRIS, textAlign: "center" }}>
-        {PLANS.free.label} pour une page et son QR · qrowg.com
+        {nomEnVitrine(PLANS.free)} : une page et son QR {DUREE_DE_L_ESSAI} · qrowg.com
       </p>
     </div>
   )
