@@ -321,7 +321,8 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                           <span aria-hidden="true" style={{ flexShrink: 0, minWidth: 84, textAlign: "center", padding: "6px 10px", borderRadius: 999, fontSize: 13,
                             /* v857 : l'état normal se tait, seul « Épuisé » se voit (onze pastilles vertes noyaient la seule info utile). */
                             /* 30 déc. 2026 : « Épuisé » en rouge discret — l'ambre se confondait avec l'or des actions. */
-                            border: `1px solid ${p.epuise ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "var(--line)"}`,
+                            /* 30 déc. : « En vente » sans contour — dix pastilles bordées répétaient l'état normal. */
+                            border: `1px solid ${p.epuise ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "transparent"}`,
                             color: p.epuise ? "var(--danger)" : MUTED, background: "transparent", fontWeight: p.epuise ? 700 : 500 }}>
                             {p.epuise ? "Épuisé" : "En vente"}
                           </span>
@@ -335,9 +336,11 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                 {/* Photo, badges, deux prix, prix barré : ce bloc se compose dans l'éditeur. */}
                 {/* v857 : aussi hors du mode « Modifier » — sans lui, ces rubriques étaient les seules sans « Ajouter ». */}
                 {!q && r.edition === false && mode !== "allergenes" && (
-                  <div style={{ padding: "10px 16px 12px", borderTop: "1px solid var(--line)" }}>
-                    {/* v1162 : le lien dit lui-même où se fait le geste — la phrase de v1135 se répétait sous chaque rubrique. */}
-                    <a href={`/dashboard/builder/${page.id}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", color: MUTED, fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Ajouter ou modifier dans l&apos;éditeur</a>
+                  <div style={{ padding: "6px 12px 12px", borderTop: "1px solid var(--line)" }}>
+                    {/* v1162 : le lien dit lui-même où se fait le geste. 30 déc. : même forme que
+                        « Ajouter un produit » des autres rubriques (un lien souligné ici, un bouton là). */}
+                    <ButtonLink href={`/dashboard/builder/${page.id}`} variant="ghost" size="sm" leftIcon={<Plus size={15} aria-hidden="true" />}
+                      aria-label={`Ajouter un produit à ${r.titre}, dans l'éditeur`}>Ajouter dans l&apos;éditeur</ButtonLink>
                   </div>
                 )}
               </section>
