@@ -117,7 +117,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
       {label && <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 6, fontWeight: 500 }}>{label}</label>}
 
       {value ? (
-        <div style={{ position: "relative", borderRadius: 10, overflow: "hidden", border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)" }}>
+        <div style={{ position: "relative", borderRadius: 10, overflow: "hidden", border: "1px solid var(--line-strong)" }}>
           <Vignette src={value} alt="" sizes="300px" style={{ width: "100%", maxHeight: 160, objectFit: "cover", display: "block" }} />
           {/* La pastille reste de 28 px ; la CIBLE fait 44 (lot 7 « appli ») —
               le doigt vise la zone, l'œil voit la pastille. */}
@@ -142,7 +142,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
             </div>
           ) : (
             <>
-              <div style={{ width: 40, height: 40, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
+              <div style={{ width: 40, height: 40, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
                 <ImageIcon size={18} color="var(--muted)" />
               </div>
               {/* Au doigt, on ne « dépose » rien et on ne « clique » pas (20 nov.). */}
@@ -184,7 +184,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
         <div onClick={() => setLibOpen(false)}
           style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
           <div onClick={e => e.stopPropagation()}
-            style={{ width: "100%", maxWidth: 620, maxHeight: "80vh", background: "#141414", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 14, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+            style={{ width: "100%", maxWidth: 620, maxHeight: "80vh", background: "#141414", border: "1px solid var(--line-strong)", borderRadius: 14, overflow: "hidden", display: "flex", flexDirection: "column" }}>
             <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 9 }}>
               <FolderOpen size={16} color="var(--muted)" />
               <p style={{ margin: 0, color: "var(--ink)", fontSize: 14, fontWeight: 700, flex: 1 }}>Ma bibliothèque{libAssets && libAssets.length > 0 ? <span style={{ color: MUTED, fontWeight: 400 }}> · {libAssets.length}</span> : ""}</p>
@@ -210,7 +210,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
                 : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))", gap: 8 }}>
                     {/* Tuile d'ajout : upload direct dans la bibliothèque */}
                     {!libQuery && <button onClick={() => libInputRef.current?.click()} title="Ajouter une image"
-                      style={{ aspectRatio: "1", border: "2px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 9, background: "color-mix(in srgb, var(--accent) 4%, transparent)", color: G, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, fontSize: 11.5, fontWeight: 600 }}>
+                      style={{ aspectRatio: "1", border: "1px dashed var(--line-strong)", borderRadius: 9, background: "color-mix(in srgb, var(--accent) 4%, transparent)", color: G, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, fontSize: 11.5, fontWeight: 600 }}>
                       <Plus size={18} /> Ajouter
                     </button>}
                     {libAssets.filter(a => correspond(a.name, libQuery))

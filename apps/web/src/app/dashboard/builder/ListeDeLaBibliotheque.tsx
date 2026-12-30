@@ -183,7 +183,7 @@ export function ListeDeLaBibliotheque({
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
                           <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "inherit", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{def.label}</p>
-                          {RECO.has(type) && <span style={{ flexShrink: 0, background: "color-mix(in srgb, var(--accent) 16%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 35%, transparent)", color: G, fontSize: 13, fontWeight: 700, borderRadius: 6, padding: "1px 5px" as const }}>★ Reco</span>}
+                          {RECO.has(type) && <span style={{ flexShrink: 0, background: "color-mix(in srgb, var(--accent) 16%, transparent)", border: "1px solid var(--line-strong)", color: G, fontSize: 13, fontWeight: 700, borderRadius: 6, padding: "1px 5px" as const }}>★ Reco</span>}
                         </div>
                         <p style={{ ...styleDeDescription(), color: MUTED }}>{def.description}</p>
                       </div>

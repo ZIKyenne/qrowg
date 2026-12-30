@@ -114,7 +114,7 @@ function ColorStudio({ label, value, fallback, onChange }: { label: string; valu
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
         <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-          <input value={value || ""} placeholder={fallback} onChange={e => onChange(e.target.value)} onBlur={e => e.target.value && commit(e.target.value)} style={{ width: 82, background: "#0A0A0A", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 7, padding: "6px 8px", color: TEXT, fontSize: 11, outline: "none", fontFamily: "monospace" }} />
+          <input value={value || ""} placeholder={fallback} onChange={e => onChange(e.target.value)} onBlur={e => e.target.value && commit(e.target.value)} style={{ width: 82, background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 7, padding: "6px 8px", color: TEXT, fontSize: 11, outline: "none", fontFamily: "monospace" }} />
           <label style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,0.15)", background: value || fallback, cursor: "pointer", flexShrink: 0, position: "relative", overflow: "hidden" }} title="Pipette / roue chromatique">
             <input type="color" value={value || fallback} onChange={e => commit(e.target.value)} style={{ position: "absolute", inset: -4, width: 40, height: 40, border: "none", padding: 0, cursor: "pointer", opacity: 0 }} />
           </label>
@@ -444,7 +444,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
         <Slider label="Opacité voile" value={Math.round((parseFloat(c.overlay_opacity ?? "0") || 0) * 100)} min={0} max={90} unit=" %" def={0} onChange={v => set("overlay_opacity", (v / 100).toFixed(2))} />
         {(parseFloat(c.overlay_opacity || "0") > 0) && (
           <div>
-            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" }}>
+            <Reglage nom="Mode de fusion de la teinte" style={{ color: MUTED, fontSize: 11, fontWeight: 500, display: "block", marginBottom: 6 }}>{id => <select id={id} aria-label="Mode de fusion" value={c.blend_mode || "normal"} onChange={e => set("blend_mode", e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 10px", color: TEXT, fontSize: 12, outline: "none" }}>
               {([["normal", "Normal"], ["multiply", "Produit"], ["screen", "Superposition claire"], ["overlay", "Incrustation"], ["soft-light", "Lumière douce"], ["color-burn", "Densité couleur"], ["darken", "Assombrir"], ["lighten", "Éclaircir"]] as const).map(([m, nom]) => <option key={m} value={m}>{nom}</option>)}
             </select>}</Reglage>
           </div>

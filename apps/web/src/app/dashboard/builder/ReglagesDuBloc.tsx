@@ -45,7 +45,7 @@ export function ReglagesDuBloc({
 }: ReglagesDuBlocProps) {
   const bc = selectedBlock.content as any
   const set = (k: string, v: string) => updateBlock(selectedBlock.id, k, v)
-  const selStyle: React.CSSProperties = { width: "100%", background: "rgba(255,255,255,0.04)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, color: "var(--ink)", fontSize: 13, padding: "8px 9px", cursor: "pointer" }
+  const selStyle: React.CSSProperties = { width: "100%", background: "rgba(255,255,255,0.04)", border: "1px solid var(--line-strong)", borderRadius: 8, color: "var(--ink)", fontSize: 13, padding: "8px 9px", cursor: "pointer" }
   const labelStyle: React.CSSProperties = { color: MUTED, fontSize: 12, display: "block", marginBottom: 4, fontWeight: 500 }
   const secTitle: React.CSSProperties = { color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 9px" }
   // Helpers appelés en ligne (sel/toggle) au lieu de composants JSX — évite un remontage à chaque rendu.

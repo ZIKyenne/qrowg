@@ -72,7 +72,7 @@ export function FenetrePublier({
         {pageSlug && !guest && (
           <div style={{ marginBottom: 16 }}>
             <p style={{ color: MUTED, fontSize: 13, margin: "0 0 6px" }}>Adresse de la page</p>
-            <div style={{ background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", gap: 8 }}>
               <p style={{ color: "var(--ink)", fontSize: 13, margin: 0, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {typeof window !== "undefined" ? window.location.origin : ""}/{pageSlug}
               </p>
@@ -83,7 +83,7 @@ export function FenetrePublier({
 
         {/* Stats rapides */}
         <div style={{ display: guest ? "none" : "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
-          <div style={{ background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
+          <div style={{ background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: G, fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.views}</p>
             <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Vues</p>
           </div>
@@ -170,7 +170,7 @@ export function FenetrePublier({
                 {handoff.suggested.map(sg => (
                   <a key={sg.id} href={printStudioUrl(qrShortCode, handoff, sg.id)}
                     style={{ display: "flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "9px 10px", textDecoration: "none" }}>
-                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Printer size={14} strokeWidth={1.8} /></span>
+                    <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 7, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Printer size={14} strokeWidth={1.8} /></span>
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", color: "var(--ink)", fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sg.label}</span>
                       <span style={{ display: "block", color: MUTED, fontSize: 11, lineHeight: 1.3 }}>{sg.why}</span>

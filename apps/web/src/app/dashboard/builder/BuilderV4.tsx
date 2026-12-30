@@ -1178,7 +1178,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         : { title: "Impossible de charger la page", sub: "Vérifiez votre connexion puis réessayez." }
       return (
         <div style={{ height: "100dvh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "DM Sans, sans-serif", color: "var(--ink)", padding: 24 }}>
-          <div role="alert" style={{ maxWidth: 380, textAlign: "center", background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 16%, transparent)", borderRadius: 16, padding: "32px 28px" }}>
+          <div role="alert" style={{ maxWidth: 380, textAlign: "center", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 16, padding: "32px 28px" }}>
             <h1 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 8px" }}>{info.title}</h1>
             <p style={{ fontSize: 13, color: "var(--muted)", margin: "0 0 22px", lineHeight: 1.6 }}>{info.sub}</p>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -1205,7 +1205,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         {draftFound && (
           <div ref={repriseDlg} {...repriseDlgProps}
             style={{ position: "fixed", inset: 0, zIndex: 400, background: "rgba(0,0,0,0.72)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-            <div style={{ maxWidth: 380, width: "100%", background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", borderRadius: 18, padding: "26px 24px", textAlign: "center" }}>
+            <div style={{ maxWidth: 380, width: "100%", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 18, padding: "26px 24px", textAlign: "center" }}>
               <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>Vous aviez commencé une page</h2>
               <p style={{ fontSize: 13, color: MUTED, margin: "0 0 20px", lineHeight: 1.55 }}>
                 {draftSummary(draftFound, Date.now())} — gardée dans ce navigateur.
@@ -1271,7 +1271,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             )}
             renderTemplates={() => (
               <button type="button" onClick={() => setShowTemplates(true)}
-                style={{ width: "100%", minHeight: 44, borderRadius: 10, border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+                style={{ width: "100%", minHeight: 44, borderRadius: 10, border: "1px solid var(--line-strong)", background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
                 Voir les modèles de page
               </button>
             )}
@@ -1282,7 +1282,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <QRCanvas value={qrTarget} size={132} />
                   </div>
-                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 10, color: G, cursor: "pointer", fontSize: 13, fontWeight: 700 }}>↓ Télécharger le QR (PNG)</button>
+                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, color: G, cursor: "pointer", fontSize: 13, fontWeight: 700 }}>↓ Télécharger le QR (PNG)</button>
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center" }}>Le QR est généré dès que la page est en ligne.</p>
@@ -1521,7 +1521,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               onMouseDown={blocksResize.onMouseDown}
               style={{
                 width: 4, flexShrink: 0, background: "color-mix(in srgb, var(--accent) 10%, transparent)",
-                borderRight: "1px solid color-mix(in srgb, var(--accent) 10%, transparent)",
+                borderRight: "1px solid var(--line)",
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"
               }}
@@ -1537,7 +1537,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
 
           {/* DRAWER FLOTTANT — mode réduit blocs */}
           {blocksCollapsed && drawerCategory && (
-            <div ref={drawerRef} style={{ position: "absolute", left: 64, top: 0, width: 240, height: "100%", background: "#0D0D0D", borderRight: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)", zIndex: 50, display: "flex", flexDirection: "column", boxShadow: "4px 0 24px rgba(0,0,0,0.5)" }}>
+            <div ref={drawerRef} style={{ position: "absolute", left: 64, top: 0, width: 240, height: "100%", background: "#0D0D0D", borderRight: "1px solid var(--line-strong)", zIndex: 50, display: "flex", flexDirection: "column", boxShadow: "4px 0 24px rgba(0,0,0,0.5)" }}>
               <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
                   <span style={{ display: "inline-flex" }}><IconeDeBloc glyphe={drawerCategory==="recents" ? "🕐" : drawerCategory==="favorites" ? "⭐" : BLOCK_CATEGORIES.find(c => c.id===drawerCategory)?.icon} taille={14} /></span>
@@ -1783,7 +1783,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               onMouseDown={rightResize.onMouseDown}
               style={{
                 width: 4, flexShrink: 0, background: "color-mix(in srgb, var(--accent) 10%, transparent)",
-                borderLeft: "1px solid color-mix(in srgb, var(--accent) 10%, transparent)",
+                borderLeft: "1px solid var(--line)",
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"
               }}
@@ -1893,7 +1893,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         {/* BARRE D'ONGLETS MOBILE — un panneau à la fois (palette | page | réglages) */}
         {/* Barre flottante en mode Apercu : sortir + voir en direct (#02) */}
         {isMobile && preview && (
-          <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 60, display: "flex", gap: 10, padding: "10px 14px calc(10px + env(safe-area-inset-bottom))", background: "rgba(12,11,9,0.9)", backdropFilter: "blur(14px)", borderTop: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)" }}>
+          <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 60, display: "flex", gap: 10, padding: "10px 14px calc(10px + env(safe-area-inset-bottom))", background: "rgba(12,11,9,0.9)", backdropFilter: "blur(14px)", borderTop: "1px solid var(--line-strong)" }}>
             <button onClick={() => setPreview(false)} className="da-btn-primary da-btn-primary--sm" style={{ flex: 1, minHeight: 48, justifyContent: "center" }}>
               <ChevronDown size={16} style={{ transform: "rotate(90deg)" }} /> <span>Modifier</span>
             </button>
@@ -1980,7 +1980,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           <div onClick={() => setShowTemplates(false)}
             style={{ position: "fixed", inset: 0, zIndex: 300, background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
             <div onClick={e => e.stopPropagation()}
-              style={{ width: "100%", maxWidth: 860, maxHeight: "88vh", background: "#111", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}>
+              style={{ width: "100%", maxWidth: 860, maxHeight: "88vh", background: "#111", border: "1px solid var(--line-strong)", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}>
               {/* En-tête */}
               <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ flex: 1 }}>

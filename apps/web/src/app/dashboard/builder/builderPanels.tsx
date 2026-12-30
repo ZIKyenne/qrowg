@@ -69,9 +69,9 @@ Tiramisu;6,50€;Fait maison`
         <Button type="button" onClick={() => setHelpOpen(true)} size="sm"><Camera size={13} /> Pas de tableur ? Photographiez votre carte (IA)</Button>
         {helpOpen && (
           <div onClick={() => setHelpOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 520, background: "rgba(0,0,0,0.72)", backdropFilter: "blur(5px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-            <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, maxHeight: "88vh", overflowY: "auto", background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 18, padding: 18, boxShadow: "0 20px 60px rgba(0,0,0,0.7)" }}>
+            <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, maxHeight: "88vh", overflowY: "auto", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 18, padding: 18, boxShadow: "0 20px 60px rgba(0,0,0,0.7)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-                <span style={{ width: 30, height: 30, borderRadius: 9, background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Camera size={16} /></span>
+                <span style={{ width: 30, height: 30, borderRadius: 9, background: "color-mix(in srgb, var(--accent) 14%, transparent)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Camera size={16} /></span>
                 <p style={{ flex: 1, color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Remplir le menu avec une photo (IA)</p>
                 <button onClick={() => setHelpOpen(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 28, height: 28 }}><X size={14} /></button>
               </div>
@@ -709,7 +709,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "menu_tabs") {
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ border: "1px solid var(--line-strong)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
             <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
               Une <b>section = un onglet</b>. Collez les produits d'une section (depuis un tableur ou ChatGPT),
               un par ligne : <b>Nom;Prix;Description</b>. Idéal pour les gros menus (150+ produits).
@@ -2123,7 +2123,7 @@ Tiramisu;6,50€;Fait maison`
           const setIntro = (patch: Partial<PageTheme>) => onThemeChange({ ...theme, ...patch })
           const STYLES_L: [string, string][] = [["reveal","Révélation"],["fade","Fondu"],["curtain","Rideau"],["pulse","Pulse"],["ring","Anneau"],["stack","Pile"],["zoom","Zoom"],["flip","Flip"],["slide","Glissé"],["corners","Coins QR"]]
           if (!canIntro) return (
-            <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
+            <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid var(--line-strong)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 5px" }}>Animation d&apos;entrée</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 14px", lineHeight: 1.5 }}>Une courte animation aux couleurs de votre page accueille vos visiteurs. Réservé à la formule <b style={{ color: "var(--ink)" }}>{PLANS.pro.label}</b> et au-dessus.</p>
               <ButtonLink href={`/upgrade?plan=${PLANS.pro.id}`} variant="secondary" size="sm">Voir la formule {PLANS.pro.label}</ButtonLink>

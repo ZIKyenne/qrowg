@@ -29,7 +29,7 @@ export function FloatingBlockToolbar({ block, index, total, blockRect, canvasRec
       style={{
         position: "absolute", top: pos.top, left: pos.left, zIndex: 40,
         display: "flex", alignItems: "center", gap: 6, padding: "4px 6px", borderRadius: 10,
-        background: "rgba(10,10,10,0.94)", border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)",
+        background: "rgba(10,10,10,0.94)", border: "1px solid var(--line-strong)",
         boxShadow: "0 6px 22px rgba(0,0,0,0.5)", backdropFilter: "blur(8px)",
       }}
     >

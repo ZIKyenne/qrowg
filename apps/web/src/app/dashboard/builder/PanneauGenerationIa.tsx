@@ -78,7 +78,7 @@ export default function PanneauGenerationIa({ session, plan, isMobile, onPage }:
       </button>
     </div>
     {aiGenError && (aiGenSoon || aiGenUpgrade
-      ? <div {...propsAnnonce("info")} style={{ margin: "9px 0 0", padding: "9px 11px", borderRadius: 9, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 28%, transparent)", color: "#E8D9A8", fontSize: 11.5, lineHeight: 1.45, display: "flex", gap: 7 }}><span>{aiGenError}</span></div>
+      ? <div {...propsAnnonce("info")} style={{ margin: "9px 0 0", padding: "9px 11px", borderRadius: 9, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid var(--line-strong)", color: "#E8D9A8", fontSize: 11.5, lineHeight: 1.45, display: "flex", gap: 7 }}><span>{aiGenError}</span></div>
       : <p {...propsAnnonce("erreur")} style={{ margin: "7px 0 0", color: "#F87171", fontSize: 11.5 }}>{aiGenError}</p>)}
     {aiGenError && aiGenUpgrade && (
       <a href="/upgrade?reason=ia" className="da-btn-primary da-btn-primary--sm" style={{ marginTop: 8, display: "inline-flex" }}>Voir les offres</a>
