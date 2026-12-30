@@ -120,7 +120,7 @@ const ECRANS_SANS_MENU: { prefixe: string; label: string }[] = [
 // page → j'obtiens son QR → je l'imprime.
 const CREATE_ACTIONS = [
   { href: "/dashboard/onboarding", icon: FilePlus, label: "Créer ma page", sub: "Guidé en quelques questions — le plus simple" },
-  { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} designs par métier, à personnaliser` },
+  { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} modèles par métier, à personnaliser` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone, fiche contact" },
   { href: "/dashboard/print-studio", icon: Printer, label: "Un support à imprimer", sub: "Autocollant de table, chevalet, affiche" },
   { href: "/dashboard/assets", icon: ImageIcon, label: "Mes photos et logos", sub: "À importer une fois, réutilisables partout" },
@@ -584,7 +584,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
             {(guest ? GUEST_CREATE_ACTIONS : pathname === "/dashboard/studio" ? [ACTION_STUDIO, ...CREATE_ACTIONS] : CREATE_ACTIONS).map(({ href, icon: Icon, label, sub }, i) => (
               <Link key={i} href={href} onClick={() => setCreateOpen(false)}
                 style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 10px", textDecoration: "none", borderTop: i ? "1px solid var(--line)" : "none" }}>
-                <span style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", color: G }}><Icon size={19} /></span>
+                <span style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)" }}><Icon size={19} /></span>
                 {/* `minWidth: 0` : sans lui, un libellé long pousse le chevron
                     hors de l'écran au lieu de se replier. */}
                 <span style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1, minWidth: 0 }}>
