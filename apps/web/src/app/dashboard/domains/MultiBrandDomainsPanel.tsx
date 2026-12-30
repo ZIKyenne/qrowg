@@ -27,6 +27,8 @@ interface Props {
       SANS cartes — la liste détaillée de l'écran parent les affiche déjà, avec le
       marqueur « Principal » et « Définir principal ». Fini le même domaine deux fois. */
   vueCompacte?: boolean
+  /** v1396 : l'écran porte « Ajouter un domaine » dans son en-tête, comme les autres écrans. */
+  boutonDansLEnTete?: boolean
   domains:    DomainRecord[]
   pages:      { id: string; title: string; slug: string }[]
   plan:       string
@@ -73,7 +75,13 @@ function StatusBadge({ status, verified }: { status: string; verified: boolean }
   )
 }
 
-export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrimary, onDelete, onAddClick, vueCompacte = false }: Props) {
+/** Le plafond de la formule laisse-t-il ajouter un domaine ? (lu aussi par l'en-tête de l'écran) */
+export function peutAjouterUnDomaine(plan: string, nombre: number): boolean {
+  const info = PLAN_LIMITS[plan] ?? PLAN_LIMITS.free
+  return info.max === -1 || nombre < info.max
+}
+
+export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrimary, onDelete, onAddClick, vueCompacte = false, boutonDansLEnTete = false }: Props) {
   const [settingPrimary, setSettingPrimary] = useState<string | null>(null)
   const [deleting,       setDeleting]       = useState<string | null>(null)
 
@@ -159,23 +167,16 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
   return (
     <div style={{ fontFamily: "inherit" }}>
 
-      {/* Header plan + compteur */}
+      {/* Header plan + compteur — v1396 : une ligne de texte, plus une étiquette encadrée. */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16, flexWrap:"wrap", gap:10 }}>
-        <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <div style={{ display:"flex", alignItems:"center", gap:6, padding:"5px 12px", background: "rgba(255,255,255,0.04)", border: "1px solid var(--line)", borderRadius:8 }}>
-            <span style={{ color: MUTED, fontSize:11, fontWeight:700 }}>
-              Formule {getPlan(plan).label} · {planInfo.label}
-            </span>
-          </div>
-          {domains.length > 0 && <span style={{ color:MUTED, fontSize:12 }}>
-            {domains.length} domaine{domains.length !== 1 ? "s" : ""}
-            {planInfo.max !== -1 && ` / ${planInfo.max}`}
-          </span>}
-        </div>
+        <p style={{ color:MUTED, fontSize:13, margin:0 }}>
+          <span>Formule {getPlan(plan).label} · {planInfo.label}</span>
+          {domains.length > 0 && <span> · {domains.length} domaine{domains.length !== 1 ? "s" : ""}{planInfo.max !== -1 && ` / ${planInfo.max}`}</span>}
+        </p>
 
         {/* 30 déc. : absente tant que la liste est vide — l'écran vide porte déjà
             « Ajouter mon domaine » ; deux boutons pour le même geste se superposaient. */}
-        {canAdd && domains.length > 0 && (
+        {!boutonDansLEnTete && canAdd && domains.length > 0 && (
           <button type="button" onClick={onAddClick} className="da-btn-primary da-btn-primary--sm">
             <Plus className="da-ic da-ic-plus" size={13}/> Ajouter un domaine
           </button>

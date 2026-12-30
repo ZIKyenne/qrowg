@@ -9,7 +9,7 @@ import { VERCEL_CNAME, VERCEL_IPS } from "@/lib/verificationDns"
 import { useState, useEffect } from "react"
 import { useConfirm } from "@/components/ui/Confirm"
 import DnsChecker from "./DnsChecker"
-import MultiBrandDomainsPanel from "./MultiBrandDomainsPanel"
+import MultiBrandDomainsPanel, { peutAjouterUnDomaine } from "./MultiBrandDomainsPanel"
 import DomainRoutesPanel from "./DomainRoutesPanel"
 import { Button } from "@/components/ui/Button"
 import { useToast } from "@/components/Toast"
@@ -193,7 +193,14 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
       <div style={{ maxWidth: largeurDuContenu("liste"), marginRight:"auto" }}>
 
         {/* Header */}
-        <PageHeader title="Domaines" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr." />
+        <PageHeader title="Domaines" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr."
+          actions={
+            /* v1396 : l'action principale dans l'en-tête, comme Redirections ou Mes pages ; absente
+               tant que la liste est vide (l'écran vide porte le même bouton) ou au plafond. */
+            isPaid && domains.length > 0 && peutAjouterUnDomaine(plan, domains.length)
+              ? <button type="button" onClick={() => setShowForm(true)} className="da-btn-primary da-btn-primary--sm"><Plus className="da-ic da-ic-plus" size={15}/> Ajouter un domaine</button>
+              : undefined
+          } />
 
         {!isPaid ? (
           /* Paywall */
@@ -213,6 +220,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
             <div style={{ marginBottom: 20 }}>
               <MultiBrandDomainsPanel
                 vueCompacte
+                boutonDansLEnTete
                 domains={domains}
                 pages={pages}
                 plan={plan}
