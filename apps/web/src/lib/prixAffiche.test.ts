@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { prixAffiche } from "./prixAffiche"
+import { prixAffiche, prixAfficheDouble } from "./prixAffiche"
 import { sansCommentaires } from "./codeSeul"
 import { INSECABLE, FINE } from "./typographieFr"
 
@@ -46,5 +46,16 @@ describe("les six affichages de prix de carte passent par prixAffiche", () => {
     ["blocks/plat_du_jour/index.tsx", 1],
   ] as const)("%s", (p, n) => {
     expect((lire(p).match(/prixAffiche\(/g) ?? []).length, p).toBe(n)
+  })
+})
+
+describe("prixAfficheDouble — verre / bouteille dans Ma carte", () => {
+  it("met chaque montant en forme, comme un prix seul", () => {
+    expect(prixAfficheDouble("6 € / 26 €")).toBe(`${prixAffiche("6")} / ${prixAffiche("26")}`)
+    expect(prixAfficheDouble("5 €")).toBe(prixAffiche("5 €"))
+  })
+  it("laisse tel quel ce qui n'est pas un montant net", () => {
+    expect(prixAfficheDouble("Prix du marché / 26")).toBe(`Prix du marché / ${prixAffiche("26")}`)
+    expect(prixAfficheDouble(undefined)).toBe("")
   })
 })

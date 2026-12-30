@@ -30,3 +30,12 @@ export function prixAffiche(brut: unknown): string {
   const dec = (m[2] ?? "").padEnd(2, "0")                   // « 5 » → « 50 »
   return `${entier},${dec}${INSECABLE}€`
 }
+
+// Deux prix réunis par « / » (verre / bouteille : Ma carte les montre sur une
+// ligne, autresCartes.ts) : chaque montant suit la règle ci-dessus. Le 30 déc.,
+// « 6 € / 26 € » côtoyait « 5,00 € » dans la même liste. Un morceau qui n'est pas
+// un montant net reste tel quel, comme partout ici.
+export function prixAfficheDouble(brut: unknown): string {
+  if (typeof brut !== "string") return ""
+  return brut.split(" / ").map(prixAffiche).join(" / ")
+}

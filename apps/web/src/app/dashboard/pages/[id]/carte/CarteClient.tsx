@@ -19,7 +19,7 @@
 // retirer — retrait immédiat, « Annuler » pendant 7 s (le produit revient à sa
 // place exacte, dans son état). Plus de raison d'ouvrir l'éditeur pour la carte.
 
-import { prixAffiche } from "@/lib/prixAffiche"
+import { prixAfficheDouble } from "@/lib/prixAffiche"
 import { useMemo, useRef, useState } from "react"
 import { Search, Plus, Pencil, Trash2, Check } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
@@ -296,7 +296,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                     if (mode === "prix" && p.prixModifiable === false) return (
                       <li key={`${p.nom}-${i}`} style={{ borderTop: "1px solid var(--line)", minHeight: 56, display: "flex", alignItems: "center", gap: 12, padding: "8px 16px" }}>
                         <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: "var(--ink)", overflowWrap: "anywhere" }}>{p.nom}</span>
-                        <span style={{ textAlign: "right", fontSize: 13, color: MUTED }}><b style={{ color: "var(--ink)" }}>{prixAffiche(p.prix)}</b><br />deux prix : dans l&apos;éditeur</span>
+                        <span style={{ textAlign: "right", fontSize: 13, color: MUTED }}><b style={{ color: "var(--ink)" }}>{prixAfficheDouble(p.prix)}</b><br />deux prix : dans l&apos;éditeur</span>
                       </li>
                     )
                     if (mode === "modifier") return (
@@ -316,7 +316,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
                           <span style={{ flex: 1, minWidth: 0 }}>
                             <span style={{ display: "block", fontSize: 15, fontWeight: 600, overflowWrap: "anywhere", textDecoration: p.epuise ? "line-through" : "none", opacity: p.epuise ? 0.55 : 1 }}>{p.nom}</span>
                             {/* La description distingue les homonymes (« Brut 75CL », « Magnum ») : une ligne, coupée proprement. */}
-                            {(p.prix || p.desc) && <span style={{ display: "block", fontSize: 13, color: MUTED, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[prixAffiche(p.prix), p.desc].filter(Boolean).join(" · ")}</span>}
+                            {(p.prix || p.desc) && <span style={{ display: "block", fontSize: 13, color: MUTED, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[prixAfficheDouble(p.prix), p.desc].filter(Boolean).join(" · ")}</span>}
                           </span>
                           <span aria-hidden="true" style={{ flexShrink: 0, minWidth: 84, textAlign: "center", padding: "6px 10px", borderRadius: 999, fontSize: 13,
                             /* v857 : l'état normal se tait, seul « Épuisé » se voit (onze pastilles vertes noyaient la seule info utile). */
@@ -467,7 +467,7 @@ function LigneEdition({ plat, onCorriger, onRetirer, compact = false }: {
     <div style={{ minHeight: 56, display: "flex", alignItems: "center", gap: 8, padding: "8px 12px 8px 16px" }}>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: "var(--ink)", overflowWrap: "anywhere" }}>{plat.nom}</span>
-        {(plat.prix || plat.desc) && <span style={{ display: "block", fontSize: 13, color: MUTED, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[plat.prix, plat.desc].filter(Boolean).join(" · ")}</span>}
+        {(plat.prix || plat.desc) && <span style={{ display: "block", fontSize: 13, color: MUTED, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[prixAfficheDouble(plat.prix), plat.desc].filter(Boolean).join(" · ")}</span>}
       </span>
       <Button size="sm" variant="ghost" onClick={() => { setNom(plat.nom); setDesc(plat.desc); setRefus(""); setOuvert(true) }}
         aria-label={`Corriger ${libelle}`} leftIcon={<Pencil size={compact ? 17 : 14} aria-hidden="true" />}>{!compact && "Corriger"}</Button>

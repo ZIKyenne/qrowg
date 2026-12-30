@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { limite } from "@/lib/limitesDeSaisie"
+import { prixAffiche } from "@/lib/prixAffiche"
 import { formaterCommeAvant } from "@/app/dashboard/builder/shared-renderer/models/prixDeLaCarte"
 import { phraseArdoise, PLATS_MAX, type ArdoiseVue, type PlatSaisi } from "@/app/dashboard/builder/shared-renderer/models/ardoiseDuJour"
 
@@ -85,7 +86,7 @@ export function ArdoiseDuJour({ ardoise: depart, ecrire, enLigne, prixVoisin }: 
             {ardoise.plats.map((p, i) => (
               <li key={i} style={{ display: "flex", gap: 8, fontSize: 14, color: "var(--ink)" }}>
                 <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{p.nom}</span>
-                {p.prix && <span style={{ fontWeight: 700, flexShrink: 0 }}>{p.prix}</span>}
+                {p.prix && <span style={{ fontWeight: 700, flexShrink: 0 }}>{prixAffiche(p.prix)}</span>}
               </li>
             ))}
           </ul>
