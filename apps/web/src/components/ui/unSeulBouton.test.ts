@@ -343,4 +343,12 @@ describe("une seule apparence de bouton, pas deux", () => {
   it("le mouvement reste soumis au réglage du système", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/)
   })
+  it("la variante secondaire garde son cadre malgré la règle commune .ui-btn (v1264)", () => {
+    // `.ui-btn` pose `border: 1px solid transparent` APRÈS la famille DA, au même
+    // poids : sans cette règle, tous les boutons secondaires perdaient leur trait.
+    const iCommun = css.indexOf(".ui-btn {")
+    const iCadre = css.indexOf(".ui-btn.da-btn-ghost { border-color: var(--line-strong); }")
+    expect(iCommun).toBeGreaterThan(-1)
+    expect(iCadre).toBeGreaterThan(iCommun)
+  })
 })
