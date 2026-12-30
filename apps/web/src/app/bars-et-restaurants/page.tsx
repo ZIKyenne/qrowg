@@ -7,7 +7,7 @@ import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import QrowgLogo from "@/components/QrowgLogo"
 import { creerUrl } from "../creer/entry"
 import { cleanRefCode } from "../auth/callbackLogic"
-import { PLANS, fmtPrice } from "@/lib/plans"
+import { PLANS, fmtPrice, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 
 // « Qrowg pour les bars et restaurants » — la page du kit de démarchage
@@ -40,9 +40,9 @@ const card: React.CSSProperties = { background: "rgba(255,255,255,0.025)", borde
 const h2Css: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0 }
 
 const GESTES = [
-  { image: "/kit/epuise.png", largeur: 716, hauteur: 552, titre: "Épuisé, en un toucher",
+  { image: "/kit/epuise.png", largeur: 716, hauteur: 562, titre: "Épuisé, en un toucher",
     texte: "Plus de menthe ? Touchez le mojito depuis votre téléphone : il reste sur la carte, barré, avec la mention « Épuisé ». Le lendemain, un toucher le remet en vente." },
-  { image: "/kit/prix.png", largeur: 716, hauteur: 582, titre: "Un prix changé, sans réimprimer",
+  { image: "/kit/prix.png", largeur: 716, hauteur: 592, titre: "Un prix changé, sans réimprimer",
     texte: "Tapez le nouveau prix et validez : vos clients le voient au scan suivant. Le QR imprimé sur vos tables, lui, ne change jamais." },
   { image: "/kit/coller.png", largeur: 716, hauteur: 672, titre: "Votre carte entière, collée en une fois",
     texte: "Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le : QRowg reconnaît les sections, les produits et les prix. Vous vérifiez, vous validez." },
@@ -106,8 +106,8 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14, maxWidth: 680, margin: "0 auto" }}>
             {[gratuit, etablissement].map(p => (
               <div key={p.id} style={card}>
-                <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>{p.label}</p>
-                <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? "" : " / mois"}</span></p>
+                <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>{nomEnVitrine(p)}</p>
+                <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? ` ${DUREE_DE_L_ESSAI}` : " / mois"}</span></p>
                 <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{p.description}</p>
               </div>
             ))}
