@@ -84,11 +84,13 @@ describe("chrome de l'éditeur — scène et inspecteur", () => {
 })
 
 describe("segmenteurs de l'inspecteur", () => {
-  it("segment actif = surface + encre + filet d'accent, jamais d'or plein", () => {
+  it("segment actif = surface + encre, sans or (ni plein ni filet)", () => {
     const seg = entre(panels, "export function Segmented(", "// Repeteur generique")
     expect(seg).not.toContain("linear-gradient")
     expect(seg).not.toContain("#1a1408")
     expect(seg).toContain('aria-pressed={on}')
-    expect(seg).toContain("inset 0 -2px 0 var(--accent)")
+    // 30 déc. (v1290) : le filet doré du bas est parti — un choix de formulaire est neutre.
+    expect(seg).not.toContain("inset 0 -2px 0")
+    expect(seg).toContain('background: on ? "var(--surface-2)"')
   })
 })

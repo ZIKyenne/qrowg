@@ -151,10 +151,10 @@ Tiramisu;6,50€;Fait maison`
       setMsg(`${items.length} plat${items.length > 1 ? "s" : ""} importé${items.length > 1 ? "s" : ""} ✓`)
       setText("")
     }
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
     return (
-      <div style={{ border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", overflow: "hidden" }}>
-        <button type="button" className="cible-doigt" onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: "transparent", border: "none", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
+      <div style={{ border: "1px solid var(--line-strong)", borderRadius: 12, background: "var(--surface)", overflow: "hidden" }}>
+        <button type="button" className="cible-doigt" onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
           Importer depuis un tableur
           <ChevronDown size={16} style={{ marginLeft: "auto", transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
         </button>
@@ -191,7 +191,7 @@ Tiramisu;6,50€;Fait maison`
     const move = (i: number, d: number) => { const j = i + d; if (j < 0 || j >= imgs.length) return; const a = [...imgs];[a[i], a[j]] = [a[j], a[i]]; write(a) }
     const replaceAt = (i: number, url: string) => { if (!url) { write(imgs.filter((_, j) => j !== i)); return } const a = [...imgs]; a[i] = url; write(a) }
     const add = (url: string) => { if (url && imgs.length < MAX) write([...imgs, url]) }
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
     const Seg = ({ opts, val, k }: { opts: { k: string; l: string }[]; val: string; k: string }) => (
       <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 9, padding: 3 }}>
         {opts.map(o => <Button key={o.k} type="button" onClick={() => onChange(k, o.k)} variant="secondary" size="sm">{o.l}</Button>)}
@@ -246,7 +246,7 @@ Tiramisu;6,50€;Fait maison`
       { label: "Resto / Bar", tags: ["Cuisine", "Cocktails", "Fait maison"] },
       { label: "Entreprise", tags: ["Conseil", "Stratégie", "Gestion"] },
     ]
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
         <div>
@@ -288,7 +288,7 @@ Tiramisu;6,50€;Fait maison`
     const M = "var(--muted)", TXT = "var(--ink)", GG = "var(--accent, #C9A84C)"
     const cur = content.status || "available"
     const sc = availabilityStatus(cur, content.dot_color)
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: TXT, fontSize: 12, outline: "none", boxSizing: "border-box" }
     const msgSuggestions = ["Ouvert aux nouvelles missions", "Disponible cette semaine", "Complet ce mois-ci", "Réponse en moins de 24 heures", "Sur réservation uniquement"]
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
@@ -363,7 +363,8 @@ Tiramisu;6,50€;Fait maison`
   // héritées via optionLabel (ex: "warning" -> pastille "Attention").
   export function Segmented({ value, options, onChange, ariaLabel, active = "var(--accent)", muted = "var(--muted)" }: { value: string; options: string[]; onChange: (v: string) => void; ariaLabel?: string; active?: string; muted?: string }) {
     // Segmenteur (8 septembre, maquette) : conteneur champ + contour fin, segment actif = surface
-    // claire + texte encre, un filet d'accent en bas. Plus d'or plein : l'or reste au bouton primaire.
+    // claire + texte encre (le filet d'accent du bas est parti le 30 déc., v1290 : un choix de
+    // formulaire est neutre, l'or est réservé aux onglets et aux actions). Plus d'or plein : l'or reste au bouton primaire.
     // Source unique -> tous les segmenteurs de l'inspecteur (Afficher/Masquer, coins, largeur, ECC…) suivent.
     void active
     return (
@@ -371,7 +372,7 @@ Tiramisu;6,50€;Fait maison`
         {options.map(o => {
           const on = value === o || optionLabel(value) === o
           return <button key={o} type="button" aria-pressed={on} onClick={() => onChange(o)} className={on ? "cible-doigt" : "da-seg-btn cible-doigt"}
-            style={{ flex: "1 1 auto", minWidth: 0, minHeight: 32, padding: "6px 9px", borderRadius: 7, border: `1px solid ${on ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", background: on ? "var(--surface-2)" : "transparent", color: on ? "var(--ink)" : muted, fontSize: 11.5, fontWeight: on ? 600 : 500, whiteSpace: "nowrap", boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none", transition: "background .18s ease, color .18s ease" }}>{optionLabel(o)}</button>
+            style={{ flex: "1 1 auto", minWidth: 0, minHeight: 32, padding: "6px 9px", borderRadius: 7, border: `1px solid ${on ? "var(--line-strong)" : "transparent"}`, cursor: "pointer", background: on ? "var(--surface-2)" : "transparent", color: on ? "var(--ink)" : muted, fontSize: 11.5, fontWeight: on ? 600 : 500, whiteSpace: "nowrap", transition: "background .18s ease, color .18s ease" }}>{optionLabel(o)}</button>
         })}
       </div>
     )
@@ -418,8 +419,8 @@ Tiramisu;6,50€;Fait maison`
     for (let i = 1; i <= PLAFOND_PAR_DEFAUT; i++) { if (fields.some(f => c[key(i, f)])) derived = i }
     const [rows, setRows] = useState(() => Math.max(1, derived))
     const count = Math.max(rows, derived)
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: "var(--ink)", fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
-    const foc = (on: boolean) => (e: React.FocusEvent<HTMLInputElement>) => { e.target.style.borderColor = on ? "color-mix(in srgb, var(--accent) 50%, transparent)" : "color-mix(in srgb, var(--accent) 20%, transparent)" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: "var(--ink)", fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
+    const foc = (on: boolean) => (e: React.FocusEvent<HTMLInputElement>) => { e.target.style.borderColor = on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)" }
     const iconBtn = (disabled: boolean): React.CSSProperties => ({ width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)", color: disabled ? "rgba(255,255,255,0.2)" : "var(--ink)", cursor: disabled ? "default" : "pointer", flexShrink: 0 })
     const lbl: React.CSSProperties = { color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 500 }
     const deleteItem = (idx: number) => {
@@ -484,7 +485,7 @@ Tiramisu;6,50€;Fait maison`
         </div>
         {count < MAX
           ? <button type="button" onClick={() => setRows(Math.min(MAX, count + 1))}
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, minHeight: 46, border: "2px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 11, background: "color-mix(in srgb, var(--accent) 4%, transparent)", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, minHeight: 46, border: "1px dashed var(--line-strong)", borderRadius: 11, background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
               <Plus size={16} /> {addLabel}
             </button>
           : <p {...propsAnnonce()} style={{ textAlign: "center", color: MUTED, fontSize: 12, margin: 0, padding: "11px", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 11 }}>Ce bloc affiche {MAX} {MAX > 1 ? "éléments" : "élément"} au maximum.</p>}
@@ -505,7 +506,7 @@ Tiramisu;6,50€;Fait maison`
     if (!def) return null
     // Les éditeurs personnalisés ne s'affichent que côté Contenu (leur mise en page passe par les réglages universels).
     if ((only === "layout" || only === "apparence") && CUSTOM_EDITOR_TYPES.has(block.type)) return null
-    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: "var(--ink)", fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
+    const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", minHeight: 44, color: "var(--ink)", fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
 
     if (block.type === "cover_banner") {
       return <BannerStudio content={block.content} onChange={onChange} />
@@ -974,9 +975,9 @@ Tiramisu;6,50€;Fait maison`
                 <Reglage nom={<span style={{ color: "var(--ink)", fontWeight: 600 }}>{n.label}</span>} style={{ color: MUTED, fontSize: 12, display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>{id => <input id={id} type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus={reseauEnCours === n.key && !block.content[n.key]} value={block.content[n.key]||""} onChange={e => onChange(n.key, e.target.value)}
                   // Un pseudo suffit : `socialHref` fabrique l'adresse du réseau (lot v169).
                   placeholder={SOCIAL_URL_TEMPLATES[n.key] ? "@pseudo ou lien complet" : `https://${n.key}.com/...`}
-                  style={{ ...inputStyle, borderColor: block.content[n.key] ? n.color+"50" : "color-mix(in srgb, var(--accent) 20%, transparent)" }}
+                  style={{ ...inputStyle, borderColor: block.content[n.key] ? n.color+"50" : "var(--line-strong)" }}
                   onFocus={e => e.target.style.borderColor = n.color+"80"}
-                  onBlur={e => e.target.style.borderColor = block.content[n.key] ? n.color+"50" : "color-mix(in srgb, var(--accent) 20%, transparent)"} />}</Reglage>
+                  onBlur={e => e.target.style.borderColor = block.content[n.key] ? n.color+"50" : "var(--line-strong)"} />}</Reglage>
                 {block.content[n.key] && (
                   <div style={{ display: "flex", gap: 6, marginTop: 5 }}>
                     <input aria-label={`Libellé affiché (${n.label})`} value={block.content[n.key+"__label"]||""} onChange={e => onChange(n.key+"__label", e.target.value)} placeholder={`Libellé (${n.label})`} style={{ ...inputStyle, flex: 1, fontSize: 11, padding: "7px 9px" }} />
@@ -1106,8 +1107,8 @@ Tiramisu;6,50€;Fait maison`
               ? <textarea aria-label={nom} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)}
                   placeholder={field.placeholder} rows={3}
                   style={{ ...inputStyle, resize: "vertical" }}
-                  onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"}
-                  onBlur={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 20%, transparent)"} />
+                  onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"}
+                  onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />
               : field.type === "select"
               ? (field.options && field.options.length <= 5
                   ? <Segmented ariaLabel={nom} value={block.content[field.key] || field.options[0]} options={field.options} onChange={v => onChange(field.key, v)} />
@@ -1117,21 +1118,21 @@ Tiramisu;6,50€;Fait maison`
               : field.type === "color"
               ? <div style={{ display: "flex", gap: 7 }}>
                   <input type="color" aria-label={nom} value={block.content[field.key]||"#C9A84C"} onChange={e => onChange(field.key, e.target.value)} style={{ width: 34, height: 32, border: "none", borderRadius: 6, cursor: "pointer", padding: 0 }} />
-                  <input type="text" aria-label={`${nom} (code couleur)`} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)} placeholder={field.placeholder} style={{ ...inputStyle, flex: 1 }} onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"} onBlur={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 20%, transparent)"} />
+                  <input type="text" aria-label={`${nom} (code couleur)`} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)} placeholder={field.placeholder} style={{ ...inputStyle, flex: 1 }} onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"} onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />
                 </div>
               : field.type === "image"
               ? <ImageUpload value={block.content[field.key]||""} onChange={url => onChange(field.key, url)} hint={field.hint} cropAspect={(field as any).cropAspect} />
               : field.type === "file"
               ? <FileUpload value={block.content[field.key]||""} onChange={url => onChange(field.key, url)} hint={field.hint} />
               : field.type === "datetime"
-              ? <input type="datetime-local" aria-label={nom} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)} style={inputStyle} onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"} onBlur={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 20%, transparent)"} />
+              ? <input type="datetime-local" aria-label={nom} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)} style={inputStyle} onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"} onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />
               : field.type === "url" && (field as any).destination
               ? <ChampDestination Segmented={Segmented} nom={nom} blocId={block.id} valeur={String(block.content[field.key] || "")} onChange={v => onChange(field.key, v)} />
               : <input type={field.type==="url" ? "url" : "text"} aria-label={nom} value={block.content[field.key]||""}
                   onChange={e => onChange(field.key, e.target.value)}
                   placeholder={field.placeholder} style={inputStyle}
-                  onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"}
-                  onBlur={e => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 20%, transparent)"} />}
+                  onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"}
+                  onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />}
             {field.hint && <p style={{ color: MUTED, fontSize: 11, margin: "3px 0 0", lineHeight: 1.4 }}>{field.hint}</p>}
             {/* Ce que la règle de publication dira de cette saisie (lot v141).
                 Le verdict vient de `destinationUtile`, `adresseEmailValide` et
@@ -1292,7 +1293,7 @@ Tiramisu;6,50€;Fait maison`
     const MUTED = "var(--muted)"
 
     const inputStyle: React.CSSProperties = {
-      width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+      width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)",
       borderRadius: 8, padding: "8px 10px", color: "var(--ink)", fontSize: 12,
       outline: "none", boxSizing: "border-box" as const, fontFamily: "monospace"
     }
