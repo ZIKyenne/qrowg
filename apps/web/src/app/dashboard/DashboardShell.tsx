@@ -14,6 +14,7 @@ import {
 import { createClient } from "@/lib/supabase/client"
 import { ToastProvider } from "@/components/Toast"
 import { ConfirmProvider } from "@/components/ui/Confirm"
+import SurveillanceDesMessages from "./SurveillanceDesMessages"
 import MobileNav from "@/components/MobileNav"
 import { MobileSheet } from "@/components/mobile/MobileSheet"
 import { SessionShellContext } from "./sessionShell"
@@ -536,7 +537,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
         {/* ZONE DE TRAVAIL — le seul ascenseur de l'application. */}
         <main ref={zoneRef} className={hideMobileNav ? "qd-main" : "qf-main-nav qd-main"}>
           <SessionShellContext.Provider value={{ signedIn, confirmee: sessionConfirmee }}>
-            <ToastProvider><ConfirmProvider>{children}</ConfirmProvider></ToastProvider>
+            <ToastProvider><ConfirmProvider>{children}<SurveillanceDesMessages userId={user?.id ?? null} pathname={pathname} nonLus={unreadLeads} onNonLus={setUnreadLeads} /></ConfirmProvider></ToastProvider>
           </SessionShellContext.Provider>
         </main>
       </div>
