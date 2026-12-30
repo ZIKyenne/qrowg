@@ -797,12 +797,8 @@ export default function ProfilePage() {
                     ? <span style={{ fontSize: 24, fontWeight: 650, color: "var(--ink)" }}>{(form.full_name || profile?.email || "")[0]?.toUpperCase()}</span>
                     : <User size={24} color="var(--muted)" aria-hidden="true" />}
               </div>
-              <button onClick={() => fileRef.current?.click()} disabled={uploadingAvatar} title="Changer la photo"
-                style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: "50%", background: "var(--surface)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-                {uploadingAvatar
-                  ? <div style={{ width: 9, height: 9, border: "1.5px solid var(--muted)", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.6s linear infinite" }}/>
-                  : <Camera size={11} color="var(--ink)"/>}
-              </button>
+              {/* 30 déc. : plus d'appareil photo ici — la carte Identité, juste dessous, est le
+                  seul chemin vers la photo (deux appareils l'un au-dessus de l'autre). */}
               <input ref={fileRef} type="file" aria-label="Choisir une photo" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) handleAvatarFile(f); e.target.value="" }}/>
             </div>
 
@@ -825,7 +821,7 @@ export default function ProfilePage() {
                   : <>Créez votre première page pour commencer.</>}
               </p>
               <p style={{ color: MUTED, fontSize: 11, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {profile?.email}{form.username ? ` · @${form.username}` : ""} · {memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"}
+                {[profile?.email, form.username ? `@${form.username}` : "", memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"].filter(Boolean).join(" · ")}
               </p>
             </div>
             <button onClick={signOut} title="Se déconnecter" aria-label="Se déconnecter" className="da-btn-icon da-btn-icon--lg" style={{ flexShrink: 0 }}>
