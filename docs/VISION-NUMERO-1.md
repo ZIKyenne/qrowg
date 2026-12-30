@@ -26,17 +26,19 @@ Le meilleur outil du marché pour un commerce :
 | 5. Écran TV | Boucle plein écran à adresse secrète, se met à jour seule toutes les 10 min | Actif (Multi-sites) | Carte et prix en direct à l'écran, promos à l'heure (happy hour), plusieurs écrans, vidéo, état « écran en ligne » |
 | 6. Entreprise | Équipe (5 membres, rôles), domaines, statistiques complètes | Actif | Une vraie notion d'établissement (plusieurs sites, statistiques par site), journal d'activité |
 | 7. Pointeuse | **Rien** | Inexistant | Tout : employés, badgeage par QR affiché sur place ou code sur tablette, plannings, feuilles d'heures, export paie |
-| 8. Messagerie | Boîte des demandes (réservations, devis, appel en salle), e-mail au commerçant | Lecture seule | Répondre depuis QRowg, fil de conversation, temps réel (l'appel en salle n'est pas instantané aujourd'hui), notifications sur le téléphone |
+| 8. Messagerie | Boîte des demandes, **réponse par e-mail depuis QRowg avec fil** (v1251), **alerte sur tous les écrans** (v1252 : « Table 4 : L'addition ») | Réponse en attente d'une migration | Notifications sur le téléphone même appli fermée (demande une bibliothèque et des clés : à décider), réponses du client reçues dans QRowg (demande une adresse de réception) |
 
 ## Fonctions déjà codées qui n'attendent qu'un geste de ta part
 
 Ce sont des réglages à faire chez Vercel ou des migrations à appliquer. Je ne les fais pas moi-même : c'est la production.
 
 1. **Génération de page par IA** : poser `ANTHROPIC_API_KEY` dans Vercel, puis redéployer. Le code utilise un ancien modèle (`claude-opus-4-8`) ; avant d'allumer, je le passerai à un modèle actuel. C'est un coût par génération, à décider.
-2. **Connexion avec Google** à l'inscription : `NEXT_PUBLIC_GOOGLE_AUTH=1`, plus le réglage Google dans Supabase. C'est le plus gros gain d'inscriptions sur téléphone.
+2. **Connexion avec Google** à l'inscription : la variable `NEXT_PUBLIC_GOOGLE_AUTH` existe déjà dans Vercel ; vérifier qu'elle vaut `1` et que le réglage Google est fait dans Supabase.
 3. **Essai du Studio pour toutes les formules** (14 jours, filigrane) : `STUDIO_ESSAI=1`.
 4. **Durée réglable de l'écran TV et couleur de marque du Studio** : appliquer les migrations `20261225100000_studio_ecran.sql` et `20261225090000_studio_marque.sql`.
-5. **Recherche de photos** dans l'éditeur : `UNSPLASH_ACCESS_KEY`.
+5. **Recherche de photos** dans l'éditeur : `UNSPLASH_ACCESS_KEY` existe déjà dans Vercel (rien à faire si la clé est bonne).
+6. **Répondre aux messages depuis QRowg** : appliquer la migration `20261230090000_lead_reponses.sql`. Sans elle, l'écran Messages garde le bouton « Écrire » d'avant.
+7. **L'éditeur redessiné** n'est pas allumé en production (`NEXT_PUBLIC_BUILDER_REDESIGN` absente) : c'est l'éditeur actuel que voient les clients, et c'est lui qui a été perfectionné (v1241).
 
 ## Ce que la revue sévère a corrigé (v1235 à v1237)
 
@@ -59,6 +61,14 @@ Deux remarques de la revue étaient fausses (des pièges de capture d'écran), j
 7. **Lignes de pages** : un seul gabarit (miniature, nom, « En ligne · 384 vues », Modifier, ⋯) pour l'accueil et « Mes pages ».
 8. **Atelier d'impression** : des vignettes noir et or, à la même échelle.
 9. **Parcours d'arrivée** : 6 choix au lieu de 9, sans phrase sous chaque titre.
+
+## Où en est l'étape 1 (30 déc., v1238 à v1252)
+
+Faits : accueil (nouvelle promesse et visuel), barre « Appeler · Réserver · Itinéraire » sur les modèles de restauration, éditeur sur téléphone (barre d'actions sous le bloc choisi, plus d'émojis), tarifs (un seul texte pour l'accueil, la page Tarifs et la page d'abonnement), statistiques (une seule période), lignes de pages identiques, atelier d'impression, QR Studio (un seul or), Ma carte, tableau de bord (scans du mois).
+
+## La navigation, prête pour les prochains modules
+
+Toute la navigation (barre latérale sur ordinateur, barre du bas et feuille « Plus » sur téléphone) vient d'**un seul fichier** : `lib/sectionsDuProduit.ts`. Les sections suivent les métiers : Accueil, Pages, QR codes, Visuels (Studio, impression, écran TV), Statistiques, Messages, Équipe, Paramètres. Ajouter un module = ajouter une entrée au bon endroit : la pointeuse et les plannings iront sous **Équipe**, la messagerie grandit sous **Messages**, plusieurs établissements iront sous **Paramètres** puis dans leur propre section. Rien n'apparaît dans le menu avant d'être construit.
 
 ## Ordre de bataille proposé
 
