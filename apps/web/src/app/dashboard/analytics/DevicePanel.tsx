@@ -5,6 +5,7 @@ import { Smartphone, Monitor, Tablet, Cpu } from "lucide-react"
 import { compte } from "@/lib/chiffresLisibles"
 import { Tabs } from "@/components/ui/Tabs"
 import { ListeClassee } from "./ListeClassee"
+import { partsArrondies } from "@/lib/partsArrondies"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ScanRow = { device: string; os: string | null; browser: string | null; page_id: string; scanned_at: string }
@@ -101,15 +102,17 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
     const map: Record<string, number> = {}
     fScans.forEach(s => { map[s.device] = (map[s.device] || 0) + 1 })
     fViews.forEach(v => { map[v.device] = (map[v.device] || 0) + 1 })
-    return Object.entries(map)
+    const lignes = Object.entries(map)
       .map(([key, count]) => ({
         key, count,
-        pct:   Math.round((count / total) * 100),
         name:  DEVICE_CFG[key]?.label ?? key,
         color: DEVICE_CFG[key]?.color ?? MUTED,
         icon:  DEVICE_CFG[key]?.icon,
       }))
       .sort((a, b) => b.count - a.count)
+    // Mêmes parts que la liste (arrondies ensemble) : le sous-titre ne contredit pas la ligne.
+    const parts = partsArrondies(lignes.map(l => l.count), total)
+    return lignes.map((l, i) => ({ ...l, pct: parts[i] }))
   }, [fScans, fViews, total])
 
   // ── Agréger OS (scans uniquement — page_views n'a pas os) ─────────────────
