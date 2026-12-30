@@ -165,7 +165,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
       <div className="rpad" style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) 60px", maxWidth: 900, margin: "0 auto", position: "relative", zIndex: 1 }}>
       {/* Header */}
       <PageHeader title="Messages" gap={14}
-        sub={`${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}
+        sub={leads.length === 0 ? undefined : `${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}
         actions={leads.length > 0 && !auTelephone && (
           <button onClick={exportCsv} className="da-btn-neutral da-btn-neutral--sm"><Download size={15} aria-hidden="true" /> Exporter ces messages (tableur)</button>
         )} />
@@ -184,7 +184,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
           <Inbox size={40} color={MUTED} style={{ marginBottom: 14 }} />
           <p style={{ color: TEXT, fontSize: 16, fontWeight: 600, margin: "0 0 6px" }}>Aucun message pour l&apos;instant</p>
           <p style={{ color: MUTED, fontSize: 13, margin: 0, maxWidth: 380, marginInline: "auto", lineHeight: 1.6 }}>
-            Les demandes de devis, réservations, inscriptions et réponses RSVP envoyées depuis vos pages publiques apparaîtront ici.
+            Les réservations, demandes de devis et messages envoyés depuis vos pages arriveront ici.
           </p>
         </div>
       ) : (

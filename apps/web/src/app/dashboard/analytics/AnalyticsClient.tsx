@@ -243,7 +243,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   }, [noData, sourceData, deviceData, filteredScans, filteredViews])
 
   return (
-    <div className="analytics-root" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "22px 24px 44px", fontFamily: "DM Sans, sans-serif", position: "relative", overflowX: "clip", maxWidth: "100%", boxSizing: "border-box" as const }}>
+    <div className="analytics-root" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 44px", fontFamily: "DM Sans, sans-serif", position: "relative", overflowX: "clip", maxWidth: "100%", boxSizing: "border-box" as const }}>
       <style>{`
         @keyframes ring{0%{box-shadow:0 0 0 0 rgba(57,255,143,0.5)}70%{box-shadow:0 0 0 8px rgba(57,255,143,0)}100%{box-shadow:0 0 0 0 rgba(57,255,143,0)}}
         .az{animation:mo-fade-up .5s var(--mo-ease-standard) backwards}
@@ -256,7 +256,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         .analytics-root img, .analytics-root svg, .analytics-root canvas,
         .analytics-root .recharts-responsive-container { max-width: 100%; }
         @media (max-width: 860px){
-          .analytics-root { padding-left: 14px !important; padding-right: 14px !important; }
+          .analytics-root { padding-left: var(--qd-gouttiere) !important; padding-right: var(--qd-gouttiere) !important; }
           .analytics-root [style*="grid-template-columns"]:not(.az-deux):not(.az-ligne):not(.az-ligne3){ grid-template-columns: 1fr !important; }
           .analytics-root [style*="grid-template-columns"]{ gap: 14px !important; }  /* v928 : AVANT les tableaux, sinon ce 14 px écrasait leurs 8 px */
           /* v905 : les tableaux (liens, blocs, pays) gardent leurs colonnes utiles au lieu

@@ -89,10 +89,12 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
   }
 
   return (
-    <div style={{ maxWidth: 1080, margin: "0 auto", padding: isMobile ? "16px 16px 130px" : "24px 24px 48px" }}>
+    <div style={{ maxWidth: 1080, margin: "0 auto", padding: `var(--qd-gouttiere) var(--qd-gouttiere) ${isMobile ? 130 : 48}px` }}>
       <PageHeader title="Mes pages"
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
-        actions={<ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink>} />
+        // 30 déc. : sans page, l'écran vide porte déjà « Créer ma première page » — deux
+        // boutons or pour le même geste, l'un au-dessus de l'autre.
+        actions={pages.length > 0 ? <ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink> : undefined} />
 
       {pages.length === 0 ? (
         <section className="qd-carte" style={{ padding: "40px 20px", textAlign: "center" }}>
