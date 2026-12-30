@@ -11,9 +11,7 @@ import Vignette from "@/components/Vignette"
 import { useEffect, useState, useRef, useCallback } from "react"
 import { useConfirm } from "@/components/ui/Confirm"
 import { createClient } from "@/lib/supabase/client"
-import { libelleVisiteursUniques, infobulleVisiteursUniques } from "@/lib/compteursDePage"
 import { PAGES_APERCU_PROFIL } from "@/lib/perimetreDeMesure"
-import { compterVisiteursUniques } from "./visiteursUniquesDuCompte"
 import { PLANS, fmtPrice, getPlan, minPlanFor } from "@/lib/plans"
 import { avantagesEnPlus } from "@/app/dashboard/offreUtile"
 import { Button } from "@/components/ui/Button"
@@ -33,7 +31,7 @@ import {
 import NextStepCard from "@/components/NextStepCard"
 import { useToast } from "@/components/Toast"
 import { MessageUtilisateur, erreurLisible } from "@/lib/erreurLisible"
-import { pourcentage, partDeJauge, nombreFr } from "@/lib/chiffresLisibles"
+import { nombreFr } from "@/lib/chiffresLisibles"
 import { csvDepuisObjets, TYPE_CSV } from "@/lib/exportCsv"
 import { cycleDe, echeance, type LigneAbonnement } from "@/lib/cycleAbonnement"
 import { construireJournal, type ActivityEvent, type ActivityEventType } from "./journalActivite"
@@ -98,7 +96,6 @@ export default function ProfilePage() {
   useFermetureModale(confirmRegen !== null || confirmRevoke !== null, () => { setConfirmRegen(null); setConfirmRevoke(null) })
   const [deletingAvatar, setDeletingAvatar] = useState(false)
   const [allPages,   setAllPages]   = useState<RecentPage[]>([])
-  const [visiteursUniquesMesures, setVisiteursUniquesMesures] = useState(0)
   const [qrStats,    setQrStats]    = useState<QRStat[]>([])
   const [statsLoading, setStatsLoading] = useState(true)
   const [statsTooltip, setStatsTooltip]     = useState<string | null>(null)
@@ -209,8 +206,6 @@ export default function ProfilePage() {
       if (pages)       setRecentPages(pages)
       if (allPagesData) setAllPages(allPagesData)
 
-      // Visiteurs uniques : mesurés, jamais lus dans `unique_views` (lot v94).
-      setVisiteursUniquesMesures(await compterVisiteursUniques(supabase, (allPagesData ?? []).map((pg: any) => pg.id)))
       // postgrest infere pages en tableau ; au runtime c'est un objet (relation many-to-one)
       if (qrData)      setQrStats(qrData as unknown as QRStat[])
       // Charger activity_logs (ou construire depuis donnees existantes)
@@ -725,22 +720,8 @@ export default function ProfilePage() {
   // -- Donnees calculees --------------------------------------------------------
   // -- Stats calculees ------------------------------------------------------
   const totalPages     = allPages.length
-  const publishedPages = allPages.filter(p => p.status === "published").length
-  const draftPages     = allPages.filter(p => p.status === "draft").length
   const totalViews     = allPages.reduce((s, p) => s + (p.total_views || 0), 0)
-  // `pages.unique_views` n'est écrit nulle part depuis le premier schéma : la
-  // carte « Visiteurs uniq » affichait zéro à tout le monde. On mesure depuis
-  // les sessions de `page_views` (lot v94, lib/compteursDePage).
-  const uniqueViews    = visiteursUniquesMesures
-  const totalQR        = qrStats.length
   const activeQR       = qrStats.filter(q => (q.status ?? "active") === "active").length
-  const totalScansQR   = qrStats.reduce((s, q) => s + (q.total_scans || 0), 0)
-  const topPage        = [...allPages].sort((a,b) => (b.total_views||0)-(a.total_views||0))[0] ?? null
-  const topQR          = qrStats[0] ?? null  // deja trie par total_scans DESC
-  // 4 scans sur 1000 vues s'arrondissaient en « 0 % », deux lignes sous le compteur de scans (v102).
-  const convRate       = totalViews > 0 ? Math.round((totalScansQR / totalViews) * 100) : 0
-  const convTexte      = pourcentage(totalScansQR, totalViews, { siVide: "—" })
-  const avgViews       = totalPages > 0 ? Math.round(totalViews / totalPages) : 0
 
   // -- Consommation calculee --------------------------------------------------
   const currentPlan  = profile?.plan || "free"
@@ -1137,18 +1118,21 @@ export default function ProfilePage() {
                 <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 
                   {/* Filtres */}
-                  <div style={{ display:"flex", gap:5, overflowX:"auto" }}>
+                  {/* 30 déc. : quatre puces dorées pleines, même à zéro. Neutres, et absentes tant qu'il n'y a rien à trier. */}
+                  {rawEvts.length > 0 && <div style={{ display:"flex", gap:5, overflowX:"auto" }}>
                     {ACTIVITY_FILTER_OPTS.map(f => (
-                      <Button key={f.id} type="button" onClick={() => { setActivityFilter(f.id); setActivityPage(0) }} size="sm">{f.label}
-                        <span style={{ background:activityFilter===f.id?"color-mix(in srgb, var(--accent) 20%, transparent)":"rgba(255,255,255,0.06)", borderRadius:10, padding:"0px 5px", fontSize:11 }}>
+                      <button key={f.id} type="button" aria-pressed={activityFilter===f.id} onClick={() => { setActivityFilter(f.id); setActivityPage(0) }}
+                        style={{ display:"inline-flex", alignItems:"center", gap:6, flexShrink:0, minHeight:36, padding:"0 12px", borderRadius:9, cursor:"pointer", fontSize:13, fontFamily:"inherit", fontWeight: activityFilter===f.id ? 600 : 500,
+                          border:`1px solid ${activityFilter===f.id ? "var(--line-strong)" : "transparent"}`, background: activityFilter===f.id ? "var(--surface-2)" : "transparent", color: activityFilter===f.id ? "var(--ink)" : "var(--muted)" }}>{f.label}
+                        <span style={{ color:"var(--muted)", fontSize:12, fontVariantNumeric:"tabular-nums" }}>
                           {f.id==="all" ? rawEvts.length
                             : f.id==="pages" ? rawEvts.filter(e=>["page_created","page_published","page_updated"].includes(e.event_type)).length
                             : f.id==="qr"    ? rawEvts.filter(e=>["qr_created","qr_customized","qr_scanned","qr_downloaded"].includes(e.event_type)).length
                             : rawEvts.filter(e=>["plan_changed","referral_validated","profile_updated","api_key_created","export_done"].includes(e.event_type)).length
                           }
-                        </span></Button>
+                        </span></button>
                     ))}
-                  </div>
+                  </div>}
 
                   {/* Loading skeleton */}
                   {activityLoading ? (
@@ -1400,136 +1384,8 @@ export default function ProfilePage() {
           </SectionCard>
           )}
 
-          {/* STATISTIQUES */}
-          {ptab === "identite" && (
-          <SectionCard title="Statistiques" icon={TrendingUp} color="var(--accent)"
-            tag={statsLoading ? "..." : `${nombreFr(totalPages)} pages`}
-            action={
-              <a href="/dashboard/analytics"
-                style={{ display:"flex", alignItems:"center", gap:4, color:MUTED, fontSize:11, textDecoration:"none" }}>
-                Analytics <ChevronRight size={12}/>
-              </a>
-            }>
-            {statsLoading ? (
-              /* Skeleton */
-              <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-                <div className="rcols-3" style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8 }}>
-                  {[...Array(6)].map((_,i) => (
-                    <div key={i} style={{ height:60, borderRadius:9, background:"rgba(255,255,255,0.04)", animation:"mo-pulse 1.5s ease-in-out infinite", animationDelay:`${i*0.1}s` }}/>
-                  ))}
-                </div>
-              </div>
-            ) : totalPages === 0 && totalQR === 0 ? (
-              /* Empty state */
-              <div style={{ textAlign:"center" as const, padding:"20px 0" }}>
-                <TrendingUp size={28} color={MUTED} style={{ marginBottom:8 }}/>
-                <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 4px" }}>Aucune donnée</p>
-                <p style={{ color:MUTED, fontSize:11, margin:"0 0 12px" }}>Créez votre première page pour voir vos statistiques</p>
-                <a href="/dashboard/onboarding" style={{ color:G, fontSize:11, display:"inline-block" }}>Nouvelle page</a>
-              </div>
-            ) : (
-              <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-
-                {/* Grille principale 3x2 */}
-                <div className="rcols-3" style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8 }}>
-                  {[
-                    { icon:Eye,        label:"Pages",        value:totalPages,              color:G,          tooltip:"Nombre total de pages créées" },
-                    { icon:CheckCircle,label:"Publiees",      value:publishedPages,          color:"var(--success)",  tooltip:"Pages avec statut Publié" },
-                    { icon:QrCode,     label:"QR actifs",     value:activeQR,                color:"var(--accent)",  tooltip:"QR codes actifs" },
-                    { icon:TrendingUp, label:"Vues total",    value:totalViews.toLocaleString("fr-FR"), color:"var(--accent)", tooltip:"Total des vues sur toutes les pages" },
-                    { icon:Users,      label:libelleVisiteursUniques(),value:uniqueViews.toLocaleString("fr-FR"),color:"var(--accent)", tooltip:infobulleVisiteursUniques() },
-                    { icon:QrCode,     label:"Scans QR",      value:totalScansQR.toLocaleString("fr-FR"),color:"var(--accent)",tooltip:"Total des scans sur tous les QR" },
-                  ].map((s, i) => (
-                    <div key={i}
-                      onMouseEnter={() => setStatsTooltip(s.tooltip)}
-                      onMouseLeave={() => setStatsTooltip(null)}
-                      onFocus={() => setStatsTooltip(s.tooltip)}
-                      onBlur={() => setStatsTooltip(null)}
-                      style={{ position:"relative" as const, background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 11px", cursor:"default" }}>
-                      <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:5 }}>
-                        <div style={{ width:22, height:22, borderRadius:6, background:s.color+"15", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <s.icon size={11} color={s.color}/>
-                        </div>
-                        <span style={{ color:MUTED, fontSize: 13, lineHeight:1.2 }}>{s.label}</span>
-                      </div>
-                      <p style={{ color:"var(--ink)", fontSize:18, fontWeight:600, margin:0, lineHeight:1 }}>
-                        {s.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Ligne de conversion */}
-                <div className="rcols-2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
-                  <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues qui mènent à une action</p>
-                    <div style={{ display:"flex", alignItems:"flex-end", gap:6 }}>
-                      <p style={{ color:convRate > 10 ? "var(--success)" : convRate > 5 ? G : MUTED, fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>{convTexte}</p>
-                      <span style={{ color:MUTED, fontSize:11, paddingBottom:2 }}>scans / vues</span>
-                    </div>
-                    <div style={{ height:3, background:"rgba(255,255,255,0.05)", borderRadius:2, marginTop:6, overflow:"hidden" }}>
-                      <div style={{ height:"100%", width:`${Math.min(partDeJauge(totalScansQR, totalViews)*5, 100)}%`, background:G, borderRadius:2, transition:"width 0.6s ease" }}/>
-                    </div>
-                  </div>
-                  <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 12px" }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:"0 0 5px" }}>Vues par page, en moyenne</p>
-                    <p style={{ color:"var(--ink)", fontSize:22, fontWeight:600, margin:0, lineHeight:1 }}>
-                      {avgViews.toLocaleString("fr-FR")}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Top page / Top QR -- Pro+ */}
-                {(profile?.plan === "pro" || profile?.plan === "business") && (topPage || topQR) && (
-                  <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-                    <p style={{ color:MUTED, fontSize: 13, margin:0 }}>En tête</p>
-                    {topPage && (
-                      <a href={`/dashboard/builder/${topPage.id}`} style={{ display:"flex", alignItems:"center", gap:9, padding:"9px 11px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, textDecoration:"none" }}>
-                        <div style={{ width:28, height:28, borderRadius:7, background:"color-mix(in srgb, var(--accent) 10%, transparent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <Eye size={13} color="var(--muted)"/>
-                        </div>
-                        <div style={{ flex:1, minWidth:0 }}>
-                          <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
-                            {topPage.title}
-                          </p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>{topPage.total_views.toLocaleString("fr-FR")} vues</p>
-                        </div>
-                        <span style={{ color:G, fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>Page la plus vue</span>
-                      </a>
-                    )}
-                    {topQR && topQR.total_scans > 0 && (
-                      <div style={{ display:"flex", alignItems:"center", gap:9, padding:"9px 11px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
-                        <div style={{ width:28, height:28, borderRadius:7, background:"color-mix(in srgb, var(--accent) 10%, transparent)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <QrCode size={13} color="var(--accent)"/>
-                        </div>
-                        <div style={{ flex:1, minWidth:0 }}>
-                          <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
-                            {(topQR.pages as any)?.title || topQR.short_code}
-                          </p>
-                          <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>/{topQR.short_code} · {topQR.total_scans.toLocaleString("fr-FR")} scans</p>
-                        </div>
-                        <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", borderRadius:5, padding:"2px 7px", flexShrink:0 }}>QR le plus scanné</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Teaser Pro si free */}
-                {profile?.plan === "free" && (
-                  <div style={{ padding:"10px 12px", background:"color-mix(in srgb, var(--accent) 4%, transparent)", border:"1px dashed color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
-                    <div>
-                      <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 2px" }}>Votre page la plus vue et votre QR le plus scanné</p>
-                      <p style={{ color:MUTED, fontSize:11.5, margin:0 }}>Inclus dès la formule {PLANS.pro.label}</p>
-                    </div>
-                    <a href="/upgrade" className="da-btn-primary da-btn-primary--sm" style={{ flexShrink:0 }}>
-                      <span>Voir les formules</span>
-                    </a>
-                  </div>
-                )}
-              </div>
-            )}
-          </SectionCard>
-          )}
+          {/* 30 déc. : la section « Statistiques » du profil répétait l'écran Statistiques
+              (vues, scans, page la plus vue) avec un lien « Analytics » : retirée. */}
 
           {/* 4. SECURITE */}
 

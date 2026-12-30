@@ -27,7 +27,7 @@ const PLAFONDS: Record<string, number> = {
   "app/dashboard/builder/blockDefs.ts": 3334,
   "app/dashboard/builder/BuilderV4.tsx": 2103, // v509 : l'état d'enregistrement sort (OutilsDeLaBarre)
   "app/dashboard/print-studio/PrintStudioClient.tsx": 1919,
-  "app/dashboard/profile/page.tsx": 1944,
+  "app/dashboard/profile/page.tsx": 1793,
   "app/dashboard/builder/builderPanels.tsx": 2203,
   "app/dashboard/builder/editorPresets.ts": 2017,
   "app/dashboard/builder/types.ts": 1601,

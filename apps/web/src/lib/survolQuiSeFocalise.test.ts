@@ -215,7 +215,8 @@ describe("garde de classe : le focus voit ce que le survol montre", () => {
     expect(survols, "des survols dans le produit").toBeGreaterThan(50)
     const reveles = survolsQuiRevelent()
     // 6 en v998 : le reflet qui balayait les aperçus de modèles au survol est parti.
-    expect(reveles.length, "dont une poignée qui révèlent").toBeGreaterThan(5)
+    // 5 le 30 déc. : la section « Statistiques » du profil (et son survol) est partie.
+    expect(reveles.length, "dont une poignée qui révèlent").toBeGreaterThan(4)
     expect(reveles.length, "et la grande majorité qui ne font que peindre").toBeLessThan(survols / 2)
   })
 })

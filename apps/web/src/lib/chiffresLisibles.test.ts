@@ -176,10 +176,11 @@ describe("un seul nombre, une seule écriture", () => {
 
 describe("les cinq endroits du relevé sont branchés", () => {
   it("le taux de conversion du profil", () => {
+    // 30 déc. : la section « Statistiques » du profil, qui le portait, est retirée
+    // (elle répétait l'écran Statistiques). Plus d'étiquette arrondie nulle part ici.
     const src = lire("app/dashboard/profile/page.tsx")
-    expect(src).toContain("pourcentage(totalScansQR, totalViews")
-    expect(src, "l'étiquette arrondie a disparu de l'écran").not.toContain("{convRate}%")
-    expect(src, "la barre suit la part exacte").toContain("partDeJauge(totalScansQR, totalViews)")
+    expect(src).not.toContain("{convRate}%")
+    expect(src).not.toContain("convRate")
   })
 
   it("la jauge de quota de l'entête", () => {

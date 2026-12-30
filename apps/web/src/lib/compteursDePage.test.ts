@@ -112,14 +112,9 @@ describe("les visiteurs uniques se mesurent au lieu de se lire", () => {
   it("le profil mesure au lieu de lire la colonne", () => {
     const profil = lire("app/dashboard/profile/page.tsx")
     expect(profil, "la carte lisait une colonne que rien n'écrit").not.toContain("p.unique_views")
-    // Le calcul vit dans son module — `profile/page.tsx` est tenu sous 3 000 lignes.
-    expect(profil).toContain("compterVisiteursUniques(supabase")
-    // Mesuré ne suffit pas : c'est CE chiffre que la carte doit afficher.
-    expect(profil).toContain("const uniqueViews    = visiteursUniquesMesures")
-    expect(profil).toContain("libelleVisiteursUniques()")
-    const calcul = lire("app/dashboard/profile/visiteursUniquesDuCompte.ts")
-    expect(calcul).toContain("visiteursUniques(data ?? [])")
-    expect(calcul, "le compte de visiteurs doit exclure les robots, comme le reste").toContain("APPAREILS_HUMAINS")
+    // 30 déc. : la carte « Visiteurs uniques » du profil est partie avec sa section
+    // « Statistiques » (elle répétait l'écran Statistiques) ; son calcul avec elle.
+    expect(profil).not.toContain("compterVisiteursUniques")
   })
 
   it("le nombre de pages vient de ce qu'on a sous la main", () => {
