@@ -19,6 +19,8 @@
 // Ajouter un module : une ligne dans la section de son métier. Une section ne
 // gagne une entrée de plus que si aucun métier existant ne la contient. Un module
 // pas encore construit n'apparaît PAS (aucune porte vers un écran vide).
+// La garde lib/chaqueEcranASaPlace.test.ts le vérifie : tout écran de /dashboard
+// est ici, ou dans sa liste HORS_MENU avec la raison ; une section garde ≤ 6 entrées.
 
 import { MODELES_TOTAL } from "./plans"
 

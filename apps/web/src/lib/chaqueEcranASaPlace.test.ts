@@ -1,0 +1,82 @@
+// chaqueEcranASaPlace.test.ts — un nouvel onglet ne s'ajoute pas « à côté » (30 déc.).
+//
+// Les modules à venir (messagerie complète, planning, pointeuse, écran TV…) vont
+// ajouter des écrans sous /dashboard. Le risque n'est pas d'en oublier un dans le
+// code : c'est de le construire sans lui donner de place, ou de lui créer une
+// section à lui seul. Les deux sont arrivés : le sous-domaine n'était atteignable
+// par aucun lien, l'équipe vivait dans les Paramètres.
+//
+// Cette garde oblige à trancher. Tout dossier d'écran de /dashboard est :
+//   · soit une entrée de SECTIONS (lib/sectionsDuProduit.ts), dans la section de
+//     son MÉTIER — c'est le cas normal ;
+//   · soit rangé ci-dessous, HORS_MENU, avec la raison pour laquelle aucun menu
+//     n'y mène.
+// Un écran neuf qui n'est ni l'un ni l'autre fait échouer ce test.
+
+import { describe, it, expect } from "vitest"
+import fs from "node:fs"
+import path from "node:path"
+import { SECTIONS, SECTIONS_DU_PLUS } from "./sectionsDuProduit"
+
+const DASHBOARD = path.resolve(__dirname, "../app/dashboard")
+
+const HORS_MENU: Record<string, string> = {
+  builder: "l'éditeur s'ouvre depuis une page (Mes pages), jamais seul",
+  onboarding: "parcours de premier lancement, ouvert par l'atterrissage",
+  avatar: "atelier d'avatar, ouvert depuis le profil",
+  goals: "redirige vers la section Objectifs du tableau de bord",
+  "qr-codes": "studio QR, ouvert depuis Mes pages (entrée « aussi » de Mes pages)",
+  croissance: "administrateurs seulement (notFound pour les autres)",
+  kit: "administrateurs seulement (notFound pour les autres)",
+  pilotage: "administrateurs seulement (notFound pour les autres)",
+  signalements: "administrateurs seulement (notFound pour les autres)",
+  "ui-demo": "revue interne des primitives, 404 en production",
+  "[...introuvable]": "attrape-tout des adresses inconnues → not-found dans la coquille",
+}
+
+function dossiersDEcran(): string[] {
+  return fs.readdirSync(DASHBOARD).sort()
+    .filter(n => fs.statSync(path.join(DASHBOARD, n)).isDirectory() && fs.existsSync(path.join(DASHBOARD, n, "page.tsx")))
+}
+
+const dansLeMenu = new Set(
+  SECTIONS.flatMap(s => s.items.flatMap(i => [i.href, ...(i.aussi ?? [])]))
+    .map(h => h.replace(/^\/dashboard\/?/, "").split("/")[0])
+    .filter(Boolean),
+)
+
+describe("chaque écran de l'espace connecté a sa place", () => {
+  it("tout écran est dans une section de métier, ou hors menu avec sa raison", () => {
+    const sansPlace = dossiersDEcran().filter(d => !dansLeMenu.has(d) && !(d in HORS_MENU))
+    expect(sansPlace, "écran sans place : ajoutez-le à la section de son métier dans sectionsDuProduit.ts, ou à HORS_MENU avec la raison").toEqual([])
+  })
+
+  it("la liste HORS_MENU ne garde pas d'écran disparu ni d'écran pourtant au menu", () => {
+    const presents = new Set(dossiersDEcran())
+    expect(Object.keys(HORS_MENU).filter(d => !presents.has(d))).toEqual([])
+    expect(Object.keys(HORS_MENU).filter(d => dansLeMenu.has(d) && d !== "qr-codes")).toEqual([])
+  })
+
+  it("chaque entrée du menu mène à un écran qui existe (aucune porte vers le vide)", () => {
+    const presents = new Set(dossiersDEcran())
+    const manquants = SECTIONS.flatMap(s => s.items)
+      .map(i => i.href.replace(/^\/dashboard\/?/, "").split("/")[0])
+      .filter(d => d && !presents.has(d))
+    expect(manquants).toEqual([])
+  })
+
+  it("une section reste lisible d'un coup d'œil : au plus 6 entrées", () => {
+    // Au-delà, c'est le signe qu'un métier nouveau mérite sa section (règle de
+    // l'en-tête de sectionsDuProduit) plutôt qu'une ligne de plus.
+    for (const s of SECTIONS) expect(s.items.length, s.label).toBeLessThanOrEqual(6)
+  })
+
+  it("chaque entrée dit ce qu'elle contient, et deux entrées ne portent pas le même nom", () => {
+    const items = SECTIONS.flatMap(s => s.items)
+    for (const i of items) expect(i.sub.trim().length, i.label).toBeGreaterThan(0)
+    const noms = items.map(i => i.label)
+    expect(noms.filter((n, k) => noms.indexOf(n) !== k)).toEqual([])
+    // La feuille « Plus » n'a pas de groupe vide.
+    for (const g of SECTIONS_DU_PLUS) expect(g.items.length, g.label).toBeGreaterThan(0)
+  })
+})
