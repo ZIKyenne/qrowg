@@ -797,7 +797,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "⭐", color: "#F97316", category: "commerce",
     defaultContent: { cta_label: "Commander maintenant" },
     fields: [
-      { key: "badge", label: "Badge", type: "text", placeholder: "Nouveau, Promo, Signature…", hint: "Se colore automatiquement selon le mot", suggestions: ["Nouveau", "Populaire", "Promo", "Signature", "Fait maison", "Local", "Bio", "Offre limitée", "Bientôt disponible", "Épuisé"] },
+      { key: "badge", label: "Étiquette", type: "text", placeholder: "Nouveau, Promo, Signature…", hint: "Se colore automatiquement selon le mot", suggestions: ["Nouveau", "Populaire", "Promo", "Signature", "Fait maison", "Local", "Bio", "Offre limitée", "Bientôt disponible", "Épuisé"] },
       { key: "image", label: "Image produit", type: "image" },
       { key: "name", label: "Nom", type: "text", placeholder: "Mon produit phare" },
       { key: "price", label: "Prix", type: "text", placeholder: "99€" },
@@ -1414,7 +1414,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
     icon: "🔥", color: "#1DB954", category: "music",
     defaultContent: { cta_label: "Écouter maintenant" },
     fields: [
-      { key: "badge", label: "Badge", type: "text", placeholder: "Nouveau single" },
+      { key: "badge", label: "Étiquette", type: "text", placeholder: "Nouveau single" },
       { key: "cover", label: "Pochette", type: "image" },
       { key: "title", label: "Titre", type: "text", placeholder: "Mon nouveau titre" },
       { key: "artist", label: "Artiste", type: "text", placeholder: "Mon Nom" },
