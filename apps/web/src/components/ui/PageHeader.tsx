@@ -15,6 +15,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { typoFr } from "@/lib/typographieFr"
 
 export interface PageHeaderProps {
   title: ReactNode
@@ -44,7 +45,7 @@ export function PageHeader({ title, sub, actions, back, children, gap = 22 }: Pa
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
         <div style={{ minWidth: 0, flex: "1 1 280px" }}>
           <h1 style={{ margin: 0, fontSize: 24, lineHeight: 1.25, fontWeight: 650, color: "var(--ink)", letterSpacing: "-0.01em", textWrap: "balance" as any }}>{title}</h1>
-          {sub && <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--muted)", maxWidth: 640 }}>{sub}</p>}
+          {sub && <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--muted)", maxWidth: 640 }}>{typeof sub === "string" ? typoFr(sub) : sub}</p>}
         </div>
         {/* maxWidth 100 % : sur téléphone, les actions passent à la ligne au lieu
             de sortir de l'écran (Statistiques : « 90j » coupé, relevé du 16 nov.). */}

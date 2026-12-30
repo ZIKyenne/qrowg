@@ -11,6 +11,7 @@
 // 14 px. Avant : trois variantes (Section, SectionCard, card inline) avec
 // contours dorés et tuiles colorées.
 import type { ReactNode } from "react"
+import { typoFr } from "@/lib/typographieFr"
 
 export interface SettingsSectionProps {
   title: ReactNode
@@ -40,7 +41,7 @@ export function SettingsSection({ title, sub, icon, action, tag, children, id, g
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</span>
               {tag && <span style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "2px 9px", fontSize: 13, color: "var(--accent)", fontWeight: 700 }}>{tag}</span>}
             </h2>
-            {sub && <p style={{ color: "var(--muted)", fontSize: 12, margin: "2px 0 0", lineHeight: 1.45 }}>{sub}</p>}
+            {sub && <p style={{ color: "var(--muted)", fontSize: 12, margin: "2px 0 0", lineHeight: 1.45 }}>{typeof sub === "string" ? typoFr(sub) : sub}</p>}
           </div>
         </div>
         {action && <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 8 }}>{action}</div>}
