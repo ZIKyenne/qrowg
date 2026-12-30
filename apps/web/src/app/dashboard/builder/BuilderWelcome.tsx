@@ -105,7 +105,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
   if (mobile) return (
     <div ref={refAccueil} {...propsAccueil}
       style={{ position: "fixed", inset: 0, zIndex: 9000, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(4,4,3,0.72)" }}>
-      <div style={{ width: "100%", maxHeight: "92dvh", overflowY: "auto", boxSizing: "border-box", background: "var(--surface)", borderTop: `1px solid ${G}44`, borderRadius: "22px 22px 0 0", padding: "22px 20px calc(20px + env(safe-area-inset-bottom))" }}>
+      <div style={{ width: "100%", maxHeight: "92dvh", overflowY: "auto", boxSizing: "border-box", background: "var(--surface)", borderTop: "1px solid var(--line-strong)", borderRadius: "22px 22px 0 0", padding: "22px 20px calc(20px + env(safe-area-inset-bottom))" }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: INK, margin: "0 0 14px" }}>Voici votre page</h2>
         <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
           {gestes(redessine).map(g => (
@@ -131,7 +131,7 @@ export default function BuilderWelcome({ mobile = false, redessine = false }: { 
 
       <div style={{
         width: "min(560px, 100%)", maxHeight: "92dvh", overflowY: "auto",
-        background: "#121212", border: `1px solid ${G}44`, borderRadius: 22,
+        background: "#121212", border: "1px solid var(--line-strong)", borderRadius: 22,
         padding: "clamp(20px,4vw,30px)", boxShadow: "0 30px 90px rgba(0,0,0,.7), 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent)",
         animation: "bwPop .3s cubic-bezier(.22,1,.36,1)",
       }}>
@@ -195,8 +195,7 @@ function MiniMap({ zone }: { zone: Zone }) {
   const cell = (active: boolean): CSSProperties => ({
     background: active ? `${G}22` : "rgba(255,255,255,0.03)",
     border: `1px solid ${active ? G + "99" : "rgba(255,255,255,0.08)"}`,
-    borderRadius: 9, transition: "background .25s ease, border-color .25s ease, box-shadow .25s ease",
-    boxShadow: active ? `0 0 0 3px ${G}22` : "none",
+    borderRadius: 9, transition: "background .25s ease, border-color .25s ease",
   })
   const barCol = (active: boolean) => (active ? `${G}66` : "rgba(255,255,255,0.09)")
   const dot = (active: boolean): CSSProperties => ({ width: 5, height: 5, borderRadius: "50%", background: active ? G : "rgba(255,255,255,0.22)" })

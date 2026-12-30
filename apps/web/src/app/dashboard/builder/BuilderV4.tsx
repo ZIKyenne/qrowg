@@ -1702,7 +1702,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     </div>}
 
                     {!preview && isSelected && !isMobile && (rightCollapsed || !(focusMode || rightTab === "edit")) && (
-                      <div data-etiquette-bloc="" style={{ position: "absolute", bottom: -11, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(8,8,8,0.88)", backdropFilter: "blur(4px)", border: `1px solid ${G}25`, borderRadius: 6, padding: "2px 7px", zIndex: 12, pointerEvents: "none" }}>
+                      <div data-etiquette-bloc="" style={{ position: "absolute", bottom: -11, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(8,8,8,0.88)", backdropFilter: "blur(4px)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 7px", zIndex: 12, pointerEvents: "none" }}>
                         <IconeDeBloc glyphe={def?.icon} taille={12} />
                         <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 700 }}>{def?.label}</span>
                       </div>

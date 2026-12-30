@@ -3,7 +3,7 @@
 // (vague 4, point 6). Rendu déplacé à l'identique ; aucun état propre : la
 // sélection et les actions restent celles de l'éditeur.
 import { Eye, EyeOff, Lock, Unlock, Copy, Trash2 } from "lucide-react"
-import { G, MUTED } from "./builderConstants"
+import { MUTED } from "./builderConstants"
 import type { Block } from "./types"
 
 export type BarreMultiSelectionProps = {
@@ -24,17 +24,14 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
       display: "flex", alignItems: "center", gap: 6,
       padding: "8px 12px",
       background: "rgba(8,8,8,0.92)",
-      border: `1px solid ${G}40`,
+      border: "1px solid var(--line-strong)",
       borderRadius: 12,
       backdropFilter: "blur(12px)",
-      boxShadow: `0 4px 24px rgba(0,0,0,0.5), 0 0 0 1px ${G}15`,
+      boxShadow: `0 4px 24px rgba(0,0,0,0.5)`,
       animation: "popoverIn 0.15s ease",
     }}>
       {/* Badge sélection */}
       <div style={{ display: "flex", alignItems: "center", gap: 6, paddingRight: 8, borderRight: "1px solid rgba(255,255,255,0.08)" }}>
-        <div style={{ width: 20, height: 20, borderRadius: 6, background: G+"20", border: `1px solid ${G}40`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 700 }}>{multiSelection.length}</span>
-        </div>
         <span style={{ color: "var(--ink)", fontSize: 11, fontWeight: 700 }}>
           {multiSelection.length} bloc{multiSelection.length>1?"s":""} sélectionné{multiSelection.length>1?"s":""}
         </span>
@@ -64,9 +61,9 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
               setBlocks(p => p.map(b => ids.includes(b.id) ? {...b, locked: !allLocked} : b))
             }}
             title={allLocked ? "Déverrouiller" : `Verrouiller${lockedCount>0?` (${lockedCount} déjà verrouillé${lockedCount>1?"s":""})`:""}`}
-            style={{ display: "flex", alignItems: "center", gap: 5, background: allLocked ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "rgba(255,255,255,0.05)", border: `1px solid ${allLocked ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius: 8, padding: "6px 11px", color: allLocked ? G : MUTED, fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
+            style={{ display: "flex", alignItems: "center", gap: 5, background: allLocked ? "var(--surface-2)" : "rgba(255,255,255,0.05)", border: `1px solid ${allLocked ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, borderRadius: 8, padding: "6px 11px", color: allLocked ? "var(--ink)" : MUTED, fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
             onMouseEnter={e => { e.currentTarget.style.background="color-mix(in srgb, var(--ink) 7%, transparent)"; e.currentTarget.style.color = "var(--ink)" }}
-            onMouseLeave={e => { e.currentTarget.style.background=allLocked?"color-mix(in srgb, var(--accent) 12%, transparent)":"rgba(255,255,255,0.05)"; e.currentTarget.style.color=allLocked?G:MUTED }}>
+            onMouseLeave={e => { e.currentTarget.style.background=allLocked?"var(--surface-2)":"rgba(255,255,255,0.05)"; e.currentTarget.style.color=allLocked?"var(--ink)":MUTED }}>
             {allLocked ? <Unlock size={11} /> : <Lock size={11} />}
             <span>{allLocked ? "Déverrouiller" : "Verrouiller"}</span>
           </button>

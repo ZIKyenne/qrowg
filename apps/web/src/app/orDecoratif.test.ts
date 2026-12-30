@@ -59,6 +59,8 @@ describe("l'or ne revient pas en décoration", () => {
       return !/outline/.test(ligne)
     })
     expect(horsFocus).toEqual([])
+    // Ni la constante dorée suffixée d'une opacité (`1px solid ${G}40`) — v1321.
+    expect(trouver(/solid \$\{G\}[0-9a-fA-F]{2}/)).toEqual([])
   })
 
   it("aucun fond légèrement doré, sauf le repère de la question en cours (assistant de modèle)", () => {
