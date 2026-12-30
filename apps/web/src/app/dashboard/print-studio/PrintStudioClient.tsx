@@ -1307,7 +1307,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             })}
             {sel && (
               <button role="tab" aria-selected={ongletEffectif === "selection"} onClick={() => setOngletDroite("selection")}
-                style={{ flex: 1, minHeight: 38, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 12, fontWeight: ongletEffectif === "selection" ? 800 : 600,
+                style={{ flex: 1, minHeight: 38, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 12, fontWeight: ongletEffectif === "selection" ? 700 : 600,
                   background: ongletEffectif === "selection" ? "var(--surface-2)" : "transparent", color: ongletEffectif === "selection" ? "var(--ink)" : C.fgMuted, boxShadow: "none" }}>Sélection</button>
             )}
           </div>
@@ -1812,7 +1812,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <div style={{ display: "inline-flex", gap: 3, background: "rgba(255,255,255,0.1)", borderRadius: 999, padding: 3 }}>
               {([["scene", "Scène"], ["real", "Taille réelle"]] as const).map(([id, lbl]) => {
                 const on = realSize === (id === "real")
-                return <button key={id} onClick={() => setRealSize(id === "real")} style={{ minHeight: 40, padding: "0 16px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: 13, fontWeight: on ? 800 : 600, background: on ? "#fff" : "transparent", color: on ? "var(--ink-on-accent)" : "rgba(255,255,255,0.7)" }}>{lbl}</button>
+                return <button key={id} onClick={() => setRealSize(id === "real")} style={{ minHeight: 40, padding: "0 16px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: 13, fontWeight: on ? 700 : 600, background: on ? "#fff" : "transparent", color: on ? "var(--ink-on-accent)" : "rgba(255,255,255,0.7)" }}>{lbl}</button>
               })}
             </div>
             {realSize ? (

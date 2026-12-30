@@ -39,4 +39,19 @@ describe("graisse du site public", () => {
     }
     expect(fautes).toEqual([])
   })
+
+  // v1401 : le tableau de bord aussi, ternaires compris (`on ? 800 : 500`). Hors champ :
+  // ce qui dessine une PAGE ou un VISUEL (rendu partagé, blocs, Studio, styles de bannière).
+  it("ni dans le tableau de bord", () => {
+    const HORS = /shared-renderer|[\\/]blocks[\\/]|[\\/]studio[\\/]|BannerStudio|avatar/
+    const tableau = fichiers(join(RACINE, "dashboard")).filter(f => !HORS.test(f))
+    expect(tableau.length).toBeGreaterThan(100)
+    const fautes: string[] = []
+    for (const f of tableau) {
+      readFileSync(f, "utf8").split("\n").forEach((l, i) => {
+        if (/fontWeight:\s*[^,}\n]*?\b(800|900)\b/.test(l)) fautes.push(`${relative(RACINE, f)}:${i + 1}`)
+      })
+    }
+    expect(fautes).toEqual([])
+  })
 })

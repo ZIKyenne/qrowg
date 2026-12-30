@@ -508,7 +508,7 @@ export default function QrLinkPage() {
           <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 11, padding: 3 }}>
             {([["WPA", "WPA/WPA2"], ["WEP", "WEP"], ["nopass", "Ouvert"]] as [WifiEnc, string][]).map(([k, l]) => (
               <button key={k} onClick={() => setWifiEnc(k)} aria-pressed={wifiEnc === k}
-                style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? "var(--surface-2)" : "transparent", color: wifiEnc === k ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 800 : 600 }}>{l}</button>
+                style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: wifiEnc === k ? "var(--surface-2)" : "transparent", color: wifiEnc === k ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: wifiEnc === k ? 700 : 600 }}>{l}</button>
             ))}
           </div>
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de rejoindre le réseau.</p>
@@ -586,7 +586,7 @@ export default function QrLinkPage() {
                 const on = styleKey === p.k
                 return (
                   <button key={p.k} onClick={() => setStyleKey(p.k)} aria-pressed={on}
-                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, color: on ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: on ? 800 : 600, transition: "all .15s" }}>{p.label}</button>
+                    style={{ flex: "1 1 0", minWidth: 0, minHeight: 42, borderRadius: 10, cursor: "pointer", background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "rgba(255,255,255,0.1)"}`, color: on ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: on ? 700 : 600, transition: "all .15s" }}>{p.label}</button>
                 )
               })}
             </div>
@@ -611,7 +611,7 @@ export default function QrLinkPage() {
             <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 11, padding: 3 }}>
               {NIVEAUX_ECC.map(o => (
                 <button key={o.k} onClick={() => setEcc(o.k)} aria-pressed={ecc === o.k}
-                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? "var(--surface-2)" : "transparent", color: ecc === o.k ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 800 : 600, transition: "all .15s" }}>{o.label}</button>
+                  style={{ flex: 1, minHeight: 42, borderRadius: 8, border: "none", cursor: "pointer", background: ecc === o.k ? "var(--surface-2)" : "transparent", color: ecc === o.k ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: ecc === o.k ? 700 : 600, transition: "all .15s" }}>{o.label}</button>
               ))}
             </div>
             <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Plus la correction est élevée, plus le QR reste lisible s&apos;il est abîmé (utile pour l&apos;impression).</p>
