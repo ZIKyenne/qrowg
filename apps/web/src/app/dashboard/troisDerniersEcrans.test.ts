@@ -31,12 +31,11 @@ describe("Statistiques", () => {
 describe("Atelier d'impression", () => {
   // L'atelier et ses champs (sortis en v382) : le segmenteur vit dans les champs.
   const p = lire("print-studio/PrintStudioClient.tsx") + lire("print-studio/champsDuStudio.tsx")
-  it("un seul dessin de segment : surface-2 + filet d'accent, plus d'or plein hors action primaire", () => {
+  it("un seul dessin de segment : surface-2, plus d'or plein hors action primaire", () => {
     expect(p).not.toContain("background: actif ? C.gold")
     expect(p).not.toContain('background: sem === cid ? C.gold')
     expect(p).not.toContain("background: value === o ? C.gold")
-    expect(p).toContain('boxShadow: value === o ? "inset 0 -2px 0 var(--accent)" : "none"')
-    expect(p).toContain('boxShadow: actif ? "inset 0 -2px 0 var(--accent)" : "none"')
+    expect(p).not.toContain("inset 0 -2px 0") // v1330 : segment actif sur surface-2, sans filet doré
     // L'action primaire garde l'or plein
     expect(p).toContain("Vérifier & exporter")
   })

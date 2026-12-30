@@ -1311,13 +1311,13 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               return (
                 <button key={o.id} role="tab" aria-selected={actif} onClick={() => { setOngletDroite(o.id); setSelEl(null) }}
                   style={{ flex: 1, minHeight: 38, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 13, fontWeight: actif ? 700 : 500,
-                    background: actif ? "var(--surface-2)" : "transparent", color: actif ? "var(--ink)" : C.fgMuted, boxShadow: actif ? "inset 0 -2px 0 var(--accent)" : "none" }}>{o.label}</button>
+                    background: actif ? "var(--surface-2)" : "transparent", color: actif ? "var(--ink)" : C.fgMuted, boxShadow: "none" }}>{o.label}</button>
               )
             })}
             {sel && (
               <button role="tab" aria-selected={ongletEffectif === "selection"} onClick={() => setOngletDroite("selection")}
                 style={{ flex: 1, minHeight: 38, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 12, fontWeight: ongletEffectif === "selection" ? 800 : 600,
-                  background: ongletEffectif === "selection" ? "var(--surface-2)" : "transparent", color: ongletEffectif === "selection" ? "var(--ink)" : C.gold, boxShadow: ongletEffectif === "selection" ? "inset 0 -2px 0 var(--accent)" : "none" }}>Sélection</button>
+                  background: ongletEffectif === "selection" ? "var(--surface-2)" : "transparent", color: ongletEffectif === "selection" ? "var(--ink)" : C.fgMuted, boxShadow: "none" }}>Sélection</button>
             )}
           </div>
 
@@ -1412,7 +1412,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               return <Field label="Taille du QR">
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 4 }}>{chips.map(([cid, lab, val]) => (
-                    <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: sem === cid ? "inset 0 -2px 0 var(--accent)" : "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
+                    <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                   ))}</div>
                   <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(item.qrMm * size.factor * qrScale)} mm · lisible ${distanceLisible(item.qrMm * size.factor * qrScale)}`} />
                   {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
@@ -1655,7 +1655,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 return <Field label="Taille du QR">
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 4 }}>{chips.map(([cid, lab, val]) => (
-                      <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: sem === cid ? "inset 0 -2px 0 var(--accent)" : "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
+                      <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                     ))}</div>
                     <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(item.qrMm * size.factor * qrScale)} mm · ${distanceLisible(item.qrMm * size.factor * qrScale)}`} />
                     {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}

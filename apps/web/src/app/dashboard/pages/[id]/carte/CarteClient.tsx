@@ -254,7 +254,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
                 style={{ minHeight: 44, borderRadius: 9, border: "none", cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",
                   background: mode === m ? "var(--surface)" : "transparent", color: mode === m ? "var(--ink)" : MUTED,
-                  boxShadow: mode === m ? "inset 0 -2px 0 var(--accent), 0 1px 3px rgba(0,0,0,.35)" : "none" }}>{l}</button>
+                  boxShadow: mode === m ? "0 1px 3px rgba(0,0,0,.35)" : "none" }}>{l}</button>
             ))}
           </div>
 

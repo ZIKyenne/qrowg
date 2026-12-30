@@ -119,7 +119,7 @@ export function Seg({ value, options, onPick, labels }: { value: string; options
     // piste = champ + filet, segment retenu = surface-2 + encre + filet d'accent en
     // bas. L'or plein reste réservé à l'action primaire « Vérifier & exporter ».
     <div style={{ display: "flex", gap: 4, background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 12, padding: 4 }}>
-      {options.map((o, i) => <button key={o} onClick={() => onPick(o)} aria-pressed={value === o} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: value === o ? "var(--surface-2)" : "transparent", color: value === o ? "var(--ink)" : C.fgMuted, boxShadow: value === o ? "inset 0 -2px 0 var(--accent)" : "none", fontSize: 13, fontWeight: value === o ? 700 : 500, fontFamily: "inherit" }}>{labels?.[i] ?? o}</button>)}
+      {options.map((o, i) => <button key={o} onClick={() => onPick(o)} aria-pressed={value === o} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: value === o ? "var(--surface-2)" : "transparent", color: value === o ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: value === o ? 700 : 500, fontFamily: "inherit" }}>{labels?.[i] ?? o}</button>)}
     </div>
   )
 }

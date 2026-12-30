@@ -27,8 +27,8 @@ describe("Statistiques", () => {
     expect(src).toContain('const COLORS = [GOLD, "#A7A69F"')
     expect(src).not.toContain('"#FFE66D"')
   })
-  it("la période est un segmenteur plat (surface + filet d'accent), pas un bouton or", () => {
-    expect(src).toContain('boxShadow: period === d ? "inset 0 -2px 0 var(--accent)" : "none"')
+  it("la période est un segmenteur plat (surface + filet neutre), pas un bouton or", () => {
+    expect(src).not.toContain("inset 0 -2px 0") // v1330 : surface + filet neutre, sans souligné doré
     expect(src).not.toContain('color: period === d ? "#1a1408"')
   })
   it("la courbe des vues est grise, l'or reste aux scans", () => {

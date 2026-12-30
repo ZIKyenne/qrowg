@@ -195,7 +195,7 @@ export function UseCasesSection() {
                 background: active === i
                   ? "var(--surface-2)"
                   : "rgba(255,255,255,0.02)",
-                boxShadow: active === i ? "inset 0 -2px 0 var(--accent)" : "none",
+                boxShadow: "none",
                 fontFamily: "inherit",
               }}
             >

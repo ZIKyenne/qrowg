@@ -211,11 +211,11 @@ describe("aucune cible sous le plancher de sa zone", () => {
 
 describe("Messages : le statut est un choix, pas trois boutons", () => {
   const l = lire("dashboard/leads/LeadsClient.tsx")
-  it("un vrai segmenteur : piste, segment actif souligné d'accent, 32 px", () => {
+  it("un vrai segmenteur : piste, segment actif sur surface, 32 px", () => {
     expect(l).toContain('<div role="radiogroup" aria-label="Statut de ce message"')
     expect(l).toContain('background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 9, padding: 3 }}')
     expect(l).toContain('<button key={s.key} role="radio" aria-checked={on}')
-    expect(l).toContain('boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none"')
+    expect(l).not.toContain("inset 0 -2px 0") // v1330 : segment actif sur surface, sans filet doré
     expect(l).toContain("minHeight: 32, background: on ?")
   })
   it("les filtres de type et de statut font 32 px", () => {

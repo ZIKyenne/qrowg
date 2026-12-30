@@ -42,7 +42,7 @@ describe("cartes de modèles", () => {
   })
   it("les filtres actifs sont sur surface-2, en encre (30 déc. : plus de filet ni de texte doré)", () => {
     expect(css).toContain(".dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 40%, transparent); color:var(--ink)")
-    expect(css).toContain(".dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }")
+    expect(css).toContain(".dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; }")
     expect(css).toContain(".dat-chip.on .dat-chippill { background:var(--surface); color:var(--ink); }")
   })
 })
@@ -57,6 +57,6 @@ describe("Médias", () => {
   it("cartes et lignes sur jetons ; onglets actifs sur surface-2", () => {
     expect(src).not.toMatch(/rgba\(201,168,76/)
     expect(css).toContain(".dam-card { border:1px solid var(--line); transition:border-color .15s ease; }")
-    expect(css).toContain(".dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--accent); }")
+    expect(css).toContain(".dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; }")
   })
 })

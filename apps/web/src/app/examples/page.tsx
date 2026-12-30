@@ -100,7 +100,7 @@ export default function ExamplesPage() {
           font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap;
           background:transparent; border:1px solid var(--line); color:var(--muted); transition:border-color .2s, color .2s, background .2s; }
         .filter-btn:hover { border-color:var(--line-strong); color:var(--ink); }
-        .filter-btn[aria-pressed="true"] { background:var(--surface-2); border-color:var(--line-strong); color:var(--ink); box-shadow:inset 0 -2px 0 var(--accent); }
+        .filter-btn[aria-pressed="true"] { background:var(--surface-2); border-color:var(--line-strong); color:var(--ink); }
         .filter-btn:focus-visible { outline:2px solid rgba(201,168,76,0.6); outline-offset:3px; }
         .ex-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1100px; margin:0 auto; }
         @media(max-width:900px){ .ex-grid { grid-template-columns:repeat(2,1fr); } }

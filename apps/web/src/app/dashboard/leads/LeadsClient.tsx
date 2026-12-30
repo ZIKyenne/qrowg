@@ -275,7 +275,7 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
                             display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5,
                             minHeight: 32, background: on ? "var(--surface-2)" : "transparent",
                             border: "1px solid " + (on ? "var(--line-strong)" : "transparent"),
-                            boxShadow: on ? "inset 0 -2px 0 var(--accent)" : "none",
+                            boxShadow: "none",
                             borderRadius: 7, padding: "0 11px", color: on ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer",
                           }}>
                             {on && <Check size={12} />}{s.label}

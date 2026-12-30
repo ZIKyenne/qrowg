@@ -63,6 +63,9 @@ describe("l'or ne revient pas en décoration", () => {
     expect(trouver(/solid \$\{G\}[0-9a-fA-F]{2}/)).toEqual([])
     // Ni une constante de bord dorée partagée par toute une page (`BOR = "rgba(201,168,76,0.18)"`, neuf pages publiques — v1322).
     expect(trouver(/BOR = "rgba\(201, ?168, ?76/)).toEqual([])
+    // Ni filet doré sous un segment choisi (v1330) : le segment en pastille se lit à son
+    // fond et à son bord ; le souligné doré reste aux barres d'onglets plates (OngletsDeSection…).
+    expect(trouver(/inset 0 -2px 0 var\(--accent\)/)).toEqual([])
   })
 
   it("aucun fond légèrement doré, sauf le repère de la question en cours (assistant de modèle)", () => {
