@@ -17,8 +17,8 @@ const FICHIERS_RACINE = ["HomeClient.tsx"]
 
 function fichiers(d: string): string[] {
   let n: string[]
-  try { n = readdirSync(d) } catch { return [] }
-  return n.sort().flatMap(e => {
+  try { n = readdirSync(d).sort() } catch { return [] }
+  return n.flatMap(e => {
     const p = join(d, e)
     if (statSync(p).isDirectory()) return fichiers(p)
     return /\.tsx$/.test(e) && !/\.test\.|opengraph-image|twitter-image/.test(e) ? [p] : []

@@ -6,7 +6,7 @@ import { ButtonLink, Button } from "@/components/ui/Button"
 import { Reglage } from "@/components/ui/Reglage"
 import Vignette from "@/components/Vignette"
 import { useState, useRef } from "react"
-import { Camera, Check, ChevronDown, ChevronUp, Plus, Trash2, Copy, X } from "lucide-react"
+import { Camera, Check, ChevronDown, ChevronUp, Plus, Trash2, Copy, X, ExternalLink } from "lucide-react"
 import { BLOCK_CATEGORIES, PRESET_CATEGORIES, SOCIAL_NETWORKS, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, AVAILABILITY_STATUSES, availabilityStatus, profileBadgeStyle, productBadgeStyle, priceDiscount, countdownParts, stockStatus, paymentBrand, paymentLink, starRow, openStatus, DAY_KEYS, mapEmbedUrl, calendarLinks, spotifyEmbedUrl, youtubeId, docTypeMeta, docActionLabel, announcementMeta, optionLabel, blockDecoration, BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS, BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS, ctaButtonStyle, CTA_ANIM_CSS, stickyActionHref, GOOGLE_FONTS, hexToRgb, rgbToHsl, contrastRatio, wcagLevel, avatarShapeStyle, avatarDecoStyle, avatarBgStyle, bannerBackgroundStyle, bannerHeight, bannerImageStyle, bannerTitleStyle, bannerOverlayLayers, bannerFrame, BANNER_ANIM_CSS, motifDeFond, type Block, type BlockContent, type PageTheme } from "./types"
 import { ANCIENS_NOMS_THEMES } from "./anciensNomsThemes"
 import { BLOCK_HINTS, PRESET_THEMES, IDENTITY_PRESETS, ACTION_PRESETS, COMMERCE_PRESETS, MEDIA_PRESETS, INFO_PRESETS, BLOCK_STYLE_PRESETS } from "./editorPresets"
@@ -91,7 +91,7 @@ Tiramisu;6,50€;Fait maison`
                   style={copied ? { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "none", background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" } : { flex: 1, justifyContent: "center" }}>
                   {copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> <span>Copier le prompt</span></>}
                 </button>
-                <ButtonLink href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" variant="ghost" size="sm">Ouvrir ChatGPT ↗</ButtonLink>
+                <ButtonLink href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" rightIcon={<ExternalLink size={14} aria-hidden />}>Ouvrir ChatGPT</ButtonLink>
               </div>
               <p style={{ color: MUTED, fontSize: 12, margin: "11px 0 0", lineHeight: 1.5 }}>
                 Astuce : pour un menu à plusieurs catégories, demandez une liste par catégorie et collez chacune dans sa section.
@@ -109,6 +109,7 @@ Tiramisu;6,50€;Fait maison`
     const [open, setOpen] = useState(false)
     const [text, setText] = useState("")
     const [msg, setMsg] = useState("")
+    const [msgOk, setMsgOk] = useState(false)
     // Carte illustrée (lot fast-food) : le même collage, quatre colonnes
     // (la catégorie va sur CHAQUE produit), et il AJOUTE à la suite — remplacer
     // décalerait les photos déjà posées sur le mauvais produit.
@@ -122,19 +123,19 @@ Tiramisu;6,50€;Fait maison`
         for (let i = 1; i <= MAX; i++) if (String(block.content[`p${i}_name`] || "").trim()) dernier = i
         const place = MAX - dernier
         const items = parseMenuPaste(text, place)
-        if (place === 0) { setMsg(`La carte est pleine (${MAX} produits).`); return }
-        if (items.length === 0) { setMsg("Aucune ligne détectée. Collez un produit par ligne (Nom, Prix, Description, Catégorie).") ; return }
+        if (place === 0) { setMsgOk(false); setMsg(`La carte est pleine (${MAX} produits).`); return }
+        if (items.length === 0) { setMsgOk(false); setMsg("Aucune ligne détectée. Collez un produit par ligne (Nom, Prix, Description, Catégorie).") ; return }
         items.forEach((it, k) => {
           const i = dernier + k + 1
           onChange(`p${i}_name`, it.name); onChange(`p${i}_price`, it.price)
           onChange(`p${i}_desc`, it.desc); onChange(`p${i}_cat`, it.category)
         })
-        setMsg(`${items.length} produit${items.length > 1 ? "s" : ""} ajouté${items.length > 1 ? "s" : ""} à la suite ✓`)
+        setMsgOk(true); setMsg(`${items.length} produit${items.length > 1 ? "s" : ""} ajouté${items.length > 1 ? "s" : ""} à la suite`)
         setText("")
         return
       }
       const items = parseMenuPaste(text, MAX)
-      if (items.length === 0) { setMsg("Aucune ligne détectée. Collez un plat par ligne (Nom, Prix, Description).") ; return }
+      if (items.length === 0) { setMsgOk(false); setMsg("Aucune ligne détectée. Collez un plat par ligne (Nom, Prix, Description).") ; return }
       items.forEach((it, k) => {
         const i = k + 1
         onChange(`item${i}_name`, it.name)
@@ -149,7 +150,7 @@ Tiramisu;6,50€;Fait maison`
       }
       const cat = items.find(it => it.category)?.category
       if (cat && !block.content.category) onChange("category", cat)
-      setMsg(`${items.length} plat${items.length > 1 ? "s" : ""} importé${items.length > 1 ? "s" : ""} ✓`)
+      setMsgOk(true); setMsg(`${items.length} plat${items.length > 1 ? "s" : ""} importé${items.length > 1 ? "s" : ""}`)
       setText("")
     }
     const inputStyle: React.CSSProperties = { width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "10px 11px", minHeight: 44, color: "var(--ink)", fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif" }
@@ -174,7 +175,7 @@ Tiramisu;6,50€;Fait maison`
               <button type="button" onClick={doImport} disabled={!text.trim()} className="da-btn-primary da-btn-primary--sm">
                 <Plus size={15} /> <span>{carte ? "Ajouter les produits" : "Importer les plats"}</span>
               </button>
-              {msg && <span {...propsAnnonce("info")} style={{ color: msg.includes("✓") ? "var(--success)" : "var(--warning)", fontSize: 11.5, fontWeight: 600 }}>{msg}</span>}
+              {msg && <span {...propsAnnonce("info")} style={{ color: msgOk ? "var(--success)" : "var(--warning)", fontSize: 11.5, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>{msgOk && <Check size={13} strokeWidth={2.4} aria-hidden />}{msg}</span>}
             </div>
           </div>
         )}
@@ -1144,8 +1145,8 @@ Tiramisu;6,50€;Fait maison`
               if (!j) return null
               return (
                 <div {...propsAnnonce(j.ton === "refus" ? "erreur" : "info")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: 4 }}>
-                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "var(--warning)", fontSize: 12, fontWeight: 600 }}>{j.ton === "ok" ? `✓ ${j.phrase}` : `${j.phrase}`}</span>
-                  {j.tester && <a href={j.tester} target="_blank" rel="noopener noreferrer" style={{ color: G, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>Tester ↗</a>}
+                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "var(--warning)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 5 }}>{j.ton === "ok" && <Check size={13} strokeWidth={2.4} aria-hidden />}{j.phrase}</span>
+                  {j.tester && <a href={j.tester} target="_blank" rel="noopener noreferrer" style={{ color: G, fontSize: 12, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>Tester <ExternalLink size={12} aria-hidden /></a>}
                 </div>
               )
             })()}
@@ -1195,7 +1196,7 @@ Tiramisu;6,50€;Fait maison`
                         else if (parts.length < 5) onChange(field.key, [...parts, sug].join(", "))
                       }}
                       style={{ minHeight: 32, padding: "4px 10px", borderRadius: 999, background: active ? "var(--surface-2)" : "transparent", border: `1px solid ${active ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`, color: active ? "var(--ink)" : "var(--muted)", fontSize: 11, fontWeight: active ? 700 : 600, cursor: "pointer", whiteSpace: "nowrap" as const, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {active ? "✓ " : ""}{sug}
+                      {active && <Check size={12} strokeWidth={2.4} aria-hidden style={{ marginRight: 4, verticalAlign: "-1px" }} />}{sug}
                     </button>
                   )
                 })}

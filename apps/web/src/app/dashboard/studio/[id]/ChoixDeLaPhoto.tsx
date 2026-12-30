@@ -13,6 +13,7 @@ import type { PageVue } from "./EditeurStudio"
 import type { PlaceDePhoto } from "@/lib/studio/banque/composition"
 import { IMPORT_REEL, type EtapeDImport, type ImportDePhoto } from "./importerPhoto"
 import { attente } from "@/lib/reponseAttendue"
+import { Coche } from "@/components/ui/Coche"
 
 const PLACES: Record<PlaceDePhoto, string> = { haut: "En bandeau", medaillon: "En médaillon", bord: "En tête, bord à bord", plein: "En fond" }
 const EFFETS = [["couleur", "En couleurs"], ["nb", "Noir et blanc"], ["teinte", "Aux couleurs du style"]] as const
@@ -100,14 +101,14 @@ export function ChoixDeLaPhoto({ page, faits, fige, enCours, proposee, onPropose
               <div role="group" aria-label="Place de la photo" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <span style={{ fontSize: 13, color: MUTED, width: "100%" }}>Sa place</span>
                 {places.map(pl => (
-                  <Button key={pl} size="sm" variant={place === pl ? "secondary" : "ghost"} aria-pressed={place === pl} disabled={fige || enCours} onClick={() => choisir({ photoPlace: pl })}>{place === pl ? "✓ " : ""}{PLACES[pl]}</Button>
+                  <Button key={pl} size="sm" variant={place === pl ? "secondary" : "ghost"} aria-pressed={place === pl} disabled={fige || enCours} onClick={() => choisir({ photoPlace: pl })}>{place === pl && <Coche />}{PLACES[pl]}</Button>
                 ))}
               </div>
             )}
             <div role="group" aria-label="Rendu de la photo" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <span style={{ fontSize: 13, color: MUTED, width: "100%" }}>Son rendu</span>
               {EFFETS.map(([id, nom]) => (
-                <Button key={id} size="sm" variant={effet === id ? "secondary" : "ghost"} aria-pressed={effet === id} disabled={fige || enCours} onClick={() => choisir({ photoEffet: id })}>{effet === id ? "✓ " : ""}{nom}</Button>
+                <Button key={id} size="sm" variant={effet === id ? "secondary" : "ghost"} aria-pressed={effet === id} disabled={fige || enCours} onClick={() => choisir({ photoEffet: id })}>{effet === id && <Coche />}{nom}</Button>
               ))}
             </div>
             <p style={{ margin: 0, fontSize: 13, color: MUTED }}>Pour recadrer ou zoomer : « Retouches », puis touchez la photo.</p>

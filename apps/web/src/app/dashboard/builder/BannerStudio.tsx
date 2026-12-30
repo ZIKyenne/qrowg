@@ -5,7 +5,7 @@ import { Reglage } from "@/components/ui/Reglage"
 import { Button } from "@/components/ui/Button"
 import Vignette from "@/components/Vignette"
 import { useState, useEffect, useRef } from "react"
-import { ImageIcon, LayoutGrid, Type, Palette, Sparkles, Layers, ChevronDown, Wand2, Crop, Move, X, AArrowUp } from "lucide-react"
+import { ImageIcon, LayoutGrid, Type, Palette, Sparkles, Layers, ChevronDown, Wand2, Crop, Move, X, AArrowUp, Check } from "lucide-react"
 import ImageUpload from "./ImageUpload"
 import { BANNER_GRADIENTS, BANNER_ANIM_CSS, BANNER_FONTS, BANNER_IMG_FILTERS, BANNER_NOISE_URL as NOISE_URL, bannerBackgroundStyle, bannerImageStyle } from "./types"
 import { BANNER_PRESETS } from "./editorPresets"
@@ -282,7 +282,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           <button onClick={copyStyle} title="Copier le style de cette bannière" style={styleBtn}>Copier</button>
           <button onClick={pasteStyle} disabled={!hasClip} title={hasClip ? "Appliquer le style copié" : "Copiez d'abord un style"} style={{ ...styleBtn, opacity: hasClip ? 1 : 0.4, cursor: hasClip ? "pointer" : "not-allowed" }}>Coller</button>
           <button onClick={resetStyle} title="Réinitialiser le style" style={{ ...styleBtn, color: MUTED }}>Réinitialiser</button>
-          {flash && <span {...propsAnnonce("succes")} style={{ marginLeft: "auto", color: "var(--success)", fontSize: 11.5, fontWeight: 700 }}>✓ {flash}</span>}
+          {flash && <span {...propsAnnonce("succes")} style={{ marginLeft: "auto", color: "var(--success)", fontSize: 11.5, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={13} strokeWidth={2.4} aria-hidden />{flash}</span>}
         </div>
       </div>
 
@@ -293,7 +293,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           <>
             <ImageUpload value={c.src || ""} onChange={url => set("src", url)} cropAspect="wide" hint="Glissez-déposez, collez ou importez une URL" />
             {c.src && (
-              <Button onClick={() => setCrop(true)} size="sm" fullWidth><Crop size={14} /> Recadrer &amp; Zoomer{(parseFloat(c.img_zoom) > 1 || (c.img_pos_x && c.img_pos_x !== "50")) ? " ✓" : ""}</Button>
+              <Button onClick={() => setCrop(true)} size="sm" fullWidth><Crop size={14} /> Recadrer et zoomer{(parseFloat(c.img_zoom) > 1 || (c.img_pos_x && c.img_pos_x !== "50")) ? <Check size={14} strokeWidth={2.4} aria-label="réglé" /> : null}</Button>
             )}
             {c.src && (
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 12 }}>

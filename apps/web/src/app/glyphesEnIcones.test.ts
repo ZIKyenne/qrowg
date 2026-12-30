@@ -19,7 +19,9 @@ const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕▾▴]\s*</
 /** v1380 — le même glyphe posé par une expression : `{ok ? "✓" : "✕"}` (tarifs de la vitrine). */
 const GLYPHE_EN_CHAINE = /[?:]\s*"[‹›←→↑↓✓✔✗✕▾▴]"/
 /** v1381 — la flèche collée à un libellé, en fin (« Lire le guide → ») ou en tête (« ← Studio »). */
-const FLECHE_COLLEE = /[\wÀ-ÿ…»)}]\s+[→›]\s*(<|$)|(>|^)\s*[←‹]\s+[\wÀ-ÿ]|"[←‹] [\wÀ-ÿ]+"/
+const FLECHE_COLLEE = /[\wÀ-ÿ…»)}]\s+[→›↗]\s*(<|$)|(>|^)\s*[←‹]\s+[\wÀ-ÿ]|"[←‹] [\wÀ-ÿ]+"/
+/** v1383 — la coche tapée dans un message (« Enregistré ✓ », `✓ ${phrase}`) : l'icône se pose d'après l'état, pas d'après le texte. */
+const COCHE_DANS_UN_MESSAGE = /\s[✓✔][`"']|[`"']\s?[✓✔]\s/
 const PERMIS = ["qd-fil-racine", "hint={qrDx"]  // fil d'Ariane ; « ← gauche / droite → » = une direction, du texte
 
 function fichiers(d: string): string[] {
@@ -35,7 +37,7 @@ describe("flèches et coches en icônes", () => {
     const fautifs: string[] = []
     for (const f of [...fichiers(join(RACINE, "app")), ...fichiers(join(RACINE, "components"))]) {
       readFileSync(f, "utf8").split("\n").forEach((l, i) => {
-        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
+        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l) || COCHE_DANS_UN_MESSAGE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
       })
     }
     expect(fautifs).toEqual([])

@@ -27,6 +27,7 @@ import type { EtatProjetVu } from "../actions"
 import type { ExportVu, ProjetInitial, SupportVu } from "./EditeurStudio"
 import type { AFaire } from "./useFichiers"
 import { causeDeLEchec } from "@/lib/studio/causeDEchec"
+import { Check, Circle } from "lucide-react"
 
 const MUTED = "var(--muted)"
 /** Le bouton doré du support actif : repéré par les tests et par « ouvrir sur la cible ». */
@@ -149,7 +150,7 @@ export function PanneauPublier(c: PublierProps) {
                     {TEMPS_DU_VISUEL.map((nom, k) => (
                       <span key={nom} aria-hidden style={{ display: "inline-flex", gap: 6, alignItems: "center", color: k < t.faits ? "var(--success)" : k === t.faits ? "var(--gold, #C9A84C)" /* v849 : l'étape suivante en or, pas en blanc (on la croyait faite) */ : MUTED, fontWeight: k === t.faits ? 600 : 400 }}>
                         {/* v841 : coche (fait), rond (à faire) — des numéros mêlés aux coches se lisaient mal. */}
-                        {k < t.faits ? `✓ ${nom}` : `○ ${nom}`}
+                        {k < t.faits ? <Check size={13} strokeWidth={2.4} aria-hidden /> : <Circle size={11} strokeWidth={2} aria-hidden />}{nom}
                       </span>
                     ))}
                   </span>

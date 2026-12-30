@@ -375,7 +375,9 @@ export default function UpgradePage() {
                   <div style={{ padding: "11px 20px" }}><span style={{ color: "var(--ink)", fontSize: 13 }}>{row.feature}</span></div>
                   {PLAN_LIST.map(pl => row[pl.id]).map((val, j) => (
                     <div key={j} style={{ padding: "11px 6px", textAlign: "center" }}>
-                      <span style={{ color: val === "—" ? "rgba(255,255,255,0.15)" : val === "✓" ? "#C9A84C" : "var(--ink)", fontSize: 12 }}>{val}</span>
+                      {val === "✓" || val === "Oui"
+                        ? <Check size={15} strokeWidth={2.4} role="img" aria-label="Oui" style={{ color: "#C9A84C", verticalAlign: "middle" }} />
+                        : <span style={{ color: val === "—" ? "rgba(255,255,255,0.15)" : "var(--ink)", fontSize: 12 }}>{val}</span>}
                     </div>
                   ))}
                 </div>

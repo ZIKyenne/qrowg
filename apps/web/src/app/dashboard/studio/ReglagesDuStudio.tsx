@@ -27,6 +27,7 @@ import { nomDeCouleur, nomsDesPastilles } from "@/lib/studio/nomDeCouleur"
 import { couleurPropre, NUANCES } from "@/lib/studio/libertes"
 import { MARQUE_VIDE } from "@/lib/studio/marque"
 import { enregistrerPreferences, renvoyerConfirmation, type ConfirmationDemandee, delierInstagram } from "./actionsDuCompte"
+import { Coche } from "@/components/ui/Coche"
 
 const MUTED = "var(--muted)"
 
@@ -107,7 +108,7 @@ export function ReglagesDuStudio({ preferences, destinataireBrut, emailDuCompte,
         return (
           <button key={f} type="button" aria-pressed={actif} disabled={seul} title={seul ? "Au moins un format" : undefined} onClick={() => basculer(u, f, !actif)}
             style={{ minHeight: 44, padding: "0 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: seul ? "default" : "pointer", color: actif ? "var(--ink)" : MUTED, background: actif ? "var(--surface-2)" : "transparent", border: actif ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid var(--line)" }}>
-            {actif ? "✓ " : ""}{FORMATS[f].libelle}
+            {actif && <Coche />}{FORMATS[f].libelle}
           </button>
         )
       })}

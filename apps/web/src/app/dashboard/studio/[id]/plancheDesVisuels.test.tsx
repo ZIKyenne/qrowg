@@ -129,7 +129,10 @@ describe("C2 — les trois temps d'un visuel", () => {
     expect(temps.length).toBeGreaterThan(0)
     expect(temps[0].getAttribute("data-temps")).toBe("1")
     expect(temps[0].getAttribute("aria-label")).toBe("Étape 2 sur 3 : à télécharger")
-    expect(temps[0].textContent).toMatch(/✓ Préparé.*○ Téléchargé.*○ Publié/)
+    expect(temps[0].textContent).toBe("PréparéTéléchargéPublié")
+    // v1383 : coche (fait) et rond (à faire) en icônes, plus en caractères tapés.
+    const icones = [...temps[0].querySelectorAll("svg")].map(s => s.getAttribute("class") ?? "")
+    expect(icones.map(c => /lucide-check/.test(c) ? "fait" : /lucide-circle/.test(c) ? "à faire" : c)).toEqual(["fait", "à faire", "à faire"])
   })
 })
 

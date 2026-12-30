@@ -10,6 +10,7 @@ import { useToast } from "@/components/Toast"
 import { FORMATS, type Element, type FormatId, type Retouche, type Retouches } from "@/lib/studio/scene"
 import { appliquerAussiA, idsDesElements } from "@/lib/studio/modeles"
 import type { Modele } from "@/lib/studio/gabarit"
+import { Coche } from "@/components/ui/Coche"
 
 const MUTED = "var(--muted)"
 const PAS = 0.01
@@ -46,7 +47,7 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
           <div role="group" aria-label="Élément à retoucher" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {elements.map(e => (
               <Button key={e.id} size="sm" variant={selection === e.id ? "secondary" : "ghost"} onClick={() => { onSelection(e.id); setListe(false) }} aria-pressed={selection === e.id}>
-                {selection === e.id ? "✓ " : ""}{etiquette(e)}
+                {selection === e.id && <Coche />}{etiquette(e)}
               </Button>
             ))}
           </div>
@@ -88,7 +89,7 @@ export function RetouchesFines({ format, ouvert, onOuvert, elements, selection, 
             })()}
             <div role="group" aria-label="Alignement" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {(["left", "center", "right"] as const).map(a => (
-                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "secondary" : "ghost"} aria-pressed={(retoucheCourante.align ?? "") === a} onClick={() => retoucher({ align: a })}>{(retoucheCourante.align ?? "") === a ? "✓ " : ""}{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
+                <Button key={a} size="sm" variant={(retoucheCourante.align ?? "") === a ? "secondary" : "ghost"} aria-pressed={(retoucheCourante.align ?? "") === a} onClick={() => retoucher({ align: a })}>{(retoucheCourante.align ?? "") === a && <Coche />}{a === "left" ? "À gauche" : a === "center" ? "Centré" : "À droite"}</Button>
               ))}
             </div>
           </>

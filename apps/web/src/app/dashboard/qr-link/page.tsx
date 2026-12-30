@@ -17,7 +17,7 @@ import Vignette from "@/components/Vignette"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { useCallback, useMemo, useRef, useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowLeft, Download, Check, QrCode as QrIcon, ShieldCheck, AlertTriangle, Upload, X, Link2, Wifi, Type, Contact, Phone, Mail, Save, Trash2, ChevronDown, Zap, BarChart3, Clock, Calendar, TrendingUp, Activity, Pencil, Lock, Pause, Play, MessageSquare } from "lucide-react"
+import { ArrowLeft, Download, Check, ExternalLink, QrCode as QrIcon, ShieldCheck, AlertTriangle, Upload, X, Link2, Wifi, Type, Contact, Phone, Mail, Save, Trash2, ChevronDown, Zap, BarChart3, Clock, Calendar, TrendingUp, Activity, Pencil, Lock, Pause, Play, MessageSquare } from "lucide-react"
 import { countryFlag, DEVICE_LABEL } from "@/lib/scanStats"
 import { canDynSecurite, canDynMasse, PLANS } from "@/lib/plans"
 import { etatQuota } from "./quotaQr"
@@ -298,7 +298,7 @@ export default function QrLinkPage() {
         body: JSON.stringify({ kind: qrType, label: previewLabel || null, payload: data, inputs, style: { fg, bg, ecc: effectiveEcc, styleKey } }),
       })
       const d = await res.json().catch(() => ({}))
-      if (res.ok && d.item) { setSaved(prev => [d.item, ...prev]); marquerEnregistre(); annoncer("Enregistré ✓", true) }
+      if (res.ok && d.item) { setSaved(prev => [d.item, ...prev]); marquerEnregistre(); annoncer("Enregistré", true) }
       else annoncer(d.error || "Enregistrement impossible", false)
     } catch { annoncer("Erreur réseau", false) }
     finally { setSaveBusy(false) }
@@ -323,7 +323,7 @@ export default function QrLinkPage() {
         body: JSON.stringify({ kind: qrType, dynamic: true, payload: data, dest: qrType === "link" ? url : data, label: previewLabel || null, inputs, style: { fg, bg, ecc: effectiveEcc, styleKey } }),
       })
       const d = await res.json().catch(() => ({}))
-      if (res.ok && d.item) { setSaved(prev => [d.item, ...prev]); setDetail(d.item); annoncer("QR modifiable créé ✓", true, 4000) }
+      if (res.ok && d.item) { setSaved(prev => [d.item, ...prev]); setDetail(d.item); annoncer("QR modifiable créé", true, 4000) }
       else annoncer(d.error || "Création impossible", false, 4000)
     } catch { annoncer("Erreur réseau", false, 4000) }
     finally { setSaveBusy(false) }
@@ -719,7 +719,7 @@ export default function QrLinkPage() {
             QR statique — fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
-        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "var(--warning)", fontSize: 13, textAlign: "center", margin: "11px 0 0" }}>{saveMsg.text}</p>}
+        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "var(--warning)", fontSize: 13, margin: "11px 0 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{saveMsg.ok && <Check size={14} strokeWidth={2.4} aria-hidden />}{saveMsg.text}</p>}
       </div>
 
         </div>{/* fin qrdyn-aside */}
@@ -894,7 +894,7 @@ export default function QrLinkPage() {
               <Button onClick={downloadDetail} variant="secondary" size="sm"><Download size={15} /> PNG</Button>
             </div>
             {detail.dynamic && detail.payload && (
-              <a href={detail.payload} target="_blank" rel="noopener noreferrer" style={{ display: "block", textAlign: "center", color: G, fontSize: 12, fontWeight: 600, textDecoration: "none", marginTop: 11 }}>Ouvrir le lien ↗</a>
+              <a href={detail.payload} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, color: G, fontSize: 12, fontWeight: 600, textDecoration: "none", marginTop: 11 }}>Ouvrir le lien <ExternalLink size={13} aria-hidden /></a>
             )}
           </div>
         </div>
