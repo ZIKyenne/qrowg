@@ -1394,13 +1394,8 @@ export default function ProfilePage() {
           {/* 8. API BUSINESS */}
           {ptab === "abonnement" && (
           <SectionCard title="API" icon={Code} color="var(--accent)"
-            tag={currentPlan === "free" || currentPlan === "starter" ? PLANS.pro.label : undefined}
-            action={
-              <a href="https://docs.qrowg.com" target="_blank" rel="noopener noreferrer"
-                style={{ display:"flex", alignItems:"center", gap:4, color:MUTED, fontSize:11, textDecoration:"none" }}>
-                Docs <ExternalLink size={11}/>
-              </a>
-            }>
+            tag={currentPlan === "free" || currentPlan === "starter" ? PLANS.pro.label : undefined}>
+            {/* v1326 : plus de lien « Docs » — docs.qrowg.com n'existe pas (domaine inconnu) : une porte vers le vide. */}
             {currentPlan === "free" || currentPlan === "starter" ? (
               /* Plans insuffisants */
               <div style={{ textAlign:"center" as const, padding:"20px 0" }}>
