@@ -931,7 +931,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     )
     return (
       <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
-        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}.ps2-card:hover .ps2-perso{color:var(--gold-light)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--accent) 40%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--accent) 34%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:color-mix(in srgb, var(--accent) 7%, transparent)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-editeur{transition:background .28s ease,color .28s ease}.ps2-editeur:hover{background:linear-gradient(135deg,var(--gold-light),var(--accent))!important;color:#1a1408!important}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
+        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong)}.ps2-card:hover .ps2-perso{color:var(--ink)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:rgba(255,255,255,.05)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
         <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexDirection: "column", gap: 22 }}>
 
           {/* En-tête : fil d'Ariane + eyebrow */}
@@ -1018,7 +1018,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           )}
 
           {/* Pied de page : éditeur libre */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 12, background: "#17140f", border: "1px solid #2e281f", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 12, background: "var(--surface)", border: "1px solid var(--line)", flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0, flex: "1 1 220px" }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>Vous ne trouvez pas votre support ?</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>Partez d'une page A4 vierge et placez le QR où vous voulez.</span>

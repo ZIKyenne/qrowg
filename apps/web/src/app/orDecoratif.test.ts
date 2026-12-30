@@ -24,7 +24,7 @@ function fichiers(): string[] {
   const out: string[] = []
   for (const base of ["app", "components"]) {
     ;(function walk(d: string) {
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
         const p = path.join(d, e.name)
         if (e.isDirectory()) walk(p)
         else if (/\.tsx$/.test(e.name) && !/\.test\./.test(e.name) && !HORS_CHAMP.test(p)) out.push(p)
