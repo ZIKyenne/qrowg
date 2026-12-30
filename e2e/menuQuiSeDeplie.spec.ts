@@ -25,7 +25,7 @@ test("barre latérale : un groupe se déplie sans changer de page", async ({ pag
   await expect(page.getByRole("link", { name: /^Messages/ }).first()).toHaveAttribute("href", "/dashboard/leads")
   // Replier.
   await parametres.click()
-  await expect(page.getByRole("link", { name: "Sous-domaine" })).toHaveCount(0)
+  await expect(page.getByRole("link", { name: "Adresse QRowg" })).toHaveCount(0)
   // Le choix mène bien à l'écran (on lit le lien : l'écran Domaines vérifie la
   // session côté serveur, ce que la session simulée ne peut pas satisfaire).
   await parametres.click()
