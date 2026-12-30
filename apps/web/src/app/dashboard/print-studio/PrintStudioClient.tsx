@@ -933,7 +933,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     )
     return (
       <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "inherit", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 56px" }}>
-        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong)}.ps2-card:hover .ps2-perso{color:var(--ink)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:rgba(255,255,255,.05)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
+        <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong)}.ps2-card:hover .ps2-perso{color:var(--ink)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:rgba(255,255,255,.05)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}@media(min-width:1025px){.ps2-grille{grid-template-columns:repeat(4,minmax(0,1fr))!important}}`}</style>
         <div style={{ maxWidth: largeurDuContenu("grille"), marginRight: "auto", display: "flex", flexDirection: "column", gap: 22 }}>
 
           {/* v1356 : l'en-tête commun. L'atelier est un écran du menu (Visuels) : plus de
@@ -990,7 +990,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             </>
           )}
 
-          {/* Section « Tous les supports » (les autres si filtre, sinon tout) */}
+          {/* Section « Tous les supports » (les autres si filtre, sinon tout).
+              v1407 : 4 colonnes fixes au bureau — 16 supports en 5 colonnes laissaient le 16ᵉ seul. */}
           {(hasFilter ? others.length > 0 : reco.length > 0) && (
             <>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 14, flexWrap: "wrap", paddingTop: 4 }}>
