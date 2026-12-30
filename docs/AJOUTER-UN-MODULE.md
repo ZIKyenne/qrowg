@@ -1,0 +1,61 @@
+# Ajouter un module (un nouvel onglet) au tableau de bord
+
+Écrit pour : la personne, ou la session, qui ajoute un écran à l'espace connecté
+(planning, pointeuse, messagerie complète, écran TV, IA…). Version du 30 déc. 2026 (v1357).
+
+Chaque règle ci-dessous est tenue par un test : si vous l'oubliez, `pnpm test`
+vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
+
+## 1. Où il se range
+
+| Règle | Garde |
+|---|---|
+| Une ligne dans `lib/sectionsDuProduit.ts`, dans la section de son **métier** (Pages, QR codes, Visuels, Statistiques, Messages, Équipe, Paramètres). Le menu de l'ordinateur et la feuille « Plus » du téléphone lisent cette liste. | `lib/chaqueEcranASaPlace.test.ts` |
+| Un écran sans entrée de menu (ouvert depuis un autre) va dans `HORS_MENU`, avec la raison, et il garde un lien qui y mène. | idem |
+| Au plus 6 entrées par section ; une nouvelle section seulement si aucun métier existant ne convient. | idem |
+| Dans une section de plusieurs écrans, aucun écran ne porte le nom de la section. Exemple : Équipe accueille le planning, alors « Équipe » devient « Membres ». | idem |
+| Le fil d'Ariane se déduit tout seul (`racineDuFil`) : « Équipe › Planning ». Rien à écrire. | idem |
+| Un module **pas encore construit** n'apparaît pas : aucune porte vers un écran vide. | règle de conduite |
+
+## 2. La forme de l'écran
+
+| Règle | Garde |
+|---|---|
+| Le titre passe par `PageHeader` (`components/ui/PageHeader`) : une seule forme, 24 px. Il n'y a pas de variante. | `app/dashboard/colonneDesEcrans.test.ts` |
+| La colonne s'ancre à gauche : `maxWidth: N, marginRight: "auto"`, **jamais** `margin: "0 auto"`. Le titre tombe alors sous le fil d'Ariane (240 × 100 px au bureau, 16 × 80 px au téléphone). | idem |
+| Marges : `var(--qd-gouttiere)` en haut et sur les côtés. Jamais de valeur en pixels. | idem (mesure) |
+| La police est héritée (Inter). Pas de `fontFamily: "DM Sans"`. | idem |
+| Un écran du menu n'a pas de lien retour en accès direct. Le retour n'existe que si l'on vient d'un autre écran (voir `lib/retourDeQrLien.ts`). | revue |
+| Les boutons passent par `Button` ou `ButtonLink` (primary, secondary, ghost, danger). Un seul bouton doré par zone. | `components/ui/unSeulBouton.test.ts` |
+
+## 3. Le ton et la couleur
+
+| Règle | Garde |
+|---|---|
+| L'or reste au bouton principal, aux cases cochées, aux interrupteurs, aux pastilles de couleur, au souligné d'un onglet plat et aux données d'un graphique. Une sélection est grise : `var(--surface-2)` et un bord encre à 45 %. | `app/orDecoratif.test.ts` |
+| Pas d'émoji, de « ⚠ » ni de « ... » dans le texte : des icônes au trait (lucide) et « … ». | `lib/messagesSansPictogramme.test.ts`, `lib/pointsDeSuspension.test.ts` |
+| Pas de petit sur-titre au-dessus d'un titre, pas de majuscules décoratives, pas de lueur. | `orDecoratif`, revue |
+| Le vocabulaire : on dit « formule », jamais « plan ». L'écran du compte s'appelle « Compte ». Au téléphone, on ne dit pas « cliquez ». | revue |
+| Un état vide propose **un seul** geste ; le bouton d'en-tête reste masqué tant que la liste est vide. | revue |
+| Une erreur serveur passe par `messageDeRoute` : jamais de détail technique à l'écran. | `lib/erreurQuiNeTrahitPas.test.ts` |
+
+## 4. Avant d'enregistrer
+
+1. `npx tsc --noEmit -p apps/web`
+2. La suite complète :
+
+   ```
+   npx vitest run apps/web/src/app apps/web/src/lib apps/web/src/components --exclude "**/lib/studio/**" --exclude "**/dashboard/studio/**"
+   ```
+
+3. Le test de navigateur `e2e/libellesQuiTiennent.spec.ts` vérifie qu'aucun libellé du menu n'est coupé à 621, 768, 860 et 1280 px.
+4. Après un **renommage**, cherchez l'ancien texte dans `e2e/`. Vitest ne voit pas les tests de navigateur, et plusieurs sont tombés ainsi (« plan gratuit », « Coller ma carte », « Corriger »).
+5. Si l'écran touche la page publique (`[slug]`), lancez `npm run build` : le budget est de 197 Ko compressés.
+
+## Dette connue (30 déc.)
+
+Les tests de navigateur de l'atelier d'impression sont périmés. Il s'agit de
+`atelierChoixDuModele`, `atelierDisposition`, `atelierQrQuiAboutit`,
+`editeurAPlat`, `modeleQuiRemplace` et `print-handoff`. Ils cherchent encore un
+bouton « Styles » et des supports « Sticker de table » ou « Sticker vitrine »,
+qui ont disparu avec la refonte de l'atelier. Ils sont à réécrire.

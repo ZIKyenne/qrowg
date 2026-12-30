@@ -21,6 +21,7 @@
 // section passe à plusieurs écrans, aucun ne garde le nom de la section (Équipe →
 // « Membres », « Planning », « Pointeuse ») : le fil d'Ariane écrit « Groupe › Écran ». Un module
 // pas encore construit n'apparaît PAS (aucune porte vers un écran vide).
+// Recette complète (forme de l'écran, couleur, ton, gardes) : docs/AJOUTER-UN-MODULE.md.
 // La garde lib/chaqueEcranASaPlace.test.ts le vérifie : tout écran de /dashboard
 // est ici, ou dans sa liste HORS_MENU avec la raison ; une section garde ≤ 6 entrées.
 
