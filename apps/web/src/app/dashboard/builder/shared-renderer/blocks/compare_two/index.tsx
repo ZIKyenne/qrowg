@@ -17,7 +17,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   const rows = compareRows(c)
   // Marqueurs ✓ / ✕ : des couleurs de SENS, écrites pour le fond noir du produit.
   // Sur un thème clair elles tombaient à 1,1 : 1 (relevé du 11 septembre).
-  const good = u.lisible(safeColor(c.left_color, "#39FF8F"))
+  const good = u.lisible(safeColor(c.left_color, "#4CC38A"))
   const bad = u.lisible(safeColor(c.right_color, "#FF6B6B"))
   const marks = String(c.marks || "Oui") === "Oui"
   const cell = (txt: string, color: string, mark: string) => (

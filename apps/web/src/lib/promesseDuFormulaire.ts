@@ -93,7 +93,7 @@ export function mentionDestinataire(nomCommerce?: string | null): string {
 
 /** Les couleurs du produit pour chaque ton — une seule table, deux rendus. */
 export const COULEUR_DU_TON: Record<Confirmation["ton"], string> = {
-  ok: "#39FF8F",
+  ok: "#4CC38A",
   attention: "#FBBF24",
   erreur: "#FF6B6B",
 }

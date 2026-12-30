@@ -61,7 +61,7 @@ export function RsvpPublic({ block, pageId, TEXT, MUTED, nomCommerce, apercu = f
           </div>
         )}
         <div style={{ display: "flex", gap: 8 }}>
-          <button disabled={apercu || etat === "envoi"} onClick={() => pick("oui")} style={{ flex: 2, background: "rgba(57,255,143,0.1)", border: "1.5px solid rgba(57,255,143,0.3)", borderRadius: 11, padding: "13px 8px", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{c.yes_label || "Oui, je viens"}</button>
+          <button disabled={apercu || etat === "envoi"} onClick={() => pick("oui")} style={{ flex: 2, background: "rgba(76,195,138,0.1)", border: "1.5px solid rgba(76,195,138,0.3)", borderRadius: 11, padding: "13px 8px", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{c.yes_label || "Oui, je viens"}</button>
           <button disabled={apercu || etat === "envoi"} onClick={() => pick("peut-etre")} style={{ flex: 1, background: "rgba(251,191,36,0.08)", border: "1.5px solid rgba(251,191,36,0.25)", borderRadius: 11, padding: "13px 8px", color: "#FBBF24", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{c.maybe_label || "Peut-être"}</button>
           <button disabled={apercu || etat === "envoi"} onClick={() => pick("non")} style={{ flex: 1, background: "rgba(239,68,68,0.08)", border: "1.5px solid rgba(239,68,68,0.2)", borderRadius: 11, padding: "13px 8px", color: "#EF4444", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{c.no_label || "Non"}</button>
         </div>

@@ -158,3 +158,8 @@ export function encreSur(fond: string): string {
   if (sombre == null || clair == null) return ENCRE_CLAIRE
   return sombre >= clair ? ENCRE_SOMBRE : ENCRE_CLAIRE
 }
+
+/** v1378 — Le vert des statuts (ouvert, en stock, disponible, succès…) sur les pages publiques.
+ *  Posé, plus le fluo #39FF8F : sur un thème bordeaux ou crème, le fluo criait plus fort que le
+ *  nom du commerce. Même teinte que `--success` dans l'application ; `lisible()` l'ajuste au fond. */
+export const VERT_STATUT = "#4CC38A"

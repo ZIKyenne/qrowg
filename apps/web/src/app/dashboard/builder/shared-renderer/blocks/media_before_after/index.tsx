@@ -31,7 +31,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof avantAp
         ? <CurseurAvantApres avant={m.avant} apres={m.apres} labelAvant={m.labelAvant} labelApres={m.labelApres} hauteur={sz(u, 260)} />
         : <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: sz(u, 9) }}>
             <Volet u={u} src={m.avant} label={m.labelAvant} teinte="#EF4444" couleur={u.lisible("#EF4444")} />
-            <Volet u={u} src={m.apres} label={m.labelApres} teinte="#39FF8F" couleur={u.lisible("#39FF8F")} />
+            <Volet u={u} src={m.apres} label={m.labelApres} teinte="#4CC38A" couleur={u.lisible("#4CC38A")} />
           </div>}
       {m.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), textAlign: "center", margin: `${sz(u, 9)}px 0 0` }}>{m.description}</p>}
     </div>

@@ -23,7 +23,7 @@ function Statut({ c, u }: { c: Record<string, any>; u: UnifiedCtx }) {
     return () => clearInterval(t)
   }, [c])
   if (!st) return null
-  const teinte = st.enCours ? u.lisible("#39FF8F", 4.5) : u.G
+  const teinte = st.enCours ? u.lisible("#4CC38A", 4.5) : u.G
   return (
     <span data-statut-happy={st.enCours ? "en-cours" : "a-venir"} style={{
       display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 12px", borderRadius: 999, whiteSpace: "nowrap",

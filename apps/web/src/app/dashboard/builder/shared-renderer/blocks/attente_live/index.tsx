@@ -10,7 +10,7 @@ import { BlockEmptyState } from "../../primitives/BlockEmptyState"
 
 function Vue({ c, u, a }: { c: Record<string, any>; u: UnifiedCtx; a: Attente }) {
   const s = (n: number) => Math.round(n * u.scale)
-  const teinte = a.complet ? "#EF4444" : a.libre ? "#39FF8F" : "#FBBF24"
+  const teinte = a.complet ? "#EF4444" : a.libre ? "#4CC38A" : "#FBBF24"
   const t = u.lisible(teinte, 4.5)
   return (
     <section data-attente={a.complet ? "complet" : a.libre ? "libre" : "attente"} style={{ padding: `${s(12)}px 16px` }}>

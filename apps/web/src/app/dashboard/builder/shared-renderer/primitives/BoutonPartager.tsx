@@ -63,7 +63,7 @@ export function BoutonPartager({ u, style, contenu, barreEnHaut = false }: { u: 
                 <span style={{ color: u.TEXT, fontSize: 11, fontWeight: 600, fontFamily: u.FONT_B }}>{t.label}</span>
               </a>
             ))}
-            <button type="button" role="menuitem" onClick={copier} style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", background: copie ? "rgba(57,255,143,0.14)" : `${u.G}1f`, color: copie ? "var(--success)" : u.G, fontSize: 11, fontWeight: 700 }}>
+            <button type="button" role="menuitem" onClick={copier} style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", background: copie ? "rgba(76,195,138,0.14)" : `${u.G}1f`, color: copie ? "var(--success)" : u.G, fontSize: 11, fontWeight: 700 }}>
               {copie ? "Lien copié" : "Copier le lien"}
             </button>
           </div>

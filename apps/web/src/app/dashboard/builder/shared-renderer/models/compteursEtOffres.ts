@@ -83,7 +83,7 @@ export type StyleUrgence = { bg: string; border: string; color: string; texteBou
 export const STYLES_URGENCE: Record<string, StyleUrgence> = {
   high:   { bg: "rgba(239,68,68,0.1)",   border: "rgba(239,68,68,0.4)",   color: "#EF4444",        texteBouton: "#fff" },
   medium: { bg: "rgba(251,191,36,0.08)", border: "rgba(251,191,36,0.3)",  color: "#FBBF24",        texteBouton: "#080808" },
-  low:    { bg: "rgba(57,255,143,0.08)", border: "rgba(57,255,143,0.25)", color: "var(--success)", texteBouton: "#080808" },
+  low:    { bg: "rgba(76,195,138,0.08)", border: "rgba(76,195,138,0.25)", color: "var(--success)", texteBouton: "#080808" },
 }
 export type PlacesRestantes = { count: string; label: string; style: StyleUrgence; cta: { label: string; link: CtaLink } | null }
 export function placesRestantes(c: Record<string, any> | null | undefined): PlacesRestantes | null {

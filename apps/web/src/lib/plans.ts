@@ -245,7 +245,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
   business: {
     id: "business",
     label: "Multi-sites",
-    color: "#39FF8F",
+    color: "#4CC38A",
     description: "Plusieurs établissements, une agence, une franchise",
     priceMonthly: 29.9,
     // 298,80 € l'année = 24,90 € par mois, deux mois offerts.

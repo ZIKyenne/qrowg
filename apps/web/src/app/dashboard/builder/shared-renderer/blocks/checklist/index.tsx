@@ -17,7 +17,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   const lines = checklistLines(c)
   const align = alignOf(c.align, "left")
   // Même règle que compare_two : la coche garde sa teinte et devient lisible.
-  const okColor = u.lisible(safeColor(c.check_color, "#39FF8F"))
+  const okColor = u.lisible(safeColor(c.check_color, "#4CC38A"))
   const boxed = String(c.line_style || "Simple") === "Encadré"
   return (
     <LayoutSurface content={c} u={u} defaultPad="compact">

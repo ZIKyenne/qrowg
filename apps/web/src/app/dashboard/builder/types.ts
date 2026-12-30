@@ -1,4 +1,4 @@
-import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"; import { LIBELLES_D_OPTIONS_EN_PLUS } from "./libellesDOptions"; import { encreSur } from "./couleurLisible"
+import { rapportOuPire, niveauContraste, CONTRASTE_FRANC, CONTRASTE_JUSTE } from "@/lib/contrasteQr"; import { LIBELLES_D_OPTIONS_EN_PLUS } from "./libellesDOptions"; import { encreSur, VERT_STATUT } from "./couleurLisible"
 import { SCHEMA_ECRIT, SCHEMAS_ADMIS, schemaAdmis } from "@/lib/schemaDeLien"
 import { EMBED_HOTES } from "@/lib/hotesDeCadre.mjs"
 import { construireVCard, echapperVCard, separerNom } from "@/lib/vcard"
@@ -468,16 +468,16 @@ export function profileBadgeStyle(label: string, accent: string): { color: strin
   const map: { kw: string[]; color: string; icon: string }[] = [
     { kw: ["vérifié", "verifie", "verified"], color: "#38BDF8", icon: "✓" },
     { kw: ["premium"], color: "#C9A84C", icon: "" },
-    { kw: ["certifié", "certifie", "certified"], color: "#39FF8F", icon: "✓" },
-    { kw: ["éco", "eco-", "responsable"], color: "#39FF8F", icon: "" },
+    { kw: ["certifié", "certifie", "certified"], color: VERT_STATUT, icon: "✓" },
+    { kw: ["éco", "eco-", "responsable"], color: VERT_STATUT, icon: "" },
     { kw: ["france", "local"], color: "#EF4444", icon: "" },
     { kw: ["populaire", "top "], color: "#F97316", icon: "" },
-    { kw: ["nouveau", "new"], color: "#39FF8F", icon: "" },
+    { kw: ["nouveau", "new"], color: VERT_STATUT, icon: "" },
     { kw: ["rapide", "24 heures", "réponse", "reponse"], color: "#38BDF8", icon: "" },
     { kw: ["recommand"], color: "#C9A84C", icon: "" },
     { kw: ["partenaire", "partner"], color: "#9146FF", icon: "" },
     { kw: ["créateur", "createur", "creator"], color: "#EC4899", icon: "" },
-    { kw: ["disponible", "ouvert"], color: "#39FF8F", icon: "" },
+    { kw: ["disponible", "ouvert"], color: VERT_STATUT, icon: "" },
     { kw: ["expert"], color: "#C9A84C", icon: "" },
     { kw: ["pro"], color: "#C9A84C", icon: "" },
   ]
@@ -534,13 +534,13 @@ export function ctaButtonStyle(style: string | undefined, opt: { G: string; acce
 export function stickyActionHref(type?: string, value?: string): { href?: string; share?: boolean; icon: string; label: string; color: string } {
   const v = (value || "").trim()
   switch (type) {
-    case "call": return { href: telLink(v), icon: "📞", label: "Appeler", color: "#39FF8F" }
+    case "call": return { href: telLink(v), icon: "📞", label: "Appeler", color: VERT_STATUT }
     case "whatsapp": return { href: waLink(v, undefined, "33"), icon: "💬", label: "WhatsApp", color: "#25D366" }
     case "directions": return { href: directionsLink(v), icon: "🧭", label: "Itinéraire", color: "#4285F4" }
     case "email": return { href: lienEmail(v) ?? "", icon: "✉️", label: "E-mail", color: "#38BDF8" }
     case "reserve": return { href: extHref(v), icon: "📅", label: "Réserver", color: "#C9A84C" }
     case "menu": return { href: extHref(v), icon: "📖", label: "Menu", color: "#F97316" }
-    case "pay": return { href: extHref(v), icon: "💳", label: "Payer", color: "#39FF8F" }
+    case "pay": return { href: extHref(v), icon: "💳", label: "Payer", color: VERT_STATUT }
     case "link": return { href: extHref(v), icon: "🔗", label: "Lien", color: "#C9A84C" }
     case "share": return { share: true, icon: "↗", label: "Partager", color: "#C9A84C" }
     default: return { icon: "", label: "", color: "#C9A84C" }
@@ -587,15 +587,15 @@ export function productBadgeStyle(label: string, accent: string): { color: strin
   const l = (label || "").toLowerCase()
   const map: { kw: string[]; color: string }[] = [
     { kw: ["promo", "solde", "réduction", "reduction"], color: "#EF4444" },
-    { kw: ["nouveau", "new "], color: "#39FF8F" },
+    { kw: ["nouveau", "new "], color: VERT_STATUT },
     { kw: ["populaire", "best", "meilleur"], color: "#F97316" },
     { kw: ["signature", "coup de c"], color: "#C9A84C" },
     { kw: ["épuisé", "epuise", "rupture", "complet"], color: "#A8A190" },
     { kw: ["bientôt", "bientot"], color: "#38BDF8" },
     { kw: ["limité", "limite", "dernièr", "dernier", "stock"], color: "#F97316" },
     { kw: ["fait maison", "maison"], color: "#FBBF24" },
-    { kw: ["local"], color: "#39FF8F" },
-    { kw: ["bio", "vegan", "végan"], color: "#39FF8F" },
+    { kw: ["local"], color: VERT_STATUT },
+    { kw: ["bio", "vegan", "végan"], color: VERT_STATUT },
     { kw: ["offre"], color: "#EF4444" },
   ]
   const found = map.find(m => m.kw.some(k => l.includes(k)))
@@ -673,7 +673,7 @@ export function stockStatus(raw?: string, lowThreshold = 5): { state: "out" | "l
   if (!isFinite(n)) return null
   if (n <= 0) return { state: "out", label: "Épuisé", color: "#A8A190", soldOut: true }
   if (n <= lowThreshold) return { state: "low", label: `Plus que ${n} en stock`, color: "#F97316", soldOut: false }
-  return { state: "in", label: "En stock", color: "#39FF8F", soldOut: false }
+  return { state: "in", label: "En stock", color: VERT_STATUT, soldOut: false }
 }
 
 // Paiement direct : couleurs/icones de marque + mode de saisie (URL vs pseudo).
@@ -798,7 +798,7 @@ export function openStatus(
   const current = [...prolongees, ...ranges].find(r => mins >= r.start && mins < r.end)
   if (current) {
     if (current.end - mins <= 30) return { open: true, label: `Ferme bientôt · à ${heure(current.end)}`, color: "#FBBF24" }
-    return { open: true, label: `Ouvert · ferme à ${heure(current.end)}`, color: "#39FF8F" }
+    return { open: true, label: `Ouvert · ferme à ${heure(current.end)}`, color: VERT_STATUT }
   }
   // Fermé : prochaine ouverture aujourd'hui ?
   const next = ranges.filter(r => r.start > mins).sort((a, b) => a.start - b.start)[0]
@@ -1008,13 +1008,13 @@ export function shareLinks(url: string, text = ""): ShareTarget[] {
 
 // Statuts de disponibilité (parité builder <-> public). Couleur personnalisable via dot_color.
 export const AVAILABILITY_STATUSES: { key: string; label: string; color: string }[] = [
-  { key: "available", label: "Disponible", color: "#39FF8F" },
+  { key: "available", label: "Disponible", color: VERT_STATUT },
   { key: "busy", label: "En mission", color: "#F97316" },
   { key: "appointment", label: "Sur rendez-vous", color: "#38BDF8" },
   { key: "full", label: "Complet ce mois-ci", color: "#F97316" },
-  { key: "hiring", label: "Je recrute", color: "#39FF8F" },
+  { key: "hiring", label: "Je recrute", color: VERT_STATUT },
   { key: "collab", label: "Ouvert aux collaborations", color: "#C9A84C" },
-  { key: "booking", label: "Ouvert aux réservations", color: "#39FF8F" },
+  { key: "booking", label: "Ouvert aux réservations", color: VERT_STATUT },
   { key: "tour", label: "En tournée", color: "#9146FF" },
   { key: "works", label: "En travaux", color: "#FBBF24" },
   { key: "fast_reply", label: "Réponse sous 24 heures", color: "#38BDF8" },
@@ -1319,7 +1319,7 @@ export const SOCIAL_NETWORKS = [
   { key: "website", label: "Site web", icon: "🌐", color: "#C9A84C", group: "generic" },
   { key: "blog", label: "Blog", icon: "✏️", color: "#C9A84C", group: "generic" },
   { key: "portfolio", label: "Portfolio", icon: "🗂️", color: "#C9A84C", group: "generic" },
-  { key: "email", label: "E-mail", icon: "✉️", color: "#39FF8F", group: "generic" },
+  { key: "email", label: "E-mail", icon: "✉️", color: VERT_STATUT, group: "generic" },
   { key: "phone", label: "Téléphone", icon: "📞", color: "#4ADE80", group: "generic" },
 ]
 
@@ -1386,7 +1386,7 @@ export const ANNOUNCEMENT_TYPES = ["Information", "Succès", "Attention", "Urgen
 export function announcementMeta(type?: string): { icon: string; color: string; label: string } {
   switch ((type || "").trim().toLowerCase()) {
     case "info": case "information":       return { icon: "ℹ️", color: "#38BDF8", label: "Information" }
-    case "success": case "succès": case "succes": return { icon: "✅", color: "#39FF8F", label: "Succès" }
+    case "success": case "succès": case "succes": return { icon: "✅", color: VERT_STATUT, label: "Succès" }
     case "urgent": case "urgence":         return { icon: "🚨", color: "#EF4444", label: "Urgent" }
     case "promo":                          return { icon: "🎉", color: "#C9A84C", label: "Promo" }
     case "warning": case "attention": default: return { icon: "⚠️", color: "#FBBF24", label: "Attention" }
@@ -1528,7 +1528,7 @@ export function blockDecoration(
 // le choix ("Je veux…"), cf audit #8. `id` reste la cle technique (matching), ne pas la changer.
 export const BLOCK_CATEGORIES = [
   { id: "identity", label: "Identité", icon: "👤", color: "#C9A84C", desc: "Me présenter" },
-  { id: "actions", label: "Actions", icon: "⚡", color: "#39FF8F", desc: "Être contacté et passer à l'action" },
+  { id: "actions", label: "Actions", icon: "⚡", color: VERT_STATUT, desc: "Être contacté et passer à l'action" },
   { id: "social", label: "Réseaux", icon: "📲", color: "#1DA1F2", desc: "Relier mes réseaux sociaux" },
   { id: "commerce", label: "Commerce", icon: "🛍️", color: "#F97316", desc: "Vendre mes produits et services" },
   { id: "media", label: "Médias", icon: "🎬", color: "#A78BFA", desc: "Montrer mon travail" },

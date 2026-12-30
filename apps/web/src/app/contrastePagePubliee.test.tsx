@@ -45,8 +45,8 @@ describe("les couleurs imposées par le produit s'adaptent au fond du client", (
     const b = "dashboard/builder/shared-renderer/blocks/"
     expect(lire(b + "opening_hours/index.tsx")).toContain("color: u.lisible(st.color)")
     expect(lire(b + "profile/index.tsx")).toContain("color: u.lisible(bs.color)")
-    expect(lire(b + "compare_two/index.tsx")).toContain('u.lisible(safeColor(c.left_color, "#39FF8F"))')
-    expect(lire(b + "checklist/index.tsx")).toContain('u.lisible(safeColor(c.check_color, "#39FF8F"))')
+    expect(lire(b + "compare_two/index.tsx")).toContain('u.lisible(safeColor(c.left_color, "#4CC38A"))')
+    expect(lire(b + "checklist/index.tsx")).toContain('u.lisible(safeColor(c.check_color, "#4CC38A"))')
   })
   it("le cas relevé se corrige vraiment : 1,1 devient lisible, et reste vert", () => {
     const MENTHE = STUDIO_THEMES.menthe.bg!

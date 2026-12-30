@@ -376,7 +376,7 @@ describe("availabilityStatus", () => {
     expect(availabilityStatus("inconnu_xyz").label).toBe("Disponible")
   })
   it("couleur invalide -> couleur du statut", () => {
-    expect(availabilityStatus("available", "pasunehex").color).toBe("#39FF8F")
+    expect(availabilityStatus("available", "pasunehex").color).toBe("#4CC38A")
   })
 })
 
@@ -588,7 +588,7 @@ describe("productBadgeStyle", () => {
     expect(b.fg).toBe("#fff")
   })
   it("Nouveau -> vert", () => {
-    expect(productBadgeStyle("Nouveau", "#C9A84C").color).toBe("#39FF8F")
+    expect(productBadgeStyle("Nouveau", "#C9A84C").color).toBe("#4CC38A")
   })
   it("Épuisé -> gris + texte clair", () => {
     const b = productBadgeStyle("Épuisé", "#C9A84C")
@@ -874,7 +874,7 @@ describe("openStatus", () => {
     const r = openStatus(uniform, new Date(Date.UTC(2026, 6, 8, 10, 30)), "UTC")
     expect(r?.open).toBe(true)
     expect(r?.label).toBe("Ouvert · ferme à 18h")
-    expect(r?.color).toBe("#39FF8F")
+    expect(r?.color).toBe("#4CC38A")
   })
   it("avant ouverture -> ouvre a X", () => {
     const r = openStatus(uniform, new Date(Date.UTC(2026, 6, 8, 8, 0)), "UTC")

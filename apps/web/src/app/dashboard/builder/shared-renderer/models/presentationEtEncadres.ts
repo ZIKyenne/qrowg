@@ -36,7 +36,7 @@ export type StyleEncadre = { bg: string; border: string; color: string }
 export const STYLES_ENCADRE: Record<string, StyleEncadre> = {
   info:      { bg: "rgba(56,189,248,0.08)",  border: "rgba(56,189,248,0.3)",  color: "var(--action)" },
   warning:   { bg: "rgba(251,191,36,0.08)",  border: "rgba(251,191,36,0.3)",  color: "#FBBF24" },
-  success:   { bg: "rgba(57,255,143,0.08)",  border: "rgba(57,255,143,0.3)",  color: "var(--success)" },
+  success:   { bg: "rgba(76,195,138,0.08)",  border: "rgba(76,195,138,0.3)",  color: "var(--success)" },
   tip:       { bg: "rgba(201,168,76,0.08)",  border: "rgba(201,168,76,0.3)",  color: "#C9A84C" },
   important: { bg: "rgba(239,68,68,0.08)",   border: "rgba(239,68,68,0.3)",   color: "#EF4444" },
 }
