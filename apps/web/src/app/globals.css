@@ -955,7 +955,7 @@ a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
 
 /* Réduit le padding horizontal des pages dashboard sur petit écran */
 @media (max-width: 600px) {
-  .rpad { padding-left: 15px !important; padding-right: 15px !important; }
+  .rpad { padding-left: var(--qd-gouttiere) !important; padding-right: var(--qd-gouttiere) !important; }
 }
 
 /* Tableau comparatif (Upgrade) : scroll horizontal sur mobile plutôt que d'écraser

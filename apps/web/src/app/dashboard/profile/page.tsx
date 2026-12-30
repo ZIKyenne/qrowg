@@ -783,7 +783,7 @@ export default function ProfilePage() {
       {/* Notifications : toast global unifié (voir components/Toast). */}
 
       {/* ====================== HERO — centre de contrôle ====================== */}
-      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "30px 28px 20px" }}>
+      <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "30px var(--qd-gouttiere) 20px" }}>
         {/* 9 septembre : plus de halos flous animés derrière le héros — aplat --bg. */}
         <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
 
@@ -854,7 +854,7 @@ export default function ProfilePage() {
       </div>
 
       {/* -- Onglets profil ------------------------------------------------------ */}
-      <div className="qr-scroll rpad" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px 28px 0", display: "flex", gap: 6, overflowX: "auto" }}>
+      <div className="qr-scroll rpad" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px var(--qd-gouttiere) 0", display: "flex", gap: 6, overflowX: "auto" }}>
         {([
           ["identite", "Identité", User],
           ["abonnement", "Abonnement et API", CreditCard],
@@ -884,14 +884,14 @@ export default function ProfilePage() {
         // La prochaine étape parle de l'identité : elle reste sur son onglet.
         if (!m || ptab !== "identite") return null
         return (
-          <div className="section-card next-step-card" style={{ maxWidth: 1100, margin: "14px auto 0", padding: "0 28px" }}>
+          <div className="section-card next-step-card" style={{ maxWidth: 1100, margin: "14px auto 0", padding: "0 var(--qd-gouttiere)" }}>
             <NextStepCard icon={m.icon} ctaLabel={m.label} href={m.href ?? undefined} onClick={m.onClick ?? undefined}>{m.text}</NextStepCard>
           </div>
         )
       })()}
 
       {/* -- Corps en 2 colonnes ------------------------------------------------ */}
-      <div className="dash-pad" style={{ maxWidth: 1100, margin: "0 auto", padding: "18px 28px 48px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <div className="dash-pad" style={{ maxWidth: 1100, margin: "0 auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
 
         {/* == COLONNE GAUCHE ================================================== */}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
