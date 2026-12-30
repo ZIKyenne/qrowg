@@ -460,7 +460,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   // U6 : le QR choisi mène-t-il quelque part ? Dit, jamais bloquant (qrQuiAboutit.ts).
   const alerteQr = qrSource === "mine" ? (pickedQR?.alerte ?? null) : null
   const blocAlerteQr = alerteQr && (
-    <p role="status" style={{ margin: "10px 0 0", padding: "10px 12px", borderRadius: 10, border: `1px solid ${C.bad}`, background: "rgba(255,86,74,0.08)", color: C.fg, fontSize: 13, lineHeight: 1.5, textAlign: "left" }}>
+    <p role="status" style={{ margin: "10px 0 0", padding: "10px 12px", borderRadius: 10, border: `1px solid ${C.bad}`, background: "color-mix(in srgb, var(--danger) 8%, transparent)", color: C.fg, fontSize: 13, lineHeight: 1.5, textAlign: "left" }}>
       <AlertTriangle size={13} style={{ color: C.bad, verticalAlign: "-2px", marginRight: 6 }} />{alerteQr.texte}{" "}
       <Link href={alerteQr.lien} style={{ color: C.gold, fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 40, margin: "-12px 0" }}>{alerteQr.action}</Link>
     </p>
@@ -963,7 +963,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {(!petitEcran || filtresOuverts) && <div id="ps2-filtres" style={{ display: "contents" }}>
               <FilterSelect label="Métier" value={metier} options={METIERS} onPick={setMetier} />
               <FilterSelect label="Objectif" value={objectif} options={OBJECTIFS} onPick={setObjectif} />
-              <FilterSelect label="Trier" value={suppSort === "az" ? "A → Z" : "Conseillé"} options={["Conseillé", "A → Z"]} onPick={v => setSuppSort(v === "A → Z" ? "az" : "pop")} />
+              <FilterSelect label="Trier" value={suppSort === "az" ? "De A à Z" : "Conseillé"} options={["Conseillé", "De A à Z"]} onPick={v => setSuppSort(v === "De A à Z" ? "az" : "pop")} />
               </div>}
             </div>
 
@@ -1216,7 +1216,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         {/* Volet latéral : un seul à la fois, largeur fixe, défilement interne. */}
         {!isMobile && volet && (
           <aside className="ps-volet" style={{ position: "absolute", left: 104, top: 0, width: 344, maxHeight: "calc(100dvh - 210px)", overflowY: "auto", zIndex: 20,
-            background: C.surface, border: `1px solid ${C.goldA33}`, borderRadius: R.card, padding: 14, boxShadow: "0 24px 60px rgba(0,0,0,.55)" }}>
+            background: C.surface, border: "1px solid var(--line-strong)", borderRadius: R.card, padding: 14, boxShadow: "0 24px 60px rgba(0,0,0,.55)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <span style={{ fontSize: 15.5, fontWeight: 600, color: C.fg }}>{volet === "modeles" ? "Modèles" : "Calques"}</span>
               <button onClick={() => setVolet(null)} aria-label="Fermer le volet" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
@@ -1227,7 +1227,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 {[...freeEls].reverse().map(el => {
                   const on = selEl === el.id
                   return (
-                    <div key={el.id} style={{ display: "flex", alignItems: "center", gap: 4, padding: "5px 8px", borderRadius: 9, background: on ? C.goldSoft : C.surfaceUp, border: `1px solid ${on ? C.goldA55 : C.hairline}` }}>
+                    <div key={el.id} style={{ display: "flex", alignItems: "center", gap: 4, padding: "5px 8px", borderRadius: 9, background: on ? "var(--surface-2)" : C.surfaceUp, border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}` }}>
                       <button onClick={() => setSelEl(el.id)} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", color: el.hidden ? C.fgFaint : (on ? C.gold : C.fg), cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", padding: 0 }}>{layerLabel(el)}</button>
                       <button onClick={() => toggleHide(el.id)} title={el.hidden ? "Afficher" : "Masquer"} aria-label={el.hidden ? "Afficher" : "Masquer"} style={{ ...layBtn, color: el.hidden ? C.gold : C.fgMuted }}>{el.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
                       <button onClick={() => toggleLock(el.id)} title={el.locked ? "Déverrouiller" : "Verrouiller"} aria-label={el.locked ? "Déverrouiller" : "Verrouiller"} style={{ ...layBtn, color: el.locked ? C.gold : C.fgMuted }}>{el.locked ? <Lock size={14} /> : <Unlock size={14} />}</button>
@@ -1320,7 +1320,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
 
           <div className="ps-onglet" style={{ overflowY: "auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 14, paddingRight: 4 }}>
             {ongletEffectif === "selection" && sel && (
-            <div style={{ background: C.surface, border: `1px solid ${C.goldA55}`, borderRadius: R.card, padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ background: C.surface, border: "1px solid var(--line)", borderRadius: R.card, padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span style={{ fontSize: 15.5, fontWeight: 600, color: C.fg }}>{sel.kind === "text" ? "Texte" : sel.kind === "icon" ? "Icône" : "Forme"}</span>
                 <button onClick={() => setSelEl(null)} aria-label="Désélectionner" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
@@ -1341,8 +1341,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <div style={{ flex: 1 }}><Seg value={String(sel.weight)} options={["400", "700", "800"]} onPick={v => updateEl(sel.id, { weight: Number(v) })} labels={["Fin", "Gras", "Extra"]} /></div>
               </div>}
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <button onClick={() => centerEl(sel.id, "x")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer ↔</button>
-                <button onClick={() => centerEl(sel.id, "y")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer ↕</button>
+                <button onClick={() => centerEl(sel.id, "x")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer en largeur</button>
+                <button onClick={() => centerEl(sel.id, "y")} style={{ ...chipStyle(false), fontSize: 11.5 }}>Centrer en hauteur</button>
                 <button onClick={() => duplicateEl(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Dupliquer</button>
                 <button onClick={() => bringFront(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Premier plan</button>
                 <button onClick={() => sendBack(sel.id)} style={{ ...chipStyle(false), fontSize: 11.5 }}>Arrière-plan</button>
@@ -1383,10 +1383,10 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
                   <div style={{ width: 48, height: 48, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
                   <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>QR importé — placé tel quel sur le support.</span>
-                  <button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
+                  <button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                 </div>
               ) : (
-                <button onClick={() => qrPngInput.current?.click()} style={{ marginTop: 10, width: "100%", minHeight: 44, borderRadius: 11, border: `1.5px dashed ${C.goldA55}`, background: C.goldSoft, color: C.gold, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer un PNG</button>
+                <button onClick={() => qrPngInput.current?.click()} style={{ marginTop: 10, width: "100%", minHeight: 44, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer un PNG</button>
               )
             )}
             <input ref={qrPngInput} type="file" aria-label="Importer un QR code en PNG" accept="image/png,image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => setQrPng(String(r.result)); r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
@@ -1429,8 +1429,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {advQr && <>
               {layout.content === "stack" && !qrFree && <Field label="Position du QR"><Seg value={qrPos} options={["haut", "centre", "bas"]} onPick={setQrPos} labels={["Haut", "Centre", "Bas"]} /></Field>}
               <Field label="Position libre du QR"><Seg value={qrFree ? "libre" : "auto"} options={["auto", "libre"]} onPick={v => setQrFree(v === "libre")} labels={["Mise en page", "Libre (glisser)"]} /></Field>
-              <Field label="Décalage horizontal"><Range value={qrDx} min={-1} max={1} step={0.1} onChange={setQrDx} hint={qrDx < -0.05 ? "← gauche" : qrDx > 0.05 ? "droite →" : "centré"} /></Field>
-              <Field label="Décalage vertical"><Range value={qrDy} min={-1} max={1} step={0.1} onChange={setQrDy} hint={qrDy < -0.05 ? "↑ haut" : qrDy > 0.05 ? "bas ↓" : "centré"} /></Field>
+              <Field label="Décalage horizontal"><Range value={qrDx} min={-1} max={1} step={0.1} onChange={setQrDx} hint={qrDx < -0.05 ? "vers la gauche" : qrDx > 0.05 ? "vers la droite" : "centré"} /></Field>
+              <Field label="Décalage vertical"><Range value={qrDy} min={-1} max={1} step={0.1} onChange={setQrDy} hint={qrDy < -0.05 ? "vers le haut" : qrDy > 0.05 ? "vers le bas" : "centré"} /></Field>
             </>}
             <div style={{ height: 1, background: C.hairline, margin: "6px 0 2px" }} />
             <p style={secLabel}>Les textes</p>
@@ -1524,9 +1524,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}`, backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }} />
                     <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond — voile de lisibilité auto.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
-                    <button onClick={() => { setBgImage(null); setBgCredit(""); setBgCreditUrl("") }} aria-label="Retirer la photo" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
+                    <button onClick={() => { setBgImage(null); setBgCredit(""); setBgCreditUrl("") }} aria-label="Retirer la photo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
-                : <button onClick={() => bgInput.current?.click()} style={{ width: "100%", minHeight: 42, borderRadius: 11, border: `1.5px dashed ${C.goldA55}`, background: C.goldSoft, color: C.gold, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer une photo</button>}
+                : <button onClick={() => bgInput.current?.click()} style={{ width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer une photo</button>}
               <input ref={bgInput} type="file" aria-label="Importer une image de fond" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => { setBgImage(String(r.result)); setBgCredit(""); setBgCreditUrl("") }; r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
               {/* Recherche de photos (Unsplash) — orientation calée sur le support */}
               <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
@@ -1554,9 +1554,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
                     <div style={{ width: 40, height: 40, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><Vignette src={logoUrl} alt="" sizes="40px" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
                     <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Logo posé dans le coin du support.</span>
-                    <button onClick={() => setLogoUrl(null)} aria-label="Retirer le logo" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
+                    <button onClick={() => setLogoUrl(null)} aria-label="Retirer le logo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
-                : <button onClick={() => logoInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: `1.5px dashed ${C.goldA55}`, background: C.goldSoft, color: C.gold, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Ajouter un logo</button>
+                : <button onClick={() => logoInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Ajouter un logo</button>
               )}
               <input ref={logoInput} type="file" aria-label="Importer un logo" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => setLogoUrl(String(r.result)); r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
             </Field>
@@ -1633,8 +1633,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                       ? <>{<select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} className="ui-select" style={{ marginTop: 8 }}>{myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}</select>}{blocAlerteQr}</>
                       : <p style={{ fontSize: 12, color: C.fgMuted, margin: "8px 0 0", lineHeight: 1.45 }}>Aucun QR — <Link href="/dashboard/qr-codes" style={{ color: C.gold, display: "inline-flex", alignItems: "center", minHeight: 36, verticalAlign: "middle" }}>créez-en un</Link> ou importez un PNG.</p>)
                   : (qrPng
-                      ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}><div style={{ width: 42, height: 42, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div><span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted }}>QR importé.</span><button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button></div>
-                      : <button onClick={() => qrPngInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: `1.5px dashed ${C.goldA55}`, background: C.goldSoft, color: C.gold, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer un PNG</button>)}
+                      ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}><div style={{ width: 42, height: 42, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div><span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted }}>QR importé.</span><button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button></div>
+                      : <button onClick={() => qrPngInput.current?.click()} style={{ marginTop: 8, width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer un PNG</button>)}
                 <input ref={qrPngInput} type="file" aria-label="Importer un QR code en PNG" accept="image/png,image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => setQrPng(String(r.result)); r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
               </Field>
               {(() => {
@@ -1728,7 +1728,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             const bgA = c.status === "ok" ? C.okA22 : c.status === "warn" ? C.goldA22 : C.badA22
             const canFix = c.status !== "ok" && ["contrast", "qrsize", "quiet", "margin"].includes(c.id)
             return (
-              <div key={c.id} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 11, background: C.surfaceUp, border: `1px solid ${c.status === "ok" ? "transparent" : (c.status === "fail" ? C.badA55 : C.goldA55)}` }}>
+              <div key={c.id} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", borderRadius: 11, background: C.surfaceUp, border: `1px solid ${c.status === "ok" ? "transparent" : (c.status === "fail" ? C.badA55 : "color-mix(in srgb, var(--warning) 45%, transparent)")}` }}>
                 <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: bgA, color: col }}>{c.status === "ok" ? <Check size={12} /> : <AlertTriangle size={12} />}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: C.fg }}>{c.label}</span>
