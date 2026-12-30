@@ -39,7 +39,7 @@ function Badge({ u, c, grand }: { u: UnifiedCtx; c: Record<string, any>; grand?:
   if (!st) return null
   return (
     <span data-statut-ouverture={st.open ? "ouvert" : "ferme"} style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 6), background: `${st.color}18`, border: `1px solid ${u.lisible(st.color, 3)}55`, color: u.lisible(st.color), borderRadius: 20, padding: `${sz(u, grand ? 7 : 4)}px ${sz(u, grand ? 15 : 12)}px`, fontSize: sz(u, grand ? 15 : 12), fontWeight: 700, fontFamily: u.FONT_B }}>
-      <span style={{ width: sz(u, 7), height: sz(u, 7), borderRadius: "50%", background: u.lisible(st.color, 3), boxShadow: `0 0 6px ${st.color}` }} />{st.label}
+      <span style={{ width: sz(u, 7), height: sz(u, 7), borderRadius: "50%", background: u.lisible(st.color, 3) }} />{st.label}
       {ailleurs && <span style={{ fontWeight: 500, opacity: 0.85 }}>· {mentionFuseau(fuseau)}</span>}
     </span>
   )

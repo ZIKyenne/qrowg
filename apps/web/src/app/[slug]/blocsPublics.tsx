@@ -155,7 +155,7 @@ export function OpenBadge({ c, FONT_B }: { c: any; FONT_B: string }) {
   if (!st) return null
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${st.color}18`, border: `1px solid ${st.color}55`, color: st.color, borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 700, fontFamily: FONT_B }}>
-      <span style={{ width: 7, height: 7, borderRadius: "50%", background: st.color, boxShadow: `0 0 6px ${st.color}` }} />{st.label}
+      <span style={{ width: 7, height: 7, borderRadius: "50%", background: st.color }} />{st.label}
       {ailleurs && <span style={{ fontWeight: 500, opacity: 0.85 }}>· {mentionFuseau(fuseau)}</span>}
     </span>
   )

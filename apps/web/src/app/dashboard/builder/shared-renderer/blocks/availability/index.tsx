@@ -17,7 +17,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
     <div style={{ padding: `${sz(u, 8)}px ${sz(u, 24)}px ${sz(u, 12)}px`, fontFamily: u.FONT_B }}>
       <div style={{ background: d.fond, border: `1px solid ${d.bordure}`, borderRadius: 14, padding: `${sz(u, 14)}px ${sz(u, 16)}px` }}>
         <div style={{ display: "flex", alignItems: "center", gap: sz(u, 8), marginBottom: d.message ? sz(u, 7) : 0 }}>
-          <span aria-hidden style={{ width: sz(u, 9), height: sz(u, 9), borderRadius: "50%", background: d.couleur, boxShadow: `0 0 8px ${d.couleur}80`, flexShrink: 0 }} />
+          <span aria-hidden style={{ width: sz(u, 9), height: sz(u, 9), borderRadius: "50%", background: d.couleur, flexShrink: 0 }} />
           {d.label && <p style={{ color: u.TEXT, fontSize: sz(u, 15), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{d.label}</p>}
           {d.depuis && <span style={{ color: u.MUTED, fontSize: sz(u, 12), marginLeft: "auto", fontFamily: u.FONT_B }}>dès {d.depuis}</span>}
         </div>
