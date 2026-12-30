@@ -1996,11 +1996,10 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 <div style={{ width: 190, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.07)", overflowY: "auto", padding: 8 }} className="iphone-scroll">
                   {GROUPES_DU_CATALOGUE.map(grp => {
                     const on = templateGroup === grp
-                    const emoji = CATALOGUE_DES_MODELES.find(t => t.group === grp)?.emoji || "📄"
                     return (
                       <button key={grp} onClick={() => setTemplateGroup(grp)}
-                        style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "9px 10px", marginBottom: 3, borderRadius: 9, border: "none", cursor: "pointer", background: on ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "transparent", color: on ? G : "#C8C2B6", fontSize: 12, fontWeight: on ? 700 : 500, textAlign: "left" as const }}>
-                        <span style={{ fontSize: 15 }}>{emoji}</span>{grp}
+                        style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "9px 10px", marginBottom: 3, borderRadius: 9, border: "none", cursor: "pointer", background: on ? "var(--surface-2)" : "transparent", color: on ? "var(--ink)" : "#C8C2B6", fontSize: 12, fontWeight: on ? 700 : 500, textAlign: "left" as const }}>
+                        {grp}
                       </button>
                     )
                   })}
@@ -2011,7 +2010,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     <div key={tpl.key} style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, overflow: "hidden", background: "rgba(255,255,255,0.02)", display: "flex", flexDirection: "column" }}>
                       {/* Mini-apercu de page (avatar + titre + CTA aux couleurs du theme) — plus visuel (#16) */}
                       <div style={{ height: 148, background: tpl.theme.bgGradient || tpl.theme.bg, position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 7, padding: "16px" }}>
-                        <div style={{ width: 38, height: 38, borderRadius: "50%", background: `linear-gradient(135deg, ${tpl.theme.primary}, ${tpl.theme.accent})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, boxShadow: "0 2px 8px rgba(0,0,0,0.25)" }}>{tpl.emoji}</div>
+                        <div style={{ width: 38, height: 38, borderRadius: "50%", background: `linear-gradient(135deg, ${tpl.theme.primary}, ${tpl.theme.accent})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, boxShadow: "0 2px 8px rgba(0,0,0,0.25)" }} />
                         <div style={{ width: "56%", height: 6, borderRadius: 3, background: (tpl.theme as any).text || "#F5F0E8", opacity: 0.9 }} />
                         <div style={{ width: "40%", height: 4, borderRadius: 2, background: (tpl.theme as any).muted || "#9A948A", opacity: 0.7 }} />
                         <div style={{ width: "74%", height: 15, borderRadius: 8, background: tpl.theme.accent || tpl.theme.primary, marginTop: 3, boxShadow: "0 2px 6px rgba(0,0,0,0.2)" }} />

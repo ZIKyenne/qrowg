@@ -509,7 +509,6 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
                   <div className="qfb-media" style={{ position: "absolute", inset: 0, ...bgPreview(p.content) }} />
                   {anim2 === "shimmer" && <div className="qfb-shine" />}
                   {(p.content.overlay_gradient === "bottom" || p.content.overlay_gradient === "full") && <div style={{ position: "absolute", inset: 0, background: p.content.overlay_gradient === "full" ? "rgba(0,0,0,0.35)" : "linear-gradient(to top,rgba(0,0,0,0.6),transparent 70%)" }} />}
-                  <span style={{ position: "absolute", top: 5, left: 6, fontSize: 13 }}>{p.emoji}</span>
                 </div>
                 <div style={{ fontSize: 11, color: TEXT, fontWeight: 600, padding: "6px 8px", textAlign: "left" }}>{p.label}</div>
               </button>

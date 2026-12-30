@@ -111,7 +111,7 @@ export function ReglagesDuBloc({
               <button key={p.key} onClick={() => applyPreset(p.apply)} title={`Appliquer le style ${p.label}`}
                 className="qf-row"
                 style={{ display: "flex", alignItems: "center", gap: 5, minHeight: 32, padding: "0 10px", borderRadius: 8, border: "1px solid var(--line-strong)", background: "var(--surface-2)", color: "var(--ink)", fontSize: 11, fontWeight: 500, cursor: "pointer" }}>
-                <span style={{ fontSize: 13 }}>{p.emoji}</span>{p.label}
+                {p.label}
               </button>
             ))}
           </div>
