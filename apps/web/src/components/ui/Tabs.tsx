@@ -19,7 +19,11 @@ export const idDOnglet = (panneau: string, id: string) => `${panneau}-onglet-${i
 /** Les attributs du panneau que commande une barre d'onglets : un seul panneau, dont le contenu suit l'onglet choisi. */
 export const proprietesDuPanneau = (panneau: string, valeur: string) => ({ role: "tabpanel" as const, id: panneau, "aria-labelledby": idDOnglet(panneau, valeur) })
 
-export interface TabItem { id: string; label: string; icon?: ReactNode }
+export interface TabItem {
+  id: string; label: string; icon?: ReactNode
+  /** v1385 : combien l'onglet contient (Médias : 12 images). Rien sous 1 : un onglet vide se voit à son contenu. */
+  compte?: number
+}
 export interface TabsProps {
   items: TabItem[]
   value: string
@@ -75,6 +79,7 @@ export function Tabs({ items, value, onChange, fill = true, label, panneau }: Ta
           >
             {t.icon}
             {t.label}
+            {typeof t.compte === "number" && t.compte > 0 && <span style={{ color: "var(--muted)", fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{t.compte}</span>}
           </button>
         )
       })}

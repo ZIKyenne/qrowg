@@ -2,6 +2,7 @@
 
 import Vignette from "@/components/Vignette"
 import { PageHeader } from "@/components/ui/PageHeader"
+import { Tabs } from "@/components/ui/Tabs"
 import { useEffect, useState } from "react"
 import { Images, FileText, Upload, Trash2, Link2, Check, ExternalLink, MoreHorizontal, Search, X } from "lucide-react"
 import { useImageUpload } from "../builder/useImageUpload"
@@ -153,14 +154,13 @@ export default function AssetsPage() {
 
       {/* Onglets + recherche (DA dorée) */}
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
-        <div className="dam-tabs">
-          {([["image", "Images", images?.length], ["file", "Fichiers", files?.length]] as const).map(([k, l, n]) => (
-            <button key={k} onClick={() => { setTab(k); clearSel() }} className={`dam-tab${tab === k ? " on" : ""}`}>
-              {k === "image" ? <Images size={15} /> : <FileText size={15} />}{l}
-              {/* v1173 : pas de « 0 » : un onglet vide se voit déjà à son contenu. */}
-              {typeof n === "number" && n > 0 && <span className="dam-tabpill">{n}</span>}
-            </button>
-          ))}
+        {/* v1385 : la barre d'onglets commune (souligné doré, flèches du clavier, rôle tablist), plus un segmenté à part. */}
+        <div style={{ flex: "1 1 260px", minWidth: 0 }}>
+          <Tabs label="Type de média" fill={false} value={tab} onChange={k => { setTab(k as "image" | "file"); clearSel() }}
+            items={[
+              { id: "image", label: "Images", icon: <Images size={15} aria-hidden />, compte: images?.length },
+              { id: "file", label: "Fichiers", icon: <FileText size={15} aria-hidden />, compte: files?.length },
+            ]} />
         </div>
         {/* v895 : une recherche sur une bibliothèque vide (ou de quelques fichiers) n'aide personne. */}
         {(query || (images?.length ?? 0) + (files?.length ?? 0) > 8) && <label className="dam-search">

@@ -54,9 +54,10 @@ describe("Médias", () => {
     expect(src).not.toContain('className="dam-halo"')
     expect(src).not.toContain('className="dam-sheen"')
   })
-  it("cartes et lignes sur jetons ; onglets actifs sur surface-2", () => {
+  it("cartes et lignes sur jetons ; onglets = la barre commune (v1385)", () => {
     expect(src).not.toMatch(/rgba\(201,168,76/)
     expect(css).toContain(".dam-card { border:1px solid var(--line); transition:border-color .15s ease; }")
-    expect(css).toContain(".dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; }")
+    expect(src).toContain('<Tabs label="Type de média"')
+    expect(css).not.toContain(".dam-tab")
   })
 })

@@ -398,7 +398,6 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 @media (hover: none) and (pointer: coarse) {
   .cible-doigt { min-height: var(--cible-pouce, 44px) !important; }
   .cible-doigt-carre { width: var(--cible-pouce, 44px) !important; height: var(--cible-pouce, 44px) !important; }
-  .dam-tab { min-height: var(--cible-pouce, 44px); }   /* onglets Images/Fichiers des Médias (lot 9) */
   /* Zone d'image de l'éditeur (20 nov.) : plus basse, et elle parle au doigt. */
   /* Au doigt, une rangée basse — icône à gauche, mots à droite — au lieu
      d'un cadre de 230 px qui poussait tout le reste hors de l'écran. */
@@ -684,12 +683,6 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 
 /* ── Page Médias (DA dorée) — boutons & contrôles (handoff « Boutons Médias ») ── */
 /* Onglets segmentés */
-.dam-tabs { display:flex; gap:8px; padding:5px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); }
-.dam-tab { display:flex; align-items:center; gap:9px; padding:9px 17px; border-radius:9px; border:none; cursor:pointer; font-size:14px; font-weight:500; background:transparent; color:var(--muted); font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
-.dam-tab:hover { color:var(--gold-light); }
-.dam-tab.on { background:var(--surface-2); color:var(--ink); font-weight:600; }
-.dam-tabpill { padding:1px 7px; border-radius:999px; font-size:11px; font-weight:700; background:var(--surface-2); color:var(--muted); }
-.dam-tab.on .dam-tabpill { background:var(--surface); color:var(--accent); }
 /* Recherche */
 .dam-search { flex:1; min-width:240px; display:flex; align-items:center; gap:10px; padding:0 15px; height:46px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-2); transition:border-color .22s ease; box-sizing:border-box; }
 .dam-search:focus-within { border-color:rgba(232,200,119,.5); }
