@@ -56,7 +56,10 @@ describe("aucun support ne peut produire un QR illisible", () => {
 
 describe("la distance de lecture est dite, pas devinée", () => {
   it("elle vient de la taille réelle, sur les deux curseurs", () => {
-    expect((src.match(/distanceLisible\(item\.qrMm \* size\.factor \* qrScale\)/g) ?? []).length).toBe(2)
+    // La taille DESSINÉE (plafonnée par la place), pas la taille demandée : le
+    // badge disait « lisible » sur 30 mm quand le support en traçait 9.
+    expect((src.match(/distanceLisible\(qrMmRendu\)/g) ?? []).length).toBe(2)
+    expect(src).toContain("qrSizeMm: item ? +qrMmRendu.toFixed(1) : null")
   })
   it("règle du métier : côté × 10", () => {
     expect(distanceLisible(20)).toBe("environ 20 cm")

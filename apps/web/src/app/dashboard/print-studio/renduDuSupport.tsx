@@ -42,7 +42,7 @@ export function SupportVisual({ item, pal, layout, brand, subtitle, title, cta, 
   // deux nombres sans rapport — 72 % de la plus petite dimension côté réglage,
   // 44 % du diamètre côté rendu. Le panneau annonçait 36 mm, le dessin en faisait
   // 22, et de « Compact » à « Maximum » l'image ne bougeait presque pas.
-  const qrMax = unit * partQrMax(isRound, qrBadge as Pastille, isRound ? 0.15 : pad / unit, layout.content === "qrbig")
+  const qrMax = unit * partQrMax(isRound, qrBadge as Pastille, isRound ? 0.15 : pad / unit, layout.content === "qrbig", undefined, !!qrImg)
   const qrPx = Math.min(qrMax, Math.max(24, item.qrMm * size.factor * (w / physW)))
   const radiusEl = eCorner === "vif" ? 0 : eCorner === "rond" ? 999 : 10
 

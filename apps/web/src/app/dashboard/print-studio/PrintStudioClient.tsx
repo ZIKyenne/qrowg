@@ -485,15 +485,20 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   const noBadgeOnPhoto = qrBadge === "aucune" && !!bgImage
   // Le code réellement encodé : sa taille en modules commande la marge exigée.
   const modulesDuCode = modulesPourCharge(qrValue || "https://qrowg.com", qrRendu?.ecc ?? "M")
+  // La taille que le support DESSINE, pas celle qu'on demande : le badge « QR
+  // lisible » jugeait 30 mm quand le rendu, plafonné par la place, en traçait 9.
+  // Un seul nombre pour le curseur, son indication et le contrôle.
+  const qrMmPlafond = item ? partQrMax(item.shape === "round", qrBadge as Pastille, item.shape === "round" ? 0.15 : 0.09, layout.content === "qrbig", modulesDuCode, qrSource === "png") * Math.min(trimWidthMm(item), item.hMm) : 0
+  const qrMmRendu = item ? Math.min(item.qrMm * effSize.factor, qrMmPlafond) : 0
   const preflight = printPreflight({
-    qrSizeMm: item ? +(item.qrMm * effSize.factor).toFixed(1) : null,
+    qrSizeMm: item ? +qrMmRendu.toFixed(1) : null,
     contrastRatio: (qrSource === "png" || noBadgeOnPhoto) ? null : hexContrastRatio(qrRendu?.fg ?? style.qr, qrRendu?.bg ?? style.qrBg),
     // La marge n'est plus affirmée à 5 mm quoi qu'il arrive : elle est mesurée
     // sur la pastille réellement dessinée, et jugée contre les quatre modules
     // que la norme exige pour CE code (relevé du 13 septembre, voir ajustement.ts).
     quietZoneMm: qrBadge === "aucune"
       ? (bgImage ? 1 : null)
-      : (item ? margeReelleMm(qrBadge as Pastille, item.qrMm * effSize.factor, modulesDuCode) : null),
+      : (item ? margeReelleMm(qrBadge as Pastille, qrMmRendu, modulesDuCode) : null),
     qrModules: modulesDuCode,
     // Le logo du QR Studio, à sa taille réelle (qrRender plafonne à 30 %) — plus « aucun logo » en dur.
     logoPct: qrRendu?.style.logoUrl ? Math.min(qrRendu.style.logoSize ?? 18, 30) : 0,
@@ -1388,10 +1393,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {/* Taille du QR : 3 tailles sémantiques (Compact/Recommandé/Maximum) + barre fine, bornée à une
                 plage SÛRE par support (anti-overflow : le QR ne peut plus écraser la composition — audit §6/§8). */}
             {(() => {
-              const minDimMm = Math.min(trimWidthMm(item), item.hMm)
               // Borne RÉELLE du support (ajustement.partQrMax), pas une estimation : le
               // curseur annonçait des millimètres que le rendu ne pouvait pas donner.
-              const qMax = (partQrMax(item.shape === "round", qrBadge as Pastille, item.shape === "round" ? 0.15 : 0.09, layout.content === "qrbig", modulesDuCode) * minDimMm) / item.qrMm
+              const qMax = qrMmPlafond / item.qrMm
               // Le plancher de 20 mm est un PLANCHER : `Math.min` le faisait tomber dès que
               // la mise en page serrait — 63 combinaisons atteignables sous 20 mm sur les
               // 16 supports, la pire à 5,4 mm (relevé du 13 septembre). Voir
@@ -1406,7 +1410,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 4 }}>{chips.map(([cid, lab, val]) => (
                     <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                   ))}</div>
-                  <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(item.qrMm * size.factor * qrScale)} mm · lisible ${distanceLisible(item.qrMm * size.factor * qrScale)}`} />
+                  <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(qrMmRendu)} mm · lisible ${distanceLisible(qrMmRendu)}`} />
                   {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
                 </div>
               </Field>
@@ -1634,10 +1638,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <input ref={qrPngInput} type="file" aria-label="Importer un QR code en PNG" accept="image/png,image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => setQrPng(String(r.result)); r.readAsDataURL(f) } if (e.target) e.target.value = "" }} />
               </Field>
               {(() => {
-                const minDimMm = Math.min(trimWidthMm(item), item.hMm)
                 // Borne RÉELLE du support (ajustement.partQrMax), pas une estimation : le
-              // curseur annonçait des millimètres que le rendu ne pouvait pas donner.
-              const qMax = (partQrMax(item.shape === "round", qrBadge as Pastille, item.shape === "round" ? 0.15 : 0.09, layout.content === "qrbig", modulesDuCode) * minDimMm) / item.qrMm
+                // curseur annonçait des millimètres que le rendu ne pouvait pas donner.
+                const qMax = qrMmPlafond / item.qrMm
                 // Même plancher qu'au-dessus : voir tailleQrImprimable.ts.
                 const bornes = bornesCurseur(item.qrMm, qMax)
                 const qMin = bornes.min
@@ -1649,7 +1652,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                     <div style={{ display: "flex", gap: 4, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 4 }}>{chips.map(([cid, lab, val]) => (
                       <button key={cid} onClick={() => setQrScale(val)} style={{ flex: 1, minHeight: 40, borderRadius: 9, border: "none", cursor: "pointer", background: sem === cid ? "var(--surface-2)" : "transparent", color: sem === cid ? "var(--ink)" : C.fgMuted, boxShadow: "none", fontSize: 13, fontWeight: sem === cid ? 700 : 500 }}>{lab}</button>
                     ))}</div>
-                    <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(item.qrMm * size.factor * qrScale)} mm · ${distanceLisible(item.qrMm * size.factor * qrScale)}`} />
+                    <Range value={clampS(qrScale)} min={qMin} max={qMax} step={0.02} onChange={v => setQrScale(clampS(v))} hint={`${Math.round(qrMmRendu)} mm · ${distanceLisible(qrMmRendu)}`} />
                     {bornes.troopetit && <p style={{ color: "var(--danger)", fontSize: 11.5, margin: "6px 0 0", lineHeight: 1.45 }}>Cette mise en page ne laisse que {bornes.minMm} mm au QR ; il en faut {MM_MIN_SCANNABLE} pour qu'il se scanne. Retirez un élément, ou choisissez un support plus grand.</p>}
                   </div>
                 </Field>

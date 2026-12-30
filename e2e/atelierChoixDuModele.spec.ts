@@ -19,15 +19,15 @@ test("support → choix du modèle → éditeur, sans bouton « Modèles » dans
   if (info.project.name === "mobile") await expect(page.getByRole("button", { name: "Thème", exact: true })).toHaveCount(0)
 
   // Retour : le choix du modèle, puis les supports.
-  await page.getByRole("button", { name: "Styles" }).click()
+  await page.getByRole("button", { name: "Modèles" }).click()
   await expect(page.getByRole("heading", { level: 1, name: "Choisissez un modèle" })).toBeVisible()
   await page.getByRole("button", { name: "Supports" }).click()
-  await expect(page.getByRole("heading", { level: 1, name: "Choisissez un support" })).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1, name: "Atelier d'impression" })).toBeVisible()
 })
 
 test("« Garder le design de base » ouvre l'éditeur tel quel", async ({ page }) => {
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
   await page.locator(".ps2-card").first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
-  await expect(page.getByRole("button", { name: "Styles" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Modèles" })).toBeVisible()
 })

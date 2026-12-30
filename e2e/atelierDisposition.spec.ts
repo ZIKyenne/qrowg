@@ -11,7 +11,7 @@ import { test, expect, type Page } from "@playwright/test"
 
 async function ouvrir(page: Page) {
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
-  await page.locator(".ps2-card", { hasText: "Sticker vitrine" }).first().click()
+  await page.locator(".ps2-card", { hasText: "Autocollant de vitrine" }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
   await expect(page.getByRole("tablist", { name: "Réglages" })).toBeVisible()
 }

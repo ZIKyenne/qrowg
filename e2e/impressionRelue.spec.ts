@@ -17,7 +17,7 @@ async function ouvrir(page: Page, styleDuQr: Record<string, unknown>) {
   await page.addInitScript(() => { (window as any).__impressions = 0; window.print = () => { (window as any).__impressions++ } })
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
   await page.addStyleTag({ content: "nextjs-portal{display:none!important}" }).catch(() => {})
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
   await page.getByRole("button", { name: /Vérifier & exporter|À vérifier/ }).first().click()
 }

@@ -185,8 +185,14 @@ export function padPastilleRonde(modules: number): number {
  * entre si c√2 ≤ diamètre utile. La pastille agrandit ce carré, donc réduit
  * d'autant le QR — une pastille ronde coûte plus qu'une carrée.
  */
-export function partQrMax(rond: boolean, badge: Pastille, marge: number, qrGeant = false, modules: number = MODULES_PAR_DEFAUT): number {
-  const padCarre = padPastilleCarree(modules)
+export function partQrMax(rond: boolean, badge: Pastille, marge: number, qrGeant = false, modules: number = MODULES_PAR_DEFAUT, pngImporte = false): number {
+  // Le QR que l'atelier DESSINE porte déjà ses quatre modules de silence : la
+  // pastille carrée, c'est ce silence, pas une marge de plus. Les retrancher une
+  // seconde fois plafonnait le QR du sticker rond de 50 mm à ~9 mm (il en faut
+  // 20) alors que le cercle en loge 25 — et le badge « QR lisible » jugeait,
+  // lui, la taille demandée (30 mm) : deux messages contraires, l'un sous
+  // l'autre. Seul un PNG importé, dont on ignore la marge, reçoit la sienne.
+  const padCarre = pngImporte ? padPastilleCarree(modules) : 0
   if (rond) {
     const zone = Math.max(0.1, 1 - 2 * marge)          // diamètre utile
     if (badge === "cercle") return zone / (1 + 2 * padPastilleRonde(modules))

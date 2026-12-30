@@ -209,5 +209,9 @@ export function placerLElement(el: Omit<FreeEl, "id">, item: Pick<Item, "shape" 
   return trouverPlace(t, [...qr, ...ecran.libres, ...ecran.contenu], marge, voulu, rond, 0.02)
     ?? trouverPlace(t, [...qr, ...ecran.libres], marge, voulu, rond, 0.02)
     ?? trouverPlace(t, qr, marge, voulu, rond, 0.02)
+    // Plus de place dans la zone de sécurité (Ø 50 mm, QR à sa vraie taille) :
+    // mieux vaut un ajout qui déborde de la zone — il se voit et se déplace —
+    // qu'un ajout posé sur le QR, qui ne se scanne plus.
+    ?? trouverPlace(t, qr, { x: 0, y: 0 }, voulu, false, 0)
     ?? voulu
 }

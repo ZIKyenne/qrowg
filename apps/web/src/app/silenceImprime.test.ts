@@ -95,12 +95,14 @@ describe("l'écran passe de vraies mesures au pré-vol", () => {
   const ps = readFileSync(join(__dirname, "dashboard/print-studio/PrintStudioClient.tsx"), "utf8")
   it("la marge n'est plus affirmée à 5 mm quoi qu'il arrive", () => {
     expect(ps).not.toContain('quietZoneMm: qrBadge === "aucune" ? (bgImage ? 1 : null) : 5,')
-    expect(ps).toContain("margeReelleMm(qrBadge as Pastille, item.qrMm * effSize.factor, modulesDuCode)")
+    expect(ps).toContain("margeReelleMm(qrBadge as Pastille, qrMmRendu, modulesDuCode)")
     expect(ps).toContain("qrModules: modulesDuCode,")
   })
   it("et le nombre de modules vient du code réellement encodé", () => {
     // Vague 3 : avec la correction RÉELLE du QR (QR Studio), plus un « M » supposé.
     expect(ps).toContain('const modulesDuCode = modulesPourCharge(qrValue || "https://qrowg.com", qrRendu?.ecc ?? "M")')
-    expect((ps.match(/layout\.content === "qrbig", modulesDuCode\)/g) ?? []).length).toBe(2)
+    // Une seule borne (qrMmPlafond), partagée par les deux curseurs et le pré-vol.
+    expect((ps.match(/layout\.content === "qrbig", modulesDuCode, qrSource === "png"\)/g) ?? []).length).toBe(1)
+    expect((ps.match(/const qMax = qrMmPlafond \/ item\.qrMm/g) ?? []).length).toBe(2)
   })
 })

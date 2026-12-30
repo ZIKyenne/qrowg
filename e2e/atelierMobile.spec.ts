@@ -16,7 +16,7 @@ const PLEIN_ECRAN = "Voir en situation (plein écran)"
 
 async function ouvrir(page: Page) {
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
   await expect(page.getByRole("button", { name: "Couleurs", exact: true })).toBeVisible()
 }
@@ -70,7 +70,7 @@ test("debout : le support est nommé, la feuille sous l'aperçu, le plein écran
   await ouvrir(page)
   const f = await mesure(page)
   // L'entête ne disait que « Bibliothèque » : on ne savait pas ce qu'on réglait.
-  expect(f.entete, "le nom du support, dans l'entête").toContain("Sticker de table")
+  expect(f.entete, "le nom du support, dans l'entête").toContain("Autocollant de table")
   expect(f.fsDansEntete, "le plein écran vit dans l'entête").toBe(true)
 
   for (const nom of ["Couleurs", "Texte", "QR"] as const) {
@@ -110,10 +110,10 @@ for (const [orientation, taille] of [["debout", DEBOUT], ["couché", COUCHE]] as
     await page.setViewportSize(taille)
     await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
     expect(await tropPetites(page), "bibliothèque").toEqual([])
-    await page.getByPlaceholder("Sticker, chevalet, carte…").fill("sticker")
+    await page.getByPlaceholder("Chercher un support").fill("autocollant")
     expect(await tropPetites(page), "bibliothèque, recherche saisie").toEqual([])
 
-    await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+    await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
     await page.getByRole("button", { name: "Garder le design de base" }).click()
     await expect(page.getByRole("button", { name: "Couleurs", exact: true })).toBeVisible()
     expect(await tropPetites(page), "atelier, feuille fermée").toEqual([])

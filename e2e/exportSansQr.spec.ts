@@ -15,7 +15,7 @@ async function ouvrir(page: Page, avecQr: boolean) {
     body: JSON.stringify(avecQr && route.request().url().includes("/qr_codes") ? [QR_ACTIF] : []),
   }))
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
 }
 const pastille = (page: Page) => page.getByRole("button", { name: /Prêt à imprimer|À vérifier|à corriger|Il manque votre QR/ }).first()

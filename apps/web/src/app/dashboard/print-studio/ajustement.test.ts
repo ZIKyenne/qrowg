@@ -147,13 +147,21 @@ describe("jusqu'où le QR peut grandir", () => {
     expect(partQrMax(true, "aucune", 0.15) * Math.SQRT2).toBeCloseTo(0.70, 6)
   })
 
-  it("sur un rond, la pastille RONDE laisse le QR plus grand que la carrée", () => {
+  it("la pastille carrée d'un QR dessiné, c'est son silence : elle ne lui retire rien", () => {
+    // Retrancher le silence une seconde fois plafonnait le QR du sticker rond de
+    // 50 mm à ~9 mm, quand le cercle en loge 25 (et qu'il en faut 20).
+    expect(partQrMax(true, "carre", 0.15)).toBe(partQrMax(true, "aucune", 0.15))
+    expect(partQrMax(true, "carre", 0.15) * 50).toBeGreaterThanOrEqual(20)
+    expect(partQrMax(false, "carre", 0.09)).toBe(partQrMax(false, "aucune", 0.09))
+  })
+
+  it("sur un rond, avec un PNG importé, la pastille RONDE laisse le QR plus grand que la carrée", () => {
     // Contre-intuitif, mais c'est de la géométrie : une pastille ronde épouse le
     // support et se pose bord à bord, tandis qu'une pastille carrée doit faire
     // entrer sa DIAGONALE dans le même cercle. Sur un sticker rond, choisir la
     // pastille ronde donne donc un QR plus gros, pas plus petit.
     const sans = partQrMax(true, "aucune", 0.15)
-    const carre = partQrMax(true, "carre", 0.15)
+    const carre = partQrMax(true, "carre", 0.15, false, undefined, true)
     const cercle = partQrMax(true, "cercle", 0.15)
     expect(carre).toBeLessThan(sans)
     expect(cercle).toBeLessThan(sans)

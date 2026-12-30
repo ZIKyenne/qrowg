@@ -9,7 +9,7 @@ import { test, expect, type Page } from "@playwright/test"
 
 async function ouvrir(page: Page) {
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
   await expect(page.getByRole("button", { name: "Couleurs", exact: true })).toBeVisible()
 }

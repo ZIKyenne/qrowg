@@ -10,7 +10,7 @@ import { test, expect, type Page } from "@playwright/test"
 // ne le font plus, et la règle « son travail ne disparaît pas sous un modèle »
 // ne tenait plus que pour les textes, formes et icônes.
 
-const SUPPORT = "Sticker vitrine"
+const SUPPORT = "Autocollant de vitrine"
 const MODELE = /Fleuriste · Réseaux/
 
 const elementsLibres = (page: Page) => page.locator('.ps-aside [style*="cursor: move"]')
@@ -76,7 +76,7 @@ test("changer de modèle remet le design à zéro, et garde ce que l'utilisateur
   expect(ajoutes, "une composition pose plusieurs éléments").toBeGreaterThan(2)
 
   // Retour aux modèles, le même modèle de nouveau.
-  await page.getByRole("button", { name: "Styles" }).click()
+  await page.getByRole("button", { name: "Modèles" }).click()
   await choisirLeModele(page)
 
   expect(await empreinte(page), "le design est celui du modèle, pas un mélange").toEqual(reference)

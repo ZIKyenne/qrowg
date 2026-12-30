@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test"
 // mène à un écran d'attente (pause, brouillon, page non publiée) — sans bloquer.
 
 async function ouvrirLeQr(page: import("@playwright/test").Page, projet: string) {
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
   const onglet = projet === "mobile" ? "QR" : "Contenu"
   await page.getByRole("tab", { name: onglet, exact: true }).or(page.getByRole("button", { name: onglet, exact: true })).first().click()

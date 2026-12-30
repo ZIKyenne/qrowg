@@ -38,7 +38,7 @@ async function ajouterUnCercle(page: Page) {
 
 test("l'éditeur à plat : zoomer, poser un texte, le déplacer, poser une forme — ni sur le QR, ni sur le texte", async ({ page }, info) => {
   test.skip(info.project.name === "mobile", "l'éditeur à plat est l'aperçu du bureau ; le téléphone garde l'aperçu guidé")
-  await ouvrirLEditeur(page, "Sticker vitrine")
+  await ouvrirLEditeur(page, "Autocollant de vitrine")
 
   // Zoom : 100 % → 110 % → ajusté.
   const zoom = page.locator(".ps-aside").getByText(/^\d+ %$/)
@@ -78,7 +78,7 @@ test("sur un petit support plein, un ajout peut chevaucher un titre — jamais l
   test.skip(info.project.name === "mobile", "éditeur à plat du bureau")
   // Ø 50 mm : titre, QR et bouton occupent tout le cercle de sécurité. Mesuré :
   // un texte de 0,44 de large n'y tient nulle part sans rien toucher.
-  await ouvrirLEditeur(page, "Sticker de table")
+  await ouvrirLEditeur(page, "Autocollant de table")
   await page.getByRole("button", { name: "Ajouter un texte" }).click()
   await ajouterUnCercle(page)
   const qr = await boiteDuQr(page)
