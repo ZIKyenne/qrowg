@@ -21,7 +21,7 @@ describe("cycleDe", () => {
 describe("echeance", () => {
   const now = Date.parse("2026-09-05T00:00:00Z")
   it("renouvellement pour un abonnement vivant", () => {
-    expect(echeance({ current_period_end: "2026-10-01T00:00:00Z" }, now)).toEqual({ libelle: "Renouvellement le", date: "1 octobre 2026" })
+    expect(echeance({ current_period_end: "2026-10-01T00:00:00Z" }, now)).toEqual({ libelle: "Renouvellement le", date: "1er octobre 2026" })
   })
   it("« se termine » quand la résiliation est programmée", () => {
     expect(echeance({ current_period_end: "2026-10-01T00:00:00Z", cancel_at_period_end: true }, now)?.libelle).toBe("Se termine le")

@@ -31,12 +31,12 @@ describe("A1 · état de facturation", () => {
   it("Starter actif : portail ouvert, renouvellement daté", () => {
     const e = etatFacturation({ plan: "starter", clientStripe: true, abonnement: { status: "active", current_period_end: "2026-12-01T00:00:00Z" } }, now)
     expect(e.statut).toBe("actif"); expect(e.portail).toBe(true)
-    expect(e.echeance).toBe("Prochain renouvellement le 1 décembre 2026.")
+    expect(e.echeance).toBe("Prochain renouvellement le 1er décembre 2026.")
   })
   it("résiliation programmée : date de fin et plan d'arrivée, jamais « renouvellement »", () => {
     const e = etatFacturation({ plan: "pro", clientStripe: true, abonnement: { status: "active", cancel_at_period_end: true, current_period_end: "2026-12-01T00:00:00Z" } }, now)
     expect(e.statut).toBe("fin_programmee")
-    expect(e.echeance).toContain("jusqu'au 1 décembre 2026")
+    expect(e.echeance).toContain("jusqu'au 1er décembre 2026")
     expect(e.echeance).toContain(`formule ${PLANS.free.label}`)
     expect(e.echeance).not.toMatch(/renouvellement/i)
   })

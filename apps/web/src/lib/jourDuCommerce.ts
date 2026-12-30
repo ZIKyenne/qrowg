@@ -255,5 +255,8 @@ export function dateLisible(
 ): string {
   const d = instantDe(instant)
   if (!d) return ""
-  return new Intl.DateTimeFormat("fr-FR", { timeZone: tzDe(fuseau), ...options }).format(d)
+  const texte = new Intl.DateTimeFormat("fr-FR", { timeZone: tzDe(fuseau), ...options }).format(d)
+  // Le premier du mois s'écrit « 1er » (« Créée le 1er oct. », « lundi 1er décembre ») :
+  // Intl écrit « 1 », que chaque écran rattrapait — ou pas (Redirections, v1420).
+  return options.day ? texte.replace(/(^|\s)1(?=\s)/, "$11er") : texte
 }
