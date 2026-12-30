@@ -49,7 +49,7 @@ test.describe("Ma carte", () => {
     // De retour en Disponibilité, la ligne affiche le nouveau prix.
     await page.screenshot({ path: `test-results/ma-carte-prix-${info.project.name}.png`, fullPage: true })
     await page.getByRole("tab", { name: "Disponibilité" }).click()
-    await expect(page.getByRole("switch", { name: "Mojito (démo) en vente" })).toContainText("11 €")
+    await expect(page.getByRole("switch", { name: "Mojito (démo) en vente" })).toContainText("11,00 €")
   })
 
   test("mode Prix : un refus du serveur rétablit l'ancien prix", async ({ page }) => {
@@ -75,7 +75,7 @@ test.describe("Ma carte", () => {
     await form.getByRole("button", { name: "Ajouter", exact: true }).click()
     await expect(form.getByText("« Virgin Mojito » est sur la carte.")).toBeVisible()
     // Onglet vide : « 7 » prend la forme des prix du reste de la carte (« 7 € »).
-    await expect(rubrique.getByRole("switch", { name: "Virgin Mojito, Menthe, citron vert en vente" })).toContainText("7 €")
+    await expect(rubrique.getByRole("switch", { name: "Virgin Mojito, Menthe, citron vert en vente" })).toContainText("7,00 €")
     // Le formulaire reste ouvert, vidé, curseur sur le nom : on enchaîne.
     await expect(form.getByLabel("Nom du produit")).toHaveValue("")
     await expect(form.getByLabel("Nom du produit")).toBeFocused()
@@ -95,12 +95,12 @@ test.describe("Ma carte", () => {
     await rubrique.getByLabel("Nom du produit").fill("Negroni (démo)")
     await rubrique.getByLabel("Prix").fill("12")
     await rubrique.getByRole("button", { name: "Ajouter", exact: true }).click()
-    await expect(rubrique.getByRole("switch", { name: "Negroni (démo) en vente" })).toContainText("12 €")
+    await expect(rubrique.getByRole("switch", { name: "Negroni (démo) en vente" })).toContainText("12,00 €")
   })
 
   test("mode Modifier : corriger un nom, retirer puis « Annuler »", async ({ page }, info) => {
     await page.goto("/e2e-harness/ma-carte")
-    await page.getByRole("button", { name: "Corriger", exact: true }).click()
+    await page.getByRole("tab", { name: "Textes", exact: true }).click()
     const rubrique = page.getByRole("region", { name: "Cocktails signature" })
 
     // Corriger.
@@ -126,7 +126,7 @@ test.describe("Ma carte", () => {
     await page.getByRole("tab", { name: "Disponibilité" }).click()
     await expect(page.getByRole("switch", { name: "Spritz (démo) en vente" })).toHaveAttribute("aria-checked", "false")
     // Le Mojito renommé reste en vente et garde son prix.
-    await expect(page.getByRole("switch", { name: "Mojito classique (démo), Menthe fraîche en vente" })).toContainText("9 €")
+    await expect(page.getByRole("switch", { name: "Mojito classique (démo), Menthe fraîche en vente" })).toContainText("9,00 €")
   })
 
   test("sans carte : on dit comment en ajouter une", async ({ page }) => {
