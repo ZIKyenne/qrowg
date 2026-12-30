@@ -209,9 +209,9 @@
   --action-bg: rgba(56,189,248,0.10);
   --action-border: rgba(56,189,248,0.28);
   --premium: var(--accent);       /* offres payantes, badges plan, mise en avant */
-  --success: #39FF8F;             /* validé, actif, en ligne */
-  --success-bg: rgba(57,255,143,0.10);
-  --success-border: rgba(57,255,143,0.28);
+  --success: #4CC38A;             /* validé, actif, en ligne — v1359 : vert posé, plus le fluo #39FF8F (qui faisait « tableau de bord de démo ») */
+  --success-bg: rgba(76,195,138,0.10);
+  --success-border: rgba(76,195,138,0.28);
   --warning: #FBBF24;             /* en attente, en cours, à activer */
   --warning-bg: rgba(251,191,36,0.10);
   --warning-border: rgba(251,191,36,0.30);

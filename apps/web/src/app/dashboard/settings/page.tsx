@@ -271,7 +271,7 @@ export default function SettingsPage() {
               <label style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>E-mail</label>
               <div style={{ ...inputStyle, opacity: 0.6, cursor: "not-allowed", display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ color: "var(--ink)" }}>{profile?.email}</span>
-                <span style={{ marginLeft: "auto", color: "var(--success)", fontSize:11.5, background: "rgba(57,255,143,0.1)", border: "1px solid rgba(57,255,143,0.2)", borderRadius: 6, padding: "2px 7px" }}>Vérifié</span>
+                <span style={{ marginLeft: "auto", color: "var(--success)", fontSize:11.5, background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)", borderRadius: 6, padding: "2px 7px" }}>Vérifié</span>
               </div>
               <p style={{ color: MUTED, fontSize: 12, margin: "4px 0 0" }}>L'e-mail ne peut pas être modifié pour des raisons de sécurité.</p>
             </div>
@@ -368,7 +368,7 @@ export default function SettingsPage() {
                   <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                     {ENVOIS.map(({ cle, nom }) => {
                       const v = jugerPassage(passages[cle], INTERVALLE_H[cle] ?? 24)
-                      const couleur = v.niveau === "ok" ? "var(--success)" : v.niveau === "attention" ? "#FBBF24" : "#FF6B6B"
+                      const couleur = v.niveau === "ok" ? "var(--success)" : v.niveau === "attention" ? "var(--warning)" : "var(--danger)"
                       return (
                         <div key={cle} style={{ display: "flex", alignItems: "center", gap: 9 }}>
                           <span style={{ width: 7, height: 7, borderRadius: "50%", background: couleur, flexShrink: 0 }} />

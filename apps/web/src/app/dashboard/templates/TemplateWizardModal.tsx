@@ -469,7 +469,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
 
 // ── Revue bloc par bloc ──────────────────────────────────────────────────────
 const STATE_META: Record<string, { label: string; color: string }> = {
-  filled:     { label: "Rempli", color: "#39FF8F" },
+  filled:     { label: "Rempli", color: "var(--success)" },
   example:    { label: "Contenu d'exemple", color: "#F59E0B" },
   decorative: { label: "Décoratif", color: "var(--muted)" },
   empty:      { label: "Vide", color: "var(--danger)" },

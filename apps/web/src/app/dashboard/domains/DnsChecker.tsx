@@ -44,8 +44,8 @@ interface Props {
 const STATUS: Record<CheckStatus, { color: string; bg: string; border: string; icon: React.ReactNode; label: string }> = {
   ok: {
     color:  "var(--success)",
-    bg:     "rgba(57,255,143,0.08)",
-    border: "rgba(57,255,143,0.2)",
+    bg:     "color-mix(in srgb, var(--success) 8%, transparent)",
+    border: "color-mix(in srgb, var(--success) 20%, transparent)",
     icon:   <CheckCircle size={15}/>,
     label:  "Vérifié",
   },
@@ -58,8 +58,8 @@ const STATUS: Record<CheckStatus, { color: string; bg: string; border: string; i
   },
   error: {
     color:  "var(--danger)",
-    bg:     "rgba(255,107,107,0.08)",
-    border: "rgba(255,107,107,0.2)",
+    bg:     "color-mix(in srgb, var(--danger) 8%, transparent)",
+    border: "color-mix(in srgb, var(--danger) 20%, transparent)",
     icon:   <AlertCircle size={15}/>,
     label:  "Erreur",
   },
@@ -116,7 +116,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
       </button>
 
       {error && (
-        <div {...propsAnnonce("erreur")} style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"rgba(255,107,107,0.08)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:9, marginTop:10 }}>
+        <div {...propsAnnonce("erreur")} style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", background:"color-mix(in srgb, var(--danger) 8%, transparent)", border:"1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius:9, marginTop:10 }}>
           <AlertCircle size={14} color="var(--danger)"/>
           <span style={{ color:"var(--danger)", fontSize:12 }}>{error}</span>
         </div>
@@ -130,7 +130,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
               le lot v93, ce cas s'affichait « Domaine actif et accessible » :
               le contrôle n'était pas refait, il était lu en base. */}
           {result.regression && (
-            <div {...propsAnnonce("erreur")} style={{ display:"flex", gap:9, alignItems:"flex-start", padding:"11px 14px", marginBottom:12, background:"rgba(255,107,107,0.08)", border:"1px solid rgba(255,107,107,0.3)", borderRadius:11 }}>
+            <div {...propsAnnonce("erreur")} style={{ display:"flex", gap:9, alignItems:"flex-start", padding:"11px 14px", marginBottom:12, background:"color-mix(in srgb, var(--danger) 8%, transparent)", border:"1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius:11 }}>
               <AlertTriangle size={16} color="var(--danger)" style={{ flexShrink:0, marginTop:1 }} />
               <div>
                 <p style={{ color:"var(--danger)", fontSize: 13, fontWeight:700, margin:"0 0 3px" }}>Ce domaine ne répond plus</p>
@@ -139,7 +139,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
             </div>
           )}
           {/* Résumé global */}
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"12px 16px", background: result.allOk ? "rgba(57,255,143,0.06)" : "rgba(249,115,22,0.06)", border:`1px solid ${result.allOk ? "rgba(57,255,143,0.2)" : "rgba(249,115,22,0.2)"}`, borderRadius:11, marginBottom:12 }}>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"12px 16px", background: result.allOk ? "color-mix(in srgb, var(--success) 6%, transparent)" : "rgba(249,115,22,0.06)", border:`1px solid ${result.allOk ? "color-mix(in srgb, var(--success) 20%, transparent)" : "rgba(249,115,22,0.2)"}`, borderRadius:11, marginBottom:12 }}>
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
               {result.allOk
                 ? <CheckCircle size={18} color="var(--success)"/>
@@ -214,7 +214,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                         <div style={{ marginBottom:8 }}>
                           <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 5px" }}>Valeur attendue</p>
                           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                            <code style={{ color:"var(--success)", fontSize:11, background:"rgba(57,255,143,0.08)", padding:"5px 10px", borderRadius:7, flex:1, wordBreak:"break-all" }}>
+                            <code style={{ color:"var(--success)", fontSize:11, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"5px 10px", borderRadius:7, flex:1, wordBreak:"break-all" }}>
                               {check.expected}
                             </code>
                             <button type="button" onClick={() => copyText(check.expected!, `exp-${check.id}`)}

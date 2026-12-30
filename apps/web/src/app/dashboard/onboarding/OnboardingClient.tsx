@@ -138,7 +138,7 @@ export default function OnboardingClient() {
         </div>
 
         {err && (
-          <div {...propsAnnonce("erreur")} style={{ maxWidth: 640, margin: "0 auto 20px", background: "rgba(255,107,107,0.08)", border: "1px solid rgba(255,107,107,0.3)", borderRadius: 12, padding: "12px 16px", color: "#FF9B9B", fontSize: 13.5, textAlign: "center" }}>{err}</div>
+          <div {...propsAnnonce("erreur")} style={{ maxWidth: 640, margin: "0 auto 20px", background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 12, padding: "12px 16px", color: "#FF9B9B", fontSize: 13.5, textAlign: "center" }}>{err}</div>
         )}
 
         {/* Étape 1 — objectif */}

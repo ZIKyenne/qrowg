@@ -97,7 +97,7 @@ function Segmented({ options, value, onChange }: { options: { key: string; label
 }
 
 // ── Color Studio (lite) : HEX + pipette + palette thème + couleurs récentes ──
-const PALETTE = ["#C9A84C", "var(--success)", "#F5F0E8", "#ffffff", "#080808", "#0b0b0f", "#EC4899", "#9146FF", "var(--action)", "#EF4444", "#FBBF24", "#1DB954"]
+const PALETTE = ["#C9A84C", "#39FF8F", "#F5F0E8", "#ffffff", "#080808", "#0b0b0f", "#EC4899", "#9146FF", "#38BDF8", "#EF4444", "#FBBF24", "#1DB954"]
 function ColorStudio({ label, value, fallback, onChange }: { label: string; value?: string; fallback: string; onChange: (v: string) => void }) {
   const [recent, setRecent] = useState<string[]>([])
   const [open, setOpen] = useState(false)
@@ -457,7 +457,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               { key: "glass", label: "Verre", prev: <div style={{ position: "absolute", inset: 0, backdropFilter: "blur(3px)", background: "linear-gradient(135deg,rgba(255,255,255,0.25),rgba(255,255,255,0.05))" }} /> },
               { key: "noise", label: "Grain", prev: <div style={{ position: "absolute", inset: 0, backgroundImage: `url("${NOISE_URL}")`, opacity: 0.35 }} /> },
               { key: "mesh", label: "Halos", prev: <div style={{ position: "absolute", inset: 0, background: `radial-gradient(at 20% 20%,${G}99,transparent 50%),radial-gradient(at 80% 80%,#9146FF99,transparent 50%)` }} /> },
-              { key: "aurora", label: "Aurore", prev: <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(57,255,143,0.6),rgba(145,70,255,0.5),rgba(56,189,248,0.6))", filter: "blur(3px)" }} /> },
+              { key: "aurora", label: "Aurore", prev: <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,color-mix(in srgb, var(--success) 60%, transparent),rgba(145,70,255,0.5),rgba(56,189,248,0.6))", filter: "blur(3px)" }} /> },
             ].map(o => {
               const on = (c.fx_overlay || "none") === o.key
               return (

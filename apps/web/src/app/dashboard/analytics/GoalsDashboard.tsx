@@ -388,7 +388,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10 }}>
               {Object.entries(GOAL_TYPES).map(([key, cfg]) => (
                 <button key={key} type="button" onClick={() => selectType(key)}
-                  style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", background: fType === key ? `color-mix(in srgb, ${cfg.color} 12%, ${PANEL})` : PANEL, border: fType === key ? `1px solid ${cfg.color}55` : `1px solid ${BORDER}`, borderRadius: 12, color: TEXT, cursor: "pointer", textAlign: "left", transition: "border-color .15s, background .15s" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", background: fType === key ? `color-mix(in srgb, ${cfg.color} 12%, ${PANEL})` : PANEL, border: fType === key ? `1px solid color-mix(in srgb, ${cfg.color} 33%, transparent)` : `1px solid ${BORDER}`, borderRadius: 12, color: TEXT, cursor: "pointer", textAlign: "left", transition: "border-color .15s, background .15s" }}>
                   <span style={{ width: 38, height: 38, borderRadius: 10, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", color: cfg.color, background: `color-mix(in srgb, ${cfg.color} 14%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 30%, transparent)` }}>{cfg.icon}</span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: "block", fontSize: 13, fontWeight: 700, marginBottom: 2 }}>{cfg.label}</span>

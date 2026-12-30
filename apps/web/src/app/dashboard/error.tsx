@@ -39,7 +39,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: "inherit" }}>
       <div style={{ maxWidth: 460, width: "100%", textAlign: "center", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "36px 28px" }}>
-        <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(255,107,107,0.12)", border: "1px solid rgba(255,107,107,0.3)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+        <div style={{ width: 52, height: 52, borderRadius: "50%", background: "color-mix(in srgb, var(--danger) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
           <AlertTriangle size={24} color="var(--danger)" />
         </div>
         <h1 style={{ color: "var(--ink)", fontSize: 22, fontWeight: 700, margin: "0 0 8px" }}>{chunk ? "Mise à jour de l'application" : "Un problème est survenu"}</h1>

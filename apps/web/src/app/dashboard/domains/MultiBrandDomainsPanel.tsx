@@ -52,17 +52,17 @@ function StatusBadge({ status, verified }: { status: string; verified: boolean }
     </span>
   )
   if (status === "active") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"rgba(57,255,143,0.1)", border:"1px solid rgba(57,255,143,0.25)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)", fontWeight:600 }}>
+    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--success) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--success) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)", fontWeight:600 }}>
       <CheckCircle size={10}/> Actif
     </span>
   )
   if (status === "error") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"rgba(255,107,107,0.1)", border:"1px solid rgba(255,107,107,0.25)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--danger)", fontWeight:600 }}>
+    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--danger) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--danger)", fontWeight:600 }}>
       <AlertCircle size={10}/> Erreur
     </span>
   )
   if (status === "verified") return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"rgba(57,255,143,0.1)", border:"1px solid rgba(57,255,143,0.25)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)" }}>
+    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--success) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--success) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--success)" }}>
       <CheckCircle size={10}/> Vérifié
     </span>
   )
@@ -102,7 +102,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
         <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
 
           {/* Icône */}
-          <div style={{ width:38, height:38, background: isPrimary ? "color-mix(in srgb, var(--accent) 12%, transparent)" : rec.verified ? "rgba(57,255,143,0.08)" : "rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+          <div style={{ width:38, height:38, background: isPrimary ? "color-mix(in srgb, var(--accent) 12%, transparent)" : rec.verified ? "color-mix(in srgb, var(--success) 8%, transparent)" : "rgba(255,255,255,0.04)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
             {isPrimary ? <Star size={17} color="var(--ink)"/> : <Globe size={17} color={rec.verified ? "var(--success)" : MUTED}/>}
           </div>
 

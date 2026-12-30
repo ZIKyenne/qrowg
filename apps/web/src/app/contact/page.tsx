@@ -224,7 +224,7 @@ export default function ContactPage() {
                     </div>
 
                     {errMsg && (
-                      <div {...propsAnnonce("erreur")} style={{ background:"rgba(255,107,107,0.08)",border:"1px solid rgba(255,107,107,0.25)",borderRadius:9,padding:"10px 14px",color:ERR,fontSize:13 }}>
+                      <div {...propsAnnonce("erreur")} style={{ background:"color-mix(in srgb, var(--danger) 8%, transparent)",border:"1px solid color-mix(in srgb, var(--danger) 25%, transparent)",borderRadius:9,padding:"10px 14px",color:ERR,fontSize:13 }}>
                         {errMsg}
                       </div>
                     )}

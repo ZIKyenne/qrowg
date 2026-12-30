@@ -193,18 +193,18 @@ function MiniMap({ zone }: { zone: Zone }) {
   const on = (z: Zone) => zone === z
   const rightActive = on("panel") || on("theme")
   const cell = (active: boolean): CSSProperties => ({
-    background: active ? `${G}22` : "rgba(255,255,255,0.03)",
+    background: active ? `color-mix(in srgb, ${G} 13%, transparent)` : "rgba(255,255,255,0.03)",
     border: `1px solid ${active ? G + "99" : "rgba(255,255,255,0.08)"}`,
     borderRadius: 9, transition: "background .25s ease, border-color .25s ease",
   })
-  const barCol = (active: boolean) => (active ? `${G}66` : "rgba(255,255,255,0.09)")
+  const barCol = (active: boolean) => (active ? `color-mix(in srgb, ${G} 40%, transparent)` : "rgba(255,255,255,0.09)")
   const dot = (active: boolean): CSSProperties => ({ width: 5, height: 5, borderRadius: "50%", background: active ? G : "rgba(255,255,255,0.22)" })
   return (
     <div aria-hidden style={{ borderRadius: 14, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", background: "var(--field)" }}>
       {/* Barre du haut : nom + annuler/refaire + Apercu (gauche) · Publier (droite) */}
       <div style={{ height: 30, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "#0D0D0D" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <div style={{ ...cell(on("topbar")), width: 30, height: 13, borderRadius: 4, boxShadow: on("topbar") ? `0 0 0 3px ${G}22` : "none" }} />
+          <div style={{ ...cell(on("topbar")), width: 30, height: 13, borderRadius: 4, boxShadow: on("topbar") ? `0 0 0 3px color-mix(in srgb, ${G} 13%, transparent)` : "none" }} />
           <span style={dot(on("topbar"))} />
           <span style={dot(on("topbar"))} />
           <div aria-hidden style={{ ...cell(on("topbar")), width: 34, height: 14, borderRadius: 5 }} />
@@ -217,7 +217,7 @@ function MiniMap({ zone }: { zone: Zone }) {
           {[0, 1, 2, 3].map(k => <div key={k} style={{ height: 10, borderRadius: 3, background: barCol(on("library")) }} />)}
         </div>
         <div style={{ ...cell(on("canvas")), display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "9px 6px" }}>
-          <div style={{ width: 23, height: 23, borderRadius: "50%", background: on("canvas") ? `${G}77` : "rgba(255,255,255,0.11)" }} />
+          <div style={{ width: 23, height: 23, borderRadius: "50%", background: on("canvas") ? `color-mix(in srgb, ${G} 47%, transparent)` : "rgba(255,255,255,0.11)" }} />
           <div style={{ width: "68%", height: 6, borderRadius: 3, background: barCol(on("canvas")) }} />
           <div style={{ width: "88%", height: 14, borderRadius: 4, background: barCol(on("canvas")) }} />
         </div>
@@ -225,7 +225,7 @@ function MiniMap({ zone }: { zone: Zone }) {
           {on("theme")
             ? <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>{["#C9A84C", "#39FF8F", "#38BDF8", "#E5556B"].map(c => <div key={c} style={{ width: 13, height: 13, borderRadius: 4, background: c }} />)}</div>
             : <><div style={{ height: 10, borderRadius: 3, background: barCol(on("panel")) }} /><div style={{ height: 10, borderRadius: 3, background: barCol(on("panel")) }} /></>}
-          <div style={{ height: 9, borderRadius: 3, background: rightActive ? `${G}44` : "rgba(255,255,255,0.06)" }} />
+          <div style={{ height: 9, borderRadius: 3, background: rightActive ? `color-mix(in srgb, ${G} 27%, transparent)` : "rgba(255,255,255,0.06)" }} />
         </div>
       </div>
     </div>

@@ -183,7 +183,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
 
   const swatch = (c: string, on: boolean, onClick: () => void, aria: string) => (
     <button key={c} onClick={onClick} aria-label={aria} type="button"
-      style={{ width: 44, height: 44, borderRadius: 12, background: c, border: on ? `2.5px solid ${G}` : "2px solid rgba(255,255,255,0.14)", boxShadow: on ? `0 0 0 3px ${G}22` : "none", cursor: "pointer", flexShrink: 0 }} />
+      style={{ width: 44, height: 44, borderRadius: 12, background: c, border: on ? `2.5px solid ${G}` : "2px solid rgba(255,255,255,0.14)", boxShadow: on ? `0 0 0 3px color-mix(in srgb, ${G} 13%, transparent)` : "none", cursor: "pointer", flexShrink: 0 }} />
   )
 
   // Revue du 9 septembre (P0) : l'outil se tient dans la hauteur de l'écran. À gauche, la
@@ -208,12 +208,12 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
     : blocked
       ? <ButtonLink href="/upgrade" variant="secondary" size="sm"><Lock size={13} /> Limite atteinte — voir les offres</ButtonLink>
       : verdictContraste(ratio) === "fail"
-        ? pastille("#FF6B6B", "rgba(255,107,107,0.1)", "rgba(255,107,107,0.3)", <><AlertTriangle size={14} /> Contraste insuffisant — corriger</>, () => { setFg("#080808"); setBg("#FFFFFF") })
+        ? pastille("var(--danger)", "color-mix(in srgb, var(--danger) 10%, transparent)", "color-mix(in srgb, var(--danger) 30%, transparent)", <><AlertTriangle size={14} /> Contraste insuffisant — corriger</>, () => { setFg("#080808"); setBg("#FFFFFF") })
         : inverted
-          ? pastille("#FBBF24", "rgba(251,191,36,0.1)", "rgba(251,191,36,0.3)", <><AlertTriangle size={14} /> Clair sur fond sombre — inverser</>, () => { const f = fg; setFg(bg); setBg(f) })
+          ? pastille("#FBBF24", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Clair sur fond sombre — inverser</>, () => { const f = fg; setFg(bg); setBg(f) })
           : verdictContraste(ratio) === "warn"
-            ? pastille("#FBBF24", "rgba(251,191,36,0.1)", "rgba(251,191,36,0.3)", <><AlertTriangle size={14} /> Contraste limite — testez avant d'imprimer</>)
-            : pastille("var(--success,#39FF8F)", "rgba(57,255,143,0.09)", "rgba(57,255,143,0.28)", <><ShieldCheck size={14} /> Excellente lisibilité</>)
+            ? pastille("#FBBF24", "color-mix(in srgb, var(--warning) 10%, transparent)", "color-mix(in srgb, var(--warning) 30%, transparent)", <><AlertTriangle size={14} /> Contraste limite — testez avant d'imprimer</>)
+            : pastille("var(--success)", "color-mix(in srgb, var(--success) 9%, transparent)", "color-mix(in srgb, var(--success) 28%, transparent)", <><ShieldCheck size={14} /> Excellente lisibilité</>)
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 16 }} className="gen-grid">
@@ -386,7 +386,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
         </div>
 
         {err && (
-          <div {...propsAnnonce("erreur")} style={{ ...card, padding: "12px 14px", borderColor: "rgba(255,107,107,0.35)", background: "rgba(255,107,107,0.08)" }}>
+          <div {...propsAnnonce("erreur")} style={{ ...card, padding: "12px 14px", borderColor: "color-mix(in srgb, var(--danger) 35%, transparent)", background: "color-mix(in srgb, var(--danger) 8%, transparent)" }}>
             <p style={{ color: "#FF9B9B", fontSize: 13, margin: 0, lineHeight: 1.5 }}>{err.msg}</p>
             {err.upgrade && <Link href="/upgrade" style={{ color: G, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block", marginTop: 6 }}>Voir les formules</Link>}
           </div>
@@ -416,8 +416,8 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             promis sans condition, il le reste — mais une fois qu'il est en main,
             la limite d'un QR figé mérite d'être dite. */}
         {justDownloaded && (
-          <div style={{ ...card, borderColor: "rgba(57,255,143,0.28)", background: "rgba(57,255,143,0.06)" }}>
-            <p style={{ color: "var(--success,#39FF8F)", fontSize: 12, fontWeight: 800, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
+          <div style={{ ...card, borderColor: "color-mix(in srgb, var(--success) 28%, transparent)", background: "color-mix(in srgb, var(--success) 6%, transparent)" }}>
+            <p style={{ color: "var(--success)", fontSize: 12, fontWeight: 800, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Ce QR est figé pour toujours.</p>
             <p style={{ color: MUT, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>
               Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer — un menu, des horaires, une promo — donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.

@@ -27,7 +27,7 @@ import { resolveEditorBlock } from "./shared-renderer/editorRegistry"
     // n'existait pas. (Vague 27.)
     const mention = mentionBoutonSansLien(boutonsSansLien(block.type, c))
     const avecMention = (contenu: any) => mention
-      ? <>{contenu}<p role="note" style={{ margin: "0 16px 8px", padding: "6px 9px", borderRadius: 8, border: `1px dashed ${muted}40`, color: muted, fontSize: 11.5, textAlign: "center" }}>{mention}</p></>
+      ? <>{contenu}<p role="note" style={{ margin: "0 16px 8px", padding: "6px 9px", borderRadius: 8, border: `1px dashed color-mix(in srgb, ${muted} 25%, transparent)`, color: muted, fontSize: 11.5, textAlign: "center" }}>{mention}</p></>
       : contenu
 
     // Le renderer PARTAGÉ est le seul rendu de bloc depuis le point 4 de la

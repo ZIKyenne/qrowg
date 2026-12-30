@@ -1235,7 +1235,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
         )}
         <StudioApresPublication />
         {claimed && (
-          <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
+          <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
             <Check size={14} color="var(--success)" />
             <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi — elle est maintenant dans votre compte."}</span>
             <button onClick={() => setClaimed(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--success)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0 }}>×</button>
@@ -1369,7 +1369,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               title={pageStatus === "published" ? `En ligne · ${phraseEnLigne(versionEnLigne.etat)}` : undefined}
               className={pageStatus === "published" && !versionEnLigne.etat.aPublier ? undefined : "da-btn-primary da-btn-primary--sm"}
               style={pageStatus === "published" && !versionEnLigne.etat.aPublier
-                ? { display: "flex", alignItems: "center", gap: 6, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.35)", borderRadius: 9, padding: "8px 18px", color: "var(--success)", fontSize: 14, fontWeight: 700, cursor: "pointer" }
+                ? { display: "flex", alignItems: "center", gap: 6, background: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: 9, padding: "8px 18px", color: "var(--success)", fontSize: 14, fontWeight: 700, cursor: "pointer" }
                 : undefined}>
               {pageStatus==="published" ? (versionEnLigne.etat.aPublier ? <span>{isMobile ? LIBELLE_METTRE_A_JOUR_COURT : LIBELLE_METTRE_A_JOUR}</span> : <><Check size={13} /> Publié</>) : <span>Publier</span>}
             </button>
@@ -1622,7 +1622,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700 }}>Page</span>
                 <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 7px", fontSize: 11, color: "var(--ink)" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
                 {blocks.filter(b => b.draft).length > 0 && (
-                  <span style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 6, padding: "2px 6px", fontSize: 11, color: "var(--warning)", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                  <span style={{ background: "color-mix(in srgb, var(--warning) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 25%, transparent)", borderRadius: 6, padding: "2px 6px", fontSize: 11, color: "var(--warning)", display: "inline-flex", alignItems: "center", gap: 3 }}>
                     <Pencil size={9} /> {blocks.filter(b => b.draft).length} brouillon{blocks.filter(b => b.draft).length > 1 ? "s" : ""}
                   </span>
                 )}
@@ -1659,7 +1659,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     onClick={(e) => handleBlockClick(e, block.id, idx)}
                     onDragOver={dragIdx === null ? undefined : (e) => { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); const nb = (e.clientY - r.top) < r.height / 2 ? idx : idx + 1; setDropBefore(p => p === nb ? p : nb) }}
                     onDrop={dragIdx === null ? undefined : (e) => { e.preventDefault(); if (dragIdx === null) return; const ib = dropBefore ?? idx; const from = dragIdx; setBlocks(prev => reorderArray(prev, from, ib)); setDragIdx(null); setDropBefore(null) }}
-                    style={{ fontFamily: theme.fontBody || "DM Sans, sans-serif", position: "relative", marginBottom: 0, border: "none", borderRadius: isSelected ? 10 : 0, overflow: "visible", cursor: block.locked ? "default" : "pointer", transition: "box-shadow 0.15s, background 0.1s", opacity: idx === dragIdx ? 0.4 : (block.visible ? (block.draft ? 0.6 : 1) : 0.35), background: isSelected ? "color-mix(in srgb, var(--accent) 5%, transparent)" : isMultiSelected ? "color-mix(in srgb, var(--accent) 6%, transparent)" : block.draft ? "rgba(251,191,36,0.03)" : "transparent", boxShadow: isSelected ? `inset 0 0 0 2px ${G}` : isMultiSelected ? `inset 3px 0 0 ${G}80` : block.draft ? "inset 3px 0 0 rgba(251,191,36,0.5)" : block.locked ? "inset 3px 0 0 rgba(168,161,144,0.55)" : "none" }}
+                    style={{ fontFamily: theme.fontBody || "DM Sans, sans-serif", position: "relative", marginBottom: 0, border: "none", borderRadius: isSelected ? 10 : 0, overflow: "visible", cursor: block.locked ? "default" : "pointer", transition: "box-shadow 0.15s, background 0.1s", opacity: idx === dragIdx ? 0.4 : (block.visible ? (block.draft ? 0.6 : 1) : 0.35), background: isSelected ? "color-mix(in srgb, var(--accent) 5%, transparent)" : isMultiSelected ? "color-mix(in srgb, var(--accent) 6%, transparent)" : block.draft ? "color-mix(in srgb, var(--warning) 3%, transparent)" : "transparent", boxShadow: isSelected ? `inset 0 0 0 2px ${G}` : isMultiSelected ? `inset 3px 0 0 color-mix(in srgb, ${G} 50%, transparent)` : block.draft ? "inset 3px 0 0 color-mix(in srgb, var(--warning) 50%, transparent)" : block.locked ? "inset 3px 0 0 rgba(168,161,144,0.55)" : "none" }}
                     onFocus={e => commandesDuBloc(e.currentTarget, true)}
                     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) commandesDuBloc(e.currentTarget, false) }}
                     // Survol = vraie souris seulement. Au doigt, le navigateur simule un
@@ -1708,7 +1708,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       </div>
                     )}
                     {block.draft && !block.locked && (
-                      <div style={{ position: "absolute", top: 6, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.35)", borderRadius: 5, padding: "2px 7px", zIndex: 10, pointerEvents: "none" }}>
+                      <div style={{ position: "absolute", top: 6, left: 22, display: "flex", alignItems: "center", gap: 4, background: "color-mix(in srgb, var(--warning) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 35%, transparent)", borderRadius: 5, padding: "2px 7px", zIndex: 10, pointerEvents: "none" }}>
                         <Pencil size={8} color="var(--warning)" />
                         <span style={{ color: "var(--warning)", fontSize: 13, fontWeight: 700 }}>Brouillon</span>
                       </div>

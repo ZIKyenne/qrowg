@@ -662,19 +662,19 @@ export default function QrLinkPage() {
           ? <p style={{ color: MUTED, fontSize: 13, margin: 0, textAlign: "center" }}>{qrType === "wifi" ? "Entrez le nom du réseau pour générer le QR." : qrType === "contact" ? "Entrez au moins un nom pour générer la carte." : qrType === "phone" ? "Entrez un numéro pour générer le QR." : qrType === "email" ? "Entrez une adresse e-mail pour générer le QR." : qrType === "sms" ? "Entrez un numéro pour générer le QR." : "Renseignez le contenu ci-dessus pour générer votre QR code."}</p>
           : verdictContraste(ratio) === "fail"
             ? <button onClick={() => { setFg("#080808"); setBg("#FFFFFF") }} title="Rétablir noir sur blanc"
-                style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--danger)", fontSize: 12, fontWeight: 600, background: "rgba(255,107,107,0.1)", border: "1px solid rgba(255,107,107,0.3)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
+                style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--danger)", fontSize: 12, fontWeight: 600, background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
                 <AlertTriangle size={14} /> Contraste insuffisant — <span style={{ textDecoration: "underline" }}>corriger</span>
               </button>
             : inverted
               ? <button onClick={() => { const f = fg; setFg(bg); setBg(f) }} title="Inverser les couleurs (modules sombres sur fond clair)"
-                  style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "color-mix(in srgb, var(--warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 30%, transparent)", borderRadius: 999, padding: "6px 14px", cursor: "pointer" }}>
                   <AlertTriangle size={14} /> Clair sur fond sombre — <span style={{ textDecoration: "underline" }}>inverser</span>
                 </button>
             : verdictContraste(ratio) === "warn"
-              ? <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 999, padding: "6px 14px" }}>
+              ? <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--warning)", fontSize: 12, fontWeight: 600, background: "color-mix(in srgb, var(--warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 30%, transparent)", borderRadius: 999, padding: "6px 14px" }}>
                   <AlertTriangle size={14} /> Contraste limite — testez avant d&apos;imprimer
                 </div>
-              : <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--success)", fontSize: 12, fontWeight: 600, background: "rgba(57,255,143,0.09)", border: "1px solid rgba(57,255,143,0.28)", borderRadius: 999, padding: "6px 14px" }}>
+              : <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--success)", fontSize: 12, fontWeight: 600, background: "color-mix(in srgb, var(--success) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)", borderRadius: 999, padding: "6px 14px" }}>
                   <ShieldCheck size={14} /> Excellente lisibilité
                 </div>}
       </div>
@@ -719,7 +719,7 @@ export default function QrLinkPage() {
             QR statique — fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
-        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "#FBBF24", fontSize: 13, textAlign: "center", margin: "11px 0 0" }}>{saveMsg.text}</p>}
+        {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "var(--warning)", fontSize: 13, textAlign: "center", margin: "11px 0 0" }}>{saveMsg.text}</p>}
       </div>
 
         </div>{/* fin qrdyn-aside */}
@@ -757,7 +757,7 @@ export default function QrLinkPage() {
                     <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 700, margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label || (s.dest_url || "").replace(/^https?:\/\//, "")}</p>
                     <p style={{ color: MUTED, fontSize: 11, margin: "0 0 5px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vers {(s.dest_url ?? "").replace(/^https?:\/\//, "")}</p>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 11.5, fontWeight: 700, background: `${st.couleur}18`, borderRadius: 999, padding: "3px 8px" }}><span style={{ width: 6, height: 6, borderRadius: "50%", background: st.couleur }} />{st.badge}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.couleur, fontSize: 11.5, fontWeight: 700, background: `color-mix(in srgb, ${st.couleur} 9%, transparent)`, borderRadius: 999, padding: "3px 8px" }}><span style={{ width: 6, height: 6, borderRadius: "50%", background: st.couleur }} />{st.badge}</span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#6E685E", fontSize: 11.5, fontWeight: 600 }}><BarChart3 size={11} />{s.total_scans ?? 0} scan{(s.total_scans ?? 0) > 1 ? "s" : ""}</span>
                     </div>
                   </div>
@@ -830,7 +830,7 @@ export default function QrLinkPage() {
             </div>
 
             {/* État du QR (au premier plan) */}
-            <div style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 13px", borderRadius: 12, background: `${ex.couleur}14`, border: `1px solid ${ex.couleur}44`, marginBottom: 12 }}>
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 13px", borderRadius: 12, background: `color-mix(in srgb, ${ex.couleur} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${ex.couleur} 27%, transparent)`, marginBottom: 12 }}>
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: ex.couleur, flexShrink: 0, marginTop: 4 }} />
               <div>
                 <span style={{ color: ex.couleur, fontSize: 13, fontWeight: 700 }}>{ex.phrase}</span>
@@ -864,12 +864,12 @@ export default function QrLinkPage() {
                     </div>
                     <div style={secRow}>
                       <span style={secRowLabel}><Clock size={14} /> Expiration</span>
-                      <span style={{ flex: 1, fontSize: 12, color: detail.expires_at ? "#FBBF24" : MUTED }}>{detail.expires_at ? dateLisible(detail.expires_at, { day: "numeric", month: "short", year: "numeric" }) : "Permanent"}</span>
+                      <span style={{ flex: 1, fontSize: 12, color: detail.expires_at ? "var(--warning)" : MUTED }}>{detail.expires_at ? dateLisible(detail.expires_at, { day: "numeric", month: "short", year: "numeric" }) : "Permanent"}</span>
                       <button style={secBtn} onClick={() => demanderExpiration(detail)}>Modifier</button>
                     </div>
                     <div style={secRow}>
                       <span style={secRowLabel}>{detail.status === "active" ? <Pause size={14} /> : <Play size={14} />} État</span>
-                      <span style={{ flex: 1, fontSize: 12, color: detail.status === "active" ? "var(--success)" : "#FBBF24" }}>{detail.status === "active" ? "Actif" : detail.status === "paused" ? "En pause" : detail.status === "expired" ? "Expiré" : detail.status}</span>
+                      <span style={{ flex: 1, fontSize: 12, color: detail.status === "active" ? "var(--success)" : "var(--warning)" }}>{detail.status === "active" ? "Actif" : detail.status === "paused" ? "En pause" : detail.status === "expired" ? "Expiré" : detail.status}</span>
                       <button style={secBtn} onClick={() => toggleManualPause(detail)}>{detail.status === "active" ? "Mettre en pause" : "Réactiver"}</button>
                     </div>
                   </div>

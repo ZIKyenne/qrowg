@@ -82,15 +82,15 @@ export default function ImportEnMasse({ ouvert, onFermer, onCrees }: {
         <div style={{ marginTop: 12 }}>
           <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 8px" }}>
             <strong style={{ color: "var(--success)" }}>{analyse.validCount}</strong> valide{analyse.validCount > 1 ? "s" : ""}
-            {analyse.rows.length - analyse.validCount > 0 && <> · <strong style={{ color: "#FF6B6B" }}>{analyse.rows.length - analyse.validCount}</strong> à corriger</>}
+            {analyse.rows.length - analyse.validCount > 0 && <> · <strong style={{ color: "var(--danger)" }}>{analyse.rows.length - analyse.validCount}</strong> à corriger</>}
             {analyse.truncated > 0 && <> · {analyse.truncated} au-delà de 100 (ignorées)</>}
           </p>
           <div style={{ maxHeight: 150, overflowY: "auto", display: "flex", flexDirection: "column", gap: 5 }}>
             {analyse.rows.slice(0, 30).map((r, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5 }}>
-                {r.valid ? <Check size={13} color="var(--success)" style={{ flexShrink: 0 }} /> : <X size={13} color="#FF6B6B" style={{ flexShrink: 0 }} />}
+                {r.valid ? <Check size={13} color="var(--success)" style={{ flexShrink: 0 }} /> : <X size={13} color="var(--danger)" style={{ flexShrink: 0 }} />}
                 <span style={{ color: "#D8D2C6", flexShrink: 0, maxWidth: 130, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label || "—"}</span>
-                <span style={{ color: r.valid ? MUTED : "#FF6B6B", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.valid ? r.dest : `${r.dest || "(vide)"} · ${r.error}`}</span>
+                <span style={{ color: r.valid ? MUTED : "var(--danger)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.valid ? r.dest : `${r.dest || "(vide)"} · ${r.error}`}</span>
               </div>
             ))}
             {analyse.rows.length > 30 && <p style={{ color: "#6E685E", fontSize: 11, margin: 0 }}>… et {analyse.rows.length - 30} autres</p>}
@@ -98,7 +98,7 @@ export default function ImportEnMasse({ ouvert, onFermer, onCrees }: {
         </div>
       )}
 
-      {message && <p {...propsAnnonce(message.ok ? "succes" : "erreur")} style={{ color: message.ok ? "var(--success)" : "#FBBF24", fontSize: 12.5, textAlign: "center", margin: "12px 0 0" }}>{message.text}</p>}
+      {message && <p {...propsAnnonce(message.ok ? "succes" : "erreur")} style={{ color: message.ok ? "var(--success)" : "var(--warning)", fontSize: 12.5, textAlign: "center", margin: "12px 0 0" }}>{message.text}</p>}
 
       <Button onClick={lancer} disabled={analyse.validCount === 0 || occupe} style={{ width: "100%", marginTop: 14 }}>
         {occupe ? "Création…" : `Créer ${analyse.validCount} QR modifiable${analyse.validCount > 1 ? "s" : ""}`}

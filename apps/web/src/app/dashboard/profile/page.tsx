@@ -879,7 +879,7 @@ export default function ProfilePage() {
                 <div style={{ position:"relative", flexShrink:0 }}>
                   <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":"var(--surface-2)", border:"1px solid var(--line-strong)", overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
                     {uploadingAvatar ? (
-                      <div style={{ width:22, height:22, border:`2px solid ${pc}30`, borderTopColor:pc, borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/>
+                      <div style={{ width:22, height:22, border:`2px solid color-mix(in srgb, ${pc} 19%, transparent)`, borderTopColor:pc, borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/>
                     ) : profile?.avatar_url ? (
                       <Vignette src={profile.avatar_url} alt="" sizes="96px" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
                     ) : (
@@ -1133,7 +1133,7 @@ export default function ProfilePage() {
                                     <div style={{ position:"absolute", left:15, top:34, bottom:-1, width:1, background:"rgba(255,255,255,0.06)", zIndex:0 }}/>
                                   )}
                                   {/* Icone */}
-                                  <div style={{ width:32, height:32, borderRadius:9, background:cfg.bg, border:`1px solid ${cfg.color}25`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1, position:"relative" as const }}>
+                                  <div style={{ width:32, height:32, borderRadius:9, background:cfg.bg, border:`1px solid color-mix(in srgb, ${cfg.color} 15%, transparent)`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, zIndex:1, position:"relative" as const }}>
                                     <Icon size={14} color={cfg.color}/>
                                   </div>
                                   {/* Contenu */}
@@ -1291,14 +1291,14 @@ export default function ProfilePage() {
                       return (
                         <div key={r.id || i} style={{ display:"flex", alignItems:"center", gap:10, padding:"9px 0", borderBottom:isLast?"none":"1px solid rgba(255,255,255,0.04)" }}>
                           {/* Avatar initiales anonyme */}
-                          <div style={{ width:30, height:30, borderRadius:"50%", background:`${scfg.color}18`, border:`1px solid ${scfg.color}30`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:12 }}>
+                          <div style={{ width:30, height:30, borderRadius:"50%", background:`color-mix(in srgb, ${scfg.color} 9%, transparent)`, border:`1px solid color-mix(in srgb, ${scfg.color} 19%, transparent)`, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:12 }}>
                             <User size={14} color="var(--muted)" aria-hidden="true" />
                           </div>
                           <div style={{ flex:1, minWidth:0 }}>
                             <p style={{ color:"var(--ink)", fontSize:11, fontWeight:600, margin:"0 0 1px" }}>Filleul #{i+1}</p>
                             <p style={{ color:MUTED, fontSize:11, margin:0 }}>{formatDate(r.created_at)}{r.reward_months ? ` . +${r.reward_months} mois Pro` : ""}</p>
                           </div>
-                          <span style={{ background:scfg.bg, border:`1px solid ${scfg.color}30`, borderRadius:5, padding:"2px 8px", fontSize:11, color:scfg.color, fontWeight:700, flexShrink:0 }}>
+                          <span style={{ background:scfg.bg, border:`1px solid color-mix(in srgb, ${scfg.color} 19%, transparent)`, borderRadius:5, padding:"2px 8px", fontSize:11, color:scfg.color, fontWeight:700, flexShrink:0 }}>
                             {scfg.label}
                           </span>
                         </div>

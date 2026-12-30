@@ -87,7 +87,7 @@ Tiramisu;6,50€;Fait maison`
               <div style={{ display: "flex", gap: 9 }}>
                 <button type="button" onClick={copyPrompt}
                   className={copied ? undefined : "da-btn-primary da-btn-primary--sm"}
-                  style={copied ? { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "none", background: "rgba(57,255,143,0.15)", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" } : { flex: 1, justifyContent: "center" }}>
+                  style={copied ? { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "11px", borderRadius: 10, border: "none", background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)", fontSize: 13, fontWeight: 700, cursor: "pointer" } : { flex: 1, justifyContent: "center" }}>
                   {copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> <span>Copier le prompt</span></>}
                 </button>
                 <ButtonLink href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" variant="ghost" size="sm">Ouvrir ChatGPT ↗</ButtonLink>
@@ -299,7 +299,7 @@ Tiramisu;6,50€;Fait maison`
               const on = cur === st.key
               return (
                 <button key={st.key} type="button" onClick={() => onChange("status", st.key)}
-                  style={{ display: "flex", alignItems: "center", gap: 7, padding: "8px 10px", borderRadius: 8, cursor: "pointer", textAlign: "left" as const, background: on ? `${st.color}14` : "rgba(255,255,255,0.03)", border: `1px solid ${on ? `${st.color}66` : "rgba(255,255,255,0.08)"}`, color: on ? TXT : M, fontSize: 11, fontWeight: on ? 700 : 500 }}>
+                  style={{ display: "flex", alignItems: "center", gap: 7, padding: "8px 10px", borderRadius: 8, cursor: "pointer", textAlign: "left" as const, background: on ? `color-mix(in srgb, ${st.color} 8%, transparent)` : "rgba(255,255,255,0.03)", border: `1px solid ${on ? `color-mix(in srgb, ${st.color} 40%, transparent)` : "rgba(255,255,255,0.08)"}`, color: on ? TXT : M, fontSize: 11, fontWeight: on ? 700 : 500 }}>
                   <span style={{ width: 8, height: 8, borderRadius: "50%", background: st.color, flexShrink: 0 }} />
                   <span style={{ lineHeight: 1.2 }}>{st.label}</span>
                 </button>
@@ -1461,7 +1461,7 @@ Tiramisu;6,50€;Fait maison`
                     <span style={{ fontSize: 11, color: MUTED }}>{hint}</span>
                     {/* Badge contraste */}
                     {(key === "text" || key === "muted") && (
-                      <span style={{ background: wcag==="AAA" ? "rgba(57,255,143,0.15)" : wcag==="AA" ? "rgba(251,191,36,0.15)" : "rgba(239,68,68,0.15)", border: `1px solid ${wcag==="AAA" ? "rgba(57,255,143,0.3)" : wcag==="AA" ? "rgba(251,191,36,0.3)" : "rgba(239,68,68,0.3)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "#FBBF24" : "#EF4444" }}>
+                      <span style={{ background: wcag==="AAA" ? "color-mix(in srgb, var(--success) 15%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 15%, transparent)" : "rgba(239,68,68,0.15)", border: `1px solid ${wcag==="AAA" ? "color-mix(in srgb, var(--success) 30%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 30%, transparent)" : "rgba(239,68,68,0.3)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "#EF4444" }}>
                         {wcag} {ratio.toFixed(1)}:1
                       </span>
                     )}
@@ -2166,7 +2166,7 @@ Tiramisu;6,50€;Fait maison`
                       </div>
                       <div style={{ width: 96, height: 12, borderRadius: 6, background: theme.text, opacity: 0.9 }} />
                       <div style={{ width: 64, height: 7, borderRadius: 5, background: theme.text, opacity: 0.35 }} />
-                      {[0, 1, 2].map(i => <div key={i} style={{ width: "88%", height: 32, borderRadius: 10, border: `1px solid ${theme.text}18` }} />)}
+                      {[0, 1, 2].map(i => <div key={i} style={{ width: "88%", height: 32, borderRadius: 10, border: `1px solid color-mix(in srgb, ${theme.text} 9%, transparent)` }} />)}
                     </div>
                     <PageIntro
                       style={curStyle as any}

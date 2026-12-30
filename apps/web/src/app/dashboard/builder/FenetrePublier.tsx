@@ -52,7 +52,7 @@ export function FenetrePublier({
       <div>
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-          <div style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 12, background: pageStatus==="published" ? "rgba(57,255,143,0.12)" : "color-mix(in srgb, var(--accent) 12%, transparent)", border: `1px solid ${pageStatus==="published" ? "rgba(57,255,143,0.3)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 12, background: pageStatus==="published" ? "color-mix(in srgb, var(--success) 12%, transparent)" : "color-mix(in srgb, var(--accent) 12%, transparent)", border: `1px solid ${pageStatus==="published" ? "color-mix(in srgb, var(--success) 30%, transparent)" : "color-mix(in srgb, var(--accent) 30%, transparent)"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
             {pageStatus==="published" ? <Globe size={20} color="var(--success)" /> : <Send size={20} color="var(--muted)" />}
           </div>
           <div>
@@ -62,7 +62,7 @@ export function FenetrePublier({
         </div>
 
         {/* Statut */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, background: pageStatus==="published" ? "rgba(57,255,143,0.08)" : "rgba(255,255,255,0.04)", border: `1px solid ${pageStatus==="published" ? "rgba(57,255,143,0.2)" : "rgba(255,255,255,0.08)"}`, borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: pageStatus==="published" ? "color-mix(in srgb, var(--success) 8%, transparent)" : "rgba(255,255,255,0.04)", border: `1px solid ${pageStatus==="published" ? "color-mix(in srgb, var(--success) 20%, transparent)" : "rgba(255,255,255,0.08)"}`, borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
           <div style={{ width: 8, height: 8, borderRadius: "50%", background: pageStatus==="published" ? "var(--success)" : MUTED }} />
           <span style={{ color: pageStatus==="published" ? "var(--success)" : MUTED, fontSize: 12, fontWeight: 600 }}>{guest ? "Brouillon local" : pageStatus==="published" ? "En ligne" : "Brouillon"}</span>
           <span style={{ color: MUTED, fontSize: 11, marginLeft: "auto" }}>{blocks.length} bloc{blocks.length!==1?"s":""}</span>
@@ -87,7 +87,7 @@ export function FenetrePublier({
             <p style={{ color: G, fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.views}</p>
             <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Vues</p>
           </div>
-          <div style={{ background: "rgba(57,255,143,0.06)", border: "1px solid rgba(57,255,143,0.15)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
+          <div style={{ background: "color-mix(in srgb, var(--success) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 15%, transparent)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: "var(--success)", fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.scans}</p>
             <p style={{ color: MUTED, fontSize: 11, margin: 0, display: "inline-flex", alignItems: "center", gap: 3 }}><Smartphone size={9} /> Scans</p>
           </div>

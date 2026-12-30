@@ -50,7 +50,7 @@ interface Props {
 const PALIER_DOMAINE = minPlanFor("dynDomaineMarque")
 
 const STATUS_CFG: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
-  pending: { label: "En attente",   color: "#F97316", icon: <Clock size={13}/> },
+  pending: { label: "En attente",   color: "var(--warning)", icon: <Clock size={13}/> },
   active:  { label: "Actif",        color: "var(--success)", icon: <CheckCircle size={13}/> },
   verified:{ label: "Vérifié",      color: "var(--success)", icon: <CheckCircle size={13}/> },
   error:   { label: "Erreur",       color: "var(--danger)", icon: <AlertCircle size={13}/> },
@@ -312,7 +312,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                         <div className="ligne-actions__texte" style={{ flex:1, minWidth:0 }}>
                           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:2, flexWrap:"wrap" }}>
                             <span style={{ color:"var(--ink)", fontSize:14, fontWeight:700 }}>{rec.domain}</span>
-                            <span style={{ display:"flex", alignItems:"center", gap:4, background:`${statusCfg.color}15`, border:`1px solid ${statusCfg.color}30`, borderRadius:6, padding:"2px 8px", fontSize:11.5, color:statusCfg.color, fontWeight:600 }}>
+                            <span style={{ display:"flex", alignItems:"center", gap:4, background:`color-mix(in srgb, ${statusCfg.color} 8%, transparent)`, border:`1px solid color-mix(in srgb, ${statusCfg.color} 19%, transparent)`, borderRadius:6, padding:"2px 8px", fontSize:11.5, color:statusCfg.color, fontWeight:600 }}>
                               {statusCfg.icon}{statusCfg.label}
                             </span>
                             {rec.is_primary && <span style={{ display:"flex", alignItems:"center", gap:4, background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:6, padding:"2px 8px", fontSize:12, color:"var(--ink)", fontWeight:600 }}>Principal</span>}
@@ -387,7 +387,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>@</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                                      <code style={{ color:"var(--success)", fontSize:11, background:"rgba(57,255,143,0.08)", padding:"3px 7px", borderRadius:5, wordBreak:"break-all" }}>
+                                      <code style={{ color:"var(--success)", fontSize:11, background:"color-mix(in srgb, var(--success) 8%, transparent)", padding:"3px 7px", borderRadius:5, wordBreak:"break-all" }}>
                                         qrowg-verify={rec.txt_record}
                                       </code>
                                       <button type="button" onClick={() => copyText(`qrowg-verify=${rec.txt_record}`, `txt-${rec.id}`)}

@@ -27,8 +27,8 @@ export function useToast(): ToastApi {
 let seq = 0
 
 const STYLES: Record<ToastKind, { bar: string; icon: string; ico: string }> = {
-  success: { bar: "var(--success)", ico: "✓", icon: "rgba(57,255,143,0.14)" },
-  error:   { bar: "var(--danger)", ico: "!", icon: "rgba(255,107,107,0.14)" },
+  success: { bar: "var(--success)", ico: "✓", icon: "color-mix(in srgb, var(--success) 14%, transparent)" },
+  error:   { bar: "var(--danger)", ico: "!", icon: "color-mix(in srgb, var(--danger) 14%, transparent)" },
   info:    { bar: "var(--accent)", ico: "i", icon: "color-mix(in srgb, var(--accent) 14%, transparent)" },
 }
 
@@ -98,7 +98,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => { t.action!.onClick(); dismiss(t.id) }}
                   style={{
-                    flexShrink: 0, border: `1px solid ${s.bar}55`, background: "transparent",
+                    flexShrink: 0, border: `1px solid color-mix(in srgb, ${s.bar} 33%, transparent)`, background: "transparent",
                     color: s.bar, fontSize: 13, fontWeight: 700, padding: "5px 12px",
                     borderRadius: 6, cursor: "pointer", fontFamily: "inherit",
                   }}

@@ -166,10 +166,10 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
       {currentUsername && principale && !editing ? (
         <div>
           {/* Carte sous-domaine actif */}
-          <div style={{ background:"rgba(57,255,143,0.06)", border:"1px solid rgba(57,255,143,0.2)", borderRadius:12, padding:"16px 18px", marginBottom:16 }}>
+          <div style={{ background:"color-mix(in srgb, var(--success) 6%, transparent)", border:"1px solid color-mix(in srgb, var(--success) 20%, transparent)", borderRadius:12, padding:"16px 18px", marginBottom:16 }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, flexWrap:"wrap" }}>
               <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                <div style={{ width:36, height:36, background:"rgba(57,255,143,0.1)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center" }}>
+                <div style={{ width:36, height:36, background:"color-mix(in srgb, var(--success) 10%, transparent)", borderRadius:9, display:"flex", alignItems:"center", justifyContent:"center" }}>
                   <CheckCircle size={18} color="var(--success)"/>
                 </div>
                 <div>
@@ -227,7 +227,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
             <label style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>
               Choisissez votre adresse
             </label>
-            <div style={{ display:"flex", alignItems:"center", gap:0, background:"var(--surface)", border:`1px solid ${status==="available"?"rgba(57,255,143,0.4)":status==="taken"||status==="invalid"?"rgba(255,107,107,0.3)":"color-mix(in srgb, var(--accent) 20%, transparent)"}`, borderRadius:10, overflow:"hidden", transition:"border-color 0.15s" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:0, background:"var(--surface)", border:`1px solid ${status==="available"?"color-mix(in srgb, var(--success) 40%, transparent)":status==="taken"||status==="invalid"?"color-mix(in srgb, var(--danger) 30%, transparent)":"color-mix(in srgb, var(--accent) 20%, transparent)"}`, borderRadius:10, overflow:"hidden", transition:"border-color 0.15s" }}>
               {/* Préfixe */}
               <div style={{ display:"flex", alignItems:"center", padding:"10px 12px", borderRight:"1px solid rgba(255,255,255,0.06)", flexShrink:0 }}>
                 <Globe size={13} color={MUTED} style={{ marginRight:4 }}/>
@@ -295,7 +295,7 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
           </div>
 
           {error && (
-            <div {...propsAnnonce("erreur")} style={{ display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background:"rgba(255,107,107,0.08)", border:"1px solid rgba(255,107,107,0.2)", borderRadius:8, marginBottom:12 }}>
+            <div {...propsAnnonce("erreur")} style={{ display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background:"color-mix(in srgb, var(--danger) 8%, transparent)", border:"1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius:8, marginBottom:12 }}>
               <AlertCircle size={13} color="var(--danger)"/>
               <span style={{ color:"var(--danger)", fontSize:12 }}>{error}</span>
             </div>

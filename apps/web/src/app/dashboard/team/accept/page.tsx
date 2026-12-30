@@ -46,7 +46,7 @@ export default function AcceptInvitePage() {
         )}
         {status === "ok" && (
           <>
-            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(57,255,143,0.14)", border: "1px solid rgba(57,255,143,0.4)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Check size={26} color="var(--success)" /></div>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "color-mix(in srgb, var(--success) 14%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 40%, transparent)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><Check size={26} color="var(--success)" /></div>
             <h1 style={{ fontSize: 23, color: "var(--ink)", margin: "18px 0 8px" }}>Vous avez rejoint l'équipe</h1>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>Vous avez désormais accès aux pages et QR codes partagés.</p>
             <Link href="/dashboard" style={btn}><Users size={16} /> Voir les pages de l'équipe</Link>
@@ -65,7 +65,7 @@ export default function AcceptInvitePage() {
         )}
         {status === "error" && (
           <>
-            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(255,107,107,0.12)", border: "1px solid rgba(255,107,107,0.35)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><AlertTriangle size={24} color="var(--danger)" /></div>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", background: "color-mix(in srgb, var(--danger) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 35%, transparent)", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "0 auto" }}><AlertTriangle size={24} color="var(--danger)" /></div>
             <h1 style={{ fontSize: 22, color: "var(--ink)", margin: "18px 0 8px" }}>Invitation indisponible</h1>
             <p style={{ color: "var(--muted)", fontSize: 14, margin: 0 }}>{msg}</p>
             <Link href="/dashboard" style={btn}>Retour au tableau de bord</Link>

@@ -245,7 +245,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   return (
     <div className="analytics-root" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 44px", fontFamily: "inherit", position: "relative", overflowX: "clip", maxWidth: "100%", boxSizing: "border-box" as const }}>
       <style>{`
-        @keyframes ring{0%{box-shadow:0 0 0 0 rgba(57,255,143,0.5)}70%{box-shadow:0 0 0 8px rgba(57,255,143,0)}100%{box-shadow:0 0 0 0 rgba(57,255,143,0)}}
+        @keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--success) 50%, transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
         .az{animation:mo-fade-up .5s var(--mo-ease-standard) backwards}
         .az-card{transition:transform .2s var(--mo-ease-standard), box-shadow .2s, border-color .2s}
         .az-card:hover{border-color:var(--line-strong)}

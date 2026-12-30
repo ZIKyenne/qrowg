@@ -133,7 +133,7 @@ export function CopyButton({ value, label, copiedLabel = "Copié", track, style 
   const onClick = async () => {
     try { await navigator.clipboard?.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1800); track?.() } catch {}
   }
-  return <button onClick={onClick} aria-live="polite" style={{ ...style, ...(copied ? { color: "var(--success)", borderColor: "rgba(57,255,143,0.4)" } : null) }}>{copied ? `✓ ${copiedLabel}` : label}</button>
+  return <button onClick={onClick} aria-live="polite" style={{ ...style, ...(copied ? { color: "var(--success)", borderColor: "color-mix(in srgb, var(--success) 40%, transparent)" } : null) }}>{copied ? `✓ ${copiedLabel}` : label}</button>
 }
 
 // ── Badge "Ouvert / Fermé" calculé en direct (tick 60s) ──────────────────────
@@ -204,7 +204,7 @@ export function HoursPublic({ c, theme }: { c: any; theme: any }) {
         <OpenBadge c={c} FONT_B={FONT_B} />
       </div>
       {exceptionAffichee && (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: 11, padding: "10px 13px", marginBottom: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "color-mix(in srgb, var(--warning) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 30%, transparent)", borderRadius: 11, padding: "10px 13px", marginBottom: 10 }}>
           <CalendarDays aria-hidden size={16} color="#FBBF24" style={{ flexShrink: 0 }} />
           <p style={{ color: "#FBBF24", fontSize: 12.5, fontWeight: 600, margin: 0, fontFamily: FONT_B }}>{c.exception}</p>
         </div>

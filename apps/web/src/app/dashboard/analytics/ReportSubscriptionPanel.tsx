@@ -167,18 +167,18 @@ export default function ReportSubscriptionPanel({ userEmail, plan }: Props) {
                 const ok   = saved === freq
 
                 return (
-                  <div key={freq} style={{ padding: "16px 18px", background: on ? `${cfg.color}08` : "rgba(255,255,255,0.02)", border: on ? `1px solid ${cfg.color}30` : "1px solid rgba(255,255,255,0.07)", borderRadius: 12, transition: "all 0.2s" }}>
+                  <div key={freq} style={{ padding: "16px 18px", background: on ? `color-mix(in srgb, ${cfg.color} 3%, transparent)` : "rgba(255,255,255,0.02)", border: on ? `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` : "1px solid rgba(255,255,255,0.07)", borderRadius: 12, transition: "all 0.2s" }}>
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
 
                       <div style={{ display: "flex", gap: 12, flex: 1 }}>
-                        <div style={{ width: 40, height: 40, background: on ? `${cfg.color}15` : "rgba(255,255,255,0.04)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
+                        <div style={{ width: 40, height: 40, background: on ? `color-mix(in srgb, ${cfg.color} 8%, transparent)` : "rgba(255,255,255,0.04)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
                           {cfg.icon}
                         </div>
                         <div style={{ flex: 1 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
                             <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{cfg.label}</p>
                             {on && (
-                              <span style={{ background: `${cfg.color}20`, border: `1px solid ${cfg.color}40`, borderRadius: 5, padding: "1px 6px", fontSize: 11.5, color: cfg.color, fontWeight: 700 }}>
+                              <span style={{ background: `color-mix(in srgb, ${cfg.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 25%, transparent)`, borderRadius: 5, padding: "1px 6px", fontSize: 11.5, color: cfg.color, fontWeight: 700 }}>
                                 ACTIF
                               </span>
                             )}
