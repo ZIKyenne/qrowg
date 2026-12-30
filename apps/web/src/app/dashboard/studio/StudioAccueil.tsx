@@ -416,10 +416,9 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {semaine && (
-        <p role="status" style={{ margin: 0, fontSize: 14, fontWeight: 600, display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
-          {semaine}
-          
-        </p>
+        // 30 déc. : en gras, collée au cadre des dates, la ligne se lisait comme SON titre
+        // (« Cette semaine · 2 soirées » au-dessus de « 3 dates », dont une la semaine suivante).
+        <p role="status" style={{ margin: "0 0 4px", fontSize: 14, color: MUTED }}>{semaine}</p>
       )}
       {datesLues.length > 0 && (
         // v864 : plusieurs dates lues sur la page, confirmées d'un geste. Chaque date est ÉCRITE
