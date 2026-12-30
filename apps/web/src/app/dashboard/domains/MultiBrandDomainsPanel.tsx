@@ -219,7 +219,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
             <div style={{ padding:"12px 14px", background:"rgba(255,255,255,0.02)", border:"1px dashed rgba(255,255,255,0.08)", borderRadius:10 }}>
               <p style={{ color:MUTED, fontSize:12, margin:0 }}>
                 {isBusiness
-                  ? "Aucun domaine principal défini — cliquez sur \"Définir principal\" sur un domaine vérifié"
+                  ? "Aucun domaine principal pour l'instant : choisissez « Définir principal » sur un domaine vérifié."
                   : "Votre domaine vérifié sera le domaine principal"
                 }
               </p>

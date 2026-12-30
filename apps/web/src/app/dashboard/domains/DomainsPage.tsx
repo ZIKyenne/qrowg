@@ -476,7 +476,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 {[
                   ["1", "Ajoutez votre domaine et sélectionnez la page à associer"],
                   ["2", "Recopiez les lignes affichées dans l'espace client de votre fournisseur de nom de domaine (OVH, Gandi…), rubrique « Zone DNS »"],
-                  ["3", "Revenez ici et cliquez sur « Vérifier le branchement » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
+                  ["3", "Revenez ici et choisissez « Vérifier le branchement » : la mise en route peut prendre jusqu'à 48 h chez certains hébergeurs"],
                   ["4", "Votre domaine ouvre alors votre page QRowg"],
                 ].map(([step, text]) => (
                   <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>

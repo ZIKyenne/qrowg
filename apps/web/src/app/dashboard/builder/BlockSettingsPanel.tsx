@@ -96,7 +96,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
       <div data-testid="settings-empty" onKeyDown={onKeyDown}
         style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, padding: 24, textAlign: "center", background: "#161616" }}>
         <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "var(--ink, var(--ink))" }}>Sélectionnez un bloc pour le modifier</p>
-        <p style={{ margin: 0, fontSize: 12, color: MUTED, maxWidth: 240, lineHeight: 1.5 }}>Cliquez un bloc sur la page, ou ajoutez-en un depuis la bibliothèque.</p>
+        <p style={{ margin: 0, fontSize: 12, color: MUTED, maxWidth: 240, lineHeight: 1.5 }}>{mobile ? "Touchez" : "Cliquez"} un bloc sur la page, ou ajoutez-en un depuis la bibliothèque.</p>
         <div style={{ display: "flex", gap: 8, marginTop: 4 }}>
           {props.onOpenLibrary && <button type="button" onClick={props.onOpenLibrary} style={btn("accent")}>Ajouter un bloc</button>}
           {props.onOpenOutline && <button type="button" onClick={props.onOpenOutline} style={btn()}>Voir le plan</button>}
