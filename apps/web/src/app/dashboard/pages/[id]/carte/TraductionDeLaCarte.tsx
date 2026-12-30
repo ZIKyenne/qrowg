@@ -9,7 +9,7 @@
 // Les clients choisissent ensuite leur langue une fois, en haut de la carte.
 
 import { useMemo, useState } from "react"
-import { Copy, Check, Languages } from "lucide-react"
+import { Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import { Textarea } from "@/components/ui/Input"
 import { useToast } from "@/components/Toast"
@@ -61,14 +61,14 @@ export function TraductionDeLaCarte({ aTraduire, langues: depart, enregistrer }:
 
   return (
     <section className="qd-carte" aria-labelledby="traduction-titre" style={{ margin: "0 0 16px", overflow: "hidden" }}>
-      <div style={{ padding: "14px 16px 12px", display: "flex", flexDirection: "column", gap: 10 }}>
-        <div>
-          <h2 id="traduction-titre" style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--ink)", display: "flex", alignItems: "center", gap: 8 }}>
-            <Languages size={16} aria-hidden="true" /> Traduire ma carte
-          </h2>
+      {/* 30 déc. : même construction que « Fermetures » juste au-dessus — titre et phrase à
+          gauche, bouton à droite (dessous s'il manque de place), sans icône de titre. */}
+      <div style={{ padding: "12px 16px", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div style={{ flex: 1, minWidth: 180 }}>
+          <h2 id="traduction-titre" style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>Traduire ma carte</h2>
           <p role="status" style={{ margin: "3px 0 0", fontSize: 13, lineHeight: 1.45, color: langues.length ? "var(--ink)" : MUTED, fontWeight: langues.length ? 600 : 400 }}>{resume}</p>
         </div>
-        {!ouvert && <div><Button size="sm" variant="secondary" onClick={() => { setRefus(""); setOuvert(true) }}>{langues.length ? "Ajouter ou mettre à jour une langue" : "Traduire"}</Button></div>}
+        {!ouvert && <div><Button size="sm" variant="ghost" onClick={() => { setRefus(""); setOuvert(true) }}>{langues.length ? "Ajouter ou mettre à jour une langue" : "Traduire"}</Button></div>}
       </div>
       {ouvert && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: "12px 16px 14px", borderTop: "1px solid var(--line)", background: "var(--surface-2)" }}>
