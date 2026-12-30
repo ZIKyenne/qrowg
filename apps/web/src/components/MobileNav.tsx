@@ -151,7 +151,9 @@ export default function MobileNav({ onCreate, unread = 0, guest = false }: { onC
               <>
                 <span style={{ position: 'relative', display: 'block', height: 20, width: 20 }}>
                   <TabIcon />
-                  {(tab.href === '/dashboard' || tab.more) && unread > 0 && (
+                  {/* Un seul compteur (v1307) : sur « Plus », qui mène aux Messages — il était
+                      aussi sur « Tableau de bord », deux pastilles rouges pour le même nombre. */}
+                  {tab.more && unread > 0 && (
                     <span style={{ position: 'absolute', top: -5, right: -7, minWidth: 14, height: 14, padding: '0 3px', borderRadius: 6, background: 'var(--danger)', color: '#fff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, boxShadow: '0 0 0 2px var(--bg)' }}>{unread > 99 ? '99+' : unread}</span>
                   )}
                 </span>

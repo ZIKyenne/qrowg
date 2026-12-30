@@ -36,7 +36,8 @@ describe("la barre mobile", () => {
   })
 
   it("le badge des messages non lus a une destination : l'onglet Plus et la ligne Messages", () => {
-    expect(nav).toContain("(tab.href === '/dashboard' || tab.more) && unread > 0")
+    expect(nav).toContain("{tab.more && unread > 0 && (")
+    expect(nav, "v1307 : un seul compteur, plus sur « Tableau de bord »").not.toContain("tab.href === '/dashboard' || tab.more")
     expect(nav).toContain("it.href === '/dashboard/leads' && unread > 0")
   })
 
