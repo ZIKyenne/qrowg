@@ -3,6 +3,7 @@
 // et des URLs RÉELLES uniquement. Aucune note/avis inventé (règle anti-faux).
 import { PLANS, PLAN_ORDER } from "./plans"
 import { reassuranceHebergement } from "./editeur"
+import { SOUS_DOMAINES_ACTIFS } from "./adressesDuNom"
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 
@@ -74,7 +75,8 @@ export function landingJsonLd(faq: ReadonlyArray<{ q: string; a: string }>) {
           "Objectifs de conversion et redirections",
           "Messagerie et formulaires de contact chiffrés",
           "Animation d'entrée personnalisable de la page",
-          "Sous-domaine personnalisé",
+          // v1325 : on n'annonce que l'adresse qui s'ouvre vraiment.
+          SOUS_DOMAINES_ACTIFS ? "Sous-domaine personnalisé" : "Adresse personnalisée qrowg.com/@votre-nom",
           "Domaines personnalisés et marque blanche",
           "Espace équipe multi-utilisateurs avec rôles",
           "API publique",

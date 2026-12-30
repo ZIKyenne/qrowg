@@ -109,7 +109,6 @@ const GUEST_NAV: NavGroup[] = [
 const ECRANS_SANS_MENU: { prefixe: string; label: string }[] = [
   { prefixe: "/dashboard/onboarding", label: "Créer ma page" },
   { prefixe: "/dashboard/builder", label: "Éditeur de page" },
-  { prefixe: "/dashboard/subdomain", label: "Sous-domaine" },
   { prefixe: "/dashboard/ui-demo", label: "Démo d'interface" },
 ]
 

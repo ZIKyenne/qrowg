@@ -1,8 +1,9 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 import SubdomainPanel from "./SubdomainPanel"
+import { SOUS_DOMAINES_ACTIFS } from "@/lib/adressesDuNom"
 
-export const metadata = { title: "Sous-domaine — QRowg" }
+export const metadata = { title: `${SOUS_DOMAINES_ACTIFS ? "Sous-domaine" : "Adresse QRowg"} — QRowg` }
 
 export default async function SubdomainServerPage() {
   const supabase = await createServerSupabaseClient()

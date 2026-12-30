@@ -23,6 +23,7 @@
 // est ici, ou dans sa liste HORS_MENU avec la raison ; une section garde ≤ 6 entrées.
 
 import { MODELES_TOTAL } from "./plans"
+import { SOUS_DOMAINES_ACTIFS } from "./adressesDuNom"
 
 export type EntreeDeSection = {
   href: string
@@ -79,7 +80,12 @@ export const SECTIONS: Section[] = [
     { href: "/dashboard/profile", glyph: "profile", label: "Profil", sub: "Identité, consommation, parrainage" },
     { href: "/dashboard/domains", glyph: "domains", label: "Domaines", sub: "Votre propre adresse" },
     // Le sous-domaine n'était atteignable par aucun lien (seulement son fil d'Ariane).
-    { href: "/dashboard/subdomain", glyph: "domains", label: "Sous-domaine", sub: "votre-nom.qrowg.com" },
+    // v1325 : le nom suit l'interrupteur de l'écran — tant que *.qrowg.com ne répond
+    // pas, c'est l'adresse qrowg.com/@nom ; « votre-nom.qrowg.com » promettait une
+    // adresse qui ne s'ouvrait pas.
+    SOUS_DOMAINES_ACTIFS
+      ? { href: "/dashboard/subdomain", glyph: "domains", label: "Sous-domaine", sub: "votre-nom.qrowg.com" }
+      : { href: "/dashboard/subdomain", glyph: "domains", label: "Adresse QRowg", sub: "qrowg.com/@votre-nom" },
     { href: "/dashboard/redirects", glyph: "redirects", label: "Redirections", sub: "Anciennes adresses" },
   ] },
 ]
