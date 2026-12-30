@@ -84,17 +84,15 @@ export const SECTIONS: Section[] = [
 
 /**
  * La feuille « Plus » du téléphone : chaque section, sans les écrans qui ont déjà
- * leur onglet. Une section réduite à un écran du même nom (Messages, Équipe) n'a
- * pas de titre : « Messages » puis « Messages » juste dessous disait deux fois la
- * même chose. Ces écrans seuls se regroupent sous un titre vide.
+ * leur onglet. Une section réduite à un écran du même nom (Messages, Équipe) prend
+ * pour titre son MÉTIER (« Vos clients », « Votre équipe ») : « Messages » puis
+ * « Messages » disait deux fois la même chose, et sans titre (avant v1310) ces
+ * écrans semblaient appartenir à la section du dessus (« Visuels »).
  */
 export const SECTIONS_DU_PLUS: { label: string; items: EntreeDeSection[] }[] = SECTIONS
-  .map(s => ({ label: s.label, items: s.items.filter(i => !i.enBarre) }))
+  .map(s => {
+    const items = s.items.filter(i => !i.enBarre)
+    const seul = items.length === 1 && items[0].label === s.label
+    return { label: seul ? s.kicker : s.label, items }
+  })
   .filter(g => g.items.length > 0)
-  .reduce<{ label: string; items: EntreeDeSection[] }[]>((acc, g) => {
-    const seul = g.items.length === 1 && g.items[0].label === g.label
-    if (!seul) return [...acc, g]
-    const avant = acc[acc.length - 1]
-    if (avant && avant.label === "") { avant.items.push(g.items[0]); return acc }
-    return [...acc, { label: "", items: [g.items[0]] }]
-  }, [])

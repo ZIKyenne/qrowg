@@ -49,10 +49,12 @@ describe("la feuille « Plus »", () => {
     // 30 déc. : une seule liste (lib/sectionsDuProduit) pour le rail PC et la feuille.
     // La feuille reprend chaque section, sans les écrans qui ont déjà leur onglet.
     expect(nav).toContain("= SECTIONS_DU_PLUS")
-    // Une section réduite à un écran du même nom (Messages, Équipe) n'a pas de titre.
+    // Une section réduite à un écran du même nom (Messages, Équipe) prend pour titre
+    // son métier (v1310) : sans titre, elle semblait rangée sous « Visuels ».
     const labels = SECTIONS_DU_PLUS.map(g => g.label)
-    expect(labels).toEqual(["Pages", "QR codes", "Visuels", "", "Paramètres"])
-    expect(SECTIONS_DU_PLUS[3].items.map(i => i.label)).toEqual(["Messages", "Équipe"])
+    expect(labels).toEqual(["Pages", "QR codes", "Visuels", "Vos clients", "Votre équipe", "Paramètres"])
+    expect(SECTIONS_DU_PLUS[3].items.map(i => i.label)).toEqual(["Messages"])
+    expect(SECTIONS_DU_PLUS[4].items.map(i => i.label)).toEqual(["Équipe"])
     const ordrePc = SECTIONS.flatMap(s => s.items).filter(i => !i.enBarre).map(i => i.href)
     expect(SECTIONS_DU_PLUS.flatMap(g => g.items).map(i => i.href)).toEqual(ordrePc)
   })
