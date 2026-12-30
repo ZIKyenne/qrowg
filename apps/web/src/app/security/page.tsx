@@ -12,7 +12,7 @@ import { REVISIONS, enFrancais } from "@/lib/datesContenu"
 import { FilDAriane } from "@/components/FilDAriane"
 import { Icone } from "@/components/ui/Icone"
 
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "rgba(201,168,76,0.18)"
+const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 const URL = `${APP}/security`
 const UPDATED = REVISIONS.security
 
@@ -92,7 +92,7 @@ export default function SecurityPage() {
         <section style={{ display: "grid", gap: 14 }}>
           {SECTIONS.map((s, i) => (
             <div key={i} style={cardCss}>
-              <h2 style={h2}><Icone nom={s.icon} taille={20} couleur="var(--accent)" /> {s.h}</h2>
+              <h2 style={h2}><Icone nom={s.icon} taille={20} couleur="var(--muted)" /> {s.h}</h2>
               <ul style={{ margin: "14px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                 {s.points.map((p, j) => (
                   <li key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.55, paddingLeft: 22, position: "relative" }}>
@@ -106,16 +106,16 @@ export default function SecurityPage() {
 
         {/* Données visiteurs vs utilisateur */}
         <section style={{ ...cardCss, marginTop: 14, background: "rgba(255,255,255,0.02)" }}>
-          <h2 style={h2}><Icone nom="conformite" taille={20} couleur={G} /> RGPD et données des visiteurs</h2>
+          <h2 style={h2}><Icone nom="conformite" taille={20} couleur="var(--muted)" /> RGPD et données des visiteurs</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
             Nous distinguons vos <strong style={{ color: INK }}>données de compte</strong> (e-mail, contenu de vos pages) des <strong style={{ color: INK }}>données des visiteurs</strong> de vos pages publiques. Les statistiques de scan reposent sur des données <strong style={{ color: INK }}>agrégées</strong> (compteurs, type d'appareil, pays) — pas sur l'identité des personnes. Si vous collectez des données via un formulaire, vous en êtes responsable et devez informer vos visiteurs conformément au RGPD.
           </p>
-          <p style={{ color: MUT, fontSize: 13, margin: "12px 0 0" }}>Voir aussi notre <Link href="/privacy" style={{ color: G, textDecoration: "none" }}>politique de confidentialité</Link> et nos <Link href="/terms" style={{ color: G, textDecoration: "none" }}>conditions d'utilisation</Link>.</p>
+          <p style={{ color: MUT, fontSize: 13, margin: "12px 0 0" }}>Voir aussi notre <Link href="/privacy" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>politique de confidentialité</Link> et nos <Link href="/terms" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>conditions d'utilisation</Link>.</p>
         </section>
 
         {/* Divulgation responsable */}
-        <section style={{ ...cardCss, marginTop: 14, borderColor: "rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.05)" }}>
-          <h2 style={h2}><Icone nom="annonce" taille={20} couleur={G} /> Signaler une vulnérabilité</h2>
+        <section style={{ ...cardCss, marginTop: 14 }}>
+          <h2 style={h2}><Icone nom="annonce" taille={20} couleur="var(--muted)" /> Signaler une vulnérabilité</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
             Vous avez identifié un problème de sécurité ? Écrivez-nous à <a href="mailto:contact@qrowg.com" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>contact@qrowg.com</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique — nous étudions chaque signalement.
           </p>

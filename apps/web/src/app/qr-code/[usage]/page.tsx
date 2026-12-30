@@ -17,7 +17,7 @@ import { Icone } from "@/components/ui/Icone"
 const RELATED_GUIDES = ["comment-creer-un-qr-code", "qr-code-dynamique-vs-statique", "taille-qr-code-impression"]
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
-const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "rgba(201,168,76,0.18)"
+const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
 
 // SSG : une page statique par usage (meilleur SEO + perf).
 export function generateStaticParams() {
@@ -184,7 +184,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Autres usages</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {v.related.map(slug => { const r = VERTICALS[slug]; return r ? (
-              <ButtonLink key={slug} href={`/qr-code/${slug}`} variant="ghost" size="sm"><Icone nom={r.emoji} taille={16} couleur="var(--accent)" /> {r.eyebrow}</ButtonLink>
+              <ButtonLink key={slug} href={`/qr-code/${slug}`} variant="ghost" size="sm"><Icone nom={r.emoji} taille={16} couleur="var(--muted)" /> {r.eyebrow}</ButtonLink>
             ) : null })}
             <ButtonLink href="/qr-code" variant="secondary" size="sm">Tous les usages</ButtonLink>
           </div>
@@ -195,7 +195,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Pour aller plus loin</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {RELATED_GUIDES.map(slug => { const g = GUIDES[slug]; return g ? (
-              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--accent)" /> {g.h1}</ButtonLink>
+              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {g.h1}</ButtonLink>
             ) : null })}
             <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides</ButtonLink>
           </div>
