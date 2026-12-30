@@ -47,7 +47,7 @@ describe("Équipe, Profil, Paramètres", () => {
   it("Profil : une limite absente s'écrit « illimitées » sans jauge, « Identité » accentué, plus de « -- »", () => {
     const p = lire("profile/page.tsx")
     // 30 déc. : la jauge de l'en-tête est partie (doublon) ; la consommation se lit dans
-    // l'onglet « Abonnement et API », par ConsommationDuPlan (gardé par consommationDuPlan.test).
+    // l'onglet « Consommation et API » (ex-« Abonnement et API », renommé v1302 : l'abonnement se gère dans Paramètres), par ConsommationDuPlan (gardé par consommationDuPlan.test).
     expect(p).toContain("<ConsommationDuPlan plan={currentPlan} qrActifs={activeQR}")
     // 30 déc. (v1286) : l'accent se vérifie sur l'onglet ; la carte dessous s'appelle
     // « Photo et nom » pour ne plus répéter le titre de l'onglet.

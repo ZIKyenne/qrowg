@@ -845,7 +845,7 @@ export default function ProfilePage() {
           {!publicUrl && <div style={{ height: 14 }} />}
 
           {/* 30 déc. : plus de tuiles ni de carte « Mon utilisation » ici — la barre latérale
-              montre le quota, l'onglet « Abonnement et API » en donne le détail. */}
+              montre le quota, l'onglet « Consommation et API » en donne le détail. */}
         </div>
       </div>
 
@@ -853,7 +853,7 @@ export default function ProfilePage() {
       <div className="qr-scroll rpad" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px var(--qd-gouttiere) 0", display: "flex", gap: 6, overflowX: "auto" }}>
         {([
           ["identite", "Identité", User],
-          ["abonnement", "Abonnement et API", CreditCard],
+          ["abonnement", "Consommation et API", TrendingUp],
           ["parrainage", "Parrainage", Gift],
           ["preferences", "Apparence", Settings],
         ] as const).map(([k, label, Icon]) => {
@@ -1364,7 +1364,7 @@ export default function ProfilePage() {
               suppression du compte vivent dans Paramètres — un seul endroit pour le compte.
               Le Profil garde ce qui dit QUI vous êtes : identité, parrainage, consommation, API. */}
           {ptab === "abonnement" && (
-          <SectionCard title="Abonnement" icon={CreditCard} color={pc}>
+          <SectionCard title="Votre formule" icon={CreditCard} color={pc}>
             <p style={{ color:MUTED, fontSize:13, margin:"0 0 12px", lineHeight:1.5 }}>Formule {getPlan(currentPlan).label}. Factures, moyen de paiement, changement de formule et résiliation se gèrent dans Paramètres.</p>
             <a href="/dashboard/settings" className="da-btn-ghost da-btn-ghost--sm" style={{ justifyContent:"center" }}><CreditCard size={13}/> <span>Gérer l&apos;abonnement</span></a>
           </SectionCard>
