@@ -117,11 +117,11 @@ export default function ExamplesPage() {
         .ex-voir { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:var(--cible-pouce); flex:1;
           border-radius:9px; background:var(--surface-2); border:1px solid var(--line-strong); color:var(--ink);
           font-size:13px; font-weight:600; text-decoration:none; }
-        .ex-voir:hover { border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent); }
+        .ex-voir:hover { border-color:color-mix(in srgb, var(--ink) 35%, transparent); }
         .ex-utiliser { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-pouce); padding:0 10px; flex:1;
           border-radius:9px; background:transparent; border:1px solid var(--line-strong); color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; }
         /* 29 déc. : contour doré, comme sur /creer — jamais d'or plein répété dans une liste. */
-        .ex-utiliser:hover { background:color-mix(in srgb, var(--accent) 10%, transparent); }
+        .ex-utiliser:hover { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 35%, transparent); }
       `}</style>
 
       <EnTeteSite page="templates" />
