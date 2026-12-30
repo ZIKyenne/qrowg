@@ -13,7 +13,7 @@ import { PLAN_RANK, getPlan, PLANS } from "@/lib/plans"
 import { slugifyBase } from "@/lib/slug"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { LayoutGrid, ArrowRight, X, Lock, Search, Heart, Eye, SlidersHorizontal,
-  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Store, Link2 as LinkIcon, Check } from "lucide-react"
+  UtensilsCrossed, Martini, Coffee, Laptop, Target, User, Building2, Megaphone, Music, Camera, Home, Brush, PartyPopper, Rocket, ShoppingBag, Flame, Hammer, HeartHandshake, Dumbbell, Store, Link2 as LinkIcon, Check, Plus } from "lucide-react"
 import TemplatePreviewModal from "./TemplatePreviewModal"
 // L'assistant de création n'existe qu'après un clic : chargé à son ouverture
 // (il tire le catalogue des blocs, ~195 Ko — 20 nov.).
@@ -576,9 +576,9 @@ export default function TemplatesPage() {
 
         {/* Lien page vide */}
         <div style={{ textAlign: "center", marginTop: 48 }}>
-          <button type="button" onClick={() => router.push("/dashboard/builder/new")}
-            style={{ background: "transparent", border: "1px dashed var(--line-strong)", borderRadius: 12, padding: "18px 28px", color: MUTED, fontSize: 13, cursor: "pointer" }}>
-            <div style={{ fontSize: 24, marginBottom: 6 }}>+</div>
+          <button type="button" onClick={() => router.push("/dashboard/builder/new")} className="da-btn-neutral"
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 22px", minHeight: "var(--cible-pouce)" }}>
+            <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
             Partir d'une page vide
           </button>
         </div>
