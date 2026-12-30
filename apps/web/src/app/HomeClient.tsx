@@ -182,8 +182,9 @@ export default function HomeClient() {
           .hero-reassurance { display: grid !important; grid-template-columns: 1fr; gap: 10px !important; }
           .hero-qr { margin-top: 48px !important; }
           .hero-qr > div { margin: 0 auto !important; }
-          nav { padding: 16px 24px !important; }
-          .nav-links { gap: 20px !important; }
+          /* v1429 : la barre du haut seulement. Écrit « nav », la règle décalait
+             aussi les rubriques du pied de page de 24 px par rapport au logo. */
+          nav.qf-entete { padding: 16px 24px !important; }
         }
         @media (max-width: 760px) { .hero-finder { display: none !important; } }
         /* La bande verticale réservée aux pastilles : 56 px en haut et en bas,
