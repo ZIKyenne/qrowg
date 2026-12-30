@@ -119,7 +119,7 @@ describe("garde de classe : toute image-clé jouée finit par s'arrêter", () =>
     // Ce test existe pour que la règle ne puisse pas disparaître en silence.
     const reduit = blocsReduits().join("\n")
     const enLigne = animationsEnLigne()
-    expect(enLigne.length, "des animations en style inline, il y en a").toBeGreaterThan(79)
+    expect(enLigne.length, "des animations en style inline, il y en a").toBeGreaterThan(50)  // v1394 : plancher anti-aveuglement, pas un compte exact (79 avant le retrait d'un sablier)
     // La règle NUE, sans classe accolée : c'est elle qui les prend toutes. Chercher
     // la simple présence de `[style*="animation"]` ne suffisait pas — les trois
     // lignes de la ceinture la contiennent aussi, et la garde restait muette

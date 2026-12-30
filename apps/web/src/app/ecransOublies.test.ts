@@ -37,7 +37,9 @@ describe("les trois écrans que la règle n'avait jamais visités", () => {
     // 30 déc. : 32 px pour trois boutons et 40 pour la corbeille faisaient une ligne
     // inégale ; tous passent au plancher de la corbeille.
     expect(r).not.toContain("width:32, height:32,")
-    expect((r.match(/width:40, height:40,/g) ?? []).length).toBe(4)
+    // v1394 : la bascule devient un interrupteur (Switch, 44 px) ; les trois boutons restants à 40.
+    expect((r.match(/width:40, height:40,/g) ?? []).length).toBe(3)
+    expect(r).toContain('<Switch checked={r.enabled}')
   })
   it("Équipe : le menu de rôle d'un membre se touche au doigt (plancher du jeton, plus 32 px)", () => {
     const t = lire("dashboard/team/page.tsx")

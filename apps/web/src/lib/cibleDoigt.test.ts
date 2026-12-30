@@ -48,6 +48,7 @@ describe("la cible au doigt", () => {
       expect(src.match(/className="cible-doigt-carre"/g)?.length ?? 0, f).toBeGreaterThanOrEqual(3)
     }
     // Les deux commandes muettes des redirections ont un nom.
-    expect(lire("app/dashboard/redirects/RedirectsPanel.tsx")).toContain('aria-label={r.enabled ? "Désactiver cette redirection" : "Réactiver cette redirection"}')
+    // v1394 : la bascule est un interrupteur nommé (role="switch" porte l'état).
+    expect(lire("app/dashboard/redirects/RedirectsPanel.tsx")).toContain('ariaLabel="Redirection active"')
   })
 })
