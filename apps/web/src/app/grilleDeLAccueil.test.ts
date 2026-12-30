@@ -55,7 +55,6 @@ export const FICHIERS = [
   "app/homeSections/Features.tsx",
   "app/homeSections/Pricing.tsx",
   "app/homeSections/QRStudioLive.tsx",
-  "app/homeSections/Templates.tsx",
   "app/homeSections/UseCases.tsx",
 ]
 

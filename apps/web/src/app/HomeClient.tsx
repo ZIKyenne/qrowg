@@ -84,7 +84,6 @@ import { useInView, QRFinder, Eyebrow } from "./homeUi"
 // donc lisible par les moteurs de recherche, seul son JavaScript arrive plus tard.
 import { FAQ_ITEMS } from "./homeSections/faqData"
 const FeaturesSection = dynamic(() => import("./homeSections/Features").then(m => m.FeaturesSection))
-const TemplatesSection = dynamic(() => import("./homeSections/Templates").then(m => m.TemplatesSection))
 const AnalyticsSection = dynamic(() => import("./homeSections/Analytics").then(m => m.AnalyticsSection))
 const UseCasesSection = dynamic(() => import("./homeSections/UseCases").then(m => m.UseCasesSection))
 const PricingSection = dynamic(() => import("./homeSections/Pricing").then(m => m.PricingSection))

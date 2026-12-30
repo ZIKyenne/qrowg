@@ -41,7 +41,7 @@ const ICI = path.resolve(__dirname)
 const lire = (...p: string[]) => fs.readFileSync(path.join(ICI, ...p), "utf8")
 
 /** Les sections rendues sur l'accueil. `homeSectionsRetirees` ne l'est pas. */
-const SECTIONS = ["Features.tsx", "Templates.tsx", "QRStudioLive.tsx", "Analytics.tsx", "UseCases.tsx", "Pricing.tsx", "Faq.tsx"]
+const SECTIONS = ["Features.tsx", "QRStudioLive.tsx", "Analytics.tsx", "UseCases.tsx", "Pricing.tsx", "Faq.tsx"]
 
 const sources = () => [lire("HomeClient.tsx"), ...SECTIONS.map(f => lire("homeSections", f))]
 
@@ -100,7 +100,7 @@ export function eyebrowsDeSection() {
 describe("l'accueil n'ouvre pas neuf fois de la même façon", () => {
   it("le relevé lit bien les sections (sinon il est aveugle)", () => {
     const s = sources()
-    expect(s.length).toBe(8)
+    expect(s.length).toBe(7)   // 31 déc. : la section « Modèles », jamais rendue, est partie
     for (const src of s) expect(src.length).toBeGreaterThan(400)
     // Et il sait reconnaître un titre : il doit en trouver dans chaque section.
     const titres = s.filter(src => /<h[12]/.test(src)).length

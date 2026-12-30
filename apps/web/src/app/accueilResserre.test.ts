@@ -105,9 +105,6 @@ describe("un seul vocabulaire d'appel à l'action", () => {
     expect(lire("homeSections/Features.tsx")).not.toMatch(/<a href="\/creer"/)
   })
   it("français partout dans la galerie de l'accueil", () => {
-    const t = lire("homeSections/Templates.tsx")
-    expect(t).not.toContain("Freelance Pro")
-    expect(t).not.toContain("Food & Beverage")
     expect(lire("homeSections/UseCases.tsx")).not.toContain("ce template")
   })
 })

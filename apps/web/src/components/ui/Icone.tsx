@@ -66,7 +66,6 @@ export const ICONES = {
   evenement: PartyPopper,
   creatif: Palette,
   entreprise: Building2,
-  bienEtre: Flower2,
   urgence: Ambulance,
   alerte: AlertTriangle,
   refus: XCircle,

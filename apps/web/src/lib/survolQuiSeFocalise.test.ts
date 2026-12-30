@@ -212,7 +212,8 @@ describe("garde de classe : le focus voit ce que le survol montre", () => {
     for (const f of fichiers()) survols += (fs.readFileSync(f, "utf8").match(/onMouseEnter=/g) ?? []).length
     // 60 au 24 nov. : la purge des rendus morts (vague 4, point 4) en a emporté ;
     // le plancher prouve seulement que le balayage lit bien le produit.
-    expect(survols, "des survols dans le produit").toBeGreaterThan(50)
+    // 50 le 31 déc. : la section « Modèles » de l'accueil, importée mais jamais rendue, est partie.
+    expect(survols, "des survols dans le produit").toBeGreaterThan(40)
     const reveles = survolsQuiRevelent()
     // 6 en v998 : le reflet qui balayait les aperçus de modèles au survol est parti.
     // 5 le 30 déc. : la section « Statistiques » du profil (et son survol) est partie.

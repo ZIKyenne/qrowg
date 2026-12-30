@@ -41,7 +41,7 @@ describe("tarification", () => {
 describe("accueil", () => {
   const home = lire("HomeClient.tsx")
   it("sections resserrées : 72 px de haut au lieu de 100 (56 au lieu de 72 sur mobile)", () => {
-    for (const f of ["Analytics", "Faq", "Pricing", "QRStudioLive", "Templates", "UseCases", "Features"]) {
+    for (const f of ["Analytics", "Faq", "Pricing", "QRStudioLive", "UseCases", "Features"]) {
       const s = lire(`homeSections/${f}.tsx`)
       expect(s, f).not.toMatch(/padding: ?"100px 48px"/)
       expect(s, f).not.toMatch(/padding: ?72px 2[04]px ?!important/)
@@ -56,7 +56,6 @@ describe("accueil", () => {
     expect(lire("homeSections/Features.tsx")).not.toContain("Essayer gratuitement")
     expect(lire("homeSections/Pricing.tsx")).not.toContain("Commencer gratuitement")
     expect(lire("homeSections/QRStudioLive.tsx")).toContain("Créer mon QR code")
-    expect(lire("homeSections/Templates.tsx")).toContain("Choisir un modèle")
     expect(home).not.toContain('className="fl">Créer une page</Link>')
   })
   it("un seul logo : QrowgLogo sur l'accueil, dans la coquille, l'éditeur et la page Fonctionnalités", () => {

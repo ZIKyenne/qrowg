@@ -73,8 +73,6 @@ export function estChromatique(hex: string): boolean {
 const EMPLOIS: Record<string, string> = {
   "homeSections/QRStudioLive.tsx":
     "les pastilles sont des choix de couleur : la teinte est le contenu du bouton",
-  "homeSections/Templates.tsx":
-    "chaque vignette porte le vrai thème de son modèle",
   "outils/testeur-qr-code/TesteurClient.tsx":
     "rouge et vert disent si le QR passe le test",
   "contact/page.tsx":
