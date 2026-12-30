@@ -1,7 +1,7 @@
 # Ajouter un module (un nouvel onglet) au tableau de bord
 
 Écrit pour : la personne, ou la session, qui ajoute un écran à l'espace connecté
-(planning, pointeuse, messagerie complète, écran TV, IA…). Version du 30 déc. 2026 (v1364).
+(planning, pointeuse, messagerie complète, écran TV, IA…). Version du 30 déc. 2026 (v1375).
 
 Chaque règle ci-dessous est tenue par un test : si vous l'oubliez, `pnpm test`
 vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
@@ -15,6 +15,7 @@ vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
 | Au plus 6 entrées par section ; une nouvelle section seulement si aucun métier existant ne convient. | idem |
 | Dans une section de plusieurs écrans, aucun écran ne porte le nom de la section. Exemple : Équipe accueille le planning, alors « Équipe » devient « Membres ». | idem |
 | Le fil d'Ariane se déduit tout seul (`racineDuFil`) : « Équipe › Planning ». Rien à écrire. | idem |
+| Le titre de l'écran (`PageHeader title`) est **exactement** son nom dans le menu : un seul nom pour un lieu (menu, fil d'Ariane, titre). Une question ou une explication va dans le sous-titre. | `app/dashboard/titreEgalMenu.test.ts` |
 | Un module **pas encore construit** n'apparaît pas : aucune porte vers un écran vide. | règle de conduite |
 
 ## 2. La forme de l'écran
