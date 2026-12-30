@@ -808,19 +808,18 @@ export default function ProfilePage() {
                   {/* v1157 : le nom, pas « Bonjour » — le tableau de bord dit déjà bonjour ; ici, c'est la fiche du compte. */}
                   {(form.full_name || "").trim() || profile?.email?.split("@")[0] || "Mon profil"}
                 </h1>
-                <span style={{ position: "relative", overflow: "hidden", display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 999, padding: "3px 10px" }}>
-                  <span style={{ color: "var(--muted)", fontSize:12, fontWeight: 600 }}>{planCfg.label}</span>
-                  
-                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 999, padding: "3px 10px", color: "var(--muted)", fontSize: 12, fontWeight: 600 }}>{planCfg.label}</span>
               </div>
+              {/* 30 déc. : rien quand il n'y a encore ni page ni scan — « Créez votre première
+                  page » était une consigne sans geste, sur la fiche du compte. */}
+              {((profile?.total_scans || 0) > 0 || totalPages > 0) && (
               <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 3px", lineHeight: 1.4 }}>
                 {(profile?.total_scans || 0) > 0
                   ? <><strong style={{ color: "var(--ink)" }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> au total.</>
-                  : totalPages > 0
-                  ? <><strong style={{ color: "var(--ink)" }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> créée{totalPages > 1 ? "s" : ""}.</>
-                  : <>Créez votre première page pour commencer.</>}
+                  : <><strong style={{ color: "var(--ink)" }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> créée{totalPages > 1 ? "s" : ""}.</>}
               </p>
-              <p style={{ color: MUTED, fontSize: 11, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              )}
+              <p style={{ color: MUTED, fontSize: 12, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {[profile?.email, form.username ? `@${form.username}` : "", memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"].filter(Boolean).join(" · ")}
               </p>
             </div>
