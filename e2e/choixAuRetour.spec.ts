@@ -51,7 +51,7 @@ test("l'abonné choisit la page et le QR qui restent actifs", async ({ page }, i
   // Aucune page plus large que l'écran.
   const deborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   expect(deborde).toBe(false)
-  await page.getByLabel("Ce qui reste actif au retour au plan gratuit").screenshot({ path: `test-results/choix-au-retour-${info.project.name}.png` })
+  await page.getByLabel("Ce qui reste actif au retour à la formule gratuite").screenshot({ path: `test-results/choix-au-retour-${info.project.name}.png` })
 })
 
 test("jours offerts écoulés : la page n'est pas proposée, et l'avertissement le dit", async ({ page }) => {
