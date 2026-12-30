@@ -113,7 +113,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
                         onBlur={() => saveLabel(r)}
                         onKeyDown={e => { if (e.key === "Enter") saveLabel(r); if (e.key === "Escape") setEditing(null) }}
                         placeholder="Nom du support…"
-                        style={{ width: "100%", boxSizing: "border-box", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 50%, transparent)", borderRadius: 8, color: "var(--ink)", fontSize: 13, fontWeight: 700, padding: "6px 9px", outline: "none" }} />
+                        style={{ width: "100%", boxSizing: "border-box", background: "var(--field)", border: "1px solid var(--line-strong)", borderRadius: 8, color: "var(--ink)", fontSize: 13, fontWeight: 700, padding: "6px 9px", outline: "none" }} />
                     ) : (
                       <button type="button" title="Renommer ce support"
                         onClick={() => { setEditing(r.id); setDraft(over[r.id] ?? (r.label.startsWith("QR ") ? "" : r.label)) }}

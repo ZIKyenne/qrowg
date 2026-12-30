@@ -232,7 +232,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             <Download size={16} color="var(--muted)" />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Export CSV</h3>
             {isPaid ? (
-              <span style={{ background: "color-mix(in srgb, var(--accent) 15%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: G, fontWeight: 700 }}>
+              <span style={{ background: "color-mix(in srgb, var(--accent) 15%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: G, fontWeight: 700 }}>
                 {plan?.toUpperCase()}
               </span>
             ) : (

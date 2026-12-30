@@ -223,7 +223,7 @@ export function UseCasesSection() {
           {/* Info gauche */}
           <div className="uc-info" style={{
             background: "rgba(255,255,255,0.018)",
-            border: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)",
+            border: "1px solid var(--line-strong)",
             borderRadius: 16, padding: "22px 22px",
             position: "sticky", top: 88,
           }}>
@@ -232,7 +232,7 @@ export function UseCasesSection() {
               <div style={{
                 width: 52, height: 52, borderRadius: 14,
                 background: "color-mix(in srgb, var(--accent) 9%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--accent) 26%, transparent)",
+                border: "1px solid var(--line-strong)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: 24,
               }}><Icone nom={uc.icon} taille={19} /></div>

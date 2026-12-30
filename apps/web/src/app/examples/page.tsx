@@ -119,7 +119,7 @@ export default function ExamplesPage() {
           font-size:13px; font-weight:600; text-decoration:none; }
         .ex-voir:hover { border-color:color-mix(in srgb, var(--accent) 50%, transparent); color:var(--accent); }
         .ex-utiliser { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-pouce); padding:0 10px; flex:1;
-          border-radius:9px; background:transparent; border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; }
+          border-radius:9px; background:transparent; border:1px solid var(--line-strong); color:var(--accent); font-size:13px; font-weight:700; text-decoration:none; }
         /* 29 déc. : contour doré, comme sur /creer — jamais d'or plein répété dans une liste. */
         .ex-utiliser:hover { background:color-mix(in srgb, var(--accent) 10%, transparent); }
       `}</style>

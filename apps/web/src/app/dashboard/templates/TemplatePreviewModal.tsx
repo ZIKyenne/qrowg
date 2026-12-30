@@ -328,7 +328,7 @@ export default function TemplatePreviewModal({
         <div style={{
           flex: isMobile ? "0 0 auto" : 1, width: isMobile ? "100%" : "auto",
           background: "#0F0E0B",
-          border: "1px solid color-mix(in srgb, var(--accent) 15%, transparent)",
+          border: "1px solid var(--line-strong)",
           borderRadius: 20, padding: isMobile ? "20px" : "24px",
           display: "flex", flexDirection: "column", gap: 20,
           maxHeight: isMobile ? "none" : "90vh", overflowY: isMobile ? "visible" : "auto",

@@ -337,7 +337,7 @@ export default function TemplatesPage() {
 
         {/* Le lien apporté du générateur : annoncé, jamais glissé en douce. */}
         {entryLink && (
-          <p style={{ display: "inline-flex", alignItems: "center", gap: 7, color: G, fontSize: 13, fontWeight: 600, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 999, padding: "6px 14px", margin: "0 0 20px" }}>
+          <p style={{ display: "inline-flex", alignItems: "center", gap: 7, color: G, fontSize: 13, fontWeight: 600, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "6px 14px", margin: "0 0 20px" }}>
             <LinkIcon size={13} /> {linkLabel(entryLink)} sera ajouté à votre page
           </p>
         )}
@@ -798,14 +798,14 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
   }
 
   const inputStyle: React.CSSProperties = {
-    width: "100%", background: "var(--field)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+    width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)",
     borderRadius: 9, padding: "10px 12px", color: "var(--ink)", fontSize: 13,
     outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif",
   }
 
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-      <div ref={dlg} {...dlgProps} onClick={e => e.stopPropagation()} style={{ background: "#0F0F0F", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 20, padding: 24, width: "100%", maxWidth: 440, boxShadow: "0 20px 60px rgba(0,0,0,0.8)", maxHeight: "90vh", overflowY: "auto" }}>
+      <div ref={dlg} {...dlgProps} onClick={e => e.stopPropagation()} style={{ background: "#0F0F0F", border: "1px solid var(--line-strong)", borderRadius: 20, padding: 24, width: "100%", maxWidth: 440, boxShadow: "0 20px 60px rgba(0,0,0,0.8)", maxHeight: "90vh", overflowY: "auto" }}>
 
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
