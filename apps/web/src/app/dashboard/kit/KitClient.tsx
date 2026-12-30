@@ -90,7 +90,7 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "0 0 18px" }}>
         <Select label="Carte montrée en exemple" value={demoId} onChange={e => setDemoId(e.target.value)}>
-          {demos.map(d => <option key={d.id} value={d.id}>{d.title || d.slug} — votre page, en direct</option>)}
+          {demos.map(d => <option key={d.id} value={d.id}>{d.title || d.slug}</option>)}
           <option value="">Carte d&apos;exemple de QRowg</option>
         </Select>
         <p style={{ margin: 0, fontSize: 13, color: "var(--muted)", lineHeight: 1.6 }}>
