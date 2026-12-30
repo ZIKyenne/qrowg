@@ -329,7 +329,8 @@ export default function DashboardClient({
           },
         ].map((s, i) => (
           <div key={i} className="qd-stat">
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            {/* minHeight = hauteur de la courbe des vues : sans elle, « 142 » tombait 2 px plus haut que « 507 ». */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 18 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                 <span style={{ color: MUTED, display: "flex", flexShrink: 0 }}>{s.icon}</span>
                 <span className="qd-stat-libelle" style={{ color: MUTED, fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.label}</span>
