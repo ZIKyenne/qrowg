@@ -4,6 +4,7 @@ import { Fragment, useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/Button"
 import Link from "next/link"
+import { Check, ChevronDown, X } from "lucide-react"
 import { useInView } from "../homeUi"
 import { PLAN_LIST, PLAN_COMPARISON, fmtPrice, PLANS as PLANS_DEF, minPlanFor, nomEnVitrine, DUREE_DE_L_ESSAI } from "@/lib/plans"
 import { fmtEuros, remiseMaxPourcent, moisOffertsMax } from "@/lib/tarifs"
@@ -234,10 +235,9 @@ export function PricingSection() {
                     <span style={{
                       width:16, height:16, borderRadius:"50%", flexShrink:0,
                       display:"flex", alignItems:"center", justifyContent:"center",
-                      fontSize:11,
                       background: "transparent",
                       color: f.ok ? "#C9A84C" : "rgba(188,182,166,0.4)",
-                    }}>{f.ok ? "✓" : "✕"}</span>
+                    }} role="img" aria-label={f.ok ? "Inclus" : "Non inclus"}>{f.ok ? <Check size={14} strokeWidth={2.4} aria-hidden /> : <X size={13} strokeWidth={2} aria-hidden />}</span>
                     <span style={{
                       color: f.ok ? "rgba(245,240,232,0.85)" : "var(--texte-discret)",
                       fontSize:14,
@@ -270,7 +270,7 @@ export function PricingSection() {
         <div style={{ marginTop: 56, opacity: visible ? 1 : 0, transition: "opacity 0.6s ease 0.4s" }}>
           <div style={{ textAlign: "center" }}>
             <Button type="button" onClick={() => setShowCmp(v => !v)} aria-expanded={showCmp} variant="secondary"
-              rightIcon={<span style={{ fontSize: 12, transform: showCmp ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>}>
+              rightIcon={<ChevronDown size={16} aria-hidden style={{ transform: showCmp ? "rotate(180deg)" : "none", transition: "transform 0.25s" }} />}>
               {showCmp ? "Masquer le comparatif" : "Comparer les formules"}
             </Button>
           </div>
@@ -298,7 +298,7 @@ export function PricingSection() {
               const no = v === "❌" || v === "—" || v === "Non"
               return (
                 <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "#C9A84C" : no ? "var(--texte-discret)" : hl ? "#F5F0E8" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
-                  {ok ? "✓" : no ? "—" : v}
+                  {ok ? <Check size={15} strokeWidth={2.4} role="img" aria-label="Oui" style={{ verticalAlign: "middle" }} /> : no ? "—" : v}
                 </td>
               )
             }

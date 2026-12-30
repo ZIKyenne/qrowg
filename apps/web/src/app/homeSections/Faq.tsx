@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import { useInView } from "../homeUi"
@@ -84,7 +84,7 @@ export function FAQSection() {
           <button type="button" className="faq-more" aria-expanded={toutes} aria-controls="faq-liste"
             onClick={() => setToutes(t => !t)}>
             {toutes ? "Réduire la liste" : `Voir les ${cachees} autres questions`}
-            <span aria-hidden="true" style={{ display:"inline-block", transform: toutes ? "rotate(180deg)" : "none", transition:"transform 0.25s" }}>▾</span>
+            <ChevronDown size={16} aria-hidden style={{ transform: toutes ? "rotate(180deg)" : "none", transition:"transform 0.25s" }} />
           </button>
         )}
         <div style={{ marginTop:28, textAlign:"center", paddingTop:0 }}>

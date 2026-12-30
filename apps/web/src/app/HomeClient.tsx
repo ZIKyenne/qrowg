@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check , ArrowRight } from "lucide-react"
+import { Check, ArrowRight, ChevronDown } from "lucide-react"
 import { Icone } from "@/components/ui/Icone"
 import Link from "next/link"
 import dynamic from "next/dynamic"
@@ -116,7 +116,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
       <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
         style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", background: "none", border: "none", padding: "9px 0", cursor: "pointer", fontFamily: "inherit", lineHeight: 1 }}>
         <span className="fc-title" style={{ marginBottom: 0 }}>{title}</span>
-        <span style={{ color: "var(--texte-discret)", fontSize: 13, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.25s" }}>▾</span>
+        <ChevronDown size={16} aria-hidden style={{ color: "var(--texte-discret)", flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.25s" }} />
       </button>
       <div style={{ overflow: "hidden", maxHeight: open ? 400 : 0, opacity: open ? 1 : 0, transition: "max-height 0.32s ease, opacity 0.25s ease", paddingBottom: open ? 8 : 0 }}>
         {children}

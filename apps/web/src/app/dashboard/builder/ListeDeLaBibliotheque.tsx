@@ -204,7 +204,7 @@ export function ListeDeLaBibliotheque({
                         <IconeDeBloc glyphe={cat.icon} taille={13} />
                         <span style={{ color: cat.color, fontSize: 13, fontWeight: 700, flex: 1, textAlign: "left" as const }}>{cat.label}</span>
                         <span style={{ color: MUTED, fontSize: 11, marginRight: 4 }}>{catBlocks.length}</span>
-                        <span style={{ color: MUTED, fontSize: 11, display: "inline-block", transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▾</span>
+                        <ChevronDown size={14} aria-hidden style={{ color: MUTED, flexShrink: 0, transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)", transition: "transform 0.2s" }} />
                       </button>
                       {!collapsed && (activeCategory === "identity"
                         ? (() => {

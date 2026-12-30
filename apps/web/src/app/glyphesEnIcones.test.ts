@@ -15,7 +15,9 @@ import { join, relative } from "node:path"
  */
 const RACINE = join(__dirname, "..")
 const EXCLUS = ["shared-renderer", "e2e-harness", "[slug]", "homeSectionsRetirees"]
-const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕]\s*</
+const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕▾▴]\s*</
+/** v1380 — le même glyphe posé par une expression : `{ok ? "✓" : "✕"}` (tarifs de la vitrine). */
+const GLYPHE_EN_CHAINE = /[?:]\s*"[‹›←→↑↓✓✔✗✕▾▴]"/
 const PERMIS = ["qd-fil-racine"]
 
 function fichiers(d: string): string[] {
@@ -31,7 +33,7 @@ describe("flèches et coches en icônes", () => {
     const fautifs: string[] = []
     for (const f of [...fichiers(join(RACINE, "app")), ...fichiers(join(RACINE, "components"))]) {
       readFileSync(f, "utf8").split("\n").forEach((l, i) => {
-        if (GLYPHE_SEUL.test(l) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
+        if ((GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
       })
     }
     expect(fautifs).toEqual([])

@@ -7,6 +7,8 @@ import {
   type Diagnostic, type Gravite,
 } from "./diagnostic"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
+import { AlertTriangle, Check, X } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BOR = "var(--line-strong)"
 const ROUGE = "#E06A5A", VERT = "#6FBF8B"
@@ -16,7 +18,7 @@ const COTE_MAX_ANALYSE = 1600
 const POIDS_MAX = 12 * 1024 * 1024
 
 const COULEUR: Record<Gravite, string> = { bloquant: ROUGE, risque: G, bon: VERT }
-const SIGNE: Record<Gravite, string> = { bloquant: "✕", risque: "!", bon: "✓" }
+const SIGNE: Record<Gravite, LucideIcon> = { bloquant: X, risque: AlertTriangle, bon: Check }
 
 export default function TesteurClient() {
   const [diag, setDiag] = useState<Diagnostic | null>(null)
@@ -156,8 +158,8 @@ export default function TesteurClient() {
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
             {diag.constats.map(c => (
               <li key={c.cle} style={{ background: "rgba(255,255,255,0.025)", border: `1px solid ${c.gravite === "bon" ? BOR : COULEUR[c.gravite]}`, borderRadius: 14, padding: "16px 18px" }}>
-                <div style={{ display: "flex", gap: 12, alignItems: "baseline" }}>
-                  <span aria-hidden style={{ color: COULEUR[c.gravite], fontWeight: 900, fontSize: 15 }}>{SIGNE[c.gravite]}</span>
+                <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  {(() => { const Signe = SIGNE[c.gravite]; return <Signe size={17} strokeWidth={2.2} aria-hidden style={{ color: COULEUR[c.gravite], flexShrink: 0, marginTop: 1 }} /> })()}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 6px" }}>
                       {c.titre}
