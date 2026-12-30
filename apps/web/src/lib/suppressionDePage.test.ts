@@ -111,7 +111,13 @@ describe("écrire le nom, quand la perte est irrattrapable", () => {
 })
 
 describe("l'écran de suppression a bien changé", () => {
-  const dash = lire("app/dashboard/DashboardClient.tsx")
+  // v1423 : la fenêtre vit dans SupprimerLaPage, partagée par l'accueil et « Mes pages ».
+  const dash = lire("app/dashboard/SupprimerLaPage.tsx")
+
+  it("l'accueil et « Mes pages » passent tous deux par elle", () => {
+    expect(lire("app/dashboard/DashboardClient.tsx")).toContain("<SupprimerLaPage ")
+    expect(lire("app/dashboard/pages/PagesClient.tsx")).toContain("<SupprimerLaPage ")
+  })
 
   it("plus de « le QR code » au singulier sans chiffre", () => {
     expect(dash).not.toContain("les blocs, le QR code et toutes les données analytics")

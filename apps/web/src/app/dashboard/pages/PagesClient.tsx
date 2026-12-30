@@ -10,7 +10,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play, AlertTriangle, Info, Plus } from "lucide-react"
+import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play, AlertTriangle, Info, Plus, Trash2 } from "lucide-react"
+import { SupprimerLaPage } from "../SupprimerLaPage"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -59,6 +60,8 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
   const [partagee, setPartagee] = useState<string | null>(null)
   // Téléphone : la page dont les actions repliées sont dépliées (une à la fois).
   const [depliee, setDepliee] = useState<string | null>(null)
+  // v1423 : la suppression, sous « Plus » (elle n'existait qu'au menu de l'accueil).
+  const [aSupprimer, setASupprimer] = useState<Page | null>(null)
 
   const visibles = filtrerPages(pages, filtre, recherche)
   const compte = (f: FiltrePages) => filtrerPages(pages, f).length
@@ -196,7 +199,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                         const idAutres = `autres-${p.id}`
                         return <>
                           {principales.map(bouton)}
-                          {autres.length > 0 && (
+                          {(
                             <button type="button" className="da-btn-neutral da-btn-neutral--sm qd-btn" aria-expanded={ouvert} aria-controls={idAutres}
                               aria-label={`${ouvert ? "Moins" : "Plus"} d'actions — ${nom}`}
                               onClick={() => setDepliee(ouvert ? null : p.id)} style={{ minHeight: 44, justifyContent: "center", ...(isMobile ? { paddingInline: 6 } : {}) }}>
@@ -204,9 +207,13 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
                               <span>{ouvert ? "Moins" : "Plus"}</span>
                             </button>
                           )}
-                          {autres.length > 0 && ouvert && (
+                          {ouvert && (
                             <div id={idAutres} style={isMobile ? { gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 } : { display: "contents" }}>
                               {autres.map(bouton)}
+                              <button type="button" className="da-btn-neutral da-btn-neutral--sm qd-btn" onClick={() => { setASupprimer(p); setDepliee(null) }}
+                                aria-label={`Supprimer — ${nom}`} style={{ minHeight: 44, color: "var(--danger)", ...(isMobile ? { justifyContent: "center", paddingInline: 6 } : {}) }}>
+                                <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" /><span>Supprimer</span>
+                              </button>
                             </div>
                           )}
                         </>
@@ -218,6 +225,10 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
             </ul>
           )}
         </section>
+      )}
+      {aSupprimer && (
+        <SupprimerLaPage page={{ id: aSupprimer.id, title: aSupprimer.title || aSupprimer.slug }} onFermer={() => setASupprimer(null)}
+          onSupprimee={id => setPages(ps => ps.filter(x => x.id !== id))} />
       )}
     </div>
   )

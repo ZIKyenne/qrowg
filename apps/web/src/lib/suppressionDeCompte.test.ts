@@ -182,7 +182,7 @@ describe("garde de classe : plus la destruction est grande, plus on en dit", () 
   it("la suppression d'une page demande une confirmation écrite", () => {
     // Celle du compte (l'e-mail recopié) est JOUÉE sur la vraie route depuis v397 :
     // app/api/account/delete/bancSuppression.test.ts.
-    const dash = lire("app/dashboard/DashboardClient.tsx")
+    const dash = lire("app/dashboard/SupprimerLaPage.tsx")  // v1423 : partagée accueil / « Mes pages »
     expect(dash).toContain("confirmationValide(")
   })
 })
