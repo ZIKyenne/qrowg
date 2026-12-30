@@ -621,7 +621,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .da-btn-ghost--sm { padding:10px 16px; font-size:13px; }
 /* 03 — Tertiaire : bouton icône (« ... ») */
 .da-btn-icon { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:transparent; color:rgba(239,233,223,.5); transition:color .2s ease, border-color .22s ease, background .22s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.da-btn-icon:hover { border-color:rgba(232,200,119,.4); color:var(--gold-light); background:rgba(232,200,119,.08); }
+.da-btn-icon:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); background:rgba(255,255,255,.05); }
 .da-btn-icon:active { transform:scale(.94); }
 /* 04 — Lien doré (« Voir toutes ») */
 .da-btn-link { cursor:pointer; display:inline-flex; align-items:center; gap:9px; padding:10px 4px; border:none; background:transparent; font-family:inherit; font-size:14px; font-weight:600; color:var(--gold-light); text-decoration:none; transition:color .2s ease; }
@@ -649,7 +649,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 
 /* Upload en pointillés doré */
 .da-btn-dashed { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; box-sizing:border-box; padding:18px; border:1px dashed rgba(232,200,119,.26); border-radius:12px; cursor:pointer; background:rgba(255,255,255,.015); color:rgba(232,200,119,.8); font-family:inherit; font-size:14px; font-weight:600; transition:background .24s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.da-btn-dashed:hover { background:rgba(232,200,119,.09); border-color:rgba(232,200,119,.6); color:var(--gold-light); }
+.da-btn-dashed:hover { background:rgba(255,255,255,.04); border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
 .da-btn-dashed svg { transition:transform .26s cubic-bezier(.2,.8,.2,1); }
 .da-btn-dashed:hover svg { transform:translateY(-3px); }
 
@@ -678,7 +678,7 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 /* Segment inactif : se dore au survol (segmenteur DA du builder) */
 .da-seg-btn:hover { background:rgba(255,255,255,0.06) !important; color:var(--gold-light) !important; }
 /* Chip de catégorie (bibliothèque builder) au repos : se dore au survol */
-.da-cat:not(.on):hover { border-color:rgba(232,200,119,0.34) !important; color:var(--ink) !important; }
+.da-cat:not(.on):hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent) !important; color:var(--ink) !important; }
 @media (prefers-reduced-motion: reduce) { .da-halo-wrap::before { animation:none !important; } .da-btn-primary::after { display:none; } .da-btn-primary:hover, .da-btn-ghost:hover, .da-btn-neutral:hover { transform:none; } }
 
 /* ── Page Médias (DA dorée) — boutons & contrôles (handoff « Boutons Médias ») ── */
@@ -695,21 +695,21 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .dam-search input { flex:1; min-width:0; align-self:stretch; height:100%; background:transparent; border:none; color:var(--ink); font-size:14px; font-family:inherit; outline:none; }
 .dam-search input::placeholder { color:var(--faint); }
 .dam-clear { display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1px solid #2a251d; background:transparent; color:var(--muted); cursor:pointer; transition:border-color .2s ease, color .2s ease; flex:none; }
-.dam-clear:hover { border-color:rgba(232,200,119,.6); color:var(--gold-light); }
+.dam-clear:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
 /* Contrôles de carte */
 .dam-sel { position:absolute; top:10px; left:10px; display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; cursor:pointer; padding:0; backdrop-filter:blur(6px); background:rgba(13,11,9,.55); border:1.5px solid rgba(255,255,255,.35); transition:background .2s ease, border-color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
 .dam-sel:hover { border-color:var(--gold-light); }
 .dam-sel:active { transform:scale(.9); }
 .dam-sel.on { background:var(--gold-light); border-color:var(--gold-light); }
 .dam-menu { position:absolute; top:10px; right:10px; display:flex; align-items:center; justify-content:center; gap:3px; width:30px; height:26px; border-radius:9px; cursor:pointer; background:rgba(13,11,9,.62); border:1px solid rgba(255,255,255,.14); color:var(--ink); backdrop-filter:blur(6px); transition:background .22s ease, border-color .22s ease, color .2s ease, transform .16s cubic-bezier(.2,.8,.2,1); }
-.dam-menu:hover { background:rgba(232,200,119,.9); border-color:var(--gold-light); color:var(--ink-on-accent); }
+.dam-menu:hover { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); }
 .dam-menu:active { transform:scale(.92); }
 .dam-menu i { width:3px; height:3px; border-radius:50%; background:currentColor; display:block; }
 .dam-card { border:1px solid var(--line); transition:border-color .15s ease; }
 .dam-card:hover { border-color:var(--line-strong); }
 /* Barre de sélection */
 .dam-selbar-sec { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:color-mix(in srgb, var(--accent) 7%, var(--surface)); border:1px solid rgba(232,200,119,.28); color:var(--gold-light); font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
-.dam-selbar-sec:hover { border-color:rgba(232,200,119,.55); color:var(--gold-light); background-color:color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.dam-selbar-sec:hover { border-color:color-mix(in srgb, var(--ink) 30%, transparent); color:var(--ink); background-color:var(--surface-2); }
 .dam-selbar-sec:active { transform:scale(.97); }
 .dam-selbar-del { display:inline-flex; align-items:center; gap:9px; padding:11px 19px; border-radius:12px; cursor:pointer; background-color:#170f0e; background-image:linear-gradient(135deg, rgba(212,72,59,.12), rgba(212,72,59,.05)); border:1px solid rgba(212,72,59,.3); color:#e08b82; font-size:14px; font-weight:600; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 .dam-selbar-del:hover { border-color:rgba(212,72,59,.75); color:#ff9b91; background-image:linear-gradient(135deg, rgba(212,72,59,.24), rgba(212,72,59,.12)); }
@@ -871,17 +871,17 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .studio-cal__nav { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 .studio-cal__aller { cursor: pointer; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; }
 .studio-cal__aller--texte { font-size: 13px; padding: 0 12px; }
-.studio-cal__aller:hover { border-color: rgba(232,200,119,.4); }
+.studio-cal__aller:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 .studio-cal__aller:focus-visible, .studio-cal__jour:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
 .studio-cal__carte { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 .studio-cal__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .studio-cal__entete { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
 .studio-cal__jour { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
 button.studio-cal__jour { cursor: pointer; background: rgba(255,255,255,0.04); }
-button.studio-cal__jour:hover { border-color: rgba(232,200,119,.4); }
+button.studio-cal__jour:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 /* E3 : un jour libre à venir se touche pour créer — sans fond (il ne porte rien), bordé au survol. */
 a.studio-cal__jour--libre { cursor: pointer; text-decoration: none; }
-a.studio-cal__jour--libre:hover { border-color: rgba(232,200,119,.4); }
+a.studio-cal__jour--libre:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 /* D5 (v659) : la rangée des formats de l'éditeur estompe le bord qui cache encore des formats. */
 .studio-formats[data-bord-droite] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 .studio-formats[data-bord-gauche] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
@@ -1017,7 +1017,7 @@ html, body { overflow-x: hidden; overflow-x: clip; }
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: #0d0b08; }
 ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.25); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.5); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
 
 /* L'ancien correctif du zoom iOS vivait ici : quatorze sélecteurs écrits à la
    main pour deux racines (`.builder-root`, `.ps-root`), sous `max-width:
@@ -1131,9 +1131,9 @@ img, video, canvas { max-width: 100%; }
 }
 /* Rail et colonne (8 septembre) : survol et clavier, sans JavaScript. */
 .qf-tile:hover, .qf-row:hover { background: var(--surface) !important; color: var(--ink) !important; }
-.qf-tile[aria-current="page"]:hover { background: var(--surface-2) !important; color: var(--accent) !important; }
+.qf-tile[aria-current="page"]:hover { background: var(--surface-2) !important; color: var(--ink) !important; }
 .qf-row[aria-current="page"]:hover { background: var(--surface-2) !important; }
-.qf-chip:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important; }
+.qf-chip:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent) !important; }
 .qf-tile:focus-visible, .qf-row:focus-visible, .qf-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 621px) {
   .qf-mobile-nav { display: none; }
@@ -1580,7 +1580,7 @@ img, video, canvas { max-width: 100%; }
   cursor: pointer;
   color: var(--qd-muted);
 }
-.qd-compte-btn:hover .qd-avatar { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.qd-compte-btn:hover .qd-avatar { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 .qd-menu {
   position: absolute;
   top: calc(100% + 6px);
@@ -1610,7 +1610,7 @@ img, video, canvas { max-width: 100%; }
   cursor: pointer;
   width: 100%;
 }
-.qd-menu-ligne:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.qd-menu-ligne:hover { background: rgba(255,255,255,.05); }
 .qd-menu-entete { padding: 10px 10px 8px; border-bottom: 1px solid var(--qd-line-fine); margin-bottom: 6px; }
 /* Le bouton du menu mobile : visible seulement quand la colonne disparaît. */
 .qd-menu-btn {
@@ -1682,7 +1682,7 @@ img, video, canvas { max-width: 100%; }
   text-decoration: none;
   transition: border-color var(--mo-fast) var(--mo-ease-standard), background var(--mo-fast) var(--mo-ease-standard);
 }
-.qd-raccourci:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--qd-hover); }
+.qd-raccourci:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); background: var(--qd-hover); }
 .qd-raccourci:hover .da-ic-arrow { transform: translateX(3px); }
 
 /* Le forfait dans la colonne : une surface de carte, pas un bouton. */
@@ -1821,7 +1821,7 @@ a:focus-visible,
    La pilule et le fantôme gardent leur aplat : leur bloc ci-dessous ne touchait
    ni au relief ni au mouvement, seulement aux couleurs. */
 .da-btn-neutral { background: var(--surface-2) !important; border-color: var(--line-strong) !important; color: var(--ink) !important; }
-.da-btn-neutral:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; background: var(--surface-2) !important; color: var(--ink) !important; }
+.da-btn-neutral:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent) !important; background: var(--surface-2) !important; color: var(--ink) !important; }
 
 /* Champs : fond de champ, contour fin, focus à l'accent. */
 .ui-input, .ui-textarea, .ui-select {
