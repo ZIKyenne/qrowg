@@ -43,7 +43,8 @@ const MUTED = "var(--muted)"
 
 // 301/302 ne se distinguent plus par du vert/bleu mais par l'OR de sélection (301) vs neutre (302).
 const TYPE_CFG = {
-  301: { color: "var(--accent)", bg: "color-mix(in srgb, var(--accent) 12%, transparent)",  border: "color-mix(in srgb, var(--accent) 28%, transparent)",  label: "Définitive",  desc: "Google reporte le référencement sur la nouvelle adresse" },
+  // 30 déc. : plus d'or dans une liste répétée — le mot suffit, en encre pleine (301) ou atténuée (302).
+  301: { color: "var(--ink)", bg: "var(--surface-2)",  border: "var(--line-strong)",  label: "Définitive",  desc: "Google reporte le référencement sur la nouvelle adresse" },
   302: { color: "#C8BFB2", bg: "rgba(255,255,255,0.04)",  border: "rgba(255,255,255,0.12)",  label: "Temporaire", desc: "L'ancienne adresse garde son référencement" },
 }
 
@@ -201,7 +202,6 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
           <div style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:14, padding:22, marginBottom:24 }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:18 }}>
               <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0, display:"flex", alignItems:"center", gap:8 }}>
-                {editId ? <Pencil size={15} color={G}/> : <Plus size={15} color={G}/>}
                 {editId ? "Modifier la redirection" : "Nouvelle redirection"}
               </p>
               <button type="button" onClick={resetForm} aria-label="Fermer" className="da-btn-icon">
@@ -351,7 +351,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                         <ExternalLink size={14}/>
                       </a>
                       <button type="button" onClick={() => del(r.id)} disabled={deleting === r.id} aria-label="Supprimer cette redirection" className="cible-doigt-carre"
-                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:"var(--danger)", opacity:deleting===r.id?0.5:1 }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:MUTED, opacity:deleting===r.id?0.5:1 }}>
                         {deleting === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={12}/>}
                       </button>
                     </div>
@@ -374,12 +374,12 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
         {/* Guide SEO */}
         <div style={{ marginTop:24, padding:"14px 18px", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:12 }}>
           <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
-            <Info size={14} color={G} style={{ flexShrink:0, marginTop:1 }}/>
+            <Info size={14} color={MUTED} style={{ flexShrink:0, marginTop:1 }}/>
             <div>
               <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 6px" }}>Définitive ou temporaire : laquelle choisir ?</p>
               <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
-                  <strong style={{ color:"var(--accent)" }}>Définitive</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
+                  <strong style={{ color:"var(--ink)" }}>Définitive</strong> — l'ancienne adresse ne servira plus : Google reporte son référencement sur la nouvelle. {phraseCacheNavigateur(301)}
                 </p>
                 <p style={{ color:MUTED, fontSize:13, margin:0, lineHeight:1.5 }}>
                   <strong style={{ color:"rgba(239,233,223,0.85)" }}>Temporaire</strong> — pour une promotion ou un essai : l'ancienne adresse garde son référencement et reprendra sa place.

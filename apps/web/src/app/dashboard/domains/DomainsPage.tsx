@@ -226,7 +226,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
               <div style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:14, padding:22, marginBottom:20 }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:18 }}>
                   <p style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0, display:"flex", alignItems:"center", gap:8 }}>
-                    <Plus size={14} color={G}/> Nouveau domaine
+                    Nouveau domaine
                   </p>
                   <button aria-label="Fermer le formulaire" type="button" onClick={() => { setShowForm(false); setError("") }}
                     style={{ background:"none", border:"none", color:MUTED, cursor:"pointer" }}>
@@ -285,7 +285,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                   Remplacez l'adresse <span style={{ color:"var(--ink)" }}>qrowg.com</span> par la vôtre — vos clients ne voient que votre marque.
                 </p>
                 {/* Exemple concret */}
-                <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"7px 14px", background:"color-mix(in srgb, var(--accent) 8%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9, marginBottom:18 }}>
+                <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"7px 14px", background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:9, marginBottom:18 }}>
                   <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--success)", flexShrink:0 }}/>
                   <span style={{ color:"var(--ink)", fontSize:13, fontWeight:600 }}>votreentreprise.fr</span>
                 </div>
@@ -332,8 +332,8 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                             <button type="button" onClick={() => setPrimaryDomain(rec.domain)} className="da-btn-neutral da-btn-neutral--sm" style={{ fontSize:12 }}><Star size={12}/> <span>Définir principal</span></button>
                           )}
                           {!rec.verified && (
-                            <button type="button" className="cible-doigt" onClick={() => { const ouvre = showChecker !== rec.id; setShowChecker(ouvre ? rec.id : null); if (ouvre) setExpanded(rec.id) }}
-                              style={{ display:"flex", alignItems:"center", gap:5, minHeight:32, padding:"0 12px", background: showChecker===rec.id ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "color-mix(in srgb, var(--accent) 10%, transparent)", border:`1px solid color-mix(in srgb, var(--accent) 25%, transparent)`, borderRadius:8, color:G, fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                            <button type="button" className="da-btn-neutral da-btn-neutral--sm cible-doigt" aria-expanded={showChecker === rec.id} onClick={() => { const ouvre = showChecker !== rec.id; setShowChecker(ouvre ? rec.id : null); if (ouvre) setExpanded(rec.id) }}
+                              style={{ fontSize:12 }}>
                               <RefreshCw size={12}/>
                               {showChecker === rec.id ? "Fermer" : "Vérifier le branchement"}
                             </button>
@@ -480,7 +480,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                   ["4", "Votre domaine ouvre alors votre page QRowg"],
                 ].map(([step, text]) => (
                   <div key={step} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
-                    <span style={{ background:"color-mix(in srgb, var(--accent) 15%, transparent)", color:G, fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{step}</span>
+                    <span style={{ background:"var(--surface-2)", color:"var(--muted)", fontSize:11.5, fontWeight:700, width:20, height:20, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{step}</span>
                     <span style={{ color:MUTED, fontSize:13, lineHeight:1.5 }}>{text}</span>
                   </div>
                 ))}

@@ -163,7 +163,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
       <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:20, gap:12, flexWrap:"wrap" }}>
         <div>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
-            <Layers size={16} color={G}/>
+            <Layers size={16} color="var(--muted)"/>
             <h3 style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0 }}>Une page par sous-domaine</h3>
           </div>
           <p style={{ color:MUTED, fontSize:12, margin:0 }}>

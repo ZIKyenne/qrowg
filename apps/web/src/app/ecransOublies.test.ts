@@ -28,7 +28,8 @@ describe("les trois écrans que la règle n'avait jamais visités", () => {
   it("Domaines : ouvrir le site et « Vérifier DNS » font leur hauteur", () => {
     const d = lire("dashboard/domains/DomainsPage.tsx")
     expect(d).not.toContain("width:28, height:28,")
-    expect(d).toContain('gap:5, minHeight:32, padding:"0 12px"')
+    // 30 déc. : « Vérifier le branchement » prend le bouton neutre commun (44 px au téléphone).
+    expect(d).toMatch(/className="da-btn-neutral da-btn-neutral--sm cible-doigt" aria-expanded=\{showChecker === rec\.id\}/)
   })
   it("Redirections : les trois actions de ligne passent à 32 px, comme Supprimer", () => {
     const r = lire("dashboard/redirects/RedirectsPanel.tsx")
