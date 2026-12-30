@@ -48,8 +48,8 @@ describe("vague 15 - modeles purs", () => {
     expect(profil({ avatar: "https://x.co/a.jpg" })).not.toBeNull()
     expect(profil({ badge: "Certifié" })).not.toBeNull()
   })
-  it("profil : l'avatar suit la photo, le nom, et le reglage « Masquer »", () => {
-    expect(profil({ name: "Camille" })!.montrerAvatar).toBe(true)
+  it("profil : l'avatar suit la photo et le reglage « Masquer » (plus d'initiale sans photo, 30 déc.)", () => {
+    expect(profil({ name: "Camille" })!.montrerAvatar).toBe(false)
     expect(profil({ avatar: "https://x.co/a.jpg" })!.montrerAvatar).toBe(true)
     expect(profil({ name: "Camille", hide_avatar: "Masquer" })!.montrerAvatar).toBe(false)
     expect(profil({ tagline: "Ébéniste" })!.montrerAvatar).toBe(false)
@@ -115,9 +115,10 @@ describe("vague 15 - l'apercu montre ce qui sera publie", () => {
     })
   }
 
-  it("l'avatar sans photo montre l'initiale des deux cotes", () => {
+  it("sans photo, aucun avatar des deux cotes : la page commence par son nom (30 déc.)", () => {
     for (const h of [H(<EditorProfile content={{ name: "Camille Nord" }} ctx={eCtx()} />), H(<PublicProfile content={{ name: "Camille Nord" }} ctx={pCtx()} />)]) {
-      expect(h).toContain(">C<")
+      expect(h).not.toContain(">C<")
+      expect(h).toContain("Camille Nord")
     }
   })
 

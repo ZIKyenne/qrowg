@@ -14,8 +14,9 @@ import { champDe, isAppearanceField } from "./builderPanels"
 const src = readFileSync(join(__dirname, "BuilderV4.tsx"), "utf8") + readFileSync(join(__dirname, "ReglagesDuBloc.tsx"), "utf8")
 
 describe("classement des champs", () => {
-  it("les quatre réglages d'avatar du bloc Profil sont de l'apparence", () => {
-    for (const k of ["avatar_shape", "avatar_border", "avatar_bg", "avatar_shadow"]) {
+  // 30 déc. : « avatar_bg » colorait le disque à initiale, retiré (une photo, ou rien).
+  it("les trois réglages d'avatar du bloc Profil sont de l'apparence", () => {
+    for (const k of ["avatar_shape", "avatar_border", "avatar_shadow"]) {
       const f = BLOCK_DEFS.profile.fields.find((x: any) => x.key === k)
       expect(f, k).toBeTruthy()
       expect(champDe(f as any), k).toBe("apparence")

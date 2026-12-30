@@ -103,8 +103,11 @@ export function MiniApercu({ cle, theme, blocs, hauteur, immediat }: MiniApercuP
     return () => obs.disconnect()
   }, [dessine, immediat])
 
-  // Proportion de téléphone : la vignette lit comme un écran, pas comme une carte.
-  const largeur = Math.max(84, Math.round(hauteur * 0.72))
+  // 30 déc. : le téléphone était dessiné à l'échelle 0,35 (137 px dans une carte de 387) —
+  // texte illisible, et toutes les vignettes se ressemblaient. Plus grand, il montre le
+  // HAUT de la page lisible (nom, accroche, couleurs), ce qui distingue un modèle ; la
+  // suite déborde en bas du cadre et dit « ça continue ».
+  const largeur = Math.max(84, Math.round(hauteur * (hauteur >= 180 ? 1.15 : 0.85)))
   const zoom = largeur / LARGEUR_PAGE
   // La page dépasse en bas du cadre : c'est ce qui dit « ça continue ».
   const debordement = 18

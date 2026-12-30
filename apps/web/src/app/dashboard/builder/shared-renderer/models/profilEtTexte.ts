@@ -25,9 +25,11 @@ export function profil(c: Record<string, any> | null | undefined): Profil | null
   const accroche = txt(src.tagline)
   const avatar = txt(src.avatar)
   const badges = txt(src.badge).split(/[,\n]/).map(b => b.trim()).filter(Boolean).slice(0, 5)
-  // L'avatar apparait s'il y a une photo OU un nom (pour l'initiale), et s'il
-  // n'est pas explicitement masque.
-  const montrerAvatar = txt(src.hide_avatar) !== "Masquer" && !!(avatar || nom)
+  // L'avatar apparait s'il y a une PHOTO, et s'il n'est pas explicitement masque.
+  // 30 déc. : sans photo, il dessinait l'initiale dans un disque coloré — un avatar
+  // par défaut, le même « B » sur Bella Napoli, Big Bite et Brasserie Lucien. Une
+  // page sans logo commence maintenant par son nom, en grand.
+  const montrerAvatar = txt(src.hide_avatar) !== "Masquer" && !!avatar
   if (!montrerAvatar && !nom && !accroche && badges.length === 0) return null
   return { avatar, nom, accroche, badges, montrerAvatar }
 }
