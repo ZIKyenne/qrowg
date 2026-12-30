@@ -800,7 +800,8 @@ export default function ProfilePage() {
                   {/* v1157 : le nom, pas « Bonjour » — le tableau de bord dit déjà bonjour ; ici, c'est la fiche du compte. */}
                   {(form.full_name || "").trim() || profile?.email?.split("@")[0] || "Mon profil"}
                 </h1>
-                <span style={{ display: "inline-flex", alignItems: "center", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 999, padding: "3px 10px", color: "var(--muted)", fontSize: 12, fontWeight: 600 }}>{planCfg.label}</span>
+                {/* v1408 : plus l'étiquette de formule — elle est écrite une fois, dans la colonne de gauche
+                    et le menu du compte (règle du 30 déc.) ; Consommation la détaille. */}
               </div>
               {/* 30 déc. : rien quand il n'y a encore ni page ni scan — « Créez votre première
                   page » était une consigne sans geste, sur la fiche du compte. */}
