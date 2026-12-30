@@ -24,13 +24,30 @@ function Vue({ u, c, accent, Texte }: { u: UnifiedCtx; c: Record<string, any>; a
   const deco = avatarDecoStyle(c.avatar_shape, c.avatar_border, c.avatar_shadow, u.G)
   const photo = sharedImageModel(p.avatar, { alt: p.nom })
   const styleImg = { width: cote, height: cote, ...forme, ...deco, objectFit: "cover" as const, margin: `0 auto ${sz(u, 14)}px`, display: "block" }
-  const Titre = u.titrePrincipal ? "h1" : "p"
+  const couverture = sharedImageModel(p.couverture, { alt: "" })
+  const avecCouverture = !!couverture.src
+  const avecAvatar = p.montrerAvatar && !!photo.src
+  // Le logo chevauche le bas de la couverture, cerclé du fond de la page.
+  // (Un fond en dégradé : sa première couleur.)
+  const fondPage = String(u.theme?.bg || "").match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/i)?.[0] ?? "#0A0A0A"
+  const styleAvatar = avecCouverture
+    ? { ...styleImg, position: "relative" as const, marginTop: -cote / 2, boxShadow: `0 0 0 ${sz(u, 4)}px ${fondPage}${deco.boxShadow ? ", " + deco.boxShadow : ""}` }
+    : styleImg
+  const styleCouverture = { width: "100%", height: "100%", objectFit: "cover" as const, display: "block" }
   return (
-    <div style={{ textAlign: "center", padding: `${sz(u, 32)}px ${sz(u, 20)}px ${sz(u, 20)}px`, fontFamily: u.FONT_B }}>
+    <div style={{ fontFamily: u.FONT_B }}>
+      {avecCouverture && (
+        <div style={{ margin: `${sz(u, 12)}px ${sz(u, 12)}px 0`, borderRadius: sz(u, 16), overflow: "hidden", aspectRatio: "16 / 9", background: u.FILL }}>
+          {u.mode === "public"
+            ? <PublicSharedImage model={couverture} width={960} height={540} sizes="(max-width: 520px) 100vw, 520px" style={styleCouverture} />
+            : <EditorSharedImage model={couverture} width={960} height={540} sizes="520px" style={styleCouverture} />}
+        </div>
+      )}
+    <div style={{ textAlign: "center", padding: `${avecCouverture ? (avecAvatar ? 0 : sz(u, 18)) : sz(u, 32)}px ${sz(u, 20)}px ${sz(u, 20)}px` }}>
       {/* Une photo, ou rien : plus d'initiale dans un disque coloré (30 déc.). */}
-      {p.montrerAvatar && photo.src && (u.mode === "public"
-        ? <PublicSharedImage model={photo} width={192} height={192} sizes="96px" style={styleImg} />
-        : <EditorSharedImage model={photo} width={192} height={192} sizes="96px" style={styleImg} />)}
+      {avecAvatar && (u.mode === "public"
+        ? <PublicSharedImage model={photo} width={192} height={192} sizes="96px" style={styleAvatar} />
+        : <EditorSharedImage model={photo} width={192} height={192} sizes="96px" style={styleAvatar} />)}
       {p.nom && (u.titrePrincipal
         ? <h1 style={{ color: u.TEXT, fontSize: sz(u, 26), fontWeight: 700, margin: `0 0 ${sz(u, 5)}px`, fontFamily: u.FONT_D }}>{p.nom}</h1>
         : <Texte valeur={p.nom} cle="name" balise="p" placeholder="Votre nom (masqué si vide)"
@@ -45,6 +62,7 @@ function Vue({ u, c, accent, Texte }: { u: UnifiedCtx; c: Record<string, any>; a
           })}
         </div>
       )}
+    </div>
     </div>
   )
 }

@@ -17,7 +17,7 @@ import { initialeDuNom } from "@/lib/initiale"
 
 const txt = (v: unknown): string => (typeof v === "string" ? v.trim() : "")
 
-export type Profil = { avatar: string; nom: string; accroche: string; badges: string[]; montrerAvatar: boolean }
+export type Profil = { avatar: string; nom: string; accroche: string; badges: string[]; montrerAvatar: boolean; couverture: string }
 
 export function profil(c: Record<string, any> | null | undefined): Profil | null {
   const src = c || {}
@@ -30,8 +30,12 @@ export function profil(c: Record<string, any> | null | undefined): Profil | null
   // par défaut, le même « B » sur Bella Napoli, Big Bite et Brasserie Lucien. Une
   // page sans logo commence maintenant par son nom, en grand.
   const montrerAvatar = txt(src.hide_avatar) !== "Masquer" && !!avatar
-  if (!montrerAvatar && !nom && !accroche && badges.length === 0) return null
-  return { avatar, nom, accroche, badges, montrerAvatar }
+  // 30 déc. : une photo de couverture (la salle, la vitrine, un plat) en tête de
+  // page — ce qui sépare une page d'établissement d'un « lien en bio ». Jamais
+  // d'image par défaut : sans photo, l'en-tête reste celui d'avant.
+  const couverture = txt(src.cover)
+  if (!montrerAvatar && !nom && !accroche && badges.length === 0 && !couverture) return null
+  return { avatar, nom, accroche, badges, montrerAvatar, couverture }
 }
 
 /** Initiale affichee quand il n'y a pas de photo. */
