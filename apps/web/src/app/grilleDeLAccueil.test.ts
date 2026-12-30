@@ -80,7 +80,7 @@ const SEUIL_CONTENU = 300
 /** Les emplois légitimes d'une largeur écrite en clair, nommés et motivés. */
 const EMPLOIS: Record<string, string> = {
   "app/HomeClient.tsx:520":
-    "la boîte de décoration du héros : 520 px est la distance au-delà de laquelle les pastilles s'éloigneraient trop de la carte sur un très grand écran — ce n'est ni une page ni une mesure de lecture",
+    "la scène du héros (écran TV, téléphone, visuel Instagram) : 520 px est la taille où ses trois supports restent lisibles ensemble — ce n'est ni une page ni une mesure de lecture",
 }
 
 export function largeursEcrites() {

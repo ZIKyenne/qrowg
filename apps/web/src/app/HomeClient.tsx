@@ -21,23 +21,52 @@ import { landingJsonLd } from "@/lib/landingJsonLd"
 
 // ── Animated QR mockup ────────────────────────────────────────────────────────
 function QRMockup() {
-  // 28 décembre — le visuel du héros était un QR lumineux, incliné en 3D, qui
-  // pulsait, traversé d'un faisceau de scan et entouré de quatre pastilles de
-  // métiers flottantes. Tout ce qui fait dire « page générée ». Il montre
-  // maintenant l'objet réel : un chevalet de table imprimé, posé, immobile.
+  // 30 déc. 2026 — la promesse s'élargit (la page, les écrans, les réseaux) : le visuel la
+  // MONTRE. Une même soirée sur trois supports — l'écran TV du bar, la page sur le téléphone,
+  // le visuel Instagram — c'est « tenu à jour en un geste ». Dessin pur, immobile, sans image.
+  // Toutes les mesures suivent la largeur de la scène (unités cqw) : même dessin à 390 et à 1280 px.
+  // (Avant : un chevalet crème au QR dessiné, qui ne montrait ni la page ni le reste.)
+  const u = (px: number) => `${(px / 5.4).toFixed(2)}cqw`   // 540 px de scène = 100 cqw
+  const or = "#D4AF45", ivoire = "#F4EFE4", nuit = "#14110D", gris = "#8F877A"
+  const ligne = (nom: string, prix: string) => (
+    <div style={{ display: "flex", justifyContent: "space-between", gap: u(6), fontSize: u(9.5), padding: `${u(5)} 0`, borderTop: "1px solid rgba(244,239,228,0.08)", whiteSpace: "nowrap" }}>
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{nom}</span><span style={{ fontVariantNumeric: "tabular-nums", color: gris }}>{prix}</span>
+    </div>
+  )
+  const annonce = (taille: number) => (
+    <>
+      <span style={{ fontSize: u(taille * 0.42), fontWeight: 600, color: or }}>Vendredi · 21 h</span>
+      <span style={{ fontFamily: "var(--police-titre)", fontSize: u(taille), fontWeight: 700, lineHeight: 1.05, color: ivoire, whiteSpace: "nowrap" }}>Soirée jazz</span>
+      <span style={{ fontSize: u(taille * 0.38), color: gris, whiteSpace: "nowrap" }}>Le Bistrot · entrée libre</span>
+    </>
+  )
   return (
     <div className="qr-deco" aria-hidden="true"
-      style={{ position: "relative", width: "100%", maxWidth: 520, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{
-        width: "min(340px, 82vw)", background: "#F4EFE4", color: "#16130E", borderRadius: 14,
-        padding: "30px 30px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center",
-        boxShadow: "0 1px 0 rgba(255,255,255,0.4) inset, 0 30px 60px rgba(0,0,0,0.45)",
-      }}>
-        <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: "#6B6152" }}>Le Bistrot</p>
-        <p style={{ margin: "4px 0 20px", fontFamily: "var(--police-titre)", fontSize: 26, fontWeight: 700, letterSpacing: "-0.01em" }}>Notre carte</p>
-        <QRMiniSvg fg="#16130E" bg="transparent" accent="#16130E" size={180} />
-        <p style={{ margin: "20px 0 0", fontSize: 14, fontWeight: 600 }}>Scannez pour voir le menu</p>
-        <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6B6152" }}>Mis à jour chaque jour</p>
+      style={{ position: "relative", width: "100%", maxWidth: 520, margin: "0 auto", aspectRatio: "540 / 420", containerType: "inline-size" }}>
+      {/* L'écran TV du bar, au fond, et son pied */}
+      <span style={{ position: "absolute", left: "48%", top: `calc(4% + ${u(249)})`, width: "14%", height: u(14), background: "#24201A", borderRadius: `0 0 ${u(4)} ${u(4)}` }} />
+      <div style={{ position: "absolute", left: "14%", top: "4%", width: "82%", aspectRatio: "16 / 9", background: "#0B0A08", border: `${u(6)} solid #24201A`, borderRadius: u(10), boxShadow: "0 24px 50px rgba(0,0,0,0.5)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: "8%", overflow: "hidden" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: u(6), alignItems: "flex-start", width: "50%" }}>{annonce(30)}</div>
+      </div>
+      {/* La page, sur le téléphone */}
+      <div style={{ position: "absolute", left: 0, bottom: 0, width: "34%", aspectRatio: "9 / 18.5", background: nuit, border: `${u(5)} solid #2A251E`, borderRadius: u(22), boxShadow: "0 30px 60px rgba(0,0,0,0.6)", boxSizing: "border-box", overflow: "hidden", color: ivoire, padding: `${u(16)} ${u(10)} ${u(10)}`, display: "flex", flexDirection: "column" }}>
+        <span style={{ fontFamily: "var(--police-titre)", fontSize: u(15), fontWeight: 700 }}>Le Bistrot</span>
+        <span style={{ fontSize: u(8.5), color: "var(--success)", margin: `${u(3)} 0 ${u(10)}`, whiteSpace: "nowrap" }}>● Ouvert · ferme à 23 h</span>
+        <span style={{ fontSize: u(9), fontWeight: 600, color: or, marginBottom: u(8), whiteSpace: "nowrap" }}>Ce soir · Soirée jazz</span>
+        <span style={{ fontSize: u(9.5), fontWeight: 700, marginBottom: u(2) }}>La carte</span>
+        {ligne("Planche mixte", "14 €")}
+        {ligne("Bavette, frites", "19 €")}
+        {ligne("Tarte du jour", "7 €")}
+        {ligne("Saint-Joseph", "7 €")}
+        {ligne("Café gourmand", "8 €")}
+        <span style={{ marginTop: "auto", display: "block", textAlign: "center", background: or, color: "#1A1408", fontSize: u(9.5), fontWeight: 700, borderRadius: u(7), padding: `${u(7)} 0` }}>Réserver</span>
+      </div>
+      {/* Le visuel Instagram */}
+      <div style={{ position: "absolute", right: 0, bottom: "2%", width: "30%", aspectRatio: "4 / 5", background: nuit, borderRadius: u(10), border: "1px solid rgba(244,239,228,0.12)", boxShadow: "0 24px 50px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: u(4), padding: u(12), boxSizing: "border-box", overflow: "hidden" }}>
+        <span style={{ position: "absolute", top: u(10), left: u(10), display: "flex", alignItems: "center", gap: u(5), fontSize: u(8), color: ivoire, fontWeight: 600 }}>
+          <span style={{ width: u(14), height: u(14), borderRadius: "50%", background: or }} />lebistrot
+        </span>
+        {annonce(19)}
       </div>
     </div>
   )
@@ -46,7 +75,7 @@ function QRMockup() {
 // ── Section wrapper avec fade-in ──────────────────────────────────────────────
 // ── Features section ──────────────────────────────────────────────────────────
 import { creerUrl } from "./creer/entry"
-import { useInView, QRFinder, Eyebrow, QRMiniSvg } from "./homeUi"
+import { useInView, QRFinder, Eyebrow } from "./homeUi"
 
 // Sections sous la ligne de flottaison : chargées à part, pas dans le JavaScript de
 // premier affichage. L'accueil était un seul composant de 3 976 lignes — tout le
@@ -218,8 +247,10 @@ export default function HomeClient() {
                   qu'il fait de différent. Il dit maintenant le mécanisme — la seule
                   phrase qu'aucun générateur de QR ne peut écrire.
                   v1133 : la 2e ligne n'est plus dorée non plus — un titre, une couleur. */}
-              Changez ce que montre votre QR&nbsp;code.
-              <span style={{ display: "block" }}>Sans le réimprimer.</span>
+              {/* 30 déc. 2026 (décision du propriétaire) : la promesse s'élargit au-delà du QR —
+                  la page, les écrans et les réseaux, tenus à jour d'un même geste. */}
+              Votre commerce en ligne, sur les écrans et sur les réseaux.
+              <span style={{ display: "block" }}>Tenu à jour en un geste.</span>
             </h1>
 
             {/* Sous-titre — benefice d'abord, phrases courtes, tres lisible */}
@@ -227,7 +258,7 @@ export default function HomeClient() {
               color: "rgba(226,220,206,0.92)", fontSize: 17, lineHeight: 1.58,
               margin: "0 0 26px", maxWidth: "var(--mesure-texte)", fontWeight: 400,
             }}>
-              Votre menu, vos horaires et vos liens sur une page. Imprimez son QR&nbsp;code une fois, modifiez la page quand vous voulez.
+              Votre page et son QR&nbsp;code, vos visuels pour Instagram, votre écran TV. Modifiez une fois, tout se met à jour, sans rien réimprimer.
             </p>
 
             {/* CTAs */}
