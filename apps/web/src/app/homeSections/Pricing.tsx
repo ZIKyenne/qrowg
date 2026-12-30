@@ -89,8 +89,13 @@ export function PricingSection() {
         /* En une seule colonne, il n'y a plus rien à aligner : la bande du badge
            deviendrait 50 px de vide en tête de chaque carte. Seule celle qui
            porte vraiment un badge la garde. */
+        /* Téléphone (30 déc.) : les quatre cartes empilées faisaient 2 600 px. Elles forment une
+           rangée qu'on fait glisser ; la carte suivante dépasse au bord : on voit qu'il y en a d'autres. */
         @media(max-width:560px){ .plan-card{ padding-top:24px; } .plan-card.highlight{ padding-top:50px; }
-          .plans-grid{ grid-template-columns:1fr!important; max-width:420px!important; } }
+          .plans-grid{ display:flex!important; max-width:none!important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px!important;
+            margin:0 calc(-1 * var(--gouttiere))!important; padding:12px var(--gouttiere) 10px; scrollbar-width:none; overscroll-behavior-x:contain; }
+          .plans-grid::-webkit-scrollbar{ display:none; }
+          .plans-grid > .plan-card{ flex:0 0 84%; scroll-snap-align:center; } }
       `}</style>
 
       {/* Header */}
