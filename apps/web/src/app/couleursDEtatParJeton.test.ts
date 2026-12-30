@@ -24,7 +24,7 @@ function fichiers(dir: string): string[] {
   })
 }
 
-const EN_DUR = /rgba\(\s*(57,\s*255,\s*143|255,\s*107,\s*107|251,\s*191,\s*36)\s*,/
+const EN_DUR = /rgba\(\s*(57,\s*255,\s*143|255,\s*107,\s*107|251,\s*191,\s*36|239,\s*68,\s*68|249,\s*115,\s*22)\s*,/
 
 describe("couleurs d'état par jeton", () => {
   it("l'interface n'écrit plus les couleurs d'état en dur", () => {

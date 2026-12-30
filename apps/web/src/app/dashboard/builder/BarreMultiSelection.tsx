@@ -49,9 +49,9 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
           {/* Masquer/Afficher */}
           <button onClick={toggleVisibleMulti}
             title={allVisible ? "Masquer les blocs sélectionnés" : "Afficher les blocs sélectionnés"}
-            style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "6px 11px", color: allVisible ? MUTED : "#EF4444", fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
+            style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "6px 11px", color: allVisible ? MUTED : "var(--danger)", fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
             onMouseEnter={e => { e.currentTarget.style.background="rgba(255,255,255,0.1)"; e.currentTarget.style.color="var(--ink)" }}
-            onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.05)"; e.currentTarget.style.color=allVisible?MUTED:"#EF4444" }}>
+            onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.05)"; e.currentTarget.style.color=allVisible?MUTED:"var(--danger)" }}>
             {allVisible ? <><EyeOff size={11} /> <span>Masquer</span></> : <><Eye size={11} /> <span>Afficher</span></>}
           </button>
 
@@ -80,9 +80,9 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
           {/* Même règle que pour un bloc seul : pas de fenêtre, un retour en arrière. */}
           <button onClick={() => deleteMulti()}
             title="Supprimer les blocs sélectionnés"
-            style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 8, padding: "6px 11px", color: "var(--danger)", fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
-            onMouseEnter={e => { e.currentTarget.style.background="rgba(239,68,68,0.18)"; e.currentTarget.style.borderColor="rgba(239,68,68,0.5)" }}
-            onMouseLeave={e => { e.currentTarget.style.background="rgba(239,68,68,0.08)"; e.currentTarget.style.borderColor="rgba(239,68,68,0.25)" }}>
+            style={{ display: "flex", alignItems: "center", gap: 5, background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, padding: "6px 11px", color: "var(--danger)", fontSize: 11, cursor: "pointer", transition: "all 0.15s" }}
+            onMouseEnter={e => { e.currentTarget.style.background="color-mix(in srgb, var(--danger) 18%, transparent)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--danger) 50%, transparent)" }}
+            onMouseLeave={e => { e.currentTarget.style.background="color-mix(in srgb, var(--danger) 8%, transparent)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--danger) 25%, transparent)" }}>
             <Trash2 size={11} /> <span>Supprimer</span>
           </button>
         </>)

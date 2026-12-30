@@ -120,9 +120,9 @@ export function FenetrePublier({
 
         {/* Erreur publication */}
         {publishError && (
-          <div role="alert" style={{marginBottom:10,padding:"9px 12px",background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.25)",borderRadius:9,color:"#F87171",fontSize:12,display:"flex",alignItems:"center",gap:6}}>
+          <div role="alert" style={{marginBottom:10,padding:"9px 12px",background:"color-mix(in srgb, var(--danger) 8%, transparent)",border:"1px solid color-mix(in srgb, var(--danger) 25%, transparent)",borderRadius:9,color:"var(--danger)",fontSize:12,display:"flex",alignItems:"center",gap:6}}>
             <span>{publishError}</span>
-            <button onClick={()=>setPublishError("")} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"#F87171",fontSize:14,lineHeight:1}}>×</button>
+            <button onClick={()=>setPublishError("")} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--danger)",fontSize:14,lineHeight:1}}>×</button>
           </div>
         )}
         <AlertesPublication blocks={blocks} theme={theme} slug={pageSlug} titre={pageName} onVoir={onVoir} onVoirTheme={onVoirTheme} onMasquer={onMasquer} />

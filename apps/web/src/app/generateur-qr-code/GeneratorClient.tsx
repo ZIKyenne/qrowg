@@ -343,7 +343,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <div style={{ width: 44, height: 44, borderRadius: 9, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${BOR}` }}><Vignette src={logo} alt="" sizes="44px" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
               <span style={{ flex: 1, color: MUT, fontSize: 13, lineHeight: 1.4 }}>Logo ajouté — correction portée au maximum.</span>
-              <button type="button" onClick={() => setLogo(null)} aria-label="Retirer le logo" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 9, width: 38, height: 38, color: "#FF6B6B", cursor: "pointer" }}><X size={16} /></button>
+              <button type="button" onClick={() => setLogo(null)} aria-label="Retirer le logo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 9, width: 38, height: 38, color: "#FF6B6B", cursor: "pointer" }}><X size={16} /></button>
             </div>
           ) : (
             <button type="button" onClick={() => logoInput.current?.click()} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 44, borderRadius: 12, border: "1.5px dashed rgba(255,255,255,0.18)", background: "transparent", color: INK, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>

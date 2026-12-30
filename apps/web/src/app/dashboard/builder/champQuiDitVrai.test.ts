@@ -118,7 +118,7 @@ describe("un conseil n'est pas un refus", () => {
 
   it("et le panneau ne peint plus un conseil de la couleur d'une alerte", () => {
     const p = lire("app/dashboard/builder/builderPanels.tsx")
-    expect(p).toContain('l?.ton === "contrainte" ? "#F59E0B" : MUTED')
+    expect(p).toContain('l?.ton === "contrainte" ? "var(--warning)" : MUTED')
     expect(p).toContain('l?.ton === "contrainte" ? "var(--danger)" : MUTED')
     expect(p, "plus de phrase écrite dans l'écran").not.toContain('"Un peu court"')
   })

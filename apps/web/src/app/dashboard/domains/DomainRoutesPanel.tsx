@@ -351,7 +351,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
                         {/* Statut page */}
                         {route.pages?.status === "published"
                           ? <CheckCircle size={12} color="var(--success)"/>
-                          : <AlertCircle size={12} color="#F97316"/>
+                          : <AlertCircle size={12} color="var(--warning)"/>
                         }
 
                         {/* Supprimer */}

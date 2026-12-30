@@ -220,7 +220,7 @@ Tiramisu;6,50€;Fait maison`
                 </span>
                 <Vignette src={img} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
                 <span style={{ flex: 1, color: M, fontSize: 11 }}>Image {i + 1}</span>
-                <button type="button" onClick={() => replaceAt(i, "")} title="Retirer" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 6, width: 24, height: 24, cursor: "pointer", color: "var(--danger)", flexShrink: 0 }}>×</button>
+                <button type="button" onClick={() => replaceAt(i, "")} title="Retirer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 24, height: 24, cursor: "pointer", color: "var(--danger)", flexShrink: 0 }}>×</button>
               </div>
             ))}
           </div>
@@ -263,7 +263,7 @@ Tiramisu;6,50€;Fait maison`
                   <button type="button" onClick={() => move(i, 1)} disabled={i === tags.length - 1} title="Descendre" style={{ background: "none", border: "none", cursor: i === tags.length - 1 ? "default" : "pointer", color: i === tags.length - 1 ? "rgba(255,255,255,0.15)" : M, padding: 0, lineHeight: 0.7, fontSize: 11 }}>▼</button>
                 </span>
                 <span style={{ flex: 1, color: TXT, fontSize: 13, fontWeight: 600 }}>{t}</span>
-                <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
+                <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
               </div>
             ))}
           </div>
@@ -1143,7 +1143,7 @@ Tiramisu;6,50€;Fait maison`
               if (!j) return null
               return (
                 <div {...propsAnnonce(j.ton === "refus" ? "erreur" : "info")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: 4 }}>
-                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "#F59E0B", fontSize: 12, fontWeight: 600 }}>{j.ton === "ok" ? `✓ ${j.phrase}` : `${j.phrase}`}</span>
+                  <span style={{ color: j.ton === "ok" ? "var(--success)" : "var(--warning)", fontSize: 12, fontWeight: 600 }}>{j.ton === "ok" ? `✓ ${j.phrase}` : `${j.phrase}`}</span>
                   {j.tester && <a href={j.tester} target="_blank" rel="noopener noreferrer" style={{ color: G, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>Tester ↗</a>}
                 </div>
               )
@@ -1157,7 +1157,7 @@ Tiramisu;6,50€;Fait maison`
               const l = jugerLaLongueur(len)
               return (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}>
-                  <span style={{ color: l?.ton === "contrainte" ? "#F59E0B" : MUTED, fontSize: 12, fontWeight: l?.ton === "contrainte" ? 600 : 400 }}>{l?.phrase}</span>
+                  <span style={{ color: l?.ton === "contrainte" ? "var(--warning)" : MUTED, fontSize: 12, fontWeight: l?.ton === "contrainte" ? 600 : 400 }}>{l?.phrase}</span>
                   <span style={{ color: MUTED, fontSize: 12 }}>{len} car.</span>
                 </div>
               )
@@ -1461,7 +1461,7 @@ Tiramisu;6,50€;Fait maison`
                     <span style={{ fontSize: 11, color: MUTED }}>{hint}</span>
                     {/* Badge contraste */}
                     {(key === "text" || key === "muted") && (
-                      <span style={{ background: wcag==="AAA" ? "color-mix(in srgb, var(--success) 15%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 15%, transparent)" : "rgba(239,68,68,0.15)", border: `1px solid ${wcag==="AAA" ? "color-mix(in srgb, var(--success) 30%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 30%, transparent)" : "rgba(239,68,68,0.3)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "#EF4444" }}>
+                      <span style={{ background: wcag==="AAA" ? "color-mix(in srgb, var(--success) 15%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 15%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)", border: `1px solid ${wcag==="AAA" ? "color-mix(in srgb, var(--success) 30%, transparent)" : wcag==="AA" ? "color-mix(in srgb, var(--warning) 30%, transparent)" : "color-mix(in srgb, var(--danger) 30%, transparent)"}`, borderRadius: 6, padding: "1px 6px", fontSize: 11, fontWeight: 700, color: wcag==="AAA" ? "var(--success)" : wcag==="AA" ? "var(--warning)" : "var(--danger)" }}>
                         {wcag} {ratio.toFixed(1)}:1
                       </span>
                     )}

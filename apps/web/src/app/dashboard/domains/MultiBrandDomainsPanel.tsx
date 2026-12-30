@@ -47,7 +47,7 @@ const MUTED = "var(--muted)"
 
 function StatusBadge({ status, verified }: { status: string; verified: boolean }) {
   if (!verified) return (
-    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"rgba(249,115,22,0.1)", border:"1px solid rgba(249,115,22,0.25)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"#F97316", fontWeight:600 }}>
+    <span style={{ display:"inline-flex", alignItems:"center", gap:4, background:"color-mix(in srgb, var(--warning) 10%, transparent)", border:"1px solid color-mix(in srgb, var(--warning) 25%, transparent)", borderRadius:6, padding:"2px 8px", fontSize:11.5, color:"var(--warning)", fontWeight:600 }}>
       <Clock size={10}/> En attente
     </span>
   )

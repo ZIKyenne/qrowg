@@ -50,9 +50,9 @@ const STATUS: Record<CheckStatus, { color: string; bg: string; border: string; i
     label:  "Vérifié",
   },
   pending: {
-    color:  "#F97316",
-    bg:     "rgba(249,115,22,0.08)",
-    border: "rgba(249,115,22,0.2)",
+    color:  "var(--warning)",
+    bg:     "color-mix(in srgb, var(--warning) 8%, transparent)",
+    border: "color-mix(in srgb, var(--warning) 20%, transparent)",
     icon:   <Clock size={15}/>,
     label:  "En attente",
   },
@@ -139,11 +139,11 @@ export default function DnsChecker({ domain, onVerified }: Props) {
             </div>
           )}
           {/* Résumé global */}
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"12px 16px", background: result.allOk ? "color-mix(in srgb, var(--success) 6%, transparent)" : "rgba(249,115,22,0.06)", border:`1px solid ${result.allOk ? "color-mix(in srgb, var(--success) 20%, transparent)" : "rgba(249,115,22,0.2)"}`, borderRadius:11, marginBottom:12 }}>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"12px 16px", background: result.allOk ? "color-mix(in srgb, var(--success) 6%, transparent)" : "color-mix(in srgb, var(--warning) 6%, transparent)", border:`1px solid ${result.allOk ? "color-mix(in srgb, var(--success) 20%, transparent)" : "color-mix(in srgb, var(--warning) 20%, transparent)"}`, borderRadius:11, marginBottom:12 }}>
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
               {result.allOk
                 ? <CheckCircle size={18} color="var(--success)"/>
-                : <Clock size={18} color="#F97316"/>
+                : <Clock size={18} color="var(--warning)"/>
               }
               <div>
                 <p style={{ color:"var(--ink)", fontSize:13, fontWeight:700, margin:"0 0 2px" }}>

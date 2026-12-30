@@ -470,7 +470,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
 // ── Revue bloc par bloc ──────────────────────────────────────────────────────
 const STATE_META: Record<string, { label: string; color: string }> = {
   filled:     { label: "Rempli", color: "var(--success)" },
-  example:    { label: "Contenu d'exemple", color: "#F59E0B" },
+  example:    { label: "Contenu d'exemple", color: "var(--warning)" },
   decorative: { label: "Décoratif", color: "var(--muted)" },
   empty:      { label: "Vide", color: "var(--danger)" },
 }
@@ -504,8 +504,8 @@ function ReviewList({ review, decisions, onChange }: {
           return (
             <div key={r.index} style={{
               display: "flex", alignItems: "center", gap: 10, padding: "10px 12px",
-              background: d === "remove" ? "rgba(239,68,68,0.06)" : "rgba(255,255,255,0.035)",
-              border: `1px solid ${d === "remove" ? "rgba(239,68,68,0.22)" : "rgba(255,255,255,0.09)"}`,
+              background: d === "remove" ? "color-mix(in srgb, var(--danger) 6%, transparent)" : "rgba(255,255,255,0.035)",
+              border: `1px solid ${d === "remove" ? "color-mix(in srgb, var(--danger) 22%, transparent)" : "rgba(255,255,255,0.09)"}`,
               borderRadius: 11, opacity: d === "remove" ? 0.6 : 1,
             }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: meta.color, flexShrink: 0 }} />
@@ -531,12 +531,12 @@ function ReviewList({ review, decisions, onChange }: {
 function DecisionButton({ active, onClick, title, children, danger }: {
   active: boolean; onClick: () => void; title: string; children: React.ReactNode; danger?: boolean
 }) {
-  const c = danger ? "#EF4444" : "var(--accent)"
+  const c = danger ? "var(--danger)" : "var(--accent)"
   return (
     <button type="button" onClick={onClick} title={title} aria-pressed={active}
       style={{
         width: 30, height: 30, borderRadius: 8, cursor: "pointer", display: "grid", placeItems: "center",
-        background: active ? (danger ? "rgba(239,68,68,0.18)" : "color-mix(in srgb, var(--accent) 18%, transparent)") : "transparent",
+        background: active ? (danger ? "color-mix(in srgb, var(--danger) 18%, transparent)" : "color-mix(in srgb, var(--accent) 18%, transparent)") : "transparent",
         border: `1px solid ${active ? c : "rgba(255,255,255,0.12)"}`,
         color: active ? c : MUTED,
       }}>{children}</button>

@@ -816,7 +816,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
         {/* Nom */}
         <div style={{ marginBottom: 14 }}>
           <Reglage nom="Nom affiché sur la page" style={{ color: MUTED, fontSize: 11, display: "block", marginBottom: 5, fontWeight: 600 }}>{id => <input id={id} value={name} onChange={e => setName(e.target.value)} placeholder="Ex. : Le Comptoir" autoComplete="organization" style={inputStyle} autoFocus />}</Reglage>
-          {!nameValid && name.length > 0 && <p style={{ color: "#F87171", fontSize: 11, margin: "4px 0 0" }}>Le nom doit faire de 2 à 80 caractères.</p>}
+          {!nameValid && name.length > 0 && <p style={{ color: "var(--danger)", fontSize: 11, margin: "4px 0 0" }}>Le nom doit faire de 2 à 80 caractères.</p>}
         </div>
 
         {/* Adresse de la page (« slug ») — masquée sans compte : elle se choisit au moment de publier. */}
@@ -825,8 +825,8 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
           <div style={{ display: "flex", alignItems: "center", gap: 6, margin: "5px 0 0", minHeight: 16 }}>
             {slugStatus === "checking" && <span style={{ color: MUTED, fontSize: 11 }}>Vérification…</span>}
             {slugStatus === "available" && <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 600 }}>✓ Disponible</span>}
-            {slugStatus === "taken" && <span style={{ color: "#F87171", fontSize: 11, fontWeight: 600 }}>✗ Déjà pris</span>}
-            {slugStatus === "reserved" && <span style={{ color: "#F87171", fontSize: 11, fontWeight: 600 }}>✗ Adresse réservée</span>}
+            {slugStatus === "taken" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600 }}>✗ Déjà pris</span>}
+            {slugStatus === "reserved" && <span style={{ color: "var(--danger)", fontSize: 11, fontWeight: 600 }}>✗ Adresse réservée</span>}
             {slugStatus === "invalid" && <span style={{ color: "var(--warning)", fontSize: 11, fontWeight: 600 }}>2 à 60 caractères : minuscules, chiffres et tirets</span>}
           </div>
           <p style={{ color: MUTED, fontSize: 11, margin: "4px 0 0", fontFamily: "monospace" }}>qrowg.com/{slug || "..."}</p>
@@ -843,7 +843,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
             effet visible sur la page (parcours du 17 nov.). */}
 
         {/* Erreur */}
-        {error && <div {...propsAnnonce("erreur")} style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 9, padding: "9px 12px", color: "#F87171", fontSize: 12, marginBottom: 14 }}>{error}</div>}
+        {error && <div {...propsAnnonce("erreur")} style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 9, padding: "9px 12px", color: "var(--danger)", fontSize: 12, marginBottom: 14 }}>{error}</div>}
 
         {/* Apparence, APRÈS le nom (revue du 9 septembre : on nomme le projet, puis on
             choisit l'ambiance). Repliable : sur mobile, ces deux réglages enterraient le

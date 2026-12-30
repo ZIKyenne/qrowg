@@ -131,7 +131,7 @@ export function AlertesPublication({ blocks, theme, slug, titre, onVoir, onVoirT
   if (alertes.length === 0) return null
   return (
     <div role="status" style={{ marginBottom: 10, padding: "9px 12px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 9 }}>
-      <p style={{ display: "flex", alignItems: "center", gap: 6, color: "#F59E0B", fontSize: 12, fontWeight: 700, margin: "0 0 6px" }}>
+      <p style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--warning)", fontSize: 12, fontWeight: 700, margin: "0 0 6px" }}>
         <AlertTriangle size={13} aria-hidden="true" /> {alertes.length === 1 ? "1 point à vérifier avant de publier" : `${alertes.length} points à vérifier avant de publier`}
       </p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4 }}>

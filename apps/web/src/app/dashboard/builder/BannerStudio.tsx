@@ -525,7 +525,7 @@ function Field({ label, value, placeholder, max, onChange }: { label: string; va
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 5 }}>
         <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
-        {max && <span style={{ color: len > max ? "#EF4444" : MUTED, fontSize: 11.5, fontVariantNumeric: "tabular-nums" }}>{len}/{max}</span>}
+        {max && <span style={{ color: len > max ? "var(--danger)" : MUTED, fontSize: 11.5, fontVariantNumeric: "tabular-nums" }}>{len}/{max}</span>}
       </div>
       <input value={value || ""} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", color: TEXT, fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif", transition: "border-color .15s" }}
         onFocus={e => e.currentTarget.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"} onBlur={e => e.currentTarget.style.borderColor = "var(--line-strong)"} />

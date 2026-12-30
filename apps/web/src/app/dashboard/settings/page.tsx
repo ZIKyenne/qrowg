@@ -304,7 +304,7 @@ export default function SettingsPage() {
               <div>
                 <div style={{ display: "flex", gap: 4, marginBottom: 4 }}>
                   {[1,2,3,4].map(i => (
-                    <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= (newPwd.length >= 12 && /[A-Z]/.test(newPwd) && /[0-9]/.test(newPwd) ? 4 : newPwd.length >= 10 ? 3 : newPwd.length >= 8 ? 2 : 1) ? (newPwd.length >= 12 ? "var(--success)" : newPwd.length >= 10 ? G : newPwd.length >= 8 ? "#F97316" : "#EF4444") : "rgba(255,255,255,0.06)" }} />
+                    <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= (newPwd.length >= 12 && /[A-Z]/.test(newPwd) && /[0-9]/.test(newPwd) ? 4 : newPwd.length >= 10 ? 3 : newPwd.length >= 8 ? 2 : 1) ? (newPwd.length >= 12 ? "var(--success)" : newPwd.length >= 10 ? G : newPwd.length >= 8 ? "var(--warning)" : "var(--danger)") : "rgba(255,255,255,0.06)" }} />
                   ))}
                 </div>
                 <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{newPwd.length < LONGUEUR_MIN ? "Trop court" : newPwd.length < 10 ? "Acceptable" : newPwd.length < 12 ? "Bon" : "Excellent"}</p>
@@ -312,7 +312,7 @@ export default function SettingsPage() {
             )}
 
             {pwdError && (
-              <div {...propsAnnonce("erreur")} style={{ display: "flex", gap: 7, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+              <div {...propsAnnonce("erreur")} style={{ display: "flex", gap: 7, background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 8, padding: "9px 12px" }}>
                 <AlertTriangle size={14} color="var(--danger)" style={{ flexShrink: 0, marginTop: 1 }} />
                 <p style={{ color: "var(--danger)", fontSize: 12, margin: 0 }}>{pwdError}</p>
               </div>
@@ -395,7 +395,7 @@ export default function SettingsPage() {
               Téléchargez l&apos;ensemble de vos données ({phraseDeLExport()}) dans un fichier JSON lisible et réutilisable.
             </p>
             {exportError && (
-              <div style={{ display: "flex", gap: 7, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+              <div style={{ display: "flex", gap: 7, background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 8, padding: "9px 12px" }}>
                 <AlertTriangle size={14} color="var(--danger)" style={{ flexShrink: 0, marginTop: 1 }} />
                 <p style={{ color: "var(--danger)", fontSize: 12, margin: 0 }}>{exportError}</p>
               </div>
@@ -430,9 +430,9 @@ export default function SettingsPage() {
 
         {/* Danger zone — isolee en fin de page, davantage d'espace (#05).
             L'ancre #danger reste stable pour les liens externes. */}
-        <div id="danger" style={{ scrollMarginTop: 24, background: "rgba(239,68,68,0.05)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 14, overflow: "hidden", marginTop: 16 }}>
-          <div style={{ padding: "18px 24px", borderBottom: "1px solid rgba(239,68,68,0.1)", display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ color: "var(--danger)", background: "rgba(239,68,68,0.1)", borderRadius: 8, padding: 8 }}><AlertTriangle size={16} /></div>
+        <div id="danger" style={{ scrollMarginTop: 24, background: "color-mix(in srgb, var(--danger) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 14, overflow: "hidden", marginTop: 16 }}>
+          <div style={{ padding: "18px 24px", borderBottom: "1px solid color-mix(in srgb, var(--danger) 10%, transparent)", display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ color: "var(--danger)", background: "color-mix(in srgb, var(--danger) 10%, transparent)", borderRadius: 8, padding: 8 }}><AlertTriangle size={16} /></div>
             <div>
               <p style={{ color: "var(--danger)", fontSize: 15, fontWeight: 700, margin: 0 }}>Zone de danger</p>
               <p style={{ color: "var(--muted)", fontSize: 12, margin: 0 }}>Actions irréversibles</p>
@@ -466,12 +466,12 @@ export default function SettingsPage() {
             <div>
               <Reglage nom={<>Confirmez en tapant votre e-mail : <span style={{ color: "var(--danger)" }}>{profile?.email}</span></>} style={{ color: MUTED, fontSize: 12, display: "block", marginBottom: 5 }}>{id => <input id={id} value={deleteConfirm} onChange={e => setDeleteConfirm(e.target.value)}
                 placeholder={profile?.email || "vous@email.com"}
-                style={{ ...inputStyle, borderColor: deleteConfirm === profile?.email ? "rgba(239,68,68,0.4)" : "rgba(239,68,68,0.15)", background: "rgba(239,68,68,0.04)" }}
-                onFocus={e => e.target.style.borderColor = "rgba(239,68,68,0.5)"}
-                onBlur={e => e.target.style.borderColor = deleteConfirm === profile?.email ? "rgba(239,68,68,0.4)" : "rgba(239,68,68,0.15)"} />}</Reglage>
+                style={{ ...inputStyle, borderColor: deleteConfirm === profile?.email ? "color-mix(in srgb, var(--danger) 40%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)", background: "color-mix(in srgb, var(--danger) 4%, transparent)" }}
+                onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--danger) 50%, transparent)"}
+                onBlur={e => e.target.style.borderColor = deleteConfirm === profile?.email ? "color-mix(in srgb, var(--danger) 40%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)"} />}</Reglage>
             </div>
             {deleteError && (
-              <div {...propsAnnonce("erreur")} style={{ display: "flex", gap: 7, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "9px 12px" }}>
+              <div {...propsAnnonce("erreur")} style={{ display: "flex", gap: 7, background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 8, padding: "9px 12px" }}>
                 <AlertTriangle size={14} color="var(--danger)" style={{ flexShrink: 0, marginTop: 1 }} />
                 <p style={{ color: "var(--danger)", fontSize: 12, margin: 0 }}>{deleteError}</p>
               </div>
