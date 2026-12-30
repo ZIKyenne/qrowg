@@ -18,6 +18,7 @@ import { liensDuKit, type PageDeDemo } from "@/lib/kitDemarchage"
 import { PLANS } from "@/lib/plans"
 import { Select } from "@/components/ui/Input"
 import { useIsMobile } from "@/lib/useIsMobile"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 const A5 = { l: 148, h: 210 }
 const OR = "#B08A2E", NOIR = "#111111", GRIS = "#555555"
@@ -83,7 +84,7 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
   }, [impression])
 
   return (
-    <div style={{ maxWidth: 820, marginRight: "auto", padding: "16px 16px 120px" }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 120px" }}>
       <PageHeader title="Kit de démarchage"
         sub="La fiche A5 à laisser au comptoir : un QR vers une vraie carte, un QR pour créer la sienne avec votre code de parrainage." />
 

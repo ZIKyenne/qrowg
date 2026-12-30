@@ -20,6 +20,7 @@ import {
   Globe, Plus, Trash2, CheckCircle, Clock, AlertCircle,
   Copy, ExternalLink, Loader, ChevronDown, ChevronUp, X, RefreshCw, Star } from "lucide-react"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
+import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type DomainRecord = {
@@ -189,7 +190,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"var(--qd-gouttiere) var(--qd-gouttiere) 80px", fontFamily: "inherit" }}>
-      <div style={{ maxWidth:800, marginRight:"auto" }}>
+      <div style={{ maxWidth: largeurDuContenu("liste"), marginRight:"auto" }}>
 
         {/* Header */}
         <PageHeader title="Domaines" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr." />

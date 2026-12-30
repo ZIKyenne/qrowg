@@ -22,6 +22,7 @@ import { lectureDe } from "@/lib/lectureQuiSeSait"
 import { effetDe } from "@/lib/effetConfirme"
 import { LectureRatee } from "@/components/ui/LectureRatee"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
+import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 
 // Les trois interrupteurs de notification qui dépendent d'une tâche planifiée,
 // et le nom de cette tâche dans le journal.
@@ -247,7 +248,7 @@ export default function SettingsPage() {
 
   if (loading) return (
     <div style={{ minHeight: "100dvh", background: "transparent", padding: "var(--qd-gouttiere)", fontFamily: "inherit" }}>
-      <div style={{ maxWidth: 680, marginRight: "auto" }}>
+      <div style={{ maxWidth: largeurDuContenu("formulaire"), marginRight: "auto" }}>
         <div className="skeleton" style={{ width: 220, height: 34, marginBottom: 8 }} />
         <div className="skeleton" style={{ width: 280, height: 16, marginBottom: 28 }} />
         {[150, 220, 190, 130].map((h, i) => <div key={i} className="skeleton" style={{ height: h, borderRadius: 14, marginBottom: 20 }} />)}
@@ -261,7 +262,7 @@ export default function SettingsPage() {
 
       {/* Particules dorées en fond (comble le vide, comme la landing) */}
 
-      <div style={{ maxWidth: 680, marginRight: "auto", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: largeurDuContenu("formulaire"), marginRight: "auto", position: "relative", zIndex: 1 }}>
         <PageHeader title="Compte" gap={28} />
 
         {/* Compte */}

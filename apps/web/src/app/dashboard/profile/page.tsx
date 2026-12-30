@@ -45,6 +45,7 @@ import { LectureRatee } from "@/components/ui/LectureRatee"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { useFermetureModale } from "@/lib/useFermetureModale"
 import { verifierNom } from "@/lib/sousDomaine"
+import { largeurDuContenu, largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 // -- Constantes ---------------------------------------------------------------
 const G = "var(--accent)"
@@ -786,7 +787,7 @@ export default function ProfilePage() {
       {/* ====================== HERO — centre de contrôle ====================== */}
       <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 12px" }}>
         {/* 9 septembre : plus de halos flous animés derrière le héros — aplat --bg. */}
-        <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
+        <div style={{ maxWidth: largeurDuContenu("grille"), marginRight: "auto", position: "relative", zIndex: 1 }}>
 
           {/* Ligne 1 : avatar + identite compacte (avatar aligne en haut, pas de vide) */}
           <div className="hero-in" style={{ display: "flex", alignItems: "flex-start", gap: 13, marginBottom: 12 }}>
@@ -836,7 +837,7 @@ export default function ProfilePage() {
       </div>
 
       {/* -- Onglets profil ------------------------------------------------------ */}
-      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: 1100, marginRight: "auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
+      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
         {([
           ["identite", "Identité", User],
           ["abonnement", "Consommation et API", TrendingUp],
@@ -861,7 +862,7 @@ export default function ProfilePage() {
           quand la carte proposait déjà « Ajouter une photo ». */}
 
       {/* -- Corps en 2 colonnes ------------------------------------------------ */}
-      <div className="dash-pad" style={{ maxWidth: 1100, marginRight: "auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <div className="dash-pad" style={{ maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
 
         {/* == COLONNE GAUCHE ================================================== */}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

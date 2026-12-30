@@ -43,6 +43,7 @@ import { attente } from "@/lib/reponseAttendue"
 import { lireDe } from "@/lib/lectureQuiSeSait"
 import { LectureRatee } from "@/components/ui/LectureRatee"
 import { ecrireJson, lireJson } from "@/lib/memoireDuNavigateur"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 const G = "var(--accent)"
 const MUTED = "var(--muted)"
@@ -461,7 +462,7 @@ export default function QrLinkPage() {
   )
 
   return (
-    <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: 1000, marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) calc(40px + env(safe-area-inset-bottom))" }}>
+    <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) calc(40px + env(safe-area-inset-bottom))" }}>
       <AbonnementActive />
       <PageHeader back={retour ?? undefined} title="QR vers un lien" gap={18}
         sub="Vers un lien, votre Wi-Fi, un contact ou un numéro. Illimités et gratuits." />

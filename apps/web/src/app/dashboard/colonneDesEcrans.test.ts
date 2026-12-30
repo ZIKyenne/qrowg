@@ -15,6 +15,7 @@
 import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
+import { LARGEUR_DES_ECRANS } from "@/lib/largeurDesEcrans"
 
 const ICI = __dirname
 // Ce qui dessine le rendu d'un commerçant, un imprimé ou un parcours plein écran.
@@ -51,6 +52,28 @@ describe("colonne des écrans", () => {
     const src = fs.readFileSync(path.join(ICI, "../../components/ui/PageHeader.tsx"), "utf8")
     expect(src).not.toContain("variante")
     expect(fs.readFileSync(path.join(ICI, "../globals.css"), "utf8")).not.toContain(".ui-page-header--sobre")
+  })
+  // v1384 : seize largeurs → trois genres (formulaire, liste, grille) + l'atelier.
+  // Une colonne ancrée prend sa largeur de lib/largeurDesEcrans.ts, jamais un nombre.
+  it("aucune colonne ancrée ne porte une largeur en chiffres", () => {
+    const fautes: string[] = []
+    for (const f of tous) {
+      fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => {
+        const m = l.match(/maxWidth: ?(\d+)[^}]*marginRight: ?"auto"|marginRight: ?"auto"[^}]*maxWidth: ?(\d+)/)
+        if (m && Number(m[1] ?? m[2]) >= 500) fautes.push(`${path.relative(ICI, f)}:${i + 1}`)
+      })
+    }
+    expect(fautes).toEqual([])
+  })
+  it("l'accueil suit la largeur « grille », ancré à gauche", () => {
+    const css = fs.readFileSync(path.join(ICI, "../globals.css"), "utf8")
+    const regle = css.match(/\.qd-page \{[^}]*\}/)?.[0] ?? ""
+    expect(regle).toContain(`calc(${LARGEUR_DES_ECRANS.grille}px + 2 * var(--qd-gouttiere))`)
+    expect(regle).toContain("margin: 0 auto 0 0")
+  })
+  it("contre-épreuve : la garde des largeurs voit un nombre", () => {
+    expect(/maxWidth: ?(\d+)[^}]*marginRight: ?"auto"/.test(`<div style={{ maxWidth: 900, marginRight: "auto" }}>`)).toBe(true)
+    expect(/maxWidth: ?(\d+)[^}]*marginRight: ?"auto"/.test(`<div style={{ maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto" }}>`)).toBe(false)
   })
   it("contre-épreuve : le garde voit les écrans du menu", () => {
     const noms = ecrans.map(f => path.relative(ICI, f).replace(/\\/g, "/"))

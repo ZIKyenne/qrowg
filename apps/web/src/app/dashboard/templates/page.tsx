@@ -38,6 +38,7 @@ import { attente } from "@/lib/reponseAttendue"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MobileSheet } from "@/components/mobile/MobileSheet"
 import { MODELES_DE_GALERIE, modeleDeGalerie } from "./registreDesModeles"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 // Les modèles de la galerie viennent d'UN registre (vague 4, point 5, lot 1) :
 // métadonnées, thème et blocs ensemble — plus d'assemblage ici, plus de thème
@@ -78,7 +79,7 @@ const planConfig = (plan: string) => { const p = getPlan(plan); return { label: 
 // (1080 pour l'en-tête, 1280 pour la grille) avec deux paddings : les chips
 // commençaient 4 px à droite de la première carte, et la barre de recherche était
 // centrée sous un titre aligné à gauche. Une seule colonne, un seul padding.
-const LARGEUR_COLONNE = 1240
+const LARGEUR_COLONNE = largeurAvecGouttiere("grille")
 // Les premières cartes dessinent leur miniature sans attendre : ce sont celles
 // qu'on voit avant de défiler. Les suivantes attendent l'observateur — quarante-
 // huit pages rendues d'un coup, ce serait la page la plus lourde du produit.

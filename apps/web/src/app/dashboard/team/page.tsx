@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button"
 import { erreurLisible, MessageUtilisateur } from "@/lib/erreurLisible"
 import { messageDeRoute } from "@/lib/messageDeRoute"
 import { etatInvitation, phraseInvitation, phraseSiegesMorts, COULEUR_ETAT } from "@/lib/invitationsEquipe"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 type Role = "owner" | "admin" | "editor" | "viewer"
 type Member = { id: string; user_id: string; role: Role; joined_at: string; profiles?: { email?: string; full_name?: string } }
@@ -151,7 +152,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
   const quiStyle: React.CSSProperties = { flex: "1 1 180px", minWidth: 0, overflowWrap: "anywhere" }
 
   return (
-    <div style={{ maxWidth: 760, marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) clamp(20px,4vw,40px)", fontFamily: "inherit" }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("formulaire"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) clamp(20px,4vw,40px)", fontFamily: "inherit" }}>
       <PageHeader title="Équipe" gap={28}
         sub={<>Un <strong style={{ color: "var(--ink)" }}>éditeur</strong> modifie vos pages et vos QR ; un <strong style={{ color: "var(--ink)" }}>administrateur</strong> peut aussi inviter ou retirer des membres.</>} />
 

@@ -20,6 +20,7 @@ import { importerCarte } from "../actions"
 import { limite } from "@/lib/limitesDeSaisie"
 import { typoFr } from "@/lib/typographieFr"
 import { prixAffiche } from "@/lib/prixAffiche"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 const MUTED = "var(--muted)"
 const EXEMPLE = `COCKTAILS
@@ -58,7 +59,7 @@ export default function ColleClient({ page, importer = importerCarte }: { page: 
   }
 
   return (
-    <div style={{ maxWidth: 720, marginRight: "auto", padding: "16px 16px 140px" }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("formulaire"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 140px" }}>
       <PageHeader back={{ href: retour, label: "Ma carte" }} title="Importer une carte"
         sub="Copiez le texte de votre carte — un PDF, un document, votre site — et collez-le ici. QRowg reconnaît les sections, les produits et les prix." />
 

@@ -23,7 +23,9 @@ vous le dira. La colonne « Garde » donne le fichier à lire en cas d'échec.
 | Règle | Garde |
 |---|---|
 | Le titre passe par `PageHeader` (`components/ui/PageHeader`) : une seule forme, 24 px, calée en haut (le titre est au même endroit avec ou sans sous-titre). Il n'y a pas de variante. | `app/dashboard/colonneDesEcrans.test.ts` |
-| La colonne s'ancre à gauche : `maxWidth: N, marginRight: "auto"`, **jamais** `margin: "0 auto"`. Le titre tombe alors sous le fil d'Ariane (240 × 100 px au bureau, 16 × 80 px au téléphone). | idem |
+| La colonne s'ancre à gauche : `maxWidth: …, marginRight: "auto"`, **jamais** `margin: "0 auto"`. Le titre tombe alors sous le fil d'Ariane (240 × 100 px au bureau, 16 × 80 px au téléphone). | idem |
+| La largeur se choisit par **genre**, jamais en chiffres (`lib/largeurDesEcrans.ts`) : `formulaire` (680 : on remplit des champs — Compte, Équipe), `liste` (880 : on lit des lignes — Messages, Redirections, Domaines), `grille` (1120 : on parcourt des cartes ou des graphiques — Pages, Médias, Statistiques, Studio, accueil), `atelier` (1320 : plan de travail plein écran). `largeurAvecGouttiere(genre)` si la colonne porte elle-même la gouttière, `largeurDuContenu(genre)` si un parent la porte : deux écrans du même genre ont alors le même bord droit. | `colonneDesEcrans.test.ts` (v1384) |
+| Le bouton d’action de l’en-tête mesure 44 px (le plancher du pouce), quelle que soit sa famille (règle CSS `.ui-page-header__actions`). Ne pas lui donner de hauteur en ligne. | mesure |
 | Marges : `var(--qd-gouttiere)` en haut et sur les côtés. Jamais de valeur en pixels. | idem (mesure) |
 | La police est héritée (Inter). Pas de `fontFamily: "DM Sans"`. | idem |
 | Un écran du menu n'a pas de lien retour en accès direct. Le retour n'existe que si l'on vient d'un autre écran (voir `lib/retourDeQrLien.ts`). | revue |

@@ -7,6 +7,7 @@ import { LIBELLE_USAGE } from "@/lib/studio/preferences"
 import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
 import { pourcentage } from "@/lib/chiffresLisibles"
 import { dateLisible } from "@/lib/jourDuCommerce"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 const MUTED = "var(--muted)"
 const LIBELLE_SUPPORT: Record<string, string> = { story: "story", post: "post", rappel: "rappel", a4: "affiche A4", affiche: "affiche" }
@@ -64,7 +65,7 @@ function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
 export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours; semaines?: SemaineDuParcours[] }) | "absente" | "erreur" | null }) {
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
-    <div style={{ maxWidth: 960, marginRight: "auto", padding: "24px 16px 48px" }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px" }}>
       <PageHeader title="Pilotage"
         sub="L'entonnoir mesuré depuis la base : des succès enregistrés, pas des clics." />
       {erreur || !pilotage ? (

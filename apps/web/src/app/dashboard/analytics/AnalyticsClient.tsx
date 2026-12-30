@@ -31,6 +31,7 @@ import { nombreFr, evolution as evolutionChiffree } from "@/lib/chiffresLisibles
 import { heureDuCommerce, mentionFuseauDesStats } from "@/lib/jourDuCommerce"
 import { phraseTranche } from "@/lib/lectureOrdonnee"
 import { useHauteurReservee } from "@/lib/hauteurReservee"
+import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 
 type Profile = { total_scans: number; plan: string; email?: string; full_name?: string } | null
 type Page = { id: string; title: string; slug: string; total_views: number; status: string }
@@ -267,7 +268,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         }
       `}</style>
       {/* Header */}
-      <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: largeurDuContenu("grille"), marginRight: "auto", position: "relative", zIndex: 1 }}>
         <PageHeader gap={14}
           title="Statistiques"
           sub={<>{libellePeriode(period)} · {live.last ? `dernière activité ${formatAgo(live.last.t)}` : "aucune activité pour l'instant"}</>}

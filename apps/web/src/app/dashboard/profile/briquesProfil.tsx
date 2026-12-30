@@ -6,6 +6,7 @@
 import { SettingsSection, champStyle, etiquetteStyle } from "@/components/ui/SettingsSection"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { dateLisible } from "@/lib/jourDuCommerce"
+import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 
 const G     = "var(--accent)"
 const MUTED = "var(--muted)"
@@ -70,7 +71,7 @@ export function formatDate(iso: string) {
 export function SqueletteProfil() {
   return (
     <div style={{ minHeight: "100vh", background: "transparent", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px", fontFamily: "inherit" }}>
-      <div style={{ maxWidth: 1100, marginRight: "auto" }}>
+      <div style={{ maxWidth: largeurDuContenu("grille"), marginRight: "auto" }}>
         {/* Bandeau profil */}
         <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 28 }}>
           <div className="skeleton" style={{ width: 92, height: 92, borderRadius: "50%", flexShrink: 0 }} />

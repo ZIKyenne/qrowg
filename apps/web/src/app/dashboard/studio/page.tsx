@@ -32,6 +32,7 @@ import { roleSur } from "./ecriture"
 import { roleAtLeast } from "@/lib/team"
 import { bilanDeLEssai, lireLEssai, phraseDuDecompte } from "@/lib/studio/essai"
 import { nonSuivie } from "@/lib/studio/miseDeCote"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 // UNE DURÉE DÉCLARÉE (v608). Les actions serveur héritent de la durée de LEUR page : « Préparer depuis ma page »
 // part d'ici et rend jusqu'à une vingtaine de fichiers ; sans durée déclarée, c'est le réglage par défaut de
@@ -47,7 +48,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const e = await espaceStudio()
   if (!e) redirect("/auth/login?redirect=/dashboard/studio")
 
-  if (!e.acces) return <div style={{ padding: "var(--qd-gouttiere)", maxWidth: 1180, marginRight: "auto" }}><StudioAccueil demo /></div>
+  if (!e.acces) return <div style={{ padding: "var(--qd-gouttiere)", maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto" }}><StudioAccueil demo /></div>
 
   const proprio = e.proprietaire
   // K3 : où en est l'essai (rien à la formule).
@@ -140,7 +141,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur, origine: t.origine ?? undefined }))
 
   return (
-    <div style={{ padding: "var(--qd-gouttiere)", maxWidth: 1180, marginRight: "auto" }}>
+    <div style={{ padding: "var(--qd-gouttiere)", maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto" }}>
       <StudioAccueil
         peutSupprimer={roleAtLeast(role, "admin")}
         creations={creations}

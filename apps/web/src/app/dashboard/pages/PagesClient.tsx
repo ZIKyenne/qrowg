@@ -20,6 +20,7 @@ import { useToast } from "@/components/Toast"
 import { useConfirm } from "@/components/ui/Confirm"
 import { phraseVues } from "@/lib/comptesDuTableauDeBord"
 import { useIsMobile } from "@/lib/useIsMobile"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 /** Ce qu'un client voit en scannant le QR de cette page (lib/destinationDuQr). */
 type AvisDeLaLigne = { urgence: "aucune" | "a_savoir" | "urgent"; titre: string; detail: string }
@@ -89,7 +90,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
   }
 
   return (
-    <div style={{ maxWidth: 1080, marginRight: "auto", padding: `var(--qd-gouttiere) var(--qd-gouttiere) ${isMobile ? 130 : 48}px` }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("grille"), marginRight: "auto", padding: `var(--qd-gouttiere) var(--qd-gouttiere) ${isMobile ? 130 : 48}px` }}>
       <PageHeader title="Mes pages"
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
         // 30 déc. : sans page, l'écran vide porte déjà « Créer ma première page » — deux

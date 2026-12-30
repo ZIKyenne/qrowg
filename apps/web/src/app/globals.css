@@ -1254,8 +1254,10 @@ img, video, canvas { max-width: 100%; }
    Écrite ICI et pas dans chaque écran : c'est elle qui fait que le titre du
    contenu commence sur la même verticale que le fil de l'en-tête. */
 .qd-page {
-  max-width: 1280px;
-  margin: 0 auto;
+  /* v1384 : largeur « grille » de lib/largeurDesEcrans.ts (1120 + gouttières), ancrée à
+     gauche comme les autres écrans ; centrée, elle décalait le titre au-delà de 1490 px. */
+  max-width: calc(1120px + 2 * var(--qd-gouttiere));
+  margin: 0 auto 0 0;
   padding: var(--qd-gouttiere) var(--qd-gouttiere) 64px;
   display: flex;
   flex-direction: column;
@@ -1712,6 +1714,13 @@ img, video, canvas { max-width: 100%; }
    reflet posé sur l'or, le relief interne et le halo au survol. La couleur, la
    graisse et les micro-animations d'icône restent celles de la famille. */
 .qd-btn { border-radius: 9px; min-height: 44px; text-decoration: none; }
+/* v1384 — Le bouton d'action d'un en-tête de page a UNE hauteur : 44 px, celle de
+   l'accueil (.qd-btn) et du plancher du pouce. 38 (Médias, doré --sm) et 35
+   (Messages, neutre --sm) se côtoyaient d'un onglet à l'autre, à la même place. */
+.ui-page-header__actions > a, .ui-page-header__actions > button, .ui-page-header__actions > label,
+.ui-page-header__actions > div > label {
+  min-height: 44px; box-sizing: border-box; font-size: 14px;
+}
 .da-btn-primary.qd-btn { box-shadow: none; }
 .da-btn-primary.qd-btn::before { display: none; }
 .da-btn-primary.qd-btn:hover { transform: translateY(-1px); box-shadow: none; }

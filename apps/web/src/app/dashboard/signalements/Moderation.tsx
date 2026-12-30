@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader"
 import { effetDe, refusDuServeur } from "@/lib/effetConfirme"
 import { propsAnnonce } from "@/lib/annonceAuLecteur"
 import { MOTIFS, estUrgent, type Motif } from "@/lib/signalement"
+import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
 
 type Ligne = { id: string; cible: "page" | "qr"; reference: string; motif: Motif; details: string | null; contact: string | null; statut: "nouveau" | "suspendu" | "classe"; cree_le: string }
 const STATUT = { nouveau: "À traiter", suspendu: "Suspendu", classe: "Classé" } as const
@@ -33,7 +34,7 @@ export default function Moderation() {
   }
 
   return (
-    <div style={{ maxWidth: 860, marginRight: "auto", padding: "var(--qd-gouttiere)" }}>
+    <div style={{ maxWidth: largeurAvecGouttiere("liste"), marginRight: "auto", padding: "var(--qd-gouttiere)" }}>
       <PageHeader title="Signalements" sub="Suspendre : la page ou le QR ne s'affiche plus et ne redirige plus, pour tout le monde. Ouvrez les adresses avec prudence." />
       {refus && <p {...propsAnnonce("erreur")} style={{ color: "var(--danger)", margin: "0 0 16px" }}>{refus}</p>}
       {lignes === null && !refus && <p {...propsAnnonce("info")}>Chargement…</p>}

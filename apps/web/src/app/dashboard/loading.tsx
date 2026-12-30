@@ -1,3 +1,4 @@
+import { largeurDuContenu } from "@/lib/largeurDesEcrans"
 // Fallback Suspense partage de tout le segment /dashboard (audit §17).
 // S'affiche dans la zone de contenu (la nav du layout reste) pendant que la
 // page serveur attend ses donnees -> skeleton coherent au lieu d'un ecran
@@ -6,8 +7,8 @@
 export default function DashboardLoading() {
   const card = (h: number): React.CSSProperties => ({ height: h, borderRadius: 16 })
   return (
-    <div style={{ minHeight: "100dvh", padding: "clamp(18px, 4vw, 30px) clamp(16px, 4vw, 28px) 48px", fontFamily: "inherit" }}>
-      <div style={{ maxWidth: 1080, marginRight: "auto" }}>
+    <div style={{ minHeight: "100dvh", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px", fontFamily: "inherit" }}>
+      <div style={{ maxWidth: largeurDuContenu("grille"), marginRight: "auto" }}>
         {/* En-tete : titre + sous-titre + action */}
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 14, flexWrap: "wrap", marginBottom: 24 }}>
           <div style={{ flex: 1, minWidth: 200 }}>
