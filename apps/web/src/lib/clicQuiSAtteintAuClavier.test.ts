@@ -94,7 +94,8 @@ const TRANSMET: Record<string, string> = {
  * carte (`carteCliquable`), l'action un vrai `<button>` à côté.
  */
 const DANS_UN_BOUTON: Record<string, string> = {
-  "app/dashboard/templates/page.tsx": "la croix qui vide les filtres, dans le bouton « Filtrer »",
+  // v1286 (30 déc.) : la croix des filtres de la galerie a quitté le bouton
+  // « Filtrer » — « Effacer les filtres », juste dessous, fait déjà ce geste.
 }
 
 /**
@@ -227,10 +228,12 @@ describe("garde de classe : plus rien ne se clique sans s'atteindre", () => {
     expect(lire("components/SmartImage.tsx")).toContain("onClick={onClick}")
   })
 
-  it("l'action encore coincée dans un bouton est nommée, et il n'en reste qu'une", () => {
-    expect(Object.keys(DANS_UN_BOUTON).sort()).toEqual([
-      "app/dashboard/templates/page.tsx",
-    ])
+  it("plus aucune action n'est coincée dans un bouton", () => {
+    expect(Object.keys(DANS_UN_BOUTON)).toEqual([])
+    // La dernière (galerie de modèles) est sortie en v1286 et n'y retourne pas.
+    const g = lire("app/dashboard/templates/page.tsx")
+    expect(g).not.toMatch(/<span onClick=\{\(?e\)? => \{ ?e\.stopPropagation\(\)/)
+    expect(g).toContain("Effacer les filtres")
     for (const f of Object.keys(DANS_UN_BOUTON)) {
       expect(lire(f), `${f} : l'action est toujours là, et toujours dans le bouton`)
         .toMatch(/<span onClick=\{\(?e\)? => \{ ?e\.stopPropagation\(\)/)

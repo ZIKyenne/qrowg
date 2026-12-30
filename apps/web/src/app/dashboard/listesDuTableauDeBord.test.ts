@@ -49,7 +49,10 @@ describe("Équipe, Profil, Paramètres", () => {
     // 30 déc. : la jauge de l'en-tête est partie (doublon) ; la consommation se lit dans
     // l'onglet « Abonnement et API », par ConsommationDuPlan (gardé par consommationDuPlan.test).
     expect(p).toContain("<ConsommationDuPlan plan={currentPlan} qrActifs={activeQR}")
-    expect(p).toContain('title="Identité"')
+    // 30 déc. (v1286) : l'accent se vérifie sur l'onglet ; la carte dessous s'appelle
+    // « Photo et nom » pour ne plus répéter le titre de l'onglet.
+    expect(p).toContain('["identite", "Identité", User]')
+    expect(p).toContain('title="Photo et nom"')
     expect(p).not.toContain("-- max 5 Mo --")
     // La jauge du plan compte des QR de page ACTIFS (`qr_codes`, cf. lib/quota) :
     // « Pages publiées » y affichait 13 pendant que le tableau de bord annonçait

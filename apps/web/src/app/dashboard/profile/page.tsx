@@ -894,7 +894,7 @@ export default function ProfilePage() {
 
           {/* 1. IDENTITE */}
           {ptab === "identite" && (
-          <SectionCard title="Identité" icon={Settings} color={G}
+          <SectionCard title="Photo et nom" icon={User} color={G}
             >
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 

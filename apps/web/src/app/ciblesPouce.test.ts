@@ -110,7 +110,8 @@ describe("tout ce qui se tape au pouce fait au moins 44 px", () => {
     expect(src).toContain("height: isMobile ? 150 : 190")
     expect(src).toContain('{!isMobile && <button type="button" onClick={() => setPreview(template.id)}')
     expect(src.match(/minHeight: isMobile \? 44 : undefined/g)?.length ?? 0).toBe(2)  // Utiliser (libre + verrouillé)
-    expect(src).toContain("gap: 9, minHeight: 44")                                    // Filtrer
+    // Filtrer : depuis v1286 c'est un <Button size="md">, dont .ui-btn--md fait 46 px.
+    expect(src).toMatch(/<Button variant="secondary" size="md" aria-pressed=\{hasFilters\}/)
   })
 
   it("la barre du haut de l'éditeur se tape au pouce sur téléphone", () => {

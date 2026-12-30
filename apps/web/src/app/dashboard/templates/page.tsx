@@ -374,18 +374,17 @@ export default function TemplatesPage() {
             </div>
           </div>
           {/* ── Mobile : un seul bouton Filtrer (ouvre le bottom sheet) ────── */}
-          <div className="tpl-filtres-tel" style={{ justifyContent: "flex-start", marginBottom: 14 }}>
-            <button type="button" onClick={() => setFiltersOpen(true)}
-              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 9, minHeight: 44, padding: "0 20px", borderRadius: 20, cursor: "pointer", fontSize: 13, fontWeight: 700,
-                background: hasFilters ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "rgba(255,255,255,0.04)",
-                border: "1px solid " + (hasFilters ? "color-mix(in srgb, var(--accent) 35%, transparent)" : "rgba(255,255,255,0.1)"),
-                color: hasFilters ? "var(--accent)" : "#F5F0E8" }}>
-              <SlidersHorizontal size={15} />
+          <div className="tpl-filtres-tel" style={{ justifyContent: "flex-start", alignItems: "center", gap: 6, marginBottom: 14 }}>
+            {/* Neutre (v1286) : un filtre actif se lit au libellé et à l'état pressé
+                (.ui-btn.da-btn-ghost[aria-pressed]), pas à l'or. Plus de croix collée au bouton
+                (elle était un span dans le bouton, puis doublait « Effacer les filtres »
+                affiché juste dessous) : un seul moyen d'effacer. */}
+            <Button variant="secondary" size="md" aria-pressed={hasFilters} onClick={() => setFiltersOpen(true)}
+              leftIcon={<SlidersHorizontal size={15} />}>
               {hasFilters
-                ? <>{[activeCat && activeCat.id !== "Tous" ? activeCat.label : null, activePlan !== "all" ? PLAN_CLEAN_LABEL[activePlan] : null].filter(Boolean).join(" · ")}</>
+                ? [activeCat && activeCat.id !== "Tous" ? activeCat.label : null, activePlan !== "all" ? PLAN_CLEAN_LABEL[activePlan] : null].filter(Boolean).join(" · ")
                 : "Filtrer"}
-              {hasFilters && <span onClick={(e) => { e.stopPropagation(); setActiveMetier("Tous"); setActivePlan("all") }} style={{ display: "inline-flex", marginLeft: 2 }}><X size={14} /></span>}
-            </button>
+            </Button>
           </div>
       </div>
 
@@ -403,7 +402,7 @@ export default function TemplatesPage() {
           <div style={{ padding: "0 18px 16px" }}>
             {hasFilters && (
               <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
-                <button type="button" onClick={() => { setActiveMetier("Tous"); setActivePlan("all") }} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: "var(--accent)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Réinitialiser</button>
+                <button type="button" onClick={() => { setActiveMetier("Tous"); setActivePlan("all") }} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 3, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Réinitialiser</button>
               </div>
             )}
 
