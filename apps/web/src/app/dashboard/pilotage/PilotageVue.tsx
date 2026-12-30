@@ -8,6 +8,7 @@ import type { SemaineDuParcours } from "@/lib/studio/entonnoir"
 import { pourcentage } from "@/lib/chiffresLisibles"
 import { dateLisible } from "@/lib/jourDuCommerce"
 import { largeurAvecGouttiere } from "@/lib/largeurDesEcrans"
+import { typoFr } from "@/lib/typographieFr"
 
 const MUTED = "var(--muted)"
 const LIBELLE_SUPPORT: Record<string, string> = { story: "story", post: "post", rappel: "rappel", a4: "affiche A4", affiche: "affiche" }
@@ -74,23 +75,23 @@ export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pi
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <section className="qd-carte" aria-labelledby="t-activation" style={{ overflowX: "auto" }}>
             <h2 id="t-activation" style={{ fontSize: 16, margin: "16px 16px 4px", color: "var(--ink)" }}>Activation · comptes créés sur {pilotage.fenetreJours} jours</h2>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 520 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead><tr style={{ color: MUTED }}>
                 <th scope="col" style={cellule}>Étape</th><th scope="col" style={cellule}>Comptes</th>
-                <th scope="col" style={cellule}>Passage (payant : sur comptes créés)</th><th scope="col" style={cellule}>Délai médian</th>
+                <th scope="col" style={cellule}>Passage</th><th scope="col" style={cellule}>Délai</th>
               </tr></thead>
               <tbody>
                 {pilotage.etapes.map(e => (
                   <tr key={e.cle}>
                     <th scope="row" style={{ ...cellule, fontWeight: 600, color: "var(--ink)" }}>{e.libelle}</th>
                     <td style={{ ...cellule, fontVariantNumeric: "tabular-nums" }}>{e.nombre}</td>
-                    <td style={{ ...cellule, color: MUTED }}>{e.surPrecedente === null ? "—" : e.taux === null ? e.surPrecedente : `${e.taux} % (${e.surPrecedente})`}</td>
-                    <td style={{ ...cellule, color: MUTED }}>{e.delaiMedianJours === null ? "—" : `${String(e.delaiMedianJours).replace(".", ",")} j après inscription`}</td>
+                    <td style={{ ...cellule, color: MUTED }}>{e.surPrecedente === null ? "—" : e.taux === null ? e.surPrecedente : <>{e.taux}{"\u202f"}%<span style={{ display: "block", fontSize: 12, whiteSpace: "nowrap" }}>{e.surPrecedente}</span></>}</td>
+                    <td style={{ ...cellule, color: MUTED }}>{e.delaiMedianJours === null ? "—" : `${String(e.delaiMedianJours).replace(".", ",")} j`}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p style={{ color: MUTED, fontSize: 13, margin: "10px 16px 16px" }}>Sous 10 comptes à l&apos;étape précédente, le passage s&apos;écrit « n sur m » : un pourcentage n&apos;y voudrait rien dire.</p>
+            <p style={{ color: MUTED, fontSize: 13, margin: "10px 16px 16px", lineHeight: 1.5 }}>{typoFr("Passage : part des comptes de l'étape précédente (pour l'abonnement : part des comptes créés) ; « n sur m » sous 10 comptes. Délai : médiane, en jours après l'inscription.")}</p>
           </section>
 
           {pilotage.demarchage && (
