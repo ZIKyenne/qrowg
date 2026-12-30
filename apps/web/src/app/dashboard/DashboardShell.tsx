@@ -118,7 +118,7 @@ const ECRANS_SANS_MENU: { prefixe: string; label: string }[] = [
 // ce menu : « je veux faire quoi ? ». L'ordre suit le trajet réel : je fais ma
 // page → j'obtiens son QR → je l'imprime.
 const CREATE_ACTIONS = [
-  { href: "/dashboard/onboarding", icon: FilePlus, label: "Créer ma page", sub: "Guidé en quelques questions — le plus simple" },
+  { href: "/dashboard/onboarding", icon: FilePlus, label: "Créer ma page", sub: "Guidée, en quelques questions" },
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} modèles par métier, à personnaliser` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone, fiche contact" },
   { href: "/dashboard/print-studio", icon: Printer, label: "Un support à imprimer", sub: "Autocollant de table, chevalet, affiche" },
@@ -132,7 +132,7 @@ const CREATE_ACTIONS = [
 const ACTION_STUDIO = { href: "/dashboard/studio?onglet=creer", icon: Megaphone, label: "Une annonce (Studio)", sub: "Soirée, plat du jour, nouveauté — visuels prêts à publier" }
 
 const GUEST_CREATE_ACTIONS = [
-  { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `Le plus rapide — ${MODELES_TOTAL} modèles par métier` },
+  { href: "/dashboard/templates", icon: LayoutTemplate, label: "Partir d'un modèle", sub: `${MODELES_TOTAL} modèles par métier, à personnaliser` },
   { href: "/dashboard/qr-link", icon: Link2, label: "QR vers un lien", sub: "Site web, Wi-Fi, téléphone — sans compte" },
 ]
 
