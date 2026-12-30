@@ -107,8 +107,8 @@ export function CommandPalette({ open, onClose, commands, blockDefs, onInsertBlo
       style={{
         display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left",
         padding: "9px 12px", borderRadius: 10, border: "1px solid transparent", cursor: "pointer",
-        background: i === active ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "transparent",
-        borderColor: i === active ? "color-mix(in srgb, var(--accent) 30%, transparent)" : "transparent",
+        background: i === active ? "var(--surface-2)" : "transparent",
+        borderColor: i === active ? "var(--line-strong)" : "transparent",
         color: "var(--ink)", fontSize: 13.5,
       }}
     >

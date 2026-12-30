@@ -111,9 +111,9 @@ export function BlockLibrary(props: BlockLibraryProps) {
         style={{
           flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap",
           minHeight: mobile ? 44 : 30, padding: mobile ? "0 13px" : "0 11px", borderRadius: 9,
-          background: on ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "rgba(255,255,255,0.03)",
-          border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.07)"}`,
-          color: on ? "var(--accent)" : MUTED, fontSize: mobile ? 13 : 11.5, fontWeight: on ? 700 : 500, cursor: "pointer",
+          background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)",
+          border: `1px solid ${on ? "var(--line-strong)" : "rgba(255,255,255,0.07)"}`,
+          color: on ? "var(--ink)" : MUTED, fontSize: mobile ? 13 : 11.5, fontWeight: on ? 700 : 500, cursor: "pointer",
         }}>
         {label}{typeof count === "number" && <span style={{ opacity: 0.7 }}>{count}</span>}
       </button>

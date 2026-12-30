@@ -179,7 +179,7 @@ export function BlockSettingsPanel(props: BlockSettingsPanelProps) {
           return (
             <button key={s.id} type="button" role="tab" aria-selected={on} data-section={s.id}
               onClick={() => setSection(s.id)}
-              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: mobile ? 44 : 28, padding: mobile ? "0 13px" : "0 11px", borderRadius: 9, background: on ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.07)"}`, color: on ? "var(--accent)" : MUTED, fontSize: mobile ? 13 : 11.5, fontWeight: on ? 700 : 500, cursor: "pointer" }}>
+              style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: mobile ? 44 : 28, padding: mobile ? "0 13px" : "0 11px", borderRadius: 9, background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", border: `1px solid ${on ? "var(--line-strong)" : "rgba(255,255,255,0.07)"}`, color: on ? "var(--ink)" : MUTED, fontSize: mobile ? 13 : 11.5, fontWeight: on ? 700 : 500, cursor: "pointer" }}>
               {s.label}
               {s.changedCount > 0 && <span data-changed style={{ background: "var(--accent)", color: "var(--ink-on-accent)", borderRadius: 8, minWidth: 15, height: 15, padding: "0 4px", fontSize: 11.5, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{s.changedCount}</span>}
             </button>

@@ -44,9 +44,9 @@ const ctrl = (mobile?: boolean): React.CSSProperties => ({
 export function CanvasToolbar(p: CanvasToolbarProps) {
   const seg = (active: boolean): React.CSSProperties => ({
     ...ctrl(p.mobile),
-    background: active ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "rgba(255,255,255,0.04)",
-    borderColor: active ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.08)",
-    color: active ? "var(--accent)" : "var(--ink, #F5F0E8)",
+    background: active ? "var(--surface-2)" : "rgba(255,255,255,0.04)",
+    borderColor: active ? "var(--line-strong)" : "rgba(255,255,255,0.08)",
+    color: active ? "var(--ink)" : "var(--muted)",
   })
 
   return (
