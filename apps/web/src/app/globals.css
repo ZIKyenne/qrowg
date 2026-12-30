@@ -1327,24 +1327,12 @@ img, video, canvas { max-width: 100%; }
 /* La marque dans l'en-tête compact : elle remplace la cellule de gauche. */
 .qd-brand-mobile { display: none; }
 .qd-fil-courant { color: var(--qd-ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qd-forfait {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 4px;
-  color: var(--qd-muted);
-  font-size: 13px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.qd-forfait:hover { color: var(--qd-ink); }
 /* Sous 620 px l'en-tête ne porte plus que menu · marque · compte : le fil et le
    nom du forfait s'effacent. Le titre de l'écran est écrit DANS le contenu, et le
    forfait reste lisible dans le menu de compte. */
 @media (max-width: 620px) {
   .qd-brand-mobile { display: inline-flex; }
   .qd-fil { display: none; }
-  .qd-forfait { display: none; }
 }
 /* Lot 1 « appli » (18 nov., lib/coquilleAppli) : quand le grand titre de la page
    est sorti par le haut, la barre reprend le titre de l'écran à la place du

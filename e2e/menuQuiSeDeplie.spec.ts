@@ -17,7 +17,7 @@ test("barre latérale : un groupe se déplie sans changer de page", async ({ pag
   await parametres.click()
   await expect(parametres).toHaveAttribute("aria-expanded", "true")
   await expect(page).toHaveURL(/\/dashboard\/templates/)              // aucune navigation
-  await expect(page.getByRole("link", { name: "Sous-domaine" })).toBeVisible()
+  await expect(page.getByRole("link", { name: "Adresse QRowg" })).toBeVisible()
   await expect(page.getByRole("link", { name: "Domaines" })).toBeVisible()
   await page.screenshot({ path: "test-results/menu-deplie.png", clip: { x: 0, y: 0, width: 260, height: 900 } })
 

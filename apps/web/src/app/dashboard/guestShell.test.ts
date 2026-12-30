@@ -65,8 +65,10 @@ describe("ce qui remplace les éléments de compte", () => {
     // Le bloc du forfait n'est plus une fonction immédiate (la jauge a quitté
     // l'en-tête pour la colonne) : la garde porte sur le garde-fou, pas sur la
     // forme du JSX.
-    expect(SHELL).toContain("{!guest && (")
+    // v1328 : le nom de formule a quitté l'en-tête ; il ne vit plus que dans la
+    // colonne (blocForfait) et le menu de compte — tous deux réservés aux comptes.
     expect(SHELL).toContain("{!guest && blocForfait}")
+    expect(SHELL).not.toContain('className="qd-forfait"')
   })
 
   it("il est remplacé par une invitation à créer un compte", () => {

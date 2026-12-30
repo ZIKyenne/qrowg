@@ -463,11 +463,9 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
                 <ButtonLink href="/auth/signup" title="Pour publier votre page, obtenir son QR code et suivre les scans. Gratuit." size="sm">Créer mon compte</ButtonLink>
               )}
 
-              {/* Le forfait, sobrement : son nom, et rien d'autre. Le quota vit dans la
-                  colonne et dans le menu de compte, là où on va le chercher. */}
-              {!guest && (
-                <Link href="/upgrade" className="qd-forfait" aria-label="Voir les offres" title={quota ?? planLabel}>{planLabel}</Link>
-              )}
+              {/* v1328 : plus de nom de formule ici — la colonne de gauche le porte dès
+                  620 px (blocForfait) et l'en-tête le masquait en dessous : il était
+                  toujours écrit deux fois. Le menu de compte le redit aussi. */}
 
               {/* Compte : avatar → menu. Toutes les actions du compte y sont, et le
                   forfait y reste lisible quand l'en-tête compact le retire. */}
