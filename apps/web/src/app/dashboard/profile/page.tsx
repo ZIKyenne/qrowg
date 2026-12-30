@@ -22,13 +22,12 @@ import {
   Shield, Key, Bell, Globe, Trash2, Download, User,
   ChevronRight, Lock, LogOut, AlertTriangle, Plus, X,
   RotateCcw, Activity, CreditCard, Code, Settings, CheckCircle,
-  AtSign, Link, Link2, ImageOff, Crop, UserCheck,
-  UserX, Clock, Filter, Calendar, FileEdit, ScanLine,
+  Link, Link2, ImageOff, Crop, UserCheck,
+  UserX, Clock, Filter, Calendar, ScanLine,
   Tag, Share2, MessageCircle, Mail, Hash as Twitter,
   Briefcase as Linkedin, Smartphone, Monitor, Tablet, Wifi, ShieldCheck,
-  ShieldOff, ImageIcon
+  ShieldOff
 } from "lucide-react"
-import NextStepCard from "@/components/NextStepCard"
 import { useToast } from "@/components/Toast"
 import { MessageUtilisateur, erreurLisible } from "@/lib/erreurLisible"
 import { nombreFr } from "@/lib/chiffresLisibles"
@@ -868,22 +867,10 @@ export default function ProfilePage() {
         })}
       </div>
 
-      {/* -- Assistant : profil incomplet (prochaine étape) --------------------- */}
-      {(() => {
-        const m =
-          !profile?.avatar_url ? { icon: <ImageIcon size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>photo de profil</strong>.</>, label: "Composer", href: "/dashboard/avatar" as string | null, onClick: null as (() => void) | null }
-          : !profile?.username ? { icon: <AtSign size={17} />, text: <>Choisissez votre <strong style={{ color: "var(--ink)" }}>identifiant public</strong> (qrowg.com/@vous).</>, href: null, onClick: () => setPtab("identite"), label: "Définir" }
-          : !profile?.bio ? { icon: <FileEdit size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>bio</strong> pour vous présenter en quelques mots.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
-          : !profile?.website ? { icon: <Link2 size={17} />, text: <>Ajoutez votre <strong style={{ color: "var(--ink)" }}>site web</strong> ou lien principal.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
-          : null
-        // La prochaine étape parle de l'identité : elle reste sur son onglet.
-        if (!m || ptab !== "identite") return null
-        return (
-          <div className="section-card next-step-card" style={{ maxWidth: 1100, margin: "14px auto 0", padding: "0 var(--qd-gouttiere)" }}>
-            <NextStepCard icon={m.icon} ctaLabel={m.label} href={m.href ?? undefined} onClick={m.onClick ?? undefined}>{m.text}</NextStepCard>
-          </div>
-        )
-      })()}
+      {/* v1327 : plus de bandeau « prochaine étape » ici — il ne s'affichait que sur
+          l'onglet Identité, où la photo, l'identifiant, la bio et le site se remplissent
+          juste en dessous ; et son bouton doré « Composer » ouvrait l'atelier d'avatar
+          quand la carte proposait déjà « Ajouter une photo ». */}
 
       {/* -- Corps en 2 colonnes ------------------------------------------------ */}
       <div className="dash-pad" style={{ maxWidth: 1100, margin: "0 auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
@@ -928,7 +915,7 @@ export default function ProfilePage() {
                   {form.username && (
                     <p style={{ color:"var(--muted)", fontSize:12, margin:"0 0 8px", fontFamily:"monospace" }}>@{form.username}</p>
                   )}
-                  <div style={{ display:"flex", gap:6 }}>
+                  <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                     <Button onClick={() => fileRef.current?.click()} size="sm" variant="secondary"><Camera size={11}/> {profile?.avatar_url ? "Changer" : "Ajouter une photo"}</Button>
                     {/* Action secondaire discrete (#11) : pas de rouge (reversible), moins prioritaire que "Changer" */}
                     {profile?.avatar_url && (
@@ -937,6 +924,8 @@ export default function ProfilePage() {
                         <ImageOff size={11}/> Retirer
                       </button>
                     )}
+                    {/* v1327 : seule porte vers l'atelier d'avatar (le bandeau « Composer » est retiré). */}
+                    <ButtonLink href="/dashboard/avatar" size="sm" variant="ghost">Créer un avatar</ButtonLink>
                   </div>
                   <p style={{ color:"var(--muted)", fontSize:11, margin:"6px 0 0" }}>PNG, JPG, WEBP · 5 Mo maximum · recadrage automatique 400 × 400</p>
                 </div>

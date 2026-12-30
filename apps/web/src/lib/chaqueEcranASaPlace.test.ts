@@ -57,6 +57,29 @@ describe("chaque écran de l'espace connecté a sa place", () => {
     expect(Object.keys(HORS_MENU).filter(d => dansLeMenu.has(d) && d !== "qr-codes")).toEqual([])
   })
 
+  it("un écran hors menu « ouvert depuis » un autre a bien un lien qui y mène", () => {
+    // v1327 : l'atelier d'avatar n'avait plus aucune porte quand le bandeau du profil
+    // a été retiré. Un écran sans menu ET sans lien est une fonctionnalité perdue.
+    const OUVERTS_DEPUIS = ["builder", "onboarding", "avatar", "qr-codes"]
+    const sources: string[] = []
+    ;(function walk(d: string) {
+      for (const n of fs.readdirSync(d).sort()) {
+        const p = path.join(d, n)
+        if (fs.statSync(p).isDirectory()) { if (!/e2e-harness|node_modules/.test(n)) walk(p) }
+        else if (/\.tsx?$/.test(n) && !/\.test\./.test(n)) sources.push(fs.readFileSync(p, "utf8"))
+      }
+    })(path.resolve(__dirname, ".."))
+    const tout = sources.join("\n")
+    const orphelins = OUVERTS_DEPUIS.filter(d => {
+      const propre = fs.readdirSync(path.join(DASHBOARD, d)).sort()
+        .filter(n => /\.tsx?$/.test(n)).map(n => fs.readFileSync(path.join(DASHBOARD, d, n), "utf8")).join("\n")
+      // Une mention ailleurs que dans l'écran lui-même.
+      const re = new RegExp(`["'\`]/dashboard/${d.replace("-", "\\-")}(?=[/?#"'\`])`, "g")
+      return (tout.match(re)?.length ?? 0) <= (propre.match(re)?.length ?? 0)
+    })
+    expect(orphelins).toEqual([])
+  })
+
   it("chaque entrée du menu mène à un écran qui existe (aucune porte vers le vide)", () => {
     const presents = new Set(dossiersDEcran())
     const manquants = SECTIONS.flatMap(s => s.items)
