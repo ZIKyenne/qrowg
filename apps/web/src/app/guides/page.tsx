@@ -8,6 +8,7 @@ import { GUIDES, GUIDE_ORDER } from "./guides"
 import { ogFor } from "@/lib/seoMeta"
 import { Icone } from "@/components/ui/Icone"
 import { ArrowRight } from "lucide-react"
+import { FilDAriane } from "@/components/FilDAriane"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 const G = "#C9A84C", INK = "#F5F0E8", MUT = "var(--texte-discret)", BG = "#080808", BOR = "var(--line-strong)"
@@ -40,8 +41,10 @@ export default function GuidesHub() {
 
       <EnTeteSite page="autre" reserve />
 
-      <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "24px 22px 80px" }}>
-        <section style={{ textAlign: "center", maxWidth: 680, margin: "10px auto 40px" }}>
+      <main id="contenu" tabIndex={-1} style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto", padding: "18px 22px 80px" }}>
+        <FilDAriane marge={18} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Guides" }]} />
+
+        <section style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 40px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,48px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Tout comprendre sur les QR codes</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 600 }}>Créer, imprimer et suivre un QR code : les réponses aux questions qu’on se pose vraiment.</p>
         </section>
