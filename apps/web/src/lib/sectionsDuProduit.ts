@@ -42,7 +42,7 @@ export type EntreeDeSection = {
 export type Section = { key: string; label: string; kicker: string; glyph: string; items: EntreeDeSection[] }
 
 /** Ce que contient l'écran Paramètres (sections Facturation, Sécurité, Notifications). */
-export const SOUS_TITRE_PARAMETRES = "Abonnement, mot de passe, notifications"
+export const SOUS_TITRE_PARAMETRES = "Formule, mot de passe, notifications"
 
 export const SECTIONS: Section[] = [
   { key: "accueil", label: "Tableau de bord", kicker: "Votre espace", glyph: "dashboard", items: [
