@@ -472,7 +472,7 @@ export default function QrLinkPage() {
         <div className="qrdyn-main">
 
       {/* 1 · Type de QR */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))", gap: 8, marginBottom: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(68px, 1fr))", gap: 8, marginBottom: 14 }}>
         {TYPES.map(t => {
           const on = qrType === t.k
           const Icon = ICONES[t.k]

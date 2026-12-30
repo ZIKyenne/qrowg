@@ -595,7 +595,9 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 /* Or plat : ni reflet, ni éclat qui balaie, ni lueur au survol — le survol éclaircit l'or, c'est tout. */
 .da-btn-primary:hover { background-color:color-mix(in srgb, var(--accent) 88%, #fff); }
 .da-btn-primary:active { transform:scale(.98); }
-.da-btn-primary:disabled, .da-btn-primary[aria-disabled="true"] { opacity:.55; cursor:default; transform:none; }
+/* v1377 : un bouton doré indisponible devient gris, pas olive. L'or à 55 % sur fond noir donnait un
+   kaki boueux qui ressemblait à une couleur de plus ; gris, il se lit « pas encore ». */
+.da-btn-primary:disabled, .da-btn-primary[aria-disabled="true"] { opacity:1; cursor:not-allowed; transform:none; background:var(--surface-2) !important; background-color:var(--surface-2) !important; color:var(--muted) !important; border-color:var(--line) !important; box-shadow:none; }
 .da-btn-primary--sm { padding:11px 18px; font-size:14px; gap:8px; }
 /* Mesure au navigateur : 38 px de haut. « Publier » est le bouton le plus
    important de l'editeur et il se tape au pouce — 44 px minimum sur telephone,
@@ -779,6 +781,10 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
    cela « Classique / Or » de la page Fonctionnalités se ressemblaient trait pour trait. */
 .ui-btn.da-btn-ghost[aria-pressed="true"] { background-color: var(--surface-2); border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .ui-btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none !important; transform: none !important; filter: none !important; }
+.ui-btn.da-btn-primary:disabled { opacity: 1; }
+/* v1377 : un bouton secondaire indisponible (« Télécharger PNG » avant toute saisie) avait l'air
+   actif — texte blanc, contour net. Il s'efface comme le bouton principal. */
+.da-btn-ghost:disabled, .da-btn-ghost[aria-disabled="true"], .da-btn-neutral:disabled, .da-btn-neutral[aria-disabled="true"] { cursor: not-allowed; color: var(--muted) !important; border-color: var(--line) !important; background: transparent !important; opacity: .7; transform: none !important; }
 /* Ce survol générique écrasait le soulèvement de 2 px de `.da-btn-primary` —
    `.ui-btn:not(:disabled):hover` pèse plus lourd que `.da-btn-primary:hover`.
    Résultat : un bouton qui portait les deux familles perdait l'animation de la
