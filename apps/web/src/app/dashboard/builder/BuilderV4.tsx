@@ -7,7 +7,7 @@
   MoreHorizontal, Pencil, Palette, Star, AlertTriangle,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
   , PanelLeftOpen, PanelLeftClose, PanelRightOpen, PanelRightClose,
-  Undo2, Redo2, Save, Upload, CopyPlus, ClipboardPaste, ListTree, SlidersHorizontal } from "lucide-react"
+  Undo2, Redo2, Save, Upload, CopyPlus, ClipboardPaste, ListTree, SlidersHorizontal, Download } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { LIGNES_AGREGEES } from "@/lib/perimetreDeMesure"
@@ -1283,7 +1283,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <QRCanvas value={qrTarget} size={132} />
                   </div>
-                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, color: "var(--ink)", cursor: "pointer", fontSize: 13, fontWeight: 700 }}>↓ Télécharger le QR (PNG)</button>
+                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, color: "var(--ink)", cursor: "pointer", fontSize: 13, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Download size={15} aria-hidden />Télécharger le QR (PNG)</button>
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center" }}>Le QR est généré dès que la page est en ligne.</p>

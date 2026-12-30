@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/Button"
+import { ArrowUp } from "lucide-react"
 import { BUILDER_UI } from "./builderUi"
 import {
   DEVICE_LABEL, deviceFrameWidth, deviceLabel, canvasChrome, fitZoom, stepZoom, toggleOrientation,
@@ -141,7 +142,7 @@ export function ResponsiveCanvas({ children, mobile, initialDevice = "fluid", se
       <div data-testid="canvas-status" style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 10, padding: "5px 12px", borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(12,12,12,0.6)" }}>
         <span style={{ fontSize: 11.5, color: MUTED }} data-testid="page-position">{positionLabel}</span>
         <div style={{ flex: 1 }} />
-        <Button type="button" data-testid="back-to-top" onClick={() => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Revenir en haut" title="Revenir en haut" variant="ghost" size="sm">↑ Haut</Button>
+        <Button type="button" data-testid="back-to-top" onClick={() => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Revenir en haut" title="Revenir en haut" variant="ghost" size="sm" leftIcon={<ArrowUp size={14} aria-hidden />}>Haut</Button>
       </div>
     </div>
   )

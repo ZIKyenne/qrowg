@@ -15,14 +15,18 @@ import { join, relative } from "node:path"
  */
 const RACINE = join(__dirname, "..")
 const EXCLUS = ["shared-renderer", "e2e-harness", "[slug]", "homeSectionsRetirees"]
-const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕▾▴]\s*</
+const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕▾▴▸▲▼▶↔↕↳⤢⤡]\s*</
 /** v1380 — le même glyphe posé par une expression : `{ok ? "✓" : "✕"}` (tarifs de la vitrine). */
-const GLYPHE_EN_CHAINE = /[?:]\s*"[‹›←→↑↓✓✔✗✕▾▴]"/
+const GLYPHE_EN_CHAINE = /[?:]\s*"[‹›←→↑↓✓✔✗✕▾▴▸▲▼▶↔↕↳⤢⤡]"/
 /** v1381 — la flèche collée à un libellé, en fin (« Lire le guide → ») ou en tête (« ← Studio »). */
 const FLECHE_COLLEE = /[\wÀ-ÿ…»)}]\s+[→›↗]\s*(<|$)|(>|^)\s*[←‹]\s+[\wÀ-ÿ]|"[←‹] [\wÀ-ÿ]+"/
 /** v1383 — la coche tapée dans un message (« Enregistré ✓ », `✓ ${phrase}`) : l'icône se pose d'après l'état, pas d'après le texte. */
 const COCHE_DANS_UN_MESSAGE = /\s[✓✔][`"']|[`"']\s?[✓✔]\s/
-const PERMIS = ["qd-fil-racine", "hint={qrDx"]  // fil d'Ariane ; « ← gauche / droite → » = une direction, du texte
+/** v1415 — le triangle ou la flèche posé devant un libellé (« ▾ Replier », « ▶ Rejouer », « ↳ /page »,
+ *  « ↑ en haut ») ou derrière (« Centrer ↔ ») : le menu des photos, le guide du Studio, l'atelier. */
+const PUCE_COLLEE = /(>|"|^)\s*[▾▸▴▲▼▶↳↑↓↔↕]\s+[\wÀ-ÿ<{]|[\wÀ-ÿ]\s+[↔↕]\s*(<|")/
+const PERMIS = ["qd-fil-racine", '{ id: "fluid", icon: "↔" }']  // fil d'Ariane ; clé d'icône (IconeDeBloc), jamais affichée
+// (« hint={qrDx » retiré v1411 : « vers la gauche », en mots)  // fil d'Ariane ; « ← gauche / droite → » = une direction, du texte
 
 function fichiers(d: string): string[] {
   return readdirSync(d).sort().flatMap(n => {
@@ -37,7 +41,7 @@ describe("flèches et coches en icônes", () => {
     const fautifs: string[] = []
     for (const f of [...fichiers(join(RACINE, "app")), ...fichiers(join(RACINE, "components"))]) {
       readFileSync(f, "utf8").split("\n").forEach((l, i) => {
-        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l) || COCHE_DANS_UN_MESSAGE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
+        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l) || COCHE_DANS_UN_MESSAGE.test(l) || PUCE_COLLEE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
       })
     }
     expect(fautifs).toEqual([])
