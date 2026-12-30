@@ -39,15 +39,18 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
     { text: "Statistiques des QR vers un lien et exports", ok: false },
     { text: "Votre propre nom de domaine", ok: false },
   ],
+  // v1331 : comme Multi-sites, la carte dit ce qu'elle AJOUTE, puis renvoie au palier
+  // du dessous. « Changez la destination… » et « sans mention QRowg » figuraient déjà
+  // chez Essentiel, juste à côté ; et le quota, 2ᵉ ligne chez Essentiel, arrivait ici
+  // en dernier — on ne pouvait pas comparer d'un coup d'œil.
   pro: [
-    { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
+    { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
     // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
     // quand et avec quoi. C'est déjà ce que la capacité recouvre.
     { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
     { text: "Fichiers prêts pour l’imprimeur : PDF, SVG, PNG transparent", ok: true, preuve: "caps.exportFormats" },
-    { text: "Votre marque, sans mention QRowg", ok: true, preuve: "caps.removeBranding" },
     { text: "Votre propre nom de domaine", ok: true, preuve: "caps.dynDomaineMarque" },
-    { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
+    { text: "Tout ce que comprend Essentiel", ok: true, preuve: "caps.removeBranding" },
   ],
   // La promesse de l'accueil (« sur les écrans et sur les réseaux ») se paie ici :
   // elle doit donc se LIRE ici (30 déc. — elle n'apparaissait sur aucune carte).
