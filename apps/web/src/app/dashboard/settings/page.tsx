@@ -246,7 +246,7 @@ export default function SettingsPage() {
   const inputStyle: React.CSSProperties = champStyle
 
   if (loading) return (
-    <div style={{ minHeight: "100dvh", background: "transparent", padding: "32px 28px", fontFamily: "DM Sans, sans-serif" }}>
+    <div style={{ minHeight: "100dvh", background: "transparent", padding: "var(--qd-gouttiere)", fontFamily: "DM Sans, sans-serif" }}>
       <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <div className="skeleton" style={{ width: 220, height: 34, marginBottom: 8 }} />
         <div className="skeleton" style={{ width: 280, height: 16, marginBottom: 28 }} />
@@ -256,7 +256,7 @@ export default function SettingsPage() {
   )
 
   return (
-    <div className="qf-reglages" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "32px 28px", fontFamily: "DM Sans, sans-serif", position: "relative" }}>
+    <div className="qf-reglages" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere)", fontFamily: "DM Sans, sans-serif", position: "relative" }}>
       <style>{`.qf-reglages input:focus,.qf-reglages textarea:focus{border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:var(--surface)}`}</style>
 
       {/* Particules dorées en fond (comble le vide, comme la landing) */}

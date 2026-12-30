@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic"
 export default async function E2EReglagesPage() {
   if (!harnessAutorise()) notFound()
   return (
-    <div style={{ maxWidth: 680, margin: "0 auto", padding: "28px 24px 60px", fontFamily: "DM Sans, sans-serif" }}>
+    <div style={{ maxWidth: 680, margin: "0 auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 60px", fontFamily: "DM Sans, sans-serif" }}>
       <PageHeader title="Paramètres (démo)" gap={24} />
       <SettingsSection title="Informations du compte" sub="Votre adresse de connexion" icon={<Shield size={15} />}>
         <label htmlFor="reglages-email" style={etiquetteStyle}>E-mail</label>
