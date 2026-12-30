@@ -46,15 +46,15 @@ describe("Équipe, Profil, Paramètres", () => {
   })
   it("Profil : une limite absente s'écrit « illimitées » sans jauge, « Identité » accentué, plus de « -- »", () => {
     const p = lire("profile/page.tsx")
-    expect(p).toContain('{g.limit == null ? " · illimitées" : ` / ${g.limit.toLocaleString("fr-FR")}`}')
-    expect(p).toContain("{g.limit != null && (")
+    // 30 déc. : la jauge de l'en-tête est partie (doublon) ; la consommation se lit dans
+    // l'onglet « Abonnement et API », par ConsommationDuPlan (gardé par consommationDuPlan.test).
+    expect(p).toContain("<ConsommationDuPlan plan={currentPlan} qrActifs={activeQR}")
     expect(p).toContain('title="Identité"')
     expect(p).not.toContain("-- max 5 Mo --")
     // La jauge du plan compte des QR de page ACTIFS (`qr_codes`, cf. lib/quota) :
     // « Pages publiées » y affichait 13 pendant que le tableau de bord annonçait
     // « 8 publiées sur 13 ». Elle dit maintenant ce qu'elle compte, dans les mêmes
     // mots que la coquille (lib/comptesDuTableauDeBord).
-    expect(p).toContain('label: "QR de page actifs", used: activeQR')
     expect(p, "l'étiquette fausse est revenue").not.toContain('label: "Pages publiées"')
   })
   it("Paramètres : nom du plan depuis lib/plans", () => {

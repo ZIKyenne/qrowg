@@ -848,38 +848,8 @@ export default function ProfilePage() {
           </div>}
           {!publicUrl && <div style={{ height: 14 }} />}
 
-          {/* 30 déc. : les quatre tuiles (jours, pages, QR, scans) répétaient le tableau
-              de bord ; reste ce qui appartient au compte : son utilisation de la formule. */}
-          <div>
-            {/* Jauges utilisation (verre) */}
-            <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: "13px 16px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>Mon utilisation</span>
-                {profile?.plan !== "business" && (
-                  <a href="/upgrade" className="da-btn-link" style={{ fontSize: 12 }}>Changer de formule</a>
-                )}
-              </div>
-              {/* Une limite absente n'est pas « ∞ » avec une jauge remplie à 12 % : on l'écrit, sans jauge (v56). */}
-              {([
-                { label: "QR de page actifs", used: activeQR, limit: planLimits.pages, pct: pagesUsagePct, near: isAtLimitPages },
-                { label: "Vues depuis le début", used: totalViews, limit: null, pct: 0, near: false },
-              ] as const).map((g, i) => (
-                <div key={i} style={{ marginBottom: i === 0 ? 11 : 0 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
-                    <span style={{ color: "var(--muted)", fontSize: 12, fontWeight: 500 }}>{g.label}</span>
-                    <span style={{ color: g.near ? "var(--danger)" : "var(--ink)", fontSize: 12, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
-                      {(g.used || 0).toLocaleString("fr-FR")}<span style={{ color: MUTED, fontWeight: 400 }}>{g.limit == null ? " · illimitées" : ` / ${g.limit.toLocaleString("fr-FR")}`}</span>
-                    </span>
-                  </div>
-                  {g.limit != null && (
-                    <div style={{ height: 6, borderRadius: 4, background: "var(--surface-2)", overflow: "hidden" }}>
-                      <div style={{ height: "100%", width: `${Math.max(3, g.pct)}%`, borderRadius: 4, background: g.near ? "var(--danger)" : "var(--accent)" }} />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* 30 déc. : plus de tuiles ni de carte « Mon utilisation » ici — la barre latérale
+              montre le quota, l'onglet « Abonnement et API » en donne le détail. */}
         </div>
       </div>
 
@@ -887,7 +857,7 @@ export default function ProfilePage() {
       <div className="qr-scroll rpad" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px 28px 0", display: "flex", gap: 6, overflowX: "auto" }}>
         {([
           ["identite", "Identité", User],
-          ["abonnement", "Consommation & API", CreditCard],
+          ["abonnement", "Abonnement et API", CreditCard],
           ["parrainage", "Parrainage", Gift],
           ["preferences", "Apparence", Settings],
         ] as const).map(([k, label, Icon]) => {
@@ -911,7 +881,8 @@ export default function ProfilePage() {
           : !profile?.bio ? { icon: <FileEdit size={17} />, text: <>Ajoutez une <strong style={{ color: "var(--ink)" }}>bio</strong> pour vous présenter en quelques mots.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
           : !profile?.website ? { icon: <Link2 size={17} />, text: <>Ajoutez votre <strong style={{ color: "var(--ink)" }}>site web</strong> ou lien principal.</>, href: null, onClick: () => setPtab("identite"), label: "Ajouter" }
           : null
-        if (!m) return null
+        // La prochaine étape parle de l'identité : elle reste sur son onglet.
+        if (!m || ptab !== "identite") return null
         return (
           <div className="section-card next-step-card" style={{ maxWidth: 1100, margin: "14px auto 0", padding: "0 28px" }}>
             <NextStepCard icon={m.icon} ctaLabel={m.label} href={m.href ?? undefined} onClick={m.onClick ?? undefined}>{m.text}</NextStepCard>
@@ -1250,12 +1221,12 @@ export default function ProfilePage() {
                   { step:"3", label:"Récompense",   desc:`1 mois ${PLANS.pro.label} offert` },
                 ] as const).map((s, i) => (
                   <div key={i} style={{ display:"flex", alignItems:"center", flex:1 }}>
-                    <div style={{ flex:1, background:"color-mix(in srgb, var(--accent) 6%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 14%, transparent)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const, position:"relative" as const }}>
-                      <div style={{ position:"absolute" as const, top:-8, left:"50%", transform:"translateX(-50%)", background:"color-mix(in srgb, var(--accent) 15%, transparent)", border:"1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius:20, padding:"1px 7px", fontSize:11.5, color:"var(--accent)", fontWeight:600 }}>{s.step}</div>
+                    <div style={{ flex:1, background:SURF2, border:"1px solid var(--line)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const, position:"relative" as const }}>
+                      <div style={{ position:"absolute" as const, top:-8, left:"50%", transform:"translateX(-50%)", background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:20, padding:"1px 7px", fontSize:11.5, color:"var(--muted)", fontWeight:600 }}>{s.step}</div>
                       <p style={{ color:"var(--ink)", fontSize:11.5, fontWeight:700, margin:"0 0 2px" }}>{s.label}</p>
                       <p style={{ color:MUTED, fontSize:12, margin:0, lineHeight:1.4 }}>{s.desc}</p>
                     </div>
-                    {i < 2 && <div style={{ width:16, height:1, background:"color-mix(in srgb, var(--accent) 25%, transparent)", flexShrink:0 }}/>}
+                    {i < 2 && <div style={{ width:16, height:1, background:"var(--line-strong)", flexShrink:0 }}/>}
                   </div>
                 ))}
               </div>
@@ -1263,10 +1234,10 @@ export default function ProfilePage() {
               {/* KPIs */}
               <div className="rcols-4" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:7 }}>
                 {([
-                  { value:referrals.length, label:"Invitations",  color:"var(--accent)" },
-                  { value:pendingRefs,       label:"En attente",   color:"var(--accent)" },
-                  { value:validatedRefs,     label:"Validés",      color:"var(--accent)" },
-                  { value:totalMonths,       label:"Mois offerts", color:"var(--accent)" },
+                  { value:referrals.length, label:"Invitations",  color:"var(--ink)" },
+                  { value:pendingRefs,       label:"En attente",   color:"var(--ink)" },
+                  { value:validatedRefs,     label:"Validés",      color:"var(--ink)" },
+                  { value:totalMonths,       label:"Mois offerts", color:"var(--ink)" },
                 ] as const).map((k, i) => (
                   <div key={i} style={{ background:SURF2, border:"1px solid rgba(255,255,255,0.05)", borderRadius:9, padding:"10px 8px", textAlign:"center" as const }}>
                     <p style={{ color:k.color, fontSize:20, fontWeight:600, margin:0, lineHeight:1 }}>{k.value}</p>
@@ -1275,25 +1246,14 @@ export default function ProfilePage() {
                 ))}
               </div>
 
-              {/* Condition de validation */}
-              <div style={{ padding:"10px 13px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
-                <p style={{ color:G, fontSize:11, fontWeight:700, margin:"0 0 3px", display:"flex", alignItems:"center", gap:6 }}>
-                  Comment gagner un mois offert ?
-                </p>
-                <p style={{ color:MUTED, fontSize:11.5, margin:0, lineHeight:1.6 }}>
-                  Votre filleul s'inscrit avec votre lien et <strong style={{ color:"var(--ink)" }}>publie sa première page</strong>. Vous recevez alors automatiquement 30 jours de la formule {PLANS.pro.label}.
-                </p>
-              </div>
-
               {/* Lien + actions partage */}
               <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
                 <label style={{ color:MUTED, fontSize:11.5, fontWeight:500 }}>Votre lien de parrainage</label>
                 <div style={{ display:"flex", gap:7 }}>
-                  <div style={{ flex:1, background:SURF2, border:"1px solid var(--line-strong)", borderRadius:9, padding:"9px 12px", color:G, fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const, display:"flex", alignItems:"center" }}>
+                  <div style={{ flex:1, background:SURF2, border:"1px solid var(--line-strong)", borderRadius:9, padding:"9px 12px", color:"var(--ink)", fontSize:12, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const, display:"flex", alignItems:"center" }}>
                     {referralLink}
                   </div>
-                  <button onClick={copyReferral}
-                    style={{ flexShrink:0, display:"flex", alignItems:"center", gap:5, background:copiedRef?"rgba(57,255,143,0.1)":"color-mix(in srgb, var(--accent) 7%, transparent)", border:`1px solid ${copiedRef?"rgba(57,255,143,0.3)":"color-mix(in srgb, var(--accent) 15%, transparent)"}`, borderRadius:9, padding:"9px 14px", color:copiedRef?"var(--success)":G, fontSize:11, fontWeight:600, cursor:"pointer" }}>
+                  <button type="button" onClick={copyReferral} className="da-btn-neutral da-btn-neutral--sm" style={{ flexShrink:0 }}>
                     {copiedRef ? <><Check size={12}/> Copié</> : <><Copy size={12}/> Copier</>}
                   </button>
                 </div>
@@ -1307,7 +1267,7 @@ export default function ProfilePage() {
                     { id:"linkedin" as const, label:"LinkedIn", color:"var(--accent)", Icone: Linkedin },
                   ]).map(btn => (
                     <button key={btn.id} type="button" onClick={() => shareRef(btn.id)}
-                      style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"8px 4px", background:`${btn.color}10`, border:`1px solid ${btn.color}25`, borderRadius:9, cursor:"pointer" }}>
+                      style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:4, padding:"8px 4px", minHeight:44, background:"transparent", border:"1px solid var(--line)", borderRadius:9, cursor:"pointer" }}>
                       <btn.Icone size={16} color="var(--muted)" aria-hidden="true" />
                       <span style={{ color:MUTED, fontSize:11.5, fontWeight:600 }}>{btn.label}</span>
                     </button>
@@ -1320,9 +1280,7 @@ export default function ProfilePage() {
                 <div style={{ textAlign:"center" as const, padding:"20px 0" }}>
                   <Gift size={28} color={MUTED} style={{ marginBottom:8 }}/>
                   <p style={{ color:"var(--ink)", fontSize:13, fontWeight:600, margin:"0 0 5px" }}>Aucun filleul pour l'instant</p>
-                  <p style={{ color:MUTED, fontSize:11, margin:"0 0 12px", lineHeight:1.5 }}>
-                    Partagez votre lien : chaque ami qui publie sa première page<br/>vous offre 1 mois de la formule {PLANS.pro.label}.
-                  </p>
+                  <div style={{ height: 8 }} />
                   <span className="da-halo-wrap">
                     <button onClick={copyReferral} className="da-btn-primary da-btn-primary--sm">
                       <Share2 className="da-ic" size={13}/> <span>Partager mon lien</span>
@@ -1336,11 +1294,13 @@ export default function ProfilePage() {
                     {([
                       { id:"all",       label:"Tous",       count:referrals.length },
                       { id:"pending",   label:"En attente", count:pendingRefs      },
-                      { id:"validated", label:"Valides",    count:validatedRefs    },
-                      { id:"expired",   label:"Expires",    count:expiredRefs      },
+                      { id:"validated", label:"Validés",    count:validatedRefs    },
+                      { id:"expired",   label:"Expirés",    count:expiredRefs      },
                     ] as const).filter(f => f.id === "all" || f.count > 0).map(f => (
-                      <Button key={f.id} type="button" onClick={() => setRefFilter(f.id)} size="sm">{f.label}
-                        <span style={{ background:"rgba(255,255,255,0.07)", borderRadius:10, padding:"0 5px", fontSize:11 }}>{f.count}</span></Button>
+                      <button key={f.id} type="button" aria-pressed={refFilter===f.id} onClick={() => setRefFilter(f.id)}
+                        style={{ display:"inline-flex", alignItems:"center", gap:6, minHeight:36, padding:"0 12px", borderRadius:9, cursor:"pointer", fontSize:13, fontFamily:"inherit", fontWeight: refFilter===f.id ? 600 : 500,
+                          border:`1px solid ${refFilter===f.id ? "var(--line-strong)" : "transparent"}`, background: refFilter===f.id ? "var(--surface-2)" : "transparent", color: refFilter===f.id ? "var(--ink)" : "var(--muted)" }}>{f.label}
+                        <span style={{ color:"var(--muted)", fontSize:12, fontVariantNumeric:"tabular-nums" }}>{f.count}</span></button>
                     ))}
                   </div>
 
@@ -1349,9 +1309,9 @@ export default function ProfilePage() {
                     {filteredRefs.slice(0, 8).map((r, i) => {
                       const STATUS_CFG2: Record<string, { label:string; color:string; bg:string }> = {
                         pending:   { label:"Inscrit",  color:"var(--accent)", bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
-                        validated: { label:"Valide",   color:"var(--success)", bg:"rgba(57,255,143,0.1)"  },
+                        validated: { label:"Validé",   color:"var(--success)", bg:"rgba(57,255,143,0.1)"  },
                         rewarded:  { label:"Récompensé",color:"var(--accent)",bg:"color-mix(in srgb, var(--accent) 10%, transparent)"  },
-                        expired:   { label:"Expire",   color:"var(--danger)", bg:"rgba(255,107,107,0.1)" },
+                        expired:   { label:"Expiré",   color:"var(--danger)", bg:"rgba(255,107,107,0.1)" },
                       }
                       const scfg = STATUS_CFG2[r.status] ?? STATUS_CFG2.pending
                       const isLast = i === Math.min(filteredRefs.length, 8) - 1
@@ -1433,23 +1393,8 @@ export default function ProfilePage() {
           )}
 
 
-          {/* 7. PARRAINAGE — v958 : plus de score sur 100, de niveaux ni de badges
-              à débloquer ; seulement ce que le parrainage a réellement rapporté. */}
-          {ptab === "parrainage" && (
-          <SectionCard title="Ce que vos parrainages ont rapporté" icon={Gift} color="var(--accent)">
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
-              <div style={{ padding:"12px 14px", border:"1px solid var(--line-strong)", borderRadius:10 }}>
-                <p style={{ color:"var(--ink)", fontSize:20, fontWeight:600, margin:0, fontVariantNumeric:"tabular-nums" }}>{validatedRefs}</p>
-                <p style={{ color:MUTED, fontSize:13, margin:"2px 0 0" }}>{validatedRefs > 1 ? "Parrainages validés" : "Parrainage validé"}</p>
-              </div>
-              <div style={{ padding:"12px 14px", border:"1px solid var(--line-strong)", borderRadius:10 }}>
-                <p style={{ color:"var(--ink)", fontSize:20, fontWeight:600, margin:0, fontVariantNumeric:"tabular-nums" }}>{totalMonths}</p>
-                <p style={{ color:MUTED, fontSize:13, margin:"2px 0 0" }}>{totalMonths > 1 ? "Mois offerts" : "Mois offert"}</p>
-              </div>
-            </div>
-          </SectionCard>
-          )}
-
+          {/* 30 déc. : « Ce que vos parrainages ont rapporté » répétait les compteurs du
+              programme (validés, mois offerts) : retirée. */}
 
           {/* 8. API BUSINESS */}
           {ptab === "abonnement" && (
@@ -1560,14 +1505,14 @@ export default function ProfilePage() {
                   const pct   = limit > 0 ? Math.min((used/limit)*100, 100) : 0
                   const isNear= limit > 0 && used >= Math.floor(limit * 0.8)
                   return (
-                    <div style={{ padding:"12px 14px", background:`${isNear?"color-mix(in srgb, var(--accent) 6%, transparent)":"color-mix(in srgb, var(--accent) 6%, transparent)"}`, border:`1px solid ${isNear?"color-mix(in srgb, var(--accent) 20%, transparent)":"color-mix(in srgb, var(--accent) 15%, transparent)"}`, borderRadius:10 }}>
+                    <div style={{ padding:"12px 14px", background:"var(--surface-2)", border:`1px solid ${isNear ? "var(--warning-border)" : "var(--line)"}`, borderRadius:10 }}>
                       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:7 }}>
                         <div style={{ display:"flex", alignItems:"center", gap:7 }}>
-                          <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700 }}>Appels API ce mois</span>
-                          {isNear && <span style={{ color:"var(--accent)", fontSize:11, fontWeight:700, background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:4, padding:"1px 5px" }}>Limite proche</span>}
+                          <span style={{ color:"var(--ink)", fontSize:12, fontWeight:600 }}>Appels API ce mois</span>
+                          {isNear && <span style={{ color:"var(--warning)", fontSize:12, fontWeight:600 }}>Limite proche</span>}
                         </div>
-                        <span style={{ color:isNear?"var(--accent)":"var(--accent)", fontSize:12, fontWeight:700 }}>
-                          {used.toLocaleString("fr-FR")} / {limit > 0 ? limit.toLocaleString("fr-FR") : "illimite"}
+                        <span style={{ color:isNear ? "var(--warning)" : "var(--ink)", fontSize:12, fontWeight:700, fontVariantNumeric:"tabular-nums" }}>
+                          {used.toLocaleString("fr-FR")} / {limit > 0 ? limit.toLocaleString("fr-FR") : "illimité"}
                         </span>
                       </div>
                       {limit > 0 && (
@@ -1756,7 +1701,7 @@ export default function ProfilePage() {
                         style={{ position:"absolute" as const, inset:0, opacity:0, cursor:"pointer", width:"100%", height:"100%" }}/>
                     </label>
                   </div>
-                  <div style={{ flex:1, height:6, borderRadius:3, background:prefs.accent_color, transition:"background 0.3s" }}/>
+                  
                   <code style={{ color:prefs.accent_color, fontSize:11.5, fontFamily:"monospace", flexShrink:0 }}>{prefs.accent_color}</code>
                 </div>
                 <p style={{ color:MUTED, fontSize:11, margin:"6px 0 0" }}>
