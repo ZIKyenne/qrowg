@@ -67,11 +67,11 @@ export default function TermsPage() {
       </div>
       <div className="ls">
         <h2>4. Résiliation</h2>
-        <p>Vous pouvez résilier à tout moment depuis Paramètres. La résiliation prend effet à la fin de la période en cours. Aucun remboursement prorata.</p>
+        <p>Vous pouvez résilier à tout moment depuis Paramètres › Compte. La résiliation prend effet à la fin de la période en cours. Aucun remboursement prorata.</p>
         {/* L'ancien texte annonçait un plan « Free » et une purge à 30 jours : ni l'un
-            ni l'autre n'existe. On décrit ce qui se passe vraiment (webhook Stripe →
+            ni l'autre n'existe. On décrit ce qui se passe vraiment (webhook Stripe, puis
             plan gratuit, quotas du gratuit). */}
-        <p>À l’échéance, votre compte passe à la formule {PLANS.free.label}. Rien n’est supprimé : vos pages, QR codes et statistiques restent dans votre compte. Ce qui dépasse les limites de la formule {PLANS.free.label} ({PLANS.free.limits.pages} page active, {PLANS.free.limits.dyn} QR modifiable après impression) est mis en pause, et vous choisissez ce que vous gardez actif. Si les {DUREE_ESSAI_JOURS} jours de page offerts par la formule {PLANS.free.label} sont déjà écoulés, vos pages sont mises en pause, et leurs QR codes mènent à un écran d’attente jusqu’à la reprise d’un plan. Vous pouvez supprimer votre compte à tout moment depuis Paramètres (suppression immédiate et définitive).</p>
+        <p>À l’échéance, votre compte passe à la formule {PLANS.free.label}. Rien n’est supprimé : vos pages, QR codes et statistiques restent dans votre compte. Ce qui dépasse les limites de la formule {PLANS.free.label} ({PLANS.free.limits.pages} page active, {PLANS.free.limits.dyn} QR modifiable après impression) est mis en pause, et vous choisissez ce que vous gardez actif. Si les {DUREE_ESSAI_JOURS} jours de page offerts par la formule {PLANS.free.label} sont déjà écoulés, vos pages sont mises en pause, et leurs QR codes mènent à un écran d’attente jusqu’à la reprise d’un plan. Vous pouvez supprimer votre compte à tout moment depuis Paramètres › Compte (suppression immédiate et définitive).</p>
       </div>
       <div className="ls">
         <h2>5. Propriété intellectuelle</h2>

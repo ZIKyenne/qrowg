@@ -150,7 +150,7 @@ describe("l'éditeur enregistre tout seul", () => {
     await cliquer(retour()); await patienter(50)
     expect(actions.enregistrer).toHaveBeenCalledTimes(1)
     expect(nav.push, "refusé : on reste").not.toHaveBeenCalled()
-    expect(retour().textContent).toBe("← Studio")
+    expect(retour().textContent).toBe("Studio")
     await cliquer(retour())
     expect(nav.push).toHaveBeenCalledTimes(1)
   }, 30000)

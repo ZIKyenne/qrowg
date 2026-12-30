@@ -12,6 +12,7 @@ import { CATALOGUE_DES_MODELES as PAGE_TEMPLATES } from "../../dashboard/templat
 import { normalizePageTheme } from "../../dashboard/builder/types"
 import { creerUrlModele, SECTEUR_PAR_MODELE } from "../../creer/entry"
 import { Icone } from "@/components/ui/Icone"
+import { ChevronLeft } from "lucide-react"
 
 export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: number }) {
   const tpl = PAGE_TEMPLATES.find(t => t.key === modeleKey)
@@ -36,7 +37,7 @@ export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: 
           font-family:"DM Sans", system-ui, sans-serif; }
         /* 32 px à la souris ; 44 px sous le doigt via .cible-doigt (relevé « client attablé », 22 nov.). */
         .demo-bandeau a { display:inline-flex; align-items:center; min-height:32px; text-decoration:none; }
-        .demo-retour { color:var(--muted); font-size:13px; }
+        .demo-retour { color:var(--muted); font-size:13px; display:inline-flex; align-items:center; gap:4px; }
         .demo-retour:hover { color:var(--ink); }
         .demo-utiliser { padding:0 16px; border-radius:9px; background:var(--accent);
           color:var(--ink-on-accent); font-size:13px; font-weight:700; }
@@ -47,7 +48,7 @@ export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: 
       `}</style>
 
       <div className="demo-bandeau" role="region" aria-label="Page de démonstration">
-        <Link href="/examples" className="demo-retour cible-doigt">← Tous les modèles</Link>
+        <Link href="/examples" className="demo-retour cible-doigt"><ChevronLeft size={15} aria-hidden />Tous les modèles</Link>
         <span className="demo-nom" style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>
           <Icone nom={tpl.emoji} taille={15} />{tpl.label}
         </span>

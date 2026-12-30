@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
+import { ArrowRight } from "lucide-react"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import Link from "next/link"
 import QrowgLogo from "@/components/QrowgLogo"
@@ -68,7 +69,7 @@ export default function QrCodeHub() {
                       finissaient déjà par « … », d'où le « .... » visible en capture.
                       C'est la carte qui s'adapte, pas la phrase qui se casse. */}
                   <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{v.intro}</p>
-                  <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "auto 0 0", paddingTop: 12 }}>Créer ce QR code →</p>
+                  <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "auto 0 0", paddingTop: 12, display: "inline-flex", alignItems: "center", gap: 5 }}>Créer ce QR code <ArrowRight size={15} aria-hidden /></p>
                 </Link>
               ))}
             </div>
@@ -78,8 +79,8 @@ export default function QrCodeHub() {
         <section style={{ textAlign: "center", marginTop: 44 }}>
           <ButtonLink href={creerUrl()} className="cta-souple">Composer ma page</ButtonLink>
           <p style={{ color: MUT, fontSize: 13, margin: "10px 0 0" }}>Sans carte bancaire · Modifiable à tout moment</p>
-          <p style={{ margin: "14px 0 0" }}><Link href="/generateur-qr-code" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Ou générez un QR code statique gratuit, sans compte →</Link></p>
-          <p style={{ margin: "8px 0 0" }}><Link href="/guides" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Nos guides : créer, imprimer et suivre un QR code →</Link></p>
+          <p style={{ margin: "14px 0 0" }}><Link href="/generateur-qr-code" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Ou générez un QR code statique gratuit, sans compte</Link></p>
+          <p style={{ margin: "8px 0 0" }}><Link href="/guides" style={{ color: G, textDecoration: "none", fontSize: 14, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>Nos guides : créer, imprimer et suivre un QR code</Link></p>
         </section>
       </main>
 

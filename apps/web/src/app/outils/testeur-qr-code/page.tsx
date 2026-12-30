@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import QrowgLogo from "@/components/QrowgLogo"
 import { serializeJsonLd } from "@/lib/jsonLd"
@@ -126,7 +127,7 @@ export default function TesteurPage() {
             La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez — un menu qui change, une offre qui se termine, un numéro qui bouge.
           </p>
           <div style={{ textAlign: "center", marginTop: 22 }}>
-            <ButtonLink href={creerUrl(undefined, "testeur")}>Composer ma page →</ButtonLink>
+            <ButtonLink href={creerUrl(undefined, "testeur")} rightIcon={<ArrowRight size={16} aria-hidden />}>Composer ma page</ButtonLink>
           </div>
         </section>
 

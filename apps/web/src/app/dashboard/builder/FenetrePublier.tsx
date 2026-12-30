@@ -180,8 +180,8 @@ export function FenetrePublier({
                 ))}
               </div>
               <a href={printStudioUrl(qrShortCode, handoff)}
-                style={{ display: "block", marginTop: 7, textAlign: "center", color: MUTED, fontSize: 11, textDecoration: "none", padding: "6px" }}>
-                Voir tous les supports →
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, marginTop: 7, color: MUTED, fontSize: 12, textDecoration: "none", padding: "6px", minHeight: 32 }}>
+                Voir tous les supports <ChevronRight size={14} aria-hidden />
               </a>
             </div>
           </div>

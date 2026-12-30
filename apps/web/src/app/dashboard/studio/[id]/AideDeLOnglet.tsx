@@ -5,6 +5,7 @@
 import { useState } from "react"
 import { LienGeste } from "./LienGeste"
 import { Button } from "@/components/ui/Button"
+import { ArrowRight } from "lucide-react"
 
 export type OngletDeLEditeur = "publier" | "texte" | "mise_en_page"
 
@@ -66,8 +67,8 @@ export function EtapeSuivante({ onglet, onAller }: { onglet: OngletDeLEditeur; o
   if (!suite) return null
   return (
     <div data-etape-suivante style={{ borderTop: "1px solid var(--line)", paddingTop: 12, display: "flex", justifyContent: "flex-end" }}>
-      <Button size="sm" variant="secondary" onClick={() => { onAller(suite.vers); requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-panneau-studio]")?.scrollIntoView?.({ block: "start", behavior: "smooth" })) }}>
-        {suite.libelle} →
+      <Button size="sm" variant="secondary" rightIcon={<ArrowRight size={15} aria-hidden />} onClick={() => { onAller(suite.vers); requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-panneau-studio]")?.scrollIntoView?.({ block: "start", behavior: "smooth" })) }}>
+        {suite.libelle}
       </Button>
     </div>
   )

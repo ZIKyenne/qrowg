@@ -16,7 +16,7 @@
 // L'aperçu est calculé par `composer` (lib/studio/scene), comme les fichiers :
 // ce qu'on voit ici est ce que le serveur produira.
 
-import { Check } from "lucide-react"
+import { Check, ChevronLeft } from "lucide-react"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { attenteDeLEnregistrement, ceQuiDiffere, phraseDuBrouillon } from "@/lib/studio/sauvegarde"
 import { attente } from "@/lib/reponseAttendue"
@@ -738,7 +738,7 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       {/* B2 : le retour attend que tout soit enregistré (useSauvegardeAuto.partirApres). */}
       <Link href="/dashboard/studio" data-retour-studio aria-busy={enDepart || undefined}
         onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}
-        style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : "← Studio"}</Link>
+        style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 2, alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : <><ChevronLeft size={16} aria-hidden />Studio</>}</Link>
         <Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)} aria-label="Gérer : renommer, dupliquer, versions">
           <span aria-hidden>⋯ </span>Renommer, dupliquer…
         </Button>

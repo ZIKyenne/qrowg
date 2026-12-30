@@ -357,7 +357,7 @@ export default function UpgradePage() {
             <Button onClick={() => setShowComparison(s => !s)} variant="secondary" size="sm">{showComparison ? "Masquer le comparatif" : "Comparer les formules"}</Button>
           </div>
 
-          {showComparison && <p className="cmp-glisser" style={{ display: "none", textAlign: "center", color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Faites glisser le tableau pour voir les {PLAN_LIST.length} formules →</p>}
+          {showComparison && <p className="cmp-glisser" style={{ display: "none", textAlign: "center", color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Faites glisser le tableau pour voir les {PLAN_LIST.length} formules.</p>}
           {showComparison && (
             <div className="cmp-table" style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 16, overflow: "hidden", marginBottom: 40 }}>
               {/* Quatre plans, lus dans PLAN_LIST : le tableau en écrivait trois à la main
@@ -392,7 +392,7 @@ export default function UpgradePage() {
                 (« Aucun remboursement prorata ») et aucune logique de remboursement
                 n'existe. Un client qui l'aurait demandé n'avait aucun moyen de
                 l'obtenir. Les trois arguments restants sont, eux, tenus par le code :
-                Stripe encaisse, la résiliation est en un clic dans Paramètres, et
+                Stripe encaisse, la résiliation est en un clic dans Paramètres › Compte, et
                 l'abonnement n'a pas de durée minimale. */}
             <p style={{ color: "var(--muted)", fontSize: 13, margin: 0 }}>
               Paiement sécurisé par Stripe

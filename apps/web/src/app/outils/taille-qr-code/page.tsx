@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import QrowgLogo from "@/components/QrowgLogo"
 import { serializeJsonLd } from "@/lib/jsonLd"
@@ -117,7 +118,7 @@ export default function TaillePage() {
             rognée, image trop peu définie. Passez votre fichier dans le testeur avant de lancer le tirage.
           </p>
           <div style={{ textAlign: "center", marginTop: 22 }}>
-            <ButtonLink href="/outils/testeur-qr-code">Tester mon QR code →</ButtonLink>
+            <ButtonLink href="/outils/testeur-qr-code" rightIcon={<ArrowRight size={16} aria-hidden />}>Tester mon QR code</ButtonLink>
           </div>
         </section>
 
