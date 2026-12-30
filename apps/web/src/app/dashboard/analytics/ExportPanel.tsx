@@ -232,7 +232,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             <Download size={16} color="var(--muted)" />
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Export CSV</h3>
             {isPaid ? (
-              <span style={{ background: "color-mix(in srgb, var(--accent) 15%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: G, fontWeight: 700 }}>
+              <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: "var(--ink)", fontWeight: 700 }}>
                 {plan?.toUpperCase()}
               </span>
             ) : (
@@ -321,7 +321,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
           </div>
 
           {/* Résumé + bouton */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 20px", background: "color-mix(in srgb, var(--accent) 5%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 12, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 20px", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 12, flexWrap: "wrap" }}>
             <div>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 600, margin: "0 0 3px" }}>
                 {selected.size} fichier{selected.size > 1 ? "s" : ""} · {PERIODS.find(p => p.id === period)?.label}

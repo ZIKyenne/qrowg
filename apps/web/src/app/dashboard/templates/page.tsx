@@ -337,7 +337,7 @@ export default function TemplatesPage() {
 
         {/* Le lien apporté du générateur : annoncé, jamais glissé en douce. */}
         {entryLink && (
-          <p style={{ display: "inline-flex", alignItems: "center", gap: 7, color: G, fontSize: 13, fontWeight: 600, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "6px 14px", margin: "0 0 20px" }}>
+          <p style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "var(--ink)", fontSize: 13, fontWeight: 600, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "6px 14px", margin: "0 0 20px" }}>
             <LinkIcon size={13} /> {linkLabel(entryLink)} sera ajouté à votre page
           </p>
         )}

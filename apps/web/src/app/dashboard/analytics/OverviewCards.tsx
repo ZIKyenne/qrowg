@@ -121,7 +121,7 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
           {/* Pic de la periode */}
           {showPeak && <>
             <div style={{ position: "absolute", left: `${(g.peakI / (g.n - 1)) * 100}%`, top: `${(g.py(peakVal) / g.H) * 100}%`, width: 7, height: 7, margin: "-4px 0 0 -4px", borderRadius: "50%", background: GOLD, boxShadow: "0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)", pointerEvents: "none" }} />
-            <div style={{ position: "absolute", left: `${(g.peakI / (g.n - 1)) * 100}%`, top: `${(g.py(peakVal) / g.H) * 100}%`, transform: "translate(-50%,-30px)", display: "flex", alignItems: "center", gap: 6, padding: "4px 9px", borderRadius: 999, background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)", color: GOLD, fontSize: 11, fontWeight: 700, whiteSpace: "nowrap", pointerEvents: "none" }}>
+            <div style={{ position: "absolute", left: `${(g.peakI / (g.n - 1)) * 100}%`, top: `${(g.py(peakVal) / g.H) * 100}%`, transform: "translate(-50%,-30px)", display: "flex", alignItems: "center", gap: 6, padding: "4px 9px", borderRadius: 999, background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: GOLD, fontSize: 11, fontWeight: 700, whiteSpace: "nowrap", pointerEvents: "none" }}>
               <span aria-hidden style={{ width: 7, height: 7, background: "currentColor", clipPath: "path('M4 0 L8 4 L5 4 L5 8 L3 8 L3 4 L0 4 Z')" }} />
               pic · {pluriel(peakVal, "scan")} le {g.dates[g.peakI]}
             </div>

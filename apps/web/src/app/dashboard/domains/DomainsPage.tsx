@@ -415,7 +415,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>www</span>
                                     <span style={{ color:"var(--ink)", fontSize:12 }}>3600</span>
                                     <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                                      <code style={{ color:G, fontSize:11, background:"color-mix(in srgb, var(--accent) 8%, transparent)", padding:"3px 7px", borderRadius:5 }}>
+                                      <code style={{ color: "var(--ink)", fontSize:11, background: "var(--surface-2)", padding:"3px 7px", borderRadius:5 }}>
                                         {VERCEL_CNAME}
                                       </code>
                                       <button type="button" onClick={() => copyText(VERCEL_CNAME, `cname-${rec.id}`)}

@@ -1005,7 +1005,7 @@ export default function ProfilePage() {
 
               {/* URL publique */}
               {publicUrl && (
-                <div style={{ gridColumn:"1 / -1", display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background:"color-mix(in srgb, var(--accent) 5%, transparent)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
+                <div style={{ gridColumn:"1 / -1", display:"flex", alignItems:"center", gap:7, padding:"9px 12px", background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:9 }}>
                   <Link size={12} color="var(--muted)" style={{ flexShrink:0 }}/>
                   <span style={{ flex:1, color:G, fontSize:11, fontFamily:"monospace", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" as const }}>
                     {publicUrl}

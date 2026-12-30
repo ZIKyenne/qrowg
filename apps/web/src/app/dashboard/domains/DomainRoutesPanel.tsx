@@ -192,7 +192,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
               <ArrowRight size={11} color={MUTED}/>
               <span style={{ color:"var(--ink)", fontSize:11 }}>{ex.page}</span>
               {ex.special === "wildcard" && (
-                <span style={{ background:"color-mix(in srgb, var(--accent) 10%, transparent)", border:"1px solid var(--line-strong)", borderRadius:5, padding:"1px 6px", fontSize:11, color:G }}>joker</span>
+                <span style={{ background: "var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:5, padding:"1px 6px", fontSize:11, color: "var(--ink)" }}>joker</span>
               )}
             </div>
           ))}

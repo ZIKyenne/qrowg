@@ -231,7 +231,7 @@ export function UseCasesSection() {
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
               <div style={{
                 width: 52, height: 52, borderRadius: 14,
-                background: "color-mix(in srgb, var(--accent) 9%, transparent)",
+                background: "var(--surface-2)",
                 border: "1px solid var(--line-strong)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: 24,

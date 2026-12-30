@@ -709,7 +709,7 @@ Tiramisu;6,50€;Fait maison`
     if (block.type === "menu_tabs") {
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ border: "1px solid var(--line-strong)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 4%, transparent)", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ border: "1px solid var(--line-strong)", borderRadius: 12, background: "var(--surface-2)", padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
             <p style={{ color: MUTED, fontSize: 11, margin: 0, lineHeight: 1.5 }}>
               Une <b>section = un onglet</b>. Collez les produits d'une section (depuis un tableur ou ChatGPT),
               un par ligne : <b>Nom;Prix;Description</b>. Idéal pour les gros menus (150+ produits).
@@ -1799,7 +1799,7 @@ Tiramisu;6,50€;Fait maison`
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <label style={{ color: MUTED, fontSize: 13 }}>Image de fond</label>
                     {/* Upload fichier */}
-                    <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, height: 48, background: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1.5px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 10, cursor: "pointer", color: G, fontSize: 12, fontWeight: 600 }}>
+                    <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, height: 48, background: "var(--surface-2)", border: "1.5px dashed color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: 10, cursor: "pointer", color: "var(--ink)", fontSize: 12, fontWeight: 600 }}>
                       Choisir une image
                       <input type="file" accept="image/*" style={{ display: "none" }} onChange={e => {
                         const file = e.target.files?.[0]
@@ -2123,7 +2123,7 @@ Tiramisu;6,50€;Fait maison`
           const setIntro = (patch: Partial<PageTheme>) => onThemeChange({ ...theme, ...patch })
           const STYLES_L: [string, string][] = [["reveal","Révélation"],["fade","Fondu"],["curtain","Rideau"],["pulse","Pulse"],["ring","Anneau"],["stack","Pile"],["zoom","Zoom"],["flip","Flip"],["slide","Glissé"],["corners","Coins QR"]]
           if (!canIntro) return (
-            <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid var(--line-strong)", borderRadius: 12, background: "color-mix(in srgb, var(--accent) 5%, transparent)" }}>
+            <div style={{ padding: "22px 16px", textAlign: "center", border: "1px solid var(--line-strong)", borderRadius: 12, background: "var(--surface-2)" }}>
               <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: "0 0 5px" }}>Animation d&apos;entrée</p>
               <p style={{ color: MUTED, fontSize: 11.5, margin: "0 0 14px", lineHeight: 1.5 }}>Une courte animation aux couleurs de votre page accueille vos visiteurs. Réservé à la formule <b style={{ color: "var(--ink)" }}>{PLANS.pro.label}</b> et au-dessus.</p>
               <ButtonLink href={`/upgrade?plan=${PLANS.pro.id}`} variant="secondary" size="sm">Voir la formule {PLANS.pro.label}</ButtonLink>

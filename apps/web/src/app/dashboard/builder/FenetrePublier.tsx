@@ -83,7 +83,7 @@ export function FenetrePublier({
 
         {/* Stats rapides */}
         <div style={{ display: guest ? "none" : "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
-          <div style={{ background: "color-mix(in srgb, var(--accent) 6%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
+          <div style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, padding: "10px", textAlign: "center" }}>
             <p style={{ color: G, fontSize: 20, fontWeight: 700, margin: 0 }}>{pageStats.views}</p>
             <p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Vues</p>
           </div>

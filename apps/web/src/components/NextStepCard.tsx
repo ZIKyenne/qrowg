@@ -34,7 +34,7 @@ export default function NextStepCard({
       background: "var(--surface)",
       border: "1px solid color-mix(in srgb, var(--accent) 22%, var(--surface-2))",
     }}>
-      <span style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid var(--line-strong)" }}>{icon}</span>
+      <span style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 9, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: "var(--ink)", background: "var(--surface-2)", border: "1px solid var(--line-strong)" }}>{icon}</span>
       <p style={{ flex: 1, minWidth: 160, margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.5 }}>{children}</p>
       {href
         ? <Link href={href} className={classeCta} style={cta}><span>{ctaLabel}</span> <ArrowRight className="da-ic da-ic-arrow" size={14} strokeWidth={2.5} /></Link>

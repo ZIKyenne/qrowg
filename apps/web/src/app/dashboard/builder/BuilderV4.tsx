@@ -1271,7 +1271,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             )}
             renderTemplates={() => (
               <button type="button" onClick={() => setShowTemplates(true)}
-                style={{ width: "100%", minHeight: 44, borderRadius: 10, border: "1px solid var(--line-strong)", background: "color-mix(in srgb, var(--accent) 10%, transparent)", color: G, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
+                style={{ width: "100%", minHeight: 44, borderRadius: 10, border: "1px solid var(--line-strong)", background: "var(--surface-2)", color: "var(--ink)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
                 Voir les modèles de page
               </button>
             )}
@@ -1282,7 +1282,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <div style={{ background: "#FFFFFF", borderRadius: 10, padding: 8, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <QRCanvas value={qrTarget} size={132} />
                   </div>
-                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid var(--line-strong)", borderRadius: 10, color: G, cursor: "pointer", fontSize: 13, fontWeight: 700 }}>↓ Télécharger le QR (PNG)</button>
+                  <button type="button" onClick={downloadQrPng} style={{ width: "100%", minHeight: 44, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 10, color: "var(--ink)", cursor: "pointer", fontSize: 13, fontWeight: 700 }}>↓ Télécharger le QR (PNG)</button>
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: 12, color: MUTED, textAlign: "center" }}>Le QR est généré dès que la page est en ligne.</p>
@@ -1520,7 +1520,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             <div
               onMouseDown={blocksResize.onMouseDown}
               style={{
-                width: 4, flexShrink: 0, background: "color-mix(in srgb, var(--accent) 10%, transparent)",
+                width: 4, flexShrink: 0, background: "var(--surface-2)",
                 borderRight: "1px solid var(--line)",
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"
@@ -1782,7 +1782,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             <div
               onMouseDown={rightResize.onMouseDown}
               style={{
-                width: 4, flexShrink: 0, background: "color-mix(in srgb, var(--accent) 10%, transparent)",
+                width: 4, flexShrink: 0, background: "var(--surface-2)",
                 borderLeft: "1px solid var(--line)",
                 cursor: "col-resize", position: "relative", zIndex: 10,
                 transition: "background 0.15s"

@@ -337,7 +337,7 @@ export default function DashboardClient({
               {s.spark && !isMobile && weekViews.length === 7 && (
                 <div aria-hidden="true" title="7 derniers jours" style={{ display: "flex", alignItems: "flex-end", gap: 2, height: 18, flexShrink: 0 }}>
                   {weekViews.map((v, j) => (
-                    <div key={j} style={{ width: 3, height: Math.max(2, Math.round((v / maxToday) * 18)), borderRadius: 2, background: j === 6 ? "var(--qd-gold)" : "color-mix(in srgb, var(--accent) 35%, transparent)" }} />
+                    <div key={j} style={{ width: 3, height: Math.max(2, Math.round((v / maxToday) * 18)), borderRadius: 2, background: j === 6 ? "var(--ink)" : "color-mix(in srgb, var(--ink) 28%, transparent)" }} />
                   ))}
                 </div>
               )}

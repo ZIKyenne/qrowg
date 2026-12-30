@@ -61,7 +61,8 @@ describe("écrans calmés", () => {
     // (`.qd-stats`) : « Publiées » et « Pages créées » disaient deux fois la même
     // chose, l'une en total, l'autre en sous-ensemble.
     expect(d).toContain('className="qd-stats"')
-    expect(d).toContain('"color-mix(in srgb, var(--accent) 35%, transparent)"')
+    // 30 déc. (v1294) : la mini-courbe est neutre (encre mélangée), plus dorée.
+    expect(d).toContain('"color-mix(in srgb, var(--ink) 28%, transparent)"')
     expect(d).not.toContain('s.color + "55"')
     expect(d, "v857 : les domaines vivent dans Paramètres, plus sur l'accueil").not.toContain('label: "Domaines personnalisés"')
     expect(d).not.toContain("booster")

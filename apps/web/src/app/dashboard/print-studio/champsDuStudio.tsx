@@ -53,9 +53,9 @@ export function FilterSelect({ label, value, options, onPick }: { label: string;
 // Pastille de filtre actif (dorée) avec croix de retrait.
 export function ActiveChip({ label, onClear }: { label: string; onClear: () => void }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 8px 5px 11px", borderRadius: 999, background: "color-mix(in srgb, var(--accent) 7%, transparent)", border: "1px solid var(--line-strong)", color: "var(--gold-light)", fontSize: 11.5, fontWeight: 600 }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "5px 8px 5px 11px", borderRadius: 999, background: "var(--surface-2)", border: "1px solid var(--line-strong)", color: "var(--gold-light)", fontSize: 11.5, fontWeight: 600 }}>
       {label}
-      <button type="button" aria-label={`Retirer ${label}`} onClick={onClear} className="ps2-x" style={{ ...zoneDeTouche(14), borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 15%, transparent)", border: "none", cursor: "pointer", padding: 0 }}>
+      <button type="button" aria-label={`Retirer ${label}`} onClick={onClear} className="ps2-x" style={{ ...zoneDeTouche(14), borderRadius: "50%", background: "var(--surface-2)", border: "none", cursor: "pointer", padding: 0 }}>
         <span style={{ position: "relative", width: 7, height: 7 }}>
           <span style={{ position: "absolute", top: 2.8, left: 0, width: 7, height: 1.4, background: "var(--gold-light)", transform: "rotate(45deg)" }} />
           <span style={{ position: "absolute", top: 2.8, left: 0, width: 7, height: 1.4, background: "var(--gold-light)", transform: "rotate(-45deg)" }} />
