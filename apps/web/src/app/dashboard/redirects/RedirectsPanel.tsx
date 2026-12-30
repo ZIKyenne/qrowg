@@ -178,7 +178,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
 
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"var(--qd-gouttiere) var(--qd-gouttiere) 80px", fontFamily: "inherit" }}>
-      <div style={{ maxWidth:860, margin:"0 auto" }}>
+      <div style={{ maxWidth:860, marginRight:"auto" }}>
 
         {/* Header */}
         <PageHeader title="Redirections" gap={28} sub="Envoyez une ancienne adresse vers une nouvelle."

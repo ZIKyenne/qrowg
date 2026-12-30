@@ -33,12 +33,12 @@ const tous = fichiers(ICI)
 const ecrans = tous.filter(f => fs.readFileSync(f, "utf8").includes("<PageHeader"))
 
 describe("colonne des écrans", () => {
-  it("aucune colonne large (≥ 600 px) n'est centrée dans un écran", () => {
+  it("aucune colonne large (≥ 500 px) n'est centrée dans le tableau de bord", () => {
     const fautes: string[] = []
-    for (const f of ecrans) {
+    for (const f of tous) {
       fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => {
-        const m = l.match(/maxWidth: (\d+)[^}]*margin: "0 auto"|margin: "0 auto"[^}]*maxWidth: (\d+)/)
-        if (m && Number(m[1] ?? m[2]) >= 600) fautes.push(`${path.relative(ICI, f)}:${i + 1}`)
+        const m = l.match(/maxWidth: ?(\d+)[^}]*margin: ?"0 auto"|margin: ?"0 auto"[^}]*maxWidth: ?(\d+)/)
+        if (m && Number(m[1] ?? m[2]) >= 500) fautes.push(`${path.relative(ICI, f)}:${i + 1}`)
       })
     }
     expect(fautes).toEqual([])

@@ -162,19 +162,6 @@ export default function SubdomainPanel({ currentUsername, onUpdated }: Props) {
   return (
     <div style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:14, padding:24, fontFamily: "inherit" }}>
 
-      {/* Header */}
-      <div style={{ display:"flex", alignItems:"flex-start", gap:10, marginBottom:20 }}>
-        <Globe size={16} color="var(--muted)" style={{ marginTop:2, flexShrink:0 }}/>
-        <div>
-          <h3 style={{ color:"var(--ink)", fontSize:15, fontWeight:700, margin:"0 0 3px" }}>
-            {SOUS_DOMAINES_ACTIFS ? "Sous-domaine personnalisé" : "Votre adresse publique"}
-          </h3>
-          <p style={{ color:MUTED, fontSize:12, margin:0 }}>
-            Votre adresse unique sur QRowg — <strong style={{ color:"var(--ink)" }}>{adresseAffichee(FORME, "vous")}</strong>
-          </p>
-        </div>
-      </div>
-
       {/* Domaine actuel (si configuré + pas en édition) */}
       {currentUsername && principale && !editing ? (
         <div>
