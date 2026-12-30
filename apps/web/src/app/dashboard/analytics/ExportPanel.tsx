@@ -230,19 +230,17 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <Download size={16} color="var(--muted)" />
-            <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Export CSV</h3>
-            {isPaid ? (
-              <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: "var(--ink)", fontWeight: 700 }}>
-                {plan?.toUpperCase()}
-              </span>
-            ) : (
-              <span style={{ background: "rgba(255,100,100,0.1)", border: "1px solid rgba(255,100,100,0.3)", borderRadius: 6, padding: "2px 8px", fontSize: 11.5, color: "var(--danger)", fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>
-                <Lock size={9} /> {getPlan(minPlanFor("dynStatsDetaillees")).label}
+            <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Exporter les données</h3>
+            {/* v1405 : plus l'étiquette « PRO » (ancien nom, en capitales) quand la formule le permet ;
+                verrouillé, une étiquette neutre — une formule à prendre n'est pas une erreur (rouge). */}
+            {!isPaid && (
+              <span style={{ background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 6, padding: "2px 8px", fontSize: 12, color: "var(--muted)", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
+                <Lock size={11} aria-hidden="true" /> {getPlan(minPlanFor("dynStatsDetaillees")).label}
               </span>
             )}
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
-            {isPaid ? "Téléchargez vos données au format CSV" : `Disponible à partir de la formule ${PLANS[PALIER_EXPORT].label}`}
+            {isPaid ? "Un fichier par type de données, à ouvrir dans un tableur (CSV)" : `Disponible à partir de la formule ${PLANS[PALIER_EXPORT].label}`}
           </p>
         </div>
         {lastExport && (
@@ -273,7 +271,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             <p style={{ color: MUTED, fontSize: 13, fontWeight: 700, margin: "0 0 10px" }}>
               Données à exporter
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(176px, 1fr))", gap: 8 }}>
               {DATASETS.map(ds => {
                 const active = selected.has(ds.id)
                 return (
@@ -301,7 +299,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
             </p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {PERIODS.map(p => (
-                <button key={p.id} type="button" onClick={() => setPeriod(p.id)} aria-pressed={period === p.id} className={"da-pill" + (period === p.id ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{p.id === "custom" && <Calendar size={12} />}
+                <button key={p.id} type="button" onClick={() => setPeriod(p.id)} aria-pressed={period === p.id} className="qd-filtre">{p.id === "custom" && <Calendar size={13} aria-hidden="true" />}
                   {p.label}</button>
               ))}
             </div>
