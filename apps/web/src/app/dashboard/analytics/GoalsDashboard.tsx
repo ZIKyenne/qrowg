@@ -309,7 +309,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
   const goalsOnTrack = allStats.filter(s => s.pace === "ahead").length
 
   return (
-    <div style={{ fontFamily: "DM Sans, sans-serif", color: TEXT }}>
+    <div style={{ fontFamily: "inherit", color: TEXT }}>
 
       {/* En-tête de section */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22, gap: 16, flexWrap: "wrap", paddingTop: 8 }}>

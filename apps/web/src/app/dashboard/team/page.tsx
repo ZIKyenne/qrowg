@@ -151,7 +151,7 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
   const quiStyle: React.CSSProperties = { flex: "1 1 180px", minWidth: 0, overflowWrap: "anywhere" }
 
   return (
-    <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(20px,4vw,40px) clamp(16px,4vw,28px)", fontFamily: "DM Sans, sans-serif" }}>
+    <div style={{ maxWidth: 760, marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) clamp(20px,4vw,40px)", fontFamily: "inherit" }}>
       <PageHeader title="Équipe" gap={28}
         sub={<>Un <strong style={{ color: "var(--ink)" }}>éditeur</strong> modifie vos pages et vos QR ; un <strong style={{ color: "var(--ink)" }}>administrateur</strong> peut aussi inviter ou retirer des membres.</>} />
 

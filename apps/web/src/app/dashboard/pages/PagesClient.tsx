@@ -89,7 +89,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
   }
 
   return (
-    <div style={{ maxWidth: 1080, margin: "0 auto", padding: `var(--qd-gouttiere) var(--qd-gouttiere) ${isMobile ? 130 : 48}px` }}>
+    <div style={{ maxWidth: 1080, marginRight: "auto", padding: `var(--qd-gouttiere) var(--qd-gouttiere) ${isMobile ? 130 : 48}px` }}>
       <PageHeader title="Mes pages"
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
         // 30 déc. : sans page, l'écran vide porte déjà « Créer ma première page » — deux

@@ -309,18 +309,13 @@ export default function TemplatesPage() {
     // clique dès que la première carte est visible clique dans du HTML pas encore
     // branché : le filtre ne bougeait pas, et la panne était dans la mesure, pas
     // dans le produit. Aucun style, aucun effet sur ce que voit un visiteur.
-    <div data-galerie={branchee ? "prete" : "html"} style={{ minHeight: "100vh", background: "transparent", paddingBottom: 120, fontFamily: "DM Sans, sans-serif", position: "relative" }}>
+    <div data-galerie={branchee ? "prete" : "html"} style={{ minHeight: "100vh", background: "transparent", paddingBottom: 120, fontFamily: "inherit", position: "relative" }}>
 
       {/* ── Header ────────────────────────────────────────────────────────── */}
-      <div style={{ padding: "22px 20px 0", maxWidth: LARGEUR_COLONNE, margin: "0 auto" }}>
+      <div style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) 0", maxWidth: LARGEUR_COLONNE, marginRight: "auto" }}>
         <PageHeader
           title={fromEntry ? "Vos modèles sont prêts" : "Choisissez un modèle"}
           gap={14}
-          // Le titre de la galerie lisait la serif du produit (Lora) au-dessus
-          // d'une interface composée en Inter. Ce variant n'échange QUE la
-          // famille du titre : les polices des modèles (thèmes, aperçus,
-          // miniatures) ne bougent pas d'un iota.
-          variante="sobre"
           sub={fromEntry ? (
             // On dit d'où l'on vient et pourquoi la liste est déjà réduite — sinon le
             // filtre appliqué d'office passerait pour un catalogue famélique.
@@ -415,7 +410,7 @@ export default function TemplatesPage() {
       </MobileSheet>
 
       {/* ── Grille ────────────────────────────────────────────────────────── */}
-      <div style={{ maxWidth: LARGEUR_COLONNE, margin: "0 auto", padding: "0 20px" }}>
+      <div style={{ maxWidth: LARGEUR_COLONNE, marginRight: "auto", padding: "0 var(--qd-gouttiere)" }}>
 
         {/* Carte "Recommandé pour vous" retiree (redondante avec la grille, prenait trop de place) */}
 
@@ -800,7 +795,7 @@ export function NamingModal({ template, blockCount, onClose, onCreate, guest,
   const inputStyle: React.CSSProperties = {
     width: "100%", background: "var(--field)", border: "1px solid var(--line-strong)",
     borderRadius: 9, padding: "10px 12px", color: "var(--ink)", fontSize: 13,
-    outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif",
+    outline: "none", boxSizing: "border-box", fontFamily: "inherit",
   }
 
   return (

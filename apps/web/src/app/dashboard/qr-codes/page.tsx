@@ -43,7 +43,7 @@ export default async function QRCodesPage() {
   const dotColor  = activeLimit == null ? "#6fbf73" : quotaPct >= 100 ? "#d9534f" : quotaPct >= 80 ? "#e8c877" : "#6fbf73"
 
   return (
-    <div style={{ minHeight: "100dvh", background: "transparent", fontFamily: "DM Sans, sans-serif", position: "relative" }}>
+    <div style={{ minHeight: "100dvh", background: "transparent", fontFamily: "inherit", position: "relative" }}>
 
       {/* ===== Header ===== */}
       <style>{`

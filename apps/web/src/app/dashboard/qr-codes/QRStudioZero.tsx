@@ -500,7 +500,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
   const leftW = collapsed ? "0px" : "clamp(210px, 17vw, 244px)"
 
   return (
-    <div style={{ fontFamily: "DM Sans, sans-serif", color: INK }}>
+    <div style={{ fontFamily: "inherit", color: INK }}>
       <style>{`
         .qz-shell { height: calc(100dvh - 66px - 40px); }
         .qz-col::-webkit-scrollbar { width: 8px }

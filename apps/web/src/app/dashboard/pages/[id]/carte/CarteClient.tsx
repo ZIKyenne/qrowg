@@ -210,7 +210,7 @@ export default function CarteClient({ page, rubriques: depart, ardoise = null, f
   const blocFermeture = <FermetureDuCommerce fermeture={fermeture} lienEditeur={`/dashboard/builder/${page.id}`}
     actions={{ annoncer: (d, f) => actions.fermer(page.id, d, f), rouvrir: () => actions.rouvrir(page.id) }} />
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 130px" }}>
+    <div style={{ maxWidth: 640, marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 130px" }}>
       <PageHeader back={{ href: LIEN_MES_PAGES, label: "Mes pages" }} title={page.title || page.slug}
         sub={mode === "dispo"
           ? enLigne ? "Touchez un produit pour l'indiquer épuisé. Vos clients le voient aussitôt, sans republier."

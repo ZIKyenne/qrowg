@@ -37,7 +37,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
   const retry = () => { if (chunk && typeof window !== "undefined") window.location.reload(); else reset() }
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: "DM Sans, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: "inherit" }}>
       <div style={{ maxWidth: 460, width: "100%", textAlign: "center", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 14, padding: "36px 28px" }}>
         <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(255,107,107,0.12)", border: "1px solid rgba(255,107,107,0.3)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
           <AlertTriangle size={24} color="var(--danger)" />

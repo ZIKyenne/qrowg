@@ -360,7 +360,7 @@ export default function DashboardClient({
       {/* 1 · SALUTATION + ACTION PRINCIPALE — « Nouvelle page » est le seul bouton
              d'or plein de l'écran. Sur téléphone, il passe sous la salutation
              (PageHeader replie ses actions) au lieu de serrer le titre. */}
-      <PageHeader variante="sobre" gap={0}
+      <PageHeader gap={0}
         title={<>{greeting}{prenomDe(profile?.full_name) ? ", " + prenomDe(profile?.full_name) : ""}</>}
         actions={
           // v867 : l'or plein seulement pour un compte sans page ; ensuite, créer n'est plus le geste du jour.

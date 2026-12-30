@@ -160,9 +160,9 @@ export default function LeadsClient({ leads: initialLeads, pages, setupNeeded, r
   const types = ["all", "unread", ...Array.from(new Set(leads.map(l => l.type)))]
 
   return (
-    <div style={{ minHeight: "100dvh", position: "relative", fontFamily: "DM Sans, sans-serif" }}>
+    <div style={{ minHeight: "100dvh", position: "relative", fontFamily: "inherit" }}>
       {/* Particules dorées en fond (comme les autres pages du dashboard) */}
-      <div className="rpad" style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) 60px", maxWidth: 900, margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <div className="rpad" style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) 60px", maxWidth: 900, marginRight: "auto", position: "relative", zIndex: 1 }}>
       {/* Header */}
       <PageHeader title="Messages" gap={14}
         sub={leads.length === 0 ? undefined : `${leads.length} reçu${leads.length > 1 ? "s" : ""}${unreadCount > 0 ? ` · ${unreadCount} non lu${unreadCount > 1 ? "s" : ""}` : ""}`}

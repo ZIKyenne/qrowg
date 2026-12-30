@@ -83,7 +83,7 @@ export default function KitClient({ refCode, demos, appUrl }: { refCode: string 
   }, [impression])
 
   return (
-    <div style={{ maxWidth: 820, margin: "0 auto", padding: "16px 16px 120px" }}>
+    <div style={{ maxWidth: 820, marginRight: "auto", padding: "16px 16px 120px" }}>
       <PageHeader title="Kit de démarchage"
         sub="La fiche A5 à laisser au comptoir : un QR vers une vraie carte, un QR pour créer la sienne avec votre code de parrainage." />
 

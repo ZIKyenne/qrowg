@@ -32,7 +32,7 @@ export default function Moderation() {
   }
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "var(--qd-gouttiere)" }}>
+    <div style={{ maxWidth: 860, marginRight: "auto", padding: "var(--qd-gouttiere)" }}>
       <h1 style={{ fontSize: 24, margin: "0 0 6px" }}>Signalements</h1>
       <p style={{ color: "var(--texte-discret)", margin: "0 0 22px", fontSize: 14 }}>
         Suspendre : la page ou le QR ne s&apos;affiche plus et ne redirige plus, pour tout le monde. Ouvrez les adresses avec prudence.

@@ -69,8 +69,8 @@ export function formatDate(iso: string) {
 /** L'écran d'attente : la forme de la page, en gris, pendant le chargement. */
 export function SqueletteProfil() {
   return (
-    <div style={{ minHeight: "100vh", background: "transparent", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px", fontFamily: "DM Sans, sans-serif" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+    <div style={{ minHeight: "100vh", background: "transparent", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 48px", fontFamily: "inherit" }}>
+      <div style={{ maxWidth: 1100, marginRight: "auto" }}>
         {/* Bandeau profil */}
         <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 28 }}>
           <div className="skeleton" style={{ width: 92, height: 92, borderRadius: "50%", flexShrink: 0 }} />

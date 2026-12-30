@@ -81,7 +81,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 background: "var(--surface)", border: "1px solid rgba(255,255,255,0.10)",
                 borderLeft: `3px solid ${s.bar}`, borderRadius: 12,
                 boxShadow: "0 12px 40px rgba(0,0,0,0.5)", padding: "13px 14px",
-                fontFamily: "'DM Sans', system-ui, sans-serif",
+                fontFamily: "inherit",
                 animation: "qf-toast-in .28s var(--mo-ease-standard)",
               }}
             >
@@ -100,7 +100,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   style={{
                     flexShrink: 0, border: `1px solid ${s.bar}55`, background: "transparent",
                     color: s.bar, fontSize: 13, fontWeight: 700, padding: "5px 12px",
-                    borderRadius: 6, cursor: "pointer", fontFamily: "'DM Sans', system-ui, sans-serif",
+                    borderRadius: 6, cursor: "pointer", fontFamily: "inherit",
                   }}
                 >{t.action.label}</button>
               )}

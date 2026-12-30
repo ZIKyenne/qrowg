@@ -64,7 +64,7 @@ function ParSemaine({ semaines }: { semaines: SemaineDuParcours[] }) {
 export default function PilotageVue({ pilotage, erreur, studio }: { pilotage: Pilotage | null; erreur?: string; studio?: (MesuresStudio & { tronque?: boolean; parcours?: MesuresParcours; semaines?: SemaineDuParcours[] }) | "absente" | "erreur" | null }) {
   const virgule = (n: number) => String(n).replace(".", ",")
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}>
+    <div style={{ maxWidth: 960, marginRight: "auto", padding: "24px 16px 48px" }}>
       <PageHeader title="Pilotage"
         sub="L'entonnoir mesuré depuis la base : des succès enregistrés, pas des clics." />
       {erreur || !pilotage ? (

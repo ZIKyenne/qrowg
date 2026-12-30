@@ -1692,23 +1692,9 @@ img, video, canvas { max-width: 100%; }
 }
 .qd-forfait-bloc:hover { background: var(--qd-hover); }
 
-/* ── L'en-tête de page « sobre » ───────────────────────────────────────────────
-   Le titre du tableau de bord lisait `--police-titre` (Lora) : une serif de 22 px
-   pour une salutation, au-dessus d'une interface entièrement composée en Inter.
-   Ce variant garde le composant partagé — un seul h1, une seule structure — et
-   n'échange que la famille et l'échelle. Les onze autres écrans qui montent
-   PageHeader ne changent pas. */
-/* `!important` : le titre du composant porte ses valeurs EN LIGNE (c'est ce que
-   la garde `enTetesDePage` vérifie — un seul h1, 22 px, écrit dans le composant).
-   Une règle de feuille ne bat pas un style en ligne ; ce variant doit donc le
-   dire explicitement. C'est le seul endroit où il le fait. */
-.ui-page-header--sobre h1 {
-  font-family: 'Inter', system-ui, sans-serif !important;
-  font-size: 26px !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.5px !important;
-}
-@media (max-width: 620px) { .ui-page-header--sobre h1 { font-size: 22px !important; } }
+/* L'en-tête de page n'a plus qu'une forme (v1346) : le variant « sobre » (Inter
+   26 px) ne servait qu'à corriger la police d'un titre que les écrans tiraient vers
+   DM Sans. Les écrans héritent désormais tous d'Inter (body) : un titre, 24 px. */
 
 /* ── La variante calme de la famille DA ───────────────────────────────────────
    On ne fonde pas une TROISIÈME famille de boutons (le lot v181 en a compté 35

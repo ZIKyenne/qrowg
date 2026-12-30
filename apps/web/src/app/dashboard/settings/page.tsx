@@ -246,8 +246,8 @@ export default function SettingsPage() {
   const inputStyle: React.CSSProperties = champStyle
 
   if (loading) return (
-    <div style={{ minHeight: "100dvh", background: "transparent", padding: "var(--qd-gouttiere)", fontFamily: "DM Sans, sans-serif" }}>
-      <div style={{ maxWidth: 680, margin: "0 auto" }}>
+    <div style={{ minHeight: "100dvh", background: "transparent", padding: "var(--qd-gouttiere)", fontFamily: "inherit" }}>
+      <div style={{ maxWidth: 680, marginRight: "auto" }}>
         <div className="skeleton" style={{ width: 220, height: 34, marginBottom: 8 }} />
         <div className="skeleton" style={{ width: 280, height: 16, marginBottom: 28 }} />
         {[150, 220, 190, 130].map((h, i) => <div key={i} className="skeleton" style={{ height: h, borderRadius: 14, marginBottom: 20 }} />)}
@@ -256,12 +256,12 @@ export default function SettingsPage() {
   )
 
   return (
-    <div className="qf-reglages" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere)", fontFamily: "DM Sans, sans-serif", position: "relative" }}>
+    <div className="qf-reglages" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere)", fontFamily: "inherit", position: "relative" }}>
       <style>{`.qf-reglages input:focus,.qf-reglages textarea:focus{border-color:color-mix(in srgb, var(--accent) 50%, transparent);background:var(--surface)}`}</style>
 
       {/* Particules dorées en fond (comble le vide, comme la landing) */}
 
-      <div style={{ maxWidth: 680, margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: 680, marginRight: "auto", position: "relative", zIndex: 1 }}>
         <PageHeader title="Compte" gap={28} />
 
         {/* Compte */}

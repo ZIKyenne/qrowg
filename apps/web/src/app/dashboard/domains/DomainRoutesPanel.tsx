@@ -142,7 +142,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
 
   if (verifiedDomains.length === 0) {
     return (
-      <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:14, padding:24, fontFamily:"DM Sans, sans-serif" }}>
+      <div style={{ background:"var(--surface)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:14, padding:24, fontFamily: "inherit" }}>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
           <Layers size={16} color={MUTED}/>
           <h3 style={{ color:"var(--ink)", fontSize:14, fontWeight:700, margin:0 }}>Une page par sous-domaine</h3>
@@ -157,7 +157,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
   }
 
   return (
-    <div style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:14, padding:24, fontFamily:"DM Sans, sans-serif" }}>
+    <div style={{ background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:14, padding:24, fontFamily: "inherit" }}>
 
       {/* Header */}
       <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:20, gap:12, flexWrap:"wrap" }}>

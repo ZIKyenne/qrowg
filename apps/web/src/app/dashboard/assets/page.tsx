@@ -120,7 +120,7 @@ export default function AssetsPage() {
       onDragOver={e => { e.preventDefault(); if (!dragOver) setDragOver(true) }}
       onDragLeave={e => { if (e.currentTarget === e.target) setDragOver(false) }}
       onDrop={e => { e.preventDefault(); setDragOver(false); onUploadFiles(Array.from(e.dataTransfer.files || [])) }}
-      style={{ padding: "clamp(16px, 4vw, 34px)", maxWidth: 1100, margin: "0 auto", position: "relative" }}>
+      style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) clamp(16px, 4vw, 34px)", maxWidth: 1100, marginRight: "auto", position: "relative" }}>
       {dragOver && (
         <div style={{ position: "absolute", inset: 12, zIndex: 20, background: "var(--surface-2)", border: `2px dashed ${G}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, pointerEvents: "none" }}>
           <Upload size={28} color="var(--muted)" />

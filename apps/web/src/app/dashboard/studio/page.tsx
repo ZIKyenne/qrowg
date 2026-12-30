@@ -47,7 +47,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const e = await espaceStudio()
   if (!e) redirect("/auth/login?redirect=/dashboard/studio")
 
-  if (!e.acces) return <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}><StudioAccueil demo /></div>
+  if (!e.acces) return <div style={{ padding: "var(--qd-gouttiere)", maxWidth: 1180, marginRight: "auto" }}><StudioAccueil demo /></div>
 
   const proprio = e.proprietaire
   // K3 : où en est l'essai (rien à la formule).
@@ -140,7 +140,7 @@ export default async function PageStudio({ searchParams }: { searchParams: Promi
   const tachesVues: TacheVue[] = ((taches.data ?? []) as any[]).map(t => ({ id: t.id, pageId: t.page_id, statut: t.statut, changements: t.changements ?? [], majLe: t.maj_le, erreur: t.erreur, origine: t.origine ?? undefined }))
 
   return (
-    <div style={{ padding: "clamp(16px, 3vw, 32px)", maxWidth: 1180, margin: "0 auto" }}>
+    <div style={{ padding: "var(--qd-gouttiere)", maxWidth: 1180, marginRight: "auto" }}>
       <StudioAccueil
         peutSupprimer={roleAtLeast(role, "admin")}
         creations={creations}

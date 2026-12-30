@@ -243,7 +243,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   }, [noData, sourceData, deviceData, filteredScans, filteredViews])
 
   return (
-    <div className="analytics-root" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 44px", fontFamily: "DM Sans, sans-serif", position: "relative", overflowX: "clip", maxWidth: "100%", boxSizing: "border-box" as const }}>
+    <div className="analytics-root" style={{ minHeight: "100dvh", background: "var(--bg)", padding: "var(--qd-gouttiere) var(--qd-gouttiere) 44px", fontFamily: "inherit", position: "relative", overflowX: "clip", maxWidth: "100%", boxSizing: "border-box" as const }}>
       <style>{`
         @keyframes ring{0%{box-shadow:0 0 0 0 rgba(57,255,143,0.5)}70%{box-shadow:0 0 0 8px rgba(57,255,143,0)}100%{box-shadow:0 0 0 0 rgba(57,255,143,0)}}
         .az{animation:mo-fade-up .5s var(--mo-ease-standard) backwards}
@@ -267,7 +267,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         }
       `}</style>
       {/* Header */}
-      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
         <PageHeader gap={14}
           title="Statistiques"
           sub={<>{libellePeriode(period)} · {live.last ? `dernière activité ${formatAgo(live.last.t)}` : "aucune activité pour l'instant"}</>}

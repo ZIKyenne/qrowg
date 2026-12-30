@@ -932,7 +932,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     return (
       <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
         <style>{`.ps2-card{transition:border-color .26s ease, transform .26s cubic-bezier(.2,.85,.3,1)}.ps2-card:hover{border-color:var(--line-strong)}.ps2-card:hover .ps2-perso{color:var(--ink)}.ps2-sel:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-chip{transition:border-color .24s ease,color .24s ease}.ps2-chip:hover{border-color:color-mix(in srgb, var(--ink) 30%, transparent);color:var(--ink)}.ps2-menuitem:hover{background:rgba(255,255,255,.05)!important}.ps2-x{opacity:.7;transition:opacity .2s ease}.ps2-x:hover{opacity:1}.ps2-search::placeholder{color:#6b6258}.ps2-search:focus{outline:none}.ps2-desc{display:none!important}@media(min-width:641px){.ps2-desc{display:-webkit-box!important}.ps2-grille{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:14px!important}}`}</style>
-        <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ maxWidth: 1180, marginRight: "auto", display: "flex", flexDirection: "column", gap: 22 }}>
 
           {/* En-tête : fil d'Ariane + eyebrow */}
           <header style={{ padding: "18px 0 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
@@ -1040,7 +1040,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
     const choisir = (appliquer: () => void) => { appliquer(); applyHandoff(); setPhase("studio") }
     return (
       <div style={{ position: "relative", minHeight: "100dvh", color: "var(--ink)", fontFamily: "Inter, system-ui, sans-serif", padding: "0 16px 56px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexDirection: "column", gap: 18 }}>
+        <div style={{ maxWidth: 1180, marginRight: "auto", display: "flex", flexDirection: "column", gap: 18 }}>
           <header style={{ padding: "18px 0 0" }}>
             <button type="button" onClick={() => setPhase("library")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 13, minHeight: 44, padding: "0 6px 0 0", marginLeft: -2 }}><ArrowLeft size={16} aria-hidden="true" /> Supports</button>
           </header>
@@ -1147,8 +1147,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
   const layBtn: React.CSSProperties = { width: 28, height: 28, borderRadius: 7, border: "none", background: "transparent", color: C.fgMuted, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }
   return (
     <div className="ps-root" style={{ position: "relative", minHeight: "100dvh", color: C.fg, fontFamily: "Inter, system-ui, sans-serif" }}>
-      {refusDesign && <div style={{ maxWidth: 1320, margin: "0 auto", padding: "12px 16px 0" }}><LectureRatee message={refusDesign} /></div>}
-      <header ref={mesureEntete.ref as any} className="ps-hdr" style={{ maxWidth: 1320, margin: "0 auto", padding: paysage && sheetOpen ? `14px ${tiroirW + 16}px 14px 16px` : "14px 16px", transition: "padding var(--mo-sheet) var(--mo-ease-standard)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+      {refusDesign && <div style={{ maxWidth: 1320, marginRight: "auto", padding: "12px 16px 0" }}><LectureRatee message={refusDesign} /></div>}
+      <header ref={mesureEntete.ref as any} className="ps-hdr" style={{ maxWidth: 1320, marginRight: "auto", padding: paysage && sheetOpen ? `14px ${tiroirW + 16}px 14px 16px` : "14px 16px", transition: "padding var(--mo-sheet) var(--mo-ease-standard)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
         <button onClick={() => setPhase("modele")} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 13, flexShrink: 0, minHeight: 44, padding: "0 6px 0 0", marginLeft: -2 }}><ArrowLeft size={16} /> Modèles</button>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
           {/* Bascule Simple/Studio retirée : un seul mode d'édition (canvas libre borné, sûr par conception). */}
@@ -1186,7 +1186,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         </div>
       </header>
 
-      <div className="ps-grid" style={{ maxWidth: 1320, margin: "0 auto", padding: isMobile ? `0 ${paysage && sheetOpen ? tiroirW + 12 : 12}px 0 12px` : "0 16px 108px", transition: "padding var(--mo-sheet) var(--mo-ease-standard)", display: "grid", gap: 24, gridTemplateColumns: "minmax(0, 1fr)" /* « 1fr » s'élargissait à la légende (nowrap) : l'affiche décentrée, coupée à droite */ }}>
+      <div className="ps-grid" style={{ maxWidth: 1320, marginRight: "auto", padding: isMobile ? `0 ${paysage && sheetOpen ? tiroirW + 12 : 12}px 0 12px` : "0 16px 108px", transition: "padding var(--mo-sheet) var(--mo-ease-standard)", display: "grid", gap: 24, gridTemplateColumns: "minmax(0, 1fr)" /* « 1fr » s'élargissait à la légende (nowrap) : l'affiche décentrée, coupée à droite */ }}>
         {/* Canvas héros (#2) + shell ZÉRO-SCROLL (§11) : sur desktop le root est une colonne 100dvh (header figé,
             grille flex:1 à overflow interne, barre d'action en pied statique) → aucun scroll de page, seuls les
             panneaux/canvas scrollent en interne. Mobile inchangé (scroll doux + sheet). */}
@@ -1679,7 +1679,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
       {/* Barre d'action ancrée — mobile : onglets (ouvrent la sheet) + action ; desktop : statut + action.
           zIndex 71 > sheet (70) : les onglets restent tappables même sheet ouverte (peek/half = non modal). */}
       <div ref={mesureBarre.ref} className="ps-actionbar" style={{ position: "fixed", left: 0, right: 0, bottom: 0, background: "color-mix(in srgb, var(--surface) 92%, transparent)", borderTop: `1px solid ${C.hairline}`, backdropFilter: "blur(8px)", padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", zIndex: isMobile ? 71 : 30 }}>
-        <div style={{ maxWidth: 1320, margin: "0 auto", display: "flex", flexDirection: paysage ? "row" : "column", alignItems: paysage ? "center" : undefined, gap: 8, minWidth: 0 }}>
+        <div style={{ maxWidth: 1320, marginRight: "auto", display: "flex", flexDirection: paysage ? "row" : "column", alignItems: paysage ? "center" : undefined, gap: 8, minWidth: 0 }}>
           {/* `flex: 1` UNIQUEMENT couché : en portrait la barre est une COLONNE,
               et un flex-grow y étire la rangée d'onglets en hauteur — la pastille
               de statut venait alors recouvrir les onglets et volait leurs taps. */}

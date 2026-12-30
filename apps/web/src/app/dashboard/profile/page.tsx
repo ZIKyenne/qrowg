@@ -766,7 +766,7 @@ export default function ProfilePage() {
 
   // -- RENDER -------------------------------------------------------------------
   return (
-    <div className="qf-profil" style={{ minHeight: "100dvh", background: "transparent", fontFamily: "DM Sans, sans-serif", position: "relative", isolation: "isolate" }}>
+    <div className="qf-profil" style={{ minHeight: "100dvh", background: "transparent", fontFamily: "inherit", position: "relative", isolation: "isolate" }}>
       <style>{`
         @keyframes profileFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
         @keyframes heroIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -792,7 +792,7 @@ export default function ProfilePage() {
       {/* ====================== HERO — centre de contrôle ====================== */}
       <div className="rpad" style={{ position: "relative", overflow: "hidden", padding: "30px var(--qd-gouttiere) 20px" }}>
         {/* 9 septembre : plus de halos flous animés derrière le héros — aplat --bg. */}
-        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        <div style={{ maxWidth: 1100, marginRight: "auto", position: "relative", zIndex: 1 }}>
 
           {/* Ligne 1 : avatar + identite compacte (avatar aligne en haut, pas de vide) */}
           <div className="hero-in" style={{ display: "flex", alignItems: "flex-start", gap: 13, marginBottom: 12 }}>
@@ -856,7 +856,7 @@ export default function ProfilePage() {
       </div>
 
       {/* -- Onglets profil ------------------------------------------------------ */}
-      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
+      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: 1100, marginRight: "auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
         {([
           ["identite", "Identité", User],
           ["abonnement", "Consommation et API", TrendingUp],
@@ -881,7 +881,7 @@ export default function ProfilePage() {
           quand la carte proposait déjà « Ajouter une photo ». */}
 
       {/* -- Corps en 2 colonnes ------------------------------------------------ */}
-      <div className="dash-pad" style={{ maxWidth: 1100, margin: "0 auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <div className="dash-pad" style={{ maxWidth: 1100, marginRight: "auto", padding: "18px var(--qd-gouttiere) 48px", display: "flex", flexDirection: "column", gap: 18 }}>
 
         {/* == COLONNE GAUCHE ================================================== */}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

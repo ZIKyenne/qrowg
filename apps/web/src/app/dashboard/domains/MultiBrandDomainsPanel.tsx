@@ -157,7 +157,7 @@ export default function MultiBrandDomainsPanel({ domains, pages, plan, onSetPrim
   }
 
   return (
-    <div style={{ fontFamily:"DM Sans, sans-serif" }}>
+    <div style={{ fontFamily: "inherit" }}>
 
       {/* Header plan + compteur */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16, flexWrap:"wrap", gap:10 }}>

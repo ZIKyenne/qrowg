@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { ButtonLink, Button } from "@/components/ui/Button"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { Shuffle } from "lucide-react"
 import styles from "./AvatarStudio.module.css";
 import {
@@ -211,18 +212,8 @@ export default function AvatarStudio({
 
   return (
     <div className={styles.wrap}>
-      <header>
-        <a href="/dashboard/profile" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#A8A29A", textDecoration: "none", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
-          <span style={{ fontSize: 16, lineHeight: 1 }}>←</span> Retour au profil
-        </a>
-        <h1 className={styles.title}>
-          Votre photo de profil
-        </h1>
-        <p className={styles.lede}>
-          Choisissez un modèle et des couleurs, puis enregistrez l&apos;image
-          sur votre profil.
-        </p>
-      </header>
+      <PageHeader back={{ href: "/dashboard/profile", label: "Profil" }} title="Votre photo de profil"
+        sub="Choisissez un modèle et des couleurs, puis enregistrez l'image sur votre profil." />
 
       <div className={styles.grid}>
         {/* Aperçu */}

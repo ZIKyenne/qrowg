@@ -461,7 +461,7 @@ export default function QrLinkPage() {
   )
 
   return (
-    <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: 1000, margin: "0 auto", padding: "18px 18px calc(40px + env(safe-area-inset-bottom))" }}>
+    <div className="rpad" style={{ position: "relative", minHeight: "100dvh", maxWidth: 1000, marginRight: "auto", padding: "var(--qd-gouttiere) var(--qd-gouttiere) calc(40px + env(safe-area-inset-bottom))" }}>
       <AbonnementActive />
       <PageHeader back={retour ?? undefined} title="Créer un QR code" gap={18}
         sub="Vers un lien, votre Wi-Fi, un contact ou un numéro. Illimités et gratuits." />

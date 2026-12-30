@@ -188,7 +188,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
   }
 
   return (
-    <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"var(--qd-gouttiere) var(--qd-gouttiere) 80px", fontFamily:"DM Sans, sans-serif" }}>
+    <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"var(--qd-gouttiere) var(--qd-gouttiere) 80px", fontFamily: "inherit" }}>
       <div style={{ maxWidth:800, margin:"0 auto" }}>
 
         {/* Header */}
