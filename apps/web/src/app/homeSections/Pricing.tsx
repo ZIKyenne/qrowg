@@ -215,7 +215,7 @@ export function PricingSection() {
               <div style={{
                 height:1, marginBottom:24,
                 background: plan.highlight
-                  ? "rgba(201,168,76,0.3)"
+                  ? "var(--line-strong)"
                   : "rgba(255,255,255,0.06)",
               }}/>
 
@@ -288,7 +288,7 @@ export function PricingSection() {
               const ok = v === "✓" || v === "Oui"
               const no = v === "❌" || v === "—" || v === "Non"
               return (
-                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "#C9A84C" : no ? "var(--texte-discret)" : hl ? "#F5F0E8" : "#E8E6E0", borderBottom: "1px solid rgba(255,255,255,0.05)", background: hl ? "rgba(201,168,76,0.05)" : "transparent" }}>
+                <td style={{ padding: "12px 14px", textAlign: "center", fontSize: 13, fontWeight: hl ? 700 : 500, color: ok ? "var(--accent)" : no ? "var(--texte-discret)" : "var(--ink)", borderBottom: "1px solid var(--line)", background: hl ? "rgba(255,255,255,0.025)" : "transparent" }}>
                   {ok ? <Check size={15} strokeWidth={2.4} role="img" aria-label="Oui" style={{ verticalAlign: "middle" }} /> : no ? "—" : v}
                 </td>
               )
@@ -300,8 +300,8 @@ export function PricingSection() {
                     <tr>
                       <th style={{ padding: "16px 14px", textAlign: "left", fontSize: 13, color: "var(--texte-discret)", fontWeight: 600 }}>Fonctionnalité</th>
                       {PLAN_LIST.map(p => (
-                        <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 700, color: p.id === "pro" ? "#C9A84C" : "#F5F0E8", background: p.id === "pro" ? "rgba(201,168,76,0.06)" : "transparent" }}>
-                          {nomEnVitrine(p)}{p.badge && <div style={{ fontSize: 12, color: "#C9A84C", fontWeight: 700, letterSpacing: 0.5 }}>{p.badge}</div>}
+                        <th key={p.id} style={{ padding: "16px 14px", textAlign: "center", fontSize: 13, fontWeight: 700, color: "var(--ink)", background: p.id === "pro" ? "rgba(255,255,255,0.025)" : "transparent" }}>
+                          {nomEnVitrine(p)}{p.badge && <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{p.badge}</div>}
                         </th>
                       ))}
                     </tr>
