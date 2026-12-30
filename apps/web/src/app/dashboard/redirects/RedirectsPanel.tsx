@@ -233,7 +233,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                 <label style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:7 }}>Source</label>
                 <div style={{ display:"flex", gap:8, alignItems:"center" }}>
                   <select aria-label="Domaine de départ" value={fDomain} onChange={e => setFDomain(e.target.value)}
-                    style={{ flex:2, background:"var(--field)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", cursor:"pointer" }}>
+                    className="ui-select ui-select--compact" style={{ flex:2 }}>
                     {userDomains.filter(d => d.trim()).map(d => <option key={d} value={d}>{d}</option>)}
                     <option value={SOUS_DOMAINE_QROWG}>{SOUS_DOMAINE_QROWG} (sous-domaine)</option>
                   </select>

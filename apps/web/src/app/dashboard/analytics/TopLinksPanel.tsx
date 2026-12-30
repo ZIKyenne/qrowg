@@ -200,7 +200,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
           {/* Filtre page (masqué si piloté par la barre du haut) */}
           {pages.length > 1 && page == null && (
             <select aria-label="Filtrer par page" value={pageFilter} onChange={e => setPageFilter(e.target.value)}
-              style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 9, color: "var(--ink)", padding: "5px 10px", fontSize: 11, cursor: "pointer", outline: "none" }}>
+              className="ui-select ui-select--compact ui-select--ajuste">
               <option value="all">Toutes les pages</option>
               {pages.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
             </select>

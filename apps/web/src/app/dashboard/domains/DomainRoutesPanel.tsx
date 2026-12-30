@@ -218,7 +218,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             {/* Domaine racine */}
             <div>
               <Reglage nom="Domaine racine" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Domaine" value={fDomain} onChange={e => setFDomain(e.target.value)}
-                style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:8, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", cursor:"pointer", boxSizing:"border-box" as const }}>
+                className="ui-select ui-select--compact" style={{ width:"100%" }}>
                 {verifiedDomains.map(d => (
                   <option key={d.id} value={d.domain}>{d.domain}</option>
                 ))}
@@ -228,7 +228,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             {/* Sous-domaine */}
             <div>
               <Reglage nom="Sous-domaine" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Sous-domaine" value={fSub} onChange={e => setFSub(e.target.value)}
-                style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:8, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", cursor:"pointer", boxSizing:"border-box" as const, marginBottom:6 }}>
+                className="ui-select ui-select--compact" style={{ width:"100%", marginBottom:6 }}>
                 <option value="">Domaine racine ({fDomain})</option>
                 <option value="www">www.{fDomain}</option>
                 <option value="booking">booking.{fDomain}</option>
@@ -259,7 +259,7 @@ export default function DomainRoutesPanel({ verifiedDomains, pages }: Props) {
             {/* Page cible */}
             <div>
               <Reglage nom="Page cible" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:5 }}>{id => <select id={id} aria-label="Page de destination" value={fPageId} onChange={e => setFPageId(e.target.value)}
-                style={{ width:"100%", background:"var(--surface)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:8, color:"var(--ink)", padding:"9px 12px", fontSize:12, outline:"none", cursor:"pointer", boxSizing:"border-box" as const }}>
+                className="ui-select ui-select--compact" style={{ width:"100%" }}>
                 {pages.map(p => (
                   <option key={p.id} value={p.id}>
                     {p.title} {p.status !== "published" ? "(brouillon)" : ""}

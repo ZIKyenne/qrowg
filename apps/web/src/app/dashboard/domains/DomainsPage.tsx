@@ -249,7 +249,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
 
                   <div>
                     <Reglage nom="Page associée" style={{ color:MUTED, fontSize:11, fontWeight:600, display:"block", marginBottom:6 }}>{id => <select id={id} aria-label="Page à rattacher au domaine" value={fPageId} onChange={e => setFPageId(e.target.value)}
-                      style={{ width:"100%", background:"var(--field)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"10px 14px", fontSize:13, outline:"none", cursor:"pointer" }}>
+                      className="ui-select" style={{ width:"100%" }}>
                       {pages.map(p => <option key={p.id} value={p.id}>{p.title} (/{p.slug})</option>)}
                     </select>}</Reglage>
                   </div>

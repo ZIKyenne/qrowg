@@ -428,7 +428,7 @@ export default function GoalsDashboard({ clicks, pageViews, pages, pagesTotal }:
                   </div>
                   <div>
                     <Reglage nom="Page suivie" style={fieldLabel}>{id => <select id={id} aria-label="Page concernée par l'objectif" value={fPageId} onChange={e => setFPageId(e.target.value)}
-                      style={{ ...inputStyle, cursor: "pointer" }}>
+                      className="ui-select">
                       <option value="all">Toutes les pages</option>
                       {pages.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
                     </select>}</Reglage>
