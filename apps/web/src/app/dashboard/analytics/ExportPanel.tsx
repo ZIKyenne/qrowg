@@ -278,7 +278,7 @@ export default function ExportPanel({ plan, pages, views, scans, clicks, blocks,
                 const active = selected.has(ds.id)
                 return (
                   <button key={ds.id} type="button" onClick={() => toggleDataset(ds.id)}
-                    style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 14px", background: active ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "rgba(255,255,255,0.02)", border: active ? "1px solid color-mix(in srgb, var(--accent) 40%, transparent)" : "1px solid rgba(255,255,255,0.07)", borderRadius: 10, cursor: "pointer", textAlign: "left", transition: "all 0.15s" }}>
+                    style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 14px", background: active ? "var(--surface-2)" : "rgba(255,255,255,0.02)", border: active ? "1px solid color-mix(in srgb, var(--ink) 40%, transparent)" : "1px solid rgba(255,255,255,0.07)", borderRadius: 10, cursor: "pointer", textAlign: "left", transition: "all 0.15s" }}>
                     <div style={{ width: 18, height: 18, borderRadius: 5, background: active ? G : "rgba(255,255,255,0.08)", border: active ? "none" : "1px solid rgba(255,255,255,0.15)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 1 }}>
                       {active && <span style={{ color: "var(--ink-on-accent)", fontSize: 12, fontWeight: 900, lineHeight: 1 }}>✓</span>}
                     </div>

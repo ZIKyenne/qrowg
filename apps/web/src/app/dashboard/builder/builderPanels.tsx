@@ -1192,7 +1192,7 @@ Tiramisu;6,50€;Fait maison`
                         if (active) onChange(field.key, parts.filter((p: string) => p !== sug).join(", "))
                         else if (parts.length < 5) onChange(field.key, [...parts, sug].join(", "))
                       }}
-                      style={{ minHeight: 32, padding: "4px 10px", borderRadius: 999, background: active ? G : "color-mix(in srgb, var(--accent) 10%, transparent)", border: `1px solid ${active ? G : "color-mix(in srgb, var(--accent) 25%, transparent)"}`, color: active ? "var(--ink-on-accent)" : G, fontSize: 11, fontWeight: active ? 800 : 600, cursor: "pointer", whiteSpace: "nowrap" as const, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      style={{ minHeight: 32, padding: "4px 10px", borderRadius: 999, background: active ? "var(--surface-2)" : "transparent", border: `1px solid ${active ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`, color: active ? "var(--ink)" : "var(--muted)", fontSize: 11, fontWeight: active ? 700 : 600, cursor: "pointer", whiteSpace: "nowrap" as const, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {active ? "✓ " : ""}{sug}
                     </button>
                   )

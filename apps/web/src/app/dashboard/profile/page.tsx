@@ -1527,7 +1527,7 @@ export default function ProfilePage() {
                       Cles API ({apiKeys.filter(k=>k.is_active).length} active{apiKeys.filter(k=>k.is_active).length>1?"s":""})
                     </p>
                     {apiKeys.map(key => (
-                      <div key={key.id} style={{ background:SURF2, border:`1px solid ${key.is_active?"color-mix(in srgb, var(--accent) 15%, transparent)":"rgba(255,255,255,0.05)"}`, borderRadius:10, overflow:"hidden", opacity:key.is_active?1:0.6 }}>
+                      <div key={key.id} style={{ background:SURF2, border:`1px solid ${key.is_active?"var(--line-strong)":"rgba(255,255,255,0.05)"}`, borderRadius:10, overflow:"hidden", opacity:key.is_active?1:0.6 }}>
                         {/* Header cle */}
                         <div style={{ display:"flex", alignItems:"center", gap:10, padding:"11px 13px" }}>
                           <div style={{ width:8, height:8, borderRadius:"50%", background:key.is_active?"var(--success)":MUTED, flexShrink:0 }}/>

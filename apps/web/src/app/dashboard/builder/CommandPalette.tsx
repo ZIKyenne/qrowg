@@ -38,7 +38,6 @@ type Item =
   | { kind: "command"; key: string; label: string; hint?: string; icon?: ReactNode; run: () => void }
   | { kind: "block"; key: string; label: string; hint?: string; icon?: ReactNode; run: () => void }
 
-const G = "var(--accent)"
 const MUTED = "var(--muted)"
 
 export function CommandPalette({ open, onClose, commands, blockDefs, onInsertBlock, recentBlockTypes, maxBlocks = 8 }: Props) {
@@ -114,7 +113,7 @@ export function CommandPalette({ open, onClose, commands, blockDefs, onInsertBlo
     >
       <span style={{ width: 20, display: "inline-flex", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={item.icon} taille={15} /></span>
       <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>
-      {item.hint && <span style={{ flexShrink: 0, color: i === active ? G : MUTED, fontSize: 11, fontWeight: 600 }}>{item.hint}</span>}
+      {item.hint && <span style={{ flexShrink: 0, color: i === active ? "var(--ink)" : MUTED, fontSize: 11, fontWeight: 600 }}>{item.hint}</span>}
     </button>
   )
 

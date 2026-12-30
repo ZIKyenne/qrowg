@@ -8,7 +8,7 @@ import { X, ZoomIn, Check } from "lucide-react"
 import { coverBaseScale, clampOffset, computeCropRect, displaySize, outputSize, CROP_ASPECTS, cadreMax, largeurModale, type Offset } from "./imageCrop"
 import { useFermetureModale } from "@/lib/useFermetureModale"
 
-const G = "#C9A84C", MUTED = "#A8A190"
+const G = "var(--accent)", MUTED = "#A8A190"
 
 // Le cadre suit l'écran (voir cadreMax dans imageCrop.ts). Il était figé à
 // 280 px : sur un téléphone, une zone de recadrage de 280 × 135 au milieu du
@@ -147,7 +147,7 @@ export default function ImageCropModal({ file, onCancel, onConfirm, initialAspec
               <button key={a.key} type="button" className="cible-doigt" data-testid={"aspect-" + a.key} onClick={() => setAspectKey(a.key)}
                 // 24 px de haut : on choisit ici le cadrage d'une photo qui
                 // s'affichera en grand sur la page publiée. Ça se vise au doigt.
-                style={{ padding: "0 12px", minHeight: 40, display: "inline-flex", alignItems: "center", borderRadius: 8, border: active ? `1px solid ${G}` : "1px solid rgba(255,255,255,0.12)", background: active ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "rgba(255,255,255,0.03)", color: active ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
+                style={{ padding: "0 12px", minHeight: 40, display: "inline-flex", alignItems: "center", borderRadius: 8, border: active ? "1px solid color-mix(in srgb, var(--ink) 45%, transparent)" : "1px solid rgba(255,255,255,0.12)", background: active ? "var(--surface-2)" : "rgba(255,255,255,0.03)", color: active ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
                 {a.label}
               </button>
             )

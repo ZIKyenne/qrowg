@@ -570,7 +570,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", fontSize: 13, fontWeight: 600, lineHeight: 1.3, color: on ? INK : "#D9D3C7", overflow: "hidden", overflowWrap: "anywhere" }}>{nomDeLigneQr(q)}</span>
                     <span style={{ display: "block", fontSize: 12, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {q.status === "paused" ? <span style={{ color: "#F5B74A" }}>En pause · </span> : q.status === "draft" ? <span style={{ color: "var(--accent)" }}>Brouillon · </span> : null}
+                      {q.status === "paused" ? <span style={{ color: "#F5B74A" }}>En pause · </span> : q.status === "draft" ? <span style={{ color: "var(--ink)", fontWeight: 600 }}>Brouillon · </span> : null}
                       {q.dest_override ? "Redirigé" : q.pages ? "Page" : "Lien"} · {q.short_code}
                     </span>
                   </span>

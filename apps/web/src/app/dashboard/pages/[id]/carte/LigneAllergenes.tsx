@@ -53,8 +53,8 @@ export function LigneAllergenes({ plat, onEnregistrer }: { plat: PlatDeLaCarte; 
   }
   const puce = (actif: boolean): React.CSSProperties => ({
     minHeight: 44, padding: "8px 12px", borderRadius: 999, cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",
-    border: `1px solid ${actif ? "var(--accent)" : "var(--line-strong)"}`,
-    background: actif ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "transparent",
+    border: `1px solid ${actif ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`,
+    background: actif ? "var(--surface-2)" : "transparent",
     color: actif ? "var(--ink)" : MUTED,
   })
   return (

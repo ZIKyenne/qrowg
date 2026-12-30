@@ -108,9 +108,10 @@ export default function PlancheDeQr({ open, onClose, genererQr, verrou, surVerro
 
   const bouton = (actif: boolean) => ({
     flex: 1, minHeight: 44, padding: "0 10px", borderRadius: 10, cursor: "pointer", fontSize: 13, fontWeight: 700,
-    border: `1px solid ${actif ? "var(--accent)" : LINE}`,
-    background: actif ? "color-mix(in srgb, var(--accent) 14%, transparent)" : "transparent",
-    color: actif ? "var(--accent)" : "var(--ink)",
+    // Choix neutre (v1287) : l'or reste aux actions principales.
+    border: `1px solid ${actif ? "color-mix(in srgb, var(--ink) 55%, transparent)" : LINE}`,
+    background: actif ? "var(--surface-2)" : "transparent",
+    color: actif ? "var(--ink)" : "var(--muted)",
   })
 
   /** La planche composée : un PDF à imprimer et à massicoter. */
