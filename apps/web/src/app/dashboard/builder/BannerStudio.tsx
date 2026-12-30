@@ -22,14 +22,13 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 function Section({ title, icon, open, onToggle, children, hero }: { title: string; icon: React.ReactNode; open: boolean; onToggle: () => void; children: React.ReactNode; hero?: boolean }) {
   return (
     <div style={{
-      border: `1px solid ${open ? "color-mix(in srgb, var(--accent) 35%, transparent)" : hero ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "rgba(255,255,255,0.07)"}`,
+      border: `1px solid ${open ? "var(--line-strong)" : "rgba(255,255,255,0.07)"}`,
       borderRadius: 12, overflow: "hidden",
-      background: open ? "color-mix(in srgb, var(--accent) 6%, transparent)" : hero ? "color-mix(in srgb, var(--accent) 3%, transparent)" : "transparent",
+      background: open ? "rgba(255,255,255,0.02)" : "transparent",
       transition: "border-color .2s, background .2s",
-      boxShadow: open ? "0 4px 18px rgba(0,0,0,0.25)" : "none",
     }}>
-      <button onClick={onToggle} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 13px", background: "transparent", border: "none", cursor: "pointer", color: open || hero ? G : TEXT, textAlign: "left" }}>
-        <span style={{ display: "flex", color: open ? G : hero ? G : MUTED, transition: "color .2s" }}>{icon}</span>
+      <button onClick={onToggle} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 13px", background: "transparent", border: "none", cursor: "pointer", color: TEXT, textAlign: "left" }}>
+        <span style={{ display: "flex", color: open ? TEXT : MUTED, transition: "color .2s" }}>{icon}</span>
         <span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{title}</span>
         {hero && !open && <span style={{ color: "var(--muted)", fontSize: 12, fontWeight: 600 }}>À compléter</span>}
         <ChevronDown size={15} style={{ color: MUTED, transform: open ? "rotate(180deg)" : "none", transition: "transform .22s" }} />
@@ -50,7 +49,7 @@ function Slider({ label, value, min, max, step = 1, unit = "", def, onChange }: 
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 7 }}>
         <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
-        <span style={{ color: G, fontSize: 11, fontWeight: 700, fontVariantNumeric: "tabular-nums", background: `${G}14`, border: `1px solid ${G}30`, borderRadius: 6, padding: "2px 8px" }}>{value}{unit}</span>
+        <span style={{ color: TEXT, fontSize: 11, fontWeight: 700, fontVariantNumeric: "tabular-nums", background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 6, padding: "2px 8px" }}>{value}{unit}</span>
       </div>
       <div
         onWheel={e => { e.preventDefault(); const d = e.deltaY < 0 ? 1 : -1; const mult = e.shiftKey ? 10 : 1; onChange(clamp(value + d * step * mult, min, max)) }}
@@ -75,7 +74,7 @@ function PositionGrid({ value, onChange }: { value: string; onChange: (v: string
         {POS_GRID.flat().map(p => {
           const active = value === p
           return (
-            <button key={p} onClick={() => onChange(p)} title={p} style={{ aspectRatio: "1", borderRadius: 6, background: active ? G : "rgba(255,255,255,0.05)", border: `1px solid ${active ? G : "rgba(255,255,255,0.1)"}`, cursor: "pointer", transition: "all .15s", position: "relative" }}>
+            <button key={p} onClick={() => onChange(p)} title={p} style={{ aspectRatio: "1", borderRadius: 6, background: active ? "var(--ink)" : "rgba(255,255,255,0.05)", border: `1px solid ${active ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, cursor: "pointer", transition: "all .15s", position: "relative" }}>
               <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 5, height: 5, borderRadius: "50%", background: active ? "#080808" : "rgba(255,255,255,0.35)" }} />
             </button>
           )
@@ -119,7 +118,7 @@ function ColorStudio({ label, value, fallback, onChange }: { label: string; valu
           <label style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,0.15)", background: value || fallback, cursor: "pointer", flexShrink: 0, position: "relative", overflow: "hidden" }} title="Pipette / roue chromatique">
             <input type="color" value={value || fallback} onChange={e => commit(e.target.value)} style={{ position: "absolute", inset: -4, width: 40, height: 40, border: "none", padding: 0, cursor: "pointer", opacity: 0 }} />
           </label>
-          <button onClick={() => setOpen(o => !o)} title="Palette" style={{ width: 26, height: 26, borderRadius: 7, border: `1px solid ${open ? G : "rgba(255,255,255,0.15)"}`, background: open ? `${G}18` : "rgba(255,255,255,0.04)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: open ? G : MUTED }}><Palette size={13} /></button>
+          <button onClick={() => setOpen(o => !o)} title="Palette" style={{ width: 26, height: 26, borderRadius: 7, border: `1px solid ${open ? "var(--line-strong)" : "rgba(255,255,255,0.15)"}`, background: open ? "var(--surface-2)" : "rgba(255,255,255,0.04)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: open ? TEXT : MUTED }}><Palette size={13} /></button>
         </div>
       </div>
       {open && (
@@ -176,10 +175,10 @@ function CropEditor({ content, set, onClose }: { content: Record<string, any>; s
 
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.75)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-      <div onClick={e => e.stopPropagation()} style={{ background: "#111009", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 16, padding: 18, width: 340, maxWidth: "100%", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+      <div onClick={e => e.stopPropagation()} style={{ background: "#111009", border: "1px solid var(--line-strong)", borderRadius: 16, padding: 18, width: 340, maxWidth: "100%", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
           <Crop size={16} color="var(--muted)" />
-          <span style={{ color: G, fontSize: 14, fontWeight: 650, flex: 1 }}>Recadrage</span>
+          <span style={{ color: TEXT, fontSize: 14, fontWeight: 650, flex: 1 }}>Recadrage</span>
           <button onClick={onClose} aria-label="Fermer" style={{ background: "transparent", border: "none", cursor: "pointer", color: MUTED, display: "flex" }}><X size={17} /></button>
         </div>
         {/* Zone draggable */}
@@ -263,9 +262,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
       {crop && <CropEditor content={c} set={set} onClose={() => setCrop(false)} />}
 
       {/* EN-TÊTE STUDIO */}
-      <div style={{ background: "linear-gradient(135deg,color-mix(in srgb, var(--accent) 14%, transparent),color-mix(in srgb, var(--accent) 3%, transparent))", border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", borderRadius: 13, padding: "12px 14px" }}>
+      <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 13, padding: "12px 14px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
-          <span style={{ display: "flex", color: G }}><Wand2 size={16} /></span>
+          <span style={{ display: "flex", color: MUTED }}><Wand2 size={16} /></span>
           <div style={{ flex: 1 }}>
             <p style={{ color: "var(--ink)", fontSize: 14, fontWeight: 650, margin: 0 }}>Bannière</p>
             <p style={{ color: MUTED, fontSize: 11.5, margin: "1px 0 0" }}>{typeLabel} · {heightPx}px · {animLabel}</p>
@@ -303,9 +302,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
                     {BANNER_IMG_FILTERS.map(fl => {
                       const on = (parseInt(c.img_grayscale) || 0) === (parseInt(fl.v.img_grayscale) || 0) && (parseInt(c.img_sepia) || 0) === (parseInt(fl.v.img_sepia) || 0) && (parseInt(c.img_saturate) || 100) === (parseInt(fl.v.img_saturate) || 100)
                       return (
-                        <button key={fl.key} onClick={() => Object.entries(fl.v).forEach(([k, v]) => set(k, v))} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
+                        <button key={fl.key} onClick={() => Object.entries(fl.v).forEach(([k, v]) => set(k, v))} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
                           <div style={{ height: 28, backgroundImage: `url(${c.src})`, backgroundSize: "cover", backgroundPosition: "center", filter: [fl.v.img_grayscale && +fl.v.img_grayscale ? `grayscale(${fl.v.img_grayscale}%)` : "", fl.v.img_sepia && +fl.v.img_sepia ? `sepia(${fl.v.img_sepia}%)` : "", fl.v.img_saturate ? `saturate(${fl.v.img_saturate}%)` : "", fl.v.img_contrast ? `contrast(${fl.v.img_contrast}%)` : "", fl.v.img_brightness ? `brightness(${fl.v.img_brightness}%)` : ""].filter(Boolean).join(" ") }} />
-                          <div style={{ fontSize: 11.5, color: on ? G : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{fl.label}</div>
+                          <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{fl.label}</div>
                         </button>
                       )
                     })}
@@ -325,9 +324,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
                 const on = (c.grad_preset || "or_nuit") === o.key
                 const prevStyle = o.key === "personnalise" ? { background: `linear-gradient(135deg,${c.grad_c1 || G},${c.grad_c2 || "#1a1206"})` } : bannerBackgroundStyle({ banner_type: "gradient", grad_preset: o.key }, G) as React.CSSProperties
                 return (
-                  <button key={o.key} onClick={() => set("grad_preset", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
+                  <button key={o.key} onClick={() => set("grad_preset", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
                     <div style={{ height: 30, ...prevStyle }} />
-                    <div style={{ fontSize: 11.5, color: on ? G : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{o.label}</div>
+                    <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{o.label}</div>
                   </button>
                 )
               })}
@@ -373,7 +372,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               <span style={{ color: MUTED, fontSize: 11 }}>Ouvrir dans un nouvel onglet</span>
             </label>
           )}
-          {c.link_url && <p style={{ color: G, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable ; les clics sont comptés dans vos statistiques.</p>}
+          {c.link_url && <p style={{ color: MUTED, fontSize: 11.5, margin: "7px 0 0", display: "flex", gap: 5 }}>Toute la bannière devient cliquable ; les clics sont comptés dans vos statistiques.</p>}
         </div>
       </Section>
 
@@ -385,9 +384,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
             {[{ key: "auto", label: "Auto", ff: "inherit" }, { key: "serif", label: "Serif", ff: BANNER_FONTS.serif }, { key: "sans", label: "Sans", ff: BANNER_FONTS.sans }, { key: "display", label: "Display", ff: BANNER_FONTS.display }, { key: "mono", label: "Mono", ff: BANNER_FONTS.mono }].map(o => {
               const on = (c.title_font || "auto") === o.key
               return (
-                <button key={o.key} onClick={() => set("title_font", o.key)} style={{ borderRadius: 9, border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, background: on ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: "8px 4px" }}>
-                  <div style={{ fontFamily: o.ff, color: on ? G : TEXT, fontSize: 18, fontWeight: 700, lineHeight: 1 }}>Ag</div>
-                  <div style={{ fontSize: 11.5, color: on ? G : MUTED, marginTop: 3 }}>{o.label}</div>
+                <button key={o.key} onClick={() => set("title_font", o.key)} style={{ borderRadius: 9, border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: "8px 4px" }}>
+                  <div style={{ fontFamily: o.ff, color: TEXT, fontSize: 18, fontWeight: 700, lineHeight: 1 }}>Ag</div>
+                  <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, marginTop: 3 }}>{o.label}</div>
                 </button>
               )
             })}
@@ -410,9 +409,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
               const cur = c.title_effect || "shadow"
               const on = cur === o.key
               return (
-                <button key={o.key} onClick={() => set("title_effect", o.key)} style={{ borderRadius: 9, border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, background: on ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: "9px 2px" }}>
+                <button key={o.key} onClick={() => set("title_effect", o.key)} style={{ borderRadius: 9, border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: "9px 2px" }}>
                   <div style={{ color: "#fff", fontSize: 15, fontWeight: 800, lineHeight: 1, textShadow: (o as any).sh || "none", WebkitTextStroke: (o as any).stroke ? "0.8px rgba(0,0,0,0.7)" : undefined }}>Ag</div>
-                  <div style={{ fontSize: 11.5, color: on ? G : MUTED, marginTop: 4 }}>{o.label}</div>
+                  <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, marginTop: 4 }}>{o.label}</div>
                 </button>
               )
             })}
@@ -433,9 +432,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
             ].map(o => {
               const on = (c.overlay_gradient || "none") === o.key
               return (
-                <button key={o.key} onClick={() => set("overlay_gradient", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
+                <button key={o.key} onClick={() => set("overlay_gradient", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
                   <div style={{ height: 34, background: o.grad, position: "relative" }}><span style={{ position: "absolute", bottom: 4, left: 5, color: "#fff", fontSize: 11.5, fontWeight: 700, textShadow: "0 1px 2px #000" }}>Texte</span></div>
-                  <div style={{ fontSize: 11.5, color: on ? G : MUTED, fontWeight: on ? 700 : 500, padding: "4px 2px", textAlign: "center" }}>{o.label}</div>
+                  <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, fontWeight: on ? 700 : 500, padding: "4px 2px", textAlign: "center" }}>{o.label}</div>
                 </button>
               )
             })}
@@ -462,9 +461,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
             ].map(o => {
               const on = (c.fx_overlay || "none") === o.key
               return (
-                <button key={o.key} onClick={() => set("fx_overlay", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? G : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
+                <button key={o.key} onClick={() => set("fx_overlay", o.key)} style={{ borderRadius: 9, overflow: "hidden", border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.1)"}`, cursor: "pointer", background: "transparent", padding: 0 }}>
                   <div style={{ height: 32, position: "relative", background: "#1a1a1a" }}>{o.prev}</div>
-                  <div style={{ fontSize: 11.5, color: on ? G : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{o.label}</div>
+                  <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, fontWeight: on ? 700 : 500, padding: "3px 2px", textAlign: "center" }}>{o.label}</div>
                 </button>
               )
             })}
@@ -479,7 +478,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           {ANIM_OPTS.map(o => {
             const on = anim === o.key
             return (
-              <button key={o.key} onClick={() => set("animation", o.key)} style={{ borderRadius: 10, overflow: "hidden", border: `1.5px solid ${on ? "color-mix(in srgb, var(--accent) 50%, transparent)" : "rgba(255,255,255,0.09)"}`, background: on ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: 0 }}>
+              <button key={o.key} onClick={() => set("animation", o.key)} style={{ borderRadius: 10, overflow: "hidden", border: `1.5px solid ${on ? "var(--ink)" : "rgba(255,255,255,0.09)"}`, background: on ? "var(--surface-2)" : "rgba(255,255,255,0.03)", cursor: "pointer", padding: 0 }}>
                 <div className={o.key !== "none" ? `qfb qfb-${o.key}` : undefined} style={{ height: 38, position: "relative", overflow: "hidden" }}>
                   <div className="qfb-media" style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg,${G},#1a1206)` }} />
                   {o.key === "shimmer" && <div className="qfb-shine" />}
@@ -487,7 +486,7 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
                     <span style={{ width: 16, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.7)" }} />
                   </div>
                 </div>
-                <div style={{ fontSize: 11.5, color: on ? G : MUTED, fontWeight: on ? 700 : 500, padding: "5px 2px", textAlign: "center" }}>{o.label}</div>
+                <div style={{ fontSize: 11.5, color: on ? "var(--ink)" : MUTED, fontWeight: on ? 700 : 500, padding: "5px 2px", textAlign: "center" }}>{o.label}</div>
               </button>
             )
           })}
@@ -502,9 +501,9 @@ export default function BannerStudio({ content, onChange }: { content: Record<st
           {BANNER_PRESETS.map(p => {
             const anim2 = p.content.animation && p.content.animation !== "none" ? p.content.animation : null
             return (
-              <button key={p.key} onClick={() => applyPreset(p.content)} style={{ borderRadius: 11, overflow: "hidden", border: "1px solid rgba(255,255,255,0.09)", background: "rgba(255,255,255,0.03)", cursor: "pointer", padding: 0, transition: "border-color .15s, transform .15s" }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 45%, transparent)"; e.currentTarget.style.transform = "translateY(-2px)" }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; e.currentTarget.style.transform = "none" }}>
+              <button key={p.key} onClick={() => applyPreset(p.content)} style={{ borderRadius: 11, overflow: "hidden", border: "1px solid rgba(255,255,255,0.09)", background: "rgba(255,255,255,0.03)", cursor: "pointer", padding: 0, transition: "border-color .15s" }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--line-strong)" }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)" }}>
                 <div className={anim2 ? `qfb qfb-${anim2}` : undefined} style={{ height: 46, position: "relative", overflow: "hidden" }}>
                   <div className="qfb-media" style={{ position: "absolute", inset: 0, ...bgPreview(p.content) }} />
                   {anim2 === "shimmer" && <div className="qfb-shine" />}
@@ -528,8 +527,8 @@ function Field({ label, value, placeholder, max, onChange }: { label: string; va
         <label style={{ color: MUTED, fontSize: 11, fontWeight: 500 }}>{label}</label>
         {max && <span style={{ color: len > max ? "#EF4444" : MUTED, fontSize: 11.5, fontVariantNumeric: "tabular-nums" }}>{len}/{max}</span>}
       </div>
-      <input value={value || ""} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 8, padding: "9px 11px", color: TEXT, fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif", transition: "border-color .15s" }}
-        onFocus={e => e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"} onBlur={e => e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 20%, transparent)"} />
+      <input value={value || ""} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={{ width: "100%", background: "#0A0A0A", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "9px 11px", color: TEXT, fontSize: 12, outline: "none", boxSizing: "border-box", fontFamily: "DM Sans, sans-serif", transition: "border-color .15s" }}
+        onFocus={e => e.currentTarget.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"} onBlur={e => e.currentTarget.style.borderColor = "var(--line-strong)"} />
     </div>
   )
 }
