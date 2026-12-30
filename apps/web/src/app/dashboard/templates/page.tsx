@@ -284,10 +284,10 @@ export default function TemplatesPage() {
     const count = countByMetier[cat.id] || 0
     const Icon = CATEGORY_ICON[cat.id] || LayoutGrid
     return (
-      <button key={cat.id} type="button" aria-pressed={isActive} onClick={() => setActiveMetier(cat.id)} className={`dat-chip${isActive ? " on" : ""}`}>
-        <Icon size={14} />
+      <button key={cat.id} type="button" aria-pressed={isActive} onClick={() => setActiveMetier(cat.id)} className="qd-filtre">
+        <Icon size={15} aria-hidden />
         {cat.label}
-        <span className="dat-chippill">{count}</span>
+        <span className="qd-filtre__compte">{count}</span>
       </button>
     )
   }), [visibleCats, activeMetier, countByMetier])
@@ -298,7 +298,7 @@ export default function TemplatesPage() {
   const planChipEls = useMemo(() => PLAN_FILTERS.map(([plan]) => {
     const on = activePlan === plan
     return (
-      <button key={plan} type="button" aria-pressed={on} onClick={() => setActivePlan(plan)} className={`dat-planpill${on ? " on" : ""}`}>
+      <button key={plan} type="button" aria-pressed={on} onClick={() => setActivePlan(plan)} className="qd-filtre">
         {PLAN_CLEAN_LABEL[plan] || plan}
       </button>
     )
@@ -360,12 +360,12 @@ export default function TemplatesPage() {
         <style>{`.tpl-filtres-tel{display:none}@media (max-width: 860px){.tpl-filtres-bureau{display:none}.tpl-filtres-tel{display:flex}}`}</style>
           <div className="tpl-filtres-bureau">
             {/* ── Navigation métier (desktop) ─────────────────────────────── */}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, scrollbarWidth: "none" as const }}>
+            <div role="group" aria-label="Métier" style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 6 }}>
               {chipsPrincipales}
               {nbSecteursEnPlus > 0 && <button type="button" aria-expanded={plusDeSecteurs} onClick={() => setPlusDeSecteurs(v => !v)} style={{ background: "none", border: "none", padding: "0 6px", minHeight: 36, color: "var(--muted)", fontSize: 14, fontWeight: 500, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>{plusDeSecteurs ? "Moins de secteurs" : `Plus de secteurs (${nbSecteursEnPlus})`}</button>}
             </div>
             {/* ── Filtres Plan (desktop) ──────────────────────────────────── */}
-            <div className="dat-rail" style={{ marginBottom: 18 }}>
+            <div role="group" aria-label="Formule" style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 18, paddingTop: 6, borderTop: "1px solid var(--line)" }}>
               {planChipEls}
             </div>
           </div>

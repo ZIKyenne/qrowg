@@ -74,10 +74,10 @@ test.describe("galerie de modèles — filtres et recherche", () => {
     await attendreModele(page, "Bar de nuit")
   })
 
-  test("« Café » affiche le Coffee shop", async ({ page }, testInfo) => {
+  test("« Café » affiche le Café de spécialité", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "chips en ligne = desktop")
     await page.getByRole("button", { name: /^Café/ }).click()
-    await attendreModele(page, "Coffee shop")
+    await attendreModele(page, "Café de spécialité")
   })
 
   test("le compteur d'une chip vaut le nombre de cartes qu'elle affiche", async ({ page }, testInfo) => {
@@ -92,10 +92,10 @@ test.describe("galerie de modèles — filtres et recherche", () => {
     }
   })
 
-  test("« cafe » sans accent trouve le Coffee shop ; « café » et « CAFÉ » aussi", async ({ page }) => {
+  test("« cafe » sans accent trouve le Café de spécialité ; « café » et « CAFÉ » aussi", async ({ page }) => {
     for (const q of ["cafe", "café", "CAFÉ"]) {
       await champRecherche(page).fill(q)
-      await attendreModele(page, "Coffee shop")
+      await attendreModele(page, "Café de spécialité")
     }
   })
 
@@ -126,7 +126,7 @@ test.describe("galerie de modèles — filtres et recherche", () => {
 
   test("aucun secteur affiché ne rend une galerie vide", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "chips en ligne = desktop")
-    const chips = page.locator("button.dat-chip")
+    const chips = page.locator('.tpl-filtres-bureau [aria-label="Métier"] button.qd-filtre')
     const n = await chips.count()
     expect(n).toBeGreaterThan(5)
     for (let i = 0; i < n; i++) {
@@ -140,7 +140,7 @@ test.describe("galerie de modèles — filtres et recherche", () => {
 test.describe("galerie de modèles — aperçu", () => {
   test.beforeEach(async ({ page }) => { await ouvrirGalerie(page) })
 
-  for (const modele of ["Bistrot français", "Freelance / Consultant"]) {
+  for (const modele of ["Bistrot français", "Indépendant / Consultant"]) {
     test(`« ${modele} » s'ouvre EN HAUT, sans focus dans la maquette`, async ({ page }) => {
       await toutAfficher(page)
       const carte = page.locator("article.tpl-card", { has: page.locator(`h2:text-is(${JSON.stringify(modele)})`) }).first()
@@ -372,8 +372,8 @@ test.describe("galerie de modèles — mise en page et propreté", () => {
     const titre = await bord("h1")
     const mesures = {
       recherche: await bord(".dat-search"),
-      chips: await bord("button.dat-chip"),
-      "rail des plans": await bord(".dat-rail"),
+      chips: await bord('.tpl-filtres-bureau [aria-label="Métier"] button.qd-filtre'),
+      "filtres de formule": await bord('.tpl-filtres-bureau [aria-label="Formule"]'),
       grille: await bord("article.tpl-card"),
     }
     for (const [nom, x] of Object.entries(mesures)) {
@@ -418,7 +418,7 @@ test.describe("galerie de modèles — mise en page et propreté", () => {
     await page.getByRole("button", { name: "Filtrer" }).click()
     await page.getByRole("button", { name: /^Café/ }).click()
     await page.getByRole("button", { name: /^Voir \d+ template/ }).click()
-    await attendreModele(page, "Coffee shop")
+    await attendreModele(page, "Café de spécialité")
   })
 
   // Lot 6 « appli » (18 nov.) : faite main, la feuille ne se fermait pas au

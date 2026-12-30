@@ -735,23 +735,8 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .dat-searchicon { color:var(--muted); transition:color .2s ease; flex:none; }
 .dat-search:focus-within .dat-searchicon { color:var(--gold-light); }
 /* Chips secteur : repos NEUTRE (l'or est réservé au survol + à l'actif — discipline « l'or a du sens ») */
-.dat-chip { display:inline-flex; align-items:center; gap:9px; padding:10px 17px; border-radius:999px; border:1px solid rgba(255,255,255,.08); cursor:pointer; background:var(--surface); color:rgba(239,233,223,.72); font-size:14px; font-weight:600; white-space:nowrap; font-family:inherit; transition:background .24s ease, color .2s ease, border-color .22s ease, transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
 /* Vingt chips qui se soulèvent et projettent une ombre dorée au survol : le
    relief se lisait avant le libellé. La couleur suffit à dire « survolé ». */
-.dat-chip:hover { background:rgba(255,255,255,.05); border-color:var(--line-strong); color:var(--ink); transform:none; box-shadow:none; }
-.dat-chip:active { transform:scale(.985); }
-.dat-chip.on { background:var(--surface-2); border-color:color-mix(in srgb, var(--ink) 40%, transparent); color:var(--ink); font-weight:600; box-shadow:none; }
-.dat-chip svg { color:rgba(239,233,223,.45); flex:none; transition:color .2s ease; }
-.dat-chip:hover svg { color:var(--ink); }
-.dat-chip.on svg { color:var(--ink); }
-.dat-chippill { padding:1px 7px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(255,255,255,.06); color:rgba(239,233,223,.5); transition:background .22s ease, color .22s ease; }
-.dat-chip:hover .dat-chippill { background:rgba(255,255,255,.08); color:var(--ink); }
-.dat-chip.on .dat-chippill { background:var(--surface); color:var(--ink); }
-.dat-rail { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-2); width:fit-content; margin:0; }
-.dat-planpill { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; border:none; cursor:pointer; background:transparent; color:var(--muted); font-size:14px; font-weight:500; white-space:nowrap; font-family:inherit; transition:background .22s ease, color .2s ease, box-shadow .22s ease; }
-.dat-planpill:hover { color:var(--ink); }
-.dat-planpill.on { background:var(--surface-2); color:var(--ink); font-weight:600; }
-@media (prefers-reduced-motion: reduce) { .dat-chip:hover, .dat-chip:active { transform:none; } }
 /* Vignette de modèle = bouton « Aperçu » (revue du 9 septembre) : focus dessiné à l'intérieur, la carte coupe ce qui dépasse. */
 .tpl-vignette:focus-visible { outline:none; box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--accent) 70%, transparent); }
 .tpl-vignette:hover { filter:brightness(1.06); }
@@ -1857,7 +1842,7 @@ a:hover { opacity: 1; }
 
 /* En-têtes alignés à gauche (8 septembre) : la recherche et les filtres de
    Modèles suivent le titre au lieu de se centrer sous lui. */
-.dat-search, .dat-rail { margin-left: 0 !important; margin-right: 0 !important; }
+.dat-search { margin-left: 0 !important; margin-right: 0 !important; }
 
 /* Bibliothèque de blocs (29 déc.) : sur ordinateur, l'étoile non choisie et « Détails »
    n'apparaissent qu'au survol ou au focus de la carte — quarante petites icônes au
