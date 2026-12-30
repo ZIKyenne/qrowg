@@ -39,7 +39,9 @@ export function PageHeader({ title, sub, actions, back, children, gap = 22 }: Pa
           <ArrowLeft size={16} aria-hidden="true" /> {back.label ?? "Retour"}
         </Link>
       )}
-      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+      {/* v1363 : calé en HAUT. Calé en bas, un titre sans sous-titre (« Bonjour ») descendait
+          de 14 px pour s'aligner sur le pied du bouton : le titre changeait de place d'un écran à l'autre. */}
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
         <div style={{ minWidth: 0, flex: "1 1 280px" }}>
           <h1 style={{ margin: 0, fontSize: 24, lineHeight: 1.25, fontWeight: 650, color: "var(--ink)", letterSpacing: "-0.01em", textWrap: "balance" as any }}>{title}</h1>
           {sub && <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--muted)", maxWidth: 640 }}>{sub}</p>}
