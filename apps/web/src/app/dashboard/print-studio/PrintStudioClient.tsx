@@ -1171,7 +1171,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               )}
             </div>
           )}
-          {designCode && <button onClick={saveDesign} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: designSaved ? C.goldSoft : "transparent", border: `1px solid ${designSaved ? C.gold : C.hairline}`, color: designSaved ? C.gold : C.fg, cursor: "pointer", fontSize: 13, fontWeight: 700, borderRadius: 999, padding: "10px 16px" }}>{designSaved ? <Check size={14} /> : <ShieldCheck size={14} />} {designSaved ? "Enregistré" : "Enregistrer"}</button>}
+          {designCode && <button onClick={saveDesign} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: designSaved ? "var(--surface-2)" : "transparent", border: `1px solid ${designSaved ? "var(--line-strong)" : C.hairline}`, color: C.fg, cursor: "pointer", fontSize: 13, fontWeight: 700, borderRadius: 999, padding: "10px 16px" }}>{designSaved ? <Check size={14} /> : <ShieldCheck size={14} />} {designSaved ? "Enregistré" : "Enregistrer"}</button>}
           {designErreur && <span role="alert" style={{ fontSize: 12, fontWeight: 700, color: C.bad }}>{designErreur}</span>}
           {/* Le nom du support manquait sur mobile : l'entête disait « Bibliothèque »
               et rien d'autre — impossible de savoir ce qu'on était en train de régler. */}
@@ -1228,9 +1228,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                   const on = selEl === el.id
                   return (
                     <div key={el.id} style={{ display: "flex", alignItems: "center", gap: 4, padding: "5px 8px", borderRadius: 9, background: on ? "var(--surface-2)" : C.surfaceUp, border: `1px solid ${on ? "color-mix(in srgb, var(--ink) 45%, transparent)" : C.hairline}` }}>
-                      <button onClick={() => setSelEl(el.id)} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", color: el.hidden ? C.fgFaint : (on ? C.gold : C.fg), cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", padding: 0 }}>{layerLabel(el)}</button>
-                      <button onClick={() => toggleHide(el.id)} title={el.hidden ? "Afficher" : "Masquer"} aria-label={el.hidden ? "Afficher" : "Masquer"} style={{ ...layBtn, color: el.hidden ? C.gold : C.fgMuted }}>{el.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
-                      <button onClick={() => toggleLock(el.id)} title={el.locked ? "Déverrouiller" : "Verrouiller"} aria-label={el.locked ? "Déverrouiller" : "Verrouiller"} style={{ ...layBtn, color: el.locked ? C.gold : C.fgMuted }}>{el.locked ? <Lock size={14} /> : <Unlock size={14} />}</button>
+                      <button onClick={() => setSelEl(el.id)} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", color: el.hidden ? C.fgFaint : C.fg, cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", padding: 0 }}>{layerLabel(el)}</button>
+                      <button onClick={() => toggleHide(el.id)} title={el.hidden ? "Afficher" : "Masquer"} aria-label={el.hidden ? "Afficher" : "Masquer"} style={{ ...layBtn, color: el.hidden ? C.fg : C.fgMuted }}>{el.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
+                      <button onClick={() => toggleLock(el.id)} title={el.locked ? "Déverrouiller" : "Verrouiller"} aria-label={el.locked ? "Déverrouiller" : "Verrouiller"} style={{ ...layBtn, color: el.locked ? C.fg : C.fgMuted }}>{el.locked ? <Lock size={14} /> : <Unlock size={14} />}</button>
                       <button onClick={() => moveLayer(el.id, "up")} title="Avancer" aria-label="Avancer" style={layBtn}><ChevronUp size={14} /></button>
                       <button onClick={() => moveLayer(el.id, "down")} title="Reculer" aria-label="Reculer" style={layBtn}><ChevronDown size={14} /></button>
                     </div>
@@ -1420,7 +1420,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {(() => {
               const qc = preflight.checks.filter(c => ["contrast", "qrsize", "quiet"].includes(c.id) && c.status !== "na")
               const worst = qc.some(c => c.status === "fail") ? "fail" : qc.some(c => c.status === "warn") ? "warn" : "ok"
-              const col = worst === "ok" ? C.ok : worst === "warn" ? C.gold : C.bad
+              const col = worst === "ok" ? C.ok : worst === "warn" ? "var(--warning)" : C.bad
               const label = worst === "ok" ? "QR lisible" : worst === "warn" ? "QR lisible — à surveiller" : "QR peu lisible"
               const dist = preflight.scanDistanceM ? ` · lisible ~${preflight.scanDistanceM} m` : ""
               return <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: col, background: C.surfaceUp, borderRadius: 999, padding: "6px 12px", alignSelf: "flex-start" }}>{worst === "ok" ? <Check size={13} /> : <AlertTriangle size={13} />} {label}{dist}</div>
@@ -1537,7 +1537,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {bgPhotos.length > 0 && (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, marginTop: 8 }}>
                   {bgPhotos.map(p => (
-                    <button key={p.id} className="ps-chip" onClick={() => { setBgImage(p.regular); setBgCredit(p.author || ""); setBgCreditUrl(p.authorUrl || ""); void fetch("/api/unsplash", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id }) }).catch(() => {}) }} aria-label={`Photo de ${p.author || "Unsplash"}`} aria-pressed={bgImage === p.regular} title={`Photo : ${p.author} · Unsplash`} style={{ aspectRatio: "1", borderRadius: 8, overflow: "hidden", border: `1px solid ${bgImage === p.regular ? C.gold : C.hairline}`, cursor: "pointer", backgroundImage: `url(${p.thumb})`, backgroundSize: "cover", backgroundPosition: "center", padding: 0 }} />
+                    <button key={p.id} className="ps-chip" onClick={() => { setBgImage(p.regular); setBgCredit(p.author || ""); setBgCreditUrl(p.authorUrl || ""); void fetch("/api/unsplash", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id }) }).catch(() => {}) }} aria-label={`Photo de ${p.author || "Unsplash"}`} aria-pressed={bgImage === p.regular} title={`Photo : ${p.author} · Unsplash`} style={{ aspectRatio: "1", borderRadius: 8, overflow: "hidden", border: bgImage === p.regular ? "2px solid color-mix(in srgb, var(--ink) 70%, transparent)" : `1px solid ${C.hairline}`, cursor: "pointer", backgroundImage: `url(${p.thumb})`, backgroundSize: "cover", backgroundPosition: "center", padding: 0 }} />
                   ))}
                 </div>
               )}
@@ -1661,7 +1661,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {(() => {
                 const qc = preflight.checks.filter(c => ["contrast", "qrsize", "quiet"].includes(c.id) && c.status !== "na")
                 const worst = qc.some(c => c.status === "fail") ? "fail" : qc.some(c => c.status === "warn") ? "warn" : "ok"
-                const col = worst === "ok" ? C.ok : worst === "warn" ? C.gold : C.bad
+                const col = worst === "ok" ? C.ok : worst === "warn" ? "var(--warning)" : C.bad
                 const label = worst === "ok" ? "QR lisible" : worst === "warn" ? "QR lisible — à surveiller" : "QR peu lisible"
                 return <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: col, background: C.surfaceUp, borderRadius: 999, padding: "8px 12px", alignSelf: "flex-start" }}>{worst === "ok" ? <Check size={13} /> : <AlertTriangle size={13} />} {label}{preflight.scanDistanceM ? ` · ~${preflight.scanDistanceM} m` : ""}</div>
               })()}
@@ -1690,9 +1690,9 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               // Statut d'export (audit Écran 2) : jamais « Prêt » sans QR (v393, etatDExport.ts).
               const { etat, libelle: label } = etatDExport(preflight.checks, qrReady)
               const st = etat === "pret" ? "ready" : etat === "a-corriger" ? "block" : "warn"
-              const col = st === "ready" ? C.ok : st === "warn" ? C.gold : C.bad
-              const bg = st === "ready" ? "var(--success-bg)" : st === "warn" ? C.goldSoft : "var(--danger-bg)"
-              const bd = st === "ready" ? "color-mix(in srgb,var(--success) 30%,transparent)" : st === "warn" ? C.gold : "var(--danger-border)"
+              const col = st === "ready" ? C.ok : st === "warn" ? "var(--warning)" : C.bad
+              const bg = st === "ready" ? "var(--success-bg)" : st === "warn" ? "var(--warning-bg)" : "var(--danger-bg)"
+              const bd = st === "ready" ? "color-mix(in srgb,var(--success) 30%,transparent)" : st === "warn" ? "var(--warning-border)" : "var(--danger-border)"
               return <button onClick={() => setControl(true)} title="Voir la vérification" style={{ ...(paysage ? null : { marginRight: "auto" }), flexShrink: 0, whiteSpace: "nowrap", fontSize: 12, fontWeight: 600, cursor: "pointer", color: col, background: bg, border: `1px solid ${bd}`, borderRadius: 999, padding: "0 14px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6 }}>{st === "ready" ? <ShieldCheck size={14} /> : <AlertTriangle size={14} />} {label}</button>
             })()}
             <Button variant="primary" onClick={() => setControl(true)}>Vérifier & exporter</Button>
