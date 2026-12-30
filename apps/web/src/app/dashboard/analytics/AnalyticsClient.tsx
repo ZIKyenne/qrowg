@@ -8,7 +8,7 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from "recharts"
-import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar } from "lucide-react"
+import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, FileText } from "lucide-react"
 import TopLinksPanel from "./TopLinksPanel"
 import BlockPerformancePanel from "./BlockPerformancePanel"
 import GeoPanel from "./GeoPanel"
@@ -344,7 +344,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
           {[
             { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: "var(--muted)" },
             { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "var(--muted)" },
-            { icon: <BarChart2 size={18} />, label: "Pages en ligne", value: pages.filter(p => p.status === "published").length, color: "var(--muted)" },
+            { icon: <FileText size={18} />, label: "Pages en ligne", value: pages.filter(p => p.status === "published").length, color: "var(--muted)" },
             // Les quatre tuiles parlent de la MÊME période (30 déc. : « Scans depuis le début »
             // en mêlait une autre au milieu de « sur 30 jours »).
             { icon: <TrendingUp size={18} />, label: `Clics sur ${period} jours`, value: clicsDeLaPeriode, color: "var(--muted)" },
