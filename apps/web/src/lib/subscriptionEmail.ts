@@ -64,7 +64,7 @@ export function buildSubscriptionEmail(opts: {
 
   const billingNote = trial
     ? `À l'issue de l'essai, votre abonnement se poursuivra à <strong style="color:#F5F0E8;">${price}&nbsp;€/${periode}</strong>, sauf annulation — possible à tout moment en un clic.`
-    : `Vous êtes facturé <strong style="color:#F5F0E8;">${price}&nbsp;€/${periode}</strong>. Résiliable en ligne à tout moment, depuis Paramètres.`
+    : `Vous êtes facturé <strong style="color:#F5F0E8;">${price}&nbsp;€/${periode}</strong>. Résiliable en ligne à tout moment, depuis Paramètres › Compte.`
 
   const content = `
       <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:5px 14px;color:#C9A84C;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;margin-bottom:18px;">Formule ${label}</div>
