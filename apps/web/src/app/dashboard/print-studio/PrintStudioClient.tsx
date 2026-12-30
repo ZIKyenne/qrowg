@@ -1372,7 +1372,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             {qrSource === "mine" ? (
               myQRs.length > 0 ? (
                 <Field label="Votre QR code">
-                  <select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} style={{ ...inputStyle, appearance: "none", cursor: "pointer" }}>
+                  <select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} className="ui-select">
                     {myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}
                   </select>
                   <p style={{ margin: "8px 0 0", fontSize: 11, color: C.fgFaint, lineHeight: 1.45 }}>Sa destination reste modifiable après impression.</p>
@@ -1634,7 +1634,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
                 <Seg value={qrSource} options={["mine", "png"]} labels={["Mes QR", "Importer un PNG"]} onPick={v => setQrSource(v as "mine" | "png")} />
                 {qrSource === "mine"
                   ? (myQRs.length > 0
-                      ? <>{<select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} style={{ ...inputStyle, appearance: "none", cursor: "pointer", marginTop: 8 }}>{myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}</select>}{blocAlerteQr}</>
+                      ? <>{<select aria-label="QR code à placer" value={qrPickId} onChange={e => setQrPickId(e.target.value)} className="ui-select" style={{ marginTop: 8 }}>{myQRs.map(q => <option key={q.id} value={q.id}>{q.label}</option>)}</select>}{blocAlerteQr}</>
                       : <p style={{ fontSize: 12, color: C.fgMuted, margin: "8px 0 0", lineHeight: 1.45 }}>Aucun QR — <Link href="/dashboard/qr-codes" style={{ color: C.gold, display: "inline-flex", alignItems: "center", minHeight: 36, verticalAlign: "middle" }}>créez-en un</Link> ou importez un PNG.</p>)
                   : (qrPng
                       ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}><div style={{ width: 42, height: 42, borderRadius: 8, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}` }}><img src={qrPng} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div><span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted }}>QR importé.</span><button onClick={() => setQrPng(null)} aria-label="Retirer le QR" style={{ background: "rgba(255,86,74,0.1)", border: "1px solid rgba(255,86,74,0.25)", borderRadius: 8, width: 34, height: 34, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button></div>

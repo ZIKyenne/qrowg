@@ -26,7 +26,7 @@ export default function TailleClient() {
 
   const champ: CSSProperties = {
     width: "100%", background: "rgba(255,255,255,0.04)", border: `1px solid ${BOR}`, color: INK,
-    borderRadius: 12, padding: "11px 13px", fontSize: 15, fontFamily: "inherit", appearance: "none",
+    borderRadius: 12, padding: "11px 13px", fontSize: 15, fontFamily: "inherit",
   }
   const label: CSSProperties = { color: MUT, fontSize: 13, fontWeight: 700, display: "block", marginBottom: 7 }
   const carte: CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 20 }
@@ -42,7 +42,7 @@ export default function TailleClient() {
         <div>
           <label htmlFor="support" style={label}>Où le code sera-t-il posé ?</label>
           <select
-            id="support" style={champ} value={libre ? "libre" : supportCle}
+            id="support" className="ui-select" value={libre ? "libre" : supportCle}
             onChange={e => {
               if (e.target.value === "libre") { setLibre(true); return }
               setLibre(false); setSupportCle(e.target.value)
@@ -79,7 +79,7 @@ export default function TailleClient() {
               identifiant, le navigateur retenait le premier, et le sélecteur
               s'annonçait sans nom. L'identifiant du repère de page ne se partage pas. */}
           <label htmlFor="taille-contenu" style={label}>Que contient le code ?</label>
-          <select id="taille-contenu" style={champ} value={contenuCle} onChange={e => setContenuCle(e.target.value)}>
+          <select id="taille-contenu" className="ui-select" value={contenuCle} onChange={e => setContenuCle(e.target.value)}>
             {CONTENUS.map(c => (
               <option key={c.cle} value={c.cle} style={{ background: "#101010" }}>{c.nom} — {c.exemple}</option>
             ))}
