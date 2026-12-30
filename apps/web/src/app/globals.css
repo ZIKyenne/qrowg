@@ -1651,7 +1651,8 @@ img, video, canvas { max-width: 100%; }
 .qd-ligne:last-child { border-bottom: none; }
 .qd-ligne:hover { background: color-mix(in srgb, var(--qd-hover) 55%, transparent); }
 .qd-sep { color: var(--qd-muted); font-size: 12px; }
-@media (max-width: 620px) { .qd-sep { display: none; } }
+/* 30 déc. : les séparateurs restent sur téléphone — sans eux, « En ligne /carte 384 vues au total »
+   se lisait d'un bloc. */
 .qd-stat { padding: 20px; min-width: 0; }
 /* Trois colonnes sur une seule surface, séparées par un filet vertical discret. */
 .qd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
