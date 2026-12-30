@@ -177,7 +177,7 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
   const totalClics = redirects.reduce((a, r) => a + r.hit_count, 0)
 
   return (
-    <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"32px 24px 80px", fontFamily:"DM Sans, sans-serif" }}>
+    <div style={{ minHeight:"100vh", background:"var(--bg)", padding:"var(--qd-gouttiere) var(--qd-gouttiere) 80px", fontFamily:"DM Sans, sans-serif" }}>
       <div style={{ maxWidth:860, margin:"0 auto" }}>
 
         {/* Header */}
