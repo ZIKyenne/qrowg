@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const OUTILS = [
   {
     href: "/generateur-qr-code",
-    emoji: "reglages",
+    emoji: "qr",
     nom: "Générateur de QR code",
     quoi: "Créez un QR code pour un lien, un texte, un e-mail ou un numéro. Couleurs, logo, export PNG et SVG.",
     quand: "Quand vous partez de zéro.",
@@ -93,7 +93,7 @@ export default function OutilsPage() {
           </p>
         </section>
 
-        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 14, marginBottom: 48 }}>
+        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))", gap: 14, marginBottom: 48 }}>
           {OUTILS.map(o => (
             <Link key={o.href} href={o.href} style={{ ...cardCss, textDecoration: "none", display: "block" }}>
               <p style={{ margin: "0 0 10px", color: "var(--muted)" }}><Icone nom={o.emoji} taille={24} /></p>

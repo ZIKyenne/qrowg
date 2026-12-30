@@ -4,7 +4,7 @@ import {
   FileText, Flower2, Gift, Globe, Handshake, Home, Image as ImageIcon, KeyRound,
   Layers, Link2, Mail, MapPin, Martini, Megaphone, MessageCircle, Music,
   Package, Palette, PartyPopper, Phone, Pill, RefreshCw, Ruler, Scale, Scissors, Search,
-  Settings, Shield, ShoppingBag, Smartphone, Star, Tag, Target, Tent, Ticket, Timer,
+  QrCode, Shield, ShoppingBag, Smartphone, Star, Tag, Target, Tent, Ticket, Timer,
   Truck, User, Users, UtensilsCrossed, Video, Wifi, Wrench, Zap,
   Coffee, Dumbbell, Gem, GraduationCap, Hammer, HeartHandshake, Mic, Palmtree, Rocket, Sandwich, Stethoscope,
   AlertTriangle,
@@ -120,10 +120,10 @@ export const ICONES = {
   rapide: Zap,
   dynamique: RefreshCw,
   wifi: Wifi,
+  qr: QrCode,
   domaine: Globe,
   mesure: Ruler,
   recherche: Search,
-  reglages: Settings,
 
   // États
   actif: CheckCircle2,
