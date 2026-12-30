@@ -80,7 +80,7 @@ describe("garde de classe : la liste est le reflet du dossier `app/`", () => {
     }
   })
 
-  it("les neuf réservées à la main ne sont pas des routes — elles ont leur raison", () => {
+  it("les réservées à la main ne sont pas des routes — elles ont leur raison", () => {
     const reels = new Set(segmentsDuProduit())
     for (const m of RESERVES_A_LA_MAIN)
       expect(reels.has(m), `${m} n'est pas un segment de premier niveau`).toBe(false)
@@ -112,5 +112,24 @@ describe("garde de classe : la liste est le reflet du dossier `app/`", () => {
     // Et la liste n'est ni vide ni doublonnée.
     expect(ADRESSES_RESERVEES.length).toBe(new Set(ADRESSES_RESERVEES).size)
     expect(ADRESSES_RESERVEES.length).toBe(SEGMENTS_SERVIS.length + RESERVES_A_LA_MAIN.length)
+  })
+
+  it("chaque adresse redirigée par next.config est réservée — sinon la page d'un commerçant serait masquée", async () => {
+    const mod = (await import("../../next.config.mjs")) as unknown as {
+      ADRESSES_TAPEES: Record<string, string[]>
+      default: { redirects: () => Promise<{ source: string; destination: string; permanent: boolean }[]> }
+    }
+    const redirections = await mod.default.redirects()
+    expect(redirections.length).toBeGreaterThanOrEqual(17)
+    for (const r of redirections) {
+      const mot = r.source.replace(/^\//, "")
+      expect(adresseReservee(mot), `/${mot} redirige vers ${r.destination} mais reste libre`).toBe(true)
+      expect(r.permanent).toBe(true)
+    }
+    // Les destinations sont de vraies pages du site (ou l'accueil et une ancre).
+    for (const dest of Object.keys(mod.ADRESSES_TAPEES)) {
+      const chemin = dest.split("#")[0].replace(/^\//, "")
+      if (chemin) expect(fs.existsSync(path.join(APP, chemin, "page.tsx")), `${dest} existe`).toBe(true)
+    }
   })
 })

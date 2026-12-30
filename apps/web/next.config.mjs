@@ -111,6 +111,19 @@ const securityHeaders = [
   },
 ]
 
+// Adresse tapée -> page qui y répond. Lu par redirects() ET par le test des adresses réservées.
+export const ADRESSES_TAPEES = {
+  "/#pricing": ["pricing", "tarifs", "prix"],
+  "/#faq": ["faq"],
+  "/contact": ["aide", "help", "support"],
+  "/auth/login": ["connexion", "login"],
+  "/auth/signup": ["inscription", "signup"],
+  "/examples": ["exemples", "modeles"],
+  "/legal": ["mentions-legales"],
+  "/terms": ["cgu", "cgv"],
+  "/privacy": ["confidentialite"],
+}
+
 const nextConfig = {
   // Verification TypeScript active au build : bloque les regressions de types ET les
   // imports casses (qui crashaient au runtime). Le code typecheck a 0 erreur (2026-07-07).
@@ -135,11 +148,13 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]
   },
-  // « /pricing » est l'adresse qu'on tape de soi-même pour voir les prix : elle
-  // rendait une page introuvable. Les tarifs vivent sur l'accueil.
+  // Les adresses qu'on tape de soi-même (qrowg.com/tarifs, /aide, /connexion…)
+  // menaient à « Page introuvable » (v1426, v1430). Chacune est aussi RÉSERVÉE
+  // (lib/adressesReservees) : sans ça, la page d'un commerçant à cette adresse
+  // serait masquée par la redirection — un test vérifie les deux listes ensemble.
   async redirects() {
-    // v1426 : les adresses qu'on tape en français (qrowg.com/tarifs) menaient à « Page introuvable ».
-    return ["/pricing", "/tarifs", "/prix"].map(source => ({ source, destination: "/#pricing", permanent: true }))
+    return Object.entries(ADRESSES_TAPEES).flatMap(([destination, sources]) =>
+      sources.map(source => ({ source: "/" + source, destination, permanent: true })))
   },
 }
 export default nextConfig
