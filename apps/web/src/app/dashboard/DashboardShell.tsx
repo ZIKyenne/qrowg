@@ -366,7 +366,8 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
       <span className="qd-nav-ic"><NavGlyph name={g.glyph} /></span>
       <span className="qd-nav-libelle" style={{ whiteSpace: "nowrap" }}>{g.label}</span>
       {nonLus && <span className="qd-badge">{unreadLeads > 99 ? "99+" : unreadLeads}</span>}
-      {!nonLus && options.compte != null && <span className="qd-nav-compte">{texteDeCompte(options.compte)}</span>}
+      {/* v1348 : pas de « 0 » dans le menu — un compteur vide y est du bruit (l'écran, lui, dit zéro). */}
+      {!nonLus && options.compte != null && options.compte > 0 && <span className="qd-nav-compte">{texteDeCompte(options.compte)}</span>}
       {depliable && <ChevronRight size={14} aria-hidden="true" style={{ flex: "none", marginLeft: "auto", color: MUTED, transform: ouvert ? "rotate(90deg)" : "none", transition: "transform var(--mo-fast) var(--mo-ease-standard)" }} />}
     </>
     return (
