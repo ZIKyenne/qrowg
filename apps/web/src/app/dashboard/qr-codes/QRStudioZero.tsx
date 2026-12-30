@@ -729,7 +729,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
                   </div>
                 </>
               ) : (
-                <Button type="button" variant="secondary" onClick={() => logoInput.current?.click()} size="sm" fullWidth>+ Ajouter un logo</Button>
+                <Button type="button" variant="secondary" onClick={() => logoInput.current?.click()} size="sm" fullWidth leftIcon={<Plus size={14} aria-hidden />}>Ajouter un logo</Button>
               )}
               {logoErr && <p {...propsAnnonce("erreur")} style={{ margin: "6px 0 0", fontSize: 11, color: "var(--danger)" }}>{logoErr}</p>}
             </section>

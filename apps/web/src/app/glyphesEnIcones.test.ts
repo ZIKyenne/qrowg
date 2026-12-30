@@ -23,8 +23,8 @@ const FLECHE_COLLEE = /[\wÀ-ÿ…»)}]\s+[→›↗]\s*(<|$)|(>|^)\s*[←‹]\s
 /** v1383 — la coche tapée dans un message (« Enregistré ✓ », `✓ ${phrase}`) : l'icône se pose d'après l'état, pas d'après le texte. */
 const COCHE_DANS_UN_MESSAGE = /\s[✓✔][`"']|[`"']\s?[✓✔]\s/
 /** v1415 — le triangle ou la flèche posé devant un libellé (« ▾ Replier », « ▶ Rejouer », « ↳ /page »,
- *  « ↑ en haut ») ou derrière (« Centrer ↔ ») : le menu des photos, le guide du Studio, l'atelier. */
-const PUCE_COLLEE = /(>|"|^)\s*[▾▸▴▲▼▶↳↑↓↔↕]\s+[\wÀ-ÿ<{]|[\wÀ-ÿ]\s+[↔↕]\s*(<|")/
+ *  « ↑ en haut », « + Ajouter un logo ») ou derrière (« Centrer ↔ ») : le menu des photos, le guide du Studio, l'atelier. */
+const PUCE_COLLEE = /(>|"|^)\s*[▾▸▴▲▼▶↳↑↓↔↕]\s+[\wÀ-ÿ<{]|[\wÀ-ÿ]\s+[↔↕]\s*(<|")|(>|")\s*[+＋] [A-ZÀ-Ý][a-zà-ÿ]/
 const PERMIS = ["qd-fil-racine", '{ id: "fluid", icon: "↔" }']  // fil d'Ariane ; clé d'icône (IconeDeBloc), jamais affichée
 // (« hint={qrDx » retiré v1411 : « vers la gauche », en mots)  // fil d'Ariane ; « ← gauche / droite → » = une direction, du texte
 
