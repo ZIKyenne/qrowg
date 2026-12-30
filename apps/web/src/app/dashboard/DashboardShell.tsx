@@ -1,6 +1,6 @@
 "use client"
 
-import { SECTIONS } from "@/lib/sectionsDuProduit"
+import { SECTIONS, racineDuFil } from "@/lib/sectionsDuProduit"
 import { useDialogue, useFermetureEchap } from "@/components/ui/useDialogue"
 import { ButtonLink } from "@/components/ui/Button"
 import { useCallback, useState, useEffect, useRef } from "react"
@@ -311,7 +311,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
   }
 
   // Module et écran courants : la navigation éclaire l'entrée, l'en-tête écrit
-  // « Mon espace › Écran ».
+  // « Groupe › Écran » (ou l'écran seul).
   const groups = guest ? GUEST_NAV : NAV_GROUPS
   const principaux = groups.filter(g => g.key !== "reglages")
   const reglages = groups.find(g => g.key === "reglages")
@@ -322,6 +322,7 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
   // entrée de menu (l'éditeur, le tunnel de création), il dit quand même où on est.
   const horsMenu = ECRANS_SANS_MENU.find(e => pathname.startsWith(e.prefixe))
   const titreCourant = ecranActif?.label ?? moduleActif?.label ?? horsMenu?.label ?? null
+  const racine = racineDuFil(moduleActif, ecranActif)
   // Lot 1 « appli » (lib/coquilleAppli) : la liste rouvre là où on l'avait
   // laissée au retour, et le titre remonte dans la barre quand le grand titre
   // de la page sort de l'écran.
@@ -448,14 +449,17 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
                 titre de la page est sorti par le haut (CSS .qd-head--titre). */}
             {titreCourant && <span className="qd-titre-mobile" aria-hidden="true">{titreCourant}</span>}
 
-            {/* Fil : « Mon espace › Écran ». « Mon espace » n'est pas un lien — il n'a
-                pas de destination propre, et le tableau de bord est déjà sous le logo. */}
+            {/* Fil : « Groupe › Écran » quand l'écran partage son groupe, sinon l'écran seul
+                (lib/sectionsDuProduit · racineDuFil). La racine n'est pas un lien : le groupe
+                n'a pas d'écran propre. « Mon espace » ne reste que faute d'écran reconnu. */}
             <nav aria-label="Vous êtes ici" className="qd-fil">
-              <span className="qd-fil-racine">Mon espace</span>
-              {titreCourant && <>
+              {racine && <>
+                <span className="qd-fil-racine">{racine}</span>
                 <span aria-hidden="true" className="qd-fil-racine" style={{ opacity: .6 }}>›</span>
-                <span className="qd-fil-courant">{titreCourant}</span>
               </>}
+              {titreCourant
+                ? <span className="qd-fil-courant">{titreCourant}</span>
+                : <span className="qd-fil-racine">Mon espace</span>}
             </nav>
 
             <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>

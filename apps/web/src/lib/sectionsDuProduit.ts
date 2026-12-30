@@ -112,3 +112,17 @@ export const SECTIONS_DU_PLUS: { label: string; items: EntreeDeSection[] }[] = S
     return { label: seul ? s.kicker : s.label, items }
   })
   .filter(g => g.items.length > 0)
+
+/**
+ * Le début du fil d'Ariane de l'en-tête (v1352) : le nom du GROUPE quand l'écran
+ * en partage un avec d'autres (« Paramètres › Compte », « Visuels › Atelier
+ * d'impression ») ; rien quand le groupe se réduit à cet écran (« Statistiques »).
+ * Avant, chaque fil commençait par « Mon espace », qui ne situait rien.
+ */
+export function racineDuFil(
+  section: { label: string; items: readonly { label: string }[] } | undefined,
+  ecran: { label: string } | undefined,
+): string | null {
+  if (!section || !ecran) return null
+  return section.items.length > 1 && section.label !== ecran.label ? section.label : null
+}

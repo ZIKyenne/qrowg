@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
-import { SECTIONS, SECTIONS_DU_PLUS } from "./sectionsDuProduit"
+import { SECTIONS, SECTIONS_DU_PLUS, racineDuFil } from "./sectionsDuProduit"
 
 const DASHBOARD = path.resolve(__dirname, "../app/dashboard")
 
@@ -101,5 +101,21 @@ describe("chaque écran de l'espace connecté a sa place", () => {
     expect(noms.filter((n, k) => noms.indexOf(n) !== k)).toEqual([])
     // La feuille « Plus » n'a pas de groupe vide.
     for (const g of SECTIONS_DU_PLUS) expect(g.items.length, g.label).toBeGreaterThan(0)
+  })
+})
+
+describe("le fil d'Ariane situe l'écran dans son groupe (v1352)", () => {
+  const section = (cle: string) => SECTIONS.find(s => s.key === cle)!
+  const ecran = (cle: string, href: string) => section(cle).items.find(i => i.href === href)!
+  it("un écran qui partage son groupe : « Groupe › Écran »", () => {
+    expect(racineDuFil(section("reglages"), ecran("reglages", "/dashboard/settings"))).toBe("Paramètres")
+    expect(racineDuFil(section("visuels"), ecran("visuels", "/dashboard/print-studio"))).toBe("Visuels")
+  })
+  it("un groupe réduit à son écran : l'écran seul, pas « Statistiques › Statistiques »", () => {
+    expect(racineDuFil(section("stats"), ecran("stats", "/dashboard/analytics"))).toBeNull()
+    expect(racineDuFil(section("accueil"), ecran("accueil", "/dashboard"))).toBeNull()
+  })
+  it("rien de reconnu : pas de racine", () => {
+    expect(racineDuFil(undefined, undefined)).toBeNull()
   })
 })
