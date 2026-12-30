@@ -1206,8 +1206,8 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               <button key={o.id} onClick={() => o.action ? o.action() : setVolet(v => (v === o.id ? null : (o.id as "modeles" | "calques")))}
                 title={o.titre} aria-label={o.titre} aria-pressed={actif}
                 style={{ width: 80, minHeight: 62, borderRadius: 14, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, padding: "8px 4px",
-                  background: actif ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "transparent",
-                  border: `1px solid ${actif ? C.goldA55 : "transparent"}`, color: actif ? C.gold : C.fgMuted, transition: "background var(--mo-fast) var(--mo-ease-standard)" }}>
+                  background: actif ? "var(--surface-2)" : "transparent",
+                  border: `1px solid ${actif ? "var(--line-strong)" : "transparent"}`, color: actif ? "var(--ink)" : C.fgMuted, transition: "background var(--mo-fast) var(--mo-ease-standard)" }}>
                 <Ico size={21} />
                 <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".01em" }}>{o.court}</span>
               </button>
