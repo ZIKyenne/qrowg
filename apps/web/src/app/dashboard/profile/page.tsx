@@ -856,7 +856,7 @@ export default function ProfilePage() {
       </div>
 
       {/* -- Onglets profil ------------------------------------------------------ */}
-      <div className="qr-scroll rpad" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px var(--qd-gouttiere) 0", display: "flex", gap: 6, overflowX: "auto" }}>
+      <div className="qr-scroll rpad profil-onglets" style={{ maxWidth: 1100, margin: "0 auto", padding: "4px var(--qd-gouttiere) 0", gap: 6 }}>
         {([
           ["identite", "Identité", User],
           ["abonnement", "Consommation et API", TrendingUp],

@@ -1294,6 +1294,15 @@ img, video, canvas { max-width: 100%; }
 .qd-nav-compte { flex: none; font-size: 12px; font-weight: 500; color: var(--qd-muted); font-variant-numeric: tabular-nums; }
 .qd-nav-link[aria-current="page"] .qd-nav-compte { color: var(--qd-actif-ink); }
 /* Les écrans d'un module ouvert : en retrait, sous leur entrée. */
+/* Onglets du profil (v1342) : une rangée au bureau ; au téléphone, une grille de
+   deux — la rangée qui glissait coupait « Parrainage » sans rien pour le dire
+   (même règle que les filtres de Mes pages, v1216). */
+.profil-onglets { display: flex; overflow-x: auto; }
+@media (max-width: 620px) {
+  .profil-onglets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .profil-onglets > button { justify-content: center; padding: 0 8px !important; }
+  .profil-onglets > button > svg { flex-shrink: 0; }
+}
 .qd-nav-sous {
   display: flex;
   align-items: center;
