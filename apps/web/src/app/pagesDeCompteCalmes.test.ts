@@ -26,7 +26,8 @@ describe("/upgrade", () => {
     expect(src).toContain("Choisissez votre formule")
     expect(src).not.toContain("Fraunces")
     expect(src).not.toMatch(/transform: plan\.highlight \? "scale\(1\.04\)"/)
-    expect(src).toContain('background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--accent) 60%, transparent)"')
+    // v1397 : la formule conseillée se distingue en encre, plus en or (le bouton doré suffit).
+    expect(src).toContain('background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--ink) 30%, transparent)"')
   })
   it("un seul accent : le bouton d'abonnement est or, pas de la couleur du plan", () => {
     expect(src).toContain('accent="#D4AF45"')

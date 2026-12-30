@@ -151,11 +151,11 @@ export function PricingSection() {
               className={"plan-card" + (plan.highlight ? " highlight" : "")}
               style={{
                 background: plan.highlight
-                  ? "rgba(201,168,76,0.07)"
+                  ? "var(--surface-2)"
                   : "rgba(255,255,255,0.02)",
                 border: "1px solid " + (plan.highlight
-                  ? "rgba(201,168,76,0.55)"
-                  : "rgba(255,255,255,0.08)"),
+                  ? "color-mix(in srgb, var(--ink) 30%, transparent)"
+                  : "var(--line)"),
                 boxShadow: "none",
                 opacity: visible ? 1 : 0,
                 transform: visible
@@ -164,22 +164,13 @@ export function PricingSection() {
                 transition: `opacity 0.5s ease ${i * 0.12}s, transform 0.5s ease ${i * 0.12}s, border-color 0.25s, box-shadow 0.3s`,
               }}
             >
-              {/* Accent top */}
-              <div style={{
-                position:"absolute", top:0, left:0, right:0, height:2,
-                background: plan.highlight
-                  ? "var(--accent)"
-                  : "transparent",
-                borderRadius:"22px 22px 0 0",
-              }}/>
-
               {/* Badge */}
               {plan.badge && (
                 <div style={{
                   position:"absolute", top:14, left:"50%", transform:"translateX(-50%)",
-                  background:"var(--accent)",
+                  background:"var(--surface-2)", border:"1px solid var(--line-strong)",
                   borderRadius:20, padding:"4px 14px",
-                  fontSize:11, fontWeight: 700, color:"var(--ink-on-accent)",
+                  fontSize:11, fontWeight: 600, color:"var(--ink)",
                   letterSpacing:0.5, whiteSpace:"nowrap", zIndex:3,
                 }}>{plan.badge}</div>
               )}

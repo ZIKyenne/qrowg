@@ -260,6 +260,10 @@ export default function UpgradePage() {
 
           {/* Plans grid — un seul abonnement, une seule grille */}
           <div style={{ position: "relative", margin: "8px 0 40px" }}>
+          {/* v1397 : la bande de l'étiquette « Recommandé » est réservée sur TOUTES les cartes tant
+              qu'elles sont côte à côte — sinon le titre et le prix de la carte conseillée descendaient
+              de 20 px par rapport à ses voisines. En une colonne, seule la carte étiquetée la garde. */}
+          <style>{`.up-carte { padding: 46px 22px 26px; } .up-sous { min-height: 4.35em; } @media (max-width: 560px) { .up-carte:not(.up-carte--badge) { padding-top: 26px; } .up-sous { min-height: 0; } }`}</style>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 16, alignItems: "start" }}>
             {PLANS.map(plan => {
               // « Actuel » n'a de sens que pour un compte : un visiteur n'a pas de plan.
@@ -270,11 +274,11 @@ export default function UpgradePage() {
               const price = annual ? plan.price.annual : plan.price.monthly
 
               return (
-                <div key={plan.id} id={`offre-${plan.id}`}
-                  style={{ outline: vise ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined, outlineOffset: 3, background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--accent) 60%, transparent)" : isCurrentPlan ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--line-strong)"), borderRadius: 14, padding: plan.badge ? "46px 22px 26px" : "26px 22px", position: "relative", overflow: "hidden" }}>
+                <div key={plan.id} id={`offre-${plan.id}`} className={plan.badge ? "up-carte up-carte--badge" : "up-carte"}
+                  style={{ outline: vise ? "2px solid color-mix(in srgb, var(--ink) 45%, transparent)" : undefined, outlineOffset: 3, background: "var(--surface)", border: "1px solid " + (plan.highlight ? "color-mix(in srgb, var(--ink) 30%, transparent)" : isCurrentPlan ? "color-mix(in srgb, var(--success) 40%, transparent)" : "var(--line-strong)"), borderRadius: 14, position: "relative", overflow: "hidden" }}>
 
                   {plan.badge && (
-                    <div style={{ position: "absolute", top: 14, left: "50%", transform: "translateX(-50%)", background: "var(--accent)", borderRadius: 999, padding: "4px 12px", fontSize: 12, fontWeight: 700, color: "var(--ink-on-accent)", whiteSpace: "nowrap", zIndex: 3 }}>{plan.badge}</div>
+                    <div style={{ position: "absolute", top: 14, left: "50%", transform: "translateX(-50%)", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 999, padding: "4px 12px", fontSize: 12, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap", zIndex: 3 }}>{plan.badge}</div>
                   )}
                   {isCurrentPlan && (
                     <div style={{ position: "absolute", top: 16, right: 16, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 600, color: "var(--ink)" }}>Votre formule</div>
@@ -283,7 +287,7 @@ export default function UpgradePage() {
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                     <div>
                       <p style={{ color: "var(--ink)", fontSize: 17, fontWeight: 700, margin: 0 }}>{plan.name}</p>
-                      <p style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.45 }}>{plan.description}</p>
+                      <p className="up-sous" style={{ color: MUTED, fontSize: 13, margin: 0, lineHeight: 1.45 }}>{plan.description}</p>
                     </div>
                   </div>
 
