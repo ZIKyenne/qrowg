@@ -40,7 +40,7 @@ export default function MidiParSupport({ bilan, qrs, pages }: { bilan: BilanDuSe
             <li key={l.qrId}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13.5 }}>
                 <span style={{ color: "var(--ink)", minWidth: 0, overflowWrap: "anywhere" }}>{nom(l.qrId)}</span>
-                <span style={{ color: "var(--ink)", fontWeight: 700, fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{valeur(l)} <span style={{ color: MUTED, fontWeight: 400 }}>{unite}</span></span>
+                <span style={{ color: "var(--ink)", fontWeight: 700, fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{valeur(l)} <span style={{ color: MUTED, fontWeight: 400 }}>{valeur(l) > 1 ? unite : unite.slice(0, -1)}</span></span>
               </div>
               <div aria-hidden="true" style={{ height: 6, marginTop: 5, borderRadius: 3, background: "var(--surface-2)" }}>
                 <div style={{ width: `${Math.round((valeur(l) / max) * 100)}%`, height: "100%", borderRadius: 3, background: "var(--accent)" }} />

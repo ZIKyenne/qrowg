@@ -74,7 +74,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
           <div style={{ display: "flex", gap: 14, flexShrink: 0 }}>
             {STAGES.map(s => (
               <div key={s.key} style={{ textAlign: "right" }}>
-                <p style={{ color: s.color, fontSize: 18, fontWeight: 700, margin: 0, fontVariantNumeric: "tabular-nums" }}>{(totals as any)[s.key].toLocaleString("fr-FR")}</p>
+                <p style={{ color: "var(--ink)", fontSize: 18, fontWeight: 700, margin: 0, fontVariantNumeric: "tabular-nums" }}>{(totals as any)[s.key].toLocaleString("fr-FR")}</p>
                 <p style={{ color: DIM, fontSize: 13, fontWeight: 700, margin: 0 }}>{s.label}</p>
               </div>
             ))}
