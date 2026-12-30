@@ -1290,10 +1290,10 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11.5, margin: "8px 0 0" }}>{supportHint(item)} · {qrReady ? "votre QR est en place" : "ajoutez votre QR"}</p>)}
           {!showFlat && !isMobile && <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "4px 0 0" }}>Cliquez le titre, le QR ou le fond de l'aperçu pour le régler directement.</p>}
           {showFlat && <>
-            <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "8px 0 0" }}>Cliquez un objet pour le régler · glissez pour le placer · double-clic pour écrire.</p>
+            <p style={{ textAlign: "center", color: C.fgFaint, fontSize: 11, margin: "8px 0 0" }}>{isMobile ? "Touchez un objet pour le régler · glissez pour le placer." : "Cliquez un objet pour le régler · glissez pour le placer · double-clic pour écrire."}</p>
             {sel && (isMobile
               ? <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}><button onClick={() => setSheetOpen(true)} style={chipStyle(true)}>Modifier l'élément</button></div>
-              : <p style={{ textAlign: "center", color: C.gold, fontSize: 11, margin: "10px 0 0" }}>Élément sélectionné — onglet « Sélection », à droite.</p>)}
+              : <p style={{ textAlign: "center", color: C.fgMuted, fontSize: 11, margin: "10px 0 0" }}>Élément sélectionné — onglet « Sélection », à droite.</p>)}
           </>}
         </div>
 

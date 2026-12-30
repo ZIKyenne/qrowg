@@ -624,7 +624,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
           ) : (
             <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: MUTED, padding: 24, textAlign: "center" }}>
               <QrCode size={40} color={FAINT} />
-              <p style={{ margin: 0, fontSize: 14 }}>{qrCodes.length ? "Choisissez un QR à gauche." : "Créez votre première page pour obtenir un QR."}</p>
+              <p style={{ margin: 0, fontSize: 14 }}>{qrCodes.length ? "Choisissez un QR dans la liste." : "Créez votre première page pour obtenir un QR."}</p>
               {!qrCodes.length && <ButtonLink href="/dashboard/templates" variant="secondary" size="sm">Nouvelle page</ButtonLink>}
             </div>
           )}
