@@ -192,7 +192,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
       <div style={{ maxWidth:800, marginRight:"auto" }}>
 
         {/* Header */}
-        <PageHeader title="Domaines personnalisés" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr." />
+        <PageHeader title="Domaines" gap={28} sub="Affichez vos pages sur votre propre adresse, par exemple carte.monrestaurant.fr." />
 
         {!isPaid ? (
           /* Paywall */

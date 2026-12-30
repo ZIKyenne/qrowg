@@ -48,7 +48,7 @@ describe("Atelier d'impression", () => {
     const src = lire("print-studio/PrintStudioClient.tsx")
     expect(src).not.toContain("Imprimer · Atelier d'impression")
     // v1356 : l'en-tête commun lui-même (24 px, une seule forme — garde colonneDesEcrans).
-    expect(src).toContain('<PageHeader title="Que voulez-vous imprimer ?"')
+    expect(src).toContain('<PageHeader title="Atelier d\'impression"')
     expect(src).not.toContain('fontFamily: "Fraunces, Georgia, serif", fontSize: "clamp(26px,4vw,34px)"')
   })
 })

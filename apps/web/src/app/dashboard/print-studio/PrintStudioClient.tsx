@@ -938,7 +938,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
           {/* v1356 : l'en-tête commun. L'atelier est un écran du menu (Visuels) : plus de
               pastille « ‹ QR de mes pages » en accès direct — elle menait toujours à un écran
               hors menu, d'où qu'on vienne. */}
-          <PageHeader title="Que voulez-vous imprimer ?" sub="Choisissez un support, votre QR y est déjà placé." gap={0} />
+          <PageHeader title="Atelier d'impression" sub="Choisissez un support : votre QR y est déjà placé." gap={0} />
 
           {/* Barre de filtres collante */}
           <div data-barre-collante="" style={{ position: "sticky", top: 0, zIndex: 5, background: "rgba(20,18,16,.95)", backdropFilter: "blur(10px)", border: "1px solid var(--surface-2)", borderRadius: 14, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 14 }}>

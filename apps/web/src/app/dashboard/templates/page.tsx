@@ -314,7 +314,7 @@ export default function TemplatesPage() {
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{ padding: "var(--qd-gouttiere) var(--qd-gouttiere) 0", maxWidth: LARGEUR_COLONNE, marginRight: "auto" }}>
         <PageHeader
-          title={fromEntry ? "Vos modèles sont prêts" : "Choisissez un modèle"}
+          title={fromEntry ? "Vos modèles sont prêts" : "Modèles"}
           gap={14}
           sub={fromEntry ? (
             // On dit d'où l'on vient et pourquoi la liste est déjà réduite — sinon le
