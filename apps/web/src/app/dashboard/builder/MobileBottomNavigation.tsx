@@ -26,7 +26,7 @@ export function MobileBottomNavigation({ active, onSelect, compact, badges }: Mo
         return (
           <button key={item.id} type="button" role="tab" aria-selected={on} data-nav={item.id}
             onClick={() => onSelect(item.id)}
-            style={{ position: "relative", flex: 1, minHeight: compact ? 46 : 54, display: "flex", flexDirection: compact ? "row" : "column", alignItems: "center", justifyContent: "center", gap: compact ? 6 : 3, padding: "6px 4px", background: on ? "var(--surface-2)" : "transparent", border: "none", borderTop: `3px solid ${on ? "var(--accent)" : "transparent"}`, color: on ? "var(--ink)" : MUTED, fontSize: compact ? 12 : 11, fontWeight: on ? 800 : 500, cursor: "pointer" }}>
+            style={{ position: "relative", flex: 1, minHeight: compact ? 46 : 54, display: "flex", flexDirection: compact ? "row" : "column", alignItems: "center", justifyContent: "center", gap: compact ? 6 : 3, padding: "6px 4px", background: on ? "var(--surface-2)" : "transparent", border: "none", borderTop: `3px solid ${on ? "var(--accent)" : "transparent"}`, color: on ? "var(--ink)" : MUTED, fontSize: compact ? 12 : 11, fontWeight: on ? 700 : 500, cursor: "pointer" }}>
             <span aria-hidden="true" style={{ display: "inline-flex" }}><IconeDeBloc glyphe={item.icon} taille={compact ? 16 : 18} /></span>
             <span>{item.label}</span>
             {badge === "error" && <span aria-label="erreur" style={{ position: "absolute", top: 6, right: "50%", marginRight: -22, width: 8, height: 8, borderRadius: "50%", background: "var(--danger)" }} />}

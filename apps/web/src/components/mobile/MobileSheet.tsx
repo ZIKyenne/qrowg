@@ -282,7 +282,7 @@ export function MobileSheet({
                 <button
                   key={p.id} type="button" data-snap-btn={p.id} aria-pressed={taille === p.id}
                   aria-label={`Taille : ${p.label}`} onClick={() => onTaille(p.id)}
-                  style={{ minHeight: 32, padding: "0 9px", borderRadius: 6, border: "none", cursor: "pointer", fontSize: 11, fontWeight: taille === p.id ? 800 : 600, background: taille === p.id ? "var(--accent)" : "transparent", color: taille === p.id ? "var(--ink-on-accent)" : "var(--muted)" }}>
+                  style={{ minHeight: 32, padding: "0 9px", borderRadius: 6, border: "none", cursor: "pointer", fontSize: 11, fontWeight: taille === p.id ? 700 : 600, background: taille === p.id ? "color-mix(in srgb, var(--ink) 14%, transparent)" : "transparent", color: taille === p.id ? "var(--ink)" : "var(--muted)" }}>
                   {p.label}
                 </button>
               ))}

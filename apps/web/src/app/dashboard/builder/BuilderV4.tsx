@@ -1350,8 +1350,8 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           </button>
 
           {/* Bouton Focus Mode (desktop uniquement — panneaux redimensionnables) */}
-          {!isMobile && <button onClick={toggleFocus} title="Mode Focus — Ctrl+F"
-            style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--surface-2)", border: `1px solid ${focusMode ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--line-strong)"}`, borderRadius: 8, padding: "0 12px", minHeight: 32, color: focusMode ? G : "var(--ink)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+          {!isMobile && <button type="button" onClick={toggleFocus} aria-pressed={focusMode} title="Mode Focus — Ctrl+F"
+            style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--surface-2)", border: `1px solid ${focusMode ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`, borderRadius: 8, padding: "0 12px", minHeight: 32, color: "var(--ink)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
             <Maximize2 size={13} aria-hidden="true" /> Focus
           </button>}
 
@@ -1435,14 +1435,14 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 <div className={isMobile ? "biblio-rangee" : undefined} style={isMobile ? { display: "flex", gap: 6, overflowX: "auto", margin: "0 -10px", padding: "0 10px 2px" } : { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                   {/* Essentiels — vue par defaut (~20 blocs les plus utiles). QWG-0017b */}
                   <button onClick={() => setActiveCategory("essentials")} title="Les blocs les plus utiles pour démarrer"
-                    style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 7, minWidth: 0, background: activeCategory==="essentials" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="essentials" ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 10px", color: activeCategory==="essentials" ? "var(--accent)" : MUTED, fontSize: 12, fontWeight: activeCategory==="essentials" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
+                    style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 7, minWidth: 0, background: activeCategory==="essentials" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="essentials" ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 10px", color: activeCategory==="essentials" ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: activeCategory==="essentials" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
                     <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe="✨" taille={15} /></span>
                     <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>{ONGLET_DU_METIER[metier]}</span>
                   </button>
                   {/* Catégorie Récents — visible seulement si au moins 1 récent */}
                   {recentBlocks.length > 0 && (
                     <button onClick={() => setActiveCategory("recents")} title="Blocs récemment utilisés"
-                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 7, minWidth: 0, background: activeCategory==="recents" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="recents" ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 10px", color: activeCategory==="recents" ? "var(--accent)" : MUTED, fontSize: 12, fontWeight: activeCategory==="recents" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
+                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 7, minWidth: 0, background: activeCategory==="recents" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="recents" ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 10px", color: activeCategory==="recents" ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: activeCategory==="recents" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe="🕐" taille={15} /></span>
                       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>Récents</span>
                     </button>
@@ -1450,7 +1450,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   {/* Catégorie Favoris — visible seulement si au moins 1 favori */}
                   {favorites.length > 0 && (
                     <button onClick={() => setActiveCategory("favorites")} title="Vos blocs favoris"
-                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 5, minWidth: 0, background: activeCategory==="favorites" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="favorites" ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 8px", color: activeCategory==="favorites" ? "var(--accent)" : MUTED, fontSize: 12, fontWeight: activeCategory==="favorites" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
+                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 5, minWidth: 0, background: activeCategory==="favorites" ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory==="favorites" ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "8px 8px", color: activeCategory==="favorites" ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: activeCategory==="favorites" ? 600 : 500, cursor: "pointer", transition: "all 0.15s", textAlign: "left" as const }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe="⭐" taille={15} /></span>
                       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>Favoris</span>
                       <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, background: "rgba(255,215,0,0.15)", borderRadius: 10, padding: "0px 6px", fontSize: 11.5, fontWeight: 700 }}>{favorites.length}</span>
@@ -1459,11 +1459,11 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   {BLOCK_CATEGORIES.map(cat => (
                     <button key={cat.id} onClick={() => setActiveCategory(cat.id)} title={cat.desc}
                       className={activeCategory===cat.id ? "da-cat on" : "da-cat"}
-                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 5, minWidth: 0, background: activeCategory===cat.id ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory===cat.id ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "6px 8px", minHeight: isMobile ? 44 : 32, color: activeCategory===cat.id ? "var(--accent)" : MUTED, fontSize: 12, fontWeight: activeCategory===cat.id ? 600 : 500, cursor: "pointer", transition: "background .18s ease, border-color .18s ease, color .18s ease", textAlign: "left" as const }}>
+                      style={{ display: "flex", flexDirection: "row" as const, alignItems: "center", gap: isMobile ? 3 : 5, minWidth: 0, background: activeCategory===cat.id ? "var(--surface-2)" : "transparent", border: `1px solid ${activeCategory===cat.id ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line)"}`, borderRadius: 9, padding: isMobile ? "0 13px" : "6px 8px", minHeight: isMobile ? 44 : 32, color: activeCategory===cat.id ? "var(--ink)" : MUTED, fontSize: 12, fontWeight: activeCategory===cat.id ? 600 : 500, cursor: "pointer", transition: "background .18s ease, border-color .18s ease, color .18s ease", textAlign: "left" as const }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><IconeDeBloc glyphe={cat.icon} taille={15} /></span>
                       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const, fontSize: isMobile ? 13.5 : undefined }}>{cat.label}</span>
                       {search && searchCounts ? (
-                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, background: "var(--surface)", color: activeCategory===cat.id ? "var(--accent)" : MUTED, borderRadius: 999, padding: "0px 7px", fontSize: 11.5, fontWeight: 700, lineHeight: "17px" }}>
+                      <span style={{ display: isMobile ? "none" : undefined, marginLeft: "auto", flexShrink: 0, background: "var(--surface)", color: activeCategory===cat.id ? "var(--ink)" : MUTED, borderRadius: 999, padding: "0px 7px", fontSize: 11.5, fontWeight: 700, lineHeight: "17px" }}>
                         {searchCounts[cat.id] || 0}
                       </span>
                       ) : null}

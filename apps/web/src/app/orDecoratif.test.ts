@@ -53,6 +53,9 @@ describe("l'or ne revient pas en décoration", () => {
   // format) — une sélection est grise, encre à 45 %. Le souligné d'onglet (`borderBottom`) reste.
   it("aucune sélection cerclée d'or : `choisi ? \"2px solid var(--gold|--accent)\"`", () => {
     expect(trouver(/(border|outline): [\w.?=!"' ]+\? ?"\d+px solid var\(--(gold|accent)/)).toEqual([])
+    // v1400 : ni sa forme teintée dans un gabarit (`1px solid ${choisi ? "color-mix(… var(--accent) 45% …)" : "var(--line)"}`) —
+    // catégories de la bibliothèque de blocs, mode concentration, langues de la carte.
+    expect(trouver(/\? ?"color-mix\(in srgb, var\(--(accent|gold)\) \d+%, transparent\)" ?: ?"var\(--line/)).toEqual([])
   })
 
   it("ni sous sa forme brute rgba(201,168,76,…) — seuls les anneaux de focus la gardent", () => {

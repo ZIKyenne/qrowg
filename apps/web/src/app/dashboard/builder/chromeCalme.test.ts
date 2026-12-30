@@ -48,7 +48,8 @@ describe("chrome de l'éditeur — bibliothèque", () => {
   it("les catégories ne colorent plus chacune leur tuile : une seule couleur d'accent", () => {
     const tuiles = entre(biblio, "{BLOCK_CATEGORIES.map(cat => (", "</button>\n                  ))}")
     expect(tuiles).not.toMatch(/background: activeCategory===cat\.id \? `color-mix\(in srgb, \$\{cat\.color\}/)
-    expect(tuiles).toContain('color: activeCategory===cat.id ? "var(--accent)" : MUTED')
+    // v1400 : la catégorie choisie se lit en encre (sélection neutre), plus en or.
+    expect(tuiles).toContain('color: activeCategory===cat.id ? "var(--ink)" : MUTED')
   })
   it("les vignettes des blocs sont neutres (plus de teinte par bloc)", () => {
     expect(biblio).not.toContain('background: def.color+"12"')

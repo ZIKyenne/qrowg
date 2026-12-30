@@ -76,7 +76,7 @@ export function TraductionDeLaCarte({ aTraduire, langues: depart, enregistrer }:
             {LANGUES_PROPOSEES.map(l => (
               <button key={l} type="button" aria-pressed={langue === l} onClick={() => { setLangue(l); setTexte(""); setRefus("") }}
                 style={{ minHeight: 44, padding: "8px 12px", borderRadius: 999, cursor: "pointer", fontSize: 14, fontWeight: 600, fontFamily: "inherit",
-                  border: `1px solid ${langue === l ? "var(--accent)" : "var(--line-strong)"}`, background: langue === l ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "transparent",
+                  border: `1px solid ${langue === l ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`, background: langue === l ? "var(--surface)" : "transparent",
                   color: langue === l ? "var(--ink)" : MUTED }}>{NOM_FR[l]}</button>
             ))}
           </div>
