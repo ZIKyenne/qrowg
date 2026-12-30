@@ -217,10 +217,10 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
               <RoleBadge role="owner" />
             </div>
             {/* Membres invités */}
-            {data.members.map(m => {
+            {data.members.map((m, i) => {
               const label = m.profiles?.full_name || m.profiles?.email || "Membre"
               return (
-                <div key={m.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
+                <div key={m.id} style={{ ...rowStyle, flexWrap: "wrap", ...(i === data.members.length - 1 ? { borderBottom: "none", paddingBottom: 0 } : null) }}>
                   <div style={quiStyle}>
                     <div style={{ color: "var(--ink)", fontSize: 14, fontWeight: 600 }}>{label}</div>
                     {m.profiles?.full_name && <div style={{ color: "var(--muted)", fontSize: 13, overflowWrap: "anywhere" }}>{m.profiles.email}</div>}
@@ -250,11 +250,11 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
               {phraseSiegesMorts(data.invitationsExpirees ?? 0) && (
                 <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 8px", lineHeight: 1.5 }}>{phraseSiegesMorts(data.invitationsExpirees ?? 0)}</p>
               )}
-              {data.invitations.map(inv => {
+              {data.invitations.map((inv, i) => {
                 const etat = etatInvitation(inv)
                 const delai = phraseInvitation(inv)
                 return (
-                  <div key={inv.id} style={{ ...rowStyle, flexWrap: "wrap" }}>
+                  <div key={inv.id} style={{ ...rowStyle, flexWrap: "wrap", ...(i === data.invitations.length - 1 ? { borderBottom: "none", paddingBottom: 0 } : null) }}>
                     <Mail size={15} color={etat === "expiree" ? "var(--danger)" : "var(--muted)"} />
                     <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                       <div style={{ color: "var(--ink)", fontSize: 14, overflowWrap: "anywhere" }}>{inv.email}</div>

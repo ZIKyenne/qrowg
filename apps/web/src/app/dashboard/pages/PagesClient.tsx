@@ -10,7 +10,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play, AlertTriangle, Info } from "lucide-react"
+import { Pencil, ExternalLink, Share2, QrCode, BarChart2, Check, Search, FileText, Printer, UtensilsCrossed, MoreHorizontal, ChevronUp, Pause, Play, AlertTriangle, Info, Plus } from "lucide-react"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ButtonLink } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -94,7 +94,7 @@ export default function PagesClient({ pages: initiales }: { pages: Page[] }) {
         // v868 : un seul bouton, le même mot que l'accueil. La création guidée propose aussi la galerie de modèles.
         // 30 déc. : sans page, l'écran vide porte déjà « Créer ma première page » — deux
         // boutons or pour le même geste, l'un au-dessus de l'autre.
-        actions={pages.length > 0 ? <ButtonLink href="/dashboard/onboarding" size="sm">Nouvelle page</ButtonLink> : undefined} />
+        actions={pages.length > 0 ? <ButtonLink href="/dashboard/onboarding" size="sm" leftIcon={<Plus size={16} strokeWidth={2.4} aria-hidden />}>Nouvelle page</ButtonLink> : undefined} />
 
       {pages.length === 0 ? (
         <section className="qd-carte" style={{ padding: "40px 20px", textAlign: "center" }}>

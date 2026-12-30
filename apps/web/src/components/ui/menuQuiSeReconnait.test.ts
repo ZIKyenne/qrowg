@@ -14,7 +14,7 @@ const css = fs.readFileSync(path.resolve(__dirname, "../../app/globals.css"), "u
 
 describe("un menu déroulant se reconnaît", () => {
   it("la flèche est dessinée sur .ui-select", () => {
-    expect(css).toMatch(/\.ui-select \{ cursor: pointer; appearance: none;[^}]*background-image: linear-gradient/)
+    expect(css).toMatch(/\.ui-select \{ cursor: pointer; appearance: none;[^}]*background-image: url\("data:image\/svg\+xml[^"]*m6 9 6 6 6-6/)
   })
 
   it("aucune règle visant .ui-select ne l'efface par le raccourci `background: … !important`", () => {

@@ -843,8 +843,9 @@ button.da-pill:hover { border-color:color-mix(in srgb, var(--ink) 30%, transpare
 .qz-liste { min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .ui-select { cursor: pointer; appearance: none; -webkit-appearance: none;
   /* v840 : la flèche se voyait à peine (5 px gris) — un menu déroulant doit se reconnaître d'un coup d'œil. */
-  background-image: linear-gradient(45deg, transparent 50%, var(--ink, #F4EFE2) 50%), linear-gradient(135deg, var(--ink, #F4EFE2) 50%, transparent 50%);
-  background-position: calc(100% - 20px) center, calc(100% - 13px) center; background-size: 7px 7px, 7px 7px; background-repeat: no-repeat; padding-right: 38px; }
+  /* v1361 : un chevron au trait (celui des icônes, 2 px) au lieu d'un triangle plein — même famille que le reste. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D8D0C2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: calc(100% - 14px) center; background-size: 16px 16px; background-repeat: no-repeat; padding-right: 40px; }
 .ui-input--error, .ui-textarea--error, .ui-select--error { border-color: var(--danger-border) !important; }
 /* Un choix court posé dans une ligne (page suivie, mode d'une annonce) : la largeur de son contenu, jamais plus que la ligne. */
 .ui-select--ajuste { width: auto; max-width: 100%; }
