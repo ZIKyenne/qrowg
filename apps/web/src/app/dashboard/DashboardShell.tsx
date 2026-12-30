@@ -382,7 +382,8 @@ export default function DashboardShell({ children, initialSignedIn, initialColla
             </Link>}
         {sous && g.items.map(it => (
           <Link key={it.href} href={it.href} className="qd-nav-sous" aria-current={isActive(it.href, it.exact) ? "page" : undefined} onClick={options.fermer}>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.label}</span>
+            {/* v1340 : un nom long passe à la ligne au lieu d'être coupé (« Atelier d'impression » dans la colonne étroite). */}
+            <span style={{ minWidth: 0, lineHeight: 1.25, padding: "6px 0" }}>{it.label}</span>
             {it.href === "/dashboard/leads" && unreadLeads > 0 && <span className="qd-badge" style={{ marginLeft: "auto" }}>{unreadLeads > 99 ? "99+" : unreadLeads}</span>}
           </Link>
         ))}
