@@ -6,7 +6,7 @@
   X, ChevronUp, ChevronDown, Trash2, Eye, Plus, Check, Search, Copy, EyeOff, ExternalLink,
   MoreHorizontal, Pencil, Palette, Star, AlertTriangle,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
-  } from "lucide-react"
+  , PanelLeftOpen, PanelLeftClose, PanelRightOpen, PanelRightClose } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
 import { LIGNES_AGREGEES } from "@/lib/perimetreDeMesure"
@@ -1403,7 +1403,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 replier, et le bouton recouvrait la croix qui efface la recherche. */}
             {(!isMobile || blocksCollapsed) && <button onClick={toggleBlocks} aria-label={blocksCollapsed ? "Déployer la bibliothèque de blocs" : "Replier la bibliothèque de blocs"} title={blocksCollapsed ? "Ouvrir" : "Réduire"}
               style={{ position: "absolute", top: 8, right: 8, zIndex: 20, width: 32, height: 32, background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, color: MUTED, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>
-              {blocksCollapsed ? "›" : "‹"}
+              {blocksCollapsed ? <PanelLeftOpen size={16} aria-hidden /> : <PanelLeftClose size={16} aria-hidden />}
             </button>}
             {/* Mode étendu: recherche normale */}
             {!blocksCollapsed && (
@@ -1806,7 +1806,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     {tab==="edit" ? <Pencil size={13} /> : <Palette size={13} />}
                   </button>
                 ))}
-                <button onClick={toggleRight} aria-label="Déployer le panneau" style={{ minHeight: 32, padding: "6px 4px", background: "none", border: "none", color: MUTED, cursor: "pointer", fontSize: 14 }}>›</button>
+                <button onClick={toggleRight} aria-label="Déployer le panneau" style={{ minHeight: 32, padding: "6px 4px", background: "none", border: "none", color: MUTED, cursor: "pointer", fontSize: 14 }}><PanelRightOpen size={16} aria-hidden /></button>
               </div>
             ) : !focusMode && !(isMobile && rightTab === "theme") && (
               <div role="tablist" aria-label="Réglages" style={{ display: "flex", alignItems: "stretch", borderBottom: "1px solid var(--line)", flexShrink: 0 }}>
@@ -1816,7 +1816,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 ) })}
                 <button role="tab" aria-selected={rightTab==="theme"} onClick={() => setRightTab("theme")}
                   style={{ display: isMobile ? "none" : undefined, flex: 1, minHeight: isMobile ? 44 : 40, padding: "0 3px", background: "transparent", border: "none", borderBottom: `2px solid ${rightTab==="theme" ? "var(--accent)" : "transparent"}`, marginBottom: -1, color: rightTab==="theme" ? "var(--ink)" : MUTED, fontSize: 13, fontWeight: rightTab==="theme" ? 600 : 500, cursor: "pointer", whiteSpace: "nowrap" as const }}>Page</button>
-                {!isMobile && <button onClick={toggleRight} aria-label="Réduire le panneau" title="Réduire" style={{ width: 32, background: "none", border: "none", color: MUTED, cursor: "pointer", fontSize: 14 }}>‹</button>}
+                {!isMobile && <button onClick={toggleRight} aria-label="Réduire le panneau" title="Réduire" style={{ width: 32, background: "none", border: "none", color: MUTED, cursor: "pointer", fontSize: 14 }}><PanelRightClose size={16} aria-hidden /></button>}
               </div>
             )}
 
