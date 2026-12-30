@@ -20,12 +20,12 @@ type Props = {
 
 const label = (type: string) => libelleDeBloc(type)
 
-// Couleur d'une cellule selon l'intensité (transparent -> or -> rouge chaud).
+// Couleur d'une cellule selon l'intensité. v1403 : UNE teinte (la couleur des données)
+// qui s'intensifie — l'échelle or → ambre → rouge faisait lire le plus cliqué comme une
+// alerte, et ses trois teintes en carrés juxtaposés faisaient une mosaïque grossière.
 function heatColor(v: number): string {
   if (v <= 0) return "transparent"
-  if (v < 0.34) return `rgba(201,168,76,${0.18 + v * 0.9})`      // or discret
-  if (v < 0.67) return `rgba(249,168,60,${0.35 + v * 0.5})`      // ambre
-  return `rgba(239,80,60,${0.5 + v * 0.4})`                       // rouge chaud
+  return `color-mix(in srgb, var(--accent) ${Math.round(20 + Math.min(v, 1) * 80)}%, transparent)`
 }
 
 export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
@@ -55,9 +55,11 @@ export default function HeatmapPanel({ grid, byBlock, total, blocks }: Props) {
         <div style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "flex-start" }}>
           {/* Cadre téléphone : grille d'intensité */}
           <div style={{ flexShrink: 0 }}>
-            <div style={{
-              width: 150, border: "6px solid rgba(255,255,255,0.09)", borderRadius: 22,
-              overflow: "hidden", background: "#0C0C0D", position: "relative",
+            {/* az-garde : au téléphone, la règle qui replie les grilles de l'écran en une colonne
+                faisait de chaque case un carré de 138 px — la carte paraissait vide (v1403). */}
+            <div className="az-garde" style={{
+              width: 150, border: "6px solid var(--line)", borderRadius: 22,
+              overflow: "hidden", background: "var(--bg)", position: "relative",
               display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, aspectRatio: `${cols} / ${rows}`,
             }}>
               {grid.flatMap((line, r) => line.map((v, c) => (

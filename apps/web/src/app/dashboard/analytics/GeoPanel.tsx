@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react"
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps"
 import { Globe, MapPin, QrCode, Eye, ZoomIn, ZoomOut } from "lucide-react"
+import { compte } from "@/lib/chiffresLisibles"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ScanRow = { country: string | null; city: string | null; page_id: string; scanned_at: string }
@@ -122,8 +123,8 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
   }, [fScans])
 
   const maxTotal  = byCountry[0]?.total || 1
-  const totalVis  = fScans.length + fViews.length
   const topCountry = byCountry[0]
+  const nbPays = byCountry.filter(c => c.code !== "??").length
 
   // Map de lookup pour la carte choroplèthe
   const countryMap: Record<string, number> = {}
@@ -140,9 +141,11 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Géographie</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
-            {byCountry.length} pays · {totalVis.toLocaleString()} visites
-            {topCountry && (
-              <span> · Top : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{topCountry.name}</span></span>
+            {/* v1403 : « 4 pays · 290 visites » contredisait les tuiles juste dessous (« Pays 3 »,
+                « Vues 200 ») : le pays non détecté était compté, et scans + vues additionnés. */}
+            {compte(nbPays, "pays", "pays")}
+            {topCountry && topCountry.code !== "??" && (
+              <span> · surtout <span style={{ color: "var(--ink)", fontWeight: 600 }}>{topCountry.name}</span></span>
             )}
           </p>
         </div>
@@ -175,7 +178,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
       {/* KPIs */}
       <div className="az-deux" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 20 }}>
         {[
-          { icon: <Globe size={13} color="var(--muted)" />,          label: "Pays",        value: String(byCountry.filter(c => c.code !== "??").length) },
+          { icon: <Globe size={13} color="var(--muted)" />,          label: "Pays",        value: String(nbPays) },
           { icon: <Eye size={13} color="var(--muted)" />,       label: "Vues",        value: fViews.length.toLocaleString() },
           { icon: <QrCode size={13} color="var(--muted)" />,    label: "Scans QR",    value: fScans.length.toLocaleString() },
           { icon: <MapPin size={13} color="var(--muted)" />,    label: "Villes",      value: String(byCity.length) },
@@ -219,7 +222,7 @@ export default function GeoPanel({ scans, pageViews, pages, page, periodDays }: 
                     </p>
                   )}
                 </div>
-                <span style={{ color: "var(--success)", fontSize: 12, fontWeight: 700 }}>{row.views}</span>
+                <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{row.views}</span>
                 <span style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700 }}>{row.scans}</span>
                 <div className="az-cache" style={{ height: 5, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: (row.total / maxTotal * 100) + "%", background: G, borderRadius: 3, opacity: 0.7, transition: "width 0.6s" }} />

@@ -1,12 +1,10 @@
 "use client"
 
 import { useMemo, useState, useEffect } from "react"
-import {
-  PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
-  BarChart, Bar, XAxis, YAxis,
-} from "recharts"
-import { Smartphone, Monitor, Tablet, Globe, Cpu } from "lucide-react"
+import { Smartphone, Monitor, Tablet, Cpu } from "lucide-react"
 import { compte } from "@/lib/chiffresLisibles"
+import { Tabs } from "@/components/ui/Tabs"
+import { ListeClassee } from "./ListeClassee"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ScanRow = { device: string; os: string | null; browser: string | null; page_id: string; scanned_at: string }
@@ -75,44 +73,6 @@ function normalizeBrowser(raw: string | null): string {
 
 const OS_LABELS: Record<string, string>      = { ios: "iOS", android: "Android", windows: "Windows", macos: "macOS", linux: "Linux", other: "Autre" }
 const BROWSER_LABELS: Record<string, string> = { chrome: "Chrome", safari: "Safari", firefox: "Firefox", edge: "Edge", samsung: "Samsung", other: "Autre" }
-
-function PieLabel({ cx, cy, midAngle, innerRadius, outerRadius, pct }: any) {
-  if (pct < 5) return null
-  const RADIAN = Math.PI / 180
-  const r = innerRadius + (outerRadius - innerRadius) * 0.55
-  const x = cx + r * Math.cos(-midAngle * RADIAN)
-  const y = cy + r * Math.sin(-midAngle * RADIAN)
-  return (
-    <text x={x} y={y} fill="var(--ink-on-accent)" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="central">
-      {pct}%
-    </text>
-  )
-}
-
-function PieTip({ active, payload }: any) {
-  if (!active || !payload?.length) return null
-  const d = payload[0]
-  return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 12px" }}>
-      <p style={{ color: d.payload.color || G, fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{d.name}</p>
-      <p style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700, margin: 0 }}>{d.value} · {d.payload.pct}&nbsp;%</p>
-    </div>
-  )
-}
-
-function BarTip({ active, payload, label }: any) {
-  if (!active || !payload?.length) return null
-  return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 8, padding: "8px 12px" }}>
-      <p style={{ color: "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 3px" }}>{label}</p>
-      {payload.map((p: any, i: number) => (
-        <p key={i} style={{ color: p.color, fontSize: 12, fontWeight: 600, margin: "2px 0" }}>
-          {p.name} : {p.value}
-        </p>
-      ))}
-    </div>
-  )
-}
 
 // ── Composant principal ───────────────────────────────────────────────────────
 export default function DevicePanel({ scans, pageViews, pages, page, periodDays }: Props & { page?: string; periodDays?: number }) {
@@ -205,10 +165,8 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Appareils</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 13, margin: 0 }}>
-            {total.toLocaleString()} visites
-            {topDevice && (
-              <span> · <span style={{ color: topDevice.color, fontWeight: 600 }}>{topDevice.name}</span> {topDevice.pct}%</span>
-            )}
+            {/* v1403 : plus de « 290 visites » (scans + vues additionnés, quand l'écran dit 200 vues). */}
+            {topDevice ? <>Surtout sur <span style={{ color: "var(--ink)", fontWeight: 600 }}>{topDevice.name.toLowerCase()}</span> ({topDevice.pct}&nbsp;%)</> : "Aucune visite sur la période"}
           </p>
         </div>
 
@@ -231,15 +189,10 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
         </div>
       </div>
 
-      {/* Onglets */}
-      <div style={{ display: "flex", gap: 3, background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: 3, marginBottom: 20, width: "fit-content" }}>
-        {([
-          { v: "device",  l: "Appareil", icon: <Smartphone size={12} /> },
-          { v: "os",      l: "OS",       icon: <Cpu size={12} /> },
-          { v: "browser", l: "Navigateur", icon: <Globe size={12} /> },
-        ] as const).map(o => (
-          <button key={o.v} type="button" onClick={() => setTab(o.v)} aria-pressed={tab === o.v} className={"da-pill" + (tab === o.v ? " on" : "")} style={{ minHeight: 44, fontSize: 13 }}>{o.icon}{o.l}</button>
-        ))}
+      {/* v1403 : les onglets communs (comme les sections de l'écran), plus des pastilles. */}
+      <div style={{ marginBottom: 16 }}>
+        <Tabs label="Répartition par" fill={false} value={tab} onChange={v => setTab(v as typeof tab)}
+          items={[{ id: "device", label: "Appareil" }, { id: "os", label: "Système" }, { id: "browser", label: "Navigateur" }]} />
       </div>
 
       {activeData.length === 0 ? (
@@ -248,70 +201,16 @@ export default function DevicePanel({ scans, pageViews, pages, page, periodDays 
           <p style={{ margin: 0, fontSize: 14 }}>Aucune donnée sur cette période</p>
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "start" }}>
-
-          {/* Donut */}
-          <div>
-            <div style={{ height: 220 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={activeData}
-                    cx="50%" cy="50%"
-                    innerRadius={55} outerRadius={90}
-                    dataKey="count"
-                    nameKey="name"
-                    labelLine={false}
-                    label={({ key, ...props }: any) => <PieLabel key={key} {...props} pct={props.payload.pct} />}>
-                    {activeData.map((entry, i) => (
-                      <Cell key={i} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<PieTip />} />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Légende donut */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
-              {activeData.map(d => (
-                <div key={d.key} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <div style={{ width: 10, height: 10, borderRadius: "50%", background: d.color, flexShrink: 0 }} />
-                  <span style={{ color: "var(--ink)", fontSize: 12, flex: 1 }}>{d.name}</span>
-                  <span style={{ color: d.color, fontSize: 12, fontWeight: 700 }}>{d.pct}&nbsp;%</span>
-                  <span style={{ color: MUTED, fontSize: 11 }}>{d.count.toLocaleString()}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Barres horizontales */}
-          <div>
-            <div style={{ height: Math.max(activeData.length * 44 + 20, 180) }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={activeData.map(d => ({ name: d.name, Visites: d.count, color: d.color }))}
-                  layout="vertical"
-                  margin={{ top: 0, right: 20, bottom: 0, left: 60 }}>
-                  <XAxis type="number" tick={{ fill: MUTED, fontSize: 11.5 }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="name" width={58} tick={{ fill: "var(--ink)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip content={<BarTip />} cursor={{ fill: "color-mix(in srgb, var(--accent) 5%, transparent)" }} />
-                  <Bar dataKey="Visites" radius={[0, 6, 6, 0]}>
-                    {activeData.map((entry, i) => (
-                      <Cell key={i} fill={entry.color} fillOpacity={0.82} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Note OS/browser */}
-            {tab !== "device" && (
-              <p style={{ color: MUTED, fontSize: 13, margin: "12px 0 0", textAlign: "center", fontStyle: "italic" }}>
-                Basé sur les scans QR · {compte(fScans.length, "événement")}
-              </p>
-            )}
-          </div>
+        /* v1403 : une seule lecture des mêmes chiffres. L'anneau ET les barres dessinaient deux
+           fois la même répartition, chacune dans sa couleur d'arc-en-ciel ; une liste classée à
+           barres fines (comme « Pages les plus vues ») se lit d'un coup d'œil, nom, part et nombre. */
+        <div>
+          <ListeClassee lignes={activeData.map(d => ({ cle: d.key, nom: d.name, nombre: d.count }))} />
+          {tab !== "device" && (
+            <p style={{ color: MUTED, fontSize: 13, margin: "14px 0 0" }}>
+              Basé sur les scans QR · {compte(fScans.length, "événement")}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -9,6 +9,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from "recharts"
 import { QrCode, Eye, TrendingUp, Globe, BarChart2, ChevronDown, Layers, Users, Printer, Calendar, FileText } from "lucide-react"
+import { ListeClassee } from "./ListeClassee"
 import TopLinksPanel from "./TopLinksPanel"
 import BlockPerformancePanel from "./BlockPerformancePanel"
 import GeoPanel from "./GeoPanel"
@@ -258,8 +259,8 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
         .analytics-root .recharts-responsive-container { max-width: 100%; }
         @media (max-width: 860px){
           .analytics-root { padding-left: var(--qd-gouttiere) !important; padding-right: var(--qd-gouttiere) !important; }
-          .analytics-root [style*="grid-template-columns"]:not(.az-deux):not(.az-ligne):not(.az-ligne3){ grid-template-columns: 1fr !important; }
-          .analytics-root [style*="grid-template-columns"]{ gap: 14px !important; }  /* v928 : AVANT les tableaux, sinon ce 14 px écrasait leurs 8 px */
+          .analytics-root [style*="grid-template-columns"]:not(.az-deux):not(.az-ligne):not(.az-ligne3):not(.az-garde){ grid-template-columns: 1fr !important; }
+          .analytics-root [style*="grid-template-columns"]:not(.az-garde){ gap: 14px !important; }  /* v1403 : .az-garde = grille dessinée (carte de chaleur), jamais repliée */  /* v928 : AVANT les tableaux, sinon ce 14 px écrasait leurs 8 px */
           /* v905 : les tableaux (liens, blocs, pays) gardent leurs colonnes utiles au lieu
              d'empiler chaque cellule sur sa ligne ; le reste (type, barre) se cache. */
           .analytics-root .az-ligne{ grid-template-columns: 28px minmax(0,1fr) 52px 52px !important; gap: 8px !important; }
@@ -459,22 +460,12 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             borderRadius: 12, padding: "24px"
           }}>
             <h2 style={{ color: "var(--ink)", fontSize: 16, fontWeight: 600, marginBottom: 20, marginTop: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <Globe size={16} color={NEON} /> Sources de trafic
+              <Globe size={16} color={MUTED} aria-hidden="true" /> Sources de trafic
             </h2>
             {sourceData.length === 0 ? (
               <p style={{ color: MUTED, textAlign: "center", marginTop: 40 }}>Pas encore de données</p>
             ) : (
-              <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={sourceData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
-                  <XAxis type="number" tick={{ fill: MUTED, fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="name" tick={{ fill: MUTED, fontSize: 12 }} axisLine={false} tickLine={false} width={60} />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="value" name="Vues" radius={[0, 4, 4, 0]}>
-                    {sourceData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              <ListeClassee lignes={sourceData.map(d => ({ cle: d.name, nom: d.name, nombre: d.value }))} />
             )}
           </div>
         </div>
