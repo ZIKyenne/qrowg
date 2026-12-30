@@ -106,7 +106,7 @@ test("téléphone : le menu tient dans l'écran, et existe aussi sur le QR ouver
 
   // Sur le QR ouvert : le même menu, dans la barre.
   await page.getByRole("button", { name: /Carte restaurant \(démo\)/ }).first().click()
-  await expect(page.getByRole("button", { name: "← Mes QR" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Mes QR", exact: true })).toBeVisible()
   await page.getByRole("button", { name: "Gérer Carte restaurant (démo)" }).click()
   const m2 = (await page.getByRole("menu").boundingBox())!
   expect(m2.x + m2.width).toBeLessThanOrEqual(vw)
