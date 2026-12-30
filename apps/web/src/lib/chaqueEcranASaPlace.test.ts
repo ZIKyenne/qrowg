@@ -115,6 +115,13 @@ describe("le fil d'Ariane situe l'écran dans son groupe (v1352)", () => {
     expect(racineDuFil(section("stats"), ecran("stats", "/dashboard/analytics"))).toBeNull()
     expect(racineDuFil(section("accueil"), ecran("accueil", "/dashboard"))).toBeNull()
   })
+  it("dans un groupe de plusieurs écrans, aucun ne porte le nom du groupe", () => {
+    // « Paramètres › Paramètres » (corrigé en v1303 : l'écran s'appelle « Compte »).
+    // Le jour où Équipe accueille le planning et la pointeuse, son écran actuel
+    // devra prendre un nom à lui (« Membres ») : ce test le rappellera.
+    const doublons = SECTIONS.filter(s => s.items.length > 1 && s.items.some(i => i.label === s.label)).map(s => s.label)
+    expect(doublons).toEqual([])
+  })
   it("rien de reconnu : pas de racine", () => {
     expect(racineDuFil(undefined, undefined)).toBeNull()
   })

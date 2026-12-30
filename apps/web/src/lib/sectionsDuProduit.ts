@@ -17,7 +17,9 @@
 //   Paramètres        le compte et ses réglages
 //
 // Ajouter un module : une ligne dans la section de son métier. Une section ne
-// gagne une entrée de plus que si aucun métier existant ne la contient. Un module
+// gagne une entrée de plus que si aucun métier existant ne la contient. Quand une
+// section passe à plusieurs écrans, aucun ne garde le nom de la section (Équipe →
+// « Membres », « Planning », « Pointeuse ») : le fil d'Ariane écrit « Groupe › Écran ». Un module
 // pas encore construit n'apparaît PAS (aucune porte vers un écran vide).
 // La garde lib/chaqueEcranASaPlace.test.ts le vérifie : tout écran de /dashboard
 // est ici, ou dans sa liste HORS_MENU avec la raison ; une section garde ≤ 6 entrées.
