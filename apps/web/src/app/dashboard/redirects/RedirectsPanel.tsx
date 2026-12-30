@@ -338,21 +338,21 @@ export default function RedirectsPanel({ userDomains, initialRedirects }: Props)
                       <button type="button" onClick={() => toggle(r)} disabled={toggling === r.id} className="cible-doigt-carre"
                         aria-label={r.enabled ? "Désactiver cette redirection" : "Réactiver cette redirection"} aria-pressed={r.enabled}
                         title={r.enabled ? phraseDesactivation(r.redirect_type) : "Réactiver cette redirection"}
-                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:toggling===r.id?"wait":"pointer", color:r.enabled?"var(--ink)":MUTED }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:toggling===r.id?"wait":"pointer", color:r.enabled?"var(--ink)":MUTED }}>
                         {toggling === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : r.enabled ? <ToggleRight size={13}/> : <ToggleLeft size={13}/>}
                       </button>
                       <button type="button" aria-label="Modifier cette redirection" className="cible-doigt-carre" onClick={() => openEdit(r)}
-                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--ink)" }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", color:"var(--ink)" }}>
                         <Pencil size={14}/>
                       </button>
                       <a href={`https://${r.from_domain}${r.from_path}`} target="_blank" rel="noopener noreferrer" className="cible-doigt-carre"
                         aria-label={`Ouvrir ${r.from_domain}${r.from_path} (nouvel onglet)`}
-                        style={{ width:32, height:32, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
+                        style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", color:MUTED, textDecoration:"none" }}>
                         <ExternalLink size={14}/>
                       </a>
                       <button type="button" onClick={() => del(r.id)} disabled={deleting === r.id} aria-label="Supprimer cette redirection" className="cible-doigt-carre"
                         style={{ width:40, height:40, background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", cursor:deleting===r.id?"wait":"pointer", color:MUTED, opacity:deleting===r.id?0.5:1 }}>
-                        {deleting === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={12}/>}
+                        {deleting === r.id ? <Loader size={12} style={{ animation:"mo-spin 0.8s linear infinite" }}/> : <Trash2 size={14}/>}
                       </button>
                     </div>
                   </div>

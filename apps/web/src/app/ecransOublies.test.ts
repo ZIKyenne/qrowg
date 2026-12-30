@@ -31,10 +31,13 @@ describe("les trois écrans que la règle n'avait jamais visités", () => {
     // 30 déc. : « Vérifier le branchement » prend le bouton neutre commun (44 px au téléphone).
     expect(d).toMatch(/className="da-btn-neutral da-btn-neutral--sm cible-doigt" aria-expanded=\{showChecker === rec\.id\}/)
   })
-  it("Redirections : les trois actions de ligne passent à 32 px, comme Supprimer", () => {
+  it("Redirections : les quatre actions de ligne ont la même taille que Supprimer (40 px)", () => {
     const r = lire("dashboard/redirects/RedirectsPanel.tsx")
     expect(r).not.toContain("width:28, height:28,")
-    expect((r.match(/width:32, height:32,/g) ?? []).length).toBe(3)
+    // 30 déc. : 32 px pour trois boutons et 40 pour la corbeille faisaient une ligne
+    // inégale ; tous passent au plancher de la corbeille.
+    expect(r).not.toContain("width:32, height:32,")
+    expect((r.match(/width:40, height:40,/g) ?? []).length).toBe(4)
   })
   it("Équipe : le menu de rôle d'un membre se touche au doigt (plancher du jeton, plus 32 px)", () => {
     const t = lire("dashboard/team/page.tsx")
