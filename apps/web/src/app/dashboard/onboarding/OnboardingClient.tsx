@@ -150,7 +150,7 @@ export default function OnboardingClient() {
             <style>{`@media(max-width:620px){.ob-objectifs{gap:8px!important}.ob-objectif{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;align-items:center;min-height:0!important;padding:14px 16px!important}.ob-objectif>.ob-emoji{grid-row:span 2}}`}</style>
             {OBJECTIVES.map(o => (
               <button key={o.key} type="button" className="ob-objectif" onClick={() => setChosen(o)} style={{ ...tile, minHeight: 150 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                <span className="ob-emoji" style={{ color: G, lineHeight: 0 }}><IconeDuChoix cle={o.key} taille={24} /></span>
+                <span className="ob-emoji" style={{ color: "var(--muted)", lineHeight: 0 }}><IconeDuChoix cle={o.key} taille={24} /></span>
                 <span style={{ color: INK, fontSize: 16.5, fontWeight: 700 }}>{o.label}</span>
                 <span style={{ color: MUT, fontSize: 13, lineHeight: 1.5, flex: 1 }}>{o.desc}</span>
               </button>
@@ -175,7 +175,7 @@ export default function OnboardingClient() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
               {secteursPour(chosen.key).map(s => (
                 <button key={s.key} type="button" disabled={busy} onClick={() => generate(chosen, s)} style={{ ...tile, minHeight: 96, flexDirection: "row", alignItems: "center", gap: 13 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                  <span style={{ color: G, lineHeight: 0, flexShrink: 0 }}><IconeDuChoix cle={s.key} taille={22} /></span>
+                  <span style={{ color: "var(--muted)", lineHeight: 0, flexShrink: 0 }}><IconeDuChoix cle={s.key} taille={22} /></span>
                   <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
                     <span style={{ color: INK, fontSize: 15, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.label}</span>
                     <span style={{ color: MUT, fontSize: 12 }}>{s.tagline}</span>

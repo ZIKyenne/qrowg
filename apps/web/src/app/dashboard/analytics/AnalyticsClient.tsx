@@ -163,13 +163,23 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
   const tapsByBlock = useMemo(() => buildTapsByBlock(filteredEvents), [filteredEvents])
   const tapTotal = useMemo(() => countTaps(filteredEvents), [filteredEvents])
 
+  // Clics sur les boutons de la page, sur la période choisie (tuile + tunnel).
+  const clicsDeLaPeriode = useMemo(() => clicks.filter(c =>
+    (selectedPage === "all" || c.page_id === selectedPage) && dansLesJoursAffiches(c.clicked_at, period)
+  ).length, [clicks, selectedPage, period])
+  // Le classement des pages suit la période choisie en haut (30 déc.) : il comptait
+  // « depuis le début » et une note s'en excusait sous la carte.
+  const vuesParPage = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const v of vuesHumaines) if (dansLesJoursAffiches(v.viewed_at, period)) m.set(v.page_id, (m.get(v.page_id) ?? 0) + 1)
+    return m
+  }, [vuesHumaines, period])
+
   // Tunnel de conversion : Vues -> Engagés (défilement ≥50%) -> Actions (clics sur 30j, même page).
   const funnel = useMemo(() => {
     const views = filteredViews.length
     const engaged = filteredEvents.filter(e => e.kind === "scroll" && e.ref === "50").length
-    const clicked = clicks.filter(c =>
-      (selectedPage === "all" || c.page_id === selectedPage) && dansLesJoursAffiches(c.clicked_at, period)
-    ).length
+    const clicked = clicsDeLaPeriode
     const steps = buildFunnel([
       { label: "Vues de la page", count: views },
       { label: "Ont fait défiler (≥50%)", count: engaged },
@@ -178,7 +188,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
     const conversionRate = views > 0 ? Math.round((clicked / views) * 100) : 0
     const hasEngagementData = filteredEvents.some(e => e.kind === "scroll")
     return { steps, conversionRate, hasEngagementData }
-  }, [filteredViews, filteredEvents, clicks, selectedPage, period])
+  }, [filteredViews, filteredEvents, clicsDeLaPeriode])
 
   // Le fuseau qui compte les jours, et le plafond de la mesure : deux phrases
   // que le produit sait dire depuis les lots v101 et v106 (lot v115).
@@ -335,7 +345,9 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
             { icon: <QrCode size={18} />, label: `Scans sur ${period} jours`, value: totalScans30, color: "var(--muted)" },
             { icon: <Eye size={18} />, label: `Vues sur ${period} jours`, value: totalViews30, color: "var(--muted)" },
             { icon: <BarChart2 size={18} />, label: "Pages en ligne", value: pages.filter(p => p.status === "published").length, color: "var(--muted)" },
-            { icon: <TrendingUp size={18} />, label: "Scans depuis le début", value: profile?.total_scans || 0, color: "var(--muted)" },
+            // Les quatre tuiles parlent de la MÊME période (30 déc. : « Scans depuis le début »
+            // en mêlait une autre au milieu de « sur 30 jours »).
+            { icon: <TrendingUp size={18} />, label: `Clics sur ${period} jours`, value: clicsDeLaPeriode, color: "var(--muted)" },
           ].map((kpi, i) => (
             <div key={i} className="az az-card" style={{
               animationDelay: `${120 + i * 60}ms`,
@@ -564,7 +576,7 @@ export default function AnalyticsClient({ profile, pages, recentScans, recentVie
 
         {/* ── VUE D'ENSEMBLE (suite) : Top pages ── */}
         {tab === "overview" && (
-          <TopPagesCard pages={pages} />
+          <TopPagesCard pages={pages.map(p => ({ ...p, total_views: vuesParPage.get(p.id) ?? 0 }))} periode={period} />
         )}
 
         {/* Q30 — les définitions, sous les chiffres qu'elles expliquent. Elles

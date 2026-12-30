@@ -165,7 +165,8 @@ export function OverviewChart({ daily, rangeLabel = "30 derniers jours" }: { dai
   )
 }
 
-export function TopPagesCard({ pages }: { pages: PageRow[] }) {
+/** `total_views` = vues sur la période choisie (AnalyticsClient compte, la carte affiche). */
+export function TopPagesCard({ pages, periode }: { pages: PageRow[]; periode: number }) {
   const sorted = [...pages].sort((a, b) => b.total_views - a.total_views)
   const top = sorted.slice(0, 5)
   const pMax = top[0]?.total_views || 1
@@ -176,7 +177,7 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
     <div style={{ ...cardStyle, padding: "19px 20px" }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <span style={{ fontSize: 15.5, fontWeight: 700, letterSpacing: "-.01em", color: T1 }}>Pages les plus vues</span>
-        <span style={{ fontSize: 12, color: T3 }}><strong style={{ color: T2, fontWeight: 700 }}>{pSum} {pSum === 1 ? "vue" : "vues"} depuis le début</strong> · {nb} page{nb === 1 ? "" : "s"}</span>
+        <span style={{ fontSize: 12, color: T3 }}><strong style={{ color: T2, fontWeight: 700 }}>{pSum} {pSum === 1 ? "vue" : "vues"} sur {periode} jours</strong> · {nb} page{nb === 1 ? "" : "s"}</span>
       </div>
 
       {top.length === 0 ? (
@@ -211,7 +212,6 @@ export function TopPagesCard({ pages }: { pages: PageRow[] }) {
           })}
         </div>
       )}
-      <span style={{ fontSize: 13, color: T4, lineHeight: 1.5 }}>Toutes les vues depuis la mise en ligne de chaque page, quelle que soit la période choisie en haut.</span>
     </div>
   )
 }
