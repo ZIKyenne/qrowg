@@ -120,8 +120,8 @@ describe("« Ma carte » à un toucher de l'accueil", () => {
   it("l'accueil lit les types de blocs au chargement ET au rafraîchissement, et montre « Ma carte »", () => {
     const serveur = readFileSync(join(__dirname, "../../../page.tsx"), "utf8")
     const client = readFileSync(join(__dirname, "../../../DashboardClient.tsx"), "utf8")
-    expect(serveur).toContain('select("id,title,slug,status,total_views,created_at,blocks(type)")')
-    expect(client).toContain('select("id,title,slug,status,total_views,created_at,blocks(type)")')
+    expect(serveur).toContain('select("id,title,slug,status,total_views,created_at,updated_at,blocks(type)")')
+    expect(client).toContain('select("id,title,slug,status,total_views,created_at,updated_at,blocks(type)")')
     expect(client).toContain("href={lienMaCarte(page.id)}")
     // Une fonction d'un fichier "use client" ne s'appelle pas depuis le serveur.
     expect(serveur).toContain('import { avecCarte } from "@/app/dashboard/builder/shared-renderer/models/epuises"')

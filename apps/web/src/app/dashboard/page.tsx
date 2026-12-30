@@ -24,7 +24,7 @@ export default async function DashboardPage({ searchParams }: { searchParams?: P
   // successives — un aller-retour vers la base de trop à chaque affichage.
   const [{ data: prof }, { data: pgs }, { data: pagesMesurees }, { count: pagesTotal }, { count: pagesPubliees }] = await Promise.all([
     supabase.from("profiles").select("full_name,plan,total_scans,avatar_url").eq("id", user.id).single(),
-    supabase.from("pages").select("id,title,slug,status,total_views,created_at,blocks(type)").in("user_id", ownerIds).order("created_at", { ascending: false }).limit(PAGES_LISTE),
+    supabase.from("pages").select("id,title,slug,status,total_views,created_at,updated_at,blocks(type)").in("user_id", ownerIds).order("updated_at", { ascending: false }).limit(PAGES_LISTE),
     supabase.from("pages").select("id,title,slug").in("user_id", ownerIds).order("created_at", { ascending: false }).limit(PAGES_MESUREES),
     supabase.from("pages").select("id", { count: "exact", head: true }).in("user_id", ownerIds),
     supabase.from("pages").select("id", { count: "exact", head: true }).in("user_id", ownerIds).eq("status", "published"),

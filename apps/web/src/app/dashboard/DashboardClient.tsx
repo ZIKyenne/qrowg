@@ -32,7 +32,7 @@ import {
   type Compte,
 } from "@/lib/comptesDuTableauDeBord"
 
-type Page = { id: string; title: string; slug: string; status: string; total_views: number; created_at: string; carte?: boolean }
+type Page = { id: string; title: string; slug: string; status: string; total_views: number; created_at: string; updated_at?: string | null; carte?: boolean }
 type Profile = { full_name: string | null; plan: string; total_scans: number; avatar_url: string | null }
 
 type DashProps = {
@@ -94,7 +94,7 @@ export default function DashboardClient({
     const ownerIds = await accessibleOwnerIds(supabase, user.id)
     const [{ data: prof }, { data: pgs }, { data: pagesMesurees }, { count: total }, { count: publiees }] = await Promise.all([
       supabase.from("profiles").select("full_name,plan,total_scans,avatar_url").eq("id", user.id).single(),
-      supabase.from("pages").select("id,title,slug,status,total_views,created_at,blocks(type)").in("user_id", ownerIds).order("created_at", { ascending: false }).limit(PAGES_LISTE),
+      supabase.from("pages").select("id,title,slug,status,total_views,created_at,updated_at,blocks(type)").in("user_id", ownerIds).order("updated_at", { ascending: false }).limit(PAGES_LISTE),
       supabase.from("pages").select("id").in("user_id", ownerIds).order("created_at", { ascending: false }).limit(PAGES_MESUREES),
       // Les deux chiffres du cockpit : comptés PAR LA BASE, sur toutes les pages.
       // Avant, « Pages créées » valait `pages.length` — la longueur de la liste
@@ -378,9 +378,9 @@ export default function DashboardClient({
                         <span aria-hidden="true" className="qd-sep">·</span>
                         <span style={{ color: MUTED, fontSize: 12 }}>{phraseVues(page.total_views)}</span>
                       </>}
-                      {relTime(page.created_at) && <>
+                      {relTime(page.updated_at ?? page.created_at) && <>
                         <span aria-hidden="true" className="qd-sep">·</span>
-                        <span style={{ color: MUTED, fontSize: 12 }}>créée {relTime(page.created_at)}</span>
+                        <span style={{ color: MUTED, fontSize: 12 }}>{page.updated_at ? "modifiée" : "créée"} {relTime(page.updated_at ?? page.created_at)}</span>
                       </>}
                     </div>
                     {/* Téléphone : « Ma carte » en toutes lettres sous le nom. Une
