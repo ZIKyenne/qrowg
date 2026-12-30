@@ -36,8 +36,9 @@ test("connecté : « Plus » range Paramètres avant Profil, et dit où est l'ab
   const feuille = page.getByRole("dialog", { name: "Toutes les sections" })
   const liens = await feuille.locator("a").evaluateAll(as => as.map(a => a.getAttribute("href")))
   expect(liens.indexOf("/dashboard/settings")).toBeLessThan(liens.indexOf("/dashboard/profile"))
-  await expect(feuille.locator('a[href="/dashboard/settings"]')).toContainText("Abonnement")
-  await expect(feuille.locator('a[href="/dashboard/profile"]')).not.toContainText(/abonnement/i)
+  // v1337 : « Formule, mot de passe, notifications » — le mot de la carte Facturation.
+  await expect(feuille.locator('a[href="/dashboard/settings"]')).toContainText("Formule")
+  await expect(feuille.locator('a[href="/dashboard/profile"]')).not.toContainText(/formule|abonnement/i)
 })
 
 test("sans compte : le ☰ reste (sa barre n'a pas de « Plus »)", async ({ page }) => {
