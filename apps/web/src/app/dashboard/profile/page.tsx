@@ -809,16 +809,18 @@ export default function ProfilePage() {
           {/* Ligne 1 : avatar + identite compacte (avatar aligne en haut, pas de vide) */}
           <div className="hero-in" style={{ display: "flex", alignItems: "flex-start", gap: 13, marginBottom: 12 }}>
             <div style={{ position: "relative", flexShrink: 0 }}>
-              <div style={{ width: 62, height: 62, borderRadius: "50%", background: profile?.avatar_url ? "transparent" : pc, border: `2px solid ${pc}66`, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: 62, height: 62, borderRadius: "50%", background: profile?.avatar_url ? "transparent" : "var(--surface-2)", border: "1px solid var(--line-strong)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {profile?.avatar_url
                   ? <Vignette src={profile.avatar_url} alt="" sizes="96px" style={{ width: "100%", height: "100%", objectFit: "cover" }}/>
-                  : <span style={{ fontSize: 26, fontWeight: 700, color: "var(--ink-on-accent)" }}>{(form.full_name || profile?.email || "?")[0]?.toUpperCase()}</span>}
+                  : (form.full_name || profile?.email)
+                    ? <span style={{ fontSize: 24, fontWeight: 650, color: "var(--ink)" }}>{(form.full_name || profile?.email || "")[0]?.toUpperCase()}</span>
+                    : <User size={24} color="var(--muted)" aria-hidden="true" />}
               </div>
               <button onClick={() => fileRef.current?.click()} disabled={uploadingAvatar} title="Changer la photo"
-                style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: "50%", background: G, border: "2px solid #0A0906", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>
+                style={{ position: "absolute", bottom: 0, right: 0, width: 24, height: 24, borderRadius: "50%", background: "var(--surface)", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                 {uploadingAvatar
-                  ? <div style={{ width: 9, height: 9, border: "1.5px solid var(--bg)", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.6s linear infinite" }}/>
-                  : <Camera size={11} color="var(--ink-on-accent)"/>}
+                  ? <div style={{ width: 9, height: 9, border: "1.5px solid var(--muted)", borderTopColor: "transparent", borderRadius: "50%", animation: "mo-spin 0.6s linear infinite" }}/>
+                  : <Camera size={11} color="var(--ink)"/>}
               </button>
               <input ref={fileRef} type="file" aria-label="Choisir une photo" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) handleAvatarFile(f); e.target.value="" }}/>
             </div>
@@ -829,30 +831,29 @@ export default function ProfilePage() {
                   {/* v1157 : le nom, pas « Bonjour » — le tableau de bord dit déjà bonjour ; ici, c'est la fiche du compte. */}
                   {(form.full_name || "").trim() || profile?.email?.split("@")[0] || "Mon profil"}
                 </h1>
-                <span style={{ position: "relative", overflow: "hidden", display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: `1px solid ${pc}55`, borderRadius: 999, padding: "3px 10px" }}>
-                  <PlanIcon size={11} color={pc}/>
-                  <span style={{ color: pc, fontSize:12, fontWeight: 600 }}>{planCfg.label}</span>
+                <span style={{ position: "relative", overflow: "hidden", display: "inline-flex", alignItems: "center", gap: 5, background: "var(--surface-2)", border: "1px solid var(--line)", borderRadius: 999, padding: "3px 10px" }}>
+                  <span style={{ color: "var(--muted)", fontSize:12, fontWeight: 600 }}>{planCfg.label}</span>
                   
                 </span>
               </div>
               <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 0 3px", lineHeight: 1.4 }}>
                 {(profile?.total_scans || 0) > 0
-                  ? <><strong style={{ color: pc }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> au total.</>
+                  ? <><strong style={{ color: "var(--ink)" }}>{(profile?.total_scans || 0).toLocaleString("fr-FR")} scans</strong> au total.</>
                   : totalPages > 0
-                  ? <><strong style={{ color: G }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> créée{totalPages > 1 ? "s" : ""}.</>
+                  ? <><strong style={{ color: "var(--ink)" }}>{nombreFr(totalPages)} page{totalPages > 1 ? "s" : ""}</strong> créée{totalPages > 1 ? "s" : ""}.</>
                   : <>Créez votre première page pour commencer.</>}
               </p>
               <p style={{ color: MUTED, fontSize: 11, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {profile?.email}{form.username ? ` · @${form.username}` : ""} · {memberMonths > 0 ? `Membre depuis ${memberMonths} mois` : "Membre depuis moins d’un mois"}
               </p>
             </div>
+            <button onClick={signOut} title="Se déconnecter" aria-label="Se déconnecter" className="da-btn-icon da-btn-icon--lg" style={{ flexShrink: 0 }}>
+              <LogOut size={16}/>
+            </button>
           </div>
 
           {/* Ligne 2 : actions sur une seule ligne, pleine largeur */}
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
-            <a href="/dashboard/avatar" className="da-btn-ghost da-btn-ghost--sm" style={{ flexShrink: 0 }}>
-              <QrCode size={14}/> <span>Composer ma photo de profil</span>
-            </a>
+          {publicUrl && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
             {publicUrl && (
               <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="da-btn-ghost da-btn-ghost--sm">
                 <Globe size={14}/> Voir ma page
@@ -863,38 +864,18 @@ export default function ProfilePage() {
                 <Link2 size={14}/> Copier
               </button>
             )}
-            <button onClick={signOut} title="Se déconnecter" aria-label="Se déconnecter" className="da-btn-icon da-btn-icon--danger da-btn-icon--lg" style={{ marginLeft: "auto" }}>
-              <LogOut size={16}/>
-            </button>
-          </div>
+          </div>}
+          {!publicUrl && <div style={{ height: 14 }} />}
 
-          {/* Ligne 2 : tuiles "ownership" (compteurs animés) + jauges en verre */}
-          <div className="dash-2col" style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 14 }}>
-
-            {/* Tuiles stats sur UNE ligne (#11) : libelles courts + padding resserre pour tenir sur mobile */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 7 }}>
-              {([
-                { icon: Calendar, label: "Jours", value: profile ? Math.max(0, Math.floor((Date.now() - new Date(profile.created_at).getTime()) / 86400000)) : 0, color: pc },
-                { icon: FileEdit, label: "Pages", value: totalPages, color: "var(--accent)" },
-                { icon: QrCode, label: "QR", value: activeQR, color: "var(--success)" },
-                { icon: TrendingUp, label: "Scans", value: profile?.total_scans || 0, color: "var(--accent)" },
-              ] as const).map((s, i) => (
-                <div key={i} className="hero-in hero-tile" style={{ animationDelay: `${120 + i * 80}ms`, background: "rgba(255,255,255,0.04)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "9px 7px", textAlign: "center" as const }}>
-                  <span style={{ display: "inline-flex", width: 24, height: 24, borderRadius: 7, background: s.color + "1c", alignItems: "center", justifyContent: "center", marginBottom: 5 }}><s.icon size={12} color={s.color}/></span>
-                  <p style={{ color: "var(--ink)", fontSize: 20, fontWeight: 600, margin: 0, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}><CountUp value={s.value}/></p>
-                  <p style={{ color: MUTED, fontSize:12, margin: "2px 0 0" }}>{s.label}</p>
-                </div>
-              ))}
-            </div>
-
+          {/* 30 déc. : les quatre tuiles (jours, pages, QR, scans) répétaient le tableau
+              de bord ; reste ce qui appartient au compte : son utilisation de la formule. */}
+          <div>
             {/* Jauges utilisation (verre) */}
-            <div className="hero-in" style={{ animationDelay: "200ms", background: "rgba(255,255,255,0.04)", backdropFilter: "blur(10px)", border: `1px solid ${pc}2e`, borderRadius: 14, padding: "13px 16px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: "13px 16px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                 <span style={{ color: "var(--ink)", fontSize: 13, fontWeight: 700 }}>Mon utilisation</span>
                 {profile?.plan !== "business" && (
-                  <a href="/upgrade" style={{ display: "inline-flex", alignItems: "center", gap: 4, color: G, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>
-                    <Activity size={12}/> Améliorer
-                  </a>
+                  <a href="/upgrade" className="da-btn-link" style={{ fontSize: 12 }}>Changer de formule</a>
                 )}
               </div>
               {/* Une limite absente n'est pas « ∞ » avec une jauge remplie à 12 % : on l'écrit, sans jauge (v56). */}
@@ -931,7 +912,12 @@ export default function ProfilePage() {
         ] as const).map(([k, label, Icon]) => {
           const on = ptab === k
           return (
-            <Button key={k} type="button" onClick={() => setPtab(k)} size="sm" variant={on ? "primary" : "secondary"} aria-pressed={on}><Icon size={15} /> {label}</Button>
+            // Même onglet que « Mes pages » : l'actif éclairé et cerné, les autres posés à plat (30 déc.).
+            <button key={k} type="button" onClick={() => setPtab(k)} aria-pressed={on} style={{
+              display: "inline-flex", alignItems: "center", gap: 7, flexShrink: 0, minHeight: 44, padding: "0 14px", borderRadius: 9, cursor: "pointer",
+              fontSize: 13, fontWeight: on ? 600 : 500, whiteSpace: "nowrap", fontFamily: "inherit",
+              border: `1px solid ${on ? "var(--line-strong)" : "transparent"}`, background: on ? "var(--surface-2)" : "transparent", color: on ? "var(--ink)" : "var(--muted)",
+            }}><Icon size={15} aria-hidden="true" /> {label}</button>
           )
         })}
       </div>
@@ -961,39 +947,28 @@ export default function ProfilePage() {
           {/* 1. IDENTITE */}
           {ptab === "identite" && (
           <SectionCard title="Identité" icon={Settings} color={G}
-            action={
-              <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-                {profile?.plan === "free" && memberMonths <= 6 && (
-                  <span style={{ background:"rgba(57,255,143,0.1)", border:"1px solid rgba(57,255,143,0.2)", borderRadius:20, padding:"2px 8px", fontSize:11, color:"var(--success)", fontWeight:700 }}>
-                    Early User
-                  </span>
-                )}
-                <span style={{ background:pc+"15", border:`1px solid ${pc}30`, borderRadius:20, padding:"2px 9px", fontSize:11, color:pc, fontWeight:700 }}>
-                  {planCfg.label}
-                </span>
-              </div>
-            }>
+            >
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
 
               {/* Avatar premium */}
               <div style={{ display:"flex", alignItems:"center", gap:14, padding:"14px", background:"var(--surface)", borderRadius:12, border:"1px solid rgba(255,255,255,0.06)" }}>
                 {/* Avatar */}
                 <div style={{ position:"relative", flexShrink:0 }}>
-                  <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":pc, border:`2px solid ${pc}40`, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                  <div style={{ width:72, height:72, borderRadius:"50%", background:profile?.avatar_url?"transparent":"var(--surface-2)", border:"1px solid var(--line-strong)", overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
                     {uploadingAvatar ? (
                       <div style={{ width:22, height:22, border:`2px solid ${pc}30`, borderTopColor:pc, borderRadius:"50%", animation:"mo-spin 0.7s linear infinite" }}/>
                     ) : profile?.avatar_url ? (
                       <Vignette src={profile.avatar_url} alt="" sizes="96px" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
                     ) : (
-                      <span style={{ fontSize:26, fontWeight:700, color:"var(--ink-on-accent)" }}>
-                        {(form.full_name || profile?.email || "?")[0]?.toUpperCase()}
-                      </span>
+                      (form.full_name || profile?.email)
+                        ? <span style={{ fontSize:26, fontWeight:650, color:"var(--ink)" }}>{(form.full_name || profile?.email || "")[0]?.toUpperCase()}</span>
+                        : <User size={26} color="var(--muted)" aria-hidden="true" />
                     )}
                   </div>
                   {/* Bouton camera */}
                   <button aria-label="Changer la photo de profil" onClick={() => fileRef.current?.click()} disabled={uploadingAvatar}
-                    style={{ position:"absolute", bottom:0, right:0, width:24, height:24, borderRadius:"50%", background:G, border:"2px solid var(--bg)", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", boxShadow:"0 2px 8px rgba(0,0,0,0.4)" }}>
-                    <Camera size={10} color="var(--ink-on-accent)"/>
+                    style={{ position:"absolute", bottom:0, right:0, width:24, height:24, borderRadius:"50%", background:"var(--surface)", border:"1px solid var(--line-strong)", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+                    <Camera size={10} color="var(--ink)"/>
                   </button>
                   <input ref={fileRef} type="file" aria-label="Choisir une photo" accept="image/*" style={{ display:"none" }}
                     onChange={e => { const f = e.target.files?.[0]; if (f) handleAvatarFile(f); e.target.value="" }}/>
@@ -1007,7 +982,7 @@ export default function ProfilePage() {
                     <p style={{ color:"var(--muted)", fontSize:12, margin:"0 0 8px", fontFamily:"monospace" }}>@{form.username}</p>
                   )}
                   <div style={{ display:"flex", gap:6 }}>
-                    <Button onClick={() => fileRef.current?.click()} size="sm"><Camera size={11}/> Changer</Button>
+                    <Button onClick={() => fileRef.current?.click()} size="sm" variant="secondary"><Camera size={11}/> {profile?.avatar_url ? "Changer" : "Ajouter une photo"}</Button>
                     {/* Action secondaire discrete (#11) : pas de rouge (reversible), moins prioritaire que "Changer" */}
                     {profile?.avatar_url && (
                       <button onClick={deleteAvatar} disabled={deletingAvatar} title="Retirer la photo de profil"
