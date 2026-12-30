@@ -41,7 +41,7 @@ describe("cartes de modèles", () => {
     expect(src).not.toContain('className="dam-gloss"')
   })
   it("les filtres prennent la forme commune .qd-filtre (v1387 : plus de pilules ni de pastille de compte)", () => {
-    expect(css).toContain('.qd-filtre[aria-pressed="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }')
+    expect(css).toContain('.qd-filtre[aria-pressed="true"], .qd-filtre[aria-checked="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }')
     expect(src).toContain('className="qd-filtre">')
     expect(src).toContain('<span className="qd-filtre__compte">{count}</span>')
     expect(css).not.toMatch(/\.dat-(chip|planpill|rail)\b/)
