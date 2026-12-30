@@ -56,12 +56,14 @@ export default function TeamPage({ initialData }: { initialData?: TeamData } = {
       const d = await res.json()
       if (!res.ok) throw new MessageUtilisateur(d.error || "Impossible de charger l'équipe.")
       setData(d)
-    } catch (e) {
-      toast.error(erreurLisible(e, "Impossible de charger l'équipe."))
+    } catch {
+      // 30 déc. : pas de notification en plus — l'écran affiche déjà « Impossible de
+      // charger l'équipe » avec « Réessayer » ; le toast redisait la même chose, en
+      // termes techniques (« Non authentifié »).
     } finally {
       setLoading(false)
     }
-  }, [toast])
+  }, [])
 
   useEffect(() => { if (!initialData) load() }, [load, initialData])
 
