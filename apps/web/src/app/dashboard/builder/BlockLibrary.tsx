@@ -195,7 +195,7 @@ export function BlockLibrary(props: BlockLibraryProps) {
         <div data-testid="library-detail" ref={refDetail} {...propsDetail} aria-label={`Détails du bloc ${detailItem.title}`}
           style={{ position: "absolute", inset: 0, zIndex: 10, background: "rgba(8,8,8,0.92)", backdropFilter: "blur(3px)", display: "flex", flexDirection: "column", padding: mobile ? "calc(env(safe-area-inset-top) + 16px) 16px" : 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-            <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 11, background: detailItem.color + "1c", display: "flex", alignItems: "center", justifyContent: "center", color: detailItem.color }}><IconeDeBloc glyphe={detailItem.icon} taille={22} /></span>
+            <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 11, background: `color-mix(in srgb, ${detailItem.color} 11%, transparent)`, display: "flex", alignItems: "center", justifyContent: "center", color: detailItem.color }}><IconeDeBloc glyphe={detailItem.icon} taille={22} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--ink, var(--ink))" }}>{detailItem.title}</p>
               <p style={{ margin: 0, fontSize: 12, color: MUTED }}>{detailItem.categoryLabel}{detailItem.isPremium ? " · Avancé" : ""}</p>

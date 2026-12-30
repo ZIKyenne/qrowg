@@ -1497,7 +1497,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     title={`${cat.label} (${catCounts[cat.id] || 0})`}
                     // Audit E (a11y) : l'emoji seul était le NOM annoncé (« bouton, éclair »).
                     aria-label={`Catégorie ${cat.label} (${catCounts[cat.id] || 0} blocs)`}
-                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory===cat.id || activeCategory===cat.id) ? cat.color+"18" : "transparent", border: `1px solid ${(drawerCategory===cat.id || activeCategory===cat.id) ? cat.color+"40" : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s", position: "relative" as const }}>
+                    style={{ width: 44, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: (drawerCategory===cat.id || activeCategory===cat.id) ? `color-mix(in srgb, ${cat.color} 9%, transparent)` : "transparent", border: `1px solid ${(drawerCategory===cat.id || activeCategory===cat.id) ? `color-mix(in srgb, ${cat.color} 25%, transparent)` : "transparent"}`, borderRadius: 8, cursor: "pointer", fontSize: 16, transition: "all 0.15s", position: "relative" as const }}>
                     <IconeDeBloc glyphe={cat.icon} taille={17} />
                   </button>
                 ))}
@@ -1559,7 +1559,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                 ).map(([type, def]) => (
                   <button key={type} onClick={() => { addBlock(type); setDrawerCategory(null) }}
                     style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "8px 9px", background: "transparent", border: "1px solid transparent", borderRadius: 8, color: MUTED, fontSize: 12, cursor: "pointer", textAlign: "left" as const, marginBottom: 2 }}
-                    onMouseEnter={e => { const el = e.currentTarget; el.style.background = BLOCK_DEFS[type]?.color+"10"; el.style.color = "var(--ink)" }}
+                    onMouseEnter={e => { const el = e.currentTarget; el.style.background = `color-mix(in srgb, ${BLOCK_DEFS[type]?.color} 6%, transparent)`; el.style.color = "var(--ink)" }}
                     onMouseLeave={e => { const el = e.currentTarget; el.style.background = "transparent"; el.style.color = MUTED }}>
                     <div style={{ width: 28, height: 28, borderRadius: 7, background: "var(--surface-2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><IconeDeBloc glyphe={def.icon} taille={15} /></div>
                     <div style={{ flex: 1, minWidth: 0 }}>

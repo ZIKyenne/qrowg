@@ -976,9 +976,9 @@ Tiramisu;6,50€;Fait maison`
                 <Reglage nom={<span style={{ color: "var(--ink)", fontWeight: 600 }}>{n.label}</span>} style={{ color: MUTED, fontSize: 12, display: "flex", alignItems: "center", gap: 5, marginBottom: 4 }}>{id => <input id={id} type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus={reseauEnCours === n.key && !block.content[n.key]} value={block.content[n.key]||""} onChange={e => onChange(n.key, e.target.value)}
                   // Un pseudo suffit : `socialHref` fabrique l'adresse du réseau (lot v169).
                   placeholder={SOCIAL_URL_TEMPLATES[n.key] ? "@pseudo ou lien complet" : `https://${n.key}.com/...`}
-                  style={{ ...inputStyle, borderColor: block.content[n.key] ? n.color+"50" : "var(--line-strong)" }}
-                  onFocus={e => e.target.style.borderColor = n.color+"80"}
-                  onBlur={e => e.target.style.borderColor = block.content[n.key] ? n.color+"50" : "var(--line-strong)"} />}</Reglage>
+                  style={{ ...inputStyle, borderColor: block.content[n.key] ? `color-mix(in srgb, ${n.color} 31%, transparent)` : "var(--line-strong)" }}
+                  onFocus={e => e.target.style.borderColor = `color-mix(in srgb, ${n.color} 50%, transparent)`}
+                  onBlur={e => e.target.style.borderColor = block.content[n.key] ? `color-mix(in srgb, ${n.color} 31%, transparent)` : "var(--line-strong)"} />}</Reglage>
                 {block.content[n.key] && (
                   <div style={{ display: "flex", gap: 6, marginTop: 5 }}>
                     <input aria-label={`Libellé affiché (${n.label})`} value={block.content[n.key+"__label"]||""} onChange={e => onChange(n.key+"__label", e.target.value)} placeholder={`Libellé (${n.label})`} style={{ ...inputStyle, flex: 1, fontSize: 11, padding: "7px 9px" }} />
@@ -1530,7 +1530,7 @@ Tiramisu;6,50€;Fait maison`
                 <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 200, overflowY: "auto" }} className="iphone-scroll">
                   {GOOGLE_FONTS.map(f => (
                     <button key={f} onClick={() => onThemeChange({...theme, [key]: f})}
-                      style={{ padding: "9px 12px", background: (theme as any)[key]===f ? G+"12" : "rgba(255,255,255,0.03)", border: `1px solid ${(theme as any)[key]===f ? G+"30" : "rgba(255,255,255,0.06)"}`, borderRadius: 8, color: (theme as any)[key]===f ? G : "var(--ink)", fontSize: 14, cursor: "pointer", textAlign: "left", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      style={{ padding: "9px 12px", background: (theme as any)[key]===f ? `color-mix(in srgb, ${G} 7%, transparent)` : "rgba(255,255,255,0.03)", border: `1px solid ${(theme as any)[key]===f ? `color-mix(in srgb, ${G} 19%, transparent)` : "rgba(255,255,255,0.06)"}`, borderRadius: 8, color: (theme as any)[key]===f ? G : "var(--ink)", fontSize: 14, cursor: "pointer", textAlign: "left", fontFamily: f, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                       {f}
                       {(theme as any)[key]===f && <Check size={11} color={G} />}
                     </button>
@@ -1592,7 +1592,7 @@ Tiramisu;6,50€;Fait maison`
                       { id: "image", label: "Image" },
                     ].map(({ id, label }) => (
                       <button type="button" key={id} aria-pressed={bgMode===id} onClick={() => { setBgMode(id); onThemeChange({...theme, bgMode: id} as any) }}
-                        style={{ background: bgMode===id ? G+"15" : "rgba(255,255,255,0.03)", border: `1.5px solid ${bgMode===id ? G+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 9, padding: "9px 5px", cursor: "pointer", color: bgMode===id ? G : MUTED, fontSize: 11, fontWeight: bgMode===id ? 700 : 400, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                        style={{ background: bgMode===id ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${bgMode===id ? `color-mix(in srgb, ${G} 31%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 9, padding: "9px 5px", cursor: "pointer", color: bgMode===id ? G : MUTED, fontSize: 11, fontWeight: bgMode===id ? 700 : 400, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
                         <span>{label}</span>
                       </button>
                     ))}
@@ -1775,7 +1775,7 @@ Tiramisu;6,50€;Fait maison`
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 5 }}>
                       {PATTERNS_LIST.map(p => (
                         <button key={p.id} onClick={() => { setPatternType(p.id); onThemeChange({...theme, bgPattern: p.id} as any) }}
-                          style={{ padding: "8px 4px", background: patternType===p.id ? G+"15" : "rgba(255,255,255,0.03)", border: `1.5px solid ${patternType===p.id ? G+"50" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: patternType===p.id ? G : MUTED, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                          style={{ padding: "8px 4px", background: patternType===p.id ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${patternType===p.id ? `color-mix(in srgb, ${G} 31%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: patternType===p.id ? G : MUTED, fontSize: 11, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
                           <IconeDeBloc glyphe={p.icon} taille={16} />
                           <span>{p.label}</span>
                         </button>
@@ -1835,7 +1835,7 @@ Tiramisu;6,50€;Fait maison`
                           { val: "auto", label: "Taille réelle", desc: "Sans agrandir" },
                         ].map(({ val, label, desc }) => (
                           <button key={val} onClick={() => onThemeChange({...theme, bgImageSize: val} as any)}
-                            style={{ padding: "7px", background: ((theme as any).bgImageSize||"cover")===val ? G+"15" : "rgba(255,255,255,0.04)", border: `1px solid ${((theme as any).bgImageSize||"cover")===val ? G+"40" : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: ((theme as any).bgImageSize||"cover")===val ? G : MUTED, fontSize: 11, textAlign: "left" as const }}>
+                            style={{ padding: "7px", background: ((theme as any).bgImageSize||"cover")===val ? `color-mix(in srgb, ${G} 8%, transparent)` : "rgba(255,255,255,0.04)", border: `1px solid ${((theme as any).bgImageSize||"cover")===val ? `color-mix(in srgb, ${G} 25%, transparent)` : "rgba(255,255,255,0.08)"}`, borderRadius: 8, cursor: "pointer", color: ((theme as any).bgImageSize||"cover")===val ? G : MUTED, fontSize: 11, textAlign: "left" as const }}>
                             <div style={{ fontWeight: 600 }}>{label}</div>
                             <div style={{ fontSize: 12, opacity: 0.7 }}>{desc}</div>
                           </button>
@@ -1993,7 +1993,7 @@ Tiramisu;6,50€;Fait maison`
                   { id: "aurora", label: "Aurore", desc: "Lueurs colorées lentes" },
                 ].map(({ id, label, desc }) => (
                   <button key={id} onClick={() => { setAnimation(id); onThemeChange({...theme, bgAnimation: id} as any) }}
-                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? G+"10" : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? G+"40" : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
+                    style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: animation===id ? `color-mix(in srgb, ${G} 6%, transparent)` : "rgba(255,255,255,0.03)", border: `1.5px solid ${animation===id ? `color-mix(in srgb, ${G} 25%, transparent)` : "rgba(255,255,255,0.07)"}`, borderRadius: 11, cursor: "pointer" }}>
                     <div style={{ flex: 1, textAlign: "left" }}>
                       <p style={{ color: animation===id ? G : "var(--ink)", fontSize: 12, fontWeight: 700, margin: "0 0 2px" }}>{label}</p>
                       <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>{desc}</p>

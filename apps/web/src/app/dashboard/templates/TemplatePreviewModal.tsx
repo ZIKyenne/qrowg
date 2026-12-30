@@ -306,7 +306,7 @@ export default function TemplatePreviewModal({
                   {(canUse ? previewBlocks : previewBlocks.slice(0, 2)).map((block, i) => (
                     <BlockPreview key={i} block={block} theme={theme} dayMode={false} />
                   ))}
-                  {!canUse && (<div style={{ margin: "8px 16px 0", padding: "24px 16px", borderRadius: 14, background: theme.primary + "0A", border: "1px solid " + theme.primary + "25", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}><div style={{ width: 40, height: 40, borderRadius: "50%", background: theme.primary + "18", border: "1px solid " + theme.primary + "40", display: "flex", alignItems: "center", justifyContent: "center" }}><Lock size={16} color={theme.primary} /></div><p style={{ color: theme.text, fontSize: 13, fontWeight: 700, margin: 0 }}>Aperçu limité</p><p style={{ color: theme.muted, fontSize: 11, margin: 0, lineHeight: 1.5 }}>{previewBlocks.length > 2 ? "+" + (previewBlocks.length - 2) + " blocs réservés à une formule supérieure" : "Réservé à une formule supérieure"}</p></div>)}<div style={{ height: 40 }} />
+                  {!canUse && (<div style={{ margin: "8px 16px 0", padding: "24px 16px", borderRadius: 14, background: `color-mix(in srgb, ${theme.primary} 4%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${theme.primary} 15%, transparent)`, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}><div style={{ width: 40, height: 40, borderRadius: "50%", background: `color-mix(in srgb, ${theme.primary} 9%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${theme.primary} 25%, transparent)`, display: "flex", alignItems: "center", justifyContent: "center" }}><Lock size={16} color={theme.primary} /></div><p style={{ color: theme.text, fontSize: 13, fontWeight: 700, margin: 0 }}>Aperçu limité</p><p style={{ color: theme.muted, fontSize: 11, margin: 0, lineHeight: 1.5 }}>{previewBlocks.length > 2 ? "+" + (previewBlocks.length - 2) + " blocs réservés à une formule supérieure" : "Réservé à une formule supérieure"}</p></div>)}<div style={{ height: 40 }} />
                 </div>
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function TemplatePreviewModal({
         }}>
           {/* Header */}
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-            <div style={{ width: 48, height: 48, background: template.bg, border: "1.5px solid " + template.color + "30", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>
+            <div style={{ width: 48, height: 48, background: template.bg, border: "1.5px solid " + `color-mix(in srgb, ${template.color} 19%, transparent)`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>
               {/* Même cause qu'au lot v195 sur la galerie : le champ `emoji` du
                   catalogue converti (v188) contient un NOM de concept, pas un
                   pictogramme. Écrit tel quel, il s'affichait en toutes lettres. */}
@@ -346,7 +346,7 @@ export default function TemplatePreviewModal({
             </div>
             <div style={{ flex: 1 }}>
               <h2 style={{ color: "#F5F0E8", fontSize: 18, fontWeight: 700, margin: "0 0 4px" }}>{template.name}</h2>
-              <span style={{ background: template.color + "15", border: "1px solid " + template.color + "25", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: template.color, fontWeight: 600 }}>{categorieLue(template.category)}</span>
+              <span style={{ background: `color-mix(in srgb, ${template.color} 8%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${template.color} 15%, transparent)`, borderRadius: 8, padding: "2px 8px", fontSize: 11, color: template.color, fontWeight: 600 }}>{categorieLue(template.category)}</span>
               {template.variante && <span style={{ marginLeft: 6, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "2px 8px", fontSize: 11, color: MUTED, fontWeight: 500 }}>{varianteAffichee(template.variante)}</span>}
             </div>
             <button type="button" onClick={onClose} aria-label="Fermer l'aperçu" style={{ width: 40, height: 40, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
@@ -401,7 +401,7 @@ export default function TemplatePreviewModal({
           {/* Tags */}
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             {template.tags.map((tag, i) => (
-              <span key={i} style={{ background: template.color + "10", border: "1px solid " + template.color + "20", borderRadius: 6, padding: "3px 9px", fontSize: 11, color: template.color, fontWeight: 500 }}>{tag}</span>
+              <span key={i} style={{ background: `color-mix(in srgb, ${template.color} 6%, transparent)`, border: "1px solid " + `color-mix(in srgb, ${template.color} 13%, transparent)`, borderRadius: 6, padding: "3px 9px", fontSize: 11, color: template.color, fontWeight: 500 }}>{tag}</span>
             ))}
           </div>
 

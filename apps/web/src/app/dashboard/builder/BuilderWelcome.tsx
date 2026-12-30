@@ -194,7 +194,7 @@ function MiniMap({ zone }: { zone: Zone }) {
   const rightActive = on("panel") || on("theme")
   const cell = (active: boolean): CSSProperties => ({
     background: active ? `color-mix(in srgb, ${G} 13%, transparent)` : "rgba(255,255,255,0.03)",
-    border: `1px solid ${active ? G + "99" : "rgba(255,255,255,0.08)"}`,
+    border: `1px solid ${active ? `color-mix(in srgb, ${G} 60%, transparent)` : "rgba(255,255,255,0.08)"}`,
     borderRadius: 9, transition: "background .25s ease, border-color .25s ease",
   })
   const barCol = (active: boolean) => (active ? `color-mix(in srgb, ${G} 40%, transparent)` : "rgba(255,255,255,0.09)")

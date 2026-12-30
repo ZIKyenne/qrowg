@@ -492,7 +492,7 @@ export default function QrLinkPage() {
               au-dessus n'était qu'un paragraphe. C'est un vrai intitulé, cliquable. */}
           <label htmlFor="qr-lien" style={secTitle}>Lien à encoder</label>
           <input id="qr-lien" value={url} onChange={e => setUrl(e.target.value)} inputMode="url" autoComplete="url"
-            placeholder="Ex. : monsite.fr" style={{ ...field, borderColor: ready ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : monsite.fr" style={{ ...field, borderColor: ready ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           {url.trim() && normalizeUrl(url) !== url.trim() && (
             <p style={{ color: MUTED, fontSize: 11.5, margin: "9px 2px 0" }}>Encodé comme : <span style={{ color: "var(--ink)", fontWeight: 600 }}>{normalizeUrl(url)}</span></p>
           )}
@@ -500,7 +500,7 @@ export default function QrLinkPage() {
 
         {qrType === "wifi" && (<>
           <p style={secTitle}>Réseau Wi-Fi</p>
-          <input aria-label="Nom du réseau Wi-Fi" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Nom du réseau (SSID)" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+          <input aria-label="Nom du réseau Wi-Fi" value={ssid} onChange={e => setSsid(e.target.value)} placeholder="Nom du réseau (SSID)" style={{ ...field, marginBottom: 10, borderColor: ssid.trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           {wifiEnc !== "nopass" && (
             <input aria-label="Mot de passe du réseau" value={wifiPass} onChange={e => setWifiPass(e.target.value)} placeholder="Mot de passe" style={{ ...field, marginBottom: 10 }} />
           )}
@@ -523,7 +523,7 @@ export default function QrLinkPage() {
           <p style={secTitle}>Carte de visite</p>
           <div style={{ display: "flex", gap: 10, marginBottom: 10 }}>
             <input aria-label="Prénom" value={vc.firstName} onChange={e => setVc(v => ({ ...v, firstName: e.target.value }))} placeholder="Prénom" autoComplete="given-name"
-              style={{ ...field, borderColor: nomDeLaFiche(vc) ? G + "80" : "rgba(255,255,255,0.14)" }} />
+              style={{ ...field, borderColor: nomDeLaFiche(vc) ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
             <input aria-label="Nom de famille" value={vc.lastName} onChange={e => setVc(v => ({ ...v, lastName: e.target.value }))} placeholder="Nom" autoComplete="family-name" style={field} />
           </div>
           <input aria-label="Téléphone" value={vc.phone} onChange={e => setVc(v => ({ ...v, phone: e.target.value }))} inputMode="tel" autoComplete="tel" placeholder="Téléphone" style={{ ...field, marginBottom: 10 }} />
@@ -537,14 +537,14 @@ export default function QrLinkPage() {
         {qrType === "phone" && (<>
           <p style={secTitle}>Numéro à appeler</p>
           <input aria-label="Numéro à appeler" value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" type="tel"
-            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, borderColor: phone.trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR propose de composer le numéro directement.</p>
         </>)}
 
         {qrType === "email" && (<>
           <p style={secTitle}>E-mail à contacter</p>
           <input aria-label="Destinataire" value={em.to} onChange={e => setEm(v => ({ ...v, to: e.target.value }))} inputMode="email" autoComplete="email" type="email"
-            placeholder="contact@monentreprise.fr" style={{ ...field, marginBottom: 10, borderColor: (em.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="contact@monentreprise.fr" style={{ ...field, marginBottom: 10, borderColor: (em.to ?? "").trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           <input aria-label="Objet du message" value={em.subject} onChange={e => setEm(v => ({ ...v, subject: e.target.value }))} placeholder="Objet (optionnel)" style={{ ...field, marginBottom: 10 }} />
           <textarea aria-label="Message pré-rempli de l'e-mail" value={em.body} onChange={e => setEm(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 60, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
@@ -554,7 +554,7 @@ export default function QrLinkPage() {
         {qrType === "sms" && (<>
           <p style={secTitle}>SMS à envoyer</p>
           <input value={sms.to} onChange={e => setSms(v => ({ ...v, to: e.target.value }))} inputMode="tel" autoComplete="tel" type="tel" aria-label="Numéro du destinataire SMS"
-            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? G + "80" : "rgba(255,255,255,0.14)" }} />
+            placeholder="Ex. : +33 6 12 34 56 78" style={{ ...field, marginBottom: 10, borderColor: (sms.to ?? "").trim() ? `color-mix(in srgb, ${G} 50%, transparent)` : "rgba(255,255,255,0.14)" }} />
           <textarea value={sms.body} onChange={e => setSms(v => ({ ...v, body: e.target.value }))} rows={2} placeholder="Message pré-rempli (optionnel)" aria-label="Message du SMS"
             style={{ width: "100%", boxSizing: "border-box", resize: "vertical", minHeight: 60, background: "var(--field)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 12, color: "var(--ink)", fontSize: 15, padding: "12px 14px", lineHeight: 1.45, fontFamily: "inherit", outline: "none" }} />
           <p style={{ color: MUTED, fontSize: 11, margin: "9px 2px 0", lineHeight: 1.45 }}>Scanné, ce QR ouvre un SMS pré-rempli vers ce numéro. Fonctionne hors ligne.</p>
