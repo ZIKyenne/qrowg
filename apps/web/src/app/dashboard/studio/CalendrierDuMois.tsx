@@ -7,6 +7,7 @@
 // L'état n'est jamais dit par la couleur seule : une forme par état, et le mot
 // dans le détail du jour.
 
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { typoFr } from "@/lib/typographieFr";
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
@@ -73,8 +74,8 @@ export function CalendrierDuMois({ creations, echeances, manques, aujourdhui }: 
         <h2 id="calendrier" style={{ margin: 0, fontSize: 15 }}>Calendrier <span aria-live="polite" style={{ color: "var(--muted)", fontWeight: 400 }}>· {vue.titre}</span></h2>
         <span className="studio-cal__nav">
           {mois !== moisCourant && <button type="button" className="studio-cal__aller studio-cal__aller--texte" onClick={() => { setMois(moisCourant); setChoisi(aujourdhui) }}>Aujourd'hui</button>}
-          <button type="button" className="studio-cal__aller" aria-label="Mois précédent" onClick={() => aller(-1)}><span aria-hidden>‹</span></button>
-          <button type="button" className="studio-cal__aller" aria-label="Mois suivant" onClick={() => aller(1)}><span aria-hidden>›</span></button>
+          <button type="button" className="studio-cal__aller" aria-label="Mois précédent" onClick={() => aller(-1)}><ChevronLeft size={18} aria-hidden /></button>
+          <button type="button" className="studio-cal__aller" aria-label="Mois suivant" onClick={() => aller(1)}><ChevronRight size={18} aria-hidden /></button>
         </span>
       </div>
       {/* 29 déc. 2026 : le compte du mois (« 3 à vérifier ») et la légende sous la grille
