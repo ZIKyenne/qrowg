@@ -4,7 +4,7 @@
   import PanneauGenerationIa from "./PanneauGenerationIa"
   import {
   X, ChevronUp, ChevronDown, Trash2, Eye, Plus, Check, Search, Copy, EyeOff, ExternalLink,
-  MoreHorizontal, Pencil, Palette, Star,
+  MoreHorizontal, Pencil, Palette, Star, AlertTriangle,
   Smartphone, RefreshCw, Lock, Unlock, Layers, ArrowLeft, LayoutTemplate, Maximize2
   } from "lucide-react"
   import { BLOCK_CATEGORIES, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, blockDecoration, normalizePageTheme, type Block, type BlockContent, type PageTheme } from "./types"
@@ -81,7 +81,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
     static getDerivedStateFromError() { return { failed: true } }
     componentDidUpdate(prev: { children: React.ReactNode }) { if (prev.children !== this.props.children && this.state.failed) this.setState({ failed: false }) }
     render() { return this.state.failed
-      ? <div style={{ padding: "12px 16px", textAlign: "center", color: "var(--muted)", fontSize: 11 }}>⚠ Aperçu indisponible pour ce bloc</div>
+      ? <div style={{ padding: "12px 16px", textAlign: "center", color: "var(--muted)", fontSize: 11 }}>Aperçu indisponible pour ce bloc</div>
       : this.props.children }
   }
 
@@ -1325,13 +1325,13 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             <BuilderStatus mobile={isMobile} saving={saving} saved={saved} saveError={saveError} saveErrorMsg={saveErrorMsg} hasUnsaved={hasUnsaved} onSave={saveNow} onRetry={() => sauvegarde.retry()} />
           ) : <EtatDeSauvegarde isMobile={isMobile} saving={saving} saved={saved} hasUnsaved={hasUnsaved} saveError={saveError} saveErrorMsg={saveErrorMsg} onSave={saveNow} onRetry={() => sauvegarde.retry()} />}
           {pageId && !IS_UUID(pageId) && !liveId && !bootstrapError && <span style={{ color: MUTED, fontSize: 11 }}>Création de la page…</span>}
-          {bootstrapError && <span style={{ color: "var(--danger)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }} title={bootstrapError}>⚠ {bootstrapError}</span>}
+          {bootstrapError && <span style={{ color: "var(--danger)", fontSize: 11, display: "flex", alignItems: "center", gap: 3 }} title={bootstrapError}><AlertTriangle size={11} /> {bootstrapError}</span>}
           {/* Invité : « Mode démo » laissait croire que rien n'est gardé. C'est faux
               depuis qu'on écrit un brouillon local — on dit ce qui se passe vraiment. */}
           {/* Sur mobile, la barre du haut n'a pas la place : le logo passait à la ligne
               et le nom de la page se coupait au milieu d'un mot. Le bandeau du canvas,
               juste en dessous, porte déjà la même information — celle-ci est en trop. */}
-          {guest && !isMobile && draftState === "saved" && <span style={{ color: "var(--success)", fontSize: 11, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
+          {guest && !isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, display: "flex", alignItems: "center", gap: 3, whiteSpace: "nowrap" }}><Check size={10} /> Brouillon gardé</span>}
           {guest && draftState === "too_big" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Le brouillon dépasse ce que le navigateur peut garder — créez un compte pour ne rien perdre.">⚠ {isMobile ? "Trop lourd" : "Brouillon trop lourd"}</span>}
           {guest && draftState === "unavailable" && <span style={{ color: "var(--warning)", fontSize: 11, whiteSpace: "nowrap" }} title="Ce navigateur refuse d'enregistrer (navigation privée ?) — créez un compte pour garder votre page.">⚠ {isMobile ? "Non gardé" : "Rien ne peut être gardé ici"}</span>}
           {!guest && !pageId && !isMobile && <span style={{ color: "var(--muted)", fontSize: 11 }}>Mode démo</span>}
@@ -1626,7 +1626,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     <Pencil size={9} /> {blocks.filter(b => b.draft).length} brouillon{blocks.filter(b => b.draft).length > 1 ? "s" : ""}
                   </span>
                 )}
-                {guest && isMobile && draftState === "saved" && <span style={{ color: "var(--success)", fontSize: 11, marginLeft: "auto" }}>Brouillon gardé</span>}
+                {guest && isMobile && draftState === "saved" && <span style={{ color: MUTED, fontSize: 11, marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 4 }}><Check size={11} /> Brouillon gardé</span>}
                 {!guest && !pageId && <span style={{ color: "var(--muted)", fontSize: 11, marginLeft: "auto" }}>Mode démo</span>}
               </div>}
 
@@ -1659,7 +1659,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                     onClick={(e) => handleBlockClick(e, block.id, idx)}
                     onDragOver={dragIdx === null ? undefined : (e) => { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); const nb = (e.clientY - r.top) < r.height / 2 ? idx : idx + 1; setDropBefore(p => p === nb ? p : nb) }}
                     onDrop={dragIdx === null ? undefined : (e) => { e.preventDefault(); if (dragIdx === null) return; const ib = dropBefore ?? idx; const from = dragIdx; setBlocks(prev => reorderArray(prev, from, ib)); setDragIdx(null); setDropBefore(null) }}
-                    style={{ fontFamily: theme.fontBody || "DM Sans, sans-serif", position: "relative", marginBottom: 0, border: "none", borderRadius: isSelected ? 10 : 0, overflow: "visible", cursor: block.locked ? "default" : "pointer", transition: "box-shadow 0.15s, background 0.1s", opacity: idx === dragIdx ? 0.4 : (block.visible ? (block.draft ? 0.6 : 1) : 0.35), background: isSelected ? "color-mix(in srgb, var(--accent) 5%, transparent)" : isMultiSelected ? "color-mix(in srgb, var(--accent) 6%, transparent)" : block.draft ? "rgba(251,191,36,0.03)" : "transparent", boxShadow: isSelected ? `inset 0 0 0 2px ${G}, 0 0 0 4px ${G}1f` : isMultiSelected ? `inset 3px 0 0 ${G}80` : block.draft ? "inset 3px 0 0 rgba(251,191,36,0.5)" : block.locked ? "inset 3px 0 0 rgba(168,161,144,0.55)" : "none" }}
+                    style={{ fontFamily: theme.fontBody || "DM Sans, sans-serif", position: "relative", marginBottom: 0, border: "none", borderRadius: isSelected ? 10 : 0, overflow: "visible", cursor: block.locked ? "default" : "pointer", transition: "box-shadow 0.15s, background 0.1s", opacity: idx === dragIdx ? 0.4 : (block.visible ? (block.draft ? 0.6 : 1) : 0.35), background: isSelected ? "color-mix(in srgb, var(--accent) 5%, transparent)" : isMultiSelected ? "color-mix(in srgb, var(--accent) 6%, transparent)" : block.draft ? "rgba(251,191,36,0.03)" : "transparent", boxShadow: isSelected ? `inset 0 0 0 2px ${G}` : isMultiSelected ? `inset 3px 0 0 ${G}80` : block.draft ? "inset 3px 0 0 rgba(251,191,36,0.5)" : block.locked ? "inset 3px 0 0 rgba(168,161,144,0.55)" : "none" }}
                     onFocus={e => commandesDuBloc(e.currentTarget, true)}
                     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) commandesDuBloc(e.currentTarget, false) }}
                     // Survol = vraie souris seulement. Au doigt, le navigateur simule un
@@ -1692,7 +1692,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       </div>
                     </div>}
 
-                    {!preview && <div className="block-overlay" style={{ position: "absolute", top: 6, right: 6, display: "flex", gap: isMobile ? 6 : 3, opacity: (isMobile && isSelected) ? 1 : 0, pointerEvents: (isMobile && isSelected) ? "auto" : "none", transition: "opacity 0.15s", zIndex: 10 }}
+                    {!preview && !isMobile && <div className="block-overlay" style={{ position: "absolute", top: 6, right: 6, display: "flex", gap: 3, opacity: 0, pointerEvents: "none", transition: "opacity 0.15s", zIndex: 10 }}
                       onClick={e => e.stopPropagation()}>
                       {/* Barre contextuelle du bloc (§2.1) : Monter/Descendre + Dupliquer (action fréquente) + "..." (reste dans le bottom sheet, cibles 40px mobile #6) */}
                       <button onClick={() => moveBlock(block.id, -1)} disabled={idx===0} title="Monter" aria-label="Monter le bloc" style={{ width: isMobile?40:32, height: isMobile?40:32, background: "rgba(15,15,15,0.92)", backdropFilter: "blur(4px)", border: "1px solid rgba(255,255,255,0.1)", color: idx===0 ? "rgba(255,255,255,0.2)" : "var(--ink)", cursor: idx===0 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 7 }}><ChevronUp size={isMobile?17:10} /></button>
@@ -1701,7 +1701,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       <button onClick={e => { e.stopPropagation(); setBlockMenu(block.id) }} title="Plus d'actions" aria-label="Plus d'actions" style={{ width: isMobile?40:32, height: isMobile?40:32, background: "rgba(15,15,15,0.92)", backdropFilter: "blur(4px)", border: "1px solid rgba(255,255,255,0.1)", color: "var(--ink)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 7 }}><MoreHorizontal size={isMobile?17:12} /></button>
                     </div>}
 
-                    {!preview && isSelected && (isMobile || rightCollapsed || !(focusMode || rightTab === "edit")) && (
+                    {!preview && isSelected && !isMobile && (rightCollapsed || !(focusMode || rightTab === "edit")) && (
                       <div data-etiquette-bloc="" style={{ position: "absolute", bottom: -11, left: 22, display: "flex", alignItems: "center", gap: 4, background: "rgba(8,8,8,0.88)", backdropFilter: "blur(4px)", border: `1px solid ${G}25`, borderRadius: 6, padding: "2px 7px", zIndex: 12, pointerEvents: "none" }}>
                         <IconeDeBloc glyphe={def?.icon} taille={12} />
                         <span style={{ color: G, fontSize: 11, fontWeight: 700 }}>{def?.label}</span>
@@ -1720,14 +1720,35 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                       </div>
                     )}
                     {clickCounts[block.id] > 0 && (
-                      <div title={`${clickCounts[block.id]} clic${clickCounts[block.id] > 1 ? "s" : ""} sur 90 jours`} style={{ position: "absolute", bottom: 6, right: 8, display: "flex", alignItems: "center", gap: 3, background: "rgba(57,255,143,0.12)", border: "1px solid rgba(57,255,143,0.3)", borderRadius: 20, padding: "2px 8px", zIndex: 10, pointerEvents: "none" }}>
-                        <span style={{ color: "var(--success)", fontSize: 11, fontWeight: 700 }}>{clickCounts[block.id]} clic{clickCounts[block.id] > 1 ? "s" : ""}</span>
+                      <div title={`${clickCounts[block.id]} clic${clickCounts[block.id] > 1 ? "s" : ""} sur 90 jours`} style={{ position: "absolute", bottom: 6, right: 8, display: "flex", alignItems: "center", gap: 3, background: "rgba(8,8,8,0.8)", border: "1px solid var(--line)", borderRadius: 20, padding: "2px 8px", zIndex: 10, pointerEvents: "none" }}>
+                        <span style={{ color: "var(--ink-2, var(--muted))", fontSize: 11, fontWeight: 700 }}>{clickCounts[block.id]} clic{clickCounts[block.id] > 1 ? "s" : ""}</span>
                       </div>
                     )}
 
                     <div style={{ overflow: "hidden", minHeight: 36, position: "relative", zIndex: 2, ...blockDecoration(block.content, theme).style }}>
                       <PreviewBoundary><MemoBlockPreview block={block} theme={theme} dayMode={dayMode} editable={!preview && !(BUILDER_REDESIGN && canvasMode === "preview")} onEditField={onEditField} /></PreviewBoundary>
                     </div>
+                    {/* Téléphone : les commandes du bloc choisi se posent SOUS le bloc, dans le flux.
+                        Flottantes, elles couvraient son texte (« Me co… », 30 déc.). */}
+                    {!preview && isMobile && isSelected && (
+                      <div data-barre-du-bloc="" onClick={e => e.stopPropagation()} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 6px 6px 12px", borderTop: "1px solid var(--line)", position: "relative", zIndex: 3 }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, flex: 1, minWidth: 0, color: "var(--ink)", fontSize: 13, fontWeight: 600 }}>
+                          <IconeDeBloc glyphe={def?.icon} taille={14} />
+                          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{def?.label}</span>
+                        </span>
+                        {([
+                          { cle: "monter", label: "Monter le bloc", off: idx === 0, faire: () => moveBlock(block.id, -1), icone: <ChevronUp size={17} /> },
+                          { cle: "descendre", label: "Descendre le bloc", off: idx === blocks.length - 1, faire: () => moveBlock(block.id, 1), icone: <ChevronDown size={17} /> },
+                          { cle: "dupliquer", label: "Dupliquer le bloc", off: false, faire: () => duplicateBlock(block.id), icone: <Copy size={16} /> },
+                          { cle: "plus", label: "Plus d'actions", off: false, faire: () => setBlockMenu(block.id), icone: <MoreHorizontal size={17} /> },
+                        ]).map(a => (
+                          <button key={a.cle} type="button" onClick={a.faire} disabled={a.off} aria-label={a.label} title={a.label}
+                            style={{ width: 44, height: 44, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, background: "transparent", border: "1px solid var(--line)", color: a.off ? "var(--faint, rgba(255,255,255,0.25))" : "var(--ink)", cursor: a.off ? "default" : "pointer" }}>
+                            {a.icone}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )
               })}
@@ -1740,10 +1761,10 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
               )}
 
               {!preview && <button onClick={() => { setActiveCategory("identity"); setSearch("") }}
-                style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, background: "color-mix(in srgb, var(--accent) 4%, transparent)", border: "2px dashed color-mix(in srgb, var(--accent) 20%, transparent)", borderRadius: 14, padding: "18px", color: MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", marginTop: 8, transition: "all 0.2s" }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor="color-mix(in srgb, var(--accent) 50%, transparent)"; e.currentTarget.style.color=G; e.currentTarget.style.background="color-mix(in srgb, var(--accent) 8%, transparent)"; e.currentTarget.style.transform="translateY(-1px)" }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor="color-mix(in srgb, var(--accent) 20%, transparent)"; e.currentTarget.style.color=MUTED; e.currentTarget.style.background="color-mix(in srgb, var(--accent) 4%, transparent)"; e.currentTarget.style.transform="translateY(0)" }}>
-                <div style={{ width: 28, height: 28, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", display: "flex", alignItems: "center", justifyContent: "center" }}><Plus size={14} color={G} /></div>
+                style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, background: "transparent", border: "1.5px dashed var(--line-strong)", borderRadius: 14, padding: "18px", color: "var(--ink)", fontSize: 14, fontWeight: 600, cursor: "pointer", marginTop: 8, transition: "border-color 0.15s, background 0.15s" }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor="var(--muted)"; e.currentTarget.style.background="var(--surface-2)" }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor="var(--line-strong)"; e.currentTarget.style.background="transparent" }}>
+                <div style={{ width: 28, height: 28, borderRadius: "50%", border: "1px solid var(--line-strong)", display: "flex", alignItems: "center", justifyContent: "center" }}><Plus size={14} /></div>
                 Ajouter un nouveau bloc
               </button>}
               {!preview && <button onClick={() => setShowTemplates(true)}

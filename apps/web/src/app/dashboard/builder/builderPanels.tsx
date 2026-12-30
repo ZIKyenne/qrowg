@@ -1402,8 +1402,8 @@ Tiramisu;6,50€;Fait maison`
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 12 }}>
               {PRESET_CATEGORIES.map(cat => (
                 <button key={cat.id} onClick={() => setActiveCat(cat.id)}
-                  style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 10px", background: activeCat===cat.id ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.03)", border: `1px solid ${activeCat===cat.id ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.08)"}`, borderRadius: 20, minHeight: 32, color: activeCat===cat.id ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: activeCat===cat.id ? 700 : 400, cursor: "pointer", transition: "all 0.15s" }}>
-                  <IconeDeBloc glyphe={cat.icon} taille={13} /><span style={{ marginLeft: 3 }}>{cat.label}</span>
+                  style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 12px", background: activeCat===cat.id ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.03)", border: `1px solid ${activeCat===cat.id ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.08)"}`, borderRadius: 20, minHeight: 32, color: activeCat===cat.id ? "var(--ink)" : MUTED, fontSize: 11.5, fontWeight: activeCat===cat.id ? 700 : 400, cursor: "pointer", transition: "all 0.15s" }}>
+                  {cat.label}
                 </button>
               ))}
             </div>

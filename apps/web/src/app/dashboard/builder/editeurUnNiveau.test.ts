@@ -27,7 +27,8 @@ describe("français partout dans les catégories", () => {
   it("thèmes : chaque catégorie a un libellé lu, l'id reste la clé des presets", () => {
     for (const c of PRESET_CATEGORIES) expect(c.label, c.id).not.toMatch(/^(Business|Luxury|Creator|Event|Music|Fitness)$/)
     expect(PRESET_CATEGORIES.find(c => c.id === "Business")?.label).toBe("Entreprise")
-    expect(lire("builderPanels.tsx")).toContain("<span style={{ marginLeft: 3 }}>{cat.label}</span>")
+    // v1241 : pastilles en texte seul (leurs icônes retombaient sur un carré vide)
+    expect(lire("builderPanels.tsx")).toMatch(/setActiveCat\(cat.id\)}[\s\S]{0,600}?>\s*{cat.label}\s*</)
   })
   it("vouvoiement dans la bibliothèque", () => {
     expect(b).not.toContain("parcours les catégories")
