@@ -25,7 +25,7 @@ describe("une seule section « Le système QRowg »", () => {
     expect(f).not.toContain("feat-big")
     expect(f).not.toContain("feat-wide")
     // aucune fonctionnalité perdue
-    for (const tag of ["Éditeur simple", "QR dynamique", "Statistiques", "Conversion", "Modèles", "Marque professionnelle"]) expect(f).toContain(`tag: "${tag}"`)
+    for (const tag of ["Éditeur simple", "QR dynamique", "Statistiques", "Conversion", "Modèles", "Réseaux et écran TV"]) expect(f).toContain(`tag: "${tag}"`)
   })
 })
 

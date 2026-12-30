@@ -45,10 +45,12 @@ const FEATURES = [
     desc: "Restaurant, bar, café, commerce, beauté, santé : partez d'une page déjà construite.",
   },
   {
-    icon: "entreprise",
-    tag: "Marque professionnelle",
-    title: "Votre nom de domaine",
-    desc: "Sans mention QRowg dès la formule Essentiel, sur votre propre nom de domaine dès Établissement.",
+    // 30 déc. 2026 : la promesse du héros parle des écrans et des réseaux — la grille le prouve.
+    // Le nom de domaine, argument de tarif, reste dans la grille des prix.
+    icon: "annonce",
+    tag: "Réseaux et écran TV",
+    title: "Vos visuels et votre écran TV",
+    desc: "Une soirée ajoutée à la page devient story, post, affiche, et passe sur l'écran du bar. Formule Multi-sites.",
   },
 ] as const
 
