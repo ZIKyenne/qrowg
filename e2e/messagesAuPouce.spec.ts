@@ -18,7 +18,7 @@ test("au téléphone : le 1er message est haut, chaque carte est compacte", asyn
   await expect(page.locator(".msg-rangee")).toHaveCount(1)
   // L'export n'occupe plus le haut de l'écran.
   await expect(page.getByRole("button", { name: /Exporter CSV/ })).toHaveCount(0)
-  await expect(page.getByRole("button", { name: /Exporter ces messages/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /Exporter en tableur/ })).toBeVisible()
 
   const premiere = await cartes.first().boundingBox()
   expect(premiere!.y, "1er message dans le haut de l'écran").toBeLessThan(330)
