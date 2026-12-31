@@ -80,6 +80,12 @@ function corrigerMorceau(t: string): string {
   // ── `€` : espace insécable, c'est une unité qui suit son nombre ──────────
   s = s.replace(new RegExp(`(\\d)[ ]?€`, "g"), `$1${INSECABLE}€`)
 
+  // ── Unités de mesure : le nombre ne se sépare pas de son unité ───────────
+  // « environ 3 / cm » tombait sur deux lignes dans la liste des guides.
+  // Seulement une espace ordinaire entre un chiffre et une unité connue, en fin
+  // de mot : « 3 mois » ou « 4 règles » ne sont pas des mesures.
+  s = s.replace(new RegExp(`(\\d) (mm|cm|m|km|px|ppp|Ko|Mo|g|kg|cl|ml|min|h|j)${finDeMot}`, "g"), `$1${INSECABLE}$2`)
+
   // ── `:` : espace insécable, mais jamais dans une heure ni un rapport ─────
   // « Horaires : 12:30 » — le premier prend l'espace, le second non.
   s = s.replace(new RegExp(`([^\\s${DEJA}:\\d])[ ]?:(?=\\s|$)`, "g"), `$1${INSECABLE}:`)

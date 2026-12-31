@@ -273,3 +273,20 @@ describe("garde de classe : une seule fonction pose ces espaces", () => {
     expect(INSECABLE).not.toBe(" ")
   })
 })
+
+describe("un nombre ne se sépare pas de son unité", () => {
+  it("cm, mm, m, px, min, h, j prennent une espace insécable", () => {
+    expect(typoFr("environ 3 cm pour un scan à 30 cm")).toBe(`environ 3${INSECABLE}cm pour un scan à 30${INSECABLE}cm`)
+    expect(typoFr("une affiche lue à 3 m.")).toBe(`une affiche lue à 3${INSECABLE}m.`)
+    expect(typoFr("1024 px, 300 ppp")).toBe(`1024${INSECABLE}px, 300${INSECABLE}ppp`)
+    expect(typoFr("dans 10 min")).toBe(`dans 10${INSECABLE}min`)
+  })
+  it("un mot qui commence comme une unité n'est pas touché", () => {
+    expect(typoFr("pendant 3 mois")).toBe("pendant 3 mois")
+    expect(typoFr("4 règles, 2 jours, 5 heures")).toBe("4 règles, 2 jours, 5 heures")
+  })
+  it("reste idempotente", () => {
+    const une = typoFr("3 cm")
+    expect(typoFr(une)).toBe(une)
+  })
+})
