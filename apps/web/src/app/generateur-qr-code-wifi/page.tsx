@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { typoFr } from "@/lib/typographieFr"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
@@ -134,8 +135,8 @@ export default async function WifiGeneratorPage() {
           <div style={{ display: "grid", gap: 10, maxWidth: 720, marginInline: "auto" }}>
             {FAQ.map((f, i) => (
               <details key={i} style={{ ...cardCss, padding: "16px 18px" }}>
-                <summary style={{ color: INK, fontSize: 15, fontWeight: 700, cursor: "pointer", listStyle: "none" }}>{f.q}</summary>
-                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.6, margin: "10px 0 0" }}>{f.a}</p>
+                <summary style={{ color: INK, fontSize: 15, fontWeight: 700, cursor: "pointer", listStyle: "none" }}>{typoFr(f.q)}</summary>
+                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.6, margin: "10px 0 0" }}>{typoFr(f.a)}</p>
               </details>
             ))}
           </div>

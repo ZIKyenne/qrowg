@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { typoFr } from "@/lib/typographieFr"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
 import { ArrowRight } from "lucide-react"
@@ -55,7 +56,7 @@ export default function TaillePage() {
 
   const h2: React.CSSProperties = { fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(22px,3.2vw,30px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: 0, textAlign: "center" }
   const cardCss: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: 20 }
-  const td: React.CSSProperties = { padding: "12px 14px", borderTop: `1px solid ${BOR}`, fontSize: 14, color: INK, textAlign: "left" }
+  const td: React.CSSProperties = { padding: "12px 10px", borderTop: `1px solid ${BOR}`, fontSize: 14, color: INK, textAlign: "left" }
 
   return (
     <div style={{ position: "relative", minHeight: "100dvh", background: BG, color: INK, fontFamily: "'DM Sans',system-ui,sans-serif", overflowX: "hidden" }}>
@@ -90,12 +91,12 @@ export default function TaillePage() {
             Pour une adresse courte. Un contenu plus long demande davantage.
           </p>
           <div style={{ ...cardCss, padding: 0, overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 420 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
                   <th style={{ ...td, borderTop: "none", color: MUT, fontSize: 13, fontWeight: 700 }}>Support</th>
                   <th style={{ ...td, borderTop: "none", color: MUT, fontSize: 13, fontWeight: 700 }}>Distance</th>
-                  <th style={{ ...td, borderTop: "none", color: MUT, fontSize: 13, fontWeight: 700 }}>Côté minimal</th>
+                  <th style={{ ...td, borderTop: "none", color: MUT, fontSize: 13, fontWeight: 700 }}>Côté</th>
                 </tr>
               </thead>
               <tbody>
@@ -127,8 +128,8 @@ export default function TaillePage() {
           <div style={{ display: "grid", gap: 10, maxWidth: 720, marginInline: "auto" }}>
             {FAQ.map(f => (
               <details key={f.q} style={{ ...cardCss, padding: "14px 18px" }}>
-                <summary style={{ color: INK, fontSize: 15, fontWeight: 700, cursor: "pointer", listStyle: "none" }}>{f.q}</summary>
-                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: "10px 0 0" }}>{f.a}</p>
+                <summary style={{ color: INK, fontSize: 15, fontWeight: 700, cursor: "pointer", listStyle: "none" }}>{typoFr(f.q)}</summary>
+                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: "10px 0 0" }}>{typoFr(f.a)}</p>
               </details>
             ))}
           </div>
