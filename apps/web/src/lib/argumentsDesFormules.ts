@@ -33,8 +33,11 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
   // ligne-là qui fait payer le premier euro.
   starter: [
     { text: "Votre page sans la mention QRowg", ok: true, preuve: "caps.removeBranding" },
-    { text: "3 QR de page actifs · 5 QR modifiables", ok: true, preuve: "limits.pages" },
-    { text: "Changez la destination d'un QR déjà imprimé", ok: true, preuve: "limits.dyn" },
+    // 31 déc. : « 3 QR de page actifs · 5 QR modifiables » mêlait deux comptes en
+    // jargon. Une idée par ligne, avec les mots de la carte gratuite. « Pages en ligne »
+    // serait faux : un brouillon porte aussi un QR actif (nomsEtQuotas.test).
+    { text: "3 pages avec leur QR", ok: true, preuve: "limits.pages" },
+    { text: "5 QR vers un lien modifiables après impression", ok: true, preuve: "limits.dyn" },
     { text: "QR personnalisé : couleurs, formes, logo", ok: true, preuve: "caps.qrStudioAdvanced" },
     { text: "QR transparent, à poser sur vos propres visuels", ok: true, preuve: "caps.exportFormats" },
     { text: "Statistiques des QR vers un lien et exports", ok: false },
@@ -45,7 +48,8 @@ export const ARGUMENTS_DES_FORMULES: Record<string, { text: string; ok: boolean;
   // chez Essentiel, juste à côté ; et le quota, 2ᵉ ligne chez Essentiel, arrivait ici
   // en dernier — on ne pouvait pas comparer d'un coup d'œil.
   pro: [
-    { text: "10 QR de page actifs · 20 QR modifiables", ok: true, preuve: "limits.pages" },
+    { text: "10 pages avec leur QR", ok: true, preuve: "limits.pages" },
+    { text: "20 QR vers un lien modifiables après impression", ok: true, preuve: "limits.dyn" },
     // Q20 — « Voyez qui scanne » : le produit ne sait pas qui. Il sait d'où,
     // quand et avec quoi. C'est déjà ce que la capacité recouvre.
     { text: detailMesure(), ok: true, preuve: "caps.dynStatsDetaillees" },
