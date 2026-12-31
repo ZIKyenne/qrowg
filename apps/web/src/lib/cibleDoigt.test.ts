@@ -31,7 +31,7 @@ describe("la cible au doigt", () => {
   it("Monter / Descendre / Supprimer d'une liste répétée la portent (24 blocs)", () => {
     const src = lire("app/dashboard/builder/builderPanels.tsx")
     for (const nom of ["Monter", "Descendre", "Supprimer"])
-      expect(src, nom).toMatch(new RegExp(`aria-label="${nom}" className="cible-doigt-carre"`))
+      expect(src, nom).toMatch(new RegExp(`aria-label="${nom}" className="cible-doigt-carre[ "]`))
   })
 
   it("les formats du recadrage la portent", () => {

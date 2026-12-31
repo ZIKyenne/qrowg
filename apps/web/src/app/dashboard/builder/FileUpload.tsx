@@ -120,7 +120,7 @@ export default function FileUpload({ value, onChange, hint }: Props) {
                     <div key={a.url} style={{ display: "flex", alignItems: "center", gap: 9, background: value === a.url ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "rgba(255,255,255,0.02)", border: `1px solid ${value === a.url ? "color-mix(in srgb, var(--accent) 40%, transparent)" : "rgba(255,255,255,0.07)"}`, borderRadius: 9, padding: "8px 11px" }}>
                       <FileText size={15} color="var(--muted)" style={{ flexShrink: 0 }} />
                       <button onClick={() => { onChange(a.url); setLibOpen(false) }} style={{ flex: 1, textAlign: "left", background: "none", border: "none", color: "var(--ink)", fontSize: 12, cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{prettyName(a.name)}</button>
-                      <button onClick={() => removeAsset(a)} aria-label="Supprimer" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)", flexShrink: 0, display: "flex" }}><Trash2 size={13} /></button>
+                      <button type="button" onClick={() => removeAsset(a)} aria-label="Supprimer" className="da-btn-icon da-btn-icon--danger" style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0 }}><Trash2 className="da-ic da-ic-trash" size={13} /></button>
                     </div>
                   ))}
             </div>

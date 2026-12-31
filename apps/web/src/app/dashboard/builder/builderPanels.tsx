@@ -456,7 +456,7 @@ Tiramisu;6,50€;Fait maison`
                   <span title={`${noun} ${i}`} style={{ flex: 1, color: MUTED, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{nomDeLaLigne(fields.map(f => ({ suffix: idc(f), kind: f.kind })), it, `${noun} ${i}`)}</span>
                   <button type="button" onClick={() => moveItem(i, -1)} disabled={i === 1} aria-label="Monter" className="cible-doigt-carre" style={iconBtn(i === 1)}><ChevronUp size={16} /></button>
                   <button type="button" onClick={() => moveItem(i, 1)} disabled={i === count} aria-label="Descendre" className="cible-doigt-carre" style={iconBtn(i === count)}><ChevronDown size={16} /></button>
-                  <button type="button" onClick={() => deleteItem(i)} aria-label="Supprimer" className="cible-doigt-carre" style={{ ...iconBtn(false), color: "var(--danger)" }}><Trash2 size={15} /></button>
+                  <button type="button" onClick={() => deleteItem(i)} aria-label="Supprimer" className="cible-doigt-carre da-btn-icon da-btn-icon--danger" style={{ flexShrink: 0, borderRadius: 8 }}><Trash2 className="da-ic da-ic-trash" size={15} /></button>
                 </div>
                 {/* Un champ qui porte un nom le garde : les blocs rangés ici par
                     dérivation (lot v149) arrivaient de la liste générique, où
