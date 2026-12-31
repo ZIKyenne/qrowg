@@ -40,7 +40,7 @@ function alerteHtml(jalon: Jalon, nom: string, appUrl: string): string {
     ${emailP(m.corps)}
     ${emailP(RASSURANCE, 24)}
     ${emailButton(m.bouton, `${appUrl}/upgrade`)}
-    ${emailP(`Deux rappels au maximum vous sont envoyés avant l'échéance, et jamais un troisième. Vous pouvez régler ce que QRowg vous envoie depuis vos <a href="${lienDeSortie(appUrl)}" style="color:#C9A84C;">Réglages</a>.`, 24)}
+    ${emailP(`Deux rappels au maximum vous sont envoyés avant l'échéance, et jamais un troisième. Vous pouvez régler ce que QRowg vous envoie depuis vos <a href="${lienDeSortie(appUrl)}" style="color:#C9A84C;">Paramètres</a>.`, 24)}
   `
   return emailShell({ preheader: m.objet, content })
 }

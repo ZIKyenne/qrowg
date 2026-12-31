@@ -186,7 +186,7 @@ describe("le rapport du lundi", () => {
     await tache(lundi, "/api/emails/weekly")
     expect(banc.envois.map(e => e.to)).toEqual(["c2@exemple.fr"])
     expect(banc.envois[0].cle).toBe(`rapport-hebdo/u_02/${semaineEcoulee(new Date()).debutIso.slice(0, 10)}`)
-    expect(dernier().detail).toContain("1 rapport coupé dans les Réglages")
+    expect(dernier().detail).toContain("1 rapport coupé dans les Paramètres")
   })
 
   it("une lecture refusée est une ERREUR au journal, pas « aucun destinataire »", async () => {
@@ -240,7 +240,7 @@ describe("le rapport de l'abonnement", () => {
     banc.base.profiles[0].preferences = { weekly_report: false }
     await tache(abonnes, "/api/reports/send")
     expect(banc.envois).toHaveLength(0)
-    expect(dernier().detail).toContain("1 rapport coupé dans les Réglages")
+    expect(dernier().detail).toContain("1 rapport coupé dans les Paramètres")
   })
 
   it("un abonné sans page reçoit quand même son rapport, et n'est plus re-tenté chaque jour", async () => {

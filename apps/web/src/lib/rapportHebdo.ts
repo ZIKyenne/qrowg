@@ -34,13 +34,13 @@ import { canDynStats } from "./plans"
 //
 // Une règle, deux tâches. Module PUR.
 
-/** La clé de la préférence, telle que l'écran Réglages l'écrit. */
+/** La clé de la préférence, telle que l'écran Paramètres l'écrit. */
 export const PREFERENCE_HEBDO = "weekly_report"
 
 export type RaisonNonEnvoi = "desactive" | "deja_couvert" | "sans_adresse" | "hors_plan" | null
 
 export const LIBELLE_RAISON: Record<Exclude<RaisonNonEnvoi, null>, string> = {
-  desactive: "rapport coupé dans les Réglages",
+  desactive: "rapport coupé dans les Paramètres",
   deja_couvert: "déjà couvert par son abonnement",
   sans_adresse: "sans adresse e-mail",
   hors_plan: "plan sans rapports détaillés",

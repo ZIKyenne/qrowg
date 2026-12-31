@@ -19,7 +19,7 @@ export function installationHtml(v: AVerifier, appUrl: string): string {
     ${emailP(`${une ? "Votre page" : "Vos pages"} ${noms} ${une ? "est en ligne depuis trois jours" : "sont en ligne depuis trois jours"}, et aucun scan n'est encore arrivé. Souvent, c'est simplement que le QR n'est pas encore posé — ou qu'il est posé là où on ne le voit pas.`)}
     ${emailP("Trois vérifications d'une minute :<br>· scannez-le vous-même avec l'appareil photo d'un téléphone ;<br>· imprimé, il fait au moins 2 cm de côté, avec une marge blanche autour ;<br>· il est à hauteur d'yeux ou de table, en pleine lumière, avec une phrase qui dit quoi faire (« Scannez pour la carte »).", 24)}
     ${emailButton(une ? "Afficher mon QR à scanner →" : "Afficher mes QR →", `${appUrl}${lienQrDeLaPage(v.pages[0].id)}`)}
-    ${emailP(`Ce message n'est envoyé qu'une fois par page. Vous pouvez couper les alertes de scans depuis vos <a href="${lienDeSortie(appUrl)}" style="color:#C9A84C;">Réglages</a>.`, 24)}
+    ${emailP(`Ce message n'est envoyé qu'une fois par page. Vous pouvez couper les alertes de scans depuis vos <a href="${lienDeSortie(appUrl)}" style="color:#C9A84C;">Paramètres</a>.`, 24)}
   `
   return emailShell({ preheader: "Trois vérifications d'une minute pour que votre QR soit vu.", content })
 }
