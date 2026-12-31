@@ -78,11 +78,16 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
         {/* Les trois gestes, avec de vraies captures. */}
         <section aria-labelledby="t-gestes" style={{ marginBottom: 52 }}>
           <h2 id="t-gestes" style={{ ...h2Css, textAlign: "center", margin: "0 0 24px" }}>Trois gestes, et votre carte suit</h2>
+          <style>{`@media (min-width: 860px) { .geste-capture { aspect-ratio: ${Math.max(...GESTES.map(x => x.largeur))} / ${Math.max(...GESTES.map(x => x.hauteur))}; } }`}</style>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
             {GESTES.map(g => (
               <figure key={g.titre} style={{ ...card, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-                <Image src={g.image} width={g.largeur} height={g.hauteur} alt={`${g.titre} — capture de l'application`}
-                  style={{ width: "100%", height: "auto", borderRadius: 12, border: `1px solid ${BOR}` }} sizes="(max-width: 700px) 100vw, 320px" />
+                {/* En colonnes, une boîte au format de la plus haute capture : les trois titres tombent sur la
+                    même ligne. En une colonne, rien à aligner : pas de vide sous les captures plus basses. */}
+                <div className="geste-capture">
+                  <Image src={g.image} width={g.largeur} height={g.hauteur} alt={`${g.titre}, capture de l'application`}
+                    style={{ display: "block", width: "100%", height: "auto", borderRadius: 12, border: `1px solid ${BOR}` }} sizes="(max-width: 700px) 100vw, 320px" />
+                </div>
                 <figcaption>
                   <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 6px" }}>{typoFr(g.titre)}</p>
                   <p style={{ color: MUT, fontSize: 15, margin: 0, lineHeight: 1.6 }}>{typoFr(g.texte)}</p>
