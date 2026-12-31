@@ -21,7 +21,8 @@ export default async function E2EReglagesPage() {
         {["Nouveau message reçu", "Rapport hebdomadaire", "Premier scan d'un QR"].map((l, i) => (
           <div key={l} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "12px 0", borderBottom: i < 2 ? "1px solid var(--line)" : "none" }}>
             <p style={{ color: "var(--ink)", fontSize: 13.5, fontWeight: 500, margin: 0 }}>{l}</p>
-            <span aria-hidden="true" style={{ width: 40, height: 22, borderRadius: 11, background: i ? "var(--surface-2)" : "var(--accent)", position: "relative", display: "inline-block" }}><span style={{ position: "absolute", top: 3, left: i ? 3 : 21, width: 16, height: 16, borderRadius: "50%", background: "#fff" }} /></span>
+            {/* Les classes du vrai interrupteur (components/ui/Switch, client) : la page de démo est rendue au serveur. */}
+            <span aria-hidden="true" className={`ui-switch${i ? "" : " ui-switch--on"}`} style={{ display: "inline-block" }}><span className="ui-switch__knob" /></span>
           </div>
         ))}
       </SettingsSection>
