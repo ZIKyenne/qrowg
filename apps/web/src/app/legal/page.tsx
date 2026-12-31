@@ -52,9 +52,9 @@ export default function LegalPage() {
       </div>
       <div className="ls">
         <h2>Hébergement</h2>
-        <p><strong>{typoFr("Hébergeur :")}</strong> Vercel Inc. — 340 Pine Street, San Francisco, CA 94104 — <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a></p>
-        <p><strong>{typoFr("Base de données :")}</strong> Supabase Inc. — <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">supabase.com</a></p>
-        <p><strong>{typoFr("Paiements :")}</strong> Stripe, Inc. — 510 Townsend Street, San Francisco, CA 94103 — <a href="https://stripe.com" target="_blank" rel="noopener noreferrer">stripe.com</a></p>
+        <p><strong>{typoFr("Hébergeur :")}</strong> Vercel Inc., 340 Pine Street, San Francisco, CA 94104, <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a></p>
+        <p><strong>{typoFr("Base de données :")}</strong> Supabase Inc., <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">supabase.com</a></p>
+        <p><strong>{typoFr("Paiements :")}</strong> Stripe, Inc., 510 Townsend Street, San Francisco, CA 94103, <a href="https://stripe.com" target="_blank" rel="noopener noreferrer">stripe.com</a></p>
       </div>
       <div className="ls">
         <h2>Propriété intellectuelle</h2>

@@ -1526,7 +1526,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               {bgImage
                 ? <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", flexShrink: 0, border: `1px solid ${C.hairline}`, backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond — voile de lisibilité auto.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
+                    <span style={{ flex: 1, fontSize: 11.5, color: C.fgMuted, lineHeight: 1.4 }}>Photo en fond, voile de lisibilité automatique.{bgCredit && <> Photo : <a href={lienDeCredit(bgCreditUrl)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{bgCredit}</a> sur <a href={lienDeCredit()} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Unsplash</a>.</>}</span>
                     <button onClick={() => { setBgImage(null); setBgCredit(""); setBgCreditUrl("") }} aria-label="Retirer la photo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: 8, width: 40, height: 40, color: C.bad, cursor: "pointer", flexShrink: 0 }}><X size={15} /></button>
                   </div>
                 : <button onClick={() => bgInput.current?.click()} style={{ width: "100%", minHeight: 42, borderRadius: 11, border: "1.5px dashed var(--line-strong)", background: "transparent", color: "var(--ink)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Importer une photo</button>}
@@ -1747,7 +1747,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
         <div style={{ marginTop: 16 }}>
           <Button variant="primary" fullWidth disabled={!ok || !qrReady} leftIcon={<Download size={18} />} loading={relecture} onClick={async () => { if (await qrReluAvantImpression()) { setControl(false); setPrinting(true) } }}>{!ok ? "Corrigez les points rouges" : !qrReady ? "Ajoutez votre QR pour exporter" : relecture ? "Relecture du QR…" : "Imprimer ou enregistrer en PDF"}</Button>
         </div>
-        <p style={{ color: C.fgFaint, fontSize: 11, textAlign: "center", margin: "8px 0 0" }}>{phraseFormatPdf(item)}, texte et QR vectoriels — via « Enregistrer en PDF » de l'impression.</p>
+        <p style={{ color: C.fgFaint, fontSize: 11, textAlign: "center", margin: "8px 0 0" }}>{phraseFormatPdf(item)}, texte et QR vectoriels, via « Enregistrer en PDF » de l'impression.</p>
         {qrSource === "mine" && (
           <div style={{ marginTop: 16 }}>
             <p style={{ margin: "0 0 6px", fontSize: 13, fontWeight: 700, color: C.fgFaint }}>Autres formats : QR seul</p>

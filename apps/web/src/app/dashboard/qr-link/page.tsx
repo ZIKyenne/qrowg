@@ -622,7 +622,7 @@ export default function QrLinkPage() {
                 <div style={{ width: 46, height: 46, borderRadius: 10, background: "#fff", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.12)" }}>
                   <Vignette src={logo} alt="" sizes="44px" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </div>
-                <span style={{ flex: 1, color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Logo ajouté — correction d&apos;erreur portée au maximum pour rester scannable.</span>
+                <span style={{ flex: 1, color: MUTED, fontSize: 11.5, lineHeight: 1.4 }}>Logo ajouté, correction d&apos;erreur portée au maximum pour rester scannable.</span>
                 <button onClick={() => setLogo(null)} aria-label="Retirer le logo" className="da-btn-icon da-btn-icon--danger" style={{ width: 38, height: 38, flexShrink: 0 }}><X className="da-ic da-ic-trash" size={16} /></button>
               </div>
             ) : (
@@ -717,7 +717,7 @@ export default function QrLinkPage() {
             {saveBusy ? spin() : <Save size={16} />}<span>Enregistrer ce QR</span>
           </button>
           <p style={{ color: "#6E685E", fontSize: 11, margin: "8px 2px 0", lineHeight: 1.45 }}>
-            QR statique — fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
+            QR statique. Il fonctionne hors ligne, sans expiration ({qrType === "wifi" ? "auto-connexion Wi-Fi" : qrType === "sms" ? "SMS pré-rempli" : "ajout du contact"} au scan).
           </p>
         </>)}
         {saveMsg && <p style={{ color: saveMsg.ok ? "var(--success)" : "var(--warning)", fontSize: 13, margin: "11px 0 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{saveMsg.ok && <Check size={14} strokeWidth={2.4} aria-hidden />}{saveMsg.text}</p>}

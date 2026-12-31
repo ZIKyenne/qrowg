@@ -478,7 +478,7 @@ export default function DashboardClient({
             <div style={{ flex: 1, minWidth: 200 }}>
               <p style={{ color: "var(--qd-ink)", fontSize: 14, fontWeight: 600, margin: 0, lineHeight: 1.4 }}>{accrocheOffre(raison)}</p>
               <p style={{ color: MUTED, fontSize: 12, margin: "2px 0 0", lineHeight: 1.5 }}>
-                {getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)}€/mois — {plus.join(", ")}
+                {getPlan("pro").label}, {fmtPrice(getPlan("pro").priceMonthly)}€/mois, {plus.join(", ")}
               </p>
             </div>
             <Link href="/upgrade" className="da-btn-neutral da-btn-neutral--sm qd-btn" style={{ flexShrink: 0, width: isMobile ? "100%" : "auto", justifyContent: "center" }}>

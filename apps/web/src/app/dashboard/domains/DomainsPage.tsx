@@ -252,7 +252,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                       style={{ width:"100%", background:"var(--surface)", border:"1px solid var(--line-strong)", borderRadius:9, color:"var(--ink)", padding:"10px 14px", fontSize:13, outline:"none", boxSizing:"border-box" }}
                     />}</Reglage>
                     <p style={{ color:MUTED, fontSize:11, margin:"5px 0 0" }}>
-                      Sans www. ni https:// — ex: mondomaine.fr
+                      Sans www. ni https://, par exemple mondomaine.fr
                     </p>
                   </div>
 
@@ -291,7 +291,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                 <Globe size={30} color={MUTED} style={{ marginBottom:10 }}/>
                 <p style={{ color:"var(--ink)", fontSize:14.5, fontWeight:700, margin:"0 0 6px" }}>Utilisez votre propre nom de domaine</p>
                 <p style={{ color:MUTED, fontSize: 13, margin:"0 auto 14px", lineHeight:1.55, maxWidth:330 }}>
-                  Remplacez l'adresse <span style={{ color:"var(--ink)" }}>qrowg.com</span> par la vôtre — vos clients ne voient que votre marque.
+                  Remplacez l'adresse <span style={{ color:"var(--ink)" }}>qrowg.com</span> par la vôtre. Vos clients ne voient que votre marque.
                 </p>
                 {/* Exemple concret */}
                 <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"7px 14px", background:"var(--surface-2)", border:"1px solid var(--line-strong)", borderRadius:9, marginBottom:18 }}>

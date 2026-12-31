@@ -1209,7 +1209,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
             <div style={{ maxWidth: 380, width: "100%", background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 18, padding: "26px 24px", textAlign: "center" }}>
               <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>Vous aviez commencé une page</h2>
               <p style={{ fontSize: 13, color: MUTED, margin: "0 0 20px", lineHeight: 1.55 }}>
-                {draftSummary(draftFound, Date.now())} — gardée dans ce navigateur.
+                {draftSummary(draftFound, Date.now())}. Brouillon gardé dans ce navigateur.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <button onClick={() => applyDraft(draftFound)} className="da-btn-primary" style={{ width: "100%", justifyContent: "center" }}>
@@ -1351,7 +1351,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           </button>
 
           {/* Bouton Focus Mode (desktop uniquement — panneaux redimensionnables) */}
-          {!isMobile && <button type="button" onClick={toggleFocus} aria-pressed={focusMode} title="Mode Focus — Ctrl+F"
+          {!isMobile && <button type="button" onClick={toggleFocus} aria-pressed={focusMode} title="Mode Focus (Ctrl+F)"
             style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--surface-2)", border: `1px solid ${focusMode ? "color-mix(in srgb, var(--ink) 45%, transparent)" : "var(--line-strong)"}`, borderRadius: 8, padding: "0 12px", minHeight: 32, color: "var(--ink)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
             <Maximize2 size={13} aria-hidden="true" /> Focus
           </button>}
