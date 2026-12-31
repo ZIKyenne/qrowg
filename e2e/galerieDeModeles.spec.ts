@@ -417,7 +417,7 @@ test.describe("galerie de modèles — mise en page et propreté", () => {
     await ouvrirGalerie(page)
     await page.getByRole("button", { name: "Filtrer" }).click()
     await page.getByRole("button", { name: /^Café/ }).click()
-    await page.getByRole("button", { name: /^Voir \d+ template/ }).click()
+    await page.getByRole("button", { name: /^Voir \d+ modèles?/ }).click()
     await attendreModele(page, "Café de spécialité")
   })
 

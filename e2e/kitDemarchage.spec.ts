@@ -26,7 +26,7 @@ test("page Bars & restaurants : le code de parrainage suit jusqu'à l'essai ; tr
 
 test("un code de parrainage invalide n'est pas propagé", async ({ page }) => {
   await page.goto("/bars-et-restaurants?ref=%3Cscript%3E")
-  await expect(page.getByRole("link", { name: /Créer ma carte gratuitement/ }).first()).toHaveAttribute("href", "/creer?metier=Bar")
+  await expect(page.getByRole("link", { name: /^Créer ma carte$/ }).first()).toHaveAttribute("href", "/creer?metier=Bar")
 })
 
 test("fiche comptoir : une page A5 (148 × 210 mm), deux QR", async ({ page }, info) => {

@@ -34,8 +34,8 @@ test("pas d'ardoise : on l'écrit, deux plats, et elle part en ligne", async ({ 
   await form.getByRole("button", { name: "Mettre en ligne" }).click()
 
   await expect(ardoise.getByRole("status")).toHaveText("En ligne aujourd'hui · 2 plats")
-  // « 14 » prend la forme des prix de la carte (« 9 € ») : « 14 € ».
-  await expect(ardoise.getByText("14 €")).toBeVisible()
+  // « 14 » prend la forme des prix de la carte (« 9,00 € ») : « 14,00 € ».
+  await expect(ardoise.getByText(/^14,00\s€$/)).toBeVisible() // prixAffiche : centimes et espace insécable
   await expect(form).toHaveCount(0)
   // Le geste humain se chronomètre ailleurs (D5) ; ici, l'écran ne doit rien y ajouter.
   expect(Date.now() - debut).toBeLessThan(30_000)

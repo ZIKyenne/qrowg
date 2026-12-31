@@ -32,7 +32,7 @@ test("du modèle à la publication, la page porte SON nom et la publication se d
   await expect(page.getByText("The Alchemist")).toHaveCount(0)
   await expect(page.getByText("Mojito").first()).toBeVisible()
 
-  await page.locator("button", { hasText: "🚀" }).first().click()
+  await page.getByTestId("mobile-nav").getByRole("tab", { name: /^Publier/ }).click() // la fusée tapée a quitté le bouton (icônes au trait)
   const feuille = page.getByRole("dialog", { name: "Publier la page" })
   await expect(feuille).toBeVisible()
   await expect(feuille).toContainText("créez votre compte gratuit")

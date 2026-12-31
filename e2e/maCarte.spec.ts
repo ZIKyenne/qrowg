@@ -111,7 +111,7 @@ test.describe("Ma carte", () => {
     await form.getByLabel("Description (facultatif)").fill("Menthe fraîche")
     await form.getByRole("button", { name: "Enregistrer" }).click()
     await expect(rubrique.getByText("Mojito classique (démo)")).toBeVisible()
-    await expect(rubrique.getByText("9 € · Menthe fraîche")).toBeVisible()
+    await expect(rubrique.getByText(/^9,00\s€ · Menthe fraîche$/)).toBeVisible() // prixAfficheDouble
     await page.screenshot({ path: `test-results/ma-carte-modifier-${info.project.name}.png`, fullPage: true })
 
     // Retirer, puis Annuler : il revient à sa place (2e ligne).
@@ -153,6 +153,8 @@ test.describe("Ma carte", () => {
 test("téléphone : rouvrir aussitôt une fenêtre fermée, et le vrai retour ferme toujours", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "feuille mobile")
   await page.goto("/e2e-harness/ma-carte")
+  // « Tout remettre en vente » n'apparaît qu'à partir de deux produits épuisés.
+  await page.getByRole("switch", { name: /^Mojito \(démo\)/ }).click()
   const ouvrir = page.getByRole("button", { name: "Tout remettre en vente" }).first()
   const fenetre = page.getByRole("dialog", { name: "Tout remettre en vente ?" })
   await ouvrir.click()
