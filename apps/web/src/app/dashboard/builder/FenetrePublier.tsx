@@ -114,7 +114,7 @@ export function FenetrePublier({
         {guest && (
           <p style={{ color: MUTED, fontSize: 11, lineHeight: 1.45, margin: "0 0 10px" }}>
             Votre page est gardée dans ce navigateur. Le compte sert à lui donner une
-            adresse et un QR code — vous la retrouverez telle quelle, rien à resaisir.
+            adresse et un QR code. Vous la retrouverez telle quelle, rien à resaisir.
           </p>
         )}
 

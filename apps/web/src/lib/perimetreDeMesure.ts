@@ -116,7 +116,7 @@ export function periodeTronquee(periodeJours: number, fenetreJours: number = FEN
 export function phrasePeriodeTronquee(periodeJours: number, fenetreJours: number = FENETRE_OBJECTIFS_JOURS): string | null {
   if (!periodeTronquee(periodeJours, fenetreJours)) return null
   const mesuree = periodeMesuree(periodeJours, fenetreJours)
-  return `Mesuré sur ${mesuree} jours — les données au-delà ne sont pas chargées.`
+  return `Mesuré sur ${mesuree} jours : les données au-delà ne sont pas chargées.`
 }
 
 /**

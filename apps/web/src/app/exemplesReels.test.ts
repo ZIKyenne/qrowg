@@ -48,7 +48,7 @@ describe("chaque exemple s'ouvre sur une vraie page", () => {
     expect(route).toContain("if (!tpl) notFound()")
   })
   it("la démonstration se dit démonstration, et le dit encore sur téléphone", () => {
-    expect(demo).toContain("Page de démonstration — les textes et les photos sont des exemples")
+    expect(demo).toContain("Page de démonstration. Les textes et les photos sont des exemples.")
     expect(demo).toContain('role="region" aria-label="Page de démonstration"')
     // sous 600 px c'est le nom du modèle qui s'efface, jamais la mention
     expect(demo).toContain(".demo-nom { display:none; }")

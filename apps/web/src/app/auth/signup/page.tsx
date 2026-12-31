@@ -39,7 +39,7 @@ export default async function SignupPage({
             <QrowgLogo size={26} />
           </a>
           <h1 style={{ color: '#F8F4EC', fontSize: 24, fontWeight: 700, margin: '18px 0 6px', fontFamily: "var(--police-titre)" }}>{pourPublier ? 'Plus qu\'une étape avant la mise en ligne' : claiming ? 'Plus qu\'une étape' : 'Créer un compte'}</h1>
-          <p style={{ color: '#C9C3B6', fontSize: 15, margin: 0 }}>{pourPublier ? 'Votre page part en ligne juste après — elle est reprise telle quelle, rien à resaisir.' : claiming ? 'Votre page est prête — elle sera reprise telle quelle.' : 'Page offerte 30 jours, sans carte bancaire.'}</p>
+          <p style={{ color: '#C9C3B6', fontSize: 15, margin: 0 }}>{pourPublier ? 'Votre page part en ligne juste après, telle quelle, rien à resaisir.' : claiming ? 'Votre page est prête, elle sera reprise telle quelle.' : 'Page offerte 30 jours, sans carte bancaire.'}</p>
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--line-strong)', borderRadius: 14, padding: 'clamp(22px, 6vw, 30px)' }}>

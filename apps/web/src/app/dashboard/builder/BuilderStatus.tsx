@@ -63,7 +63,7 @@ export function BuilderStatus(props: BuilderStatusProps) {
   if (s.actionable) {
     const onClick = s.kind === "error" ? props.onRetry : props.onSave
     const title = s.kind === "error"
-      ? (props.saveErrorMsg ? `Erreur : ${props.saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde")
+      ? (props.saveErrorMsg ? `Erreur : ${props.saveErrorMsg}. Cliquer pour réessayer` : "Réessayer la sauvegarde")
       : "Enregistrer maintenant (sinon sauvegarde auto après ~1s)"
     return (
       <span role="status" aria-live="polite">

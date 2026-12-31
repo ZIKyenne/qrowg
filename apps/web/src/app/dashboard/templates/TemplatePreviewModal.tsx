@@ -287,7 +287,7 @@ export default function TemplatePreviewModal({
                 // Une région qu'on fait défiler doit être atteignable au clavier
                 // (WCAG 2.1.1) et porter un nom : sinon l'aperçu n'existe que pour
                 // la souris. Son CONTENU reste inerte, juste en dessous.
-                tabIndex={0} role="group" aria-label={`Aperçu de la page du modèle ${template?.name ?? ""} — faites défiler`.trim()}>
+                tabIndex={0} role="group" aria-label={`Aperçu de la page du modèle ${template?.name ?? ""}, faites défiler`.trim()}>
 
                 {/* Effets visuels du thème */}
                 {(theme as any).effect_noise && (

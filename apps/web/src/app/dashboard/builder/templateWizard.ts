@@ -140,7 +140,7 @@ const SHARED_STEPS: Record<SharedVar, { group: StepGroup; label: string; kind: W
   tagline:      { group: "identite", label: "En une phrase, que faites-vous ?", kind: "text", hint: "C'est la ligne juste sous votre nom." },
   badge:        { group: "identite", label: "Un petit badge à mettre en avant ?", kind: "text", hint: "Court, avec un emoji si vous voulez. Ex. « 🌿 Fait maison »." },
   bio:          { group: "identite", label: "Présentez-vous en deux ou trois phrases", kind: "textarea" },
-  address:      { group: "contact", label: "Votre adresse complète", kind: "text", hint: "Numéro, rue, code postal et ville — elle sert à placer la carte." },
+  address:      { group: "contact", label: "Votre adresse complète", kind: "text", hint: "Numéro, rue, code postal et ville : elle sert à placer la carte." },
   phone:        { group: "contact", label: "Votre numéro de téléphone", kind: "tel" },
   email:        { group: "contact", label: "Votre adresse e-mail", kind: "email" },
   website:      { group: "contact", label: "Votre site internet", kind: "url" },

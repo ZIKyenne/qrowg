@@ -48,7 +48,7 @@ describe("états", () => {
     const b = lire("../components/BandeauHorsConnexion.tsx")
     expect(b).toContain('window.addEventListener("online", maj); window.addEventListener("offline", maj)')
     expect(b).toContain('role="status" aria-live="polite"')
-    expect(b).toContain("Hors connexion — les modifications ne peuvent pas être enregistrées pour l&apos;instant.")
+    expect(b).toContain("Hors connexion : les modifications ne peuvent pas être enregistrées pour l&apos;instant.")
     expect(lire("dashboard/DashboardShell.tsx")).toContain("<BandeauHorsConnexion />")
   })
 })

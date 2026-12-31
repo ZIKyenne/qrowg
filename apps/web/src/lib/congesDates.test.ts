@@ -144,7 +144,7 @@ describe("ce qu'on en dit", () => {
 
   it("le commerçant est prévenu, et sait pourquoi", () => {
     const e = etatDesConges("Fermé du 1er au 15 août", jour("2026-09-14"))
-    expect(phraseCongesTermines(e)).toBe("Message d'exception terminé depuis 30 jours — il n'est plus affiché en ligne")
+    expect(phraseCongesTermines(e)).toBe("Message d'exception terminé depuis 30 jours, il n'est plus affiché en ligne")
     expect(phraseCongesTermines(etatDesConges("Fermé du 1er au 15 août", jour("2026-08-16")))).toContain("hier")
     // Rien à dire tant que la période court, ou quand aucune date n'est lisible.
     expect(phraseCongesTermines(etatDesConges("Fermé du 1er au 15 août", jour("2026-08-07")))).toBeNull()
@@ -157,7 +157,7 @@ describe("ce qu'on en dit", () => {
       content: { ...BOUTIQUE, exception: "Fermé du 1er au 15 août" },
     } as any
     const a = alertesPublication([bloc], jour("2026-09-14"))
-    expect(a.map(x => x.texte)).toContain("Message d'exception terminé depuis 30 jours — il n'est plus affiché en ligne")
+    expect(a.map(x => x.texte)).toContain("Message d'exception terminé depuis 30 jours, il n'est plus affiché en ligne")
     expect(a[0].blocId).toBe("b1")
     // Période en cours : rien à signaler.
     expect(alertesPublication([bloc], jour("2026-08-07"))).toEqual([])

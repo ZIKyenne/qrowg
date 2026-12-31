@@ -36,5 +36,5 @@ export async function ajouterUnSupport(pageId: string, depuis?: string): Promise
 export function messageDeSupport(r: Extract<ResultatSupport, { ok: true }>): string {
   return r.brouillon
     ? phraseSupportEnBrouillon()
-    : `Support « ${r.qr.label} » ajouté — il mène à la même page et compte ses scans à part.`
+    : `Support « ${r.qr.label} » ajouté : il mène à la même page et compte ses scans à part.`
 }

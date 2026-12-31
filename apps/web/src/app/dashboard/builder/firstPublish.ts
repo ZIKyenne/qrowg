@@ -57,7 +57,7 @@ export type Etape = { n: number; titre: string; pourquoi: string }
 export function etapes(mobile: boolean, metier?: string | null): Etape[] {
   return [
     mobile
-      ? { n: 1, titre: "Vérifiez votre page", pourquoi: "Ouvrez-la comme le ferait un client. Un QR ne peut pas être scanné depuis le téléphone qui l'affiche — testez-le depuis un autre appareil avant d'imprimer." }
+      ? { n: 1, titre: "Vérifiez votre page", pourquoi: "Ouvrez-la comme le ferait un client. Un QR ne peut pas être scanné depuis le téléphone qui l'affiche : testez-le depuis un autre appareil avant d'imprimer." }
       : { n: 1, titre: "Testez le QR code", pourquoi: "Scannez-le avec votre téléphone avant d'imprimer." },
     { n: 2, titre: "Imprimez votre QR sur un support", pourquoi: "Les textes sont déjà remplis à partir de votre page." },
     { n: 3, titre: "Posez-le", pourquoi: `Le meilleur endroit : ${conseilPose(metier)}.` },

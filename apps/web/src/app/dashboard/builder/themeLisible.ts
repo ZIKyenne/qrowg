@@ -57,5 +57,5 @@ export function problemesDeTheme(theme: Record<string, any> | null | undefined):
 
 /** La phrase montrée près de « Publier ». */
 export function phraseProbleme(p: ProblemeTheme): string {
-  return `${p.texte} (${p.rapport.toString().replace(".", ",")} : 1 — il en faut ${CONTRASTE_MIN.toString().replace(".", ",")})`
+  return `${p.texte} (${p.rapport.toString().replace(".", ",")} : 1, il en faut ${CONTRASTE_MIN.toString().replace(".", ",")})`
 }

@@ -168,5 +168,5 @@ export function phraseAComplete(type: string): string {
     stats_block: "chiffres", business_stats: "chiffres", stat_hero: "chiffre",
   }
   const mot = quoi[type] ?? "informations"
-  return `${mot} à compléter — rien ne s'affiche en ligne en attendant`
+  return `${mot} à compléter : rien ne s'affiche en ligne en attendant`
 }

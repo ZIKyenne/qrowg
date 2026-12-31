@@ -44,7 +44,7 @@ export function OutlinePanel({ open, onClose, blocks, blockDefs, onSelect, onMov
     <Modal open={open} onClose={onClose} title="Structure de la page" maxWidth={440}>
       {blocks.length === 0 ? (
         <p style={{ color: MUTED, fontSize: 13, textAlign: "center", padding: "16px 0", margin: 0 }}>
-          Page vide — ajoute des blocs (Ctrl+K ou « / »).
+          Page vide : ajoutez des blocs (Ctrl+K ou « / »).
         </p>
       ) : (
         <div style={{ maxHeight: "56vh", overflowY: "auto", display: "flex", flexDirection: "column", gap: 3 }}>

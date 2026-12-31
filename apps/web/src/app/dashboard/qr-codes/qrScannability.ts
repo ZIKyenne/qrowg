@@ -160,7 +160,7 @@ export function qrScannability(input: QrScanInput): QrScanResult {
       correction: { ...NOIR_SUR_BLANC }, geste: "Passer en noir sur blanc" })
   } else if (contrast < CONTRASTE_FRANC) {
     note({ id: "contraste-bon", severite: "info", penalite: 5,
-      message: "Bon contraste — idéalement noir sur blanc pour une marge maximale." })
+      message: "Bon contraste, idéalement noir sur blanc pour une marge maximale." })
   }
 
   if (degrade && contrastFg != null && contrastFg2 != null && contrastFg2 < contrastFg && contrast != null && contrast < CONTRASTE_JUSTE) {

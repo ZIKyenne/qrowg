@@ -23,7 +23,7 @@ export function AnnulerRetablir({ isMobile, peutAnnuler, peutRetablir, onAnnuler
     <div style={{ display: "flex", gap: 3 }}>
       <button onClick={onAnnuler}
         disabled={!peutAnnuler}
-        title="Annuler — Ctrl+Z"
+        title="Annuler (Ctrl+Z)"
         style={{ width: isMobile ? 40 : 32, height: isMobile ? 40 : 32, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, cursor: peutAnnuler ? "pointer" : "default", color: peutAnnuler ? "var(--ink)" : "var(--faint)", fontSize: 13, transition: "all 0.15s" }}
         onMouseEnter={e => { if(peutAnnuler) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--ink) 20%, transparent)" }}}
         onMouseLeave={e => { e.currentTarget.style.background="var(--surface-2)"; e.currentTarget.style.borderColor="var(--line-strong)" }}>
@@ -31,7 +31,7 @@ export function AnnulerRetablir({ isMobile, peutAnnuler, peutRetablir, onAnnuler
       </button>
       <button onClick={onRetablir}
         disabled={!peutRetablir}
-        title="Rétablir — Ctrl+Shift+Z"
+        title="Rétablir (Ctrl+Shift+Z)"
         style={{ width: isMobile ? 40 : 32, height: isMobile ? 40 : 32, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", border: "1px solid var(--line-strong)", borderRadius: 8, cursor: peutRetablir ? "pointer" : "default", color: peutRetablir ? "var(--ink)" : "var(--faint)", fontSize: 13, transition: "all 0.15s" }}
         onMouseEnter={e => { if(peutRetablir) { e.currentTarget.style.background="var(--surface)"; e.currentTarget.style.borderColor="color-mix(in srgb, var(--ink) 20%, transparent)" }}}
         onMouseLeave={e => { e.currentTarget.style.background="var(--surface-2)"; e.currentTarget.style.borderColor="var(--line-strong)" }}>
@@ -113,7 +113,7 @@ export function EtatDeSauvegarde({ isMobile, saving, saved, hasUnsaved, saveErro
           ? <span role="img" aria-label="Modifications pas encore enregistrées" style={{ width: 8, height: 8, margin: "0 3px", flexShrink: 0, borderRadius: "50%", background: "var(--warning)" }} />
           : <Button onClick={onSave} title="Enregistrer maintenant (sinon sauvegarde auto après ~1s)" variant="secondary" size="sm"><span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--warning)" }} /> Modifications non enregistrées · Enregistrer</Button>
       )}
-      {saveError && <Button onClick={onRetry} title={saveErrorMsg ? `Erreur : ${saveErrorMsg} — cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">{isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} — Réessayer`}</Button>}
+      {saveError && <Button onClick={onRetry} title={saveErrorMsg ? `Erreur : ${saveErrorMsg}. Cliquer pour réessayer` : "Réessayer la sauvegarde"} variant="danger" size="sm">{isMobile ? "Réessayer" : `${saveErrorMsg ? saveErrorMsg : "Échec"} · Réessayer`}</Button>}
     </>
   )
 }

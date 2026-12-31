@@ -20,5 +20,5 @@ export const FAQ_ITEMS = [
   { q:"Si j'arrête de payer, mon QR code imprimé cesse-t-il de fonctionner ?", a:"Jamais brutalement. Un QR code statique encode son contenu directement : il fonctionne pour toujours, même sans compte. Pour un lien dynamique, si vous arrêtez l'abonnement le lien est mis en pause, mais sa destination est conservée et il se réactive dès que vous reprenez. Nous ne faisons jamais disparaître un QR code du jour au lendemain." },
   { q:"Puis-je changer la destination de mon QR code après l'avoir imprimé ?", a:"Oui, à tout moment et sans réimprimer. C'est le principe du QR code dynamique : le QR reste identique, vous modifiez sa page ou sa destination quand vous voulez." },
   { q:"QRowg fonctionne-t-il bien sur mobile ?",                       a:"Oui. Toutes les pages sont conçues pour le mobile en priorité. Comme la majorité des scans se font sur smartphone, l'affichage est optimisé pour les petits écrans." },
-  { q:"Faut-il savoir coder pour créer sa page ?",                       a:"Non, aucune compétence technique n'est requise. Vous ajoutez des blocs, vous personnalisez, vous publiez — c'est tout." },
+  { q:"Faut-il savoir coder pour créer sa page ?",                       a:"Non, aucune compétence technique n'est requise. Vous ajoutez des blocs, vous personnalisez, vous publiez, c'est tout." },
 ] as const

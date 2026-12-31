@@ -63,7 +63,7 @@ test("Alt+flèche déplace, Ctrl+Z remet, et un déplacement impossible ne compt
   // tentatives impossibles n'ont rien empilé.
   await page.keyboard.press("Control+z")
   await expect.poll(() => ordre(page)).toEqual(depart)
-  await expect(page.getByRole("button", { name: "Annuler — Ctrl+Z" }), "plus rien à annuler").toBeDisabled()
+  await expect(page.getByRole("button", { name: "Annuler (Ctrl+Z)" }), "plus rien à annuler").toBeDisabled()
 
   // ↓ sans Alt change de bloc sans rien déplacer.
   await page.keyboard.press("ArrowDown")

@@ -103,5 +103,5 @@ export function phraseExemples(ex: readonly ValeurDExemple[]): string | null {
   const montres = ex.slice(0, 2).map(e => `« ${e.valeur} »`).join(", ")
   const reste = ex.length - 2
   const suite = reste > 0 ? ` et ${reste} autre${reste > 1 ? "s" : ""}` : ""
-  return `Valeur${ex.length > 1 ? "s" : ""} d'exemple du modèle : ${montres}${suite} — à remplacer par ${ex.length > 1 ? "les vôtres" : "la vôtre"}`
+  return `Valeur${ex.length > 1 ? "s" : ""} d'exemple du modèle : ${montres}${suite}, à remplacer par ${ex.length > 1 ? "les vôtres" : "la vôtre"}`
 }

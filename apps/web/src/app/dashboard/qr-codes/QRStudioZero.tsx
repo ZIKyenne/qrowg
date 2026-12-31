@@ -783,7 +783,7 @@ export default function QRStudioZero({ qrCodes: initialQRCodes, userPlan, appUrl
               <div style={{ margin: "10px 0", padding: "12px 14px", borderRadius: 12, background: "var(--danger-bg)", border: "1px solid var(--danger-border)", color: "var(--danger)", fontSize: 13, display: "flex", gap: 8, alignItems: "flex-start" }}>
                 <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>
-                  Ce QR risque de ne pas être lu — {scan.problemes[0]?.message ?? "vérifiez contraste, logo et marge"}
+                  Ce QR risque de ne pas être lu : {scan.problemes[0]?.message ?? "vérifiez contraste, logo et marge"}
                   {reparable
                     ? <> <button type="button" onClick={() => { reparerLisibilite() }} style={{ background: "none", border: "none", color: "var(--danger)", textDecoration: "underline", cursor: "pointer", fontWeight: 700, padding: 0 }}>Corriger automatiquement</button> avant de télécharger.</>
                     : null}

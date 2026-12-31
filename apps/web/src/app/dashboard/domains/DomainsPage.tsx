@@ -383,7 +383,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                               {/* Étape 1: TXT */}
                               <div style={{ marginBottom:16 }}>
                                 <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
-                                  Étape 1 — Vérification : Enregistrement TXT
+                                  Étape 1, vérification : enregistrement TXT
                                 </p>
                                 <div style={{ background:"var(--bg)", border:"1px solid var(--line)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>
@@ -411,7 +411,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                               {/* Étape 2: CNAME/A */}
                               <div style={{ marginBottom:16 }}>
                                 <p style={{ color:MUTED, fontSize: 13, fontWeight:700, margin:"0 0 8px" }}>
-                                  Étape 2 — Pointage : Enregistrement CNAME
+                                  Étape 2, pointage : enregistrement CNAME
                                 </p>
                                 <div style={{ background:"var(--bg)", border:"1px solid var(--line)", borderRadius:8, padding:"12px 14px" }}>
                                   <div style={{ display:"grid", gridTemplateColumns:"60px 1fr 80px 1fr", gap:8, marginBottom:8 }}>

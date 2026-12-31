@@ -153,7 +153,7 @@ export default function DnsChecker({ domain, onVerified }: Props) {
                   {result.allOk
                     ? "Votre domaine est correctement configuré"
                     : result.canVerify
-                      ? "Propriété vérifiée — configurez les autres enregistrements"
+                      ? "Propriété vérifiée : configurez les autres enregistrements"
                       : "Complétez la configuration DNS pour activer votre domaine"
                   }
                 </p>

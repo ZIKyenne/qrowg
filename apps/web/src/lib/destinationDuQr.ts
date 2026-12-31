@@ -96,7 +96,7 @@ export function avisDeDestination(qr: QrDuTableauDeBord, ctx: ContexteDuScan = {
             urgence: circule ? "urgent" : "a_savoir",
             titre: circule ? "Ce QR a déjà été scanné et ne mène à rien" : "Ce QR ne mène à rien pour l'instant",
             detail: circule
-              ? `La page n'est pas publiée : les scans — ${fois(scans)} — sont tombés sur un écran d'erreur. Publiez la page pour que le code imprimé fonctionne.`
+              ? `La page n'est pas publiée : les scans (${fois(scans)}) sont tombés sur un écran d'erreur. Publiez la page pour que le code imprimé fonctionne.`
               : "La page n'est pas publiée. Un client qui scannerait ce code verrait un écran d'erreur : publiez-la avant d'imprimer.",
             geste: "publier",
             verdict,

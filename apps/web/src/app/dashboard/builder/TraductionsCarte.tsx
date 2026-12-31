@@ -58,7 +58,7 @@ export function TraductionsCarte({ block, onChange }: { block: Block; onChange: 
               </span>
             </div>
             <Button type="button" size="sm" variant="secondary" onClick={() => copier(l)}>
-              {copiee === l ? <><Check size={14} /> Demande copiée — collez-la dans ChatGPT ou DeepL</> : <><Copy size={14} /> Copier la demande de traduction</>}
+              {copiee === l ? <><Check size={14} /> Demande copiée : collez-la dans ChatGPT ou DeepL</> : <><Copy size={14} /> Copier la demande de traduction</>}
             </Button>
             <textarea className="ui-textarea" rows={5} aria-label={`Traduction en ${NOM_FR[l].toLowerCase()}`}
               placeholder={"Collez ici la réponse, une ligne par produit :\nSandwich grec ; Greek sandwich ; Grilled meat, salad"}

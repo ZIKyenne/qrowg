@@ -29,7 +29,7 @@ const FAQ = [
   { q: "Le générateur de QR code est-il gratuit ?", a: "Oui. Sans compte, vous créez et téléchargez vos QR codes sans filigrane, en haute résolution. Le compte permet de gérer vos codes et d'en faire des QR dynamiques." },
   // Le nombre vient de plans.ts : la gratuité illimitée (lot v283) porte sur le
   // QR STATIQUE ; le modifiable reste compté, et on le dit.
-  { q: "Y a-t-il une limite au nombre de QR codes ?", a: `Non. Créez-en autant que vous voulez, sans compte et sans payer. Le compte, facultatif et gratuit lui aussi, range vos QR codes au même endroit — toujours sans limite — et ajoute ${PLANS.free.limits.dyn} QR modifiable après impression, avec le suivi des scans.` },
+  { q: "Y a-t-il une limite au nombre de QR codes ?", a: `Non. Créez-en autant que vous voulez, sans compte et sans payer. Le compte, facultatif et gratuit lui aussi, range vos QR codes au même endroit, toujours sans limite — et ajoute ${PLANS.free.limits.dyn} QR modifiable après impression, avec le suivi des scans.` },
   { q: "Le QR code expire-t-il un jour ?", a: "Non. Un QR code statique encode directement son contenu : il fonctionne pour toujours, même sans connexion." },
   { q: "Puis-je modifier le QR code après l'avoir créé ?", a: "Un QR code statique est figé. Pour changer la destination sans réimprimer et suivre les scans, créez un compte et générez un QR code dynamique." },
   { q: "Quels formats puis-je télécharger ?", a: "PNG en haute résolution (1024 px) et SVG vectoriel, pour imprimer des cartes, flyers, menus ou affiches." },
@@ -83,7 +83,7 @@ export default async function GeneratorPage() {
         {/* Hero */}
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 30px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Générateur de QR code gratuit</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>Créez votre QR code en ligne — lien, texte, Wi-Fi, e-mail ou téléphone. Couleurs, logo, aperçu en direct, téléchargement PNG et SVG. Gratuit et illimité, sans compte, sans filigrane.</p>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>Créez votre QR code en ligne pour un lien, un texte, un Wi-Fi, un e-mail ou un téléphone. Couleurs, logo, aperçu en direct, téléchargement PNG et SVG. Gratuit et illimité, sans compte, sans filigrane.</p>
         </section>
 
         {/* L'outil (îlot client) */}

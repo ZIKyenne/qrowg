@@ -38,8 +38,8 @@ describe("valeurs d'exemple", () => {
   })
   it("la phrase cite deux valeurs et compte le reste", () => {
     expect(phraseExemples([{ champ: "a", valeur: "X" }, { champ: "b", valeur: "Y" }, { champ: "c", valeur: "Z" }]))
-      .toBe("Valeurs d'exemple du modèle : « X », « Y » et 1 autre — à remplacer par les vôtres")
-    expect(phraseExemples([{ champ: "a", valeur: "X" }])).toBe("Valeur d'exemple du modèle : « X » — à remplacer par la vôtre")
+      .toBe("Valeurs d'exemple du modèle : « X », « Y » et 1 autre, à remplacer par les vôtres")
+    expect(phraseExemples([{ champ: "a", valeur: "X" }])).toBe("Valeur d'exemple du modèle : « X », à remplacer par la vôtre")
     expect(phraseExemples([])).toBeNull()
   })
 })

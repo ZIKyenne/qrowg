@@ -52,7 +52,7 @@ export default function ConversionFunnelPanel({ steps, conversionRate, hasEngage
           ))}
           {!hasEngagementData && (
             <p style={{ color: MUTED, fontSize: 11, margin: "6px 0 0", lineHeight: 1.5 }}>
-              <Lightbulb size={12} style={{ verticalAlign: "-1px", marginRight: 4 }} />L&apos;étape « engagés » se base sur le défilement — elle se remplit dès vos prochaines visites.
+              <Lightbulb size={12} style={{ verticalAlign: "-1px", marginRight: 4 }} />L&apos;étape « engagés » se base sur le défilement : elle se remplit dès vos prochaines visites.
             </p>
           )}
         </div>

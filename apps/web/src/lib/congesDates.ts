@@ -225,5 +225,5 @@ export function phraseCongesTermines(e: EtatConges): string | null {
   const depuis = e.joursDepuis <= 1 ? "hier" : e.joursDepuis < 31
     ? `depuis ${e.joursDepuis} jours`
     : `depuis le ${jourEnFrancais(e.fin)}`
-  return `Message d'exception terminé ${depuis} — il n'est plus affiché en ligne`
+  return `Message d'exception terminé ${depuis}, il n'est plus affiché en ligne`
 }

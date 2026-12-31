@@ -53,7 +53,7 @@ export function DemoModele({ modeleKey, renduA }: { modeleKey: string; renduA?: 
           <Icone nom={tpl.emoji} taille={15} />{tpl.label}
         </span>
         <span className="demo-mention" style={{ color: "var(--muted)", fontSize: 13 }}>
-          Page de démonstration — les textes et les photos sont des exemples
+          Page de démonstration. Les textes et les photos sont des exemples.
         </span>
         <Link href={creerUrlModele(tpl.key, SECTEUR_PAR_MODELE[tpl.key])} className="demo-utiliser cible-doigt" style={{ marginLeft: "auto" }}>
           Utiliser ce modèle

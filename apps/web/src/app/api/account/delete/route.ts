@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     if (r.annules.length) console.log(`[account/delete] ${r.annules.length} abonnement(s) Stripe annule(s) pour ${uid}`)
   } catch (e) {
     console.error("[account/delete] annulation Stripe impossible :", e instanceof Error ? e.message : e)
-    return NextResponse.json({ error: "Impossible d'annuler votre abonnement pour le moment. Votre compte n'a pas été supprimé — réessayez dans quelques minutes ou contactez le support." }, { status: 502 })
+    return NextResponse.json({ error: "Impossible d'annuler votre abonnement pour le moment. Votre compte n'a pas été supprimé. Réessayez dans quelques minutes ou contactez le support." }, { status: 502 })
   }
 
   // 4. Lever les contraintes qui bloqueraient la suppression du profil :

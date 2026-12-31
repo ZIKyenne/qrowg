@@ -26,8 +26,8 @@ test("Annuler / Rétablir sur le nom de la page, et l'aide qui dit les vrais rac
 
   // Renommer, annuler, rétablir — avec les boutons de la barre.
   await nom.fill("Après")
-  const annuler = page.getByRole("button", { name: "Annuler — Ctrl+Z" })
-  const retablir = page.getByRole("button", { name: "Rétablir — Ctrl+Shift+Z" })
+  const annuler = page.getByRole("button", { name: "Annuler (Ctrl+Z)" })
+  const retablir = page.getByRole("button", { name: "Rétablir (Ctrl+Shift+Z)" })
   await expect(annuler).toBeEnabled()
   await annuler.click()
   await expect(nom).toHaveValue("Avant")

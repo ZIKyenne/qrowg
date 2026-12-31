@@ -85,11 +85,11 @@ export function verdictImpression(px: number, mmVoulus: number): VerdictImpressi
     }
   }
   const dpi = mmVoulus > 0 ? Math.floor(px / (mmVoulus / POUCE_MM)) : 0
-  if (dpi >= DPI_IMPRIMEUR) return { qualite: "imprimeur", phrase: `${dpi} DPI à cette taille — qualité imprimeur.` }
-  if (dpi >= DPI_TIRAGE_RAPIDE) return { qualite: "rapide", phrase: `${dpi} DPI à cette taille — correct pour un tirage rapide ; viser ${DPI_IMPRIMEUR} DPI.` }
+  if (dpi >= DPI_IMPRIMEUR) return { qualite: "imprimeur", phrase: `${dpi} DPI à cette taille, qualité imprimeur.` }
+  if (dpi >= DPI_TIRAGE_RAPIDE) return { qualite: "rapide", phrase: `${dpi} DPI à cette taille : correct pour un tirage rapide, viser ${DPI_IMPRIMEUR} DPI.` }
   return {
     qualite: "insuffisante",
-    phrase: `${dpi} DPI à cette taille — trop faible pour l'impression. Prenez ${pxPour(mmVoulus, DPI_IMPRIMEUR)} px pour ${formatTaille(mmVoulus)}.`,
+    phrase: `${dpi} DPI à cette taille : trop faible pour l'impression. Prenez ${pxPour(mmVoulus, DPI_IMPRIMEUR)} px pour ${formatTaille(mmVoulus)}.`,
   }
 }
 
