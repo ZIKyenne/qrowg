@@ -50,14 +50,14 @@ export default function TailleClient() {
           >
             {SUPPORTS.map(s => (
               <option key={s.cle} value={s.cle} style={{ background: "#101010" }}>
-                {s.nom} — on le scanne à {s.distanceCm} cm
+                {s.nom}
               </option>
             ))}
-            <option value="libre" style={{ background: "#101010" }}>Autre — je donne la distance</option>
+            <option value="libre" style={{ background: "#101010" }}>Autre support (je donne la distance)</option>
           </select>
           {!libre && (
             <p style={{ color: MUT, fontSize: 13, margin: "8px 0 0" }}>
-              {SUPPORTS.find(s => s.cle === supportCle)?.note}
+              {(() => { const s = SUPPORTS.find(x => x.cle === supportCle); return s ? `Scanné à ${s.distanceCm}\u00a0cm. ${s.note}` : null })()}
             </p>
           )}
         </div>
@@ -81,11 +81,11 @@ export default function TailleClient() {
           <label htmlFor="taille-contenu" style={label}>Que contient le code ?</label>
           <select id="taille-contenu" className="ui-select" value={contenuCle} onChange={e => setContenuCle(e.target.value)}>
             {CONTENUS.map(c => (
-              <option key={c.cle} value={c.cle} style={{ background: "#101010" }}>{c.nom} — {c.exemple}</option>
+              <option key={c.cle} value={c.cle} style={{ background: "#101010" }}>{c.nom}</option>
             ))}
           </select>
           <p style={{ color: MUT, fontSize: 13, margin: "8px 0 0" }}>
-            Plus le contenu est long, plus le code a de carrés, et plus il doit être imprimé grand.
+            Exemple : {CONTENUS.find(c => c.cle === contenuCle)?.exemple}. Plus le contenu est long, plus le code a de carrés, et plus il doit être imprimé grand.
           </p>
         </div>
       </div>
