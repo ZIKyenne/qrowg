@@ -73,7 +73,7 @@ const VERT = "var(--success)"
  */
 export function etatLien(qr: (Pick<InstantQr, "dynamic" | "status" | "expires_at"> & Partial<Pick<InstantQr, "paused_reason">>) | null | undefined, maintenant: number = Date.now()): EtatLien {
   if (!qr?.dynamic) {
-    return { badge: "Statique", phrase: "Contenu encodé — n'expire pas", couleur: "var(--success)", expire: false }
+    return { badge: "Statique", phrase: "Contenu encodé, n'expire pas", couleur: "var(--success)", expire: false }
   }
   if (qr.status === "expired") return { badge: "Expiré", phrase: "Expiré", couleur: ROUGE, expire: true }
   if (qr.status === "paused") {

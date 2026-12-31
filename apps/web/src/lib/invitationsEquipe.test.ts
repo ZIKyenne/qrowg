@@ -119,7 +119,7 @@ describe("ce que le propriétaire lit enfin dans sa liste", () => {
     const p = phraseInvitation(invitee(23), MAINTENANT)!
     expect(p).toContain("Expirée depuis 16 jours")
     expect(p, "rien ne dit que le lien est mort").toContain("ne fonctionne plus")
-    expect(phraseInvitation(invitee(7), MAINTENANT)).toBe("Expirée — le lien ne fonctionne plus")
+    expect(phraseInvitation(invitee(7), MAINTENANT)).toBe("Expirée : le lien ne fonctionne plus")
   })
 
   it("se tait quand la date est inconnue plutôt que d'inventer", () => {

@@ -18,7 +18,7 @@
 //
 // Ce que le produit affiche alors au commerçant, dans sa liste de QR :
 //
-//     etatLien → { badge: "En pause", phrase: "En pause — ne redirige plus" }
+//     etatLien → { badge: "En pause", phrase: "En pause, ne redirige plus" }
 //
 // Exactement la même phrase que pour une pause qu'il aurait décidée lui-même.
 // `paused_reason` existe dans le type, vaut « quota », et n'est lu NULLE PART.
@@ -55,12 +55,12 @@ export function etatDePause(raison: string | null | undefined): EtatDePause {
     return {
       badge: "Coupé par la formule",
       phrase: "Votre formule ne couvre plus ce QR : imprimé ou non, il ne mène plus nulle part.",
-      action: "Reprenez une formule qui le couvre pour le rallumer — le code imprimé reste valable.",
+      action: "Reprenez une formule qui le couvre pour le rallumer : le code imprimé reste valable.",
     }
   }
   return {
     badge: "En pause",
-    phrase: "En pause — ne redirige plus",
+    phrase: "En pause, ne redirige plus",
     action: null,
   }
 }

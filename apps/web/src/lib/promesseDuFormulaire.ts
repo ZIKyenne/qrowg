@@ -73,7 +73,7 @@ export function confirmationDuFormulaire(resultat: ResultatEnvoi, opts?: { nomCo
     default:
       return {
         titre: "L'envoi n'a pas abouti.",
-        detail: "Réessayez dans un instant — ou appelez directement le commerce.",
+        detail: "Réessayez dans un instant, ou appelez directement le commerce.",
         ton: "erreur",
       }
   }

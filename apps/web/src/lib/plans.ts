@@ -223,7 +223,7 @@ const PLANS_ECRITS: Record<PlanId, Plan> = {
             dynStatsDetaillees: true, dynDomaineMarque: true, dynSecuriteLien: true, dynEnMasse: false, apiAppelsMois: 1000 },
     features: ["10 QR de page actifs", "QR vers un lien illimités, dont 20 modifiables après impression", "Sans mention QRowg", "Votre nom de domaine", "Statistiques des QR, export et rapports", "QR personnalisé : couleurs, formes, logo"],
     perks: [
-      { text: "10 QR de page actifs — de quoi couvrir un commerce entier", included: true, preuve: "limits.pages", groupe: "Pages" },
+      { text: "10 QR de page actifs, de quoi couvrir un commerce entier", included: true, preuve: "limits.pages", groupe: "Pages" },
       { text: "Vues illimitées", included: true, preuve: "limits.views", groupe: "Pages" },
       { text: "Hébergement inclus", included: true, preuve: "produit:app/[slug]/page.tsx", groupe: "Pages" },
       { text: "QR vers un lien illimités", included: true, preuve: "limits.qr", groupe: "QR codes" },

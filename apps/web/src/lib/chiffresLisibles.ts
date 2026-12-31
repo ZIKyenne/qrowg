@@ -168,7 +168,7 @@ export function evolution(courant: unknown, precedent: unknown): Evolution {
 /** Le même fait, en une phrase — pour les e-mails, qui n'ont pas de flèche. */
 export function phraseEvolution(courant: unknown, precedent: unknown, quoi: string): string {
   const e = evolution(courant, precedent)
-  if (e.sens === "nouveau") return `${compte(courant, quoi)} — une première.`
+  if (e.sens === "nouveau") return `${compte(courant, quoi)}, une première.`
   if (e.sens === "stable") return `${compte(courant, quoi)}, comme la semaine dernière.`
   return `${compte(courant, quoi)} (${e.texte} par rapport à la semaine dernière).`
 }

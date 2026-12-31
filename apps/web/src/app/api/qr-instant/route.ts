@@ -200,7 +200,7 @@ export async function PATCH(req: NextRequest) {
       if (link.status === "expired") {
         const lim = dynLimit(prof?.plan)
         if (link.dynamic && lim !== null && (await countDynamicQrs(supabase, user.id)) >= lim) {
-          return NextResponse.json({ error: "Quota de QR modifiables atteint — mettez-en un autre en pause d'abord." }, { status: 403 })
+          return NextResponse.json({ error: "Quota de QR modifiables atteint : mettez-en un autre en pause d'abord." }, { status: 403 })
         }
         patch.status = "active"
       }
@@ -214,7 +214,7 @@ export async function PATCH(req: NextRequest) {
       if (link.dynamic && link.status !== "active") {
         const lim = dynLimit(prof?.plan)
         if (lim !== null && (await countDynamicQrs(supabase, user.id)) >= lim) {
-          return NextResponse.json({ error: "Quota de QR modifiables atteint — mettez-en un autre en pause d'abord." }, { status: 403 })
+          return NextResponse.json({ error: "Quota de QR modifiables atteint : mettez-en un autre en pause d'abord." }, { status: 403 })
         }
       }
       patch.status = "active"; patch.paused_reason = null

@@ -35,13 +35,13 @@ describe("les promesses fausses relevées le 4 septembre ne reviennent pas", () 
   })
   it("l'accueil lit le plan gratuit dans plans.ts, pas dans une phrase figée", () => {
     expect(accueil).toContain("${PLANS_DEF.free.limits.pages} page")
-    expect(accueil).toContain("sans limite de durée — dont ${PLANS_DEF.free.limits.dyn} modifiable")
+    expect(accueil).toContain("sans limite de durée, dont ${PLANS_DEF.free.limits.dyn} modifiable")
   })
   it("Contact ne connaît plus « Free », « 200 vues/mois » ni « 2 QR dynamiques/mois »", () => {
     expect(contact).not.toMatch(/plan Free/)
     expect(contact).not.toMatch(/vues\/mois/)
     expect(contact).not.toMatch(/dynamiques\/mois/)
-    expect(contact).toContain("sans limite de durée — dont ${PLANS.free.limits.dyn} modifiable")
+    expect(contact).toContain("sans limite de durée, dont ${PLANS.free.limits.dyn} modifiable")
     // `null` interpolé s'afficherait « null QR codes » : la limite ne s'imprime plus.
     expect(contact).not.toContain("limits.qr}")
   })

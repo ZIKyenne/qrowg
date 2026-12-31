@@ -443,7 +443,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     blocks: [
       { type: "profile", content: { name: "Digital Academy", tagline: "Formations pratiques pour entrepreneurs", badge: "" } },
       { type: "stats_block", content: { s1_icon: "", s1_value: "", s1_label: "Élèves formés", s2_icon: "", s2_value: "", s2_label: "Note moyenne", s3_icon: "", s3_value: "", s3_label: "Heures de contenu" } },
-      { type: "announcement", content: { type: "Promo", title: "Formation bestseller à -50%", message: "47€ au lieu de 97€ — offre limitée.", style: "Détaillé" } },
+      { type: "announcement", content: { type: "Promo", title: "Formation bestseller à -50%", message: "47 € au lieu de 97 €, offre limitée.", style: "Détaillé" } },
       { type: "process_steps", content: { title: "Le programme", s1_icon: "", s1_title: "Fondations", s1_desc: "Les bases solides", s2_icon: "", s2_title: "Pratique", s2_desc: "Exercices guidés", s3_icon: "", s3_title: "Passage à l'action", s3_desc: "Votre projet réel" } },
       { type: "faq", content: { title: "Questions fréquentes", search: "Non", q1: "L'accès est-il à vie ?", a1: "Oui, accès illimité + mises à jour.", q2: "Y a-t-il un certificat ?", a2: "Oui, à la fin de la formation.", q3: "Puis-je payer en plusieurs fois ?", a3: "Oui, 3× sans frais." } },
       { type: "cta_button", content: { label: "Accéder à la formation", url: "#", style: "gold", icon: "", full_width: "yes" } },
@@ -493,7 +493,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Arrivée autonome, règles, tri des déchets, adresses du quartier",
     theme: T.calm,
     blocks: [
-      { type: "profile", content: { name: "Appartement Vue Mer", tagline: "Votre livret d'accueil — bon séjour !", badge: "" } },
+      { type: "profile", content: { name: "Appartement Vue Mer", tagline: "Votre livret d'accueil. Bon séjour !", badge: "" } },
       { type: "infos_sejour", content: { title: "Arrivée et départ", arrivee: "À partir de 15 h", depart: "Avant 11 h",
         acces: "Arrivée autonome : boîte à codes à droite de l'interphone, 3e étage, porte de gauche.", code_label: "Code de la boîte", code: "",
         regles: "Pas de fête ni d'invités supplémentaires\nNon-fumeur\nTri : jaune pour les emballages, vert pour le verre", avant_depart: "Laisser la vaisselle propre\nDescendre les poubelles\nFermer les fenêtres et la porte à clé" } },
@@ -511,7 +511,7 @@ const PAGE_TEMPLATES_ECRITS: PageTemplate[] = [
     desc: "Horaires, petit-déjeuner, équipements, quartier, réception",
     theme: T.navy,
     blocks: [
-      { type: "profile", content: { name: "Hôtel du Parc", tagline: "Bienvenue — tout pour votre séjour, depuis votre chambre", badge: "" } },
+      { type: "profile", content: { name: "Hôtel du Parc", tagline: "Bienvenue : tout pour votre séjour, depuis votre chambre", badge: "" } },
       { type: "infos_sejour", content: { title: "Votre séjour", arrivee: "À partir de 15 h", depart: "Avant 11 h",
         acces: "La réception est ouverte 24 h/24. Petit-déjeuner servi de 7 h à 10 h 30 au rez-de-chaussée.",
         regles: "Silence dans les couloirs après 22 h\nÉtablissement non-fumeur", avant_depart: "Déposer la carte de chambre à la réception" } },

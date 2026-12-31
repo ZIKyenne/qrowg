@@ -10,7 +10,7 @@
 // voit cinq s'éteindre — cinq supports collés sur des tables et distribués en
 // flyers. Et ce que sa liste de QR affichait alors :
 //
-//     etatLien → { badge: "En pause", phrase: "En pause — ne redirige plus" }
+//     etatLien → { badge: "En pause", phrase: "En pause, ne redirige plus" }
 //
 // La même phrase que pour une pause qu'il aurait décidée. `paused_reason`
 // existait, valait « quota », et n'était lu nulle part.
@@ -72,7 +72,7 @@ describe("la liste de QR ne confond plus les deux pauses", () => {
   it("une pause voulue reste sobre", () => {
     const e = etatLien({ dynamic: true, status: "paused", expires_at: null, paused_reason: PAUSE_MANUELLE })
     expect(e.badge).toBe("En pause")
-    expect(e.phrase).toBe("En pause — ne redirige plus")
+    expect(e.phrase).toBe("En pause, ne redirige plus")
     expect(e.action).toBeUndefined()
   })
 

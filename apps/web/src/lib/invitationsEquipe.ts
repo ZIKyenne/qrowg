@@ -131,8 +131,8 @@ export function phraseInvitation(inv: InvitationEquipe | null | undefined, maint
   if (reste <= 0) {
     const d = jours(-reste)
     return d < 1
-      ? "Expirée — le lien ne fonctionne plus"
-      : `Expirée depuis ${d} jour${d > 1 ? "s" : ""} — le lien ne fonctionne plus`
+      ? "Expirée : le lien ne fonctionne plus"
+      : `Expirée depuis ${d} jour${d > 1 ? "s" : ""} : le lien ne fonctionne plus`
   }
   if (reste < MS_JOUR) return "Expire dans moins de 24 heures"
   const d = jours(reste)
@@ -188,6 +188,6 @@ export function mentionDelaiEmail(expiresAt: string | Date | null | undefined, m
   const reste = exp.getTime() - maintenant.getTime()
   const d = reste > 0 ? Math.max(1, Math.round(reste / MS_JOUR)) : 0
   return d > 0
-    ? `Ce lien expire le ${enFrancais(exp)} — dans ${d} jour${d > 1 ? "s" : ""}. Passé ce délai, demandez une nouvelle invitation.`
+    ? `Ce lien expire le ${enFrancais(exp)}, dans ${d} jour${d > 1 ? "s" : ""}. Passé ce délai, demandez une nouvelle invitation.`
     : `Ce lien expire le ${enFrancais(exp)}. Passé ce délai, demandez une nouvelle invitation.`
 }

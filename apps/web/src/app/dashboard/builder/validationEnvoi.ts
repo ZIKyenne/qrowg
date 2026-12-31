@@ -59,8 +59,8 @@ export function messageEnvoi(raison: RaisonEnvoi, quoi: "photo" | "fichier", nom
   const n = nom ? `« ${nom} »` : (quoi === "photo" ? "Cette image" : "Ce fichier")
   switch (raison) {
     case "no_account": return quoi === "photo"
-      ? "Créez un compte (gratuit) pour ajouter vos propres photos — votre page est gardée."
-      : "Créez un compte (gratuit) pour joindre vos fichiers — votre page est gardée."
+      ? "Créez un compte (gratuit) pour ajouter vos propres photos. Votre page est gardée."
+      : "Créez un compte (gratuit) pour joindre vos fichiers. Votre page est gardée."
     case "type": return quoi === "photo"
       ? `${n} n'est pas une image acceptée (JPG, PNG, WEBP, GIF, AVIF).`
       : `${n} n'est pas un format accepté (PDF, Word, PowerPoint, Excel, CSV).`

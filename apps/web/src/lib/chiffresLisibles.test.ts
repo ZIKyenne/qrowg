@@ -146,7 +146,7 @@ describe("le cas du relevé : « +0 % » et « -100 % »", () => {
 
   it("la phrase des e-mails dit la même chose, sans flèche", () => {
     expect(phraseEvolution(1002, 1000, "vue")).toBe(`${nombreFr(1002)} vues (${pc("+0,2")} par rapport à la semaine dernière).`)
-    expect(phraseEvolution(12, 0, "vue")).toBe("12 vues — une première.")
+    expect(phraseEvolution(12, 0, "vue")).toBe("12 vues, une première.")
     expect(phraseEvolution(40, 40, "vue")).toBe("40 vues, comme la semaine dernière.")
   })
 })

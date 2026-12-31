@@ -90,8 +90,8 @@ async function checkTxt(domain: string, expected: string): Promise<DnsCheck> {
     return {
       id: "txt", label: "Vérification propriété",
       status: "pending",
-      message: isNxDomain ? "Domaine introuvable — vérifiez l'orthographe" : "Impossible de résoudre le domaine",
-      detail: e.message?.includes("timeout") ? "Délai DNS dépassé — réessayez dans quelques instants" : e.message,
+      message: isNxDomain ? "Domaine introuvable : vérifiez l'orthographe" : "Impossible de résoudre le domaine",
+      detail: e.message?.includes("timeout") ? "Délai DNS dépassé, réessayez dans quelques instants" : e.message,
     }
   }
 }

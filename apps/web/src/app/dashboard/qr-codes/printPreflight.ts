@@ -130,25 +130,25 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
     checks.push({
       id: "contrast", label: "Contraste QR / fond", status: s, weight: 26,
       detail: s === "na" ? "Impossible à mesurer."
-        : s === "ok" ? "Excellent — contraste largement suffisant."
-        : s === "warn" ? `Un peu faible (${r?.toFixed(1)}:1) — assombrir les modules ou éclaircir le fond.`
-        : `Insuffisant (${r?.toFixed(1)}:1) — le QR risque de ne pas être lu.`,
+        : s === "ok" ? "Excellent : contraste largement suffisant."
+        : s === "warn" ? `Un peu faible (${r?.toFixed(1)}:1) : assombrir les modules ou éclaircir le fond.`
+        : `Insuffisant (${r?.toFixed(1)}:1) : le QR risque de ne pas être lu.`,
     })
   }
 
   // 2) Taille physique du QR (impression) — sans objet en format écran.
   {
     if (screen) {
-      checks.push({ id: "qrsize", label: "Taille du QR", status: "na", weight: 0, detail: "Format écran — pas d'impression physique." })
+      checks.push({ id: "qrsize", label: "Taille du QR", status: "na", weight: 0, detail: "Format écran, pas d'impression physique." })
     } else {
       const s = grade3(m.qrSizeMm, 25, 15)   // ≥2,5 cm idéal ; 1,5–2,5 limite ; <1,5 trop petit
       const d = scanDistanceM(m.qrSizeMm)
       checks.push({
         id: "qrsize", label: "Taille du QR", status: s, weight: 24,
         detail: s === "na" ? "Taille inconnue."
-          : s === "ok" ? `${((m.qrSizeMm as number) / 10).toFixed(1)} cm — lisible jusqu'à ~${d} m.`
-          : s === "warn" ? `${(m.qrSizeMm! / 10).toFixed(1)} cm — un peu petit ; viser ≥ 2,5 cm.`
-          : `${(m.qrSizeMm! / 10).toFixed(1)} cm — trop petit pour un scan fiable (viser ≥ 2,5 cm).`,
+          : s === "ok" ? `${((m.qrSizeMm as number) / 10).toFixed(1)} cm, lisible jusqu'à ~${d} m.`
+          : s === "warn" ? `${(m.qrSizeMm! / 10).toFixed(1)} cm : un peu petit, viser ≥ 2,5 cm.`
+          : `${(m.qrSizeMm! / 10).toFixed(1)} cm : trop petit pour un scan fiable (viser ≥ 2,5 cm).`,
       })
     }
   }
@@ -168,8 +168,8 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
       id: "quiet", label: "Zone silencieuse", status: s, weight: 16,
       detail: s === "na" ? "Non mesurée."
         : s === "ok" ? "Marge suffisante autour du QR."
-        : s === "warn" ? `Marge un peu juste — laisser ≥ ${exige.toFixed(1)} mm de vide autour du QR (quatre modules).`
-        : `Trop d'éléments collés au QR — laisser ≥ ${exige.toFixed(1)} mm de vide autour (quatre modules).`,
+        : s === "warn" ? `Marge un peu juste : laisser ≥ ${exige.toFixed(1)} mm de vide autour du QR (quatre modules).`
+        : `Trop d'éléments collés au QR : laisser ≥ ${exige.toFixed(1)} mm de vide autour (quatre modules).`,
     })
   }
 
@@ -186,24 +186,24 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
       id: "logo", label: "Taille du logo", status: s, weight: 14,
       detail: s === "na" ? "Non mesurée."
         : (p ?? 0) <= 0 ? "Aucun logo au centre."
-        : s === "ok" ? `Logo à ${Math.round(p!)} % — bien dimensionné.`
-        : s === "warn" ? `Logo à ${Math.round(p!)} % — proche de la limite (≤ 28 %).`
-        : `Logo à ${Math.round(p!)} % — trop grand, risque de non-lecture (≤ 25 % conseillé).`,
+        : s === "ok" ? `Logo à ${Math.round(p!)} %, bien dimensionné.`
+        : s === "warn" ? `Logo à ${Math.round(p!)} % : proche de la limite (≤ 28 %).`
+        : `Logo à ${Math.round(p!)} % : trop grand, risque de non-lecture (≤ 25 % conseillé).`,
     })
   }
 
   // 5) Résolution d'export — sans objet en format écran.
   {
     if (screen) {
-      checks.push({ id: "dpi", label: "Résolution", status: "na", weight: 0, detail: "Format écran — la résolution d'impression ne s'applique pas." })
+      checks.push({ id: "dpi", label: "Résolution", status: "na", weight: 0, detail: "Format écran : la résolution d'impression ne s'applique pas." })
     } else {
       const s = grade3(m.dpi, 300, 150)
       checks.push({
         id: "dpi", label: "Résolution", status: s, weight: 12,
         detail: s === "na" ? "Inconnue."
-          : s === "ok" ? `${m.dpi} DPI — qualité imprimeur.`
-          : s === "warn" ? `${m.dpi} DPI — correct pour un tirage rapide ; viser 300 DPI.`
-          : `${m.dpi} DPI — trop faible pour l'impression (viser 300 DPI).`,
+          : s === "ok" ? `${m.dpi} DPI, qualité imprimeur.`
+          : s === "warn" ? `${m.dpi} DPI : correct pour un tirage rapide, viser 300 DPI.`
+          : `${m.dpi} DPI : trop faible pour l'impression (viser 300 DPI).`,
       })
     }
   }
@@ -211,15 +211,15 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
   // 6) Marges de sécurité (éléments trop près du bord = risque de rognage).
   {
     if (screen) {
-      checks.push({ id: "margin", label: "Marges de sécurité", status: "na", weight: 0, detail: "Format écran — pas de rognage." })
+      checks.push({ id: "margin", label: "Marges de sécurité", status: "na", weight: 0, detail: "Format écran, pas de rognage." })
     } else {
       const s = grade3(m.edgeMarginMm, 3, 1)
       checks.push({
         id: "margin", label: "Marges de sécurité", status: s, weight: 8,
         detail: s === "na" ? "Non mesurées."
           : s === "ok" ? "Éléments à l'écart des bords."
-          : s === "warn" ? "Un élément est proche du bord — risque de rognage."
-          : "Élément au ras du bord — le rentrer dans la marge de sécurité.",
+          : s === "warn" ? "Un élément est proche du bord : risque de rognage."
+          : "Élément au ras du bord : le rentrer dans la marge de sécurité.",
       })
     }
   }
@@ -233,7 +233,7 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
       id: "cmyk", label: "Couleurs imprimables (CMYK)", status: s, weight: 0,
       detail: s === "na" ? "Non évaluées."
         : n === 0 ? "Couleurs compatibles avec l'impression."
-        : `${n} couleur(s) très vive(s) risquent de virer en CMYK — prévoyez une épreuve imprimeur.`,
+        : `${n} couleur(s) très vive(s) risquent de virer en CMYK : prévoyez une épreuve imprimeur.`,
     })
   }
 
@@ -249,7 +249,7 @@ export function printPreflight(m: PreflightMetrics): PreflightResult {
   const grade =
     totalWeight === 0 ? "En attente de mesure"
     : score >= 90 ? "Prêt pour l'imprimeur"
-    : score >= 75 ? "Bon — quelques réglages possibles"
+    : score >= 75 ? "Bon, quelques réglages possibles"
     : score >= 55 ? "À améliorer avant impression"
     : "Risque à l'impression"
 

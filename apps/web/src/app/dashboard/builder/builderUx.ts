@@ -38,7 +38,7 @@ export interface SaveStatus {
 export function resolveSaveStatus(f: SaveStatusFlags): SaveStatus {
   if (f.saveError) {
     const msg = f.errorMessage && f.errorMessage.trim() ? f.errorMessage.trim() : "Échec de l'enregistrement"
-    return { kind: "error", label: `${msg} — Réessayer`, shortLabel: "Réessayer", tone: "danger", actionable: true }
+    return { kind: "error", label: `${msg} · Réessayer`, shortLabel: "Réessayer", tone: "danger", actionable: true }
   }
   if (f.saving) {
     return { kind: "saving", label: "Enregistrement…", shortLabel: "Enregistrement…", tone: "neutral", actionable: false }

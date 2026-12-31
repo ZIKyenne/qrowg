@@ -78,8 +78,8 @@ export function consequencesDeSuppression(c: CeQuiDisparait): string[] {
 export function phraseCodesImprimes(nbSupports: number): string | null {
   if (nbSupports <= 0) return null
   return nbSupports === 1
-    ? "Ce code est peut-être déjà collé ou distribué : il cessera de fonctionner définitivement. Un nouveau QR porterait un autre code — il faudrait réimprimer le support."
-    : "Ces codes sont peut-être déjà collés ou distribués : ils cesseront de fonctionner définitivement. De nouveaux QR porteraient d'autres codes — il faudrait réimprimer les supports."
+    ? "Ce code est peut-être déjà collé ou distribué : il cessera de fonctionner définitivement. Un nouveau QR porterait un autre code : il faudrait réimprimer le support."
+    : "Ces codes sont peut-être déjà collés ou distribués : ils cesseront de fonctionner définitivement. De nouveaux QR porteraient d'autres codes : il faudrait réimprimer les supports."
 }
 
 /**

@@ -57,7 +57,7 @@ export const DIMENSIONS_MESUREES: readonly Dimension[] = [
   { cle: "os", nom: "Système", desc: "iOS, Android, Windows…", quand: "scan seulement" },
   { cle: "browser", nom: "Navigateur", desc: "Safari, Chrome, Firefox…", quand: "scan seulement" },
   { cle: "utm", nom: "Campagne", desc: "les paramètres de campagne présents dans le lien scanné", quand: "scan seulement" },
-  { cle: "ip_hash", nom: "Empreinte d’appareil", desc: "une empreinte salée de l’adresse et du navigateur, pour estimer les visiteurs uniques — elle ne redonne pas l’adresse, mais elle distingue un appareil", quand: "scan seulement" },
+  { cle: "ip_hash", nom: "Empreinte d’appareil", desc: "une empreinte salée de l’adresse et du navigateur, pour estimer les visiteurs uniques. Elle ne redonne pas l’adresse, mais elle distingue un appareil", quand: "scan seulement" },
 ] as const
 
 /**

@@ -133,7 +133,7 @@ export function publishSummary(blocks: Block[], isEmpty: (b: Block) => boolean):
   const hiddenEmpty = blocks.filter(b => b.visible && isEmpty(b)).length
   const warnings: string[] = []
   if (blocks.length === 0) warnings.push("La page ne contient aucun bloc.")
-  if (hiddenEmpty > 0) warnings.push(`${hiddenEmpty} bloc${hiddenEmpty > 1 ? "s" : ""} vide${hiddenEmpty > 1 ? "s" : ""} — invisible${hiddenEmpty > 1 ? "s" : ""} en ligne.`)
+  if (hiddenEmpty > 0) warnings.push(`${hiddenEmpty} bloc${hiddenEmpty > 1 ? "s" : ""} vide${hiddenEmpty > 1 ? "s" : ""}, invisible${hiddenEmpty > 1 ? "s" : ""} en ligne.`)
   // Les valeurs d'exemple du modèle (accroche, plats, prix). L'ordinateur les
   // signalait (AlertesPublication) ; sur téléphone, la feuille Publier se taisait
   // — « Cocktails d'auteur · Paris » partait en ligne (parcours du 17 nov.).

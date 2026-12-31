@@ -214,7 +214,7 @@ export const MESSAGES: Record<Jalon, Message> = {
   1: {
     objet: "Demain, vos clients ne verront plus votre page",
     titre: "Demain, vos clients ne verront plus votre page",
-    corps: "C'est le dernier jour de votre essai. Dès demain, le QR code que vous avez imprimé et collé mène à un écran d'attente — pas à votre page.",
+    corps: "C'est le dernier jour de votre essai. Dès demain, le QR code que vous avez imprimé et collé mène à un écran d'attente, pas à votre page.",
     bouton: "Garder ma page en ligne →",
   },
 }

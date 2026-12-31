@@ -81,7 +81,7 @@ const SUBJECTS = [
 const FAQ = [
   {
     q: "Puis-je utiliser QRowg gratuitement ?",
-    a: `Oui. Sans payer, vous mettez ${PLANS.free.limits.pages} page en ligne pendant ${DUREE_ESSAI_JOURS} jours à partir de sa première publication, avec des vues illimitées ; ensuite la page se met en pause jusqu'au choix d'une formule. Les QR vers un lien restent gratuits sans limite de durée — dont ${PLANS.free.limits.dyn} modifiable après impression — et aucune carte bancaire n'est demandée.`,
+    a: `Oui. Sans payer, vous mettez ${PLANS.free.limits.pages} page en ligne pendant ${DUREE_ESSAI_JOURS} jours à partir de sa première publication, avec des vues illimitées ; ensuite la page se met en pause jusqu'au choix d'une formule. Les QR vers un lien restent gratuits sans limite de durée, dont ${PLANS.free.limits.dyn} modifiable après impression — et aucune carte bancaire n'est demandée.`,
   },
   {
     q: "Puis-je connecter mon propre domaine ?",

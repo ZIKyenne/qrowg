@@ -136,7 +136,7 @@ export type Longueur = { ton: "conseil" | "contrainte"; phrase: string } | null
 export function jugerLaLongueur(longueur: number, max?: number): Longueur {
   if (longueur <= 0) return null
   if (max && max > 0) {
-    if (longueur > max) return { ton: "contrainte", phrase: "Trop long — le texte sera coupé sur mobile" }
+    if (longueur > max) return { ton: "contrainte", phrase: "Trop long : le texte sera coupé sur mobile" }
     // 15 % du conseillé, sans plancher : c'est le champ qui dit ce qui est court
     // chez lui, pas un nombre absolu venu d'ailleurs.
     return longueur < Math.round(max * 0.15) ? { ton: "conseil", phrase: "Vous pouvez en dire un peu plus" } : null
