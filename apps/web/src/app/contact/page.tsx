@@ -85,7 +85,7 @@ const FAQ = [
   },
   {
     q: "Puis-je connecter mon propre domaine ?",
-    a: `Oui, dès la formule ${PLANS.pro.label} : votre domaine ou sous-domaine (carte.votresite.fr) mène directement à votre page, en quelques clics.`,
+    a: `Oui, dès la formule ${PLANS.pro.label} : votre domaine ou sous-domaine (carte.votresite.fr) mène directement à votre page. Il suffit d'ajouter un enregistrement chez le fournisseur de votre nom de domaine ; l'écran Domaines vous dit lequel.`,
   },
   {
     q: "Puis-je modifier ma page après avoir imprimé le QR code ?",

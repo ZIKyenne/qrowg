@@ -34,6 +34,11 @@ describe("l'offre ne promet que ce qu'elle apporte", () => {
     expect(a).toContain("5 places d'équipe")
     expect(a.join(" · ")).not.toContain("atelier d'impression")   // déjà dans Pro
   })
+  it("la rédaction assistée n'est pas promise tant que la génération par IA est éteinte", () => {
+    // Sans NEXT_PUBLIC_GENERATION_IA=1 (le cas en production au 31 déc.), aucun plan ne la cite.
+    for (const p of ["starter", "pro", "business"] as const)
+      if (PLANS[p]) expect(avantagesEnPlus("free", p).join(" · "), p).not.toMatch(/rédaction assistée/)
+  })
 })
 
 describe("l'offre attend d'avoir une raison", () => {

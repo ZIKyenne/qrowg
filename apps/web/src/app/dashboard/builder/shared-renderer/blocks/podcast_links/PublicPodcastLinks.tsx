@@ -22,7 +22,7 @@ export function PublicPodcastLinks({ content, ctx }: PublicAdapterProps) {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
         {platforms.map((p, i) => (
-          <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" onClick={() => { try { trackClick(p.trackTarget) } catch {} }} style={{ display: "flex", alignItems: "center", gap: 11, background: `${p.color}12`, border: `1px solid ${p.color}25`, borderRadius: 10, padding: "11px 13px", textDecoration: "none" }}>
+          <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" onClick={() => { try { trackClick(p.trackTarget) } catch {} }} style={{ display: "flex", alignItems: "center", gap: 11, background: `${p.color}12`, border: `1px solid ${p.color}25`, borderRadius: 10, padding: "11px 13px", minHeight: 44, boxSizing: "border-box", textDecoration: "none" }}>
             <span aria-hidden style={{ width: 10, height: 10, borderRadius: 99, background: p.color, flexShrink: 0 }} />
             <span style={{ color: TEXT, fontSize: 13, fontWeight: 600, flex: 1, fontFamily: FONT_B }}>{p.label}</span>
             <ExternalLink size={12} color={p.color} />

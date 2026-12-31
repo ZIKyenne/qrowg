@@ -20,6 +20,7 @@
 //
 // Deux règles, tenues ici. Module PUR, testable seul.
 
+import { GENERATION_IA_ACTIVE } from "@/lib/generationIa"
 import { PLANS, type PlanId } from "@/lib/plans"
 
 /**
@@ -96,7 +97,9 @@ export function avantagesEnPlus(de: PlanId, vers: PlanId): string[] {
     ["qrStudioAdvanced", "QR personnalisés"],
     ["dynStatsDetaillees", "statistiques détaillées"],
     ["dynDomaineMarque", "lien court à votre marque"],
-    ["ai", "rédaction assistée"],
+    // 31 déc. : promise dans l'e-mail d'abonnement et sur l'accueil alors que la génération
+    // par IA est éteinte. On ne cite que ce qui marche le jour de la lecture.
+    ...(GENERATION_IA_ACTIVE ? [["ai", "rédaction assistée"] as [keyof typeof a.caps, string]] : []),
     ["pageIntro", "animation d'entrée"],
   ]
   for (const [cle, libelle] of CAPS) {

@@ -78,7 +78,7 @@ export async function envoyerAccuseReception(lead: AccuseInput): Promise<AccuseR
     preheader: "Nous avons bien reçu votre demande.",
     brandName: sender,
     content,
-    footer: `Propulsé par <a href="https://qrowg.com" style="color:#8A8478;text-decoration:underline;">QRowg</a>`,
+    footer: `Créé avec <a href="https://qrowg.com" style="color:#8A8478;text-decoration:underline;">QRowg</a>`,
   })
 
   const { error } = await new Resend(apiKey).emails.send({
