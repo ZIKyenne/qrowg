@@ -74,7 +74,7 @@ export default function TaillePage() {
           {/* Réponse directe en tête de page : c'est ce paragraphe qu'un moteur ou
               un assistant reprendra pour répondre à la question. */}
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 660 }}>
-            {typoFr("Le côté d'un QR code fait environ un dixième de la distance à laquelle on le scanne : 3 cm pour un menu lu à 30 cm, 30 cm pour une affiche lue à 3 m. Mais si le code contient beaucoup de texte, il faut le monter davantage — sinon ses carrés deviennent trop petits pour l'impression. Le calculateur ci-dessous tient compte des deux.")}
+            {typoFr("Le côté d'un QR code fait environ un dixième de la distance à laquelle on le scanne : 3 cm pour un menu lu à 30 cm, 30 cm pour une affiche lue à 3 m. Mais si le code contient beaucoup de texte, il faut le monter davantage, sinon ses carrés deviennent trop petits pour l'impression. Le calculateur ci-dessous tient compte des deux.")}
           </p>
         </section>
 

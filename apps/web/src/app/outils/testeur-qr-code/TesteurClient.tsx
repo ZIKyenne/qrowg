@@ -122,7 +122,7 @@ export default function TesteurClient() {
           {analyse ? "Analyse en cours…" : "Déposez l'image de votre QR code"}
         </p>
         <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>
-          PNG, JPG ou WEBP — ou cliquez pour choisir un fichier.<br />
+          PNG, JPG ou WEBP, ou cliquez pour choisir un fichier.<br />
           {typoFr("L'image reste sur votre appareil : rien n'est envoyé sur Internet.")}
         </p>
         <input

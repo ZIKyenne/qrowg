@@ -125,7 +125,7 @@ export default function TesteurPage() {
         <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)" }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>Un code qu&apos;on peut corriger après impression</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "14px auto 0", maxWidth: 620, textAlign: "center" }}>
-            {typoFr("La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez — un menu qui change, une offre qui se termine, un numéro qui bouge.")}
+            {typoFr("La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez : un menu qui change, une offre qui se termine, un numéro qui bouge.")}
           </p>
           <div style={{ textAlign: "center", marginTop: 22 }}>
             <ButtonLink href={creerUrl(undefined, "testeur")} rightIcon={<ArrowRight size={16} aria-hidden />}>Composer ma page</ButtonLink>
