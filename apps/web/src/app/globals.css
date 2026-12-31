@@ -521,9 +521,12 @@ summary {
   align-items: center;
 }
 /* v837 (audit UX du Studio) : en flex, le <summary> perd son triangle ; les sections repliées ne se
-   reconnaissaient plus comme dépliables. Un chevron doré, qui pivote à l'ouverture. */
-.studio-pli::before { content: "▸"; display: inline-block; margin-right: 8px; color: var(--gold, #C9A84C); transition: transform .15s ease; }
-details[open] > .studio-pli::before { transform: rotate(90deg); }
+   reconnaissaient plus comme dépliables. Un chevron qui pivote à l'ouverture — 31 déc. : DESSINÉ au trait
+   et atténué (c'était un « ▸ » doré tapé : glyphe, et or décoratif). */
+.studio-pli { list-style: none; }
+.studio-pli::-webkit-details-marker { display: none; }
+.studio-pli::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; margin: 0 12px 0 2px; border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted); transform: rotate(-45deg); transition: transform .15s ease; }
+details[open] > .studio-pli::before { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .studio-pli::before { transition: none; } }
 
 /* Keyframes canoniques (remplaceront progressivement spin ×28, fadeUp ×8, …). */

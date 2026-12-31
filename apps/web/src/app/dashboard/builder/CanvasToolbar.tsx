@@ -3,7 +3,7 @@
 // A11y : boutons nommés, aria-pressed, valeur de zoom annoncée (aria-live).
 
 import { IconeDeBloc } from "@/components/ui/IconeDeBloc"
-import { Eye, Maximize2, Minimize2, RotateCw } from "lucide-react"
+import { Eye, LocateFixed, Maximize2, Minimize2, RotateCw } from "lucide-react"
 import type { CanvasDevice, CanvasOrientation, CanvasMode } from "./builderCanvas"
 import { DEVICE_LABEL, zoomPercent } from "./builderCanvas"
 import { BUILDER_UI } from "./builderUi"
@@ -85,7 +85,7 @@ export function CanvasToolbar(p: CanvasToolbarProps) {
       )}
 
       <button type="button" data-testid="center" aria-label="Recentrer le canvas" title="Centrer" onClick={p.onCenter} style={ctrl(p.mobile)}>
-        <span aria-hidden="true">◎</span>
+        <LocateFixed size={16} aria-hidden />
       </button>
 
       <button type="button" data-testid="preview-toggle" aria-pressed={p.mode === "preview"} aria-label={p.mode === "preview" ? "Modifier (quitter l'aperçu)" : "Aperçu (sans outils)"}

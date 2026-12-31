@@ -1,7 +1,7 @@
 // MobileBuilderHeader.tsx — Header mobile compact (mission C05, §5). Retour dashboard, nom de page,
 // statut de sauvegarde (réutilise BuilderStatus), undo/redo, menu secondaire. Safe area haute, ≥ 44 px.
 
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, MoreHorizontal, Redo2, Undo2 } from "lucide-react"
 import { BuilderStatus } from "./BuilderStatus"
 import { BUILDER_UI } from "./builderUi"
 
@@ -47,9 +47,9 @@ export function MobileBuilderHeader(p: MobileBuilderHeaderProps) {
           : <span style={{ fontSize: 13, fontWeight: 700, color: "var(--ink, var(--ink))", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.pageName || "Ma page"}</span>}
         <BuilderStatus mobile saving={p.saving} saved={p.saved} saveError={p.saveError} saveErrorMsg={p.saveErrorMsg} hasUnsaved={p.hasUnsaved} onSave={p.onSave} onRetry={p.onRetry} />
       </div>
-      <button type="button" onClick={p.onUndo} disabled={!p.canUndo} aria-label="Annuler" title="Annuler" style={iconBtn(!p.canUndo)}>↶</button>
-      <button type="button" onClick={p.onRedo} disabled={!p.canRedo} aria-label="Rétablir" title="Rétablir" style={iconBtn(!p.canRedo)}>↷</button>
-      {p.onMenu && <button type="button" onClick={p.onMenu} aria-label="Menu" style={iconBtn()}>⋯</button>}
+      <button type="button" onClick={p.onUndo} disabled={!p.canUndo} aria-label="Annuler" title="Annuler" style={iconBtn(!p.canUndo)}><Undo2 size={18} aria-hidden /></button>
+      <button type="button" onClick={p.onRedo} disabled={!p.canRedo} aria-label="Rétablir" title="Rétablir" style={iconBtn(!p.canRedo)}><Redo2 size={18} aria-hidden /></button>
+      {p.onMenu && <button type="button" onClick={p.onMenu} aria-label="Menu" style={iconBtn()}><MoreHorizontal size={18} aria-hidden /></button>}
     </header>
   )
 }

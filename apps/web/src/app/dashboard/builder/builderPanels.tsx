@@ -7,7 +7,7 @@ import { Reglage } from "@/components/ui/Reglage"
 import Vignette from "@/components/Vignette"
 import { useState, useRef } from "react"
 import { zoneDeTouche } from "@/lib/cibleTactile"
-import { Camera, Check, ChevronDown, ChevronUp, Play, Plus, Trash2, Copy, X, ExternalLink } from "lucide-react"
+import { Camera, Check, ChevronDown, ChevronUp, Play, Plus, Trash2, Copy, X, ExternalLink, RotateCcw } from "lucide-react"
 import { BLOCK_CATEGORIES, PRESET_CATEGORIES, SOCIAL_NETWORKS, SOCIAL_PRESETS, SOCIAL_URL_TEMPLATES, AVAILABILITY_STATUSES, availabilityStatus, profileBadgeStyle, productBadgeStyle, priceDiscount, countdownParts, stockStatus, paymentBrand, paymentLink, starRow, openStatus, DAY_KEYS, mapEmbedUrl, calendarLinks, spotifyEmbedUrl, youtubeId, docTypeMeta, docActionLabel, announcementMeta, optionLabel, blockDecoration, BLOCK_GRADIENTS, BLOCK_RADIUS_OPTIONS, BLOCK_SHADOW_OPTIONS, BLOCK_SPACE_OPTIONS, BLOCK_WIDTH_OPTIONS, BLOCK_ANIM_OPTIONS, BLOCK_ANIM_SPEED_OPTIONS, BLOCK_HOVER_OPTIONS, BLOCK_LOOP_OPTIONS, BLOCK_INTENSITY_OPTIONS, ctaButtonStyle, CTA_ANIM_CSS, stickyActionHref, GOOGLE_FONTS, hexToRgb, rgbToHsl, contrastRatio, wcagLevel, avatarShapeStyle, avatarDecoStyle, avatarBgStyle, bannerBackgroundStyle, bannerHeight, bannerImageStyle, bannerTitleStyle, bannerOverlayLayers, bannerFrame, BANNER_ANIM_CSS, motifDeFond, type Block, type BlockContent, type PageTheme } from "./types"
 import { ANCIENS_NOMS_THEMES } from "./anciensNomsThemes"
 import { BLOCK_HINTS, PRESET_THEMES, IDENTITY_PRESETS, ACTION_PRESETS, COMMERCE_PRESETS, MEDIA_PRESETS, INFO_PRESETS, BLOCK_STYLE_PRESETS } from "./editorPresets"
@@ -2106,7 +2106,7 @@ Tiramisu;6,50€;Fait maison`
                 </div>
               </>)}
               {hasStyle && (
-                <Button onClick={clearBS} variant="ghost" size="sm">↺ Réinitialiser le style des blocs</Button>
+                <Button onClick={clearBS} variant="ghost" size="sm" leftIcon={<RotateCcw size={14} aria-hidden />}>Réinitialiser le style des blocs</Button>
               )}
               <p style={{ color: "#6E685E", fontSize: 11.5, margin: 0, lineHeight: 1.5 }}>
                 Astuce : posez ici l&apos;ambiance générale (coins, ombre, animation), puis affinez au cas par cas dans chaque bloc.
