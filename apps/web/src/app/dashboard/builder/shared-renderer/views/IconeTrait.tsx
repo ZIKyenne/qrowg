@@ -4,7 +4,7 @@
 // ceux qu'on reconnaît deviennent une icône sobre, dans la couleur du texte voisin ;
 // un émoji inconnu reste affiché tel quel (on ne perd jamais un choix).
 import { createElement, type CSSProperties } from "react"
-import { Award, CalendarDays, CircleCheck, Clock, Coffee, CreditCard, Gift, Globe, Heart, Leaf, Link2, Lock, Mail, MapPin, MessageCircle, Package, Phone, ShieldCheck, ShoppingBag, Star, Ticket, Trophy, Truck } from "lucide-react"
+import { Accessibility, Award, Beer, BookOpen, CalendarDays, Camera, CircleCheck, Clock, Coffee, CreditCard, Dog, Gift, Globe, Heart, House, Leaf, Link2, Lock, Mail, MapPin, MessageCircle, Music, Package, Phone, ShieldCheck, ShoppingBag, Star, Ticket, Trophy, Truck, UtensilsCrossed, WifiHigh, Wine } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 const ICONES: Record<string, LucideIcon> = {
@@ -14,6 +14,10 @@ const ICONES: Record<string, LucideIcon> = {
   // 29 déc. : les badges de garantie et de réassurance (✅ Certifié, 🏆 Élu…).
   "✅": CircleCheck, "✔️": CircleCheck, "✓": CircleCheck, "🏆": Trophy, "🥇": Award, "🏅": Award, "⭐": Star, "🌟": Star,
   "🔒": Lock, "🛡️": ShieldCheck, "🚚": Truck, "📦": Package, "🌱": Leaf, "🌿": Leaf, "🎁": Gift, "❤️": Heart,
+  // 31 déc. : les entrées de « Menu de la page » livrées par les modèles (🍽️ La carte, 📶 Wi-Fi…)
+  // restaient en émoji à côté des icônes au trait.
+  "🍽️": UtensilsCrossed, "🍴": UtensilsCrossed, "📶": WifiHigh, "🐕": Dog, "♿": Accessibility, "🕑": Clock,
+  "🍷": Wine, "🍺": Beer, "📸": Camera, "📷": Camera, "🎵": Music, "📖": BookOpen, "🏠": House,
 }
 
 export function iconeConnue(emoji: unknown): boolean {
