@@ -47,7 +47,7 @@ export default function PrivacyPage() {
       <div className="ls">
         <h2>2. Cookies</h2>
         <p>QRowg utilise des cookies essentiels au fonctionnement du service (authentification, session). Ces cookies sont strictement nécessaires et ne requièrent pas votre consentement.</p>
-        <p>Nous n’utilisons <strong>ni cookies publicitaires ni cookies analytiques tiers</strong>. La mesure d’audience de vos pages repose sur un identifiant de session temporaire (stocké en <code>sessionStorage</code>), effacé à la fermeture de l’onglet — il n’y a donc aucun cookie de suivi à désactiver.</p>
+        <p>Nous n’utilisons <strong>ni cookies publicitaires ni cookies analytiques tiers</strong>. La mesure d’audience de vos pages repose sur un identifiant de session temporaire (stocké en <code>sessionStorage</code>), effacé à la fermeture de l’onglet. Il n’y a donc aucun cookie de suivi à désactiver.</p>
       </div>
       <div className="ls">
         <h2>3. Utilisation des données</h2>
@@ -65,10 +65,10 @@ export default function PrivacyPage() {
         <h2>4. Stockage, sécurité et sous-traitants</h2>
         <p>{phraseHebergement()}{typoFr(" Les connexions sont chiffrées (TLS) et les mots de passe hachés. QRowg s’appuie sur les sous-traitants suivants, chacun lié par un contrat de traitement des données :")}</p>
         <ul>
-          <li><strong>Supabase</strong> — base de données, fichiers et authentification (infrastructure AWS).</li>
-          <li><strong>Vercel</strong> — hébergement et diffusion de l’application, ainsi que la mesure d’audience technique du site qrowg.com (Vercel Analytics, sans cookie).</li>
-          <li><strong>Stripe</strong> — paiements, certifié PCI DSS. QRowg ne stocke aucune information bancaire.</li>
-          <li><strong>Resend</strong> — envoi des e-mails transactionnels (confirmation, notifications de messages, rapports).</li>
+          <li><strong>{typoFr("Supabase :")}</strong> base de données, fichiers et authentification (infrastructure AWS).</li>
+          <li><strong>{typoFr("Vercel :")}</strong> hébergement et diffusion de l’application, ainsi que la mesure d’audience technique du site qrowg.com (Vercel Analytics, sans cookie).</li>
+          <li><strong>{typoFr("Stripe :")}</strong> paiements, certifié PCI DSS. QRowg ne stocke aucune information bancaire.</li>
+          <li><strong>{typoFr("Resend :")}</strong> envoi des e-mails transactionnels (confirmation, notifications de messages, rapports).</li>
         </ul>
         <p><strong>Meta (Instagram)</strong>{typoFr(" n’est pas un sous-traitant mais un destinataire, et seulement si vous reliez un compte Instagram au Studio : le visuel et la légende que vous choisissez de publier lui sont transmis à ce moment-là, à votre demande. Meta les traite ensuite selon ses propres règles.")}</p>
       </div>

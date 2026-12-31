@@ -88,7 +88,7 @@ export default function SecurityPage() {
 
         <section style={{ maxWidth: 680, marginBottom: 36 }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.12, margin: "12px 0 14px", textWrap: "balance" }}>Vos données, protégées et sous votre contrôle</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.2vw,17px)", lineHeight: 1.6, margin: 0 }}>Vous nous confiez votre image, vos liens, parfois vos paiements. Voici concrètement comment nous protégeons vos données — et celles des visiteurs de vos pages.</p>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.2vw,17px)", lineHeight: 1.6, margin: 0 }}>Vous nous confiez votre image, vos liens, parfois vos paiements. Voici concrètement comment nous protégeons vos données, et celles des visiteurs de vos pages.</p>
         </section>
 
         <section style={{ display: "grid", gap: 14 }}>
@@ -110,7 +110,7 @@ export default function SecurityPage() {
         <section style={{ ...cardCss, marginTop: 14, background: "rgba(255,255,255,0.02)" }}>
           <h2 style={h2}><Icone nom="conformite" taille={20} couleur="var(--muted)" /> RGPD et données des visiteurs</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
-            Nous distinguons vos <strong style={{ color: INK }}>données de compte</strong> (e-mail, contenu de vos pages) des <strong style={{ color: INK }}>données des visiteurs</strong> de vos pages publiques. Les statistiques de scan reposent sur des données <strong style={{ color: INK }}>agrégées</strong> (compteurs, type d'appareil, pays) — pas sur l'identité des personnes. Si vous collectez des données via un formulaire, vous en êtes responsable et devez informer vos visiteurs conformément au RGPD.
+            Nous distinguons vos <strong style={{ color: INK }}>données de compte</strong> (e-mail, contenu de vos pages) des <strong style={{ color: INK }}>données des visiteurs</strong> de vos pages publiques. Les statistiques de scan reposent sur des données <strong style={{ color: INK }}>agrégées</strong> (compteurs, type d'appareil, pays), pas sur l'identité des personnes. Si vous collectez des données via un formulaire, vous en êtes responsable et devez informer vos visiteurs conformément au RGPD.
           </p>
           <p style={{ color: MUT, fontSize: 13, margin: "12px 0 0" }}>Voir aussi notre <Link href="/privacy" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>politique de confidentialité</Link> et nos <Link href="/terms" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>conditions d'utilisation</Link>.</p>
         </section>
@@ -119,7 +119,7 @@ export default function SecurityPage() {
         <section style={{ ...cardCss, marginTop: 14 }}>
           <h2 style={h2}><Icone nom="annonce" taille={20} couleur="var(--muted)" /> Signaler une vulnérabilité</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
-            {typoFr("Vous avez identifié un problème de sécurité ? Écrivez-nous à ")}<a href="mailto:contact@qrowg.com" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>contact@qrowg.com</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique — nous étudions chaque signalement.
+            {typoFr("Vous avez identifié un problème de sécurité ? Écrivez-nous à ")}<a href="mailto:contact@qrowg.com" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>contact@qrowg.com</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique. Nous étudions chaque signalement.
           </p>
         </section>
 
