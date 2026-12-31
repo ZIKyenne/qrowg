@@ -93,8 +93,8 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
 
         {/* Hero */}
         <section style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 44px" }}>
-          <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>{v.h1}</h1>
-          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>{v.intro}</p>
+          <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>{typoFr(v.h1)}</h1>
+          <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>{typoFr(v.intro)}</p>
           <Cta label={actionLabel} sub="Page offerte 30 jours, sans carte bancaire" href={actionHref} />
         </section>
 
@@ -105,7 +105,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
             {v.problems.map((p, i) => (
               <div key={i} style={card}>
                 <p style={{ color: MUT, fontSize: 14, margin: "0 0 10px", lineHeight: 1.5 }}>Avant : {p.pain.charAt(0).toLowerCase() + p.pain.slice(1)}</p>
-                <p style={{ color: INK, fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{p.gain}</p>
+                <p style={{ color: INK, fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{typoFr(p.gain)}</p>
               </div>
             ))}
           </div>
@@ -117,8 +117,8 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14 }}>
             {v.features.map((f, i) => (
               <div key={i} style={card}>
-                <p style={{ color: INK, fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>{f.title}</p>
-                <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{f.desc}</p>
+                <p style={{ color: INK, fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>{typoFr(f.title)}</p>
+                <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{typoFr(f.desc)}</p>
               </div>
             ))}
           </div>
@@ -131,7 +131,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
             {v.steps.map((s, i) => (
               <li key={i} style={{ counterIncrement: "s", display: "flex", gap: 14, alignItems: "center", ...card, padding: "14px 18px" }}>
                 <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
-                <span style={{ color: INK, fontSize: 15 }}>{s}</span>
+                <span style={{ color: INK, fontSize: 15 }}>{typoFr(s)}</span>
               </li>
             ))}
           </ol>
@@ -143,15 +143,15 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <section style={{ marginBottom: 48, maxWidth: 720, marginInline: "auto" }}>
             {v.sections.map((s, i) => (
               <article key={i} style={{ marginBottom: i === v.sections!.length - 1 ? 0 : 34 }}>
-                <h2 style={{ ...h2Css, marginBottom: 14 }}>{s.titre}</h2>
+                <h2 style={{ ...h2Css, marginBottom: 14 }}>{typoFr(s.titre)}</h2>
                 {s.paragraphes.map((p, j) => (
-                  <p key={j} style={{ color: MUT, fontSize: 16, lineHeight: 1.7, margin: "0 0 12px" }}>{p}</p>
+                  <p key={j} style={{ color: MUT, fontSize: 16, lineHeight: 1.7, margin: "0 0 12px" }}>{typoFr(p)}</p>
                 ))}
                 {s.puces && s.puces.length > 0 && (
                   <ul style={{ margin: "6px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                     {s.puces.map((b, j) => (
                       <li key={j} style={{ color: INK, fontSize: 15, lineHeight: 1.6, display: "flex", gap: 10 }}>
-                        <span style={{ color: MUT, flexShrink: 0 }}>—</span><span>{b}</span>
+                        <span style={{ color: MUT, flexShrink: 0 }}>—</span><span>{typoFr(b)}</span>
                       </li>
                     ))}
                   </ul>
@@ -163,7 +163,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
 
         {/* CTA milieu */}
         <section style={{ ...card, textAlign: "center", padding: "34px 22px", marginBottom: 48, background: "rgba(255,255,255,0.02)", border: `1px solid ${BOR}` }}>
-          <h2 style={{ ...h2Css, marginBottom: 16 }}>{v.ctaTitle}</h2>
+          <h2 style={{ ...h2Css, marginBottom: 16 }}>{typoFr(v.ctaTitle)}</h2>
           <Cta label={v.outilHref ? actionLabel : "Composer ma page"} sub={v.outilHref ? "Gratuit, sans compte · prêt à imprimer" : "Modifiable à tout moment · sans réimprimer"} href={actionHref} />
         </section>
 

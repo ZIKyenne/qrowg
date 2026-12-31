@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { typoFr } from "@/lib/typographieFr"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
 import { ArrowRight } from "lucide-react"
@@ -68,7 +69,7 @@ export default function QrCodeHub() {
                       plein mot — elles font 138 à 207 caractères. Certaines
                       finissaient déjà par « … », d'où le « .... » visible en capture.
                       C'est la carte qui s'adapte, pas la phrase qui se casse. */}
-                  <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{v.intro}</p>
+                  <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.55 }}>{typoFr(v.intro)}</p>
                   <p style={{ color: G, fontSize: 14, fontWeight: 700, margin: "auto 0 0", paddingTop: 12, display: "inline-flex", alignItems: "center", gap: 5 }}>Créer ce QR code <ArrowRight size={15} aria-hidden /></p>
                 </Link>
               ))}

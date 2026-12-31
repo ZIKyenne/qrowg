@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { typoFr } from "@/lib/typographieFr"
 import EnTeteSite from "@/components/EnTeteSite"
 import Link from "next/link"
 import Image from "next/image"
@@ -65,7 +66,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
             Votre carte, à jour depuis le comptoir.
           </h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto 26px", maxWidth: 620 }}>
-            Un QR sur la table, votre carte sur le téléphone de vos clients. Un cocktail épuisé, un prix qui change, une nouveauté : un toucher, et c&apos;est en ligne. Sans réimprimer.
+            {typoFr("Un QR sur la table, votre carte sur le téléphone de vos clients. Un cocktail épuisé, un prix qui change, une nouveauté : un toucher, et c'est en ligne. Sans réimprimer.")}
           </p>
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <ButtonLink href={essai}>Créer ma carte</ButtonLink>
@@ -83,8 +84,8 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
                 <Image src={g.image} width={g.largeur} height={g.hauteur} alt={`${g.titre} — capture de l'application`}
                   style={{ width: "100%", height: "auto", borderRadius: 12, border: `1px solid ${BOR}` }} sizes="(max-width: 700px) 100vw, 320px" />
                 <figcaption>
-                  <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 6px" }}>{g.titre}</p>
-                  <p style={{ color: MUT, fontSize: 15, margin: 0, lineHeight: 1.6 }}>{g.texte}</p>
+                  <p style={{ color: INK, fontSize: 17, fontWeight: 700, margin: "0 0 6px" }}>{typoFr(g.titre)}</p>
+                  <p style={{ color: MUT, fontSize: 15, margin: 0, lineHeight: 1.6 }}>{typoFr(g.texte)}</p>
                 </figcaption>
               </figure>
             ))}
@@ -96,7 +97,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
         <section aria-labelledby="t-imprimer" style={{ ...card, marginBottom: 52, textAlign: "center" }}>
           <h2 id="t-imprimer" style={{ ...h2Css, marginBottom: 10 }}>Un seul QR, sur tout ce que vous voulez</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.6, margin: "0 auto", maxWidth: 640 }}>
-            Chevalet de table, sous-bock, affiche, vitrine : l&apos;atelier d&apos;impression prépare un fichier prêt pour l&apos;imprimeur, au bon format, avec les marges de coupe. Vous l&apos;imprimez une fois ; c&apos;est la carte derrière qui change.
+            {typoFr("Chevalet de table, sous-bock, affiche, vitrine : l'atelier d'impression prépare un fichier prêt pour l'imprimeur, au bon format, avec les marges de coupe. Vous l'imprimez une fois ; c'est la carte derrière qui change.")}
           </p>
         </section>
 
@@ -108,7 +109,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
               <div key={p.id} style={card}>
                 <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>{nomEnVitrine(p)}</p>
                 <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? ` ${DUREE_DE_L_ESSAI}` : " / mois"}</span></p>
-                <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{p.description}</p>
+                <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{typoFr(p.description)}</p>
               </div>
             ))}
           </div>

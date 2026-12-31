@@ -85,22 +85,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <FilDAriane marge={20} chemin={[{ libelle: "Accueil", href: "/" }, { libelle: "Guides", href: "/guides" }, { libelle: g.category }]} />
 
         {/* En-tête */}
-        <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.12, margin: "0 0 14px", textWrap: "balance" }}>{g.h1}</h1>
-        <p style={{ color: MUT, fontSize: "clamp(15px,2.2vw,17px)", lineHeight: 1.6, margin: "0 0 8px" }}>{g.lede}</p>
+        <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.12, margin: "0 0 14px", textWrap: "balance" }}>{typoFr(g.h1)}</h1>
+        <p style={{ color: MUT, fontSize: "clamp(15px,2.2vw,17px)", lineHeight: 1.6, margin: "0 0 8px" }}>{typoFr(g.lede)}</p>
         <p style={{ color: "var(--texte-discret)", fontSize: 12, margin: "0 0 24px" }}>Mis à jour le {enFrancais(reviseLe(g.slug))}</p>
 
         {/* En bref (réponse directe — GEO / featured snippet) */}
-        <div style={{ ...cardCss, borderColor: "rgba(201,168,76,0.3)", background: "rgba(201,168,76,0.06)", marginBottom: 32 }}>
+        <div style={{ ...cardCss, marginBottom: 32 }}>
           <p style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600, margin: "0 0 7px" }}>En bref</p>
-          <p style={{ color: INK, fontSize: 16, lineHeight: 1.55, margin: 0, fontWeight: 500 }}>{g.tldr}</p>
+          <p style={{ color: INK, fontSize: 16, lineHeight: 1.55, margin: 0, fontWeight: 500 }}>{typoFr(g.tldr)}</p>
         </div>
 
         {/* Sections */}
         <article style={{ display: "flex", flexDirection: "column", gap: 30 }}>
           {g.sections.map((s, i) => (
             <section key={i}>
-              <h2 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(20px,3vw,24px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: "0 0 12px" }}>{s.h2}</h2>
-              {s.body?.map((p, j) => <p key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.7, margin: "0 0 12px" }}>{p}</p>)}
+              <h2 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(20px,3vw,24px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", margin: "0 0 12px" }}>{typoFr(s.h2)}</h2>
+              {s.body?.map((p, j) => <p key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.7, margin: "0 0 12px" }}>{typoFr(p)}</p>)}
               {s.bullets && (
                 <ul style={{ margin: "4px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                   {s.bullets.map((b, j) => {
@@ -122,7 +122,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                         <span style={{ position: "absolute", left: 0, top: 3, color: oui ? "var(--success)" : non ? "var(--danger)" : G, display: "inline-flex" }}>
                           {oui ? <Icone nom="actif" taille={16} /> : non ? <Icone nom="refus" taille={16} /> : "•"}
                         </span>
-                        {texte}
+                        {typoFr(texte)}
                       </li>
                     )
                   })}
@@ -132,11 +132,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <div style={{ overflowX: "auto", border: `1px solid ${BOR}`, borderRadius: 12, marginTop: 6 }}>
                   <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 420 }}>
                     <thead><tr>{s.table.head.map((h, j) => (
-                      <th key={j} style={{ textAlign: "left", padding: "11px 14px", borderBottom: `1px solid ${BOR}`, color: "var(--ink)", fontSize: 14, fontWeight: 650, background: "rgba(255,255,255,0.02)" }}>{h}</th>
+                      <th key={j} style={{ textAlign: "left", padding: "11px 14px", borderBottom: `1px solid ${BOR}`, color: "var(--ink)", fontSize: 14, fontWeight: 650, background: "rgba(255,255,255,0.02)" }}>{typoFr(h)}</th>
                     ))}</tr></thead>
                     <tbody>{s.table.rows.map((row, r) => (
                       <tr key={r}>{row.map((cell, c) => (
-                        <td key={c} style={{ padding: "11px 14px", borderBottom: r < s.table!.rows.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none", color: c === 0 ? INK : "#D8D2C6", fontSize: 14, fontWeight: c === 0 ? 600 : 400 }}>{cell}</td>
+                        <td key={c} style={{ padding: "11px 14px", borderBottom: r < s.table!.rows.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none", color: c === 0 ? INK : "#D8D2C6", fontSize: 14, fontWeight: c === 0 ? 600 : 400 }}>{typoFr(cell)}</td>
                       ))}</tr>
                     ))}</tbody>
                   </table>
