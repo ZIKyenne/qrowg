@@ -657,7 +657,7 @@ export const BLOCK_DEFS: Record<string, BlockDef> = {
       { key: "affichage", label: "Affichage", type: "select", options: ["Tableau complet", "Bandeau compact"], role: "miseEnPage", hint: "« Bandeau compact » : « Ouvert · ferme à 23:00 » en grand, à poser en haut de page ; le détail se déplie." },
       { key: "mode", label: "Niveau de détail", type: "select", options: ["Simple (Lun-Ven / Sam / Dim)", "Jour par jour"], hint: "« Jour par jour » : un horaire différent pour chaque jour + coupure déjeuner" },
       // Mode simple (hérité) — utilisé si « Simple » est choisi
-      { key: "mon_fri", label: "Lundi — Vendredi", type: "text", placeholder: "9h - 18h", showIf: { key: "mode", equals: "Simple (Lun-Ven / Sam / Dim)" } },
+      { key: "mon_fri", label: "Du lundi au vendredi", type: "text", placeholder: "9h - 18h", showIf: { key: "mode", equals: "Simple (Lun-Ven / Sam / Dim)" } },
       { key: "saturday", label: "Samedi", type: "text", placeholder: "10h - 16h", showIf: { key: "mode", equals: "Simple (Lun-Ven / Sam / Dim)" } },
       { key: "sunday", label: "Dimanche", type: "text", placeholder: "Fermé", showIf: { key: "mode", equals: "Simple (Lun-Ven / Sam / Dim)" } },
       // Mode jour par jour — coupure déjeuner : « 9h-12h, 14h-19h »

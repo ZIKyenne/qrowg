@@ -21,7 +21,7 @@ test("le statut d'ouverture se lit en haut, et le détail se déplie", async ({ 
   expect((await resume.boundingBox())!.height, "cible au doigt").toBeGreaterThanOrEqual(44)
   await resume.click()
   await expect(bandeau).toHaveAttribute("open", "")
-  await expect(bandeau.getByText("Lundi — Vendredi")).toBeVisible()
+  await expect(bandeau.getByText("Du lundi au vendredi")).toBeVisible()
   // …et au clavier.
   await resume.click()
   await resume.focus()

@@ -190,7 +190,7 @@ export function HoursPublic({ c, theme }: { c: any; theme: any }) {
     rows = [1,2,3,4,5,6,0].map(d => ({ label: DAY_FULL[d], hours: (c[DAY_KEYS[d]] || "").trim() || "Fermé", dayIdx: d }))
   } else {
     rows = [
-      { label: "Lundi — Vendredi", hours: c.mon_fri, dayIdx: -1 },
+      { label: "Du lundi au vendredi", hours: c.mon_fri, dayIdx: -1 },
       { label: "Samedi", hours: c.saturday, dayIdx: 6 },
       { label: "Dimanche", hours: c.sunday, dayIdx: 0 },
     ].filter(r => r.hours) as any

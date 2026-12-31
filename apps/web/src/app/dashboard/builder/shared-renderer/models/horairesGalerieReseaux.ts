@@ -53,7 +53,7 @@ export function horaires(c: Record<string, any> | null | undefined): Horaires | 
     ? ORDRE.map(d => ({ label: JOURS[d], heures: txt(src[DAY_KEYS[d]]) || FERME, jour: d }))
     // « Lundi — Vendredi » en toutes lettres : l'apercu abregeait en « Lun — Ven ».
     : ([
-        { label: "Lundi — Vendredi", heures: txt(src.mon_fri), jour: -1 },
+        { label: "Du lundi au vendredi", heures: txt(src.mon_fri), jour: -1 },
         { label: "Samedi", heures: txt(src.saturday), jour: 6 },
         { label: "Dimanche", heures: txt(src.sunday), jour: 0 },
       ] as LigneHoraire[]).filter(l => l.heures !== "")

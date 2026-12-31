@@ -44,10 +44,10 @@ describe("vague 16 - horaires : le modele", () => {
   })
   it("le mode simple ecrit les jours en toutes lettres", () => {
     // L'apercu abregeait « Lun — Ven » ; la page publiee ecrivait autre chose.
-    expect(horaires(HORAIRES)!.lignes.map(l => l.label)).toEqual(["Lundi — Vendredi", "Samedi", "Dimanche"])
+    expect(horaires(HORAIRES)!.lignes.map(l => l.label)).toEqual(["Du lundi au vendredi", "Samedi", "Dimanche"])
   })
   it("le mode simple masque les lignes non saisies", () => {
-    expect(horaires({ mon_fri: "9h - 18h" })!.lignes.map(l => l.label)).toEqual(["Lundi — Vendredi"])
+    expect(horaires({ mon_fri: "9h - 18h" })!.lignes.map(l => l.label)).toEqual(["Du lundi au vendredi"])
   })
   it("le mode jour par jour affiche les sept jours, la semaine commence lundi", () => {
     const h = horaires({ mon: "9h - 19h" })!
