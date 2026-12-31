@@ -119,10 +119,10 @@ export default function TesteurClient() {
         aria-label="Déposer l'image d'un QR code à tester"
       >
         <p style={{ color: INK, fontSize: 16, fontWeight: 700, margin: "0 0 8px" }}>
-          {analyse ? "Analyse en cours…" : "Déposez l'image de votre QR code"}
+          {analyse ? "Analyse en cours…" : <><span className="mot-souris">Déposez l'image de votre QR code</span><span className="mot-doigt">Choisissez l'image de votre QR code</span></>}
         </p>
         <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>
-          PNG, JPG ou WEBP, ou cliquez pour choisir un fichier.<br />
+          <span className="mot-souris">PNG, JPG ou WEBP, ou cliquez pour choisir un fichier.</span><span className="mot-doigt">{typoFr("PNG, JPG ou WEBP : touchez ici pour choisir une photo.")}</span><br />
           {typoFr("L'image reste sur votre appareil : rien n'est envoyé sur Internet.")}
         </p>
         <input

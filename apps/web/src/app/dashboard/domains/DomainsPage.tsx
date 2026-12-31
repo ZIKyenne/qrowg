@@ -442,7 +442,7 @@ export default function DomainsPage({ pages, plan, initialDomains }: Props) {
                               <div style={{ background:"color-mix(in srgb, var(--warning) 8%, transparent)", border:"1px solid color-mix(in srgb, var(--warning) 20%, transparent)", borderRadius:9, padding:"10px 14px", display:"flex", gap:8 }}>
                                 <Clock size={14} color="var(--warning)" style={{ flexShrink:0, marginTop:1 }}/>
                                 <p style={{ color:"var(--warning)", fontSize:12, margin:0, lineHeight:1.5 }}>
-                                  La mise en route prend de quelques minutes à 48 h. Cliquez sur « Vérifier le branchement » une fois les enregistrements ajoutés.
+                                  La mise en route prend de quelques minutes à 48 h. Choisissez « Vérifier le branchement » une fois les enregistrements ajoutés.
                                 </p>
                               </div>
                             </div>

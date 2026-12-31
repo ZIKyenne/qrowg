@@ -67,7 +67,7 @@ export default function SupportPanel({ qrs, scans, views, clicks, leads }: {
             <Store size={17} color="var(--muted)" /> Résultats par support
           </p>
           <p style={{ color: MUTED, fontSize: 13, margin: "4px 0 0", lineHeight: 1.5 }}>
-            Pour chaque support imprimé : scans, vues, clics et demandes. Cliquez sur un nom pour le renommer (« Vitrine », « Table 4 »…).
+            Pour chaque support imprimé : scans, vues, clics et demandes. <span className="mot-souris">Cliquez</span><span className="mot-doigt">Touchez</span> un nom pour le renommer (« Vitrine », « Table 4 »…).
           </p>
         </div>
         {totals.scans > 0 && (
