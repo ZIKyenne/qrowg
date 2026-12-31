@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { useState, useEffect } from "react"
 import { ButtonLink, Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/client"
@@ -191,7 +192,7 @@ export default function UpgradePage() {
       <CheckoutErrorBanner error={payErr} onClose={() => setPayErr(null)} />
       {abandon && (
         <div role="status" style={{ maxWidth: 1100, margin: "16px auto 0", background: "var(--surface)", border: "1px solid var(--line-strong)", color: "var(--ink)", borderRadius: 12, padding: "12px 15px", fontSize: 14, lineHeight: 1.45, display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ flex: 1 }}>Paiement non finalisé : rien n&apos;a été prélevé. Vous pouvez reprendre quand vous voulez.</span>
+          <span style={{ flex: 1 }}>{typoFr("Paiement non finalisé : rien n'a été prélevé. Vous pouvez reprendre quand vous voulez.")}</span>
           <button type="button" onClick={() => setAbandon(false)} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 18 }}>×</button>
         </div>
       )}
@@ -315,14 +316,14 @@ export default function UpgradePage() {
                         <span aria-hidden="true" style={{ width: 16, height: 16, marginTop: 2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                           {arg.ok ? <Check size={13} color="#C9A84C" /> : <X size={13} strokeWidth={2} color={MUTED} />}
                         </span>
-                        <span style={{ color: arg.ok ? "var(--ink)" : MUTED, fontSize: 14, lineHeight: 1.45 }}>{arg.ok ? null : <span className="sr-only">Non inclus : </span>}{arg.text}</span>
+                        <span style={{ color: arg.ok ? "var(--ink)" : MUTED, fontSize: 14, lineHeight: 1.45 }}>{arg.ok ? null : <span className="sr-only">{typoFr("Non inclus : ")}</span>}{arg.text}</span>
                       </li>
                     ))}
                   </ul>
 
                   {baisse[plan.id] && (
                     <p role="note" style={{ color: "var(--warning, #FBBF24)", fontSize: 12, lineHeight: 1.5, margin: "0 0 10px" }}>
-                      En passant à {plan.id === "free" ? "la formule gratuite" : plan.name} : {baisse[plan.id]}
+                      En passant à {plan.id === "free" ? "la formule gratuite" : plan.name}{typoFr(" : ")}{baisse[plan.id]}
                     </p>
                   )}
                   {planInconnu ? (
@@ -392,7 +393,7 @@ export default function UpgradePage() {
           {/* Footer */}
           <div style={{ textAlign: "center" }}>
             <p style={{ color: MUTED, fontSize: 13, margin: "0 0 6px" }}>
-              Des questions ? <a href="mailto:hello@qrowg.com" style={{ color: G, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 40, margin: "-12px 0" }}>Contactez-nous</a>
+              {typoFr("Des questions ? ")}<a href="mailto:hello@qrowg.com" style={{ color: G, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 40, margin: "-12px 0" }}>Contactez-nous</a>
             </p>
             {/* « Remboursement 14 jours » a été retiré : les CGU disent l'inverse
                 (« Aucun remboursement prorata ») et aucune logique de remboursement

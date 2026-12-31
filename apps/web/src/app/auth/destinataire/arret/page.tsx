@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import QrowgLogo from "@/components/QrowgLogo"
 import { createAdminClient } from "@/lib/supabase/server"
@@ -32,14 +33,14 @@ export default async function PageArret({ searchParams }: { searchParams: Promis
     else if (!e.ok || !l) corps = <Message titre={ISSUES.introuvable.titre} texte={ISSUES.introuvable.texte} />
     else corps = (
       <>
-        <h1 style={TITRE}>Ne plus recevoir ces e-mails ?</h1>
+        <h1 style={TITRE}>{typoFr("Ne plus recevoir ces e-mails ?")}</h1>
         <p style={TEXTE}><strong style={{ color: "var(--ink, #F8F4EC)" }}>{adresseMasquee(e.adresse)}</strong> ne recevra plus les récapitulatifs que QRowg Studio envoie pour ce commerce (visuels prêts, légendes, échéances).</p>
         <form action={confirmerLArret} style={{ marginTop: 22 }}>
           <input type="hidden" name="u" value={l.compte} />
           <input type="hidden" name="j" value={l.jeton} />
           <button type="submit" className="da-btn-primary" style={{ width: "100%", justifyContent: "center", minHeight: 48 }}>Ne plus les recevoir</button>
         </form>
-        <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>Vous voulez les garder ? Fermez simplement cette page.</p>
+        <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>{typoFr("Vous voulez les garder ? Fermez simplement cette page.")}</p>
       </>
     )
   }

@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from 'next'
 import { messageDErreurAuth } from '@/lib/erreursDAuth'
 import { AlertTriangle } from 'lucide-react'
@@ -27,7 +28,7 @@ export default async function ForgotPasswordPage({
             <QrowgLogo size={26} />
           </a>
           <h1 style={{ color: '#F8F4EC', fontSize: 24, fontWeight: 700, margin: '18px 0 6px', fontFamily: "var(--police-titre)" }}>Mot de passe oublié</h1>
-          <p style={{ color: '#C9C3B6', fontSize: 15, margin: 0 }}>Entrez votre e-mail : nous vous enverrons un lien pour en choisir un nouveau.</p>
+          <p style={{ color: '#C9C3B6', fontSize: 15, margin: 0 }}>{typoFr("Entrez votre e-mail : nous vous enverrons un lien pour en choisir un nouveau.")}</p>
         </div>
 
         <div style={{ background: 'var(--surface)', border: '1px solid var(--line-strong)', borderRadius: 14, padding: 'clamp(22px, 6vw, 30px)' }}>

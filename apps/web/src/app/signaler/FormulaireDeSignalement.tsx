@@ -1,4 +1,5 @@
 "use client"
+import { typoFr } from "@/lib/typographieFr"
 import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/Button"
 import { Input, Textarea } from "@/components/ui/Input"
@@ -31,7 +32,7 @@ export default function FormulaireDeSignalement({ cible, reference }: { cible: C
   if (envoi === "fait") {
     return (
       <p {...propsAnnonce("info")} style={{ fontSize: 16, lineHeight: 1.65, color: "var(--ink)", border: "1px solid var(--line-strong)", borderRadius: 12, padding: "18px 20px" }}>
-        Merci, votre signalement est enregistré. Il sera examiné ; si le contenu est dangereux, il sera suspendu.
+        {typoFr("Merci, votre signalement est enregistré. Il sera examiné ; si le contenu est dangereux, il sera suspendu.")}
       </p>
     )
   }

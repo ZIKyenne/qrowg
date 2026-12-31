@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import { Check } from "lucide-react"
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
@@ -97,7 +98,7 @@ export default function SecurityPage() {
               <ul style={{ margin: "14px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 9 }}>
                 {s.points.map((p, j) => (
                   <li key={j} style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.55, paddingLeft: 22, position: "relative" }}>
-                    <Check size={14} aria-hidden="true" color={G} style={{ position: "absolute", left: 0, top: 3 }} />{p}
+                    <Check size={14} aria-hidden="true" color={G} style={{ position: "absolute", left: 0, top: 3 }} />{typoFr(p)}
                   </li>
                 ))}
               </ul>
@@ -118,11 +119,11 @@ export default function SecurityPage() {
         <section style={{ ...cardCss, marginTop: 14 }}>
           <h2 style={h2}><Icone nom="annonce" taille={20} couleur="var(--muted)" /> Signaler une vulnérabilité</h2>
           <p style={{ color: "#D8D2C6", fontSize: 15, lineHeight: 1.6, margin: "12px 0 0" }}>
-            Vous avez identifié un problème de sécurité ? Écrivez-nous à <a href="mailto:contact@qrowg.com" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>contact@qrowg.com</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique — nous étudions chaque signalement.
+            {typoFr("Vous avez identifié un problème de sécurité ? Écrivez-nous à ")}<a href="mailto:contact@qrowg.com" style={{ color: G, textDecoration: "none", fontWeight: 700 }}>contact@qrowg.com</a>. Merci de nous laisser un délai raisonnable pour corriger avant toute divulgation publique — nous étudions chaque signalement.
           </p>
         </section>
 
-        <p style={{ color: "var(--texte-discret)", fontSize: 12, textAlign: "center", margin: "28px 0 0" }}>Dernière mise à jour : {enFrancais(UPDATED)}</p>
+        <p style={{ color: "var(--texte-discret)", fontSize: 12, textAlign: "center", margin: "28px 0 0" }}>{typoFr("Dernière mise à jour : ")}{enFrancais(UPDATED)}</p>
       </main>
 
       <PiedDeSiteCourt liens={[{ href: "/", libelle: "Accueil" }, { href: "/privacy", libelle: "Confidentialité" }, { href: "/terms", libelle: "Conditions" }, { href: "/legal", libelle: "Mentions légales" }]} />

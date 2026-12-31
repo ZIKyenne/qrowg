@@ -74,10 +74,7 @@ export default function TaillePage() {
           {/* Réponse directe en tête de page : c'est ce paragraphe qu'un moteur ou
               un assistant reprendra pour répondre à la question. */}
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 660 }}>
-            Le côté d&apos;un QR code fait environ un dixième de la distance à laquelle on le scanne :
-            3 cm pour un menu lu à 30 cm, 30 cm pour une affiche lue à 3 m. Mais si le code contient
-            beaucoup de texte, il faut le monter davantage — sinon ses carrés deviennent trop petits
-            pour l&apos;impression. Le calculateur ci-dessous tient compte des deux.
+            {typoFr("Le côté d'un QR code fait environ un dixième de la distance à laquelle on le scanne : 3 cm pour un menu lu à 30 cm, 30 cm pour une affiche lue à 3 m. Mais si le code contient beaucoup de texte, il faut le monter davantage — sinon ses carrés deviennent trop petits pour l'impression. Le calculateur ci-dessous tient compte des deux.")}
           </p>
         </section>
 
@@ -115,8 +112,7 @@ export default function TaillePage() {
         <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)" }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>La taille ne fait pas tout</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "14px auto 0", maxWidth: 620, textAlign: "center" }}>
-            Un code de la bonne taille peut rester illisible : contraste trop faible, marge blanche
-            rognée, image trop peu définie. Passez votre fichier dans le testeur avant de lancer le tirage.
+            {typoFr("Un code de la bonne taille peut rester illisible : contraste trop faible, marge blanche rognée, image trop peu définie. Passez votre fichier dans le testeur avant de lancer le tirage.")}
           </p>
           <div style={{ textAlign: "center", marginTop: 22 }}>
             <ButtonLink href="/outils/testeur-qr-code" rightIcon={<ArrowRight size={16} aria-hidden />}>Tester mon QR code</ButtonLink>
@@ -137,7 +133,7 @@ export default function TaillePage() {
 
         <section style={{ textAlign: "center" }}>
           <p style={{ color: MUT, fontSize: 14, lineHeight: 1.8, margin: "0 auto", maxWidth: "var(--mesure-texte)" }}>
-            À lire aussi :{" "}
+            {typoFr("À lire aussi :")}{" "}
             <Link href="/guides/taille-qr-code-impression" style={{ color: G }}>le guide complet de l&apos;impression</Link>{" · "}
             <Link href="/guides/qr-code-scannable" style={{ color: G }}>rendre un QR code scannable</Link>{" · "}
             <Link href="/generateur-qr-code" style={{ color: G }}>générateur de QR code gratuit</Link>

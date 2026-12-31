@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import EnTeteSite from "@/components/EnTeteSite"
 import { ButtonLink } from "@/components/ui/Button"
@@ -88,8 +89,7 @@ export default function OutilsPage() {
         <section style={{ textAlign: "center", maxWidth: 700, margin: "0 auto 36px" }}>
           <h1 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(30px,6vw,50px)", fontWeight: 700, letterSpacing: "var(--approche-titre)", lineHeight: 1.1, margin: "12px 0 16px", textWrap: "balance" }}>Outils QR code</h1>
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 620 }}>
-            Créer un QR code, le vérifier avant l&apos;impression, choisir sa taille. Tout se calcule
-            dans votre navigateur : rien n&apos;est envoyé.
+            {typoFr("Créer un QR code, le vérifier avant l'impression, choisir sa taille. Tout se calcule dans votre navigateur : rien n'est envoyé.")}
           </p>
         </section>
 
@@ -107,9 +107,7 @@ export default function OutilsPage() {
         <section style={{ ...cardCss, padding: "28px 22px", background: "rgba(255,255,255,0.02)", textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--police-titre)", color: INK, fontSize: "clamp(20px,3vw,28px)", fontWeight: 700, margin: "0 0 14px" }}>Un code qu&apos;on peut corriger après impression</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "0 auto", maxWidth: 620 }}>
-            Ces outils fabriquent des QR codes statiques : leur destination est gravée dedans. Un QR code
-            dynamique garde la même image imprimée et vous laisse changer où il mène — un menu qui change,
-            une offre qui se termine, un numéro qui bouge.
+            {typoFr("Ces outils fabriquent des QR codes statiques : leur destination est gravée dedans. Un QR code dynamique garde la même image imprimée et vous laisse changer où il mène — un menu qui change, une offre qui se termine, un numéro qui bouge.")}
           </p>
           <div style={{ marginTop: 22 }}>
             <ButtonLink href={creerUrl(undefined, "outils")} className="cta-souple">Composer ma page</ButtonLink>

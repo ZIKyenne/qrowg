@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { useState, useEffect } from "react"
 import { useFormStatus } from "react-dom"
 import { Eye, EyeOff, LogIn, Loader2 } from "lucide-react"
@@ -61,7 +62,7 @@ export default function LoginForm() {
         </div>
         <div style={{ textAlign: "right", marginTop: 8 }}>
           <a href="/auth/forgot-password" style={{ color: "#C9A84C", textDecoration: "none", fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: "var(--cible-pouce)" }}>
-            Mot de passe oublié ?
+            {typoFr("Mot de passe oublié ?")}
           </a>
         </div>
       </div>

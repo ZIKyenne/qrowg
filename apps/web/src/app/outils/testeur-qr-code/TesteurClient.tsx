@@ -1,4 +1,5 @@
 "use client"
+import { typoFr } from "@/lib/typographieFr"
 // L'îlot interactif du testeur. Tout se passe dans le navigateur : l'image
 // n'est jamais envoyée à un serveur, et c'est écrit noir sur blanc à l'écran.
 import { useCallback, useRef, useState, type CSSProperties } from "react"
@@ -122,7 +123,7 @@ export default function TesteurClient() {
         </p>
         <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>
           PNG, JPG ou WEBP — ou cliquez pour choisir un fichier.<br />
-          L&apos;image reste sur votre appareil : rien n&apos;est envoyé sur Internet.
+          {typoFr("L'image reste sur votre appareil : rien n'est envoyé sur Internet.")}
         </p>
         <input
           ref={inputRef} type="file" aria-label="Choisir l'image du QR code à tester" accept="image/*" hidden
@@ -170,7 +171,7 @@ export default function TesteurClient() {
                     <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{c.detail}</p>
                     {c.correction && (
                       <p style={{ color: INK, fontSize: 14, lineHeight: 1.65, margin: "8px 0 0" }}>
-                        <strong style={{ color: COULEUR[c.gravite] }}>À faire :</strong> {c.correction}
+                        <strong style={{ color: COULEUR[c.gravite] }}>{typoFr("À faire :")}</strong> {c.correction}
                       </p>
                     )}
                   </div>

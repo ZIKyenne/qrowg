@@ -90,7 +90,7 @@ export function FAQSection() {
         )}
         <div style={{ marginTop:28, textAlign:"center", paddingTop:0 }}>
           <p style={{ color:"var(--texte-discret)", fontSize:14, marginBottom:16 }}>
-            Vous avez une autre question ?
+            {typoFr("Vous avez une autre question ?")}
           </p>
           <ButtonLink href="/contact" variant="secondary" rightIcon={<ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" className="da-ic da-ic-arrow" />}>Nous contacter</ButtonLink>
         </div>

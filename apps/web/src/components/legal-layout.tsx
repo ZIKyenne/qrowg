@@ -1,4 +1,5 @@
 "use client"
+import { typoFr } from "@/lib/typographieFr"
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
 import React from "react"
@@ -39,7 +40,7 @@ export function LegalLayout({ children, title, updated }: {
         <div style={{ marginBottom:44,paddingBottom:32,borderBottom:"1px solid var(--line)" }}>
           <p style={{ color:"var(--accent)",fontSize: 13,fontWeight:600,marginBottom:12 }}>QRowg — Legal</p>
           <h1 style={{ fontFamily:"var(--police-titre)",fontSize:"clamp(28px,4vw,44px)",fontWeight:700,color:"var(--ink)",lineHeight:1.1,letterSpacing:"var(--approche-titre)",marginBottom:10 }}>{title}</h1>
-          <p style={{ color:"var(--texte-discret)",fontSize:13 }}>Dernière mise à jour : {updated}</p>
+          <p style={{ color:"var(--texte-discret)",fontSize:13 }}>{typoFr("Dernière mise à jour : ")}{updated}</p>
         </div>
         {children}
       </main>

@@ -108,7 +108,7 @@ export default async function BarsEtRestaurants({ searchParams }: { searchParams
             {[gratuit, etablissement].map(p => (
               <div key={p.id} style={card}>
                 <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: 0 }}>{nomEnVitrine(p)}</p>
-                <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? ` ${DUREE_DE_L_ESSAI}` : " / mois"}</span></p>
+                <p style={{ color: INK, fontSize: 30, fontWeight: 700, margin: "6px 0 4px" }}>{typoFr(p.priceMonthly === 0 ? "0 €" : `${fmtPrice(p.priceMonthly)} €`)}<span style={{ color: MUT, fontSize: 14, fontWeight: 500 }}>{p.priceMonthly === 0 ? ` ${DUREE_DE_L_ESSAI}` : " / mois"}</span></p>
                 <p style={{ color: MUT, fontSize: 14, margin: 0, lineHeight: 1.5 }}>{typoFr(p.description)}</p>
               </div>
             ))}

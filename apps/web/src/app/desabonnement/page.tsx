@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import QrowgLogo from "@/components/QrowgLogo"
 import { createAdminClient } from "@/lib/supabase/server"
@@ -41,7 +42,7 @@ export default async function PageDesabonnement({ searchParams }: { searchParams
     else if (!v.actif) corps = <Message titre={issues.deja.titre} texte={issues.deja.texte} />
     else { aConfirmer = true; corps = (
       <>
-        <h1 style={TITRE}>Ne plus recevoir le rapport {nomDuRapport(v.freq)} ?</h1>
+        <h1 style={TITRE}>Ne plus recevoir le rapport {nomDuRapport(v.freq)}{typoFr(" ?")}</h1>
         <p style={TEXTE}>Vous ne recevrez plus le résumé {v.freq === "weekly" ? "de la semaine" : "du mois"} (visites, scans, pages les plus vues). Vos pages et vos QR codes continuent de fonctionner.</p>
         <form action={confirmerDesabonnement} style={{ marginTop: 22 }}>
           <input type="hidden" name="user" value={l.user} />
@@ -49,7 +50,7 @@ export default async function PageDesabonnement({ searchParams }: { searchParams
           <input type="hidden" name="token" value={l.token} />
           <button type="submit" className="da-btn-primary" style={{ width: "100%", justifyContent: "center", minHeight: 48 }}>Me désabonner</button>
         </form>
-        <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>Vous voulez le garder ? Fermez simplement cette page.</p>
+        <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>{typoFr("Vous voulez le garder ? Fermez simplement cette page.")}</p>
       </>
     ) }
   }

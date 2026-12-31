@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import { LegalLayout } from "@/components/legal-layout"
 import { EDITEUR, identiteRenseignee } from "@/lib/editeur"
@@ -25,14 +26,14 @@ export default function LegalPage() {
         <h2>Éditeur du site</h2>
         {COMPLETE ? (
           <p>
-            <strong>Raison sociale :</strong> {EDITEUR.raisonSociale}<br />
-            <strong>Forme juridique :</strong> {EDITEUR.formeJuridique}
+            <strong>{typoFr("Raison sociale :")}</strong> {EDITEUR.raisonSociale}<br />
+            <strong>{typoFr("Forme juridique :")}</strong> {EDITEUR.formeJuridique}
             {EDITEUR.capital ? <> au capital de {EDITEUR.capital}</> : null}<br />
-            <strong>SIRET :</strong> {EDITEUR.siret}
-            {EDITEUR.rcs ? <><br /><strong>RCS :</strong> {EDITEUR.rcs}</> : null}
-            {EDITEUR.tva ? <><br /><strong>TVA intracommunautaire :</strong> {EDITEUR.tva}</> : null}<br />
-            <strong>Siège social :</strong> {EDITEUR.siege}<br />
-            <strong>Directeur de la publication :</strong> {EDITEUR.directeurPublication}
+            <strong>{typoFr("SIRET :")}</strong> {EDITEUR.siret}
+            {EDITEUR.rcs ? <><br /><strong>{typoFr("RCS :")}</strong> {EDITEUR.rcs}</> : null}
+            {EDITEUR.tva ? <><br /><strong>{typoFr("TVA intracommunautaire :")}</strong> {EDITEUR.tva}</> : null}<br />
+            <strong>{typoFr("Siège social :")}</strong> {EDITEUR.siege}<br />
+            <strong>{typoFr("Directeur de la publication :")}</strong> {EDITEUR.directeurPublication}
           </p>
         ) : (
           <p>
@@ -44,16 +45,16 @@ export default function LegalPage() {
       <div className="ls">
         <h2>Contact</h2>
         <p>
-          <strong>E-mail :</strong> <a href="mailto:contact@qrowg.com">contact@qrowg.com</a><br />
-          <strong>Support :</strong> <a href="mailto:support@qrowg.com">support@qrowg.com</a><br />
-          <strong>RGPD :</strong> <a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a>
+          <strong>{typoFr("E-mail :")}</strong> <a href="mailto:contact@qrowg.com">contact@qrowg.com</a><br />
+          <strong>{typoFr("Support :")}</strong> <a href="mailto:support@qrowg.com">support@qrowg.com</a><br />
+          <strong>{typoFr("RGPD :")}</strong> <a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a>
         </p>
       </div>
       <div className="ls">
         <h2>Hébergement</h2>
-        <p><strong>Hébergeur :</strong> Vercel Inc. — 340 Pine Street, San Francisco, CA 94104 — <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a></p>
-        <p><strong>Base de données :</strong> Supabase Inc. — <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">supabase.com</a></p>
-        <p><strong>Paiements :</strong> Stripe, Inc. — 510 Townsend Street, San Francisco, CA 94103 — <a href="https://stripe.com" target="_blank" rel="noopener noreferrer">stripe.com</a></p>
+        <p><strong>{typoFr("Hébergeur :")}</strong> Vercel Inc. — 340 Pine Street, San Francisco, CA 94104 — <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a></p>
+        <p><strong>{typoFr("Base de données :")}</strong> Supabase Inc. — <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">supabase.com</a></p>
+        <p><strong>{typoFr("Paiements :")}</strong> Stripe, Inc. — 510 Townsend Street, San Francisco, CA 94103 — <a href="https://stripe.com" target="_blank" rel="noopener noreferrer">stripe.com</a></p>
       </div>
       <div className="ls">
         <h2>Propriété intellectuelle</h2>
@@ -76,7 +77,7 @@ export default function LegalPage() {
       <div className="ls">
         <h2>Réclamations</h2>
         <p>Pour toute réclamation, écrivez à <a href="mailto:contact@qrowg.com">contact@qrowg.com</a>. Nous répondons par la même voie.</p>
-        <p>La plateforme européenne de règlement en ligne des litiges a cessé de fonctionner le 20 juillet 2025 ; le lien qui y menait a été retiré.</p>
+        <p>{typoFr("La plateforme européenne de règlement en ligne des litiges a cessé de fonctionner le 20 juillet 2025 ; le lien qui y menait a été retiré.")}</p>
       </div>
     </LegalLayout>
   )

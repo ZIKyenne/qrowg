@@ -90,7 +90,7 @@ export default function TesteurPage() {
           {/* Réponse directe, tout en haut : c'est cette phrase qu'un moteur ou un
               assistant extraira pour répondre à « comment vérifier un QR code ». */}
           <p style={{ color: MUT, fontSize: "clamp(15px,2.4vw,18px)", lineHeight: 1.6, margin: "0 auto", maxWidth: 640 }}>
-            Déposez l&apos;image de votre QR code : un décodeur essaie vraiment de le lire, puis mesure son contraste, sa marge blanche, sa définition et vérifie sa destination. Vous saurez s&apos;il survivra à l&apos;impression avant de lancer le tirage.
+            {typoFr("Déposez l'image de votre QR code : un décodeur essaie vraiment de le lire, puis mesure son contraste, sa marge blanche, sa définition et vérifie sa destination. Vous saurez s'il survivra à l'impression avant de lancer le tirage.")}
           </p>
         </section>
 
@@ -103,8 +103,8 @@ export default function TesteurPage() {
           <div style={{ display: "grid", gap: 12, maxWidth: 720, marginInline: "auto" }}>
             {POINTS.map(p => (
               <div key={p.t} style={{ ...cardCss, padding: "16px 20px" }}>
-                <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 6px" }}>{p.t}</p>
-                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{p.d}</p>
+                <p style={{ color: INK, fontSize: 15, fontWeight: 700, margin: "0 0 6px" }}>{typoFr(p.t)}</p>
+                <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{typoFr(p.d)}</p>
               </div>
             ))}
           </div>
@@ -116,7 +116,7 @@ export default function TesteurPage() {
             {ETAPES.map((s, i) => (
               <li key={i} style={{ display: "flex", gap: 14, alignItems: "center", ...cardCss, padding: "14px 18px" }}>
                 <span style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 9, background: "var(--surface-2)", border: `1px solid ${BOR}`, color: INK, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
-                <span style={{ color: INK, fontSize: 15 }}>{s}</span>
+                <span style={{ color: INK, fontSize: 15 }}>{typoFr(s)}</span>
               </li>
             ))}
           </ol>
@@ -125,7 +125,7 @@ export default function TesteurPage() {
         <section style={{ ...cardCss, marginBottom: 48, padding: "28px 22px", background: "rgba(255,255,255,0.02)" }}>
           <h2 style={{ ...h2, marginBottom: 14 }}>Un code qu&apos;on peut corriger après impression</h2>
           <p style={{ color: MUT, fontSize: 15, lineHeight: 1.7, margin: "14px auto 0", maxWidth: 620, textAlign: "center" }}>
-            La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez — un menu qui change, une offre qui se termine, un numéro qui bouge.
+            {typoFr("La plupart des tirages ratés ne sont pas des codes illisibles : ce sont des codes qui mènent au mauvais endroit. Un QR code dynamique garde la même image imprimée et vous laisse changer sa destination quand vous voulez — un menu qui change, une offre qui se termine, un numéro qui bouge.")}
           </p>
           <div style={{ textAlign: "center", marginTop: 22 }}>
             <ButtonLink href={creerUrl(undefined, "testeur")} rightIcon={<ArrowRight size={16} aria-hidden />}>Composer ma page</ButtonLink>
@@ -146,7 +146,7 @@ export default function TesteurPage() {
 
         <section style={{ textAlign: "center" }}>
           <p style={{ color: MUT, fontSize: 14, lineHeight: 1.8, margin: "0 auto", maxWidth: "var(--mesure-texte)" }}>
-            À lire aussi :{" "}
+            {typoFr("À lire aussi :")}{" "}
             <Link href="/guides/qr-code-scannable" style={{ color: G }}>rendre un QR code scannable</Link>{" · "}
             <Link href="/guides/taille-qr-code-impression" style={{ color: G }}>quelle taille pour l&apos;impression</Link>{" · "}
             <Link href="/guides/qr-code-ne-fonctionne-pas" style={{ color: G }}>mon QR code ne fonctionne pas</Link>{" · "}

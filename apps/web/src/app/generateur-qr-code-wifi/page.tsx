@@ -107,7 +107,7 @@ export default async function WifiGeneratorPage() {
 
         {/* Pourquoi / points clés */}
         <section style={{ marginBottom: 48 }}>
-          <h2 style={{ ...h2, marginBottom: 22 }}>Pourquoi un QR code Wi-Fi ?</h2>
+          <h2 style={{ ...h2, marginBottom: 22 }}>{typoFr("Pourquoi un QR code Wi-Fi ?")}</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 14 }}>
             {[
               ["Connexion automatique", "Le QR encode le réseau et le mot de passe : le téléphone propose de rejoindre en un geste, sans saisie."],
@@ -126,7 +126,7 @@ export default async function WifiGeneratorPage() {
         {/* Sécurité */}
         <section style={{ ...cardCss, marginBottom: 48, padding: "24px 22px", background: "rgba(251,191,36,0.05)", borderColor: "rgba(251,191,36,0.25)" }}>
           <p style={{ color: "var(--warning)", fontSize: 15, fontWeight: 700, margin: "0 0 8px", display: "inline-flex", alignItems: "center", gap: 7 }}><Icone nom="alerte" taille={16} /> Conseil sécurité pour un lieu public</p>
-          <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>Un QR code Wi-Fi contient votre mot de passe. Dans un commerce ou un hôtel, créez de préférence un <strong style={{ color: INK }}>réseau invité dédié</strong> (séparé de votre réseau principal) : vous partagez la connexion sans exposer vos appareils internes.</p>
+          <p style={{ color: MUT, fontSize: 14, margin: "0 auto", lineHeight: 1.6, maxWidth: "var(--mesure-texte)" }}>Un QR code Wi-Fi contient votre mot de passe. Dans un commerce ou un hôtel, créez de préférence un <strong style={{ color: INK }}>réseau invité dédié</strong>{typoFr(" (séparé de votre réseau principal) : vous partagez la connexion sans exposer vos appareils internes.")}</p>
         </section>
 
         {/* FAQ */}

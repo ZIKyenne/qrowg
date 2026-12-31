@@ -1,4 +1,5 @@
 "use client"
+import { typoFr } from "@/lib/typographieFr"
 import { PiedDeSiteCourt } from "@/components/PiedDeSiteCourt"
 import Link from "next/link"
 import { ButtonLink, Button } from "@/components/ui/Button"
@@ -23,7 +24,7 @@ function Check({ text }: { text: string }) {
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
       <CheckIcon size={16} color="var(--accent)" strokeWidth={2.25} style={{ flexShrink: 0, marginTop: 3 }} aria-hidden />
-      <span style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.55 }}>{text}</span>
+      <span style={{ color: "var(--muted)", fontSize: 15, lineHeight: 1.55 }}>{typoFr(text)}</span>
     </div>
   )
 }
@@ -212,7 +213,7 @@ function QRMockupSvg() {
       <QRMockupStatique style={s} />
       {/* Sélecteur de style */}
       <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",justifyContent:"center"}} role="group" aria-label="Style du QR d'exemple">
-        <span style={{color:MUT,fontSize:13}}>Style du QR :</span>
+        <span style={{color:MUT,fontSize:13}}>{typoFr("Style du QR :")}</span>
         {QR_STYLES.map((st,i) => (
           <Button key={st.name} type="button" onClick={()=>setActive(i)} variant="secondary" size="sm" aria-pressed={active===i}>{st.name}</Button>
         ))}
@@ -338,7 +339,7 @@ export default function FeaturesPage() {
                 Partez d'un modèle fait pour votre métier
               </h2>
               <p style={{color:MUT,fontSize:16,lineHeight:1.7,margin:"0 auto",maxWidth:480}}>
-                Restaurant, bar, commerce, artisan, immobilier, événement : la page est déjà construite, vous remplacez les textes et les photos.
+                {typoFr("Restaurant, bar, commerce, artisan, immobilier, événement : la page est déjà construite, vous remplacez les textes et les photos.")}
               </p>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,maxWidth:860,margin:"0 auto"}} className="tpl-grid">

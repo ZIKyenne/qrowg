@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
@@ -113,7 +114,7 @@ export function QRStudioLive() {
               : <div style={{ width: 232, height: 232 }} />}
           </div>
           <p style={{ color: "var(--texte-discret)", fontSize: 13, margin: 0 }}>
-            Un vrai QR : scannez-le.
+            {typoFr("Un vrai QR : scannez-le.")}
           </p>
         </div>
       </div>

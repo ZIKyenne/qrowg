@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { promesseMesure, detailMesure, limiteMesure } from "@/lib/ceQueMesureLeProduit"
 import { useInView } from "../homeUi"
 import { Icone } from "@/components/ui/Icone"
@@ -130,8 +131,8 @@ export function FeaturesSection() {
                     suffisent. Le champ `tag` reste : la fenêtre explicative s'en sert
                     comme surtitre, là où il n'y a pas de doublon. */}
               </div>
-              <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1.3, textWrap: "balance" as const }}>{f.title}</h3>
-              <p style={{ color: "var(--muted)", fontSize: 14, margin: 0, lineHeight: 1.6 }}>{f.desc}</p>
+              <h3 style={{ color: "#F5F0E8", fontSize: 16, fontWeight: 700, margin: 0, lineHeight: 1.3, textWrap: "balance" as const }}>{typoFr(f.title)}</h3>
+              <p style={{ color: "var(--muted)", fontSize: 14, margin: 0, lineHeight: 1.6 }}>{typoFr(f.desc)}</p>
             </div>
           )
         })}

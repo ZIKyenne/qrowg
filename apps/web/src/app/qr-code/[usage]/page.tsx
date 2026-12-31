@@ -104,7 +104,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
             {v.problems.map((p, i) => (
               <div key={i} style={card}>
-                <p style={{ color: MUT, fontSize: 14, margin: "0 0 10px", lineHeight: 1.5 }}>Avant : {p.pain.charAt(0).toLowerCase() + p.pain.slice(1)}</p>
+                <p style={{ color: MUT, fontSize: 14, margin: "0 0 10px", lineHeight: 1.5 }}>{typoFr("Avant : ")}{p.pain.charAt(0).toLowerCase() + p.pain.slice(1)}</p>
                 <p style={{ color: INK, fontSize: 15, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{typoFr(p.gain)}</p>
               </div>
             ))}
@@ -196,7 +196,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Pour aller plus loin</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {RELATED_GUIDES.map(slug => { const g = GUIDES[slug]; return g ? (
-              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {g.h1}</ButtonLink>
+              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {typoFr(g.h1)}</ButtonLink>
             ) : null })}
             <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides</ButtonLink>
           </div>

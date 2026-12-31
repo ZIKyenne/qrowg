@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 
 import type { Metadata } from 'next'
 import { messageDErreurAuth } from '@/lib/erreursDAuth'
@@ -75,7 +76,7 @@ export default async function SignupPage({
         </p>
 
         <p style={{ textAlign: 'center', marginTop: 22, fontSize: 15, color: '#C9C3B6' }}>
-          Déjà un compte ?{' '}
+          {typoFr("Déjà un compte ?")}{' '}
           <a href={loginHref} style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700 }}>Se connecter</a>
         </p>
       </main>

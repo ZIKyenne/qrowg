@@ -1,4 +1,5 @@
 "use client"
+import { typoFr } from "@/lib/typographieFr"
 // L'îlot interactif du calculateur. Aucun appel réseau : tout est du calcul.
 import { useMemo, useState, type CSSProperties } from "react"
 import { calculerTaille, distanceMaximaleCm, modulesDeLaVersion, versionPourContenu, SUPPORTS } from "./taille"
@@ -40,7 +41,7 @@ export default function TailleClient() {
     <div style={{ display: "grid", gap: 18 }}>
       <div style={{ ...carte, display: "grid", gap: 16 }}>
         <div>
-          <label htmlFor="support" style={label}>Où le code sera-t-il posé ?</label>
+          <label htmlFor="support" style={label}>{typoFr("Où le code sera-t-il posé ?")}</label>
           <select
             id="support" className="ui-select" value={libre ? "libre" : supportCle}
             onChange={e => {
@@ -64,7 +65,7 @@ export default function TailleClient() {
 
         {libre && (
           <div>
-            <label htmlFor="distance" style={label}>À quelle distance le scanne-t-on ? ({d} cm)</label>
+            <label htmlFor="distance" style={label}>{typoFr("À quelle distance le scanne-t-on ? (")}{d} cm)</label>
             <input
               id="distance" type="range" min={10} max={500} step={5} value={distance}
               onChange={e => setDistance(Number(e.target.value))}
@@ -78,14 +79,14 @@ export default function TailleClient() {
               le lien d'évitement (`#contenu`) et ce libellé visaient donc le MÊME
               identifiant, le navigateur retenait le premier, et le sélecteur
               s'annonçait sans nom. L'identifiant du repère de page ne se partage pas. */}
-          <label htmlFor="taille-contenu" style={label}>Que contient le code ?</label>
+          <label htmlFor="taille-contenu" style={label}>{typoFr("Que contient le code ?")}</label>
           <select id="taille-contenu" className="ui-select" value={contenuCle} onChange={e => setContenuCle(e.target.value)}>
             {CONTENUS.map(c => (
               <option key={c.cle} value={c.cle} style={{ background: "#101010" }}>{c.nom}</option>
             ))}
           </select>
           <p style={{ color: MUT, fontSize: 13, margin: "8px 0 0" }}>
-            Exemple : {CONTENUS.find(c => c.cle === contenuCle)?.exemple}. Plus le contenu est long, plus le code a de carrés, et plus il doit être imprimé grand.
+            {typoFr("Exemple : ")}{CONTENUS.find(c => c.cle === contenuCle)?.exemple}. Plus le contenu est long, plus le code a de carrés, et plus il doit être imprimé grand.
           </p>
         </div>
       </div>
@@ -102,19 +103,17 @@ export default function TailleClient() {
           soit un carré de {cm(calcul.coteMm)} sur {cm(calcul.coteMm)}
         </p>
         <p style={{ color: MUT, fontSize: 14, lineHeight: 1.65, margin: "0 auto", maxWidth: 460 }}>
-          {calcul.explication}
+          {typoFr(calcul.explication)}
         </p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 18 }}>
           <span style={pastille}>{calcul.modules} carrés de côté</span>
-          <span style={pastille}>chaque carré : {String(calcul.moduleMm).replace(".", ",")} mm</span>
+          <span style={pastille}>{typoFr("chaque carré : ")}{String(calcul.moduleMm).replace(".", ",")} mm</span>
           <span style={pastille}>se lit jusqu&apos;à {distanceMaximaleCm(calcul.coteMm)} cm</span>
         </div>
       </div>
 
       <p style={{ color: MUT, fontSize: 13, lineHeight: 1.7, margin: "0 auto", textAlign: "center", maxWidth: "var(--mesure-texte)" }}>
-        Ajoutez une marge blanche tout autour, large d&apos;environ quatre carrés — c&apos;est à peu près
-        l&apos;épaisseur d&apos;un des trois grands carrés d&apos;angle. Puis imprimez un exemplaire et scannez-le
-        vraiment : aucun calcul ne connaît votre encre ni votre papier.
+        {typoFr("Ajoutez une marge blanche tout autour, large d'environ quatre carrés — c'est à peu près l'épaisseur d'un des trois grands carrés d'angle. Puis imprimez un exemplaire et scannez-le vraiment : aucun calcul ne connaît votre encre ni votre papier.")}
       </p>
     </div>
   )

@@ -1,3 +1,4 @@
+import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import QrowgLogo from "@/components/QrowgLogo"
 import { createAdminClient } from "@/lib/supabase/server"
@@ -47,7 +48,7 @@ export default async function PageDestinataire({ searchParams }: { searchParams:
             <input type="hidden" name="j" value={lien.jeton} />
             <button type="submit" className="da-btn-primary" style={{ width: "100%", justifyContent: "center", minHeight: 48 }}>Confirmer mon adresse</button>
           </form>
-          <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>Vous ne connaissez pas ce commerce ? Fermez cette page : sans confirmation, vous ne recevrez rien.</p>
+          <p style={{ ...TEXTE, fontSize: 14, marginTop: 16 }}>{typoFr("Vous ne connaissez pas ce commerce ? Fermez cette page : sans confirmation, vous ne recevrez rien.")}</p>
         </>
       )
     }

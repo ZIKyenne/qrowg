@@ -1,5 +1,6 @@
 "use client"
 
+import { typoFr } from "@/lib/typographieFr"
 import { Fragment, useState } from "react"
 import { Button } from "@/components/ui/Button"
 import { ButtonLink } from "@/components/ui/Button"
@@ -233,7 +234,7 @@ export function PricingSection() {
                       color: f.ok ? "rgba(245,240,232,0.85)" : "var(--texte-discret)",
                       fontSize:14,
                       textDecoration: f.ok ? "none" : "none",
-                    }}>{f.text}</span>
+                    }}>{typoFr(f.text)}</span>
                   </div>
                 ))}
               </div>

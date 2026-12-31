@@ -293,7 +293,7 @@ export default function ContactPage() {
                 </div>
 
                 <p style={{ color:MUT,fontSize:14,margin:0 }}>
-                  Pas encore de compte ?{" "}
+                  {typoFr("Pas encore de compte ?")}{" "}
                   <Link href={creerUrl()} style={{ color:G,textDecoration:"underline",textUnderlineOffset:3 }}>Composer ma page</Link>
                 </p>
 
