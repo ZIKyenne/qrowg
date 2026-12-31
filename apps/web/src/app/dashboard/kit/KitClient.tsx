@@ -41,7 +41,7 @@ function Fiche({ exemple, inscription }: { exemple: string; inscription: string 
       <p style={{ margin: 0, fontSize: "11pt", fontWeight: 700, letterSpacing: "0.02em" }}>qrowg<span style={{ color: OR }}>.</span></p>
       <h1 style={{ margin: `${p(10)} 0 0`, fontSize: "22pt", lineHeight: 1.1, fontWeight: 700 }}>Votre carte, à jour depuis le comptoir.</h1>
       <p style={{ margin: `${p(4)} 0 0`, fontSize: "10.5pt", lineHeight: 1.45, color: GRIS }}>
-        Un QR sur la table, votre carte sur le téléphone de vos clients. Un toucher, et c&apos;est en ligne — sans réimprimer.
+        Un QR sur la table, votre carte sur le téléphone de vos clients. Un toucher, et c&apos;est en ligne, sans réimprimer.
       </p>
       <ul style={{ margin: `${p(6)} 0 0`, padding: 0, listStyle: "none", fontSize: "11pt", lineHeight: 1.7, fontWeight: 600 }}>
         <li><span style={{ color: OR }}>●</span> Épuisé, en un toucher</li>
