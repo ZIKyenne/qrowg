@@ -36,7 +36,7 @@ import { GererLaCreation } from "./GererLaCreation"
 import { enSerie } from "@/lib/studio/serie"
 import { dupliquerProjet, confirmerLaDate } from "./actions"
 import { aUneDate, memeJourApres } from "@/lib/studio/gestion"
-import { Repeat } from "lucide-react"
+import { MoreHorizontal, Repeat } from "lucide-react"
 import { confirmerProposition } from "./actionsDuCompte"
 import { Creer } from "./CreerUneAnnonce"
 import { CalendrierDuMois } from "./CalendrierDuMois"
@@ -270,8 +270,8 @@ function Creations({ suivi, creations, rappels, annonces = [], manques = [], env
   const [recherche, setRecherche] = useState<Recherche>(RECHERCHE_VIDE)
   const boutonGerer = (c: CreationVue, style?: React.CSSProperties) => (
     <button type="button" data-gerer={c.id} aria-label={`Gérer « ${titreCreation(c)} »`} title="Renommer, dupliquer, mettre de côté, supprimer" onClick={() => setGeree(c)}
-      style={{ width: 44, height: 44, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: MUTED, fontSize: 20, lineHeight: 1, cursor: "pointer", ...style }}>
-      <span aria-hidden>⋯</span>
+      style={{ width: 44, height: 44, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, borderRadius: 8, color: MUTED, lineHeight: 1, cursor: "pointer", ...style }}>
+      <MoreHorizontal size={18} aria-hidden />
     </button>
   )
   const fenetreDeGestion = geree && (

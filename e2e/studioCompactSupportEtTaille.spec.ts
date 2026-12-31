@@ -4,7 +4,7 @@ import { test, expect, type Page } from "@playwright/test"
 //  · la taille de l'image PNG, dite en centimètres d'impression ;
 //  · « Ajouter un support » : un QR de plus vers LA MÊME page, quota dit avant.
 // La route /api/qr-support est simulée : le banc d'essai n'a pas de base. Le banc
-// porte deux QR actifs ; la formule Gratuite en couvre 1, Starter 3.
+// porte deux QR actifs ; la formule gratuite en couvre 1, Essentiel 3.
 
 const banc = (plan: string) => `/e2e-harness/qr-studio?plan=${plan}`
 const gerer = (page: Page) => page.getByRole("button", { name: "Gérer Carte restaurant (démo)" }).first()
@@ -63,6 +63,6 @@ test("formule pleine : le refus se dit AVANT, sans appel au serveur", async ({ p
   await page.goto(banc("free"), { waitUntil: "networkidle" })
   await gerer(page).click()
   await page.getByRole("menuitem", { name: "Ajouter un support" }).click()
-  await expect(page.getByText(/Votre plan couvre un seul QR actif/)).toBeVisible()
+  await expect(page.getByText(/Votre formule couvre un seul QR actif/)).toBeVisible()
   expect(appels).toBe(0)
 })

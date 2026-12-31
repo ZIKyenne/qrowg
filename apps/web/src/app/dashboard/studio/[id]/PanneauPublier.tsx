@@ -27,7 +27,7 @@ import type { EtatProjetVu } from "../actions"
 import type { ExportVu, ProjetInitial, SupportVu } from "./EditeurStudio"
 import type { AFaire } from "./useFichiers"
 import { causeDeLEchec } from "@/lib/studio/causeDEchec"
-import { Check, Circle } from "lucide-react"
+import { Check, Circle, MoreHorizontal } from "lucide-react"
 
 const MUTED = "var(--muted)"
 /** Le bouton doré du support actif : repéré par les tests et par « ouvrir sur la cible ». */
@@ -125,7 +125,7 @@ export function PanneauPublier(c: PublierProps) {
                 {/* v841 : le geste rare passe dans un « ⋯ » par ligne (le même lien souligné, quatre fois, à droite). */}
                 {s && !passee && s.statut === "a_faire" && (
                   <details className="studio-plus" style={{ marginLeft: "auto", position: "relative" }}>
-                    <summary aria-label={`Plus d'actions : ${nomDuFormat(f)}`} style={{ listStyle: "none", cursor: "pointer", minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 9, fontSize: 18, color: MUTED }}>⋯</summary>
+                    <summary aria-label={`Plus d'actions : ${nomDuFormat(f)}`} style={{ listStyle: "none", cursor: "pointer", minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 9, color: MUTED }}><MoreHorizontal size={18} aria-hidden /></summary>
                     <div style={{ position: "absolute", right: 0, top: "100%", zIndex: 5, padding: "6px 10px", borderRadius: 9, border: "1px solid var(--line)", background: "var(--surface-2, #121110)", whiteSpace: "nowrap", boxShadow: "0 6px 24px rgba(0,0,0,.45)" }}>
                       <LienGeste discret attente={enCours === `support-${s.support}-ecarte`} onClick={() => support(s.support, "ecarte")}>
                         Je n'utilise pas ce visuel
@@ -298,7 +298,7 @@ export function PanneauPublier(c: PublierProps) {
       )}
       {suivis.length > 0 && !passee && (
         <div role="status" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} publié{publies > 1 ? "s" : ""} sur {suivis.length} à publier</strong>{formatsVus.length > suivis.length && <span style={{ color: MUTED }}> · les autres formats sont en option</span>}</>}</span>
+          <span style={{ fontSize: 14 }}>{publies === suivis.length ? <strong>Tout est publié</strong> : <><strong>{publies} publié{publies > 1 ? "s" : ""} sur {suivis.length} à publier</strong></>}</span>
           <span aria-hidden style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
             <span style={{ display: "block", height: "100%", width: `${Math.round((publies / suivis.length) * 100)}%`, background: "var(--success)", transition: "width .3s" }} />
           </span>

@@ -60,8 +60,8 @@ test("formule gratuite : SVG et styles avancés disent la formule qui les ouvre"
   await page.goto("/e2e-harness/qr-studio?zero=1&plan=free", { waitUntil: "networkidle" })
   expect(await page.locator("body").innerText()).not.toMatch(/garanti/i)
 
-  await page.getByRole("button", { name: "Très arrondi (formule Starter)" }).click()
-  await expect(page.getByRole("heading", { name: "Inclus dès la formule Starter" })).toBeVisible()
+  await page.getByRole("button", { name: "Très arrondi (formule Essentiel)" }).click()
+  await expect(page.getByRole("heading", { name: "Inclus dès la formule Essentiel" })).toBeVisible()
   await page.getByRole("button", { name: "Plus tard" }).click()
 
   await page.getByRole("button", { name: "Télécharger" }).click()
@@ -78,7 +78,7 @@ test("formule Établissement : SVG s'ouvre sans fenêtre de formule", async ({ p
   await page.getByRole("button", { name: "Télécharger" }).click()
   // Rien de ce que sa formule inclut n'est verrouillé. « Dès Multi-sites » (planche
   // de QR, v424) reste affiché, à juste titre : c'est au-dessus de sa formule.
-  await expect(page.getByText(/^Dès (Starter|Établissement)$/)).toHaveCount(0)
+  await expect(page.getByText(/^Dès (Essentiel|Établissement)$/)).toHaveCount(0)
   await expect(page.getByText("Dès Multi-sites")).toBeVisible()
   const dl = page.waitForEvent("download")
   await page.getByRole("button", { name: /^SVG/ }).click()

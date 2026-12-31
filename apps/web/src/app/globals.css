@@ -1715,6 +1715,9 @@ img, video, canvas { max-width: 100%; }
   transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
 .qd-filtre:hover { color: var(--ink); }
 .qd-filtre[aria-pressed="true"], .qd-filtre[aria-checked="true"] { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; }
+/* 31 déc. — Bouton neutre de CHOIX (format, écran, zones) : comme .qd-filtre, les autres en retrait, le choisi en encre — jamais l'or. */
+.ui-btn.ui-choix[aria-selected="false"], .ui-btn.ui-choix[aria-pressed="false"] { color: var(--muted); border-color: var(--line); background: transparent; }
+.ui-btn.ui-choix[aria-selected="true"], .ui-btn.ui-choix[aria-pressed="true"] { background: var(--surface-2); border-color: color-mix(in srgb, var(--ink) 45%, transparent); color: var(--ink); }
 .qd-filtre__compte { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 /* v1384 — Le bouton d'action d'un en-tête de page a UNE hauteur : 44 px, celle de
    l'accueil (.qd-btn) et du plancher du pouce. 38 (Médias, doré --sm) et 35

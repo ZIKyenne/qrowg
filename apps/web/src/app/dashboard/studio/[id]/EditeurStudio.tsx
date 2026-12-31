@@ -16,7 +16,7 @@
 // L'aperçu est calculé par `composer` (lib/studio/scene), comme les fichiers :
 // ce qu'on voit ici est ce que le serveur produira.
 
-import { Check, ChevronLeft } from "lucide-react"
+import { Check, ChevronLeft, MoreHorizontal } from "lucide-react"
 import { PHRASE_SANS_REPONSE } from "@/lib/studio/lectures"
 import { attenteDeLEnregistrement, ceQuiDiffere, phraseDuBrouillon } from "@/lib/studio/sauvegarde"
 import { attente } from "@/lib/reponseAttendue"
@@ -513,12 +513,12 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center", maxWidth: "100%" }}>
       <div role="tablist" aria-label="Format" ref={rangeeDesFormats} className="studio-formats" data-bord-gauche={bords.gauche || undefined} data-bord-droite={bords.droite || undefined} onScroll={mesurerLesBords} onKeyDown={auClavierDesOnglets(formatsVus, format, f => { setFormat(f as typeof format); setSelection(null) })} style={{ display: "flex", gap: 8, overflowX: "auto", maxWidth: "100%", padding: 2 }}>
         {formatsVus.map(f => (
-          <Button key={f} role="tab" data-onglet-id={f} tabIndex={format === f || !formatsVus.includes(format) && f === formatsVus[0] ? 0 : -1} aria-selected={format === f} size="sm" variant={format === f ? "primary" : "ghost"} onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
+          <Button key={f} role="tab" data-onglet-id={f} tabIndex={format === f || !formatsVus.includes(format) && f === formatsVus[0] ? 0 : -1} aria-selected={format === f} size="sm" variant="ghost" className="ui-choix" onClick={() => { setFormat(f); setSelection(null) }} style={{ flexShrink: 0 }}>{FORMATS[f].libelle}</Button>
         ))}
       </div>
       {ecrans > 1 && (
         <div role="group" aria-label="Écran" style={{ display: "flex", gap: 8 }}>
-          {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant={ecranCourant === i + 1 ? "secondary" : "ghost"} aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
+          {Array.from({ length: ecrans }, (_, i) => <Button key={i} size="sm" variant="ghost" className="ui-choix" aria-pressed={ecranCourant === i + 1} onClick={() => setEcranVu(i + 1)}>{`${i + 1}/${ecrans}`}</Button>)}
         </div>
       )}
     </div>
@@ -560,8 +560,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <span style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
         <Button variant="ghost" size="sm" onClick={() => setAgrandi(true)} aria-haspopup="dialog" aria-label="Agrandir l'aperçu">{mobile ? "Agrandir" : "Agrandir l'aperçu"}</Button>
         {formatsDansLOrdre(modeleVu.formats).length > 1 && <Button variant="ghost" size="sm" onClick={() => setPlanche(true)} aria-haspopup="dialog" data-voir-planche aria-label="Voir tous les visuels">{mobile ? "Tous les visuels" : "Voir tous les visuels"}</Button>}
-        {/* v846 : les trois gestes de l'aperçu sur UNE ligne, de même allure (un lien souligné en plus, dessous, faisait une troisième façon). */}
-        {FORMATS[format].zoneHaut > 0 && <Button variant="ghost" size="sm" aria-pressed={zones} onClick={() => setZones(z => !z)}>{zones ? (mobile ? "Masquer" : "Masquer les zones cachées") : (mobile ? "Où Instagram cache" : "Où Instagram cache le texte")}</Button>}
+        {/* v846 : les trois gestes de l'aperçu sur UNE ligne, de même allure ; 31 déc. : au téléphone « Zones » (état par aria-pressed) pour qu'ils y tiennent. */}
+        {FORMATS[format].zoneHaut > 0 && (mobile ? <Button variant="ghost" size="sm" aria-pressed={zones} aria-label="Zones cachées par Instagram" style={zones ? { background: "var(--surface-2)", borderColor: "color-mix(in srgb, var(--ink) 45%, transparent)" } : undefined} onClick={() => setZones(z => !z)}>Zones</Button> : <Button variant="ghost" size="sm" aria-pressed={zones} onClick={() => setZones(z => !z)}>{zones ? "Masquer les zones cachées" : "Où Instagram cache le texte"}</Button>)}
       </span>
       {selection && !mobile && !versModele && <p data-aide-clavier style={{ margin: 0, fontSize: 13, color: MUTED, textAlign: "center" }}>Au clavier : les flèches déplacent (Maj pour aller plus vite), + et − changent la taille, Échap lâche l&apos;élément.</p>}
       {versModele && <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--gold, #C9A84C)", textAlign: "center" }}>Essai du style « {modeleVu.nom} » : prenez-le ou gardez l&apos;actuel dans l&apos;onglet Style.</p>}
@@ -739,8 +739,8 @@ export function EditeurStudio({ peutSupprimer = true, projet: depart, exports: e
       <Link href="/dashboard/studio" data-retour-studio aria-busy={enDepart || undefined}
         onClick={ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); partirApres(() => router.push("/dashboard/studio")) }}
         style={{ fontSize: 13, color: MUTED, textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 2, alignSelf: "flex-start" }}>{enDepart ? "Enregistrement, puis retour au Studio…" : <><ChevronLeft size={16} aria-hidden />Studio</>}</Link>
-        <Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)} aria-label="Gérer : renommer, dupliquer, versions">
-          <span aria-hidden>⋯ </span>Renommer, dupliquer…
+        <Button size="sm" variant="ghost" data-gerer onClick={() => setGestion(true)} aria-label="Gérer : renommer, dupliquer, versions" leftIcon={<MoreHorizontal size={15} aria-hidden />}>
+          Renommer, dupliquer…
         </Button>
       </div>
       <h1 style={{ margin: 0, fontSize: mobile ? 20 : 24, lineHeight: 1.25 }}>{titre}</h1>
