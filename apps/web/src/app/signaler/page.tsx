@@ -27,10 +27,13 @@ export default async function SignalerPage({ searchParams }: { searchParams: Pro
         </p>
         {cible
           ? <FormulaireDeSignalement cible={cible.cible} reference={cible.reference} />
-          : <p role="alert" style={{ fontSize: 15, lineHeight: 1.65, color: "#E6C766" }}>
-              Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné,
-              ou écrivez à <a href="mailto:contact@qrowg.com" style={{ color: "#C9A84C" }}>contact@qrowg.com</a> en indiquant son adresse.
-            </p>}
+          : <>
+              <p role="status" style={{ fontSize: 15, lineHeight: 1.65, color: "#F5F0E8", margin: "0 0 20px" }}>
+                Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l&apos;écran concerné,
+                ou écrivez à <a href="mailto:contact@qrowg.com" style={{ color: "#C9A84C" }}>contact@qrowg.com</a> en indiquant son adresse.
+              </p>
+              <a href="/" style={{ fontSize: 14, color: "#BDB6A8", textDecoration: "underline", textUnderlineOffset: 3 }}>Revenir à l&apos;accueil de QRowg</a>
+            </>}
       </div>
     </main>
   )
