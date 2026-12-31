@@ -85,7 +85,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Menu numérique modifiable", desc: "Catégories, plats, prix, allergènes, photos. Modifiables à tout moment, sans réimprimer." },
       { title: "Réservation & appel en un geste", desc: "Boutons Réserver, Appeler, WhatsApp et itinéraire directement sur la page." },
       { title: "Avis Google intégré", desc: "Un bouton dédié mène vos clients à votre fiche Google, sans tri ni filtre." },
-      { title: "Supports prêts à imprimer", desc: "Chevalet de table, sticker vitrine, affiche, avec votre QR et votre marque." },
+      { title: "Supports prêts à imprimer", desc: "Chevalet de table, autocollant de vitrine, affiche, avec votre QR et votre marque." },
     ],
     steps: [
       "Choisissez un modèle restaurant et ajoutez votre menu.",
@@ -153,7 +153,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Redirection directe", desc: "Le QR code mène droit à votre fiche Google, prêt à noter." },
-      { title: "À placer partout", desc: "Chevalet, sticker, ticket de caisse, carte de fidélité, vitrine." },
+      { title: "À placer partout", desc: "Chevalet, autocollant, ticket de caisse, carte de fidélité, vitrine." },
       { title: "Modifiable", desc: "Changez la destination (Google, Tripadvisor, autre) sans réimprimer." },
       { title: "Suivi des scans", desc: "Mesurez l'impact de chaque emplacement sur vos demandes d'avis." },
     ],
@@ -792,7 +792,7 @@ export const VERTICALS: Record<string, Vertical> = {
     steps: [
       "Partez d'un modèle et renseignez vos horaires et vos spécialités.",
       "Ajoutez un formulaire de commande si vous prenez des gâteaux sur commande.",
-      "Imprimez le sticker vitrine et le panneau horaires depuis l'atelier d'impression.",
+      "Imprimez le autocollant de vitrine et le panneau horaires depuis l'atelier d'impression.",
       "Mettez à jour vos horaires quand vous voulez : le QR collé ne change jamais.",
     ],
     faq: [
@@ -828,7 +828,7 @@ export const VERTICALS: Record<string, Vertical> = {
     steps: [
       "Choisissez un modèle bar et saisissez votre carte.",
       "Ajoutez votre happy hour et vos prochaines soirées.",
-      "Imprimez sous-bocks, chevalets et sticker vitrine.",
+      "Imprimez sous-bocks, chevalets et autocollant de vitrine.",
       "Changez la carte quand vous voulez, sans rien réimprimer.",
     ],
     faq: [
@@ -863,7 +863,7 @@ export const VERTICALS: Record<string, Vertical> = {
     steps: [
       "Renseignez vos prestations, vos horaires et votre adresse.",
       "Ajoutez un formulaire de demande de devis.",
-      "Imprimez le sticker vitrine et les cartes à laisser dans les véhicules.",
+      "Imprimez le autocollant de vitrine et les cartes à laisser dans les véhicules.",
       "Traitez les demandes quand vous êtes disponible.",
     ],
     faq: [
@@ -928,7 +928,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Wi-Fi en un scan", desc: "Le réseau et le mot de passe encodés : le téléphone se connecte sans rien taper." },
       { title: "Infos pratiques", desc: "Piscine, sanitaires, laverie, réception, urgences, chaque horaire à sa place." },
       { title: "Animations et alentours", desc: "Le programme de la semaine, les marchés, les randonnées, les commerces du village." },
-      { title: "Supports pour les hébergements", desc: "Chevalet de table, panneau Wi-Fi, sticker, un par mobil-home ou par emplacement." },
+      { title: "Supports pour les hébergements", desc: "Chevalet de table, panneau Wi-Fi, autocollant, un par mobil-home ou par emplacement." },
     ],
     steps: [
       "Renseignez le Wi-Fi, les horaires et les infos pratiques.",
@@ -957,18 +957,18 @@ export const VERTICALS: Record<string, Vertical> = {
     problems: [
       { pain: "La personne qui reçoit vos fleurs ignore qui les a faites.", gain: "Un marque-page avec votre QR part avec chaque bouquet." },
       { pain: "Les commandes pour la fête des mères saturent le téléphone.", gain: "Un formulaire de commande recueille occasion, budget, date et message." },
-      { pain: "Votre vitrine ne travaille plus une fois fermée.", gain: "Un sticker vitrine renvoie vers vos compositions et vos horaires, jour et nuit." },
+      { pain: "Votre vitrine ne travaille plus une fois fermée.", gain: "Un autocollant de vitrine renvoie vers vos compositions et vos horaires, jour et nuit." },
     ],
     features: [
       { title: "Commande à distance", desc: "Occasion, budget, couleurs, date de livraison et texte de la carte, en un formulaire." },
       { title: "Vos compositions", desc: "Une galerie de vos réalisations, que vous renouvelez au fil des saisons." },
       { title: "Livraison et zone couverte", desc: "Les communes que vous livrez, les délais et les tarifs." },
-      { title: "Marque-page et sticker", desc: "L'atelier d'impression produit le marque-page à piquer dans le bouquet et le sticker vitrine." },
+      { title: "Marque-page et autocollant", desc: "L'atelier d'impression produit le marque-page à piquer dans le bouquet et le autocollant de vitrine." },
     ],
     steps: [
       "Présentez vos compositions et votre zone de livraison.",
       "Ajoutez un formulaire de commande avec date et occasion.",
-      "Imprimez le marque-page et le sticker vitrine.",
+      "Imprimez le marque-page et le autocollant de vitrine.",
       "Glissez un marque-page dans chaque bouquet livré.",
     ],
     faq: [

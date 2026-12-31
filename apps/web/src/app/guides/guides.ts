@@ -321,7 +321,7 @@ export const GUIDES: Record<string, Guide> = {
     sections: [
       { h2: "La règle : un temps mort, les mains libres", body: ["On ne scanne pas en marchant, ni les bras chargés. Les emplacements qui fonctionnent sont ceux où la personne attend déjà : assise à une table, dans une file, devant une vitrine fermée, en salle d'attente.", "À l'inverse, un QR sur un sac de courses ou sur une porte qu'on pousse en sortant ne sera presque jamais scanné."] },
       { h2: "Par type de commerce", table: { head: ["Commerce", "Le meilleur emplacement", "Pourquoi"], rows: [
-        ["Restaurant, café", "Sur la table (chevalet ou sticker)", "Le client est assis et attend"],
+        ["Restaurant, café", "Sur la table (chevalet ou autocollant)", "Le client est assis et attend"],
         ["Bar", "Sous le verre (sous-bock)", "Il arrive avec la commande, sans qu'on le demande"],
         ["Boulangerie, commerce", "Vitrine côté rue + comptoir", "La vitrine travaille porte fermée"],
         ["Coiffeur, institut", "À l'encaissement", "Moment naturel pour demander un avis"],
