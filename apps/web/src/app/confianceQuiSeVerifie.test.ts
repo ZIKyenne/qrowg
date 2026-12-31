@@ -37,7 +37,7 @@ describe("Q12 — plus de recours qui n'existe plus", () => {
 
   it("et la page dit ce qui s'est passé, au lieu de se taire", () => {
     expect(legal).toContain("20 juillet 2025")
-    expect(legal, "il reste une voie de réclamation").toContain("mailto:contact@qrowg.com")
+    expect(legal, "il reste une voie de réclamation").toContain("href={LIEN_DE_CONTACT}")
   })
 
   it("aucun médiateur n'a été inventé pour remplir la section", () => {

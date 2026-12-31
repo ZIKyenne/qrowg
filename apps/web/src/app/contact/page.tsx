@@ -14,6 +14,7 @@ import EnTeteSite from "@/components/EnTeteSite"
 import { Check, ChevronDown, Mail } from "lucide-react"
 import { DUREE_ESSAI_JOURS } from "@/lib/essaiGratuit"
 import { typoFr } from "@/lib/typographieFr"
+import { ADRESSE_DE_CONTACT } from "@/lib/adresseDeContact"
 
 const G   = "#C9A84C"
 const INK = "#F5F0E8"
@@ -242,14 +243,12 @@ export default function ContactPage() {
 
               <div style={{ display:"flex",flexDirection:"column",gap:24 }}>
 
-                {/* Adresses : une liste, pas trois cartes — ce sont trois boîtes
-                    aux lettres, rien à distinguer par la couleur. */}
+                {/* Une seule adresse, celle qui est relevée (31 déc.) : les trois
+                    boîtes affichées jusque-là n'existaient pas. */}
                 <div style={{ background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:14,overflow:"hidden" }}>
                   <h2 style={{ color:INK,fontSize:14,fontWeight:600,margin:0,padding:"16px 18px",borderBottom:"1px solid rgba(255,255,255,0.06)" }}>Écrire directement</h2>
                   {[
-                    { label:"Aide et support", email:"support@qrowg.com" },
-                    { label:"Partenariats",    email:"partners@qrowg.com" },
-                    { label:"Autres demandes", email:"hello@qrowg.com" },
+                    { label:"Toutes vos questions", email: ADRESSE_DE_CONTACT },
                   ].map((c, i) => (
                     <a key={c.label} href={lienEmail(c.email) ?? "#"} style={{
                       display:"flex",alignItems:"center",gap:12,padding:"12px 18px",minHeight:"var(--cible-pouce)",

@@ -44,6 +44,7 @@ import { EDITEUR, mentionsManquantes, type Editeur } from "@/lib/editeur"
 import { PLANS, type Perk, type Preuve } from "@/lib/plans"
 import { JOURS_DE_VALIDITE } from "./jetonApercu"
 import { JOURS_DE_GRACE } from "./retentionApercus"
+import { ADRESSE_DE_CONTACT } from "@/lib/adresseDeContact"
 
 /**
  * Ce qui adosse une revendication.
@@ -68,13 +69,12 @@ export type Revendication = {
 /**
  * L'adresse unique de la proposition.
  *
- * Le dépôt en utilise cinq (`contact@`, `bonjour@`, `hello@`, `support@`,
- * `privacy@`). Pour une page que le destinataire n'a pas demandée, une seule
+ * Depuis le 31 déc., la seule adresse du site vit dans `lib/adresseDeContact`. Pour une page que le destinataire n'a pas demandée, une seule
  * compte : celle que `/legal` publie comme voie de réclamation. Un test le
  * vérifie en lisant la page, pour que le jour où `/legal` change d'adresse,
  * cette constante ne reste pas seule en arrière.
  */
-export const ADRESSE_DE_CONTACT = "contact@qrowg.com"
+export { ADRESSE_DE_CONTACT }
 
 /**
  * Les familles de phrases qu'on s'interdit, et ce qui les démasque.

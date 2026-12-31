@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/legal-layout"
 import { EDITEUR, identiteRenseignee } from "@/lib/editeur"
 import { ogFor } from "@/lib/seoMeta"
 import { REVISIONS, enFrancais } from "@/lib/datesContenu"
+import { ADRESSE_DE_CONTACT, LIEN_DE_CONTACT } from "@/lib/adresseDeContact"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 const COMPLETE = identiteRenseignee()
@@ -38,16 +39,14 @@ export default function LegalPage() {
         ) : (
           <p>
             Ces informations sont en cours de mise à jour. Pour toute question sur
-            l'éditeur du service, écrivez à <a href="mailto:contact@qrowg.com">contact@qrowg.com</a>.
+            l'éditeur du service, écrivez à <a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a>.
           </p>
         )}
       </div>
       <div className="ls">
         <h2>Contact</h2>
         <p>
-          <strong>{typoFr("E-mail :")}</strong> <a href="mailto:contact@qrowg.com">contact@qrowg.com</a><br />
-          <strong>{typoFr("Support :")}</strong> <a href="mailto:support@qrowg.com">support@qrowg.com</a><br />
-          <strong>{typoFr("RGPD :")}</strong> <a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a>
+          <strong>{typoFr("E-mail :")}</strong> <a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a>
         </p>
       </div>
       <div className="ls">
@@ -76,7 +75,7 @@ export default function LegalPage() {
           promesse de recours. */}
       <div className="ls">
         <h2>Réclamations</h2>
-        <p>Pour toute réclamation, écrivez à <a href="mailto:contact@qrowg.com">contact@qrowg.com</a>. Nous répondons par la même voie.</p>
+        <p>Pour toute réclamation, écrivez à <a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a>. Nous répondons par la même voie.</p>
         <p>{typoFr("La plateforme européenne de règlement en ligne des litiges a cessé de fonctionner le 20 juillet 2025 ; le lien qui y menait a été retiré.")}</p>
       </div>
     </LegalLayout>

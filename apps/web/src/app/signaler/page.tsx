@@ -2,6 +2,7 @@ import { typoFr } from "@/lib/typographieFr"
 import type { Metadata } from "next"
 import FormulaireDeSignalement from "./FormulaireDeSignalement"
 import QrowgLogo from "@/components/QrowgLogo"
+import { ADRESSE_DE_CONTACT, LIEN_DE_CONTACT } from "@/lib/adresseDeContact"
 
 // « Signaler ce contenu » (vague 2, point 6). On arrive ici depuis le pied d'une
 // page publique (?page=<slug>) ou d'un écran de QR (?qr=<code>). Hors index :
@@ -31,7 +32,7 @@ export default async function SignalerPage({ searchParams }: { searchParams: Pro
           ? <FormulaireDeSignalement cible={cible.cible} reference={cible.reference} />
           : <>
               <p role="status" style={{ fontSize: 15, lineHeight: 1.65, color: "var(--ink)", margin: "0 0 20px" }}>
-                {typoFr("Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné, ou écrivez à ")}<a href="mailto:contact@qrowg.com" style={{ color: "var(--ink)", textUnderlineOffset: 3 }}>contact@qrowg.com</a> en indiquant son adresse.
+                {typoFr("Ce lien ne désigne aucun contenu. Utilisez le lien « Signaler » en bas de la page ou de l'écran concerné, ou écrivez à ")}<a href={LIEN_DE_CONTACT} style={{ color: "var(--ink)", textUnderlineOffset: 3 }}>{ADRESSE_DE_CONTACT}</a> en indiquant son adresse.
               </p>
               <a href="/" style={{ fontSize: 14, color: "var(--muted)", textDecoration: "underline", textUnderlineOffset: 3 }}>Revenir à l&apos;accueil de QRowg</a>
             </>}

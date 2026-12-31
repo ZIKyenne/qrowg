@@ -6,6 +6,7 @@ import { rateLimit, ipOf } from "@/lib/rateLimit"
 import { adresseEmailValide, lienEmail } from "@/lib/lienDeContact"
 import { champBorne, limite } from "@/lib/limitesDeSaisie"
 import { envoyerEmail } from "@/lib/envoyerEmail"
+import { ADRESSE_DE_CONTACT } from "@/lib/adresseDeContact"
 
 // Le formulaire /contact. Un message part par e-mail vers CONTACT_EMAIL ; s'il ne
 // part pas, il est rangé dans `contact_messages` ; si rien ne l'a reçu, on le DIT.
@@ -76,5 +77,5 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     console.error("[contact] message non rangé :", (e as Error)?.message)
   }
-  return refus("Votre message n'a pas pu être envoyé. Réessayez dans quelques minutes, ou écrivez directement à support@qrowg.com.", 502)
+  return refus(`Votre message n'a pas pu être envoyé. Réessayez dans quelques minutes, ou écrivez directement à ${ADRESSE_DE_CONTACT}.`, 502)
 }

@@ -69,7 +69,7 @@ describe("un message arrive, ou le visiteur le sait", () => {
     const r = await envoyer(MESSAGE)
     expect(r.statut).toBe(502)
     expect(r.corps.success).toBeUndefined()
-    expect(r.corps.error).toContain("support@qrowg.com")
+    expect(r.corps.error).toContain("qrowg.supp@gmail.com")
   })
 
   it("sans destinataire configuré : rangé aussi", async () => {

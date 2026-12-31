@@ -19,6 +19,7 @@
 // Pur -> testable (destinationDuQr.test.ts).
 
 import { ouMeneLeScan, type ContexteDuScan, type QrScanne, type VerdictDuScan } from "./ouMeneLeScan"
+import { ADRESSE_DE_CONTACT } from "@/lib/adresseDeContact"
 
 /** Rien à dire, bon à savoir, ou à régler tout de suite. */
 export type Urgence = "aucune" | "a_savoir" | "urgent"
@@ -133,7 +134,7 @@ export function avisDeDestination(qr: QrDuTableauDeBord, ctx: ContexteDuScan = {
           return {
             urgence: "urgent",
             titre: "Ce QR a été suspendu par QRowg",
-            detail: "Après un signalement, ce code affiche un écran « contenu suspendu » au lieu de sa destination. Si c'est une erreur, écrivez à contact@qrowg.com.",
+            detail: `Après un signalement, ce code affiche un écran « contenu suspendu » au lieu de sa destination. Si c'est une erreur, écrivez à ${ADRESSE_DE_CONTACT}.`,
             geste: null,
             verdict,
           }

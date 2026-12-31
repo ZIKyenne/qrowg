@@ -217,12 +217,12 @@ describe("ce que la page promet sur sa propre durée de vie", () => {
 
 describe("une seule adresse pour se faire entendre", () => {
   it("c'est celle que /legal publie comme voie de réclamation", () => {
-    // Le dépôt en utilise cinq. Pour une page que personne n'a demandée, la
-    // seule qui compte est celle des mentions légales — et cette garde lit la
-    // page, pour que le jour où elle change d'adresse, cette constante ne reste
-    // pas seule en arrière.
+    // Une seule adresse pour tout le site (31 déc.) : les mentions légales la
+    // lisent à la même source, et la proposition aussi.
     const legal = readFileSync(join(__dirname, "../../app/legal/page.tsx"), "utf8")
-    expect(legal, "/legal n'expose plus cette adresse").toContain(ADRESSE_DE_CONTACT)
+    expect(legal, "/legal ne lit plus l'adresse unique").toContain('from "@/lib/adresseDeContact"')
+    expect(legal).toContain("href={LIEN_DE_CONTACT}")
+    expect(ADRESSE_DE_CONTACT).toBe("qrowg.supp@gmail.com")
   })
 
   it("et la ligne de retrait la répète seule, pour ne pas être noyée", () => {

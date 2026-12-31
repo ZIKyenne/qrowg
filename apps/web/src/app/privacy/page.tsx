@@ -6,6 +6,7 @@ import Link from "next/link"
 import { LegalLayout } from "@/components/legal-layout"
 import { ogFor } from "@/lib/seoMeta"
 import { REVISIONS, enFrancais } from "@/lib/datesContenu"
+import { ADRESSE_DE_CONTACT, LIEN_DE_CONTACT } from "@/lib/adresseDeContact"
 
 const APP = process.env.NEXT_PUBLIC_APP_URL || "https://qrowg.com"
 
@@ -40,7 +41,7 @@ export default function PrivacyPage() {
         <p>{typoFr("Ces données sont pseudonymisées : elles ne comportent ni nom, ni adresse e-mail, ni identifiant de compte du visiteur. Elles constituent néanmoins des données à caractère personnel au sens du RGPD, et sont traitées à ce titre (base légale : intérêt légitime du titulaire de la page à mesurer l’usage de son support).")}</p>
         <h3 id="instagram">Compte Instagram relié au Studio</h3>
         <p>{typoFr("Si vous reliez un compte Instagram professionnel au Studio, nous conservons l’identifiant de ce compte, son nom d’utilisateur et le jeton d’accès remis par Instagram. Ce jeton est chiffré, n’est lisible que par nos serveurs et n’est jamais transmis à votre navigateur. Il sert uniquement à publier, sur votre compte, le visuel et la légende que vous avez sous les yeux quand vous appuyez sur « Publier » : rien n’est publié sans ce geste, et nous ne lisons ni vos messages, ni vos abonnés, ni vos autres publications.")}</p>
-        <p>{typoFr("Pour retirer cet accès et effacer ces données, trois moyens : le bouton de retrait dans les réglages du Studio ; le retrait de QRowg depuis les réglages d’Instagram (applications et sites web) ; ou un message à ")}<a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a>{typoFr(". Le bouton des réglages efface ces données immédiatement. Le retrait fait depuis Instagram nous est signalé par Instagram : nous effaçons ces données dès réception de ce signalement. Si le compte apparaît encore dans vos réglages du Studio après ce retrait, utilisez le bouton ou écrivez-nous. La suppression de votre compte QRowg efface aussi ces données. Les publications déjà parues restent sur Instagram, où vous seul pouvez les retirer.")}</p>
+        <p>{typoFr("Pour retirer cet accès et effacer ces données, trois moyens : le bouton de retrait dans les réglages du Studio ; le retrait de QRowg depuis les réglages d’Instagram (applications et sites web) ; ou un message à ")}<a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a>{typoFr(". Le bouton des réglages efface ces données immédiatement. Le retrait fait depuis Instagram nous est signalé par Instagram : nous effaçons ces données dès réception de ce signalement. Si le compte apparaît encore dans vos réglages du Studio après ce retrait, utilisez le bouton ou écrivez-nous. La suppression de votre compte QRowg efface aussi ces données. Les publications déjà parues restent sur Instagram, où vous seul pouvez les retirer.")}</p>
         <h3>Données techniques</h3>
         <p>Votre adresse IP est en outre utilisée de façon <strong>transitoire</strong> pour la sécurité et la limitation des abus (rate-limit), sans être conservée à cette fin. Des journaux d’accès techniques sont tenus par notre hébergeur pour une durée courte.</p>
       </div>
@@ -79,12 +80,12 @@ export default function PrivacyPage() {
       </div>
       <div className="ls">
         <h2>6. Vos droits (RGPD)</h2>
-        <p>{typoFr("Conformément au RGPD, vous disposez des droits d’accès, rectification, effacement, portabilité et d’opposition. Pour les exercer : ")}<a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a></p>
+        <p>{typoFr("Conformément au RGPD, vous disposez des droits d’accès, rectification, effacement, portabilité et d’opposition. Pour les exercer : ")}<a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a></p>
         <p>Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>) en cas de litige.</p>
       </div>
       <div className="ls">
         <h2>7. Contact</h2>
-        <p>{typoFr("Responsable du traitement : QRowg")}<br />{typoFr("E-mail : ")}<a href="mailto:privacy@qrowg.com">privacy@qrowg.com</a></p>
+        <p>{typoFr("Responsable du traitement : QRowg")}<br />{typoFr("E-mail : ")}<a href={LIEN_DE_CONTACT}>{ADRESSE_DE_CONTACT}</a></p>
       </div>
     </LegalLayout>
   )
