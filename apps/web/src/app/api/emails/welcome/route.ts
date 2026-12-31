@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { EMAIL_FROM } from "@/lib/emailFrom"
 import { escapeHtml } from "@/lib/escapeHtml"
 import { hasInternalToken } from "@/lib/rateLimit"
+import { CREER_SA_PAGE } from "@/app/dashboard/atterrissage"
+import { typoFr } from "@/lib/typographieFr"
 
 // Email d'accueil — HTML "bulletproof" : layout en tables + styles 100% inline
 // (Gmail & co strippent le <style> du <head>, donc on ne s'appuie JAMAIS dessus).
@@ -11,9 +13,11 @@ import { hasInternalToken } from "@/lib/rateLimit"
 const APP = "https://qrowg.com"
 
 const STEPS: [string, string][] = [
-  ["1", "Choisissez un modèle adapté à votre activité"],
-  ["2", "Personnalisez votre page avec vos contenus"],
-  ["3", "Générez votre QR code et partagez-le"],
+  // 31 déc. : les étapes suivent le vrai parcours (CREER_SA_PAGE) ; on ne « choisit »
+  // plus de modèle et on ne « génère » pas de QR : la page et son QR sont préparés ensemble.
+  ["1", "Dites ce que vous voulez faire : la page et son QR sont préparés"],
+  ["2", "Ajoutez vos contenus : carte, horaires, photos"],
+  ["3", "Imprimez le QR et posez-le sur vos tables ou en vitrine"],
 ]
 
 const stepRows = STEPS.map(([n, txt], i) => `
@@ -21,7 +25,7 @@ const stepRows = STEPS.map(([n, txt], i) => `
                 <td width="26" valign="top" style="padding:0 0 ${i === STEPS.length - 1 ? 0 : 14}px;">
                   <span style="display:inline-block;width:24px;height:24px;background:#C9A84C;color:#0A0A0A;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:12px;text-align:center;line-height:24px;">${n}</span>
                 </td>
-                <td valign="middle" style="padding:0 0 ${i === STEPS.length - 1 ? 0 : 14}px 12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#E4DED0;">${txt}</td>
+                <td valign="middle" style="padding:0 0 ${i === STEPS.length - 1 ? 0 : 14}px 12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#E4DED0;">${typoFr(txt)}</td>
               </tr>`).join("")
 
 const WELCOME_HTML = `<!DOCTYPE html>
@@ -43,7 +47,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
 </style>
 </head>
 <body style="margin:0;padding:0;background:#080808;">
-<div style="display:none;font-size:1px;color:#080808;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Votre compte est prêt : vous pouvez créer votre première page.</div>
+<div style="display:none;font-size:1px;color:#080808;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Votre compte est prêt&nbsp;: vous pouvez créer votre première page.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#080808;">
   <tr>
     <td align="center" style="padding:32px 12px;">
@@ -61,7 +65,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
           <td class="px" style="padding:38px 40px 6px;">
             <h1 class="h1" style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:#F5F0E8;line-height:1.15;">Bienvenue chez QRowg</h1>
             <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Bonjour<strong style="color:#F5F0E8;">{{name}}</strong>,</p>
-            <p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Votre compte est prêt. Composez votre page, imprimez son QR code : vous pourrez ensuite modifier la page sans réimprimer le QR.</p>
+            <p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#B8B2A4;">Votre compte est prêt. Composez votre page, imprimez son QR code&nbsp;: vous pourrez ensuite modifier la page sans réimprimer le QR.</p>
           </td>
         </tr>
         <!-- Steps box -->
@@ -84,7 +88,7 @@ const WELCOME_HTML = `<!DOCTYPE html>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="center" bgcolor="#C9A84C" style="border-radius:12px;">
-                  <a href="${APP}/dashboard/templates" style="display:inline-block;padding:15px 36px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#0A0A0A;text-decoration:none;border-radius:12px;">Créer ma première page</a>
+                  <a href="${APP}${CREER_SA_PAGE}" style="display:inline-block;padding:15px 36px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#0A0A0A;text-decoration:none;border-radius:12px;">Créer ma première page</a>
                 </td>
               </tr>
             </table>
