@@ -74,7 +74,7 @@ export default function SecurityPage() {
     publisher: { "@type": "Organization", name: "QRowg", url: APP },
     inLanguage: "fr",
   }
-  const h2: React.CSSProperties = { color: INK, fontSize: 17, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 10 }
+  const h2: React.CSSProperties = { color: INK, fontSize: 17, fontWeight: 700, margin: 0, display: "flex", alignItems: "flex-start", lineHeight: "20px", gap: 10 }
   const cardCss: React.CSSProperties = { background: "rgba(255,255,255,0.025)", border: `1px solid ${BOR}`, borderRadius: 18, padding: "22px 24px" }
 
   return (
