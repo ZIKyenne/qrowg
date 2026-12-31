@@ -190,7 +190,7 @@ export default function TopLinksPanel({ clicks, pageViews, pages, page, periodDa
             <h3 style={{ color: "var(--ink)", fontSize: 15, fontWeight: 700, margin: 0 }}>Les 10 liens les plus cliqués</h3>
           </div>
           <p style={{ color: MUTED, fontSize: 12, margin: 0 }}>
-            {compte(totalClicks, "clic")} · taux de clic {totalViews > 0 ? pourcentage(totalClicks, totalViews) : "— (aucune vue pistée)"}
+            {compte(totalClicks, "clic")} · taux de clic {totalViews > 0 ? pourcentage(totalClicks, totalViews) : "inconnu, aucune vue pistée"}
           </p>
         </div>
 

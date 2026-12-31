@@ -80,7 +80,7 @@ describe("le QR dynamique sans compte", () => {
   })
 
   it("explique pourquoi un compte serait nécessaire, sans le réclamer", () => {
-    expect(src).toContain("QR dynamique — sans compte, autrement")
+    expect(src).toContain("Un QR dynamique sans compte ?")
     expect(src).not.toContain("Créez un compte gratuit pour l'activer.")
   })
 })

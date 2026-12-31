@@ -96,7 +96,7 @@ describe("le texte de lecture du site et de l'éditeur ne descend plus sous 12 p
     ["dashboard/templates/TemplatePreviewModal.tsx", "{template.highlight}</p>"],
     ["dashboard/templates/page.tsx", "Modèle « {template.name} » · {categorieLue(template.category)}"],
     ["upgrade/page.tsx", "{plan.description}</p>"],
-    ["generateur-qr-code/GeneratorClient.tsx", "Logo ajouté — correction portée au maximum."],
+    ["generateur-qr-code/GeneratorClient.tsx", "Logo ajouté, correction portée au maximum."],
     ["generateur-qr-code/GeneratorClient.tsx", "{dynGuest ?"],
     ["dashboard/builder/ListeDeLaBibliotheque.tsx", "{hlText(def.description, search)}"],  // sortie de BuilderV4
   ]

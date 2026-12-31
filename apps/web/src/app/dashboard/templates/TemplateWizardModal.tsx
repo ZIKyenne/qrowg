@@ -432,7 +432,7 @@ function QuestionCard({ step, value, answers, placeholder, exemples, onChange, o
             </label>
           ))}
           <p style={{ color: MUTED, fontSize: 11, margin: "0 0 6px" }}>
-            Une ligne par élément · colonnes séparées par un point-virgule — <b style={{ color: INK }}>{step.listFormat}</b>
+            Une ligne par élément · colonnes séparées par un point-virgule, au format <b style={{ color: INK }}>{step.listFormat}</b>
           </p>
           <textarea
             ref={step.fields?.length ? undefined : inputRef} value={value} rows={7} aria-labelledby={`q-${step.id}`}

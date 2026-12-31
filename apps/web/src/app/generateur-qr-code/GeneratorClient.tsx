@@ -207,7 +207,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
   const diagnostic = !ready
     ? <p style={{ color: MUT, fontSize: 13, margin: 0, textAlign: "center" }}>Renseignez le contenu pour voir votre QR code.</p>
     : blocked
-      ? <ButtonLink href="/upgrade" variant="secondary" size="sm"><Lock size={13} /> Limite atteinte — voir les offres</ButtonLink>
+      ? <ButtonLink href="/upgrade" variant="secondary" size="sm"><Lock size={13} /> Limite atteinte, voir les offres</ButtonLink>
       : verdictContraste(ratio) === "fail"
         ? pastille("var(--danger)", "color-mix(in srgb, var(--danger) 10%, transparent)", "color-mix(in srgb, var(--danger) 30%, transparent)", <><AlertTriangle size={14} /> Contraste insuffisant — corriger</>, () => { setFg("#080808"); setBg("#FFFFFF") })
         : inverted
@@ -343,7 +343,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
           {section("Logo", "Optionnel. Au centre, sur fond blanc ; la correction d'erreur passe au maximum.", logo ? (
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <div style={{ width: 44, height: 44, borderRadius: 9, background: "#fff", overflow: "hidden", flexShrink: 0, border: `1px solid ${BOR}` }}><Vignette src={logo} alt="" sizes="44px" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>
-              <span style={{ flex: 1, color: MUT, fontSize: 13, lineHeight: 1.4 }}>Logo ajouté — correction portée au maximum.</span>
+              <span style={{ flex: 1, color: MUT, fontSize: 13, lineHeight: 1.4 }}>Logo ajouté, correction portée au maximum.</span>
               <button type="button" onClick={() => setLogo(null)} aria-label="Retirer le logo" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 9, width: 38, height: 38, color: "#FF6B6B", cursor: "pointer" }}><X size={16} /></button>
             </div>
           ) : (
@@ -421,7 +421,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             <p style={{ color: "var(--success)", fontSize: 12, fontWeight: 700, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}><Check size={14} /> Fichier téléchargé</p>
             <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Ce QR est figé pour toujours.</p>
             <p style={{ color: MUT, fontSize: 13, margin: "0 0 12px", lineHeight: 1.5 }}>
-              Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer — un menu, des horaires, une promo — donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
+              Il pointera toujours vers ce que vous venez d&apos;encoder. Si le contenu peut changer (un menu, des horaires, une promo), donnez-lui plutôt une page modifiable&nbsp;: le QR ne bouge plus, la page, si.
             </p>
             <ButtonLink href={creerUrl(null, null, qrType === "link" ? data : null)} variant="secondary" size="sm">Composer ma page</ButtonLink>
             <p style={{ color: "var(--texte-discret)", fontSize: 11, margin: "8px 0 0", lineHeight: 1.4 }}>
@@ -434,7 +434,7 @@ export default function GeneratorClient({ defaultType = "link", authed = false }
             prend le relais : les deux diraient la même chose. */}
         {!justDownloaded && (
         <div style={{ ...card, borderColor: BOR }}>
-          <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {typoFr(dynGuest ? "QR dynamique — sans compte, autrement" : isDyn ? "QR dynamique — inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique — pour toujours")}</p>
+          <p style={{ color: INK, fontSize: 14, fontWeight: 700, margin: "0 0 4px", display: "flex", alignItems: "center", gap: 7 }}><Zap size={16} color={MUT} /> {typoFr(dynGuest ? "Un QR dynamique sans compte ?" : isDyn ? "QR dynamique inclus dans votre formule" : qrType === "link" ? "Besoin de le modifier après impression ?" : "QR statique : fixé pour toujours")}</p>
           <p style={{ color: MUT, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{dynGuest
             ? <>{typoFr("Un QR dynamique pointe vers une adresse qui lui appartient : elle doit être créée quelque part, donc dans un compte. Sans compte, une ")}<strong style={{ color: MUT }}>page modifiable</strong>{typoFr(" rend le même service : le QR imprimé ne change jamais, son contenu, si.")}</>
             : isDyn

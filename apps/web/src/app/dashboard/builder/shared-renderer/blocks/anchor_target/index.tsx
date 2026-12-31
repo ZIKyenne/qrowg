@@ -20,7 +20,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 11px", border: `1px dashed ${u.G}55`, borderRadius: 8, background: `${u.G}0D` }}>
         <Anchor aria-hidden size={13} />
         <span style={{ color: u.MUTED, fontSize: 11, fontFamily: u.FONT_B }}>
-          Point d&apos;ancrage {id ? <b style={{ color: u.G }}>#{id.replace(/^qf-/, "")}</b> : "— donnez-lui un nom"} · invisible en ligne
+          Point d&apos;ancrage {id ? <b style={{ color: u.G }}>#{id.replace(/^qf-/, "")}</b> : "sans nom pour l'instant"} · invisible en ligne
         </span>
       </div>
     </div>
