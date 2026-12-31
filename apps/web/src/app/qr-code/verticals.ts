@@ -147,7 +147,7 @@ export const VERTICALS: Record<string, Vertical> = {
     h1: "Vos clients laissent un avis Google en un scan",
     intro: "Placez un QR code là où vos clients passent : table, comptoir, ticket, vitrine. Un scan les amène directement à votre fiche Google, libres d'écrire ce qu'ils pensent.",
     problems: [
-      { pain: "Des clients ravis… qui ne laissent jamais d'avis.", gain: "Un chemin ultra-court : scan → clic → avis." },
+      { pain: "Des clients ravis… qui ne laissent jamais d'avis.", gain: "Un chemin ultra-court : scan, clic, avis." },
       { pain: "Le lien Google est trop long à taper.", gain: "Le QR code ouvre directement votre page d'avis." },
       { pain: "Aucune idée de ce qui déclenche les avis.", gain: "Suivez combien de personnes scannent, et quand." },
     ],

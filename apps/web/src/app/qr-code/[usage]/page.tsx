@@ -196,7 +196,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ usage
           <p style={{ ...eyebrowCss, textAlign: "center", marginBottom: 14 }}>Pour aller plus loin</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {RELATED_GUIDES.map(slug => { const g = GUIDES[slug]; return g ? (
-              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm"><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {typoFr(g.h1)}</ButtonLink>
+              <ButtonLink key={slug} href={`/guides/${slug}`} variant="ghost" size="sm" style={{ maxWidth: "100%", whiteSpace: "normal", lineHeight: 1.3, textAlign: "left" }}><Icone nom={g.emoji} taille={16} couleur="var(--muted)" /> {typoFr(g.h1)}</ButtonLink>
             ) : null })}
             <ButtonLink href="/guides" variant="secondary" size="sm">Tous les guides</ButtonLink>
           </div>

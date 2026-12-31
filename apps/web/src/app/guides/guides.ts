@@ -396,7 +396,7 @@ export const GUIDES: Record<string, Guide> = {
         ["Compter les scans", "Non", "Suppose un serveur qui les enregistre"],
         ["Publier la page en ligne", "Non", "Une page doit appartenir à quelqu'un"]] } },
       { h2: "Chez QRowg, concrètement", body: ["Le générateur crée et télécharge des QR statiques sans compte : ils sont à vous, définitivement, et fonctionnent hors ligne pour le Wi-Fi et les contacts.", "Vous pouvez aussi composer une page entière sans compte : choisir un modèle, écrire vos textes, voir le résultat. Le travail est gardé dans votre navigateur. Le compte n'intervient qu'au moment de publier, parce qu'il faut bien que la page ait une adresse et un propriétaire."] },
-      { h2: "Statique ou dynamique : comment choisir", bullets: ["Le contenu ne changera jamais (Wi-Fi, coordonnées) → statique, sans compte", "Vous imprimez en série et le contenu peut évoluer → dynamique", "Vous voulez savoir si le support fonctionne → dynamique", "Vous testez une idée avant d'investir → statique pour commencer"] },
+      { h2: "Statique ou dynamique : comment choisir", bullets: ["Le contenu ne changera jamais (Wi-Fi, coordonnées) : statique, sans compte", "Vous imprimez en série et le contenu peut évoluer : dynamique", "Vous voulez savoir si le support fonctionne : dynamique", "Vous testez une idée avant d'investir : statique pour commencer"] },
       { h2: "Les questions à poser avant de choisir un service", bullets: ["Le QR reste-t-il actif si j'arrête de payer ?", "Combien de scans avant que ça se bloque ?", "Puis-je exporter en vectoriel pour une grande impression ?", "Où sont hébergées les données de scan ?"] },
     ],
     faq: [
