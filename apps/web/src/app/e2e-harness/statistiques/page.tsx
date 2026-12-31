@@ -51,7 +51,7 @@ export default async function E2EStatistiquesPage({ searchParams }: { searchPara
       profile={{ total_scans: jeune ? 3 : 169, plan: jeune ? "free" : "pro", email: "demo@qrowg.fr", full_name: jeune ? "Nouveau compte (démo)" : "Studio Horizon (démo)" }}
       pages={pages} recentScans={recentScans} recentViews={recentViews} clicks={clicks} blocks={blocks}
       geoScans={geoScans} deviceScans={deviceScans} pageEvents={pageEvents} userEmail="demo@qrowg.fr"
-      supportQrs={[{ id: "demo-qr-1", short_code: "demo1", label: "Sticker de table (démo)", page_id: "demo-page-1" }, { id: "demo-qr-2", short_code: "demo2", label: "Chevalet (démo)", page_id: "demo-page-2" }]}
+      supportQrs={[{ id: "demo-qr-1", short_code: "demo1", label: "Autocollant de table (démo)", page_id: "demo-page-1" }, { id: "demo-qr-2", short_code: "demo2", label: "Chevalet (démo)", page_id: "demo-page-2" }]}
       supportViews={recentViews.map(v => ({ qr_source: v.source === "qr" ? "demo1" : null }))}
       supportClicks={clicks.map((_, i) => ({ qr_source: i % 2 ? "demo1" : "demo2" }))}
       supportLeads={[{ qr_source: "demo1" }, { qr_source: "demo1" }]}

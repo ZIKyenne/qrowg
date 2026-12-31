@@ -10,7 +10,7 @@ test("onglet Supports : les clients du service de midi, par support", async ({ p
   await expect(carte).toBeVisible({ timeout: 20_000 })
   // 5 scans : « a » deux fois et sur un seul support, b, c, d → 4 clients ; le sticker en a 3.
   await expect(carte).toContainText(/(Ce|Hier) midi, entre 11 h et 15 h : 4 clients\./)
-  await expect(carte.getByRole("listitem").first()).toContainText("Sticker de table (démo)")
+  await expect(carte.getByRole("listitem").first()).toContainText("Autocollant de table (démo)")
   await expect(carte.getByRole("listitem").first()).toContainText("3 clients")
   await carte.screenshot({ path: `test-results/clients-ce-midi-${info.project.name}.png` })
 })
