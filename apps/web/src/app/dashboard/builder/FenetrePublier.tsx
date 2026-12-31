@@ -6,7 +6,7 @@
 // coupait en bas sur 700-768 px de haut), le rôle dialog, Échap et le piège de focus.
 import { Modal } from "@/components/ui/Modal"
 import { ButtonLink, Button } from "@/components/ui/Button"
-import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone, Download , ChevronRight } from "lucide-react"
+import { Check, ExternalLink, Globe, RefreshCw, Printer, Send, Smartphone, Download, ChevronRight, X } from "lucide-react"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { printStudioUrl, type printHandoff } from "../print-studio/handoff"
 import { AlertesPublication } from "./AlertesPublication"
@@ -122,7 +122,7 @@ export function FenetrePublier({
         {publishError && (
           <div role="alert" style={{marginBottom:10,padding:"9px 12px",background:"color-mix(in srgb, var(--danger) 8%, transparent)",border:"1px solid color-mix(in srgb, var(--danger) 25%, transparent)",borderRadius:9,color:"var(--danger)",fontSize:12,display:"flex",alignItems:"center",gap:6}}>
             <span>{publishError}</span>
-            <button onClick={()=>setPublishError("")} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--danger)",fontSize:14,lineHeight:1}}>×</button>
+            <button onClick={()=>setPublishError("")} aria-label="Fermer le message" style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--danger)",fontSize:14,lineHeight:1}}><X size={14} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
           </div>
         )}
         <AlertesPublication blocks={blocks} theme={theme} slug={pageSlug} titre={pageName} onVoir={onVoir} onVoirTheme={onVoirTheme} onMasquer={onMasquer} />

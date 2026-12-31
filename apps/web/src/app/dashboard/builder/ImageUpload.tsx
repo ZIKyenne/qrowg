@@ -21,11 +21,14 @@ type Props = {
   value: string
   onChange: (url: string) => void
   label?: string
+  /** Le nom du champ quand son libellé est écrit à côté (pas ici) : il distingue la zone pour un lecteur d'écran (« Photo de profil », « Photo de couverture »). */
+  nom?: string
   hint?: string
   cropAspect?: string   // ratio présélectionné dans le recadrage (ex : "wide" bannière, "square" avatar)
 }
 
-export default function ImageUpload({ value, onChange, label, hint, cropAspect }: Props) {
+export default function ImageUpload({ value, onChange, label, nom, hint, cropAspect }: Props) {
+  const champ = nom ?? label
   const { envoyerImage, uploading, listAssets, deleteAsset } = useImageUpload()
   const confirm = useConfirm()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -121,7 +124,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
           <Vignette src={value} alt="" sizes="300px" style={{ width: "100%", maxHeight: 160, objectFit: "cover", display: "block" }} />
           {/* La pastille reste de 28 px ; la CIBLE fait 44 (lot 7 « appli ») —
               le doigt vise la zone, l'œil voit la pastille. */}
-          <button type="button" aria-label="Retirer l'image" onClick={() => onChange("")}
+          <button type="button" aria-label={champ ? `${champ} : retirer l'image` : "Retirer l'image"} onClick={() => onChange("")}
             style={{ position: "absolute", top: 0, right: 0, width: 44, height: 44, background: "none", border: "none", padding: 0, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--danger)" }}>
             <span aria-hidden="true" style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(8,8,8,0.8)", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={14} /></span>
           </button>
@@ -129,7 +132,7 @@ export default function ImageUpload({ value, onChange, label, hint, cropAspect }
       ) : (
         <div
           {...carteCliquable(() => setPickerOpen(true))}
-          aria-label="Choisir ou déposer une image"
+          aria-label={champ ? `${champ} : choisir ou déposer une image` : "Choisir ou déposer une image"}
           className="depot-image"
           onDragOver={e => { e.preventDefault(); setDragOver(true) }}
           onDragLeave={() => setDragOver(false)}

@@ -6,6 +6,7 @@
 
 import { useState } from "react"
 import { BUILDER_UI } from "./builderUi"
+import { Plus } from "lucide-react"
 
 export interface InsertBetweenBlocksProps {
   /** Index d'insertion (position de gap). */
@@ -44,7 +45,7 @@ export function InsertBetweenBlocks({ index, mobile, onInsert }: InsertBetweenBl
           opacity: mobile ? 1 : (shown ? 1 : 0.55), transition: BUILDER_UI.transition,
         }}
       >
-        +
+        <Plus size={mobile ? 18 : 14} strokeWidth={2.2} aria-hidden="true" style={{ display: "block", margin: "auto" }} />
       </button>
     </div>
   )

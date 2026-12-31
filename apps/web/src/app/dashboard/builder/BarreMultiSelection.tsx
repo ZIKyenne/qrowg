@@ -2,7 +2,7 @@
 // La barre flottante de sélection multiple (≥ 2 blocs) — sortie de BuilderV4
 // (vague 4, point 6). Rendu déplacé à l'identique ; aucun état propre : la
 // sélection et les actions restent celles de l'éditeur.
-import { Eye, EyeOff, Lock, Unlock, Copy, Trash2 } from "lucide-react"
+import { Eye, EyeOff, Lock, Unlock, Copy, Trash2, X } from "lucide-react"
 import { MUTED } from "./builderConstants"
 import type { Block } from "./types"
 
@@ -96,7 +96,7 @@ export function BarreMultiSelection({ multiSelection, blocks, setBlocks, toggleV
         style={{ width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 7, color: MUTED, cursor: "pointer", fontSize: 14, fontWeight: 300 }}
         onMouseEnter={e => { e.currentTarget.style.background="rgba(255,255,255,0.1)"; e.currentTarget.style.color="var(--ink)" }}
         onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.04)"; e.currentTarget.style.color=MUTED }}>
-        ×
+        <X size={14} aria-hidden="true" style={{ display: "block", margin: "auto" }} />
       </button>
     </div>
   )

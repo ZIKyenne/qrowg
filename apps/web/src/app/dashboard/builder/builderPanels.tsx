@@ -223,7 +223,7 @@ Tiramisu;6,50€;Fait maison`
                 </span>
                 <Vignette src={img} alt="" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
                 <span style={{ flex: 1, color: M, fontSize: 11 }}>Image {i + 1}</span>
-                <button type="button" onClick={() => replaceAt(i, "")} title="Retirer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 24, height: 24, cursor: "pointer", color: "var(--danger)", flexShrink: 0 }}>×</button>
+                <button type="button" onClick={() => replaceAt(i, "")} title="Retirer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 24, height: 24, cursor: "pointer", color: "var(--danger)", flexShrink: 0 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
             ))}
           </div>
@@ -266,7 +266,7 @@ Tiramisu;6,50€;Fait maison`
                   <button type="button" onClick={() => move(i, 1)} disabled={i === tags.length - 1} title="Descendre" aria-label="Descendre" style={{ ...zoneDeTouche(), cursor: (i === tags.length - 1) ? "default" : "pointer", color: (i === tags.length - 1) ? "rgba(255,255,255,0.15)" : M }}><ChevronDown size={14} aria-hidden /></button>
                 </span>
                 <span style={{ flex: 1, color: TXT, fontSize: 13, fontWeight: 600 }}>{t}</span>
-                <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
+                <button type="button" onClick={() => remove(i)} title="Supprimer" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)", borderRadius: 6, width: 22, height: 22, cursor: "pointer", color: "var(--danger)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
             ))}
           </div>
@@ -467,7 +467,7 @@ Tiramisu;6,50€;Fait maison`
                   const nomme = (enfant: React.ReactNode) => n
                     ? <div key={idc(f)}><span style={{ ...lbl, marginBottom: 4 }}>{n}</span>{enfant}</div>
                     : <div key={idc(f)}>{enfant}</div>
-                  if (f.kind === "image") return nomme(<ImageUpload value={it[idc(f)]} onChange={url => onChange(key(i, f), url)} />)
+                  if (f.kind === "image") return nomme(<ImageUpload value={it[idc(f)]} nom={n} onChange={url => onChange(key(i, f), url)} />)
                   if (f.kind === "file") return nomme(<FileUpload value={it[idc(f)]} onChange={url => onChange(key(i, f), url)} />)
                   if (f.kind === "textarea") return n
                     ? <div key={idc(f)}><Reglage nom={n} style={lbl}>{id => <textarea id={id} value={it[idc(f)]} onChange={e => onChange(key(i, f), e.target.value)} placeholder={f.placeholder} rows={5} style={{ ...inputStyle, fontFamily: "monospace", whiteSpace: "pre", resize: "vertical" }} />}</Reglage></div>
@@ -1124,7 +1124,7 @@ Tiramisu;6,50€;Fait maison`
                   <input type="text" aria-label={`${nom} (code couleur)`} value={block.content[field.key]||""} onChange={e => onChange(field.key, e.target.value)} placeholder={field.placeholder} style={{ ...inputStyle, flex: 1 }} onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"} onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />
                 </div>
               : field.type === "image"
-              ? <ImageUpload value={block.content[field.key]||""} onChange={url => onChange(field.key, url)} hint={field.hint} cropAspect={(field as any).cropAspect} />
+              ? <ImageUpload value={block.content[field.key]||""} onChange={url => onChange(field.key, url)} nom={field.label} hint={field.hint} cropAspect={(field as any).cropAspect} />
               : field.type === "file"
               ? <FileUpload value={block.content[field.key]||""} onChange={url => onChange(field.key, url)} hint={field.hint} />
               : field.type === "datetime"
@@ -1136,7 +1136,7 @@ Tiramisu;6,50€;Fait maison`
                   placeholder={field.placeholder} style={inputStyle}
                   onFocus={e => e.target.style.borderColor = "color-mix(in srgb, var(--ink) 45%, transparent)"}
                   onBlur={e => e.target.style.borderColor = "var(--line-strong)"} />}
-            {field.hint && <p style={{ color: MUTED, fontSize: 11, margin: "3px 0 0", lineHeight: 1.4 }}>{field.hint}</p>}
+            {field.hint && field.type !== "image" && field.type !== "file" && <p style={{ color: MUTED, fontSize: 11, margin: "3px 0 0", lineHeight: 1.4 }}>{field.hint}</p>}
             {/* Ce que la règle de publication dira de cette saisie (lot v141).
                 Le verdict vient de `destinationUtile`, `adresseEmailValide` et
                 `lienTelephone` — les trois règles qui décident vraiment — et
@@ -1824,7 +1824,7 @@ Tiramisu;6,50€;Fait maison`
                     {(theme as any).bgImage && (
                       <div style={{ position: "relative" }}>
                         <Vignette src={(theme as any).bgImage} alt="" sizes="260px" style={{ width: "100%", height: 80, objectFit: "cover", borderRadius: 8, display: "block" }} />
-                        <button onClick={() => onThemeChange({...theme, bgImage: ""} as any)} style={{ position: "absolute", top: 4, right: 4, background: "rgba(0,0,0,0.7)", border: "none", borderRadius: "50%", width: 22, height: 22, color: "#fff", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+                        <button onClick={() => onThemeChange({...theme, bgImage: ""} as any)} aria-label="Retirer l'image de fond" style={{ position: "absolute", top: 4, right: 4, background: "rgba(0,0,0,0.7)", border: "none", borderRadius: "50%", width: 22, height: 22, color: "#fff", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
                       </div>
                     )}
                     <div>

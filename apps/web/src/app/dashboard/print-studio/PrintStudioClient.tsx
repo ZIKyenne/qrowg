@@ -956,7 +956,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               <div style={{ flex: "1 1 220px", minWidth: 180, display: "flex", alignItems: "center", gap: 9, padding: "4px 13px", borderRadius: 11, background: "var(--surface)", border: "1px solid #26211a" }}>
                 <Search aria-hidden size={15} color="var(--muted)" style={{ flex: "none" }} />
                 <input className="ps2-search" type="search" inputMode="search" aria-label="Chercher un support" value={suppSearch} onChange={e => setSuppSearch(e.target.value)} placeholder="Chercher un support" style={{ flex: 1, minWidth: 0, minHeight: "var(--cible-pouce)", background: "transparent", border: "none", color: "var(--ink)", fontSize: 13, caretColor: "var(--gold-light)" }} />
-                {suppSearch && <button type="button" aria-label="Effacer" onClick={() => setSuppSearch("")} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0, minWidth: 36, minHeight: 36, margin: "0 -10px 0 0", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>×</button>}
+                {suppSearch && <button type="button" aria-label="Effacer" onClick={() => setSuppSearch("")} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0, minWidth: 36, minHeight: 36, margin: "0 -10px 0 0", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>}
               </div>
               {petitEcran && (
                 <Button type="button" variant="secondary" size="sm" aria-expanded={filtresOuverts} aria-controls="ps2-filtres"
@@ -1223,7 +1223,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             background: C.surface, border: "1px solid var(--line-strong)", borderRadius: R.card, padding: 14, boxShadow: "0 24px 60px rgba(0,0,0,.55)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <span style={{ fontSize: 15.5, fontWeight: 600, color: C.fg }}>{volet === "modeles" ? "Modèles" : "Calques"}</span>
-              <button onClick={() => setVolet(null)} aria-label="Fermer le volet" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
+              <button onClick={() => setVolet(null)} aria-label="Fermer le volet" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
             </div>
             {volet === "calques" && (freeEls.length === 0
               ? <p style={{ color: C.fgMuted, fontSize: 12, margin: 0 }}>Aucun élément ajouté. Utilisez « Texte » ou « Élément » dans le rail.</p>
@@ -1327,7 +1327,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
             <div style={{ background: C.surface, border: "1px solid var(--line)", borderRadius: R.card, padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span style={{ fontSize: 15.5, fontWeight: 600, color: C.fg }}>{sel.kind === "text" ? "Texte" : sel.kind === "icon" ? "Icône" : "Forme"}</span>
-                <button onClick={() => setSelEl(null)} aria-label="Désélectionner" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
+                <button onClick={() => setSelEl(null)} aria-label="Désélectionner" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 18, lineHeight: 1, padding: 0 }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
               {sel.kind === "text" && <input value={sel.text} onChange={e => updateEl(sel.id, { text: e.target.value })} placeholder="Texte…" style={inputStyle} />}
               <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
@@ -1593,7 +1593,7 @@ export default function PrintStudioClient({ canAccess }: { canAccess: boolean })
               </div>}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 6 }}>
                 <span style={{ fontSize: 16, fontWeight: 600 }}>{mobileTab === "couleurs" ? "Couleurs" : mobileTab === "texte" ? "Texte" : "QR code"}</span>
-                <button onClick={() => setSheetOpen(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 22, lineHeight: 1, minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -10px -8px 0" }}>×</button>
+                <button onClick={() => setSheetOpen(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: C.fgMuted, cursor: "pointer", fontSize: 22, lineHeight: 1, minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -10px -8px 0" }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
             </div>
 

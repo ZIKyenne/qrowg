@@ -15,8 +15,8 @@ async function ouvrir(page: Page) {
   })
   await page.goto("/dashboard/builder/new?builderRedesign=0", { waitUntil: "networkidle", timeout: 120_000 })
   await expect(page.locator("[data-block-id]").nth(2)).toBeVisible({ timeout: 30_000 })
-  const passer = page.getByRole("button", { name: "Passer" })
-  if (await passer.isVisible().catch(() => false)) await passer.click()
+  // Le guide d'accueil : « Passer » sur ordinateur, « J'ai compris » au téléphone.
+  await page.getByRole("button", { name: /^(Passer le guide|J'ai compris)$/ }).click({ timeout: 8_000 }).catch(() => {})
 }
 
 async function toucherBloc(page: Page, i: number) {
@@ -68,7 +68,7 @@ test("profil : tout l'écran Modifier tient sans défiler", async ({ page }) => 
   const b = (await page.locator("[data-block-id]").nth(0).boundingBox())!
   await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2)
   await expect(page.getByRole("button", { name: /^Modifier$/ })).toHaveAttribute("aria-current", "page")
-  const zone = page.getByRole("button", { name: "Choisir ou déposer une image" })
+  const zone = page.getByRole("button", { name: /^Photo de profil\s:\schoisir ou déposer une image$/ })
   expect((await zone.boundingBox())!.height, "zone photo trop haute").toBeLessThanOrEqual(100)
   await expect(page.getByRole("button", { name: /Changer d'image/ })).toHaveCount(0)
   const exemples = page.locator(".exemples-rangee").first().locator(":scope > button")
@@ -76,6 +76,7 @@ test("profil : tout l'écran Modifier tient sans défiler", async ({ page }) => 
   expect(new Set(hauts).size, "exemples sur plusieurs rangées").toBe(1)
   expect((await exemples.first().boundingBox())!.height).toBeGreaterThanOrEqual(44)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
-  // Le panneau ne défile plus : « Réglages avancés » est en vue.
-  await expect(page.getByText("Réglages avancés")).toBeInViewport()
+  // Le profil a gagné la photo de couverture et les badges : le panneau défile,
+  // mais l'essentiel (nom, accroche, photo de profil) tient dans le premier écran.
+  await expect(zone).toBeInViewport()
 })

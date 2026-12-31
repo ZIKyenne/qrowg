@@ -3,7 +3,7 @@
 // Système de notifications global unifié (remplace les alert() bloquants et les
 // toasts dispersés). Monté une fois dans le layout dashboard ; s'utilise partout
 // via useToast(). Accessible : conteneur aria-live, fermeture clavier, auto-dismiss.
-import { Check, AlertCircle, Info } from "lucide-react"
+import { Check, AlertCircle, Info, X } from "lucide-react"
 import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from "react"
 import { typoFr } from "@/lib/typographieFr"
 
@@ -114,7 +114,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   background: "transparent", color: "var(--muted)", fontSize: 16, cursor: "pointer",
                   lineHeight: 1,
                 }}
-              >×</button>
+              ><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
             </div>
           )
         })}

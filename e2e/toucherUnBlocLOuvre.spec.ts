@@ -19,8 +19,8 @@ async function ouvrir(page: Page) {
   })
   await page.goto(URL, { waitUntil: "networkidle", timeout: 120_000 })
   await expect(page.locator("[data-block-id]").nth(2)).toBeVisible({ timeout: 30_000 })
-  const passer = page.getByRole("button", { name: "Passer" })
-  if (await passer.isVisible().catch(() => false)) await passer.click()
+  // Le guide d'accueil : « Passer » sur ordinateur, « J'ai compris » au téléphone.
+  await page.getByRole("button", { name: /^(Passer le guide|J'ai compris)$/ }).click({ timeout: 8_000 }).catch(() => {})
 }
 
 test("téléphone : toucher le milieu d'un bloc l'ouvre sans le déplacer", async ({ page }, ti) => {

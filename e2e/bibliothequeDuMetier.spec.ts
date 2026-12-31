@@ -15,23 +15,23 @@ test("un menu posé : la bibliothèque parle resto", async ({ page }, ti) => {
   })
   await page.goto("/dashboard/builder/new?builderRedesign=0", { waitUntil: "networkidle", timeout: 120_000 })
   await expect(page.locator("[data-block-id]").nth(2)).toBeVisible({ timeout: 30_000 })
-  const passer = page.getByRole("button", { name: "Passer" })
-  if (await passer.isVisible().catch(() => false)) await passer.click()
+  // Le guide d'accueil : « Passer » sur ordinateur, « J'ai compris » au téléphone.
+  await page.getByRole("button", { name: /^(Passer le guide|J'ai compris)$/ }).click({ timeout: 8_000 }).catch(() => {})
 
   await page.getByRole("button", { name: /^Blocs$/ }).click()
   const rangee = page.locator(".biblio-rangee")
   await expect(rangee.locator(":scope > button").first()).toHaveText(/Essentiels/)
 
-  await page.getByPlaceholder("Rechercher un bloc...").fill("menu")
-  await page.getByText("Menu / Carte", { exact: true }).filter({ visible: true }).first().click()
+  await page.getByRole("textbox", { name: "Rechercher un bloc" }).fill("menu")
+  await page.getByText("Carte", { exact: true }).filter({ visible: true }).first().click()
 
   await page.getByRole("button", { name: /^Blocs$/ }).click()
-  await page.getByPlaceholder("Rechercher un bloc...").fill("")
+  await page.getByRole("textbox", { name: "Rechercher un bloc" }).fill("")
   const onglet = rangee.locator(":scope > button").first()
   await expect(onglet).toHaveText(/Pour un resto/)
   await onglet.click()
-  const libelles = await page.getByText(/^(Menu \/ Carte|Carte illustrée|Profil.*)$/).filter({ visible: true }).allTextContents()
-  expect(libelles[0], "le menu n'est pas en tête").toBe("Menu / Carte")
+  const libelles = await page.getByText(/^(Carte|Carte illustrée|Profil.*)$/).filter({ visible: true }).allTextContents()
+  expect(libelles[0], "le menu n'est pas en tête").toBe("Carte")
   expect(libelles[1]).toBe("Carte illustrée")
 
   // Vague 1 (23 nov.) : la liste est celle d'un resto, sans bourrage générique.

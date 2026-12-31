@@ -16,7 +16,10 @@ import { join, relative } from "node:path"
 const RACINE = join(__dirname, "..")
 const EXCLUS = ["shared-renderer", "e2e-harness", "[slug]", "homeSectionsRetirees"]
 /** v1460 — aussi ⋯ (menu), ↶ ↷ (annuler/rétablir), ↺ ↻, ◎ (recentrer) : l'éditeur mobile les tapait encore. */
-const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕▾▴▸▲▼▶↔↕↳⤢⤡⋯↶↷↺↻◎]\s*</
+const GLYPHE_SEUL = />\s*[‹›←→↑↓✓✔✗✕×▾▴▸▲▼▶↔↕↳⤢⤡⋯↶↷↺↻◎]\s*</
+/** v1464 — la croix « × » des boutons Fermer (toasts, bandeaux, volets de l'atelier), et le glyphe seul sur
+ *  sa ligne entre deux balises (`<button …>⏎ × ⏎</button>`, le « + » entre deux blocs, le « ? » des raccourcis). */
+const GLYPHE_SUR_SA_LIGNE = /^\s*[×✕+?⋯]\s*$/
 /** v1380 — le même glyphe posé par une expression : `{ok ? "✓" : "✕"}` (tarifs de la vitrine). */
 const GLYPHE_EN_CHAINE = /[?:]\s*"[‹›←→↑↓✓✔✗✕▾▴▸▲▼▶↔↕↳⤢⤡]"/
 /** v1381 — la flèche collée à un libellé, en fin (« Lire le guide → ») ou en tête (« ← Studio »). */
@@ -42,7 +45,7 @@ describe("flèches et coches en icônes", () => {
     const fautifs: string[] = []
     for (const f of [...fichiers(join(RACINE, "app")), ...fichiers(join(RACINE, "components"))]) {
       readFileSync(f, "utf8").split("\n").forEach((l, i) => {
-        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l) || COCHE_DANS_UN_MESSAGE.test(l) || PUCE_COLLEE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
+        if (!/^\s*(\/\/|\*|\{\/\*)/.test(l) && (GLYPHE_SEUL.test(l) || GLYPHE_SUR_SA_LIGNE.test(l) || GLYPHE_EN_CHAINE.test(l) || FLECHE_COLLEE.test(l) || COCHE_DANS_UN_MESSAGE.test(l) || PUCE_COLLEE.test(l)) && !PERMIS.some(p => l.includes(p))) fautifs.push(`${relative(RACINE, f)}:${i + 1}`)
       })
     }
     expect(fautifs).toEqual([])

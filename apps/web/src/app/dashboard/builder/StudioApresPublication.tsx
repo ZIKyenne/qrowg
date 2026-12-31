@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react"
 import { ButtonLink } from "@/components/ui/Button"
 import { publishPage } from "./publishActions"
+import { X } from "lucide-react"
 
 const EVENEMENT = "qrowg:studio-suivi"
 
@@ -30,7 +31,7 @@ export function StudioApresPublication() {
     <div role="status" style={{ position: "fixed", bottom: "calc(18px + env(safe-area-inset-bottom))", left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "var(--surface-2, #121110)", border: "1px solid var(--line)", borderRadius: 12, padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, maxWidth: "calc(100vw - 28px)" }}>
       <span style={{ color: "var(--ink)", fontSize: 13 }}>Publication transmise au Studio : si elle change une fermeture, vos horaires ou une soirée, vos visuels s&apos;y préparent.</span>
       <ButtonLink href={lien} size="sm" variant="secondary">Voir</ButtonLink>
-      <button type="button" onClick={onFermer} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--ink)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 4, minWidth: 44, minHeight: 44 }}>×</button>
+      <button type="button" onClick={onFermer} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--ink)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 4, minWidth: 44, minHeight: 44 }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
     </div>
   )
 }

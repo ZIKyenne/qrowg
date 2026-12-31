@@ -3,6 +3,7 @@
 // `?deleted=1` ; personne ne le lisait : on effaçait tout un compte, et la personne
 // se retrouvait sur la page de vente sans un mot.
 import { useEffect, useState } from "react"
+import { X } from "lucide-react"
 
 export default function CompteSupprime() {
   const [vu, setVu] = useState(false)
@@ -20,7 +21,7 @@ export default function CompteSupprime() {
       <p style={{ flex: 1, margin: 0, color: "var(--ink)", fontSize: 14, lineHeight: 1.5 }}>
         <strong>Votre compte est supprimé.</strong> Vos pages ne sont plus en ligne et plus rien ne vous sera facturé.
       </p>
-      <button type="button" onClick={() => setVu(false)} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 20 }}>×</button>
+      <button type="button" onClick={() => setVu(false)} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 20 }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
     </div>
   )
 }

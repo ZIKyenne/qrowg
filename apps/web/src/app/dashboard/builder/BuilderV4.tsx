@@ -1239,7 +1239,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
           <div role="status" style={{ position: "fixed", top: 14, left: "50%", transform: "translateX(-50%)", zIndex: 380, background: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 9, maxWidth: "calc(100vw - 28px)" }}>
             <Check size={14} color="var(--success)" />
             <span style={{ color: "var(--success)", fontSize: 13, fontWeight: 600 }}>{autoPubRef.current ? "Votre page vous a suivi et part en ligne." : "Votre page vous a suivi : elle est maintenant dans votre compte."}</span>
-            <button onClick={() => setClaimed(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--success)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0 }}>×</button>
+            <button onClick={() => setClaimed(false)} aria-label="Fermer" style={{ background: "none", border: "none", color: "var(--success)", cursor: "pointer", fontSize: 15, lineHeight: 1, padding: 0 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
           </div>
         )}
 
@@ -1988,7 +1988,7 @@ import { useHauteurReservee } from "@/lib/hauteurReservee"
                   <p style={{ margin: 0, color: "var(--ink)", fontSize: 15, fontWeight: 700 }}>Modèles de page</p>
                   <p style={{ margin: 0, color: MUTED, fontSize: 11 }}>Une page complète, que vous modifiez ensuite.</p>
                 </div>
-                <button onClick={() => setShowTemplates(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 30, height: 30, fontSize: 16 }}>×</button>
+                <button onClick={() => setShowTemplates(false)} aria-label="Fermer" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, color: MUTED, cursor: "pointer", width: 30, height: 30, fontSize: 16 }}><X size={16} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
               </div>
               {/* Génération par IA : ./PanneauGenerationIa (formule dite avant, lib/generationIa). */}
               <PanneauGenerationIa session={authState} plan={userPlan} isMobile={isMobile} onPage={applyPageTemplate} />

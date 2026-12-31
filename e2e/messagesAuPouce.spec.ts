@@ -33,7 +33,8 @@ test("au téléphone : appeler à un toucher, statut et suppression dans la feui
   await page.goto(BANC, { waitUntil: "networkidle", timeout: 120_000 })
   const carte = page.locator("article[data-message]").first()
   await expect(carte.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", /^tel:/)
-  await expect(carte.getByRole("link", { name: "Écrire" })).toHaveAttribute("href", /^mailto:/)
+  // La réponse part depuis QRowg (« Répondre »), plus par un lien mailto: qui exposerait l'adresse.
+  await expect(carte.getByRole("button", { name: "Répondre" })).toBeVisible()
   // Plus de corbeille à portée de pouce sur la carte.
   await expect(carte.getByRole("button", { name: /Supprimer/ })).toHaveCount(0)
 

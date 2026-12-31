@@ -193,7 +193,7 @@ export default function UpgradePage() {
       {abandon && (
         <div role="status" style={{ maxWidth: 1100, margin: "16px auto 0", background: "var(--surface)", border: "1px solid var(--line-strong)", color: "var(--ink)", borderRadius: 12, padding: "12px 15px", fontSize: 14, lineHeight: 1.45, display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ flex: 1 }}>{typoFr("Paiement non finalisé : rien n'a été prélevé. Vous pouvez reprendre quand vous voulez.")}</span>
-          <button type="button" onClick={() => setAbandon(false)} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 18 }}>×</button>
+          <button type="button" onClick={() => setAbandon(false)} aria-label="Fermer ce message" style={{ minWidth: 44, minHeight: 44, background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 18 }}><X size={18} aria-hidden="true" style={{ display: "block", margin: "auto" }} /></button>
         </div>
       )}
       {refus && (

@@ -39,8 +39,10 @@ test("atelier d'impression : sur téléphone, le premier support avant les filtr
   const haut = await carte.evaluate(c => c.getBoundingClientRect().top)
   expect(haut).toBeLessThan(page.viewportSize()!.height)
   await filtres.click()
+  // Les filtres sont des menus : « Métier » ouvre la liste des métiers.
+  await page.getByRole("button", { name: /^Métier/ }).click()
   await page.getByRole("button", { name: "Restaurant" }).click()
-  await expect(page.getByRole("button", { name: /^Fermer · 1/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Métier\s*Restaurant/ })).toBeVisible()
 })
 
 test("galerie de modèles : dès la première image, les bons filtres (sans attendre le JavaScript)", async ({ page }, info) => {

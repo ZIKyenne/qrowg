@@ -986,11 +986,12 @@ html, body { overflow-x: hidden; overflow-x: clip; }
    18 rendus : bords décalés d'un bloc à l'autre), les cartes du tableau de bord
    (0 demandé, 18 rendus) et les pages éditoriales, dont le <main> a déjà 22 px
    (44 px de chaque côté sur 390 px). Garde : lib/regleDeSectionBornee.test.ts. */
+/* v1464 — la marge est la gouttière, une seule valeur : écrite à part (22 puis
+   18 px), elle s'écartait de --gouttiere (20 px à 390), et le carrousel des
+   formules, posé bord à bord par `margin: 0 calc(-1 * var(--gouttiere))`,
+   dépassait de 2 px de chaque côté. */
 @media (max-width: 760px) {
-  .accueil section { padding-left: 22px !important; padding-right: 22px !important; }
-}
-@media (max-width: 400px) {
-  .accueil section { padding-left: 18px !important; padding-right: 18px !important; }
+  .accueil section { padding-left: var(--gouttiere) !important; padding-right: var(--gouttiere) !important; }
 }
 
 /* ── Barre CTA mobile collante (apparaît au scroll, masquée sur desktop) ───── */
