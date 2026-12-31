@@ -85,7 +85,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Menu numérique modifiable", desc: "Catégories, plats, prix, allergènes, photos. Modifiables à tout moment, sans réimprimer." },
       { title: "Réservation & appel en un geste", desc: "Boutons Réserver, Appeler, WhatsApp et itinéraire directement sur la page." },
       { title: "Avis Google intégré", desc: "Un bouton dédié mène vos clients à votre fiche Google, sans tri ni filtre." },
-      { title: "Supports prêts à imprimer", desc: "Chevalet de table, sticker vitrine, affiche — avec votre QR et votre marque." },
+      { title: "Supports prêts à imprimer", desc: "Chevalet de table, sticker vitrine, affiche, avec votre QR et votre marque." },
     ],
     steps: [
       "Choisissez un modèle restaurant et ajoutez votre menu.",
@@ -109,7 +109,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Menu numérique",
     metaTitle: "QR code menu : créer une carte numérique modifiable",
     metaDescription: "Créez un QR code menu pour afficher votre carte numérique. Modifiable à tout moment sans réimprimer, avec photos, prix et allergènes. Prêt à imprimer.",
-    h1: "Votre carte, en QR code — modifiable à volonté",
+    h1: "Votre carte, en QR code, modifiable à volonté",
     intro: "Affichez un menu numérique clair et à jour d'un simple scan. Changez un prix, ajoutez un plat du jour, masquez une rupture : le QR imprimé ne bouge pas.",
     problems: [
       { pain: "Des cartes plastifiées coûteuses et vite périmées.", gain: "Une carte en ligne que vous modifiez quand vous voulez." },
@@ -117,7 +117,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Impossible de signaler un plat du jour facilement.", gain: "Ajoutez, masquez ou réorganisez vos plats à tout moment." },
     ],
     features: [
-      { title: "Catégories & plats illimités", desc: "Entrées, plats, desserts, boissons — avec prix, description, allergènes et photo." },
+      { title: "Catégories & plats illimités", desc: "Entrées, plats, desserts, boissons, avec prix, description, allergènes et photo." },
       { title: "Mise à jour instantanée", desc: "La page reflète vos changements immédiatement, sans nouvelle impression." },
       { title: "Rapide sur mobile", desc: "Une page légère qui s'ouvre directement dans le navigateur, sans application à installer." },
       { title: "Import depuis un tableur", desc: "Collez votre carte depuis Excel ou un tableau : QRowg la structure pour vous." },
@@ -126,12 +126,12 @@ export const VERTICALS: Record<string, Vertical> = {
       "Ajoutez vos catégories et vos plats (ou importez-les depuis un tableur).",
       "Réglez le style pour coller à votre identité.",
       "Générez le QR code et imprimez-le sur vos tables.",
-      "Modifiez la carte quand vous voulez — le QR reste le même.",
+      "Modifiez la carte quand vous voulez, le QR reste le même.",
     ],
     faq: [
       { q: "Le menu fonctionne-t-il sans application à installer ?", a: "Oui. Vos clients scannent le QR code et la carte s'ouvre directement dans leur navigateur, sans rien installer." },
       { q: "Puis-je afficher les allergènes et les photos ?", a: "Oui. Chaque plat peut inclure une description, un prix, les allergènes et une photo." },
-      { q: "Combien de temps le QR code reste-t-il valable ?", a: "Un QR code dynamique reste valable tant que votre page est active — il ne cesse jamais brutalement de fonctionner." },
+      { q: "Combien de temps le QR code reste-t-il valable ?", a: "Un QR code dynamique reste valable tant que votre page est active : il ne cesse jamais brutalement de fonctionner." },
     ],
     ctaTitle: "Créez votre QR code menu",
     related: ["restaurant", "wifi", "avis-google"],
@@ -145,7 +145,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code avis Google : collecter plus d'avis clients",
     metaDescription: "Créez un QR code avis Google : un scan mène vos clients à votre fiche, prêts à écrire. Suivi des scans inclus, destination modifiable sans réimprimer.",
     h1: "Vos clients laissent un avis Google en un scan",
-    intro: "Placez un QR code là où vos clients passent — table, comptoir, ticket, vitrine. Un scan les amène directement à votre fiche Google, libres d'écrire ce qu'ils pensent.",
+    intro: "Placez un QR code là où vos clients passent : table, comptoir, ticket, vitrine. Un scan les amène directement à votre fiche Google, libres d'écrire ce qu'ils pensent.",
     problems: [
       { pain: "Des clients ravis… qui ne laissent jamais d'avis.", gain: "Un chemin ultra-court : scan → clic → avis." },
       { pain: "Le lien Google est trop long à taper.", gain: "Le QR code ouvre directement votre page d'avis." },
@@ -167,7 +167,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { q: "Le QR envoie-t-il directement vers la page d'avis ?", a: "Oui. Vous renseignez le lien de votre fiche Google et le QR code y mène directement, prêt pour un avis." },
       { q: "Puis-je changer la destination plus tard ?", a: "Oui. C'est un QR code dynamique : vous pouvez modifier la destination à tout moment sans réimprimer." },
       { q: "Puis-je ne demander un avis qu'à mes clients satisfaits ?", a: "Non. Les règles Google sur la manipulation des notes interdisent de décourager les avis négatifs ou de solliciter sélectivement les avis positifs. Affichez le QR code pour tout le monde : c'est la règle, et c'est aussi ce qui rend vos avis crédibles." },
-      { q: "QRowg génère-t-il de faux avis ?", a: "Non, jamais. QRowg facilite seulement la demande d'avis auprès de vos vrais clients — les avis restent 100 % authentiques." },
+      { q: "QRowg génère-t-il de faux avis ?", a: "Non, jamais. QRowg facilite seulement la demande d'avis auprès de vos vrais clients : les avis restent 100 % authentiques." },
     ],
     ctaTitle: "Créez votre QR code avis Google",
     related: ["restaurant", "carte-de-visite", "menu"],
@@ -191,7 +191,7 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Connexion automatique", desc: "Le QR encode le réseau et le mot de passe : le téléphone propose de rejoindre." },
-      { title: "Fonctionne hors ligne", desc: "Le QR Wi-Fi encode l'info directement — aucun réseau requis au moment du scan." },
+      { title: "Fonctionne hors ligne", desc: "Le QR Wi-Fi encode l'info directement : aucun réseau requis au moment du scan." },
       { title: "Sécurité au choix", desc: "WPA/WPA2, WEP ou réseau ouvert." },
       { title: "Design imprimable", desc: "Couleurs, logo et cadre pour un affichage soigné." },
     ],
@@ -218,14 +218,14 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code événement : programme, infos et billetterie",
     metaDescription: "Créez un QR code pour votre événement : programme à jour, plan, infos pratiques et billetterie. Modifiable en temps réel, prêt à imprimer sur vos supports.",
     h1: "Un QR code pour tout votre événement",
-    intro: "Programme, horaires, plan d'accès, intervenants, billetterie : rassemblez tout sur une page, accessible d'un scan — et mettez-la à jour en direct le jour J.",
+    intro: "Programme, horaires, plan d'accès, intervenants, billetterie : rassemblez tout sur une page, accessible d'un scan, et mettez-la à jour en direct le jour J.",
     problems: [
       { pain: "Un programme papier figé qui devient faux au moindre changement.", gain: "Mettez à jour horaires et infos à tout moment." },
       { pain: "Des flyers qui ne mènent nulle part.", gain: "Un QR code qui ouvre toutes les infos utiles." },
       { pain: "Difficile de mesurer l'intérêt d'un support.", gain: "Suivez les scans par affiche, flyer ou story." },
     ],
     features: [
-      { title: "Programme & timeline", desc: "Horaires, intervenants, temps forts — mis à jour quand vous voulez." },
+      { title: "Programme & timeline", desc: "Horaires, intervenants, temps forts, mis à jour quand vous voulez." },
       { title: "Infos pratiques", desc: "Plan d'accès, itinéraire, contacts, FAQ, billetterie externe." },
       { title: "Lien vers la billetterie", desc: "Renvoyez vers votre plateforme de vente en un bouton." },
       { title: "Suivi par support", desc: "Comparez les scans de vos affiches, flyers et publications." },
@@ -237,7 +237,7 @@ export const VERTICALS: Record<string, Vertical> = {
       "Mettez à jour le programme en direct pendant l'événement.",
     ],
     faq: [
-      { q: "Puis-je modifier le programme après impression des affiches ?", a: "Oui. Le QR code reste identique, et vous modifiez le programme et les infos autant que nécessaire — même le jour J." },
+      { q: "Puis-je modifier le programme après impression des affiches ?", a: "Oui. Le QR code reste identique, et vous modifiez le programme et les infos autant que nécessaire, même le jour J." },
       { q: "Puis-je renvoyer vers ma billetterie ?", a: "Oui. Ajoutez un bouton qui pointe vers votre plateforme de billetterie existante." },
       { q: "Puis-je savoir quel flyer marche le mieux ?", a: "Oui. Depuis vos statistiques, ajoutez un support par affiche, flyer ou publication : chacun reçoit son propre QR vers la même page, et compte ses scans séparément." },
     ],
@@ -253,7 +253,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code carte de visite : partagez vos coordonnées",
     metaDescription: "Créez un QR code de carte de visite : vos coordonnées, liens et boutons d'action en un scan. Enregistrement du contact en un geste. Prêt à imprimer.",
     h1: "Votre carte de visite, en un scan",
-    intro: "Remplacez la carte papier par une page pro : coordonnées, réseaux, site, boutons Appeler et WhatsApp — et l'enregistrement du contact en un geste.",
+    intro: "Remplacez la carte papier par une page pro : coordonnées, réseaux, site, boutons Appeler et WhatsApp, et l'enregistrement du contact en un geste.",
     problems: [
       { pain: "Des cartes papier qui finissent au fond d'une poche.", gain: "Une page mémorable qu'on garde et qu'on partage." },
       { pain: "Réimprimer à chaque changement de poste ou de numéro.", gain: "Modifiez vos infos sans réimprimer le QR." },
@@ -263,7 +263,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Contact enregistrable (vCard)", desc: "Un bouton ajoute votre contact au téléphone, sans faute de frappe." },
       { title: "Tous vos liens réunis", desc: "Téléphone, e-mail, site, LinkedIn, Instagram, WhatsApp, itinéraire." },
       { title: "Toujours à jour", desc: "Changez de poste, de numéro ou de photo sans réimprimer." },
-      { title: "À votre image", desc: "Couleurs, logo et style — une première impression soignée." },
+      { title: "À votre image", desc: "Couleurs, logo et style, une première impression soignée." },
     ],
     steps: [
       "Renseignez vos coordonnées et vos liens.",
@@ -295,10 +295,10 @@ export const VERTICALS: Record<string, Vertical> = {
       { pain: "Aucune idée de ce sur quoi on clique.", gain: "Suivez les clics par lien et par source." },
     ],
     features: [
-      { title: "Tous vos liens réunis", desc: "Instagram, TikTok, YouTube, Spotify, site, boutique — au même endroit." },
+      { title: "Tous vos liens réunis", desc: "Instagram, TikTok, YouTube, Spotify, site, boutique, au même endroit." },
       { title: "Modifiable à volonté", desc: "Ajoutez, retirez ou réordonnez vos liens à tout moment." },
       { title: "Suivi des clics", desc: "Voyez quels liens et quels réseaux performent le mieux." },
-      { title: "À votre image", desc: "Couleurs, photo et style — une page qui vous ressemble." },
+      { title: "À votre image", desc: "Couleurs, photo et style, une page qui vous ressemble." },
     ],
     steps: [
       "Ajoutez vos réseaux et vos liens importants.",
@@ -323,7 +323,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code WhatsApp : contactez-vous en un scan",
     metaDescription: "Créez un QR code WhatsApp : vos clients vous écrivent en un scan, avec un message pré-rempli. Idéal en vitrine, sur un flyer ou une carte. Prêt à imprimer.",
     h1: "Vos clients vous écrivent sur WhatsApp en un scan",
-    intro: "Un QR code qui ouvre directement une conversation WhatsApp avec vous — message pré-rempli inclus. Parfait pour la vitrine, les flyers ou le service client.",
+    intro: "Un QR code qui ouvre directement une conversation WhatsApp avec vous, message pré-rempli inclus. Parfait pour la vitrine, les flyers ou le service client.",
     problems: [
       { pain: "Un numéro à recopier pour vous écrire.", gain: "Un scan ouvre la conversation, sans saisie." },
       { pain: "Des demandes qui se perdent.", gain: "Toutes vos demandes arrivent au même endroit." },
@@ -358,7 +358,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code immobilier : présentez un bien en un scan",
     metaDescription: "Créez un QR code pour vos biens : photos, visite virtuelle, informations et contact agent en un scan. Sur le panneau, la vitrine ou l'annonce.",
     h1: "Présentez vos biens immobiliers d'un simple scan",
-    intro: "Sur un panneau « À vendre », en vitrine ou sur une annonce : un QR code donne accès aux photos, à la visite, aux informations et à votre contact — 24 h/24.",
+    intro: "Sur un panneau « À vendre », en vitrine ou sur une annonce : un QR code donne accès aux photos, à la visite, aux informations et à votre contact, 24 h/24.",
     problems: [
       { pain: "Un panneau qui ne dit presque rien du bien.", gain: "Un scan ouvre photos, détails et contact." },
       { pain: "Des appels hors horaires manqués.", gain: "Vos prospects consultent le bien à toute heure." },
@@ -427,7 +427,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Beauté & bien-être",
     metaTitle: "QR code coiffure & beauté : RDV et prestations",
     metaDescription: "Créez un QR code pour votre salon de coiffure, barbier ou institut : prestations, prise de rendez-vous, réseaux et avis en un scan. Prêt à imprimer.",
-    h1: "Prestations, rendez-vous et avis — en un scan",
+    h1: "Prestations, rendez-vous et avis, en un scan",
     intro: "En vitrine ou sur le fauteuil, un QR code présente vos prestations, ouvre la prise de rendez-vous et invite vos clients à laisser un avis.",
     problems: [
       { pain: "Des clients qui ne savent pas comment réserver.", gain: "Un bouton de prise de rendez-vous en un scan." },
@@ -463,7 +463,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code boutique : catalogue, promos et avis",
     metaDescription: "Créez un QR code pour votre boutique : catalogue, promotions, réseaux, horaires et avis en un scan. Sur la vitrine, l'étiquette ou le sac. Prêt à imprimer.",
     h1: "Votre boutique, prolongée sur le mobile de vos clients",
-    intro: "En vitrine, sur une étiquette ou un sac, un QR code ouvre votre catalogue, vos promotions, vos réseaux et vos horaires — et ramène vos clients.",
+    intro: "En vitrine, sur une étiquette ou un sac, un QR code ouvre votre catalogue, vos promotions, vos réseaux et vos horaires, et ramène vos clients.",
     problems: [
       { pain: "Une vitrine fermée = un client perdu.", gain: "Vos infos et promos accessibles 24 h/24." },
       { pain: "Des promotions que personne ne voit.", gain: "Mettez en avant vos offres, actualisées en direct." },
@@ -514,7 +514,7 @@ export const VERTICALS: Record<string, Vertical> = {
       "Importez votre PDF (ou plusieurs) sur votre page.",
       "Personnalisez la page à votre image.",
       "Générez le QR code et imprimez-le où vous voulez.",
-      "Remplacez le document quand il évolue — le QR reste le même.",
+      "Remplacez le document quand il évolue : le QR reste le même.",
     ],
     faq: [
       { q: "Puis-je remplacer le PDF sans refaire le QR code ?", a: "Oui. Le QR code est dynamique : vous remplacez le document à tout moment, le QR imprimé reste identique." },
@@ -533,7 +533,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code food truck : emplacement du jour et menu",
     metaDescription: "Créez un QR code pour votre food truck : emplacement du jour, menu, horaires et réseaux en un scan. Mettez à jour votre position sans réimprimer.",
     h1: "Votre food truck retrouvé où que vous soyez",
-    intro: "Emplacement du jour, menu, horaires, réseaux : un QR code rassemble tout, et vous mettez à jour votre position à chaque service — sans jamais réimprimer.",
+    intro: "Emplacement du jour, menu, horaires, réseaux : un QR code rassemble tout, et vous mettez à jour votre position à chaque service, sans jamais réimprimer.",
     problems: [
       { pain: "Vos clients ne savent pas où vous êtes aujourd'hui.", gain: "Indiquez votre emplacement du jour, mis à jour en direct." },
       { pain: "Un menu qui change au gré des produits.", gain: "Actualisez la carte quand vous voulez." },
@@ -554,7 +554,7 @@ export const VERTICALS: Record<string, Vertical> = {
     faq: [
       { q: "Puis-je changer mon emplacement chaque jour ?", a: "Oui. Vous mettez à jour votre position et vos dates autant que vous voulez ; le QR code reste identique." },
       { q: "Puis-je modifier le menu selon les produits ?", a: "Oui. La carte se modifie à tout moment, sans réimprimer le QR." },
-      { q: "Où placer le QR code ?", a: "Sur le camion, les gobelets, les emballages ou vos flyers — partout où vos clients le voient." },
+      { q: "Où placer le QR code ?", a: "Sur le camion, les gobelets, les emballages ou vos flyers, partout où vos clients le voient." },
     ],
     ctaTitle: "Créez le QR code de votre food truck",
     related: ["restaurant", "menu", "instagram"],
@@ -568,7 +568,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code artisan : réalisations, devis et contact",
     metaDescription: "Créez un QR code pour votre activité d'artisan : réalisations, demande de devis, avis et contact en un scan. Sur le véhicule, le chantier ou la carte.",
     h1: "Vos réalisations et vos devis, en un scan",
-    intro: "Sur votre véhicule, un chantier ou une carte, un QR code présente vos réalisations, ouvre une demande de devis et rassure avec des avis — pendant que vous travaillez.",
+    intro: "Sur votre véhicule, un chantier ou une carte, un QR code présente vos réalisations, ouvre une demande de devis et rassure avec des avis, pendant que vous travaillez.",
     problems: [
       { pain: "Des prospects qui ne voient pas votre travail.", gain: "Une galerie de réalisations accessible d'un scan." },
       { pain: "Des demandes de devis qui se perdent.", gain: "Un formulaire de devis clair, reçu directement." },
@@ -638,7 +638,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code CV : partagez votre profil en un scan",
     metaDescription: "Créez un QR code CV : profil, expériences, portfolio et contact en un scan. À ajouter sur votre CV papier ou votre carte. Modifiable, prêt à imprimer.",
     h1: "Votre CV, complété par une page en ligne",
-    intro: "Ajoutez un QR code à votre CV papier : il ouvre une page complète — expériences, portfolio, LinkedIn, contact — et vous la mettez à jour sans réimprimer.",
+    intro: "Ajoutez un QR code à votre CV papier : il ouvre une page complète (expériences, portfolio, LinkedIn, contact) et vous la mettez à jour sans réimprimer.",
     problems: [
       { pain: "Un CV papier figé et vite dépassé.", gain: "Une page à jour, modifiable à tout moment." },
       { pain: "Un portfolio impossible à glisser sur une feuille.", gain: "Un scan ouvre vos projets et vos liens." },
@@ -708,7 +708,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code paiement & pourboire : régler en un scan",
     metaDescription: "Créez un QR code qui renvoie vers votre lien de paiement ou de pourboire (Stripe, PayPal, SumUp, Lydia). QRowg ne traite pas les paiements.",
     h1: "Un QR code pour être payé ou recevoir un pourboire",
-    intro: "Sur l'addition, le comptoir ou un badge, un QR code amène vos clients droit à votre lien de paiement ou de pourboire — vous encaissez avec l'outil que vous utilisez déjà.",
+    intro: "Sur l'addition, le comptoir ou un badge, un QR code amène vos clients droit à votre lien de paiement ou de pourboire : vous encaissez avec l'outil que vous utilisez déjà.",
     problems: [
       { pain: "Un lien de paiement trop long à taper.", gain: "Un scan ouvre directement la page de règlement." },
       { pain: "Des pourboires en baisse faute d'espèces.", gain: "Un QR pourboire : le client donne depuis son téléphone." },
@@ -743,7 +743,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code musique : Spotify, clips et dates en un scan",
     metaDescription: "Créez un QR code pour votre musique : Spotify, Apple Music, YouTube, clips et dates de concert sur une page. Modifiable, suivi des scans, prêt à imprimer.",
     h1: "Toute votre musique derrière un seul QR code",
-    intro: "Spotify, Apple Music, YouTube, clips, dates de concert, réseaux : réunissez tout sur une page, accessible d'un scan — sur une affiche, un vinyle, un flyer ou un stand.",
+    intro: "Spotify, Apple Music, YouTube, clips, dates de concert, réseaux : réunissez tout sur une page, accessible d'un scan, sur une affiche, un vinyle, un flyer ou un stand.",
     problems: [
       { pain: "Un seul lien de streaming à la fois.", gain: "Toutes vos plateformes réunies sur une page." },
       { pain: "Réimprimer à chaque nouvelle sortie.", gain: "Ajoutez un titre ou une date sans refaire le QR." },
@@ -777,7 +777,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code boulangerie : horaires et commandes",
     metaDescription: "Un QR code sur votre vitrine : horaires à jour, fournées du jour, commandes de pain et de gâteaux, avis Google. Modifiable sans réimprimer.",
     h1: "Le QR code collé sur votre vitrine travaille aussi quand vous êtes fermé",
-    intro: "Vos clients passent devant votre vitrine bien après la fermeture. Un QR code sur la porte leur donne vos horaires du jour, vos fournées, et de quoi commander leur gâteau — sans que vous ayez à décrocher.",
+    intro: "Vos clients passent devant votre vitrine bien après la fermeture. Un QR code sur la porte leur donne vos horaires du jour, vos fournées, et de quoi commander leur gâteau, sans que vous ayez à décrocher.",
     problems: [
       { pain: "Le papier des horaires jaunit sur la porte, et il est faux dès le premier jour férié.", gain: "Vous changez les horaires depuis votre téléphone ; l'affiche collée reste la même." },
       { pain: "Les commandes de gâteaux se prennent au téléphone, en plein coup de feu.", gain: "Un formulaire de commande recueille nom, date et détails, sans interrompre le service." },
@@ -787,7 +787,7 @@ export const VERTICALS: Record<string, Vertical> = {
       { title: "Horaires toujours justes", desc: "Ouvertures, fermetures annuelles, jours fériés. Un statut « ouvert / fermé » s'affiche en direct." },
       { title: "Commandes sur mesure", desc: "Un formulaire pour les gâteaux, buffets et pains spéciaux, avec date de retrait." },
       { title: "Avis Google", desc: "Un bouton dédié mène vos clients à votre fiche Google." },
-      { title: "Supports pour la vitrine", desc: "Autocollant de vitrine, panneau horaires, carte comptoir — prêts à imprimer avec votre QR." },
+      { title: "Supports pour la vitrine", desc: "Autocollant de vitrine, panneau horaires, carte comptoir, prêts à imprimer avec votre QR." },
     ],
     steps: [
       "Partez d'un modèle et renseignez vos horaires et vos spécialités.",
@@ -822,7 +822,7 @@ export const VERTICALS: Record<string, Vertical> = {
     features: [
       { title: "Carte par catégories", desc: "Cocktails, bières pression, vins au verre, sans alcool. Prix et descriptions modifiables à tout moment." },
       { title: "Bannière happy hour", desc: "Une offre mise en avant, que vous activez et désactivez quand vous voulez." },
-      { title: "Agenda des soirées", desc: "Concerts, DJ sets, matchs diffusés — avec date, heure et lien de réservation." },
+      { title: "Agenda des soirées", desc: "Concerts, DJ sets, matchs diffusés, avec date, heure et lien de réservation." },
       { title: "Sous-bocks et chevalets", desc: "L'atelier d'impression produit vos sous-bocks ronds et chevalets de table, avec votre QR." },
     ],
     steps: [
@@ -848,7 +848,7 @@ export const VERTICALS: Record<string, Vertical> = {
     metaTitle: "QR code garage auto : devis, rendez-vous et avis",
     metaDescription: "Un QR code sur votre vitrine et vos factures : demande de devis, prise de rendez-vous, horaires et avis Google. Vos clients vous joignent sans appeler.",
     h1: "Vos clients demandent un devis pendant que vous êtes sous une voiture",
-    intro: "Le téléphone sonne au mauvais moment, toujours. Un QR code sur la vitrine, le comptoir et les factures laisse vos clients demander un devis ou un rendez-vous — vous répondez quand vous avez les mains libres.",
+    intro: "Le téléphone sonne au mauvais moment, toujours. Un QR code sur la vitrine, le comptoir et les factures laisse vos clients demander un devis ou un rendez-vous : vous répondez quand vous avez les mains libres.",
     problems: [
       { pain: "Le téléphone interrompt les interventions toute la journée.", gain: "Les demandes de devis arrivent par écrit, avec le modèle et le besoin." },
       { pain: "Les clients ne savent pas si vous prenez les rendez-vous en ligne.", gain: "Un bouton de prise de rendez-vous, visible dès le scan." },
@@ -926,9 +926,9 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
     features: [
       { title: "Wi-Fi en un scan", desc: "Le réseau et le mot de passe encodés : le téléphone se connecte sans rien taper." },
-      { title: "Infos pratiques", desc: "Piscine, sanitaires, laverie, réception, urgences — chaque horaire à sa place." },
+      { title: "Infos pratiques", desc: "Piscine, sanitaires, laverie, réception, urgences, chaque horaire à sa place." },
       { title: "Animations et alentours", desc: "Le programme de la semaine, les marchés, les randonnées, les commerces du village." },
-      { title: "Supports pour les hébergements", desc: "Chevalet de table, panneau Wi-Fi, sticker — un par mobil-home ou par emplacement." },
+      { title: "Supports pour les hébergements", desc: "Chevalet de table, panneau Wi-Fi, sticker, un par mobil-home ou par emplacement." },
     ],
     steps: [
       "Renseignez le Wi-Fi, les horaires et les infos pratiques.",
