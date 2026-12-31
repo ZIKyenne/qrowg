@@ -1,4 +1,5 @@
 "use client"
+import { ChevronDown } from "lucide-react"
 import { menuSectionViewModel } from "../../models/menuSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { MenuItemList } from "../../primitives/MenuItemList"
@@ -24,7 +25,7 @@ export function EditorMenuSection({ content, ctx }: EditorAdapterProps) {
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", background: `${primary}0f` }}>
             <span style={{ flex: 1, color: primary, fontSize: 12, fontWeight: 700, letterSpacing: 0 }}>{category || "Menu"}</span>
             <span style={{ color: muted, fontSize: 11, fontWeight: 600 }}>{items.length}</span>
-            <span aria-hidden style={{ color: primary, fontSize: 12 }}>▾</span>
+            <ChevronDown aria-hidden size={14} color={primary} style={{ flexShrink: 0 }} />
           </div>
           <div style={{ padding: "4px 12px 10px" }}>{rows}</div>
         </div>

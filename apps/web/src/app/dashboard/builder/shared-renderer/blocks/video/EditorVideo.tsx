@@ -1,4 +1,5 @@
 "use client"
+import { Play } from "lucide-react"
 import { videoBlockViewModel } from "../../models/videoBlock"
 import { texteUtile } from "../../models/repeaterExtract"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
@@ -17,7 +18,7 @@ export function EditorVideo({ content, ctx }: EditorAdapterProps) {
   return (
     <div style={{ padding: "10px 16px", ...surfaceStyle }}>
       <div style={{ background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 10, padding: "24px", textAlign: "center" }}>
-        <span style={{ fontSize: 28 }}>▶️</span>
+        <Play aria-hidden size={28} />
         <p style={{ color: text, fontSize: 13, margin: "8px 0 0", fontWeight: 600 }}>{title || "Vidéo"}</p>
       </div>
     </div>

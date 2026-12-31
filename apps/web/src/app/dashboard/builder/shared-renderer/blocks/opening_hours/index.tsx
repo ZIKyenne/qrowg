@@ -9,7 +9,7 @@
 //
 // Le surlignage du jour courant n'existait que sur la page publiee : l'auteur ne
 // pouvait pas voir cette fonction. Il est desormais rendu des deux cotes.
-import { CalendarDays } from "lucide-react"
+import { CalendarDays, ChevronDown } from "lucide-react"
 import { useEffect, useState } from "react"
 import { horaires, estAujourdhui, estFerme } from "../../models/horairesGalerieReseaux"
 import { openStatus } from "../../../types"
@@ -111,7 +111,7 @@ function Bandeau({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
       <details data-horaires-bandeau="" style={{ background: u.FILL, border: `1px solid ${u.LINE}`, borderRadius: 14, padding: `${sz(u, 6)}px ${sz(u, 14)}px` }}>
         <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: sz(u, 10), minHeight: 44, cursor: "pointer", listStyle: "none", flexWrap: "wrap" }}>
           <Badge u={u} c={c} grand />
-          <span style={{ color: u.MUTED, fontSize: sz(u, 13), fontWeight: 600 }}>{horaires(c)?.titre || "Horaires de la semaine"} ▾</span>
+          <span style={{ color: u.MUTED, fontSize: sz(u, 13), fontWeight: 600 }}>{horaires(c)?.titre || "Horaires de la semaine"} <ChevronDown aria-hidden size={14} style={{ verticalAlign: "-2px" }} /></span>
         </summary>
         <Vue u={u} c={c} sansEntete />
       </details>

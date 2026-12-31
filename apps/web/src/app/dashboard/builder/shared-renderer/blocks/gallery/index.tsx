@@ -1,4 +1,5 @@
 "use client"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 // gallery — La grille de photos. Deux ecarts corriges en migrant :
 //
 //  · l'apercu rendait des <img src={…}> bruts. Pour douze photos televersees,
@@ -47,10 +48,10 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
 
   const visionneuse = agrandissable && ouverte !== null && (
     <div ref={refVisionneuse} {...propsVisionneuse} onClick={() => setOuverte(null)} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.92)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <button onClick={e => { e.stopPropagation(); setOuverte(null) }} aria-label="Fermer" style={{ position: "absolute", top: 14, right: 16, width: 40, height: 40, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 22, cursor: "pointer" }}>×</button>
+      <button onClick={e => { e.stopPropagation(); setOuverte(null) }} aria-label="Fermer" style={{ position: "absolute", top: 14, right: 16, width: 40, height: 40, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X aria-hidden size={22} /></button>
       {total > 1 && <>
-        <button onClick={e => { e.stopPropagation(); setOuverte(i => i === null ? i : (i - 1 + total) % total) }} aria-label="Précédente" style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 24, cursor: "pointer" }}>‹</button>
-        <button onClick={e => { e.stopPropagation(); setOuverte(i => i === null ? i : (i + 1) % total) }} aria-label="Suivante" style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 24, cursor: "pointer" }}>›</button>
+        <button onClick={e => { e.stopPropagation(); setOuverte(i => i === null ? i : (i - 1 + total) % total) }} aria-label="Précédente" style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 24, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><ChevronLeft aria-hidden size={24} /></button>
+        <button onClick={e => { e.stopPropagation(); setOuverte(i => i === null ? i : (i + 1) % total) }} aria-label="Suivante" style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", background: "rgba(255,255,255,0.12)", border: "none", color: "#fff", fontSize: 24, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><ChevronRight aria-hidden size={24} /></button>
       </>}
       <SmartImage src={g.photos[ouverte].src} alt={alt(ouverte)} width={1600} height={1200} sizes="100vw" onClick={e => e.stopPropagation()} onError={e => { e.currentTarget.style.display = "none" }} style={{ maxWidth: "100%", maxHeight: "90vh", objectFit: "contain", borderRadius: 8 }} />
       {total > 1 && <span style={{ position: "absolute", bottom: 16, left: "50%", transform: "translateX(-50%)", color: "rgba(255,255,255,0.8)", fontSize: 12, background: "rgba(0,0,0,0.4)", borderRadius: 20, padding: "4px 12px" }}>{ouverte + 1} / {total}</span>}

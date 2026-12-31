@@ -4,7 +4,7 @@ import { texteUtile } from "../../models/repeaterExtract"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
-import { Headphones } from "lucide-react"
+import { Headphones, Download, Play } from "lucide-react"
 
 // Éditeur : carte représentative (barre de progression décorative), aucun lecteur réel — fidèle legacy.
 export function EditorAudioPlayer({ content, ctx }: EditorAdapterProps) {
@@ -28,11 +28,11 @@ export function EditorAudioPlayer({ content, ctx }: EditorAdapterProps) {
             {artist && <p style={{ color: muted, fontSize: 11, margin: 0 }}>{artist}</p>}
             <div style={{ height: 4, background: SURF.LINE, borderRadius: 2, marginTop: 6 }}><div style={{ width: "35%", height: "100%", background: "#A78BFA", borderRadius: 2 }} /></div>
           </div>
-          <span style={{ fontSize: 18 }}>▶️</span>
+          <Play aria-hidden size={18} />
         </div>
         {/* Le réglage « téléchargement » publiait un lien que l'aperçu ne montrait
             jamais : le commerçant offrait son fichier audio sans le voir. (Vague 24.) */}
-        {showDownload && <p style={{ display: "inline-block", margin: "9px 0 0", color: muted, fontSize: 11, fontWeight: 600 }}>↓ Télécharger</p>}
+        {showDownload && <p style={{ display: "inline-block", margin: "9px 0 0", color: muted, fontSize: 11, fontWeight: 600 }}><Download aria-hidden size={11} style={{ verticalAlign: "-1px" }} /> Télécharger</p>}
       </div>
     </div>
   )

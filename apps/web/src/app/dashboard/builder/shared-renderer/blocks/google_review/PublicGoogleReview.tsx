@@ -1,4 +1,5 @@
 "use client"
+import { ExternalLink } from "lucide-react"
 import { googleReviewViewModel } from "../../models/googleReview"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import type { PublicAdapterProps } from "../../renderTypes"
@@ -12,7 +13,7 @@ export function PublicGoogleReview({ content, ctx }: PublicAdapterProps) {
       <PublicCtaLink href={link.href} external={link.external} trackTarget={link.trackTarget} trackClick={ctx.trackClick} style={{ display: "flex", alignItems: "center", gap: 11, background: "rgba(251,191,36,0.08)", border: "1.5px solid rgba(251,191,36,0.25)", borderRadius: 13, padding: "13px 15px", textDecoration: "none" }}>
         <div style={{ display: "flex", gap: 1 }}>{Array.from({ length: stars }).map((_, i) => <span key={i} style={{ color: "#FBBF24", fontSize: 13 }}>★</span>)}</div>
         <div style={{ flex: 1 }}><p style={{ color: TEXT, fontSize: 13, fontWeight: 700, margin: 0, fontFamily: FONT_B }}>{label}</p><p style={{ color: MUTED, fontSize: 11, margin: 0 }}>Avis Google</p></div>
-        <span aria-hidden style={{ color: MUTED, fontSize: 16 }}>↗</span>
+        <ExternalLink aria-hidden size={16} color={MUTED} />
       </PublicCtaLink>
     </div>
   )

@@ -118,6 +118,6 @@ describe("vague 24 - un bloc migre en deux fichiers dit la meme chose des deux c
     const lire = (b: string, f: string) => readFileSync(join(BLOCS, b, f), "utf8")
     expect(lire("spotify_player", "PublicSpotifyPlayer.tsx"), "l'accent d'Écouter").toContain("Écouter sur Spotify")
     expect(lire("pdf_viewer", "EditorPdfViewer.tsx"), "l'aperçu montre le bouton dès qu'il y a une adresse").toContain("{hasUrl && <EditorCtaShell")
-    expect(lire("audio_player", "EditorAudioPlayer.tsx"), "l'aperçu montre le téléchargement").toContain("↓ Télécharger")
+    expect(lire("audio_player", "EditorAudioPlayer.tsx"), "l'aperçu montre le téléchargement").toContain("<Download aria-hidden size={11}")
   })
 })

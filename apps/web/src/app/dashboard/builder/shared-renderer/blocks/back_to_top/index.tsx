@@ -1,4 +1,5 @@
 "use client"
+import { ArrowUp } from "lucide-react"
 // back_to_top — Bouton de retour en haut de page. Indispensable dès qu'une page dépasse
 // deux écrans : sans lui, le visiteur arrivé en bas doit remonter à la main.
 import { safeColor, alignOf, flexAlign } from "../../models/layoutStyle"
@@ -20,8 +21,8 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   return (
     <div style={{ padding: `${Math.round(12 * u.scale)}px 24px`, display: "flex", justifyContent: flexAlign(align) }}>
       {u.mode === "public"
-        ? <button type="button" className="cible-doigt" onClick={scrollTop} style={style}><span aria-hidden>↑</span>{!round && <span>{label}</span>}</button>
-        : <div aria-disabled="true" style={style}><span aria-hidden>↑</span>{!round && <span>{label}</span>}</div>}
+        ? <button type="button" className="cible-doigt" onClick={scrollTop} style={style}><ArrowUp aria-hidden size={16} />{!round && <span>{label}</span>}</button>
+        : <div aria-disabled="true" style={style}><ArrowUp aria-hidden size={16} />{!round && <span>{label}</span>}</div>}
     </div>
   )
 }

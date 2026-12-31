@@ -1,4 +1,5 @@
 "use client"
+import { ArrowRight } from "lucide-react"
 // faq — Questions et reponses. Deux ecarts corriges en migrant :
 //
 //  · sans aucune question, la page ne publie rien — mais l'apercu dessinait le
@@ -36,8 +37,8 @@ function Item({ u, it, compact, cartes }: { u: UnifiedCtx; it: Question; compact
           {it.a && <p style={{ color: u.MUTED, fontSize: sz(u, 13), margin: 0, lineHeight: 1.7, whiteSpace: "pre-wrap", fontFamily: u.FONT_B }}>{it.a}</p>}
           {it.lien && (u.mode === "public"
             ? <a href={it.lien.href} target="_blank" rel="noopener noreferrer" onClick={() => u.trackClick(it.lien!.href)}
-                style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: it.a ? sz(u, 10) : 0, color: u.G, fontSize: sz(u, 12.5), fontWeight: 700, textDecoration: "none" }}>{it.lien.label} <span aria-hidden>→</span></a>
-            : <span aria-disabled="true" style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: it.a ? sz(u, 10) : 0, color: u.G, fontSize: sz(u, 12.5), fontWeight: 700 }}>{it.lien.label} <span aria-hidden>→</span></span>)}
+                style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: it.a ? sz(u, 10) : 0, color: u.G, fontSize: sz(u, 12.5), fontWeight: 700, textDecoration: "none" }}>{it.lien.label} <ArrowRight aria-hidden size={sz(u, 13)} /></a>
+            : <span aria-disabled="true" style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: it.a ? sz(u, 10) : 0, color: u.G, fontSize: sz(u, 12.5), fontWeight: 700 }}>{it.lien.label} <ArrowRight aria-hidden size={sz(u, 13)} /></span>)}
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { documentsListe, documentsEnLigne, type Document } from "../../models/st
 import { TitreSection, pagePad } from "../../views/TitreSection"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
-import { FileText } from "lucide-react"
+import { FileText, Download } from "lucide-react"
 
 function Ligne({ u, d }: { u: UnifiedCtx; d: Document }) {
   const corps = (
@@ -17,7 +17,7 @@ function Ligne({ u, d }: { u: UnifiedCtx; d: Document }) {
         {d.desc && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), margin: 0, lineHeight: 1.4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.desc}</p>}
         {d.meta && <p style={{ color: u.MUTED, fontSize: sz(u, 12.5), margin: `${sz(u, 3)}px 0 0`, opacity: 0.8 }}>{d.type ? `${d.type} · ` : ""}{d.meta}</p>}
       </div>
-      {d.href && <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, color: u.G, fontSize: sz(u, 12), fontWeight: 700 }}>{d.action} <span aria-hidden>↓</span></span>}
+      {d.href && <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, color: u.G, fontSize: sz(u, 12), fontWeight: 700 }}>{d.action} <Download aria-hidden size={sz(u, 12)} /></span>}
       {!d.href && u.mode !== "public" && <span style={{ flexShrink: 0, color: u.MUTED, fontSize: sz(u, 11), fontStyle: "italic", textAlign: "right", maxWidth: sz(u, 92) }}>Sans fichier : invisible en ligne</span>}
     </>
   )

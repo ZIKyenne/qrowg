@@ -1,4 +1,5 @@
 "use client"
+import { Square } from "lucide-react"
 // infos_sejour — la vue (livret d'accueil, 19 nov.). Arrivée / départ, accès,
 // code (masqué, « Afficher »), règles, « avant de partir ». Hors de la page
 // publiée, rien n'est branché.
@@ -60,7 +61,7 @@ export function InfosSejourVue({ content: c, u }: { content: Record<string, any>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: s(6) }}>
             {i.avantDepart.map((r, k) => (
               <li key={k} style={{ display: "flex", gap: s(8), color: u.TEXT, fontSize: s(15), fontFamily: u.FONT_B }}>
-                <span aria-hidden="true" style={{ color: u.G }}>☐</span>{r}
+                <Square aria-hidden="true" size={14} color={u.G} style={{ flexShrink: 0, marginTop: 3 }} />{r}
               </li>
             ))}
           </ul>

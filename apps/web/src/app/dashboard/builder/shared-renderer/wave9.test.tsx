@@ -91,8 +91,8 @@ describe("vague 9 - l'apercu montre ce qui sera publie", () => {
 
   it("certifications : la coche de l'apercu est reellement publiee", () => {
     const c = { cert_1_name: "ISO 9001" }
-    expect(H(<PublicCertifications content={c} ctx={pCtx()} />)).toContain("\u2713")
-    expect(H(<EditorCertifications content={c} ctx={eCtx()} />)).toContain("\u2713")
+    expect(H(<PublicCertifications content={c} ctx={pCtx()} />)).toContain("lucide-check")
+    expect(H(<EditorCertifications content={c} ctx={eCtx()} />)).toContain("lucide-check")
   })
 
   it("legal_info : une valeur longue n'est plus coupee dans l'apercu", () => {

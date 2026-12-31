@@ -1,4 +1,5 @@
 "use client"
+import { ChevronDown } from "lucide-react"
 import { useCarteTraduite } from "../../primitives/langueDeLaPage"
 import { itemsTraduits, rubriqueTraduite } from "../../models/traductionDesCartes"
 import { useState } from "react"
@@ -41,7 +42,7 @@ export function PublicMenuSection({ content, ctx }: PublicAdapterProps) {
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "15px 16px", background: `${G}0f`, border: "none", cursor: "pointer", textAlign: "left" }}>
             <span style={{ flex: 1, color: G, fontSize: 14, fontWeight: 700, letterSpacing: 0, fontFamily: FONT_B }}>{category || "Menu"}</span>
             <span style={{ color: MUTED, fontSize: 12, fontWeight: 600, fontFamily: FONT_B }}>{items.length}</span>
-            <span aria-hidden style={{ color: G, fontSize: 13, transform: open ? "rotate(180deg)" : "none", transition: "transform .25s" }}>▾</span>
+            <ChevronDown aria-hidden size={16} color={G} style={{ flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform .25s" }} />
           </button>
           {open && <div style={{ padding: "4px 16px 12px" }}>{rows}</div>}
         </div>

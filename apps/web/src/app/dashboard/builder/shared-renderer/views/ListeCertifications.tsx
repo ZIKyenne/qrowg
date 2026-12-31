@@ -1,4 +1,5 @@
 "use client"
+import { Check } from "lucide-react"
 // Liste de certifications partagée par `certifications` et `business_certifications`.
 // Les deux blocs affichent la même chose ; ils ne différaient que par le nom de leurs
 // champs, l'emoji par défaut — et par un écart qui, lui, se voyait : l'aperçu de
@@ -32,7 +33,7 @@ export function ListeCertifications({ u, titre, certs, fond, bord, margeTitre }:
               <p style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{ct.name}</p>
               {(ct.org || ct.year) && <p style={{ color: u.MUTED, fontSize: sz(u, 11), margin: 0 }}>{ct.org}{ct.year ? (ct.org ? ` · ${ct.year}` : ct.year) : ""}</p>}
             </div>
-            <span style={{ color: u.G, fontSize: sz(u, 15), flexShrink: 0 }} aria-hidden>✓</span>
+            <Check aria-hidden size={sz(u, 15)} color={u.G} style={{ flexShrink: 0 }} />
           </div>
         ))}
       </div>

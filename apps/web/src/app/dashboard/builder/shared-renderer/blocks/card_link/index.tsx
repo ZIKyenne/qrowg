@@ -1,4 +1,5 @@
 "use client"
+import { ChevronRight } from "lucide-react"
 // card_link — Une grande carte entièrement cliquable : image, titre, description, flèche.
 // Là où un bouton n'offre qu'un libellé, cette carte porte un visuel et un contexte —
 // c'est la brique des pages « sommaire » qui renvoient vers plusieurs destinations.
@@ -32,7 +33,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
             commentaire en tête de ce fichier dit « entièrement cliquable » : la
             flèche n'apparaît donc que quand la carte l'est vraiment. Le titre et
             le texte, eux, restent publiés : rien n'est retiré. */}
-        {href && <span aria-hidden style={{ color: accent, fontSize: Math.round(19 * u.scale), fontWeight: 700, flexShrink: 0 }}>›</span>}
+        {href && <span aria-hidden style={{ color: accent, fontSize: Math.round(19 * u.scale), fontWeight: 700, flexShrink: 0, display: "inline-flex" }}><ChevronRight size={Math.round(19 * u.scale)} /></span>}
       </div>
     </>
   )

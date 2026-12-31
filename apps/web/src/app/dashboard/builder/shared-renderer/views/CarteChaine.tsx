@@ -28,7 +28,7 @@ export function CarteChaine({ u, ch, icone, fond, bordure, rayonIcone, fondIcone
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: sz(u, 7) }}>
               {ch.nom && <p style={{ color: u.TEXT, fontSize: sz(u, 14), fontWeight: 700, margin: 0, fontFamily: u.FONT_B }}>{ch.nom}</p>}
-              {ch.enDirect && <span style={{ background: "#EF4444", color: "#fff", borderRadius: 4, padding: `${sz(u, 1)}px ${sz(u, 6)}px`, fontSize: sz(u, 9), fontWeight: 700, fontFamily: u.FONT_B }}>● En direct</span>}
+              {ch.enDirect && <span style={{ background: "#EF4444", color: "#fff", borderRadius: 4, padding: `${sz(u, 1)}px ${sz(u, 6)}px`, fontSize: sz(u, 9), fontWeight: 700, fontFamily: u.FONT_B, display: "inline-flex", alignItems: "center", gap: sz(u, 4) }}><span aria-hidden style={{ width: sz(u, 5), height: sz(u, 5), borderRadius: "50%", background: "#fff" }} />En direct</span>}
             </div>
             {ch.lignes.map((l, i) => (
               <p key={i} style={{ color: l.couleur ?? u.MUTED, fontSize: sz(u, 11), margin: 0, fontFamily: u.FONT_B }}>{l.texte}</p>

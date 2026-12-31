@@ -1,4 +1,5 @@
 "use client"
+import { ChevronsLeftRight } from "lucide-react"
 // Comparateur avant / après : l'image « après » se découvre en glissant.
 // Vivait dans `[slug]/blocsPublics.tsx` (`BeforeAfterPublic`) ; l'aperçu de
 // l'éditeur n'en avait pas — il montrait deux images côte à côte et prévenait
@@ -34,7 +35,7 @@ export function CurseurAvantApres({ avant, apres, labelAvant, labelApres, hauteu
       <SmartImage width={1600} height={1200} sizes={SIZES_PLEINE} onError={e => { e.currentTarget.style.display = "none" }} src={avant} alt={labelAvant} draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
       <SmartImage width={1600} height={1200} sizes={SIZES_PLEINE} onError={e => { e.currentTarget.style.display = "none" }} src={apres} alt={labelApres} draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
       <div aria-hidden style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 2, background: "#fff", transform: "translateX(-1px)", boxShadow: "0 0 8px rgba(0,0,0,0.5)" }} />
-      <div aria-hidden style={{ position: "absolute", top: "50%", left: `${pos}%`, transform: "translate(-50%,-50%)", width: 34, height: 34, borderRadius: "50%", background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#080808", fontSize: 14, fontWeight: 700 }}>⇔</div>
+      <div aria-hidden style={{ position: "absolute", top: "50%", left: `${pos}%`, transform: "translate(-50%,-50%)", width: 34, height: 34, borderRadius: "50%", background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#080808", fontSize: 14, fontWeight: 700 }}><ChevronsLeftRight aria-hidden size={16} /></div>
       <span aria-hidden style={{ position: "absolute", bottom: 10, left: 10, background: "rgba(239,68,68,0.85)", color: "#fff", fontSize: 11, fontWeight: 700, borderRadius: 6, padding: "3px 9px" }}>{labelAvant}</span>
       <span aria-hidden style={{ position: "absolute", bottom: 10, right: 10, background: "rgba(76,195,138,0.85)", color: "#080808", fontSize: 11, fontWeight: 700, borderRadius: 6, padding: "3px 9px" }}>{labelApres}</span>
     </div>

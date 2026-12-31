@@ -1,4 +1,5 @@
 "use client"
+import { ExternalLink } from "lucide-react"
 // quick_contact — Telephone, e-mail, WhatsApp, adresse, horaires, en une liste.
 // L'apercu fabriquait « tel:… » et « wa.me/… » a la main, sans passer par les
 // fonctions qui nettoient le numero, et ignorait l'indicatif pays du WhatsApp :
@@ -32,7 +33,7 @@ function Vue({ u, c }: { u: UnifiedCtx; c: Record<string, any> }) {
           const dedans = <>
             <IconeTrait emoji={l.icone} taille={sz(u, 18)} couleur={col} />
             <span style={{ color: u.TEXT, fontSize: sz(u, 13), fontWeight: 600, flex: 1, minWidth: 0, overflowWrap: "anywhere", fontFamily: u.FONT_B }}>{l.valeur}</span>
-            {l.lien && <span aria-hidden style={{ color: col, fontSize: sz(u, 12), flexShrink: 0 }}>↗</span>}
+            {l.lien && <ExternalLink aria-hidden size={sz(u, 12)} color={col} style={{ flexShrink: 0 }} />}
           </>
           return l.lien
             ? <SmartCta key={i} u={u} href={l.lien.href} external={l.lien.external} trackTarget={l.lien.trackTarget} style={style} label={dedans} />

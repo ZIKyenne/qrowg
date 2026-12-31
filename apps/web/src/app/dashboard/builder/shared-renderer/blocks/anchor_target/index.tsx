@@ -1,4 +1,5 @@
 "use client"
+import { Anchor } from "lucide-react"
 // anchor_target — Point d'ancrage nommé. Invisible sur la page publiée : il ne sert qu'à
 // recevoir les sauts du menu de navigation interne. Dans l'éditeur, il s'affiche pour que
 // l'on sache où il est posé. Le décalage évite que le titre visé passe sous un bandeau fixe.
@@ -17,7 +18,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
   return (
     <div style={{ padding: "6px 24px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 11px", border: `1px dashed ${u.G}55`, borderRadius: 8, background: `${u.G}0D` }}>
-        <span aria-hidden style={{ fontSize: 13 }}>⚓</span>
+        <Anchor aria-hidden size={13} />
         <span style={{ color: u.MUTED, fontSize: 11, fontFamily: u.FONT_B }}>
           Point d&apos;ancrage {id ? <b style={{ color: u.G }}>#{id.replace(/^qf-/, "")}</b> : "— donnez-lui un nom"} · invisible en ligne
         </span>

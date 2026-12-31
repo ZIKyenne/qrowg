@@ -227,12 +227,12 @@ describe("deux promesses trouvées par le même balayage", () => {
     // menait nulle part. Le texte reste ; la promesse s'en va.
     const sans = await rendu("card_link", "PublicCardLink", { title: "Notre carte", text: "À découvrir" })
     expect(sans, "la carte est publiée").toContain("Notre carte")
-    expect(sans, "aucune flèche").not.toContain("›")
+    expect(sans, "aucune flèche").not.toContain("lucide-chevron-right")
     expect(sans, "et aucune ancre").not.toContain("<a ")
     const refusee = await rendu("card_link", "PublicCardLink", { title: "Notre carte", url: REFUSEE })
-    expect(refusee, "un schéma refusé ne fait pas une flèche non plus").not.toContain("›")
+    expect(refusee, "un schéma refusé ne fait pas une flèche non plus").not.toContain("lucide-chevron-right")
     const avec = await rendu("card_link", "PublicCardLink", { title: "Notre carte", url: ADMISE })
-    expect(avec, "avec une adresse, la flèche revient").toContain("›")
+    expect(avec, "avec une adresse, la flèche revient").toContain("lucide-chevron-right")
     expect(avec, "…et la carte est vraiment cliquable").toContain(`href="${ADMISE}"`)
   })
 

@@ -6,7 +6,7 @@ import { demandeDeDevis } from "../../models/actionsExternes"
 import { SmartCta } from "../../primitives/LayoutSurface"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import { sz, editorCtx, publicCtx, type UnifiedCtx, type EditorAdapterProps, type PublicAdapterProps } from "../../renderTypes"
-import { ClipboardList } from "lucide-react"
+import { ClipboardList, ArrowRight } from "lucide-react"
 
 function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof demandeDeDevis>> }) {
   return (
@@ -15,7 +15,7 @@ function Vue({ u, m }: { u: UnifiedCtx; m: NonNullable<ReturnType<typeof demande
         <>
           <span aria-hidden style={{ width: sz(u, 40), height: sz(u, 40), background: `${u.G}12`, borderRadius: sz(u, 9), display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 19), flexShrink: 0 }}><ClipboardList aria-hidden size={sz(u, 15)} strokeWidth={1.6} /></span>
           <span style={{ flex: 1 }}><span style={{ display: "block", color: u.TEXT, fontSize: sz(u, 13), fontWeight: 700, fontFamily: u.FONT_B }}>{m.label}</span>{m.description && <span style={{ display: "block", color: u.MUTED, fontSize: sz(u, 13) }}>{m.description}</span>}</span>
-          <span aria-hidden style={{ color: u.G, fontSize: sz(u, 15) }}>→</span>
+          <ArrowRight aria-hidden size={sz(u, 15)} color={u.G} />
         </>
       } style={{ display: "flex", width: "100%", alignItems: "center", gap: sz(u, 11), background: `${u.G}08`, border: `1.5px solid ${u.G}20`, borderRadius: sz(u, 13), padding: `${sz(u, 12)}px ${sz(u, 15)}px`, textDecoration: "none" }} />
     </div>

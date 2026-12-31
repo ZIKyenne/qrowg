@@ -1,4 +1,5 @@
 "use client"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 // Carrousel plein largeur : défilement automatique facultatif, flèches, points,
 // glisser du doigt. Vivait dans `[slug]/blocsPublics.tsx` (`CarouselPublic`) ;
 // l'aperçu de l'éditeur en dessinait une autre version — une bande de
@@ -35,8 +36,8 @@ export function Carrousel({ photos, titre, defilement, hauteur = 240 }: { photos
         {photos.map((p, i) => <SmartImage key={i} width={1600} height={1200} sizes={SIZES_PLEINE} eager={i === 0} onError={e => { e.currentTarget.style.display = "none" }} src={p.src} alt={altGalerie(p.legende, titre, i, n)} draggable={false} style={{ width: "100%", height: hauteur, flexShrink: 0, objectFit: "cover", display: "block", userSelect: "none" }} />)}
       </div>
       {n > 1 && <>
-        <button type="button" onClick={() => aller(idx - 1)} aria-label="Précédente" style={{ ...fleche, left: 4 }}>‹</button>
-        <button type="button" onClick={() => aller(idx + 1)} aria-label="Suivante" style={{ ...fleche, right: 4 }}>›</button>
+        <button type="button" onClick={() => aller(idx - 1)} aria-label="Précédente" style={{ ...fleche, left: 4 }}><ChevronLeft aria-hidden size={20} /></button>
+        <button type="button" onClick={() => aller(idx + 1)} aria-label="Suivante" style={{ ...fleche, right: 4 }}><ChevronRight aria-hidden size={20} /></button>
         {/* Lot v142 : la pastille garde son dessin, c'est le bouton qui fait
             24 px. L'écart passe à 0 — deux zones sensibles ne doivent pas se
             chevaucher, et c'est la distance entre CENTRES qui compte. */}

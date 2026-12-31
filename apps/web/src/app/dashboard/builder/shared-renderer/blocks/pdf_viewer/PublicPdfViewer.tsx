@@ -4,7 +4,7 @@ import { pdfViewerViewModel } from "../../models/pdfViewer"
 import { PublicCtaLink } from "../../primitives/BlockCtaLink"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
-import { FileText } from "lucide-react"
+import { FileText, Download } from "lucide-react"
 
 // Public : document PDF via liens directs (consulter + télécharger). Aucune preview iframe.
 export function PublicPdfViewer({ content, ctx }: PublicAdapterProps) {
@@ -28,7 +28,7 @@ export function PublicPdfViewer({ content, ctx }: PublicAdapterProps) {
         {href && (
           <div style={{ display: "flex", gap: 8 }}>
             <PublicCtaLink href={href} external trackTarget={trackTarget} trackClick={trackClick} style={{ flex: 1, background: G, borderRadius: 9, padding: "11px", textAlign: "center", fontSize: 13, fontWeight: 700, color: encreSur(G), textDecoration: "none", fontFamily: FONT_B }}>{ctaLabel}</PublicCtaLink>
-            {showDownload && <a href={href} download onClick={() => { try { trackClick(trackTarget) } catch {} }} style={{ background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 9, padding: "11px 16px", fontSize: 13, fontWeight: 600, color: MUTED, textDecoration: "none" }}>↓ PDF</a>}
+            {showDownload && <a href={href} download onClick={() => { try { trackClick(trackTarget) } catch {} }} style={{ background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 9, padding: "11px 16px", fontSize: 13, fontWeight: 600, color: MUTED, textDecoration: "none" }}><Download aria-hidden size={13} style={{ verticalAlign: "-2px" }} /> PDF</a>}
           </div>
         )}
       </div>

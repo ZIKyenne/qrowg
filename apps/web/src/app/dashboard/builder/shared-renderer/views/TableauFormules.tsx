@@ -1,4 +1,5 @@
 "use client"
+import { Check } from "lucide-react"
 // Vue partagée des tableaux de formules : `offer_comparison` et `pricing`.
 //
 // `offer_comparison` posait le bouton DANS chaque formule côté aperçu (trois
@@ -28,7 +29,7 @@ export function TableauFormules({ u, t, compact }: { u: UnifiedCtx; t: Tableau; 
             </div>
             {f.description && <p style={{ color: u.MUTED, fontSize: sz(u, 13.5), margin: 0, fontFamily: u.FONT_B }}>{f.description}</p>}
             {f.lignes.map((l, j) => (
-              <p key={j} style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 4)}px`, display: "flex", gap: sz(u, 5), textAlign: "left", fontFamily: u.FONT_B }}><span aria-hidden style={{ color: u.lisible(u.G) }}>✓</span> {l}</p>
+              <p key={j} style={{ color: u.MUTED, fontSize: sz(u, 12), margin: `0 0 ${sz(u, 4)}px`, display: "flex", gap: sz(u, 5), textAlign: "left", fontFamily: u.FONT_B }}><Check aria-hidden size={14} color={u.lisible(u.G)} style={{ verticalAlign: "-2px" }} /> {l}</p>
             ))}
           </div>
         ))}

@@ -5,7 +5,7 @@ import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockE
 import { EditorCtaShell } from "../../primitives/BlockCtaLink"
 import { editorCtx, type EditorAdapterProps } from "../../renderTypes"
 import SmartImage from "@/components/SmartImage"
-import { FileText } from "lucide-react"
+import { FileText, Download } from "lucide-react"
 
 export function EditorPdfViewer({ content, ctx }: EditorAdapterProps) {
   const SURF = editorCtx(ctx)
@@ -31,7 +31,7 @@ export function EditorPdfViewer({ content, ctx }: EditorAdapterProps) {
         {hasUrl && <div style={{ background: "rgba(0,0,0,0.3)", borderRadius: 8, overflow: "hidden", marginBottom: 10, height: 120, display: "flex", alignItems: "center", justifyContent: "center" }}><p style={{ color: muted, fontSize: 11, margin: 0 }}>Aperçu PDF</p></div>}
         <div style={{ display: "flex", gap: 7 }}>
           {hasUrl && <EditorCtaShell style={{ flex: 1, background: primary, borderRadius: 8, padding: "9px", textAlign: "center", fontSize: 12, fontWeight: 700, color: encreSur(primary) }}>{ctaLabel}</EditorCtaShell>}
-          {showDownload && <div style={{ background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 8, padding: "9px 14px", fontSize: 12, fontWeight: 600, color: muted }}>↓ PDF</div>}
+          {showDownload && <div style={{ background: SURF.FILL, border: `1px solid ${SURF.LINE}`, borderRadius: 8, padding: "9px 14px", fontSize: 12, fontWeight: 600, color: muted }}><Download aria-hidden size={12} style={{ verticalAlign: "-1px" }} /> PDF</div>}
         </div>
       </div>
     </div>

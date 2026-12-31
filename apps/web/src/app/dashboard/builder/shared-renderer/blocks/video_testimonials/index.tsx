@@ -1,4 +1,5 @@
 "use client"
+import { Play } from "lucide-react"
 // video_testimonials — Des clients qui témoignent, en vidéo YouTube ou en
 // citation. Livré vide : le produit ne met pas de témoignage dans la bouche
 // d'un client. Une carte avec vidéo s'ouvre sur YouTube ; sans, elle se lit.
@@ -17,7 +18,7 @@ function Carte({ u, t }: { u: UnifiedCtx; t: M["items"][number] }) {
         <div style={{ position: "relative" }}>
           <SmartImage width={640} height={360} sizes="(max-width: 520px) 100vw, 520px" onError={e => { e.currentTarget.style.display = "none" }} src={t.vignette} alt="" style={{ width: "100%", height: sz(u, 130), objectFit: "cover", display: "block" }} />
           <div aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: sz(u, 40), height: sz(u, 40), background: "rgba(0,0,0,0.7)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: sz(u, 15) }}>▶</div>
+            <div style={{ width: sz(u, 40), height: sz(u, 40), background: "rgba(0,0,0,0.7)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: sz(u, 15) }}><Play aria-hidden size={sz(u, 15)} fill="#fff" /></div>
           </div>
         </div>
       )}

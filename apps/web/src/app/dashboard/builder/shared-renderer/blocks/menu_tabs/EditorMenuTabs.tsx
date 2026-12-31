@@ -1,4 +1,5 @@
 "use client"
+import { ChevronDown } from "lucide-react"
 import { menuTabsViewModel } from "../../models/menuTabs"
 import { BlockEmptyState } from "../../primitives/BlockEmptyState"
 import { MenuItemList } from "../../primitives/MenuItemList"
@@ -22,7 +23,7 @@ export function EditorMenuTabs({ content, ctx }: EditorAdapterProps) {
         ? <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 12px", marginBottom: 10, borderRadius: 12, background: `${primary}12`, border: `1px solid ${primary}30` }}>
             <span style={{ flex: 1, color: text, fontSize: 14, fontWeight: 800 }}>{title || "Menu"}</span>
             <span style={{ color: muted, fontSize: 10.5, fontWeight: 600 }}>{totalItems} produit{totalItems > 1 ? "s" : ""}</span>
-            <span aria-hidden style={{ color: primary, fontSize: 12 }}>▾</span>
+            <ChevronDown aria-hidden size={14} color={primary} style={{ flexShrink: 0 }} />
           </div>
         : title && <p style={{ color: muted, fontSize: 13, fontWeight: 600, letterSpacing: 0, margin: "0 0 10px" }}>{title}</p>}
       <div style={{ display: "flex", gap: 6, overflowX: "auto", padding: "0 0 9px" }}>

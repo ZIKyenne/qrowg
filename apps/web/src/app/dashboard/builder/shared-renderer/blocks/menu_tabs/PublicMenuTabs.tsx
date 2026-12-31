@@ -1,4 +1,5 @@
 "use client"
+import { ChevronDown } from "lucide-react"
 import { useCarteTraduite } from "../../primitives/langueDeLaPage"
 import { itemsTraduits, rubriqueTraduite } from "../../models/traductionDesCartes"
 import { useState } from "react"
@@ -57,7 +58,7 @@ export function PublicMenuTabs({ content, ctx }: PublicAdapterProps) {
             style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "16px 18px", background: open ? `${G}12` : "transparent", border: "none", cursor: "pointer", textAlign: "left", transition: "background .2s" }}>
             <span style={{ flex: 1, minWidth: 0, color: TEXT, fontSize: 16, fontWeight: 800, fontFamily: FONT_D, letterSpacing: 0.2, overflowWrap: "anywhere" }}>{title || "Menu"}</span>
             <span style={{ color: MUTED, fontSize: 11.5, fontWeight: 600, fontFamily: FONT_B, whiteSpace: "nowrap" }}>{totalItems} produit{totalItems > 1 ? "s" : ""}</span>
-            <span aria-hidden style={{ width: 22, height: 22, borderRadius: "50%", background: `${G}1f`, color: G, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform .25s" }}>▾</span>
+            <span aria-hidden style={{ width: 22, height: 22, borderRadius: "50%", background: `${G}1f`, color: G, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform .25s" }}><ChevronDown size={14} /></span>
           </button>
           {open && <div style={{ padding: "14px 16px 16px", borderTop: `1px solid ${G}1a` }}>{body}</div>}
         </div>

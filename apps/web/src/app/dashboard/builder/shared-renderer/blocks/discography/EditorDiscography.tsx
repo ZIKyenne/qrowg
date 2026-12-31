@@ -3,7 +3,7 @@ import { discographyViewModel } from "../../models/discography"
 import { EditorSharedImage } from "../../primitives/EditorImage"
 import { BlockEmptyState, HIDDEN_WHEN_EMPTY_NOTE } from "../../primitives/BlockEmptyState"
 import type { EditorAdapterProps } from "../../renderTypes"
-import { Disc3 } from "lucide-react"
+import { Disc3, Play } from "lucide-react"
 
 export function EditorDiscography({ content, ctx }: EditorAdapterProps) {
   const { visible, title, items } = discographyViewModel(content)
@@ -26,7 +26,7 @@ export function EditorDiscography({ content, ctx }: EditorAdapterProps) {
                   <span style={{ color: muted, fontSize: 11 }}>{a.year}</span>
                 </div>
               </div>
-              <span style={{ color: "#1DB954", fontSize: 18 }}>▶</span>
+              <Play aria-hidden size={18} color="#1DB954" fill="#1DB954" />
             </div>
           ))}
       </div>

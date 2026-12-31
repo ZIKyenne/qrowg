@@ -1,4 +1,5 @@
 "use client"
+import { Play } from "lucide-react"
 // youtube_gallery — Des vidéos YouTube en vignettes, et le lien vers la chaîne.
 // Une vidéo sans adresse utilisable n'existe pas ; le bouton de la chaîne non
 // plus sans adresse — l'aperçu le dessinait dès qu'il avait un libellé.
@@ -18,9 +19,9 @@ function Video({ u, v }: { u: UnifiedCtx; v: M["videos"][number] }) {
       <>
         {v.vignette
           ? <SmartImage width={640} height={360} sizes="(max-width: 520px) 100vw, 520px" onError={e => { e.currentTarget.style.display = "none" }} src={v.vignette} alt="" style={{ width: "100%", height: h, objectFit: "cover", display: "block" }} />
-          : <div aria-hidden style={{ height: h, background: "rgba(255,0,0,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 28) }}>▶️</div>}
+          : <div aria-hidden style={{ height: h, background: "rgba(255,0,0,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: sz(u, 28) }}><Play aria-hidden size={sz(u, 28)} /></div>}
         <span aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ width: sz(u, 44), height: sz(u, 44), background: "rgba(255,0,0,0.9)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: sz(u, 16) }}>▶</span>
+          <span style={{ width: sz(u, 44), height: sz(u, 44), background: "rgba(255,0,0,0.9)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: sz(u, 16) }}><Play aria-hidden size={sz(u, 16)} fill="#fff" /></span>
         </span>
         {v.titre && <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.85))", padding: `${sz(u, 24)}px ${sz(u, 12)}px ${sz(u, 10)}px`, color: "#fff", fontSize: sz(u, 12), fontFamily: u.FONT_B }}>{v.titre}</span>}
       </>

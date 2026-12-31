@@ -1,4 +1,5 @@
 "use client"
+import { ArrowRight } from "lucide-react"
 // stack_cards — Jusqu'à six cartes empilées verticalement : image, titre, texte, lien.
 // C'est le répétiteur « libre » : là où les blocs métier imposent leurs champs, celui-ci
 // laisse composer n'importe quelle liste illustrée (services, quartiers, formules, étapes).
@@ -37,7 +38,7 @@ function View({ content: c, u }: { content: Record<string, any>; u: UnifiedCtx }
                   {it.title && <p style={{ color: u.TEXT, fontSize: Math.round(14 * u.scale), fontWeight: 700, margin: 0, fontFamily: u.FONT_D }}>{it.title}</p>}
                   {it.text && <p style={{ color: u.MUTED, fontSize: Math.round(12.5 * u.scale), margin: `${Math.round(3 * u.scale)}px 0 0`, lineHeight: 1.5, fontFamily: u.FONT_B }}>{it.text}</p>}
                 </div>
-                {it.label && <span style={{ color: u.G, fontSize: Math.round(12 * u.scale), fontWeight: 700, whiteSpace: "nowrap", fontFamily: u.FONT_B }}>{it.label} →</span>}
+                {it.label && <span style={{ color: u.G, fontSize: Math.round(12 * u.scale), fontWeight: 700, whiteSpace: "nowrap", fontFamily: u.FONT_B, display: "inline-flex", alignItems: "center", gap: 4 }}>{it.label} <ArrowRight aria-hidden size={13} /></span>}
               </div>
             </>
           )

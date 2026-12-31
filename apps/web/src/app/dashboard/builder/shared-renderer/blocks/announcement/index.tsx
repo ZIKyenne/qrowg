@@ -1,4 +1,5 @@
 "use client"
+import { ArrowRight, X } from "lucide-react"
 // announcement — La banniere d'information. Deux ecarts corriges en migrant :
 //
 //  · l'apercu dessinait un cadre colore avec sa seule icone quand titre ET
@@ -49,13 +50,13 @@ function Vue({ u, c, Texte, blockId }: { u: UnifiedCtx; c: Record<string, any>; 
               style={{ color: u.TEXT, fontSize: sz(u, 13), margin: 0, lineHeight: 1.5, whiteSpace: "pre-wrap", fontFamily: u.FONT_B }} />}
             {a.cta && (u.mode === "public"
               ? <a href={a.cta.href} target="_blank" rel="noopener noreferrer" onClick={() => u.trackClick(a.cta!.href)}
-                  style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: sz(u, 9), color: a.couleur, fontSize: sz(u, 12.5), fontWeight: 700, textDecoration: "none" }}>{a.cta.label} <span aria-hidden>→</span></a>
-              : <span aria-disabled="true" style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: sz(u, 9), color: a.couleur, fontSize: sz(u, 12.5), fontWeight: 700 }}>{a.cta.label} <span aria-hidden>→</span></span>)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: sz(u, 9), color: a.couleur, fontSize: sz(u, 12.5), fontWeight: 700, textDecoration: "none" }}>{a.cta.label} <ArrowRight aria-hidden size={sz(u, 13)} /></a>
+              : <span aria-disabled="true" style={{ display: "inline-flex", alignItems: "center", gap: sz(u, 5), marginTop: sz(u, 9), color: a.couleur, fontSize: sz(u, 12.5), fontWeight: 700 }}>{a.cta.label} <ArrowRight aria-hidden size={sz(u, 13)} /></span>)}
           </div>
           {a.fermable && (u.mode === "public"
             ? <button onClick={() => { setFerme(true); ecrire("qf-ann-" + blockId, "1") }} aria-label="Fermer l'annonce"
-                style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), width: sz(u, 22), height: sz(u, 22), display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: a.couleur, opacity: 0.7, fontSize: sz(u, 18), lineHeight: 1, cursor: "pointer" }}>×</button>
-            : <span aria-hidden style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), color: a.couleur, opacity: 0.6, fontSize: sz(u, 18), lineHeight: 1 }}>×</span>)}
+                style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), width: sz(u, 22), height: sz(u, 22), display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: a.couleur, opacity: 0.7, fontSize: sz(u, 18), lineHeight: 1, cursor: "pointer" }}><X aria-hidden size={sz(u, 16)} /></button>
+            : <span aria-hidden style={{ position: "absolute", top: sz(u, 8), right: sz(u, 10), color: a.couleur, opacity: 0.6, fontSize: sz(u, 18), lineHeight: 1 }}><X size={sz(u, 16)} /></span>)}
         </div>
       </div>
       {mention && <p role="note" style={{ margin: `${sz(u, 6)}px 0 0`, color: u.MUTED, fontSize: sz(u, 13), textAlign: "center", fontFamily: u.FONT_B }}>{mention}</p>}

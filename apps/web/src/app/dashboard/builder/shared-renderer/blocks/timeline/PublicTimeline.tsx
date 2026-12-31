@@ -1,4 +1,5 @@
 "use client"
+import { ExternalLink } from "lucide-react"
 import { timelineViewModel } from "../../models/timeline"
 import { publicCtx, type PublicAdapterProps } from "../../renderTypes"
 import { avecCibleTactile } from "../../primitives/BlockCtaLink"
@@ -16,7 +17,7 @@ export function PublicTimeline({ content, ctx }: PublicAdapterProps) {
   const EventLink = ({ link }: { link: NonNullable<typeof items[number]["link"]> }) => (
     <a href={link.href} target="_blank" rel="noopener noreferrer"
       onClick={() => trackClick(link.trackTarget)} style={avecCibleTactile(linkStyle)}>
-      {link.label} <span aria-hidden>↗</span>
+      {link.label} <ExternalLink aria-hidden size={12} />
     </a>
   )
   return (

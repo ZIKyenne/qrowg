@@ -1,4 +1,5 @@
 "use client"
+import { Check } from "lucide-react"
 // fournees — « Sorties du four » (boulangerie, 19 nov.). L'horaire HABITUEL des
 // fournées ; la prochaine est mise en avant, recalculée chaque minute à l'heure
 // du commerce. Une fournée passée dit « sortie à 7 h » — l'horaire, pas le stock.
@@ -24,7 +25,7 @@ function Vue({ c, u, e }: { c: Record<string, any>; u: UnifiedCtx; e: EtatFourne
             <li key={i} data-sortie={f.sortie ? "oui" : "non"} suppressHydrationWarning style={{ display: "flex", alignItems: "baseline", gap: s(12), padding: `${s(8)}px 0`, borderTop: i ? `1px solid ${u.LINE}` : "none", fontFamily: u.FONT_B }}>
               <span style={{ minWidth: s(54), color: f.sortie ? u.MUTED : u.TEXT, fontSize: s(15), fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{f.heure}</span>
               <span style={{ flex: 1, minWidth: 0, color: f.sortie ? u.MUTED : u.TEXT, fontSize: s(15) }}>{f.quoi}</span>
-              {f.sortie && <span style={{ color: u.MUTED, fontSize: s(12), fontWeight: 600, whiteSpace: "nowrap" }}>✓ sortie</span>}
+              {f.sortie && <span style={{ color: u.MUTED, fontSize: s(12), fontWeight: 600, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 3 }}><Check aria-hidden size={s(12)} /> sortie</span>}
             </li>
           ))}
         </ul>
