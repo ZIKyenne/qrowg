@@ -56,7 +56,7 @@ test("les réglages d'un bloc : Style, Effets, avancés, copier-coller du style"
 
   // Effets : le halo s'allume.
   await onglet("Effets").click()
-  const halo = page.getByRole("switch", { name: "Halo lumineux (glow)" })
+  const halo = page.getByRole("switch", { name: "Halo lumineux" })
   await halo.click()
   await expect(halo).toHaveAttribute("aria-checked", "true")
 

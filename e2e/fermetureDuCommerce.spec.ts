@@ -56,6 +56,6 @@ test("une période inversée ne part pas (le calendrier l'arrête, le serveur la
 
 test("sans horaires : on dit où les ajouter", async ({ page }) => {
   await page.goto("/e2e-harness/ma-carte")
-  await expect(page.getByText("Fermetures : ajoutez d'abord vos horaires à la page.")).toBeVisible()
+  await expect(page.getByRole("region", { name: "Fermetures" }).getByText("Ajoutez d'abord vos horaires à la page.")).toBeVisible()
   await expect(page.getByRole("link", { name: "Ajouter mes horaires" })).toHaveAttribute("href", /\/dashboard\/builder\//)
 })

@@ -9,7 +9,7 @@
 //   · le panneau « QR Code » de la page, qui tient lui-même son ouverture.
 
 import { useState } from "react"
-import { Check, Undo2, Redo2, QrCode } from "lucide-react"
+import { Check, Undo2, Redo2, QrCode, Keyboard } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/Button"
 import QRCanvas from "../qr-codes/QRCanvas"
 import { G, MUTED } from "./builderConstants"
@@ -52,7 +52,7 @@ export function AideDesRaccourcis({ isMobile }: { isMobile: boolean }) {
         onBlur={e => { const t = e.currentTarget.nextElementSibling as HTMLElement; if (t) { t.style.opacity = "0"; t.style.transform = "translateY(4px)" } }}
         onMouseEnter={e => { const t = e.currentTarget.nextElementSibling as HTMLElement; if(t) t.style.opacity = "1"; if(t) t.style.pointerEvents = "none" }}
         onMouseLeave={e => { const t = e.currentTarget.nextElementSibling as HTMLElement; if(t) t.style.opacity = "0" }}>
-        ?
+        <Keyboard size={16} />
       </button>
       <div style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, background: "var(--surface)", border: "1px solid var(--line-strong)", borderRadius: 12, padding: "12px 14px", zIndex: 200, opacity: 0, transition: "opacity 0.15s", pointerEvents: "none", minWidth: 200, boxShadow: "0 8px 24px rgba(0,0,0,0.5)" }}>
         <p style={{ color: MUTED, fontSize: 13, margin: "0 0 8px" }}>Raccourcis</p>

@@ -32,6 +32,7 @@ test.describe("recadrage d'image (upload)", () => {
     await page.goto(URL + "?aspect=wide", { waitUntil: "networkidle" })
     await expect(page.getByTestId("crop-frame")).toBeVisible({ timeout: 30_000 })
     // le bouton « Bannière 3:1 » (aspect-wide) est actif d'entrée
-    await expect(page.getByTestId("aspect-wide")).toHaveCSS("border-color", /201|C9A84C|rgb\(201/)
+    // Sélection neutre (plus d'or) : l'état se lit dans aria-pressed.
+    await expect(page.getByTestId("aspect-wide")).toHaveAttribute("aria-pressed", "true")
   })
 })

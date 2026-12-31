@@ -32,7 +32,7 @@ test("sans QR : ni « prêt », ni note, ni export — et le geste qui manque", 
   await expect(v.getByText("Votre création est prête")).toHaveCount(0)
   await expect(v.getByText(/\/ 100/), "pas de note sans QR").toHaveCount(0)
   await expect(v.getByText(/★/), "pas d'étoiles sans QR").toHaveCount(0)
-  await expect(v.getByText(`Ajoutez d'abord votre QR — onglet « ${info.project.name === "mobile" ? "QR" : "Contenu"} ».`)).toBeVisible()
+  await expect(v.getByText(`Ajoutez d'abord votre QR, onglet « ${info.project.name === "mobile" ? "QR" : "Contenu"} ».`)).toBeVisible()
   for (const nom of ["Ajoutez votre QR pour exporter", "PNG", "SVG", "PDF"])
     await expect(v.getByRole("button", { name: nom, exact: true }), `${nom} bloqué`).toBeDisabled()
 })

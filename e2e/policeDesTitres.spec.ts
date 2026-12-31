@@ -59,6 +59,10 @@ async function titres(page: Page): Promise<Titre[]> {
     for (const h of document.querySelectorAll("h1, h2")) {
       const t = (h.textContent || "").trim()
       if (!t) continue
+      // Un écran de l'application (coquille `.qd-main`, ou titre d'écran
+      // `PageHeader`, ouvert aussi sans compte sur /creer) titre en Inter, par
+      // choix (v1346) : ce n'est pas le site public, la règle ne le vise pas.
+      if (h.closest(".qd-main") || h.hasAttribute("data-titre-d-ecran")) continue
       const s = getComputedStyle(h)
       const famille = s.fontFamily.split(",")[0].replace(/["']/g, "").trim()
       out.push({

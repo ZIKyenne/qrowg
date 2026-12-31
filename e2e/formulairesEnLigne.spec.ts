@@ -30,7 +30,7 @@ test("contact : validation, envoi, et ce qui part réellement", async ({ page })
 
   await page.getByLabel("Nom").fill("Marie Test")
   await page.getByLabel(/e-?mail/i).fill("pas-une-adresse")
-  await expect(page.getByText(/adresse email invalide/i)).toBeVisible()
+  await expect(page.getByText(/adresse e-?mail invalide/i)).toBeVisible()
   await expect(envoyer).toBeDisabled()
   await page.getByLabel(/e-?mail/i).fill("marie@example.com")
   await page.getByLabel("Message").fill("Bonjour, êtes-vous ouverts dimanche ?")
@@ -78,7 +78,7 @@ test("inscription à un événement : type « register », nom et e-mail", async
   await champs.nth(1).fill("luc@example.com")
   await page.getByRole("button", { name: /inscri/i }).click()
   await expect(page.getByRole("status")).toBeVisible()
-  expect(envois[0]).toMatchObject({ type: "register", name: "Luc Test", email: "luc@example.com", message: "Inscription: Atelier bougies" })
+  expect(envois[0]).toMatchObject({ type: "register", name: "Luc Test", email: "luc@example.com", message: "Inscription : Atelier bougies" })
 })
 
 test("RSVP : la réponse choisie part, et l'écran attend l'enregistrement", async ({ page }) => {

@@ -16,7 +16,7 @@ test("le QR du support porte la couleur, le fond et les modules du QR Studio", a
   })
   await page.goto("/e2e-harness/print-studio", { waitUntil: "networkidle" })
   await page.addStyleTag({ content: "nextjs-portal{display:none!important}" }).catch(() => {})
-  await page.getByRole("button", { name: /Sticker de table/ }).first().click()
+  await page.getByRole("button", { name: /Autocollant de table/ }).first().click()
   await page.getByRole("button", { name: "Garder le design de base" }).click()
 
   // Le dessin du QR (SVG de qr-code-styling) : ses modules sont dans la couleur du QR Studio.

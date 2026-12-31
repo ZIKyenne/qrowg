@@ -85,7 +85,7 @@ export default function TailleClient() {
               <option key={c.cle} value={c.cle} style={{ background: "#101010" }}>{c.nom}</option>
             ))}
           </select>
-          <p style={{ color: MUT, fontSize: 13, margin: "8px 0 0" }}>
+          <p style={{ color: MUT, fontSize: 13, margin: "8px 0 0", maxWidth: "62ch" }}>
             {typoFr("Exemple : ")}{CONTENUS.find(c => c.cle === contenuCle)?.exemple}. Plus le contenu est long, plus le code a de carrés, et plus il doit être imprimé grand.
           </p>
         </div>

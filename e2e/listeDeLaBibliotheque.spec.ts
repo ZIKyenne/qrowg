@@ -30,12 +30,12 @@ test("la liste de la bibliothèque : recherche, catégorie, favori, ajout", asyn
   const deplier = page.getByRole("button", { name: "Déployer la bibliothèque de blocs" })
   if (await deplier.isVisible()) await deplier.click()
 
-  const recherche = page.getByPlaceholder("Rechercher un bloc...")
+  const recherche = page.getByRole("textbox", { name: "Rechercher un bloc" })
   // Recherche : le résultat est groupé par catégorie et le mot cherché surligné.
-  await recherche.fill("faq")
-  const resultat = page.getByRole("button", { name: /^❓\s*FAQ/ }).first()
+  await recherche.fill("questions")
+  const resultat = page.getByRole("button", { name: /^Questions fréquentes/ }).first()
   await expect(resultat).toBeVisible()
-  await expect(resultat.locator("mark").first()).toHaveText(/faq/i)
+  await expect(resultat.locator("mark").first()).toHaveText(/questions/i)
 
   // Rien trouvé : la phrase, puis « Effacer » vide le champ.
   await recherche.fill("zzzzqq")
@@ -45,8 +45,8 @@ test("la liste de la bibliothèque : recherche, catégorie, favori, ajout", asyn
 
   // Catégorie Infos : ses sous-groupes « façon Notion ».
   await page.getByRole("button", { name: /Infos/ }).first().click()
-  await expect(page.getByText("Questions fréquentes", { exact: true })).toBeVisible()
-  const faq = page.getByRole("button", { name: /^❓\s*FAQ/ }).first()
+  await expect(page.getByText("Questions fréquentes", { exact: true }).first()).toBeVisible()
+  const faq = page.getByRole("button", { name: /^Questions fréquentes Les questions/ }).first()
   await expect(faq).toBeVisible()
 
   // Favori au clavier : l'étoile est une commande, pas un bouton dans un bouton.

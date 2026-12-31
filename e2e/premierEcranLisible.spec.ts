@@ -27,7 +27,8 @@ test("statistiques : la période tient dans l'écran", async ({ page }) => {
 test("atelier d'impression : sur téléphone, le premier support avant les filtres", async ({ page }, info) => {
   await page.goto("/e2e-harness/print-studio")
   if (info.project.name !== "mobile") {
-    await expect(page.getByRole("button", { name: "Restaurant" })).toBeVisible()
+    // Sur ordinateur, les filtres sont des menus (« Métier », « Objectif »), visibles d'entrée.
+    await expect(page.getByRole("button", { name: /^Métier/ })).toBeVisible()
     return
   }
   const filtres = page.getByRole("button", { name: /^Filtres/ })

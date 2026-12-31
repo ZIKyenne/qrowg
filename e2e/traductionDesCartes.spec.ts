@@ -15,7 +15,7 @@ test("Ma carte : copier la demande, coller la réponse, voir ce qui est traduit"
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {})
   await page.goto("/e2e-harness/ma-carte")
   const bloc = page.getByRole("region", { name: "Traduire ma carte" })
-  await expect(bloc.getByRole("status")).toHaveText("Pour les touristes : votre carte dans leur langue, en deux minutes.")
+  await expect(bloc.getByRole("status")).toHaveText(/^Pour les touristes\s:\svotre carte dans leur langue\.$/)
   await bloc.getByRole("button", { name: "Traduire" }).click()
   await expect(bloc.getByRole("button", { name: "Anglais", exact: true })).toHaveAttribute("aria-pressed", "true")
   await bloc.getByRole("button", { name: /^Copier la demande en anglais/ }).click()
@@ -38,7 +38,7 @@ test("une réponse sans le français en tête n'est pas enregistrable", async ({
 })
 
 test("page publique : une seule barre, et le menu passe en anglais — allergènes compris", async ({ page }, info) => {
-  const trad = "en|# 🥗 Entrées ; Starters\nSoupe à l'oignon ; Onion soup ; Topped with Comté cheese\nFoie gras poêlé ; Pan-seared foie gras ; Fig chutney, toasted brioche"
+  const trad = "en|# Entrées ; Starters\nSoupe à l'oignon ; Onion soup ; Topped with Comté cheese\nFoie gras poêlé ; Pan-seared foie gras ; Fig chutney, toasted brioche"
   await page.goto("/e2e-harness/public-page?t=resto_bistrot&traduction=" + encodeURIComponent(trad)
     + "&allergenes=" + encodeURIComponent("Soupe à l'oignon · Gratinée au comté:gluten,lait"))
   const barres = page.locator("[data-barre-des-langues]")

@@ -39,7 +39,7 @@ describe("en-têtes de page", () => {
     const src = readFileSync(join(__dirname, "../../components/ui/PageHeader.tsx"), "utf8")
     expect(src).not.toContain("kicker")
     expect(src).not.toContain('textTransform: "uppercase"')
-    expect(src).toMatch(/<h1 style=\{\{[^}]*fontSize: 24/)
+    expect(src).toMatch(/<h1 (?:data-titre-d-ecran )?style=\{\{[^}]*fontSize: 24/)
     expect(src).not.toContain("police-titre")
     expect(src).not.toContain("textAlign")
     expect(src).not.toContain("Fraunces")
